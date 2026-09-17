@@ -122,7 +122,7 @@ const { track } = useAnalytics()
 const links = computed(() => [{
   icon: studioIcons.pencil,
   label: 'Edit this page',
-  to: `https://github.com/nuxt/ui/edit/v4/docs/content/${page?.value?.stem}.md`,
+  to: `https://github.com/nuxt/ui/edit/v5/docs/content/${page?.value?.stem}.md`,
   target: '_blank'
 }, {
   icon: 'i-simple-icons:markdown',
