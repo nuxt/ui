@@ -50,7 +50,7 @@ const appConfig = useAppConfig() as ProseCard['AppConfig']
 const to = computed(() => isUnsafeLink(props.to) ? undefined : props.to)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.card || {}) })({
+const ui = computed(() => tv(theme, appConfig.ui?.prose?.card)({
   color: props.color,
   to: !!to.value,
   title: !!props.title

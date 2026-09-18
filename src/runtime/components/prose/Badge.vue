@@ -34,7 +34,7 @@ const props = useComponentProps('prose.badge', _props)
 const appConfig = useAppConfig() as ProseBadge['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.badge || {}) }))
+const ui = computed(() => tv(theme, appConfig.ui?.prose?.badge))
 
 // Only the props of the avatar: `avatar` can be bound from markdown, and the keys
 // the avatar doesn't know would end up as attributes on its image

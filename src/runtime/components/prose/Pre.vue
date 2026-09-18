@@ -60,7 +60,7 @@ const appConfig = useAppConfig() as ProsePre['AppConfig']
 const baseRef = useTemplateRef('baseRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.pre || {}) })())
+const ui = computed(() => tv(theme, appConfig.ui?.prose?.pre)())
 
 // Only the props that customize the button: `copy` can be bound from markdown, so links,
 // objects spread further down and anything that would fall through as an attribute stay out
