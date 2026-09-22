@@ -148,14 +148,14 @@ provide(formFieldInjectionKey, computed(() => ({
             {{ props.label }}
           </slot>
         </Label>
-        <span v-if="props.hint || !!slots.hint" :id="`${ariaId}-hint`" data-slot="hint" :class="ui.hint({ class: props.ui?.hint })">
+        <span v-if="props.hint || !!slots.hint" :id="`${ariaId}-hint`" data-slot="form-field-hint" :class="ui.hint({ class: props.ui?.hint })">
           <slot name="hint" :hint="props.hint">
             {{ props.hint }}
           </slot>
         </span>
       </div>
 
-      <p v-if="props.description || !!slots.description" :id="`${ariaId}-description`" data-slot="description" :class="ui.description({ class: props.ui?.description })">
+      <p v-if="props.description || !!slots.description" :id="`${ariaId}-description`" data-slot="form-field-description" :class="ui.description({ class: props.ui?.description })">
         <slot name="description" :description="props.description">
           {{ props.description }}
         </slot>
@@ -169,7 +169,7 @@ provide(formFieldInjectionKey, computed(() => ({
           {{ error }}
         </slot>
       </div>
-      <div v-else-if="props.help || !!slots.help" :id="`${ariaId}-help`" data-slot="help" :class="ui.help({ class: props.ui?.help })">
+      <div v-else-if="props.help || !!slots.help" :id="`${ariaId}-help`" data-slot="form-field-help" :class="ui.help({ class: props.ui?.help })">
         <slot name="help" :help="props.help">
           {{ props.help }}
         </slot>
