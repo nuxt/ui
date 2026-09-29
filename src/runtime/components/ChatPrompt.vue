@@ -111,7 +111,7 @@ import { computed, getCurrentInstance, provide, ref, toRaw, toRef, useId, useTem
 import { Primitive } from 'reka-ui'
 import { useElementSize } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFileUpload, isFileAccepted } from '../composables/useFileUpload'
 import { useIMEGuard } from '../composables/useIMEGuard'
@@ -149,13 +149,14 @@ const ownsQueue = !!getCurrentInstance()?.vnode.props?.['onUpdate:queue']
 
 const { t } = useLocale()
 const appConfig = useAppConfig() as ChatPrompt['AppConfig']
+const overrides = useComponentOverrides(() => appConfig.ui?.chatPrompt)
 
 const textareaProps = useForwardProps(props, ['rows', 'autofocus', 'autofocusDelay', 'autoresize', 'autoresizeDelay', 'maxrows', 'icon', 'avatar', 'loading', 'loadingIcon'])
 
 const getProxySlots = () => omit(slots, ['header', 'footer', 'body', 'files', 'queue'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, appConfig.ui?.chatPrompt)({
+const ui = computed(() => tv(theme, overrides.value)({
   color: props.color,
   variant: props.variant
 }))
