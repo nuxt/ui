@@ -33,12 +33,6 @@ export default defineConfig({
     },
     vue(),
     ui({
-      ui: {
-        colors: {
-          primary: 'green',
-          neutral: 'slate'
-        }
-      },
       router: false,
       prose: true,
       autoImport: false,
