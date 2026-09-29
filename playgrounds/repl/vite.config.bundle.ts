@@ -35,6 +35,8 @@ export default defineConfig({
     ui({
       router: false,
       prose: true,
+      // Components typed into the REPL can't be detected at build time
+      componentDetection: false,
       autoImport: false,
       components: false
     })
