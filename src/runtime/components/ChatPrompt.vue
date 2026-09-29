@@ -110,8 +110,7 @@ export interface ChatPromptSlots<T extends ChatPromptQueueItem | UIMessage = Cha
 import { computed, getCurrentInstance, provide, ref, toRaw, toRef, useId, useTemplateRef } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useElementSize } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFileUpload, isFileAccepted } from '../composables/useFileUpload'
 import { useIMEGuard } from '../composables/useIMEGuard'
@@ -148,7 +147,7 @@ const queue = defineModel<T[]>('queue')
 const ownsQueue = !!getCurrentInstance()?.vnode.props?.['onUpdate:queue']
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as ChatPrompt['AppConfig']
+const appConfig = useThemeConfig() as ChatPrompt['AppConfig']
 const overrides = useComponentOverrides(() => appConfig.ui?.chatPrompt)
 
 const textareaProps = useForwardProps(props, ['rows', 'autofocus', 'autofocusDelay', 'autoresize', 'autoresizeDelay', 'maxrows', 'icon', 'avatar', 'loading', 'loadingIcon'])
