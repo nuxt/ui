@@ -139,7 +139,7 @@ const _props = withDefaults(defineProps<ChatPromptProps>(), {
 const emits = defineEmits<ChatPromptEmits<T>>()
 const slots = defineSlots<ChatPromptSlots<T>>()
 
-const props = useComponentProps('chatPrompt', _props)
+const props = useComponentProps('chatPrompt', _props, theme)
 
 const model = defineModel<string>({ default: '' })
 const files = defineModel<File[]>('files')
