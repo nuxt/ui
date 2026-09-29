@@ -120,7 +120,7 @@ import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, refDebounced, useEventListener, useMediaQuery } from '@vueuse/core'
 import { useAppConfig, useRoute } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
@@ -274,6 +274,7 @@ function onRailClick() {
 }
 
 const appConfig = useAppConfig() as Sidebar['AppConfig']
+const overrides = useComponentOverrides(() => appConfig.ui?.sidebar)
 
 // Show the collapsed sidebar over the page. `undefined` when the app doesn't bind it, the sidebar then slides as usual
 const peek = defineModel<boolean | undefined>('peek', { default: undefined })
@@ -323,7 +324,7 @@ function closeSidebar() {
 const hasHeader = computed(() => !!slots.header || props.title || !!slots.title || props.description || !!slots.description || !!slots.actions || canClose.value || !!slots.close)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, appConfig.ui?.sidebar)({
+const ui = computed(() => tv(theme, overrides.value)({
   side: props.side,
   variant: props.variant,
   collapsible: props.collapsible,
