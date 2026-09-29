@@ -26,6 +26,7 @@ import { ConfigProvider, TooltipProvider, useForwardProps } from 'reka-ui'
 import { localeContextInjectionKey } from '../composables/useLocale'
 import { portalTargetInjectionKey } from '../composables/usePortal'
 import { buildTranslator } from '../utils/locale'
+import { injectThemeContext, provideThemeContext } from '../composables/useComponentProps'
 import UToaster from './Toaster.vue'
 import UOverlayProvider from './OverlayProvider.vue'
 import en from '../locale/en'
@@ -52,6 +53,9 @@ const translations = computed(() => ({ dateFieldEmpty: t('inputDate.empty') }))
 
 const portal = toRef(() => props.portal)
 provide(portalTargetInjectionKey, portal)
+
+// The root theme context: `app.config.ui` for every component below
+provideThemeContext(injectThemeContext())
 </script>
 
 <template>
