@@ -274,7 +274,7 @@ function onRailClick() {
 }
 
 const appConfig = useThemeConfig() as Sidebar['AppConfig']
-const overrides = useComponentOverrides(() => appConfig.ui?.sidebar)
+const overrides = useComponentOverrides((ui: Sidebar['AppConfig']['ui']) => ui.sidebar)
 
 // Show the collapsed sidebar over the page. `undefined` when the app doesn't bind it, the sidebar then slides as usual
 const peek = defineModel<boolean | undefined>('peek', { default: undefined })

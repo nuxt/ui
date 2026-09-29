@@ -33,7 +33,7 @@ export interface ProseTabsSlots {
 <script setup lang="ts">
 import { computed, watch, onMounted, ref, onBeforeUpdate } from 'vue'
 import { useState } from '#imports'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
 import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import UTabs from '../Tabs.vue'
@@ -49,8 +49,7 @@ const props = useComponentProps('prose.tabs', _props, theme)
 
 const model = defineModel<string>()
 
-const appConfig = useThemeConfig() as ProseTabs['AppConfig']
-const overrides = useComponentOverrides(() => appConfig.ui?.prose?.tabs)
+const overrides = useComponentOverrides((ui: ProseTabs['AppConfig']['ui']) => ui.prose?.tabs)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value))

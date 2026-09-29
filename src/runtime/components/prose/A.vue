@@ -20,7 +20,7 @@ export interface ProseASlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
 import { isUnsafeLink, omit } from '../../utils'
@@ -33,8 +33,7 @@ defineSlots<ProseASlots>()
 
 const props = useComponentProps('prose.a', _props, theme)
 
-const appConfig = useThemeConfig() as ProseA['AppConfig']
-const overrides = useComponentOverrides(() => appConfig.ui?.prose?.a)
+const overrides = useComponentOverrides((ui: ProseA['AppConfig']['ui']) => ui.prose?.a)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
