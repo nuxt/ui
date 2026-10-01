@@ -396,6 +396,9 @@ catalogs:
     citty:
       specifier: ^0.2.2
       version: 0.2.2
+    cn:
+      specifier: ^0.4.0
+      version: 0.4.0
     colortranslator:
       specifier: ^5.0.0
       version: 5.0.0
@@ -522,9 +525,6 @@ catalogs:
     superstruct:
       specifier: ^2.0.2
       version: 2.0.2
-    tailwind-merge:
-      specifier: ^3.7.3
-      version: 3.7.3
     tailwindcss:
       specifier: ^4.3.5
       version: 4.3.5
@@ -656,6 +656,9 @@ importers:
       '@vueuse/shared':
         specifier: 'catalog:'
         version: 14.4.0(vue@3.5.48(typescript@6.0.3))
+      cn:
+        specifier: 'catalog:'
+        version: 0.4.0
       colortranslator:
         specifier: 'catalog:'
         version: 5.0.0
@@ -701,9 +704,6 @@ importers:
       superstruct:
         specifier: ^2
         version: 2.0.2
-      tailwind-merge:
-        specifier: 'catalog:'
-        version: 3.7.3
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
@@ -5345,6 +5345,11 @@ packages:
     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
     engines: {node: '>=20'}
 
+  cn@0.4.0:
+    resolution: {integrity: sha512-qOAeUhPwPzBxx6jaeQdo646XIKliKHc2j1ZF7Ngb1o0pJZKH5gq8FkA0aVdUdPFUDXNXyUCXpCtoJISo6dhizg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   collapse-white-space@2.1.0:
     resolution: {integrity: sha512-loKTxY1zCOuG4j9f6EPnuyyYkf58RnhhWTvRoZEokgB+WbdXehfjFviyOVYkqzEWz1Q5kRiZdBYS5SwxbQYwzw==}
 
@@ -8751,9 +8756,6 @@ packages:
     peerDependenciesMeta:
       '@eslint/css':
         optional: true
-
-  tailwind-merge@3.7.3:
-    resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
@@ -14658,6 +14660,8 @@ snapshots:
       strip-ansi: 7.2.0
       wrap-ansi: 9.0.2
 
+  cn@0.4.0: {}
+
   collapse-white-space@2.1.0: {}
 
   color-convert@2.0.1:
@@ -19494,8 +19498,6 @@ snapshots:
   tagged-tag@1.0.0: {}
 
   tailwind-csstree@0.3.3: {}
-
-  tailwind-merge@3.7.3: {}
 
   tailwindcss@4.3.5: {}
 
