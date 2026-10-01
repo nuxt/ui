@@ -31,7 +31,7 @@ describe('Sidebar', () => {
     ['with resizable', { props: { resizable: true, collapsible: 'icon' as const } }],
     ['with width', { props: { resizable: true, width: 20 } }],
     ['with peek', { props: { peek: true, open: false } }],
-    ['with class', { props: { class: 'bg-elevated/50' } }],
+    ['with class', { props: { class: 'bg-tint' } }],
     ['with ui', { props: { ui: { body: 'py-0' } } }],
     // Slots
     ['with header slot', { slots: { header: () => 'Header slot' } }],
