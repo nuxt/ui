@@ -182,10 +182,10 @@ describe('NavigationMenu', () => {
     let event: Event | undefined
     wrapper.element.addEventListener('click', (e: Event) => event = e)
 
-    await wrapper.find('[data-slot="linkTrailing"]').trigger('click')
+    await wrapper.find('[data-slot="navigation-menu-linkTrailing"]').trigger('click')
 
     expect(event?.defaultPrevented).toBe(true)
-    expect(wrapper.find('[data-slot="link"]').attributes('data-state')).toBe('open')
+    expect(wrapper.find('[data-slot="navigation-menu-link"]').attributes('data-state')).toBe('open')
   })
 
   it('passes accessibility tests', async () => {
