@@ -95,17 +95,17 @@ const searchTerm = computed({
   }
 })
 
-const inputProps = toRef(() => defu(props.filter, { placeholder: t('dropdownMenu.search'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
+const filterProps = toRef(() => defu(props.filter, { placeholder: t('dropdownMenu.filterPlaceholder'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
 const inputRef = useTemplateRef('inputRef')
 
 // With `unmountOnHide: false` the content stays mounted while closed, so the input's
 // `autofocus` only runs on the first open. Focus it again on each open, after Reka's own focus.
 function onOpenAutoFocus(event: Event) {
-  if (!props.filter || inputProps.value.autofocus === false || event.defaultPrevented) {
+  if (!props.filter || filterProps.value.autofocus === false || event.defaultPrevented) {
     return
   }
 
-  setTimeout(() => inputRef.value?.inputRef?.focus(), inputProps.value.autofocusDelay ?? 0)
+  setTimeout(() => inputRef.value?.inputRef?.focus(), filterProps.value.autofocusDelay ?? 0)
 }
 
 // A sub menu's search lives in this component, which stays mounted with the root content
@@ -197,9 +197,9 @@ const itemSize = computed(() => getItemSize(props.size))
             autofocus
             autocomplete="off"
             :size="size"
-            v-bind="inputProps"
-            data-slot="dropdown-menu-input"
-            :class="ui.input({ class: uiOverride?.input })"
+            v-bind="filterProps"
+            data-slot="dropdown-menu-filter"
+            :class="ui.filter({ class: uiOverride?.filter })"
             @change.stop
           />
         </DropdownMenu.Filter>
