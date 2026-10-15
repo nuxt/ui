@@ -372,7 +372,7 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
 
   <ListboxRoot
     :id="id"
-    data-slot="root"
+    data-slot="listbox"
     v-bind="{ ...rootProps, ...omit($attrs, [...labelAttrs, ...fieldAttrs]) }"
     :disabled="disabled"
     :name="name"
