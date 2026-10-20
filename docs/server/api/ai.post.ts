@@ -115,7 +115,7 @@ const applyTheme = tool({
       },
       ui: {
         type: 'object',
-        description: 'Component-level theme overrides. MUST include ALL component customizations here so they are applied live. Keys are camelCase component names (e.g. button, badge, popover). Values have slots, variants, compoundVariants and defaultVariants, which only takes color, size and variant.',
+        description: 'Component-level theme overrides. MUST include ALL component customizations here so they are applied live. Keys are camelCase component names (e.g. button, badge, popover). Values have slots, variants and defaultVariants, which only takes color, size and variant. Do not use compoundVariants, express a condition with a single variant value instead.',
         additionalProperties: true
       }
     }
