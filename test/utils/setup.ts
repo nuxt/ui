@@ -3,6 +3,10 @@ import * as matchers from 'vitest-axe/matchers'
 import { beforeAll, expect } from 'vitest'
 import { configureAxe } from 'vitest-axe'
 import { preloadOverlayContent } from './overlays'
+import { install } from 'temporal-polyfill-lite/shim'
+
+// The app plugins install it in apps, components mounted on their own need it here
+install(false)
 
 // @ts-expect-error incomplete implementation
 window.IntersectionObserver = class IntersectionObserver {
