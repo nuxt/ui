@@ -4,6 +4,10 @@ import type { AxeMatchers } from 'vitest-axe/matchers'
 import { beforeAll, expect } from 'vitest'
 import { configureAxe } from 'vitest-axe'
 import { preloadOverlayContent } from '../utils/overlays'
+import { install } from 'temporal-polyfill-lite/shim'
+
+// The app plugins install it in apps, components mounted on their own need it here
+install(false)
 
 declare module 'vitest' {
   export interface Assertion extends AxeMatchers {}
