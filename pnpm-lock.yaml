@@ -683,9 +683,6 @@ importers:
       mlly:
         specifier: 'catalog:'
         version: 1.8.2
-      motion-v:
-        specifier: 'catalog:'
-        version: 2.14.1(@vueuse/core@14.4.0(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       ohash:
         specifier: 'catalog:'
         version: 2.0.12
