@@ -27,6 +27,7 @@ const builtinImportMap = computed(() => ({
     'zod': 'https://esm.sh/zod@4?external=vue',
     '@vueuse/core': 'https://esm.sh/@vueuse/core?external=vue',
     '@tanstack/vue-table': 'https://esm.sh/@tanstack/vue-table?external=vue',
+    '@internationalized/date': 'https://esm.sh/@internationalized/date',
     // esm.sh drops the named exports of `zod/v4` that `ai` imports.
     'ai': 'https://cdn.jsdelivr.net/npm/ai@7/+esm',
     '@comark/vue': 'https://esm.sh/@comark/vue?external=vue',
