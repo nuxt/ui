@@ -474,9 +474,6 @@ catalogs:
     mlly:
       specifier: ^1.8.2
       version: 1.8.2
-    motion-v:
-      specifier: ^2.14.1
-      version: 2.14.1
     nuxt:
       specifier: ^4.7.1
       version: 4.7.1
@@ -1065,9 +1062,6 @@ importers:
       minimark:
         specifier: 'catalog:'
         version: 0.2.0
-      motion-v:
-        specifier: 'catalog:'
-        version: 2.14.1(@vueuse/core@14.4.0(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       nuxt:
         specifier: 'catalog:'
         version: 4.7.1(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.0(supports-color@10.2.2)))(@oxc-project/types@0.160.0)(@types/node@25.9.0)(@vue/compiler-sfc@3.5.48)(acorn@8.18.0)(confbox@0.3.2)(db0@0.4.2)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(optionator@0.9.4)(oxc-parser@0.163.0)(rolldown@1.5.1)(rollup-plugin-visualizer@7.1.3(rolldown@1.5.1)(rollup@4.68.8))(rollup@4.68.8)(srvx@1.0.8)(supports-color@10.2.2)(terser@5.51.2)(typescript@6.0.3)(vite@8.4.4(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(vue-tsc@3.3.11(typescript@6.0.3))(yaml@2.9.1)
@@ -6357,20 +6351,6 @@ packages:
   fraction.js@5.3.4:
     resolution: {integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==}
 
-  framer-motion@15.0.3:
-    resolution: {integrity: sha512-JTZdDOaGU8bSoBSuZfgd6ChDjS69q3ikNblzl0BCzYAT54thl14AO3/l8vzJDZljazP1/Kf7AviquG89TkpJVA==}
-    peerDependencies:
-      react: ^18.0.0 || ^19.0.0
-      react-dom: ^18.0.0 || ^19.0.0
-      remix: ^3.1.0
-    peerDependenciesMeta:
-      react:
-        optional: true
-      react-dom:
-        optional: true
-      remix:
-        optional: true
-
   fresh@2.0.0:
     resolution: {integrity: sha512-Rx/WycZ60HOaqLKAi6cHRKKI7zxWbJ31MhntmtwMoaTeF7XFH9hhBp8vITaMidfljRQ6eYWCKkaTK+ykVJHP2A==}
     engines: {node: '>= 0.8'}
@@ -6580,9 +6560,6 @@ packages:
 
   hastscript@9.0.1:
     resolution: {integrity: sha512-g7df9rMFX/SPi34tyGCyUBREQoKkapwdY/T04Qn9TDWfHhAYt4/I0gMVirzK5wEzeUqIjEB+LXC/ypb7Aqno5w==}
-
-  hey-listen@1.0.8:
-    resolution: {integrity: sha512-COpmrF2NOg4TBWUJ5UVyaCU2A88wEMkUPK4hNqyCkqHbxT92BbvfjoSozkAIIm6XhicGlJHhFdullInrdhwU8Q==}
 
   hono@4.12.21:
     resolution: {integrity: sha512-uV63apnb0kyPtAUwoWgaGh9HyIFcv8lgmzPZSiTBQAFOFGIzka5EZ1dZocmGnn0XdX0+XTqJ6Tqv7selMuGLRQ==}
@@ -7388,18 +7365,6 @@ packages:
   modern-tar@0.8.7:
     resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
     engines: {node: '>=18.0.0'}
-
-  motion-dom@15.0.3:
-    resolution: {integrity: sha512-eqM+FHP/Xs49ZkeDbb6FTUeq/XETWiUgKESk5eMRhPYU2F0rg9plGEjMDw9q6+5GNSHjtl8VeOVJdCfHF5qsRQ==}
-
-  motion-utils@15.0.0:
-    resolution: {integrity: sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==}
-
-  motion-v@2.14.1:
-    resolution: {integrity: sha512-qyVHvqCLvKJLD1cu4HI1vGH1zdXXJFbHNt2vb6GxTBAJ3Ejg9z1ENaXRHQuVlkQcfqJuwgy3NsbrC02AjSdwmA==}
-    peerDependencies:
-      '@vueuse/core': '>=10.0.0'
-      vue: '>=3.0.0'
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
@@ -15734,11 +15699,6 @@ snapshots:
 
   fraction.js@5.3.4: {}
 
-  framer-motion@15.0.3:
-    dependencies:
-      motion-dom: 15.0.3
-      motion-utils: 15.0.0
-
   fresh@2.0.0: {}
 
   fsevents@2.3.3:
@@ -16047,8 +16007,6 @@ snapshots:
       hast-util-parse-selector: 4.0.0
       property-information: 7.2.0
       space-separated-tokens: 2.0.2
-
-  hey-listen@1.0.8: {}
 
   hono@4.12.21: {}
 
@@ -16988,25 +16946,6 @@ snapshots:
   mocked-exports@0.1.1: {}
 
   modern-tar@0.8.7: {}
-
-  motion-dom@15.0.3:
-    dependencies:
-      motion-utils: 15.0.0
-
-  motion-utils@15.0.0: {}
-
-  motion-v@2.14.1(@vueuse/core@14.4.0(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3)):
-    dependencies:
-      '@vueuse/core': 14.4.0(vue@3.5.48(typescript@6.0.3))
-      framer-motion: 15.0.3
-      hey-listen: 1.0.8
-      motion-dom: 15.0.3
-      motion-utils: 15.0.0
-      vue: 3.5.48(typescript@6.0.3)
-    transitivePeerDependencies:
-      - react
-      - react-dom
-      - remix
 
   ms@2.1.3: {}
 
