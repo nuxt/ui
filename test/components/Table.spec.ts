@@ -1,4 +1,5 @@
-import { h, ref, computed, readonly } from 'vue'
+import { h, ref, computed, readonly, createSSRApp } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { flushPromises } from '@vue/test-utils'
@@ -836,5 +837,33 @@ describe('Table', () => {
     expect(renderCell).not.toHaveBeenCalled()
 
     wrapper.unmount()
+  })
+
+  async function hydrationMessages(header: string) {
+    const render = () => h(Table, { columns: [{ id: 'a', header }] })
+    const container = document.createElement('div')
+    container.innerHTML = await renderToString(createSSRApp({ render }))
+    document.body.appendChild(container)
+
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const app = createSSRApp({ render })
+    app.mount(container)
+
+    const messages = [...warn.mock.calls, ...error.mock.calls].flat().join(' ')
+    warn.mockRestore()
+    error.mockRestore()
+    app.unmount()
+    container.remove()
+
+    return messages
+  }
+
+  it.fails('hydrates a column with an empty header without mismatch', async () => {
+    expect(await hydrationMessages('')).not.toMatch(/hydration/i)
+  })
+
+  it('hydrates a column with a non-empty header without mismatch', async () => {
+    expect(await hydrationMessages('A')).not.toMatch(/hydration/i)
   })
 })
