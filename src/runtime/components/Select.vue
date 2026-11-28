@@ -328,6 +328,12 @@ function isSelectItem(item: SelectItem): item is Exclude<SelectItem, SelectValue
 // from interfering with each other: an unrelated pointer's release cannot clear the flag.
 let activePointerId: number | null = null
 
+function clearDocumentPointerUp() {
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('pointerup', onDocumentPointerUp, { capture: true })
+  }
+}
+
 function onTriggerPointerDown(event: PointerEvent) {
   // Only a primary press without Ctrl ends in a `click` on the trigger. A right-click,
   // or Ctrl+click on macOS, opens the context menu instead and fires no `click`.
@@ -335,6 +341,8 @@ function onTriggerPointerDown(event: PointerEvent) {
     return
   }
 
+  // Replace any in-flight press so a second press cannot orphan the first listener.
+  clearDocumentPointerUp()
   activePointerId = event.pointerId
   document.addEventListener('pointerup', onDocumentPointerUp, { capture: true })
 }
@@ -346,16 +354,14 @@ function onDocumentPointerUp(event: PointerEvent) {
   if (event.pointerId !== activePointerId) {
     return
   }
-  document.removeEventListener('pointerup', onDocumentPointerUp, { capture: true })
+  clearDocumentPointerUp()
   if (!triggerRef.value?.$el?.contains(event.target as Node | null)) {
     activePointerId = null
   }
 }
 
 onScopeDispose(() => {
-  if (typeof document !== 'undefined') {
-    document.removeEventListener('pointerup', onDocumentPointerUp, { capture: true })
-  }
+  clearDocumentPointerUp()
 })
 
 // A cancelled sequence (touch scrolling, the browser taking over the gesture)
@@ -364,7 +370,7 @@ onScopeDispose(() => {
 function onTriggerPointerCancel(event: PointerEvent) {
   if (event.pointerId === activePointerId) {
     activePointerId = null
-    document.removeEventListener('pointerup', onDocumentPointerUp, { capture: true })
+    clearDocumentPointerUp()
   }
 }
 
@@ -384,7 +390,10 @@ function onTriggerClick(open: boolean) {
   if (!open && forwardedFromLabel) {
     triggerRef.value?.$el?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
   }
-  // Reset last: the synthesized `pointerdown` above re-enters `onTriggerPointerDown`.
+  // Drop press tracking + listener last. The synthetic `pointerdown` above re-enters
+  // `onTriggerPointerDown` and would otherwise leave a document listener with no
+  // matching `activePointerId` (null after this reset) that can never be removed.
+  clearDocumentPointerUp()
   activePointerId = null
 }
 
