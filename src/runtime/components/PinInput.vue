@@ -65,10 +65,10 @@ export interface PinInputSlots {
 import { ref, computed, onMounted, onScopeDispose } from 'vue'
 import { PinInputInput, PinInputRoot } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
-import { reactivePick } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
+import { useLocale } from '../composables/useLocale'
 import { looseToNumber } from '../utils'
 import { tv } from '../utils/tv'
 
@@ -82,9 +82,10 @@ defineSlots<PinInputSlots>()
 
 const props = useComponentProps<PinInputProps<T>>('pinInput', _props)
 
+const { t } = useLocale()
 const appConfig = useAppConfig() as PinInput['AppConfig']
 
-const rootProps = useForwardProps(reactivePick(props, 'disabled', 'id', 'mask', 'name', 'otp', 'required', 'type'), emits)
+const rootProps = useForwardProps(props, ['disabled', 'id', 'mask', 'name', 'otp', 'required', 'type'], emits)
 
 const { emitFormInput, emitFormFocus, emitFormChange, emitFormBlur, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<PinInputProps>(_props)
 
@@ -196,6 +197,7 @@ defineExpose({
       <PinInputInput
         :ref="el => setInputRef(index as number, el)"
         :index="(index as number)"
+        :aria-label="t('pinInput.input', { index: (index as number) + 1, length: looseToNumber(props.length) })"
         data-slot="base"
         :class="ui.base({ class: props.ui?.base })"
         :disabled="disabled"

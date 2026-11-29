@@ -19,7 +19,7 @@ export function useSearch() {
   }
 
   const links = computed(() => [{
-    label: 'Ask AI',
+    label: 'Ask',
     icon: 'i-custom-nuxi',
     kbds: ['meta', 'i'],
     ui: {
@@ -57,10 +57,16 @@ export function useSearch() {
     to: '/docs/releases',
     active: route.path.startsWith('/docs/releases')
   }, {
+    label: 'Theme',
+    description: 'Customize the theme and preview it live.',
+    icon: studioIcons.palette,
+    to: '/theme'
+  }, {
     label: 'Templates',
     description: 'Explore official starter templates.',
     icon: studioIcons.templates,
-    to: '/templates'
+    to: '/templates',
+    active: route.path.startsWith('/templates')
   }, {
     label: 'Showcase',
     description: 'Discover websites built with the library.',
@@ -72,11 +78,10 @@ export function useSearch() {
     icon: studioIcons.globe,
     to: '/community'
   }, {
-    label: 'Blog',
-    description: 'Read articles and tutorials.',
-    icon: studioIcons.newspaper,
-    to: '/blog',
-    active: route.path.startsWith('/blog')
+    label: 'Contribution',
+    description: 'Learn how to contribute to the project.',
+    icon: studioIcons.heart,
+    to: '/docs/getting-started/contribution'
   }, {
     label: 'Team',
     description: 'Meet the team behind the project.',
@@ -86,7 +91,7 @@ export function useSearch() {
     label: 'Playground',
     description: 'Try components live in your browser.',
     icon: studioIcons.terminal,
-    to: '/play',
+    to: 'https://play.ui.nuxt.com',
     target: '_blank'
   }, {
     label: 'Figma',
@@ -98,7 +103,7 @@ export function useSearch() {
     label: 'GitHub',
     description: 'Check out the repository on GitHub.',
     icon: 'i-simple-icons-github',
-    to: 'https://github.com/nuxt/ui/releases',
+    to: 'https://github.com/nuxt/ui',
     target: '_blank'
   }])
 
@@ -118,7 +123,7 @@ export function useSearch() {
       return items
     },
     items: [{
-      label: 'Ask AI',
+      label: 'Ask',
       icon: 'i-custom-nuxi',
       ui: {
         itemLeadingIcon: 'group-data-highlighted:not-group-data-disabled:text-primary'

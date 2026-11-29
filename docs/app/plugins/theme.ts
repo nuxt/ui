@@ -119,7 +119,12 @@ export default defineNuxtPlugin({
       // self-heals to reconcile; one atomic write makes that impossible.
       // Debounced: the getter still runs per flush, but a slider drag no
       // longer costs a synchronous localStorage write per frame.
-      watchDebounced(() => JSON.stringify(snapshotStoredTheme()), json => writeStoredTheme(JSON.parse(json)), { debounce: 250, flush: 'post' })
+      // A hover preview from the theme menu is not a change yet, it waits
+      // out the preview and writes whatever the menu leaves behind.
+      const previewing = useThemePreviewing()
+      watchDebounced(() => previewing.value ? undefined : JSON.stringify(snapshotStoredTheme()), (json) => {
+        if (json) writeStoredTheme(JSON.parse(json))
+      }, { debounce: 250, flush: 'post' })
     }
 
     if (import.meta.server) {
@@ -141,18 +146,16 @@ export default defineNuxtPlugin({
               function num(v, lo, hi) { var n = parseFloat(v); return isFinite(n) ? Math.min(hi, Math.max(lo, n)) : undefined; }
               function set(id, css) { var el = document.getElementById(id); if (el) { el.textContent = css; } }
 
-              var primaryColor = SAFE.test(T.primary || '') ? T.primary : undefined;
-              var neutralColor = SAFE.test(T.neutral || '') ? T.neutral : undefined;
-              if (primaryColor || neutralColor) {
+              var saved = Object.create(null);
+              var aliases = (T.colors && typeof T.colors === 'object') ? T.colors : {};
+              for (var alias in aliases) { if (alias !== 'primary' && alias !== 'neutral' && SAFE.test(aliases[alias] || '')) { saved[alias] = aliases[alias]; } }
+              if (SAFE.test(T.primary || '') && T.primary !== 'black') { saved.primary = T.primary; }
+              if (SAFE.test(T.neutral || '')) { saved.neutral = T.neutral; }
+              if (Object.keys(saved).length) {
                 var swapColors = function(el) {
-                  var html = el.innerHTML;
-                  if (primaryColor && primaryColor !== 'black') {
-                    html = html.replace(/(--ui-color-primary-\\d{2,3}:\\s*var\\(--color-)${appConfig.ui.colors.primary}(-\\d{2,3}.*?\\))/g, '$1' + primaryColor + '$2');
-                  }
-                  if (neutralColor) {
-                    html = html.replace(/(--ui-color-neutral-\\d{2,3}:\\s*var\\(--color-)${appConfig.ui.colors.neutral}(-\\d{2,3}.*?\\))/g, '$1' + (neutralColor === 'neutral' ? 'old-neutral' : neutralColor) + '$2');
-                  }
-                  el.innerHTML = html;
+                  el.innerHTML = el.innerHTML.replace(/(--ui-color-([\\w-]+?)-\\d{2,3}:\\s*var\\(--color-)[\\w-]+?(-\\d{2,3}[,)])/g, function(match, head, alias, tail) {
+                    return saved[alias] ? head + (saved[alias] === 'neutral' ? 'old-neutral' : saved[alias]) + tail : match;
+                  });
                 };
                 var colorsEl = document.querySelector('style#nuxt-ui-colors');
                 if (colorsEl) { swapColors(colorsEl); }
@@ -241,7 +244,8 @@ export default defineNuxtPlugin({
             })();
           `.replace(/\s+/g, ' '),
           type: 'text/javascript',
-          tagPriority: -1
+          // in <body> so the style tags it patches by id already exist
+          tagPosition: 'bodyOpen'
         }]
       })
     }

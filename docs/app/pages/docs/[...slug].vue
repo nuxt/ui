@@ -13,7 +13,7 @@ definePageMeta({
 
 const { data: page } = await useAsyncData(kebabCase(route.path), () => queryCollection('docs').path(route.path).first())
 if (!page.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+  throw createError({ status: 404, statusText: 'Page not found', fatal: true })
 }
 
 // A page that is only a link in the sidebar, like Figma. The route rule sends
@@ -124,9 +124,9 @@ const links = computed(() => [{
   to: `https://github.com/nuxt/ui/edit/v4/docs/content/${page?.value?.stem}.md`,
   target: '_blank'
 }, {
-  // Nuxi, the same mark every Ask AI trigger wears, so it doesn't skin with the pack
+  // Nuxi, the same mark every Ask trigger wears, so it doesn't skin with the pack
   icon: 'i-custom-nuxi',
-  label: 'Explain with AI',
+  label: 'Explain this page',
   onClick: () => ask('Read this documentation page and summarize it. I want to ask questions about it.')
 }])
 </script>

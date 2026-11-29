@@ -26,6 +26,7 @@ export const themeIcons = {
     copyCheck: 'i-bi-clipboard-check',
     dark: 'i-bi-moon',
     drag: 'i-bi-grip-vertical',
+    edit: 'i-bi-pencil',
     ellipsis: 'i-bi-three-dots',
     error: 'i-bi-x-circle',
     external: 'i-bi-box-arrow-up-right',
@@ -50,6 +51,7 @@ export const themeIcons = {
     success: 'i-bi-check-circle',
     system: 'i-bi-display',
     tip: 'i-bi-lightbulb',
+    trash: 'i-bi-trash',
     upload: 'i-bi-upload',
     warning: 'i-bi-exclamation-triangle'
   },
@@ -71,6 +73,7 @@ export const themeIcons = {
     copyCheck: 'i-heroicons-clipboard-document-check',
     dark: 'i-heroicons-moon',
     drag: 'i-heroicons-bars-3',
+    edit: 'i-heroicons-pencil',
     ellipsis: 'i-heroicons-ellipsis-horizontal',
     error: 'i-heroicons-x-circle',
     external: 'i-heroicons-arrow-up-right',
@@ -95,6 +98,7 @@ export const themeIcons = {
     success: 'i-heroicons-check-circle',
     system: 'i-heroicons-computer-desktop',
     tip: 'i-heroicons-light-bulb',
+    trash: 'i-heroicons-trash',
     upload: 'i-heroicons-arrow-up-tray',
     warning: 'i-heroicons-exclamation-triangle'
   },
@@ -116,6 +120,7 @@ export const themeIcons = {
     copyCheck: 'i-iconoir-clipboard-check',
     dark: 'i-iconoir-half-moon',
     drag: 'i-iconoir-menu',
+    edit: 'i-iconoir-edit-pencil',
     ellipsis: 'i-iconoir-more-horiz',
     error: 'i-iconoir-xmark-circle',
     external: 'i-iconoir-arrow-up-right',
@@ -142,6 +147,7 @@ export const themeIcons = {
     success: 'i-iconoir-check-circle',
     system: 'i-iconoir-computer',
     tip: 'i-iconoir-light-bulb',
+    trash: 'i-iconoir-trash',
     upload: 'i-iconoir-upload',
     warning: 'i-iconoir-warning-triangle'
   },
@@ -163,6 +169,7 @@ export const themeIcons = {
     copyCheck: 'i-material-symbols-inventory-rounded',
     dark: 'i-material-symbols-dark-mode-outline-rounded',
     drag: 'i-material-symbols-drag-indicator',
+    edit: 'i-material-symbols-edit-outline-rounded',
     ellipsis: 'i-material-symbols-more-horiz',
     error: 'i-material-symbols-cancel-outline-rounded',
     external: 'i-material-symbols-arrow-outward-rounded',
@@ -189,6 +196,7 @@ export const themeIcons = {
     success: 'i-material-symbols-check-circle-outline-rounded',
     system: 'i-material-symbols-desktop-windows-outline-rounded',
     tip: 'i-material-symbols-lightbulb-outline-rounded',
+    trash: 'i-material-symbols-delete-outline-rounded',
     upload: 'i-material-symbols-upload-rounded',
     warning: 'i-material-symbols-warning-outline-rounded'
   },
@@ -210,6 +218,7 @@ export const themeIcons = {
     copyCheck: 'i-ph-check-circle',
     dark: 'i-ph-moon',
     drag: 'i-ph-dots-six-vertical',
+    edit: 'i-ph-pencil-simple',
     ellipsis: 'i-ph-dots-three',
     error: 'i-ph-x-circle',
     external: 'i-ph-arrow-up-right',
@@ -234,6 +243,7 @@ export const themeIcons = {
     success: 'i-ph-check-circle',
     system: 'i-ph-monitor',
     tip: 'i-ph-lightbulb',
+    trash: 'i-ph-trash',
     upload: 'i-ph-upload',
     warning: 'i-ph-warning'
   },
@@ -255,6 +265,7 @@ export const themeIcons = {
     copyCheck: 'i-ri-checkbox-multiple-line',
     dark: 'i-ri-moon-line',
     drag: 'i-ri-draggable',
+    edit: 'i-ri-pencil-line',
     ellipsis: 'i-ri-more-line',
     error: 'i-ri-close-circle-line',
     external: 'i-ri-external-link-line',
@@ -279,6 +290,7 @@ export const themeIcons = {
     success: 'i-ri-checkbox-circle-line',
     system: 'i-ri-computer-line',
     tip: 'i-ri-lightbulb-line',
+    trash: 'i-ri-delete-bin-line',
     upload: 'i-ri-upload-2-line',
     warning: 'i-ri-alert-line'
   },
@@ -300,6 +312,7 @@ export const themeIcons = {
     copyCheck: 'i-tabler-copy-check',
     dark: 'i-tabler-moon',
     drag: 'i-tabler-grip-vertical',
+    edit: 'i-tabler-pencil',
     ellipsis: 'i-tabler-dots',
     error: 'i-tabler-square-rounded-x',
     external: 'i-tabler-external-link',
@@ -324,6 +337,7 @@ export const themeIcons = {
     success: 'i-tabler-square-rounded-check',
     system: 'i-tabler-device-desktop',
     tip: 'i-tabler-bulb',
+    trash: 'i-tabler-trash',
     upload: 'i-tabler-upload',
     warning: 'i-tabler-alert-triangle'
   },
@@ -351,6 +365,7 @@ export const themeIcons = {
     dark: 'i-pixelarticons-moon',
     // No grip/drag handle, vertical dots read as a draggable affordance.
     drag: 'i-pixelarticons-more-vertical',
+    edit: 'i-pixelarticons-pencil',
     ellipsis: 'i-pixelarticons-more-horizontal',
     error: 'i-pixelarticons-letter-x-circle',
     external: 'i-pixelarticons-external-link',
@@ -377,6 +392,7 @@ export const themeIcons = {
     success: 'i-pixelarticons-check',
     system: 'i-pixelarticons-monitor',
     tip: 'i-pixelarticons-lightbulb',
+    trash: 'i-pixelarticons-trash',
     upload: 'i-pixelarticons-upload',
     warning: 'i-pixelarticons-warning-diamond'
   }
@@ -397,7 +413,7 @@ export function iconSetSamples(setName: string): string[] {
 
 /**
  * Every glyph the studio renders outside the 43 semantic keys: its own chrome
- * (toolbar, preset picker, Ask AI panel), the view switcher and the demo content.
+ * (toolbar, preset picker, Ask panel), the view switcher and the demo content.
  * Lucide is the default, `studioIconOverrides` swaps in a pack's own glyph
  * where it has one. Kept out of `themeIcons` on purpose, none of this rides
  * the export's icon config. Import and the group-picker chevron reuse the
@@ -418,10 +434,9 @@ export const studioIcons = {
   dice: 'i-lucide-dices',
   templates: 'i-lucide-layout-template',
   layers: 'i-lucide-layers',
-  // the Ask AI panel: its close, clear and thinking glyphs
+  // the Ask panel: its close and clear glyphs
   panelRightClose: 'i-lucide-panel-right-close',
   clear: 'i-lucide-list-x',
-  brain: 'i-lucide-brain',
   // the docs' own nav: the ⌘K palette and the mobile menu
   squarePlay: 'i-lucide-square-play',
   squareCode: 'i-lucide-square-code',
@@ -547,10 +562,9 @@ export const studioIconOverrides: Partial<Record<ThemeIcons, Partial<Record<Stud
     curve: 'i-bi-graph-up',
     proportions: 'i-bi-aspect-ratio',
     layers: 'i-bi-layers',
-    // the Ask AI panel: its close, clear and thinking glyphs
+    // the Ask panel: its close and clear glyphs
     panelRightClose: 'i-bi-arrow-bar-right',
     clear: 'i-bi-eraser',
-    brain: 'i-bi-lightbulb',
     // the docs' own nav: the ⌘K palette and the mobile menu
     squarePlay: 'i-bi-play-btn',
     squareCode: 'i-bi-code-square',
@@ -658,10 +672,9 @@ export const studioIconOverrides: Partial<Record<ThemeIcons, Partial<Record<Stud
     curve: 'i-heroicons-chart-bar',
     proportions: 'i-heroicons-rectangle-group',
     layers: 'i-heroicons-square-3-stack-3d',
-    // the Ask AI panel: its close, clear and thinking glyphs
+    // the Ask panel: its close and clear glyphs
     panelRightClose: 'i-heroicons-chevron-right',
     clear: 'i-heroicons-x-circle',
-    brain: 'i-heroicons-light-bulb',
     // the docs' own nav: the ⌘K palette and the mobile menu
     squarePlay: 'i-heroicons-play-circle',
     squareCode: 'i-heroicons-code-bracket-square',
@@ -769,10 +782,9 @@ export const studioIconOverrides: Partial<Record<ThemeIcons, Partial<Record<Stud
     curve: 'i-iconoir-graph-up',
     proportions: 'i-iconoir-frame',
     layers: 'i-iconoir-multiple-pages',
-    // the Ask AI panel: its close, clear and thinking glyphs
+    // the Ask panel: its close and clear glyphs
     panelRightClose: 'i-iconoir-sidebar-expand',
     clear: 'i-iconoir-erase',
-    brain: 'i-iconoir-brain',
     // the docs' own nav: the ⌘K palette and the mobile menu
     squarePlay: 'i-iconoir-play',
     squareCode: 'i-iconoir-code-brackets-square',
@@ -880,10 +892,9 @@ export const studioIconOverrides: Partial<Record<ThemeIcons, Partial<Record<Stud
     curve: 'i-material-symbols-timeline-rounded',
     proportions: 'i-material-symbols-aspect-ratio-outline-rounded',
     layers: 'i-material-symbols-layers-outline-rounded',
-    // the Ask AI panel: its close, clear and thinking glyphs
+    // the Ask panel: its close and clear glyphs
     panelRightClose: 'i-material-symbols-right-panel-close-outline-rounded',
     clear: 'i-material-symbols-playlist-remove-rounded',
-    brain: 'i-material-symbols-neurology-outline-rounded',
     // the docs' own nav: the ⌘K palette and the mobile menu
     squarePlay: 'i-material-symbols-play-circle-outline-rounded',
     squareCode: 'i-material-symbols-code-blocks-outline-rounded',
@@ -991,10 +1002,9 @@ export const studioIconOverrides: Partial<Record<ThemeIcons, Partial<Record<Stud
     curve: 'i-ph-chart-line',
     proportions: 'i-ph-rectangle',
     layers: 'i-ph-stack',
-    // the Ask AI panel: its close, clear and thinking glyphs
+    // the Ask panel: its close and clear glyphs
     panelRightClose: 'i-ph-caret-right',
     clear: 'i-ph-eraser',
-    brain: 'i-ph-brain',
     // the docs' own nav: the ⌘K palette and the mobile menu
     squarePlay: 'i-ph-play',
     squareCode: 'i-ph-code-block',
@@ -1102,10 +1112,9 @@ export const studioIconOverrides: Partial<Record<ThemeIcons, Partial<Record<Stud
     curve: 'i-ri-line-chart-line',
     proportions: 'i-ri-aspect-ratio-line',
     layers: 'i-ri-stack-line',
-    // the Ask AI panel: its close, clear and thinking glyphs
+    // the Ask panel: its close and clear glyphs
     panelRightClose: 'i-ri-sidebar-unfold-line',
     clear: 'i-ri-eraser-line',
-    brain: 'i-ri-brain-line',
     // the docs' own nav: the ⌘K palette and the mobile menu
     squarePlay: 'i-ri-play-circle-line',
     squareCode: 'i-ri-code-box-line',
@@ -1213,10 +1222,9 @@ export const studioIconOverrides: Partial<Record<ThemeIcons, Partial<Record<Stud
     curve: 'i-tabler-chart-line',
     proportions: 'i-tabler-aspect-ratio',
     layers: 'i-tabler-stack-2',
-    // the Ask AI panel: its close, clear and thinking glyphs
+    // the Ask panel: its close and clear glyphs
     panelRightClose: 'i-tabler-layout-sidebar-right-collapse',
     clear: 'i-tabler-clear-all',
-    brain: 'i-tabler-brain',
     // the docs' own nav: the ⌘K palette and the mobile menu
     squarePlay: 'i-tabler-player-play',
     squareCode: 'i-tabler-code',
@@ -1330,10 +1338,9 @@ export const studioIconOverrides: Partial<Record<ThemeIcons, Partial<Record<Stud
     curve: 'i-pixelarticons-chart-line',
     proportions: 'i-pixelarticons-aspect-ratio',
     layers: 'i-pixelarticons-blocks',
-    // the Ask AI panel: its close, clear and thinking glyphs
+    // the Ask panel: its close and clear glyphs
     panelRightClose: 'i-pixelarticons-chevron-right',
     clear: 'i-pixelarticons-notes-delete',
-    brain: 'i-pixelarticons-lightbulb',
     // the docs' own nav: the ⌘K palette and the mobile menu
     squarePlay: 'i-pixelarticons-play',
     squareCode: 'i-pixelarticons-code',

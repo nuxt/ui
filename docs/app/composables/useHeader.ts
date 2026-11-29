@@ -16,7 +16,8 @@ export function useHeader() {
     to: '/theme'
   }, {
     label: 'Templates',
-    to: '/templates'
+    to: '/templates',
+    active: route.path.startsWith('/templates')
   }, {
     label: 'Showcase',
     to: '/showcase'
@@ -48,9 +49,14 @@ export function useHeader() {
     to: '/docs/releases',
     active: route.path.startsWith('/docs/releases')
   }, {
+    label: 'Theme',
+    icon: studioIcons.palette,
+    to: '/theme'
+  }, {
     label: 'Templates',
     icon: studioIcons.templates,
-    to: '/templates'
+    to: '/templates',
+    active: route.path.startsWith('/templates')
   }, {
     label: 'Showcase',
     icon: studioIcons.presentation,
@@ -60,10 +66,9 @@ export function useHeader() {
     icon: studioIcons.globe,
     to: '/community'
   }, {
-    label: 'Blog',
-    icon: studioIcons.newspaper,
-    to: '/blog',
-    active: route.path.startsWith('/blog')
+    label: 'Contribution',
+    icon: studioIcons.heart,
+    to: '/docs/getting-started/contribution'
   }, {
     label: 'Team',
     icon: studioIcons.users,
@@ -71,7 +76,7 @@ export function useHeader() {
   }, {
     label: 'Playground',
     icon: studioIcons.terminal,
-    to: '/play',
+    to: 'https://play.ui.nuxt.com',
     target: '_blank'
   }, {
     label: 'Figma',
