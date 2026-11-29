@@ -728,7 +728,7 @@ defineExpose({
         data-slot="base"
         :class="ui.base({ class: [props.ui?.base, props.class] })"
         tabindex="0"
-        v-bind="{ 'aria-label': undefined, ...omitUnsafeAttrs($attrs), ...ariaAttrs }"
+        v-bind="{ 'aria-label': undefined, 'role': 'combobox', ...omitUnsafeAttrs($attrs), ...ariaAttrs }"
         :aria-controls="listboxId"
         @keydown.down="onTriggerKeydown"
         @keydown.up="onTriggerKeydown"
