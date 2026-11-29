@@ -427,6 +427,34 @@ describe('Select', () => {
 
       wrapper.unmount()
     })
+
+    test('a second in-flight press cannot clear the first', async () => {
+      // Pointer Events allows mouse and pen to be primary at the same time.
+      const wrapper = await mountSuspended(Select, {
+        props: { items: ['Option 1', 'Option 2'], open: false, portal: false },
+        attachTo: document.body
+      })
+
+      const trigger = wrapper.find('[data-slot="base"]')
+      const el = trigger.element
+
+      let pointerDowns = 0
+      el.addEventListener('pointerdown', () => {
+        pointerDowns++
+      })
+
+      // Mouse A presses, then pen B presses. B releases outside. A's click
+      // must still count as a real press (no synthesized pointerdown).
+      await trigger.trigger('pointerdown', { pointerId: 1 })
+      await trigger.trigger('pointerdown', { pointerId: 2 })
+      document.body.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 2 }))
+      await trigger.trigger('click')
+      await flushPromises()
+
+      expect(pointerDowns).toBe(2)
+
+      wrapper.unmount()
+    })
   })
 
   describe('focus', () => {

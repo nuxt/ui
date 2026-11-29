@@ -322,16 +322,39 @@ function isSelectItem(item: SelectItem): item is Exclude<SelectItem, SelectValue
   return typeof item === 'object' && item !== null
 }
 
-// Tracks the pointerId of a real pointer press on the trigger. A `<label for>` click
+// Tracks real pointer presses on the trigger by pointerId. A `<label for>` click
 // forwards only a `click`, never a `pointerdown`, and that absence tells the two apart.
-// Using pointerId instead of a boolean prevents concurrent pointers (e.g. mouse + touch)
-// from interfering with each other: an unrelated pointer's release cannot clear the flag.
-let activePointerId: number | null = null
+// A Map (not a single id) is required because Pointer Events allows a mouse and a pen
+// to be primary at the same time: replacing the active id would let the second press's
+// outside-release clear tracking for the first, so the first's click would synthesize
+// another pointerdown and reopen the menu.
+//
+// 'awaiting-up' — finger/pen/mouse is still down (document listener needed)
+// 'awaiting-click' — released on the trigger; keep until click so it counts as real
+const pointerPresses = new Map<number, 'awaiting-up' | 'awaiting-click'>()
+let documentPointerUpAttached = false
 
-function clearDocumentPointerUp() {
-  if (typeof document !== 'undefined') {
-    document.removeEventListener('pointerup', onDocumentPointerUp, { capture: true })
+function attachDocumentPointerUp() {
+  if (!documentPointerUpAttached && typeof document !== 'undefined') {
+    document.addEventListener('pointerup', onDocumentPointerUp, { capture: true })
+    documentPointerUpAttached = true
   }
+}
+
+function detachDocumentPointerUp() {
+  if (documentPointerUpAttached && typeof document !== 'undefined') {
+    document.removeEventListener('pointerup', onDocumentPointerUp, { capture: true })
+    documentPointerUpAttached = false
+  }
+}
+
+function detachDocumentPointerUpIfIdle() {
+  for (const state of pointerPresses.values()) {
+    if (state === 'awaiting-up') {
+      return
+    }
+  }
+  detachDocumentPointerUp()
 }
 
 function onTriggerPointerDown(event: PointerEvent) {
@@ -341,36 +364,37 @@ function onTriggerPointerDown(event: PointerEvent) {
     return
   }
 
-  // Replace any in-flight press so a second press cannot orphan the first listener.
-  clearDocumentPointerUp()
-  activePointerId = event.pointerId
-  document.addEventListener('pointerup', onDocumentPointerUp, { capture: true })
+  pointerPresses.set(event.pointerId, 'awaiting-up')
+  attachDocumentPointerUp()
 }
 
-// A press released outside the trigger fires no `click` on it either, so the id
+// A press released outside the trigger fires no `click` on it either, so that id
 // has to be cleared here or it would make the next label click look like a real press.
-// Only the pointer that started the press can end it — ignore unrelated pointers.
+// Only the pointer that started a press can end it — ignore unrelated pointers.
 function onDocumentPointerUp(event: PointerEvent) {
-  if (event.pointerId !== activePointerId) {
+  if (pointerPresses.get(event.pointerId) !== 'awaiting-up') {
     return
   }
-  clearDocumentPointerUp()
   if (!triggerRef.value?.$el?.contains(event.target as Node | null)) {
-    activePointerId = null
+    pointerPresses.delete(event.pointerId)
+  } else {
+    // Released on the trigger: a `click` follows. Keep the id until then.
+    pointerPresses.set(event.pointerId, 'awaiting-click')
   }
+  detachDocumentPointerUpIfIdle()
 }
 
 onScopeDispose(() => {
-  clearDocumentPointerUp()
+  detachDocumentPointerUp()
+  pointerPresses.clear()
 })
 
 // A cancelled sequence (touch scrolling, the browser taking over the gesture)
 // fires no `click`, so without this the id would outlive the interaction and
 // make the next label click look like a real pointer press.
 function onTriggerPointerCancel(event: PointerEvent) {
-  if (event.pointerId === activePointerId) {
-    activePointerId = null
-    clearDocumentPointerUp()
+  if (pointerPresses.delete(event.pointerId)) {
+    detachDocumentPointerUpIfIdle()
   }
 }
 
@@ -386,15 +410,14 @@ function onTriggerClick(open: boolean) {
   // `pointerdown` has already closed the menu, so `open` is `false` by the time `click`
   // fires and the menu would immediately reopen. Requiring the absence of a real
   // `pointerdown` keeps the label case working without reopening on a genuine click.
-  const forwardedFromLabel = activePointerId === null
+  const forwardedFromLabel = pointerPresses.size === 0
   if (!open && forwardedFromLabel) {
     triggerRef.value?.$el?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
   }
-  // Drop press tracking + listener last. The synthetic `pointerdown` above re-enters
-  // `onTriggerPointerDown` and would otherwise leave a document listener with no
-  // matching `activePointerId` (null after this reset) that can never be removed.
-  clearDocumentPointerUp()
-  activePointerId = null
+  // Drop all press tracking last. The synthetic `pointerdown` above re-enters
+  // `onTriggerPointerDown`; clearing afterward prevents an orphaned listener.
+  pointerPresses.clear()
+  detachDocumentPointerUp()
 }
 
 function onCloseAutoFocus(event: Event) {
