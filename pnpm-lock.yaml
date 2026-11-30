@@ -390,6 +390,9 @@ catalogs:
     ai:
       specifier: ^7.0.184
       version: 7.0.184
+    botid:
+      specifier: ^1.5.13
+      version: 1.5.13
     capture-website:
       specifier: ^5.1.0
       version: 5.1.0
@@ -990,6 +993,9 @@ importers:
       ai:
         specifier: 'catalog:'
         version: 7.0.184(zod@4.6.7)
+      botid:
+        specifier: 'catalog:'
+        version: 1.5.13
       capture-website:
         specifier: 'catalog:'
         version: 5.1.0(supports-color@10.2.2)(typescript@6.0.3)
@@ -5110,6 +5116,17 @@ packages:
 
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
+
+  botid@1.5.13:
+    resolution: {integrity: sha512-bd1oGgunQXOXQOctgLm/XuJKji5E8EUJdHYQAHJhJPgFeBo/mLQMeEsokO9nbrjjOZsSoKZfGHRfM/VAux44GA==}
+    peerDependencies:
+      next: '*'
+      react: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      next:
+        optional: true
+      react:
+        optional: true
 
   brace-expansion@5.0.13:
     resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
@@ -14761,6 +14778,8 @@ snapshots:
       - supports-color
 
   boolbase@1.0.0: {}
+
+  botid@1.5.13: {}
 
   brace-expansion@5.0.13:
     dependencies:
