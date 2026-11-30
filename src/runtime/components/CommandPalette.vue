@@ -235,7 +235,7 @@ export type CommandPaletteSlots<T extends CommandPaletteItem = CommandPaletteIte
 </script>
 
 <script setup lang="ts" generic="G extends CommandPaletteGroup<T>, T extends CommandPaletteItem">
-import { computed, ref, useTemplateRef, toRef, watch, nextTick } from 'vue'
+import { computed, ref, useId, useTemplateRef, toRef, watch, nextTick } from 'vue'
 import { ListboxRoot, ListboxFilter, ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxVirtualizer, ListboxItem, ListboxItemIndicator } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
 import { defu } from 'defu'
@@ -460,6 +460,7 @@ const filteredGroups = computed(() => {
 const filteredItems = computed(() => filteredGroups.value.flatMap(group => group.items || []))
 
 const rootRef = useTemplateRef('rootRef')
+const listboxId = `command-palette-listbox-${useId()}`
 
 watch(filteredGroups, () => {
   nextTick(() => {
@@ -612,6 +613,10 @@ function onSelect(e: Event, item: T) {
         :loading-icon="props.loadingIcon"
         :trailing-icon="props.trailingIcon"
         :icon="props.icon === false ? undefined : (props.icon ?? appConfig.ui.icons.search)"
+        role="combobox"
+        aria-autocomplete="list"
+        :aria-controls="filteredGroups.length ? listboxId : undefined"
+        :aria-expanded="filteredGroups.length > 0"
         v-bind="typeof props.input === 'object' ? props.input : {}"
         data-slot="input"
         :class="ui.input({ class: props.ui?.input })"
@@ -652,7 +657,7 @@ function onSelect(e: Event, item: T) {
       </UInput>
     </ListboxFilter>
 
-    <ListboxContent data-slot="content" :aria-label="t('commandPalette.results')" :class="ui.content({ class: props.ui?.content })">
+    <ListboxContent :id="listboxId" data-slot="content" :aria-label="t('commandPalette.results')" :class="ui.content({ class: props.ui?.content })">
       <div v-if="filteredGroups?.length" role="presentation" data-slot="viewport" :class="ui.viewport({ class: props.ui?.viewport })">
         <ListboxVirtualizer
           v-if="!!props.virtualize"
