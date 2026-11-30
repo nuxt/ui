@@ -332,29 +332,33 @@ function isSelectItem(item: SelectItem): item is Exclude<SelectItem, SelectValue
 // 'awaiting-up' — finger/pen/mouse is still down (document listener needed)
 // 'awaiting-click' — released on the trigger; keep until click so it counts as real
 const pointerPresses = new Map<number, 'awaiting-up' | 'awaiting-click'>()
-let documentPointerUpAttached = false
+let documentPointerListenersAttached = false
 
-function attachDocumentPointerUp() {
-  if (!documentPointerUpAttached && typeof document !== 'undefined') {
+function attachDocumentPointerListeners() {
+  if (!documentPointerListenersAttached && typeof document !== 'undefined') {
     document.addEventListener('pointerup', onDocumentPointerUp, { capture: true })
-    documentPointerUpAttached = true
+    // A pen that leaves the trigger can be cancelled on the hit-tested element,
+    // not the original target — listen on the document so the press cannot stick.
+    document.addEventListener('pointercancel', onDocumentPointerCancel, { capture: true })
+    documentPointerListenersAttached = true
   }
 }
 
-function detachDocumentPointerUp() {
-  if (documentPointerUpAttached && typeof document !== 'undefined') {
+function detachDocumentPointerListeners() {
+  if (documentPointerListenersAttached && typeof document !== 'undefined') {
     document.removeEventListener('pointerup', onDocumentPointerUp, { capture: true })
-    documentPointerUpAttached = false
+    document.removeEventListener('pointercancel', onDocumentPointerCancel, { capture: true })
+    documentPointerListenersAttached = false
   }
 }
 
-function detachDocumentPointerUpIfIdle() {
+function detachDocumentPointerListenersIfIdle() {
   for (const state of pointerPresses.values()) {
     if (state === 'awaiting-up') {
       return
     }
   }
-  detachDocumentPointerUp()
+  detachDocumentPointerListeners()
 }
 
 function onTriggerPointerDown(event: PointerEvent) {
@@ -365,7 +369,7 @@ function onTriggerPointerDown(event: PointerEvent) {
   }
 
   pointerPresses.set(event.pointerId, 'awaiting-up')
-  attachDocumentPointerUp()
+  attachDocumentPointerListeners()
 }
 
 // A press released outside the trigger fires no `click` on it either, so that id
@@ -381,20 +385,25 @@ function onDocumentPointerUp(event: PointerEvent) {
     // Released on the trigger: a `click` follows. Keep the id until then.
     pointerPresses.set(event.pointerId, 'awaiting-click')
   }
-  detachDocumentPointerUpIfIdle()
+  detachDocumentPointerListenersIfIdle()
+}
+
+function onDocumentPointerCancel(event: PointerEvent) {
+  if (pointerPresses.delete(event.pointerId)) {
+    detachDocumentPointerListenersIfIdle()
+  }
 }
 
 onScopeDispose(() => {
-  detachDocumentPointerUp()
+  detachDocumentPointerListeners()
   pointerPresses.clear()
 })
 
-// A cancelled sequence (touch scrolling, the browser taking over the gesture)
-// fires no `click`, so without this the id would outlive the interaction and
-// make the next label click look like a real pointer press.
+// A cancelled sequence on the trigger itself (touch scrolling, the browser taking
+// over the gesture) fires no `click`, so clear that press here too.
 function onTriggerPointerCancel(event: PointerEvent) {
   if (pointerPresses.delete(event.pointerId)) {
-    detachDocumentPointerUpIfIdle()
+    detachDocumentPointerListenersIfIdle()
   }
 }
 
@@ -417,7 +426,7 @@ function onTriggerClick(open: boolean) {
   // Drop all press tracking last. The synthetic `pointerdown` above re-enters
   // `onTriggerPointerDown`; clearing afterward prevents an orphaned listener.
   pointerPresses.clear()
-  detachDocumentPointerUp()
+  detachDocumentPointerListeners()
 }
 
 function onCloseAutoFocus(event: Event) {

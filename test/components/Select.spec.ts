@@ -455,6 +455,32 @@ describe('Select', () => {
 
       wrapper.unmount()
     })
+
+    test('a document-level pointercancel clears a tracked press', async () => {
+      const wrapper = await mountSuspended(Select, {
+        props: { items: ['Option 1', 'Option 2'], open: false, portal: false },
+        attachTo: document.body
+      })
+
+      const trigger = wrapper.find('[data-slot="base"]')
+      const el = trigger.element
+
+      let pointerDowns = 0
+      el.addEventListener('pointerdown', () => {
+        pointerDowns++
+      })
+
+      // A pen can be cancelled on a hit-tested element outside the trigger.
+      // That cancel must clear tracking or the next label click stays closed.
+      await trigger.trigger('pointerdown', { pointerId: 1 })
+      document.body.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 1 }))
+      await trigger.trigger('click')
+      await flushPromises()
+
+      expect(pointerDowns).toBe(2)
+
+      wrapper.unmount()
+    })
   })
 
   describe('focus', () => {
