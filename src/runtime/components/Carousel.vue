@@ -21,7 +21,7 @@ type Carousel = ComponentConfig<typeof theme, AppConfig, 'carousel'>
 export type CarouselValue = AcceptableValue
 export type CarouselItem = CarouselValue | {
   class?: any
-  ui?: Pick<Carousel['slots'], 'item'>
+  ui?: Partial<Pick<Carousel['slots'], 'item'>>
   [key: string]: any
 }
 
@@ -71,32 +71,32 @@ export interface CarouselProps<T extends CarouselItem = CarouselItem> extends Om
   items?: T[]
   /**
    * Enable Autoplay plugin
-   * @see https://www.embla-carousel.com/plugins/autoplay/
+   * @see https://www.embla-carousel.com/docs/v8/plugins/autoplay
    */
   autoplay?: boolean | AutoplayOptionsType
   /**
    * Enable Auto Scroll plugin
-   * @see https://www.embla-carousel.com/plugins/auto-scroll/
+   * @see https://www.embla-carousel.com/docs/v8/plugins/auto-scroll
    */
   autoScroll?: boolean | AutoScrollOptionsType
   /**
    * Enable Auto Height plugin
-   * @see https://www.embla-carousel.com/plugins/auto-height/
+   * @see https://www.embla-carousel.com/docs/v8/plugins/auto-height
    */
   autoHeight?: boolean | AutoHeightOptionsType
   /**
    * Enable Class Names plugin
-   * @see https://www.embla-carousel.com/plugins/class-names/
+   * @see https://www.embla-carousel.com/docs/v8/plugins/class-names
    */
   classNames?: boolean | ClassNamesOptionsType
   /**
    * Enable Fade plugin
-   * @see https://www.embla-carousel.com/plugins/fade/
+   * @see https://www.embla-carousel.com/docs/v8/plugins/fade
    */
   fade?: boolean | FadeOptionsType
   /**
    * Enable Wheel Gestures plugin
-   * @see https://www.embla-carousel.com/plugins/wheel-gestures/
+   * @see https://www.embla-carousel.com/docs/v8/plugins/wheel-gestures
    */
   wheelGestures?: boolean | WheelGesturesPluginOptions
   class?: any
@@ -120,7 +120,6 @@ export interface CarouselEmits {
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import useEmblaCarousel from 'embla-carousel-vue'
 import { Primitive } from 'reka-ui'
-import { reactivePick } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -165,7 +164,7 @@ const props = useComponentProps<CarouselProps<T>>('carousel', _props)
 const { dir, t } = useLocale()
 const appConfig = useAppConfig() as Carousel['AppConfig']
 
-const rootProps = useForwardProps(reactivePick(props, 'active', 'align', 'breakpoints', 'containScroll', 'dragFree', 'dragThreshold', 'duration', 'inViewThreshold', 'loop', 'skipSnaps', 'slidesToScroll', 'startIndex', 'watchDrag', 'watchResize', 'watchSlides', 'watchFocus'))
+const rootProps = useForwardProps(props, ['active', 'align', 'breakpoints', 'containScroll', 'dragFree', 'dragThreshold', 'duration', 'inViewThreshold', 'loop', 'skipSnaps', 'slidesToScroll', 'startIndex', 'watchDrag', 'watchResize', 'watchSlides', 'watchFocus'])
 
 // eslint-disable-next-line vue/no-dupe-keys
 const prevIcon = computed(() => props.prevIcon || (dir.value === 'rtl' ? appConfig.ui.icons.arrowRight : appConfig.ui.icons.arrowLeft))
@@ -302,7 +301,26 @@ function onKeyDown(event: KeyboardEvent) {
 const canScrollNext = ref(false)
 const canScrollPrev = ref(false)
 const selectedIndex = ref<number>(0)
-const scrollSnaps = ref<number[]>([])
+const scrollSnaps = ref<number[]>()
+
+// Embla only knows the scroll snaps once mounted. When every slide fills the viewport there is
+// one snap per slide, so the dots can be rendered on the server and replaced on `init`. Any other
+// basis or flex sizing on a slide can change the snap count, so those dots wait for embla.
+const initialSnapCount = computed(() => {
+  if (!props.dots || !props.items?.length || !props.active || props.slidesToScroll !== 1 || Object.keys(props.breakpoints ?? {}).length) {
+    return 0
+  }
+
+  const fillsViewport = props.items.every((item) => {
+    const classes = ui.value.item({ class: [props.ui?.item, isCarouselItem(item) && item.ui?.item, isCarouselItem(item) && item.class] }).split(' ')
+
+    return classes.includes('basis-full') && !classes.some(c => c !== 'basis-full' && /(?:^|[:!])(?:basis-|flex-(?:\d|auto|initial|none|\[))/.test(c))
+  })
+
+  return fillsViewport ? props.items.length : 0
+})
+
+const dotCount = computed(() => scrollSnaps.value?.length ?? initialSnapCount.value)
 
 function onInit(api: EmblaCarouselType) {
   scrollSnaps.value = api?.scrollSnapList() || []
@@ -354,7 +372,7 @@ defineExpose({
   <Primitive
     :as="props.as"
     role="region"
-    aria-roledescription="carousel"
+    :aria-roledescription="t('carousel.roledescription')"
     :data-orientation="props.orientation"
     tabindex="0"
     data-slot="root"
@@ -366,7 +384,7 @@ defineExpose({
         <div
           v-for="(item, index) in props.items"
           :key="index"
-          v-bind="props.dots ? { role: 'tabpanel' } : { 'role': 'group', 'aria-roledescription': 'slide' }"
+          v-bind="props.dots ? { role: 'tabpanel' } : { 'role': 'group', 'aria-roledescription': t('carousel.slide') }"
           data-slot="item"
           :class="ui.item({ class: [props.ui?.item, isCarouselItem(item) && item.ui?.item, isCarouselItem(item) && item.class] })"
         >
@@ -402,7 +420,7 @@ defineExpose({
       </div>
 
       <div v-if="props.dots" role="tablist" :aria-label="t('carousel.dots')" data-slot="dots" :class="ui.dots({ class: props.ui?.dots })">
-        <template v-for="(_, index) in scrollSnaps" :key="index">
+        <template v-for="(_, index) in dotCount" :key="index">
           <button
             type="button"
             role="tab"

@@ -50,7 +50,7 @@ const searchTerm = ref('')
 const searchTermDebounced = refDebounced(searchTerm, 200)
 
 const { data: users, status } = await useFetch('https://jsonplaceholder.typicode.com/users', {
-  params: { q: searchTermDebounced },
+  query: { q: searchTermDebounced },
   transform: (data: User[]) => {
     return data?.map(user => ({ id: user.id, label: user.name, avatar: { src: `https://i.pravatar.cc/120?img=${user.id}` } })) || []
   },
@@ -59,6 +59,7 @@ const { data: users, status } = await useFetch('https://jsonplaceholder.typicode
 
 const value = ref('Apple')
 const valueMultiple = ref([fruits[0]!, vegetables[0]!])
+const statusKey = ref('todo')
 </script>
 
 <template>
@@ -128,5 +129,10 @@ const valueMultiple = ref([fruits[0]!, vegetables[0]!])
       :items="[Array(1000).fill(0).map((_, i) => ({ label: `item-${i}`, value: i }))]"
       v-bind="props"
     />
+    <UInputMenu v-model="statusKey" :items="statuses" value-key="value" v-bind="props">
+      <template #leading="{ item, ui }">
+        <UIcon v-if="item" :name="item.icon" :class="ui.leadingIcon()" />
+      </template>
+    </UInputMenu>
   </Matrix>
 </template>

@@ -1,9 +1,24 @@
+import { defineComponent } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
-import type { Editor } from '@tiptap/vue-3'
+import { TooltipProvider } from 'reka-ui'
+import { Editor } from '@tiptap/vue-3'
+import StarterKit from '@tiptap/starter-kit'
 import EditorToolbar from '../../src/runtime/components/EditorToolbar.vue'
+
+// Items carrying a `tooltip` mount a `UTooltip`, which requires a provider (normally `UApp`).
+const EditorToolbarWrapper = defineComponent({
+  components: {
+    TooltipProvider,
+    UEditorToolbar: EditorToolbar
+  },
+  inheritAttrs: false,
+  template: `<TooltipProvider>
+  <UEditorToolbar v-bind="$attrs" />
+</TooltipProvider>`
+})
 
 describe('EditorToolbar', () => {
   const items = [[{
@@ -78,5 +93,109 @@ describe('EditorToolbar', () => {
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('exposes pressed state for formatting buttons as the selection changes', async ({ onTestFinished }) => {
+    const editor = new Editor({
+      content: '<p>Plain <a href="https://example.com"><strong><em>Styled</em></strong></a></p>',
+      extensions: [StarterKit]
+    })
+    onTestFinished(() => editor.destroy())
+
+    const wrapper = await mountSuspended(EditorToolbarWrapper, {
+      props: {
+        editor,
+        items: [
+          { kind: 'mark', mark: 'bold', label: 'Bold' },
+          { kind: 'mark', mark: 'italic', tooltip: { text: 'Italic' } },
+          { kind: 'link', label: 'Link' },
+          { kind: 'undo', label: 'Undo' },
+          { 'aria-label': 'Link options', 'items': [{ kind: 'link', label: 'Link' }] }
+        ]
+      }
+    })
+    onTestFinished(() => wrapper.unmount())
+
+    const [bold, italic, link, undo, dropdown] = wrapper.findAll('[role=toolbar] button')
+    const expectPressed = (states: string[]) => vi.waitFor(() => {
+      expect([bold, italic, link].map(button => button!.attributes('aria-pressed'))).toEqual(states)
+    })
+
+    editor.commands.setTextSelection({ from: 1, to: 6 })
+    await expectPressed(['false', 'false', 'false'])
+
+    editor.commands.setTextSelection({ from: 7, to: 13 })
+    await expectPressed(['true', 'true', 'true'])
+    expect(undo!.attributes('aria-pressed')).toBeUndefined()
+    expect(dropdown!.attributes('aria-pressed')).toBeUndefined()
+
+    editor.commands.setTextSelection({ from: 1, to: 13 })
+    await expectPressed(['false', 'false', 'mixed'])
+
+    editor.commands.setTextSelection(9)
+    editor.commands.unsetMark('link')
+    expect(editor.getAttributes('link').href).toBe('https://example.com')
+    await expectPressed(['true', 'true', 'false'])
+  })
+
+  describe('accessible name', () => {
+    // A tooltip is a pointer-hover affordance only: it never reaches assistive technology,
+    // so an icon-only button configured the documented way must still be named.
+    it('names icon-only buttons from their tooltip', async () => {
+      const wrapper = await mountSuspended(EditorToolbarWrapper, {
+        props: {
+          editor: { registerPlugin: vi.fn() } as unknown as Editor,
+          items: [[{
+            kind: 'mark',
+            mark: 'bold',
+            icon: 'i-lucide-bold',
+            tooltip: { text: 'Bold' }
+          }, {
+            'kind': 'mark',
+            'mark': 'italic',
+            'icon': 'i-lucide-italic',
+            'tooltip': { text: 'Italic' },
+            'aria-label': 'Italic text'
+          }, {
+            kind: 'mark',
+            mark: 'underline',
+            icon: 'i-lucide-underline',
+            label: 'Underline',
+            tooltip: { text: 'Underline' }
+          }, {
+            kind: 'mark',
+            mark: 'strike',
+            icon: 'i-lucide-strikethrough'
+          }]]
+        }
+      })
+
+      const buttons = wrapper.findAll('[role=toolbar] button')
+      expect(buttons).toHaveLength(4)
+
+      expect(buttons[0]!.attributes('aria-label')).toBe('Bold')
+      // An author-supplied name wins over the tooltip.
+      expect(buttons[1]!.attributes('aria-label')).toBe('Italic text')
+      // A visible label already names the button, so it is not relabelled on top of its text.
+      expect(buttons[2]!.attributes('aria-label')).toBeUndefined()
+      expect(buttons[2]!.text()).toContain('Underline')
+      // Nothing to derive a name from.
+      expect(buttons[3]!.attributes('aria-label')).toBeUndefined()
+    })
+
+    it('names dropdown triggers from their tooltip', async () => {
+      const wrapper = await mountSuspended(EditorToolbarWrapper, {
+        props: {
+          editor: { registerPlugin: vi.fn() } as unknown as Editor,
+          items: [[{
+            icon: 'i-lucide-heading',
+            tooltip: { text: 'Headings' },
+            items: [{ kind: 'heading', level: 1, icon: 'i-lucide-heading-1', label: 'Heading 1' }]
+          }]]
+        }
+      })
+
+      expect(wrapper.find('[role=toolbar] button').attributes('aria-label')).toBe('Headings')
+    })
   })
 })

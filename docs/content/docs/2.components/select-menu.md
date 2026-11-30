@@ -180,6 +180,10 @@ props:
 Use the `by` prop to compare objects by a field instead of reference when the `model-value` is an object.
 ::
 
+::note
+The `#leading`, `#default` and `#trailing` slots receive the selected item as `item`, so you can still read its other properties when `model-value` only holds its key.
+::
+
 ### Multiple
 
 Use the `multiple` prop to allow multiple selections, the selected items will be separated by a comma in the trigger.
@@ -277,6 +281,10 @@ props:
 
 ::tip
 You can set the `search-input` prop to `false` to hide the search input.
+::
+
+::note
+Use `:search-input="{ autofocus: false }"` to prevent the search input from being focused when the menu opens, e.g. to avoid opening the virtual keyboard on touch devices.
 ::
 
 ### Content

@@ -129,7 +129,7 @@ name: 'toast-close-example'
 
 ### Close Icon
 
-Pass a `closeIcon` field to customize the close button [Icon](/docs/components/icon). Default to `i-lucide-x`.
+Pass a `closeIcon` field to customize the close button [Icon](/docs/components/icon). Defaults to `i-lucide-x`.
 
 ::component-example
 ---
@@ -223,7 +223,7 @@ name: 'toast-orientation-example'
 
 ## Examples
 
-::note{to="/components/app"}
+::note{to="/docs/components/app"}
 Nuxt UI provides an **App** component that wraps your app to provide global configurations.
 ::
 
@@ -314,7 +314,7 @@ Set the `toaster.expand` prop to `false` on the [App](/docs/components/app#props
 
 ```vue [app.vue]
 <script setup lang="ts">
-const toaster = { expand: true }
+const toaster = { expand: false }
 </script>
 
 <template>
@@ -358,6 +358,17 @@ Pass an `onUpdateOpen` field to execute a callback when the toast is closed (eit
 ---
 collapse: true
 name: 'toast-callback-example'
+---
+::
+
+### With promise :badge{label="4.13+" class="align-text-top"}
+
+Use `toast.promise` to display a loading toast that updates when the promise resolves or rejects.
+
+::component-example
+---
+collapse: true
+name: 'toast-promise-example'
 ---
 ::
 

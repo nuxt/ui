@@ -4,6 +4,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import { flushPromises, mount } from '@vue/test-utils'
 import InputMenu from '../../src/runtime/components/InputMenu.vue'
+import { UButton, UFieldGroup } from '#components'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
 import { expectEmitPayloadType } from '../utils/types'
@@ -136,6 +137,61 @@ describe('InputMenu', () => {
     expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(false)
   })
 
+  describe('`item` slot prop', () => {
+    const triggerSlots = ['leading', 'default', 'trailing'] as const
+
+    function renderTriggerSlots(mountProps: Record<string, any>) {
+      const received: Record<string, unknown> = {}
+
+      mount(InputMenu, {
+        props: { items, ...mountProps },
+        slots: Object.fromEntries(triggerSlots.map(name => [name, (slotProps: any) => {
+          received[name] = slotProps.item
+          return ''
+        }]))
+      })
+
+      return received
+    }
+
+    test.each([
+      ['with valueKey', { valueKey: 'value', modelValue: 'todo' }, items[1]],
+      ['with object modelValue', { modelValue: items[1] }, items[1]],
+      ['with by and a copied object', { by: 'value', modelValue: { ...items[1] } }, items[1]],
+      ['with object modelValue missing from items', { items: [], modelValue: items[1] }, items[1]],
+      ['with valueKey and modelValue missing from items', { items: [], valueKey: 'value', modelValue: 'todo' }, undefined],
+      ['without modelValue', {}, undefined],
+      ['with multiple and valueKey', { multiple: true, valueKey: 'value', modelValue: ['backlog', 'done'] }, [items[0], items[3]]],
+      ['with multiple and no selection', { multiple: true, valueKey: 'value', modelValue: [] }, []],
+      ['with autocomplete mode', { mode: 'autocomplete', valueKey: 'value', modelValue: 'todo' }, undefined],
+      ['with autocomplete mode and multiple', { mode: 'autocomplete', multiple: true, valueKey: 'value', modelValue: 'todo' }, []]
+    ])('%s', (_, mountProps, expected) => {
+      expect(renderTriggerSlots(mountProps)).toStrictEqual({ leading: expected, default: expected, trailing: expected })
+    })
+
+    test('finds the item inside groups', () => {
+      expect(renderTriggerSlots({ items: [[{ label: 'Status', type: 'label' }, ...items.slice(0, 2)], items.slice(2)], valueKey: 'value', modelValue: 'done' }).default).toStrictEqual(items[3])
+    })
+  })
+
+  // `root` and `base` are the same element in `multiple` mode, so the rounding
+  // has to come from the element's own position, not from a `group` ancestor.
+  it('with multiple rounds its corners inside a FieldGroup', async () => {
+    const wrapper = await mountSuspended({
+      components: { UFieldGroup, UButton, UInputMenu: InputMenu },
+      template: `<UFieldGroup><UButton label="Button" /><UInputMenu multiple /></UFieldGroup>`
+    })
+
+    expect(wrapper.get('div[data-slot="base"]').classes()).toContain('not-only:last:rounded-s-none')
+  })
+
+  it('with autocomplete mode ignores multiple', () => {
+    const autocomplete = mount(InputMenu, { props: { items, mode: 'autocomplete' as const } })
+    const withMultiple = mount(InputMenu, { props: { items, mode: 'autocomplete' as const, multiple: true } })
+
+    expect(withMultiple.html()).toBe(autocomplete.html())
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(InputMenu, {
       props: {
@@ -203,6 +259,53 @@ describe('InputMenu', () => {
       expect(emissions).toBeTruthy()
       expect(emissions![emissions!.length - 1]).toEqual(['Option 2'])
     })
+
+    test('searchTerm ignores the label when parent updates modelValue', async () => {
+      const wrapper = mount(InputMenu, { props: { items: ['Option 1', 'Option 2'], modelValue: 'Option 1' } })
+      await flushPromises()
+
+      await wrapper.setProps({ modelValue: 'Option 2' })
+      await flushPromises()
+
+      expect(wrapper.emitted('update:searchTerm')?.flat() ?? []).not.toContain('Option 2')
+    })
+
+    test('searchTerm ignores the label after selecting without v-model', async () => {
+      const wrapper = mount(InputMenu, { props: { items: ['Option 1', 'Option 2'], defaultValue: 'Option 1', resetSearchTermOnBlur: false, defaultOpen: true, portal: false }, attachTo: document.body })
+      await flushPromises()
+
+      await wrapper.findAll('[role="option"]')[1]!.trigger('click')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:searchTerm')?.flat() ?? []).not.toContain('Option 2')
+
+      wrapper.unmount()
+    })
+
+    test('searchTerm follows typing the selected label in a menu that starts open', async () => {
+      const wrapper = mount(InputMenu, { props: { items: ['Option 1', 'Option 2'], modelValue: 'Option 2', defaultOpen: true, portal: false } })
+      await flushPromises()
+
+      const input = wrapper.find('input')
+      await input.setValue('Option ')
+      await input.setValue('Option 2')
+
+      expect(wrapper.emitted('update:searchTerm')?.at(-1)).toEqual(['Option 2'])
+    })
+  })
+
+  describe('clear', () => {
+    it('does not render the clear button when disabled', () => {
+      const wrapper = mount(InputMenu, { props: { items, modelValue: items[0]!, clear: true, disabled: true } })
+
+      expect(wrapper.find('[data-slot="trailingClear"]').exists()).toBe(false)
+    })
+
+    it('renders the clear button when not disabled', () => {
+      const wrapper = mount(InputMenu, { props: { items, modelValue: items[0]!, clear: true } })
+
+      expect(wrapper.find('[data-slot="trailingClear"]').exists()).toBe(true)
+    })
   })
 
   describe('create-item', () => {
@@ -238,6 +341,61 @@ describe('InputMenu', () => {
       const highlighted = wrapper.find('[role="option"][data-highlighted]')
       expect(highlighted.exists()).toBe(true)
       expect(highlighted.text()).toContain('Option 1')
+
+      wrapper.unmount()
+    })
+  })
+
+  describe('multiple', () => {
+    // reka-ui's `TagsInputInput` adds the search term as a tag on `Enter`, which renders a chip
+    // that is not part of the model since `TagsInputRoot` is controlled by the combobox.
+    test('does not add a tag on enter when the search term matches no item', async () => {
+      const wrapper = mount(InputMenu, {
+        attachTo: document.body,
+        props: {
+          modelValue: ['Option 1'],
+          items: ['Option 1', 'Option 2'],
+          multiple: true,
+          portal: false
+        }
+      })
+
+      await flushPromises()
+
+      const input = wrapper.find('input')
+      await input.setValue('Option 3')
+      await flushPromises()
+
+      await input.trigger('keydown', { key: 'Enter' })
+      await flushPromises()
+
+      expect(wrapper.findAll('[data-slot="tagsItem"]')).toHaveLength(1)
+      expect(wrapper.emitted('update:modelValue')).toBeFalsy()
+
+      wrapper.unmount()
+    })
+
+    test('still selects the highlighted item on enter', async () => {
+      const wrapper = mount(InputMenu, {
+        attachTo: document.body,
+        props: {
+          modelValue: ['Option 1'],
+          items: ['Option 1', 'Option 2'],
+          multiple: true,
+          portal: false
+        }
+      })
+
+      await flushPromises()
+
+      const input = wrapper.find('input')
+      await input.setValue('Option 2')
+      await flushPromises()
+
+      await input.trigger('keydown', { key: 'Enter' })
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toMatchObject([[['Option 1', 'Option 2']]])
 
       wrapper.unmount()
     })
