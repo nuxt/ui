@@ -214,6 +214,23 @@ describe('CommandPalette', () => {
     expect(await labels('apple')).toEqual(['Fruits', 'Vegetables'])
   })
 
+  it('changes the active descendant when filtering items that have an id', async () => {
+    const wrapper = await mountSuspended(CommandPalette, {
+      props: {
+        groups: [{ id: 'fruits', items: [{ id: 'apple', label: 'Apple' }, { id: 'apricot', label: 'Apricot' }, { id: 'banana', label: 'Banana' }] }]
+      }
+    })
+    const input = wrapper.find('input')
+    const activeId = async (searchTerm: string) => {
+      await input.setValue(searchTerm)
+      await new Promise(resolve => setTimeout(resolve, 30))
+      return input.attributes('aria-activedescendant')
+    }
+
+    const banana = await activeId('ban')
+    expect(await activeId('apr')).not.toBe(banana)
+  })
+
   // Results arriving after mount (e.g. `useLazyFetch({ server: false })`) must
   // re-highlight the first item without scrolling the whole page to a palette
   // that is below the fold and was never interacted with.
