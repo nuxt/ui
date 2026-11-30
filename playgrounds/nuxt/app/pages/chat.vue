@@ -54,6 +54,8 @@ function onSubmit() {
   files.value = []
 
   reading = reading.then(async () => {
+    if (current !== generation) return
+
     const parts = await toFileUIParts(submitted)
     if (current !== generation) return
 
