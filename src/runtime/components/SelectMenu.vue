@@ -602,14 +602,6 @@ function onFocusOutside(event: Event) {
   target.focus({ preventScroll: true })
 }
 
-function onUnmountAutoFocus(event: Event) {
-  // Keep the focus where it was moved on select instead of restoring it to the trigger after the close animation.
-  const activeElement = document.activeElement
-  if (activeElement && activeElement !== document.body && !(event.target as HTMLElement).contains(activeElement)) {
-    event.preventDefault()
-  }
-}
-
 const viewportRef = useTemplateRef('viewportRef')
 const selectMenuId = useId()
 const triggerId = computed(() => id.value ?? `select-menu-${selectMenuId}`)
@@ -791,7 +783,6 @@ defineExpose({
             data-slot="focusScope"
             :class="ui.focusScope({ class: props.ui?.focusScope })"
             @mount-auto-focus="onMountAutoFocus"
-            @unmount-auto-focus="onUnmountAutoFocus"
             @keydown.down.up.home.end="onFocusScopeKeydown"
           >
             <slot name="content-top" />

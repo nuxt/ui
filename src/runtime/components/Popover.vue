@@ -9,7 +9,7 @@ import type { ComponentConfig } from '../types/tv'
 type Popover = ComponentConfig<typeof theme, AppConfig, 'popover'>
 type PopoverMode = 'click' | 'hover'
 
-export interface PopoverProps<M extends PopoverMode = PopoverMode> extends PopoverRootProps, Pick<HoverCardRootProps, 'openDelay' | 'closeDelay' | 'enableTouch'> {
+export interface PopoverProps<M extends PopoverMode = PopoverMode> extends Omit<PopoverRootProps, 'unmountOnHide'>, Pick<HoverCardRootProps, 'openDelay' | 'closeDelay' | 'enableTouch'> {
   /**
    * The display mode of the popover.
    * @defaultValue 'click'
