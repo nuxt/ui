@@ -10,16 +10,16 @@ hero:
 navigation: false
 items:
   - title: 'Shop'
-    description: "A Shopify storefront template with products, collections, search, cart and customer accounts."
+    description: "A Shopify storefront template localized for every market, with customer accounts and a shopping assistant powered by WebMCP."
     icon: i-lucide-shopping-bag
     framework: nuxt
     features:
-      - title: Products, collections, search & cart
+      - title: Products, collections, cart & accounts
         icon: i-lucide-shopping-cart
-      - title: Customer accounts & order history
-        icon: i-lucide-user
-      - title: Markets, languages & SEO
+      - title: Languages & currencies for every market
         icon: i-lucide-globe
+      - title: Shopping assistant through WebMCP
+        icon: i-lucide-bot
     links:
       - label: Preview
         to: https://shop-template.nuxt.dev
