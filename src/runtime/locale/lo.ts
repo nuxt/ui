@@ -154,7 +154,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
-      empty: 'ຫວ່າງເປົ່າ',
       hour: 'ຊົ່ວໂມງ',
       minute: 'ນາທີ',
       second: 'ວິນາທີ',

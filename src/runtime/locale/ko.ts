@@ -154,7 +154,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: '오전/오후',
-      empty: '비어 있음',
       hour: '시',
       minute: '분',
       second: '초',

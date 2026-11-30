@@ -154,7 +154,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: '上午/下午',
-      empty: '空',
       hour: '小时',
       minute: '分钟',
       second: '秒',

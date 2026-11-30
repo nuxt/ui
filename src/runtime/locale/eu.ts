@@ -154,7 +154,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
-      empty: 'Hutsik',
       hour: 'ordua',
       minute: 'minutua',
       second: 'segundoa',

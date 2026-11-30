@@ -149,7 +149,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
-      empty: 'Tukšs',
       hour: 'stunda',
       minute: 'minūte',
       second: 'sekunde',

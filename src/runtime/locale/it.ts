@@ -154,7 +154,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
-      empty: 'Vuoto',
       hour: 'ora',
       minute: 'minuto',
       second: 'secondo',
