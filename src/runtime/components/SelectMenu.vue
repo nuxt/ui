@@ -506,6 +506,19 @@ function onUpdateOpen(value: boolean) {
   }
 }
 
+// A parent toggling `open` doesn't emit `update:open`, move the focus for it too.
+watch(() => props.open, (value) => {
+  if (value === undefined || value === isOpen.value) {
+    return
+  }
+
+  isOpen.value = value
+
+  if (!props.unmountOnHide) {
+    nextTick(() => value ? focusContent() : restoreFocus())
+  }
+})
+
 // `ComboboxTrigger` only toggles on click, unlike `ComboboxInput` which opens on arrow keys.
 // Since the trigger is the focusable element here, replicate the same behavior.
 function onTriggerKeydown(e: KeyboardEvent) {

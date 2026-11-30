@@ -157,6 +157,25 @@ describe('SelectMenu', () => {
 
       wrapper.unmount()
     })
+
+    it.each([
+      ['with search input', {}],
+      ['without search input', { searchInput: false }]
+    ])('moves the focus when the parent opens it %s', async (_, extraProps) => {
+      const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false, open: false, ...extraProps } })
+
+      await flushPromises()
+
+      for (let i = 0; i < 2; i++) {
+        await wrapper.setProps({ open: true })
+        await vi.waitFor(() => expect(wrapper.find('[data-slot="focusScope"]').element.contains(document.activeElement)).toBe(true))
+
+        await wrapper.setProps({ open: false })
+        await flushPromises()
+      }
+
+      wrapper.unmount()
+    })
   })
 
   describe('`item` slot prop', () => {
