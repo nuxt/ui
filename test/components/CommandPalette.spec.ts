@@ -214,7 +214,7 @@ describe('CommandPalette', () => {
     expect(await labels('apple')).toEqual(['Fruits', 'Vegetables'])
   })
 
-  it('changes the active descendant when filtering items that have an id', async () => {
+  it('changes the active descendant when filtering items', async () => {
     const wrapper = await mountSuspended(CommandPalette, {
       props: {
         groups: [{ id: 'fruits', items: [{ id: 'apple', label: 'Apple' }, { id: 'apricot', label: 'Apricot' }, { id: 'banana', label: 'Banana' }] }]
