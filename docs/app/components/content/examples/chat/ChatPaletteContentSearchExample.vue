@@ -10,7 +10,7 @@ const plugins = [shiki(), security({ blockedTags: ['script', 'style', 'iframe', 
 
 const input = ref('')
 
-const { messages, status, error, sendMessage, regenerate } = useChat()
+const { messages, status, sendMessage, regenerate } = useChat()
 
 const groups = computed(() => [{
   id: 'ai',
@@ -98,7 +98,6 @@ const ui = {
               icon="i-lucide-search"
               variant="naked"
               :status="status"
-              :error="error"
               @submit="onSubmit"
               @close="onClose"
             />
