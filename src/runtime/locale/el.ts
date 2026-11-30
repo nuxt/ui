@@ -154,7 +154,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'πμ/μμ',
-      empty: 'Κενό',
       hour: 'ώρα',
       minute: 'λεπτό',
       second: 'δευτερόλεπτο',

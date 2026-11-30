@@ -158,13 +158,6 @@ function segmentLabel(part: SegmentPart) {
   return part !== 'literal' ? t(`inputTime.${part}`) : undefined
 }
 
-const valueParts: SegmentPart[] = ['hour', 'minute', 'second']
-
-// Reka UI reads an empty segment as "Empty". Only its placeholder (`mm`, `––`) has no digit.
-function segmentAttrs(segment: { part: SegmentPart, value: string }) {
-  return valueParts.includes(segment.part) && !/\p{Nd}/u.test(segment.value) ? { 'aria-valuetext': t('inputTime.empty') } : {}
-}
-
 function onUpdate(value: any) {
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
   const event = new Event('change', { target: { value } })
@@ -225,7 +218,6 @@ defineExpose({
       :class="ui.segment({ class: props.ui?.segment })"
       :data-segment="segment.part"
       :aria-label="segmentLabel(segment.part)"
-      v-bind="segmentAttrs(segment)"
     >
       {{ segment.value.trim() }}
     </TimeField.Input>

@@ -153,7 +153,6 @@ export type Messages = {
   }
   inputTime: {
     dayPeriod: string
-    empty: string
     hour: string
     minute: string
     second: string

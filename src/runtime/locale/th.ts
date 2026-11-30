@@ -149,7 +149,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
-      empty: 'ว่าง',
       hour: 'ชั่วโมง',
       minute: 'นาที',
       second: 'วินาที',

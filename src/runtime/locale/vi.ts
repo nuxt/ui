@@ -154,7 +154,6 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'SA/CH',
-      empty: 'Trống',
       hour: 'giờ',
       minute: 'phút',
       second: 'giây',
