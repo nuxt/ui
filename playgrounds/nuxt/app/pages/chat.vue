@@ -13,7 +13,6 @@ const files = ref<File[]>([])
 const {
   messages,
   status,
-  error,
   sendMessage,
   regenerate,
   stop,
@@ -233,7 +232,6 @@ function generateMessages() {
           :queue="experimental_queuedMessages"
           accept="image/*,application/pdf"
           :status="status"
-          :error="error"
           variant="subtle"
           @submit="onSubmit"
           @send="message => experimental_sendQueuedMessageNow(message.id)"
