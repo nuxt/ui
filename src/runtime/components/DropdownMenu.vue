@@ -47,7 +47,7 @@ export interface DropdownMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'cust
   [key: string]: any
 }
 
-export interface DropdownMenuProps<T extends ArrayOrNested<DropdownMenuItem> = ArrayOrNested<DropdownMenuItem>> extends Omit<DropdownMenuRootProps, 'dir' | 'unmountOnHide'> {
+export interface DropdownMenuProps<T extends ArrayOrNested<DropdownMenuItem> = ArrayOrNested<DropdownMenuItem>> extends Omit<DropdownMenuRootProps, 'dir'> {
   /**
    * @defaultValue 'md'
    */
@@ -161,7 +161,8 @@ const _props = withDefaults(defineProps<DropdownMenuProps<T>>(), {
   labelKey: 'label',
   descriptionKey: 'description',
   filter: false,
-  ignoreFilter: false
+  ignoreFilter: false,
+  unmountOnHide: true
 })
 const emits = defineEmits<DropdownMenuEmits>()
 const slots = defineSlots<DropdownMenuSlots<T>>()
@@ -172,7 +173,7 @@ const props = useComponentProps<DropdownMenuProps<T>>('dropdownMenu', _props)
 
 const appConfig = useAppConfig() as DropdownMenu['AppConfig']
 
-const rootProps = useForwardProps(props, ['defaultOpen', 'open', 'modal'], emits)
+const rootProps = useForwardProps(props, ['defaultOpen', 'open', 'modal', 'unmountOnHide'], emits)
 const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8 }) as DropdownMenuContentProps)
 const arrowProps = toRef(() => defu(props.arrow, { rounded: true }) as DropdownMenuArrowProps)
 const getProxySlots = () => omit(slots, ['default'])

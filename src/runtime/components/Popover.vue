@@ -9,7 +9,7 @@ import type { ComponentConfig } from '../types/tv'
 type Popover = ComponentConfig<typeof theme, AppConfig, 'popover'>
 type PopoverMode = 'click' | 'hover'
 
-export interface PopoverProps<M extends PopoverMode = PopoverMode> extends Omit<PopoverRootProps, 'unmountOnHide'>, Pick<HoverCardRootProps, 'openDelay' | 'closeDelay' | 'enableTouch'> {
+export interface PopoverProps<M extends PopoverMode = PopoverMode> extends PopoverRootProps, Pick<HoverCardRootProps, 'openDelay' | 'closeDelay' | 'enableTouch'> {
   /**
    * The display mode of the popover.
    * @defaultValue 'click'
@@ -81,7 +81,8 @@ const _props = withDefaults(defineProps<PopoverProps<M>>(), {
   mode: 'click' as never,
   openDelay: 0,
   closeDelay: 0,
-  dismissible: true
+  dismissible: true,
+  unmountOnHide: true
 })
 const emits = defineEmits<PopoverEmits>()
 const slots = defineSlots<PopoverSlots<M>>()
@@ -90,7 +91,7 @@ const props = useComponentProps<PopoverProps<M>>('popover', _props)
 
 const appConfig = useAppConfig() as Popover['AppConfig']
 
-const rootProps = useForwardProps(props, props.mode === 'hover' ? ['defaultOpen', 'open', 'openDelay', 'closeDelay', 'enableTouch'] : ['defaultOpen', 'open', 'modal'], emits)
+const rootProps = useForwardProps(props, props.mode === 'hover' ? ['defaultOpen', 'open', 'openDelay', 'closeDelay', 'enableTouch'] : ['defaultOpen', 'open', 'modal', 'unmountOnHide'], emits)
 const portalProps = usePortal(toRef(() => props.portal))
 const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8 }) as PopoverContentProps)
 const contentEvents = computed(() => {
