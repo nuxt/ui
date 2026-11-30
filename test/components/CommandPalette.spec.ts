@@ -224,11 +224,15 @@ describe('CommandPalette', () => {
     const activeId = async (searchTerm: string) => {
       await input.setValue(searchTerm)
       await new Promise(resolve => setTimeout(resolve, 30))
-      return input.attributes('aria-activedescendant')
+      const id = input.attributes('aria-activedescendant')
+      return { id, label: wrapper.find(`[id="${id}"]`).text() }
     }
 
     const banana = await activeId('ban')
-    expect(await activeId('apr')).not.toBe(banana)
+    const apricot = await activeId('apr')
+    expect(banana.label).toBe('Banana')
+    expect(apricot.label).toBe('Apricot')
+    expect(apricot.id).not.toBe(banana.id)
   })
 
   // Results arriving after mount (e.g. `useLazyFetch({ server: false })`) must
