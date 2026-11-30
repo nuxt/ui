@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ημέρα',
       dayPeriod: 'πμ/μμ',
+      empty: 'Κενό',
       era: 'περίοδος',
       hour: 'ώρα',
       minute: 'λεπτό',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'πμ/μμ',
+      empty: 'Κενό',
       hour: 'ώρα',
       minute: 'λεπτό',
       second: 'δευτερόλεπτο',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Πρώτη σελίδα',
+      label: 'σελιδοποίηση',
       last: 'Τελευταία σελίδα',
       next: 'Επόμενη σελίδα',
       page: 'Σελίδα {page}',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Τιμή {index} από {total}'
     },
     stepper: {
+      announcement: 'Βήμα {step} από {total}',
       label: 'πρόοδος'
     },
     table: {

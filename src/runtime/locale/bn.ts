@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'দিন',
       dayPeriod: 'AM/PM',
+      empty: 'খালি',
       era: 'যুগ',
       hour: 'ঘণ্টা',
       minute: 'মিনিট',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
+      empty: 'খালি',
       hour: 'ঘণ্টা',
       minute: 'মিনিট',
       second: 'সেকেন্ড',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'প্রথম পৃষ্ঠা',
+      label: 'পৃষ্ঠাঙ্কন',
       last: 'শেষ পৃষ্ঠা',
       next: 'পরবর্তী পৃষ্ঠা',
       page: 'পৃষ্ঠা {page}',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: '{total}-এর মধ্যে মান {index}'
     },
     stepper: {
+      announcement: '{total}-এর মধ্যে ধাপ {step}',
       label: 'অগ্রগতি'
     },
     table: {

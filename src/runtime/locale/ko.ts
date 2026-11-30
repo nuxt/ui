@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: '일',
       dayPeriod: '오전/오후',
+      empty: '비어 있음',
       era: '연호',
       hour: '시',
       minute: '분',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: '오전/오후',
+      empty: '비어 있음',
       hour: '시',
       minute: '분',
       second: '초',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: '첫 페이지',
+      label: '페이지 매김',
       last: '마지막 페이지',
       next: '다음 페이지',
       page: '{page} 페이지',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: '{total}개 중 {index}번째 값'
     },
     stepper: {
+      announcement: '{total}단계 중 {step}단계',
       label: '진행 상황'
     },
     table: {

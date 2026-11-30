@@ -130,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'كۈن',
       dayPeriod: 'AM/PM',
+      empty: 'بوش',
       era: 'دەۋر',
       hour: 'سائەت',
       minute: 'مىنۇت',
@@ -154,6 +155,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
+      empty: 'بوش',
       hour: 'سائەت',
       minute: 'مىنۇت',
       second: 'سېكۇنت',
@@ -169,6 +171,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'بىرىنچى بەت',
+      label: 'بەتلەش',
       last: 'ئاخىرقى بەت',
       next: 'كېيىنكى بەت',
       page: '{page}-بەت',
@@ -224,6 +227,7 @@ export default defineLocale<Messages>({
       value: '{index}-قىممەت، جەمئىي {total}'
     },
     stepper: {
+      announcement: '{step}-قەدەم، جەمئىي {total}',
       label: 'ئىلگىرىلەش'
     },
     table: {

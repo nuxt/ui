@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ວັນ',
       dayPeriod: 'AM/PM',
+      empty: 'ຫວ່າງເປົ່າ',
       era: 'ສະໄໝ',
       hour: 'ຊົ່ວໂມງ',
       minute: 'ນາທີ',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
+      empty: 'ຫວ່າງເປົ່າ',
       hour: 'ຊົ່ວໂມງ',
       minute: 'ນາທີ',
       second: 'ວິນາທີ',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'ໜ້າທຳອິດ',
+      label: 'ການແບ່ງໜ້າ',
       last: 'ໜ້າສຸດທ້າຍ',
       next: 'ໜ້າຕໍ່ໄປ',
       page: 'ໜ້າ {page}',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'ຄ່າທີ {index} ຈາກ {total}'
     },
     stepper: {
+      announcement: 'ຂັ້ນຕອນທີ {step} ຈາກ {total}',
       label: 'ຄວາມຄືບໜ້າ'
     },
     table: {

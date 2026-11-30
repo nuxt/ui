@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'kun',
       dayPeriod: 'AM/PM',
+      empty: 'Boʻsh',
       era: 'era',
       hour: 'soat',
       minute: 'daqiqa',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
+      empty: 'Boʻsh',
       hour: 'soat',
       minute: 'daqiqa',
       second: 'soniya',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Birinchi sahifa',
+      label: 'sahifalash',
       last: 'Oxirgi sahifa',
       next: 'Keyingi sahifa',
       page: '{page}-sahifa',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: '{index}-qiymat, jami {total}'
     },
     stepper: {
+      announcement: '{step}-qadam, jami {total}',
       label: 'jarayon'
     },
     table: {
