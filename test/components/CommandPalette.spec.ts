@@ -168,6 +168,26 @@ describe('CommandPalette', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('connects the search combobox to the listbox while results are available', async () => {
+    const wrapper = await mountSuspended(CommandPalette, { props })
+    const input = wrapper.get('input')
+    const listbox = wrapper.get('[role="listbox"]')
+
+    expect(input.attributes('role')).toBe('combobox')
+    expect(input.attributes('aria-autocomplete')).toBe('list')
+    expect(input.attributes('aria-expanded')).toBe('true')
+    expect(listbox.attributes('id')).toBeTruthy()
+    expect(input.attributes('aria-controls')).toBe(listbox.attributes('id'))
+
+    await input.setValue('zzz')
+    await vi.waitFor(() => expect(input.attributes('aria-expanded')).toBe('false'))
+    expect(input.attributes('aria-controls')).toBeUndefined()
+
+    await input.setValue('')
+    await vi.waitFor(() => expect(input.attributes('aria-expanded')).toBe('true'))
+    expect(input.attributes('aria-controls')).toBe(wrapper.get('[role="listbox"]').attributes('id'))
+  })
+
   it('does not filter any group when ignoreFilter is set', async () => {
     const wrapper = await mountSuspended(CommandPalette, { props: { ...props, searchTerm: 'zzz', ignoreFilter: true } })
 
