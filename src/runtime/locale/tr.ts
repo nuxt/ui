@@ -16,23 +16,39 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Kapat'
     },
+    breadcrumb: {
+      label: 'içerik haritası'
+    },
     calendar: {
+      label: 'Etkinlik tarihi',
+      monthPicker: 'Ay seçici',
       nextMonth: 'Sonraki ay',
       nextYear: 'Sonraki yıl',
       prevMonth: 'Önceki ay',
-      prevYear: 'Önceki yıl'
+      prevYear: 'Önceki yıl',
+      yearPicker: 'Yıl seçici'
     },
     carousel: {
       dots: 'Görüntülenecek slaydı seçin',
       goto: '{slide}. slayda git',
       next: 'Sonraki',
-      prev: 'Önceki'
+      prev: 'Önceki',
+      roledescription: 'karusel',
+      slide: 'slayt'
+    },
+    chatAttachment: {
+      uploading: 'Yükleniyor',
+      error: 'Yükleme başarısız'
     },
     chatMessages: {
       autoScroll: 'Aşağı kaydır'
     },
     chatPrompt: {
-      placeholder: 'Buraya mesajınızı yazın…'
+      placeholder: 'Buraya mesajınızı yazın…',
+      queue: 'Sıradaki mesajlar',
+      sendNow: 'Şimdi gönder',
+      edit: 'Düzenle',
+      remove: 'Kaldır'
     },
     chatPromptSubmit: {
       label: 'Gönder',
@@ -56,7 +72,8 @@ export default defineLocale<Messages>({
       close: 'Kapat',
       noData: 'Veri yok',
       noMatch: 'Eşleşen veri yok',
-      placeholder: 'Bir komut yazın veya arama yapın…'
+      placeholder: 'Bir komut yazın veya arama yapın…',
+      results: 'Sonuçlar'
     },
     contentSearch: {
       links: 'Bağlantılar',
@@ -90,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Kapat'
     },
+    editorEmojiMenu: {
+      label: 'Emojiler'
+    },
+    editorMentionMenu: {
+      label: 'Bahsetmeler'
+    },
+    editorSuggestionMenu: {
+      label: 'Öneriler'
+    },
     error: {
       clear: 'Ana sayfaya dön'
     },
@@ -100,14 +126,38 @@ export default defineLocale<Messages>({
       close: 'Menüyü kapat',
       open: 'Menüyü aç'
     },
+    inputDate: {
+      day: 'gün',
+      dayPeriod: 'ÖÖ/ÖS',
+      empty: 'Boş',
+      era: 'çağ',
+      hour: 'saat',
+      minute: 'dakika',
+      month: 'ay',
+      second: 'saniye',
+      timeZoneName: 'saat dilimi',
+      year: 'yıl'
+    },
     inputMenu: {
       create: '"{label}" oluştur',
       noData: 'Veri yok',
-      noMatch: 'Eşleşen veri yok'
+      noMatch: 'Eşleşen veri yok',
+      trigger: 'Seçenekleri göster'
     },
     inputNumber: {
       decrement: 'Azalt',
-      increment: 'Arttır'
+      increment: 'Arttır',
+      roledescription: 'sayı alanı'
+    },
+    inputRating: {
+      rate: '{length} üzerinden {value} puan ver'
+    },
+    inputTime: {
+      dayPeriod: 'ÖÖ/ÖS',
+      hour: 'saat',
+      minute: 'dakika',
+      second: 'saniye',
+      timeZoneName: 'saat dilimi'
     },
     listbox: {
       noData: 'Veri yok',
@@ -119,24 +169,30 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'İlk sayfa',
+      label: 'sayfalama',
       last: 'Son sayfa',
       next: 'Sonraki sayfa',
       page: 'Sayfa {page}',
       prev: 'Önceki sayfa'
+    },
+    pinInput: {
+      input: 'PIN kodu, {index}. karakter (toplam {length})'
     },
     pricingTable: {
       caption: 'Fiyat planlarını karşılaştır'
     },
     prose: {
       codeCollapse: {
-        closeText: 'Daralt',
-        name: 'kod',
-        openText: 'Genişlet'
+        closeText: 'daralt',
+        label: '{name} {text}',
+        name: 'Kodu',
+        openText: 'genişlet'
       },
       collapsible: {
-        closeText: 'Gizle',
-        name: 'özellikler',
-        openText: 'Göster'
+        closeText: 'gizle',
+        label: '{name} {text}',
+        name: 'Özellikleri',
+        openText: 'göster'
       },
       pre: {
         copy: 'Kodu panoya kopyala'
@@ -148,7 +204,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Kapat',
-      toggle: 'Değiştir'
+      toggle: 'Aç/kapat'
     },
     selectMenu: {
       create: '"{label}" oluştur',
@@ -156,14 +212,31 @@ export default defineLocale<Messages>({
       noMatch: 'Eşleşen veri yok',
       search: 'Ara…'
     },
+    skeleton: {
+      label: 'yükleniyor'
+    },
     slideover: {
       close: 'Kapat'
+    },
+    slider: {
+      max: 'Maksimum',
+      min: 'Minimum',
+      thumb: 'Kaydırıcı',
+      value: '{index}. değer (toplam {total})'
+    },
+    stepper: {
+      announcement: 'Adım {step}/{total}',
+      label: 'ilerleme'
     },
     table: {
       noData: 'Veri yok'
     },
     toast: {
       close: 'Kapat'
+    },
+    toaster: {
+      label: 'Bildirim',
+      viewport: 'Bildirimler ({hotkey})'
     }
   }
 })

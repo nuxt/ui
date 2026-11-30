@@ -16,23 +16,39 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Zapri'
     },
+    breadcrumb: {
+      label: 'drobtinice'
+    },
     calendar: {
+      label: 'Datum dogodka',
+      monthPicker: 'Izbira meseca',
       nextMonth: 'Naslednji mesec',
       nextYear: 'Naslednje leto',
       prevMonth: 'Prejšnji mesec',
-      prevYear: 'Prejšnje leto'
+      prevYear: 'Prejšnje leto',
+      yearPicker: 'Izbira leta'
     },
     carousel: {
       dots: 'Izberite diapozitiv za prikaz',
-      goto: 'Pojdi na {slide}',
+      goto: 'Pojdi na diapozitiv {slide}',
       next: 'Naprej',
-      prev: 'Nazaj'
+      prev: 'Nazaj',
+      roledescription: 'vrtiljak',
+      slide: 'diapozitiv'
+    },
+    chatAttachment: {
+      uploading: 'Nalaganje',
+      error: 'Nalaganje ni uspelo'
     },
     chatMessages: {
       autoScroll: 'Pomakni na dno'
     },
     chatPrompt: {
-      placeholder: 'Tukaj napišite svoje sporočilo…'
+      placeholder: 'Tukaj napišite svoje sporočilo…',
+      queue: 'Sporočila v čakalni vrsti',
+      sendNow: 'Pošlji zdaj',
+      edit: 'Uredi',
+      remove: 'Odstrani'
     },
     chatPromptSubmit: {
       label: 'Pošlji sporočilo',
@@ -56,7 +72,8 @@ export default defineLocale<Messages>({
       close: 'Zapri',
       noData: 'Ni podatkov',
       noMatch: 'Ni ujemanj',
-      placeholder: 'Vpiši ukaz ali išči…'
+      placeholder: 'Vpiši ukaz ali išči…',
+      results: 'Rezultati'
     },
     contentSearch: {
       links: 'Povezave',
@@ -90,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Zapri'
     },
+    editorEmojiMenu: {
+      label: 'Čustvenčki'
+    },
+    editorMentionMenu: {
+      label: 'Omembe'
+    },
+    editorSuggestionMenu: {
+      label: 'Predlogi'
+    },
     error: {
       clear: 'Nazaj na domačo stran'
     },
@@ -100,14 +126,38 @@ export default defineLocale<Messages>({
       close: 'Zapri meni',
       open: 'Odpri meni'
     },
+    inputDate: {
+      day: 'dan',
+      dayPeriod: 'AM/PM',
+      empty: 'Prazno',
+      era: 'doba',
+      hour: 'ura',
+      minute: 'minuta',
+      month: 'mesec',
+      second: 'sekunda',
+      timeZoneName: 'časovni pas',
+      year: 'leto'
+    },
     inputMenu: {
       create: 'Ustvari "{label}"',
       noData: 'Ni podatkov',
-      noMatch: 'Ni ujemanj'
+      noMatch: 'Ni ujemanj',
+      trigger: 'Prikaži možnosti'
     },
     inputNumber: {
       decrement: 'Zmanjšaj',
-      increment: 'Povišaj'
+      increment: 'Povišaj',
+      roledescription: 'številsko polje'
+    },
+    inputRating: {
+      rate: 'Oceni z {value} od {length}'
+    },
+    inputTime: {
+      dayPeriod: 'AM/PM',
+      hour: 'ura',
+      minute: 'minuta',
+      second: 'sekunda',
+      timeZoneName: 'časovni pas'
     },
     listbox: {
       noData: 'Ni podatkov',
@@ -119,10 +169,14 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Prva stran',
+      label: 'paginacija',
       last: 'Zadnja stran',
       next: 'Naslednja stran',
       page: 'Stran {page}',
       prev: 'Prejšnja stran'
+    },
+    pinInput: {
+      input: 'koda PIN, znak {index} od {length}'
     },
     pricingTable: {
       caption: 'Primerjava cenovnih načrtov'
@@ -130,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Strni',
-        name: 'koda',
+        label: '{text} {name}',
+        name: 'kodo',
         openText: 'Razširi'
       },
       collapsible: {
         closeText: 'Skrij',
+        label: '{text} {name}',
         name: 'lastnosti',
         openText: 'Prikaži'
       },
@@ -156,14 +212,31 @@ export default defineLocale<Messages>({
       noMatch: 'Ni ujemanj',
       search: 'Išči…'
     },
+    skeleton: {
+      label: 'nalaganje'
+    },
     slideover: {
       close: 'Zapri'
+    },
+    slider: {
+      max: 'Maksimum',
+      min: 'Minimum',
+      thumb: 'Drsnik',
+      value: 'Vrednost {index} od {total}'
+    },
+    stepper: {
+      announcement: 'Korak {step} od {total}',
+      label: 'napredek'
     },
     table: {
       noData: 'Ni podatkov'
     },
     toast: {
       close: 'Zapri'
+    },
+    toaster: {
+      label: 'Obvestilo',
+      viewport: 'Obvestila ({hotkey})'
     }
   }
 })

@@ -8,6 +8,8 @@ import {
   compare,
   isEmpty,
   getDisplayValue,
+  findItem,
+  getSelectedItem,
   isArrayOfArray,
   mergeClasses,
   getSlotChildrenText,
@@ -125,6 +127,12 @@ describe('compare', () => {
     expect(compare({ id: 1 }, { id: 2 }, 'id')).toBe(false)
   })
 
+  it('only matches null with null', () => {
+    expect(compare({ label: 'Status' }, null, 'value')).toBe(false)
+    expect(compare<any>({ id: 1 }, null, (a, b) => a.id === b.id)).toBe(false)
+    expect(compare(null, null, 'value')).toBe(true)
+  })
+
   it('falls back to deep equality', () => {
     expect(compare({ a: [1] }, { a: [1] })).toBe(true)
     expect(compare({ a: 1 }, { a: 2 })).toBe(false)
@@ -176,6 +184,10 @@ describe('getDisplayValue', () => {
     expect(getDisplayValue(items, 2, { valueKey: 'value', labelKey: 'label' })).toBe('Two')
   })
 
+  it('does not match a label item for a null value with `by`', () => {
+    expect(getDisplayValue([{ type: 'label', label: 'Status' }, ...items], null, { by: 'value', labelKey: 'label' })).toBeUndefined()
+  })
+
   it('reads `labelKey` from an object value', () => {
     expect(getDisplayValue(items, { value: 3, label: 'Three' }, { labelKey: 'label' })).toBe('Three')
     expect(getDisplayValue(items, { value: 3, label: 'Three' })).toBeUndefined()
@@ -194,6 +206,47 @@ describe('getDisplayValue', () => {
     const users = [{ id: 1, name: 'A' }]
     expect(getDisplayValue(users, { id: 1 }, { labelKey: 'name', by: 'id' })).toBe('A')
     expect(getDisplayValue(users, { id: 1 }, { labelKey: 'name', by: (a, b) => a.id === b.id })).toBe('A')
+  })
+})
+
+describe('findItem', () => {
+  const items = [{ value: 1, label: 'One' }, { value: 2, label: 'Two' }]
+
+  it('finds primitive items', () => {
+    expect(findItem(['a', 'b'], 'b')).toBe('b')
+    expect(findItem(['a'], 'z')).toBeUndefined()
+  })
+
+  it('finds the item with `valueKey`', () => {
+    expect(findItem(items, 2, { valueKey: 'value' })).toBe(items[1])
+  })
+
+  it('finds the item with `by`', () => {
+    expect(findItem(items, { value: 2 }, { by: 'value' })).toBe(items[1])
+  })
+
+  it('returns undefined without a value', () => {
+    expect(findItem(items, undefined, { valueKey: 'value' })).toBeUndefined()
+  })
+})
+
+describe('getSelectedItem', () => {
+  const items = [{ value: 1, label: 'One' }, { value: 2, label: 'Two' }]
+
+  it('returns the matching item', () => {
+    expect(getSelectedItem(items, 2, { valueKey: 'value' })).toBe(items[1])
+    expect(getSelectedItem(items, 3, { valueKey: 'value' })).toBeUndefined()
+  })
+
+  it('keeps an object value missing from items when there is no `valueKey`', () => {
+    const value = { value: 3, label: 'Three' }
+    expect(getSelectedItem(items, value)).toBe(value)
+    expect(getSelectedItem(items, null)).toBeUndefined()
+  })
+
+  it('returns the matching items with `multiple`', () => {
+    expect(getSelectedItem(items, [2, 3, 1], { valueKey: 'value', multiple: true })).toEqual([items[1], items[0]])
+    expect(getSelectedItem(items, undefined, { valueKey: 'value', multiple: true })).toEqual([])
   })
 })
 

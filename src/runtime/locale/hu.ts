@@ -16,23 +16,39 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Bezárás'
     },
+    breadcrumb: {
+      label: 'navigációs útvonal'
+    },
     calendar: {
+      label: 'Esemény dátuma',
+      monthPicker: 'Hónapválasztó',
       nextMonth: 'Következő hónap',
       nextYear: 'Következő év',
       prevMonth: 'Előző hónap',
-      prevYear: 'Előző év'
+      prevYear: 'Előző év',
+      yearPicker: 'Évválasztó'
     },
     carousel: {
       dots: 'Válassza ki a megjelenítendő diát',
-      goto: 'Ugrás ide {slide}',
+      goto: '{slide}. dia megjelenítése',
       next: 'Következő',
-      prev: 'Előző'
+      prev: 'Előző',
+      roledescription: 'körhinta',
+      slide: 'dia'
+    },
+    chatAttachment: {
+      uploading: 'Feltöltés',
+      error: 'Sikertelen feltöltés'
     },
     chatMessages: {
       autoScroll: 'Görgetés az aljára'
     },
     chatPrompt: {
-      placeholder: 'Írd be a kérdésedet itt…'
+      placeholder: 'Írja be ide az üzenetét…',
+      queue: 'Várakozó üzenetek',
+      sendNow: 'Küldés most',
+      edit: 'Szerkesztés',
+      remove: 'Eltávolítás'
     },
     chatPromptSubmit: {
       label: 'Küldés',
@@ -56,7 +72,8 @@ export default defineLocale<Messages>({
       close: 'Bezárás',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
-      placeholder: 'Írjon be egy parancsot vagy keressen…'
+      placeholder: 'Írjon be egy parancsot vagy keressen…',
+      results: 'Eredmények'
     },
     contentSearch: {
       links: 'Linkek',
@@ -90,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Bezárás'
     },
+    editorEmojiMenu: {
+      label: 'Emojik'
+    },
+    editorMentionMenu: {
+      label: 'Említések'
+    },
+    editorSuggestionMenu: {
+      label: 'Javaslatok'
+    },
     error: {
       clear: 'Vissza a főoldalra'
     },
@@ -100,14 +126,38 @@ export default defineLocale<Messages>({
       close: 'Menü bezárása',
       open: 'Menü megnyitása'
     },
+    inputDate: {
+      day: 'nap',
+      dayPeriod: 'AM/PM',
+      empty: 'Üres',
+      era: 'korszak',
+      hour: 'óra',
+      minute: 'perc',
+      month: 'hónap',
+      second: 'másodperc',
+      timeZoneName: 'időzóna',
+      year: 'év'
+    },
     inputMenu: {
       create: '"{label}" létrehozása',
       noData: 'Nincs adat',
-      noMatch: 'Nincs találat'
+      noMatch: 'Nincs találat',
+      trigger: 'Lehetőségek megjelenítése'
     },
     inputNumber: {
-      decrement: 'Csökkent',
-      increment: 'Növel'
+      decrement: 'Csökkentés',
+      increment: 'Növelés',
+      roledescription: 'számmező'
+    },
+    inputRating: {
+      rate: 'Értékelés: {value} / {length}'
+    },
+    inputTime: {
+      dayPeriod: 'AM/PM',
+      hour: 'óra',
+      minute: 'perc',
+      second: 'másodperc',
+      timeZoneName: 'időzóna'
     },
     listbox: {
       noData: 'Nincs adat',
@@ -119,24 +169,30 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Első oldal',
+      label: 'lapozás',
       last: 'Utolsó oldal',
       next: 'Következő oldal',
       page: '{page}. oldal',
       prev: 'Előző oldal'
+    },
+    pinInput: {
+      input: 'PIN-kód, {index}. karakter (összesen {length})'
     },
     pricingTable: {
       caption: 'Árlista összehasonlítása'
     },
     prose: {
       codeCollapse: {
-        closeText: 'Összecsuk',
-        name: 'kód',
-        openText: 'Kinyit'
+        closeText: 'összecsukása',
+        label: '{name} {text}',
+        name: 'Kód',
+        openText: 'kibontása'
       },
       collapsible: {
-        closeText: 'Elrejt',
-        name: 'tulajdonságok',
-        openText: 'Mutat'
+        closeText: 'elrejtése',
+        label: '{name} {text}',
+        name: 'Tulajdonságok',
+        openText: 'megjelenítése'
       },
       pre: {
         copy: 'Kód másolása a vágólapra'
@@ -156,14 +212,31 @@ export default defineLocale<Messages>({
       noMatch: 'Nincs találat',
       search: 'Keresés…'
     },
+    skeleton: {
+      label: 'betöltés'
+    },
     slideover: {
       close: 'Bezárás'
+    },
+    slider: {
+      max: 'Maximum',
+      min: 'Minimum',
+      thumb: 'Csúszka',
+      value: '{index}. érték (összesen {total})'
+    },
+    stepper: {
+      announcement: '{step}. lépés (összesen {total})',
+      label: 'előrehaladás'
     },
     table: {
       noData: 'Nincs adat'
     },
     toast: {
       close: 'Bezárás'
+    },
+    toaster: {
+      label: 'Értesítés',
+      viewport: 'Értesítések ({hotkey})'
     }
   }
 })

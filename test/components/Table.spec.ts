@@ -1,4 +1,4 @@
-import { h, ref, computed } from 'vue'
+import { h, ref, computed, readonly } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { flushPromises } from '@vue/test-utils'
@@ -7,6 +7,7 @@ import { renderEach } from '../component-render'
 import { UCheckbox, UButton, UBadge, UDropdownMenu } from '#components'
 import Table from '../../src/runtime/components/Table.vue'
 import type { TableColumn, TableRow } from '../../src/runtime/components/Table.vue'
+import type { Virtualizer } from '@tanstack/vue-virtual'
 import theme from '#build/ui/table'
 
 async function triggerKeydown(element: Element, init: KeyboardEventInit) {
@@ -172,6 +173,23 @@ describe('Table', () => {
 
   const props = { data }
 
+  const groupedHeaderColumns: TableColumn<typeof data[number]>[] = [
+    { accessorKey: 'id', header: 'ID' },
+    {
+      header: 'Payment',
+      columns: [
+        { accessorKey: 'email', header: 'Email' },
+        {
+          header: 'Details',
+          columns: [
+            { accessorKey: 'status', header: 'Status' },
+            { accessorKey: 'amount', header: 'Amount' }
+          ]
+        }
+      ]
+    }
+  ]
+
   renderEach(Table, [
     // Props
     ['with data', { props }],
@@ -181,6 +199,7 @@ describe('Table', () => {
     ['with columns', { props: { ...props, columns } }],
     ['with sticky', { props: { ...props, sticky: true } }],
     ['with loading', { props: { ...props, loading: true } }],
+    ['with loading without data', { props: { columns, loading: true } }],
     ...loadingColors.map((loadingColor: string) => [`with loading color ${loadingColor}`, { props: { ...props, loading: true, loadingColor } }]),
     ...loadingAnimations.map((loadingAnimation: string) => [`with loading animation ${loadingAnimation}`, { props: { ...props, loading: true, loadingAnimation } }]),
     ['with meta prop', { props: { ...props, meta: { class: { tr: 'custom-row-class' }, style: { tr: { backgroundColor: 'lightgray' } } } } }],
@@ -204,6 +223,76 @@ describe('Table', () => {
     ['with body-top slot', { props, slots: { 'body-top': () => 'Body top slot' } }],
     ['with body-bottom slot', { props, slots: { 'body-bottom': () => 'Body bottom slot' } }]
   ])
+
+  it('merges grouped headers with different depths', async () => {
+    const wrapper = await mountSuspended(Table<typeof data[number]>, {
+      props: { data, columns: groupedHeaderColumns },
+      slots: { 'id-header': 'Custom ID' }
+    })
+
+    const rows = wrapper.findAll('thead tr[data-slot="tr"]')
+    expect(rows.map(row => row.findAll('th').map(th => th.text()))).toEqual([
+      ['Custom ID', 'Payment'],
+      ['Email', 'Details'],
+      ['Status', 'Amount']
+    ])
+    expect(rows[0]!.findAll('th')[0]!.attributes('rowspan')).toBe('3')
+    expect(rows[0]!.findAll('th')[1]!.attributes('colspan')).toBe('3')
+    expect(rows[1]!.findAll('th')[0]!.attributes('rowspan')).toBe('2')
+    expect(rows[1]!.findAll('th')[1]!.attributes('colspan')).toBe('2')
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('updates merged headers when columns are hidden', async () => {
+    const wrapper = await mountSuspended(Table<typeof data[number]>, {
+      props: { data, columns: groupedHeaderColumns }
+    })
+
+    await wrapper.setProps({ columnVisibility: { status: false, amount: false } })
+
+    const rows = wrapper.findAll('thead tr[data-slot="tr"]')
+    expect(rows.map(row => row.findAll('th').map(th => th.text()))).toEqual([
+      ['ID', 'Payment'],
+      ['Email']
+    ])
+    expect(rows[0]!.find('th').attributes('rowspan')).toBe('2')
+    expect(rows[0]!.findAll('th')[1]!.attributes('colspan')).toBeUndefined()
+
+    await wrapper.setProps({ columnVisibility: { email: false, status: false, amount: false } })
+
+    expect(wrapper.findAll('thead th').map(th => th.text())).toEqual(['ID'])
+    expect(wrapper.find('thead th').attributes('rowspan')).toBeUndefined()
+
+    await wrapper.setProps({ columnVisibility: {} })
+
+    expect(wrapper.find('thead th').attributes('rowspan')).toBe('3')
+    expect(wrapper.findAll('thead th')).toHaveLength(6)
+  })
+
+  it('keeps merged headers aligned when columns are reordered and pinned', async () => {
+    const wrapper = await mountSuspended(Table<typeof data[number]>, {
+      props: {
+        data,
+        columns: groupedHeaderColumns,
+        columnOrder: ['id', 'amount', 'email', 'status'],
+        columnPinning: { left: [], right: ['id'] }
+      }
+    })
+
+    const rows = wrapper.findAll('thead tr[data-slot="tr"]')
+    expect(rows.map(row => row.findAll('th').map(th => th.text()))).toEqual([
+      ['Payment', 'ID'],
+      ['Details', 'Email', 'Details'],
+      ['Amount', 'Status']
+    ])
+    const idTh = rows[0]!.findAll('th')[1]!
+    expect(idTh.attributes('rowspan')).toBe('3')
+    expect(idTh.attributes('data-pinned')).toBe('right')
+    expect(rows[1]!.findAll('th')[1]!.attributes('rowspan')).toBe('2')
+    expect(wrapper.find('tbody tr').findAll('td').map(td => td.text())).toEqual([
+      '316', 'ken99@yahoo.com', 'success', 'm5gr84i9'
+    ])
+  })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Table, {
@@ -432,7 +521,7 @@ describe('Table', () => {
     expect(visibleThs[0]!.attributes('aria-sort')).toBe('descending')
   })
 
-  it('does not set aria-sort on footer or placeholder th elements', async () => {
+  it('sets aria-sort on merged headers but not footer th elements', async () => {
     const groupedColumns: TableColumn<typeof data[number]>[] = [
       { header: 'Group', columns: [{ accessorKey: 'id', header: 'Id', footer: 'Id total', enableSorting: true }] },
       { accessorKey: 'email', header: 'Email', enableSorting: true }
@@ -442,10 +531,11 @@ describe('Table', () => {
       props: { data, columns: groupedColumns as any, sorting: [{ id: 'email', desc: false }] }
     })
 
-    const [, emailPlaceholderTh] = wrapper.findAll('thead th')
-    expect(emailPlaceholderTh!.attributes('aria-sort')).toBeUndefined()
-    // The real email header sits on the second header row and does carry the attribute.
-    expect(wrapper.findAll('thead tr')[1]!.findAll('th')[1]!.attributes('aria-sort')).toBe('ascending')
+    const [, emailTh] = wrapper.findAll('thead th')
+    expect(emailTh!.text()).toBe('Email')
+    expect(emailTh!.attributes('rowspan')).toBe('2')
+    expect(emailTh!.attributes('aria-sort')).toBe('ascending')
+    expect(wrapper.findAll('thead tr')[1]!.findAll('th').map(th => th.text())).toEqual(['Id'])
 
     const footerThs = wrapper.findAll('tfoot th')
     expect(footerThs.length).toBeGreaterThan(0)
@@ -476,6 +566,46 @@ describe('Table', () => {
     const [actionsTh, idTh] = defaultColumnWrapper.findAll('th')
     expect(actionsTh!.attributes('aria-sort')).toBeUndefined()
     expect(idTh!.attributes('aria-sort')).toBe('none')
+  })
+
+  describe('defaultColumn', () => {
+    const defaultColumn = {
+      header: ({ column }: any) => `H:${column.id}`,
+      cell: ({ getValue }: any) => `C:${getValue()}`
+    }
+
+    it('applies cell and header with explicit columns', async () => {
+      const wrapper = await mountSuspended(Table, {
+        props: { data: [{ id: 1 }], columns: [{ accessorKey: 'id' }], defaultColumn }
+      })
+
+      expect(wrapper.find('th').text()).toBe('H:id')
+      expect(wrapper.find('td').text()).toBe('C:1')
+    })
+
+    it('applies header with auto-generated columns', async () => {
+      const wrapper = await mountSuspended(Table, {
+        props: { data: [{ id: 1 }], defaultColumn: { header: defaultColumn.header } }
+      })
+
+      expect(wrapper.find('th').text()).toBe('H:id')
+    })
+
+    it('applies cell with auto-generated columns', async () => {
+      const wrapper = await mountSuspended(Table, {
+        props: { data: [{ id: 1 }], defaultColumn: { cell: defaultColumn.cell } }
+      })
+
+      expect(wrapper.find('td').text()).toBe('C:1')
+    })
+
+    it('lets a column\'s own cell win over defaultColumn', async () => {
+      const wrapper = await mountSuspended(Table, {
+        props: { data: [{ id: 1 }], columns: [{ accessorKey: 'id', cell: () => 'own' }], defaultColumn }
+      })
+
+      expect(wrapper.find('td').text()).toBe('own')
+    })
   })
 
   it('reactive columns', async () => {
@@ -536,5 +666,175 @@ describe('Table', () => {
     })
 
     expect(expanded.findAll('td').find(td => td.text() === 'Expanded slot')?.attributes('colspan')).toBe(visibleColumns)
+  })
+
+  it('accepts readonly data', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: { data: readonly(data) }
+    })
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(data.length)
+  })
+
+  it('shows the loading row instead of the empty one while loading without data', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: { columns: columns as any, loading: true, empty: 'There is no data' }
+    })
+
+    expect(wrapper.find('[data-slot="loading"]').text()).toBe('')
+    expect(wrapper.find('[data-slot="empty"]').exists()).toBe(false)
+
+    await wrapper.setProps({ loading: false })
+
+    expect(wrapper.find('[data-slot="loading"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="empty"]').text()).toBe('There is no data')
+  })
+
+  it.each([
+    ['default index attribute', undefined, 'data-index'],
+    ['custom index attribute', 'data-row-index', 'data-row-index']
+  ])('measures virtualized rows with %s', async (_name: string, indexAttribute: string | undefined, attribute: string) => {
+    const measureElement = vi.fn(() => 50)
+
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data,
+        // jsdom has no layout, so give the virtualizer a viewport to render rows into
+        virtualize: { observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }), measureElement, indexAttribute }
+      },
+      attachTo: document.body
+    })
+    await flushPromises()
+
+    const rows = wrapper.findAll(`tbody tr[${attribute}]`)
+
+    expect(rows.length).toBe(data.length)
+    expect(rows.map(row => row.attributes(attribute))).toEqual(data.map((_, index) => String(index)))
+    expect(rows.every(row => !row.attributes('style')?.includes('height'))).toBe(true)
+    expect(measureElement).toHaveBeenCalled()
+
+    wrapper.unmount()
+  })
+
+  it.each([
+    ['default item key', false],
+    ['custom item key', true]
+  ])('keeps measured heights with their rows when sorting virtualized rows with %s', async (_name: string, customKey: boolean) => {
+    // Give each row its own height, read from the id it renders
+    const heights = Object.fromEntries(data.map((row, index) => [row.id, 40 + index * 10]))
+    const measureElement = (el: Element) => heights[data.find(row => el.textContent?.includes(row.id))!.id]!
+    const sorted = data.map((row, index) => ({ ...row, index })).sort((a, b) => b.amount - a.amount)
+    // A custom key with a stable reference that reads the current order
+    let order = data.map((_, index) => index)
+    const getItemKey = customKey ? (index: number) => `key-${order[index]}` : undefined
+    let virtualizer: Virtualizer<Element, Element> | undefined
+
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data,
+        virtualize: {
+          observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }),
+          measureElement,
+          getItemKey,
+          onChange: (instance) => {
+            virtualizer = instance
+          }
+        }
+      },
+      attachTo: document.body
+    })
+    await flushPromises()
+
+    order = sorted.map(row => row.index)
+    await wrapper.setProps({ sorting: [{ id: 'amount', desc: true }] })
+    await flushPromises()
+
+    const items = virtualizer!.getVirtualItems()
+
+    expect(items.map(item => item.key)).toEqual(sorted.map(row => customKey ? `key-${row.index}` : String(row.index)))
+    expect(items.map(item => item.size)).toEqual(sorted.map(row => heights[row.id]))
+
+    wrapper.unmount()
+  })
+
+  it.each([
+    ['default measurement', undefined, 40],
+    ['custom measurement', (el: Element) => el.hasAttribute('data-index') ? 30 : 0, 30]
+  ])('measures the expanded row along with its virtualized row with %s', async (_name: string, measureElement: ((el: Element) => number) | undefined, rowHeight: number) => {
+    // happy-dom has no layout: rows are 40px tall, expanded rows 100px
+    const offsetHeight = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.tagName !== 'TR' ? 0 : this.hasAttribute('data-index') ? 40 : 100
+    })
+    let virtualizer: Virtualizer<Element, Element> | undefined
+
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data,
+        expanded: { 0: true },
+        virtualize: {
+          observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }),
+          measureElement,
+          onChange: (instance) => {
+            virtualizer = instance
+          }
+        }
+      },
+      slots: { expanded: () => 'Expanded slot' },
+      attachTo: document.body
+    })
+    await flushPromises()
+
+    const sizes = () => virtualizer!.getVirtualItems().map(item => item.size - rowHeight)
+
+    expect(sizes()).toEqual([100, 0, 0, 0, 0])
+
+    await wrapper.setProps({ expanded: { 2: true } })
+    await flushPromises()
+
+    expect(sizes()).toEqual([0, 0, 100, 0, 0])
+
+    await wrapper.setProps({ expanded: {} })
+    await flushPromises()
+
+    expect(sizes()).toEqual([0, 0, 0, 0, 0])
+
+    wrapper.unmount()
+    offsetHeight.mockRestore()
+  })
+
+  it('does not re-render virtualized rows when the visible range is unchanged', async () => {
+    const renderCell = vi.fn(() => 'cell')
+    let onScroll: ((offset: number, isScrolling: boolean) => void) | undefined
+    let virtualizer: Virtualizer<Element, Element> | undefined
+
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data,
+        virtualize: {
+          observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }),
+          observeElementOffset: (_, cb) => {
+            onScroll = cb
+          },
+          onChange: (instance) => {
+            virtualizer = instance
+          }
+        }
+      },
+      slots: { 'id-cell': renderCell },
+      attachTo: document.body
+    })
+    await flushPromises()
+
+    const range = virtualizer!.getVirtualItems().map(item => item.index)
+    renderCell.mockClear()
+
+    // Starting to scroll notifies the virtualizer's listeners without changing the rendered rows
+    onScroll!(5, true)
+    await flushPromises()
+
+    expect(virtualizer!.getVirtualItems().map(item => item.index)).toEqual(range)
+    expect(renderCell).not.toHaveBeenCalled()
+
+    wrapper.unmount()
   })
 })

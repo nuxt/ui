@@ -16,7 +16,10 @@ const props = withDefaults(defineProps<Omit<PageHeroProps, 'ui'> & {
   orientation: 'horizontal'
 })
 
-const slots = defineSlots<PageHeroSlots>()
+const slots = defineSlots<PageHeroSlots & {
+  /** A muted line under the links. */
+  caption?(): any
+}>()
 
 const heroProps = reactiveOmit(props, 'badge', 'lead', 'accent', 'breakLine')
 
@@ -26,9 +29,10 @@ const badge = computed(() => (typeof props.badge === 'string' ? { label: props.b
 // The library hero's slots pass through, only the ones given: forwarding a
 // slot that isn't there would still count as one for UPageHero and render
 // its wrapper. `top` and `bottom` are wrapped below, `headline` and `title`
-// only when the badge or the two-tone title doesn't take them.
+// only when the badge or the two-tone title doesn't take them, `caption` is
+// our own.
 const forwarded = computed(() => Object.keys(slots).filter(name =>
-  !['top', 'bottom'].includes(name)
+  !['top', 'bottom', 'caption'].includes(name)
   && !(name === 'headline' && badge.value)
   && !(name === 'title' && (props.lead || props.accent))
 ) as (keyof PageHeroSlots)[])
@@ -59,8 +63,10 @@ const twinkles = TWINKLES.map(([col, row], index) => ({
 // computed: `slots` isn't reactive, so there would be nothing to recompute.
 const ui = {
   // the top padding sits on the root: the container's own responsive padding
-  // is zeroed per breakpoint, and a `pt` there would lose to the theme's `py`
-  root: 'overflow-hidden border-b border-default pt-14 sm:pt-22',
+  // is zeroed per breakpoint, and a `pt` there would lose to the theme's `py`.
+  // A short desktop screen (1080p at 125%) gets the phone's padding, so
+  // the content under the hero shows above the fold.
+  root: 'overflow-hidden border-b border-default pt-14 sm:pt-22 lg:[@media(max-height:820px)]:pt-14',
   // the second column only exists for a default slot: without one the text
   // keeps the width, and the placeholder that would fill it gets no gap
   container: ['py-0 sm:py-0 lg:py-0', slots.default ? 'gap-8 sm:gap-y-8 lg:gap-x-9' : 'gap-0 sm:gap-0 lg:grid-cols-1'],
@@ -117,6 +123,18 @@ const ui = {
       {{ leadText }}<br v-if="breakLine"><span class="text-primary font-semibold">{{ accent }}</span>
     </template>
 
+    <!-- the library hero's footer only holds the links, so the caption
+         takes it over and lays the same buttons out above itself -->
+    <template v-if="slots.caption && !slots.footer" #footer>
+      <div v-if="links?.length" data-slot="links" class="flex flex-wrap gap-x-3 gap-y-3">
+        <UButton v-for="(link, index) in links" :key="index" size="xl" v-bind="link" />
+      </div>
+
+      <div class="mt-6 text-xs text-muted">
+        <slot name="caption" />
+      </div>
+    </template>
+
     <template v-for="name in forwarded" #[name]="slotProps">
       <slot :name="name" v-bind="slotProps ?? {}" />
     </template>
@@ -124,7 +142,7 @@ const ui = {
     <template #bottom>
       <slot name="bottom" />
 
-      <div class="h-14 sm:h-22" />
+      <div class="h-14 sm:h-22 lg:[@media(max-height:820px)]:h-14" />
     </template>
   </UPageHero>
 </template>
@@ -133,12 +151,10 @@ const ui = {
 /* A vivid primary has a chroma around 0.2 in oklch, black and white have
    none: both alphas follow it from a floor, so a colored theme keeps about
    the 15% wash it had and a mono theme gets a hint of one rather than a
-   gray band. `min()` rather than `calc()`: an alpha is capped at 1 anyway and
-   cssnano's calc pass can't parse the `c` channel keyword, it warns on each
-   build. */
+   gray band. */
 .horizon {
-  --horizon-glow: oklch(from var(--ui-primary) l c h / min(0.06 + c * 0.45, 1));
-  --horizon-line: oklch(from var(--ui-primary) l c h / min(0.35 + c * 3, 1));
+  --horizon-glow: oklch(from var(--ui-primary) l c h / calc(0.06 + c * 0.45));
+  --horizon-line: oklch(from var(--ui-primary) l c h / calc(0.35 + c * 3));
 }
 
 .twinkle {

@@ -16,23 +16,39 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Bağla'
     },
+    breadcrumb: {
+      label: 'naviqasiya yolu'
+    },
     calendar: {
+      label: 'Tədbir tarixi',
+      monthPicker: 'Ay seçimi',
       nextMonth: 'Növbəti ay',
       nextYear: 'Növbəti il',
       prevMonth: 'Əvvəlki ay',
-      prevYear: 'Əvvəlki il'
+      prevYear: 'Əvvəlki il',
+      yearPicker: 'İl seçimi'
     },
     carousel: {
       dots: 'Göstərmək üçün slayd seçin',
-      goto: 'Slayd {slide} keç',
+      goto: '{slide} nömrəli slayda keç',
       next: 'Növbəti',
-      prev: 'Əvvəlki'
+      prev: 'Əvvəlki',
+      roledescription: 'karusel',
+      slide: 'slayd'
+    },
+    chatAttachment: {
+      uploading: 'Yüklənir',
+      error: 'Yükləmə alınmadı'
     },
     chatMessages: {
       autoScroll: 'Aşağı sürüşdür'
     },
     chatPrompt: {
-      placeholder: 'Buraya mesajınızı yazın…'
+      placeholder: 'Buraya mesajınızı yazın…',
+      queue: 'Növbədəki mesajlar',
+      sendNow: 'İndi göndər',
+      edit: 'Redaktə et',
+      remove: 'Sil'
     },
     chatPromptSubmit: {
       label: 'Göndər',
@@ -56,7 +72,8 @@ export default defineLocale<Messages>({
       close: 'Bağla',
       noData: 'Məlumat yoxdur',
       noMatch: 'Uyğun məlumat tapılmadı',
-      placeholder: 'Əmr daxil edin və ya axtarın…'
+      placeholder: 'Əmr daxil edin və ya axtarın…',
+      results: 'Nəticələr'
     },
     contentSearch: {
       links: 'Bağlantılar',
@@ -90,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Bağla'
     },
+    editorEmojiMenu: {
+      label: 'Emojilər'
+    },
+    editorMentionMenu: {
+      label: 'İstinadlar'
+    },
+    editorSuggestionMenu: {
+      label: 'Təkliflər'
+    },
     error: {
       clear: 'Ana səhifəyə qayıt'
     },
@@ -100,14 +126,38 @@ export default defineLocale<Messages>({
       close: 'Menyunu bağla',
       open: 'Menyunu aç'
     },
+    inputDate: {
+      day: 'gün',
+      dayPeriod: 'AM/PM',
+      empty: 'Boş',
+      era: 'era',
+      hour: 'saat',
+      minute: 'dəqiqə',
+      month: 'ay',
+      second: 'saniyə',
+      timeZoneName: 'saat qurşağı',
+      year: 'il'
+    },
     inputMenu: {
       create: '"{label}" yarat',
       noData: 'Məlumat yoxdur',
-      noMatch: 'Uyğun məlumat tapılmadı'
+      noMatch: 'Uyğun məlumat tapılmadı',
+      trigger: 'Seçimləri göstər'
     },
     inputNumber: {
       decrement: 'Azalt',
-      increment: 'Artır'
+      increment: 'Artır',
+      roledescription: 'rəqəm sahəsi'
+    },
+    inputRating: {
+      rate: '{length} üzərindən {value} qiymət ver'
+    },
+    inputTime: {
+      dayPeriod: 'AM/PM',
+      hour: 'saat',
+      minute: 'dəqiqə',
+      second: 'saniyə',
+      timeZoneName: 'saat qurşağı'
     },
     listbox: {
       noData: 'Məlumat yoxdur',
@@ -119,24 +169,30 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'İlk səhifə',
+      label: 'səhifələmə',
       last: 'Son səhifə',
       next: 'Növbəti səhifə',
       page: 'Səhifə {page}',
       prev: 'Əvvəlki səhifə'
+    },
+    pinInput: {
+      input: 'PIN kod, simvol {index} / {length}'
     },
     pricingTable: {
       caption: 'Qiymət planlarının müqayisəsi'
     },
     prose: {
       codeCollapse: {
-        closeText: 'Daralt',
-        name: 'kod',
-        openText: 'Genişlət'
+        closeText: 'daralt',
+        label: '{name} {text}',
+        name: 'Kodu',
+        openText: 'genişlət'
       },
       collapsible: {
-        closeText: 'Gizlət',
-        name: 'xüsusiyyətlər',
-        openText: 'Göstər'
+        closeText: 'gizlət',
+        label: '{name} {text}',
+        name: 'Xüsusiyyətləri',
+        openText: 'göstər'
       },
       pre: {
         copy: 'Kodu buferə kopyala'
@@ -148,7 +204,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Bağla',
-      toggle: 'Dəyişdir'
+      toggle: 'Aç/bağla'
     },
     selectMenu: {
       create: '"{label}" yarat',
@@ -156,14 +212,31 @@ export default defineLocale<Messages>({
       noMatch: 'Uyğun məlumat tapılmadı',
       search: 'Axtar…'
     },
+    skeleton: {
+      label: 'yüklənir'
+    },
     slideover: {
       close: 'Bağla'
+    },
+    slider: {
+      max: 'Maksimum',
+      min: 'Minimum',
+      thumb: 'Tutacaq',
+      value: 'Dəyər {index} / {total}'
+    },
+    stepper: {
+      announcement: 'Addım {step} / {total}',
+      label: 'irəliləyiş'
     },
     table: {
       noData: 'Məlumat yoxdur'
     },
     toast: {
       close: 'Bağla'
+    },
+    toaster: {
+      label: 'Bildiriş',
+      viewport: 'Bildirişlər ({hotkey})'
     }
   }
 })
