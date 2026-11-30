@@ -1,4 +1,4 @@
-import { describe, it, expect, test } from 'vitest'
+import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -126,6 +126,7 @@ describe('DropdownMenu', () => {
     ['with descriptionKey', { props: { ...props, descriptionKey: 'description' } }],
     ['with disabled', { props: { ...props, disabled: true } }],
     ['with arrow', { props: { ...props, arrow: true } }],
+    ['with unmountOnHide', { props: { ...props, open: false, unmountOnHide: false } }],
     ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ['with externalIcon', { props: { ...props, externalIcon: 'i-lucide-external-link' } }],
     ['without externalIcon', { props: { ...props, externalIcon: false } }],
@@ -142,6 +143,29 @@ describe('DropdownMenu', () => {
     ['with item-trailing slot', { props, slots: { 'item-trailing': () => 'Item trailing slot' } }],
     ['with custom slot', { props, slots: { custom: () => 'Custom slot' } }]
   ])
+
+  it.each([
+    [true, false],
+    [false, true]
+  ])('with unmountOnHide %s keeps the content mounted after closing: %s', async (unmountOnHide, kept) => {
+    const wrapper = await mountSuspended(DropdownMenu, {
+      props: { ...props, unmountOnHide }
+    })
+
+    expect(wrapper.find('[data-slot="content"]').attributes('data-state')).toBe('open')
+
+    await wrapper.setProps({ open: false })
+
+    await vi.waitFor(() => {
+      const content = wrapper.find('[data-slot="content"]')
+      expect(content.exists()).toBe(kept)
+      if (kept) {
+        expect(content.attributes('data-state')).toBe('closed')
+        // `v-show` hides the popper wrapper around the content
+        expect((content.element.parentElement as HTMLElement).style.display).toBe('none')
+      }
+    })
+  })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(DropdownMenu, {
