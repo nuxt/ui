@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'өдөр',
       dayPeriod: 'AM/PM',
+      empty: 'Хоосон',
       era: 'эрин',
       hour: 'цаг',
       minute: 'минут',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
+      empty: 'Хоосон',
       hour: 'цаг',
       minute: 'минут',
       second: 'секунд',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Эхний хуудас',
+      label: 'хуудаслалт',
       last: 'Сүүлийн хуудас',
       next: 'Дараах хуудас',
       page: 'Хуудас {page}',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: '{total} утгын {index}-р утга'
     },
     stepper: {
+      announcement: '{total} алхмын {step}-р алхам',
       label: 'явц'
     },
     table: {

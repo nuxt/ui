@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: '日',
       dayPeriod: '午前/午後',
+      empty: '未入力',
       era: '時代',
       hour: '時',
       minute: '分',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: '午前/午後',
+      empty: '未入力',
       hour: '時',
       minute: '分',
       second: '秒',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: '最初のページ',
+      label: 'ページネーション',
       last: '最後のページ',
       next: '次のページ',
       page: '{page}ページ',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: '{total}個中{index}番目の値'
     },
     stepper: {
+      announcement: '{total}ステップ中{step}番目のステップ',
       label: '進捗'
     },
     table: {

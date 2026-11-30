@@ -139,6 +139,10 @@ const currentStep = computed(() => props.items?.[currentStepIndex.value])
 const hasNext = computed(() => currentStepIndex.value < props.items?.length - 1)
 const hasPrev = computed(() => currentStepIndex.value > 0)
 
+function announce(step: number, total: number) {
+  return t('stepper.announcement', { step, total })
+}
+
 defineExpose({
   next() {
     if (hasNext.value) {
@@ -163,6 +167,7 @@ defineExpose({
     v-model="rootStep"
     :orientation="props.orientation"
     :aria-label="t('stepper.label')"
+    :announce="announce"
     data-slot="root"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
   >

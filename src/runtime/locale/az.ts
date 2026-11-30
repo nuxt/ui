@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'gün',
       dayPeriod: 'AM/PM',
+      empty: 'Boş',
       era: 'era',
       hour: 'saat',
       minute: 'dəqiqə',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
+      empty: 'Boş',
       hour: 'saat',
       minute: 'dəqiqə',
       second: 'saniyə',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'İlk səhifə',
+      label: 'səhifələmə',
       last: 'Son səhifə',
       next: 'Növbəti səhifə',
       page: 'Səhifə {page}',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Dəyər {index} / {total}'
     },
     stepper: {
+      announcement: 'Addım {step} / {total}',
       label: 'irəliləyiş'
     },
     table: {

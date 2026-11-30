@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'Dag',
       dayPeriod: 'AM/PM',
+      empty: 'Eidel',
       era: 'Epoch',
       hour: 'Stonn',
       minute: 'Minutt',
@@ -153,6 +154,7 @@ export default defineLocale<Messages>({
     },
     inputTime: {
       dayPeriod: 'AM/PM',
+      empty: 'Eidel',
       hour: 'Stonn',
       minute: 'Minutt',
       second: 'Sekonn',
@@ -168,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Éischt Säit',
+      label: 'Säitennavigatioun',
       last: 'Lescht Säit',
       next: 'Nächst Säit',
       page: 'Säit {page}',
@@ -223,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Wäert {index} vu {total}'
     },
     stepper: {
+      announcement: 'Schrëtt {step} vu {total}',
       label: 'Fortschrëtt'
     },
     table: {
