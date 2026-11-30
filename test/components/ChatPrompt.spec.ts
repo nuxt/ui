@@ -109,9 +109,12 @@ describe('ChatPrompt', () => {
     wrapper.unmount()
   })
 
-  it('keeps `UChatPromptSubmit` on retry after an error with `error`', async () => {
+  it.each([
+    ['with `error`', { error: new Error('Error') }],
+    ['while disabled', { disabled: true }]
+  ])('keeps `UChatPromptSubmit` on retry after an error %s', async (_, props) => {
     const wrapper = await mountSuspended(ChatPrompt, {
-      props: { modelValue: 'Next question', status: 'error', error: new Error('Error') },
+      props: { modelValue: 'Next question', ...props },
       slots: { default: () => h(ChatPromptSubmit, { status: 'error' }) }
     })
 
