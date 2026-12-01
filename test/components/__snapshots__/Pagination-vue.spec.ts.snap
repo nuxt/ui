@@ -34,7 +34,7 @@ exports[`Pagination > renders with as correctly 1`] = `
 `;
 
 exports[`Pagination > renders with class correctly 1`] = `
-"<nav data-slot="pagination" class="relative">
+"<nav aria-label="pagination" data-slot="pagination" class="relative">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -67,7 +67,7 @@ exports[`Pagination > renders with class correctly 1`] = `
 `;
 
 exports[`Pagination > renders with defaultPage correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -100,7 +100,7 @@ exports[`Pagination > renders with defaultPage correctly 1`] = `
 `;
 
 exports[`Pagination > renders with disabled correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -133,7 +133,7 @@ exports[`Pagination > renders with disabled correctly 1`] = `
 `;
 
 exports[`Pagination > renders with ellipsis slot correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -166,7 +166,7 @@ exports[`Pagination > renders with ellipsis slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with ellipsisIcon correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -177,7 +177,7 @@ exports[`Pagination > renders with ellipsisIcon correctly 1`] = `
       <!--v-if--><span data-slot="button-label" class="truncate min-w-5 text-center">1</span>
       <!--v-if-->
     </button>
-    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="pagination-item" data-type="page" aria-label="Page 4" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" value="4">
@@ -190,7 +190,7 @@ exports[`Pagination > renders with ellipsisIcon correctly 1`] = `
       <!--v-if--><span data-slot="button-label" class="truncate min-w-5 text-center">6</span>
       <!--v-if-->
     </button>
-    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="pagination-item" data-type="page" aria-label="Page 10" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" value="10">
@@ -208,7 +208,7 @@ exports[`Pagination > renders with ellipsisIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with first slot correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1">First slot<button type="button" disabled="" data-slot="pagination-prev" aria-label="Previous page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -238,7 +238,7 @@ exports[`Pagination > renders with first slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with firstIcon correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -271,7 +271,7 @@ exports[`Pagination > renders with firstIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with item slot correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -289,7 +289,7 @@ exports[`Pagination > renders with item slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with itemsPerPage correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -322,7 +322,7 @@ exports[`Pagination > renders with itemsPerPage correctly 1`] = `
 `;
 
 exports[`Pagination > renders with last slot correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -352,7 +352,7 @@ exports[`Pagination > renders with last slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with lastIcon correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -385,7 +385,7 @@ exports[`Pagination > renders with lastIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral active variant ghost correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -418,7 +418,7 @@ exports[`Pagination > renders with neutral active variant ghost correctly 1`] = 
 `;
 
 exports[`Pagination > renders with neutral active variant link correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -451,7 +451,7 @@ exports[`Pagination > renders with neutral active variant link correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral active variant outline correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -484,7 +484,7 @@ exports[`Pagination > renders with neutral active variant outline correctly 1`] 
 `;
 
 exports[`Pagination > renders with neutral active variant soft correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -517,7 +517,7 @@ exports[`Pagination > renders with neutral active variant soft correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral active variant solid correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -550,7 +550,7 @@ exports[`Pagination > renders with neutral active variant solid correctly 1`] = 
 `;
 
 exports[`Pagination > renders with neutral active variant subtle correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -583,7 +583,7 @@ exports[`Pagination > renders with neutral active variant subtle correctly 1`] =
 `;
 
 exports[`Pagination > renders with neutral variant ghost correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -616,7 +616,7 @@ exports[`Pagination > renders with neutral variant ghost correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant link correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-muted hover:text-accent-default active:text-accent-default disabled:text-accent-muted aria-disabled:text-accent-muted [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -649,7 +649,7 @@ exports[`Pagination > renders with neutral variant link correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant outline correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -682,7 +682,7 @@ exports[`Pagination > renders with neutral variant outline correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant soft correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default bg-accent-soft hover:bg-accent-strong active:bg-accent-strong disabled:bg-accent-soft aria-disabled:bg-accent-soft [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -715,7 +715,7 @@ exports[`Pagination > renders with neutral variant soft correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant solid correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -748,7 +748,7 @@ exports[`Pagination > renders with neutral variant solid correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant subtle correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default ring ring-inset ring-accent-strong bg-accent-soft hover:bg-accent-strong active:bg-accent-strong disabled:bg-accent-soft aria-disabled:bg-accent-soft focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -781,7 +781,7 @@ exports[`Pagination > renders with neutral variant subtle correctly 1`] = `
 `;
 
 exports[`Pagination > renders with next slot correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -811,7 +811,7 @@ exports[`Pagination > renders with next slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with nextIcon correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -844,7 +844,7 @@ exports[`Pagination > renders with nextIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with page correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -877,7 +877,7 @@ exports[`Pagination > renders with page correctly 1`] = `
 `;
 
 exports[`Pagination > renders with prev slot correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -907,7 +907,7 @@ exports[`Pagination > renders with prev slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with prevIcon correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -940,7 +940,7 @@ exports[`Pagination > renders with prevIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary active variant ghost correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -973,7 +973,7 @@ exports[`Pagination > renders with primary active variant ghost correctly 1`] = 
 `;
 
 exports[`Pagination > renders with primary active variant link correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1006,7 +1006,7 @@ exports[`Pagination > renders with primary active variant link correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary active variant outline correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1039,7 +1039,7 @@ exports[`Pagination > renders with primary active variant outline correctly 1`] 
 `;
 
 exports[`Pagination > renders with primary active variant soft correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1072,7 +1072,7 @@ exports[`Pagination > renders with primary active variant soft correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary active variant solid correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1105,7 +1105,7 @@ exports[`Pagination > renders with primary active variant solid correctly 1`] = 
 `;
 
 exports[`Pagination > renders with primary active variant subtle correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1138,7 +1138,7 @@ exports[`Pagination > renders with primary active variant subtle correctly 1`] =
 `;
 
 exports[`Pagination > renders with primary variant ghost correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1171,7 +1171,7 @@ exports[`Pagination > renders with primary variant ghost correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant link correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-muted hover:text-accent-default active:text-accent-default disabled:text-accent-muted aria-disabled:text-accent-muted [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1204,7 +1204,7 @@ exports[`Pagination > renders with primary variant link correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant outline correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1237,7 +1237,7 @@ exports[`Pagination > renders with primary variant outline correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant soft correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-default bg-accent-soft hover:bg-accent-strong active:bg-accent-strong disabled:bg-accent-soft aria-disabled:bg-accent-soft [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1270,7 +1270,7 @@ exports[`Pagination > renders with primary variant soft correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant solid correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1303,7 +1303,7 @@ exports[`Pagination > renders with primary variant solid correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant subtle correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-default ring ring-inset ring-accent-strong bg-accent-soft hover:bg-accent-strong active:bg-accent-strong disabled:bg-accent-soft aria-disabled:bg-accent-soft focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1336,7 +1336,7 @@ exports[`Pagination > renders with primary variant subtle correctly 1`] = `
 `;
 
 exports[`Pagination > renders with showEdges correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1365,7 +1365,7 @@ exports[`Pagination > renders with showEdges correctly 1`] = `
       <!--v-if--><span data-slot="button-label" class="truncate min-w-5 text-center">7</span>
       <!--v-if-->
     </button>
-    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="pagination-item" data-type="page" aria-label="Page 10" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" value="10">
@@ -1383,7 +1383,7 @@ exports[`Pagination > renders with showEdges correctly 1`] = `
 `;
 
 exports[`Pagination > renders with siblingCount correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1394,7 +1394,7 @@ exports[`Pagination > renders with siblingCount correctly 1`] = `
       <!--v-if--><span data-slot="button-label" class="truncate min-w-5 text-center">1</span>
       <!--v-if-->
     </button>
-    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="pagination-item" data-type="page" aria-label="Page 4" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" value="4">
@@ -1407,7 +1407,7 @@ exports[`Pagination > renders with siblingCount correctly 1`] = `
       <!--v-if--><span data-slot="button-label" class="truncate min-w-5 text-center">6</span>
       <!--v-if-->
     </button>
-    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+    <div data-slot="pagination-ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="pagination-item" data-type="page" aria-label="Page 10" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" value="10">
@@ -1425,7 +1425,7 @@ exports[`Pagination > renders with siblingCount correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size lg correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1458,7 +1458,7 @@ exports[`Pagination > renders with size lg correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size md correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1491,7 +1491,7 @@ exports[`Pagination > renders with size md correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size sm correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-sm)] [--ui-control-py:var(--ui-control-py-sm)] [--ui-control-gap:var(--ui-control-gap-sm)] [--ui-control-icon-size:var(--ui-control-icon-size-sm)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1524,7 +1524,7 @@ exports[`Pagination > renders with size sm correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size xl correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-xl)] [--ui-control-py:var(--ui-control-py-xl)] [--ui-control-gap:var(--ui-control-gap-xl)] [--ui-control-icon-size:var(--ui-control-icon-size-xl)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1557,7 +1557,7 @@ exports[`Pagination > renders with size xl correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size xs correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1590,7 +1590,7 @@ exports[`Pagination > renders with size xs correctly 1`] = `
 `;
 
 exports[`Pagination > renders with total correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1623,7 +1623,7 @@ exports[`Pagination > renders with total correctly 1`] = `
 `;
 
 exports[`Pagination > renders with ui correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-3"><button type="button" disabled="" data-slot="pagination-first" aria-label="First page" class="font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default aria-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) rounded-full"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leadingIcon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1656,7 +1656,7 @@ exports[`Pagination > renders with ui correctly 1`] = `
 `;
 
 exports[`Pagination > renders without showControls correctly 1`] = `
-"<nav data-slot="pagination">
+"<nav aria-label="pagination" data-slot="pagination">
   <div data-slot="pagination-list" class="flex items-center gap-1">
     <!--v-if-->
     <!--v-if--><button type="button" data-slot="pagination-item" data-type="page" aria-label="Page 1" aria-current="page" data-selected="true" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" value="1">

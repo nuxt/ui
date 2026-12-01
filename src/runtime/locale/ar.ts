@@ -131,6 +131,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'اليوم',
       dayPeriod: 'ص/م',
+      empty: 'فارغ',
       era: 'العصر',
       hour: 'الساعة',
       minute: 'الدقيقة',
@@ -170,6 +171,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'الصفحة الأولى',
+      label: 'ترقيم الصفحات',
       last: 'الصفحة الأخيرة',
       next: 'الصفحة التالية',
       page: 'الصفحة {page}',
@@ -225,6 +227,7 @@ export default defineLocale<Messages>({
       value: 'القيمة {index} من {total}'
     },
     stepper: {
+      announcement: 'الخطوة {step} من {total}',
       label: 'التقدم'
     },
     table: {

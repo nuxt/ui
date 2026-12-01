@@ -125,6 +125,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'day',
       dayPeriod: 'AM/PM',
+      empty: 'Empty',
       era: 'era',
       hour: 'hour',
       minute: 'minute',
@@ -164,6 +165,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'First page',
+      label: 'pagination',
       last: 'Last page',
       next: 'Next page',
       page: 'Page {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Value {index} of {total}'
     },
     stepper: {
+      announcement: 'Step {step} of {total}',
       label: 'progress'
     },
     table: {

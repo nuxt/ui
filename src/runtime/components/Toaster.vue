@@ -7,7 +7,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type Toaster = ComponentConfig<typeof theme, AppConfig, 'toaster'>
 
-export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager'> {
+export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager' | 'disableHoverPause' | 'disableWindowBlurPause'> {
   /**
    * The position on the screen to display the toasts.
    * @defaultValue 'bottom-right'

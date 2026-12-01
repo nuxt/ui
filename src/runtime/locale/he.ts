@@ -131,6 +131,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'יום',
       dayPeriod: 'לפנה״צ/אחה״צ',
+      empty: 'ריק',
       era: 'תקופה',
       hour: 'שעה',
       minute: 'דקה',
@@ -170,6 +171,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'עמוד ראשון',
+      label: 'עימוד',
       last: 'עמוד אחרון',
       next: 'העמוד הבא',
       page: 'עמוד {page}',
@@ -225,6 +227,7 @@ export default defineLocale<Messages>({
       value: 'ערך {index} מתוך {total}'
     },
     stepper: {
+      announcement: 'שלב {step} מתוך {total}',
       label: 'התקדמות'
     },
     table: {

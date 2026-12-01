@@ -125,6 +125,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'diena',
       dayPeriod: 'AM/PM',
+      empty: 'Tukšs',
       era: 'ēra',
       hour: 'stunda',
       minute: 'minūte',
@@ -164,6 +165,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Pirmā lapa',
+      label: 'lapošana',
       last: 'Pēdējā lapa',
       next: 'Nākamā lapa',
       page: 'Lapa {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Vērtība {index} no {total}'
     },
     stepper: {
+      announcement: 'Solis {step} no {total}',
       label: 'norise'
     },
     table: {

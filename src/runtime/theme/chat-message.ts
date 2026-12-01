@@ -67,7 +67,7 @@ export default defineTheme({
     compact: true,
     actions: true,
     class: {
-      container: 'pb-8'
+      container: '[&:has(>[data-slot=chat-message-body]>[data-slot=chat-message-actions]:not(:empty))]:pb-8'
     }
   }, {
     variant: ['solid', 'outline', 'soft', 'subtle'],

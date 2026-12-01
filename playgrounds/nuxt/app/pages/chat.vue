@@ -12,7 +12,7 @@ const input = ref('')
 const files = ref<File[]>([])
 const queue = ref<ChatPromptQueueItem[]>([])
 
-const { messages, status, error, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
+const { messages, status, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
   sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
   onError(error) {
     let message = error.message
@@ -270,7 +270,6 @@ function generateMessages() {
           v-model:queue="queue"
           accept="image/*,application/pdf"
           :status="status"
-          :error="error"
           variant="subtle"
           @submit="onSubmit"
           @send="onSend"

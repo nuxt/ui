@@ -131,6 +131,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ڕۆژ',
       dayPeriod: 'AM/PM',
+      empty: 'بەتاڵ',
       era: 'سەردەم',
       hour: 'کاتژمێر',
       minute: 'خولەک',
@@ -170,6 +171,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'پەڕەی یەکەم',
+      label: 'پەڕەبەندی',
       last: 'پەڕەی کۆتایی',
       next: 'پەڕەی دواتر',
       page: 'پەڕە {page}',
@@ -225,6 +227,7 @@ export default defineLocale<Messages>({
       value: 'بەهای {index} لە {total}'
     },
     stepper: {
+      announcement: 'هەنگاوی {step} لە {total}',
       label: 'پێشکەوتن'
     },
     table: {

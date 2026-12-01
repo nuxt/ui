@@ -356,14 +356,6 @@ function onTriggerClick(open: boolean) {
   }
 }
 
-function onCloseAutoFocus(event: Event) {
-  // Keep the focus where it was moved on select instead of restoring it to the trigger after the close animation.
-  const activeElement = document.activeElement
-  if (activeElement && activeElement !== document.body && !(event.target as HTMLElement).contains(activeElement)) {
-    event.preventDefault()
-  }
-}
-
 const viewportRef = useTemplateRef('viewportRef')
 
 defineExpose({
@@ -423,7 +415,7 @@ defineExpose({
 
     <SelectPortal v-bind="portalProps">
       <FieldGroupReset>
-        <SelectContent data-slot="select-content" :class="ui.content({ class: props.ui?.content })" v-bind="contentProps" @close-auto-focus="onCloseAutoFocus">
+        <SelectContent data-slot="select-content" :class="ui.content({ class: props.ui?.content })" v-bind="contentProps">
           <slot name="content-top" />
 
           <component :is="isItemAligned ? SelectViewport : 'div'" ref="viewportRef" role="presentation" data-slot="select-viewport" :class="ui.viewport({ class: props.ui?.viewport })">

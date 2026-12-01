@@ -130,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'den',
       dayPeriod: 'AM/PM',
+      empty: 'Prázdné',
       era: 'letopočet',
       hour: 'hodina',
       minute: 'minuta',
@@ -169,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'První stránka',
+      label: 'stránkování',
       last: 'Poslední stránka',
       next: 'Další stránka',
       page: 'Stránka {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Hodnota {index} z {total}'
     },
     stepper: {
+      announcement: 'Krok {step} z {total}',
       label: 'průběh'
     },
     table: {

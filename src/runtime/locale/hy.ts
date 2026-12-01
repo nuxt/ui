@@ -130,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'օր',
       dayPeriod: 'AM/PM',
+      empty: 'Դատարկ',
       era: 'դարաշրջան',
       hour: 'ժամ',
       minute: 'րոպե',
@@ -169,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Առաջին էջ',
+      label: 'էջավորում',
       last: 'Վերջին էջ',
       next: 'Հաջորդ էջ',
       page: 'Էջ {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Արժեք {index}՝ {total}-ից'
     },
     stepper: {
+      announcement: 'Քայլ {step}՝ {total}-ից',
       label: 'առաջընթաց'
     },
     table: {

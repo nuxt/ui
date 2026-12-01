@@ -130,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'diena',
       dayPeriod: 'AM/PM',
+      empty: 'Tuščia',
       era: 'era',
       hour: 'valanda',
       minute: 'minutė',
@@ -169,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Pirmas puslapis',
+      label: 'puslapiavimas',
       last: 'Paskutinis puslapis',
       next: 'Kitas puslapis',
       page: 'Puslapis {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Reikšmė {index} iš {total}'
     },
     stepper: {
+      announcement: '{step} žingsnis iš {total}',
       label: 'eiga'
     },
     table: {

@@ -130,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dag',
       dayPeriod: 'AM/PM',
+      empty: 'Leeg',
       era: 'tijdperk',
       hour: 'uur',
       minute: 'minuut',
@@ -169,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Eerste pagina',
+      label: 'paginering',
       last: 'Laatste pagina',
       next: 'Volgende pagina',
       page: 'Pagina {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Waarde {index} van {total}'
     },
     stepper: {
+      announcement: 'Stap {step} van {total}',
       label: 'voortgang'
     },
     table: {

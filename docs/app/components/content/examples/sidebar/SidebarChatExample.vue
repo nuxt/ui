@@ -22,7 +22,7 @@ const initialMessages: UIMessage[] = [{
   parts: [{ type: 'text', text: 'Nuxt UI is a Vue component library built on Reka UI, Tailwind CSS, and Tailwind Variants. It provides 125+ accessible components for building modern web apps.' }]
 }]
 
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   messages: initialMessages
 })
 
@@ -102,7 +102,6 @@ const ui = {
         <UChatPrompt
           v-model="input"
           :status="status"
-          :error="error"
           :autofocus="false"
           variant="subtle"
           size="sm"

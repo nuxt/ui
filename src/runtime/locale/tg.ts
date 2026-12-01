@@ -130,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'рӯз',
       dayPeriod: 'AM/PM',
+      empty: 'Холӣ',
       era: 'давра',
       hour: 'соат',
       minute: 'дақиқа',
@@ -169,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Саҳифаи аввал',
+      label: 'саҳифабандӣ',
       last: 'Саҳифаи охирин',
       next: 'Саҳифаи баъдӣ',
       page: 'Саҳифаи {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Қимати {index} аз {total}'
     },
     stepper: {
+      announcement: 'Қадами {step} аз {total}',
       label: 'пешрафт'
     },
     table: {

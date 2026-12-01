@@ -125,6 +125,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'วัน',
       dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
+      empty: 'ว่าง',
       era: 'สมัย',
       hour: 'ชั่วโมง',
       minute: 'นาที',
@@ -164,6 +165,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'หน้าแรก',
+      label: 'การแบ่งหน้า',
       last: 'หน้าสุดท้าย',
       next: 'หน้าต่อไป',
       page: 'หน้า {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'ค่าที่ {index} จาก {total}'
     },
     stepper: {
+      announcement: 'ขั้นตอนที่ {step} จาก {total}',
       label: 'ความคืบหน้า'
     },
     table: {

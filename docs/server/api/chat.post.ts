@@ -1,10 +1,16 @@
-import { defineEventHandler, readBody } from 'nuxt/server'
+import { defineEventHandler, readBody, createError } from 'nuxt/server'
 import type { UIMessage } from 'ai'
 import { streamText, convertToModelMessages, toUIMessageStream, createUIMessageStreamResponse } from 'ai'
 import type { GatewayProviderOptions } from '@ai-sdk/gateway'
+import { checkBotId } from 'botid/server'
 import { getChatUser } from '../utils/chatUser'
 
 export default defineEventHandler(async (event) => {
+  const { isBot } = await checkBotId()
+  if (isBot) {
+    throw createError({ status: 403, message: 'Forbidden' })
+  }
+
   const { messages } = await readBody<{ messages: UIMessage[] }>(event)
 
   const result = streamText({

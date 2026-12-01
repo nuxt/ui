@@ -130,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dag',
       dayPeriod: 'AM/PM',
+      empty: 'Tom',
       era: 'tidsalder',
       hour: 'time',
       minute: 'minutt',
@@ -169,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Første side',
+      label: 'sidenavigasjon',
       last: 'Siste side',
       next: 'Neste side',
       page: 'Side {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'Verdi {index} av {total}'
     },
     stepper: {
+      announcement: 'Trinn {step} av {total}',
       label: 'fremdrift'
     },
     table: {
