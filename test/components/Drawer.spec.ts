@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -67,9 +67,10 @@ describe('Drawer', () => {
     expect(wrapper.emitted('after:leave')).toBeUndefined()
 
     await wrapper.setProps({ open: true })
+    await vi.waitFor(() => expect(wrapper.emitted('after:enter')).toHaveLength(1))
+
     await wrapper.setProps({ open: false })
-    wrapper.find('[data-slot="drawer-content"]').element.dispatchEvent(new Event('transitionend'))
-    expect(wrapper.emitted('after:leave')).toHaveLength(1)
+    await vi.waitFor(() => expect(wrapper.emitted('after:leave')).toHaveLength(1))
   })
 
   it('emits `after:enter` once the open animation ends', async () => {
@@ -78,7 +79,6 @@ describe('Drawer', () => {
     await wrapper.setProps({ open: true })
     expect(wrapper.emitted('after:enter')).toBeUndefined()
 
-    wrapper.find('[data-slot="drawer-content"]').element.dispatchEvent(new Event('animationend'))
-    expect(wrapper.emitted('after:enter')).toHaveLength(1)
+    await vi.waitFor(() => expect(wrapper.emitted('after:enter')).toHaveLength(1))
   })
 })
