@@ -214,7 +214,7 @@ name: 'popover-dismissible-example'
 ---
 ::
 
-### Unmount :badge{label="Soon" class="align-text-top"}
+### Unmount
 
 Use the `unmount-on-hide` prop to prevent the Popover's content from being unmounted when it is closed. Defaults to `true`.
 
