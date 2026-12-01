@@ -1,0 +1,19 @@
+import { describe, it, expect } from 'vitest'
+import AppConfigPlugin from '../../src/plugins/app-config'
+
+async function load(appConfig: Record<string, any>) {
+  const plugin = AppConfigPlugin({ theme: {} } as any, appConfig)
+  const code = (plugin.load as any)() as string
+  const url = `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`
+  return (await import(/* @vite-ignore */ url)).default
+}
+
+describe('nuxt:ui:app-config', () => {
+  it('keeps function slot values', async () => {
+    const config = await load({ ui: { button: { slots: { label: (_: any) => 'text-base font-bold', base: 'px-4' } } } })
+
+    expect(config.ui.button.slots.base).toBe('px-4')
+    expect(config.ui.button.slots.label).toBeTypeOf('function')
+    expect(config.ui.button.slots.label({ class: 'font-medium' })).toBe('text-base font-bold')
+  })
+})

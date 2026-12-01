@@ -1,4 +1,5 @@
 import type { UnpluginOptions } from 'unplugin'
+import { genObjectFromValues } from 'knitwork'
 import type { NuxtUIOptions } from '../unplugin'
 
 /**
@@ -16,9 +17,8 @@ export default function AppConfigPlugin(_options: NuxtUIOptions & { theme: NonNu
     },
     loadInclude: id => id === 'virtual:nuxt-ui-app-config',
     load() {
-      return `
-          export default ${JSON.stringify(appConfig!)}
-        `
+      // `JSON.stringify` would drop function slot values that replace the default classes
+      return `export default ${genObjectFromValues(appConfig)}`
     },
     vite: {
       config() {
