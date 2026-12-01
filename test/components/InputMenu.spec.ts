@@ -194,7 +194,7 @@ describe('InputMenu', () => {
   it('keeps the content mounted when closed with unmountOnHide false', async () => {
     const wrapper = await mountSuspended(InputMenu, { props: { items, portal: false, unmountOnHide: false } })
 
-    expect(wrapper.findAll('[data-slot="item"]')).toHaveLength(items.length)
+    expect(wrapper.findAll('[data-slot="input-menu-item"]')).toHaveLength(items.length)
   })
 
   it('does not select the highlighted item again on enter while closed with unmountOnHide false', async () => {

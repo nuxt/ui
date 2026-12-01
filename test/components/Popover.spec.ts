@@ -62,12 +62,12 @@ describe('Popover', () => {
       slots: { content: () => 'Content slot' }
     })
 
-    expect(wrapper.find('[data-slot="content"]').attributes('data-state')).toBe('open')
+    expect(wrapper.find('[data-slot="popover-content"]').attributes('data-state')).toBe('open')
 
     await wrapper.setProps({ open: false })
 
     await vi.waitFor(() => {
-      const content = wrapper.find('[data-slot="content"]')
+      const content = wrapper.find('[data-slot="popover-content"]')
       expect(content.exists()).toBe(kept)
       if (kept) {
         expect(content.attributes('data-state')).toBe('closed')

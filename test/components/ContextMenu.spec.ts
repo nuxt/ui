@@ -166,12 +166,12 @@ describe('ContextMenu', () => {
       slots: { default: () => h('span', 'Right Click') }
     })
 
-    expect(wrapper.find('[data-slot="content"]').attributes('data-state')).toBe('open')
+    expect(wrapper.find('[data-slot="context-menu-content"]').attributes('data-state')).toBe('open')
 
     await wrapper.setProps({ open: false })
 
     await vi.waitFor(() => {
-      const content = wrapper.find('[data-slot="content"]')
+      const content = wrapper.find('[data-slot="context-menu-content"]')
       expect(content.exists()).toBe(kept)
       if (kept) {
         expect(content.attributes('data-state')).toBe('closed')
