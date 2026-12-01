@@ -229,6 +229,9 @@ const RootContext = defineComponent({
   }
 })
 
+// Once the dots mount, Reka turns the items into tab panels labelled by their dot, so they drop their own label.
+const tabPanels = computed(() => !!rootContext.value?.tabGroups.value.length)
+
 defineExpose({
   /** The number of snaps, which is the number of dots. */
   snapCount: computed(() => rootContext.value?.snapCount.value ?? 0),
@@ -268,8 +271,8 @@ defineExpose({
           v-for="(item, index) in props.items"
           :key="index"
           v-slot="{ active, inView }"
-          :aria-roledescription="t('carousel.slide')"
-          :aria-label="t('carousel.slideLabel', { slide: index + 1, total: props.items!.length })"
+          :aria-roledescription="tabPanels ? undefined : t('carousel.slide')"
+          :aria-label="tabPanels ? undefined : t('carousel.slideLabel', { slide: index + 1, total: props.items!.length })"
           data-slot="carousel-item"
           :class="ui.item({ class: [props.ui?.item, isCarouselItem(item) && item.ui?.item, isCarouselItem(item) && item.class] })"
         >

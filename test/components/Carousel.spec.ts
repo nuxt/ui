@@ -1,10 +1,11 @@
-import { defineComponent } from 'vue'
+import { defineComponent, ref } from 'vue'
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Carousel from '../../src/runtime/components/Carousel.vue'
+import fr from '../../src/runtime/locale/fr'
 
 const CarouselWrapper = defineComponent({
   components: {
@@ -26,6 +27,26 @@ describe('Carousel', () => {
   ]
 
   const props = { items }
+
+  // First in the file and unmounted after: `useLocale` is shared on the client, so a
+  // mounted component from an earlier test would keep serving its `en` context.
+  it.each([
+    ['without dots', { arrows: true }],
+    ['with dots', { arrows: true, dots: true }]
+  ])('translates every label %s', async (_, extraProps) => {
+    const wrapper = await mountSuspended(Carousel, {
+      props: { items, ...extraProps },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+    await flushPromises()
+
+    const labels = wrapper.findAll('[aria-label], [aria-roledescription]').flatMap(el => [el.attributes('aria-label'), el.attributes('aria-roledescription')]).filter(Boolean)
+    expect(labels.length).toBeGreaterThan(0)
+    expect(labels.filter(label => /slide|carousel|choose|previous|next|\bof\b/i.test(label!))).toEqual([])
+    expect(wrapper.find('[data-slot="carousel"]').attributes('aria-roledescription')).toBe('carrousel')
+
+    wrapper.unmount()
+  })
 
   renderEach(CarouselWrapper, [
     // Props
@@ -84,6 +105,8 @@ describe('Carousel', () => {
       expect(slide.attributes('role')).toBe('tabpanel')
       expect(dots[index]!.attributes('aria-controls')).toBe(slide.attributes('id'))
       expect(slide.attributes('aria-labelledby')).toBe(dots[index]!.attributes('id'))
+      expect(slide.attributes('aria-label')).toBeUndefined()
+      expect(slide.attributes('aria-roledescription')).toBeUndefined()
     })
   })
 
