@@ -169,7 +169,7 @@ function onUpdate(value: any) {
   <ToggleGroupRoot
     :id="id"
     v-bind="{ ...rootProps, ...ariaAttrs }"
-    :name="disabled ? undefined : name"
+    :name="name"
     :disabled="disabled"
     :aria-labelledby="($attrs['aria-labelledby'] as string | undefined) ?? ($attrs['aria-label'] ? undefined : labelId)"
     data-slot="root"
