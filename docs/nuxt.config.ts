@@ -24,8 +24,7 @@ export default defineNuxtConfig({
     'nuxt-schema-org',
     'motion-v/nuxt',
     '@vercel/analytics',
-    '@vercel/speed-insights',
-    'botid/nuxt'
+    '@vercel/speed-insights'
   ],
 
   $development: {
