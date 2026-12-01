@@ -16,4 +16,24 @@ describe('nuxt:ui:app-config', () => {
     expect(config.ui.button.slots.label).toBeTypeOf('function')
     expect(config.ui.button.slots.label({ class: 'font-medium' })).toBe('text-base font-bold')
   })
+
+  it('keeps shorthand method slot values', async () => {
+    const config = await load({
+      ui: {
+        button: {
+          slots: {
+            label() {
+              return 'text-base font-bold'
+            },
+            'leading-icon'() {
+              return 'size-4'
+            }
+          }
+        }
+      }
+    })
+
+    expect(config.ui.button.slots.label()).toBe('text-base font-bold')
+    expect(config.ui.button.slots['leading-icon']()).toBe('size-4')
+  })
 })
