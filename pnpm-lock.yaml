@@ -725,6 +725,9 @@ importers:
       defu:
         specifier: 'catalog:'
         version: 6.1.7
+      embla-carousel:
+        specifier: 'catalog:'
+        version: 8.6.0
       embla-carousel-auto-height:
         specifier: 'catalog:'
         version: 8.6.0(embla-carousel@8.6.0)
@@ -858,9 +861,6 @@ importers:
       ai:
         specifier: 'catalog:'
         version: 7.0.184(zod@4.6.7)
-      embla-carousel:
-        specifier: 'catalog:'
-        version: 8.6.0
       eslint:
         specifier: 'catalog:'
         version: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
