@@ -168,18 +168,18 @@ describe('SelectMenu', () => {
     it('keeps the content mounted when closed', async () => {
       const wrapper = await mountSuspended(SelectMenu, { props: { items, portal: false, unmountOnHide: false } })
 
-      expect(wrapper.findAll('[data-slot="item"]')).toHaveLength(items.length)
+      expect(wrapper.findAll('[data-slot="select-menu-item"]')).toHaveLength(items.length)
     })
 
     it('keeps the focus on the trigger when closed before the open focus runs', async () => {
       const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false, autofocusDelay: 50 } })
-      const trigger = wrapper.find('[data-slot="base"]')
+      const trigger = wrapper.find('[data-slot="select-menu"]')
 
       await flushPromises()
       await new Promise(resolve => setTimeout(resolve, 60))
 
       await trigger.trigger('click')
-      await wrapper.find('[data-slot="input"] input').trigger('keydown', { key: 'Escape' })
+      await wrapper.find('[data-slot="select-menu-filter"] input').trigger('keydown', { key: 'Escape' })
       await new Promise(resolve => setTimeout(resolve, 100))
 
       expect(document.activeElement).toBe(trigger.element)
@@ -189,10 +189,10 @@ describe('SelectMenu', () => {
 
     it('moves the focus on every open and close', async () => {
       const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false } })
-      const trigger = wrapper.find('[data-slot="base"]')
+      const trigger = wrapper.find('[data-slot="select-menu"]')
 
       await flushPromises()
-      const input = wrapper.find('[data-slot="input"] input')
+      const input = wrapper.find('[data-slot="select-menu-filter"] input')
       expect(document.activeElement).not.toBe(input.element)
 
       for (let i = 0; i < 2; i++) {
@@ -207,8 +207,8 @@ describe('SelectMenu', () => {
     })
 
     it.each([
-      ['with search input', {}],
-      ['without search input', { searchInput: false }]
+      ['with filter', {}],
+      ['without filter', { filter: false }]
     ])('moves the focus when the parent opens it %s', async (_, extraProps) => {
       const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false, open: false, ...extraProps } })
 
@@ -216,7 +216,7 @@ describe('SelectMenu', () => {
 
       for (let i = 0; i < 2; i++) {
         await wrapper.setProps({ open: true })
-        await vi.waitFor(() => expect(wrapper.find('[data-slot="focusScope"]').element.contains(document.activeElement)).toBe(true))
+        await vi.waitFor(() => expect(wrapper.find('[data-slot="select-menu-focusScope"]').element.contains(document.activeElement)).toBe(true))
 
         await wrapper.setProps({ open: false })
         await flushPromises()
