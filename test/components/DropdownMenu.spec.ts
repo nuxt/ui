@@ -153,12 +153,12 @@ describe('DropdownMenu', () => {
       props: { ...props, unmountOnHide }
     })
 
-    expect(wrapper.find('[data-slot="content"]').attributes('data-state')).toBe('open')
+    expect(wrapper.find('[data-slot="dropdown-menu-content"]').attributes('data-state')).toBe('open')
 
     await wrapper.setProps({ open: false })
 
     await vi.waitFor(() => {
-      const content = wrapper.find('[data-slot="content"]')
+      const content = wrapper.find('[data-slot="dropdown-menu-content"]')
       expect(content.exists()).toBe(kept)
       if (kept) {
         expect(content.attributes('data-state')).toBe('closed')
@@ -219,7 +219,7 @@ describe('DropdownMenu', () => {
     await wrapper.find('input').setValue('App')
 
     await wrapper.setProps({ open: false })
-    await vi.waitFor(() => expect(wrapper.find('[data-slot="content"]').exists()).toBe(!unmountOnHide))
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="dropdown-menu-content"]').exists()).toBe(!unmountOnHide))
     await wrapper.setProps({ open: true })
 
     await vi.waitFor(() => expect((wrapper.find('input').element as HTMLInputElement).value).toBe('App'))
@@ -239,7 +239,7 @@ describe('DropdownMenu', () => {
     expect(wrapper.findAll('[role="menuitem"]')).toHaveLength(2)
 
     await wrapper.setProps({ open: false })
-    await vi.waitFor(() => expect(wrapper.find('[data-slot="content"]').exists()).toBe(!unmountOnHide))
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="dropdown-menu-content"]').exists()).toBe(!unmountOnHide))
     await wrapper.setProps({ open: true })
 
     await vi.waitFor(() => expect((wrapper.find('input').element as HTMLInputElement).value).toBe(''))
