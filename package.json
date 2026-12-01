@@ -243,6 +243,7 @@
     "@internationalized/number": "^3",
     "@nuxt/content": "^3",
     "@tanstack/charts": "^1",
+    "@tanstack/table-core": "^9",
     "@tanstack/vue-table": "^9",
     "@tiptap/core": "^3",
     "@tiptap/extension-bubble-menu": "^3",
@@ -293,6 +294,9 @@
       "optional": true
     },
     "@tanstack/charts": {
+      "optional": true
+    },
+    "@tanstack/table-core": {
       "optional": true
     },
     "@tanstack/vue-table": {
