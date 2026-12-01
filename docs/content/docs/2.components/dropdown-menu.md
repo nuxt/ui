@@ -495,7 +495,7 @@ slots:
 :u-button{label="Open" icon="i-lucide-menu" color="neutral" variant="outline"}
 ::
 
-### Unmount :badge{label="Soon" class="align-text-top"}
+### Unmount
 
 Use the `unmount-on-hide` prop to prevent the DropdownMenu's content and its sub menus from being unmounted when it is closed. Defaults to `true`.
 
