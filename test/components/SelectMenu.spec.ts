@@ -171,6 +171,22 @@ describe('SelectMenu', () => {
       expect(wrapper.findAll('[data-slot="item"]')).toHaveLength(items.length)
     })
 
+    it('keeps the focus on the trigger when closed before the open focus runs', async () => {
+      const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false, autofocusDelay: 50 } })
+      const trigger = wrapper.find('[data-slot="base"]')
+
+      await flushPromises()
+      await new Promise(resolve => setTimeout(resolve, 60))
+
+      await trigger.trigger('click')
+      await wrapper.find('[data-slot="input"] input').trigger('keydown', { key: 'Escape' })
+      await new Promise(resolve => setTimeout(resolve, 100))
+
+      expect(document.activeElement).toBe(trigger.element)
+
+      wrapper.unmount()
+    })
+
     it('moves the focus on every open and close', async () => {
       const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false } })
       const trigger = wrapper.find('[data-slot="base"]')

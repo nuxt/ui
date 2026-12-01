@@ -515,17 +515,22 @@ watch(() => props.open, (value) => {
 
 // The `FocusScope` only moves the focus when it mounts and unmounts, which happens once when the content stays mounted.
 // The content is hidden until it's positioned, so focus it on the same timer as the search input's `autofocus`.
+let focusContentTimeoutId: ReturnType<typeof setTimeout> | undefined
 function moveFocus(open: boolean) {
   if (props.unmountOnHide) {
     return
   }
 
+  clearTimeout(focusContentTimeoutId)
+
   if (open) {
-    setTimeout(focusContent, props.autofocusDelay)
+    focusContentTimeoutId = setTimeout(focusContent, props.autofocusDelay)
   } else {
     nextTick(restoreFocus)
   }
 }
+
+onScopeDispose(() => clearTimeout(focusContentTimeoutId))
 
 // `ComboboxTrigger` only toggles on click, unlike `ComboboxInput` which opens on arrow keys.
 // Since the trigger is the focusable element here, replicate the same behavior.
