@@ -353,7 +353,7 @@ props:
 ---
 ::
 
-### Unmount :badge{label="Soon" class="align-text-top"}
+### Unmount
 
 Use the `unmount-on-hide` prop to prevent the content from being unmounted when the SelectMenu is closed. Defaults to `true`.
 

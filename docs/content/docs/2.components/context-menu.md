@@ -298,7 +298,7 @@ slots:
 :div{class="flex items-center justify-center rounded-md border border-dashed border-strong text-sm aspect-video w-72"}[Right click here]
 ::
 
-### Unmount :badge{label="Soon" class="align-text-top"}
+### Unmount
 
 Use the `unmount-on-hide` prop to prevent the ContextMenu's content and its sub menus from being unmounted when it is closed. Defaults to `true`.
 
