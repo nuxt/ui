@@ -22,24 +22,24 @@ The Table component is built on top of [TanStack Table v9](https://tanstack.com/
 
 It renders your data as rows and columns and supports sorting, filtering, pagination, row and cell selection, expansion, grouping, pinning, resizing and virtualization, so you can build everything from a simple data table to a fully featured data grid.
 
-TanStack Table is an optional peer dependency, install it first:
+TanStack Table is an optional peer dependency. Install it first, with `@tanstack/table-core` that the Table types import:
 
 ::code-group{sync="pm"}
 
 ```bash [pnpm]
-pnpm add @tanstack/vue-table
+pnpm add @tanstack/vue-table @tanstack/table-core
 ```
 
 ```bash [yarn]
-yarn add @tanstack/vue-table
+yarn add @tanstack/vue-table @tanstack/table-core
 ```
 
 ```bash [npm]
-npm install @tanstack/vue-table
+npm install @tanstack/vue-table @tanstack/table-core
 ```
 
 ```bash [bun]
-bun add @tanstack/vue-table
+bun add @tanstack/vue-table @tanstack/table-core
 ```
 
 ::

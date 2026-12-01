@@ -7,6 +7,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@tanstack/table-core": "^9.3.1",
     "@tanstack/vue-table": "^9.3.1",
     "@tiptap/core": "^3.31.3",
     "@tiptap/extension-bubble-menu": "^3.31.3",
