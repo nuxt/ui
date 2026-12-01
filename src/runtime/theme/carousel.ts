@@ -3,7 +3,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'relative',
-    viewport: 'focus:outline-none',
+    viewport: 'outline-focus focus-visible:outline-(length:--ui-focus-width)',
     container: 'items-start',
     item: 'min-w-0 shrink-0 basis-full',
     controls: '',
