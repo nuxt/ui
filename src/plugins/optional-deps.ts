@@ -10,12 +10,13 @@ const peers = Object.keys(peerDependencies)
  * so when a component that needs them is used without them installed, explain what to install
  * instead of letting the bundler fail on the bare import. The package lists come from `package.json`.
  */
-export const optionalDependencies = [
+export const optionalDependencies = ([
   { component: 'Editor', prefix: '@tiptap/' },
-  { component: 'Table', prefix: '@tanstack/vue-table' }
-].map(dependency => ({
+  // The published `Table` types import `@tanstack/table-core`, which the runtime never does
+  { component: 'Table', prefix: '@tanstack/vue-table', types: ['@tanstack/table-core'] }
+] as { component: string, prefix: string, types?: string[] }[]).map(dependency => ({
   ...dependency,
-  packages: peers.filter(name => name.startsWith(dependency.prefix))
+  packages: [...peers.filter(name => name.startsWith(dependency.prefix)), ...(dependency.types ?? [])]
 }))
 
 const filter = new RegExp(`^(${optionalDependencies.map(dependency => dependency.prefix).join('|')})`)
