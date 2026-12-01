@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'päev',
       dayPeriod: 'AM/PM',
+      empty: 'Tühi',
       era: 'ajastu',
       hour: 'tund',
       minute: 'minut',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Esimene lehekülg',
+      label: 'lehekülgede navigeerimine',
       last: 'Viimane lehekülg',
       next: 'Järgmine lehekülg',
       page: 'Lehekülg {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Väärtus {index} {total}-st'
     },
     stepper: {
+      announcement: 'Samm {step} {total}-st',
       label: 'edenemine'
     },
     table: {

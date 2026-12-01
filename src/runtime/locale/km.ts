@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ថ្ងៃ',
       dayPeriod: 'AM/PM',
+      empty: 'ទទេ',
       era: 'សករាជ',
       hour: 'ម៉ោង',
       minute: 'នាទី',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'ទំព័រដំបូង',
+      label: 'ការបែងចែកទំព័រ',
       last: 'ទំព័រចុងក្រោយ',
       next: 'ទំព័របន្ទាប់',
       page: 'ទំព័រ {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'តម្លៃទី {index} នៃ {total}'
     },
     stepper: {
+      announcement: 'ជំហានទី {step} នៃ {total}',
       label: 'វឌ្ឍនភាព'
     },
     table: {

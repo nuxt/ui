@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'дзень',
       dayPeriod: 'AM/PM',
+      empty: 'Пуста',
       era: 'эра',
       hour: 'гадзіна',
       minute: 'хвіліна',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Першая старонка',
+      label: 'пагінацыя',
       last: 'Апошняя старонка',
       next: 'Наступная старонка',
       page: 'Старонка {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Значэнне {index} з {total}'
     },
     stepper: {
+      announcement: 'Крок {step} з {total}',
       label: 'прагрэс'
     },
     table: {

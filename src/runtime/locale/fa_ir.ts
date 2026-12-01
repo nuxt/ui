@@ -130,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'روز',
       dayPeriod: 'ق.ظ/ب.ظ',
+      empty: 'خالی',
       era: 'دوره',
       hour: 'ساعت',
       minute: 'دقیقه',
@@ -169,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'صفحه‌ی اول',
+      label: 'صفحه‌بندی',
       last: 'صفحه‌ی آخر',
       next: 'صفحه‌ی بعد',
       page: 'صفحه‌ی {page}',
@@ -224,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'مقدار {index} از {total}'
     },
     stepper: {
+      announcement: 'مرحله‌ی {step} از {total}',
       label: 'پیشرفت'
     },
     table: {

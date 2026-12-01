@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'күн',
       dayPeriod: 'AM/PM',
+      empty: 'Бос',
       era: 'дәуір',
       hour: 'сағат',
       minute: 'минут',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Бірінші бет',
+      label: 'беттеу',
       last: 'Соңғы бет',
       next: 'Келесі бет',
       page: '{page}-бет',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total} ішінен {index}-мән'
     },
     stepper: {
+      announcement: '{total} ішінен {step}-қадам',
       label: 'прогресс'
     },
     table: {

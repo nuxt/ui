@@ -132,6 +132,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'დღე',
       dayPeriod: 'AM/PM',
+      empty: 'ცარიელი',
       era: 'ეპოქა',
       hour: 'საათი',
       minute: 'წუთი',
@@ -171,6 +172,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'პირველი გვერდი',
+      label: 'გვერდების ნავიგაცია',
       last: 'ბოლო გვერდი',
       next: 'შემდეგი გვერდი',
       page: 'გვერდი {page}',
@@ -226,6 +228,7 @@ export default defineLocale<Messages>({
       value: 'მნიშვნელობა {index} {total}-დან'
     },
     stepper: {
+      announcement: 'ნაბიჯი {step} {total}-დან',
       label: 'პროგრესი'
     },
     table: {

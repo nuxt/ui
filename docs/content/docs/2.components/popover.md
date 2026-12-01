@@ -214,6 +214,37 @@ name: 'popover-dismissible-example'
 ---
 ::
 
+### Unmount :badge{label="Soon" class="align-text-top"}
+
+Use the `unmount-on-hide` prop to prevent the Popover's content from being unmounted when it is closed. Defaults to `true`.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+props:
+  unmountOnHide: false
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+
+  content: |
+
+    <Placeholder class="size-48 m-4 inline-flex" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+
+#content
+:placeholder{class="size-48 m-4 inline-flex"}
+::
+
+::note
+This prop only applies to the `click` mode. The `hover` mode uses the Reka UI `HoverCard` which has no such option.
+::
+
 ## Examples
 
 ### Control open state

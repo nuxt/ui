@@ -27,6 +27,7 @@ The ChatPrompt handles the following events:
 
 - The form is submitted when the user presses :kbd{value="enter"} or when the user clicks on the submit button. Set the `submit-on-enter` prop to `false` to submit with :kbd{value="ctrl"} + :kbd{value="enter"} (or :kbd{value="cmd"} + :kbd{value="enter"} on macOS) instead, allowing :kbd{value="enter"} to insert a newline.
 - The form is not submitted while the `status` prop is `submitted` or `streaming`, so pressing :kbd{value="enter"} during a response doesn't send a second message.
+- The textarea is disabled while the `error` prop is set. Leave it out to let the user send a new message after an error, a [ChatPromptSubmit](/docs/components/chat-prompt-submit) inside the prompt then sends when it holds a message and retries when it is empty.
 - The textarea is blurred when :kbd{value="escape"} is pressed and emits a `close` event.
 ::
 
@@ -196,7 +197,7 @@ import { useChat } from '@ai-sdk/vue'
 const input = ref('')
 const queue = ref<ChatPromptQueueItem[]>([])
 
-const { status, error, sendMessage, regenerate, stop } = useChat()
+const { status, sendMessage, regenerate, stop } = useChat()
 
 function onSubmit() {
   sendMessage({ text: input.value })
@@ -231,7 +232,6 @@ function onSend() {
     v-model="input"
     v-model:queue="queue"
     :status="status"
-    :error="error"
     @submit="onSubmit"
     @send="onSend"
   >
@@ -250,7 +250,7 @@ import { useChat } from '@ai-sdk/vue'
 const input = ref('')
 const queue = ref<ChatPromptQueueItem[]>([])
 
-const { status, error, sendMessage, regenerate, stop } = useChat()
+const { status, sendMessage, regenerate, stop } = useChat()
 
 function onSubmit() {
   sendMessage({ text: input.value })
@@ -285,7 +285,6 @@ function onSend() {
     v-model="input"
     v-model:queue="queue"
     :status="status"
-    :error="error"
     @submit="onSubmit"
     @send="onSend"
   >
@@ -295,7 +294,7 @@ function onSend() {
 ```
 ::
 
-After an `error`, the prompt is disabled and the queue waits until the user reloads the failed response. Stopping the response sends the next queued message right away.
+After an `error`, the queue waits until the user sends a new message or reloads the failed response. Stopping the response sends the next queued message right away.
 
 ::note
 With [tool approval](/docs/components/chat-tool#with-approval-flow), a response waiting for the user's answer is `ready` too. Skip `sendNext` while the last message has a part in the `approval-requested` state, a new message would leave the approval unanswered.

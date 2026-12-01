@@ -169,7 +169,7 @@ const plugins = [shiki()]
 
 const input = ref('')
 
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   onError(error) {
     console.error(error)
   }
@@ -221,7 +221,6 @@ function onSubmit() {
   <UChatPrompt
     v-model="input"
     :status="status"
-    :error="error"
     @submit="onSubmit"
   >
     <UChatPromptSubmit
@@ -247,7 +246,7 @@ const plugins = [shiki()]
 
 const input = ref('')
 
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   onError(error) {
     console.error(error)
   }
@@ -299,7 +298,6 @@ function onSubmit() {
   <UChatPrompt
     v-model="input"
     :status="status"
-    :error="error"
     @submit="onSubmit"
   >
     <UChatPromptSubmit

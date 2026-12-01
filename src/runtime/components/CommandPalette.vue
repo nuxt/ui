@@ -189,7 +189,7 @@ export interface CommandPaletteProps<G extends CommandPaletteGroup<T> = CommandP
   ui?: CommandPalette['slots']
 }
 
-export type CommandPaletteEmits<T extends CommandPaletteItem = CommandPaletteItem> = ListboxRootEmits<T> & {
+export type CommandPaletteEmits<T extends CommandPaletteItem = CommandPaletteItem> = Omit<ListboxRootEmits<T>, 'invalid'> & {
   'update:open': [value: boolean]
 }
 

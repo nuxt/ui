@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'päivä',
       dayPeriod: 'AM/PM',
+      empty: 'Tyhjä',
       era: 'aikakausi',
       hour: 'tunti',
       minute: 'minuutti',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Ensimmäinen sivu',
+      label: 'sivutus',
       last: 'Viimeinen sivu',
       next: 'Seuraava sivu',
       page: 'Sivu {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Arvo {index}/{total}'
     },
     stepper: {
+      announcement: 'Vaihe {step}/{total}',
       label: 'edistyminen'
     },
     table: {

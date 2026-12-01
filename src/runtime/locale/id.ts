@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'hari',
       dayPeriod: 'AM/PM',
+      empty: 'Kosong',
       era: 'era',
       hour: 'jam',
       minute: 'menit',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Halaman pertama',
+      label: 'navigasi halaman',
       last: 'Halaman terakhir',
       next: 'Halaman selanjutnya',
       page: 'Halaman {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Nilai {index} dari {total}'
     },
     stepper: {
+      announcement: 'Langkah {step} dari {total}',
       label: 'kemajuan'
     },
     table: {

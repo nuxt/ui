@@ -20,7 +20,7 @@ const initialMessages: UIMessage[] = [{
 }]
 const input = ref('')
 
-const { messages, status, error, sendMessage } = useChat({
+const { messages, status, sendMessage } = useChat({
   messages: initialMessages
 })
 
@@ -77,7 +77,6 @@ const ui = {
               icon="i-lucide-search"
               variant="naked"
               :status="status"
-              :error="error"
               @submit="onSubmit"
             />
           </template>

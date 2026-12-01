@@ -147,7 +147,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" data-slot="pagination" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" :aria-label="(props.as ?? 'nav') === 'nav' && !$attrs['aria-labelledby'] ? t('pagination.label') : undefined" data-slot="pagination" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <PaginationList v-slot="{ items }" data-slot="pagination-list" :class="ui.list({ class: props.ui?.list })">
       <PaginationFirst v-if="props.showControls || !!slots.first" as-child :aria-label="t('pagination.first')" data-slot="pagination-first" :class="ui.first({ class: props.ui?.first })">
         <slot name="first">

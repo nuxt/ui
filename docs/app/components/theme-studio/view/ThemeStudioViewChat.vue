@@ -34,7 +34,7 @@ const initialMessages: UIMessage[] = [{
   parts: [{ type: 'text', text: 'Define your palette once in @theme and point the primary and neutral aliases at it with the @nuxt/ui/colors plugin in your main.css. Every component reads from those semantic tokens, so buttons, badges, inputs and even this chat pick up your brand automatically, exactly what this preview is showing you right now.' }]
 }]
 
-const { messages, status, error, sendMessage, regenerate, stop, clearError } = useChat({
+const { messages, status, sendMessage, regenerate, stop, clearError } = useChat({
   messages: initialMessages
 })
 
@@ -258,7 +258,6 @@ const ui = {
                   <UChatPrompt
                     v-model="input"
                     :status="status"
-                    :error="error"
                     color="neutral"
                     variant="subtle"
                     placeholder="Ask anything about Nuxt UI..."
