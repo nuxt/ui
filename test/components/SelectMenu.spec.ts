@@ -4,6 +4,7 @@ import type { Component } from 'vue'
 import { defineComponent, h, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
+import { FocusScope } from 'reka-ui'
 import SelectMenu from '../../src/runtime/components/SelectMenu.vue'
 import theme from '#build/ui/input'
 import { renderForm } from '../utils/form'
@@ -133,6 +134,37 @@ describe('SelectMenu', () => {
   })
 
   describe('unmountOnHide false', () => {
+    it('does not pause an outer focus trap while closed', async () => {
+      const wrapper = mount(defineComponent({
+        components: { FocusScope, SelectMenu },
+        setup: () => ({ items, show: ref(false) }),
+        template: `
+          <div>
+            <FocusScope trapped>
+              <button id="inside" @click="show = true">Inside</button>
+              <SelectMenu v-if="show" :items="items" :portal="false" :unmount-on-hide="false" />
+            </FocusScope>
+            <button id="outside">Outside</button>
+          </div>
+        `
+      }), { attachTo: document.body })
+
+      await flushPromises()
+
+      // A select menu rendered after the trap is active, like one shown inside an open modal
+      await wrapper.find('#inside').trigger('click')
+      await flushPromises()
+
+      const inside = wrapper.find('#inside').element as HTMLElement
+      inside.focus()
+      ;(wrapper.find('#outside').element as HTMLElement).focus()
+      await flushPromises()
+
+      expect(document.activeElement).toBe(inside)
+
+      wrapper.unmount()
+    })
+
     it('keeps the content mounted when closed', async () => {
       const wrapper = await mountSuspended(SelectMenu, { props: { items, portal: false, unmountOnHide: false } })
 

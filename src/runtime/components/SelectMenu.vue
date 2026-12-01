@@ -828,6 +828,7 @@ defineExpose({
           <FocusScope
             ref="focusScopeRef"
             loop
+            :present="props.unmountOnHide ? undefined : open"
             data-slot="focusScope"
             :class="ui.focusScope({ class: props.ui?.focusScope })"
             @mount-auto-focus="onMountAutoFocus"
