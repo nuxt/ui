@@ -128,6 +128,7 @@ export type Messages = {
   inputDate: {
     day: string
     dayPeriod: string
+    empty: string
     era: string
     hour: string
     minute: string
@@ -167,6 +168,7 @@ export type Messages = {
   }
   pagination: {
     first: string
+    label: string
     last: string
     next: string
     page: string
@@ -227,6 +229,7 @@ export type Messages = {
     value: string
   }
   stepper: {
+    announcement: string
     label: string
   }
   table: {

@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'gün',
       dayPeriod: 'ÖÖ/ÖS',
+      empty: 'Boş',
       era: 'çağ',
       hour: 'saat',
       minute: 'dakika',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'İlk sayfa',
+      label: 'sayfalama',
       last: 'Son sayfa',
       next: 'Sonraki sayfa',
       page: 'Sayfa {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{index}. değer (toplam {total})'
     },
     stepper: {
+      announcement: 'Adım {step}/{total}',
       label: 'ilerleme'
     },
     table: {

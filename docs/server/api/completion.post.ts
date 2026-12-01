@@ -1,9 +1,15 @@
 import { defineEventHandler, readBody, createError } from 'nuxt/server'
 import { streamText, createTextStreamResponse } from 'ai'
 import type { GatewayProviderOptions } from '@ai-sdk/gateway'
+import { checkBotId } from 'botid/server'
 import { getChatUser } from '../utils/chatUser'
 
 export default defineEventHandler(async (event) => {
+  const { isBot } = await checkBotId()
+  if (isBot) {
+    throw createError({ status: 403, message: 'Forbidden' })
+  }
+
   const { prompt, mode, language } = await readBody<{ prompt?: string, mode?: string, language?: string }>(event)
   if (!prompt) {
     throw createError({ status: 400, message: 'Prompt is required' })

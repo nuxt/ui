@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ngày',
       dayPeriod: 'SA/CH',
+      empty: 'Trống',
       era: 'kỷ nguyên',
       hour: 'giờ',
       minute: 'phút',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Trang đầu tiên',
+      label: 'phân trang',
       last: 'Trang cuối cùng',
       next: 'Trang tiếp theo',
       page: 'Trang {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Giá trị {index} trên {total}'
     },
     stepper: {
+      announcement: 'Bước {step} trên {total}',
       label: 'tiến trình'
     },
     table: {

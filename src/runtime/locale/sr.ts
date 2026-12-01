@@ -124,6 +124,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'дан',
       dayPeriod: 'пре подне/по подне',
+      empty: 'Празно',
       era: 'ера',
       hour: 'сат',
       minute: 'минут',
@@ -163,6 +164,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Прва страница',
+      label: 'страничење',
       last: 'Последња страница',
       next: 'Следећа страница',
       page: 'Страница {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Вредност {index} од {total}'
     },
     stepper: {
+      announcement: 'Корак {step} од {total}',
       label: 'напредак'
     },
     table: {

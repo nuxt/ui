@@ -2,7 +2,7 @@
   "name": "@nuxt/ui",
   "description": "A UI Library for Modern Web Apps, powered by Vue & Tailwind CSS.",
   "version": "4.13.1",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.23.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nuxt/ui.git"
@@ -243,6 +243,7 @@
     "@internationalized/number": "^3",
     "@nuxt/content": "^3",
     "@tanstack/charts": "^1",
+    "@tanstack/table-core": "^9",
     "@tanstack/vue-table": "^9",
     "@tiptap/core": "^3",
     "@tiptap/extension-bubble-menu": "^3",
@@ -274,6 +275,7 @@
     "tailwindcss": "^4.2",
     "typescript": "^5.6.3 || ^6 || ^7",
     "valibot": "^1",
+    "vue": "^3.5.0",
     "vue-router": "^4.5.0 || ^5",
     "yup": "^1.7.0",
     "zod": "^3.24.0 || ^4"
@@ -292,6 +294,9 @@
       "optional": true
     },
     "@tanstack/charts": {
+      "optional": true
+    },
+    "@tanstack/table-core": {
       "optional": true
     },
     "@tanstack/vue-table": {

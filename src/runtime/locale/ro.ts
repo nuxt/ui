@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'zi',
       dayPeriod: 'AM/PM',
+      empty: 'Gol',
       era: 'eră',
       hour: 'oră',
       minute: 'minut',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Prima pagină',
+      label: 'paginare',
       last: 'Ultima pagină',
       next: 'Pagina următoare',
       page: 'Pagina {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Valoarea {index} din {total}'
     },
     stepper: {
+      announcement: 'Pasul {step} din {total}',
       label: 'progres'
     },
     table: {

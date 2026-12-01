@@ -140,7 +140,8 @@ const _props = withDefaults(defineProps<ContextMenuProps<T>>(), {
   modal: true,
   externalIcon: true,
   labelKey: 'label',
-  descriptionKey: 'description'
+  descriptionKey: 'description',
+  unmountOnHide: true
 })
 const emits = defineEmits<ContextMenuEmits>()
 const slots = defineSlots<ContextMenuSlots<T>>()
@@ -151,7 +152,7 @@ const { dir } = useLocale()
 const appConfig = useThemeConfig()
 const overrides = useComponentOverrides((ui: ContextMenu['AppConfig']['ui']) => ui.contextMenu)
 
-const rootProps = useForwardProps(props, ['open', 'pressOpenDelay', 'modal'], emits)
+const rootProps = useForwardProps(props, ['open', 'pressOpenDelay', 'modal', 'unmountOnHide'], emits)
 const portalProps = usePortal(toRef(() => props.portal))
 
 // Declared as props so the bindings are not inherited as attributes by the rendered root
