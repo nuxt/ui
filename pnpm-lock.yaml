@@ -647,6 +647,9 @@ importers:
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+      '@tanstack/table-core':
+        specifier: 'catalog:'
+        version: 8.21.3
       '@tanstack/vue-table':
         specifier: 'catalog:'
         version: 8.21.3(vue@3.5.46(typescript@6.0.3))
@@ -849,9 +852,6 @@ importers:
       '@tanstack/charts':
         specifier: 'catalog:'
         version: 1.5.0(vue@3.5.46(typescript@6.0.3))
-      '@tanstack/table-core':
-        specifier: 'catalog:'
-        version: 8.21.3
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
         version: 6.0.11(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
