@@ -165,6 +165,8 @@
     "@tailwindcss/postcss": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/vue-virtual": "catalog:",
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/vue": "catalog:",
     "@unhead/vue": "catalog:",
     "@vueuse/core": "catalog:",
     "@vueuse/integrations": "catalog:",

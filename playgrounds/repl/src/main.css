@@ -1,3 +1,4 @@
+@layer ui-sdk;
 @import "tailwindcss" theme(static) source("../../..");
 @import "@nuxt/ui";
 

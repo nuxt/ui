@@ -4,6 +4,17 @@ import { beforeAll, expect } from 'vitest'
 import { configureAxe } from 'vitest-axe'
 import { preloadOverlayContent } from './overlays'
 
+// UI SDK popups render through the Popover API and wait on animations, which the test DOM lacks.
+// These stubs only let a popup render, they don't exercise native popup or animation behavior.
+HTMLElement.prototype.showPopover ??= function () {}
+HTMLElement.prototype.hidePopover ??= function () {}
+Element.prototype.getAnimations ??= () => []
+document.head.append(
+  Object.assign(document.createElement('style'), {
+    textContent: '[popover] { display: block !important }'
+  })
+)
+
 // @ts-expect-error incomplete implementation
 window.IntersectionObserver = class IntersectionObserver {
   // eslint-disable-next-line

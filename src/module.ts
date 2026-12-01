@@ -250,6 +250,11 @@ export default defineNuxtModule<ModuleOptions>({
 
     nuxt.options.build.transpile.push('reka-ui')
 
+    // Pre-bundle every `@ui-sdk/core` entry, so the app and `@ui-sdk/vue` share one copy of the core.
+    // A second copy hides components from the agent bridge. Copied from UI SDK's Nuxt module.
+    nuxt.options.vite.optimizeDeps ||= {}
+    nuxt.options.vite.optimizeDeps.include = [...(nuxt.options.vite.optimizeDeps.include || []), '@ui-sdk/core', '@ui-sdk/core/*']
+
     // Isolate root node from portaled components
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
     nuxt.options.app.rootAttrs.class = [nuxt.options.app.rootAttrs.class, `${options.tailwindPrefix ? options.tailwindPrefix + ':' : ''}isolate`].filter(Boolean).join(' ')

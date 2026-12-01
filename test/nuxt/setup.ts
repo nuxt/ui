@@ -10,6 +10,17 @@ declare module 'vitest' {
   export interface AsymmetricMatchersContaining extends AxeMatchers {}
 }
 
+// UI SDK popups render through the Popover API and wait on animations, which the test DOM lacks.
+// These stubs only let a popup render, they don't exercise native popup or animation behavior.
+HTMLElement.prototype.showPopover ??= function () {}
+HTMLElement.prototype.hidePopover ??= function () {}
+Element.prototype.getAnimations ??= () => []
+document.head.append(
+  Object.assign(document.createElement('style'), {
+    textContent: '[popover] { display: block !important }'
+  })
+)
+
 configureAxe({
   globalOptions: {
     rules: [{
