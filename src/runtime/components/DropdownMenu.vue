@@ -234,6 +234,18 @@ const childrenIcon = computed(() => dir.value === 'rtl' ? appConfig.ui.icons.che
 const getFilterProps = (filter: DropdownMenuItem['filter']) => defu(filter, { placeholder: t('dropdownMenu.filterPlaceholder'), variant: 'soft' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>
 const isStructuralItem = (item: DropdownMenuItem) => !!item.type && ['label', 'separator'].includes(item.type)
 
+// With `unmountOnHide: false` the content stays mounted while closed, so the filter's
+// `autofocus` only runs on the first open. Focus it again on each open, after Reka's own focus.
+function onOpenAutoFocus(event: Event, filter: DropdownMenuItem['filter']) {
+  const filterProps = getFilterProps(filter)
+  if (!filter || filterProps.autofocus === false || event.defaultPrevented) {
+    return
+  }
+
+  const input = (event.target as HTMLElement | null)?.querySelector<HTMLElement>('[data-slot="dropdown-menu-filter"] input')
+  setTimeout(() => input?.focus(), filterProps.autofocusDelay ?? 0)
+}
+
 function getFilteredGroups({ items, path, filter, filterFields, ignoreFilter }: { items?: ArrayOrNested<DropdownMenuItem>, path: string, filter?: DropdownMenuItem['filter'], filterFields?: string[], ignoreFilter?: boolean }) {
   const groups = (items?.length ? isArrayOfArray(items) ? items : [items] : []) as DropdownMenuItem[][]
   const term = getSearchTerm(path)
@@ -302,7 +314,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   <DefineContentTemplate v-slot="level">
     <DropdownMenu.Portal v-bind="portalProps">
       <FieldGroupReset>
-        <component :is="level.path ? DropdownMenu.SubContent : DropdownMenu.Content" data-slot="dropdown-menu-content" :class="ui.content({ class: [level.contentClass, level.content?.class] })" v-bind="omit(level.content ?? {}, ['class'])">
+        <component :is="level.path ? DropdownMenu.SubContent : DropdownMenu.Content" data-slot="dropdown-menu-content" :class="ui.content({ class: [level.contentClass, level.content?.class] })" v-bind="omit(level.content ?? {}, ['class'])" @open-auto-focus="onOpenAutoFocus($event, level.filter)">
           <DropdownMenu.Filter v-if="!!level.filter" :model-value="getSearchTerm(level.path)" as-child @update:model-value="setSearchTerm(level.path, $event)">
             <UInput
               autofocus
