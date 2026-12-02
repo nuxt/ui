@@ -353,6 +353,8 @@ const dataSlotNamespace = {
     }
 
     let namespace
+    // UI SDK parts set their own `data-slot`, which a caller can't replace
+    const parts = new Set()
     const elements = []
     // Top-level `const`s, so a `:data-slot` naming one can be read back.
     const bindings = new Map()
@@ -457,7 +459,7 @@ const dataSlotNamespace = {
               context.report({ node: element.startTag, messageId: 'ambiguous', data: { slots: slots.join(' / ') } })
               continue
             }
-            if (!slot || FORWARDED.has(element.rawName)) {
+            if (!slot || FORWARDED.has(element.rawName) || parts.has(element.rawName)) {
               continue
             }
 
@@ -483,6 +485,11 @@ const dataSlotNamespace = {
           }
         },
         ImportDeclaration(node) {
+          if (node.source.value?.startsWith?.('@ui-sdk/vue/')) {
+            for (const specifier of node.specifiers ?? []) {
+              parts.add(specifier.local.name)
+            }
+          }
           // The theme's default import: a named one (`colors` from `../theme/color`) is a helper
           const path = node.specifiers?.some(specifier => specifier.type === 'ImportDefaultSpecifier')
             ? node.source.value?.match?.(/^(?:\.\.\/)+theme\/([\w/-]+)$/)?.[1]
