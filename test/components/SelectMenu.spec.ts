@@ -328,6 +328,28 @@ describe('SelectMenu', () => {
         wrapper.unmount()
       }
     })
+
+    it('keeps the empty option inside the controlled virtualized listbox', async () => {
+      const wrapper = await mountSuspended(SelectMenu, {
+        attachTo: document.body,
+        props: { open: true, portal: false, items: [], virtualize: true, placeholder: 'Select a status' }
+      })
+
+      try {
+        expect(await axe(wrapper.element)).toHaveNoViolations()
+
+        const listbox = wrapper.get('[role="listbox"]')
+        const listboxId = listbox.attributes('id')
+        const empty = listbox.get('[role="option"][data-slot="empty"]')
+        expect(empty.text()).toBe('No data')
+        expect(empty.attributes('aria-disabled')).toBe('true')
+        expect(listboxId).toBeTruthy()
+        expect(wrapper.get('[data-slot="base"]').attributes('aria-controls')).toBe(listboxId)
+        expect(wrapper.get('input').attributes('aria-controls')).toBe(listboxId)
+      } finally {
+        wrapper.unmount()
+      }
+    })
   })
 
   // Reka's `ComboboxTrigger` hard-codes `aria-label="Show popup"`, which would win over the `FormField` label.
