@@ -505,13 +505,13 @@ onMounted(() => {
         <UContainer>
           <UFooterColumns :columns="footerColumns">
             <template #right>
-              <UFormField name="email" label="Subscribe to our newsletter" size="lg">
+              <UField name="email" label="Subscribe to our newsletter" size="lg">
                 <UInput v-model="email" type="email" placeholder="Enter your email" class="w-full">
                   <template #trailing>
                     <UButton size="xs" color="neutral" label="Subscribe" />
                   </template>
                 </UInput>
-              </UFormField>
+              </UField>
             </template>
           </UFooterColumns>
         </UContainer>

@@ -1002,7 +1002,7 @@ const pageTitles: Record<Page, string> = {
               <template v-for="(field, index) in profileFields" :key="field.name">
                 <USeparator v-if="index > 0" />
 
-                <UFormField
+                <UField
                   :name="field.name"
                   :label="field.label"
                   :description="field.description"
@@ -1010,10 +1010,10 @@ const pageTitles: Record<Page, string> = {
                   class="flex max-sm:flex-col justify-between items-start gap-4"
                 >
                   <UInput v-model="profile[field.name]" autocomplete="off" />
-                </UFormField>
+                </UField>
               </template>
               <USeparator />
-              <UFormField
+              <UField
                 name="bio"
                 label="Bio"
                 description="Brief description for your profile."
@@ -1021,7 +1021,7 @@ const pageTitles: Record<Page, string> = {
                 :ui="{ container: 'w-full' }"
               >
                 <UTextarea v-model="profile.bio" :rows="4" autoresize class="w-full" />
-              </UFormField>
+              </UField>
             </UPageCard>
           </template>
 
@@ -1035,7 +1035,7 @@ const pageTitles: Record<Page, string> = {
               />
 
               <UPageCard variant="subtle" :ui="{ container: 'divide-y divide-default' }">
-                <UFormField
+                <UField
                   v-for="field in section.fields"
                   :key="field.name"
                   :name="field.name"
@@ -1044,7 +1044,7 @@ const pageTitles: Record<Page, string> = {
                   class="flex items-center justify-between not-last:pb-4 gap-2"
                 >
                   <USwitch v-model="notificationsState[field.name]" />
-                </UFormField>
+                </UField>
               </UPageCard>
             </div>
           </template>

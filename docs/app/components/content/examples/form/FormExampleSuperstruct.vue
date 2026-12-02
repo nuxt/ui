@@ -25,13 +25,13 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
 <template>
   <UForm :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
-    <UFormField label="Email" name="email">
+    <UField label="Email" name="email">
       <UInput v-model="state.email" />
-    </UFormField>
+    </UField>
 
-    <UFormField label="Password" name="password">
+    <UField label="Password" name="password">
       <UInput v-model="state.password" type="password" />
-    </UFormField>
+    </UField>
 
     <UButton type="submit">
       Submit

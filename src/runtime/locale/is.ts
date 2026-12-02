@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Skipta yfir í ljósan ham',
       system: 'Kerfi'
     },
-    commandPalette: {
+    command: {
       back: 'Til baka',
       close: 'Loka',
       filterPlaceholder: 'Sláðu inn skipun eða leitaðu…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Leita…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Á þessari síðu'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Til baka heim'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Fjarlægja {filename}'
     },
     header: {
       close: 'Loka valmynd',
       open: 'Opna valmynd'
     },
-    inputDate: {
+    dateInput: {
       day: 'dagur',
       dayPeriod: 'AM/PM',
       empty: 'Tómt',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'tímabelti',
       year: 'ár'
     },
-    inputMenu: {
+    combobox: {
       create: 'Búa til "{label}"',
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
       trigger: 'Sýna valkosti'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Minnka',
       increment: 'Auka',
       roledescription: 'talnareitur'
     },
-    inputRating: {
+    rating: {
       rate: 'Gefa einkunnina {value} af {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'klukkustund',
       minute: 'mínúta',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust'
     },
-    modal: {
+    dialog: {
       close: 'Loka'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Síða {page}',
       prev: 'Fyrri síða'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-númer, stafur {index} af {length}'
     },
     pricingTable: {

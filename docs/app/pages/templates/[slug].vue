@@ -82,7 +82,7 @@ const items = computed(() => Object.entries(tree.value).map(([key, value]) => ({
 
       <template #right>
         <div>
-          <UContentToc
+          <UPageToc
             :links="page.body.toc?.links"
             class="z-2 lg:hidden mx-0!"
           />

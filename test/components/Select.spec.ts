@@ -497,15 +497,15 @@ describe('Select', () => {
   })
 
   describe('label', () => {
-    test('clicking the FormField label opens the list', async () => {
+    test('clicking the Field label opens the list', async () => {
       const wrapper = await renderForm({
         slotVars: {
           items: ['Option 1', 'Option 2']
         },
         slotTemplate: `
-        <UFormField name="value" label="Label">
+        <UField name="value" label="Label">
           <USelect :items="items" />
-        </UFormField>
+        </UField>
         `
       })
 
@@ -520,15 +520,15 @@ describe('Select', () => {
       expect(trigger.attributes('aria-expanded')).toBe('true')
     })
 
-    test('is named by the FormField label', async () => {
+    test('is named by the Field label', async () => {
       const wrapper = await renderForm({
         slotVars: {
           items: ['Option 1', 'Option 2']
         },
         slotTemplate: `
-        <UFormField name="value" label="Label">
+        <UField name="value" label="Label">
           <USelect :items="items" />
-        </UFormField>
+        </UField>
         `
       })
 
@@ -554,9 +554,9 @@ describe('Select', () => {
           items: ['Option 1', 'Option 2']
         },
         slotTemplate: `
-        <UFormField name="value">
+        <UField name="value">
           <USelect id="input" v-model="state.value" :items="items" default-open />
-        </UFormField>
+        </UField>
         `
       })
 

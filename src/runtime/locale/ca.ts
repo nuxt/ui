@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Canviar a mode clar',
       system: 'Sistema'
     },
-    commandPalette: {
+    command: {
       back: 'Enrere',
       close: 'Tancar',
       filterPlaceholder: 'Escriu una ordre o cerca…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Cercar…'
     },
-    contentToc: {
+    pageToc: {
       title: 'En aquesta pàgina'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tornar a l\'inici'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Eliminar {filename}'
     },
     header: {
       close: 'Tancar menú',
       open: 'Obrir menú'
     },
-    inputDate: {
+    dateInput: {
       day: 'dia',
       dayPeriod: 'AM/PM',
       empty: 'Buit',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'zona horària',
       year: 'any'
     },
-    inputMenu: {
+    combobox: {
       create: 'Crear "{label}"',
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
       trigger: 'Mostrar les opcions'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Decrementar',
       increment: 'Incrementar',
       roledescription: 'camp numèric'
     },
-    inputRating: {
+    rating: {
       rate: 'Valorar {value} de {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'hora',
       minute: 'minut',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents'
     },
-    modal: {
+    dialog: {
       close: 'Tancar'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Pàgina {page}',
       prev: 'Pàgina anterior'
     },
-    pinInput: {
+    otpInput: {
       input: 'codi PIN, caràcter {index} de {length}'
     },
     pricingTable: {

@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: '라이트 모드로 전환',
       system: '시스템'
     },
-    commandPalette: {
+    command: {
       back: '뒤로',
       close: '닫기',
       filterPlaceholder: '명령을 입력하거나 검색…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: '검색…'
     },
-    contentToc: {
+    pageToc: {
       title: '이 페이지에서'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: '홈으로 돌아가기'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} 제거'
     },
     header: {
       close: '메뉴 닫기',
       open: '메뉴 열기'
     },
-    inputDate: {
+    dateInput: {
       day: '일',
       dayPeriod: '오전/오후',
       empty: '비어 있음',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: '시간대',
       year: '연도'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" 생성',
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
       trigger: '옵션 표시'
     },
-    inputNumber: {
+    numberInput: {
       decrement: '감소',
       increment: '증가',
       roledescription: '숫자 필드'
     },
-    inputRating: {
+    rating: {
       rate: '{length}점 중 {value}점으로 평가'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: '오전/오후',
       hour: '시',
       minute: '분',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.'
     },
-    modal: {
+    dialog: {
       close: '닫기'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: '{page} 페이지',
       prev: '이전 페이지'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN 코드, {length}자 중 {index}번째 문자'
     },
     pricingTable: {

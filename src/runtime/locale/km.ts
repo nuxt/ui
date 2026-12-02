@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'ប្តូរទៅរបៀបភ្លឺ',
       system: 'ប្រព័ន្ធ'
     },
-    commandPalette: {
+    command: {
       back: 'ត្រឡប់',
       close: 'បិទ',
       filterPlaceholder: 'វាយពាក្យបញ្ជា ឬស្វែងរក…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'ស្វែងរក…'
     },
-    contentToc: {
+    pageToc: {
       title: 'នៅលើទំព័រនេះ'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'ត្រឡប់ទៅទំព័រដើម'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'លុប {filename}'
     },
     header: {
       close: 'បិទម៉ឺនុយ',
       open: 'បើកម៉ឺនុយ'
     },
-    inputDate: {
+    dateInput: {
       day: 'ថ្ងៃ',
       dayPeriod: 'AM/PM',
       empty: 'ទទេ',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ល្វែងម៉ោង',
       year: 'ឆ្នាំ'
     },
-    inputMenu: {
+    combobox: {
       create: 'បង្កើត "{label}"',
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
       trigger: 'បង្ហាញជម្រើស'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'បន្ថយ',
       increment: 'បង្កើន',
       roledescription: 'វាលលេខ'
     },
-    inputRating: {
+    rating: {
       rate: 'វាយតម្លៃ {value} ក្នុងចំណោម {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'ម៉ោង',
       minute: 'នាទី',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
     },
-    modal: {
+    dialog: {
       close: 'បិទ'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'ទំព័រ {page}',
       prev: 'ទំព័រមុន'
     },
-    pinInput: {
+    otpInput: {
       input: 'លេខកូដ PIN តួអក្សរទី {index} នៃ {length}'
     },
     pricingTable: {

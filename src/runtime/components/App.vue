@@ -49,7 +49,7 @@ provide(localeContextInjectionKey, locale)
 
 // Reka UI's own text that no component prop can set.
 const t = buildTranslator(computed(() => locale.value || en))
-const translations = computed(() => ({ dateFieldEmpty: t('inputDate.empty') }))
+const translations = computed(() => ({ dateFieldEmpty: t('dateInput.empty') }))
 
 const portal = toRef(() => props.portal)
 provide(portalTargetInjectionKey, portal)

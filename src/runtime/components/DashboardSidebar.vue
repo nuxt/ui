@@ -5,7 +5,7 @@ import theme from '../theme/dashboard-sidebar'
 import type { UseResizableProps } from '../composables/useResizable'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
-import type { ModalProps } from './Modal.vue'
+import type { DialogProps } from './Dialog.vue'
 import type { SlideoverProps } from './Slideover.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -13,7 +13,7 @@ import type { ComponentConfig } from '../types/tv'
 type DashboardSidebar = ComponentConfig<typeof theme, AppConfig, 'dashboardSidebar'>
 
 type DashboardSidebarMode = 'modal' | 'slideover' | 'drawer'
-type DashboardSidebarMenu<T> = T extends 'modal' ? ModalProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
+type DashboardSidebarMenu<T> = T extends 'modal' ? DialogProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
 
 export interface DashboardSidebarProps<T extends DashboardSidebarMode = DashboardSidebarMode> extends Pick<UseResizableProps, 'id' | 'side' | 'minSize' | 'maxSize' | 'defaultSize' | 'resizable' | 'collapsible' | 'collapsedSize'> {
   /**
@@ -132,17 +132,17 @@ const ui = computed(() => tv(theme, overrides.value)({
   side: props.side
 }))
 
-const { slideover: USlideover, modal: UModal, drawer: UDrawer } = lazyOverlays
+const { slideover: USlideover, modal: UDialog, drawer: UDrawer } = lazyOverlays
 
 const Menu = computed(() => ({
   slideover: USlideover,
-  modal: UModal,
+  modal: UDialog,
   drawer: UDrawer
 })[props.mode as DashboardSidebarMode])
 
 const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : props.mode === 'slideover' ? { side: 'left' } : {}) as DashboardSidebarMenu<T>)
 
-const renderMenu = useLazyOverlay(() => open.value || (props.menu as ModalProps | undefined)?.unmountOnHide === false, () => loadOverlay(props.mode as DashboardSidebarMode))
+const renderMenu = useLazyOverlay(() => open.value || (props.menu as DialogProps | undefined)?.unmountOnHide === false, () => loadOverlay(props.mode as DashboardSidebarMode))
 
 function toggleOpen() {
   open.value = !open.value

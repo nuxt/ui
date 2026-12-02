@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'İşıqlı rejimə keç',
       system: 'Sistem'
     },
-    commandPalette: {
+    command: {
       back: 'Geri',
       close: 'Bağla',
       filterPlaceholder: 'Əmr daxil edin və ya axtarın…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Axtar…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Bu səhifədə'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Ana səhifəyə qayıt'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} sil'
     },
     header: {
       close: 'Menyunu bağla',
       open: 'Menyunu aç'
     },
-    inputDate: {
+    dateInput: {
       day: 'gün',
       dayPeriod: 'AM/PM',
       empty: 'Boş',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'saat qurşağı',
       year: 'il'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" yarat',
       noData: 'Məlumat yoxdur',
       noMatch: 'Uyğun məlumat tapılmadı',
       trigger: 'Seçimləri göstər'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Azalt',
       increment: 'Artır',
       roledescription: 'rəqəm sahəsi'
     },
-    inputRating: {
+    rating: {
       rate: '{length} üzərindən {value} qiymət ver'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'saat',
       minute: 'dəqiqə',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Məlumat yoxdur',
       noMatch: 'Uyğun məlumat tapılmadı'
     },
-    modal: {
+    dialog: {
       close: 'Bağla'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Səhifə {page}',
       prev: 'Əvvəlki səhifə'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN kod, simvol {index} / {length}'
     },
     pricingTable: {

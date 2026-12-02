@@ -42,7 +42,7 @@ npx nuxi@latest module add ui
 1. Layout components (Container, Card, Accordion)
 2. Form components (Input, Select, Checkbox)
 3. Navigation (Navbar, Sidebar, Breadcrumb)
-4. Feedback (Alert, Toast, Modal)
+4. Feedback (Alert, Toast, Dialog)
 
 #### Code Example
 

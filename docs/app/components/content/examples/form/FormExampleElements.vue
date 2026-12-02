@@ -4,8 +4,8 @@ import type { FormSubmitEvent } from '@nuxt/ui'
 
 const schema = z.object({
   input: z.string({ message: 'Please enter your email' }).min(10, 'Must be at least 10 characters'),
-  inputNumber: z.number({ message: 'Please enter a number' }).min(10, 'Must be at least 10'),
-  inputMenu: z.any().refine(option => option?.value === 'option-2', {
+  numberInput: z.number({ message: 'Please enter a number' }).min(10, 'Must be at least 10'),
+  combobox: z.any().refine(option => option?.value === 'option-2', {
     message: 'Please select Option 2'
   }),
   inputMenuMultiple: z.any().refine(values => !!values?.find((option: any) => option.value === 'option-2'), {
@@ -43,10 +43,10 @@ const schema = z.object({
     message: 'Option 2 must be included'
   }),
   inputTags: z.array(z.string(), { message: 'Please add at least one tag' }).min(1, 'Please add at least one tag'),
-  inputDate: z.any().refine(value => !!value, {
+  dateInput: z.any().refine(value => !!value, {
     message: 'Please select a date'
   }),
-  inputTime: z.any().refine(value => !!value, {
+  timeInput: z.any().refine(value => !!value, {
     message: 'Please select a time'
   }),
   slider: z.number().min(1, 'Must be greater than 0').max(20, 'Must be less than 20'),
@@ -83,57 +83,57 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 <template>
   <UForm ref="form" :state="state" :schema="schema" class="w-full" @submit="onSubmit">
     <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-      <UFormField label="Input" name="input">
+      <UField label="Input" name="input">
         <UInput v-model="state.input" placeholder="you@example.com" class="w-full" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="inputNumber" label="InputNumber">
-        <UInputNumber v-model="state.inputNumber" placeholder="Enter a number" class="w-full" />
-      </UFormField>
+      <UField name="numberInput" label="NumberInput">
+        <UNumberInput v-model="state.numberInput" placeholder="Enter a number" class="w-full" />
+      </UField>
 
-      <UFormField name="pin" label="PinInput" :error-pattern="/(pin)\..*/">
-        <UPinInput v-model="state.pin" placeholder="○" />
-      </UFormField>
+      <UField name="pin" label="OtpInput" :error-pattern="/(pin)\..*/">
+        <UOtpInput v-model="state.pin" placeholder="○" />
+      </UField>
 
-      <UFormField name="inputDate" label="InputDate">
-        <UInputDate v-model="state.inputDate" class="w-full" />
-      </UFormField>
+      <UField name="dateInput" label="DateInput">
+        <UDateInput v-model="state.dateInput" class="w-full" />
+      </UField>
 
-      <UFormField name="inputTime" label="InputTime">
-        <UInputTime v-model="state.inputTime" class="w-full" />
-      </UFormField>
+      <UField name="timeInput" label="TimeInput">
+        <UTimeInput v-model="state.timeInput" class="w-full" />
+      </UField>
 
-      <UFormField name="inputTags" label="InputTags">
+      <UField name="inputTags" label="InputTags">
         <UInputTags v-model="state.inputTags" placeholder="Add a tag..." class="w-full" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="inputMenu" label="InputMenu">
-        <UInputMenu v-model="state.inputMenu" :items="items" placeholder="Search an option..." class="w-full" />
-      </UFormField>
+      <UField name="combobox" label="Combobox">
+        <UCombobox v-model="state.combobox" :items="items" placeholder="Search an option..." class="w-full" />
+      </UField>
 
-      <UFormField name="inputMenuMultiple" label="InputMenu (Multiple)">
-        <UInputMenu v-model="state.inputMenuMultiple" multiple :items="items" placeholder="Search options..." class="w-full" />
-      </UFormField>
+      <UField name="inputMenuMultiple" label="Combobox (Multiple)">
+        <UCombobox v-model="state.inputMenuMultiple" multiple :items="items" placeholder="Search options..." class="w-full" />
+      </UField>
 
-      <UFormField label="Textarea" name="textarea">
+      <UField label="Textarea" name="textarea">
         <UTextarea v-model="state.textarea" placeholder="Write your message..." class="w-full" :rows="1" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="select" label="Select">
+      <UField name="select" label="Select">
         <USelect v-model="state.select" :items="items" placeholder="Choose an option" class="w-full" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="selectMultiple" label="Select (Multiple)">
+      <UField name="selectMultiple" label="Select (Multiple)">
         <USelect v-model="state.selectMultiple" multiple :items="items" placeholder="Choose options" class="w-full" />
-      </UFormField>
+      </UField>
 
       <div class="hidden md:block" />
 
-      <UFormField name="selectInput" label="Select (Search)">
+      <UField name="selectInput" label="Select (Search)">
         <USelect v-model="state.selectInput" :items="items" input placeholder="Search an option..." class="w-full" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="selectInputMultiple" label="Select (Search, Multiple)">
+      <UField name="selectInputMultiple" label="Select (Search, Multiple)">
         <USelect
           v-model="state.selectInputMultiple"
           multiple
@@ -142,50 +142,50 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
           placeholder="Search options..."
           class="w-full"
         />
-      </UFormField>
+      </UField>
 
       <div class="hidden md:block" />
 
-      <UFormField name="listbox" label="Listbox">
+      <UField name="listbox" label="Listbox">
         <UListbox v-model="state.listbox" :items="items" class="w-full" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="listboxMultiple" label="Listbox (Multiple)">
+      <UField name="listboxMultiple" label="Listbox (Multiple)">
         <UListbox v-model="state.listboxMultiple" :items="items" multiple class="w-full" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="file" label="FileUpload">
-        <UFileUpload
+      <UField name="file" label="FileInput">
+        <UFileInput
           v-model="state.file"
           label="Drop your image here"
           description="PNG (max. 1MB)"
           class="w-full"
         />
-      </UFormField>
+      </UField>
 
-      <UFormField name="checkbox" label="Checkbox">
+      <UField name="checkbox" label="Checkbox">
         <UCheckbox v-model="state.checkbox" label="Check me" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="switch" label="Switch">
+      <UField name="switch" label="Switch">
         <USwitch v-model="state.switch" label="Switch me" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="slider" label="Slider">
+      <UField name="slider" label="Slider">
         <USlider v-model="state.slider" class="mt-2.5" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="rating" label="InputRating">
-        <UInputRating v-model="state.rating" />
-      </UFormField>
+      <UField name="rating" label="Rating">
+        <URating v-model="state.rating" />
+      </UField>
 
-      <UFormField name="checkboxGroup">
+      <UField name="checkboxGroup">
         <UCheckboxGroup v-model="state.checkboxGroup" legend="CheckboxGroup" :items="items" />
-      </UFormField>
+      </UField>
 
-      <UFormField name="radioGroup">
+      <UField name="radioGroup">
         <URadioGroup v-model="state.radioGroup" legend="RadioGroup" :items="items" />
-      </UFormField>
+      </UField>
     </div>
 
     <div class="flex gap-2 mt-8">

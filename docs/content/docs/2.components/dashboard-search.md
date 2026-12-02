@@ -1,10 +1,10 @@
 ---
 title: DashboardSearch
-description: 'A ready-to-use CommandPalette to add to your dashboard.'
+description: 'A ready-to-use Command to add to your dashboard.'
 category: dashboard
 links:
-  - label: CommandPalette
-    to: /docs/components/command-palette
+  - label: Command
+    to: /docs/components/command
     icon: i-simple-icons-nuxtdotjs
   - label: GitHub
     icon: i-simple-icons-github
@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The DashboardSearch component extends the [CommandPalette](/docs/components/command-palette) component, so you can pass any property such as `filter`, `back`, etc.
+The DashboardSearch component extends the [Command](/docs/components/command) component, so you can pass any property such as `filter`, `back`, etc.
 
 Use it inside the default slot of the [DashboardGroup](/docs/components/dashboard-group) component:
 
@@ -32,7 +32,7 @@ Use it inside the default slot of the [DashboardGroup](/docs/components/dashboar
 ```
 
 ::tip
-You can open the CommandPalette by pressing :kbd{value="meta"} :kbd{value="K" class="ms-px"}, by using the [DashboardSearchButton](/docs/components/dashboard-search-button) component or by using a `v-model:open`{lang="ts"} directive.
+You can open the Command by pressing :kbd{value="meta"} :kbd{value="K" class="ms-px"}, by using the [DashboardSearchButton](/docs/components/dashboard-search-button) component or by using a `v-model:open`{lang="ts"} directive.
 ::
 
 ### Shortcut
@@ -95,7 +95,7 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `commandPaletteRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommandPalette> \| null>`{lang="ts-type"} |
+| `commandPaletteRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommand> \| null>`{lang="ts-type"} |
 
 ## Theme
 

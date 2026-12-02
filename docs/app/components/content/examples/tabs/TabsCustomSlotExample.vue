@@ -33,12 +33,12 @@ const state = reactive({
       </p>
 
       <UForm :state="state" class="flex flex-col gap-4">
-        <UFormField label="Name" name="name">
+        <UField label="Name" name="name">
           <UInput v-model="state.name" class="w-full" />
-        </UFormField>
-        <UFormField label="Username" name="username">
+        </UField>
+        <UField label="Username" name="username">
           <UInput v-model="state.username" class="w-full" />
-        </UFormField>
+        </UField>
 
         <UButton label="Save changes" type="submit" variant="soft" class="self-end" />
       </UForm>
@@ -50,15 +50,15 @@ const state = reactive({
       </p>
 
       <UForm :state="state" class="flex flex-col gap-4">
-        <UFormField label="Current Password" name="current" required>
+        <UField label="Current Password" name="current" required>
           <UInput v-model="state.currentPassword" type="password" required class="w-full" />
-        </UFormField>
-        <UFormField label="New Password" name="new" required>
+        </UField>
+        <UField label="New Password" name="new" required>
           <UInput v-model="state.newPassword" type="password" required class="w-full" />
-        </UFormField>
-        <UFormField label="Confirm Password" name="confirm" required>
+        </UField>
+        <UField label="Confirm Password" name="confirm" required>
           <UInput v-model="state.confirmPassword" type="password" required class="w-full" />
-        </UFormField>
+        </UField>
 
         <UButton label="Change password" type="submit" variant="soft" class="self-end" />
       </UForm>

@@ -263,13 +263,13 @@ props:
 
 ## Examples
 
-### Within a FormField
+### Within a Field
 
-You can use the InputTags within a [FormField](/docs/components/form-field) component to display a label, help text, required indicator, etc.
+You can use the InputTags within a [Field](/docs/components/field) component to display a label, help text, required indicator, etc.
 
 ::component-example
 ---
-name: 'input-tags-form-field-example'
+name: 'input-tags-field-example'
 ---
 ::
 

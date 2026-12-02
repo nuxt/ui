@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'হালকা মোডে পরিবর্তন করুন',
       system: 'সিস্টেম'
     },
-    commandPalette: {
+    command: {
       back: 'ফিরে যান',
       close: 'বন্ধ করুন',
       filterPlaceholder: 'কমান্ড টাইপ করুন বা অনুসন্ধান করুন…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'অনুসন্ধান করুন…'
     },
-    contentToc: {
+    pageToc: {
       title: 'এই পৃষ্ঠায়'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'হোম পেজে ফিরে যান'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} সরান'
     },
     header: {
       close: 'মেনু বন্ধ করুন',
       open: 'মেনু খুলুন'
     },
-    inputDate: {
+    dateInput: {
       day: 'দিন',
       dayPeriod: 'AM/PM',
       empty: 'খালি',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'সময় অঞ্চল',
       year: 'বছর'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" তৈরি করুন',
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি',
       trigger: 'বিকল্পগুলি দেখান'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'হ্রাস করুন',
       increment: 'বৃদ্ধি করুন',
       roledescription: 'সংখ্যা ক্ষেত্র'
     },
-    inputRating: {
+    rating: {
       rate: '{length}-এর মধ্যে {value} রেটিং দিন'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'ঘণ্টা',
       minute: 'মিনিট',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি'
     },
-    modal: {
+    dialog: {
       close: 'বন্ধ করুন'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'পৃষ্ঠা {page}',
       prev: 'পূর্ববর্তী পৃষ্ঠা'
     },
-    pinInput: {
+    otpInput: {
       input: 'পিন কোড, {length}-এর মধ্যে অক্ষর {index}'
     },
     pricingTable: {

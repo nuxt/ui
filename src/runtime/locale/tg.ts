@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Гузариш ба ҳолати рӯшно',
       system: 'Система'
     },
-    commandPalette: {
+    command: {
       back: 'Бозгашт',
       close: 'Бастан',
       filterPlaceholder: 'Фармонро нависед ё ҷустуҷӯ кунед…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Ҷустуҷӯ…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Мундариҷа'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Бозгашт ба саҳифаи асосӣ'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Хориҷ кардани {filename}'
     },
     header: {
       close: 'Пӯшидан',
       open: 'Кушодан'
     },
-    inputDate: {
+    dateInput: {
       day: 'рӯз',
       dayPeriod: 'AM/PM',
       empty: 'Холӣ',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'минтақаи вақт',
       year: 'сол'
     },
-    inputMenu: {
+    combobox: {
       create: 'Сохтани "{label}"',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
       trigger: 'Нишон додани имконот'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Кам кардан',
       increment: 'Зиёд кардан',
       roledescription: 'майдони рақамӣ'
     },
-    inputRating: {
+    rating: {
       rate: '{value} аз {length} баҳо додан'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'соат',
       minute: 'дақиқа',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд'
     },
-    modal: {
+    dialog: {
       close: 'Бастан'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Саҳифаи {page}',
       prev: 'Саҳифаи қаблӣ'
     },
-    pinInput: {
+    otpInput: {
       input: 'рамзи PIN, аломати {index} аз {length}'
     },
     pricingTable: {

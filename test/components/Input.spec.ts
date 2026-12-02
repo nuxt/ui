@@ -139,9 +139,9 @@ describe('Input', () => {
           }
         },
         slotTemplate: `
-        <UFormField name="value" :eager-validation="eagerValidation">
+        <UField name="value" :eager-validation="eagerValidation">
           <UInput id="input" v-model="state.value" />
-        </UFormField>
+        </UField>
         `,
         slotVars: {
           eagerValidation

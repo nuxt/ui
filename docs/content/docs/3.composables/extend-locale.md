@@ -14,7 +14,7 @@ import { en } from '@nuxt/ui/locale'
 const locale = extendLocale(en, {
   code: 'en-AU',
   messages: {
-    commandPalette: {
+    command: {
       placeholder: 'Search a component...'
     }
   }

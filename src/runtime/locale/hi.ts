@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'हल्के मोड में बदलें',
       system: 'सिस्टम'
     },
-    commandPalette: {
+    command: {
       back: 'वापस',
       close: 'बंद करें',
       filterPlaceholder: 'एक आदेश या खोज टाइप करें…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'खोजें…'
     },
-    contentToc: {
+    pageToc: {
       title: 'इस पृष्ठ पर'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'होम पेज पर वापस जाएं'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} हटाएं'
     },
     header: {
       close: 'मेनू बंद करें',
       open: 'मेनू खोलें'
     },
-    inputDate: {
+    dateInput: {
       day: 'दिन',
       dayPeriod: 'AM/PM',
       empty: 'खाली',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'समय क्षेत्र',
       year: 'वर्ष'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" बनाएँ',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
       trigger: 'विकल्प दिखाएं'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'घटाना',
       increment: 'बढ़ाना',
       roledescription: 'संख्या फ़ील्ड'
     },
-    inputRating: {
+    rating: {
       rate: '{length} में से {value} रेटिंग दें'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'घंटा',
       minute: 'मिनट',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं'
     },
-    modal: {
+    dialog: {
       close: 'बंद करें'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'पृष्ठ {page}',
       prev: 'पिछला पृष्ठ'
     },
-    pinInput: {
+    otpInput: {
       input: 'पिन कोड, {length} में से वर्ण {index}'
     },
     pricingTable: {

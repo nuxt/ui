@@ -64,7 +64,7 @@ const items: NavigationMenuItem[] = [
         description: 'Use NuxtLink with superpowers.'
       },
       {
-        label: 'Modal',
+        label: 'Dialog',
         icon: 'i-lucide-file-text',
         description: 'Display a modal within your application.'
       },

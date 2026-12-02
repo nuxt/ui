@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Kalo në modalitetin e ndritshëm',
       system: 'Sistem'
     },
-    commandPalette: {
+    command: {
       back: 'Prapa',
       close: 'Mbyll',
       filterPlaceholder: 'Shkruaj një komandë ose kërko…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Kërko…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Në këtë faqe'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Kthehu në kryefaqe'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Hiq {filename}'
     },
     header: {
       close: 'Mbyll menunë',
       open: 'Hap menunë'
     },
-    inputDate: {
+    dateInput: {
       day: 'ditë',
       dayPeriod: 'AM/PM',
       empty: 'Bosh',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'zona kohore',
       year: 'vit'
     },
-    inputMenu: {
+    combobox: {
       create: 'Krijo "{label}"',
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
       trigger: 'Shfaq opsionet'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Zvogëlo',
       increment: 'Rrit',
       roledescription: 'fushë numerike'
     },
-    inputRating: {
+    rating: {
       rate: 'Vlerëso me {value} nga {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'orë',
       minute: 'minutë',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen'
     },
-    modal: {
+    dialog: {
       close: 'Mbyll'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Faqja {page}',
       prev: 'Faqja e mëparshme'
     },
-    pinInput: {
+    otpInput: {
       input: 'kodi PIN, karakteri {index} nga {length}'
     },
     pricingTable: {

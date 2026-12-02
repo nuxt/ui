@@ -101,9 +101,9 @@ describe('Checkbox', () => {
           }
         },
         slotTemplate: `
-        <UFormField name="value">
+        <UField name="value">
           <UCheckbox v-model="state.value" />
-        </UFormField>
+        </UField>
         `
       })
       const input = wrapper.findComponent({ name: 'CheckboxRoot' })

@@ -277,7 +277,7 @@ slots:
 :placeholder{class="h-48"}
 ::
 
-### Modal
+### Dialog
 
 Use the `modal` prop to control whether the Drawer blocks interaction with outside content. Defaults to `true`.
 
@@ -350,7 +350,7 @@ This lets you move the trigger outside of the Drawer or remove it entirely.
 
 ### Responsive drawer
 
-You can render a [Modal](/docs/components/modal) component on desktop and a Drawer on mobile for example.
+You can render a [Dialog](/docs/components/dialog) component on desktop and a Drawer on mobile for example.
 
 ::component-example
 ---
@@ -386,12 +386,12 @@ name: 'drawer-footer-slot-example'
 
 ### With command palette
 
-You can use a [CommandPalette](/docs/components/command-palette) component inside the Drawer's content.
+You can use a [Command](/docs/components/command) component inside the Drawer's content.
 
 ::component-example
 ---
 collapse: true
-name: 'drawer-command-palette-example'
+name: 'drawer-command-example'
 ---
 ::
 

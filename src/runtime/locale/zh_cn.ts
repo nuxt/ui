@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: '切换到浅色模式',
       system: '系统'
     },
-    commandPalette: {
+    command: {
       back: '返回',
       close: '关闭',
       filterPlaceholder: '输入命令或搜索…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: '搜索…'
     },
-    contentToc: {
+    pageToc: {
       title: '本页内容'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: '返回首页'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '删除 {filename}'
     },
     header: {
       close: '关闭菜单',
       open: '打开菜单'
     },
-    inputDate: {
+    dateInput: {
       day: '日',
       dayPeriod: '上午/下午',
       empty: '空',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: '时区',
       year: '年'
     },
-    inputMenu: {
+    combobox: {
       create: '创建 "{label}"',
       noData: '没有数据',
       noMatch: '没有匹配的数据',
       trigger: '显示选项'
     },
-    inputNumber: {
+    numberInput: {
       decrement: '减少',
       increment: '增加',
       roledescription: '数字输入框'
     },
-    inputRating: {
+    rating: {
       rate: '评分 {value} 分，满分 {length} 分'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: '上午/下午',
       hour: '小时',
       minute: '分钟',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: '没有数据',
       noMatch: '没有匹配的数据'
     },
-    modal: {
+    dialog: {
       close: '关闭'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: '第 {page} 页',
       prev: '上一页'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN 码，第 {index} 位，共 {length} 位'
     },
     pricingTable: {

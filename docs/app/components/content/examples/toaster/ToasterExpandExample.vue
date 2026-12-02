@@ -4,7 +4,7 @@ const appConfig = useAppConfig()
 
 <template>
   <div>
-    <UFormField
+    <UField
       label="toaster.expand"
       size="sm"
       :ui="{
@@ -22,6 +22,6 @@ const appConfig = useAppConfig()
         class="rounded-sm rounded-l-none min-w-12"
         @update:model-value="appConfig.toaster.expand = $event === 'true'"
       />
-    </UFormField>
+    </UField>
   </div>
 </template>

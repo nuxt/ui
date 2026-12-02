@@ -31,9 +31,9 @@ Use the `fields` prop as an array of objects with the following properties:
 - `name: string`{lang="ts-type"}
 - `type: 'checkbox' | 'select' | 'otp' | 'InputHTMLAttributes['type']'`{lang="ts-type"}
 
-Each field must include a `type` property, which determines the input component and any additional props applied: `checkbox` fields use [Checkbox](/docs/components/checkbox#props) props, `select` fields use [Select](/docs/components/select#props) props, `otp` fields use [PinInput](/docs/components/pin-input#props) props, and all other types use [Input](/docs/components/input#props) props.
+Each field must include a `type` property, which determines the input component and any additional props applied: `checkbox` fields use [Checkbox](/docs/components/checkbox#props) props, `select` fields use [Select](/docs/components/select#props) props, `otp` fields use [OtpInput](/docs/components/otp-input#props) props, and all other types use [Input](/docs/components/input#props) props.
 
-You can also pass any property from the [FormField](/docs/components/form-field#props) component to each field.
+You can also pass any property from the [Field](/docs/components/field#props) component to each field.
 
 ::component-code
 ---

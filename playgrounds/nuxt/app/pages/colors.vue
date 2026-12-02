@@ -29,15 +29,15 @@ import chatMessageTheme from '#build/ui/chat-message'
 import inputTheme from '#build/ui/input'
 import textareaTheme from '#build/ui/textarea'
 import selectTheme from '#build/ui/select'
-import inputNumberTheme from '#build/ui/input-number'
-import pinInputTheme from '#build/ui/pin-input'
-import fileUploadTheme from '#build/ui/file-upload'
+import inputNumberTheme from '#build/ui/number-input'
+import pinInputTheme from '#build/ui/otp-input'
+import fileUploadTheme from '#build/ui/file-input'
 import dropdownMenuTheme from '#build/ui/dropdown-menu'
 import contextMenuTheme from '#build/ui/context-menu'
 import chatPromptTheme from '#build/ui/chat-prompt'
-import inputDateTheme from '#build/ui/input-date'
-import inputTimeTheme from '#build/ui/input-time'
-import inputRatingTheme from '#build/ui/input-rating'
+import inputDateTheme from '#build/ui/date-input'
+import inputTimeTheme from '#build/ui/time-input'
+import inputRatingTheme from '#build/ui/rating'
 import listboxTheme from '#build/ui/listbox'
 import progressGroupTheme from '#build/ui/progress-group'
 import avatarGroupTheme from '#build/ui/avatar-group'
@@ -166,10 +166,10 @@ const fields = [
   { name: 'Input', colors: Object.keys(inputTheme.variants.color), variants: Object.keys(inputTheme.variants.variant) },
   { name: 'Textarea', colors: Object.keys(textareaTheme.variants.color), variants: Object.keys(textareaTheme.variants.variant) },
   { name: 'Select', colors: Object.keys(selectTheme.variants.color), variants: Object.keys(selectTheme.variants.variant) },
-  { name: 'InputNumber', colors: Object.keys(inputNumberTheme.variants.color), variants: Object.keys(inputNumberTheme.variants.variant) },
-  { name: 'PinInput', colors: Object.keys(pinInputTheme.variants.color), variants: Object.keys(pinInputTheme.variants.variant) },
-  { name: 'InputDate', colors: Object.keys(inputDateTheme.variants.color), variants: Object.keys(inputDateTheme.variants.variant) },
-  { name: 'InputTime', colors: Object.keys(inputTimeTheme.variants.color), variants: Object.keys(inputTimeTheme.variants.variant) }
+  { name: 'NumberInput', colors: Object.keys(inputNumberTheme.variants.color), variants: Object.keys(inputNumberTheme.variants.variant) },
+  { name: 'OtpInput', colors: Object.keys(pinInputTheme.variants.color), variants: Object.keys(pinInputTheme.variants.variant) },
+  { name: 'DateInput', colors: Object.keys(inputDateTheme.variants.color), variants: Object.keys(inputDateTheme.variants.variant) },
+  { name: 'TimeInput', colors: Object.keys(inputTimeTheme.variants.color), variants: Object.keys(inputTimeTheme.variants.variant) }
 ]
 const fileUploadColors = Object.keys(fileUploadTheme.variants.color)
 const fileUploadVariants = Object.keys(fileUploadTheme.variants.variant)
@@ -858,17 +858,17 @@ const codeColors = buttonColors
                 :variant="row === 'highlight' ? undefined : (row as any)"
                 :highlight="row === 'highlight'"
               />
-              <UInputNumber v-else-if="field.name === 'InputNumber'" :default-value="50" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
-              <UPinInput
-                v-else-if="field.name === 'PinInput'"
+              <UNumberInput v-else-if="field.name === 'NumberInput'" :default-value="50" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
+              <UOtpInput
+                v-else-if="field.name === 'OtpInput'"
                 :length="3"
                 placeholder="○"
                 :color="(color as any)"
                 :variant="row === 'highlight' ? undefined : (row as any)"
                 :highlight="row === 'highlight'"
               />
-              <UInputDate v-else-if="field.name === 'InputDate'" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
-              <UInputTime v-else :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
+              <UDateInput v-else-if="field.name === 'DateInput'" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
+              <UTimeInput v-else :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
             </div>
           </template>
         </div>
@@ -877,7 +877,7 @@ const codeColors = buttonColors
 
     <section class="space-y-3">
       <h2 class="text-lg font-semibold text-strong">
-        FileUpload
+        FileInput
       </h2>
       <div class="overflow-x-auto">
         <div class="grid gap-x-3 gap-y-2 items-center w-max" :style="gridStyle(fileUploadColors.length)">
@@ -889,8 +889,8 @@ const codeColors = buttonColors
             <div class="text-xs font-medium text-muted capitalize whitespace-nowrap pe-3">
               {{ row }}
             </div>
-            <div v-for="color in fileUploadColors" :key="`file-upload-${row}-${color}`" class="flex justify-center w-40">
-              <UFileUpload label="Drop files" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
+            <div v-for="color in fileUploadColors" :key="`file-input-${row}-${color}`" class="flex justify-center w-40">
+              <UFileInput label="Drop files" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
             </div>
           </template>
         </div>
@@ -923,7 +923,7 @@ const codeColors = buttonColors
     <!-- Other color-aware components -->
     <section class="space-y-3">
       <h2 class="text-lg font-semibold text-strong">
-        InputRating, Listbox, ProgressGroup, AvatarGroup
+        Rating, Listbox, ProgressGroup, AvatarGroup
       </h2>
       <div class="overflow-x-auto">
         <div class="grid gap-3 items-center w-max" :style="gridStyle(inputRatingColors.length)">
@@ -935,7 +935,7 @@ const codeColors = buttonColors
             input rating
           </div>
           <div v-for="color in inputRatingColors" :key="`rating-${color}`" class="flex justify-center">
-            <UInputRating :default-value="3" :color="(color as any)" />
+            <URating :default-value="3" :color="(color as any)" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             listbox

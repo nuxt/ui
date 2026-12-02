@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Vaihda vaaleaan tilaan',
       system: 'Järjestelmä'
     },
-    commandPalette: {
+    command: {
       back: 'Takaisin',
       close: 'Sulje',
       filterPlaceholder: 'Kirjoita komento tai hae…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Hae…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Tällä sivulla'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Takaisin etusivulle'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Poista {filename}'
     },
     header: {
       close: 'Sulje valikko',
       open: 'Avaa valikko'
     },
-    inputDate: {
+    dateInput: {
       day: 'päivä',
       dayPeriod: 'AM/PM',
       empty: 'Tyhjä',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'aikavyöhyke',
       year: 'vuosi'
     },
-    inputMenu: {
+    combobox: {
       create: 'Luo "{label}"',
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
       trigger: 'Näytä vaihtoehdot'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Vähennä',
       increment: 'Kasvata',
       roledescription: 'numerokenttä'
     },
-    inputRating: {
+    rating: {
       rate: 'Anna arvosana {value}/{length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'tunti',
       minute: 'minuutti',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja'
     },
-    modal: {
+    dialog: {
       close: 'Sulje'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Sivu {page}',
       prev: 'Edellinen sivu'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-koodi, merkki {index}/{length}'
     },
     pricingTable: {

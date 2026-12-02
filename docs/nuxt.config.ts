@@ -105,6 +105,19 @@ export default defineNuxtConfig({
     '/docs/getting-started/theme': { redirect: '/docs/getting-started/theme/design-system', prerender: false },
     // SelectMenu merged into Select in v5
     '/docs/components/select-menu': { redirect: { to: '/docs/components/select', statusCode: 301 }, prerender: false },
+    // Components renamed in v5
+    '/docs/components/modal': { redirect: { to: '/docs/components/dialog', statusCode: 301 }, prerender: false },
+    '/docs/components/input-menu': { redirect: { to: '/docs/components/combobox', statusCode: 301 }, prerender: false },
+    '/docs/components/command-palette': { redirect: { to: '/docs/components/command', statusCode: 301 }, prerender: false },
+    '/docs/components/input-number': { redirect: { to: '/docs/components/number-input', statusCode: 301 }, prerender: false },
+    '/docs/components/pin-input': { redirect: { to: '/docs/components/otp-input', statusCode: 301 }, prerender: false },
+    '/docs/components/input-date': { redirect: { to: '/docs/components/date-input', statusCode: 301 }, prerender: false },
+    '/docs/components/input-time': { redirect: { to: '/docs/components/time-input', statusCode: 301 }, prerender: false },
+    '/docs/components/file-upload': { redirect: { to: '/docs/components/file-input', statusCode: 301 }, prerender: false },
+    '/docs/components/input-rating': { redirect: { to: '/docs/components/rating', statusCode: 301 }, prerender: false },
+    '/docs/components/form-field': { redirect: { to: '/docs/components/field', statusCode: 301 }, prerender: false },
+    '/docs/components/content-toc': { redirect: { to: '/docs/components/page-toc', statusCode: 301 }, prerender: false },
+    '/docs/components/content-surround': { redirect: { to: '/docs/components/page-surround', statusCode: 301 }, prerender: false },
     // the Figma guide lives with the kit now; the docs entry is a link, not a page
     '/figma': { redirect: { to: 'https://go.nuxt.com/figma-ui', statusCode: 301 }, prerender: false },
     '/docs/getting-started/figma': { redirect: { to: 'https://go.nuxt.com/figma-ui', statusCode: 301 }, prerender: false },
@@ -146,7 +159,7 @@ export default defineNuxtConfig({
     '/docs/getting-started/installation/pro/vue': { redirect: { to: '/docs/getting-started/installation/vue', statusCode: 301 }, prerender: false },
     // v2 redirects - renamed components (specific before wildcards)
     '/forms/toggle': { redirect: { to: '/docs/components/switch', statusCode: 301 }, prerender: false },
-    '/forms/form-group': { redirect: { to: '/docs/components/form-field', statusCode: 301 }, prerender: false },
+    '/forms/form-group': { redirect: { to: '/docs/components/field', statusCode: 301 }, prerender: false },
     '/forms/range': { redirect: { to: '/docs/components/slider', statusCode: 301 }, prerender: false },
     '/forms/radio': { redirect: { to: '/docs/components/radio-group', statusCode: 301 }, prerender: false },
     '/navigation/vertical-navigation': { redirect: { to: '/docs/components/navigation-menu', statusCode: 301 }, prerender: false },
@@ -180,7 +193,7 @@ export default defineNuxtConfig({
     '/components/horizontal-navigation': { redirect: { to: '/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/components/divider': { redirect: { to: '/components/separator', statusCode: 301 }, prerender: false },
     '/components/toggle': { redirect: { to: '/components/switch', statusCode: 301 }, prerender: false },
-    '/components/form-group': { redirect: { to: '/components/form-field', statusCode: 301 }, prerender: false },
+    '/components/form-group': { redirect: { to: '/components/field', statusCode: 301 }, prerender: false },
     '/pro/components': { redirect: { to: '/components', statusCode: 301 }, prerender: false },
     '/pro/components/docs/docs-search': { redirect: { to: '/components/content-search', statusCode: 301 }, prerender: false },
     '/pro/components/docs-search': { redirect: { to: '/components/content-search', statusCode: 301 }, prerender: false },
@@ -196,7 +209,7 @@ export default defineNuxtConfig({
     '/pro/components/color-mode-toggle': { redirect: { to: '/components/color-mode-switch', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-card': { redirect: { to: '/components/page-card', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-layout': { redirect: { to: '/components/dashboard-group', statusCode: 301 }, prerender: false },
-    '/pro/components/dashboard-modal': { redirect: { to: '/components/modal', statusCode: 301 }, prerender: false },
+    '/pro/components/dashboard-modal': { redirect: { to: '/components/dialog', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-navbar-toggle': { redirect: { to: '/components/dashboard-sidebar-toggle', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-page': { redirect: { to: '/components/dashboard-panel', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-panel-content': { redirect: { to: '/components/dashboard-panel', statusCode: 301 }, prerender: false },
@@ -395,7 +408,7 @@ export default defineNuxtConfig({
           minValue: { name: 'minValue', type: 'CalendarDate | CalendarDateTime | ZonedDateTime' }
         }
       },
-      UInputDate: {
+      UDateInput: {
         props: {
           defaultValue: { name: 'defaultValue', type: 'CalendarDate | CalendarDateTime | ZonedDateTime | DateRange' },
           modelValue: { name: 'modelValue', type: 'null | CalendarDate | CalendarDateTime | ZonedDateTime | DateRange' },
@@ -405,7 +418,7 @@ export default defineNuxtConfig({
           minValue: { name: 'minValue', type: 'CalendarDate | CalendarDateTime | ZonedDateTime' }
         }
       },
-      UInputTime: {
+      UTimeInput: {
         props: {
           defaultValue: { name: 'defaultValue', type: 'Time | CalendarDateTime | ZonedDateTime' },
           modelValue: { name: 'modelValue', type: 'null | Time | CalendarDateTime | ZonedDateTime' },

@@ -101,13 +101,13 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   chip?: Partial<ComponentTypes.ChipProps>
   collapsible?: Partial<ComponentTypes.CollapsibleProps>
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
-  commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
+  command?: Partial<ComponentTypes.CommandProps>
   container?: Partial<ComponentTypes.ContainerProps>
   contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
   contentSearch?: Partial<ComponentTypes.ContentSearchProps>
   contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
-  contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
-  contentToc?: Partial<ComponentTypes.ContentTocProps>
+  pageSurround?: Partial<ComponentTypes.PageSurroundProps>
+  pageToc?: Partial<ComponentTypes.PageTocProps>
   contextMenu?: Partial<ComponentTypes.ContextMenuProps>
   dashboardGroup?: Partial<ComponentTypes.DashboardGroupProps>
   dashboardNavbar?: Partial<ComponentTypes.DashboardNavbarProps>
@@ -130,27 +130,27 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   empty?: Partial<ComponentTypes.EmptyProps>
   error?: Partial<ComponentTypes.ErrorProps>
   fieldGroup?: Partial<ComponentTypes.FieldGroupProps>
-  fileUpload?: Partial<ComponentTypes.FileUploadProps>
+  fileInput?: Partial<ComponentTypes.FileInputProps>
   footer?: Partial<ComponentTypes.FooterProps>
   footerColumns?: Partial<ComponentTypes.FooterColumnsProps>
   // TODO: `FormProps` carries three generics for state, schema, and fields —
   // none of which are themable defaults. Loosened to `any` so this entry stays
   // assignable from any concrete `Form` instance.
   form?: Partial<ComponentTypes.FormProps<any, any, any>>
-  formField?: Partial<ComponentTypes.FormFieldProps>
+  field?: Partial<ComponentTypes.FieldProps>
   header?: Partial<ComponentTypes.HeaderProps>
   input?: Partial<ComponentTypes.InputProps>
-  inputDate?: Partial<ComponentTypes.InputDateProps>
-  inputMenu?: Partial<ComponentTypes.InputMenuProps>
-  inputNumber?: Partial<ComponentTypes.InputNumberProps>
-  inputRating?: Partial<ComponentTypes.InputRatingProps>
+  dateInput?: Partial<ComponentTypes.DateInputProps>
+  combobox?: Partial<ComponentTypes.ComboboxProps>
+  numberInput?: Partial<ComponentTypes.NumberInputProps>
+  rating?: Partial<ComponentTypes.RatingProps>
   inputTags?: Partial<ComponentTypes.InputTagsProps>
-  inputTime?: Partial<ComponentTypes.InputTimeProps>
+  timeInput?: Partial<ComponentTypes.TimeInputProps>
   kbd?: Partial<ComponentTypes.KbdProps>
   listbox?: Partial<ComponentTypes.ListboxProps>
   main?: Partial<ComponentTypes.MainProps>
   marquee?: Partial<ComponentTypes.MarqueeProps>
-  modal?: Partial<ComponentTypes.ModalProps>
+  dialog?: Partial<ComponentTypes.DialogProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
   pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
@@ -168,7 +168,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pagination?: Partial<ComponentTypes.PaginationProps>
-  pinInput?: Partial<ComponentTypes.PinInputProps>
+  otpInput?: Partial<ComponentTypes.OtpInputProps>
   popover?: Partial<ComponentTypes.PopoverProps>
   pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
   pricingPlans?: Partial<ComponentTypes.PricingPlansProps>

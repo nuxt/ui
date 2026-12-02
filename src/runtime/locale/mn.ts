@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Цагаан горимд шилжих',
       system: 'Систем'
     },
-    commandPalette: {
+    command: {
       back: 'Буцах',
       close: 'Хаах',
       filterPlaceholder: 'Команд бичих эсвэл хайлт хийх…',
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Хайх…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Энэ хуудсанд'
     },
     dropdownMenu: {
@@ -123,14 +123,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Нүүр хуудас руу буцах'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} устгах'
     },
     header: {
       close: 'Цэсийг хаах',
       open: 'Цэсийг нээх'
     },
-    inputDate: {
+    dateInput: {
       day: 'өдөр',
       dayPeriod: 'AM/PM',
       empty: 'Хоосон',
@@ -142,21 +142,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'цагийн бүс',
       year: 'жил'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" үүсгэх',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
       trigger: 'Сонголтуудыг харуулах'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Хасах',
       increment: 'Нэмэх',
       roledescription: 'тоон талбар'
     },
-    inputRating: {
+    rating: {
       rate: '{value}/{length} гэж үнэлэх'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'цаг',
       minute: 'минут',
@@ -168,7 +168,7 @@ export default defineLocale<Messages>({
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй'
     },
-    modal: {
+    dialog: {
       close: 'Хаах'
     },
     pagination: {
@@ -179,7 +179,7 @@ export default defineLocale<Messages>({
       page: 'Хуудас {page}',
       prev: 'Өмнөх хуудас'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN код, {length} тэмдэгтийн {index}-р тэмдэгт'
     },
     pricingTable: {

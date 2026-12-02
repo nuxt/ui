@@ -2,7 +2,7 @@ import { inject, computed, provide, getCurrentScope, onScopeDispose } from 'vue'
 import type { InjectionKey, Ref, ComputedRef } from 'vue'
 import { useDebounceFn } from '@vueuse/core'
 import type { UseEventBusReturn } from '@vueuse/core'
-import type { FormFieldProps } from '../components/FormField.vue'
+import type { FieldProps } from '../components/Field.vue'
 import type { FormErrorWithId, FormEvent, FormInputEvents, FormFieldInjectedOptions, FormInjectedOptions } from '../types/form'
 import type { GetObjectField } from '../types/utils'
 
@@ -18,14 +18,14 @@ type Props<T> = {
 export const formOptionsInjectionKey: InjectionKey<ComputedRef<FormInjectedOptions>> = Symbol('nuxt-ui.form-options')
 export const formBusInjectionKey: InjectionKey<UseEventBusReturn<FormEvent<any>, string>> = Symbol('nuxt-ui.form-events')
 export const formStateInjectionKey: InjectionKey<ComputedRef<Record<string, any> | undefined>> = Symbol('nuxt-ui.form-state')
-export const formFieldInjectionKey: InjectionKey<ComputedRef<FormFieldInjectedOptions<FormFieldProps>> | undefined> = Symbol('nuxt-ui.form-field')
+export const formFieldInjectionKey: InjectionKey<ComputedRef<FormFieldInjectedOptions<FieldProps>> | undefined> = Symbol('nuxt-ui.field')
 export const inputIdInjectionKey: InjectionKey<Ref<string | undefined>> = Symbol('nuxt-ui.input-id')
 export const formInputsInjectionKey: InjectionKey<Ref<Record<string, { id?: string, pattern?: RegExp }>>> = Symbol('nuxt-ui.form-inputs')
 export const formLoadingInjectionKey: InjectionKey<Readonly<Ref<boolean>>> = Symbol('nuxt-ui.form-loading')
 export const formErrorsInjectionKey: InjectionKey<Readonly<Ref<FormErrorWithId[]>>> = Symbol('nuxt-ui.form-errors')
 
 /**
- * Wires an input to its wrapping `<UFormField>` (id/name/aria, validation events, error-driven color).
+ * Wires an input to its wrapping `<UField>` (id/name/aria, validation events, error-driven color).
  *
  * **Always pass the raw `_props`, never the `useComponentProps` proxy.**
  * The internal fallback `props?.x ?? formField?.value.x` must distinguish
@@ -33,7 +33,7 @@ export const formErrorsInjectionKey: InjectionKey<Readonly<Ref<FormErrorWithId[]
  * `<UTheme :props>` defaults into the explicit slot and let theme size/color
  * silently override the wrapping field (regression-tested in `Theme.spec.ts`).
  *
- * To get `<UTheme :props>` to apply when no `<UFormField>` wraps the input,
+ * To get `<UTheme :props>` to apply when no `<UField>` wraps the input,
  * fall back to the proxy at the `tv()` call site:
  *
  * ```ts
@@ -47,7 +47,7 @@ export const formErrorsInjectionKey: InjectionKey<Readonly<Ref<FormErrorWithId[]
  * when unset, so they are normalized back to `undefined` here. Otherwise the
  * `??` above would short-circuit on `false` and the proxy would never be read.
  *
- * Final precedence: `explicit > FormField > <UTheme :props> > app.config > withDefaults > tv defaults`,
+ * Final precedence: `explicit > Field > <UTheme :props> > app.config > withDefaults > tv defaults`,
  * matching what `useComponentProps` resolves.
  */
 export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, deferInputValidation?: boolean }) {
@@ -56,7 +56,7 @@ export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, defer
   const formField = inject(formFieldInjectionKey, undefined)
   const inputId = inject(inputIdInjectionKey, undefined)
 
-  // Blocks the FormField injection to avoid duplicating events when nesting input components.
+  // Blocks the Field injection to avoid duplicating events when nesting input components.
   provide(formFieldInjectionKey, undefined)
 
   if (formField && inputId) {

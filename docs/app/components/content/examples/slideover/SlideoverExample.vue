@@ -59,7 +59,7 @@ function onSave() {
 
     <template #body>
       <div class="flex flex-col gap-6">
-        <UFormField label="Activity">
+        <UField label="Activity">
           <div class="flex flex-col gap-4 mt-2">
             <USwitch
               v-for="item in activity"
@@ -70,11 +70,11 @@ function onSave() {
               color="neutral"
             />
           </div>
-        </UFormField>
+        </UField>
 
         <USeparator />
 
-        <UFormField label="Digest" description="A summary of the activity in your workspace.">
+        <UField label="Digest" description="A summary of the activity in your workspace.">
           <URadioGroup
             v-model="state.digest"
             :items="digests"
@@ -83,13 +83,13 @@ function onSave() {
             variant="card"
             class="mt-2"
           />
-        </UFormField>
+        </UField>
 
         <USeparator />
 
-        <UFormField label="Channels" description="Where we send your notifications.">
+        <UField label="Channels" description="Where we send your notifications.">
           <UCheckboxGroup v-model="state.channels" :items="channels" orientation="horizontal" color="neutral" class="mt-2" />
-        </UFormField>
+        </UField>
       </div>
     </template>
 

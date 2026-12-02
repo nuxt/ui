@@ -89,18 +89,18 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
 
       <USeparator />
 
-      <UContentSurround :surround="surround" />
+      <UPageSurround :surround="surround" />
     </UPageBody>
 
     <template #right>
-      <UContentToc :links="page.body.toc.links" />
+      <UPageToc :links="page.body.toc.links" />
     </template>
   </UPage>
 </template>
 ```
 
 ::note
-In this example, we use the `ContentToc` component to display the table of contents.
+In this example, we use the `PageToc` component to display the table of contents.
 ::
 
 ## API

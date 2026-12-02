@@ -31,7 +31,7 @@ const items = [
         description: 'Use NuxtLink with superpowers.'
       },
       {
-        label: 'Modal',
+        label: 'Dialog',
         description: 'Display a modal within your application.'
       },
       {

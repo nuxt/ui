@@ -173,7 +173,7 @@ slots:
 :placeholder{class="size-48 m-4 inline-flex"}
 ::
 
-### Modal
+### Dialog
 
 Use the `modal` prop to control whether the Popover blocks interaction with outside content. Defaults to `false`.
 
@@ -263,12 +263,12 @@ In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcu
 
 ### With command palette
 
-You can use a [CommandPalette](/docs/components/command-palette) component inside the Popover's content.
+You can use a [Command](/docs/components/command) component inside the Popover's content.
 
 ::component-example
 ---
 collapse: true
-name: 'popover-command-palette-example'
+name: 'popover-command-example'
 ---
 ::
 

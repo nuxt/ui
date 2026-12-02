@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: '切換到淺色模式',
       system: '系統'
     },
-    commandPalette: {
+    command: {
       back: '返回',
       close: '關閉',
       filterPlaceholder: '輸入命令或搜尋…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: '搜尋…'
     },
-    contentToc: {
+    pageToc: {
       title: '本頁內容'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: '返回首頁'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '移除 {filename}'
     },
     header: {
       close: '關閉選單',
       open: '開啟選單'
     },
-    inputDate: {
+    dateInput: {
       day: '日',
       dayPeriod: '上午/下午',
       empty: '空白',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: '時區',
       year: '年'
     },
-    inputMenu: {
+    combobox: {
       create: '建立「{label}」',
       noData: '沒有資料',
       noMatch: '沒有相符的資料',
       trigger: '顯示選項'
     },
-    inputNumber: {
+    numberInput: {
       decrement: '減少',
       increment: '增加',
       roledescription: '數字輸入欄位'
     },
-    inputRating: {
+    rating: {
       rate: '評分 {value} 分，滿分 {length} 分'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: '上午/下午',
       hour: '小時',
       minute: '分鐘',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: '沒有資料',
       noMatch: '沒有相符的資料'
     },
-    modal: {
+    dialog: {
       close: '關閉'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: '第 {page} 頁',
       prev: '上一頁'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN 碼，第 {index} 位，共 {length} 位'
     },
     pricingTable: {

@@ -151,7 +151,7 @@ const noBarePropRefs = {
  * the `useComponentProps` proxy.
  *
  * `size`, `color`, `highlight` and `disabled` come back holding only what the
- * wrapping `<UForm>` / `<UFormField>` / `<UFieldGroup>` supplied, so a bare
+ * wrapping `<UForm>` / `<UField>` / `<UFieldGroup>` supplied, so a bare
  * `size.value` silently drops `<UTheme :props>` and `app.config` defaults. The
  * fix is always the same shape, either inline or hoisted into a computed:
  *
@@ -246,7 +246,7 @@ const noUnresolvedFormFieldRefs = {
         // for the `props.<key>` fallback in the operands that follow this read.
         // Only a fallback placed after it is a fallback: `props.size ?? size.value`
         // reads the other way round and would let a theme default win over the
-        // wrapping FormField.
+        // wrapping Field.
         let top = node
         while (top.parent?.type === 'LogicalExpression' && top.parent.operator === '??') {
           top = top.parent

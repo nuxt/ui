@@ -446,7 +446,7 @@ const { data: markdown } = useAsyncData(codeKey, async () => {
     <div ref="wrapperContainer" class="relative group/component">
       <div v-if="options.length" class="flex flex-wrap items-center gap-2.5 border border-default border-b-0 relative rounded-t-md px-4 py-2.5 overflow-x-auto">
         <template v-for="option in options" :key="option.name">
-          <UFormField
+          <UField
             :label="option.label"
             size="sm"
             class="inline-flex ring ring-strong rounded-sm"
@@ -487,7 +487,7 @@ const { data: markdown } = useAsyncData(codeKey, async () => {
               class="rounded-sm rounded-l-none min-w-12"
               @update:model-value="setComponentProp(option.name, $event)"
             />
-          </UFormField>
+          </UField>
         </template>
       </div>
 

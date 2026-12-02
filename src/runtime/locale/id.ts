@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Beralih ke mode terang',
       system: 'Sistem'
     },
-    commandPalette: {
+    command: {
       back: 'Kembali',
       close: 'Tutup',
       filterPlaceholder: 'Ketik perintah atau cari…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Cari…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Pada halaman ini'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Kembali ke beranda'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Hapus {filename}'
     },
     header: {
       close: 'Tutup menu',
       open: 'Buka menu'
     },
-    inputDate: {
+    dateInput: {
       day: 'hari',
       dayPeriod: 'AM/PM',
       empty: 'Kosong',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'zona waktu',
       year: 'tahun'
     },
-    inputMenu: {
+    combobox: {
       create: 'Buat "{label}"',
       noData: 'Tidak ada data',
       noMatch: 'Tidak ada data yang cocok',
       trigger: 'Tampilkan opsi'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Kurangi',
       increment: 'Tambah',
       roledescription: 'bidang angka'
     },
-    inputRating: {
+    rating: {
       rate: 'Beri nilai {value} dari {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'jam',
       minute: 'menit',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Tidak ada data',
       noMatch: 'Tidak ada data yang cocok'
     },
-    modal: {
+    dialog: {
       close: 'Tutup'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Halaman {page}',
       prev: 'Halaman sebelumnya'
     },
-    pinInput: {
+    otpInput: {
       input: 'kode PIN, karakter {index} dari {length}'
     },
     pricingTable: {

@@ -165,9 +165,9 @@ const shareOpen = ref(false)
            the menu is the only way to reach the views and the controls -->
       <template #body>
         <div class="flex flex-col gap-3">
-          <UFormField label="View" :ui="{ root: 'text-xs', container: 'mt-1' }">
+          <UField label="View" :ui="{ root: 'text-xs', container: 'mt-1' }">
             <ThemeStudioViewSwitcher vertical class="w-full" />
-          </UFormField>
+          </UField>
 
           <ThemeStudioToolbar vertical />
 

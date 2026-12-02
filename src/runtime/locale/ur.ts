@@ -71,7 +71,7 @@ export default defineLocale<Messages>({
       switchToLight: 'روشن موڈ میں تبدیل کریں',
       system: 'سسٹم'
     },
-    commandPalette: {
+    command: {
       back: 'واپس',
       close: 'بند کریں',
       filterPlaceholder: 'کمانڈ ٹائپ کریں یا تلاش کریں…',
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'تلاش کریں…'
     },
-    contentToc: {
+    pageToc: {
       title: 'اس صفحے پر'
     },
     dropdownMenu: {
@@ -123,14 +123,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'ہوم پیج پر واپس جائیں'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} ہٹائیں'
     },
     header: {
       close: 'مینو بند کریں',
       open: 'مینو کھولیں'
     },
-    inputDate: {
+    dateInput: {
       day: 'دن',
       dayPeriod: 'AM/PM',
       empty: 'خالی',
@@ -142,21 +142,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ٹائم زون',
       year: 'سال'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" بنائیں',
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
       trigger: 'اختیارات دکھائیں'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'کمی',
       increment: 'اضافہ',
       roledescription: 'عددی فیلڈ'
     },
-    inputRating: {
+    rating: {
       rate: '{length} میں سے {value} کی درجہ بندی کریں'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'گھنٹہ',
       minute: 'منٹ',
@@ -168,7 +168,7 @@ export default defineLocale<Messages>({
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
     },
-    modal: {
+    dialog: {
       close: 'بند کریں'
     },
     pagination: {
@@ -179,7 +179,7 @@ export default defineLocale<Messages>({
       page: 'صفحہ {page}',
       prev: 'پچھلا صفحہ'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN کوڈ، {length} میں سے حرف {index}'
     },
     pricingTable: {

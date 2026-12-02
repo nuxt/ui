@@ -55,7 +55,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     for (const component of ['Header', 'DashboardSidebar', 'Sidebar']) {
       const detected = await detectUsedComponents([fixtureUsing(`<U${component} />`)], 'U', componentDir)
 
-      expect(detected).toContain('Modal')
+      expect(detected).toContain('Dialog')
       expect(detected).toContain('Slideover')
       expect(detected).toContain('Drawer')
     }
@@ -80,9 +80,9 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
   })
 
   it('always includes components from includeComponents', async () => {
-    const detected = await detectUsedComponents([fixtureUsing('<div>no nuxt ui here</div>')], 'U', componentDir, ['Modal'])
+    const detected = await detectUsedComponents([fixtureUsing('<div>no nuxt ui here</div>')], 'U', componentDir, ['Dialog'])
 
-    expect(detected).toContain('Modal')
+    expect(detected).toContain('Dialog')
     expect(detected).toContain('Button')
   })
 
@@ -264,7 +264,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
       '<script setup lang="ts">',
       'import Button from \'@nuxt/ui/components/Button.vue\'',
       'import Calendar from \'@nuxt/ui/runtime/components/Calendar.vue\'',
-      'const Modal = defineAsyncComponent(() => import(\'#ui/components/Modal.vue\'))',
+      'const Dialog = defineAsyncComponent(() => import(\'#ui/components/Dialog.vue\'))',
       'import ColorModeSwitch from \'@nuxt/ui/components/color-mode/ColorModeSwitch.vue\'',
       'import LocaleSelect from \'#ui/components/locale/LocaleSelect.vue\'',
       '</script>'
@@ -273,7 +273,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     const detected = await detectUsedComponents([dir], 'U', componentDir)
     expect(detected).toContain('Button')
     expect(detected).toContain('Calendar')
-    expect(detected).toContain('Modal')
+    expect(detected).toContain('Dialog')
     // from a subdirectory, with what they render
     expect(detected).toContain('ColorModeSwitch')
     expect(detected).toContain('Switch')
@@ -302,7 +302,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     writeFileSync(join(dir, 'MyButton.vue'), [
       '<script setup lang="ts">',
       'import button from \'#build/ui/button\'',
-      'import inputMenu from \'#ui/theme/input-menu\'',
+      'import combobox from \'#ui/theme/combobox\'',
       'import contentSearch from \'@nuxt/ui/runtime/theme/content/content-search\'',
       'import pageCTA from \'#build/ui/page-cta\'',
       '</script>'
@@ -310,7 +310,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
 
     const detected = await detectUsedComponents([dir], 'U', componentDir)
     expect(detected).toContain('Button')
-    expect(detected).toContain('InputMenu')
+    expect(detected).toContain('Combobox')
     expect(detected).toContain('ContentSearch')
     expect(detected).toContain('PageCTA')
   })

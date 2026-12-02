@@ -30,9 +30,9 @@ The ChatPalette component is a structured layout wrapper that organizes [ChatMes
 Check the **Chat** overview page for installation instructions, server setup and usage examples.
 ::
 
-### Within a Modal
+### Within a Dialog
 
-You can use the ChatPalette component inside a [Modal](/docs/components/modal)'s content.
+You can use the ChatPalette component inside a [Dialog](/docs/components/dialog)'s content.
 
 ::component-example
 ---
@@ -41,7 +41,7 @@ iframe:
   height: 500px;
 iframeMobile: true
 overflowHidden: true
-name: 'chat-palette-modal-example'
+name: 'chat-palette-dialog-example'
 ---
 ::
 

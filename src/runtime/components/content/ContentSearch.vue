@@ -7,8 +7,8 @@ import type { UseFuseOptions } from '@vueuse/integrations/useFuse'
 import theme from '../../theme/content/content-search'
 import type { ButtonProps } from '../Button.vue'
 import type { LinkProps, LinkPropsKeys } from '../Link.vue'
-import type { ModalProps } from '../Modal.vue'
-import type { CommandPaletteProps, CommandPaletteSlots, CommandPaletteGroup, CommandPaletteItem } from '../CommandPalette.vue'
+import type { DialogProps } from '../Dialog.vue'
+import type { CommandProps, CommandSlots, CommandGroup, CommandItem } from '../Command.vue'
 import type { IconProps } from '../Icon.vue'
 import type { ComponentConfig } from '../../types/tv'
 
@@ -51,7 +51,7 @@ export type ContentSearchStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 export type ContentSearchFn = (query: string, opts?: ContentSearchOptions) => Promise<ContentSearchResult[]>
 
-export interface ContentSearchItem extends Omit<LinkProps, 'custom' | 'ui'>, CommandPaletteItem {
+export interface ContentSearchItem extends Omit<LinkProps, 'custom' | 'ui'>, CommandItem {
   level?: number
   /**
    * @IconifyIcon
@@ -59,13 +59,13 @@ export interface ContentSearchItem extends Omit<LinkProps, 'custom' | 'ui'>, Com
   icon?: IconProps['name']
 }
 
-export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchLink> extends Pick<ModalProps, 'title' | 'description' | 'overlay' | 'transition' | 'content' | 'dismissible' | 'fullscreen' | 'modal' | 'portal' | 'unmountOnHide'>, Pick<CommandPaletteProps<CommandPaletteGroup<ContentSearchItem>, ContentSearchItem>, 'selectedIcon' | 'childrenIcon' | 'loading' | 'loadingIcon' | 'closeIcon' | 'back' | 'backIcon' | 'disabled' | 'highlightOnHover' | 'loop' | 'labelKey' | 'descriptionKey' | 'preserveGroupOrder' | 'virtualize' | 'groups'> {
+export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchLink> extends Pick<DialogProps, 'title' | 'description' | 'overlay' | 'transition' | 'content' | 'dismissible' | 'fullscreen' | 'modal' | 'portal' | 'unmountOnHide'>, Pick<CommandProps<CommandGroup<ContentSearchItem>, ContentSearchItem>, 'selectedIcon' | 'childrenIcon' | 'loading' | 'loadingIcon' | 'closeIcon' | 'back' | 'backIcon' | 'disabled' | 'highlightOnHover' | 'loop' | 'labelKey' | 'descriptionKey' | 'preserveGroupOrder' | 'virtualize' | 'groups'> {
   /**
    * @defaultValue 'md'
    */
   size?: ContentSearch['variants']['size']
   /**
-   * Display a close button in the input (useful when inside a Modal for example).
+   * Display a close button in the input (useful when inside a Dialog for example).
    * `{ size: 'md', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @emits 'update:open'
    * @defaultValue true
@@ -74,10 +74,10 @@ export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchL
   /**
    * Whether to display a filter input or not.
    * Can be an object to pass additional props to the input, set `icon: false` to hide its icon.
-   * `{ placeholder: t('commandPalette.filterPlaceholder'), icon: appConfig.ui.icons.search, autofocus: true, variant: 'soft' }`{lang="ts-type"}
+   * `{ placeholder: t('command.filterPlaceholder'), icon: appConfig.ui.icons.search, autofocus: true, variant: 'soft' }`{lang="ts-type"}
    * @defaultValue true
    */
-  filter?: CommandPaletteProps['filter']
+  filter?: CommandProps['filter']
   /**
    * Keyboard shortcut to open the search (used by [`defineShortcuts`](https://ui.nuxt.com/docs/composables/define-shortcuts))
    * @defaultValue 'meta_k'
@@ -88,7 +88,7 @@ export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchL
   navigation?: ContentNavigationItem[]
   files?: ContentSearchFile[]
   /**
-   * Options for [useFuse](https://vueuse.org/integrations/useFuse) passed to the [CommandPalette](https://ui.nuxt.com/docs/components/command-palette).
+   * Options for [useFuse](https://vueuse.org/integrations/useFuse) passed to the [Command](https://ui.nuxt.com/docs/components/command).
    * @defaultValue {
       fuseOptions: {
         ignoreLocation: true,
@@ -126,10 +126,10 @@ export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchL
    */
   colorMode?: boolean
   class?: any
-  ui?: ContentSearch['slots'] & CommandPaletteProps<CommandPaletteGroup<ContentSearchItem>, ContentSearchItem>['ui']
+  ui?: ContentSearch['slots'] & CommandProps<CommandGroup<ContentSearchItem>, ContentSearchItem>['ui']
 }
 
-export type ContentSearchSlots = CommandPaletteSlots<ContentSearchItem> & {
+export type ContentSearchSlots = CommandSlots<ContentSearchItem> & {
   content?(props: { close: () => void }): VNode[]
 }
 
@@ -197,10 +197,10 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 const attrs = useAttrs()
 
-const loadCommandPalette = () => import('../CommandPalette.vue')
+const loadCommandPalette = () => import('../Command.vue')
 
-const UModal = lazyOverlays.modal
-const UCommandPalette = defineAsyncComponent(loadCommandPalette)
+const UDialog = lazyOverlays.modal
+const UCommand = defineAsyncComponent(loadCommandPalette)
 
 const renderModal = useLazyOverlay(() => open.value || (attrs.open !== undefined && attrs.open !== false) || props.unmountOnHide === false, () => Promise.all([loadOverlay('modal'), loadCommandPalette()]))
 
@@ -364,7 +364,7 @@ defineExpose({
 </script>
 
 <template>
-  <UModal
+  <UDialog
     v-if="renderModal"
     v-model:open="open"
     :title="props.title || locale.messages.contentSearch?.title || t('contentSearchButton.label')"
@@ -375,7 +375,7 @@ defineExpose({
   >
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
-        <UCommandPalette
+        <UCommand
           ref="commandPaletteRef"
           v-model:search-term="searchTerm"
           v-bind="commandPaletteProps"
@@ -389,8 +389,8 @@ defineExpose({
           <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
             <slot :name="name" v-bind="slotData" />
           </template>
-        </UCommandPalette>
+        </UCommand>
       </slot>
     </template>
-  </UModal>
+  </UDialog>
 </template>

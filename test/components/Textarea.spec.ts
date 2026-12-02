@@ -143,9 +143,9 @@ describe('Textarea', () => {
           }
         },
         slotTemplate: `
-        <UFormField name="value" :eager-validation="eagerValidation">
+        <UField name="value" :eager-validation="eagerValidation">
           <UTextarea id="input" v-model="state.value" />
-        </UFormField>
+        </UField>
         `,
         slotVars: {
           eagerValidation

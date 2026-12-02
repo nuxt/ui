@@ -1,11 +1,11 @@
 ---
 title: ContentSearch
-description: 'A ready-to-use CommandPalette to add to your documentation.'
+description: 'A ready-to-use Command to add to your documentation.'
 category: content
 framework: nuxt
 links:
-  - label: CommandPalette
-    to: /docs/components/command-palette
+  - label: Command
+    to: /docs/components/command
     icon: i-simple-icons-nuxtdotjs
   - label: GitHub
     icon: i-simple-icons-github
@@ -18,7 +18,7 @@ This component is only available when the `@nuxt/content` module is installed.
 
 ## Usage
 
-The ContentSearch component extends the [CommandPalette](/docs/components/command-palette) component with built-in [`@nuxt/content`](https://content.nuxt.com) search support, navigation grouping and color mode commands. It supports both client-side [Fuse.js](https://www.fusejs.io/) filtering and server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html). You can pass any CommandPalette property such as `filter`, `back`, etc.
+The ContentSearch component extends the [Command](/docs/components/command) component with built-in [`@nuxt/content`](https://content.nuxt.com) search support, navigation grouping and color mode commands. It supports both client-side [Fuse.js](https://www.fusejs.io/) filtering and server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html). You can pass any Command property such as `filter`, `back`, etc.
 
 ::component-example
 ---
@@ -32,7 +32,7 @@ name: 'content-search-example'
 ::
 
 ::note
-You can open the CommandPalette by pressing :kbd{value="meta"} :kbd{value="K" class="ms-px"}, by using the [ContentSearchButton](/docs/components/content-search-button) component or by using the `useContentSearch` composable: `const { open } = useContentSearch()`{lang="ts"}.
+You can open the Command by pressing :kbd{value="meta"} :kbd{value="K" class="ms-px"}, by using the [ContentSearchButton](/docs/components/content-search-button) component or by using the `useContentSearch` composable: `const { open } = useContentSearch()`{lang="ts"}.
 ::
 
 ::tip
@@ -88,7 +88,7 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
 ```
 
 ::tip
-Use the `fuse` prop to configure [useFuse](https://vueuse.org/integrations/useFuse) options passed to the underlying [CommandPalette](/docs/components/command-palette) such as `resultLimit` (default `12`) and `fuseOptions.threshold` (default `0.1`).
+Use the `fuse` prop to configure [useFuse](https://vueuse.org/integrations/useFuse) options passed to the underlying [Command](/docs/components/command) such as `resultLimit` (default `12`) and `fuseOptions.threshold` (default `0.1`).
 ::
 
 ### Search :badge{label="4.8+" class="align-text-top"}
@@ -233,7 +233,7 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `commandPaletteRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommandPalette> \| null>`{lang="ts-type"} |
+| `commandPaletteRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommand> \| null>`{lang="ts-type"} |
 
 ## Theme
 

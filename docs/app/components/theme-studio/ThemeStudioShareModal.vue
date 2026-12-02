@@ -110,7 +110,7 @@ watch(open, async (isOpen) => {
 </script>
 
 <template>
-  <UModal
+  <UDialog
     v-model:open="open"
     title="Export theme"
     :ui="{ content: 'max-w-4xl', body: 'p-0 sm:p-0' }"
@@ -203,5 +203,5 @@ watch(open, async (isOpen) => {
         </ProsePre>
       </div>
     </template>
-  </UModal>
+  </UDialog>
 </template>

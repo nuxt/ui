@@ -65,7 +65,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Pārslēgt uz gaišo režīmu',
       system: 'Sistēmas'
     },
-    commandPalette: {
+    command: {
       back: 'Atpakaļ',
       close: 'Aizvērt',
       filterPlaceholder: 'Ievadi komandu vai meklē…',
@@ -81,7 +81,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Meklēt…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Šajā lapā'
     },
     dropdownMenu: {
@@ -117,14 +117,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Atpakaļ uz sākumlapu'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Noņemt {filename}'
     },
     header: {
       close: 'Aizvērt izvēlni',
       open: 'Atvērt izvēlni'
     },
-    inputDate: {
+    dateInput: {
       day: 'diena',
       dayPeriod: 'AM/PM',
       empty: 'Tukšs',
@@ -136,21 +136,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'laika josla',
       year: 'gads'
     },
-    inputMenu: {
+    combobox: {
       create: 'Izveidot "{label}"',
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
       trigger: 'Rādīt opcijas'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Samazināt',
       increment: 'Palielināt',
       roledescription: 'skaitļu lauks'
     },
-    inputRating: {
+    rating: {
       rate: 'Novērtēt ar {value} no {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'stunda',
       minute: 'minūte',
@@ -162,7 +162,7 @@ export default defineLocale<Messages>({
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu'
     },
-    modal: {
+    dialog: {
       close: 'Aizvērt'
     },
     pagination: {
@@ -173,7 +173,7 @@ export default defineLocale<Messages>({
       page: 'Lapa {page}',
       prev: 'Iepriekšējā lapa'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN kods, rakstzīme {index} no {length}'
     },
     pricingTable: {

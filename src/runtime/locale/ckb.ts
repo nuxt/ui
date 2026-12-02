@@ -71,7 +71,7 @@ export default defineLocale<Messages>({
       switchToLight: 'گۆڕین بۆ دۆخی ڕووناک',
       system: 'سیستەم'
     },
-    commandPalette: {
+    command: {
       back: 'گەڕانەوە',
       close: 'داخستن',
       filterPlaceholder: 'فەرمانێک بنووسە یان بگەڕێ…',
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'گەڕان…'
     },
-    contentToc: {
+    pageToc: {
       title: 'لەم پەڕەیەدا'
     },
     dropdownMenu: {
@@ -123,14 +123,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'گەڕانەوە بۆ سەرەتا'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} بسڕەوە'
     },
     header: {
       close: 'داخستنی پێڕست',
       open: 'کردنەوەی پێڕست'
     },
-    inputDate: {
+    dateInput: {
       day: 'ڕۆژ',
       dayPeriod: 'AM/PM',
       empty: 'بەتاڵ',
@@ -142,21 +142,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ناوچەی کات',
       year: 'ساڵ'
     },
-    inputMenu: {
+    combobox: {
       create: 'زیادکردنی "{label}"',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
       trigger: 'پیشاندانی هەڵبژاردەکان'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'کەمکردنەوە',
       increment: 'زیادکردن',
       roledescription: 'خانەی ژمارە'
     },
-    inputRating: {
+    rating: {
       rate: 'هەڵسەنگاندن بە {value} لە {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'کاتژمێر',
       minute: 'خولەک',
@@ -168,7 +168,7 @@ export default defineLocale<Messages>({
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
     },
-    modal: {
+    dialog: {
       close: 'داخستن'
     },
     pagination: {
@@ -179,7 +179,7 @@ export default defineLocale<Messages>({
       page: 'پەڕە {page}',
       prev: 'پەڕەی پێشوو'
     },
-    pinInput: {
+    otpInput: {
       input: 'کۆدی PIN، پیتی {index} لە {length}'
     },
     pricingTable: {

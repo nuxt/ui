@@ -5,12 +5,12 @@ const spread = ref(2)
 
 <template>
   <Navbar>
-    <UFormField label="Duration" orientation="horizontal">
-      <UInputNumber v-model="duration" class="w-28" />
-    </UFormField>
-    <UFormField label="Spread" orientation="horizontal">
-      <UInputNumber v-model="spread" class="w-28" />
-    </UFormField>
+    <UField label="Duration" orientation="horizontal">
+      <UNumberInput v-model="duration" class="w-28" />
+    </UField>
+    <UField label="Spread" orientation="horizontal">
+      <UNumberInput v-model="spread" class="w-28" />
+    </UField>
   </Navbar>
 
   <UChatShimmer text="Thinking about it..." :duration="duration" :spread="spread" />

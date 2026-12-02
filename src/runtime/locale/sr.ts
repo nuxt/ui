@@ -65,7 +65,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Пребаци на светли режим',
       system: 'Систем'
     },
-    commandPalette: {
+    command: {
       back: 'Назад',
       close: 'Затвори',
       filterPlaceholder: 'Унеси команду или претражи…',
@@ -81,7 +81,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Претражи…'
     },
-    contentToc: {
+    pageToc: {
       title: 'На овој страници'
     },
     dropdownMenu: {
@@ -117,14 +117,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Назад на почетну'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Уклони {filename}'
     },
     header: {
       close: 'Затвори мени',
       open: 'Отвори мени'
     },
-    inputDate: {
+    dateInput: {
       day: 'дан',
       dayPeriod: 'пре подне/по подне',
       empty: 'Празно',
@@ -136,21 +136,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'временска зона',
       year: 'година'
     },
-    inputMenu: {
+    combobox: {
       create: 'Креирај "{label}"',
       noData: 'Нема података',
       noMatch: 'Нема одговарајућих података',
       trigger: 'Прикажи опције'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Смањи',
       increment: 'Повећај',
       roledescription: 'нумеричко поље'
     },
-    inputRating: {
+    rating: {
       rate: 'Оцени {value} од {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'пре подне/по подне',
       hour: 'сат',
       minute: 'минут',
@@ -162,7 +162,7 @@ export default defineLocale<Messages>({
       noData: 'Нема података',
       noMatch: 'Нема одговарајућих података'
     },
-    modal: {
+    dialog: {
       close: 'Затвори'
     },
     pagination: {
@@ -173,7 +173,7 @@ export default defineLocale<Messages>({
       page: 'Страница {page}',
       prev: 'Претходна страница'
     },
-    pinInput: {
+    otpInput: {
       input: 'ПИН поље {index} од {length}'
     },
     pricingTable: {

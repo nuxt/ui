@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'ライトモードに切り替え',
       system: 'システム'
     },
-    commandPalette: {
+    command: {
       back: '戻る',
       close: '閉じる',
       filterPlaceholder: 'コマンドを入力するか検索…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: '検索…'
     },
-    contentToc: {
+    pageToc: {
       title: 'このページ内'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'ホームに戻る'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename}を削除'
     },
     header: {
       close: 'メニューを閉じる',
       open: 'メニューを開く'
     },
-    inputDate: {
+    dateInput: {
       day: '日',
       dayPeriod: '午前/午後',
       empty: '未入力',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'タイムゾーン',
       year: '年'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}"を作成',
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
       trigger: 'オプションを表示'
     },
-    inputNumber: {
+    numberInput: {
       decrement: '減らす',
       increment: '増やす',
       roledescription: '数値フィールド'
     },
-    inputRating: {
+    rating: {
       rate: '{length}段階中{value}で評価'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: '午前/午後',
       hour: '時',
       minute: '分',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'データがありません',
       noMatch: '一致するデータがありません'
     },
-    modal: {
+    dialog: {
       close: '閉じる'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: '{page}ページ',
       prev: '前のページ'
     },
-    pinInput: {
+    otpInput: {
       input: 'PINコード、{length}文字中{index}文字目'
     },
     pricingTable: {

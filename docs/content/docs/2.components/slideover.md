@@ -277,7 +277,7 @@ slots:
 :placeholder{class="h-full"}
 ::
 
-### Modal
+### Dialog
 
 Use the `modal` prop to control whether the Slideover blocks interaction with outside content. Defaults to `true`.
 

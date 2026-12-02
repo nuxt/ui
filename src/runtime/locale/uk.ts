@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Перейти до світлого режиму',
       system: 'Системна'
     },
-    commandPalette: {
+    command: {
       back: 'Назад',
       close: 'Закрити',
       filterPlaceholder: 'Введіть команду або шукайте…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Пошук…'
     },
-    contentToc: {
+    pageToc: {
       title: 'На цій сторінці'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Повернутися на головну'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Видалити {filename}'
     },
     header: {
       close: 'Закрити меню',
       open: 'Відкрити меню'
     },
-    inputDate: {
+    dateInput: {
       day: 'день',
       dayPeriod: 'AM/PM',
       empty: 'Порожньо',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'часовий пояс',
       year: 'рік'
     },
-    inputMenu: {
+    combobox: {
       create: 'Створити "{label}"',
       noData: 'Немає даних',
       noMatch: 'Збігів не знайдено',
       trigger: 'Показати варіанти'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Зменшити',
       increment: 'Збільшити',
       roledescription: 'числове поле'
     },
-    inputRating: {
+    rating: {
       rate: 'Оцінити на {value} з {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'година',
       minute: 'хвилина',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Немає даних',
       noMatch: 'Збігів не знайдено'
     },
-    modal: {
+    dialog: {
       close: 'Закрити'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Сторінка {page}',
       prev: 'Попередня сторінка'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-код, символ {index} з {length}'
     },
     pricingTable: {

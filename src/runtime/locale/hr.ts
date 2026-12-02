@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Prebaci na svijetli način rada',
       system: 'Sustav'
     },
-    commandPalette: {
+    command: {
       back: 'Natrag',
       close: 'Zatvori',
       filterPlaceholder: 'Upišite naredbu ili pretraživanje…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Pretraživanje…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Na ovoj stranici'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Natrag na početnu'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ukloni {filename}'
     },
     header: {
       close: 'Zatvori izbornik',
       open: 'Otvori izbornik'
     },
-    inputDate: {
+    dateInput: {
       day: 'dan',
       dayPeriod: 'AM/PM',
       empty: 'Prazno',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'vremenska zona',
       year: 'godina'
     },
-    inputMenu: {
+    combobox: {
       create: 'Stvori "{label}"',
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka',
       trigger: 'Prikaži opcije'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Smanji',
       increment: 'Povećaj',
       roledescription: 'brojčano polje'
     },
-    inputRating: {
+    rating: {
       rate: 'Ocijeni {value} od {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'sat',
       minute: 'minuta',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka'
     },
-    modal: {
+    dialog: {
       close: 'Zatvori'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Stranica {page}',
       prev: 'Prethodna stranica'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN kod, znak {index} od {length}'
     },
     pricingTable: {

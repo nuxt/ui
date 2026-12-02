@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Preklopi na svetli način',
       system: 'Sistem'
     },
-    commandPalette: {
+    command: {
       back: 'Nazaj',
       close: 'Zapri',
       filterPlaceholder: 'Vpiši ukaz ali išči…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Išči…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Na tej strani'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Nazaj na domačo stran'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Odstrani {filename}'
     },
     header: {
       close: 'Zapri meni',
       open: 'Odpri meni'
     },
-    inputDate: {
+    dateInput: {
       day: 'dan',
       dayPeriod: 'AM/PM',
       empty: 'Prazno',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'časovni pas',
       year: 'leto'
     },
-    inputMenu: {
+    combobox: {
       create: 'Ustvari "{label}"',
       noData: 'Ni podatkov',
       noMatch: 'Ni ujemanj',
       trigger: 'Prikaži možnosti'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Zmanjšaj',
       increment: 'Povišaj',
       roledescription: 'številsko polje'
     },
-    inputRating: {
+    rating: {
       rate: 'Oceni z {value} od {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'ura',
       minute: 'minuta',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Ni podatkov',
       noMatch: 'Ni ujemanj'
     },
-    modal: {
+    dialog: {
       close: 'Zapri'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Stran {page}',
       prev: 'Prejšnja stran'
     },
-    pinInput: {
+    otpInput: {
       input: 'koda PIN, znak {index} od {length}'
     },
     pricingTable: {

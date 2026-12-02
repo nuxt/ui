@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Aldatu argira',
       system: 'Sistema'
     },
-    commandPalette: {
+    command: {
       back: 'Atzera',
       close: 'Itxi',
       filterPlaceholder: 'Idatzi komando bat edo bilatu…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Bilatu…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Orri honetan'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Hasierara itzuli'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ezabatu {filename}'
     },
     header: {
       close: 'Menua itxi',
       open: 'Menua zabaldu'
     },
-    inputDate: {
+    dateInput: {
       day: 'eguna',
       dayPeriod: 'AM/PM',
       empty: 'Hutsik',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ordu-zona',
       year: 'urtea'
     },
-    inputMenu: {
+    combobox: {
       create: 'Sortu {label}',
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
       trigger: 'Erakutsi aukerak'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Murriztu',
       increment: 'Handitu',
       roledescription: 'zenbaki-eremua'
     },
-    inputRating: {
+    rating: {
       rate: 'Baloratu {length}(e)tik {value}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'ordua',
       minute: 'minutua',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu'
     },
-    modal: {
+    dialog: {
       close: 'Itxi'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: '{page}. orria',
       prev: 'Aurreko orria'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN kodea, {length}(e)tik {index}. karakterea'
     },
     pricingTable: {

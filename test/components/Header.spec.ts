@@ -3,7 +3,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Header from '../../src/runtime/components/Header.vue'
-import Modal from '../../src/runtime/components/Modal.vue'
+import Dialog from '../../src/runtime/components/Dialog.vue'
 
 describe('Header', () => {
   renderEach(Header, [
@@ -50,7 +50,7 @@ describe('Header', () => {
   it('mounts the menu once opened', async () => {
     const wrapper = await mountSuspended(Header, { props: { menu: { portal: false } }, slots: { body: () => 'Body slot' } })
 
-    expect(wrapper.findComponent(Modal).exists()).toBe(false)
+    expect(wrapper.findComponent(Dialog).exists()).toBe(false)
 
     await wrapper.find('button[aria-expanded]').trigger('click')
     await vi.dynamicImportSettled()

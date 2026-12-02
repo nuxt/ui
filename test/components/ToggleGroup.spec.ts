@@ -92,9 +92,9 @@ describe('ToggleGroup', () => {
         },
         slotVars: { items },
         slotTemplate: `
-        <UFormField name="value" label="Alignment">
+        <UField name="value" label="Alignment">
           <UToggleGroup v-model="state.value" :items="items" />
-        </UFormField>
+        </UField>
         `
       })
       return { wrapper, buttons: wrapper.findAll('button') }
@@ -125,7 +125,7 @@ describe('ToggleGroup', () => {
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('labels the group with the FormField label', async () => {
+    test('labels the group with the Field label', async () => {
       const { wrapper } = await createForm()
       const label = wrapper.find('label')
 

@@ -71,7 +71,7 @@ export default defineLocale<Messages>({
       switchToLight: 'עבור למצב בהיר',
       system: 'מערכת'
     },
-    commandPalette: {
+    command: {
       back: 'חזור',
       close: 'סגור',
       filterPlaceholder: 'הקלד פקודה או חפש…',
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'חיפוש…'
     },
-    contentToc: {
+    pageToc: {
       title: 'בדף זה'
     },
     dropdownMenu: {
@@ -123,14 +123,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'חזרה לדף הבית'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'הסר {filename}'
     },
     header: {
       close: 'סגור תפריט',
       open: 'פתח תפריט'
     },
-    inputDate: {
+    dateInput: {
       day: 'יום',
       dayPeriod: 'לפנה״צ/אחה״צ',
       empty: 'ריק',
@@ -142,21 +142,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'אזור זמן',
       year: 'שנה'
     },
-    inputMenu: {
+    combobox: {
       create: 'צור "{label}"',
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
       trigger: 'הצגת אפשרויות'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'הפחת',
       increment: 'הוסף',
       roledescription: 'שדה מספרי'
     },
-    inputRating: {
+    rating: {
       rate: 'דירוג {value} מתוך {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'לפנה״צ/אחה״צ',
       hour: 'שעה',
       minute: 'דקה',
@@ -168,7 +168,7 @@ export default defineLocale<Messages>({
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה'
     },
-    modal: {
+    dialog: {
       close: 'סגור'
     },
     pagination: {
@@ -179,7 +179,7 @@ export default defineLocale<Messages>({
       page: 'עמוד {page}',
       prev: 'העמוד הקודם'
     },
-    pinInput: {
+    otpInput: {
       input: 'קוד PIN, תו {index} מתוך {length}'
     },
     pricingTable: {

@@ -1,7 +1,7 @@
 import { defineAsyncComponent } from 'vue'
 
 const loaders = {
-  modal: () => import('../components/Modal.vue'),
+  modal: () => import('../components/Dialog.vue'),
   slideover: () => import('../components/Slideover.vue'),
   drawer: () => import('../components/Drawer.vue')
 }

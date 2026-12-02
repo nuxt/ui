@@ -166,9 +166,9 @@ describe('CheckboxGroup', () => {
           items: ['Option 1', 'Option 2']
         },
         slotTemplate: `
-        <UFormField name="value" label="Checkbox group">
+        <UField name="value" label="Checkbox group">
           <UCheckboxGroup id="input" v-model="state.value" :items="items" />
-        </UFormField>
+        </UField>
         `
       })
       const input = wrapper.findComponent({ name: 'CheckboxGroupRoot' })
@@ -202,7 +202,7 @@ describe('CheckboxGroup', () => {
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('no label for=... on FormField', async () => {
+    test('no label for=... on Field', async () => {
       const { wrapper } = await createForm()
       const formFieldLabel = wrapper.findAll('label').map(label => label.attributes()).filter(label => !label.for?.includes(':'))[0]
       expect(formFieldLabel?.for).toBeUndefined()

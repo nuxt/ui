@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Lülitu heledasse režiimi',
       system: 'Süsteem'
     },
-    commandPalette: {
+    command: {
       back: 'Tagasi',
       close: 'Sulge',
       filterPlaceholder: 'Sisesta käsk või otsi…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Otsi…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Sellel lehel'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tagasi avalehele'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Eemalda {filename}'
     },
     header: {
       close: 'Sulge menüü',
       open: 'Ava menüü'
     },
-    inputDate: {
+    dateInput: {
       day: 'päev',
       dayPeriod: 'AM/PM',
       empty: 'Tühi',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ajavöönd',
       year: 'aasta'
     },
-    inputMenu: {
+    combobox: {
       create: 'Loo "{label}"',
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
       trigger: 'Kuva valikud'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Vähenda',
       increment: 'Suurenda',
       roledescription: 'numbriväli'
     },
-    inputRating: {
+    rating: {
       rate: 'Hinnang {value} {length}-st'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'tund',
       minute: 'minut',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid'
     },
-    modal: {
+    dialog: {
       close: 'Sulge'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Lehekülg {page}',
       prev: 'Eelmine lehekülg'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-kood, märk {index} {length}-st'
     },
     pricingTable: {

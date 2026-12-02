@@ -10,7 +10,7 @@ export default defineTheme({
     handle: 'relative flex shrink-0 before:absolute cursor-grab active:cursor-grabbing group-data-swiping/drawer:cursor-grabbing transition-opacity ease-out group-data-stacked/drawer:opacity-0 after:shrink-0 after:rounded-full after:bg-strong after:opacity-70 after:transition-opacity after:ease-out hover:after:opacity-100 active:after:opacity-100',
     // Fades back in once the drawer has grown back, so nothing moves while visible.
     container: 'w-full flex-1 min-h-0 flex flex-col gap-4 p-(--ui-gutter) overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100',
-    // Its title sits as far from the top as in a Modal header
+    // Its title sits as far from the top as in a Dialog header
     header: 'group/header flex items-center gap-1.5 -mt-[calc(var(--ui-gutter)-(var(--ui-header-height)-1lh-1px)/2)]',
     wrapper: 'min-w-0 flex-1',
     title: 'text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))',

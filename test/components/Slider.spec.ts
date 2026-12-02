@@ -4,7 +4,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Slider from '../../src/runtime/components/Slider.vue'
-import FormField from '../../src/runtime/components/FormField.vue'
+import Field from '../../src/runtime/components/Field.vue'
 import theme from '#build/ui/slider'
 import { flushPromises, mount } from '@vue/test-utils'
 import { renderForm } from '../utils/form'
@@ -173,7 +173,7 @@ describe('Slider', () => {
 
     // The thumb carries both the caller's `aria-*` and the ones `useFormField` derives.
     test('merges the form aria attributes with a caller label on the thumb', async () => {
-      const wrapper = await mountSuspended(FormField, {
+      const wrapper = await mountSuspended(Field, {
         props: { error: 'Error' },
         slots: { default: () => h(Slider, { 'modelValue': 10, 'aria-label': 'Volume' }) }
       })
@@ -236,9 +236,9 @@ describe('Slider', () => {
           }
         },
         slotTemplate: `
-        <UFormField name="value">
+        <UField name="value">
           <USlider v-model="state.value" />
-        </UFormField>
+        </UField>
         `
       })
       const input = wrapper.findComponent({ name: 'SliderRoot' })

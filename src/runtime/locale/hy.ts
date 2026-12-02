@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Անցնել լուսավոր ռեժիմի',
       system: 'Համակարգային'
     },
-    commandPalette: {
+    command: {
       back: 'Հետ',
       close: 'Փակել',
       filterPlaceholder: 'Մուտքագրեք հրաման կամ որոնեք…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Որոնել…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Այս էջում'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Վերադառնալ գլխավոր էջ'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ջնջել {filename}'
     },
     header: {
       close: 'Փակել ընտրացանկը',
       open: 'Բացել ընտրացանկը'
     },
-    inputDate: {
+    dateInput: {
       day: 'օր',
       dayPeriod: 'AM/PM',
       empty: 'Դատարկ',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ժամային գոտի',
       year: 'տարի'
     },
-    inputMenu: {
+    combobox: {
       create: 'Ստեղծել "{label}"',
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
       trigger: 'Ցույց տալ տարբերակները'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Պակասեցնել',
       increment: 'Ավելացնել',
       roledescription: 'թվային դաշտ'
     },
-    inputRating: {
+    rating: {
       rate: 'Գնահատել {value}՝ {length}-ից'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'ժամ',
       minute: 'րոպե',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել'
     },
-    modal: {
+    dialog: {
       close: 'Փակել'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Էջ {page}',
       prev: 'Նախորդ էջ'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN կոդ, նիշ {index}՝ {length}-ից'
     },
     pricingTable: {

@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Přepnout na světlý režim',
       system: 'Systémový'
     },
-    commandPalette: {
+    command: {
       back: 'Zpět',
       close: 'Zavřít',
       filterPlaceholder: 'Zadejte příkaz nebo hledejte…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Hledat…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Na této stránce'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Zpět na úvod'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Odebrat {filename}'
     },
     header: {
       close: 'Zavřít menu',
       open: 'Otevřít menu'
     },
-    inputDate: {
+    dateInput: {
       day: 'den',
       dayPeriod: 'AM/PM',
       empty: 'Prázdné',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'časové pásmo',
       year: 'rok'
     },
-    inputMenu: {
+    combobox: {
       create: 'Vytvořit "{label}"',
       noData: 'Žádná data',
       noMatch: 'Žádná shoda',
       trigger: 'Zobrazit možnosti'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Snížit',
       increment: 'Zvýšit',
       roledescription: 'číselné pole'
     },
-    inputRating: {
+    rating: {
       rate: 'Ohodnotit {value} z {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'hodina',
       minute: 'minuta',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Žádná data',
       noMatch: 'Žádná shoda'
     },
-    modal: {
+    dialog: {
       close: 'Zavřít'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Stránka {page}',
       prev: 'Předchozí stránka'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN kód, znak {index} z {length}'
     },
     pricingTable: {

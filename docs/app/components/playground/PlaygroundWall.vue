@@ -5,14 +5,14 @@
 // Each tile hydrates on its own once it scrolls into view, so a phone only
 // pays for the one or two it opens on.
 const Input = defineLazyHydrationComponent('visible', () => import('./PlaygroundInput.vue'))
-const CommandPalette = defineLazyHydrationComponent('visible', () => import('./PlaygroundCommandPalette.vue'))
+const Command = defineLazyHydrationComponent('visible', () => import('./PlaygroundCommandPalette.vue'))
 const Calendar = defineLazyHydrationComponent('visible', () => import('./PlaygroundCalendar.vue'))
 const Notifications = defineLazyHydrationComponent('visible', () => import('./PlaygroundNotifications.vue'))
 const Transactions = defineLazyHydrationComponent('visible', () => import('./PlaygroundTransactions.vue'))
 const TransferFunds = defineLazyHydrationComponent('visible', () => import('./PlaygroundTransferFunds.vue'))
 const InviteTeam = defineLazyHydrationComponent('visible', () => import('./PlaygroundInviteTeam.vue'))
 const Analytics = defineLazyHydrationComponent('visible', () => import('./PlaygroundAnalytics.vue'))
-const PinInput = defineLazyHydrationComponent('visible', () => import('./PlaygroundPinInput.vue'))
+const OtpInput = defineLazyHydrationComponent('visible', () => import('./PlaygroundPinInput.vue'))
 const Dashboard = defineLazyHydrationComponent('visible', () => import('./PlaygroundDashboard.vue'))
 const ReportBug = defineLazyHydrationComponent('visible', () => import('./PlaygroundReportBug.vue'))
 const Goal = defineLazyHydrationComponent('visible', () => import('./PlaygroundGoal.vue'))
@@ -28,14 +28,14 @@ const Prompt = defineLazyHydrationComponent('visible', () => import('./Playgroun
 
 const tiles = [
   { name: 'input', component: Input },
-  { name: 'command-palette', component: CommandPalette },
+  { name: 'command', component: Command },
   { name: 'calendar', component: Calendar },
   { name: 'notifications', component: Notifications },
   { name: 'transactions', component: Transactions },
   { name: 'transfer-funds', component: TransferFunds },
   { name: 'invite-team', component: InviteTeam },
   { name: 'analytics', component: Analytics },
-  { name: 'pin-input', component: PinInput },
+  { name: 'otp-input', component: OtpInput },
   { name: 'dashboard', component: Dashboard },
   { name: 'report-bug', component: ReportBug },
   { name: 'goal', component: Goal },

@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Αλλαγή σε φωτεινή λειτουργία',
       system: 'Σύστημα'
     },
-    commandPalette: {
+    command: {
       back: 'Πίσω',
       close: 'Κλείσιμο',
       filterPlaceholder: 'Πληκτρολογήστε μια εντολή ή αναζητήστε…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Αναζήτηση…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Σε αυτή τη σελίδα'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Επιστροφή στην αρχική'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Αφαίρεση {filename}'
     },
     header: {
       close: 'Κλείσιμο μενού',
       open: 'Άνοιγμα μενού'
     },
-    inputDate: {
+    dateInput: {
       day: 'ημέρα',
       dayPeriod: 'πμ/μμ',
       empty: 'Κενό',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ζώνη ώρας',
       year: 'έτος'
     },
-    inputMenu: {
+    combobox: {
       create: 'Δημιουργία "{label}"',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
       trigger: 'Εμφάνιση επιλογών'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Μείωση',
       increment: 'Αύξηση',
       roledescription: 'αριθμητικό πεδίο'
     },
-    inputRating: {
+    rating: {
       rate: 'Βαθμολόγηση {value} από {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'πμ/μμ',
       hour: 'ώρα',
       minute: 'λεπτό',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα'
     },
-    modal: {
+    dialog: {
       close: 'Κλείσιμο'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Σελίδα {page}',
       prev: 'Προηγούμενη σελίδα'
     },
-    pinInput: {
+    otpInput: {
       input: 'κωδικός PIN, χαρακτήρας {index} από {length}'
     },
     pricingTable: {

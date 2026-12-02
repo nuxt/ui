@@ -5,7 +5,7 @@ import theme from '../theme/sidebar'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
 import type { IconProps } from './Icon.vue'
-import type { ModalProps } from './Modal.vue'
+import type { DialogProps } from './Dialog.vue'
 import type { SlideoverProps } from './Slideover.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -14,7 +14,7 @@ type Sidebar = ComponentConfig<typeof theme, AppConfig, 'sidebar'>
 
 type SidebarState = 'expanded' | 'collapsed'
 type SidebarMode = 'modal' | 'slideover' | 'drawer'
-type SidebarMenu<T> = T extends 'modal' ? ModalProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
+type SidebarMenu<T> = T extends 'modal' ? DialogProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
 
 export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   /**
@@ -215,11 +215,11 @@ const ui = computed(() => tv(theme, overrides.value)({
   transition: props.transition
 }))
 
-const { slideover: USlideover, modal: UModal, drawer: UDrawer } = lazyOverlays
+const { slideover: USlideover, modal: UDialog, drawer: UDrawer } = lazyOverlays
 
 const Menu = computed(() => ({
   slideover: USlideover,
-  modal: UModal,
+  modal: UDialog,
   drawer: UDrawer
 })[props.mode as SidebarMode])
 
@@ -230,7 +230,7 @@ const menuProps = toRef(() => defu(props.menu, {
   closeIcon: props.closeIcon
 }, props.mode === 'modal' ? { } : props.mode === 'slideover' ? { side: props.side, inset: props.variant === 'inset' } : {}) as SidebarMenu<T>)
 
-const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as ModalProps | undefined)?.unmountOnHide === false, async () => {
+const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as DialogProps | undefined)?.unmountOnHide === false, async () => {
   if (isMobile.value) {
     await loadOverlay(props.mode as SidebarMode)
   }

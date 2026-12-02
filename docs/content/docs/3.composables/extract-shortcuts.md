@@ -5,7 +5,7 @@ description: 'A utility to extract keyboard shortcuts from menu items.'
 
 ## Usage
 
-Use the auto-imported `extractShortcuts` utility to define keyboard shortcuts from menu items. It extracts shortcuts from components like [DropdownMenu](/docs/components/dropdown-menu), [ContextMenu](/docs/components/context-menu) or [CommandPalette](/docs/components/command-palette) where items have `kbds` defined.
+Use the auto-imported `extractShortcuts` utility to define keyboard shortcuts from menu items. It extracts shortcuts from components like [DropdownMenu](/docs/components/dropdown-menu), [ContextMenu](/docs/components/context-menu) or [Command](/docs/components/command) where items have `kbds` defined.
 
 ```vue
 <script setup lang="ts">

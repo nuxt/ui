@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Byt till ljust läge',
       system: 'System'
     },
-    commandPalette: {
+    command: {
       back: 'Tillbaka',
       close: 'Stäng',
       filterPlaceholder: 'Skriv ett kommando eller sök…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Sök…'
     },
-    contentToc: {
+    pageToc: {
       title: 'På denna sida'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tillbaka till startsidan'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ta bort {filename}'
     },
     header: {
       close: 'Stäng menyn',
       open: 'Öppna menyn'
     },
-    inputDate: {
+    dateInput: {
       day: 'dag',
       dayPeriod: 'fm/em',
       empty: 'Tom',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'tidszon',
       year: 'år'
     },
-    inputMenu: {
+    combobox: {
       create: 'Skapa "{label}"',
       noData: 'Inga data',
       noMatch: 'Inga matchande data',
       trigger: 'Visa alternativ'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Minska',
       increment: 'Öka',
       roledescription: 'sifferfält'
     },
-    inputRating: {
+    rating: {
       rate: 'Betygsätt {value} av {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'fm/em',
       hour: 'timme',
       minute: 'minut',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Inga data',
       noMatch: 'Inga matchande data'
     },
-    modal: {
+    dialog: {
       close: 'Stäng'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Sida {page}',
       prev: 'Föregående sida'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-kod, tecken {index} av {length}'
     },
     pricingTable: {

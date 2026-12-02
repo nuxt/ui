@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Açık moda geç',
       system: 'Sistem'
     },
-    commandPalette: {
+    command: {
       back: 'Geri',
       close: 'Kapat',
       filterPlaceholder: 'Bir komut yazın veya arama yapın…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Ara…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Bu sayfada'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Ana sayfaya dön'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} kaldır'
     },
     header: {
       close: 'Menüyü kapat',
       open: 'Menüyü aç'
     },
-    inputDate: {
+    dateInput: {
       day: 'gün',
       dayPeriod: 'ÖÖ/ÖS',
       empty: 'Boş',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'saat dilimi',
       year: 'yıl'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" oluştur',
       noData: 'Veri yok',
       noMatch: 'Eşleşen veri yok',
       trigger: 'Seçenekleri göster'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Azalt',
       increment: 'Arttır',
       roledescription: 'sayı alanı'
     },
-    inputRating: {
+    rating: {
       rate: '{length} üzerinden {value} puan ver'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'ÖÖ/ÖS',
       hour: 'saat',
       minute: 'dakika',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Veri yok',
       noMatch: 'Eşleşen veri yok'
     },
-    modal: {
+    dialog: {
       close: 'Kapat'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Sayfa {page}',
       prev: 'Önceki sayfa'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN kodu, {index}. karakter (toplam {length})'
     },
     pricingTable: {

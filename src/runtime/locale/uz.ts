@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Yorugʻ rejimga oʻtish',
       system: 'Tizim'
     },
-    commandPalette: {
+    command: {
       back: 'Orqaga',
       close: 'Yopish',
       filterPlaceholder: 'Buyruq kiriting yoki qidiring…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Qidirish…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Ushbu sahifada'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Bosh sahifaga qaytish'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename}ni oʻchirish'
     },
     header: {
       close: 'Menyuni yopish',
       open: 'Menyuni ochish'
     },
-    inputDate: {
+    dateInput: {
       day: 'kun',
       dayPeriod: 'AM/PM',
       empty: 'Boʻsh',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'vaqt mintaqasi',
       year: 'yil'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" yaratish',
       noData: 'Maʼlumot yoʻq',
       noMatch: 'Mos keluvchi natija topilmadi',
       trigger: 'Variantlarni koʻrsatish'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Kamaytirish',
       increment: 'Oshirish',
       roledescription: 'raqamli maydon'
     },
-    inputRating: {
+    rating: {
       rate: '{length} balldan {value} baho qoʻyish'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'soat',
       minute: 'daqiqa',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Maʼlumot yoʻq',
       noMatch: 'Mos keluvchi natija topilmadi'
     },
-    modal: {
+    dialog: {
       close: 'Yopish'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: '{page}-sahifa',
       prev: 'Oldingi sahifa'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-kod, {index}-belgi, jami {length}'
     },
     pricingTable: {

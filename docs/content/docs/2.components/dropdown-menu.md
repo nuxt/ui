@@ -425,7 +425,7 @@ The `size` prop will not be proxied to the Button, you need to set it yourself.
 When using the same size, the DropdownMenu items will be perfectly aligned with the Button.
 ::
 
-### Modal
+### Dialog
 
 Use the `modal` prop to control whether the DropdownMenu blocks interaction with outside content. Defaults to `true`.
 

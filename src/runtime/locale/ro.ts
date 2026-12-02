@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Comută la modul luminos',
       system: 'Sistem'
     },
-    commandPalette: {
+    command: {
       back: 'Înapoi',
       close: 'Închide',
       filterPlaceholder: 'Tastează o comandă sau caută…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Caută…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Pe această pagină'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Înapoi la pagina principală'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Elimină {filename}'
     },
     header: {
       close: 'Închide meniul',
       open: 'Deschide meniul'
     },
-    inputDate: {
+    dateInput: {
       day: 'zi',
       dayPeriod: 'AM/PM',
       empty: 'Gol',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'fus orar',
       year: 'an'
     },
-    inputMenu: {
+    combobox: {
       create: 'Creează "{label}"',
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
       trigger: 'Afișează opțiunile'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Scade',
       increment: 'Crește',
       roledescription: 'câmp numeric'
     },
-    inputRating: {
+    rating: {
       rate: 'Evaluează cu {value} din {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'oră',
       minute: 'minut',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare'
     },
-    modal: {
+    dialog: {
       close: 'Închide'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Pagina {page}',
       prev: 'Pagina anterioară'
     },
-    pinInput: {
+    otpInput: {
       input: 'cod PIN, caracterul {index} din {length}'
     },
     pricingTable: {

@@ -28,7 +28,7 @@ props:
 
 Use the `type` prop to change the input type. Defaults to `text`.
 
-Some types have been implemented in their own components such as [Checkbox](/docs/components/checkbox), [Radio](/docs/components/radio-group), [InputNumber](/docs/components/input-number) etc. and others have been styled like `file` for example.
+Some types have been implemented in their own components such as [Checkbox](/docs/components/checkbox), [Radio](/docs/components/radio-group), [NumberInput](/docs/components/number-input) etc. and others have been styled like `file` for example.
 
 ::component-code
 ---
@@ -302,13 +302,13 @@ name: 'input-floating-label-example'
 ---
 ::
 
-### Within a FormField
+### Within a Field
 
-You can use the Input within a [FormField](/docs/components/form-field) component to display a label, help text, required indicator, etc.
+You can use the Input within a [Field](/docs/components/field) component to display a label, help text, required indicator, etc.
 
 ::component-example
 ---
-name: 'input-form-field-example'
+name: 'input-field-example'
 ---
 ::
 

@@ -65,7 +65,7 @@ export default defineLocale<Messages>({
       switchToLight: 'เปลี่ยนเป็นโหมดสว่าง',
       system: 'ระบบ'
     },
-    commandPalette: {
+    command: {
       back: 'ย้อนกลับ',
       close: 'ปิด',
       filterPlaceholder: 'พิมพ์คำสั่งหรือค้นหา…',
@@ -81,7 +81,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'ค้นหา…'
     },
-    contentToc: {
+    pageToc: {
       title: 'ในหน้านี้'
     },
     dropdownMenu: {
@@ -117,14 +117,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'กลับไปยังหน้าหลัก'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'ลบ {filename}'
     },
     header: {
       close: 'ปิดเมนู',
       open: 'เปิดเมนู'
     },
-    inputDate: {
+    dateInput: {
       day: 'วัน',
       dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
       empty: 'ว่าง',
@@ -136,21 +136,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'เขตเวลา',
       year: 'ปี'
     },
-    inputMenu: {
+    combobox: {
       create: 'สร้าง "{label}"',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
       trigger: 'แสดงตัวเลือก'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'ลด',
       increment: 'เพิ่ม',
       roledescription: 'ช่องตัวเลข'
     },
-    inputRating: {
+    rating: {
       rate: 'ให้คะแนน {value} จาก {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
       hour: 'ชั่วโมง',
       minute: 'นาที',
@@ -162,7 +162,7 @@ export default defineLocale<Messages>({
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
     },
-    modal: {
+    dialog: {
       close: 'ปิด'
     },
     pagination: {
@@ -173,7 +173,7 @@ export default defineLocale<Messages>({
       page: 'หน้า {page}',
       prev: 'หน้าที่แล้ว'
     },
-    pinInput: {
+    otpInput: {
       input: 'รหัส PIN ตัวที่ {index} จาก {length}'
     },
     pricingTable: {

@@ -44,7 +44,7 @@ watch(file, async (newFile) => {
 
 <template>
   <NodeViewWrapper>
-    <UFileUpload
+    <UFileInput
       v-model="file"
       accept="image/*"
       label="Upload an image"
@@ -59,6 +59,6 @@ watch(file, async (newFile) => {
           :ui="{ icon: [loading && 'animate-spin'] }"
         />
       </template>
-    </UFileUpload>
+    </UFileInput>
   </NodeViewWrapper>
 </template>

@@ -5,20 +5,20 @@ import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/dashboard-search'
 import type { UseFuseOptions } from '@vueuse/integrations/useFuse'
 import type { ButtonProps } from './Button.vue'
-import type { ModalProps } from './Modal.vue'
-import type { CommandPaletteProps, CommandPaletteSlots, CommandPaletteGroup, CommandPaletteItem } from './CommandPalette.vue'
+import type { DialogProps } from './Dialog.vue'
+import type { CommandProps, CommandSlots, CommandGroup, CommandItem } from './Command.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type DashboardSearch = ComponentConfig<typeof theme, AppConfig, 'dashboardSearch'>
 
-export interface DashboardSearchProps<T extends CommandPaletteItem = CommandPaletteItem> extends Pick<ModalProps, 'title' | 'description' | 'overlay' | 'transition' | 'content' | 'dismissible' | 'fullscreen' | 'modal' | 'portal' | 'unmountOnHide'>, Pick<CommandPaletteProps<CommandPaletteGroup<T>, T>, 'selectedIcon' | 'childrenIcon' | 'loading' | 'loadingIcon' | 'closeIcon' | 'back' | 'backIcon' | 'disabled' | 'highlightOnHover' | 'loop' | 'labelKey' | 'descriptionKey' | 'preserveGroupOrder' | 'virtualize' | 'groups'> {
+export interface DashboardSearchProps<T extends CommandItem = CommandItem> extends Pick<DialogProps, 'title' | 'description' | 'overlay' | 'transition' | 'content' | 'dismissible' | 'fullscreen' | 'modal' | 'portal' | 'unmountOnHide'>, Pick<CommandProps<CommandGroup<T>, T>, 'selectedIcon' | 'childrenIcon' | 'loading' | 'loadingIcon' | 'closeIcon' | 'back' | 'backIcon' | 'disabled' | 'highlightOnHover' | 'loop' | 'labelKey' | 'descriptionKey' | 'preserveGroupOrder' | 'virtualize' | 'groups'> {
   /**
    * @defaultValue 'md'
    */
   size?: DashboardSearch['variants']['size']
   /**
-   * Display a close button in the input (useful when inside a Modal for example).
+   * Display a close button in the input (useful when inside a Dialog for example).
    * `{ size: 'md', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @emits 'update:open'
    * @defaultValue true
@@ -27,17 +27,17 @@ export interface DashboardSearchProps<T extends CommandPaletteItem = CommandPale
   /**
    * Whether to display a filter input or not.
    * Can be an object to pass additional props to the input, set `icon: false` to hide its icon.
-   * `{ placeholder: t('commandPalette.filterPlaceholder'), icon: appConfig.ui.icons.search, autofocus: true, variant: 'soft' }`{lang="ts-type"}
+   * `{ placeholder: t('command.filterPlaceholder'), icon: appConfig.ui.icons.search, autofocus: true, variant: 'soft' }`{lang="ts-type"}
    * @defaultValue true
    */
-  filter?: CommandPaletteProps['filter']
+  filter?: CommandProps['filter']
   /**
    * Keyboard shortcut to open the search (used by [`defineShortcuts`](https://ui.nuxt.com/docs/composables/define-shortcuts))
    * @defaultValue 'meta_k'
    */
   shortcut?: string
   /**
-   * Options for [useFuse](https://vueuse.org/integrations/useFuse) passed to the [CommandPalette](https://ui.nuxt.com/docs/components/command-palette).
+   * Options for [useFuse](https://vueuse.org/integrations/useFuse) passed to the [Command](https://ui.nuxt.com/docs/components/command).
    * @defaultValue {
       fuseOptions: {
         ignoreLocation: true,
@@ -63,10 +63,10 @@ export interface DashboardSearchProps<T extends CommandPaletteItem = CommandPale
    */
   colorMode?: boolean
   class?: any
-  ui?: DashboardSearch['slots'] & CommandPaletteProps<CommandPaletteGroup<CommandPaletteItem>, CommandPaletteItem>['ui']
+  ui?: DashboardSearch['slots'] & CommandProps<CommandGroup<CommandItem>, CommandItem>['ui']
 }
 
-export type DashboardSearchSlots = CommandPaletteSlots<CommandPaletteItem> & {
+export type DashboardSearchSlots = CommandSlots<CommandItem> & {
   content?(props: { close: () => void }): VNode[]
 }
 
@@ -169,16 +169,16 @@ const groups = computed(() => {
   return groups
 })
 
-const loadCommandPalette = () => import('./CommandPalette.vue')
+const loadCommandPalette = () => import('./Command.vue')
 
-const UModal = lazyOverlays.modal
-const UCommandPalette = defineAsyncComponent(loadCommandPalette)
+const UDialog = lazyOverlays.modal
+const UCommand = defineAsyncComponent(loadCommandPalette)
 
 const renderModal = useLazyOverlay(() => open.value || props.unmountOnHide === false, () => Promise.all([loadOverlay('modal'), loadCommandPalette()]))
 
 const commandPaletteRef = useTemplateRef('commandPaletteRef')
 
-function onSelect(item: CommandPaletteItem | undefined) {
+function onSelect(item: CommandItem | undefined) {
   // `selectionBehavior: 'toggle'` emits `undefined` when the selected item is selected again,
   // treat it as a regular selection and close the modal
   if (item?.disabled) {
@@ -204,7 +204,7 @@ defineExpose({
 </script>
 
 <template>
-  <UModal
+  <UDialog
     v-if="renderModal"
     v-model:open="open"
     :title="props.title || locale.messages.dashboardSearch?.title || t('dashboardSearchButton.label')"
@@ -215,7 +215,7 @@ defineExpose({
   >
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
-        <UCommandPalette
+        <UCommand
           ref="commandPaletteRef"
           v-model:search-term="searchTerm"
           v-bind="commandPaletteProps"
@@ -229,8 +229,8 @@ defineExpose({
           <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
             <slot :name="name" v-bind="slotData" />
           </template>
-        </UCommandPalette>
+        </UCommand>
       </slot>
     </template>
-  </UModal>
+  </UDialog>
 </template>

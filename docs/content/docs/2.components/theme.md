@@ -84,7 +84,7 @@ name: 'theme-unstyled-example'
 ::
 
 ::warning
-This strips **structural** classes too (positioning, transitions, flex/grid), not just cosmetic ones. Layout-heavy components like `Modal`, `Drawer` or `Calendar` will need you to re-supply their layout.
+This strips **structural** classes too (positioning, transitions, flex/grid), not just cosmetic ones. Layout-heavy components like `Dialog`, `Drawer` or `Calendar` will need you to re-supply their layout.
 ::
 
 ::framework-only
@@ -174,7 +174,7 @@ In this example, `MyButton` is a custom component that renders a `UButton` inter
 ::
 
 ::warning
-Overlays and toasts opened with [`useOverlay`](/docs/composables/use-overlay) and [`useToast`](/docs/composables/use-toast) render inside `App`, not where you call them, so they take the `Theme` around `<UApp>` and not the one around your call. Wrap the overlay's content in a `UTheme` to theme it. A `UModal` or `USlideover` written in your template keeps the `Theme` around it.
+Overlays and toasts opened with [`useOverlay`](/docs/composables/use-overlay) and [`useToast`](/docs/composables/use-toast) render inside `App`, not where you call them, so they take the `Theme` around `<UApp>` and not the one around your call. Wrap the overlay's content in a `UTheme` to theme it. A `UDialog` or `USlideover` written in your template keeps the `Theme` around it.
 ::
 
 ### Form components
@@ -188,7 +188,7 @@ name: 'theme-form-example'
 ::
 
 ::tip
-`<UFormField>`, `<UFieldGroup>` and `<UAvatarGroup>` keep precedence over `<UTheme :props>` for `size`, `color` and `highlight`. Validation errors also force the `error` color over any theme value.
+`<UField>`, `<UFieldGroup>` and `<UAvatarGroup>` keep precedence over `<UTheme :props>` for `size`, `color` and `highlight`. Validation errors also force the `error` color over any theme value.
 ::
 
 ### Prose components

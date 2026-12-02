@@ -2,8 +2,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../../component-render'
 import ContentSearch from '../../../src/runtime/components/content/ContentSearch.vue'
-import Modal from '../../../src/runtime/components/Modal.vue'
-import CommandPalette from '../../../src/runtime/components/CommandPalette.vue'
+import Dialog from '../../../src/runtime/components/Dialog.vue'
+import Command from '../../../src/runtime/components/Command.vue'
 import { useContentSearch } from '../../../src/runtime/composables/useContentSearch'
 import theme from '#build/ui/content/content-search'
 
@@ -159,13 +159,13 @@ describe('ContentSearch', () => {
     const { open } = useContentSearch()
     const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, portal: false } })
 
-    expect(wrapper.findComponent(Modal).exists()).toBe(false)
+    expect(wrapper.findComponent(Dialog).exists()).toBe(false)
 
     open.value = true
     await vi.dynamicImportSettled()
     await wrapper.vm.$nextTick()
 
-    expect(wrapper.findComponent(CommandPalette).text()).toContain('Docs')
+    expect(wrapper.findComponent(Command).text()).toContain('Docs')
 
     open.value = false
   })
@@ -174,7 +174,7 @@ describe('ContentSearch', () => {
     const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, portal: false, unmountOnHide: false } })
     await vi.dynamicImportSettled()
 
-    expect(wrapper.findComponent(CommandPalette).text()).toContain('Docs')
+    expect(wrapper.findComponent(Command).text()).toContain('Docs')
   })
 
   it('closes the modal on an `undefined` selection when an item is toggled off', async () => {
@@ -185,8 +185,8 @@ describe('ContentSearch', () => {
     open.value = true
     await wrapper.vm.$nextTick()
 
-    const commandPalette = wrapper.findComponent({ name: 'CommandPalette' })
-    expect(() => commandPalette.vm.$emit('update:modelValue', undefined)).not.toThrow()
+    const command = wrapper.findComponent({ name: 'Command' })
+    expect(() => command.vm.$emit('update:modelValue', undefined)).not.toThrow()
     await wrapper.vm.$nextTick()
 
     expect(open.value).toBe(false)

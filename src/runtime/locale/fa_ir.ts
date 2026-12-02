@@ -71,7 +71,7 @@ export default defineLocale<Messages>({
       switchToLight: 'تغییر به حالت روشن',
       system: 'سیستم'
     },
-    commandPalette: {
+    command: {
       back: 'بازگشت',
       close: 'بستن',
       filterPlaceholder: 'یک دستور وارد کنید یا جستجو کنید…',
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'جستجو…'
     },
-    contentToc: {
+    pageToc: {
       title: 'در این صفحه'
     },
     dropdownMenu: {
@@ -123,14 +123,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'بازگشت به صفحه اصلی'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'حذف {filename}'
     },
     header: {
       close: 'بستن منو',
       open: 'باز کردن منو'
     },
-    inputDate: {
+    dateInput: {
       day: 'روز',
       dayPeriod: 'ق.ظ/ب.ظ',
       empty: 'خالی',
@@ -142,21 +142,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'منطقه زمانی',
       year: 'سال'
     },
-    inputMenu: {
+    combobox: {
       create: 'ایجاد "{label}"',
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
       trigger: 'نمایش گزینه‌ها'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'کاهش',
       increment: 'افزایش',
       roledescription: 'فیلد عددی'
     },
-    inputRating: {
+    rating: {
       rate: 'امتیاز {value} از {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'ق.ظ/ب.ظ',
       hour: 'ساعت',
       minute: 'دقیقه',
@@ -168,7 +168,7 @@ export default defineLocale<Messages>({
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد'
     },
-    modal: {
+    dialog: {
       close: 'بستن'
     },
     pagination: {
@@ -179,7 +179,7 @@ export default defineLocale<Messages>({
       page: 'صفحه‌ی {page}',
       prev: 'صفحه‌ی قبلی'
     },
-    pinInput: {
+    otpInput: {
       input: 'کد PIN، نویسه {index} از {length}'
     },
     pricingTable: {

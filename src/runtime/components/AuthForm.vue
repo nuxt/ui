@@ -5,12 +5,12 @@ import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/auth-form'
 import type { ButtonProps } from './Button.vue'
 import type { FormProps } from './Form.vue'
-import type { FormFieldProps } from './FormField.vue'
+import type { FieldProps } from './Field.vue'
 import type { SeparatorProps } from './Separator.vue'
 import type { InputProps } from './Input.vue'
 import type { CheckboxProps } from './Checkbox.vue'
 import type { SelectProps } from './Select.vue'
-import type { PinInputProps } from './PinInput.vue'
+import type { OtpInputProps } from './OtpInput.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { FormData, FormSchema, FormSubmitEvent, InferInput } from '../types/form'
@@ -20,17 +20,17 @@ import type { ComponentConfig } from '../types/tv'
 
 type AuthForm = ComponentConfig<typeof theme, AppConfig, 'authForm'>
 
-export type AuthFormCheckboxField = Omit<FormFieldProps, 'name'> & CheckboxProps & {
+export type AuthFormCheckboxField = Omit<FieldProps, 'name'> & CheckboxProps & {
   name: string
   type: 'checkbox'
 }
 
-export type AuthFormSelectField = Omit<FormFieldProps, 'name'> & SelectProps & {
+export type AuthFormSelectField = Omit<FieldProps, 'name'> & SelectProps & {
   name: string
   type: 'select'
 }
 
-export type AuthFormOtpField = Omit<FormFieldProps, 'name'> & Omit<PinInputProps, 'type' | 'otp'> & {
+export type AuthFormOtpField = Omit<FieldProps, 'name'> & Omit<OtpInputProps, 'type' | 'otp'> & {
   name: string
   type: 'otp'
   /**
@@ -38,12 +38,12 @@ export type AuthFormOtpField = Omit<FormFieldProps, 'name'> & Omit<PinInputProps
    * The optional props for the `otp` type.
    * `{ otp: true }`{lang="ts-type"}
    */
-  otp?: boolean | PinInputProps
+  otp?: boolean | OtpInputProps
 }
 
 export type AuthFormInputFieldType = Required<InputProps>['type']
 
-export type AuthFormInputField<T extends AuthFormInputFieldType & NonUnion<T> = 'text'> = Omit<FormFieldProps, 'name'> & Omit<InputProps, 'type'> & {
+export type AuthFormInputField<T extends AuthFormInputFieldType & NonUnion<T> = 'text'> = Omit<FieldProps, 'name'> & Omit<InputProps, 'type'> & {
   name: string
   type: T
 }
@@ -124,11 +124,11 @@ import UButton from './Button.vue'
 import UIcon from './Icon.vue'
 import USeparator from './Separator.vue'
 import UForm from './Form.vue'
-import UFormField from './FormField.vue'
+import UField from './Field.vue'
 import UCheckbox from './Checkbox.vue'
 import USelect from './Select.vue'
 import UInput from './Input.vue'
-import UPinInput from './PinInput.vue'
+import UOtpInput from './OtpInput.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -179,7 +179,7 @@ const passwordRefs = shallowReactive<Record<string, { inputRef?: HTMLInputElemen
 function pickFieldProps(field: F) {
   const fields = ['name', 'errorPattern', 'help', 'error', 'hint', 'size', 'required', 'eagerValidation', 'validateOnInputDelay'] as (keyof F)[]
 
-  // Prevent binding `label` and `description` on Checkbox's FormField
+  // Prevent binding `label` and `description` on Checkbox's Field
   if (field.type === 'checkbox') {
     return pick(field, fields)
   }
@@ -192,7 +192,7 @@ function omitFieldProps(field: F) {
 
   // Prevent binding `type` on other fields than Input
   if (field.type === 'checkbox' || field.type === 'select' || field.type === 'otp') {
-    // Prevent binding `label` and `description` on Checkbox's FormField
+    // Prevent binding `label` and `description` on Checkbox's Field
     if (field.type === 'checkbox') {
       return omit(field, [...fields, 'type'])
     }
@@ -270,7 +270,7 @@ defineExpose({
         data-slot="auth-form-form"
         @submit="props.onSubmit"
       >
-        <UFormField
+        <UField
           v-for="field in props.fields"
           :key="field.name"
           v-bind="pickFieldProps(field)"
@@ -290,7 +290,7 @@ defineExpose({
               :class="ui.select({ class: props.ui?.select })"
               v-bind="(omitFieldProps(field) as AuthFormSelectField)"
             />
-            <UPinInput
+            <UOtpInput
               v-else-if="field.type === 'otp'"
               :id="field.name"
               v-model="state[field.name]"
@@ -344,7 +344,7 @@ defineExpose({
           <template v-if="!!slots[`${field.name}-error`]" #error>
             <slot :name="`${field.name}-error`" />
           </template>
-        </UFormField>
+        </UField>
 
         <slot v-if="!!slots.validation" name="validation" />
 

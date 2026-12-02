@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Ашық режимге ауысу',
       system: 'Жүйе'
     },
-    commandPalette: {
+    command: {
       back: 'Артқа',
       close: 'Жабу',
       filterPlaceholder: 'Команда енгізіңіз немесе іздеңіз…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Іздеу…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Мазмұны'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Басты бетке оралу'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} жою'
     },
     header: {
       close: 'Жабу',
       open: 'Ашу'
     },
-    inputDate: {
+    dateInput: {
       day: 'күн',
       dayPeriod: 'AM/PM',
       empty: 'Бос',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'уақыт белдеуі',
       year: 'жыл'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" жасау',
       noData: 'Деректер жоқ',
       noMatch: 'Сәйкес келетін деректер жоқ',
       trigger: 'Нұсқаларды көрсету'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Азайту',
       increment: 'Арттыру',
       roledescription: 'сандық өріс'
     },
-    inputRating: {
+    rating: {
       rate: '{length} ішінен {value} деп бағалау'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'сағат',
       minute: 'минут',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Деректер жоқ',
       noMatch: 'Сәйкес келетін деректер жоқ'
     },
-    modal: {
+    dialog: {
       close: 'Жабу'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: '{page}-бет',
       prev: 'Алдыңғы бет'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN код, {length} ішінен {index}-таңба'
     },
     pricingTable: {

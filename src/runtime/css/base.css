@@ -274,7 +274,7 @@
 }
 
 @layer base {
-  /* The backdrop of a Modal, a Slideover or a Drawer moves to `bg-default` at
+  /* The backdrop of a Dialog, a Slideover or a Drawer moves to `bg-default` at
      75% once `--ui-bg-overlay` lifts the floating layers, so they keep their
      edge on it. Mixing `--ui-bg-overlay` at 0% leaves it unset until then. */
   :where(:root, :host, .light, .dark) {

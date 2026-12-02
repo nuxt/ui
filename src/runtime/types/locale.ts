@@ -59,7 +59,7 @@ export type Messages = {
     switchToLight: string
     system: string
   }
-  commandPalette: {
+  command: {
     back: string
     close: string
     filterPlaceholder: string
@@ -77,7 +77,7 @@ export type Messages = {
   contentSearchButton: {
     label: string
   }
-  contentToc: {
+  pageToc: {
     title: string
   }
   dropdownMenu: {
@@ -119,7 +119,7 @@ export type Messages = {
   error: {
     clear: string
   }
-  fileUpload: {
+  fileInput: {
     removeFile: string
   }
   header: {
@@ -128,7 +128,7 @@ export type Messages = {
     open: string
     title?: string
   }
-  inputDate: {
+  dateInput: {
     day: string
     dayPeriod: string
     empty: string
@@ -140,21 +140,21 @@ export type Messages = {
     timeZoneName: string
     year: string
   }
-  inputMenu: {
+  combobox: {
     create: string
     noData: string
     noMatch: string
     trigger: string
   }
-  inputNumber: {
+  numberInput: {
     decrement: string
     increment: string
     roledescription: string
   }
-  inputRating: {
+  rating: {
     rate: string
   }
-  inputTime: {
+  timeInput: {
     dayPeriod: string
     hour: string
     minute: string
@@ -166,7 +166,7 @@ export type Messages = {
     noData: string
     noMatch: string
   }
-  modal: {
+  dialog: {
     close: string
   }
   pagination: {
@@ -177,7 +177,7 @@ export type Messages = {
     page: string
     prev: string
   }
-  pinInput: {
+  otpInput: {
     input: string
   }
   pricingTable: {

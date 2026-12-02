@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'ნათელ რეჟიმზე გადასვლა',
       system: 'სისტემური'
     },
-    commandPalette: {
+    command: {
       back: 'უკან',
       close: 'დახურვა',
       filterPlaceholder: 'ჩაწერეთ ბრძანება ან მოძებნეთ…',
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'ძიება…'
     },
-    contentToc: {
+    pageToc: {
       title: 'ამ გვერდზე'
     },
     dropdownMenu: {
@@ -125,14 +125,14 @@ export default defineLocale<Messages>({
       // If any Georgian prefers literal translation, please submit patch.
       clear: 'მთავარზე დაბრუნება'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename}-ის წაშლა'
     },
     header: {
       close: 'მენიუს დახურვა',
       open: 'მენიუს გახსნა'
     },
-    inputDate: {
+    dateInput: {
       day: 'დღე',
       dayPeriod: 'AM/PM',
       empty: 'ცარიელი',
@@ -144,21 +144,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'სასაათო სარტყელი',
       year: 'წელი'
     },
-    inputMenu: {
+    combobox: {
       create: 'დაამატე "{label}"',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
       trigger: 'ვარიანტების ჩვენება'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'დაკლება',
       increment: 'დამატება',
       roledescription: 'რიცხვითი ველი'
     },
-    inputRating: {
+    rating: {
       rate: 'შეფასება {value} {length}-დან'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'საათი',
       minute: 'წუთი',
@@ -170,7 +170,7 @@ export default defineLocale<Messages>({
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის'
     },
-    modal: {
+    dialog: {
       close: 'დახურვა'
     },
     pagination: {
@@ -181,7 +181,7 @@ export default defineLocale<Messages>({
       page: 'გვერდი {page}',
       prev: 'წინა გვერდი'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN კოდი, სიმბოლო {index} {length}-დან'
     },
     pricingTable: {

@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Bytt til lys modus',
       system: 'System'
     },
-    commandPalette: {
+    command: {
       back: 'Tilbake',
       close: 'Lukk',
       filterPlaceholder: 'Skriv inn en kommando eller søk…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Søk…'
     },
-    contentToc: {
+    pageToc: {
       title: 'På denne siden'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tilbake til forsiden'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Fjern {filename}'
     },
     header: {
       close: 'Lukk meny',
       open: 'Åpne meny'
     },
-    inputDate: {
+    dateInput: {
       day: 'dag',
       dayPeriod: 'AM/PM',
       empty: 'Tom',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'tidssone',
       year: 'år'
     },
-    inputMenu: {
+    combobox: {
       create: 'Opprett "{label}"',
       noData: 'Ingen data',
       noMatch: 'Ingen samsvarende data',
       trigger: 'Vis alternativer'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Reduser',
       increment: 'Øk',
       roledescription: 'tallfelt'
     },
-    inputRating: {
+    rating: {
       rate: 'Gi {value} av {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'time',
       minute: 'minutt',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Ingen data',
       noMatch: 'Ingen samsvarende data'
     },
-    modal: {
+    dialog: {
       close: 'Lukk'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Side {page}',
       prev: 'Forrige side'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-kode, tegn {index} av {length}'
     },
     pricingTable: {

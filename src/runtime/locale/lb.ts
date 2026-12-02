@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Op den hellen Modus wiesselen',
       system: 'System'
     },
-    commandPalette: {
+    command: {
       back: 'Zréck',
       close: 'Zoumaachen',
       filterPlaceholder: 'Tippt e Befeel oder sicht…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Sichen…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Op dëser Säit'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Zréck op d\'Startsäit'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} ewechhuelen'
     },
     header: {
       close: 'Menü zoumaachen',
       open: 'Menü opmaachen'
     },
-    inputDate: {
+    dateInput: {
       day: 'Dag',
       dayPeriod: 'AM/PM',
       empty: 'Eidel',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'Zäitzon',
       year: 'Joer'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" erstellen',
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
       trigger: 'Optiounen uweisen'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Reduzéieren',
       increment: 'Erhéijen',
       roledescription: 'Zuelefeld'
     },
-    inputRating: {
+    rating: {
       rate: '{value} vu {length} bewäerten'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'Stonn',
       minute: 'Minutt',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën'
     },
-    modal: {
+    dialog: {
       close: 'Zoumaachen'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Säit {page}',
       prev: 'Vireg Säit'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-Code, Zeechen {index} vu {length}'
     },
     pricingTable: {

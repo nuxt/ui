@@ -76,10 +76,10 @@ props:
           icon: i-lucide-file-text
           description: Use NuxtLink with superpowers.
           to: /docs/components/link
-        - label: Modal
+        - label: Dialog
           icon: i-lucide-file-text
           description: Display a modal within your application.
-          to: /docs/components/modal
+          to: /docs/components/dialog
         - label: NavigationMenu
           icon: i-lucide-file-text
           description: Display a list of links.
@@ -189,10 +189,10 @@ props:
           icon: i-lucide-file-text
           description: Use NuxtLink with superpowers.
           to: /docs/components/link
-        - label: Modal
+        - label: Dialog
           icon: i-lucide-file-text
           description: Display a modal within your application.
-          to: /docs/components/modal
+          to: /docs/components/dialog
         - label: NavigationMenu
           icon: i-lucide-file-text
           description: Display a list of links.
@@ -307,10 +307,10 @@ props:
             icon: i-lucide-file-text
             description: Use NuxtLink with superpowers.
             to: /docs/components/link
-          - label: Modal
+          - label: Dialog
             icon: i-lucide-file-text
             description: Display a modal within your application.
-            to: /docs/components/modal
+            to: /docs/components/dialog
           - label: NavigationMenu
             icon: i-lucide-file-text
             description: Display a list of links.
@@ -419,10 +419,10 @@ props:
             icon: i-lucide-file-text
             description: Use NuxtLink with superpowers.
             to: /docs/components/link
-          - label: Modal
+          - label: Dialog
             icon: i-lucide-file-text
             description: Display a modal within your application.
-            to: /docs/components/modal
+            to: /docs/components/dialog
           - label: NavigationMenu
             icon: i-lucide-file-text
             description: Display a list of links.
@@ -515,10 +515,10 @@ props:
             icon: i-lucide-file-text
             description: Use NuxtLink with superpowers.
             to: /docs/components/link
-          - label: Modal
+          - label: Dialog
             icon: i-lucide-file-text
             description: Display a modal within your application.
-            to: /docs/components/modal
+            to: /docs/components/dialog
           - label: NavigationMenu
             icon: i-lucide-file-text
             description: Display a list of links.
@@ -698,10 +698,10 @@ props:
           icon: i-lucide-file-text
           description: Use NuxtLink with superpowers.
           to: /docs/components/link
-        - label: Modal
+        - label: Dialog
           icon: i-lucide-file-text
           description: Display a modal within your application.
-          to: /docs/components/modal
+          to: /docs/components/dialog
         - label: NavigationMenu
           icon: i-lucide-file-text
           description: Display a list of links.
@@ -796,10 +796,10 @@ props:
           icon: i-lucide-file-text
           description: Use NuxtLink with superpowers.
           to: /docs/components/link
-        - label: Modal
+        - label: Dialog
           icon: i-lucide-file-text
           description: Display a modal within your application.
-          to: /docs/components/modal
+          to: /docs/components/dialog
         - label: NavigationMenu
           icon: i-lucide-file-text
           description: Display a list of links.
@@ -885,10 +885,10 @@ props:
           icon: i-lucide-file-text
           description: Use NuxtLink with superpowers.
           to: /docs/components/link
-        - label: Modal
+        - label: Dialog
           icon: i-lucide-file-text
           description: Display a modal within your application.
-          to: /docs/components/modal
+          to: /docs/components/dialog
         - label: NavigationMenu
           icon: i-lucide-file-text
           description: Display a list of links.
@@ -971,10 +971,10 @@ props:
           icon: i-lucide-file-text
           description: Use NuxtLink with superpowers.
           to: /docs/components/link
-        - label: Modal
+        - label: Dialog
           icon: i-lucide-file-text
           description: Display a modal within your application.
-          to: /docs/components/modal
+          to: /docs/components/dialog
         - label: NavigationMenu
           icon: i-lucide-file-text
           description: Display a list of links.
@@ -1049,10 +1049,10 @@ props:
           icon: i-lucide-file-text
           description: Use NuxtLink with superpowers.
           to: /docs/components/link
-        - label: Modal
+        - label: Dialog
           icon: i-lucide-file-text
           description: Display a modal within your application.
-          to: /docs/components/modal
+          to: /docs/components/dialog
         - label: NavigationMenu
           icon: i-lucide-file-text
           description: Display a list of links.
@@ -1171,10 +1171,10 @@ props:
             icon: i-lucide-file-text
             description: Use NuxtLink with superpowers.
             to: /docs/components/link
-          - label: Modal
+          - label: Dialog
             icon: i-lucide-file-text
             description: Display a modal within your application.
-            to: /docs/components/modal
+            to: /docs/components/dialog
           - label: NavigationMenu
             icon: i-lucide-file-text
             description: Display a list of links.
@@ -1282,10 +1282,10 @@ props:
             icon: i-lucide-file-text
             description: Use NuxtLink with superpowers.
             to: /docs/components/link
-          - label: Modal
+          - label: Dialog
             icon: i-lucide-file-text
             description: Display a modal within your application.
-            to: /docs/components/modal
+            to: /docs/components/dialog
           - label: NavigationMenu
             icon: i-lucide-file-text
             description: Display a list of links.

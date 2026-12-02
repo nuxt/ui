@@ -24,7 +24,7 @@ export default defineMcpTool({
   },
   inputExamples: [
     { componentName: 'Button', sections: ['usage', 'api'] },
-    { componentName: 'UModal' },
+    { componentName: 'UDialog' },
     { componentName: 'Table', sections: ['examples'] }
   ],
   cache: '30m',

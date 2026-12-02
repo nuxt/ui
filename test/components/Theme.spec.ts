@@ -12,10 +12,10 @@ import Input from '../../src/runtime/components/Input.vue'
 import Checkbox from '../../src/runtime/components/Checkbox.vue'
 import CheckboxGroup from '../../src/runtime/components/CheckboxGroup.vue'
 import Progress from '../../src/runtime/components/Progress.vue'
-import FileUpload from '../../src/runtime/components/FileUpload.vue'
+import FileInput from '../../src/runtime/components/FileInput.vue'
 import Tooltip from '../../src/runtime/components/Tooltip.vue'
 import Form from '../../src/runtime/components/Form.vue'
-import FormField from '../../src/runtime/components/FormField.vue'
+import Field from '../../src/runtime/components/Field.vue'
 import FieldGroup from '../../src/runtime/components/FieldGroup.vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
 import AvatarGroup from '../../src/runtime/components/AvatarGroup.vue'
@@ -530,43 +530,43 @@ describe('Theme', () => {
 
   // `useFormField` must receive the raw `_props` rather than the
   // `useComponentProps` proxy, otherwise `<UTheme :props>` defaults would shadow
-  // values injected by `<UFormField>` (size, name, disabled, error...). This test
-  // locks down the precedence: explicit FormField context > `<UTheme :props>`.
-  test(':props on a child of <UFormField> still honors field injection', async () => {
+  // values injected by `<UField>` (size, name, disabled, error...). This test
+  // locks down the precedence: explicit Field context > `<UTheme :props>`.
+  test(':props on a child of <UField> still honors field injection', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FormField, Checkbox },
+      components: { Theme, Field, Checkbox },
       template: `
         <Theme :props="{ checkbox: { color: 'success', size: 'xs' } }">
-          <FormField label="Accept" size="xl">
+          <Field label="Accept" size="xl">
             <Checkbox model-value />
-          </FormField>
+          </Field>
         </Theme>
       `
     })
 
     // theme `color` flows through the proxy onto the checkbox
     expect(wrapper.html()).toContain('[--ui-accent:var(--ui-success)]')
-    // FormField label is wired up
+    // Field label is wired up
     expect(wrapper.text()).toContain('Accept')
-    // FormField-injected `size` (xl) wins over `<UTheme :props>` size (xs).
+    // Field-injected `size` (xl) wins over `<UTheme :props>` size (xs).
     // `useFormField` reads `_props.size` (raw, undefined here) so it falls back
-    // to the FormField context — proving the proxy isn't shadowing field injection.
+    // to the Field context — proving the proxy isn't shadowing field injection.
     expect(wrapper.find('[data-slot="checkbox"]').classes()).toContain('[--ui-control-box:var(--ui-control-box-xl)]')
     expect(wrapper.find('[data-slot="checkbox"]').classes()).not.toContain('[--ui-control-box:var(--ui-control-box-xs)]')
   })
 
-  // FormField validation errors must always win over `<UTheme :props>` color.
+  // Field validation errors must always win over `<UTheme :props>` color.
   // `useFormField` reads raw `_props` and short-circuits to `'error'` when a
   // validation message is present, so the proxy fallback in
   // `color: color.value ?? props.color` never runs.
-  test('FormField validation error overrides :props color', async () => {
+  test('Field validation error overrides :props color', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FormField, Checkbox },
+      components: { Theme, Field, Checkbox },
       template: `
         <Theme :props="{ checkbox: { color: 'success' } }">
-          <FormField label="Required" error="This field is required">
+          <Field label="Required" error="This field is required">
             <Checkbox model-value />
-          </FormField>
+          </Field>
         </Theme>
       `
     })
@@ -599,17 +599,17 @@ describe('Theme', () => {
   // the template kept binding the raw `useFormField` ref.
   test(':props disabled disables a control instead of only styling it', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FileUpload },
+      components: { Theme, FileInput },
       template: `
-        <Theme :props="{ fileUpload: { disabled: true } }">
-          <FileUpload />
+        <Theme :props="{ fileInput: { disabled: true } }">
+          <FileInput />
         </Theme>
       `
     })
 
     expect(wrapper.html()).toContain('cursor-not-allowed')
     expect(wrapper.find('input[type="file"]').attributes('disabled')).toBeDefined()
-    expect(wrapper.find('[data-slot="file-upload-base"]').attributes('tabindex')).toBe('-1')
+    expect(wrapper.find('[data-slot="file-input-base"]').attributes('tabindex')).toBe('-1')
   })
 
   // `<UForm disabled>` is the closer context and must keep winning over an
@@ -678,17 +678,17 @@ describe('Theme', () => {
     expect(base).toContain('shadow-lg')
   })
 
-  // The group resolves `color` once and hands it to every child, so a FormField
+  // The group resolves `color` once and hands it to every child, so a Field
   // validation error has to beat `<UTheme :props>` on the items too, not just on
   // the group root.
-  test('FormField error overrides :props color on a checkbox group', async () => {
+  test('Field error overrides :props color on a checkbox group', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FormField, CheckboxGroup },
+      components: { Theme, Field, CheckboxGroup },
       template: `
         <Theme :props="{ checkboxGroup: { color: 'success' } }">
-          <FormField label="Pick one" error="This field is required">
+          <Field label="Pick one" error="This field is required">
             <CheckboxGroup :items="[{ label: 'A', value: 'a' }]" :model-value="['a']" />
-          </FormField>
+          </Field>
         </Theme>
       `
     })

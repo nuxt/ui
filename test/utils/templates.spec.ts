@@ -80,9 +80,9 @@ describe('theme templates', () => {
   })
 
   it('lists the detected themes in dev for the runtime warning', async () => {
-    const contents = await themeContents({ componentDetection: true }, { detectedComponents: new Set(['Button', 'InputMenu']), dev: true })('ui/detected.ts')
+    const contents = await themeContents({ componentDetection: true }, { detectedComponents: new Set(['Button', 'Combobox']), dev: true })('ui/detected.ts')
 
-    expect(contents).toContain('["button","inputMenu"]')
+    expect(contents).toContain('["button","combobox"]')
     expect(contents).toContain('import.meta.hot.accept(')
   })
 

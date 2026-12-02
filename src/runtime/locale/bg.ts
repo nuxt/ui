@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Превключи към светъл режим',
       system: 'Система'
     },
-    commandPalette: {
+    command: {
       back: 'Назад',
       close: 'Затвори',
       filterPlaceholder: 'Въведете команда или потърсете…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Търсене…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Съдържание'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Към началната страница'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Премахни {filename}'
     },
     header: {
       close: 'Затвори менюто',
       open: 'Отвори менюто'
     },
-    inputDate: {
+    dateInput: {
       day: 'ден',
       dayPeriod: 'AM/PM',
       empty: 'Празно',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'часова зона',
       year: 'година'
     },
-    inputMenu: {
+    combobox: {
       create: 'Създайте "{label}"',
       noData: 'Няма данни',
       noMatch: 'Няма съвпадения',
       trigger: 'Показване на опциите'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Намаляване',
       increment: 'Увеличаване',
       roledescription: 'числово поле'
     },
-    inputRating: {
+    rating: {
       rate: 'Оценка {value} от {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'час',
       minute: 'минута',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Няма данни',
       noMatch: 'Няма съвпадения'
     },
-    modal: {
+    dialog: {
       close: 'Затвори'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Страница {page}',
       prev: 'Предишна страница'
     },
-    pinInput: {
+    otpInput: {
       input: 'ПИН код, символ {index} от {length}'
     },
     pricingTable: {

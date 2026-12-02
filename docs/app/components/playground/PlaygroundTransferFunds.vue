@@ -23,17 +23,17 @@ const to = ref('savings')
         </p>
       </div>
 
-      <UFormField label="Amount">
-        <UInputNumber v-model="amount" :format-options="{ style: 'currency', currency: 'USD' }" class="w-full" />
-      </UFormField>
+      <UField label="Amount">
+        <UNumberInput v-model="amount" :format-options="{ style: 'currency', currency: 'USD' }" class="w-full" />
+      </UField>
 
-      <UFormField label="From">
+      <UField label="From">
         <USelect v-model="from" :items="accounts" class="w-full" />
-      </UFormField>
+      </UField>
 
-      <UFormField label="To">
+      <UField label="To">
         <USelect v-model="to" :items="accounts" class="w-full" />
-      </UFormField>
+      </UField>
 
       <div class="space-y-1.5 text-sm">
         <div class="flex justify-between">

@@ -4,8 +4,8 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import DashboardGroup from '../../src/runtime/components/DashboardGroup.vue'
 import DashboardSearch from '../../src/runtime/components/DashboardSearch.vue'
-import Modal from '../../src/runtime/components/Modal.vue'
-import CommandPalette from '../../src/runtime/components/CommandPalette.vue'
+import Dialog from '../../src/runtime/components/Dialog.vue'
+import Command from '../../src/runtime/components/Command.vue'
 import { renderEach } from '../component-render'
 import theme from '#build/ui/dashboard-search'
 
@@ -63,30 +63,30 @@ describe('DashboardSearch', () => {
   it('mounts the modal once opened', async () => {
     const wrapper = await mountSuspended(DashboardWrapper, { props: { ...props, open: false } })
 
-    expect(wrapper.findComponent(Modal).exists()).toBe(false)
+    expect(wrapper.findComponent(Dialog).exists()).toBe(false)
 
     await wrapper.setProps({ open: true } as any)
     await vi.dynamicImportSettled()
 
-    expect(wrapper.findComponent(CommandPalette).text()).toContain('Home')
+    expect(wrapper.findComponent(Command).text()).toContain('Home')
   })
 
   it('mounts the modal before opening with `unmountOnHide: false`', async () => {
     const wrapper = await mountSuspended(DashboardWrapper, { props: { ...props, open: false, unmountOnHide: false } })
     await vi.dynamicImportSettled()
 
-    expect(wrapper.findComponent(CommandPalette).text()).toContain('Home')
+    expect(wrapper.findComponent(Command).text()).toContain('Home')
   })
 
   it('closes the modal on an `undefined` selection when an item is toggled off', async () => {
     const wrapper = await mountSuspended(DashboardWrapper, { props })
     await vi.dynamicImportSettled()
 
-    const commandPalette = wrapper.findComponent({ name: 'CommandPalette' })
-    expect(() => commandPalette.vm.$emit('update:modelValue', undefined)).not.toThrow()
+    const command = wrapper.findComponent({ name: 'Command' })
+    expect(() => command.vm.$emit('update:modelValue', undefined)).not.toThrow()
     await wrapper.vm.$nextTick()
 
-    expect(wrapper.findComponent(Modal).props('open')).toBe(false)
+    expect(wrapper.findComponent(Dialog).props('open')).toBe(false)
   })
 
   it('passes accessibility tests', async () => {

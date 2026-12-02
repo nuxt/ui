@@ -153,9 +153,9 @@ describe('Listbox', () => {
           items: [item1, item2]
         },
         slotTemplate: `
-        <UFormField name="value" label="Listbox">
+        <UField name="value" label="Listbox">
           <UListbox id="input" v-model="state.value" :items="items" multiple />
-        </UFormField>
+        </UField>
         `
       })
       const input = wrapper.findComponent({ name: 'ListboxRoot' })

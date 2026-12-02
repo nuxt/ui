@@ -98,7 +98,7 @@ const locale = defineLocale<Messages>({
     modal: {
       close: 'Cerrar'
     },
-    commandPalette: {
+    command: {
       back: 'Atrás',
       close: 'Cerrar',
       noData: 'Sin datos',

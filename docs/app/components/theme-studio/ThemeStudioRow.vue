@@ -124,7 +124,7 @@ const showTextLabel = computed(() => !props.icon && !shade.value)
 </script>
 
 <template>
-  <UFormField
+  <UField
     :label="showTextLabel ? label : undefined"
     orientation="horizontal"
     size="xs"
@@ -244,5 +244,5 @@ const showTextLabel = computed(() => !props.icon && !shade.value)
     </USelect>
 
     <slot v-else />
-  </UFormField>
+  </UField>
 </template>

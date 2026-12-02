@@ -60,10 +60,10 @@ const items = [
       description: 'Use NuxtLink with superpowers.',
       to: '/components/link'
     }, {
-      label: 'Modal',
+      label: 'Dialog',
       icon: 'i-lucide-square',
       description: 'Display a modal dialog overlay for important content.',
-      to: '/components/modal'
+      to: '/components/dialog'
     }, {
       label: 'NavigationMenu',
       icon: 'i-lucide-list',

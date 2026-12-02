@@ -34,7 +34,7 @@ const text = computed(() => {
 
 <template>
   <div class="space-y-2">
-    <UFormField label="Password">
+    <UField label="Password">
       <UInput
         v-model="password"
         placeholder="Password"
@@ -56,7 +56,7 @@ const text = computed(() => {
           />
         </template>
       </UInput>
-    </UFormField>
+    </UField>
 
     <UProgress
       :color="color"

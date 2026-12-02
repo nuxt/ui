@@ -100,9 +100,9 @@ describe('Switch', () => {
           }
         },
         slotTemplate: `
-        <UFormField name="value">
+        <UField name="value">
           <USwitch v-model="state.value" />
-        </UFormField>
+        </UField>
         `
       })
       const input = wrapper.findComponent({ name: 'SwitchRoot' })

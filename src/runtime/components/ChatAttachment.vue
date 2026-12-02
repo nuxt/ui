@@ -183,7 +183,7 @@ const ui = computed(() => tv(theme, overrides.value)({
         color="neutral"
         variant="ghost"
         size="xs"
-        :aria-label="t('fileUpload.removeFile', { filename: fileName ?? '' })"
+        :aria-label="t('fileInput.removeFile', { filename: fileName ?? '' })"
         data-slot="chat-attachment-remove"
         :class="ui.remove({ class: props.ui?.remove })"
         @click="emits('remove', $event)"

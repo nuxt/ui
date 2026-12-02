@@ -1,0 +1,48 @@
+<script setup lang="ts">
+import type { ComboboxItem } from '@nuxt/ui'
+
+const items = ref([
+  {
+    label: 'benjamincanac',
+    value: 'benjamincanac',
+    avatar: {
+      src: 'https://github.com/benjamincanac.png',
+      alt: 'benjamincanac',
+      loading: 'lazy' as const
+    }
+  },
+  {
+    label: 'HugoRCD',
+    value: 'HugoRCD',
+    avatar: {
+      src: 'https://github.com/HugoRCD.png',
+      alt: 'HugoRCD',
+      loading: 'lazy' as const
+    }
+  },
+  {
+    label: 'atinux',
+    value: 'atinux',
+    avatar: {
+      src: 'https://github.com/atinux.png',
+      alt: 'atinux',
+      loading: 'lazy' as const
+    }
+  },
+  {
+    label: 'romhml',
+    value: 'romhml',
+    avatar: {
+      src: 'https://github.com/romhml.png',
+      alt: 'romhml',
+      loading: 'lazy' as const
+    }
+  }
+] satisfies ComboboxItem[])
+
+const value = ref(items.value[0])
+</script>
+
+<template>
+  <UCombobox v-model="value" :avatar="value?.avatar" :items="items" />
+</template>

@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Overschakelen naar lichte modus',
       system: 'Systeem'
     },
-    commandPalette: {
+    command: {
       back: 'Terug',
       close: 'Sluiten',
       filterPlaceholder: 'Typ een commando of zoek…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Zoeken…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Op deze pagina'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Terug naar home'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} verwijderen'
     },
     header: {
       close: 'Menu sluiten',
       open: 'Menu openen'
     },
-    inputDate: {
+    dateInput: {
       day: 'dag',
       dayPeriod: 'AM/PM',
       empty: 'Leeg',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'tijdzone',
       year: 'jaar'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" creëren',
       noData: 'Geen gegevens',
       noMatch: 'Geen overeenkomende gegevens',
       trigger: 'Opties tonen'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Verlagen',
       increment: 'Verhogen',
       roledescription: 'getalveld'
     },
-    inputRating: {
+    rating: {
       rate: 'Beoordeel met {value} van {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'uur',
       minute: 'minuut',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Geen gegevens',
       noMatch: 'Geen overeenkomende gegevens'
     },
-    modal: {
+    dialog: {
       close: 'Sluiten'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Pagina {page}',
       prev: 'Vorige pagina'
     },
-    pinInput: {
+    otpInput: {
       input: 'pincode, teken {index} van {length}'
     },
     pricingTable: {

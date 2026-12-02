@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { CommandPaletteGroup, CommandPaletteItem } from '@nuxt/ui'
+import type { CommandGroup, CommandItem } from '@nuxt/ui'
 
 const studioIcons = useStudioIcons()
 
 const toast = useToast()
 
-const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
+const groups = computed<CommandGroup<CommandItem>[]>(() => [
   {
     id: 'users',
     label: 'Users',
@@ -63,7 +63,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
 </script>
 
 <template>
-  <UCommandPalette
+  <UCommand
     :groups="groups"
     :filter="{ placeholder: 'Search users and actions...', autofocus: false }"
     class="h-71.5"

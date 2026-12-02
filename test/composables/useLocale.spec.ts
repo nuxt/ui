@@ -10,14 +10,14 @@ import UBreadcrumb from '../../src/runtime/components/Breadcrumb.vue'
 import UButton from '../../src/runtime/components/Button.vue'
 import UCalendar from '../../src/runtime/components/Calendar.vue'
 import UCarousel from '../../src/runtime/components/Carousel.vue'
-import UCommandPalette from '../../src/runtime/components/CommandPalette.vue'
-import UInputDate from '../../src/runtime/components/InputDate.vue'
-import UInputMenu from '../../src/runtime/components/InputMenu.vue'
-import UInputNumber from '../../src/runtime/components/InputNumber.vue'
-import UInputRating from '../../src/runtime/components/InputRating.vue'
-import UInputTime from '../../src/runtime/components/InputTime.vue'
+import UCommand from '../../src/runtime/components/Command.vue'
+import UDateInput from '../../src/runtime/components/DateInput.vue'
+import UCombobox from '../../src/runtime/components/Combobox.vue'
+import UNumberInput from '../../src/runtime/components/NumberInput.vue'
+import URating from '../../src/runtime/components/Rating.vue'
+import UTimeInput from '../../src/runtime/components/TimeInput.vue'
 import UPagination from '../../src/runtime/components/Pagination.vue'
-import UPinInput from '../../src/runtime/components/PinInput.vue'
+import UOtpInput from '../../src/runtime/components/OtpInput.vue'
 import USkeleton from '../../src/runtime/components/Skeleton.vue'
 import USlider from '../../src/runtime/components/Slider.vue'
 import UStepper from '../../src/runtime/components/Stepper.vue'
@@ -161,62 +161,62 @@ describe('useLocale', () => {
     expect(wrapper.findAll('[data-slot="carousel-item"]').map(item => item.attributes('aria-roledescription'))).toEqual(['diapositive', 'diapositive'])
   })
 
-  it('labels the CommandPalette listbox in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UCommandPalette as Component))
+  it('labels the Command listbox in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UCommand as Component))
 
     expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('Résultats')
   })
 
-  it('labels InputDate segments in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UInputDate))
+  it('labels DateInput segments in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UDateInput))
 
     expect(['day', 'month', 'year'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['jour', 'mois', 'année'])
   })
 
-  it('describes empty InputDate segments in the App locale', async () => {
-    const empty = await mountInApp({ locale: fr }, () => h(UInputDate))
-    const filled = await mountInApp({ locale: fr }, () => h(UInputDate, { modelValue: new CalendarDate(2025, 1, 15) }))
+  it('describes empty DateInput segments in the App locale', async () => {
+    const empty = await mountInApp({ locale: fr }, () => h(UDateInput))
+    const filled = await mountInApp({ locale: fr }, () => h(UDateInput, { modelValue: new CalendarDate(2025, 1, 15) }))
 
     expect(['day', 'month', 'year'].map(part => empty.get(`[data-segment="${part}"]`).attributes('aria-valuetext'))).toEqual(['Vide', 'Vide', 'Vide'])
     expect(filled.get('[data-segment="year"]').attributes('aria-valuetext')).toBe('2025')
   })
 
-  it('labels the InputMenu trigger in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UInputMenu))
+  it('labels the Combobox trigger in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UCombobox))
 
-    expect(wrapper.get('[data-slot="input-menu-trailing"]').attributes('aria-label')).toBe('Afficher les options')
+    expect(wrapper.get('[data-slot="combobox-trailing"]').attributes('aria-label')).toBe('Afficher les options')
   })
 
-  it('describes InputNumber in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UInputNumber))
+  it('describes NumberInput in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UNumberInput))
 
     expect(wrapper.get('input').attributes('aria-roledescription')).toBe('champ numérique')
   })
 
-  it('labels InputRating values in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UInputRating, { length: 3 }))
+  it('labels Rating values in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(URating, { length: 3 }))
 
-    expect(wrapper.findAll('[data-slot="input-rating-indicator"]').map(indicator => indicator.attributes('aria-label'))).toEqual(['Noter 1 sur 3', 'Noter 2 sur 3', 'Noter 3 sur 3'])
+    expect(wrapper.findAll('[data-slot="rating-indicator"]').map(indicator => indicator.attributes('aria-label'))).toEqual(['Noter 1 sur 3', 'Noter 2 sur 3', 'Noter 3 sur 3'])
   })
 
-  it('labels InputTime segments in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UInputTime, { granularity: 'second' }))
+  it('labels TimeInput segments in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UTimeInput, { granularity: 'second' }))
 
     expect(['hour', 'minute', 'second'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['heure', 'minute', 'seconde'])
   })
 
-  it('describes empty InputTime segments in the App locale', async () => {
-    const empty = await mountInApp({ locale: fr }, () => h(UInputTime, { granularity: 'second' }))
-    const filled = await mountInApp({ locale: fr }, () => h(UInputTime, { granularity: 'second', modelValue: new Time(9, 30, 15) }))
+  it('describes empty TimeInput segments in the App locale', async () => {
+    const empty = await mountInApp({ locale: fr }, () => h(UTimeInput, { granularity: 'second' }))
+    const filled = await mountInApp({ locale: fr }, () => h(UTimeInput, { granularity: 'second', modelValue: new Time(9, 30, 15) }))
 
     expect(['hour', 'minute', 'second'].map(part => empty.get(`[data-segment="${part}"]`).attributes('aria-valuetext'))).toEqual(['Vide', 'Vide', 'Vide'])
     expect(filled.get('[data-segment="minute"]').attributes('aria-valuetext')).toBe('30')
   })
 
-  it('labels PinInput inputs in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UPinInput, { length: 3 }))
+  it('labels OtpInput inputs in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UOtpInput, { length: 3 }))
 
-    expect(wrapper.findAll('input[data-slot="pin-input-base"]').map(input => input.attributes('aria-label'))).toEqual([
+    expect(wrapper.findAll('input[data-slot="otp-input-base"]').map(input => input.attributes('aria-label'))).toEqual([
       'code PIN, caractère 1 sur 3',
       'code PIN, caractère 2 sur 3',
       'code PIN, caractère 3 sur 3'

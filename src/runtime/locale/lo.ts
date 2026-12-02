@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'ປ່ຽນເປັນໂຫມດແຈ້ງ',
       system: 'ລະບົບ'
     },
-    commandPalette: {
+    command: {
       back: 'ກັບຄືນ',
       close: 'ປິດ',
       filterPlaceholder: 'ພິມຄຳສັ່ງ ຫຼື ຄົ້ນຫາ…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'ຄົ້ນຫາ…'
     },
-    contentToc: {
+    pageToc: {
       title: 'ໃນໜ້ານີ້'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'ກັບໄປໜ້າຫຼັກ'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'ລົບ {filename}'
     },
     header: {
       close: 'ປິດເມນູ',
       open: 'ເປີດເມນູ'
     },
-    inputDate: {
+    dateInput: {
       day: 'ວັນ',
       dayPeriod: 'AM/PM',
       empty: 'ຫວ່າງເປົ່າ',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ເຂດເວລາ',
       year: 'ປີ'
     },
-    inputMenu: {
+    combobox: {
       create: 'ສ້າງ "{label}"',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
       trigger: 'ສະແດງຕົວເລືອກ'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'ຫຼຸດລົງ',
       increment: 'ເພີ່ມຂຶ້ນ',
       roledescription: 'ຊ່ອງຕົວເລກ'
     },
-    inputRating: {
+    rating: {
       rate: 'ໃຫ້ຄະແນນ {value} ຈາກ {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'ຊົ່ວໂມງ',
       minute: 'ນາທີ',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
     },
-    modal: {
+    dialog: {
       close: 'ປິດ'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'ໜ້າ {page}',
       prev: 'ໜ້າກ່ອນໜ້າ'
     },
-    pinInput: {
+    otpInput: {
       input: 'ລະຫັດ PIN ຕົວອັກສອນທີ {index} ຈາກ {length}'
     },
     pricingTable: {

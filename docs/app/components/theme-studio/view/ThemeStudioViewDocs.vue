@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
-import type { ContentNavigationLink, ContentSurroundLink, DropdownMenuItem, PageLink } from '@nuxt/ui'
+import type { ContentNavigationLink, PageSurroundLink, DropdownMenuItem, PageLink } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki()]
@@ -40,7 +40,7 @@ const navLinks = computed<ContentNavigationLink[]>(() => [{
 }])
 
 // The template's prev/next pair, inert for the same reason.
-const surround: ContentSurroundLink[] = [{
+const surround: PageSurroundLink[] = [{
   path: '',
   class: 'text-start',
   title: 'Installation',
@@ -59,7 +59,7 @@ const copyItems = computed<DropdownMenuItem[]>(() => [
   { label: 'Open in Claude', icon: 'i-simple-icons:anthropic' }
 ])
 
-// Right column: UContentToc is content-coupled and router-driven, so the
+// Right column: UPageToc is content-coupled and router-driven, so the
 // same sticky layout is hand-rolled with faked active states.
 const tocLinks = [
   { label: 'Writing content', active: true },
@@ -278,7 +278,7 @@ export default defineAppConfig({
 
             <USeparator />
 
-            <UContentSurround :surround="surround" />
+            <UPageSurround :surround="surround" />
           </UPageBody>
 
           <template #right>

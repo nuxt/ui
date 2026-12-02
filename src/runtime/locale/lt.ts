@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Perjungti į šviesų režimą',
       system: 'Sistema'
     },
-    commandPalette: {
+    command: {
       back: 'Atgal',
       close: 'Uždaryti',
       filterPlaceholder: 'Įveskite komandą arba ieškokite…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Ieškoti…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Šiame puslapyje'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Grįžti į pradžią'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Pašalinti {filename}'
     },
     header: {
       close: 'Uždaryti meniu',
       open: 'Atidaryti meniu'
     },
-    inputDate: {
+    dateInput: {
       day: 'diena',
       dayPeriod: 'AM/PM',
       empty: 'Tuščia',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'laiko juosta',
       year: 'metai'
     },
-    inputMenu: {
+    combobox: {
       create: 'Sukurti „{label}“',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
       trigger: 'Rodyti parinktis'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Sumažinti',
       increment: 'Padidinti',
       roledescription: 'skaičių laukas'
     },
-    inputRating: {
+    rating: {
       rate: 'Įvertinti {value} iš {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'valanda',
       minute: 'minutė',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų'
     },
-    modal: {
+    dialog: {
       close: 'Uždaryti'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Puslapis {page}',
       prev: 'Ankstesnis puslapis'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN kodas, simbolis {index} iš {length}'
     },
     pricingTable: {

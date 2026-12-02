@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Chuyển sang chế độ sáng',
       system: 'Hệ thống'
     },
-    commandPalette: {
+    command: {
       back: 'Quay lại',
       close: 'Đóng',
       filterPlaceholder: 'Nhập lệnh hoặc tìm kiếm…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Tìm kiếm…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Trong trang này'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Quay lại trang chủ'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Xóa {filename}'
     },
     header: {
       close: 'Đóng menu',
       open: 'Mở menu'
     },
-    inputDate: {
+    dateInput: {
       day: 'ngày',
       dayPeriod: 'SA/CH',
       empty: 'Trống',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'múi giờ',
       year: 'năm'
     },
-    inputMenu: {
+    combobox: {
       create: 'Tạo "{label}"',
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
       trigger: 'Hiển thị tùy chọn'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Giảm',
       increment: 'Tăng',
       roledescription: 'trường số'
     },
-    inputRating: {
+    rating: {
       rate: 'Đánh giá {value} trên {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'SA/CH',
       hour: 'giờ',
       minute: 'phút',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp'
     },
-    modal: {
+    dialog: {
       close: 'Đóng'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Trang {page}',
       prev: 'Trang trước'
     },
-    pinInput: {
+    otpInput: {
       input: 'mã PIN, ký tự {index} trên {length}'
     },
     pricingTable: {

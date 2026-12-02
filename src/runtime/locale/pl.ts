@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Przełącz na tryb jasny',
       system: 'System'
     },
-    commandPalette: {
+    command: {
       back: 'Wstecz',
       close: 'Zamknij',
       filterPlaceholder: 'Wpisz polecenie lub wyszukaj…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Szukaj…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Na tej stronie'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Powrót do strony głównej'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Usuń {filename}'
     },
     header: {
       close: 'Zamknij menu',
       open: 'Otwórz menu'
     },
-    inputDate: {
+    dateInput: {
       day: 'dzień',
       dayPeriod: 'AM/PM',
       empty: 'Puste',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'strefa czasowa',
       year: 'rok'
     },
-    inputMenu: {
+    combobox: {
       create: 'Utwórz "{label}"',
       noData: 'Brak danych',
       noMatch: 'Brak pasujących danych',
       trigger: 'Pokaż opcje'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Zmniejsz',
       increment: 'Zwiększ',
       roledescription: 'pole liczbowe'
     },
-    inputRating: {
+    rating: {
       rate: 'Oceń na {value} z {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'godzina',
       minute: 'minuta',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Brak danych',
       noMatch: 'Brak pasujących danych'
     },
-    modal: {
+    dialog: {
       close: 'Zamknij'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Strona {page}',
       prev: 'Poprzednia strona'
     },
-    pinInput: {
+    otpInput: {
       input: 'kod PIN, znak {index} z {length}'
     },
     pricingTable: {

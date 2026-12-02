@@ -5,7 +5,7 @@ description: 'A composable to programmatically control overlays.'
 
 ## Usage
 
-Use the auto-imported `useOverlay` composable to programmatically control [Modal](/docs/components/modal), [Slideover](/docs/components/slideover) and [Drawer](/docs/components/drawer) components.
+Use the auto-imported `useOverlay` composable to programmatically control [Dialog](/docs/components/dialog), [Slideover](/docs/components/slideover) and [Drawer](/docs/components/drawer) components.
 
 ::component-example
 ---
@@ -175,11 +175,11 @@ Open the overlay. Returns an `OpenedOverlay`, a Promise that resolves with the v
 
 ```vue
 <script setup lang="ts">
-import { LazyModalExample } from '#components'
+import { LazyDialogExample } from '#components'
 
 const overlay = useOverlay()
 
-const modal = overlay.create(LazyModalExample)
+const modal = overlay.create(LazyDialogExample)
 
 function openModal() {
   modal.open({
@@ -219,11 +219,11 @@ Update the props of the overlay.
 
 ```vue
 <script setup lang="ts">
-import { LazyModalExample } from '#components'
+import { LazyDialogExample } from '#components'
 
 const overlay = useOverlay()
 
-const modal = overlay.create(LazyModalExample, {
+const modal = overlay.create(LazyDialogExample, {
   props: { title: 'Welcome' }
 })
 
@@ -269,7 +269,7 @@ const openModalB = async () => {
 </script>
 
 <template>
-  <UButton label="Open Modal" @click="openModalA" />
+  <UButton label="Open Dialog" @click="openModalA" />
 </template>
 ```
 
@@ -294,7 +294,7 @@ const emits = defineEmits<{
 </script>
 
 <template>
-  <UModal
+  <UDialog
     :title="title"
     :description="description"
     :dismissible="false"
@@ -304,7 +304,7 @@ const emits = defineEmits<{
       <UButton label="Cancel" color="neutral" variant="outline" @click="emits('close', false)" />
       <UButton label="Confirm" color="neutral" @click="emits('close', true)" />
     </template>
-  </UModal>
+  </UDialog>
 </template>
 ```
 
@@ -365,13 +365,13 @@ As such, using `provide()` in pages or parent components isn't supported directl
 
 ```vue
 <script setup lang="ts">
-import { LazyModalExample } from '#components'
+import { LazyDialogExample } from '#components'
 
 const overlay = useOverlay()
 
 const providedValue = inject('valueProvidedInPage')
 
-const modal = overlay.create(LazyModalExample, {
+const modal = overlay.create(LazyDialogExample, {
   props: {
     providedValue
   }

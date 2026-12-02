@@ -71,7 +71,7 @@ export default defineLocale<Messages>({
       switchToLight: 'يورۇق ھالەتكە ئالماشتۇرۇش',
       system: 'سىستېما'
     },
-    commandPalette: {
+    command: {
       back: 'قايتىش',
       close: 'تاقاش',
       filterPlaceholder: 'بۇيرۇق كىرگۈزۈڭ ياكى ئىزدەڭ…',
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'ئىزدەش…'
     },
-    contentToc: {
+    pageToc: {
       title: 'مەزمۇن'
     },
     dropdownMenu: {
@@ -123,14 +123,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'باش بەتكە قايتىش'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} نى ئۆچۈرۈش'
     },
     header: {
       close: 'تاقاش',
       open: 'ئېچىش'
     },
-    inputDate: {
+    dateInput: {
       day: 'كۈن',
       dayPeriod: 'AM/PM',
       empty: 'بوش',
@@ -142,21 +142,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'ۋاقىت رايونى',
       year: 'يىل'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" نى قۇرۇش',
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
       trigger: 'تاللانمىلارنى كۆرسىتىش'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'ئازايتىش',
       increment: 'كۆپەيتىش',
       roledescription: 'سان بۆلىكى'
     },
-    inputRating: {
+    rating: {
       rate: '{value} نومۇر بېرىش، جەمئىي {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'سائەت',
       minute: 'مىنۇت',
@@ -168,7 +168,7 @@ export default defineLocale<Messages>({
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
     },
-    modal: {
+    dialog: {
       close: 'تاقاش'
     },
     pagination: {
@@ -179,7 +179,7 @@ export default defineLocale<Messages>({
       page: '{page}-بەت',
       prev: 'ئالدىنقى بەت'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN كودى، {index}-ھەرپ، جەمئىي {length}'
     },
     pricingTable: {

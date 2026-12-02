@@ -71,7 +71,7 @@ export default defineLocale<Messages>({
       switchToLight: 'التبديل إلى الوضع الفاتح',
       system: 'النظام'
     },
-    commandPalette: {
+    command: {
       back: 'رجوع',
       close: 'إغلاق',
       filterPlaceholder: 'اكتب أمرًا أو ابحث…',
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'بحث…'
     },
-    contentToc: {
+    pageToc: {
       title: 'في هذه الصفحة'
     },
     dropdownMenu: {
@@ -123,14 +123,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'العودة إلى الصفحة الرئيسية'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'إزالة {filename}'
     },
     header: {
       close: 'إغلاق القائمة',
       open: 'فتح القائمة'
     },
-    inputDate: {
+    dateInput: {
       day: 'اليوم',
       dayPeriod: 'ص/م',
       empty: 'فارغ',
@@ -142,21 +142,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'المنطقة الزمنية',
       year: 'السنة'
     },
-    inputMenu: {
+    combobox: {
       create: 'إنشاء "{label}"',
       noData: 'لا توجد بيانات',
       noMatch: 'لا توجد نتائج مطابقة',
       trigger: 'إظهار الخيارات'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'تقليل',
       increment: 'زيادة',
       roledescription: 'حقل رقمي'
     },
-    inputRating: {
+    rating: {
       rate: 'تقييم {value} من {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'ص/م',
       hour: 'الساعة',
       minute: 'الدقيقة',
@@ -168,7 +168,7 @@ export default defineLocale<Messages>({
       noData: 'لا توجد بيانات',
       noMatch: 'لا توجد نتائج مطابقة'
     },
-    modal: {
+    dialog: {
       close: 'إغلاق'
     },
     pagination: {
@@ -179,7 +179,7 @@ export default defineLocale<Messages>({
       page: 'الصفحة {page}',
       prev: 'الصفحة السابقة'
     },
-    pinInput: {
+    otpInput: {
       input: 'رمز PIN، الخانة {index} من {length}'
     },
     pricingTable: {

@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Passer en mode clair',
       system: 'Système'
     },
-    commandPalette: {
+    command: {
       back: 'Retour',
       close: 'Fermer',
       filterPlaceholder: 'Tapez une commande ou recherchez…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Rechercher…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Sur cette page'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Retour à l\'accueil'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Supprimer {filename}'
     },
     header: {
       close: 'Fermer le menu',
       open: 'Ouvrir le menu'
     },
-    inputDate: {
+    dateInput: {
       day: 'jour',
       dayPeriod: 'AM/PM',
       empty: 'Vide',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'fuseau horaire',
       year: 'année'
     },
-    inputMenu: {
+    combobox: {
       create: 'Créer "{label}"',
       noData: 'Aucune donnée',
       noMatch: 'Aucune donnée correspondante',
       trigger: 'Afficher les options'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Diminuer',
       increment: 'Augmenter',
       roledescription: 'champ numérique'
     },
-    inputRating: {
+    rating: {
       rate: 'Noter {value} sur {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'heure',
       minute: 'minute',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Aucune donnée',
       noMatch: 'Aucune donnée correspondante'
     },
-    modal: {
+    dialog: {
       close: 'Fermer'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Page {page}',
       prev: 'Page précédente'
     },
-    pinInput: {
+    otpInput: {
       input: 'code PIN, caractère {index} sur {length}'
     },
     pricingTable: {

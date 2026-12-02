@@ -60,9 +60,9 @@ describe('Toggle', () => {
           }
         },
         slotTemplate: `
-        <UFormField name="value" label="Bold">
+        <UField name="value" label="Bold">
           <UToggle v-model="state.value" icon="i-lucide-bold" />
-        </UFormField>
+        </UField>
         `
       })
       return { wrapper, button: wrapper.find('button') }
@@ -82,7 +82,7 @@ describe('Toggle', () => {
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('binds the FormField label to the button', async () => {
+    test('binds the Field label to the button', async () => {
       const { wrapper, button } = await createForm()
 
       expect(wrapper.find('label').attributes('for')).toBe(button.attributes('id'))

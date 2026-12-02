@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Váltás világos módra',
       system: 'Rendszer'
     },
-    commandPalette: {
+    command: {
       back: 'Vissza',
       close: 'Bezárás',
       filterPlaceholder: 'Írjon be egy parancsot vagy keressen…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Keresés…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Ezen az oldalon'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Vissza a főoldalra'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} eltávolítása'
     },
     header: {
       close: 'Menü bezárása',
       open: 'Menü megnyitása'
     },
-    inputDate: {
+    dateInput: {
       day: 'nap',
       dayPeriod: 'AM/PM',
       empty: 'Üres',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'időzóna',
       year: 'év'
     },
-    inputMenu: {
+    combobox: {
       create: '"{label}" létrehozása',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
       trigger: 'Lehetőségek megjelenítése'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Csökkentés',
       increment: 'Növelés',
       roledescription: 'számmező'
     },
-    inputRating: {
+    rating: {
       rate: 'Értékelés: {value} / {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'óra',
       minute: 'perc',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Nincs adat',
       noMatch: 'Nincs találat'
     },
-    modal: {
+    dialog: {
       close: 'Bezárás'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: '{page}. oldal',
       prev: 'Előző oldal'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-kód, {index}. karakter (összesen {length})'
     },
     pricingTable: {

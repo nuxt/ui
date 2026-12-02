@@ -65,7 +65,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Prebaci na svetli režim',
       system: 'Sistem'
     },
-    commandPalette: {
+    command: {
       back: 'Nazad',
       close: 'Zatvori',
       filterPlaceholder: 'Unesi komandu ili pretraži…',
@@ -81,7 +81,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Pretraži…'
     },
-    contentToc: {
+    pageToc: {
       title: 'Na ovoj stranici'
     },
     dropdownMenu: {
@@ -117,14 +117,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Nazad na početnu'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ukloni {filename}'
     },
     header: {
       close: 'Zatvori meni',
       open: 'Otvori meni'
     },
-    inputDate: {
+    dateInput: {
       day: 'dan',
       dayPeriod: 'pre podne/po podne',
       empty: 'Prazno',
@@ -136,21 +136,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'vremenska zona',
       year: 'godina'
     },
-    inputMenu: {
+    combobox: {
       create: 'Kreiraj "{label}"',
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka',
       trigger: 'Prikaži opcije'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Smanji',
       increment: 'Povećaj',
       roledescription: 'numeričko polje'
     },
-    inputRating: {
+    rating: {
       rate: 'Oceni {value} od {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'pre podne/po podne',
       hour: 'sat',
       minute: 'minut',
@@ -162,7 +162,7 @@ export default defineLocale<Messages>({
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka'
     },
-    modal: {
+    dialog: {
       close: 'Zatvori'
     },
     pagination: {
@@ -173,7 +173,7 @@ export default defineLocale<Messages>({
       page: 'Stranica {page}',
       prev: 'Prethodna stranica'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN polje {index} od {length}'
     },
     pricingTable: {

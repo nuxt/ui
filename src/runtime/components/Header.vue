@@ -4,7 +4,7 @@ import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/header'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
-import type { ModalProps } from './Modal.vue'
+import type { DialogProps } from './Dialog.vue'
 import type { SlideoverProps } from './Slideover.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -12,7 +12,7 @@ import type { ComponentConfig } from '../types/tv'
 type Header = ComponentConfig<typeof theme, AppConfig, 'header'>
 
 type HeaderMode = 'modal' | 'slideover' | 'drawer'
-type HeaderMenu<T> = T extends 'modal' ? ModalProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
+type HeaderMenu<T> = T extends 'modal' ? DialogProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
 
 export interface HeaderProps<T extends HeaderMode = HeaderMode> {
   /**
@@ -119,17 +119,17 @@ watch(() => route.fullPath, () => {
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-const { slideover: USlideover, modal: UModal, drawer: UDrawer } = lazyOverlays
+const { slideover: USlideover, modal: UDialog, drawer: UDrawer } = lazyOverlays
 
 const Menu = computed(() => ({
   slideover: USlideover,
-  modal: UModal,
+  modal: UDialog,
   drawer: UDrawer
 })[props.mode as HeaderMode])
 
 const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : {}) as HeaderMenu<T>)
 
-const renderMenu = useLazyOverlay(() => open.value || (props.menu as ModalProps | undefined)?.unmountOnHide === false, () => loadOverlay(props.mode as HeaderMode))
+const renderMenu = useLazyOverlay(() => open.value || (props.menu as DialogProps | undefined)?.unmountOnHide === false, () => loadOverlay(props.mode as HeaderMode))
 
 function toggleOpen() {
   open.value = !open.value

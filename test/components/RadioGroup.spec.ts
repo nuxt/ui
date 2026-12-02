@@ -124,9 +124,9 @@ describe('RadioGroup', () => {
           items: ['Option 1', 'Option 2']
         },
         slotTemplate: `
-        <UFormField name="value" label="Radio group">
+        <UField name="value" label="Radio group">
           <URadioGroup id="input" v-model="state.value" :items="items" />
-        </UFormField>
+        </UField>
         `
       })
       const input = wrapper.findComponent({ name: 'RadioGroupRoot' })
@@ -160,7 +160,7 @@ describe('RadioGroup', () => {
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('no label for=... on FormField', async () => {
+    test('no label for=... on Field', async () => {
       const { wrapper } = await createForm()
       const formFieldLabel = wrapper.findAll('label').map(label => label.attributes()).filter(label => !label.for?.includes('Option'))[0]
       expect(formFieldLabel?.for).toBeUndefined()

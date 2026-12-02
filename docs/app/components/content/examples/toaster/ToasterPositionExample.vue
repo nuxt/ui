@@ -7,7 +7,7 @@ const appConfig = useAppConfig()
 
 <template>
   <div>
-    <UFormField
+    <UField
       label="toaster.position"
       size="sm"
       :ui="{
@@ -24,6 +24,6 @@ const appConfig = useAppConfig()
         variant="soft"
         class="rounded-sm rounded-l-none min-w-12"
       />
-    </UFormField>
+    </UField>
   </div>
 </template>

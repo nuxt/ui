@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Пераключыцца на светлы рэжым',
       system: 'Сістэмная'
     },
-    commandPalette: {
+    command: {
       back: 'Назад',
       close: 'Закрыць',
       filterPlaceholder: 'Увядзіце каманду або выканайце пошук…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Пошук…'
     },
-    contentToc: {
+    pageToc: {
       title: 'На гэтай старонцы'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Вярнуцца на галоўную'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Выдаліць {filename}'
     },
     header: {
       close: 'Закрыць меню',
       open: 'Адкрыць меню'
     },
-    inputDate: {
+    dateInput: {
       day: 'дзень',
       dayPeriod: 'AM/PM',
       empty: 'Пуста',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'часавы пояс',
       year: 'год'
     },
-    inputMenu: {
+    combobox: {
       create: 'Стварыць "{label}"',
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
       trigger: 'Паказаць варыянты'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Паменшыць',
       increment: 'Павялічыць',
       roledescription: 'лікавае поле'
     },
-    inputRating: {
+    rating: {
       rate: 'Ацаніць на {value} з {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'гадзіна',
       minute: 'хвіліна',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена'
     },
-    modal: {
+    dialog: {
       close: 'Закрыць'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Старонка {page}',
       prev: 'Папярэдняя старонка'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-код, сімвал {index} з {length}'
     },
     pricingTable: {

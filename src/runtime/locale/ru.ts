@@ -70,7 +70,7 @@ export default defineLocale<Messages>({
       switchToLight: 'Переключиться на светлый режим',
       system: 'Системная'
     },
-    commandPalette: {
+    command: {
       back: 'Назад',
       close: 'Закрыть',
       filterPlaceholder: 'Введите команду или выполните поиск…',
@@ -86,7 +86,7 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Поиск…'
     },
-    contentToc: {
+    pageToc: {
       title: 'На этой странице'
     },
     dropdownMenu: {
@@ -122,14 +122,14 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Вернуться на главную'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Удалить {filename}'
     },
     header: {
       close: 'Закрыть меню',
       open: 'Открыть меню'
     },
-    inputDate: {
+    dateInput: {
       day: 'день',
       dayPeriod: 'AM/PM',
       empty: 'Пусто',
@@ -141,21 +141,21 @@ export default defineLocale<Messages>({
       timeZoneName: 'часовой пояс',
       year: 'год'
     },
-    inputMenu: {
+    combobox: {
       create: 'Создать "{label}"',
       noData: 'Нет данных',
       noMatch: 'Совпадений не найдено',
       trigger: 'Показать варианты'
     },
-    inputNumber: {
+    numberInput: {
       decrement: 'Уменьшить',
       increment: 'Увеличить',
       roledescription: 'числовое поле'
     },
-    inputRating: {
+    rating: {
       rate: 'Оценить на {value} из {length}'
     },
-    inputTime: {
+    timeInput: {
       dayPeriod: 'AM/PM',
       hour: 'час',
       minute: 'минута',
@@ -167,7 +167,7 @@ export default defineLocale<Messages>({
       noData: 'Нет данных',
       noMatch: 'Совпадений не найдено'
     },
-    modal: {
+    dialog: {
       close: 'Закрыть'
     },
     pagination: {
@@ -178,7 +178,7 @@ export default defineLocale<Messages>({
       page: 'Страница {page}',
       prev: 'Предыдущая страница'
     },
-    pinInput: {
+    otpInput: {
       input: 'PIN-код, символ {index} из {length}'
     },
     pricingTable: {
