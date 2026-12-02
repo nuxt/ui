@@ -47,4 +47,8 @@ describe('nuxt:ui:app-config', () => {
     expect(config.ui.button.slots.label()).toBe('text-base font-bold')
     expect(config.ui.button.slots['leading-icon']()).toBe('size-4')
   })
+
+  it('throws on a function without readable source', async () => {
+    await expect(load({ ui: { button: { slots: { label: String } } } })).rejects.toThrow('`ui.button.slots.label`')
+  })
 })
