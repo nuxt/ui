@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -48,6 +48,32 @@ describe('Tooltip', () => {
 
     await vi.waitFor(() => expect(wrapper.find('[role="tooltip"]').exists()).toBe(true))
     wrapper.unmount()
+  })
+
+  it('shows a shortcut string and gives it to the trigger', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props: { text: 'Save', shortcut: 'mod+s', open: true },
+      slots: { default: () => h('button', { type: 'button' }, 'Save') }
+    })
+
+    expect(wrapper.find('button').attributes('aria-keyshortcuts')).toBeTruthy()
+    expect(wrapper.find('[data-slot="tooltip-shortcut"]').text()).not.toBe('')
+  })
+
+  it('renders a shared tooltip with the payload of the trigger that opened it', async () => {
+    const { createTooltipController, TooltipTrigger } = await import('@ui-sdk/vue/tooltip')
+    const controller = createTooltipController<string>()
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => [
+        h(TooltipTrigger, { 'controller': controller, 'payload': 'Bold', 'aria-label': 'Bold' }),
+        h(Tooltip, { controller }, { content: ({ payload }: { payload: unknown }) => String(payload ?? '') })
+      ]
+    }))
+
+    controller.open({ payload: 'Bold' })
+    await nextTick()
+
+    expect(wrapper.find('[role="tooltip"]').text()).toBe('Bold')
   })
 
   it('passes accessibility tests', async () => {

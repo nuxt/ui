@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { TooltipContentProps, TooltipOpenChangeReason } from '@ui-sdk/vue/tooltip'
+import type { TooltipContentProps, TooltipController, TooltipOpenChangeReason, TooltipPayloadChangeReason } from '@ui-sdk/vue/tooltip'
 import theme from '../theme/tooltip'
 import type { KbdProps } from './Kbd.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -40,6 +40,18 @@ export interface TooltipProps {
   /** Whether the tooltip names its trigger (`label`) or describes it (`description`). Guessed from the trigger by default. */
   type?: 'label' | 'description'
   /**
+   * The keyboard shortcut of what the trigger does, like `mod+s`, as a hint: the trigger gets `aria-keyshortcuts`
+   * and the tooltip shows the keys for the platform. Defaults to the `kbds` when they are all strings.
+   */
+  shortcut?: string
+  /**
+   * Opens, closes and inspects the tooltip from anywhere, and connects triggers outside it, like one tooltip shared by a toolbar.
+   * Create one with `createTooltipController()` from `@ui-sdk/vue/tooltip`.
+   */
+  controller?: TooltipController<any>
+  /** Logs every state change with its reason to the console, in development builds. */
+  debug?: boolean
+  /**
    * The content of the tooltip: its position against the trigger, or an `anchor` to position it against instead.
    * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8 }
    */
@@ -59,18 +71,19 @@ export interface TooltipEmits {
   'update:open': [value: boolean]
   'openChange': [open: boolean, details: ChangeDetails<TooltipOpenChangeReason>]
   'openChangeComplete': [open: boolean]
+  'payloadChange': [payload: unknown, details: ChangeDetails<TooltipPayloadChangeReason>]
 }
 
 export interface TooltipSlots {
   default?(props: { open: boolean }): VNode[]
-  content?(props: { ui: Tooltip['ui'] }): VNode[]
+  content?(props: { ui: Tooltip['ui'], payload: unknown }): VNode[]
 }
 </script>
 
 <script setup lang="ts">
 import { Comment, Fragment, Text, computed, toRef } from 'vue'
 import { defu } from 'defu'
-import { Tooltip as TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow } from '@ui-sdk/vue/tooltip'
+import { Tooltip as TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow, TooltipShortcut } from '@ui-sdk/vue/tooltip'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { Slot } from '../utils/primitive'
@@ -85,7 +98,8 @@ const _props = withDefaults(defineProps<TooltipProps>(), {
   defaultOpen: undefined,
   disabled: undefined,
   toggleable: undefined,
-  closeOnPress: undefined
+  closeOnPress: undefined,
+  debug: undefined
 })
 const emits = defineEmits<TooltipEmits>()
 const slots = defineSlots<TooltipSlots>()
@@ -104,7 +118,7 @@ function onOpenChange(open: boolean, details: ChangeDetails<TooltipOpenChangeRea
 }
 
 // The `kbds` as UI SDK's `shortcut`, which gives the trigger its `aria-keyshortcuts`. The kbds stay ours to display.
-const shortcut = computed(() => {
+const kbdsShortcut = computed(() => {
   const keys = (props.kbds ?? []).map(kbd => typeof kbd === 'object' ? kbd.value : kbd)
   return keys.length && keys.every(key => typeof key === 'string') ? keys.map(key => key === 'meta' ? 'mod' : key!.toLowerCase()).join('+') : undefined
 })
@@ -125,14 +139,17 @@ const ui = computed(() => tv(theme, overrides.value)())
     :default-open="props.defaultOpen"
     :delay="props.delay"
     :close-delay="props.closeDelay"
-    :disabled="!(props.text || props.kbds?.length || !!slots.content) || props.disabled"
+    :disabled="!(props.text || props.kbds?.length || !!slots.content || !!props.controller) || props.disabled"
     :toggleable="props.toggleable"
     :close-on-press="props.closeOnPress"
     :type="props.type"
-    :shortcut="shortcut"
+    :shortcut="props.shortcut ?? kbdsShortcut"
+    :controller="props.controller"
+    :debug="props.debug"
     :container="props.container"
     @open-change="onOpenChange"
     @open-change-complete="emits('openChangeComplete', $event)"
+    @payload-change="(payload: unknown, details: ChangeDetails<TooltipPayloadChangeReason>) => emits('payloadChange', payload, details)"
   >
     <TooltipTrigger v-if="!!slots.default">
       <template #render="{ props: triggerProps, state: triggerState }">
@@ -146,12 +163,17 @@ const ui = computed(() => tv(theme, overrides.value)())
     </TooltipTrigger>
 
     <FieldGroupReset>
-      <TooltipContent v-bind="contentProps" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
-        <slot name="content" :ui="ui">
+      <TooltipContent v-slot="{ state }" v-bind="contentProps" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
+        <slot name="content" :ui="ui" :payload="state.payload">
           <span v-if="props.text" data-slot="tooltip-text" :class="ui.text({ class: props.ui?.text })">{{ props.text }}</span>
 
           <span v-if="props.kbds?.length" data-slot="tooltip-kbds" aria-hidden="true" :class="ui.kbds({ class: props.ui?.kbds })">
             <UKbd v-for="(kbd, index) in props.kbds" :key="index" size="sm" v-bind="typeof kbd === 'string' ? { value: kbd } : kbd" />
+          </span>
+          <span v-else-if="props.shortcut" data-slot="tooltip-kbds" :class="ui.kbds({ class: props.ui?.kbds })">
+            <UKbd size="sm">
+              <TooltipShortcut />
+            </UKbd>
           </span>
         </slot>
 

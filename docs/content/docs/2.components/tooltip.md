@@ -184,6 +184,102 @@ slots:
 :u-button{label="Open" color="neutral" variant="subtle"}
 ::
 
+### Shortcut
+
+Use the `shortcut` prop to show a keyboard shortcut as a hint, like `mod+s`, written for the platform: `⌘S` on Apple platforms, `Ctrl+S` elsewhere. The trigger gets `aria-keyshortcuts`. The `kbds` prop gives the same hint from a list of keys.
+
+::component-code
+---
+prettier: true
+ignore:
+  - text
+props:
+  shortcut: 'mod+s'
+  text: 'Open on GitHub'
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+::
+
+::note
+It's only a hint: bind the keys with [`defineShortcuts`](/docs/composables/define-shortcuts).
+::
+
+### Type
+
+The Tooltip names a trigger that has no name of its own, like an icon button, and describes any other. Use the `type` prop to choose: `label` or `description`.
+
+### Touch
+
+A tap on a touch screen only presses the trigger. Use the `toggleable` prop for an info button whose only job is the tooltip: pressing it opens and closes the Tooltip, so touch screens show it too.
+
+::component-code
+---
+prettier: true
+ignore:
+  - text
+props:
+  toggleable: true
+  text: 'Open on GitHub'
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+::
+
+### Keep open on press
+
+Pressing the trigger closes the Tooltip. Set the `close-on-press` prop to `false` to keep it open, like for a copy button whose tooltip turns into "Copied".
+
+::component-code
+---
+prettier: true
+ignore:
+  - text
+props:
+  closeOnPress: false
+  text: 'Open on GitHub'
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+::
+
+### Close delay
+
+Use the `close-delay` prop to wait before the Tooltip closes once the pointer leaves the trigger and the Tooltip.
+
+::component-code
+---
+prettier: true
+ignore:
+  - text
+props:
+  closeDelay: 300
+  text: 'Open on GitHub'
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+::
+
+### Disabled buttons
+
+A natively disabled button never shows its Tooltip. Use `aria-disabled` on the button instead, which keeps it focusable and hoverable.
+
 ## Examples
 
 ### Control open state
@@ -200,15 +296,39 @@ name: 'tooltip-open-example'
 In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcuts), you can toggle the Tooltip by pressing :kbd{value="O"}.
 ::
 
+### Truncated text
+
+To show a Tooltip only when text is cut off, cancel the open in `@open-change` when the text fits. `type="label"` keeps screen readers from hearing the name twice.
+
+::component-example
+---
+name: 'tooltip-truncated-example'
+---
+::
+
+### Shared tooltip
+
+A toolbar, a chart or a long list can share one Tooltip instead of rendering one per item. Connect the triggers and the Tooltip to one `createTooltipController()` from `@ui-sdk/vue/tooltip`. Each trigger passes a `payload`, which the `content` slot receives.
+
+::component-example
+---
+name: 'tooltip-shared-example'
+---
+::
+
 ### With following cursor
 
-You can make the Tooltip follow the cursor when hovering over an element using the `anchor` of the `content` prop:
+You can make the Tooltip follow the cursor when hovering over an element using the `anchor` of the `content` prop. It takes an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`, and it's read on every position check:
 
 ::component-example
 ---
 name: 'tooltip-cursor-example'
 ---
 ::
+
+### In a container
+
+Tooltips render in place and show in the browser's top layer, so no ancestor clips or covers them. Use the `container` prop to render the Tooltip somewhere else, like a shadow root or an iframe.
 
 ## API
 
