@@ -228,6 +228,21 @@ name: 'toast-example'
 ::
 
 
+### Position per toast
+
+Pass a `position` to `useToast` for every toast it adds, or a `position` field to a single toast. Each position gets its own stack, so toasts can show in several places at once.
+
+```vue
+<script setup lang="ts">
+const toast = useToast({ position: 'top-center' })
+
+function save() {
+  toast.add({ title: 'Saved' })
+  toast.add({ title: 'Synced', position: 'bottom-left' })
+}
+</script>
+```
+
 ### Change global max
 
 Set the `max` prop on `UToaster` to change how many toasts show at once. The others wait, with their timers stopped, until there is room.

@@ -39,6 +39,24 @@ describe('useToast', () => {
     })
   })
 
+  describe('position', () => {
+    it('queues a toast with a position on its own toaster, a default one on the shared toaster', async () => {
+      const { toasters } = await import('../../src/runtime/composables/useToast')
+      const top = useToast({ position: 'top-center' })
+
+      const own = top.add({ title: 'Top' })
+      const overridden = top.add({ title: 'Left', position: 'bottom-left' })
+      const shared = toast.add({ title: 'Default' })
+
+      expect(toasters.get('top-center')?.toasts().some(item => item.id === own.id)).toBe(true)
+      expect(toasters.get('bottom-left')?.toasts().some(item => item.id === overridden.id)).toBe(true)
+      expect(find(shared.id)).toBeTruthy()
+
+      top.remove(own.id)
+      top.clear()
+    })
+  })
+
   describe('update', () => {
     it('updates the fields and keeps the rest of the data', () => {
       const { id } = toast.add({ title: 'Before', icon: 'i-lucide-check' })

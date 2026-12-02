@@ -1,11 +1,17 @@
-import type { ToastData, ToastOptions } from '@ui-sdk/vue/toast'
-import { shallowRef } from 'vue'
-import { toast as uiToast } from '@ui-sdk/vue/toast'
+import type { Toaster, ToastData, ToastOptions } from '@ui-sdk/vue/toast'
+import { shallowReactive, shallowRef } from 'vue'
+import { createToaster, toast as sharedToaster } from '@ui-sdk/vue/toast'
 import { useAppConfig } from '#imports'
 import type { ToastProps } from '../components/Toast.vue'
 
+export type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
+
 export interface Toast extends ToastProps {
   'id': string | number
+  /**
+   * Where the toast shows. Defaults to the `position` given to `useToast`, then to the one of `<UToaster>`.
+   */
+  'position'?: ToastPosition
   'onClick'?: (toast: Toast) => void
   /** Runs when the toast closes. */
   'onUpdate:open'?: (open: boolean) => void
@@ -28,9 +34,49 @@ export interface ToastPromiseOptions<T> {
   error?: ToastPromiseState | ((error: unknown) => ToastPromiseState)
 }
 
+export interface UseToastOptions {
+  /** Where the toasts of this composable show, unless a toast sets its own `position`. */
+  position?: ToastPosition
+}
+
+/**
+ * One UI SDK toaster per position, each shown by its own region in `<UToaster>`. Toasts without a
+ * position go to UI SDK's shared `toast()`, shown at the position of `<UToaster>`.
+ * @internal
+ */
+export const toasters = shallowReactive(new Map<ToastPosition | 'default', Toaster<any>>([['default', sharedToaster]]))
+
+const toasts = shallowRef<ToastData[]>([])
+
+function sync() {
+  toasts.value = [...toasters.values()].flatMap(toaster => toaster.toasts())
+}
+
+if (import.meta.client) {
+  sharedToaster.subscribe(sync)
+}
+
+function toasterFor(position?: ToastPosition): Toaster<any> {
+  const key = position ?? 'default'
+  let toaster = toasters.get(key)
+  if (!toaster) {
+    toaster = createToaster()
+    toasters.set(key, toaster)
+    toaster.subscribe(sync)
+  }
+  return toaster
+}
+
+// The toaster each toast went to, to update or remove it later
+const owners = new Map<string, Toaster<any>>()
+
+function ownerOf(id: string | number) {
+  return owners.get(String(id)) ?? [...toasters.values()].find(toaster => toaster.toasts().some(item => item.id === String(id)))
+}
+
 // The fields UI SDK's queue knows, the rest of a toast rides in its `data` for `UToast` to render
 function toOptions(toast: Partial<Toast>): ToastOptions<any> {
-  const { id, title, description, duration, type, 'onUpdate:open': onUpdateOpen, ...data } = toast
+  const { id, title, description, duration, type, position: _position, 'onUpdate:open': onUpdateOpen, ...data } = toast
   return {
     ...(id !== undefined && { id: String(id) }),
     ...(title !== undefined && { title: typeof title === 'function' ? title() : title }),
@@ -42,39 +88,36 @@ function toOptions(toast: Partial<Toast>): ToastOptions<any> {
   }
 }
 
-const toasts = shallowRef<ToastData[]>([])
-let subscribed = false
-
 /**
- * Shows toasts through UI SDK's `toast()`, which `<UToaster>` renders.
+ * Shows toasts through UI SDK's toast queues, which `<UToaster>` renders.
  */
-export function useToast() {
+export function useToast(options: UseToastOptions = {}) {
   const appConfig = useAppConfig()
 
-  if (import.meta.client && !subscribed) {
-    subscribed = true
-    uiToast.subscribe(() => {
-      toasts.value = [...uiToast.toasts()]
-    })
-  }
-
   function add(toast: Partial<Toast>): Toast {
-    const id = uiToast(toOptions(toast))
+    const toaster = toasterFor(toast.position ?? options.position)
+    const id = toaster(toOptions(toast))
+    owners.set(id, toaster)
     return { ...toast, id } as Toast
   }
 
   function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>) {
-    const current = uiToast.toasts().find(item => item.id === String(id))
+    const toaster = ownerOf(id)
+    const current = toaster?.toasts().find(item => item.id === String(id))
     const options = toOptions(toast)
-    uiToast.update(String(id), { ...options, data: { ...(current?.data as object), ...(options.data as object) } })
+    toaster?.update(String(id), { ...options, data: { ...(current?.data as object), ...(options.data as object) } })
   }
 
   function remove(id: string | number) {
-    uiToast.dismiss(String(id))
+    ownerOf(id)?.dismiss(String(id))
+    owners.delete(String(id))
   }
 
   function clear() {
-    uiToast.dismiss()
+    for (const toaster of toasters.values()) {
+      toaster.dismiss()
+    }
+    owners.clear()
   }
 
   function promise<T>(promise: Promise<T>, options: ToastPromiseOptions<T>): Promise<T> {

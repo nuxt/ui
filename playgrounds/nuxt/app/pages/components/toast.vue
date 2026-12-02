@@ -136,5 +136,6 @@ function removeToast() {
     <UButton label="Add new" color="neutral" variant="outline" @click="addToast" />
     <UButton label="Update last" color="neutral" variant="outline" @click="updateToast" />
     <UButton label="Remove last" color="neutral" variant="outline" @click="removeToast" />
+    <UButton label="Add top center" color="neutral" variant="outline" @click="add({ title: 'Top center', position: 'top-center' })" />
   </div>
 </template>
