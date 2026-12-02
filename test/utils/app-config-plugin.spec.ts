@@ -17,9 +17,12 @@ describe('nuxt:ui:app-config', () => {
     expect(config.ui.button.slots.label({ class: 'font-medium' })).toBe('text-base font-bold')
   })
 
-  it('keeps arrow slot values with a unicode parameter', async () => {
-    // Built at runtime since the test transform wraps the parameter in parentheses
-    const label = new Function('return défauts => `text-base ${défauts.class}`')()
+  // Built at runtime since the test transform rewrites the parameter list
+  it.each([
+    ['a unicode parameter', 'défauts => `text-base ${défauts.class}`'],
+    ['a comment before the arrow', 'défauts /* defaults */ => `text-base ${défauts.class}`']
+  ])('keeps arrow slot values with %s', async (_, source) => {
+    const label = new Function(`return ${source}`)()
     const config = await load({ ui: { button: { slots: { label } } } })
 
     expect(config.ui.button.slots.label({ class: 'font-bold' })).toBe('text-base font-bold')

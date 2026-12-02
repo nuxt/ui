@@ -2,12 +2,22 @@ import type { UnpluginOptions } from 'unplugin'
 import { genObjectFromRaw } from 'knitwork'
 import type { NuxtUIOptions } from '../unplugin'
 
+// Parses the source without running it
+function isExpression(source: string) {
+  try {
+    new Function(`return (${source})`)
+    return true
+  } catch {
+    return false
+  }
+}
+
 // Function slot values replace the default classes, so they have to survive the serialization.
 // A shorthand method like `label() {}` is not an expression, so it is read back from an object literal.
 function serialize(value: any): any {
   if (typeof value === 'function') {
     const source = value.toString()
-    return /^(?:async\s*)?(?:function\b|\(|[\p{ID_Continue}$\u200C\u200D]+\s*=>)/u.test(source) ? source : `({ ${source} })[${JSON.stringify(value.name)}]`
+    return isExpression(source) ? source : `({ ${source} })[${JSON.stringify(value.name)}]`
   }
   if (Array.isArray(value)) {
     return value.map(serialize)
