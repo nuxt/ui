@@ -282,12 +282,12 @@ export default defineNuxtModule<ModuleOptions>({
       }
     })
 
-    // Transpiling `reka-ui` serves its ~600 modules unbundled in dev, so only do it when the app resolves another copy
-    const [appRekaUi, uiRekaUi] = await Promise.all([
-      tryResolveModule('reka-ui', directoryToURL(nuxt.options.rootDir)),
-      tryResolveModule('reka-ui', import.meta.url)
+    // Transpiling `reka-ui` serves its ~600 modules unbundled in dev, so only do it when the app or a layer resolves another copy
+    const [uiRekaUi, ...layerRekaUis] = await Promise.all([
+      tryResolveModule('reka-ui', import.meta.url),
+      ...getLayerDirectories(nuxt).map(layer => tryResolveModule('reka-ui', directoryToURL(layer.root)))
     ])
-    if (appRekaUi && appRekaUi !== uiRekaUi) {
+    if (layerRekaUis.some(path => path && path !== uiRekaUi)) {
       nuxt.options.build.transpile.push('reka-ui')
     }
 
