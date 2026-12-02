@@ -4,7 +4,7 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    root: 'rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed data-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width)',
+    root: 'rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width)',
     label: 'truncate',
     leadingIcon: 'shrink-0',
     leadingAvatar: 'shrink-0',
@@ -19,22 +19,22 @@ export default defineTheme({
     color: colorVariant({ root: '' }),
     variant: {
       solid: {
-        root: 'text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent data-disabled:bg-accent'
+        root: 'text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent'
       },
       outline: {
-        root: 'ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-default data-disabled:bg-default focus-visible:ring-accent'
+        root: 'ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent'
       },
       soft: {
-        root: 'text-accent-default bg-accent-soft hover:bg-accent-strong active:bg-accent-strong disabled:bg-accent-soft data-disabled:bg-accent-soft'
+        root: 'text-accent-default bg-accent-soft hover:bg-accent-strong active:bg-accent-strong data-disabled:bg-accent-soft'
       },
       subtle: {
-        root: 'text-accent-default ring ring-inset ring-accent-strong bg-accent-soft hover:bg-accent-strong active:bg-accent-strong disabled:bg-accent-soft data-disabled:bg-accent-soft focus-visible:ring-accent'
+        root: 'text-accent-default ring ring-inset ring-accent-strong bg-accent-soft hover:bg-accent-strong active:bg-accent-strong data-disabled:bg-accent-soft focus-visible:ring-accent'
       },
       ghost: {
-        root: 'text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent data-disabled:bg-transparent'
+        root: 'text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent'
       },
       link: {
-        root: 'text-accent-muted hover:text-accent-default active:text-accent-default disabled:text-accent-muted data-disabled:text-accent-muted'
+        root: 'text-accent-muted hover:text-accent-default active:text-accent-default data-disabled:text-accent-muted'
       }
     },
     size: {
