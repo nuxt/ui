@@ -406,8 +406,8 @@ This lets you move the trigger outside of the Slideover or remove it entirely.
 
 You can use the [`useOverlay`](/docs/composables/use-overlay) composable to open a Slideover programmatically.
 
-::warning
-Make sure to wrap your app with the [`App`](/docs/components/app) component which uses the [`OverlayProvider`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/OverlayProvider.vue) component.
+::note
+The overlays of `useOverlay` mount themselves, there is nothing to add to your app.
 ::
 
 First, create a slideover component that will be opened programmatically:

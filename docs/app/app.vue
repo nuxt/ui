@@ -114,7 +114,6 @@ const showLayout = computed(() => !route.path.startsWith('/examples') && !route.
   </div>
 
   <UToaster v-bind="appConfig.toaster" />
-  <UOverlayProvider />
 </template>
 
 <style>

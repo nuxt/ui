@@ -359,7 +359,7 @@ const handleDelete = async () => {
 
 ### Provide / Inject
 
-When opening overlays programmatically (modals, slideovers and so on), the overlay component can only access injected values from the component containing `UOverlayProvider` (typically `app.vue` or layout components). This is because overlays are mounted outside of the page context by the `UOverlayProvider` component.
+When opening overlays programmatically (modals, slideovers and so on), the overlay component can only access values provided on the app (`app.provide()`, plugins), not from a component. This is because `useOverlay` mounts its overlays itself, outside of the page.
 
 As such, using `provide()` in pages or parent components isn't supported directly. To pass provided values to overlays, the recommended approach is to use props instead:
 

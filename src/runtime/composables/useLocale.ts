@@ -1,4 +1,4 @@
-import { computed, inject, provide, toRef, toValue } from 'vue'
+import { computed, getCurrentInstance, inject, provide, toRef, toValue } from 'vue'
 import type { InjectionKey, MaybeRefOrGetter, Ref } from 'vue'
 import { createSharedComposable } from '@vueuse/core'
 import { useHead } from '#imports'
@@ -35,6 +35,8 @@ export function provideLocale<T extends Messages>(locale?: MaybeRefOrGetter<Loca
   })
 
   provide(localeContextInjectionKey, value)
+  // App wide too, for what renders outside the component tree, like the overlays of `useOverlay`
+  getCurrentInstance()?.appContext.app.provide(localeContextInjectionKey, value)
 
   useHead({
     htmlAttrs: {

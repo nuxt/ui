@@ -73,5 +73,4 @@ provideLocale(undefined, { dir: () => appConfig.dir as 'ltr' | 'rtl' })
   </UDashboardGroup>
 
   <UToaster v-bind="appConfig.toaster" />
-  <UOverlayProvider />
 </template>
