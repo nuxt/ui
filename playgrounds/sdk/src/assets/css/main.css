@@ -1,0 +1,11 @@
+@layer ui-sdk;
+@import "tailwindcss" theme(static) source(none);
+@import "@nuxt/ui";
+
+/* Scoped to this playground and the library source, where components and themes resolve from. */
+@source "../../..";
+@source "../../../../../src";
+
+@theme static {
+  --font-sans: 'Public Sans', sans-serif;
+}

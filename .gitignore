@@ -33,6 +33,11 @@ playgrounds/vue/components.d.ts
 playgrounds/vue/tsconfig.app.tsbuildinfo
 playgrounds/vue/tsconfig.node.tsbuildinfo
 
+playgrounds/sdk/auto-imports.d.ts
+playgrounds/sdk/components.d.ts
+playgrounds/sdk/tsconfig.app.tsbuildinfo
+playgrounds/sdk/tsconfig.node.tsbuildinfo
+
 # REPL playground
 playgrounds/repl/auto-imports.d.ts
 playgrounds/repl/components.d.ts
