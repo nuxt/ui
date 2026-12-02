@@ -187,7 +187,7 @@ async function onSubmit() {
 
 ### With queued messages :badge{label="4.13+" class="align-text-top"}
 
-The AI SDK doesn't queue messages: calling `sendMessage` during a response starts a second request next to the current one. With `status`, `UChatPrompt` ignores submits while the chat is `submitted` or `streaming`. Bind `v-model:queue` to keep them instead: the prompt lists the queued messages in a panel above it, where the user can send one now, edit it or remove it, and you send the next one once the chat is `ready` again.
+By default, the AI SDK doesn't queue messages: calling `sendMessage` during a response starts a second request next to the current one. With `status`, `UChatPrompt` ignores submits while the chat is `submitted` or `streaming`. Bind `v-model:queue` to keep them instead: the prompt lists the queued messages in a panel above it, where the user can send one now, edit it or remove it, and you send the next one once the chat is `ready` again.
 
 ::framework-only
 #nuxt
@@ -304,7 +304,7 @@ With [tool approval](/docs/components/chat-tool#with-approval-flow), a response 
 
 ### With the AI SDK queue :badge{label="Soon" class="align-text-top"}
 
-Instead of keeping the queue yourself, enable the experimental `experimental_queue` option of `useChat` so the chat holds the messages sent during a response and sends them one at a time. Pass them to the `queue` prop: the prompt emits `submit` as usual, `send` when one is picked to be sent now and `remove` when one is removed or put back in the prompt.
+Instead of keeping the queue yourself, enable the experimental `experimental_queue` option of `useChat`, added in AI SDK 7.0.170, so the chat holds the messages sent during a response and sends them one at a time. Pass them to the `queue` prop: the prompt emits `submit` as usual, `send` when one is picked to be sent now and `remove` when one is removed or put back in the prompt.
 
 ::framework-only
 #nuxt
