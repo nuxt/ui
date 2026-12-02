@@ -13,8 +13,7 @@ const peers = Object.keys(peerDependencies)
 export const optionalDependencies = ([
   { component: 'Editor', prefix: '@tiptap/' },
   // The published `Table` types import `@tanstack/table-core`, which the runtime never does
-  { component: 'Table', prefix: '@tanstack/vue-table', types: ['@tanstack/table-core'] },
-  { component: 'Carousel', prefix: 'embla-carousel' }
+  { component: 'Table', prefix: '@tanstack/vue-table', types: ['@tanstack/table-core'] }
 ] as { component: string, prefix: string, types?: string[] }[]).map(dependency => ({
   ...dependency,
   packages: [...peers.filter(name => name.startsWith(dependency.prefix)), ...(dependency.types ?? [])]
