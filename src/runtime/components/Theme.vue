@@ -12,14 +12,14 @@ export interface ThemeProps {
   /**
    * Per-component slot classes (the `slots` of `app.config.ui.<name>`, or
    * `:props.<name>.ui`), applied over the app config and any `<UTheme>` above.
-   * @example `{ button: { base: 'rounded-full' } }`
+   * @example `{ button: { root: 'rounded-full' } }`
    */
   ui?: ThemeUI
   /**
    * Per-component variant values (the `variants` of `app.config.ui.<name>`),
    * applied over the app config and any `<UTheme>` above. Changes the classes
    * of a variant value, or adds one.
-   * @example `{ button: { variant: { soft: { base: 'rounded-full' } } } }`
+   * @example `{ button: { variant: { soft: { root: 'rounded-full' } } } }`
    */
   variants?: ThemeVariants
   /**

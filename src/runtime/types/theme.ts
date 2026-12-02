@@ -18,7 +18,7 @@ type ThemeSlotOverrides<T> = T extends { slots: infer S extends Record<string, a
   : { [K in keyof T]?: T[K] extends any[] ? SlotClass : T[K] extends Record<string, any> ? ThemeSlotOverrides<T[K]> : SlotClass }
 
 /**
- * Flat slot-class override shape: `{ button: { base: '...' }, modal: {...} }`.
+ * Flat slot-class override shape: `{ button: { root: '...' }, modal: {...} }`.
  * Powers the `:ui` prop on `<UTheme>`, which remains the recommended way to
  * scope class overrides without touching component prop defaults.
  */
@@ -28,7 +28,7 @@ export type ThemeUI = {
 
 /**
  * Per-component variant values, the `variants` of `app.config.ui.<c>`:
- * `{ button: { variant: { soft: { base: 'rounded-full' } } } }`. Powers the
+ * `{ button: { variant: { soft: { root: 'rounded-full' } } } }`. Powers the
  * `:variants` prop on `<UTheme>`.
  */
 export type ThemeVariants = {
