@@ -15,8 +15,8 @@ exports[`SelectMenu > renders with ariaLabel correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -63,8 +63,8 @@ exports[`SelectMenu > renders with arrow correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -131,8 +131,8 @@ exports[`SelectMenu > renders with by correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="true" data-state="checked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -179,8 +179,8 @@ exports[`SelectMenu > renders with class correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -229,8 +229,8 @@ exports[`SelectMenu > renders with clear and clearIcon correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="true" data-state="checked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -279,8 +279,8 @@ exports[`SelectMenu > renders with clear correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="true" data-state="checked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -327,8 +327,8 @@ exports[`SelectMenu > renders with create-item-label slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span data-slot="itemLabel" class="truncate">Create item slot</span></div>
@@ -360,8 +360,8 @@ exports[`SelectMenu > renders with default slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -408,8 +408,8 @@ exports[`SelectMenu > renders with defaultValue correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="true" data-state="checked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -456,8 +456,8 @@ exports[`SelectMenu > renders with descriptionKey correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -504,8 +504,8 @@ exports[`SelectMenu > renders with disabled correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" aria-disabled="true" disabled="" data-disabled="" data-state="unchecked"><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -559,8 +559,8 @@ exports[`SelectMenu > renders with id correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="id" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -607,8 +607,8 @@ exports[`SelectMenu > renders with item slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted="">Item slot</div>
@@ -645,8 +645,8 @@ exports[`SelectMenu > renders with item-description slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span><span data-slot="itemDescription" class="truncate text-muted">Item description slot</span></span><span data-slot="itemTrailing" class="ms-auto inline-flex gap-1.5 items-center"><!----></span></div>
@@ -683,8 +683,8 @@ exports[`SelectMenu > renders with item-label slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Item label slot</span>
@@ -731,8 +731,8 @@ exports[`SelectMenu > renders with item-leading slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted="">Item leading slot<span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -779,8 +779,8 @@ exports[`SelectMenu > renders with item-trailing slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -827,8 +827,8 @@ exports[`SelectMenu > renders with items correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -875,8 +875,8 @@ exports[`SelectMenu > renders with items with description correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span><span data-slot="itemDescription" class="truncate text-muted">Description</span></span><span data-slot="itemTrailing" class="ms-auto inline-flex gap-1.5 items-center"><!----></span></div>
@@ -913,8 +913,8 @@ exports[`SelectMenu > renders with labelKey correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">backlog</span>
@@ -966,8 +966,8 @@ exports[`SelectMenu > renders with leading slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1058,8 +1058,8 @@ exports[`SelectMenu > renders with modelValue correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="true" data-state="checked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1106,8 +1106,8 @@ exports[`SelectMenu > renders with multiple and modelValue correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="true" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="true" data-state="checked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1154,8 +1154,8 @@ exports[`SelectMenu > renders with multiple correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="true" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1202,8 +1202,8 @@ exports[`SelectMenu > renders with name correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1250,8 +1250,8 @@ exports[`SelectMenu > renders with neutral variant ghost correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1298,8 +1298,8 @@ exports[`SelectMenu > renders with neutral variant ghost highlight correctly 1`]
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1346,8 +1346,8 @@ exports[`SelectMenu > renders with neutral variant none correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1394,8 +1394,8 @@ exports[`SelectMenu > renders with neutral variant none highlight correctly 1`] 
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1442,8 +1442,8 @@ exports[`SelectMenu > renders with neutral variant outline correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1490,8 +1490,8 @@ exports[`SelectMenu > renders with neutral variant outline highlight correctly 1
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1538,8 +1538,8 @@ exports[`SelectMenu > renders with neutral variant soft correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1586,8 +1586,8 @@ exports[`SelectMenu > renders with neutral variant soft highlight correctly 1`] 
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1634,8 +1634,8 @@ exports[`SelectMenu > renders with neutral variant subtle correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1682,8 +1682,8 @@ exports[`SelectMenu > renders with neutral variant subtle highlight correctly 1`
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1730,8 +1730,8 @@ exports[`SelectMenu > renders with placeholder correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1778,8 +1778,8 @@ exports[`SelectMenu > renders with primary variant ghost correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1826,8 +1826,8 @@ exports[`SelectMenu > renders with primary variant ghost highlight correctly 1`]
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1874,8 +1874,8 @@ exports[`SelectMenu > renders with primary variant none correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1922,8 +1922,8 @@ exports[`SelectMenu > renders with primary variant none highlight correctly 1`] 
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -1970,8 +1970,8 @@ exports[`SelectMenu > renders with primary variant outline correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2018,8 +2018,8 @@ exports[`SelectMenu > renders with primary variant outline highlight correctly 1
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2066,8 +2066,8 @@ exports[`SelectMenu > renders with primary variant soft correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2114,8 +2114,8 @@ exports[`SelectMenu > renders with primary variant soft highlight correctly 1`] 
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2162,8 +2162,8 @@ exports[`SelectMenu > renders with primary variant subtle correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2210,8 +2210,8 @@ exports[`SelectMenu > renders with primary variant subtle highlight correctly 1`
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2258,8 +2258,8 @@ exports[`SelectMenu > renders with required correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2305,8 +2305,8 @@ exports[`SelectMenu > renders with searchInput icon correctly 1`] = `
       <div data-slot="input" class="relative inline-flex items-center border-b border-default"><input type="text" placeholder="Search…" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent focus:outline-none ps-9 md:text-sm" autocomplete="off" aria-disabled="false" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" aria-autocomplete="list" role="combobox" data-slot="base" value="" aria-activedescendant="reka-combobox-item-v-0-0-3"><span data-slot="leading" class="absolute inset-y-0 start-0 flex items-center ps-2.5"><span class="iconify i-lucide:search shrink-0 text-dimmed size-5" aria-hidden="true" data-slot="leadingIcon"></span></span>
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2353,8 +2353,8 @@ exports[`SelectMenu > renders with searchInput placeholder correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2401,8 +2401,8 @@ exports[`SelectMenu > renders with selectedIcon correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2449,8 +2449,8 @@ exports[`SelectMenu > renders with size lg correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-2 text-sm gap-2" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2497,8 +2497,8 @@ exports[`SelectMenu > renders with size md correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2545,8 +2545,8 @@ exports[`SelectMenu > renders with size sm correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-xs gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-4" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2593,8 +2593,8 @@ exports[`SelectMenu > renders with size xl correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-2 text-base gap-2" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-6" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2641,8 +2641,8 @@ exports[`SelectMenu > renders with size xs correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1 text-xs gap-1" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-4" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2698,8 +2698,8 @@ exports[`SelectMenu > renders with trailing slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2755,8 +2755,8 @@ exports[`SelectMenu > renders with trailingIcon correctly 2`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2803,8 +2803,8 @@ exports[`SelectMenu > renders with ui correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="isolate p-2">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2851,8 +2851,8 @@ exports[`SelectMenu > renders with valueKey correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="-1" aria-selected="true" data-state="checked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
@@ -2899,8 +2899,8 @@ exports[`SelectMenu > renders with virtualize correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div role="option" aria-disabled="true" data-slot="empty" class="text-center text-muted p-2.5 text-sm">No data</div>
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 p-1 isolate">
+        <div role="option" aria-disabled="true" data-slot="empty" class="text-center text-muted p-2.5 text-sm -mx-1 -mt-1 mb-1">No data</div>
         <!--v-if-->
         <div data-reka-virtualizer="" style="position: relative; width: 100%; height: 160px;"></div>
         <!--v-if-->
@@ -2928,8 +2928,8 @@ exports[`SelectMenu > renders without searchInput correctly 1`] = `
   <div data-dismissable-layer="" style="display: flex; flex-direction: column; box-sizing: border-box; --reka-combobox-content-transform-origin: var(--reka-popper-transform-origin); --reka-combobox-content-available-width: var(--reka-popper-available-width); --reka-combobox-content-available-height: var(--reka-popper-available-height); --reka-combobox-trigger-width: var(--reka-popper-anchor-width); --reka-combobox-trigger-height: var(--reka-popper-anchor-height); animation: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" data-slot="content" class="bg-default shadow-lg rounded-md ring ring-default overflow-hidden pointer-events-auto data-[state=closed]:pointer-events-none! flex flex-col max-h-[min(15rem,var(--reka-combobox-content-available-height,15rem))] origin-(--reka-combobox-content-transform-origin) w-(--reka-combobox-trigger-width) data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)]" data-orientation="vertical" position="popper" id="reka-combobox-content-v-0-0-0" data-state="open" data-side="bottom" data-align="center" dir="ltr">
     <div tabindex="-1" data-slot="focusScope" class="flex flex-col min-h-0 focus:outline-none">
       <!--v-if-->
-      <!--v-if-->
       <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 overflow-y-auto flex-1 divide-y divide-default">
+        <!--v-if-->
         <!--v-if-->
         <div role="group" aria-labelledby="" id="reka-combobox-group-v-0-0-1" data-slot="group" class="p-1 isolate">
           <div id="reka-combobox-item-v-0-0-3" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5" data-reka-collection-item="" role="option" tabindex="0" aria-selected="false" data-state="unchecked" data-highlighted=""><span class="iconify i-lucide:circle-help shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors size-5" aria-hidden="true" data-slot="itemLeadingIcon"></span><span data-slot="itemWrapper" class="flex-1 flex flex-col min-w-0"><span data-slot="itemLabel" class="truncate">Backlog</span>
