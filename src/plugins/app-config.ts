@@ -7,7 +7,7 @@ import type { NuxtUIOptions } from '../unplugin'
 function serialize(value: any): any {
   if (typeof value === 'function') {
     const source = value.toString()
-    return /^(?:async\s*)?(?:function\b|\(|[\w$]+\s*=>)/.test(source) ? source : `({ ${source} })[${JSON.stringify(value.name)}]`
+    return /^(?:async\s*)?(?:function\b|\(|[\p{ID_Continue}$\u200C\u200D]+\s*=>)/u.test(source) ? source : `({ ${source} })[${JSON.stringify(value.name)}]`
   }
   if (Array.isArray(value)) {
     return value.map(serialize)
