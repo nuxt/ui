@@ -8,7 +8,7 @@ export interface ColorModeAvatarProps extends Omit<AvatarProps, 'src'> {
 </script>
 
 <script setup lang="ts">
-import { useForwardProps } from 'reka-ui'
+import { useForwardAssignedProps } from '../../composables/useForwardProps'
 import { reactiveOmit } from '@vueuse/core'
 import { usePrefix } from '../../composables/usePrefix'
 import UAvatar from '../Avatar.vue'
@@ -17,7 +17,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = defineProps<ColorModeAvatarProps>()
 
-const avatarProps = useForwardProps(reactiveOmit(props, 'light', 'dark'))
+const avatarProps = useForwardAssignedProps(reactiveOmit(props, 'light', 'dark'))
 const prefix = usePrefix()
 </script>
 

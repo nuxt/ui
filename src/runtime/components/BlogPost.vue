@@ -60,7 +60,6 @@ export interface BlogPostSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useDateFormatter } from 'reka-ui'
 import { Primitive } from '../utils/primitive'
 import { useLocale } from '../composables/useLocale'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
@@ -85,7 +84,6 @@ const props = useComponentProps('blogPost', _props, theme)
 
 const { locale } = useLocale()
 const overrides = useComponentOverrides((ui: BlogPost['AppConfig']['ui']) => ui.blogPost)
-const formatter = useDateFormatter(locale.value.code)
 const prefix = usePrefix()
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -106,7 +104,7 @@ const date = computed(() => {
   }
 
   try {
-    return formatter.custom(new Date(props.date), { dateStyle: 'medium', timeZone: 'UTC' })
+    return new Intl.DateTimeFormat(locale.value.code, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(props.date))
   } catch {
     return props.date
   }

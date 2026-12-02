@@ -7,7 +7,7 @@ export interface ColorModeSwitchProps extends Omit<SwitchProps, 'checkedIcon' | 
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useForwardProps } from 'reka-ui'
+import { useForwardAssignedProps } from '../../../composables/useForwardProps'
 import { useColorMode } from '#imports'
 import { useLocale } from '../../../composables/useLocale'
 import USwitch from '../../../components/Switch.vue'
@@ -21,7 +21,7 @@ const { t } = useLocale()
 const colorMode = useColorMode()
 const appConfig = useThemeConfig()
 
-const switchProps = useForwardProps(props)
+const switchProps = useForwardAssignedProps(props)
 
 const isDark = computed({
   get() {

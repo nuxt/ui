@@ -71,7 +71,7 @@ export interface LinkSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useForwardProps } from 'reka-ui'
+import { useForwardAssignedProps } from '../../../composables/useForwardProps'
 import { Slot } from '../../../utils/primitive'
 import { usePage } from '@inertiajs/vue3'
 import { hasProtocol } from 'ufo'
@@ -94,7 +94,7 @@ const page = usePage()
 
 const overrides = useComponentOverrides((ui: Link['AppConfig']['ui']) => ui.link)
 
-const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'ui', 'target', 'rel', 'noRel'])))
+const routerLinkProps = useForwardAssignedProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'ui', 'target', 'rel', 'noRel'])))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value))

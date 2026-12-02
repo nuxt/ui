@@ -59,7 +59,6 @@ export interface ChangelogVersionSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useDateFormatter } from 'reka-ui'
 import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { useLocale } from '../composables/useLocale'
@@ -83,7 +82,6 @@ const props = useComponentProps('changelogVersion', _props, theme)
 
 const { locale } = useLocale()
 const overrides = useComponentOverrides((ui: ChangelogVersion['AppConfig']['ui']) => ui.changelogVersion)
-const formatter = useDateFormatter(locale.value.code)
 const prefix = usePrefix()
 
 const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate()
@@ -111,7 +109,7 @@ const date = computed(() => {
   }
 
   try {
-    return formatter.custom(new Date(props.date), { dateStyle: 'medium', timeZone: 'UTC' })
+    return new Intl.DateTimeFormat(locale.value.code, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(props.date))
   } catch {
     return props.date
   }

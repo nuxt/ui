@@ -1,7 +1,8 @@
 import { ref, computed, toValue, nextTick, watch } from 'vue'
 import type { MaybeRefOrGetter, Ref, ComputedRef } from 'vue'
-import type { ReferenceElement } from 'reka-ui'
 
+/** An element, or a virtual one that only gives its box, like Floating UI's `VirtualElement`. */
+export type ReferenceElement = Element | { getBoundingClientRect: () => DOMRect, contextElement?: Element }
 export interface TourStep {
   /**
    * The element this step points to. Accepts:

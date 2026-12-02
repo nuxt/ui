@@ -1,5 +1,5 @@
 import type { Ref } from 'vue'
-import { createContext } from 'reka-ui'
+import { createContext } from './context'
 import type { UseResizableProps } from '../composables/useResizable'
 
 export interface DashboardContext extends Pick<UseResizableProps, 'storage' | 'storageKey' | 'storageOptions' | 'persistent' | 'unit'> {

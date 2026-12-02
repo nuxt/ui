@@ -1,6 +1,6 @@
 import type { App, ComputedRef, VNode } from 'vue'
 import { computed, effectScope, getCurrentInstance } from 'vue'
-import { createContext } from 'reka-ui'
+import { createContext } from '../utils/context'
 import { useAppConfig } from '#imports'
 import detected, { themes } from '#build/ui/detected'
 import { get, isUnsafeAs } from '../utils'

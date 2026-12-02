@@ -22,7 +22,8 @@ export default {
 
 <script setup lang="ts" generic="T extends Messages">
 import { computed, toRef, useId, inject, provide } from 'vue'
-import { ConfigProvider, TooltipProvider, useForwardProps } from 'reka-ui'
+import { ConfigProvider, TooltipProvider } from 'reka-ui'
+import { useForwardAssignedProps } from '../composables/useForwardProps'
 import { localeContextInjectionKey } from '../composables/useLocale'
 import { portalTargetInjectionKey } from '../composables/usePortal'
 import { buildTranslator } from '../utils/locale'
@@ -36,7 +37,7 @@ const props = withDefaults(defineProps<AppProps<T>>(), {
 })
 defineSlots<AppSlots>()
 
-const configProviderProps = useForwardProps(computed(() => ({ scrollBody: props.scrollBody, nonce: props.nonce })))
+const configProviderProps = useForwardAssignedProps(computed(() => ({ scrollBody: props.scrollBody, nonce: props.nonce })))
 const tooltipProps = toRef(() => props.tooltip)
 const toasterProps = toRef(() => props.toaster)
 

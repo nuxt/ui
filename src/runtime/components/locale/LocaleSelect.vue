@@ -9,7 +9,7 @@ export interface LocaleSelectProps extends Omit<SelectProps<SelectItemObject[]>,
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useForwardProps } from 'reka-ui'
+import { useForwardAssignedProps } from '../../composables/useForwardProps'
 import { reactiveOmit } from '@vueuse/core'
 import USelect from '../Select.vue'
 
@@ -17,7 +17,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = defineProps<LocaleSelectProps>()
 
-const selectProps = useForwardProps(reactiveOmit(props, 'locales'))
+const selectProps = useForwardAssignedProps(reactiveOmit(props, 'locales'))
 
 const modelValue = defineModel<string>({ required: true })
 

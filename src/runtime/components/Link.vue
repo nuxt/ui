@@ -122,7 +122,7 @@ interface NuxtLinkDefaultSlotProps {
 <script setup lang="ts">
 import { computed, getCurrentInstance, mergeProps, onMounted, onBeforeUnmount } from 'vue'
 import { isEqual } from 'ohash/utils'
-import { useForwardProps } from 'reka-ui'
+import { useForwardAssignedProps } from '../composables/useForwardProps'
 import { Slot } from '../utils/primitive'
 import { hasProtocol } from 'ufo'
 import { useRoute, useNuxtApp, onNuxtReady } from '#imports'
@@ -148,7 +148,7 @@ const route = useRoute()
 const overrides = useComponentOverrides((ui: Link['AppConfig']['ui']) => ui.link)
 const nuxtApp = useNuxtApp()
 
-const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'ui'])))
+const nuxtLinkProps = useForwardAssignedProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'ui'])))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value))

@@ -7,7 +7,7 @@ export interface ColorModeSelectProps extends Omit<SelectProps<SelectItemObject[
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useForwardProps } from 'reka-ui'
+import { useForwardAssignedProps } from '../../../composables/useForwardProps'
 import { useColorMode } from '#imports'
 import { useLocale } from '../../../composables/useLocale'
 import USelect from '../../../components/Select.vue'
@@ -21,7 +21,7 @@ const { t } = useLocale()
 const colorMode = useColorMode()
 const appConfig = useThemeConfig()
 
-const selectProps = useForwardProps(props)
+const selectProps = useForwardAssignedProps(props)
 
 const items = computed(() => [
   { label: t('colorMode.system'), value: 'system', icon: appConfig.ui.icons.system },
