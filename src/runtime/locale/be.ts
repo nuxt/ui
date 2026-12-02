@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Закрыць',
       toggle: 'Пераключыць'
     },
-    selectMenu: {
-      create: 'Стварыць "{label}"',
+    select: {
+      clear: 'Ачысціць',
       filterPlaceholder: 'Пошук…',
+      loading: 'Загрузка',
       noData: 'Няма даных',
-      noMatch: 'Супадзенняў не знойдзена'
+      noMatch: 'Супадзенняў не знойдзена',
+      results: 'Вынікаў: {count}'
     },
     skeleton: {
       label: 'загрузка'

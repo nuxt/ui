@@ -209,7 +209,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   radioGroup?: Partial<ComponentTypes.RadioGroupProps>
   scrollArea?: Partial<ComponentTypes.ScrollAreaProps>
   select?: Partial<ComponentTypes.SelectProps>
-  selectMenu?: Partial<ComponentTypes.SelectMenuProps>
   separator?: Partial<ComponentTypes.SeparatorProps>
   sidebar?: Partial<ComponentTypes.SidebarProps>
   skeleton?: Partial<ComponentTypes.SkeletonProps>

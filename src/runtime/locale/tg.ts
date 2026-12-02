@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Бастан',
       toggle: 'Кушодан/бастан'
     },
-    selectMenu: {
-      create: 'Сохтани "{label}"',
+    select: {
+      clear: 'Тоза кардан',
       filterPlaceholder: 'Ҷустуҷӯ…',
+      loading: 'Боргирӣ',
       noData: 'Маълумот нест',
-      noMatch: 'Маълумоти мувофиқ ёфт нашуд'
+      noMatch: 'Маълумоти мувофиқ ёфт нашуд',
+      results: '{count} натиҷа'
     },
     skeleton: {
       label: 'боргирӣ'

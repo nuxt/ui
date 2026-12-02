@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Zoumaachen',
       toggle: 'Ëmschalten'
     },
-    selectMenu: {
-      create: '"{label}" erstellen',
+    select: {
+      clear: 'Läschen',
       filterPlaceholder: 'Sichen…',
+      loading: 'Lueden',
       noData: 'Keng Donnéeën',
-      noMatch: 'Keng entspriechend Donnéeën'
+      noMatch: 'Keng entspriechend Donnéeën',
+      results: '{count} Resultater'
     },
     skeleton: {
       label: 'Lueden'

@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Zapri',
       toggle: 'Preklopi'
     },
-    selectMenu: {
-      create: 'Ustvari "{label}"',
+    select: {
+      clear: 'Počisti',
       filterPlaceholder: 'Išči…',
+      loading: 'Nalaganje',
       noData: 'Ni podatkov',
-      noMatch: 'Ni ujemanj'
+      noMatch: 'Ni ujemanj',
+      results: 'Rezultati: {count}'
     },
     skeleton: {
       label: 'nalaganje'

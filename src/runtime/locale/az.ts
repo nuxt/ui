@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Bağla',
       toggle: 'Aç/bağla'
     },
-    selectMenu: {
-      create: '"{label}" yarat',
+    select: {
+      clear: 'Təmizlə',
       filterPlaceholder: 'Axtar…',
+      loading: 'Yüklənir',
       noData: 'Məlumat yoxdur',
-      noMatch: 'Uyğun məlumat tapılmadı'
+      noMatch: 'Uyğun məlumat tapılmadı',
+      results: '{count} nəticə'
     },
     skeleton: {
       label: 'yüklənir'

@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'បិទ',
       toggle: 'បិទ/បើក'
     },
-    selectMenu: {
-      create: 'បង្កើត "{label}"',
+    select: {
+      clear: 'សម្អាត',
       filterPlaceholder: 'ស្វែងរក…',
+      loading: 'កំពុងផ្ទុក',
       noData: 'មិនមានទិន្នន័យ',
-      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
+      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
+      results: 'លទ្ធផល {count}'
     },
     skeleton: {
       label: 'កំពុងផ្ទុក'

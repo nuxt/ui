@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Κλείσιμο',
       toggle: 'Εναλλαγή'
     },
-    selectMenu: {
-      create: 'Δημιουργία "{label}"',
+    select: {
+      clear: 'Εκκαθάριση',
       filterPlaceholder: 'Αναζήτηση…',
+      loading: 'Φόρτωση',
       noData: 'Δεν υπάρχουν δεδομένα',
-      noMatch: 'Δεν βρέθηκαν δεδομένα'
+      noMatch: 'Δεν βρέθηκαν δεδομένα',
+      results: '{count} αποτελέσματα'
     },
     skeleton: {
       label: 'φόρτωση'

@@ -17,13 +17,12 @@ const appConfig = useAppConfig()
       }"
       class="inline-flex ring ring-strong rounded-sm"
     >
-      <USelectMenu
+      <USelect
         v-model="appConfig.toaster.position"
         :items="positions"
         color="neutral"
         variant="soft"
         class="rounded-sm rounded-l-none min-w-12"
-        :filter="false"
       />
     </UFormField>
   </div>

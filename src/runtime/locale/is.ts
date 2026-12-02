@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Loka',
       toggle: 'Skipta'
     },
-    selectMenu: {
-      create: 'Búa til "{label}"',
+    select: {
+      clear: 'Hreinsa',
       filterPlaceholder: 'Leita…',
+      loading: 'Hleður',
       noData: 'Engin gögn',
-      noMatch: 'Engin gögn fundust'
+      noMatch: 'Engin gögn fundust',
+      results: 'Niðurstöður: {count}'
     },
     skeleton: {
       label: 'hleður'

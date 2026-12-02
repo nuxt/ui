@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Închide',
       toggle: 'Comută'
     },
-    selectMenu: {
-      create: 'Creează "{label}"',
+    select: {
+      clear: 'Șterge',
       filterPlaceholder: 'Caută…',
+      loading: 'Se încarcă',
       noData: 'Nu există date',
-      noMatch: 'Nu există date corespunzătoare'
+      noMatch: 'Nu există date corespunzătoare',
+      results: 'Rezultate: {count}'
     },
     skeleton: {
       label: 'se încarcă'

@@ -25,7 +25,7 @@ export default defineMcpTool({
   },
   inputExamples: [
     { componentName: 'Button' },
-    { componentName: 'USelectMenu' },
+    { componentName: 'USelect' },
     { componentName: 'Card', full: true }
   ],
   cache: '30m',

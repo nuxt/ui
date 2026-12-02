@@ -1,7 +1,7 @@
 <script lang="ts">
-import type { SelectMenuProps, SelectMenuItem } from '../../../components/SelectMenu.vue'
+import type { SelectProps, SelectItemObject } from '../../../components/Select.vue'
 
-export interface ColorModeSelectProps extends Omit<SelectMenuProps<SelectMenuItem[]>, 'icon' | 'items' | 'modelValue'> {
+export interface ColorModeSelectProps extends Omit<SelectProps<SelectItemObject[]>, 'icon' | 'items' | 'modelValue' | 'defaultValue' | 'multiple'> {
 }
 </script>
 
@@ -10,20 +10,18 @@ import { computed } from 'vue'
 import { useForwardProps } from 'reka-ui'
 import { useColorMode } from '#imports'
 import { useLocale } from '../../../composables/useLocale'
-import USelectMenu from '../../../components/SelectMenu.vue'
+import USelect from '../../../components/Select.vue'
 import { useThemeConfig } from '../../../composables/useComponentProps'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<ColorModeSelectProps>(), {
-  filter: false
-})
+const props = defineProps<ColorModeSelectProps>()
 
 const { t } = useLocale()
 const colorMode = useColorMode()
 const appConfig = useThemeConfig()
 
-const selectMenuProps = useForwardProps(props)
+const selectProps = useForwardProps(props)
 
 const items = computed(() => [
   { label: t('colorMode.system'), value: 'system', icon: appConfig.ui.icons.system },
@@ -33,19 +31,23 @@ const items = computed(() => [
 
 const preference = computed({
   get() {
-    return items.value.find(option => option.value === colorMode.preference) || items.value[0]
+    return items.value.some(option => option.value === colorMode.preference) ? colorMode.preference : 'system'
   },
-  set(option) {
-    colorMode.preference = option!.value
+  set(value: string | null) {
+    if (value) {
+      colorMode.preference = value
+    }
   }
 })
+
+const icon = computed(() => items.value.find(option => option.value === preference.value)?.icon)
 </script>
 
 <template>
-  <USelectMenu
+  <USelect
     v-model="preference"
-    :icon="preference?.icon"
-    v-bind="{ ...(selectMenuProps as any), ...$attrs }"
+    :icon="icon"
+    v-bind="{ ...(selectProps as any), ...$attrs }"
     :items="items"
   />
 </template>

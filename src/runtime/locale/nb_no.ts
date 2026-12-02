@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Lukk',
       toggle: 'Veksle'
     },
-    selectMenu: {
-      create: 'Opprett "{label}"',
+    select: {
+      clear: 'Tøm',
       filterPlaceholder: 'Søk…',
+      loading: 'Laster inn',
       noData: 'Ingen data',
-      noMatch: 'Ingen samsvarende data'
+      noMatch: 'Ingen samsvarende data',
+      results: '{count} resultater'
     },
     skeleton: {
       label: 'laster inn'

@@ -18,10 +18,10 @@ const schema = z.object({
   selectMultiple: z.array(z.string(), { message: 'Please select at least one option' }).refine(values => values.includes('option-2'), {
     message: 'Option 2 must be included'
   }),
-  selectMenu: z.any().refine(option => option?.value === 'option-2', {
+  selectInput: z.string().nullable().refine(value => value === 'option-2', {
     message: 'Please select Option 2'
   }),
-  selectMenuMultiple: z.any().refine(values => !!values?.find((option: any) => option.value === 'option-2'), {
+  selectInputMultiple: z.string().array().refine(values => values.includes('option-2'), {
     message: 'Option 2 must be included'
   }),
   switch: z.boolean().refine(value => value === true, {
@@ -129,12 +129,19 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
       <div class="hidden md:block" />
 
-      <UFormField name="selectMenu" label="SelectMenu">
-        <USelectMenu v-model="state.selectMenu" :items="items" placeholder="Search an option..." class="w-full" />
+      <UFormField name="selectInput" label="Select (Search)">
+        <USelect v-model="state.selectInput" :items="items" input placeholder="Search an option..." class="w-full" />
       </UFormField>
 
-      <UFormField name="selectMenuMultiple" label="SelectMenu (Multiple)">
-        <USelectMenu v-model="state.selectMenuMultiple" multiple :items="items" placeholder="Search options..." class="w-full" />
+      <UFormField name="selectInputMultiple" label="Select (Search, Multiple)">
+        <USelect
+          v-model="state.selectInputMultiple"
+          multiple
+          :items="items"
+          input
+          placeholder="Search options..."
+          class="w-full"
+        />
       </UFormField>
 
       <div class="hidden md:block" />

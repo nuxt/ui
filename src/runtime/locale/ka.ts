@@ -209,11 +209,13 @@ export default defineLocale<Messages>({
       close: 'დახურვა',
       toggle: 'გადართვა'
     },
-    selectMenu: {
-      create: 'დაამატე "{label}"', // "Create" translates as "შექმნა", but since we are simply adding new choice, creating sounds wrong, thus I chose to use "დაამატე", meaning "add".
+    select: {
+      clear: 'გასუფთავება',
       filterPlaceholder: 'ძიება…',
+      loading: 'Იტვირთება',
       noData: 'მონაცემები არ არის',
-      noMatch: 'შესატყვისი მონაცემები არ არის'
+      noMatch: 'შესატყვისი მონაცემები არ არის',
+      results: '{count} შედეგი'
     },
     skeleton: {
       label: 'იტვირთება'

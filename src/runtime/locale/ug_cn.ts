@@ -207,11 +207,13 @@ export default defineLocale<Messages>({
       close: 'تاقاش',
       toggle: 'ئالماشتۇرۇش'
     },
-    selectMenu: {
-      create: '"{label}" نى قۇرۇش',
+    select: {
+      clear: 'تازىلاش',
       filterPlaceholder: 'ئىزدەش…',
+      loading: 'يۈكلىنىۋاتىدۇ',
       noData: 'سانلىق مەلۇمات يوق',
-      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
+      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
+      results: '{count} نەتىجە'
     },
     skeleton: {
       label: 'يۈكلىنىۋاتىدۇ'

@@ -46,7 +46,7 @@ Use this over an [`Input`](/docs/components/input) to take advantage of Reka UI'
 ::
 
 ::note
-This component is similar to the [`SelectMenu`](/docs/components/select-menu) but it's using an Input instead of a Select.
+This component is similar to the [`Select`](/docs/components/select) but it's using an Input instead of a Select.
 ::
 
 ### Items

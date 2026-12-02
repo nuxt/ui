@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Uždaryti',
       toggle: 'Perjungti'
     },
-    selectMenu: {
-      create: 'Sukurti „{label}“',
+    select: {
+      clear: 'Išvalyti',
       filterPlaceholder: 'Ieškoti…',
+      loading: 'Įkeliama',
       noData: 'Nėra duomenų',
-      noMatch: 'Nėra atitinkančių duomenų'
+      noMatch: 'Nėra atitinkančių duomenų',
+      results: 'Rezultatai: {count}'
     },
     skeleton: {
       label: 'įkeliama'

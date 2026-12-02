@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Fechar',
       toggle: 'Alternar'
     },
-    selectMenu: {
-      create: 'Criar "{label}"',
+    select: {
+      clear: 'Limpar',
       filterPlaceholder: 'Pesquisar…',
+      loading: 'Carregando',
       noData: 'Nenhum dado',
-      noMatch: 'Nenhum dado correspondente'
+      noMatch: 'Nenhum dado correspondente',
+      results: '{count} resultados'
     },
     skeleton: {
       label: 'carregando'

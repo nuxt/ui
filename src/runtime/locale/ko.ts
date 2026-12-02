@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: '닫기',
       toggle: '토글'
     },
-    selectMenu: {
-      create: '"{label}" 생성',
+    select: {
+      clear: '지우기',
       filterPlaceholder: '검색…',
+      loading: '로딩 중',
       noData: '데이터가 없습니다.',
-      noMatch: '일치하는 데이터가 없습니다.'
+      noMatch: '일치하는 데이터가 없습니다.',
+      results: '결과 {count}개'
     },
     skeleton: {
       label: '로딩 중'

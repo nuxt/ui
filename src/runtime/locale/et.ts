@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Sulge',
       toggle: 'Lülita'
     },
-    selectMenu: {
-      create: 'Loo "{label}"',
+    select: {
+      clear: 'Tühjenda',
       filterPlaceholder: 'Otsi…',
+      loading: 'Laadimine',
       noData: 'Pole andmeid',
-      noMatch: 'Pole vastavaid andmeid'
+      noMatch: 'Pole vastavaid andmeid',
+      results: '{count} tulemust'
     },
     skeleton: {
       label: 'laadimine'

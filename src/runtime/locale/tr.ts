@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Kapat',
       toggle: 'Aç/kapat'
     },
-    selectMenu: {
-      create: '"{label}" oluştur',
+    select: {
+      clear: 'Temizle',
       filterPlaceholder: 'Ara…',
+      loading: 'Yükleniyor',
       noData: 'Veri yok',
-      noMatch: 'Eşleşen veri yok'
+      noMatch: 'Eşleşen veri yok',
+      results: '{count} sonuç'
     },
     skeleton: {
       label: 'yükleniyor'

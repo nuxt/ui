@@ -9,7 +9,7 @@ import type { FormFieldProps } from './FormField.vue'
 import type { SeparatorProps } from './Separator.vue'
 import type { InputProps } from './Input.vue'
 import type { CheckboxProps } from './Checkbox.vue'
-import type { SelectMenuProps } from './SelectMenu.vue'
+import type { SelectProps } from './Select.vue'
 import type { PinInputProps } from './PinInput.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -25,7 +25,7 @@ export type AuthFormCheckboxField = Omit<FormFieldProps, 'name'> & CheckboxProps
   type: 'checkbox'
 }
 
-export type AuthFormSelectField = Omit<FormFieldProps, 'name'> & SelectMenuProps & {
+export type AuthFormSelectField = Omit<FormFieldProps, 'name'> & SelectProps & {
   name: string
   type: 'select'
 }
@@ -126,7 +126,7 @@ import USeparator from './Separator.vue'
 import UForm from './Form.vue'
 import UFormField from './FormField.vue'
 import UCheckbox from './Checkbox.vue'
-import USelectMenu from './SelectMenu.vue'
+import USelect from './Select.vue'
 import UInput from './Input.vue'
 import UPinInput from './PinInput.vue'
 
@@ -283,7 +283,7 @@ defineExpose({
               :class="ui.checkbox({ class: props.ui?.checkbox })"
               v-bind="(omitFieldProps(field))"
             />
-            <USelectMenu
+            <USelect
               v-else-if="field.type === 'select'"
               v-model="state[field.name]"
               data-slot="auth-form-select"

@@ -823,10 +823,10 @@ const pageTitles: Record<Page, string> = {
               v-model="period"
               :items="periodItems"
               variant="ghost"
-              class="data-[state=open]:bg-soft"
               :ui="{
+                trigger: 'aria-expanded:bg-soft',
                 value: 'capitalize',
-                itemLabel: 'capitalize'
+                itemText: 'capitalize'
               }"
             />
           </template>

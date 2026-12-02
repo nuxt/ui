@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'ປິດ',
       toggle: 'ສະລັບ'
     },
-    selectMenu: {
-      create: 'ສ້າງ "{label}"',
+    select: {
+      clear: 'ລ້າງ',
       filterPlaceholder: 'ຄົ້ນຫາ…',
+      loading: 'ກຳລັງໂຫຼດ',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
-      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
+      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
+      results: 'ຜົນໄດ້ຮັບ {count}'
     },
     skeleton: {
       label: 'ກຳລັງໂຫຼດ'

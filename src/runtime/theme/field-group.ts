@@ -10,7 +10,7 @@ export const fieldGroupVariant = {
   }
 }
 
-// Reka UI renders a hidden native `<select>` or `<input>` right after the trigger of `Select` and `SelectMenu` when they have a `name`,
+// Reka UI renders hidden native `<select>` or `<input>` elements next to a form control's items when it has a `name`,
 // so the trigger is never the `:last-child` of the group, ignore these hidden elements to find the last item instead
 export const fieldGroupVariantWithHiddenInput = {
   fieldGroup: {

@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Itxi',
       toggle: 'Txandakatu'
     },
-    selectMenu: {
-      create: 'Sortu {label}',
+    select: {
+      clear: 'Garbitu',
       filterPlaceholder: 'Bilatu…',
+      loading: 'Kargatzen',
       noData: 'Daturik gabe',
-      noMatch: 'Ez da datu bat ere aurkitu'
+      noMatch: 'Ez da datu bat ere aurkitu',
+      results: '{count} emaitza'
     },
     skeleton: {
       label: 'kargatzen'

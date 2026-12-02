@@ -3,8 +3,8 @@ title: ColorModeSelect
 description: 'A Select to switch between system, dark and light mode.'
 category: color-mode
 links:
-  - label: SelectMenu
-    to: /docs/components/select-menu
+  - label: Select
+    to: /docs/components/select
     icon: i-simple-icons-nuxtdotjs
   - label: GitHub
     icon: i-simple-icons-github
@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ColorModeSelect component extends the [SelectMenu](/docs/components/select-menu) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+The ColorModeSelect component extends the [Select](/docs/components/select) component, so you can pass any property such as `color`, `variant`, `size`, etc.
 
 :component-code{prefix="color-mode"}
 

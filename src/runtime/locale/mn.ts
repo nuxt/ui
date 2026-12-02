@@ -207,11 +207,13 @@ export default defineLocale<Messages>({
       close: 'Хаах',
       toggle: 'Сэлгэх'
     },
-    selectMenu: {
-      create: '"{label}" үүсгэх',
+    select: {
+      clear: 'Цэвэрлэх',
       filterPlaceholder: 'Хайх…',
+      loading: 'Ачаалж байна',
       noData: 'Мэдээлэл байхгүй',
-      noMatch: 'Тохирох мэдээлэл олдсонгүй'
+      noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      results: '{count} үр дүн'
     },
     skeleton: {
       label: 'ачаалж байна'

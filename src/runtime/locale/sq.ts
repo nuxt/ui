@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Mbyll',
       toggle: 'Ndërro'
     },
-    selectMenu: {
-      create: 'Krijo "{label}"',
+    select: {
+      clear: 'Pastro',
       filterPlaceholder: 'Kërko…',
+      loading: 'Po ngarkohet',
       noData: 'Nuk ka të dhëna',
-      noMatch: 'Nuk ka të dhëna që përputhen'
+      noMatch: 'Nuk ka të dhëna që përputhen',
+      results: '{count} rezultate'
     },
     skeleton: {
       label: 'po ngarkohet'

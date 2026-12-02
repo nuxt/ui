@@ -72,7 +72,7 @@ slots:
 
 ### With input
 
-You can use components like [Input](/docs/components/input), [InputMenu](/docs/components/input-menu), [Select](/docs/components/select) [SelectMenu](/docs/components/select-menu), etc. within a field group.
+You can use components like [Input](/docs/components/input), [InputMenu](/docs/components/input-menu), [Select](/docs/components/select), etc. within a field group.
 
 ::component-code
 ---

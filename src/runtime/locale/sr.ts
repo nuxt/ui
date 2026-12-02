@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Затвори',
       toggle: 'Прикажи/сакриј'
     },
-    selectMenu: {
-      create: 'Креирај "{label}"',
+    select: {
+      clear: 'Обриши',
       filterPlaceholder: 'Претражи…',
+      loading: 'Учитавање',
       noData: 'Нема података',
-      noMatch: 'Нема одговарајућих података'
+      noMatch: 'Нема одговарајућих података',
+      results: 'Резултати: {count}'
     },
     skeleton: {
       label: 'учитавање'

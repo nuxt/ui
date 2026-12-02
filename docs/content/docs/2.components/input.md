@@ -328,7 +328,7 @@ name: 'input-field-group-example'
 
 ### As a phone number input
 
-You can use the Input within a [FieldGroup](/docs/components/field-group) component alongside a [SelectMenu](/docs/components/select-menu) to create a phone number input with country code selection.
+You can use the Input within a [FieldGroup](/docs/components/field-group) component alongside a [Select](/docs/components/select) to create a phone number input with country code selection.
 
 ::component-example
 ---

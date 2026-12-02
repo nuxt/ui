@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Zatvoriť',
       toggle: 'Prepnúť'
     },
-    selectMenu: {
-      create: 'Vytvoriť "{label}"',
+    select: {
+      clear: 'Vymazať',
       filterPlaceholder: 'Hľadať…',
+      loading: 'Načítava sa',
       noData: 'Žiadne dáta',
-      noMatch: 'Žiadna zhoda'
+      noMatch: 'Žiadna zhoda',
+      results: 'Výsledky: {count}'
     },
     skeleton: {
       label: 'načítava sa'

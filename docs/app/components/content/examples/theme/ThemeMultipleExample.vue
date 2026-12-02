@@ -8,7 +8,7 @@
     :ui="{
       button: { base: 'rounded-full' },
       input: { root: 'rounded-full' },
-      select: { base: 'rounded-full' }
+      select: { trigger: 'rounded-full' }
     }"
   >
     <div class="flex items-center gap-2">

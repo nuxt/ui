@@ -278,15 +278,14 @@ const ui = {
                           />
                         </UTooltip>
 
-                        <USelectMenu
+                        <USelect
                           v-model="model"
                           :items="models"
                           :icon="activeModel?.icon"
-                          value-key="value"
                           color="neutral"
                           variant="ghost"
                           size="sm"
-                          class="data-[state=open]:bg-soft"
+                          :ui="{ trigger: 'aria-expanded:bg-soft' }"
                         />
                       </div>
 

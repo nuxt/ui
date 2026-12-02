@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Tutup',
       toggle: 'Alihkan'
     },
-    selectMenu: {
-      create: 'Buat "{label}"',
+    select: {
+      clear: 'Hapus',
       filterPlaceholder: 'Cari…',
+      loading: 'Memuat',
       noData: 'Tidak ada data',
-      noMatch: 'Tidak ada data yang cocok'
+      noMatch: 'Tidak ada data yang cocok',
+      results: '{count} hasil'
     },
     skeleton: {
       label: 'memuat'

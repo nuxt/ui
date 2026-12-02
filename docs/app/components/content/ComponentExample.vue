@@ -202,12 +202,10 @@ const urlSearchParams = computed(() => {
                 container: 'mt-0'
               }"
             >
-              <USelectMenu
+              <USelect
                 v-if="option.items?.length"
                 :model-value="get(optionsValues, option.name)"
                 :items="option.items"
-                :filter="false"
-                :value-key="option.name.toLowerCase().endsWith('color') ? 'value' : undefined"
                 color="neutral"
                 variant="soft"
                 class="rounded-sm rounded-l-none min-w-12"
@@ -224,7 +222,7 @@ const urlSearchParams = computed(() => {
                     class="size-2"
                   />
                 </template>
-              </USelectMenu>
+              </USelect>
               <UInput
                 v-else
                 :model-value="get(optionsValues, option.name)"

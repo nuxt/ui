@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'বন্ধ করুন',
       toggle: 'টগল করুন'
     },
-    selectMenu: {
-      create: '"{label}" তৈরি করুন',
+    select: {
+      clear: 'মুছুন',
       filterPlaceholder: 'অনুসন্ধান করুন…',
+      loading: 'লোড হচ্ছে',
       noData: 'কোনো তথ্য নেই',
-      noMatch: 'কোনো মিল পাওয়া যায়নি'
+      noMatch: 'কোনো মিল পাওয়া যায়নি',
+      results: '{count}টি ফলাফল'
     },
     skeleton: {
       label: 'লোড হচ্ছে'

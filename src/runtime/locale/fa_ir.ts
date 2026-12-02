@@ -207,11 +207,13 @@ export default defineLocale<Messages>({
       close: 'بستن',
       toggle: 'تغییر وضعیت'
     },
-    selectMenu: {
-      create: 'ایجاد "{label}"',
+    select: {
+      clear: 'پاک کردن',
       filterPlaceholder: 'جستجو…',
+      loading: 'در حال بارگذاری',
       noData: 'داده‌ای موجود نیست',
-      noMatch: 'داده‌ای یافت نشد'
+      noMatch: 'داده‌ای یافت نشد',
+      results: '{count} نتیجه'
     },
     skeleton: {
       label: 'در حال بارگذاری'

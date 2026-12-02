@@ -14,6 +14,6 @@ const domain = ref(domains[0])
       </template>
     </UInput>
 
-    <USelectMenu v-model="domain" :items="domains" />
+    <USelect v-model="domain" :items="domains" />
   </UFieldGroup>
 </template>

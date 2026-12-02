@@ -103,6 +103,8 @@ export default defineNuxtConfig({
     // llms.txt advertised its Markdown twin, which has no page to serve it now
     '/raw/docs/getting-started/migration/v3.md': { redirect: { to: 'https://ui3.nuxt.com/getting-started/migration', statusCode: 301 }, prerender: false },
     '/docs/getting-started/theme': { redirect: '/docs/getting-started/theme/design-system', prerender: false },
+    // SelectMenu merged into Select in v5
+    '/docs/components/select-menu': { redirect: { to: '/docs/components/select', statusCode: 301 }, prerender: false },
     // the Figma guide lives with the kit now; the docs entry is a link, not a page
     '/figma': { redirect: { to: 'https://go.nuxt.com/figma-ui', statusCode: 301 }, prerender: false },
     '/docs/getting-started/figma': { redirect: { to: 'https://go.nuxt.com/figma-ui', statusCode: 301 }, prerender: false },

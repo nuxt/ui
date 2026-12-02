@@ -207,11 +207,13 @@ export default defineLocale<Messages>({
       close: 'بند کریں',
       toggle: 'ٹوگل کریں'
     },
-    selectMenu: {
-      create: '"{label}" بنائیں',
+    select: {
+      clear: 'صاف کریں',
       filterPlaceholder: 'تلاش کریں…',
+      loading: 'لوڈ ہو رہا ہے',
       noData: 'کوئی ڈیٹا نہیں',
-      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
+      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
+      results: '{count} نتائج'
     },
     skeleton: {
       label: 'لوڈ ہو رہا ہے'

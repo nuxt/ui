@@ -278,7 +278,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     expect(detected).toContain('ColorModeSwitch')
     expect(detected).toContain('Switch')
     expect(detected).toContain('LocaleSelect')
-    expect(detected).toContain('SelectMenu')
+    expect(detected).toContain('Select')
   })
 
   it('detects kebab-case names given as a string', async () => {

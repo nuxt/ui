@@ -207,11 +207,13 @@ export default defineLocale<Messages>({
       close: 'إغلاق',
       toggle: 'تبديل'
     },
-    selectMenu: {
-      create: 'إنشاء "{label}"',
+    select: {
+      clear: 'مسح',
       filterPlaceholder: 'بحث…',
+      loading: 'جارٍ التحميل',
       noData: 'لا توجد بيانات',
-      noMatch: 'لا توجد نتائج مطابقة'
+      noMatch: 'لا توجد نتائج مطابقة',
+      results: '{count} نتيجة'
     },
     skeleton: {
       label: 'جارٍ التحميل'

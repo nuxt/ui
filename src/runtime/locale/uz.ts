@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Yopish',
       toggle: 'Almashtirish'
     },
-    selectMenu: {
-      create: '"{label}" yaratish',
+    select: {
+      clear: 'Tozalash',
       filterPlaceholder: 'Qidirish…',
+      loading: 'Yuklanmoqda',
       noData: 'Maʼlumot yoʻq',
-      noMatch: 'Mos keluvchi natija topilmadi'
+      noMatch: 'Mos keluvchi natija topilmadi',
+      results: '{count} ta natija'
     },
     skeleton: {
       label: 'yuklanmoqda'

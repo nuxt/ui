@@ -35,7 +35,7 @@ const link = 'https://app.nuxt.com/invite/x8f2k'
             :items="roles"
             color="neutral"
             class="w-28"
-            :content="{ position: 'item-aligned' }"
+            :content="{ alignItemWithTrigger: true }"
             :aria-label="`Role of member ${index + 1}`"
           />
         </div>

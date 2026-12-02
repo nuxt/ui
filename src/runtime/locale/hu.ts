@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Bezárás',
       toggle: 'Váltás'
     },
-    selectMenu: {
-      create: '"{label}" létrehozása',
+    select: {
+      clear: 'Törlés',
       filterPlaceholder: 'Keresés…',
+      loading: 'Betöltés',
       noData: 'Nincs adat',
-      noMatch: 'Nincs találat'
+      noMatch: 'Nincs találat',
+      results: '{count} találat'
     },
     skeleton: {
       label: 'betöltés'

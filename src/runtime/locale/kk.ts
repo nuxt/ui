@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Жабу',
       toggle: 'Ашу/жабу'
     },
-    selectMenu: {
-      create: '"{label}" жасау',
+    select: {
+      clear: 'Тазалау',
       filterPlaceholder: 'Іздеу…',
+      loading: 'Жүктелуде',
       noData: 'Деректер жоқ',
-      noMatch: 'Сәйкес келетін деректер жоқ'
+      noMatch: 'Сәйкес келетін деректер жоқ',
+      results: '{count} нәтиже'
     },
     skeleton: {
       label: 'жүктелуде'

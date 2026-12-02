@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Tutup',
       toggle: 'Togol'
     },
-    selectMenu: {
-      create: 'Cipta "{label}"',
+    select: {
+      clear: 'Kosongkan',
       filterPlaceholder: 'Cari…',
+      loading: 'Memuatkan',
       noData: 'Tiada data',
-      noMatch: 'Tiada data yang sepadan'
+      noMatch: 'Tiada data yang sepadan',
+      results: '{count} keputusan'
     },
     skeleton: {
       label: 'memuatkan'

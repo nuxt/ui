@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Փակել',
       toggle: 'Փոխարկել'
     },
-    selectMenu: {
-      create: 'Ստեղծել "{label}"',
+    select: {
+      clear: 'Մաքրել',
       filterPlaceholder: 'Որոնում…',
+      loading: 'Բեռնում',
       noData: 'Տվյալներ չկան',
-      noMatch: 'Համընկնումներ չեն գտնվել'
+      noMatch: 'Համընկնումներ չեն գտնվել',
+      results: '{count} արդյունք'
     },
     skeleton: {
       label: 'բեռնում'

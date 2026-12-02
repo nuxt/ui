@@ -210,11 +210,13 @@ export type Messages = {
     close: string
     toggle: string
   }
-  selectMenu: {
-    create: string
+  select: {
+    clear: string
     filterPlaceholder: string
+    loading: string
     noData: string
     noMatch: string
+    results: string
   }
   skeleton: {
     label: string

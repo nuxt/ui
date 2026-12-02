@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Đóng',
       toggle: 'Mở/đóng'
     },
-    selectMenu: {
-      create: 'Tạo "{label}"',
+    select: {
+      clear: 'Xóa',
       filterPlaceholder: 'Tìm kiếm…',
+      loading: 'Đang tải',
       noData: 'Không có dữ liệu',
-      noMatch: 'Không có kết quả phù hợp'
+      noMatch: 'Không có kết quả phù hợp',
+      results: '{count} kết quả'
     },
     skeleton: {
       label: 'đang tải'

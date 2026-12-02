@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Sulje',
       toggle: 'Vaihda'
     },
-    selectMenu: {
-      create: 'Luo "{label}"',
+    select: {
+      clear: 'Tyhjennä',
       filterPlaceholder: 'Hae…',
+      loading: 'Ladataan',
       noData: 'Ei tietoja',
-      noMatch: 'Ei vastaavia tietoja'
+      noMatch: 'Ei vastaavia tietoja',
+      results: '{count} tulosta'
     },
     skeleton: {
       label: 'ladataan'

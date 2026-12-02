@@ -41,7 +41,7 @@ function onOpen() {
 const select = useTemplateRef('select')
 
 onMounted(() => {
-  useInfiniteScroll(() => select.value?.viewportRef, () => {
+  useInfiniteScroll(() => select.value?.listRef, () => {
     skip.value += 10
   }, {
     canLoadMore: () => {

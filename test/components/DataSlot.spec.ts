@@ -69,8 +69,13 @@ const entries = [...Object.entries(modules).map(([path, component]) => [path.spl
   .filter(([name]) => !(name in skip))
   .sort(([a], [b]) => a.localeCompare(b))
 
+// Components on UI SDK parts, which own their `data-slot`: the caller's attributes go to a part, not the root.
+const partOwned: Record<string, string> = {
+  Select: 'attributes land on the trigger, `class` on the root'
+}
+
 describe('data-slot', () => {
-  it.each(entries)('%s forwards a caller data-slot to its root', async (name, component) => {
+  it.each(entries.filter(([name]) => !(name in partOwned)))('%s forwards a caller data-slot to its root', async (name, component) => {
     const wrapper = await mountSuspended(component, {
       ...options[name],
       attrs: { 'data-slot': 'probe' }

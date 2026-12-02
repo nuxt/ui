@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'बंद करें',
       toggle: 'टॉगल करें'
     },
-    selectMenu: {
-      create: '"{label}" बनाएँ',
+    select: {
+      clear: 'साफ़ करें',
       filterPlaceholder: 'खोजें…',
+      loading: 'लोड हो रहा है',
       noData: 'कोई डेटा नहीं',
-      noMatch: 'कोई मेल खाता डेटा नहीं'
+      noMatch: 'कोई मेल खाता डेटा नहीं',
+      results: '{count} परिणाम'
     },
     skeleton: {
       label: 'लोड हो रहा है'

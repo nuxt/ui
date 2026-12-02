@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Stäng',
       toggle: 'Växla'
     },
-    selectMenu: {
-      create: 'Skapa "{label}"',
+    select: {
+      clear: 'Rensa',
       filterPlaceholder: 'Sök…',
+      loading: 'Laddar',
       noData: 'Inga data',
-      noMatch: 'Inga matchande data'
+      noMatch: 'Inga matchande data',
+      results: '{count} resultat'
     },
     skeleton: {
       label: 'laddar'

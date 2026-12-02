@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: '关闭',
       toggle: '切换'
     },
-    selectMenu: {
-      create: '创建 "{label}"',
+    select: {
+      clear: '清除',
       filterPlaceholder: '搜索…',
+      loading: '加载中',
       noData: '没有数据',
-      noMatch: '没有匹配的数据'
+      noMatch: '没有匹配的数据',
+      results: '{count} 个结果'
     },
     skeleton: {
       label: '加载中'

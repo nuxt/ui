@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Aizvērt',
       toggle: 'Pārslēgt'
     },
-    selectMenu: {
-      create: 'Izveidot "{label}"',
+    select: {
+      clear: 'Notīrīt',
       filterPlaceholder: 'Meklēt…',
+      loading: 'Ielādē',
       noData: 'Nav datu',
-      noMatch: 'Nav atbilstošu datu'
+      noMatch: 'Nav atbilstošu datu',
+      results: 'Rezultāti: {count}'
     },
     skeleton: {
       label: 'ielādē'

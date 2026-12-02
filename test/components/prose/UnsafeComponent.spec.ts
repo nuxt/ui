@@ -8,7 +8,6 @@ import ChatReasoning from '../../../src/runtime/components/ChatReasoning.vue'
 import ChatTool from '../../../src/runtime/components/ChatTool.vue'
 import Popover from '../../../src/runtime/components/Popover.vue'
 import Select from '../../../src/runtime/components/Select.vue'
-import SelectMenu from '../../../src/runtime/components/SelectMenu.vue'
 import Theme from '../../../src/runtime/components/Theme.vue'
 import A from '../../../src/runtime/components/prose/A.vue'
 import Badge from '../../../src/runtime/components/prose/Badge.vue'
@@ -32,7 +31,6 @@ describe('unsafe components from markdown', () => {
     ['ChatTool `as` fallthrough', ChatTool, { props: { text: 'Tool' }, attrs: { as: payload() } }],
     ['ChatReasoning `as` fallthrough', ChatReasoning, { props: { text: 'Thinking' }, attrs: { as: payload() } }],
     ['Select `as` fallthrough', Select, { props: { items: ['a'] }, attrs: { as: payload() } }],
-    ['SelectMenu `as` fallthrough', SelectMenu, { props: { items: ['a'] }, attrs: { as: payload() } }],
     ['Field forged VNode `as`', Field, { props: { as: vnode() } }],
     ['Icon forged VNode `name`', Icon, { props: { name: vnode() } }],
     ['Icon element-like `template`', Icon, { props: { name: { template: { nodeType: 1, innerHTML: '<b>{{ 7 * 191 }}</b>' } } } }],

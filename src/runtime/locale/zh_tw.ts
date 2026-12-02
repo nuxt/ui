@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: '關閉',
       toggle: '切換'
     },
-    selectMenu: {
-      create: '建立「{label}」',
+    select: {
+      clear: '清除',
       filterPlaceholder: '搜尋…',
+      loading: '載入中',
       noData: '沒有資料',
-      noMatch: '沒有相符的資料'
+      noMatch: '沒有相符的資料',
+      results: '{count} 個結果'
     },
     skeleton: {
       label: '載入中'

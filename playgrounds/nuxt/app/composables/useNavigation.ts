@@ -76,7 +76,6 @@ const components = [
   'progress-group',
   'radio-group',
   'scroll-area',
-  'select-menu',
   'select',
   'separator',
   'shortcuts',

@@ -207,11 +207,13 @@ export default defineLocale<Messages>({
       close: 'סגור',
       toggle: 'פתיחה/סגירה'
     },
-    selectMenu: {
-      create: 'צור "{label}"',
+    select: {
+      clear: 'ניקוי',
       filterPlaceholder: 'חפש…',
+      loading: 'טוען',
       noData: 'אין נתונים',
-      noMatch: 'לא נמצאה התאמה'
+      noMatch: 'לא נמצאה התאמה',
+      results: '{count} תוצאות'
     },
     skeleton: {
       label: 'טוען'

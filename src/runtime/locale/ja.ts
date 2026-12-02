@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: '閉じる',
       toggle: '切り替え'
     },
-    selectMenu: {
-      create: '"{label}"を作成',
+    select: {
+      clear: 'クリア',
       filterPlaceholder: '検索…',
+      loading: '読み込み中',
       noData: 'データがありません',
-      noMatch: '一致するデータがありません'
+      noMatch: '一致するデータがありません',
+      results: '{count} 件の結果'
     },
     skeleton: {
       label: '読み込み中'

@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Luk',
       toggle: 'Skift'
     },
-    selectMenu: {
-      create: 'Opret "{label}"',
+    select: {
+      clear: 'Ryd',
       filterPlaceholder: 'Søg…',
+      loading: 'Indlæser',
       noData: 'Ingen data',
-      noMatch: 'Ingen matchende data'
+      noMatch: 'Ingen matchende data',
+      results: '{count} resultater'
     },
     skeleton: {
       label: 'indlæser'

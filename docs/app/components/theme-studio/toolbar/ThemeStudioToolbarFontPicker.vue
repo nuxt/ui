@@ -51,14 +51,22 @@ const selected = computed({
 // the panel element (the search input sits inside it). Capture phase, so the
 // move or key that highlights a row arms the preview before the row reports.
 const content = {
-  onInteractOutside: keepPanels,
   sideOffset: 5,
   ...({ onPointermoveCapture: onPointermove, onKeydownCapture: onKeydown, onPointerleave: () => show() } as object)
 }
 
-function onHighlight(payload?: { value: unknown }) {
-  const value = payload?.value as string | undefined
+function onHighlight(value: string | null) {
   show(!value || value === applied.value ? undefined : () => update(value))
+}
+
+// A press inside another studio panel keeps the list open
+function onOpenChange(value: boolean, details: { event?: Event, cancel: () => void }) {
+  if (!value && details.event) {
+    keepPanels(details.event)
+    if (details.event.defaultPrevented) {
+      details.cancel()
+    }
+  }
 }
 
 // A stale query would flash old results on reopen; the catalog fetch only
@@ -85,20 +93,22 @@ function categoryOf(raw: string): FontCategory {
   return 'Sans'
 }
 
-type FontItem = { label: string, value?: string, type?: 'label' }
+type FontItem = { label: string, value: string }
+type FontEntry = FontItem | { type: 'group', label: string, items: FontItem[] }
 
-/** One group per category, each led by its own label row. */
-function group(entries: Array<{ name: string, category: FontCategory }>): FontItem[][] {
+/** One group per category, named by its category. */
+function group(entries: Array<{ name: string, category: FontCategory }>): FontEntry[] {
   return (['Sans', 'Serif', 'Mono'] as const)
     .map(category => ({ category, entries: entries.filter(entry => entry.category === category) }))
     .filter(({ entries }) => entries.length)
-    .map(({ category, entries }) => [
-      { label: category, type: 'label' as const },
-      ...entries.map(entry => ({ label: entry.name, value: entry.name }))
-    ])
+    .map(({ category, entries }) => ({
+      type: 'group' as const,
+      label: category,
+      items: entries.map(entry => ({ label: entry.name, value: entry.name }))
+    }))
 }
 
-const items = computed<FontItem[][]>(() => {
+const items = computed<FontEntry[]>(() => {
   if (query.value.trim()) {
     return group(results.value.map(font => ({ name: font.name, category: categoryOf(font.category) })))
   }
@@ -109,7 +119,7 @@ const items = computed<FontItem[][]>(() => {
     curated.unshift({ name: applied.value, category: 'Sans' })
   }
   return [
-    ...(props.inherit ? [[{ label: 'Inherit', value: 'inherit' }]] : []),
+    ...(props.inherit ? [{ label: 'Inherit', value: 'inherit' }] : []),
     ...group(curated)
   ]
 })
@@ -129,20 +139,21 @@ function faceOf(value?: string) {
 </script>
 
 <template>
-  <USelectMenu
-    v-model="selected"
+  <USelect
     v-model:open="open"
-    v-model:search-term="query"
+    v-model:query="query"
+    :model-value="selected"
     :items="items"
-    value-key="value"
-    ignore-filter
+    :filter="false"
     :content="content"
-    :filter="{ placeholder: 'Search Google Fonts…', icon: appConfig.ui.icons.search }"
+    :input="{ placeholder: 'Search Google Fonts…', icon: appConfig.ui.icons.search }"
     :aria-label="ariaLabel"
     size="sm"
     class="w-full"
-    :ui="{ content: 'w-(--reka-combobox-trigger-width)' }"
+    :ui="{ content: 'w-(--anchor-width)' }"
+    @update:model-value="value => value && (selected = value)"
     @highlight="onHighlight"
+    @open-change="onOpenChange"
   >
     <!-- No inline face on the trigger: the panel already renders in the body
          font, so the name inherits it. -->
@@ -165,5 +176,5 @@ function faceOf(value?: string) {
     <template #empty>
       {{ empty }}
     </template>
-  </USelectMenu>
+  </USelect>
 </template>

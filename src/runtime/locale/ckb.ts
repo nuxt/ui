@@ -207,11 +207,13 @@ export default defineLocale<Messages>({
       close: 'داخستن',
       toggle: 'گۆڕین'
     },
-    selectMenu: {
-      create: 'زیادکردنی "{label}"',
+    select: {
+      clear: 'سڕینەوە',
       filterPlaceholder: 'گەڕان…',
+      loading: 'بارکردن',
       noData: 'هیچ داتایەک نییە',
-      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
+      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
+      results: '{count} ئەنجام'
     },
     skeleton: {
       label: 'بارکردن'

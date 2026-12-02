@@ -5,7 +5,7 @@ import type { ComponentConfig, ComponentThemeConfig, TVTheme, VariantProps } fro
 import type { ThemeDefaultVariants } from '../../src/runtime/types/theme'
 import { colorVariant, defineTheme, extendTheme } from '../../src/runtime/utils/theme'
 import buttonTheme from '../../src/runtime/theme/button'
-import selectTheme from '../../src/runtime/theme/select'
+import textareaTheme from '../../src/runtime/theme/textarea'
 import navigationMenuTheme from '../../src/runtime/theme/navigation-menu'
 import stepsTheme from '../../src/runtime/theme/prose/steps'
 import pageCardTheme from '../../src/runtime/theme/page-card'
@@ -814,11 +814,11 @@ describe('tv theme sources', () => {
   })
 
   it('takes an extended theme source', () => {
-    const ui = tv(selectTheme)({ variant: 'soft', position: 'item-aligned' })
+    const ui = tv(textareaTheme)({ variant: 'soft', autoresize: true })
 
-    expect(ui.content()).toContain('origin-(--reka-select-content-transform-origin)')
+    expect(ui.base()).toContain('resize-none')
     expectTypeOf(ui.leadingIcon).toBeFunction()
-    expectTypeOf(selectTheme.defaultVariants.variant).toEqualTypeOf<'outline' | 'soft' | 'subtle' | 'ghost' | 'none'>()
+    expectTypeOf(textareaTheme.defaultVariants.variant).toEqualTypeOf<'outline' | 'soft' | 'subtle' | 'ghost' | 'none'>()
   })
 
   // Like `app.config.ui`

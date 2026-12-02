@@ -39,10 +39,10 @@ const file = ref<File | null>(null)
 
       <div class="grid grid-cols-2 gap-3">
         <UFormField label="Severity">
-          <USelect v-model="severity" :items="severities" :content="{ position: 'item-aligned' }" class="w-full" />
+          <USelect v-model="severity" :items="severities" :content="{ alignItemWithTrigger: true }" class="w-full" />
         </UFormField>
         <UFormField label="Component">
-          <USelect v-model="component" :items="components" :content="{ position: 'item-aligned' }" class="w-full" />
+          <USelect v-model="component" :items="components" :content="{ alignItemWithTrigger: true }" class="w-full" />
         </UFormField>
       </div>
 

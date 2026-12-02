@@ -206,11 +206,13 @@ export default defineLocale<Messages>({
       close: 'Zavřít',
       toggle: 'Přepnout'
     },
-    selectMenu: {
-      create: 'Vytvořit "{label}"',
+    select: {
+      clear: 'Vymazat',
       filterPlaceholder: 'Hledat…',
+      loading: 'Načítání',
       noData: 'Žádná data',
-      noMatch: 'Žádná shoda'
+      noMatch: 'Žádná shoda',
+      results: 'Výsledky: {count}'
     },
     skeleton: {
       label: 'načítání'
