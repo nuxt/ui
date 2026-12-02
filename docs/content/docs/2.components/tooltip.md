@@ -32,14 +32,6 @@ slots:
 :u-button{label="Open" color="neutral" variant="subtle"}
 ::
 
-::warning
-Make sure to wrap your app with the [`App`](/docs/components/app) component which uses the [`TooltipProvider`](https://reka-ui.com/docs/components/tooltip#provider) component from Reka UI.
-::
-
-::tip{to="/docs/components/app#props"}
-You can check the `App` component `tooltip` prop to see how to configure the Tooltip globally.
-::
-
 ### Text
 
 Use the `text` prop to set the content of the Tooltip.
@@ -88,7 +80,7 @@ You can use special keys like `meta` that displays as `⌘` on macOS and `Ctrl` 
 
 ### Delay
 
-Use the `delay-duration` prop to change the delay before the Tooltip appears. For example, you can make it appear instantly by setting it to `0`.
+Use the `delay` prop to change the delay before the Tooltip appears. For example, you can make it appear instantly by setting it to `0`. While another tooltip is open, or was a moment ago, the next one opens at once.
 
 ::component-code
 ---
@@ -96,7 +88,7 @@ prettier: true
 ignore:
   - text
 props:
-  delayDuration: 0
+  delay: 0
   text: 'Open on GitHub'
 slots:
   default: |
@@ -108,7 +100,7 @@ slots:
 ::
 
 ::tip
-This can be configured globally through the `tooltip.delayDuration` option in the [`App`](/docs/components/app) component.
+This can be configured globally through the `tooltip.delay` default in your `app.config.ts` or `<UTheme :props>`.
 ::
 
 ### Content
@@ -116,7 +108,7 @@ This can be configured globally through the `tooltip.delayDuration` option in th
 Use the `content` prop to control how the Tooltip content is rendered, like its `align` or `side` for example.
 
 ::tip
-This can be configured globally through the `tooltip.content` option in the [`App`](/docs/components/app) component.
+This can be configured globally through the `tooltip.content` default in your `app.config.ts` or `<UTheme :props>`.
 ::
 
 ::component-code
@@ -210,7 +202,7 @@ In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcu
 
 ### With following cursor
 
-You can make the Tooltip follow the cursor when hovering over an element using the [`reference`](https://reka-ui.com/docs/components/tooltip#trigger) prop:
+You can make the Tooltip follow the cursor when hovering over an element using the `anchor` of the `content` prop:
 
 ::component-example
 ---

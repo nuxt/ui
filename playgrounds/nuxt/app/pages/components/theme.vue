@@ -79,7 +79,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
         Nested <code>&lt;UTheme&gt;</code>: outer sets tooltip globally, inner only overrides button — both compose
       </p>
 
-      <UTheme :props="{ button: { color, variant, size }, tooltip: { delayDuration: 0, arrow: true } }">
+      <UTheme :props="{ button: { color, variant, size }, tooltip: { delay: 0, arrow: true } }">
         <div class="flex items-center gap-2">
           <UTooltip text="Outer tooltip (instant + arrow)">
             <UButton label="Outer" />

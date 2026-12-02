@@ -159,7 +159,7 @@ function onChange(value: any) {
       <UTooltip
         v-if="!!props.tooltip"
         :text="thumbs > 1 ? String(sliderValue?.[thumb - 1]) : String(sliderValue)"
-        disable-closing-trigger
+        :close-on-press="false"
         v-bind="(typeof props.tooltip === 'object' ? props.tooltip : {})"
       >
         <SliderThumb data-slot="slider-thumb" :class="ui.thumb({ class: props.ui?.thumb })" v-bind="{ ...(thumbs === 1 ? pick($attrs, thumbAttrs) : {}), ...ariaAttrs }" :aria-label="thumbLabel(thumb - 1)" />
