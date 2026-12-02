@@ -1,4 +1,5 @@
-import { h, ref, computed, readonly } from 'vue'
+import { h, ref, computed, readonly, createSSRApp } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { flushPromises } from '@vue/test-utils'
@@ -836,5 +837,27 @@ describe('Table', () => {
     expect(renderCell).not.toHaveBeenCalled()
 
     wrapper.unmount()
+  })
+
+  it.each([
+    ['header', { id: 'a', header: '' }],
+    ['footer', { id: 'a', header: 'A', footer: '' }]
+  ])('hydrates a column with an empty %s without mismatch', async (_, column) => {
+    const render = () => h(Table as any, { columns: [column] })
+    const container = document.createElement('div')
+    container.innerHTML = await renderToString(createSSRApp({ render }))
+
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const app = createSSRApp({ render })
+    app.mount(container)
+
+    const messages = [...warn.mock.calls, ...error.mock.calls].flat().join(' ')
+    app.unmount()
+    warn.mockRestore()
+    error.mockRestore()
+
+    // Vue only logs a hydration mismatch once per process, run these in isolation when debugging.
+    expect(messages).not.toMatch(/hydration/i)
   })
 })
