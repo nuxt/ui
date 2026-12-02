@@ -113,7 +113,7 @@ async function onSubmit() {
 
 Use the `v-model:queue` directive to queue the messages submitted while the chat is `submitted` or `streaming` instead of ignoring them. They show in a panel attached above the prompt, where the user can send one now, put it back in the prompt to edit it, or remove it. The `send` event is emitted when one is picked to be sent now, after it moved to the front of the queue. While the prompt holds a message to queue, a [ChatPromptSubmit](/docs/components/chat-prompt-submit) inside it queues the message instead of stopping the response.
 
-When the app keeps the queue, like the AI SDK does, pass it to the `queue` prop without `v-model`. The prompt then leaves it untouched: it emits `submit` while the chat is busy, `send` when one is picked to be sent now and `remove` when one is removed or put back in the prompt. The items can be messages from the AI SDK, the prompt lists their text.
+When the app keeps the queue, like the AI SDK does, pass it to the `queue` prop without `v-model`. The prompt then leaves it untouched: it emits `submit` while the chat is busy, `send` when one is picked to be sent now and `remove` when one is removed or put back in the prompt. The items can be messages from the AI SDK, the prompt lists their text. Check the **With the AI SDK queue** example.
 
 ::component-example
 ---
@@ -123,7 +123,7 @@ name: 'chat-prompt-queue-example'
 ::
 
 ::tip{to="#with-queued-messages"}
-Check the **With queued messages** example to use the queue of the AI SDK.
+Sending the queued messages is up to you, check the **With queued messages** example for a recipe with the AI SDK.
 ::
 
 ## Examples
@@ -185,9 +185,126 @@ async function onSubmit() {
 </template>
 ```
 
-### With queued messages :badge{label="Soon" class="align-text-top"}
+### With queued messages :badge{label="4.13+" class="align-text-top"}
 
-By default, calling `sendMessage` during a response starts a second request next to the current one, and with `status`, `UChatPrompt` ignores submits while the chat is `submitted` or `streaming`. Enable the experimental `experimental_queue` option of `useChat` so the chat holds these messages and sends them one at a time, then pass them to the `queue` prop: the prompt emits `submit` as usual, `send` when one is picked to be sent now and `remove` when one is removed or put back in the prompt.
+The AI SDK doesn't queue messages: calling `sendMessage` during a response starts a second request next to the current one. With `status`, `UChatPrompt` ignores submits while the chat is `submitted` or `streaming`. Bind `v-model:queue` to keep them instead: the prompt lists the queued messages in a panel above it, where the user can send one now, edit it or remove it, and you send the next one once the chat is `ready` again.
+
+::framework-only
+#nuxt
+```vue
+<script setup lang="ts">
+import type { ChatPromptQueueItem } from '@nuxt/ui'
+import { useChat } from '@ai-sdk/vue'
+
+const input = ref('')
+const queue = ref<ChatPromptQueueItem[]>([])
+
+const { status, sendMessage, regenerate, stop } = useChat()
+
+function onSubmit() {
+  sendMessage({ text: input.value })
+  input.value = ''
+}
+
+function sendNext() {
+  const item = queue.value.shift()
+  if (item) {
+    sendMessage({ text: item.text })
+  }
+}
+
+watch(status, (value) => {
+  if (value === 'ready') {
+    sendNext()
+  }
+})
+
+// The message picked to be sent now is at the front of the queue
+function onSend() {
+  if (status.value === 'submitted' || status.value === 'streaming') {
+    stop()
+  } else {
+    sendNext()
+  }
+}
+</script>
+
+<template>
+  <UChatPrompt
+    v-model="input"
+    v-model:queue="queue"
+    :status="status"
+    @submit="onSubmit"
+    @send="onSend"
+  >
+    <UChatPromptSubmit :status="status" @stop="stop()" @reload="regenerate()" />
+  </UChatPrompt>
+</template>
+```
+
+#vue
+```vue
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import type { ChatPromptQueueItem } from '@nuxt/ui'
+import { useChat } from '@ai-sdk/vue'
+
+const input = ref('')
+const queue = ref<ChatPromptQueueItem[]>([])
+
+const { status, sendMessage, regenerate, stop } = useChat()
+
+function onSubmit() {
+  sendMessage({ text: input.value })
+  input.value = ''
+}
+
+function sendNext() {
+  const item = queue.value.shift()
+  if (item) {
+    sendMessage({ text: item.text })
+  }
+}
+
+watch(status, (value) => {
+  if (value === 'ready') {
+    sendNext()
+  }
+})
+
+// The message picked to be sent now is at the front of the queue
+function onSend() {
+  if (status.value === 'submitted' || status.value === 'streaming') {
+    stop()
+  } else {
+    sendNext()
+  }
+}
+</script>
+
+<template>
+  <UChatPrompt
+    v-model="input"
+    v-model:queue="queue"
+    :status="status"
+    @submit="onSubmit"
+    @send="onSend"
+  >
+    <UChatPromptSubmit :status="status" @stop="stop()" @reload="regenerate()" />
+  </UChatPrompt>
+</template>
+```
+::
+
+After an `error`, the queue waits until the user sends a new message or reloads the failed response. Stopping the response sends the next queued message right away.
+
+::note
+With [tool approval](/docs/components/chat-tool#with-approval-flow), a response waiting for the user's answer is `ready` too. Skip `sendNext` while the last message has a part in the `approval-requested` state, a new message would leave the approval unanswered.
+::
+
+### With the AI SDK queue :badge{label="Soon" class="align-text-top"}
+
+Instead of keeping the queue yourself, enable the experimental `experimental_queue` option of `useChat` so the chat holds the messages sent during a response and sends them one at a time. Pass them to the `queue` prop: the prompt emits `submit` as usual, `send` when one is picked to be sent now and `remove` when one is removed or put back in the prompt.
 
 ::framework-only
 #nuxt
