@@ -24,6 +24,16 @@ export interface ToasterProps {
    */
   max?: number
   /**
+   * How long toasts show, in milliseconds, unless they set their own `duration`. `0` keeps them until closed.
+   * @defaultValue 5000
+   */
+  duration?: number
+  /**
+   * The key that moves focus into the toasts and back. `null` turns it off.
+   * @defaultValue 'F6'
+   */
+  shortcut?: string | null
+  /**
    * The label of the region for screen readers.
    * @defaultValue t('toaster.viewport', { hotkey: 'F6' })
    */
@@ -42,11 +52,11 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { ToastRegion } from '@ui-sdk/vue/toast'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import { toasters } from '../composables/useToast'
+import { toasters, toastDefaults } from '../composables/useToast'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import UToast from './Toast.vue'
@@ -64,6 +74,10 @@ defineOptions({ inheritAttrs: false })
 const props = useComponentProps('toaster', _props, theme)
 
 const { t } = useLocale()
+
+watchEffect(() => {
+  toastDefaults.duration = props.duration
+})
 const overrides = useComponentOverrides((ui: Toaster['AppConfig']['ui']) => ui.toaster)
 
 // One region per position in use: toasts without a position show at the Toaster's
@@ -88,7 +102,8 @@ const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
     :max-visible="props.max"
     :expanded="props.expand"
     :pending-announcement="t('button.pending')"
-    :aria-label="props.label ?? t('toaster.viewport', { hotkey: 'F6' })"
+    :shortcut="props.shortcut"
+    :aria-label="props.label ?? t('toaster.viewport', { hotkey: props.shortcut ?? 'F6' })"
     v-bind="$attrs"
     :class="styles.region({ class: [props.ui?.region, props.class] })"
   >

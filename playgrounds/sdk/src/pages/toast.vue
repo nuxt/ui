@@ -6,7 +6,8 @@ import { toaster } from '../toaster'
 const positions: ToastPosition[] = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right']
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'] as const
 
-const { toasts, add, update, remove, clear, promise } = useToast()
+const toast = useToast()
+const { toasts, add, update, remove, clear, promise } = toast
 
 const count = ref(0)
 const last = computed(() => toasts.value[toasts.value.length - 1])
@@ -109,10 +110,25 @@ function addPromise(fail = false) {
     />
   </Example>
 
-  <Example title="Duration and type" description="duration: 0 stays until closed. type: 'foreground' interrupts screen readers.">
+  <Example title="Duration and priority" description="duration: 0 stays until closed. priority: 'assertive' interrupts screen readers.">
     <UButton label="1 second" color="neutral" variant="outline" @click="addToast({ duration: 1000 })" />
     <UButton label="Sticky" color="neutral" variant="outline" @click="addToast({ duration: 0 })" />
-    <UButton label="Foreground" color="neutral" variant="outline" @click="addToast({ type: 'foreground', color: 'error', title: 'Connection lost' })" />
+    <UButton label="Assertive" color="neutral" variant="outline" @click="addToast({ priority: 'assertive', title: 'Connection lost' })" />
+  </Example>
+
+  <Example title="Types" description="The type sets data-type, and the color and icon the toast doesn't set. A loading toast stays.">
+    <UButton
+      v-for="type in (['success', 'info', 'warning', 'error', 'loading'] as const)"
+      :key="type"
+      :label="type"
+      color="neutral"
+      variant="outline"
+      @click="toast[type](type)"
+    />
+  </Example>
+
+  <Example title="Async action" description="An action that returns a promise keeps the toast open and the button loading.">
+    <UButton label="Undo" color="neutral" variant="outline" @click="add({ title: 'Archived', actions: [{ label: 'Undo', onClick: () => new Promise(resolve => setTimeout(resolve, 1500)) }] })" />
   </Example>
 
   <Example title="Promise" description="One toast that follows a Promise for 2 seconds.">

@@ -1,7 +1,6 @@
-import type { Toaster, ToastData, ToastOptions } from '@ui-sdk/vue/toast'
+import type { Toaster, ToastData, ToastDismissDetails, ToastOptions } from '@ui-sdk/vue/toast'
 import { shallowReactive, shallowRef } from 'vue'
 import { createToaster, toast as sharedToaster } from '@ui-sdk/vue/toast'
-import { useAppConfig } from '#imports'
 import type { ToastProps } from '../components/Toast.vue'
 
 export type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
@@ -13,6 +12,8 @@ export interface Toast extends ToastProps {
    */
   'position'?: ToastPosition
   'onClick'?: (toast: Toast) => void
+  /** Runs when the toast closes, with why. `details.cancel()` keeps it open. */
+  'onDismiss'?: (details: ToastDismissDetails) => void
   /** Runs when the toast closes. */
   'onUpdate:open'?: (open: boolean) => void
 }
@@ -33,6 +34,12 @@ export interface ToastPromiseOptions<T> {
    */
   error?: ToastPromiseState | ((error: unknown) => ToastPromiseState)
 }
+
+/**
+ * The defaults `<UToaster>` sets for every toast.
+ * @internal
+ */
+export const toastDefaults = shallowReactive<{ duration?: number }>({})
 
 export interface UseToastOptions {
   /** Where the toasts of this composable show, unless a toast sets its own `position`. */
@@ -76,15 +83,24 @@ function ownerOf(id: string | number) {
 
 // The fields UI SDK's queue knows, the rest of a toast rides in its `data` for `UToast` to render
 function toOptions(toast: Partial<Toast>): ToastOptions<any> {
-  const { id, title, description, duration, type, position: _position, 'onUpdate:open': onUpdateOpen, ...data } = toast
+  const { id, title, description, duration, type, priority, position: _position, 'onUpdate:open': onUpdateOpen, onDismiss, ...data } = toast
+  const time = duration ?? toastDefaults.duration
   return {
     ...(id !== undefined && { id: String(id) }),
     ...(title !== undefined && { title: typeof title === 'function' ? title() : title }),
     ...(description !== undefined && { description: typeof description === 'function' ? description() : description }),
-    ...(duration !== undefined && { duration: duration === 0 ? Infinity : duration }),
-    ...(type !== undefined && { priority: type === 'foreground' ? 'assertive' : 'polite' }),
-    ...(onUpdateOpen && { onDismiss: () => onUpdateOpen(false) }),
-    data
+    ...(time !== undefined && { duration: time === 0 ? Infinity : time }),
+    ...(type !== undefined && { type }),
+    ...(priority !== undefined && { priority }),
+    ...((onUpdateOpen || onDismiss) && {
+      onDismiss: (details: ToastDismissDetails) => {
+        onDismiss?.(details)
+        if (!details.canceled) {
+          onUpdateOpen?.(false)
+        }
+      }
+    }),
+    data: { ...data, type }
   }
 }
 
@@ -92,8 +108,6 @@ function toOptions(toast: Partial<Toast>): ToastOptions<any> {
  * Shows toasts through UI SDK's toast queues, which `<UToaster>` renders.
  */
 export function useToast(options: UseToastOptions = {}) {
-  const appConfig = useAppConfig()
-
   function add(toast: Partial<Toast>): Toast {
     const toaster = toasterFor(toast.position ?? options.position)
     const id = toaster(toOptions(toast))
@@ -122,7 +136,7 @@ export function useToast(options: UseToastOptions = {}) {
 
   function promise<T>(promise: Promise<T>, options: ToastPromiseOptions<T>): Promise<T> {
     const loading = resolveState(options.loading)
-    const { id } = add({ icon: appConfig.ui.icons.loading, duration: 0, ...loading, ui: { ...loading.ui, icon: ['animate-spin', loading.ui?.icon] as any } })
+    const { id } = add({ type: 'loading', duration: 0, ...loading })
 
     function settle(state: ToastPromiseOptions<T>['success' | 'error'], value: any) {
       if (state === undefined) {
@@ -130,7 +144,8 @@ export function useToast(options: UseToastOptions = {}) {
         return
       }
       const resolved = resolveState(typeof state === 'function' ? state(value) : state)
-      update(id, { icon: undefined, ui: loading.ui, duration: undefined, ...resolved, ...(resolved.duration === undefined && { duration: 5000 }) })
+      const type = state === options.error ? 'error' : 'success'
+      update(id, { icon: undefined, ...resolved, type: resolved.type ?? type, duration: resolved.duration ?? 5000 })
     }
 
     promise.then(value => settle(options.success, value), (error) => {
@@ -140,9 +155,17 @@ export function useToast(options: UseToastOptions = {}) {
     return promise
   }
 
+  // UI SDK's shortcuts, which set the type
+  const typed = (type: NonNullable<Toast['type']>) => (title: string, toast: Omit<Partial<Toast>, 'title' | 'type'> = {}) => add({ ...toast, title, type })
+
   return {
     toasts,
     add,
+    success: typed('success'),
+    info: typed('info'),
+    warning: typed('warning'),
+    error: typed('error'),
+    loading: typed('loading'),
     update,
     remove,
     clear,

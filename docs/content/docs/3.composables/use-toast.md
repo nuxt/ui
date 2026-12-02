@@ -13,13 +13,10 @@ name: 'use-toast-example'
 ---
 ::
 
-- The `useToast` composable uses Nuxt's `useState` to manage the toast state, ensuring reactivity across your application.
-- A maximum of 5 toasts are displayed at a time by default. When adding a new toast that would exceed this limit, the oldest toast is automatically removed. Change it with the `toaster.max` prop on the [`App`](/docs/components/app#props) component.
-- When removing a toast, there's a 200ms delay before it's actually removed from the state, allowing for exit animations.
-
-::warning
-Make sure to wrap your app with the [`App`](/docs/components/app) component which uses our [`Toaster`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/Toaster.vue) component which uses the [`ToastProvider`](https://reka-ui.com/docs/components/toast#provider) component from Reka UI.
-::
+- Toasts live in [UI SDK](https://ui-sdk.dev/docs/vue/components/toast)'s toast queues, one per position, and `<UToaster />` renders them. Add it once in your `app.vue`.
+- Three toasts show at a time by default, the others wait with their timers stopped. Change it with the `max` prop of `UToaster`.
+- Timers pause while the pointer or focus is in the toasts, and while the page is hidden or its window inactive. F6 moves focus to the newest toast and back.
+- Pass a `position` to `useToast({ position })` for every toast it adds, or to a single toast.
 
 ::tip{to="/docs/components/toast"}
 Learn how to customize the appearance and behavior of toasts in the **Toast** component documentation.
@@ -49,10 +46,6 @@ Adds a new toast notification.
       ::field-group
         ::field{name="id" type="string | number"}
         A unique identifier for the toast. If not provided, a unique id is generated. Reusing an existing id merges into that toast instead of adding a new one.
-        ::
-
-        ::field{name="open" type="boolean"}
-        Whether the toast is open. Defaults to `true`.
         ::
 
         ::field{name="title" type="string | VNode | (() => VNode)"}
@@ -91,12 +84,8 @@ Adds a new toast notification.
         The actions displayed in the toast. See [Button](/docs/components/button#props).
         ::
 
-        ::field{name="progress" type="boolean | Pick<ProgressProps, 'color' | 'ui'>"}
-        Customize or hide the progress bar (with `false` value). Defaults to `true`.
-        ::
-
         ::field{name="duration" type="number"}
-        The duration in milliseconds before the toast auto-closes. Defaults to `5000`. Set to `0` to keep the toast open until it's manually closed. Can also be set globally on the [`App`](/docs/components/app) component.
+        The duration in milliseconds before the toast auto-closes. Defaults to `5000`. Set to `0` to keep the toast open until it's manually closed. Can also be set for every toast with the `duration` prop of `UToaster`.
         ::
 
         ::field{name="onClick" type="(toast: Toast) => void"}
@@ -107,12 +96,20 @@ Adds a new toast notification.
         A callback function invoked when the toast open state changes. Useful to perform an action when the toast closes (expired or dismissed).
         ::
 
-        ::field{name="type" type="'foreground' | 'background'"}
-        How assistive technologies announce the toast. Use `background` for toasts that aren't the result of a direct user action.
+        ::field{name="onDismiss" type="(details: ToastDismissDetails) => void"}
+        A callback invoked when the toast closes, with why in `details.reason` (`timeout`, `close-press`, `swipe`, `escape-key`). Calling `details.cancel()` keeps it open.
         ::
 
-        ::field{name="as" type="any"}
-        The element or component the toast renders as. Defaults to `li`.
+        ::field{name="type" type="'default' | 'success' | 'info' | 'warning' | 'error' | 'loading'"}
+        What the toast is about. Sets `data-type`, and the color and icon when they aren't given. A `loading` toast stays until it's updated. Errors are announced right away.
+        ::
+
+        ::field{name="priority" type="'assertive' | 'polite'"}
+        How screen readers announce the toast: `assertive` interrupts, `polite` waits for a pause.
+        ::
+
+        ::field{name="position" type="'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'"}
+        Where the toast shows. Defaults to the `position` given to `useToast`, then to the one of `UToaster`.
         ::
       ::
     ::
@@ -134,6 +131,12 @@ function showToast() {
 }
 </script>
 ```
+
+### success(), info(), warning(), error(), loading()
+
+`success(title: string, toast?: Partial<Toast>): Toast`{lang="ts-type"}
+
+Shortcuts that add a toast with its `type` set, like `toast.success('Saved')`.
 
 ### update()
 

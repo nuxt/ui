@@ -15,9 +15,14 @@ export interface ToastProps {
   title?: StringOrVNode
   description?: StringOrVNode
   /**
-   * How screen readers announce it: `foreground` interrupts, `background` waits for a pause.
+   * What the toast is about. Sets `data-type`, and the color and icon when they aren't given. A `loading` toast stays until it's updated.
+   * @defaultValue 'default'
    */
-  type?: 'foreground' | 'background'
+  type?: 'default' | 'success' | 'info' | 'warning' | 'error' | 'loading'
+  /**
+   * How screen readers announce it: `assertive` interrupts, `polite` waits for a pause. Errors are assertive by default.
+   */
+  priority?: 'assertive' | 'polite'
   /**
    * @IconifyIcon
    */
@@ -106,9 +111,16 @@ function runAction(onClick: ButtonProps['onClick'], event: Event | undefined) {
   return Promise.all(handlers.map(handler => handler(event as MouseEvent, { source: 'programmatic' })))
 }
 
+// The type gives a color and an icon the toast doesn't set
+const TYPE_COLORS = { success: 'success', info: 'info', warning: 'warning', error: 'error' } as const
+// eslint-disable-next-line vue/no-dupe-keys
+const color = computed(() => props.color ?? (props.type && props.type in TYPE_COLORS ? TYPE_COLORS[props.type as keyof typeof TYPE_COLORS] : undefined))
+// eslint-disable-next-line vue/no-dupe-keys
+const icon = computed(() => props.icon ?? (props.type && props.type !== 'default' ? appConfig.ui.icons[props.type] : undefined))
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
-  color: props.color,
+  color: color.value,
   orientation: props.orientation,
   title: !!props.title || !!slots.title
 }))
@@ -118,7 +130,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   <ToastRoot :data-orientation="props.orientation" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot name="leading" :ui="ui">
       <UAvatar v-if="props.avatar" size="2xl" v-bind="props.avatar" data-slot="toast-avatar" :class="ui.avatar({ class: props.ui?.avatar })" />
-      <UIcon v-else-if="props.icon" :name="props.icon" data-slot="toast-icon" :class="ui.icon({ class: props.ui?.icon })" />
+      <UIcon v-else-if="icon" :name="icon" data-slot="toast-icon" :class="ui.icon({ class: [props.type === 'loading' && 'animate-spin', props.ui?.icon] })" />
     </slot>
 
     <div data-slot="toast-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
@@ -149,8 +161,8 @@ const ui = computed(() => tv(theme, overrides.value)({
             :dismiss="closeOnClick ?? true"
             @action="(event: Event | undefined) => runAction(onClick, event)"
           >
-            <template #render="{ props: actionProps }">
-              <UButton size="xs" :color="props.color" v-bind="{ ...action, ...actionProps }" />
+            <template #render="{ props: actionProps, state: actionState }">
+              <UButton size="xs" :color="color" :loading="actionState.pending" v-bind="{ ...action, ...actionProps }" />
             </template>
             {{ action.label }}
           </ToastAction>
@@ -167,8 +179,8 @@ const ui = computed(() => tv(theme, overrides.value)({
             :dismiss="closeOnClick ?? true"
             @action="(event: Event | undefined) => runAction(onClick, event)"
           >
-            <template #render="{ props: actionProps }">
-              <UButton size="xs" :color="props.color" v-bind="{ ...action, ...actionProps }" />
+            <template #render="{ props: actionProps, state: actionState }">
+              <UButton size="xs" :color="color" :loading="actionState.pending" v-bind="{ ...action, ...actionProps }" />
             </template>
             {{ action.label }}
           </ToastAction>

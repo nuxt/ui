@@ -33,9 +33,10 @@ describe('useToast', () => {
       expect(find(id)?.duration).toBe(Infinity)
     })
 
-    it('maps `type` to how screen readers announce it', () => {
-      expect(find(toast.add({ title: 'A', type: 'foreground' }).id)?.priority).toBe('assertive')
-      expect(find(toast.add({ title: 'B', type: 'background' }).id)?.priority).toBe('polite')
+    it('passes the type and the priority to UI SDK', () => {
+      expect(find(toast.add({ title: 'A', type: 'error' }).id)?.type).toBe('error')
+      expect(find(toast.error('B').id)?.type).toBe('error')
+      expect(find(toast.add({ title: 'C', priority: 'polite' }).id)?.priority).toBe('polite')
     })
   })
 

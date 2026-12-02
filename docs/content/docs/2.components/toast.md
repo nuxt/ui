@@ -203,7 +203,46 @@ name: 'toast-orientation-example'
 ---
 ::
 
+### Type
+
+Pass a `type` field, or use the `success`, `info`, `warning`, `error` and `loading` shortcuts of `useToast`. The type sets the color and the icon when the toast doesn't, and how it's announced: errors right away, the others after a pause. A loading toast stays until it's updated.
+
+```ts
+const toast = useToast()
+
+toast.success('Changes saved')
+toast.error('Upload failed', { description: 'The file is larger than 10 MB.' })
+```
+
+### Async action
+
+An action whose `onClick` returns a promise keeps the toast open and the button loading until it settles. A rejection keeps the toast, so it can be retried.
+
+### Link
+
+Give an action a `to` to render it as a link. It keeps normal link behavior, including opening in a new tab.
+
+### Dismissal
+
+A toast can be swiped toward the side of its position, and toward the end it's aligned to unless it's centered. Escape on a focused toast and its close button dismiss it too. The `onDismiss` field says why, and `details.cancel()` keeps it open.
+
+### Keyboard shortcut
+
+F6 moves focus to the newest toast and back. Use the `shortcut` prop of `UToaster` to use another key, or `null` to turn it off.
+
 ## Examples
+
+### Change global duration
+
+Set the `duration` prop on `UToaster` to change how long every toast shows, in milliseconds.
+
+```vue [app.vue]
+<template>
+  <NuxtPage />
+
+  <UToaster :duration="8000" />
+</template>
+```
 
 ### Change global position
 
