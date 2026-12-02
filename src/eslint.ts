@@ -131,7 +131,7 @@ const BLOCK_AXIS = [
   '(?:^|:)!?-?size-',
   '(?:^|:)!?-?(?:scroll-)?[mp][tb]-',
   '(?:^|:)!?-?(?:top|bottom)-',
-  '(?:^|:)!?(?:border|rounded)-[tb](?:-|$)',
+  '(?:^|:)!?(?:border|rounded)-[tb](?:-|!?$)',
   // `left-1/2 -translate-x-1/2` centers: as `inset-s-1/2` it drifts off center in RTL
   '(?:^|:)!?-?(?:left|right)-1/2!?$'
 ]
