@@ -546,12 +546,13 @@ function onInputUpdate(value: string, open: boolean, modelValue: unknown) {
     return
   }
 
+  inputValue.value = value
+
   // While closed, reka resets the input to the label of the selected item, which isn't a search.
   if (!open && value && value === displayValue(modelValue as GetItemValue<T, VK, ExcludeItem>)) {
     return
   }
 
-  inputValue.value = value
   setSearchTerm(value)
 }
 
