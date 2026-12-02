@@ -80,6 +80,12 @@ const overrides = useComponentOverrides((ui: EditorDragHandle['AppConfig']['ui']
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
+// `root` styles the drag handle itself, it must not reach the button's own `root`
+const buttonUi = computed(() => {
+  const { root: _root, ...rest } = transformUI(ui.value, props.ui)
+  return rest
+})
+
 const floatingUIOptions = computed(() => defu(props.options, {
   strategy: 'absolute' as Strategy,
   placement: 'left-start' as Placement,
@@ -167,7 +173,7 @@ function onClick() {
         }"
         data-slot="editor-drag-handle-handle"
         :class="ui.handle({ class: [props.ui?.handle, props.class] })"
-        :ui="transformUI(ui, props.ui)"
+        :ui="buttonUi"
       />
     </slot>
   </DragHandle>

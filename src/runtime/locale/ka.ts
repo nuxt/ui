@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'ნავიგაციის ბილიკი'
     },
+    button: {
+      pending: 'Იტვირთება'
+    },
     calendar: {
       label: 'მოვლენის თარიღი',
       monthPicker: 'თვის ამრჩევი',

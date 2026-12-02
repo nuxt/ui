@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'brødsmulesti'
     },
+    button: {
+      pending: 'Laster inn'
+    },
     calendar: {
       label: 'Hendelsesdato',
       monthPicker: 'Månedsvelger',

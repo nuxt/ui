@@ -48,7 +48,7 @@ describe('ChatAttachment', () => {
       props: { ...props, removable: true }
     })
 
-    const button = wrapper.find('[data-slot="chat-attachment-remove"]')
+    const button = wrapper.find('button[aria-label="Remove report.pdf"]')
     expect(button.attributes('aria-label')).toBe('Remove report.pdf')
 
     await button.trigger('click')

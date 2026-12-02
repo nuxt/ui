@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'drobtinice'
     },
+    button: {
+      pending: 'Nalaganje'
+    },
     calendar: {
       label: 'Datum dogodka',
       monthPicker: 'Izbira meseca',

@@ -64,7 +64,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
 
       <UTheme
         :props="{ button: { color, variant } }"
-        :ui="{ button: { base: 'font-bold rounded-full' } }"
+        :ui="{ button: { root: 'font-bold rounded-full' } }"
       >
         <div class="flex items-center gap-2">
           <UButton label="Styled + themed" />

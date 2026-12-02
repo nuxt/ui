@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'навигациялык жол'
     },
+    button: {
+      pending: 'Жүктөлүүдө'
+    },
     calendar: {
       label: 'Иш-чаранын күнү',
       monthPicker: 'Айды тандоо',

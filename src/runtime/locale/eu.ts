@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'nabigazio-bidea'
     },
+    button: {
+      pending: 'Kargatzen'
+    },
     calendar: {
       label: 'Gertaeraren data',
       monthPicker: 'Hilabete-hautatzailea',

@@ -20,6 +20,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'مسار التنقل'
     },
+    button: {
+      pending: 'جارٍ التحميل'
+    },
     calendar: {
       label: 'تاريخ الحدث',
       monthPicker: 'منتقي الشهر',

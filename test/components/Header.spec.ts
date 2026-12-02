@@ -52,7 +52,7 @@ describe('Header', () => {
 
     expect(wrapper.findComponent(Modal).exists()).toBe(false)
 
-    await wrapper.find('[data-slot="header-toggle"]').trigger('click')
+    await wrapper.find('button[aria-expanded]').trigger('click')
     await vi.dynamicImportSettled()
 
     expect(wrapper.find('[role="dialog"]').text()).toContain('Body slot')
@@ -60,7 +60,7 @@ describe('Header', () => {
 
   it('sets `aria-expanded` on the toggle', async () => {
     const wrapper = await mountSuspended(Header, { props: { menu: { portal: false } } })
-    const toggle = wrapper.find('[data-slot="header-toggle"]')
+    const toggle = wrapper.find('button[aria-expanded]')
 
     expect(toggle.attributes('aria-expanded')).toBe('false')
 

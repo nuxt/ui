@@ -169,7 +169,7 @@ watch(open, async (isOpen) => {
               label="Copy"
               color="neutral"
               variant="outline"
-              :ui="{ base: 'px-1.5 sm:px-2.5', label: 'hidden sm:inline-flex' }"
+              :ui="{ root: 'px-1.5 sm:px-2.5', label: 'hidden sm:inline-flex' }"
               :disabled="!pane.code"
               @click="copyFile"
             />

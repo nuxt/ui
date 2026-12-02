@@ -6,7 +6,7 @@
       select: { size: 'lg' }
     }"
     :ui="{
-      button: { base: 'rounded-full' },
+      button: { root: 'rounded-full' },
       input: { root: 'rounded-full' },
       select: { trigger: 'rounded-full' }
     }"

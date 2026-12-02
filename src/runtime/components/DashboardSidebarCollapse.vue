@@ -64,7 +64,7 @@ const ui = computed(() => tv(theme, overrides.value)({ side: props.side }))
       'aria-expanded': !sidebarCollapsed,
       ...$attrs
     }"
-    :class="ui.base({ class: [props.ui?.base, props.class] })"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
     @click="collapseSidebar?.(!sidebarCollapsed)"
   />
 </template>

@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'занҷираи навигатсия'
     },
+    button: {
+      pending: 'Боргирӣ'
+    },
     calendar: {
       label: 'Санаи чорабинӣ',
       monthPicker: 'Интихоби моҳ',

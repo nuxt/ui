@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'навігацыйны ланцужок'
     },
+    button: {
+      pending: 'Загрузка'
+    },
     calendar: {
       label: 'Дата падзеі',
       monthPicker: 'Выбар месяца',

@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'навігаційний ланцюжок'
     },
+    button: {
+      pending: 'Завантаження'
+    },
     calendar: {
       label: 'Дата події',
       monthPicker: 'Вибір місяця',

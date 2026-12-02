@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'murupolku'
     },
+    button: {
+      pending: 'Ladataan'
+    },
     calendar: {
       label: 'Tapahtuman päivämäärä',
       monthPicker: 'Kuukausivalitsin',

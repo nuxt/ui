@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'ເສັ້ນທາງນຳທາງ'
     },
+    button: {
+      pending: 'ກຳລັງໂຫຼດ'
+    },
     calendar: {
       label: 'ວັນທີຂອງເຫດການ',
       monthPicker: 'ຕົວເລືອກເດືອນ',

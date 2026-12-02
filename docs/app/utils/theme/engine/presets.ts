@@ -212,7 +212,7 @@ export const presets: ThemePreset[] = [{
     },
     // the radius ladder stops at 0.75rem, the pill has to come from the slot
     components: {
-      button: { slots: { base: 'rounded-full' } }
+      button: { slots: { root: 'rounded-full' } }
     }
   }
 }, {
@@ -235,7 +235,7 @@ export const presets: ThemePreset[] = [{
     },
     // the radius ladder stops at 0.75rem, the pill has to come from the slots
     components: {
-      button: { slots: { base: 'rounded-full' } },
+      button: { slots: { root: 'rounded-full' } },
       input: { slots: { base: 'rounded-full' } },
       select: { slots: { base: 'rounded-full' } },
       inputMenu: { slots: { base: 'rounded-full' } }
@@ -339,7 +339,7 @@ export const presets: ThemePreset[] = [{
     },
     components: {
       // solid actions cast a glow of their own color
-      button: { variants: { variant: { solid: { base: 'shadow-md shadow-accent/30' } } } }
+      button: { variants: { variant: { solid: { root: 'shadow-md shadow-accent/30' } } } }
     }
   }
 }, {

@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'διαδρομή πλοήγησης'
     },
+    button: {
+      pending: 'Φόρτωση'
+    },
     calendar: {
       label: 'Ημερομηνία συμβάντος',
       monthPicker: 'Επιλογέας μήνα',

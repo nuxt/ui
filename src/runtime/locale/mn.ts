@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'навигацийн зам'
     },
+    button: {
+      pending: 'Ачаалж байна'
+    },
     calendar: {
       label: 'Үйл явдлын огноо',
       monthPicker: 'Сар сонгогч',

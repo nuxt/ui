@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'brauðmolaslóð'
     },
+    button: {
+      pending: 'Hleður'
+    },
     calendar: {
       label: 'Dagsetning viðburðar',
       monthPicker: 'Mánaðaval',

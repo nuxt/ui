@@ -20,6 +20,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'פירורי לחם'
     },
+    button: {
+      pending: 'טוען'
+    },
     calendar: {
       label: 'תאריך האירוע',
       monthPicker: 'בורר חודש',

@@ -41,7 +41,7 @@ describe('Theme', () => {
       [
         'with theme applied to button base slot',
       {
-        props: { ui: { button: { label: 'text-[#ff0]', base: 'px-[1.234rem]' } } },
+        props: { ui: { button: { label: 'text-[#ff0]', root: 'px-[1.234rem]' } } },
         slots: { default: () => [h(Button, { label: 'Button' })] }
       } satisfies CaseOptions,
       ['px-[1.234rem]', 'text-[#ff0]']
@@ -49,16 +49,16 @@ describe('Theme', () => {
       [
         'with ui prop taking priority over theme',
       {
-        props: { ui: { button: { label: 'text-[#ff0]', base: 'px-[1.234rem]' } } },
-        slots: { default: () => [h(Button, { label: 'Button', ui: { base: 'px-[2.234rem]' } })] }
+        props: { ui: { button: { label: 'text-[#ff0]', root: 'px-[1.234rem]' } } },
+        slots: { default: () => [h(Button, { label: 'Button', ui: { root: 'px-[2.234rem]' } })] }
       } satisfies CaseOptions,
       ['px-[2.234rem]']
       ],
       [
         'with nested theme overriding outer theme',
       {
-        props: { ui: { button: { label: 'text-[#ff0]', base: 'px-[1.234rem]' } } },
-        slots: { default: () => [h(Theme, { ui: { button: { label: 'text-[#000]', base: 'px-[2.234rem]' } } }, () => [h(Button, { label: 'Button' })])] }
+        props: { ui: { button: { label: 'text-[#ff0]', root: 'px-[1.234rem]' } } },
+        slots: { default: () => [h(Theme, { ui: { button: { label: 'text-[#000]', root: 'px-[2.234rem]' } } }, () => [h(Button, { label: 'Button' })])] }
       } satisfies CaseOptions,
       ['px-[2.234rem]', 'text-[#000]']
       ],
@@ -81,7 +81,7 @@ describe('Theme', () => {
       [
         'with theme applied to multiple component types',
       {
-        props: { ui: { button: { base: 'px-[1.234rem]' }, badge: { base: 'rounded-[1.234rem]' } } },
+        props: { ui: { button: { root: 'px-[1.234rem]' }, badge: { base: 'rounded-[1.234rem]' } } },
         slots: {
           default: () => [
             h(Button, { label: 'Button' }),
@@ -113,7 +113,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'test-theme-class' } }">
+        <Theme :ui="{ button: { root: 'test-theme-class' } }">
           <Button label="Themed" />
         </Theme>
       `
@@ -126,8 +126,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'rounded-full shadow-lg' } }">
-          <Button label="Themed" :ui="{ base: 'rounded-none' }" />
+        <Theme :ui="{ button: { root: 'rounded-full shadow-lg' } }">
+          <Button label="Themed" :ui="{ root: 'rounded-none' }" />
         </Theme>
       `
     })
@@ -142,8 +142,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'rounded-full shadow-lg' } }">
-          <Theme :ui="{ button: { base: 'rounded-xl' } }">
+        <Theme :ui="{ button: { root: 'rounded-full shadow-lg' } }">
+          <Theme :ui="{ button: { root: 'rounded-xl' } }">
             <Button label="Themed" />
           </Theme>
         </Theme>
@@ -160,9 +160,9 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'rounded-full shadow-lg' } }">
-          <Theme :ui="{ button: { base: 'rounded-xl ring-2' } }">
-            <Theme :ui="{ button: { base: 'rounded-none' } }">
+        <Theme :ui="{ button: { root: 'rounded-full shadow-lg' } }">
+          <Theme :ui="{ button: { root: 'rounded-xl ring-2' } }">
+            <Theme :ui="{ button: { root: 'rounded-none' } }">
               <Button label="Themed" />
             </Theme>
           </Theme>
@@ -182,7 +182,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'p-3' } }">
+        <Theme :ui="{ button: { root: 'p-3' } }">
           <Button icon="i-lucide-plus" square />
         </Theme>
       `
@@ -197,8 +197,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'rounded-full' } }">
-          <Theme :variants="{ button: { variant: { soft: { base: 'rounded-xl' } } } }">
+        <Theme :ui="{ button: { root: 'rounded-full' } }">
+          <Theme :variants="{ button: { variant: { soft: { root: 'rounded-xl' } } } }">
             <Button label="Soft" variant="soft" />
           </Theme>
         </Theme>
@@ -214,8 +214,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :props="{ button: { ui: { base: 'rounded-full shadow-lg' } } }">
-          <Button label="Themed" :ui="{ base: 'rounded-none' }" />
+        <Theme :props="{ button: { ui: { root: 'rounded-full shadow-lg' } } }">
+          <Button label="Themed" :ui="{ root: 'rounded-none' }" />
         </Theme>
       `
     })
@@ -229,7 +229,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'shared-theme-class' } }">
+        <Theme :ui="{ button: { root: 'shared-theme-class' } }">
           <Button label="First" />
           <Button label="Second" />
         </Theme>
@@ -247,7 +247,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button, Badge },
       template: `
-        <Theme :ui="{ button: { base: 'button-theme-class' }, badge: { base: 'badge-theme-class' } }">
+        <Theme :ui="{ button: { root: 'button-theme-class' }, badge: { base: 'badge-theme-class' } }">
           <Button label="Themed Button" />
           <Badge label="Themed Badge" />
         </Theme>
@@ -263,7 +263,7 @@ describe('Theme', () => {
       components: { Theme, Button },
       template: `
         <div>
-          <Theme :ui="{ button: { base: 'inside-theme-class' } }">
+          <Theme :ui="{ button: { root: 'inside-theme-class' } }">
             <Button label="Inside" class="inside-btn" />
           </Theme>
           <Button label="Outside" class="outside-btn" />
@@ -276,7 +276,7 @@ describe('Theme', () => {
   })
 
   test('reacts to theme prop changes', async () => {
-    const ui = ref<any>({ button: { base: 'initial-class' } })
+    const ui = ref<any>({ button: { root: 'initial-class' } })
 
     const wrapper = await mountSuspended({
       components: { Theme, Button },
@@ -290,7 +290,7 @@ describe('Theme', () => {
 
     expect(wrapper.find('button').classes()).toContain('initial-class')
 
-    ui.value = { button: { base: 'updated-class' } }
+    ui.value = { button: { root: 'updated-class' } }
     await nextTick()
 
     expect(wrapper.find('button').classes()).toContain('updated-class')
@@ -447,7 +447,7 @@ describe('Theme', () => {
       template: `
         <Theme
           :props="{ button: { color: 'error', variant: 'soft' } }"
-          :ui="{ button: { base: 'rounded-full' } }"
+          :ui="{ button: { root: 'rounded-full' } }"
         >
           <Button label="Both" />
         </Theme>
@@ -767,7 +767,7 @@ describe('Theme', () => {
 
   test(':variants and :icons are typed after the themes and the icon keys', () => {
     const variants: ThemeVariants = {
-      button: { variant: { soft: { base: 'rounded-full' } }, color: { tertiary: { base: '[--ui-accent:var(--ui-tertiary)]' } } }
+      button: { variant: { soft: { root: 'rounded-full' } }, color: { tertiary: { root: '[--ui-accent:var(--ui-tertiary)]' } } }
     }
     const icons: ThemeIcons = { close: 'i-lucide-circle-x', custom: 'i-lucide-star' }
 
@@ -781,7 +781,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :variants="{ button: { variant: { soft: { base: 'rounded-full' } } } }">
+        <Theme :variants="{ button: { variant: { soft: { root: 'rounded-full' } } } }">
           <Button label="Soft" variant="soft" />
           <Button label="Solid" />
         </Theme>
@@ -797,7 +797,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :variants="{ button: { color: { tertiary: { base: '[--ui-accent:var(--ui-tertiary)]' } } } }">
+        <Theme :variants="{ button: { color: { tertiary: { root: '[--ui-accent:var(--ui-tertiary)]' } } } }">
           <Button label="Tertiary" color="tertiary" />
         </Theme>
       `
@@ -810,8 +810,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :variants="{ button: { variant: { soft: { base: 'rounded-full' }, outline: { base: 'rounded-none' } } } }">
-          <Theme :variants="{ button: { variant: { soft: { base: 'rounded-xl' } } } }">
+        <Theme :variants="{ button: { variant: { soft: { root: 'rounded-full' }, outline: { root: 'rounded-none' } } } }">
+          <Theme :variants="{ button: { variant: { soft: { root: 'rounded-xl' } } } }">
             <Button label="Soft" variant="soft" />
             <Button label="Outline" variant="outline" />
           </Theme>
@@ -829,8 +829,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :variants="{ button: { variant: { soft: { base: ['rounded-full', 'shadow-lg'] } } } }">
-          <Theme :variants="{ button: { variant: { soft: { base: ['rounded-xl'] } } } }">
+        <Theme :variants="{ button: { variant: { soft: { root: ['rounded-full', 'shadow-lg'] } } } }">
+          <Theme :variants="{ button: { variant: { soft: { root: ['rounded-xl'] } } } }">
             <Button label="Soft" variant="soft" />
           </Theme>
         </Theme>
@@ -848,7 +848,7 @@ describe('Theme', () => {
       components: { Theme, Button },
       template: `
         <div>
-          <Theme :variants="{ button: { variant: { soft: { base: 'rounded-full' } } } }">
+          <Theme :variants="{ button: { variant: { soft: { root: 'rounded-full' } } } }">
             <Button label="Inside" variant="soft" />
           </Theme>
           <Button label="Outside" variant="soft" />

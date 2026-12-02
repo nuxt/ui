@@ -20,6 +20,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'نیویگیشن کا راستہ'
     },
+    button: {
+      pending: 'لوڈ ہو رہا ہے'
+    },
     calendar: {
       label: 'تقریب کی تاریخ',
       monthPicker: 'مہینے کا انتخاب',

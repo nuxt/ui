@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'Navigatiounswee'
     },
+    button: {
+      pending: 'Lueden'
+    },
     calendar: {
       label: 'Datum vum Evenement',
       monthPicker: 'Mountauswiel',

@@ -224,7 +224,7 @@ function onClick(e: MouseEvent, item: EditorToolbarItem) {
   if (('items' in item) || !('kind' in item)) {
     if ('onClick' in item) {
       for (const onClick of Array.isArray(item.onClick) ? item.onClick : [item.onClick]) {
-        onClick?.(e)
+        onClick?.(e, { source: 'programmatic' })
       }
     }
     return

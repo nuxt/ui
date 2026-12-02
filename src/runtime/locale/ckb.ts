@@ -20,6 +20,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'ڕێڕەوی پەڕەکان'
     },
+    button: {
+      pending: 'بارکردن'
+    },
     calendar: {
       label: 'بەرواری ڕووداو',
       monthPicker: 'هەڵبژاردنی مانگ',

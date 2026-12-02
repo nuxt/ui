@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'navigációs útvonal'
     },
+    button: {
+      pending: 'Betöltés'
+    },
     calendar: {
       label: 'Esemény dátuma',
       monthPicker: 'Hónapválasztó',

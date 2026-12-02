@@ -20,6 +20,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'يېتەكلەش يولى'
     },
+    button: {
+      pending: 'يۈكلىنىۋاتىدۇ'
+    },
     calendar: {
       label: 'پائالىيەت چېسلاسى',
       monthPicker: 'ئاي تاللىغۇچ',

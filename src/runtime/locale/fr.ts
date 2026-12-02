@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'fil d\'Ariane'
     },
+    button: {
+      pending: 'Chargement'
+    },
     calendar: {
       label: 'Date de l\'événement',
       monthPicker: 'Sélecteur de mois',

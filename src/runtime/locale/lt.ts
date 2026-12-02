@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'naršymo kelias'
     },
+    button: {
+      pending: 'Įkeliama'
+    },
     calendar: {
       label: 'Įvykio data',
       monthPicker: 'Mėnesio parinkiklis',

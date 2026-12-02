@@ -61,7 +61,7 @@ describe('ChatMessages', () => {
     wrapper.element.dispatchEvent(new Event('scroll'))
     await nextTick()
 
-    const button = wrapper.find('[data-slot="chat-messages-autoScroll"]')
+    const button = wrapper.find('button[aria-label="Scroll to bottom"]')
     expect(button.attributes('aria-label')).toBe('Scroll to bottom')
     expect(await axe(wrapper.element)).toHaveNoViolations()
 

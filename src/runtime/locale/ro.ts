@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'traseu de navigare'
     },
+    button: {
+      pending: 'Se încarcă'
+    },
     calendar: {
       label: 'Data evenimentului',
       monthPicker: 'Selector de lună',

@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'içerik haritası'
     },
+    button: {
+      pending: 'Yükleniyor'
+    },
     calendar: {
       label: 'Etkinlik tarihi',
       monthPicker: 'Ay seçici',

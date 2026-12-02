@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'navigācijas ceļš'
     },
+    button: {
+      pending: 'Ielādē'
+    },
     calendar: {
       label: 'Notikuma datums',
       monthPicker: 'Mēneša atlasītājs',

@@ -178,7 +178,7 @@ const ui = computed(() => tv(theme, overrides.value)())
       'aria-label': ariaLabel,
       ...$attrs
     }"
-    :class="ui.base({ class: [props.ui?.base, props.class] })"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
     :ui="transformUI(ui, props.ui)"
   >
     <template v-for="(_, name) in slots" #[name]="slotData">

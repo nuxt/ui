@@ -341,7 +341,7 @@ describe('ChatPrompt', () => {
       props: { files }
     })
 
-    await wrapper.findAll('[data-slot="chat-attachment-remove"]')[0]!.trigger('click')
+    await wrapper.findAll('button[aria-label^="Remove"]')[0]!.trigger('click')
 
     expect(wrapper.emitted('update:files')?.[0]).toEqual([[files[1]]])
   })

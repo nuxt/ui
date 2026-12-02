@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'đường dẫn điều hướng'
     },
+    button: {
+      pending: 'Đang tải'
+    },
     calendar: {
       label: 'Ngày sự kiện',
       monthPicker: 'Bộ chọn tháng',

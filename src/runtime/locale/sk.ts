@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'navigačná cesta'
     },
+    button: {
+      pending: 'Načítava sa'
+    },
     calendar: {
       label: 'Dátum udalosti',
       monthPicker: 'Výber mesiaca',

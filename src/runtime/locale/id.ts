@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'jejak navigasi'
     },
+    button: {
+      pending: 'Memuat'
+    },
     calendar: {
       label: 'Tanggal acara',
       monthPicker: 'Pemilih bulan',

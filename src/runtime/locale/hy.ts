@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'նավիգացիոն ուղի'
     },
+    button: {
+      pending: 'Բեռնում'
+    },
     calendar: {
       label: 'Իրադարձության ամսաթիվ',
       monthPicker: 'Ամսի ընտրիչ',

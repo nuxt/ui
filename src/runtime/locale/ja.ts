@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'パンくずリスト'
     },
+    button: {
+      pending: '読み込み中'
+    },
     calendar: {
       label: 'イベントの日付',
       monthPicker: '月の選択',

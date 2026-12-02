@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'kruimelpad'
     },
+    button: {
+      pending: 'Laden'
+    },
     calendar: {
       label: 'Evenementdatum',
       monthPicker: 'Maandkiezer',

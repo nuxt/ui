@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'навигационная цепочка'
     },
+    button: {
+      pending: 'Загрузка'
+    },
     calendar: {
       label: 'Дата события',
       monthPicker: 'Выбор месяца',

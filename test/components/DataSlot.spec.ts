@@ -71,11 +71,21 @@ const entries = [...Object.entries(modules).map(([path, component]) => [path.spl
 
 // Components on UI SDK parts, which own their `data-slot`: the caller's attributes go to a part, not the root.
 const partOwned: Record<string, string> = {
-  Select: 'attributes land on the trigger, `class` on the root'
+  Select: 'attributes land on the trigger, `class` on the root',
+  Button: 'the root is UI SDK\'s Button part, `data-slot="button"`'
+}
+
+// Components whose root is a `UButton`, so a UI SDK part names it `button`.
+const buttonRoot: Record<string, string> = {
+  ChatPromptSubmit: 'renders a UButton',
+  DashboardSearchButton: 'renders a UButton',
+  DashboardSidebarCollapse: 'renders a UButton',
+  DashboardSidebarToggle: 'renders a UButton',
+  Toggle: 'renders a UButton'
 }
 
 describe('data-slot', () => {
-  it.each(entries.filter(([name]) => !(name in partOwned)))('%s forwards a caller data-slot to its root', async (name, component) => {
+  it.each(entries.filter(([name]) => !(name in partOwned) && !(name in buttonRoot)))('%s forwards a caller data-slot to its root', async (name, component) => {
     const wrapper = await mountSuspended(component, {
       ...options[name],
       attrs: { 'data-slot': 'probe' }
@@ -88,7 +98,7 @@ describe('data-slot', () => {
 
   // Left to itself, the outermost element is named after the component:
   // `data-slot="card"`, the hook a stylesheet targets it by.
-  it.each(entries.filter(([name]) => name in namespaces))('%s names its root after the component', async (name, component) => {
+  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot)))('%s names its root after the component', async (name, component) => {
     const wrapper = await mountSuspended(component, options[name])
 
     expect(wrapper.html().match(/<[a-z][^>]*>/i)?.[0]).toContain(`data-slot="${namespaces[name]}"`)

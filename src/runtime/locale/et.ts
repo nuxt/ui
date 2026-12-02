@@ -19,6 +19,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'navigeerimisrada'
     },
+    button: {
+      pending: 'Laadimine'
+    },
     calendar: {
       label: 'Sündmuse kuupäev',
       monthPicker: 'Kuu valik',

@@ -233,7 +233,7 @@ export default defineAppConfig({
       variants: {
         active: {
           true: {
-            base: 'font-bold'
+            root: 'font-bold'
           }
         }
       }
@@ -245,7 +245,7 @@ export default defineAppConfig({
 
 ### Loading
 
-Use the `loading` prop to show a loading icon and disable the Button.
+Use the `loading` prop to show a loading icon and disable the Button. It keeps focus while loading, with `aria-disabled` instead of the native `disabled` attribute.
 
 ::component-code
 ---
@@ -258,9 +258,29 @@ slots:
 Button
 ::
 
-Use the `loading-auto` prop to show the loading icon automatically while the `@click` promise is pending.
+When `@click` returns a Promise, the Button stays pending until it settles. It ignores further presses, keeps focus, sets `aria-busy` and announces itself to screen readers after one second. Use the `loading-auto` prop to also show the loading icon while it's pending.
 
 :component-example{name="button-loading-auto-example"}
+
+::note
+`@click` receives the event and `{ source }`, which says how the Button was pressed, `mouse`, `keyboard` or `agent` for example. If the handler throws or its Promise rejects, the Button is no longer pending and the error reaches `onErrorCaptured`.
+::
+
+Use the `pending-announcement` prop to change what screen readers hear while it's pending. An empty string says nothing.
+
+::component-code
+---
+ignore:
+  - loadingAuto
+props:
+  loadingAuto: true
+  pendingAnnouncement: 'Saving'
+slots:
+  default: Save
+---
+
+Save
+::
 
 This also works with the [Form](/docs/components/form) component.
 
@@ -306,6 +326,24 @@ slots:
 ---
 
 Button
+::
+
+Use the `focusable-when-disabled` prop to keep a disabled Button in the tab order, with `aria-disabled` instead of the native `disabled` attribute. Presses still do nothing, and it can host a [Tooltip](/docs/components/tooltip) that says why.
+
+::component-code
+---
+props:
+  disabled: true
+  focusableWhenDisabled: true
+slots:
+  default: Button
+---
+
+Button
+::
+
+::note
+A disabled link keeps its `href`, gets `aria-disabled` and leaves the tab order.
 ::
 
 ## Examples

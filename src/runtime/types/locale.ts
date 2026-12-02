@@ -13,6 +13,9 @@ export type Messages = {
   breadcrumb: {
     label: string
   }
+  button: {
+    pending: string
+  }
   calendar: {
     label: string
     monthPicker: string

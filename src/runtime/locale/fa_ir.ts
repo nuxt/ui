@@ -20,6 +20,9 @@ export default defineLocale<Messages>({
     breadcrumb: {
       label: 'مسیر ناوبری'
     },
+    button: {
+      pending: 'در حال بارگذاری'
+    },
     calendar: {
       label: 'تاریخ رویداد',
       monthPicker: 'انتخابگر ماه',

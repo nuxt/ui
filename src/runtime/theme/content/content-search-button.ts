@@ -2,7 +2,7 @@ import { defineTheme } from '../../utils/theme'
 
 export default defineTheme({
   slots: {
-    base: '',
+    root: '',
     label: '',
     trailing: 'hidden lg:flex items-center gap-0.5 ms-auto'
   },

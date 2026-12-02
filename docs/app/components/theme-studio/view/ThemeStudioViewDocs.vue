@@ -211,7 +211,7 @@ export default defineAppConfig({
         color="neutral"
         variant="outline"
         class="w-full"
-        :ui="{ base: 'text-faint hover:text-default font-normal', leadingIcon: 'size-4' }"
+        :ui="{ root: 'text-faint hover:text-default font-normal', leadingIcon: 'size-4' }"
       >
         <template #trailing>
           <div class="ms-auto hidden lg:flex items-center gap-0.5">
