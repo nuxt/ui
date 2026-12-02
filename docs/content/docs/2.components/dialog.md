@@ -8,8 +8,8 @@ keywords:
   - alert dialog
 links:
   - label: Dialog
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/dialog
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/dialog
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Dialog.vue

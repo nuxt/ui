@@ -6,8 +6,8 @@ keywords:
   - picker
 links:
   - label: Select
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/select
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/select
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Select.vue

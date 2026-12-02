@@ -6,6 +6,9 @@ keywords:
   - action
   - btn
 links:
+  - label: Button
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/button
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Button.vue
