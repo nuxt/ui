@@ -215,7 +215,7 @@ defineExpose({
       <slot name="header">
         <div v-if="props.icon || !!slots.leading" data-slot="auth-form-leading" :class="ui.leading({ class: props.ui?.leading })">
           <slot name="leading" :ui="ui">
-            <UIcon v-if="props.icon" :name="props.icon" data-slot="auth-form-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+            <UIcon v-if="props.icon" :name="props.icon" data-slot="auth-form-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
           </slot>
         </div>
 

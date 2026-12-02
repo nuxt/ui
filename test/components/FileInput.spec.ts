@@ -204,8 +204,8 @@ describe('FileInput', () => {
       props: { modelValue: item }
     })
 
-    expect(wrapper.get('[data-slot="file-input-fileName"]').text()).toBe(item.name)
-    expect(wrapper.get('[data-slot="file-input-fileLeadingAvatar"] img').attributes()).toMatchObject({
+    expect(wrapper.get('[data-slot="file-input-file-name"]').text()).toBe(item.name)
+    expect(wrapper.get('[data-slot="file-input-file-leading-avatar"] img').attributes()).toMatchObject({
       src: item.avatar?.src,
       alt: item.avatar?.alt
     })
@@ -221,7 +221,7 @@ describe('FileInput', () => {
       }
     })
 
-    expect(wrapper.get('[data-slot="file-input-fileLeadingAvatar"] img').attributes('alt')).toBe('avatar.png')
+    expect(wrapper.get('[data-slot="file-input-file-leading-avatar"] img').attributes('alt')).toBe('avatar.png')
   })
 
   it('hides custom item previews when fileImage is false', async () => {
@@ -240,9 +240,9 @@ describe('FileInput', () => {
       }
     })
 
-    const fileAvatar = wrapper.findAllComponents(Avatar).find(component => component.attributes('data-slot') === 'file-input-fileLeadingAvatar')
+    const fileAvatar = wrapper.findAllComponents(Avatar).find(component => component.attributes('data-slot') === 'file-input-file-leading-avatar')
 
-    expect(wrapper.find('[data-slot="file-input-fileLeadingAvatar"] img').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="file-input-file-leading-avatar"] img').exists()).toBe(false)
     expect(fileAvatar?.props('icon')).toBe('i-lucide-file-text')
     expect(wrapper.text()).not.toContain('UA')
   })

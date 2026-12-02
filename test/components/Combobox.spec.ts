@@ -134,7 +134,7 @@ describe('Combobox', () => {
     })
 
     expect(wrapper.find('[data-slot="combobox-trailing"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="combobox-trailingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="combobox-trailing-icon"]').exists()).toBe(false)
   })
 
   describe('`item` slot prop', () => {
@@ -396,7 +396,7 @@ describe('Combobox', () => {
       await input.trigger('keydown', { key: 'Enter' })
       await flushPromises()
 
-      expect(wrapper.findAll('[data-slot="combobox-tagsItem"]')).toHaveLength(1)
+      expect(wrapper.findAll('[data-slot="combobox-tags-item"]')).toHaveLength(1)
       expect(wrapper.emitted('update:modelValue')).toBeFalsy()
 
       wrapper.unmount()

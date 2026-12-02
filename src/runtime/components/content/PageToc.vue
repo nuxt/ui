@@ -263,11 +263,11 @@ onUnmounted(() => {
 <template>
   <!-- eslint-disable-next-line vue/no-template-shadow -->
   <DefineListTemplate v-slot="{ links, level }">
-    <ul :data-slot="level > 0 ? 'page-toc-listWithChildren' : 'page-toc-list'" :class="level > 0 ? ui.listWithChildren({ class: props.ui?.listWithChildren }) : ui.list({ class: props.ui?.list })">
-      <li v-for="(link, index) in links" :key="index" :data-slot="link.children && link.children.length > 0 ? 'page-toc-itemWithChildren' : 'page-toc-item'" :class="link.children && link.children.length > 0 ? ui.itemWithChildren({ class: [props.ui?.itemWithChildren, link.ui?.itemWithChildren] }) : ui.item({ class: [props.ui?.item, link.ui?.item] })">
+    <ul :data-slot="level > 0 ? 'page-toc-list-with-children' : 'page-toc-list'" :class="level > 0 ? ui.listWithChildren({ class: props.ui?.listWithChildren }) : ui.list({ class: props.ui?.list })">
+      <li v-for="(link, index) in links" :key="index" :data-slot="link.children && link.children.length > 0 ? 'page-toc-item-with-children' : 'page-toc-item'" :class="link.children && link.children.length > 0 ? ui.itemWithChildren({ class: [props.ui?.itemWithChildren, link.ui?.itemWithChildren] }) : ui.item({ class: [props.ui?.item, link.ui?.item] })">
         <a :href="`#${link.id}`" data-slot="page-toc-link" :class="ui.link({ class: [props.ui?.link, link.ui?.link, link.class], active: activeHeadings.includes(link.id) })" @click.prevent="scrollToHeading(link.id)">
           <slot name="link" :link="link">
-            <span data-slot="page-toc-linkText" :class="ui.linkText({ class: [props.ui?.linkText, link.ui?.linkText] })">
+            <span data-slot="page-toc-link-text" :class="ui.linkText({ class: [props.ui?.linkText, link.ui?.linkText] })">
               {{ link.text }}
             </span>
           </slot>
@@ -287,15 +287,15 @@ onUnmounted(() => {
 
     <span data-slot="page-toc-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
       <slot name="trailing" :open="open" :ui="ui">
-        <UIcon :name="props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="page-toc-trailingIcon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon })" />
+        <UIcon :name="props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="page-toc-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon })" />
       </slot>
     </span>
   </DefineTriggerTemplate>
 
   <DefineContentTemplate>
     <div v-if="props.highlight" data-slot="page-toc-indicator" :class="ui.indicator({ class: props.ui?.indicator })" :style="{ ...indicatorStyle, ...(circuitMaskStyle || {}) }">
-      <div data-slot="page-toc-indicatorLine" :class="ui.indicatorLine({ class: props.ui?.indicatorLine })" />
-      <div v-if="indicatorStyle" data-slot="page-toc-indicatorActive" :class="ui.indicatorActive({ class: props.ui?.indicatorActive })" />
+      <div data-slot="page-toc-indicator-line" :class="ui.indicatorLine({ class: props.ui?.indicatorLine })" />
+      <div v-if="indicatorStyle" data-slot="page-toc-indicator-active" :class="ui.indicatorActive({ class: props.ui?.indicatorActive })" />
     </div>
 
     <slot name="content" :links="props.links!">

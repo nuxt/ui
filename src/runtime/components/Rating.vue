@@ -147,7 +147,7 @@ function onUpdate(value: number) {
       <slot name="item" :index="item" :filled="false">
         <UIcon
           :name="props.emptyIcon ?? starIcon"
-          data-slot="rating-emptyIcon"
+          data-slot="rating-empty-icon"
           :class="ui.emptyIcon({ class: props.ui?.emptyIcon })"
         />
       </slot>

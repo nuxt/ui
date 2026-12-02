@@ -262,7 +262,7 @@ defineExpose({
   <DefineItemTemplate v-slot="{ item, index, level }">
     <li
       role="presentation"
-      :data-slot="!!nested && level > 1 ? 'tree-itemWithChildren' : 'tree-item'"
+      :data-slot="!!nested && level > 1 ? 'tree-item-with-children' : 'tree-item'"
       :class="!!nested && level > 1 ? ui.itemWithChildren({ class: [props.ui?.itemWithChildren, item.ui?.itemWithChildren] }) : ui.item({ class: [props.ui?.item, item.ui?.item] })"
     >
       <TreeItem
@@ -300,20 +300,20 @@ defineExpose({
                 <UIcon
                   v-if="item.icon"
                   :name="item.icon"
-                  data-slot="tree-linkLeadingIcon"
+                  data-slot="tree-link-leading-icon"
                   :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, item.ui?.linkLeadingIcon] })"
                 />
                 <UIcon
                   v-else-if="item.children?.length"
                   :name="isExpanded ? (props.expandedIcon ?? appConfig.ui.icons.folderOpen) : (props.collapsedIcon ?? appConfig.ui.icons.folder)"
-                  data-slot="tree-linkLeadingIcon"
+                  data-slot="tree-link-leading-icon"
                   :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, item.ui?.linkLeadingIcon] })"
                 />
               </slot>
 
               <span
                 v-if="getItemLabel(item) || !!slots[(item.slot ? `${item.slot}-label`: 'item-label') as keyof TreeSlots<T>]"
-                data-slot="tree-linkLabel"
+                data-slot="tree-link-label"
                 :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })"
               >
                 <slot
@@ -327,7 +327,7 @@ defineExpose({
 
               <span
                 v-if="item.trailingIcon || item.children?.length || !!slots[(item.slot ? `${item.slot}-trailing`: 'item-trailing') as keyof TreeSlots<T>]"
-                data-slot="tree-linkTrailing"
+                data-slot="tree-link-trailing"
                 :class="ui.linkTrailing({ class: [props.ui?.linkTrailing, item.ui?.linkTrailing] })"
               >
                 <slot
@@ -338,13 +338,13 @@ defineExpose({
                   <UIcon
                     v-if="item.trailingIcon"
                     :name="item.trailingIcon"
-                    data-slot="tree-linkTrailingIcon"
+                    data-slot="tree-link-trailing-icon"
                     :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon] })"
                   />
                   <UIcon
                     v-else-if="item.children?.length"
                     :name="props.trailingIcon ?? appConfig.ui.icons.chevronDown"
-                    data-slot="tree-linkTrailingIcon"
+                    data-slot="tree-link-trailing-icon"
                     :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon] })"
                   />
                 </slot>
@@ -356,7 +356,7 @@ defineExpose({
         <ul
           v-if="nested && item.children?.length && isExpanded"
           role="group"
-          data-slot="tree-listWithChildren"
+          data-slot="tree-list-with-children"
           :class="ui.listWithChildren({ class: [props.ui?.listWithChildren, item.ui?.listWithChildren] })"
         >
           <ReuseTreeTemplate :items="item.children" :level="level + 1" />

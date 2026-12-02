@@ -4,20 +4,20 @@ exports[`PricingPlan > renders with as correctly 1`] = `
 "<section data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -35,20 +35,20 @@ exports[`PricingPlan > renders with as object correctly 1`] = `
 "<section data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <h3 data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h3><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -66,7 +66,7 @@ exports[`PricingPlan > renders with badge correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
@@ -82,7 +82,7 @@ exports[`PricingPlan > renders with badge object correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
@@ -98,19 +98,19 @@ exports[`PricingPlan > renders with badge slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div>Badge slot
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -128,15 +128,15 @@ exports[`PricingPlan > renders with billing cycle correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">&nbsp;</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">&nbsp;</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <!--v-if-->
   </div>
@@ -148,15 +148,15 @@ exports[`PricingPlan > renders with billing period correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span>
         <!--v-if-->
       </div>
     </div>
@@ -170,20 +170,20 @@ exports[`PricingPlan > renders with billing slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
       <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0">Billing slot</div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -216,7 +216,7 @@ exports[`PricingPlan > renders with button correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
@@ -239,20 +239,20 @@ exports[`PricingPlan > renders with button slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -266,20 +266,20 @@ exports[`PricingPlan > renders with class correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default rounded-xl">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -297,7 +297,7 @@ exports[`PricingPlan > renders with description correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
@@ -313,20 +313,20 @@ exports[`PricingPlan > renders with description slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description slot</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -344,12 +344,12 @@ exports[`PricingPlan > renders with discount correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
       <!--v-if-->
@@ -364,20 +364,20 @@ exports[`PricingPlan > renders with discount slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">Discount slot</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -395,16 +395,16 @@ exports[`PricingPlan > renders with features correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <!--v-if-->
@@ -415,16 +415,16 @@ exports[`PricingPlan > renders with features object correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:info size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:star size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:info size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:star size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <!--v-if-->
@@ -435,15 +435,15 @@ exports[`PricingPlan > renders with features slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">Features slot</ul>
   </div>
@@ -462,20 +462,20 @@ exports[`PricingPlan > renders with footer slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">Footer slot</div>
@@ -486,20 +486,20 @@ exports[`PricingPlan > renders with header slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <div data-slot="pricing-plan-header" class="">Header slot</div>
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -517,20 +517,20 @@ exports[`PricingPlan > renders with highlight correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring-2 ring-inset ring-primary">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -548,24 +548,24 @@ exports[`PricingPlan > renders with orientation horizontal correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="horizontal" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 grid-cols-1 lg:grid-cols-3 justify-between divide-y lg:divide-y-0 lg:divide-x divide-default bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0 lg:col-span-2 pb-6 lg:pb-0 lg:pe-6 justify-center">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
     <!--v-if-->
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0 lg:grid lg:grid-cols-2 lg:mt-12">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center lg:justify-center lg:items-center lg:p-6 lg:max-w-xs lg:w-full lg:mx-auto">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div><button data-slot="button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
@@ -579,20 +579,20 @@ exports[`PricingPlan > renders with orientation vertical correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -610,12 +610,12 @@ exports[`PricingPlan > renders with price correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <!--v-if-->
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$249</div>
       <!--v-if-->
@@ -630,20 +630,20 @@ exports[`PricingPlan > renders with price slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">Price slot</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -661,20 +661,20 @@ exports[`PricingPlan > renders with scale correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default lg:scale-[1.1] lg:z-1">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -692,7 +692,7 @@ exports[`PricingPlan > renders with tagline correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
@@ -713,20 +713,20 @@ exports[`PricingPlan > renders with tagline slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -744,7 +744,7 @@ exports[`PricingPlan > renders with terms correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <!--v-if-->
       <!--v-if-->
     </div>
@@ -765,20 +765,20 @@ exports[`PricingPlan > renders with terms slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -796,7 +796,7 @@ exports[`PricingPlan > renders with title correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div>
       <!--v-if-->
     </div>
@@ -812,20 +812,20 @@ exports[`PricingPlan > renders with title slot correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title slot</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -843,20 +843,20 @@ exports[`PricingPlan > renders with ui correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col items-center justify-end gap-12">
@@ -874,20 +874,20 @@ exports[`PricingPlan > renders with variant outline correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -905,20 +905,20 @@ exports[`PricingPlan > renders with variant soft correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-tint">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -936,20 +936,20 @@ exports[`PricingPlan > renders with variant solid correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-neutral">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-contrast">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-base text-pretty mt-2 text-faint">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="line-through text-xl sm:text-2xl text-faint">$249</div>
       <div data-slot="pricing-plan-price" class="text-3xl sm:text-4xl font-semibold text-contrast">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="truncate text-xs font-medium text-faint">billed annually</span><span data-slot="pricing-plan-billingCycle" class="truncate text-xs font-medium text-faint">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="truncate text-xs font-medium text-faint">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="truncate text-xs font-medium text-faint">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-sm truncate text-faint">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-sm truncate text-faint">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-sm truncate text-faint">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-sm truncate text-faint">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-sm truncate text-faint">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-sm truncate text-faint">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
@@ -967,20 +967,20 @@ exports[`PricingPlan > renders with variant subtle correctly 1`] = `
 "<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-tint ring ring-default">
   <!--v-if-->
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
       <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billingPeriod" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
     </div>
     <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
     </ul>
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">

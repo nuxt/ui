@@ -124,8 +124,8 @@ const ui = computed(() => tv(theme, overrides.value)({
     <div data-slot="chat-message-container" :class="ui.container({ class: props.ui?.container })">
       <div v-if="props.icon || props.avatar || !!slots.leading" data-slot="chat-message-leading" :class="ui.leading({ class: props.ui?.leading })">
         <slot name="leading" v-bind="{ ...messageProps, avatar: props.avatar, ui }">
-          <UIcon v-if="props.icon" :name="props.icon" data-slot="chat-message-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
-          <UAvatar v-else-if="props.avatar" :size="props.compact ? '2xs' : 'md'" v-bind="props.avatar" data-slot="chat-message-leadingAvatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
+          <UIcon v-if="props.icon" :name="props.icon" data-slot="chat-message-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+          <UAvatar v-else-if="props.avatar" :size="props.compact ? '2xs' : 'md'" v-bind="props.avatar" data-slot="chat-message-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
         </slot>
       </div>
 

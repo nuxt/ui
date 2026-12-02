@@ -6,20 +6,20 @@ exports[`PricingPlans > renders with as correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -28,20 +28,20 @@ exports[`PricingPlans > renders with as correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Pro</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$20</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -50,20 +50,20 @@ exports[`PricingPlans > renders with as correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Enterprise</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$30</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -77,20 +77,20 @@ exports[`PricingPlans > renders with class correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -99,20 +99,20 @@ exports[`PricingPlans > renders with class correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Pro</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$20</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -121,20 +121,20 @@ exports[`PricingPlans > renders with class correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Enterprise</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$30</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -148,20 +148,20 @@ exports[`PricingPlans > renders with compact and scale correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -170,20 +170,20 @@ exports[`PricingPlans > renders with compact and scale correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Pro</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$20</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -192,20 +192,20 @@ exports[`PricingPlans > renders with compact and scale correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Enterprise</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$30</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -219,20 +219,20 @@ exports[`PricingPlans > renders with compact correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -241,20 +241,20 @@ exports[`PricingPlans > renders with compact correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Pro</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$20</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -263,20 +263,20 @@ exports[`PricingPlans > renders with compact correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Enterprise</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$30</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -292,20 +292,20 @@ exports[`PricingPlans > renders with one plan correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -319,21 +319,21 @@ exports[`PricingPlans > renders with orientation vertical correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="horizontal" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 grid-cols-1 lg:grid-cols-3 justify-between divide-y lg:divide-y-0 lg:divide-x divide-default bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0 lg:col-span-2 pb-6 lg:pb-0 lg:pe-6 justify-center">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
       <!--v-if-->
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0 lg:grid lg:grid-cols-2 lg:mt-12">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center lg:justify-center lg:items-center lg:p-6 lg:max-w-xs lg:w-full lg:mx-auto">
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
@@ -346,21 +346,21 @@ exports[`PricingPlans > renders with orientation vertical correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="horizontal" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 grid-cols-1 lg:grid-cols-3 justify-between divide-y lg:divide-y-0 lg:divide-x divide-default bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0 lg:col-span-2 pb-6 lg:pb-0 lg:pe-6 justify-center">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Pro</div>
         <!--v-if-->
       </div>
       <!--v-if-->
       <!--v-if-->
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0 lg:grid lg:grid-cols-2 lg:mt-12">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center lg:justify-center lg:items-center lg:p-6 lg:max-w-xs lg:w-full lg:mx-auto">
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$20</div>
         <!--v-if-->
@@ -373,21 +373,21 @@ exports[`PricingPlans > renders with orientation vertical correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="horizontal" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 grid-cols-1 lg:grid-cols-3 justify-between divide-y lg:divide-y-0 lg:divide-x divide-default bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0 lg:col-span-2 pb-6 lg:pb-0 lg:pe-6 justify-center">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Enterprise</div>
         <!--v-if-->
       </div>
       <!--v-if-->
       <!--v-if-->
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0 lg:grid lg:grid-cols-2 lg:mt-12">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center lg:justify-center lg:items-center lg:p-6 lg:max-w-xs lg:w-full lg:mx-auto">
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$30</div>
         <!--v-if-->
@@ -405,20 +405,20 @@ exports[`PricingPlans > renders with scale correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -427,20 +427,20 @@ exports[`PricingPlans > renders with scale correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Pro</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$20</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -449,20 +449,20 @@ exports[`PricingPlans > renders with scale correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Enterprise</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$30</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -476,20 +476,20 @@ exports[`PricingPlans > renders with three plans correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -498,20 +498,20 @@ exports[`PricingPlans > renders with three plans correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Pro</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$20</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -520,20 +520,20 @@ exports[`PricingPlans > renders with three plans correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Enterprise</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$30</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -547,20 +547,20 @@ exports[`PricingPlans > renders with two plans correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Basic</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$10</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->
@@ -569,20 +569,20 @@ exports[`PricingPlans > renders with two plans correctly 1`] = `
   <div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
     <!--v-if-->
     <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-      <div data-slot="pricing-plan-titleWrapper" class="flex items-center gap-3">
+      <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
         <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Pro</div>
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-slot="pricing-plan-priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
         <!--v-if-->
         <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$20</div>
         <!--v-if-->
       </div>
       <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
-        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-featureIcon"></span><span data-slot="pricing-plan-featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
+        <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
       </ul>
     </div>
     <!--v-if-->

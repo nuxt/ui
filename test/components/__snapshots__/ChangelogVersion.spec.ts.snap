@@ -5,7 +5,7 @@ exports[`ChangelogVersion > renders with actions slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -22,7 +22,7 @@ exports[`ChangelogVersion > renders with as correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -37,7 +37,7 @@ exports[`ChangelogVersion > renders with as object correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -59,7 +59,7 @@ exports[`ChangelogVersion > renders with authors correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -84,7 +84,7 @@ exports[`ChangelogVersion > renders with authors slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -101,7 +101,7 @@ exports[`ChangelogVersion > renders with badge correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -124,7 +124,7 @@ exports[`ChangelogVersion > renders with badge object correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -147,7 +147,7 @@ exports[`ChangelogVersion > renders with badge slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -169,7 +169,7 @@ exports[`ChangelogVersion > renders with body slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -184,7 +184,7 @@ exports[`ChangelogVersion > renders with class correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -198,7 +198,7 @@ exports[`ChangelogVersion > renders with date correctly 1`] = `
 "<article data-slot="changelog-version" class="relative">
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2025-01-01T00:00:00.000Z" data-slot="changelog-version-date" class="text-sm/6 text-default truncate">Jan 1, 2025</time>
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -220,7 +220,7 @@ exports[`ChangelogVersion > renders with date slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -243,7 +243,7 @@ exports[`ChangelogVersion > renders with description correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -263,7 +263,7 @@ exports[`ChangelogVersion > renders with description slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -283,7 +283,7 @@ exports[`ChangelogVersion > renders with description slot correctly 2`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -303,7 +303,7 @@ exports[`ChangelogVersion > renders with footer slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -318,7 +318,7 @@ exports[`ChangelogVersion > renders with header slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -333,7 +333,7 @@ exports[`ChangelogVersion > renders with image correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -341,7 +341,7 @@ exports[`ChangelogVersion > renders with image correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
-      <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
+      <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
         <!--v-if-->
       </div>
     </div>
@@ -355,7 +355,7 @@ exports[`ChangelogVersion > renders with image slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -363,7 +363,7 @@ exports[`ChangelogVersion > renders with image slot correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
-      <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image">Image slot
+      <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image">Image slot
         <!--v-if-->
       </div>
     </div>
@@ -387,7 +387,7 @@ exports[`ChangelogVersion > renders with title correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -409,7 +409,7 @@ exports[`ChangelogVersion > renders with title slot correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -431,7 +431,7 @@ exports[`ChangelogVersion > renders with title slot correctly 2`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -453,7 +453,7 @@ exports[`ChangelogVersion > renders with to & image correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -461,7 +461,7 @@ exports[`ChangelogVersion > renders with to & image correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
-      <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full transform transition-transform ease-out motion-reduce:transition-none group-hover/changelog-version-image:scale-105 group-has-focus-visible/changelog-version-image:scale-105"><a href="/changelog" aria-label="Version link" class="focus:outline-none peer"><span class="absolute inset-0" aria-hidden="true"></span></a></div>
+      <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full transform transition-transform ease-out motion-reduce:transition-none group-hover/changelog-version-image:scale-105 group-has-focus-visible/changelog-version-image:scale-105"><a href="/changelog" aria-label="Version link" class="focus:outline-none peer"><span class="absolute inset-0" aria-hidden="true"></span></a></div>
     </div>
     <!--v-if-->
   </div>
@@ -473,7 +473,7 @@ exports[`ChangelogVersion > renders with to correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -488,7 +488,7 @@ exports[`ChangelogVersion > renders with ui correctly 1`] = `
   <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
     <!--v-if-->
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-      <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+      <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
   </div>
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-xl">

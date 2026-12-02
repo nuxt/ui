@@ -175,7 +175,7 @@ const ariaLabel = computed(() => {
 
         <div v-if="props.icon || !!slots.leading" data-slot="page-card-leading" :class="ui.leading({ class: props.ui?.leading })">
           <slot name="leading" :ui="ui">
-            <UIcon v-if="props.icon" :name="props.icon" data-slot="page-card-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+            <UIcon v-if="props.icon" :name="props.icon" data-slot="page-card-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
           </slot>
         </div>
 

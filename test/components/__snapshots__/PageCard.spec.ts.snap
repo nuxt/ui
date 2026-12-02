@@ -34,7 +34,7 @@ exports[`PageCard > renders with body slot correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">Body slot</div>
       <!--v-if-->
     </div>
@@ -49,7 +49,7 @@ exports[`PageCard > renders with class correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -67,7 +67,7 @@ exports[`PageCard > renders with default slot correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -103,7 +103,7 @@ exports[`PageCard > renders with description slot correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description slot</div>
@@ -121,7 +121,7 @@ exports[`PageCard > renders with footer slot correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -139,7 +139,7 @@ exports[`PageCard > renders with header slot correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <div data-slot="page-card-header" class="mb-4">Header slot</div>
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -157,7 +157,7 @@ exports[`PageCard > renders with highlight color error correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -175,7 +175,7 @@ exports[`PageCard > renders with highlight color info correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -193,7 +193,7 @@ exports[`PageCard > renders with highlight color neutral correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -211,7 +211,7 @@ exports[`PageCard > renders with highlight color neutral correctly 2`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -229,7 +229,7 @@ exports[`PageCard > renders with highlight color primary correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -247,7 +247,7 @@ exports[`PageCard > renders with highlight color secondary correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -265,7 +265,7 @@ exports[`PageCard > renders with highlight color success correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -283,7 +283,7 @@ exports[`PageCard > renders with highlight color warning correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -301,7 +301,7 @@ exports[`PageCard > renders with highlight correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -319,7 +319,7 @@ exports[`PageCard > renders with icon correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <!--v-if-->
       <!--v-if-->
     </div>
@@ -352,7 +352,7 @@ exports[`PageCard > renders with orientation horizontal correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter) lg:grid-cols-2 lg:items-center">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -370,7 +370,7 @@ exports[`PageCard > renders with orientation horizontal reverse correctly 1`] = 
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter) lg:grid-cols-2 lg:items-center">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start order-last">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -388,7 +388,7 @@ exports[`PageCard > renders with orientation vertical correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -406,7 +406,7 @@ exports[`PageCard > renders with orientation vertical reverse correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start order-last">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -424,7 +424,7 @@ exports[`PageCard > renders with spotlight color error correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -442,7 +442,7 @@ exports[`PageCard > renders with spotlight color info correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -460,7 +460,7 @@ exports[`PageCard > renders with spotlight color neutral correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -478,7 +478,7 @@ exports[`PageCard > renders with spotlight color neutral correctly 2`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -496,7 +496,7 @@ exports[`PageCard > renders with spotlight color primary correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -514,7 +514,7 @@ exports[`PageCard > renders with spotlight color secondary correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -532,7 +532,7 @@ exports[`PageCard > renders with spotlight color success correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -550,7 +550,7 @@ exports[`PageCard > renders with spotlight color warning correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -568,7 +568,7 @@ exports[`PageCard > renders with spotlight correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -604,7 +604,7 @@ exports[`PageCard > renders with title slot correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title slot</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -631,7 +631,7 @@ exports[`PageCard > renders with ui correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading text-strong font-bold">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -649,7 +649,7 @@ exports[`PageCard > renders with variant ghost correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -667,7 +667,7 @@ exports[`PageCard > renders with variant ghost highlight correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -685,7 +685,7 @@ exports[`PageCard > renders with variant ghost to correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -702,7 +702,7 @@ exports[`PageCard > renders with variant naked correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-0 sm:p-0">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -720,7 +720,7 @@ exports[`PageCard > renders with variant naked highlight correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-0 sm:p-0">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -738,7 +738,7 @@ exports[`PageCard > renders with variant naked to correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-0 sm:p-0">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -755,7 +755,7 @@ exports[`PageCard > renders with variant outline correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -773,7 +773,7 @@ exports[`PageCard > renders with variant outline highlight correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -791,7 +791,7 @@ exports[`PageCard > renders with variant outline to correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-muted mt-1">Description</div>
@@ -808,7 +808,7 @@ exports[`PageCard > renders with variant soft correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-default mt-1">Description</div>
@@ -826,7 +826,7 @@ exports[`PageCard > renders with variant soft highlight correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-default mt-1">Description</div>
@@ -844,7 +844,7 @@ exports[`PageCard > renders with variant soft to correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-default mt-1">Description</div>
@@ -861,7 +861,7 @@ exports[`PageCard > renders with variant solid correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-contrast">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-faint mt-1">Description</div>
@@ -879,7 +879,7 @@ exports[`PageCard > renders with variant solid highlight correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-contrast">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-faint mt-1">Description</div>
@@ -897,7 +897,7 @@ exports[`PageCard > renders with variant solid to correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-contrast">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-faint mt-1">Description</div>
@@ -914,7 +914,7 @@ exports[`PageCard > renders with variant subtle correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-default mt-1">Description</div>
@@ -932,7 +932,7 @@ exports[`PageCard > renders with variant subtle highlight correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-default mt-1">Description</div>
@@ -950,7 +950,7 @@ exports[`PageCard > renders with variant subtle to correctly 1`] = `
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
-      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leadingIcon"></span></div>
+      <div data-slot="page-card-leading" class="inline-flex items-center mb-2.5"><span class="iconify i-lucide:house size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-card-leading-icon"></span></div>
       <div data-slot="page-card-body" class="flex-1">
         <div data-slot="page-card-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
         <div data-slot="page-card-description" class="text-[0.9375rem] text-pretty text-default mt-1">Description</div>

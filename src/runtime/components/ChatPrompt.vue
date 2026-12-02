@@ -375,23 +375,23 @@ defineExpose({
           type="button"
           :aria-expanded="queueOpen"
           :aria-controls="queueId"
-          data-slot="chat-prompt-queueTrigger"
+          data-slot="chat-prompt-queue-trigger"
           :class="ui.queueTrigger({ class: props.ui?.queueTrigger })"
           @click="queueOpen = !queueOpen"
         >
-          <UIcon :name="props.queueIcon || appConfig.ui.icons.chevronDown" :data-state="queueOpen ? 'open' : 'closed'" data-slot="chat-prompt-queueTriggerIcon" :class="ui.queueTriggerIcon({ class: props.ui?.queueTriggerIcon })" />
+          <UIcon :name="props.queueIcon || appConfig.ui.icons.chevronDown" :data-state="queueOpen ? 'open' : 'closed'" data-slot="chat-prompt-queue-trigger-icon" :class="ui.queueTriggerIcon({ class: props.ui?.queueTriggerIcon })" />
           <span>{{ t('chatPrompt.queue') }}</span>
-          <span data-slot="chat-prompt-queueCount" :class="ui.queueCount({ class: props.ui?.queueCount })">{{ queue.length }}</span>
+          <span data-slot="chat-prompt-queue-count" :class="ui.queueCount({ class: props.ui?.queueCount })">{{ queue.length }}</span>
         </button>
 
-        <ul v-show="queueOpen" :id="queueId" data-slot="chat-prompt-queueList" :class="ui.queueList({ class: props.ui?.queueList })">
-          <li v-for="(item, index) in queue" :key="getQueueKey(item)" data-slot="chat-prompt-queueItem" :class="ui.queueItem({ class: props.ui?.queueItem })">
-            <span data-slot="chat-prompt-queueItemLeading" :class="ui.queueItemLeading({ class: props.ui?.queueItemLeading })" />
-            <span :id="getQueueKey(item)" data-slot="chat-prompt-queueItemLabel" :class="ui.queueItemLabel({ class: props.ui?.queueItemLabel })">
+        <ul v-show="queueOpen" :id="queueId" data-slot="chat-prompt-queue-list" :class="ui.queueList({ class: props.ui?.queueList })">
+          <li v-for="(item, index) in queue" :key="getQueueKey(item)" data-slot="chat-prompt-queue-item" :class="ui.queueItem({ class: props.ui?.queueItem })">
+            <span data-slot="chat-prompt-queue-item-leading" :class="ui.queueItemLeading({ class: props.ui?.queueItemLeading })" />
+            <span :id="getQueueKey(item)" data-slot="chat-prompt-queue-item-label" :class="ui.queueItemLabel({ class: props.ui?.queueItemLabel })">
               {{ item.text.trim() || item.files?.map(file => file.name).join(', ') }}
             </span>
 
-            <div data-slot="chat-prompt-queueItemActions" :class="ui.queueItemActions({ class: props.ui?.queueItemActions })">
+            <div data-slot="chat-prompt-queue-item-actions" :class="ui.queueItemActions({ class: props.ui?.queueItemActions })">
               <UButton
                 :icon="appConfig.ui.icons.arrowUp"
                 color="neutral"

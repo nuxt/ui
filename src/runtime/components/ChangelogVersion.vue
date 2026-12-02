@@ -158,7 +158,7 @@ const ariaLabel = computed(() => {
         <ReuseDateTemplate />
 
         <div data-slot="changelog-version-dot" :class="ui.dot({ class: props.ui?.dot })">
-          <div data-slot="changelog-version-dotInner" :class="ui.dotInner({ class: props.ui?.dotInner })" />
+          <div data-slot="changelog-version-dot-inner" :class="ui.dotInner({ class: props.ui?.dotInner })" />
         </div>
       </slot>
     </div>
@@ -195,7 +195,7 @@ const ariaLabel = computed(() => {
             </slot>
           </div>
 
-          <div v-if="props.image || !!slots.image" data-slot="changelog-version-imageWrapper" :class="ui.imageWrapper({ class: props.ui?.imageWrapper })">
+          <div v-if="props.image || !!slots.image" data-slot="changelog-version-image-wrapper" :class="ui.imageWrapper({ class: props.ui?.imageWrapper })">
             <slot name="image" :ui="ui">
               <component
                 :is="ImageComponent"

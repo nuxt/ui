@@ -223,13 +223,13 @@ watch(() => props.text, () => {
           <UIcon
             v-if="props.icon"
             :name="props.icon"
-            data-slot="chat-reasoning-leadingIcon"
+            data-slot="chat-reasoning-leading-icon"
             :class="ui.leadingIcon({ class: props.ui?.leadingIcon, alone: !(hasContent && props.chevron === 'leading') })"
           />
           <UIcon
             v-if="hasContent && props.chevron === 'leading'"
             :name="chevronIconName"
-            data-slot="chat-reasoning-chevronIcon"
+            data-slot="chat-reasoning-chevron-icon"
             :class="ui.chevronIcon({ class: props.ui?.chevronIcon, alone: !props.icon })"
           />
         </span>
@@ -240,7 +240,7 @@ watch(() => props.text, () => {
         <UIcon
           v-if="hasContent && props.chevron === 'trailing'"
           :name="chevronIconName"
-          data-slot="chat-reasoning-trailingIcon"
+          data-slot="chat-reasoning-trailing-icon"
           :class="ui.trailingIcon({ class: props.ui?.trailingIcon })"
         />
       </button>

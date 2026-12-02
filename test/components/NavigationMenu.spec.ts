@@ -132,7 +132,7 @@ describe('NavigationMenu', () => {
     const link = wrapper.find('[data-slot="navigation-menu-link"]')
     expect(wrapper.findAll(`[id="${link.attributes('id')}"]`)).toHaveLength(1)
 
-    await wrapper.find('[data-slot="navigation-menu-linkTrailing"]').trigger('click')
+    await wrapper.find('[data-slot="navigation-menu-link-trailing"]').trigger('click')
     expect(wrapper.find('[data-slot="navigation-menu-link"]').attributes('data-state')).toBe('open')
   })
 
@@ -146,7 +146,7 @@ describe('NavigationMenu', () => {
 
     expect(wrapper.find('[data-slot="navigation-menu-link"]').element.tagName).toBe('A')
 
-    await wrapper.find('[data-slot="navigation-menu-linkTrailing"]').trigger('click')
+    await wrapper.find('[data-slot="navigation-menu-link-trailing"]').trigger('click')
     expect(wrapper.find('[data-slot="navigation-menu-content"]').attributes('data-state')).toBe('open')
   })
 
@@ -159,7 +159,7 @@ describe('NavigationMenu', () => {
     })
 
     const event = new MouseEvent('click', { bubbles: true, cancelable: true })
-    wrapper.find('[data-slot="navigation-menu-linkTrailing"]').element.dispatchEvent(event)
+    wrapper.find('[data-slot="navigation-menu-link-trailing"]').element.dispatchEvent(event)
     await nextTick()
 
     expect(event.defaultPrevented).toBe(true)

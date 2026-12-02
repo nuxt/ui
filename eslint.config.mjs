@@ -336,7 +336,7 @@ const dataSlotNamespace = {
       wrong: 'This element is styled by `ui.{{ slot }}()`, so its `data-slot` is `{{ expected }}`.',
       missing: 'Add `data-slot="{{ expected }}"`: every element styled by a slot carries one, so it can be targeted from CSS.',
       ambiguous: 'This element is styled by {{ slots }}. Write its `data-slot` by hand, mirroring the condition.',
-      stray: '`data-slot` can be {{ values }} here, expected `{{ namespace }}` or `{{ namespace }}-<slot>`.',
+      stray: '`data-slot` can be {{ values }} here, expected `{{ namespace }}` or `{{ namespace }}-<slot>`, with the slot in kebab case.',
       unverifiable: 'This `:data-slot` holds no value this rule can read, so its markers go unchecked. Name them inline, as `condition ? \'{{ namespace }}-a\' : \'{{ namespace }}-b\'`, or through a `const` declared in this file.'
     }
   },
@@ -387,7 +387,7 @@ const dataSlotNamespace = {
           const template = context.sourceCode.getText()
           // Every slot the component reads, `:class` or not
           const rendered = [...template.matchAll(SLOT_CALL)].map(match => match[1])
-          const valid = new Set([namespace, ...rendered.map(slot => `${namespace}-${slot}`)])
+          const valid = new Set([namespace, ...rendered.map(slot => `${namespace}-${kebab(slot)}`)])
 
           // The outermost element is the `root` slot, or the `base` that
           // `props.class` lands on when there is none. Overlays have neither:
@@ -395,7 +395,7 @@ const dataSlotNamespace = {
           const outermost = /\bui(?:\.value)?\.root\(/.test(template)
             ? 'root'
             : (/\bui(?:\.value)?\.base\(\{[^}]*\bprops\.class\b/.test(template) ? 'base' : undefined)
-          const valueFor = slot => slot === outermost ? namespace : `${namespace}-${slot}`
+          const valueFor = slot => slot === outermost ? namespace : `${namespace}-${kebab(slot)}`
 
           for (const { element, slots } of elements) {
             const slot = slots.length === 1 ? slots[0] : undefined
@@ -501,6 +501,11 @@ const dataSlotNamespace = {
       }
     )
   }
+}
+
+/** A `ui` key in the kebab case of its `data-slot`, like UI SDK's parts: `leadingIcon` is `leading-icon`. */
+function kebab(slot) {
+  return slot.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
 /** Index of the parenthesis closing the one at `open`. */

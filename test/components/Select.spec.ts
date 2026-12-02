@@ -133,28 +133,28 @@ describe('Select', () => {
         'select',
         'select-arrow',
         'select-clear',
-        'select-clearIcon',
+        'select-clear-icon',
         'select-content',
         'select-empty',
         'select-form-input',
         'select-group',
         'select-group-label',
         'select-input',
-        'select-inputGroup',
-        'select-inputIcon',
+        'select-input-group',
+        'select-input-icon',
         'select-item',
+        'select-item-description',
         'select-item-icon',
         'select-item-indicator',
         'select-item-text',
-        'select-itemDescription',
-        'select-itemTrailing',
-        'select-itemWrapper',
+        'select-item-trailing',
+        'select-item-wrapper',
         'select-leading',
-        'select-leadingIcon',
+        'select-leading-icon',
         'select-list',
         'select-separator',
         'select-trailing',
-        'select-trailingIcon',
+        'select-trailing-icon',
         'select-trigger',
         'select-value'
       ])
@@ -175,7 +175,7 @@ describe('Select', () => {
     const wrapper = mount(Select, { props: { ...props, trailing: false } })
 
     expect(wrapper.find('[data-slot="select-trailing"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="select-trailingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="select-trailing-icon"]').exists()).toBe(false)
   })
 
   describe('`item` slot prop', () => {

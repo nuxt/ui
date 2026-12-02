@@ -151,11 +151,11 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
 
 <template>
   <DefineTierTemplate v-slot="{ tier }">
-    <div data-slot="pricing-table-tierWrapper" :class="ui.tierWrapper({ class: props.ui?.tierWrapper })">
+    <div data-slot="pricing-table-tier-wrapper" :class="ui.tierWrapper({ class: props.ui?.tierWrapper })">
       <slot :name="(tier.id as keyof PricingTableSlots<T>)" :tier="(tier as T)">
         <slot name="tier" :tier="(tier as T)">
-          <div data-slot="pricing-table-tierTitleWrapper" :class="ui.tierTitleWrapper({ class: props.ui?.tierTitleWrapper })">
-            <div data-slot="pricing-table-tierTitle" :class="ui.tierTitle({ class: props.ui?.tierTitle })">
+          <div data-slot="pricing-table-tier-title-wrapper" :class="ui.tierTitleWrapper({ class: props.ui?.tierTitleWrapper })">
+            <div data-slot="pricing-table-tier-title" :class="ui.tierTitle({ class: props.ui?.tierTitle })">
               <slot :name="(`${tier.id}-title` as keyof PricingTableSlots<T>)" :tier="tier">
                 <slot name="tier-title" :tier="(tier as T)">
                   {{ tier.title }}
@@ -170,14 +170,14 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
                   color="primary"
                   variant="subtle"
                   v-bind="typeof tier.badge === 'string' ? { label: tier.badge } : tier.badge"
-                  data-slot="pricing-table-tierBadge"
+                  data-slot="pricing-table-tier-badge"
                   :class="ui.tierBadge({ class: props.ui?.tierBadge })"
                 />
               </slot>
             </slot>
           </div>
 
-          <div data-slot="pricing-table-tierDescription" :class="ui.tierDescription({ class: props.ui?.tierDescription })">
+          <div data-slot="pricing-table-tier-description" :class="ui.tierDescription({ class: props.ui?.tierDescription })">
             <slot :name="(`${tier.id}-description` as keyof PricingTableSlots<T>)" :tier="tier">
               <slot name="tier-description" :tier="(tier as T)">
                 {{ tier.description }}
@@ -185,8 +185,8 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
             </slot>
           </div>
 
-          <div data-slot="pricing-table-tierPriceWrapper" :class="ui.tierPriceWrapper({ class: props.ui?.tierPriceWrapper })">
-            <div v-if="(tier.discount && tier.price) || !!slots[(`${tier.id}-discount` as keyof PricingTableSlots<T>)] || !!slots['tier-discount']" data-slot="pricing-table-tierDiscount" :class="ui.tierDiscount({ class: props.ui?.tierDiscount })">
+          <div data-slot="pricing-table-tier-price-wrapper" :class="ui.tierPriceWrapper({ class: props.ui?.tierPriceWrapper })">
+            <div v-if="(tier.discount && tier.price) || !!slots[(`${tier.id}-discount` as keyof PricingTableSlots<T>)] || !!slots['tier-discount']" data-slot="pricing-table-tier-discount" :class="ui.tierDiscount({ class: props.ui?.tierDiscount })">
               <slot :name="(`${tier.id}-discount` as keyof PricingTableSlots<T>)" :tier="tier">
                 <slot name="tier-discount" :tier="(tier as T)">
                   {{ tier.price }}
@@ -194,7 +194,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
               </slot>
             </div>
 
-            <div v-if="(tier.discount || tier.price) || !!slots[(`${tier.id}-price` as keyof PricingTableSlots<T>)] || !!slots['tier-price']" data-slot="pricing-table-tierPrice" :class="ui.tierPrice({ class: props.ui?.tierPrice })">
+            <div v-if="(tier.discount || tier.price) || !!slots[(`${tier.id}-price` as keyof PricingTableSlots<T>)] || !!slots['tier-price']" data-slot="pricing-table-tier-price" :class="ui.tierPrice({ class: props.ui?.tierPrice })">
               <slot :name="(`${tier.id}-price` as keyof PricingTableSlots<T>)" :tier="tier">
                 <slot name="tier-price" :tier="(tier as T)">
                   {{ tier.discount || tier.price }}
@@ -202,14 +202,14 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
               </slot>
             </div>
 
-            <div v-if="tier.billingCycle || tier.billingPeriod || !!slots[(`${tier.id}-billing` as keyof PricingTableSlots<T>)] || !!slots['tier-billing']" data-slot="pricing-table-tierBilling" :class="ui.tierBilling({ class: props.ui?.tierBilling })">
+            <div v-if="tier.billingCycle || tier.billingPeriod || !!slots[(`${tier.id}-billing` as keyof PricingTableSlots<T>)] || !!slots['tier-billing']" data-slot="pricing-table-tier-billing" :class="ui.tierBilling({ class: props.ui?.tierBilling })">
               <slot :name="(`${tier.id}-billing` as keyof PricingTableSlots<T>)" :tier="tier">
                 <slot name="tier-billing" :tier="(tier as T)">
-                  <span data-slot="pricing-table-tierBillingPeriod" :class="ui.tierBillingPeriod({ class: props.ui?.tierBillingPeriod })">
+                  <span data-slot="pricing-table-tier-billing-period" :class="ui.tierBillingPeriod({ class: props.ui?.tierBillingPeriod })">
                     {{ tier.billingPeriod || '&nbsp;' }}
                   </span>
 
-                  <span v-if="tier.billingCycle" data-slot="pricing-table-tierBillingCycle" :class="ui.tierBillingCycle({ class: props.ui?.tierBillingCycle })">
+                  <span v-if="tier.billingCycle" data-slot="pricing-table-tier-billing-cycle" :class="ui.tierBillingCycle({ class: props.ui?.tierBillingCycle })">
                     {{ tier.billingCycle }}
                   </span>
                 </slot>
@@ -217,7 +217,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
             </div>
           </div>
 
-          <div v-if="!!slots[(`${tier.id}-button` as keyof PricingTableSlots<T>)] || !!slots['tier-button'] || tier.button" data-slot="pricing-table-tierButton" :class="ui.tierButton({ class: props.ui?.tierButton })">
+          <div v-if="!!slots[(`${tier.id}-button` as keyof PricingTableSlots<T>)] || !!slots['tier-button'] || tier.button" data-slot="pricing-table-tier-button" :class="ui.tierButton({ class: props.ui?.tierButton })">
             <slot :name="(`${tier.id}-button` as keyof PricingTableSlots<T>)" :tier="tier">
               <slot name="tier-button" :tier="(tier as T)">
                 <UButton v-if="tier.button" block size="lg" v-bind="tier.button" />
@@ -231,13 +231,13 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
 
   <DefineFeatureTemplate v-slot="{ feature, tier }">
     <template v-if="feature.tiers?.[tier.id]">
-      <UIcon v-if="typeof feature.tiers[tier.id] === 'boolean'" :name="appConfig.ui.icons.success" data-slot="pricing-table-tierFeatureIcon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon, active: true })" />
+      <UIcon v-if="typeof feature.tiers[tier.id] === 'boolean'" :name="appConfig.ui.icons.success" data-slot="pricing-table-tier-feature-icon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon, active: true })" />
       <template v-else>
         {{ feature.tiers[tier.id] }}
       </template>
     </template>
 
-    <UIcon v-else :name="appConfig.ui.icons.minus" data-slot="pricing-table-tierFeatureIcon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon })" />
+    <UIcon v-else :name="appConfig.ui.icons.minus" data-slot="pricing-table-tier-feature-icon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon })" />
   </DefineFeatureTemplate>
 
   <Primitive :as="props.as" data-slot="pricing-table" v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
@@ -268,7 +268,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
         <template v-for="(section, sectionIndex) in props.sections" :key="sectionIndex">
           <tr data-slot="pricing-table-tr" :class="ui.tr({ class: props.ui?.tr, section: sectionIndex > 0 })">
             <th scope="row" data-slot="pricing-table-th" :class="ui.th({ class: props.ui?.th })">
-              <div v-if="section.title || !!slots['section-title'] || !!slots[(`section-${formatSlotName(section)}-title` as keyof PricingTableSlots<T>)]" data-slot="pricing-table-sectionTitle" :class="ui.sectionTitle({ class: props.ui?.sectionTitle })">
+              <div v-if="section.title || !!slots['section-title'] || !!slots[(`section-${formatSlotName(section)}-title` as keyof PricingTableSlots<T>)]" data-slot="pricing-table-section-title" :class="ui.sectionTitle({ class: props.ui?.sectionTitle })">
                 <slot :name="(`section-${formatSlotName(section)}-title` as keyof PricingTableSlots<T>)" :section="section">
                   <slot name="section-title" :section="section">
                     {{ section.title }}
@@ -287,7 +287,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
 
           <tr v-for="(feature, featureIndex) in section.features" :key="`${sectionIndex}-feature-${featureIndex}`">
             <th scope="row" data-slot="pricing-table-th" :class="ui.th({ class: props.ui?.th })">
-              <div data-slot="pricing-table-featureTitle" :class="ui.featureTitle({ class: props.ui?.featureTitle })">
+              <div data-slot="pricing-table-feature-title" :class="ui.featureTitle({ class: props.ui?.featureTitle })">
                 <slot :name="(`feature-${formatSlotName(feature)}-title` as keyof PricingTableSlots<T>)" :feature="feature" :section="section">
                   <slot name="feature-title" :feature="feature" :section="section">
                     {{ feature.title }}
@@ -302,7 +302,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
               data-slot="pricing-table-td"
               :class="ui.td({ class: props.ui?.td, highlight: tier.highlight })"
             >
-              <div data-slot="pricing-table-featureValue" :class="ui.featureValue({ class: props.ui?.featureValue })">
+              <div data-slot="pricing-table-feature-value" :class="ui.featureValue({ class: props.ui?.featureValue })">
                 <slot :name="(`feature-${formatSlotName(feature)}-value` as keyof PricingTableSlots<T>)" :feature="feature" :tier="(tier as T)" :section="section">
                   <slot name="feature-value" :feature="feature" :tier="(tier as T)" :section="section">
                     <ReuseFeatureTemplate :tier="tier" :feature="feature" />
@@ -320,7 +320,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
         <ReuseTierTemplate :tier="tier" />
 
         <div v-for="(section, sectionIndex) in props.sections" :key="`section-${sectionIndex}`" data-slot="pricing-table-section" :class="ui.section({ class: props.ui?.section })">
-          <div v-if="section.title" data-slot="pricing-table-sectionTitle" :class="ui.sectionTitle({ class: props.ui?.sectionTitle })">
+          <div v-if="section.title" data-slot="pricing-table-section-title" :class="ui.sectionTitle({ class: props.ui?.sectionTitle })">
             <slot :name="(`section-${formatSlotName(section)}-title` as keyof PricingTableSlots<T>)" :section="section">
               <slot name="section-title" :section="section">
                 {{ section.title }}
@@ -329,7 +329,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
           </div>
 
           <div v-for="(feature, featureIndex) in section.features" :key="`section-${sectionIndex}-feature-${featureIndex}`" data-slot="pricing-table-feature" :class="ui.feature({ class: props.ui?.feature })">
-            <div data-slot="pricing-table-featureTitle" :class="ui.featureTitle({ class: props.ui?.featureTitle })">
+            <div data-slot="pricing-table-feature-title" :class="ui.featureTitle({ class: props.ui?.featureTitle })">
               <slot :name="(`feature-${formatSlotName(feature)}-title` as keyof PricingTableSlots<T>)" :feature="feature" :section="section">
                 <slot name="feature-title" :feature="feature" :section="section">
                   {{ feature.title }}
@@ -337,7 +337,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
               </slot>
             </div>
 
-            <div data-slot="pricing-table-featureValue" :class="ui.featureValue({ class: props.ui?.featureValue })">
+            <div data-slot="pricing-table-feature-value" :class="ui.featureValue({ class: props.ui?.featureValue })">
               <slot :name="(`feature-${formatSlotName(feature)}-value` as keyof PricingTableSlots<T>)" :feature="feature" :tier="(tier as T)" :section="section">
                 <slot name="feature-value" :feature="feature" :tier="(tier as T)" :section="section">
                   <ReuseFeatureTemplate :tier="tier" :feature="feature" />

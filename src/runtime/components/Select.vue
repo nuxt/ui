@@ -515,33 +515,33 @@ defineExpose({
           <SelectItemIcon v-if="item.icon" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })">
             <UIcon :name="item.icon" />
           </SelectItemIcon>
-          <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="select-itemLeadingAvatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
+          <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="select-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
           <UChip
             v-else-if="item.chip"
             :size="itemSize"
             inset
             standalone
             v-bind="item.chip"
-            data-slot="select-itemLeadingChip"
+            data-slot="select-item-leading-chip"
             :class="ui.itemLeadingChip({ class: [props.ui?.itemLeadingChip, item.ui?.itemLeadingChip] })"
           />
         </slot>
 
-        <span data-slot="select-itemWrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
+        <span data-slot="select-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
           <SelectItemText :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })">
             <slot name="item-label" :item="item" :index="index" :selected="state.selected">
               {{ item.label }}
             </slot>
           </SelectItemText>
 
-          <span v-if="item.description || !!slots['item-description']" data-slot="select-itemDescription" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
+          <span v-if="item.description || !!slots['item-description']" data-slot="select-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
             <slot name="item-description" :item="item" :index="index" :selected="state.selected">
               {{ item.description }}
             </slot>
           </span>
         </span>
 
-        <span data-slot="select-itemTrailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
+        <span data-slot="select-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
           <slot name="item-trailing" :item="item" :index="index" :selected="state.selected" :ui="ui" />
 
           <SelectItemIndicator :class="ui.itemIndicator({ class: [props.ui?.itemIndicator, item.ui?.itemIndicator] })">
@@ -577,8 +577,8 @@ defineExpose({
       >
         <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="select-leading" :class="ui.leading({ class: props.ui?.leading })">
           <slot name="leading" :model-value="value" :item="selectedItem" :open="state.open" :ui="ui">
-            <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="select-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
-            <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="select-leadingAvatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
+            <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="select-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+            <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="select-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
           </slot>
         </span>
 
@@ -590,27 +590,27 @@ defineExpose({
 
         <span v-if="isTrailing || !!slots.trailing" data-slot="select-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
           <slot name="trailing" :model-value="value" :item="selectedItem" :open="state.open" :ui="ui">
-            <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="select-trailingIcon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
+            <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="select-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
           </slot>
         </span>
       </SelectTrigger>
 
       <SelectClear v-if="!!props.clear" :aria-label="clear.label ?? t('select.clear')" :class="ui.clear({ class: [props.ui?.clear, clear.class] })">
-        <UIcon :name="clear.icon || props.clearIcon || appConfig.ui.icons.close" data-slot="select-clearIcon" :class="ui.clearIcon({ class: props.ui?.clearIcon })" />
+        <UIcon :name="clear.icon || props.clearIcon || appConfig.ui.icons.close" data-slot="select-clear-icon" :class="ui.clearIcon({ class: props.ui?.clearIcon })" />
       </SelectClear>
 
       <FieldGroupReset>
         <SelectContent :class="ui.content({ class: props.ui?.content })" v-bind="contentProps">
           <slot name="content-top" />
 
-          <div v-if="!!props.input" data-slot="select-inputGroup" :class="ui.inputGroup({ class: [props.ui?.inputGroup, input.class] })">
+          <div v-if="!!props.input" data-slot="select-input-group" :class="ui.inputGroup({ class: [props.ui?.inputGroup, input.class] })">
             <SelectInput
               :placeholder="input.placeholder ?? t('select.filterPlaceholder')"
               :aria-label="input.label ?? input.placeholder ?? t('select.filterPlaceholder')"
               autocomplete="off"
               :class="ui.input({ class: props.ui?.input })"
             />
-            <UIcon v-if="input.icon" :name="input.icon" data-slot="select-inputIcon" :class="ui.inputIcon({ class: props.ui?.inputIcon })" />
+            <UIcon v-if="input.icon" :name="input.icon" data-slot="select-input-icon" :class="ui.inputIcon({ class: props.ui?.inputIcon })" />
           </div>
 
           <SelectEmpty v-slot="{ state }" :class="ui.empty({ class: props.ui?.empty })">

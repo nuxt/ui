@@ -181,8 +181,8 @@ function icons(pending: boolean) {
 
       <template #default="{ state }">
         <slot name="leading" :ui="ui">
-          <UIcon v-if="icons(state.pending).isLeading.value && icons(state.pending).leadingIconName.value" :name="icons(state.pending).leadingIconName.value" data-slot="button-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon, active, loading: isLoading || (props.loadingAuto && state.pending) })" />
-          <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="button-leadingAvatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar, active })" />
+          <UIcon v-if="icons(state.pending).isLeading.value && icons(state.pending).leadingIconName.value" :name="icons(state.pending).leadingIconName.value" data-slot="button-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon, active, loading: isLoading || (props.loadingAuto && state.pending) })" />
+          <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="button-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar, active })" />
         </slot>
 
         <slot :ui="ui">
@@ -192,7 +192,7 @@ function icons(pending: boolean) {
         </slot>
 
         <slot name="trailing" :ui="ui">
-          <UIcon v-if="icons(state.pending).isTrailing.value && icons(state.pending).trailingIconName.value" :name="icons(state.pending).trailingIconName.value" data-slot="button-trailingIcon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, active, loading: (isLoading || (props.loadingAuto && state.pending)) && !icons(state.pending).isLeading.value })" />
+          <UIcon v-if="icons(state.pending).isTrailing.value && icons(state.pending).trailingIconName.value" :name="icons(state.pending).trailingIconName.value" data-slot="button-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, active, loading: (isLoading || (props.loadingAuto && state.pending)) && !icons(state.pending).isLeading.value })" />
         </slot>
       </template>
     </ButtonRoot>
