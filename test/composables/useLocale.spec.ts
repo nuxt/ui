@@ -1,8 +1,7 @@
-import { describe, it, expect, afterEach } from 'vitest'
+import { describe, it, expect, afterEach, vi } from 'vitest'
 import { defineComponent, h, provide, shallowRef } from 'vue'
 import type { Component, VNode } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { ToastProvider } from 'reka-ui'
 import { CalendarDate, Time } from '@internationalized/date'
 import { localeContextInjectionKey, useLocale } from '../../src/runtime/composables/useLocale'
 import UApp from '../../src/runtime/components/App.vue'
@@ -25,6 +24,7 @@ import type { AppProps } from '../../src/runtime/components/App.vue'
 import ar from '../../src/runtime/locale/ar'
 import de from '../../src/runtime/locale/de'
 import en from '../../src/runtime/locale/en'
+import { useToast } from '../../src/runtime/composables/useToast'
 import fr from '../../src/runtime/locale/fr'
 
 const teardowns: Array<() => void> = []
@@ -251,9 +251,10 @@ describe('useLocale', () => {
   })
 
   it('labels Toaster in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: de, toaster: { portal: false } }, () => h('div'))
+    const wrapper = await mountInApp({ locale: de }, () => h('div'))
+    useToast().add({ title: 'Toast', duration: 0 })
 
-    expect(wrapper.findComponent(ToastProvider).props('label')).toBe('Benachrichtigung')
-    expect(wrapper.get('[role="region"]').attributes('aria-label')).toBe('Benachrichtigungen (F8)')
+    await vi.waitFor(() => expect(wrapper.get('[data-slot="toast-region"]').attributes('aria-label')).toBe('Benachrichtigungen (F6)'))
+    useToast().clear()
   })
 })

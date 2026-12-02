@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import theme from '#build/ui/toaster'
-
-const positions = Object.keys(theme.variants.position)
+const positions = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right']
 const appConfig = useAppConfig()
 </script>
 

@@ -3,14 +3,13 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    root: 'relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent',
+    root: 'group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent',
     wrapper: 'w-0 flex-1 flex flex-col',
     title: 'text-sm font-medium text-strong',
     description: 'text-sm text-muted',
     icon: 'shrink-0 size-4 text-accent',
     avatar: 'shrink-0',
     actions: 'flex gap-1.5 shrink-0',
-    progress: 'absolute inset-x-0 bottom-0',
     close: '-my-(--ui-control-py) -me-(--ui-control-py)'
   },
   variants: {

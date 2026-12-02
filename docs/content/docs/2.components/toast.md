@@ -190,20 +190,6 @@ name: 'toast-duration-example'
 ---
 ::
 
-### Progress
-
-Pass a `progress` field to customize or hide the [Progress](/docs/components/progress) bar (with `false` value).
-
-::tip
-The Progress bar inherits the Toast color by default, but you can override it using the `progress.color` field.
-::
-
-::component-example
----
-name: 'toast-progress-example'
----
-::
-
 ### Orientation
 
 Pass an `orientation` field to the `toast.add` method to change the orientation of the Toast.
