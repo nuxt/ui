@@ -1,5 +1,3 @@
 <template>
-  <UApp>
-    <UButton label="Button" />
-  </UApp>
+  <UButton label="Button" />
 </template>

@@ -8,15 +8,13 @@ const rows = [
 </script>
 
 <template>
-  <UApp>
-    <UButton label="Button" />
+  <UButton label="Button" />
 
-    <UEditor content="<p>Hello</p>" />
+  <UEditor content="<p>Hello</p>" />
 
-    <UCarousel v-slot="{ item }" :items="items">
-      <div>{{ item }}</div>
-    </UCarousel>
+  <UCarousel v-slot="{ item }" :items="items">
+    <div>{{ item }}</div>
+  </UCarousel>
 
-    <UTable :data="rows" />
-  </UApp>
+  <UTable :data="rows" />
 </template>

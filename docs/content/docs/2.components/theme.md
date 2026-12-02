@@ -174,7 +174,7 @@ In this example, `MyButton` is a custom component that renders a `UButton` inter
 ::
 
 ::warning
-Overlays and toasts opened with [`useOverlay`](/docs/composables/use-overlay) and [`useToast`](/docs/composables/use-toast) render inside `App`, not where you call them, so they take the `Theme` around `<UApp>` and not the one around your call. Wrap the overlay's content in a `UTheme` to theme it. A `UDialog` or `USlideover` written in your template keeps the `Theme` around it.
+Overlays and toasts opened with [`useOverlay`](/docs/composables/use-overlay) and [`useToast`](/docs/composables/use-toast) render inside `UToaster` and `UOverlayProvider`, not where you call them, so they take the `Theme` around those and not the one around your call. Wrap the overlay's content in a `UTheme` to theme it. A `UDialog` or `USlideover` written in your template keeps the `Theme` around it.
 ::
 
 ### Form components

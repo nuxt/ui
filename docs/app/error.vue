@@ -67,25 +67,25 @@ provide('navigation', rootNavigation)
 </script>
 
 <template>
-  <UApp>
-    <NuxtLoadingIndicator color="var(--ui-primary)" :height="2" />
+  <NuxtLoadingIndicator color="var(--ui-primary)" :height="2" />
 
-    <div class="flex">
-      <div class="flex-1 min-w-0" :class="[route.path.startsWith('/docs/') && 'root']">
-        <!-- <Banner /> -->
+  <div class="flex">
+    <div class="flex-1 min-w-0" :class="[route.path.startsWith('/docs/') && 'root']">
+      <!-- <Banner /> -->
 
-        <Header />
+      <Header />
 
-        <UError :error="error" />
+      <UError :error="error" />
 
-        <Footer />
-      </div>
-
-      <ClientOnly>
-        <LazyChat v-if="chatSeen" />
-
-        <Search :navigation="navigationByFramework" />
-      </ClientOnly>
+      <Footer />
     </div>
-  </UApp>
+
+    <ClientOnly>
+      <LazyChat v-if="chatSeen" />
+
+      <Search :navigation="navigationByFramework" />
+    </ClientOnly>
+  </div>
+
+  <UToaster />
 </template>

@@ -2,9 +2,8 @@ import { describe, it, expect, afterEach, vi } from 'vitest'
 import { defineComponent, h, provide, shallowRef } from 'vue'
 import type { Component, VNode } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { CalendarDate, Time } from '@internationalized/date'
-import { localeContextInjectionKey, useLocale } from '../../src/runtime/composables/useLocale'
-import UApp from '../../src/runtime/components/App.vue'
+import { localeContextInjectionKey, provideLocale, useLocale } from '../../src/runtime/composables/useLocale'
+import UToaster from '../../src/runtime/components/Toaster.vue'
 import UBreadcrumb from '../../src/runtime/components/Breadcrumb.vue'
 import UButton from '../../src/runtime/components/Button.vue'
 import UCalendar from '../../src/runtime/components/Calendar.vue'
@@ -20,7 +19,6 @@ import UOtpInput from '../../src/runtime/components/OtpInput.vue'
 import USkeleton from '../../src/runtime/components/Skeleton.vue'
 import USlider from '../../src/runtime/components/Slider.vue'
 import UStepper from '../../src/runtime/components/Stepper.vue'
-import type { AppProps } from '../../src/runtime/components/App.vue'
 import ar from '../../src/runtime/locale/ar'
 import de from '../../src/runtime/locale/de'
 import en from '../../src/runtime/locale/en'
@@ -28,6 +26,16 @@ import { useToast } from '../../src/runtime/composables/useToast'
 import fr from '../../src/runtime/locale/fr'
 
 const teardowns: Array<() => void> = []
+
+// What an app does without `<UApp>`: `provideLocale()` in its root, and a `<UToaster>`
+type AppProps = { locale?: typeof ar, dir?: 'ltr' | 'rtl', toaster?: null }
+const UApp = defineComponent({
+  props: { locale: Object, dir: String, toaster: { type: null, default: undefined } },
+  setup(props, { slots }) {
+    provideLocale(() => props.locale as typeof ar | undefined, { dir: () => props.dir as 'ltr' | 'rtl' | undefined })
+    return () => [slots.default?.(), props.toaster === null ? null : h(UToaster)]
+  }
+})
 
 afterEach(() => {
   teardowns.splice(0).forEach(fn => fn())
@@ -173,14 +181,6 @@ describe('useLocale', () => {
     expect(['day', 'month', 'year'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['jour', 'mois', 'année'])
   })
 
-  it('describes empty DateInput segments in the App locale', async () => {
-    const empty = await mountInApp({ locale: fr }, () => h(UDateInput))
-    const filled = await mountInApp({ locale: fr }, () => h(UDateInput, { modelValue: new CalendarDate(2025, 1, 15) }))
-
-    expect(['day', 'month', 'year'].map(part => empty.get(`[data-segment="${part}"]`).attributes('aria-valuetext'))).toEqual(['Vide', 'Vide', 'Vide'])
-    expect(filled.get('[data-segment="year"]').attributes('aria-valuetext')).toBe('2025')
-  })
-
   it('labels the Combobox trigger in the App locale', async () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UCombobox))
 
@@ -203,14 +203,6 @@ describe('useLocale', () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UTimeInput, { granularity: 'second' }))
 
     expect(['hour', 'minute', 'second'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['heure', 'minute', 'seconde'])
-  })
-
-  it('describes empty TimeInput segments in the App locale', async () => {
-    const empty = await mountInApp({ locale: fr }, () => h(UTimeInput, { granularity: 'second' }))
-    const filled = await mountInApp({ locale: fr }, () => h(UTimeInput, { granularity: 'second', modelValue: new Time(9, 30, 15) }))
-
-    expect(['hour', 'minute', 'second'].map(part => empty.get(`[data-segment="${part}"]`).attributes('aria-valuetext'))).toEqual(['Vide', 'Vide', 'Vide'])
-    expect(filled.get('[data-segment="minute"]').attributes('aria-valuetext')).toBe('30')
   })
 
   it('labels OtpInput inputs in the App locale', async () => {

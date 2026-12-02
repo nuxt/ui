@@ -49,13 +49,11 @@ const { data: navigation } = await useAsyncData('navigation', () => queryCollect
 </script>
 
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :navigation="navigation"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :navigation="navigation"
+    />
+  </ClientOnly>
 </template>
 ```
 
@@ -75,15 +73,13 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
 </script>
 
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :navigation="navigation"
-        :files="files"
-        :fuse="{ resultLimit: 20, fuseOptions: { threshold: 0.2 } }"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :navigation="navigation"
+      :files="files"
+      :fuse="{ resultLimit: 20, fuseOptions: { threshold: 0.2 } }"
+    />
+  </ClientOnly>
 </template>
 ```
 
@@ -119,15 +115,13 @@ watch(open, (value) => {
 </script>
 
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :navigation="navigation"
-        :search="search"
-        :search-status="status"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :navigation="navigation"
+      :search="search"
+      :search-status="status"
+    />
+  </ClientOnly>
 </template>
 ```
 
@@ -145,13 +139,11 @@ Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/c
 
 ```vue [app.vue]{5}
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        shortcut="meta_k"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      shortcut="meta_k"
+    />
+  </ClientOnly>
 </template>
 ```
 
@@ -177,13 +169,11 @@ const links = [{
 </script>
 
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :links="links"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :links="links"
+    />
+  </ClientOnly>
 </template>
 ```
 
@@ -203,13 +193,11 @@ You can disable this behavior by setting the `color-mode` prop to `false`:
 
 ```vue [app.vue]{5}
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :color-mode="false"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :color-mode="false"
+    />
+  </ClientOnly>
 </template>
 ```
 

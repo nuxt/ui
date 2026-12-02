@@ -23,17 +23,15 @@ Use the Main component in your `app.vue` or in a layout:
 
 ```vue [app.vue]{5-9}
 <template>
-  <UApp>
-    <UHeader />
+  <UHeader />
 
-    <UMain>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+  <UMain>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UMain>
 
-    <UFooter />
-  </UApp>
+  <UFooter />
 </template>
 ```
 

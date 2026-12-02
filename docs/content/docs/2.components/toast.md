@@ -26,12 +26,8 @@ name: 'toast-example'
 ---
 ::
 
-::warning
-Make sure to wrap your app with the [`App`](/docs/components/app) component which uses our [`Toaster`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/Toaster.vue) component which uses the [`ToastProvider`](https://reka-ui.com/docs/components/toast#provider) component from Reka UI.
-::
-
-::tip{to="/docs/components/app#props"}
-You can check the `App` component `toaster` prop to see how to configure the Toaster globally.
+::note
+Add `<UToaster />` once in your `app.vue`: it renders the toasts of `useToast()`, stacked the way [UI SDK](https://ui-sdk.dev/docs/vue/components/toast#stacking) does it.
 ::
 
 ### Title
@@ -209,23 +205,15 @@ name: 'toast-orientation-example'
 
 ## Examples
 
-::note{to="/docs/components/app"}
-Nuxt UI provides an **App** component that wraps your app to provide global configurations.
-::
-
 ### Change global position
 
-Change the `toaster.position` prop on the [App](/docs/components/app#props) component to change the position of the toasts.
+Set the `position` prop on `UToaster` to change the position of the toasts. `left` and `right` follow the writing direction.
 
 ```vue [app.vue]
-<script setup lang="ts">
-const toaster = { position: 'bottom-right' }
-</script>
-
 <template>
-  <UApp :toaster="toaster">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
+
+  <UToaster position="bottom-right" />
 </template>
 ```
 
@@ -240,46 +228,15 @@ name: 'toast-example'
 ::
 
 
-### Change global duration
+### Change global max
 
-Change the `toaster.duration` prop on the [App](/docs/components/app#props) component to change the duration of the toasts.
-
-```vue [app.vue]
-<script setup lang="ts">
-const toaster = { duration: 5000 }
-</script>
-
-<template>
-  <UApp :toaster="toaster">
-    <NuxtPage />
-  </UApp>
-</template>
-```
-
-::component-example
----
-prettier: true
-name: 'toast-example'
----
-
-#options
-:toaster-duration-example
-::
-
-
-### Change global max :badge{label="4.1+" class="align-text-top"}
-
-Change the `toaster.max` prop on the [App](/docs/components/app#props) component to change the max number of toasts displayed at once.
+Set the `max` prop on `UToaster` to change how many toasts show at once. The others wait, with their timers stopped, until there is room.
 
 ```vue [app.vue]
-<script setup lang="ts">
-const toaster = { max: 3 }
-</script>
-
 <template>
-  <UApp :toaster="toaster">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
+
+  <UToaster :max="3" />
 </template>
 ```
 
@@ -296,17 +253,13 @@ name: 'toast-example'
 
 ### Stacked toasts
 
-Toasts are stacked by default (inspired by [Sonner](https://sonner.emilkowal.ski/)). The stack shows the three most recent toasts, the older ones come back as those close. Set the `toaster.expand` prop to `true` on the [App](/docs/components/app#props) component to display them all at once.
+Toasts are stacked by default. The stack shows the three most recent toasts, the older ones wait their turn. Set the `expand` prop to `true` on `UToaster` to display them all at once.
 
 ```vue [app.vue]
-<script setup lang="ts">
-const toaster = { expand: false }
-</script>
-
 <template>
-  <UApp :toaster="toaster">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
+
+  <UToaster :expand="true" />
 </template>
 ```
 
@@ -325,16 +278,9 @@ name: 'toast-example'
 ::
 
 
-### Deduplicated toasts :badge{label="4.5+" class="align-text-top"}
+### Update a toast
 
-When calling `toast.add` with an `id` that already exists, the existing toast will pulse instead of creating a duplicate.
-
-::component-example
----
-collapse: true
-name: 'toast-duplicate-example'
----
-::
+When calling `toast.add` with an `id` that is still showing, the toast is updated in place.
 
 ### With callback
 

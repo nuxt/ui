@@ -19,12 +19,12 @@ const locale = extendLocale(en, {
     }
   }
 })
+
+provideLocale(locale)
 </script>
 
 <template>
-  <UApp :locale="locale">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
 </template>
 ```
 
@@ -112,12 +112,12 @@ const locale = extendLocale(en, {
     }
   }
 })
+
+provideLocale(locale)
 </script>
 
 <template>
-  <UApp :locale="locale">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
 </template>
 ```
 

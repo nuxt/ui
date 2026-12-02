@@ -8,6 +8,7 @@ export const publicComposables: Record<string, string[]> = {
   useFileUpload: ['useFileUpload'],
   useFormField: ['useFormField'],
   useKbd: ['useKbd'],
+  useLocale: ['provideLocale'],
   useOverlay: ['useOverlay'],
   useResizable: ['useResizable'],
   useScrollShadow: ['useScrollShadow'],

@@ -202,7 +202,7 @@ The full list with values is in `src/runtime/css/tokens.css` and the [CSS Variab
 
 ## Logical Properties (RTL)
 
-Components must work in RTL by default. Reka's `dir` is already wired through `UApp`, so the theme only needs to stay direction-agnostic: always use CSS **logical** properties, never physical ones.
+Components must work in RTL by default. `provideLocale` writes `dir` on `<html>`, where UI SDK and Reka read it, so the theme only needs to stay direction-agnostic: always use CSS **logical** properties, never physical ones.
 
 | Physical (avoid) | Logical (use) |
 |---|---|

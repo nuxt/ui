@@ -50,9 +50,7 @@ export default defineAppConfig({
 
 ```vue [app/app.vue]
 <template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
 </template>
 ```
 
@@ -207,9 +205,7 @@ export default defineAppConfig({
 
 ```vue [app/app.vue]
 <template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
 </template>
 ```
 

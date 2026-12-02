@@ -165,13 +165,11 @@ const props = defineProps<{
 </script>
 
 <template>
-  <UApp>
-    <UHeader />
+  <UHeader />
 
-    <UError :error="error" />
+  <UError :error="error" />
 
-    <UFooter />
-  </UApp>
+  <UFooter />
 </template>
 ```
 
