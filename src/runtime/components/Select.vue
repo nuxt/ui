@@ -1,8 +1,10 @@
 <script lang="ts">
-import type { ComputedRef, VNode } from 'vue'
+import type { ComputedRef, PropType, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, TextChangeDetails } from '@ui-sdk/core'
 import type { ListFilter, ListAnnouncement, ListHighlightDetails, SelectContentProps, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason } from '@ui-sdk/vue/select'
+import { createVirtualizer } from '@ui-sdk/core'
+import { defineComponent, getCurrentInstance, h, onBeforeUnmount, onMounted, shallowRef, watch, computed, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import theme from '../theme/select'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -198,6 +200,21 @@ export interface SelectProps<T extends readonly SelectItem<any>[] = SelectItem<a
    */
   clearIcon?: IconProps['name']
   /**
+   * Render only the rows in view, for large lists. Groups are flattened.
+   * @defaultValue false
+   */
+  virtualize?: boolean | {
+    /**
+     * Number of rows rendered past each edge.
+     * @defaultValue 4
+     */
+    overscan?: number
+    /**
+     * Estimated size of each row, in pixels, or a function of its index.
+     */
+    estimateSize?: number | ((index: number) => number)
+  }
+  /**
    * @defaultValue 'primary'
    */
   color?: Select['variants']['color']
@@ -267,10 +284,70 @@ export interface SelectSlots<T extends readonly SelectItem<any>[] = SelectItem<a
   'content-top'?: (props?: {}) => VNode[]
   'content-bottom'?: (props?: {}) => VNode[]
 }
+
+type VirtualRow = ReturnType<ReturnType<typeof createVirtualizer>['items']>[number]
+
+// Windows the rows with `createVirtualizer`, the way UI SDK's virtualized lists do: the list keeps
+// every item in `state.items`, each rendered row gets its `index`, and `@highlight` scrolls to the row.
+// The list part is the scroller.
+const SelectVirtualRows = defineComponent({
+  name: 'SelectVirtualRows',
+  props: {
+    count: { type: Number, required: true },
+    estimate: { type: Function as PropType<(index: number) => number>, required: true },
+    overscan: Number,
+    highlighted: { type: Number, default: -1 }
+  },
+  setup(props, { slots }) {
+    const instance = getCurrentInstance()
+    const rows = shallowRef<VirtualRow[]>([])
+    const size = shallowRef(0)
+    const virtualizer = createVirtualizer({
+      count: () => props.count,
+      estimate: index => props.estimate(index),
+      overscan: props.overscan,
+      // The highlighted row holds the focus in a plain select, keep it rendered
+      keep: () => props.highlighted >= 0 ? [props.highlighted] : []
+    })
+    const sync = () => {
+      rows.value = virtualizer.items()
+      size.value = virtualizer.size()
+    }
+    let disconnect: (() => void) | undefined
+    let unsubscribe: (() => void) | undefined
+    onMounted(() => {
+      const scroller = (instance?.proxy?.$el as HTMLElement | undefined)?.parentElement
+      if (scroller) {
+        disconnect = virtualizer.connect(scroller)
+      }
+      unsubscribe = virtualizer.subscribe(sync)
+      sync()
+    })
+    onBeforeUnmount(() => {
+      unsubscribe?.()
+      disconnect?.()
+    })
+    watch(() => props.count, () => {
+      virtualizer.refresh()
+      sync()
+    })
+    watch(() => props.highlighted, (index) => {
+      if (index >= 0) {
+        virtualizer.scrollToIndex(index, { align: 'auto' })
+      }
+    })
+
+    return () => h('div', { style: { position: 'relative', height: `${size.value}px` } }, rows.value.map(row => slots.default?.({
+      index: row.index,
+      key: row.key,
+      style: { position: 'absolute', top: 0, insetInline: 0, transform: `translateY(${row.start}px)` },
+      measure: (el: any) => virtualizer.measure(row.index, (el?.$el ?? el) as HTMLElement)
+    })))
+  }
+})
 </script>
 
 <script setup lang="ts" generic="T extends readonly SelectItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
-import { computed, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import { Select as SelectRoot, SelectTrigger, SelectValue, SelectClear, SelectContent, SelectInput, SelectEmpty, SelectList, SelectGroup as SelectGroupPart, SelectGroupLabel, SelectSeparator as SelectSeparatorPart, SelectItem as SelectItemPart, SelectItemIcon, SelectItemText, SelectItemIndicator, SelectArrow } from '@ui-sdk/vue/select'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
@@ -283,6 +360,7 @@ import { useLocale } from '../composables/useLocale'
 import { looseToNumber, omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
+import { getEstimateSize } from '../utils/virtualizer'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UChip from './Chip.vue'
@@ -377,6 +455,32 @@ function toEntries(entries: readonly SelectItem<any>[] | undefined): Entry[] | u
 function visible(entries: unknown) {
   return entries as Entry[]
 }
+
+// A virtualized list renders one row per item, groups flattened
+function flatten(entries: unknown) {
+  return (entries as Entry[]).flatMap(entry => entry.type === 'group' ? entry.items : entry.type === 'separator' ? [] : [entry])
+}
+
+const virtualizeOptions = computed(() => {
+  if (!props.virtualize) {
+    return false
+  }
+  const options = typeof props.virtualize === 'object' ? props.virtualize : {}
+  const estimateSize = options.estimateSize
+  return {
+    overscan: options.overscan,
+    estimate: typeof estimateSize === 'function' ? estimateSize : typeof estimateSize === 'number' ? () => estimateSize : undefined
+  }
+})
+
+function estimateOf(rows: Item[]) {
+  return virtualizeOptions.value && virtualizeOptions.value.estimate
+    ? virtualizeOptions.value.estimate
+    : getEstimateSize(rows, size.value ?? 'md', 'description', !!slots['item-description'])
+}
+
+// The row UI SDK highlights, for the virtualizer to bring into view
+const highlighted = ref(-1)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const items = computed(() => toEntries(props.items) ?? [])
@@ -474,10 +578,13 @@ const triggerAttrs = computed(() => ({
 }))
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number }>({
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number, style?: Record<string, any>, measure?: (el: any) => void }>({
   props: {
     item: { type: Object, required: true },
-    index: { type: Number, required: true }
+    index: { type: Number, required: true },
+    row: { type: Number, required: false },
+    style: { type: Object, required: false },
+    measure: { type: Function as PropType<(el: any) => void>, required: false }
   }
 })
 
@@ -502,12 +609,15 @@ defineExpose({
 
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineItemTemplate v-slot="{ item, index }">
+  <DefineItemTemplate v-slot="{ item, index, row, style, measure }">
     <SelectItemPart
       v-slot="{ state }"
+      :ref="measure"
       :value="item.value"
       :label="item.label"
       :disabled="item.disabled"
+      :index="row"
+      :style="style"
       :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
     >
       <slot name="item" :item="item" :index="index" :selected="state.selected" :ui="ui">
@@ -564,7 +674,7 @@ defineExpose({
     @open-change="onOpenChange"
     @open-change-complete="emits('openChangeComplete', $event)"
     @query-change="onQueryChange"
-    @highlight="(value, details) => emits('highlight', value, details)"
+    @highlight="(value, details) => { highlighted = details.index; emits('highlight', value, details) }"
     @load-more="emits('loadMore')"
   >
     <div data-slot="select" :class="ui.root({ class: [props.ui?.root, props.class] })">
@@ -620,7 +730,26 @@ defineExpose({
           </SelectEmpty>
 
           <SelectList ref="listRef" v-slot="{ state }" :class="ui.list({ class: props.ui?.list })">
-            <template v-for="(entry, index) in visible(state.items)" :key="index">
+            <SelectVirtualRows
+              v-if="virtualizeOptions"
+              :count="flatten(state.items).length"
+              :estimate="estimateOf(flatten(state.items))"
+              :overscan="virtualizeOptions.overscan"
+              :highlighted="highlighted"
+            >
+              <template #default="{ index, key, style, measure }">
+                <ReuseItemTemplate
+                  :key="key"
+                  :item="flatten(state.items)[index]!"
+                  :index="index"
+                  :row="index"
+                  :style="style"
+                  :measure="measure"
+                />
+              </template>
+            </SelectVirtualRows>
+
+            <template v-for="(entry, index) in visible(state.items)" v-else :key="index">
               <SelectSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
 
               <SelectGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">

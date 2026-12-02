@@ -62,6 +62,8 @@ const { data: users, status } = await useFetch('https://jsonplaceholder.typicode
   lazy: true
 })
 
+const many = Array.from({ length: 1000 }, (_, i) => ({ label: `item-${i}`, value: `item-${i}` }))
+
 const value = ref('Apple')
 const valueMultiple = ref([fruits[0]!, vegetables[0]!])
 const statusKey = ref('todo')
@@ -157,6 +159,15 @@ const statusKeys = ref(['todo', 'done'])
         <UAvatar v-if="item" :size="getAvatarSize(props?.size)" v-bind="item.avatar" />
       </template>
     </USelect>
+    <USelect
+      icon="i-lucide-layout-list"
+      placeholder="Search virtualized..."
+      input
+      virtualize
+      :items="many"
+      aria-label="Virtualized"
+      v-bind="props"
+    />
     <USelect v-model="statusKey" :items="statuses" aria-label="Status" v-bind="props">
       <template #leading="{ item, ui }">
         <UIcon v-if="item" :name="item.icon" :class="ui.leadingIcon()" />

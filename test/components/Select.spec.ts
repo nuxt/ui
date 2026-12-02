@@ -122,6 +122,21 @@ describe('Select', () => {
     return mount(Select, { attachTo: document.body, ...options, props: { items, defaultOpen: true, ...options.props }, attrs: { 'aria-label': 'Status', ...options.attrs } })
   }
 
+  describe('virtualize', () => {
+    test('renders a window of the rows and gives each its position', async () => {
+      const many = Array.from({ length: 1000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
+      const wrapper = mountOpen({ props: { items: many, virtualize: { estimateSize: 32 } } })
+      await flushPromises()
+
+      const options = wrapper.findAll('[role="option"]')
+      expect(options.length).toBeGreaterThan(0)
+      expect(options.length).toBeLessThan(many.length)
+      expect(options[0]!.attributes('aria-posinset')).toBe('1')
+      expect(options[0]!.attributes('aria-setsize')).toBe('1000')
+      wrapper.unmount()
+    })
+  })
+
   describe('data-slot', () => {
     test('follows the UI SDK parts, with ours as `select-<key>`', async () => {
       const wrapper = mountOpen({ props: { input: { icon: 'i-lucide-search' }, clear: true, arrow: true, icon: 'i-lucide-search', defaultValue: 'backlog', items: [...groups, { label: 'Other', value: 'other', description: 'Description' }] } })
