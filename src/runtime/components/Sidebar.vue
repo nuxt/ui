@@ -230,7 +230,7 @@ const menuProps = toRef(() => defu(props.menu, {
   closeIcon: props.closeIcon
 }, props.mode === 'modal' ? { } : props.mode === 'slideover' ? { side: props.side, inset: props.variant === 'inset' } : {}) as SidebarMenu<T>)
 
-const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as DialogProps | undefined)?.unmountOnHide === false, async () => {
+const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as SlideoverProps | undefined)?.unmountOnHide === false || !!(props.menu as DialogProps | undefined)?.content?.keepMounted, async () => {
   if (isMobile.value) {
     await loadOverlay(props.mode as SidebarMode)
   }

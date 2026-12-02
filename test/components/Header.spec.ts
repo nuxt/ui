@@ -70,7 +70,7 @@ describe('Header', () => {
   })
 
   it('mounts the menu before opening with `unmountOnHide: false`', async () => {
-    const wrapper = await mountSuspended(Header, { props: { menu: { portal: false, unmountOnHide: false } }, slots: { body: () => 'Body slot' } })
+    const wrapper = await mountSuspended(Header, { props: { menu: { portal: false, content: { keepMounted: true } } }, slots: { body: () => 'Body slot' } })
     await vi.dynamicImportSettled()
 
     expect(wrapper.find('[role="dialog"]').text()).toContain('Body slot')

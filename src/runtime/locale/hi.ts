@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'कोई मेल खाता डेटा नहीं'
     },
     dialog: {
-      close: 'बंद करें'
+      close: 'बंद करें',
+      pending: 'लोड हो रहा है'
     },
     pagination: {
       first: 'पहला पृष्ठ',

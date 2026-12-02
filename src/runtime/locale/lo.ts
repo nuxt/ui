@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
     },
     dialog: {
-      close: 'ປິດ'
+      close: 'ປິດ',
+      pending: 'ກຳລັງໂຫຼດ'
     },
     pagination: {
       first: 'ໜ້າທຳອິດ',

@@ -7,7 +7,7 @@ const emit = defineEmits<{ close: [boolean] }>()
 </script>
 
 <template>
-  <UDialog :close="{ onClick: () => emit('close', false) }" :title="`This modal was opened programmatically ${count} times`">
+  <UDialog :title="`This dialog was opened programmatically ${count} times`" @open-change="(open: boolean) => !open && emit('close', false)">
     <template #footer>
       <div class="flex gap-2">
         <UButton color="neutral" label="Dismiss" @click="emit('close', false)" />

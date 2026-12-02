@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Inga matchande data'
     },
     dialog: {
-      close: 'Stäng'
+      close: 'Stäng',
+      pending: 'Laddar'
     },
     pagination: {
       first: 'Första sidan',

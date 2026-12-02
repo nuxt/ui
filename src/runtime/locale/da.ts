@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Ingen matchende data'
     },
     dialog: {
-      close: 'Luk'
+      close: 'Luk',
+      pending: 'Indlæser'
     },
     pagination: {
       first: 'Første side',

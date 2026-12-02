@@ -169,7 +169,8 @@ export default defineLocale<Messages>({
       noMatch: 'لا توجد نتائج مطابقة'
     },
     dialog: {
-      close: 'إغلاق'
+      close: 'إغلاق',
+      pending: 'جارٍ التحميل'
     },
     pagination: {
       first: 'الصفحة الأولى',

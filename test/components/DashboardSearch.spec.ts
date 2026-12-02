@@ -36,7 +36,7 @@ describe('DashboardSearch', () => {
     }]
   }]
 
-  const props = { groups, open: true, portal: false }
+  const props = { groups, open: true }
 
   renderEach(
     DashboardWrapper,
@@ -71,8 +71,8 @@ describe('DashboardSearch', () => {
     expect(wrapper.findComponent(Command).text()).toContain('Home')
   })
 
-  it('mounts the modal before opening with `unmountOnHide: false`', async () => {
-    const wrapper = await mountSuspended(DashboardWrapper, { props: { ...props, open: false, unmountOnHide: false } })
+  it('mounts the modal before opening with `content: { keepMounted: true }`', async () => {
+    const wrapper = await mountSuspended(DashboardWrapper, { props: { ...props, open: false, content: { keepMounted: true } } })
     await vi.dynamicImportSettled()
 
     expect(wrapper.findComponent(Command).text()).toContain('Home')

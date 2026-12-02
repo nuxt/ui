@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Супадзенняў не знойдзена'
     },
     dialog: {
-      close: 'Закрыць'
+      close: 'Закрыць',
+      pending: 'Загрузка'
     },
     pagination: {
       first: 'Першая старонка',

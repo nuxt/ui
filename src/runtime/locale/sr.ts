@@ -163,7 +163,8 @@ export default defineLocale<Messages>({
       noMatch: 'Нема одговарајућих података'
     },
     dialog: {
-      close: 'Затвори'
+      close: 'Затвори',
+      pending: 'Учитавање'
     },
     pagination: {
       first: 'Прва страница',

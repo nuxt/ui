@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Сәйкес келетін деректер жоқ'
     },
     dialog: {
-      close: 'Жабу'
+      close: 'Жабу',
+      pending: 'Жүктелуде'
     },
     pagination: {
       first: 'Бірінші бет',

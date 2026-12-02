@@ -169,7 +169,8 @@ export default defineLocale<Messages>({
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
     },
     dialog: {
-      close: 'بند کریں'
+      close: 'بند کریں',
+      pending: 'لوڈ ہو رہا ہے'
     },
     pagination: {
       first: 'پہلا صفحہ',

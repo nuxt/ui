@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: '没有匹配的数据'
     },
     dialog: {
-      close: '关闭'
+      close: '关闭',
+      pending: '加载中'
     },
     pagination: {
       first: '第一页',

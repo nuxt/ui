@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Ei vastaavia tietoja'
     },
     dialog: {
-      close: 'Sulje'
+      close: 'Sulje',
+      pending: 'Ladataan'
     },
     pagination: {
       first: 'Ensimmäinen sivu',

@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Համընկնումներ չեն գտնվել'
     },
     dialog: {
-      close: 'Փակել'
+      close: 'Փակել',
+      pending: 'Բեռնում'
     },
     pagination: {
       first: 'Առաջին էջ',

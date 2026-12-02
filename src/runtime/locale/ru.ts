@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Совпадений не найдено'
     },
     dialog: {
-      close: 'Закрыть'
+      close: 'Закрыть',
+      pending: 'Загрузка'
     },
     pagination: {
       first: 'Первая страница',

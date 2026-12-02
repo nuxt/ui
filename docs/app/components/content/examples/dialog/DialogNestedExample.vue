@@ -4,13 +4,13 @@ const second = ref(false)
 </script>
 
 <template>
-  <UDialog v-model:open="first" title="First modal" :ui="{ footer: 'justify-end' }">
+  <UDialog v-model:open="first" title="First dialog" :ui="{ footer: 'justify-end' }">
     <UButton color="neutral" variant="subtle" label="Open" />
 
     <template #footer>
       <UButton label="Close" color="neutral" variant="outline" @click="first = false" />
 
-      <UDialog v-model:open="second" title="Second modal" :ui="{ footer: 'justify-end' }">
+      <UDialog v-model:open="second" title="Second dialog" :ui="{ footer: 'justify-end' }">
         <UButton label="Open second" color="neutral" />
 
         <template #footer>

@@ -163,7 +163,8 @@ export default defineLocale<Messages>({
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
     },
     dialog: {
-      close: 'ปิด'
+      close: 'ปิด',
+      pending: 'กำลังโหลด'
     },
     pagination: {
       first: 'หน้าแรก',

@@ -12,7 +12,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type DashboardSearch = ComponentConfig<typeof theme, AppConfig, 'dashboardSearch'>
 
-export interface DashboardSearchProps<T extends CommandItem = CommandItem> extends Pick<DialogProps, 'title' | 'description' | 'overlay' | 'transition' | 'content' | 'dismissible' | 'fullscreen' | 'modal' | 'portal' | 'unmountOnHide'>, Pick<CommandProps<CommandGroup<T>, T>, 'selectedIcon' | 'childrenIcon' | 'loading' | 'loadingIcon' | 'closeIcon' | 'back' | 'backIcon' | 'disabled' | 'highlightOnHover' | 'loop' | 'labelKey' | 'descriptionKey' | 'preserveGroupOrder' | 'virtualize' | 'groups'> {
+export interface DashboardSearchProps<T extends CommandItem = CommandItem> extends Pick<DialogProps, 'title' | 'description' | 'backdrop' | 'transition' | 'content' | 'dismissible' | 'fullscreen' | 'modal'>, Pick<CommandProps<CommandGroup<T>, T>, 'selectedIcon' | 'childrenIcon' | 'loading' | 'loadingIcon' | 'closeIcon' | 'back' | 'backIcon' | 'disabled' | 'highlightOnHover' | 'loop' | 'labelKey' | 'descriptionKey' | 'preserveGroupOrder' | 'virtualize' | 'groups'> {
   /**
    * @defaultValue 'md'
    */
@@ -109,7 +109,7 @@ const appConfig = useThemeConfig() as DashboardSearch['AppConfig']
 const overrides = useComponentOverrides((ui: DashboardSearch['AppConfig']['ui']) => ui.dashboardSearch)
 
 const commandPaletteProps = useForwardProps(props, ['size', 'selectedIcon', 'childrenIcon', 'loading', 'loadingIcon', 'close', 'closeIcon', 'back', 'backIcon', 'disabled', 'highlightOnHover', 'loop', 'labelKey', 'descriptionKey', 'preserveGroupOrder', 'virtualize', 'searchDelay'])
-const modalProps = useForwardProps(props, ['overlay', 'transition', 'content', 'dismissible', 'fullscreen', 'modal', 'portal', 'unmountOnHide'])
+const modalProps = useForwardProps(props, ['backdrop', 'transition', 'content', 'dismissible', 'fullscreen', 'modal'])
 const filterProps = computed(() => {
   if (props.filter === false) {
     return false
@@ -174,7 +174,7 @@ const loadCommandPalette = () => import('./Command.vue')
 const UDialog = lazyOverlays.modal
 const UCommand = defineAsyncComponent(loadCommandPalette)
 
-const renderModal = useLazyOverlay(() => open.value || props.unmountOnHide === false, () => Promise.all([loadOverlay('modal'), loadCommandPalette()]))
+const renderModal = useLazyOverlay(() => open.value || !!props.content?.keepMounted, () => Promise.all([loadOverlay('modal'), loadCommandPalette()]))
 
 const commandPaletteRef = useTemplateRef('commandPaletteRef')
 

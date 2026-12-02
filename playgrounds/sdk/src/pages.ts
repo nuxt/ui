@@ -13,4 +13,4 @@ export const pages = Object.entries(files).map(([path, component]) => {
 })
 
 // Ports in progress on another branch, listed in the nav until their page lands.
-export const soon = ['Dialog']
+export const soon: string[] = []

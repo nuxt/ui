@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Eşleşen veri yok'
     },
     dialog: {
-      close: 'Kapat'
+      close: 'Kapat',
+      pending: 'Yükleniyor'
     },
     pagination: {
       first: 'İlk sayfa',

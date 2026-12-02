@@ -169,7 +169,8 @@ export default defineLocale<Messages>({
       noMatch: 'Тохирох мэдээлэл олдсонгүй'
     },
     dialog: {
-      close: 'Хаах'
+      close: 'Хаах',
+      pending: 'Ачаалж байна'
     },
     pagination: {
       first: 'Эхний хуудас',

@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Mos keluvchi natija topilmadi'
     },
     dialog: {
-      close: 'Yopish'
+      close: 'Yopish',
+      pending: 'Yuklanmoqda'
     },
     pagination: {
       first: 'Birinchi sahifa',

@@ -163,7 +163,8 @@ export default defineLocale<Messages>({
       noMatch: 'Nav atbilstošu datu'
     },
     dialog: {
-      close: 'Aizvērt'
+      close: 'Aizvērt',
+      pending: 'Ielādē'
     },
     pagination: {
       first: 'Pirmā lapa',

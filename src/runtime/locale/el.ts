@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Δεν βρέθηκαν δεδομένα'
     },
     dialog: {
-      close: 'Κλείσιμο'
+      close: 'Κλείσιμο',
+      pending: 'Φόρτωση'
     },
     pagination: {
       first: 'Πρώτη σελίδα',

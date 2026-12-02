@@ -19,6 +19,10 @@ links:
 
 Use a [Button](/docs/components/button) or any other component in the default slot of the Dialog.
 
+::note
+The Dialog renders no element of its own. The `class` prop lands on the trigger, or on the content when there is no trigger, and every other attribute lands on the content.
+::
+
 Then, use the `#body` slot to add the content displayed when the Dialog is open.
 
 ::component-example
@@ -165,6 +169,34 @@ You can customize this icon globally in your `vite.config.ts` under `icons.close
 :::
 ::
 
+### Size
+
+Use the `size` prop to change how wide the Dialog grows. Defaults to `md`.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+props:
+  size: lg
+  title: 'Dialog with size'
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+
+  body: |
+
+    <Placeholder class="h-48" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+
+#body
+:placeholder{class="h-48"}
+::
+
 ### Transition
 
 Use the `transition` prop to control whether the Dialog is animated or not. Defaults to `true`.
@@ -193,9 +225,9 @@ slots:
 :placeholder{class="h-48"}
 ::
 
-### Overlay
+### Backdrop
 
-Use the `overlay` prop to control whether the Dialog has an overlay or not. Defaults to `true`.
+Use the `backdrop` prop to control whether the Dialog has a backdrop or not. Defaults to `true`.
 
 ::component-code
 ---
@@ -203,8 +235,8 @@ prettier: true
 ignore:
   - title
 props:
-  overlay: false
-  title: 'Dialog without overlay'
+  backdrop: false
+  title: 'Dialog without backdrop'
 slots:
   default: |
 
@@ -221,12 +253,16 @@ slots:
 :placeholder{class="h-48"}
 ::
 
-### Dialog
+### Modal
 
-Use the `modal` prop to control whether the Dialog blocks interaction with outside content. Defaults to `true`.
+Use the `modal` prop to control how the Dialog shares the page. Defaults to `true`.
+
+- `true` makes the rest of the page inert, locks scrolling and keeps focus inside.
+- `trap-focus` keeps focus inside while the page still scrolls and receives clicks.
+- `false` lets focus leave the Dialog and keeps the page usable.
 
 ::note
-When `modal` is set to `false`, the overlay is automatically disabled and outside content becomes interactive.
+Only a `modal` Dialog renders a backdrop. With `modal` set to `false`, clicking outside no longer closes the Dialog unless you set `close-on-outside-press`.
 ::
 
 ::component-code
@@ -258,11 +294,11 @@ slots:
 Use the `dismissible` prop to control whether the Dialog is dismissible when clicking outside of it or pressing escape. Defaults to `true`.
 
 ::note
-A `close:prevent` event will be emitted when the user tries to close it.
+A `dismiss-attempt` event is emitted with the `reason` when the user tries to close it. The close button, the `close` function of the slots and `v-model:open` still close it.
 ::
 
 ::tip
-You can combine `modal: false` with `dismissible: false` to make the Dialog's background interactive without closing it.
+With `modal: false`, clicking outside already keeps the Dialog open. Add `dismissible: false` to refuse the escape key too.
 ::
 
 ::component-code
@@ -288,43 +324,6 @@ slots:
 
 #body
 :placeholder{class="h-48"}
-::
-
-### Scrollable :badge{label="4.2+" class="align-text-top"}
-
-Use the `scrollable` prop to make the Dialog's content scrollable within the overlay.
-
-::warning
-As the overlay is needed for scrolling, `modal: false` is not compatible and `overlay: false` only removes the background.
-::
-
-::component-code
----
-prettier: true
-ignore:
-  - title
-props:
-  scrollable: true
-  overlay: true
-  title: 'Dialog scrollable'
-slots:
-  default: |
-
-    <UButton label="Open" color="neutral" variant="subtle" />
-
-  body: |
-
-    <Placeholder class="h-full" />
----
-
-:u-button{label="Open" color="neutral" variant="subtle"}
-
-#body
-:placeholder{class="h-screen"}
-::
-
-::caution
-There's a [known issue](https://reka-ui.com/docs/components/dialog#scrollable-overlay) where clicking on the scrollbar may unintentionally close the dialog on some operating systems.
 ::
 
 ### Fullscreen
@@ -356,9 +355,9 @@ slots:
 :placeholder{class="h-full"}
 ::
 
-### Unmount :badge{label="4.10+" class="align-text-top"}
+### Presentation
 
-Use the `unmount-on-hide` prop to prevent the Dialog's content from being unmounted when it is closed. Defaults to `true`.
+Use the `presentation` prop to present the Dialog as a sheet that slides up from the bottom of the screen and can be swiped away. With `auto`, it only does on small touch screens.
 
 ::component-code
 ---
@@ -366,7 +365,42 @@ prettier: true
 ignore:
   - title
 props:
-  unmountOnHide: false
+  presentation: sheet
+  title: 'Dialog as a sheet'
+items:
+  presentation:
+    - dialog
+    - sheet
+    - auto
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+
+  body: |
+
+    <Placeholder class="h-48" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+
+#body
+:placeholder{class="h-48"}
+::
+
+### Content
+
+Use the `content` prop to control where the focus goes when the Dialog opens and closes, with `initialFocus` and `finalFocus`, or to keep its content in the page while it is closed with `keepMounted`.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+  - content.keepMounted
+props:
+  content:
+    keepMounted: true
   title: 'Dialog'
 slots:
   default: |
@@ -389,7 +423,7 @@ You can inspect the DOM to see the Dialog's content being rendered even while it
 ::
 
 ::tip
-When the `portal` prop is set to `false`, the content is also rendered on the server. This is useful to render an open Dialog during SSR without a flash on page load, or to expose its content for SEO.
+An open Dialog and a closed one with `keepMounted` are rendered on the server. This is useful to render an open Dialog during SSR without a flash on page load, or to expose its content for SEO.
 ::
 
 ## Examples
@@ -412,15 +446,19 @@ In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcu
 This lets you move the trigger outside of the Dialog or remove it entirely.
 ::
 
+::note
+Listen to the `open-change` event to know why the Dialog opens or closes. Its second argument holds the `reason`, such as `escape-key` or `outside-press`, and a `cancel()` function to stop the change.
+::
+
 ### Programmatic usage
 
 You can use the [`useOverlay`](/docs/composables/use-overlay) composable to open a Dialog programmatically.
 
-::warning
-Make sure to wrap your app with the [`App`](/docs/components/app) component which uses the [`OverlayProvider`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/OverlayProvider.vue) component.
+::note
+The overlays of `useOverlay` mount themselves, there is nothing to add to your app.
 ::
 
-First, create a modal component that will be opened programmatically:
+First, create a dialog component that will be opened programmatically:
 
 ::component-example
 ---
@@ -431,7 +469,7 @@ preview: false
 ::
 
 ::note
-We are emitting a `close` event when the modal is closed or dismissed here. You can emit any data through the `close` event, and that data becomes the resolved value of `open()`. The event must be emitted for the promise to resolve.
+We are emitting a `close` event when the dialog is closed or dismissed here. You can emit any data through the `close` event, and that data becomes the resolved value of `open()`. The event must be emitted for the promise to resolve.
 ::
 
 Then, use it in your app:
@@ -443,12 +481,12 @@ name: 'dialog-programmatic-example'
 ::
 
 ::tip
-You can close the modal within the modal component by emitting `emit('close')`.
+You can close the dialog within the dialog component by emitting `emit('close')`.
 ::
 
-### Nested modals
+### Nested dialogs
 
-You can nest modals within each other.
+You can nest dialogs within each other. Escape closes the topmost one.
 
 ::component-example
 ---

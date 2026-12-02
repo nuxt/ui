@@ -129,7 +129,7 @@ const Menu = computed(() => ({
 
 const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : {}) as HeaderMenu<T>)
 
-const renderMenu = useLazyOverlay(() => open.value || (props.menu as DialogProps | undefined)?.unmountOnHide === false, () => loadOverlay(props.mode as HeaderMode))
+const renderMenu = useLazyOverlay(() => open.value || (props.menu as SlideoverProps | undefined)?.unmountOnHide === false || !!(props.menu as DialogProps | undefined)?.content?.keepMounted, () => loadOverlay(props.mode as HeaderMode))
 
 function toggleOpen() {
   open.value = !open.value
@@ -199,7 +199,7 @@ function toggleOpen() {
     :description="locale.messages.header?.description"
     v-bind="menuProps"
     :ui="{
-      overlay: ui.overlay({ class: props.ui?.overlay }),
+      [props.mode === 'modal' ? 'backdrop' : 'overlay']: ui.overlay({ class: props.ui?.overlay }),
       content: ui.content({ class: props.ui?.content })
     }"
   >

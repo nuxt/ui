@@ -122,7 +122,7 @@ describe('ContentSearch', () => {
     level: 2
   }]
 
-  const props = { links, navigation, files, open: true, portal: false }
+  const props = { links, navigation, files, open: true }
 
   renderEach(ContentSearch, [
     // Props
@@ -157,7 +157,7 @@ describe('ContentSearch', () => {
 
   it('mounts the modal once opened', async () => {
     const { open } = useContentSearch()
-    const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, portal: false } })
+    const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files } })
 
     expect(wrapper.findComponent(Dialog).exists()).toBe(false)
 
@@ -170,8 +170,8 @@ describe('ContentSearch', () => {
     open.value = false
   })
 
-  it('mounts the modal before opening with `unmountOnHide: false`', async () => {
-    const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, portal: false, unmountOnHide: false } })
+  it('mounts the modal before opening with `content: { keepMounted: true }`', async () => {
+    const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, content: { keepMounted: true } } })
     await vi.dynamicImportSettled()
 
     expect(wrapper.findComponent(Command).text()).toContain('Docs')
@@ -179,7 +179,7 @@ describe('ContentSearch', () => {
 
   it('closes the modal on an `undefined` selection when an item is toggled off', async () => {
     const { open } = useContentSearch()
-    const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, portal: false, unmountOnHide: false } })
+    const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, content: { keepMounted: true } } })
     await vi.dynamicImportSettled()
 
     open.value = true
@@ -204,7 +204,6 @@ describe('ContentSearch', () => {
       const wrapper = await mountSuspended(ContentSearch, {
         props: {
           open: true,
-          portal: false,
           navigation,
           search,
           searchTerm: ''
@@ -243,7 +242,6 @@ describe('ContentSearch', () => {
       const wrapper = await mountSuspended(ContentSearch, {
         props: {
           open: true,
-          portal: false,
           navigation,
           search,
           searchTerm: ''
@@ -291,7 +289,6 @@ describe('ContentSearch', () => {
       const wrapper = await mountSuspended(ContentSearch, {
         props: {
           open: true,
-          portal: false,
           navigation: deepNavigation,
           search,
           searchTerm: ''
@@ -320,7 +317,6 @@ describe('ContentSearch', () => {
       const wrapper = await mountSuspended(ContentSearch, {
         props: {
           open: true,
-          portal: false,
           navigation,
           search,
           searchTerm: ''

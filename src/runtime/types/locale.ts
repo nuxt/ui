@@ -168,6 +168,7 @@ export type Messages = {
   }
   dialog: {
     close: string
+    pending: string
   }
   pagination: {
     first: string

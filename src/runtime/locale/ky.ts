@@ -169,7 +169,8 @@ export default defineLocale<Messages>({
       noMatch: 'Эч нерсе табылган жок'
     },
     dialog: {
-      close: 'Жабуу'
+      close: 'Жабуу',
+      pending: 'Жүктөлүүдө'
     },
     pagination: {
       first: 'Биринчи бет',

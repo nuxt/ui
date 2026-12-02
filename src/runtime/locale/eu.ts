@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Ez da datu bat ere aurkitu'
     },
     dialog: {
-      close: 'Itxi'
+      close: 'Itxi',
+      pending: 'Kargatzen'
     },
     pagination: {
       first: 'Lehen orria',

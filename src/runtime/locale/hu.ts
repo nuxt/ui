@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Nincs találat'
     },
     dialog: {
-      close: 'Bezárás'
+      close: 'Bezárás',
+      pending: 'Betöltés'
     },
     pagination: {
       first: 'Első oldal',

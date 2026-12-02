@@ -2,12 +2,13 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    overlay: 'fixed inset-0',
-    content: 'bg-overlay divide-y divide-default flex flex-col focus:outline-none',
+    backdrop: 'fixed inset-0 bg-backdrop',
+    // In the top layer, where `inset-0` is the screen. As a sheet, UI SDK places it at the bottom edge.
+    content: 'fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)]',
     // With a description, the title line sits where it would alone, so the close stays on it
     header: 'group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]',
     wrapper: 'min-w-0 flex-1',
-    body: 'flex-1 p-(--ui-gutter)',
+    body: 'flex-1 p-(--ui-gutter) overflow-y-auto',
     footer: 'flex items-center gap-1.5 px-(--ui-gutter) py-4',
     title: 'text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))',
     description: 'mt-1 text-muted text-sm',
@@ -21,47 +22,49 @@ export default defineTheme({
         header: 'min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0'
       }
     },
+    // With the `content` slot, the title and description only name the dialog
+    content: {
+      true: {
+        title: 'sr-only',
+        description: 'sr-only'
+      }
+    },
+    // The dialog stays mounted until these transitions end. Reduced motion keeps the fade and drops the scale.
     transition: {
       true: {
-        overlay: 'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)]',
-        content: 'data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)]'
+        backdrop: 'transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0',
+        content: 'transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none'
+      }
+    },
+    // How wide the dialog grows. Fullscreen comes after and lifts the limit.
+    size: {
+      xs: {
+        content: 'max-w-sm'
+      },
+      sm: {
+        content: 'max-w-md'
+      },
+      md: {
+        content: 'max-w-lg'
+      },
+      lg: {
+        content: 'max-w-2xl'
+      },
+      xl: {
+        content: 'max-w-4xl'
       }
     },
     fullscreen: {
       true: {
-        content: 'inset-0'
+        content: 'size-full max-w-none max-h-none'
       },
+      // Centered by its auto margins, as wide as the screen allows, and its body scrolls
       false: {
-        content: 'w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default'
-      }
-    },
-    overlay: {
-      true: {
-        overlay: 'bg-backdrop'
-      }
-    },
-    scrollable: {
-      true: {
-        overlay: 'overflow-y-auto',
-        content: 'relative'
-      },
-      false: {
-        content: 'fixed',
-        body: 'overflow-y-auto'
+        content: 'm-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default'
       }
     }
   },
-  compoundVariants: [{
-    scrollable: true,
-    fullscreen: false,
-    class: {
-      overlay: 'grid place-items-center p-4 sm:py-8'
-    }
-  }, {
-    scrollable: false,
-    fullscreen: false,
-    class: {
-      content: 'top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden'
-    }
-  }]
+  defaultVariants: {
+    size: 'md'
+  }
 })

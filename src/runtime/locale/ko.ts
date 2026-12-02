@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: '일치하는 데이터가 없습니다.'
     },
     dialog: {
-      close: '닫기'
+      close: '닫기',
+      pending: '로딩 중'
     },
     pagination: {
       first: '첫 페이지',

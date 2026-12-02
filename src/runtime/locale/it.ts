@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Nessun dato corrispondente'
     },
     dialog: {
-      close: 'Chiudi'
+      close: 'Chiudi',
+      pending: 'Caricamento'
     },
     pagination: {
       first: 'Prima pagina',

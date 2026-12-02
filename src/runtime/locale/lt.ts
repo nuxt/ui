@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Nėra atitinkančių duomenų'
     },
     dialog: {
-      close: 'Uždaryti'
+      close: 'Uždaryti',
+      pending: 'Įkeliama'
     },
     pagination: {
       first: 'Pirmas puslapis',

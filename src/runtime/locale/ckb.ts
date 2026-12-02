@@ -169,7 +169,8 @@ export default defineLocale<Messages>({
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
     },
     dialog: {
-      close: 'داخستن'
+      close: 'داخستن',
+      pending: 'بارکردن'
     },
     pagination: {
       first: 'پەڕەی یەکەم',

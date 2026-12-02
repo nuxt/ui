@@ -169,7 +169,8 @@ export default defineLocale<Messages>({
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
     },
     dialog: {
-      close: 'تاقاش'
+      close: 'تاقاش',
+      pending: 'يۈكلىنىۋاتىدۇ'
     },
     pagination: {
       first: 'بىرىنچى بەت',

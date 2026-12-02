@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Engin gögn fundust'
     },
     dialog: {
-      close: 'Loka'
+      close: 'Loka',
+      pending: 'Hleður'
     },
     pagination: {
       first: 'Fyrsta síða',

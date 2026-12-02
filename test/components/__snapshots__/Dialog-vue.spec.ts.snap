@@ -2,13 +2,9 @@
 
 exports[`Dialog > renders with actions slot correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <!--v-if-->
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start">Actions slot<button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -18,23 +14,14 @@ exports[`Dialog > renders with actions slot correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with body slot correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
     <!--v-if-->
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -44,23 +31,14 @@ exports[`Dialog > renders with body slot correctly 1`] = `
   </div>
   <div data-slot="dialog-body" class="flex-1 p-(--ui-gutter) overflow-y-auto">Body slot</div>
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with class correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden bg-soft" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default bg-soft" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
     <!--v-if-->
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -70,46 +48,44 @@ exports[`Dialog > renders with class correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
+</div>"
+`;
 
-
-
-
-<!--teleport end-->"
+exports[`Dialog > renders with close correctly 1`] = `
+"<!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
+    <!--v-if-->
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg><span data-slot="button-label" class="truncate">Dismiss</span>
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Dialog > renders with close slot correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
     <!--v-if-->
-    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start">Close slot</div>
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="dialog-close" type="button">Close slot</button></div>
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with closeIcon correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
     <!--v-if-->
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -119,39 +95,44 @@ exports[`Dialog > renders with closeIcon correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
+</div>"
+`;
 
-
-
-
-<!--teleport end-->"
+exports[`Dialog > renders with content correctly 1`] = `
+"<!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Dialog > renders with content slot correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>Content slot</div>
-
-
-
-
-<!--teleport end-->"
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
+  <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) sr-only" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+  <p class="mt-1 text-muted text-sm sr-only" data-slot="dialog-description" id="ui-sdk-v-0-description">Description</p>Content slot
+</div>"
 `;
 
 exports[`Dialog > renders with default slot correctly 1`] = `
-"Default slot
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="reka-dialog-content-v-0" role="dialog" aria-describedby="reka-dialog-description-v-2" aria-labelledby="reka-dialog-title-v-1" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-1"></h2><p id="reka-dialog-description-v-2"></p></span>
+"<button data-slot="dialog-trigger" id="ui-sdk-v-0-trigger" aria-haspopup="dialog" aria-controls="ui-sdk-v-0-content" data-open="" type="button">Default slot</button>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
     <!--v-if-->
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -161,28 +142,35 @@ exports[`Dialog > renders with default slot correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
+</div>"
+`;
 
-
-
-
-<!--teleport end-->"
+exports[`Dialog > renders with default slot element correctly 1`] = `
+"<a data-slot="dialog-trigger" id="ui-sdk-v-0-trigger" aria-haspopup="dialog" aria-controls="ui-sdk-v-0-content" data-open="" type="button" href="#">Default slot</a>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
+    <!--v-if-->
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Dialog > renders with description correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open">
-  <!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-      <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-      <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description</p>
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-description">Description</p>
     </div>
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
         <!--v-if-->
@@ -191,27 +179,18 @@ exports[`Dialog > renders with description correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with description slot correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><!--v-if--></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
       <!--v-if-->
-      <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description slot</p>
+      <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-description">Description slot</p>
     </div>
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
         <!--v-if-->
@@ -220,23 +199,14 @@ exports[`Dialog > renders with description slot correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with footer slot correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
     <!--v-if-->
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -246,28 +216,18 @@ exports[`Dialog > renders with footer slot correctly 1`] = `
   </div>
   <!--v-if-->
   <div data-slot="dialog-footer" class="flex items-center gap-1.5 px-(--ui-gutter) py-4">Footer slot</div>
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with fullscreen correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] inset-0 fixed" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open">
-  <!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none size-full max-w-none max-h-none" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-      <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-      <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description</p>
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-description">Description</p>
     </div>
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
         <!--v-if-->
@@ -276,43 +236,45 @@ exports[`Dialog > renders with fullscreen correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with header slot correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">Header slot</div>
   <!--v-if-->
   <!--v-if-->
-</div>
+</div>"
+`;
 
-
-
-
-<!--teleport end-->"
+exports[`Dialog > renders with modal trap-focus correctly 1`] = `
+"<!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<!--v-if-->
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-description">Description</p>
+    </div>
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Dialog > renders with open correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="--nested-dialogs: 0; pointer-events: auto;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
     <!--v-if-->
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -322,113 +284,117 @@ exports[`Dialog > renders with open correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
-exports[`Dialog > renders with scrollable and fullscreen correctly 1`] = `
+exports[`Dialog > renders with size lg correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop overflow-y-auto">
-  <div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] inset-0 relative" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open">
-    <!--v-if-->
-    <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
-      <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-        <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description</p>
-      </div>
-      <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-2xl m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <!--v-if-->
     </div>
-    <!--v-if-->
-    <!--v-if-->
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
   </div>
-</div>
-
-
-
-<!--teleport end-->"
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
-exports[`Dialog > renders with scrollable and without overlay correctly 1`] = `
+exports[`Dialog > renders with size md correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] overflow-y-auto grid place-items-center p-4 sm:py-8">
-  <div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default relative" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open">
-    <!--v-if-->
-    <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
-      <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-        <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description</p>
-      </div>
-      <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <!--v-if-->
     </div>
-    <!--v-if-->
-    <!--v-if-->
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
   </div>
-</div>
-
-
-
-<!--teleport end-->"
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
-exports[`Dialog > renders with scrollable correctly 1`] = `
+exports[`Dialog > renders with size sm correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop overflow-y-auto grid place-items-center p-4 sm:py-8">
-  <div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default relative" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open">
-    <!--v-if-->
-    <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
-      <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-        <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description</p>
-      </div>
-      <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-md m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <!--v-if-->
     </div>
-    <!--v-if-->
-    <!--v-if-->
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
   </div>
-</div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Dialog > renders with size xl correctly 1`] = `
+"<!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-4xl m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
 
-
-<!--teleport end-->"
+exports[`Dialog > renders with size xs correctly 1`] = `
+"<!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-sm m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Dialog > renders with title correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><!--v-if--><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-      <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
       <!--v-if-->
     </div>
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -438,26 +404,17 @@ exports[`Dialog > renders with title correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with title slot correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><!--v-if--><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-      <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title slot</h2>
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title slot</h2>
       <!--v-if-->
     </div>
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -467,23 +424,14 @@ exports[`Dialog > renders with title slot correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders with ui correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open"><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"><h2 id="reka-dialog-title-v-0"></h2><p id="reka-dialog-description-v-1"></p></span>
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
     <!--v-if-->
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py) end-2" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
@@ -493,55 +441,55 @@ exports[`Dialog > renders with ui correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
+</div>"
+`;
 
-
-
-
-<!--teleport end-->"
+exports[`Dialog > renders without backdrop correctly 1`] = `
+"<!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<!--v-if-->
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-description">Description</p>
+    </div>
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Dialog > renders without close correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)] bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open">
-  <!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-      <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-      <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description</p>
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-description">Description</p>
     </div>
     <!--v-if-->
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
-exports[`Dialog > renders without overlay correctly 1`] = `
+exports[`Dialog > renders without modal correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
 <!--v-if-->
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)] w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open">
-  <!--v-if-->
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-      <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-      <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description</p>
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-description">Description</p>
     </div>
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
         <!--v-if-->
@@ -550,28 +498,18 @@ exports[`Dialog > renders without overlay correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;
 
 exports[`Dialog > renders without transition correctly 1`] = `
 "<!--v-if-->
-<!--teleport start-->
-
-
-
-
-<div data-state="open" style="pointer-events: auto;" data-slot="dialog-overlay" class="fixed inset-0 bg-backdrop"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-dialogs: 0;" tabindex="-1" data-slot="dialog-content" class="bg-overlay divide-y divide-default flex flex-col focus:outline-none w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default fixed top-1/2 left-1/2 -translate-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden" id="" role="dialog" aria-describedby="reka-dialog-description-v-1" aria-labelledby="reka-dialog-title-v-0" data-state="open">
-  <!--v-if-->
+<!-- Only a modal dialog dims the page: with \`trap-focus\` or \`false\` the page stays clickable -->
+<div class="fixed inset-0 bg-backdrop" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-description">
   <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
     <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
-      <h2 id="reka-dialog-title-v-0" data-slot="dialog-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-      <p id="reka-dialog-description-v-1" data-slot="dialog-description" class="mt-1 text-muted text-sm">Description</p>
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-description">Description</p>
     </div>
     <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="button" aria-label="Close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="button-leading-icon" class="shrink-0 size-(--ui-control-icon-size)"></svg>
         <!--v-if-->
@@ -580,10 +518,5 @@ exports[`Dialog > renders without transition correctly 1`] = `
   </div>
   <!--v-if-->
   <!--v-if-->
-</div>
-
-
-
-
-<!--teleport end-->"
+</div>"
 `;

@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Nuk ka të dhëna që përputhen'
     },
     dialog: {
-      close: 'Mbyll'
+      close: 'Mbyll',
+      pending: 'Po ngarkohet'
     },
     pagination: {
       first: 'Faqja e parë',

@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Nu există date corespunzătoare'
     },
     dialog: {
-      close: 'Închide'
+      close: 'Închide',
+      pending: 'Se încarcă'
     },
     pagination: {
       first: 'Prima pagină',

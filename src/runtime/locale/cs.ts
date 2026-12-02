@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Žádná shoda'
     },
     dialog: {
-      close: 'Zavřít'
+      close: 'Zavřít',
+      pending: 'Načítání'
     },
     pagination: {
       first: 'První stránka',

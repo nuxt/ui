@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Keng entspriechend Donnéeën'
     },
     dialog: {
-      close: 'Zoumaachen'
+      close: 'Zoumaachen',
+      pending: 'Lueden'
     },
     pagination: {
       first: 'Éischt Säit',

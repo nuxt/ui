@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Không có kết quả phù hợp'
     },
     dialog: {
-      close: 'Đóng'
+      close: 'Đóng',
+      pending: 'Đang tải'
     },
     pagination: {
       first: 'Trang đầu tiên',

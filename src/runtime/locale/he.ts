@@ -169,7 +169,8 @@ export default defineLocale<Messages>({
       noMatch: 'לא נמצאה התאמה'
     },
     dialog: {
-      close: 'סגור'
+      close: 'סגור',
+      pending: 'טוען'
     },
     pagination: {
       first: 'עמוד ראשון',

@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'কোনো মিল পাওয়া যায়নি'
     },
     dialog: {
-      close: 'বন্ধ করুন'
+      close: 'বন্ধ করুন',
+      pending: 'লোড হচ্ছে'
     },
     pagination: {
       first: 'প্রথম পৃষ্ঠা',

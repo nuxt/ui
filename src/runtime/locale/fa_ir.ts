@@ -169,7 +169,8 @@ export default defineLocale<Messages>({
       noMatch: 'داده‌ای یافت نشد'
     },
     dialog: {
-      close: 'بستن'
+      close: 'بستن',
+      pending: 'در حال بارگذاری'
     },
     pagination: {
       first: 'صفحه‌ی اول',

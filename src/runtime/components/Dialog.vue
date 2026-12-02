@@ -1,48 +1,43 @@
 <script lang="ts">
-import type { DialogRootProps, DialogRootEmits, DialogContentProps, DialogContentEmits, PointerDownOutsideEvent } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { DialogOptions, DialogContentProps, DialogOpenChangeDetails, DialogPayloadChangeReason, DialogDismissAttemptDetails } from '@ui-sdk/vue/dialog'
 import theme from '../theme/dialog'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
-import type { EmitsToProps } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Dialog = ComponentConfig<typeof theme, AppConfig, 'dialog'>
 
-export interface DialogProps extends DialogRootProps {
+export interface DialogProps extends Omit<DialogOptions, 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt'> {
   title?: string
   description?: string
-  /** The content of the modal. */
-  content?: Omit<DialogContentProps, 'as' | 'asChild' | 'forceMount'> & Partial<EmitsToProps<DialogContentEmits>>
+  /** The content of the dialog: where focus goes when it opens and closes, `keepMounted`, `inline` and its own `container`. */
+  content?: DialogContentProps
   /**
-   * Render an overlay behind the modal.
+   * Render a backdrop behind the dialog. Only a `modal` dialog has one.
    * @defaultValue true
    */
-  overlay?: boolean
+  backdrop?: boolean
   /**
-   * When `true`, enables scrollable overlay mode where content scrolls within the overlay.
-   * @defaultValue false
-   */
-  scrollable?: boolean
-  /**
-   * Animate the modal when opening or closing.
+   * Animate the dialog when opening or closing.
    * @defaultValue true
    */
   transition?: boolean
   /**
-   * When `true`, the modal will take up the full screen.
+   * When `true`, the dialog takes up the full screen.
    * @defaultValue false
    */
   fullscreen?: boolean
   /**
-   * Render the modal in a portal.
-   * @defaultValue true
+   * How wide the dialog grows.
+   * @defaultValue 'md'
    */
-  portal?: boolean | string | HTMLElement
+  size?: Dialog['variants']['size']
   /**
-   * Display a close button to dismiss the modal.
+   * Display a close button to dismiss the dialog.
    * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue true
    */
@@ -53,21 +48,16 @@ export interface DialogProps extends DialogRootProps {
    * @IconifyIcon
    */
   closeIcon?: IconProps['name']
-  /**
-   * When `false`, the modal will not close when clicking outside or pressing escape.
-   * @defaultValue true
-   */
-  dismissible?: boolean
   class?: any
   ui?: Dialog['slots']
 }
 
-export interface DialogEmits extends DialogRootEmits {
-  'leave': []
-  'after:leave': []
-  'enter': []
-  'after:enter': []
-  'close:prevent': []
+export interface DialogEmits {
+  'update:open': [open: boolean]
+  'openChange': [open: boolean, details: DialogOpenChangeDetails]
+  'openChangeComplete': [open: boolean]
+  'payloadChange': [payload: unknown, details: ChangeDetails<DialogPayloadChangeReason>]
+  'dismissAttempt': [details: DialogDismissAttemptDetails]
 }
 
 export interface DialogSlots {
@@ -84,25 +74,29 @@ export interface DialogSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
-import { DialogRoot, DialogTrigger, DialogPortal, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose, VisuallyHidden } from 'reka-ui'
-import { useForwardProps } from '../composables/useForwardProps'
-import { createReusableTemplate } from '@vueuse/core'
+import { Comment, Fragment, Text, computed } from 'vue'
+import { Dialog as DialogRoot, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose, createDialogController } from '@ui-sdk/vue/dialog'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { useLocale } from '../composables/useLocale'
-import { usePortal } from '../composables/usePortal'
-import { pointerDownOutside } from '../utils/overlay'
+import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 
+defineOptions({ inheritAttrs: false })
+
+// Booleans default to `undefined`: a `false` is a choice for UI SDK, like a controlled closed dialog
 const _props = withDefaults(defineProps<DialogProps>(), {
-  close: true,
-  portal: true,
-  overlay: true,
+  open: undefined,
+  defaultOpen: undefined,
+  modal: undefined,
+  dismissible: undefined,
+  closeOnOutsidePress: undefined,
+  debug: undefined,
+  backdrop: true,
   transition: true,
-  modal: true,
-  dismissible: true
+  close: true
 })
 const emits = defineEmits<DialogEmits>()
 const slots = defineSlots<DialogSlots>()
@@ -113,105 +107,102 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as Dialog['AppConfig']
 const overrides = useComponentOverrides((ui: Dialog['AppConfig']['ui']) => ui.dialog)
 
-const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'modal', 'unmountOnHide'], emits)
-const portalProps = usePortal(toRef(() => props.portal))
-const contentProps = toRef(() => props.content)
-const contentEvents = computed(() => {
-  if (!props.dismissible) {
-    const events = ['interactOutside', 'escapeKeyDown']
+const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'modal', 'dismissible', 'closeOnOutsidePress', 'presentation', 'persistentElements', 'container', 'debug'], emits)
 
-    return events.reduce((acc, curr) => {
-      acc[curr] = (e: Event) => {
-        e.preventDefault()
-        emits('close:prevent')
-      }
-      return acc
-    }, {} as Record<typeof events[number], (e: Event) => void>)
-  }
+// The slots close the dialog through its controller, the caller's or our own
+const controller = props.controller ?? createDialogController()
 
-  return {
-    pointerDownOutside: (e: PointerDownOutsideEvent) => pointerDownOutside(e, { scrollable: props.scrollable })
-  }
-})
+// eslint-disable-next-line vue/no-dupe-keys
+function close() {
+  controller.close()
+}
 
-const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate()
+// A part binds to the element its slot renders, a bare text gets the part's own button
+function hasElement(nodes: VNode[] | undefined): boolean {
+  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
+}
 
-// A function and not a computed: slots aren't reactive in production, so it reads them on each render
-const hasTitle = () => !!slots.header || !!(props.title || slots.title) || !!(props.description || slots.description) || !!slots.actions
+// Functions and not computeds: slots aren't reactive in production, so they read them on each render
+const hasTitle = () => !!(props.title || slots.title)
+const hasDescription = () => !!(props.description || slots.description)
+const hasClose = () => !!(props.close || slots.close)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   transition: props.transition,
-  fullscreen: props.fullscreen,
-  overlay: props.overlay,
-  scrollable: props.scrollable
+  size: props.size,
+  fullscreen: props.fullscreen
 }))
 </script>
 
-<!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DialogRoot v-slot="{ open, close }" v-bind="rootProps">
-    <DefineContentTemplate>
-      <DialogContent
-        data-slot="dialog-content"
-        :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })"
-        v-bind="contentProps"
-        @enter="!props.scrollable && emits('enter')"
-        @after-enter="!props.scrollable && emits('after:enter')"
-        @leave="!props.scrollable && emits('leave')"
-        @after-leave="!props.scrollable && emits('after:leave')"
-        v-on="contentEvents"
-      >
-        <VisuallyHidden v-if="(!props.title && !slots.title) || (!props.description && !slots.description) || !!slots.content">
-          <DialogTitle v-if="!props.title && !slots.title" />
-          <DialogTitle v-else-if="!!slots.content">
+  <DialogRoot v-bind="rootProps" :controller="controller" :pending-announcement="props.pendingAnnouncement ?? t('dialog.pending')">
+    <DialogTrigger v-if="!!slots.default">
+      <template #render="{ props: triggerProps, state }">
+        <component :is="hasElement(slots.default({ open: state.open })) ? Slot : 'button'" v-bind="triggerProps" :class="props.class">
+          <slot :open="state.open" />
+        </component>
+      </template>
+    </DialogTrigger>
+
+    <!-- Only a modal dialog dims the page: with `trap-focus` or `false` the page stays clickable -->
+    <DialogBackdrop v-if="props.backdrop && (props.modal ?? true) === true" :class="ui.backdrop({ class: props.ui?.backdrop })" />
+
+    <FieldGroupReset>
+      <DialogContent v-bind="{ ...props.content, ...$attrs }" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
+        <template v-if="!!slots.content">
+          <DialogTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title, content: true })">
             <slot name="title">
               {{ props.title }}
             </slot>
           </DialogTitle>
 
-          <DialogDescription v-if="!props.description && !slots.description" />
-          <DialogDescription v-else-if="!!slots.content">
+          <DialogDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description, content: true })">
             <slot name="description">
               {{ props.description }}
             </slot>
           </DialogDescription>
-        </VisuallyHidden>
 
-        <slot name="content" :close="close">
-          <div v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.actions" data-slot="dialog-header" :class="ui.header({ class: props.ui?.header, title: hasTitle() })">
+          <slot name="content" :close="close" />
+        </template>
+
+        <template v-else>
+          <div v-if="!!slots.header || hasTitle() || hasDescription() || !!slots.actions || hasClose()" data-slot="dialog-header" :class="ui.header({ class: props.ui?.header, title: !!slots.header || hasTitle() || hasDescription() || !!slots.actions })">
             <slot name="header" :close="close">
-              <div v-if="props.title || !!slots.title || props.description || !!slots.description" data-slot="dialog-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-                <DialogTitle v-if="props.title || !!slots.title" data-slot="dialog-title" :class="ui.title({ class: props.ui?.title })">
+              <div v-if="hasTitle() || hasDescription()" data-slot="dialog-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
+                <DialogTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title })">
                   <slot name="title">
                     {{ props.title }}
                   </slot>
                 </DialogTitle>
 
-                <DialogDescription v-if="props.description || !!slots.description" data-slot="dialog-description" :class="ui.description({ class: props.ui?.description })">
+                <DialogDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description })">
                   <slot name="description">
                     {{ props.description }}
                   </slot>
                 </DialogDescription>
               </div>
 
-              <div v-if="!!slots.actions || props.close || !!slots.close" data-slot="dialog-actions" :class="ui.actions({ class: props.ui?.actions })">
+              <div v-if="!!slots.actions || hasClose()" data-slot="dialog-actions" :class="ui.actions({ class: props.ui?.actions })">
                 <slot name="actions" />
 
-                <DialogClose v-if="props.close || !!slots.close" as-child>
-                  <slot name="close" :ui="ui">
-                    <UButton
-                      v-if="props.close"
-                      :icon="props.closeIcon || appConfig.ui.icons.close"
-                      color="neutral"
-                      variant="ghost"
-                      size="xs"
-                      :aria-label="t('dialog.close')"
-                      v-bind="(typeof props.close === 'object' ? props.close : {})"
-                      data-slot="dialog-close"
-                      :class="ui.close({ class: props.ui?.close })"
-                    />
-                  </slot>
+                <DialogClose v-if="hasClose()">
+                  <template #render="{ props: closeProps }">
+                    <component :is="!slots.close || hasElement(slots.close({ ui })) ? Slot : 'button'" v-bind="closeProps">
+                      <slot name="close" :ui="ui">
+                        <UButton
+                          :icon="props.closeIcon || appConfig.ui.icons.close"
+                          color="neutral"
+                          variant="ghost"
+                          size="xs"
+                          :aria-label="t('dialog.close')"
+                          data-slot="dialog-close"
+                          v-bind="typeof props.close === 'object' ? props.close : {}"
+                          :class="ui.close({ class: props.ui?.close })"
+                        />
+                      </slot>
+                    </component>
+                  </template>
                 </DialogClose>
               </div>
             </slot>
@@ -224,35 +215,8 @@ const ui = computed(() => tv(theme, overrides.value)({
           <div v-if="!!slots.footer" data-slot="dialog-footer" :class="ui.footer({ class: props.ui?.footer })">
             <slot name="footer" :close="close" />
           </div>
-        </slot>
+        </template>
       </DialogContent>
-    </DefineContentTemplate>
-
-    <DialogTrigger v-if="!!slots.default" as-child :class="props.class">
-      <slot :open="open" />
-    </DialogTrigger>
-
-    <DialogPortal v-bind="portalProps" :force-mount="(portalProps.disabled && props.unmountOnHide === false) || undefined">
-      <FieldGroupReset>
-        <template v-if="props.scrollable">
-          <DialogOverlay
-            data-slot="dialog-overlay"
-            :class="ui.overlay({ class: props.ui?.overlay })"
-            @enter="emits('enter')"
-            @after-enter="emits('after:enter')"
-            @leave="emits('leave')"
-            @after-leave="emits('after:leave')"
-          >
-            <ReuseContentTemplate />
-          </DialogOverlay>
-        </template>
-
-        <template v-else>
-          <DialogOverlay v-if="props.overlay" data-slot="dialog-overlay" :class="ui.overlay({ class: props.ui?.overlay })" />
-
-          <ReuseContentTemplate />
-        </template>
-      </FieldGroupReset>
-    </DialogPortal>
+    </FieldGroupReset>
   </DialogRoot>
 </template>

@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Маълумоти мувофиқ ёфт нашуд'
     },
     dialog: {
-      close: 'Бастан'
+      close: 'Бастан',
+      pending: 'Боргирӣ'
     },
     pagination: {
       first: 'Саҳифаи аввал',

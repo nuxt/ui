@@ -171,7 +171,8 @@ export default defineLocale<Messages>({
       noMatch: 'შესატყვისი მონაცემები არ არის'
     },
     dialog: {
-      close: 'დახურვა'
+      close: 'დახურვა',
+      pending: 'Იტვირთება'
     },
     pagination: {
       first: 'პირველი გვერდი',

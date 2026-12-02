@@ -168,7 +168,8 @@ export default defineLocale<Messages>({
       noMatch: 'Pole vastavaid andmeid'
     },
     dialog: {
-      close: 'Sulge'
+      close: 'Sulge',
+      pending: 'Laadimine'
     },
     pagination: {
       first: 'Esimene lehekülg',
