@@ -74,7 +74,8 @@ export type ProgressGroupSlots<T extends ProgressGroupItem = ProgressGroupItem> 
 
 <script setup lang="ts" generic="T extends ProgressGroupItem">
 import { computed } from 'vue'
-import { Primitive, ProgressRoot, ProgressIndicator } from 'reka-ui'
+import { ProgressRoot, ProgressIndicator } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { resolveColor } from '../utils'

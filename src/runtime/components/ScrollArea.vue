@@ -94,7 +94,7 @@ export interface ScrollAreaEmits {
 
 <script setup lang="ts" generic="T extends ScrollAreaItem">
 import { computed, onUnmounted, toRef, useTemplateRef, watch } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { defu } from 'defu'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'

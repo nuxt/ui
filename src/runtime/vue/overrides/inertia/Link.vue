@@ -71,7 +71,8 @@ export interface LinkSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useForwardProps, Slot } from 'reka-ui'
+import { useForwardProps } from 'reka-ui'
+import { Slot } from '../../../utils/primitive'
 import { usePage } from '@inertiajs/vue3'
 import { hasProtocol } from 'ufo'
 import { useComponentOverrides } from '../../../composables/useComponentProps'

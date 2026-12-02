@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { AccordionRootProps, AccordionRootEmits } from 'reka-ui'
+import { Primitive } from '../../utils/primitive'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ContentNavigationItem } from '@nuxt/content'
@@ -95,7 +96,7 @@ export interface ContentNavigationSlots<T extends ContentNavigationLink = Conten
 
 <script setup lang="ts" generic="T extends ContentNavigationLink">
 import { computed } from 'vue'
-import { Primitive, AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
+import { AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRoute } from '#imports'

@@ -72,7 +72,7 @@ export type ColorPickerProps = {
 
 <script setup lang="ts">
 import { ref, nextTick, computed, toValue } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useEventListener, useElementBounding, watchThrottled, watchPausable } from '@vueuse/core'
 import { isClient } from '@vueuse/shared'
 import { ColorTranslator } from 'colortranslator'

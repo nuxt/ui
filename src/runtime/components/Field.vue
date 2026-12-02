@@ -54,7 +54,8 @@ export interface FieldSlots {
 
 <script setup lang="ts">
 import { computed, ref, inject, provide, useId, watch } from 'vue'
-import { Primitive, Label } from 'reka-ui'
+import { Label } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'

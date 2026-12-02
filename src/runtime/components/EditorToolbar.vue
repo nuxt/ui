@@ -100,7 +100,8 @@ export type EditorToolbarSlots<
 
 <script setup lang="ts" generic="T extends ArrayOrNested<EditorToolbarItem>">
 import { computed, inject } from 'vue'
-import { Primitive, Separator } from 'reka-ui'
+import { Separator } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { defu } from 'defu'
 import { BubbleMenu, FloatingMenu } from '@tiptap/vue-3/menus'
 import { reactiveOmit } from '@vueuse/core'

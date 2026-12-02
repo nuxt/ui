@@ -68,7 +68,7 @@ export interface BannerEmits {
 
 <script setup lang="ts">
 import { computed, ref, onMounted, useId } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useHead } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'

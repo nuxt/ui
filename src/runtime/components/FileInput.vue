@@ -150,7 +150,8 @@ export interface FileInputSlots<M extends boolean = false, T extends FileInputIt
 
 <script setup lang="ts" generic="M extends boolean = false, T extends FileInputItem = File">
 import { computed, toRef, toRefs, watch } from 'vue'
-import { Primitive, VisuallyHidden } from 'reka-ui'
+import { VisuallyHidden } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { useLocale } from '../composables/useLocale'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'

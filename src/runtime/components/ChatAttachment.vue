@@ -91,7 +91,8 @@ export interface ChatAttachmentEmits {
 
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
-import { Primitive, VisuallyHidden } from 'reka-ui'
+import { VisuallyHidden } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { formatFileSize } from '../utils/file'

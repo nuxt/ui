@@ -24,7 +24,7 @@ export interface DashboardGroupSlots {
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useNuxtApp } from '#imports'
 import { provideDashboardContext } from '../utils/dashboard'
 import { tv } from '../utils/tv'

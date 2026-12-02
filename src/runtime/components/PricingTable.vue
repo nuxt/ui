@@ -102,7 +102,7 @@ export type PricingTableSlots<T extends PricingTableTier = PricingTableTier> = {
 
 <script setup lang="ts" generic="T extends PricingTableTier">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'

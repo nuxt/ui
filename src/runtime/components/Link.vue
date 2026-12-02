@@ -122,7 +122,8 @@ interface NuxtLinkDefaultSlotProps {
 <script setup lang="ts">
 import { computed, getCurrentInstance, mergeProps, onMounted, onBeforeUnmount } from 'vue'
 import { isEqual } from 'ohash/utils'
-import { useForwardProps, Slot } from 'reka-ui'
+import { useForwardProps } from 'reka-ui'
+import { Slot } from '../utils/primitive'
 import { hasProtocol } from 'ufo'
 import { useRoute, useNuxtApp, onNuxtReady } from '#imports'
 import { omit } from '../utils'

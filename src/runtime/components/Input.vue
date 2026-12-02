@@ -64,7 +64,7 @@ export interface InputSlots {
 
 <script setup lang="ts" generic="T extends InputValue, Mod extends ModelModifiers">
 import { useTemplateRef, computed, onMounted, onScopeDispose } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useVModel } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useFieldGroup } from '../composables/useFieldGroup'

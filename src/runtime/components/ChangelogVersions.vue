@@ -54,7 +54,7 @@ export type ChangelogVersionsSlots<T extends ChangelogVersionProps = ChangelogVe
 
 <script setup lang="ts" generic="T extends ChangelogVersionProps">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'

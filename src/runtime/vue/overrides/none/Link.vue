@@ -73,7 +73,7 @@ export interface LinkSlots {
 
 <script setup lang="ts">
 import { computed, inject } from 'vue'
-import { Slot } from 'reka-ui'
+import { Slot } from '../../../utils/primitive'
 import { hasProtocol } from 'ufo'
 import { useComponentOverrides } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'

@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { SwitchRootProps, SwitchRootEmits } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/switch'
@@ -61,7 +62,7 @@ export interface SwitchSlots {
 
 <script setup lang="ts" generic="T = boolean">
 import { computed, useId } from 'vue'
-import { Primitive, SwitchRoot, SwitchThumb, Label } from 'reka-ui'
+import { SwitchRoot, SwitchThumb, Label } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'

@@ -43,7 +43,7 @@ export interface PageLinksSlots<T extends PageLink = PageLink> {
 
 <script setup lang="ts" generic="T extends PageLink">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'

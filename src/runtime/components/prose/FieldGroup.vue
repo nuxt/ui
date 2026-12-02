@@ -23,7 +23,7 @@ export interface ProseFieldGroupSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
 import { isUnsafeAs } from '../../utils'
 import { tv } from '../../utils/tv'

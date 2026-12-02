@@ -59,7 +59,8 @@ export interface ChangelogVersionSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive, useDateFormatter } from 'reka-ui'
+import { useDateFormatter } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { useLocale } from '../composables/useLocale'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'

@@ -25,7 +25,7 @@ export interface PageSlots {
 
 <script setup lang="ts">
 import { computed, onBeforeUpdate, shallowRef } from 'vue'
-import { Primitive, Slot } from 'reka-ui'
+import { Primitive, Slot } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 

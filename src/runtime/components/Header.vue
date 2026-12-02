@@ -65,7 +65,7 @@ export interface HeaderSlots {
 
 <script setup lang="ts" generic="T extends HeaderMode">
 import { computed, watch, toRef } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRoute } from '#imports'

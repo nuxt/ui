@@ -203,7 +203,7 @@ export type TableSlots<T extends TableData = TableData> = {
 
 <script setup lang="ts" generic="T extends TableData">
 import { computed, useTemplateRef, watch, toRef, onBeforeUnmount, h, isVNode, nextTick, useId } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { upperFirst } from 'scule'
 import { defu } from 'defu'
 import {

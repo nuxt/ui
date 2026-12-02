@@ -71,7 +71,7 @@ export interface PageCardSlots {
 
 <script setup lang="ts">
 import { computed, effectScope, ref, shallowRef, watch, onMounted, onBeforeUnmount } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { useSpotlight } from '../composables/useSpotlight'

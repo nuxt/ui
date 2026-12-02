@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { CheckboxRootProps, CheckboxRootEmits } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/checkbox'
@@ -64,7 +65,7 @@ export interface CheckboxSlots {
 
 <script setup lang="ts" generic="T = boolean">
 import { computed, useId } from 'vue'
-import { Primitive, CheckboxRoot, CheckboxIndicator, Label, injectCheckboxGroupRootContext } from 'reka-ui'
+import { CheckboxRoot, CheckboxIndicator, Label, injectCheckboxGroupRootContext } from 'reka-ui'
 import { isEqual } from 'ohash/utils'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'

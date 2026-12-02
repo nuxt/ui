@@ -50,7 +50,7 @@ export type PricingPlansSlots<T extends PricingPlanProps = PricingPlanProps> = {
 
 <script setup lang="ts" generic="T extends PricingPlanProps">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'

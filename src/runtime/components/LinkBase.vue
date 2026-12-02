@@ -16,7 +16,7 @@ export interface LinkBaseProps {
 </script>
 
 <script setup lang="ts">
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { isUnsafeAs } from '../utils'
 
 const props = withDefaults(defineProps<LinkBaseProps>(), {

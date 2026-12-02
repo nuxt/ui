@@ -53,7 +53,7 @@ export interface PageSurroundSlots<T extends PageSurroundLink = PageSurroundLink
 
 <script setup lang="ts" generic="T extends PageSurroundLink">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'

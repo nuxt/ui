@@ -72,7 +72,8 @@ export type TimelineSlots<T extends TimelineItem = TimelineItem> = {
 
 <script setup lang="ts" generic="T extends TimelineItem">
 import { computed } from 'vue'
-import { Primitive, Separator } from 'reka-ui'
+import { Separator } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { get } from '../utils'

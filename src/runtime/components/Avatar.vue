@@ -43,7 +43,7 @@ export interface AvatarSlots {
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-import { Primitive, Slot } from 'reka-ui'
+import { Primitive, Slot } from '../utils/primitive'
 import ImageComponent from '#build/ui-image-component'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useAvatarGroup } from '../composables/useAvatarGroup'

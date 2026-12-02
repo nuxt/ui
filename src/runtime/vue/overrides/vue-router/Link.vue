@@ -65,7 +65,8 @@ export interface LinkSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { isEqual } from 'ohash/utils'
-import { useForwardProps, Slot } from 'reka-ui'
+import { useForwardProps } from 'reka-ui'
+import { Slot } from '../../../utils/primitive'
 import { hasProtocol } from 'ufo'
 import { useRoute, RouterLink } from 'vue-router'
 import { useComponentOverrides } from '../../../composables/useComponentProps'

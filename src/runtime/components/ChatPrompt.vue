@@ -104,7 +104,7 @@ export interface ChatPromptSlots extends TextareaSlots {
 
 <script setup lang="ts">
 import { computed, provide, ref, toRaw, toRef, useId, useTemplateRef } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useElementSize } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'

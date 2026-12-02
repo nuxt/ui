@@ -41,7 +41,7 @@ export interface PageAnchorsSlots<T extends PageAnchor = PageAnchor> {
 
 <script setup lang="ts" generic="T extends PageAnchor">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'

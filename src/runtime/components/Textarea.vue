@@ -65,7 +65,7 @@ export interface TextareaSlots {
 
 <script setup lang="ts" generic="T extends TextareaValue, Mod extends ModelModifiers = ModelModifiers">
 import { useTemplateRef, computed, onMounted, onScopeDispose, nextTick, watch } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useVModel } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'

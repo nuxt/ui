@@ -105,7 +105,7 @@ export interface SidebarSlots {
 
 <script setup lang="ts" generic="T extends SidebarMode">
 import { computed, onMounted, ref, toRef, watch } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { defu } from 'defu'
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'

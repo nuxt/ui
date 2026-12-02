@@ -115,7 +115,7 @@ export type AuthFormSlots<T extends object = object, F extends AuthFormField = A
 
 <script setup lang="ts" generic="T extends FormSchema, F extends AuthFormField">
 import { reactive, shallowReactive, computed, useTemplateRef } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { omit, pick, resolveAs } from '../utils'
