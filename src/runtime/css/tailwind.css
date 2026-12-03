@@ -34,26 +34,28 @@
    An edge that is reached stays sharp, and an element that doesn't overflow has
    no timeline, so no fade. It masks the content, so it works on any background.
    Without scroll-driven animations the edges stay sharp. `--ui-scroll-shadow-size`
-   sets the depth, the keyframes and `@property` rules live in `keyframes.css`. */
+   sets the depth, the keyframes and `@property` rules live in `keyframes.css`.
+   The duration is not left out: Lightning CSS writes the shorthand out with `0s`,
+   which makes each fade jump to its last keyframe. */
 @utility scroll-shadow-y {
   @supports (animation-timeline: scroll()) {
     mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-start)), #000 calc(100% - var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-end)), transparent);
-    animation: scroll-shadow-start linear both, scroll-shadow-end linear both;
+    animation: scroll-shadow-start 1ms linear both, scroll-shadow-end 1ms linear both;
     animation-timeline: scroll(self y);
     animation-range: 0% var(--ui-scroll-shadow-size, 24px), calc(100% - var(--ui-scroll-shadow-size, 24px)) 100%;
   }
 }
 
-/* The inline axis, so the start fade moves to the right in RTL. `:dir()` reads the
-   element's own direction, which is the one its scroll timeline follows. */
+/* The inline axis, so the start fade moves to the right in RTL. Same selector as the
+   `rtl` variant: Lightning CSS rewrites a lone `:dir(rtl)` to a list of `:lang()`. */
 @utility scroll-shadow-x {
   @supports (animation-timeline: scroll()) {
     mask-image: linear-gradient(to right, transparent, #000 calc(var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-start)), #000 calc(100% - var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-end)), transparent);
-    animation: scroll-shadow-start linear both, scroll-shadow-end linear both;
+    animation: scroll-shadow-start 1ms linear both, scroll-shadow-end 1ms linear both;
     animation-timeline: scroll(self inline);
     animation-range: 0% var(--ui-scroll-shadow-size, 24px), calc(100% - var(--ui-scroll-shadow-size, 24px)) 100%;
 
-    &:dir(rtl) {
+    &:where(:dir(rtl), [dir='rtl'], [dir='rtl'] *) {
       mask-image: linear-gradient(to left, transparent, #000 calc(var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-start)), #000 calc(100% - var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-end)), transparent);
     }
   }
