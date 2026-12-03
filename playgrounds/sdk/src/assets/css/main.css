@@ -6,10 +6,6 @@
 @source "../../..";
 @source "../../../../../src";
 
-@plugin "@nuxt/ui/colors" {
-  neutral: neutral 50 950;
-}
-
 @theme static {
   --font-sans: 'Public Sans', sans-serif;
 }
