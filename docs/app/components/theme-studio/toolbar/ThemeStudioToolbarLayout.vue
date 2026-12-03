@@ -17,8 +17,7 @@ const radiusPx = computed({
   get: () => radius.value * 16,
   set: (value: number) => (radius.value = value / 16)
 })
-// 1px reaches every entry, the list isn't evenly spaced since the `0.3125rem` default
-const radiusStep = 1
+const radiusStep = (radiuses[1]! - radiuses[0]!) * 16
 
 const densityItems = DENSITIES.map(value => ({ label: upperFirst(value), value, defaultTag: value === 'default' }))
 

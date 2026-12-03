@@ -108,7 +108,7 @@ export const DEFAULT_COLORS: Record<ColorAlias, string> = {
 export const SEMANTIC_ALIASES = ['secondary', 'success', 'info', 'warning', 'error'] as const
 
 export const THEME_DEFAULTS = {
-  radius: 0.3125,
+  radius: 0.25,
   fontSize: 16,
   font: 'Public Sans',
   icons: 'lucide'
