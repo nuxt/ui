@@ -95,10 +95,10 @@ export function promotedOpacities(doc: ThemeDoc): Record<string, { light?: numbe
     return match ? Number(match[1]) : undefined
   }
   for (const target of TOKEN_OPACITY_TARGETS) {
-    // Per mode: an explicit slider value in one mode leaves the other's token override promotable
-    const explicit = doc.style?.tokenOpacities?.[target.token]
-    const light = explicit?.light === undefined ? parse(doc.tokens?.light?.[target.token]) : undefined
-    const dark = explicit?.dark === undefined ? parse(doc.tokens?.dark?.[target.token]) : undefined
+    // Per mode, and a raw token override counts even next to a slider value:
+    // docToSettings applies the token over the style, so the control shows it
+    const light = parse(doc.tokens?.light?.[target.token])
+    const dark = parse(doc.tokens?.dark?.[target.token])
     if (light !== undefined || dark !== undefined) {
       promoted[target.token] = { ...(light !== undefined ? { light } : {}), ...(dark !== undefined ? { dark } : {}) }
     }
@@ -245,9 +245,9 @@ export function canonicalTokenShades(doc: ThemeDoc): Record<string, { light?: Sh
 export function canonicalTokenOpacities(doc: ThemeDoc): Record<string, { light?: number, dark?: number }> {
   const promoted = promotedOpacities(doc)
   const explicit = knownTokens(doc.style ?? {}).tokenOpacities ?? {}
-  // Merged per mode, the explicit value wins where both name one
+  // Merged per mode, the raw token wins where both name one, like it does when applied
   return Object.fromEntries([...new Set([...Object.keys(promoted), ...Object.keys(explicit)])]
-    .map(token => [token, { ...promoted[token], ...explicit[token] }]))
+    .map(token => [token, { ...explicit[token], ...promoted[token] }]))
 }
 
 /* --------------------------------------------------------------- merge -- */
