@@ -70,7 +70,7 @@ describe('Carousel', () => {
       props: { items, arrows: true, dots: true }
     })
 
-    await wrapper.find('[data-slot="carousel-next"]').trigger('click')
+    await wrapper.find('[data-slot="carousel-arrows"] [aria-label="Next"]').trigger('click')
     await flushPromises()
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toBe(1)
 
@@ -115,7 +115,7 @@ describe('Carousel', () => {
       props: { items, arrows: true, fade: true }
     })
 
-    await wrapper.find('[data-slot="carousel-next"]').trigger('click')
+    await wrapper.find('[data-slot="carousel-arrows"] [aria-label="Next"]').trigger('click')
     await flushPromises()
     expect(wrapper.emitted('settle')?.at(-1)?.[0]).toBe(1)
   })
