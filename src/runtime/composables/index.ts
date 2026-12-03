@@ -1,3 +1,4 @@
+export * from './createAccordionController'
 export * from './createComboboxController'
 export * from './createDialogController'
 export * from './createSelectController'

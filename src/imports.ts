@@ -1,6 +1,7 @@
 // Keep in sync with the actual named exports from each composable file.
 // Used by both the Nuxt module (`addImports`) and Vite plugin (`unplugin-auto-import`).
 export const publicComposables: Record<string, string[]> = {
+  createAccordionController: ['createAccordionController'],
   createComboboxController: ['createComboboxController'],
   createDialogController: ['createDialogController'],
   createSelectController: ['createSelectController'],

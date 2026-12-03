@@ -70,6 +70,7 @@ const entries = [...Object.entries(modules).map(([path, component]) => [path.spl
 
 // Components on UI SDK parts, which own their `data-slot`: the caller's attributes go to a part, not the root.
 const partOwned: Record<string, string> = {
+  Accordion: 'the root is UI SDK\'s Accordion part, `data-slot="accordion"`',
   Select: 'attributes land on the trigger, `class` on the root',
   Combobox: 'attributes land on the input, `class` on the root',
   Button: 'the root is UI SDK\'s Button part, `data-slot="button"`',

@@ -68,8 +68,8 @@ onBeforeUpdate(() => rerenderCount.value++)
 </script>
 
 <template>
-  <UAccordion :type="props.type" :items="items" :unmount-on-hide="false" :class="props.class" :ui="transformUI(ui(), props.ui)">
-    <template #content="{ item }">
+  <UAccordion :multiple="props.type === 'multiple'" :items="items" keep-mounted :class="props.class" :ui="transformUI(ui(), props.ui)">
+    <template #panel="{ item }">
       <component :is="item.component" />
     </template>
   </UAccordion>

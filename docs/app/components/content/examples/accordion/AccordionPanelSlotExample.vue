@@ -19,7 +19,7 @@ const items: AccordionItem[] = [
 
 <template>
   <UAccordion :items="items">
-    <template #content="{ item }">
+    <template #panel="{ item }">
       <p class="pb-3.5 text-sm text-muted">
         This is the {{ item.label }} panel.
       </p>

@@ -358,12 +358,12 @@ onUnmounted(() => clearTimeout(appearTimeout))
             <UAccordion
               :trailing-icon="appConfig.ui.icons.plus"
               :items="item.questions"
-              :unmount-on-hide="false"
+              keep-mounted
               :ui="{
                 item: 'border-none',
                 trigger: 'mb-2 border-0 group px-4 transform-gpu rounded-lg bg-soft/60 will-change-transform hover:bg-tint text-base',
                 body: 'px-4',
-                trailingIcon: 'group-data-[state=closed]:rotate-0 group-data-[state=open]:rotate-135 text-base text-muted'
+                trailingIcon: 'group-data-open:rotate-135 text-base text-muted'
               }"
             />
           </template>

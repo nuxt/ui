@@ -435,9 +435,9 @@ onMounted(() => {
     <UPageSection title="Frequently Asked Questions">
       <UAccordion
         :items="faqItems"
-        type="multiple"
+        multiple
         :default-value="['0']"
-        :unmount-on-hide="false"
+        keep-mounted
         class="max-w-3xl mx-auto"
         :ui="{ trigger: 'text-base text-strong', body: 'text-base text-muted' }"
       />

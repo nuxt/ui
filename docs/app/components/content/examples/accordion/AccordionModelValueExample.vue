@@ -19,12 +19,12 @@ const items: AccordionItem[] = [
   }
 ]
 
-const active = ref('0')
+const active = ref(['0'])
 
 // Note: This is for demonstration purposes only. Don't do this at home.
 onMounted(() => {
   setInterval(() => {
-    active.value = String((Number(active.value) + 1) % items.length)
+    active.value = [String((Number(active.value[0]) + 1) % items.length)]
   }, 2000)
 })
 </script>
