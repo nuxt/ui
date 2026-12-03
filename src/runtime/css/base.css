@@ -114,17 +114,19 @@
     --ui-color-error-900: var(--color-red-900, oklch(39.6% 0.141 25.723));
     --ui-color-error-950: var(--color-red-950, oklch(25.8% 0.092 26.042));
 
-    --ui-color-neutral-50: var(--color-gray-50, oklch(98.5% 0.002 247.839));
-    --ui-color-neutral-100: var(--color-gray-100, oklch(96.7% 0.003 264.542));
-    --ui-color-neutral-200: var(--color-gray-200, oklch(92.8% 0.006 264.531));
-    --ui-color-neutral-300: var(--color-gray-300, oklch(87.2% 0.01 258.338));
-    --ui-color-neutral-400: var(--color-gray-400, oklch(70.7% 0.022 261.325));
-    --ui-color-neutral-500: var(--color-gray-500, oklch(55.1% 0.027 264.364));
-    --ui-color-neutral-600: var(--color-gray-600, oklch(44.6% 0.03 256.802));
-    --ui-color-neutral-700: var(--color-gray-700, oklch(37.3% 0.034 259.733));
-    --ui-color-neutral-800: var(--color-gray-800, oklch(27.8% 0.033 256.848));
-    --ui-color-neutral-900: var(--color-gray-900, oklch(21% 0.034 264.665));
-    --ui-color-neutral-950: var(--color-gray-950, oklch(13% 0.028 261.692));
+    /* Tailwind's `neutral` itself: Nuxt UI's alias takes over `--color-neutral-*`,
+       so its shades are the values and not a reference */
+    --ui-color-neutral-50: oklch(98.5% 0 none);
+    --ui-color-neutral-100: oklch(97% 0 none);
+    --ui-color-neutral-200: oklch(92.2% 0 none);
+    --ui-color-neutral-300: oklch(87% 0 none);
+    --ui-color-neutral-400: oklch(70.8% 0 none);
+    --ui-color-neutral-500: oklch(55.6% 0 none);
+    --ui-color-neutral-600: oklch(43.9% 0 none);
+    --ui-color-neutral-700: oklch(37.1% 0 none);
+    --ui-color-neutral-800: oklch(26.9% 0 none);
+    --ui-color-neutral-900: oklch(20.5% 0 none);
+    --ui-color-neutral-950: oklch(14.5% 0 none);
   }
 }
 
@@ -258,12 +260,13 @@
     --ui-text-strong: white;
     --ui-text-contrast: var(--ui-color-neutral-900);
 
-    --ui-bg-default: var(--ui-color-neutral-900);
+    --ui-bg-default: var(--ui-color-neutral-950);
+    --ui-bg-overlay: var(--ui-color-neutral-900);
     --ui-ink: var(--ui-color-neutral-400);
-    --ui-ink-soft: 12%;
-    --ui-ink-strong: 21%;
-    --ui-ink-border-default: 12%;
-    --ui-ink-border-strong: 30%;
+    --ui-ink-soft: 7%;
+    --ui-ink-strong: 12%;
+    --ui-ink-border-default: 16%;
+    --ui-ink-border-strong: 24%;
 
     --ui-chart-1: var(--ui-primary);
     --ui-chart-2: var(--color-blue-400, oklch(70.7% 0.165 254.624));

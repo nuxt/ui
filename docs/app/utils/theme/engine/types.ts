@@ -101,7 +101,7 @@ export const DEFAULT_COLORS: Record<ColorAlias, string> = {
   info: 'blue',
   warning: 'amber',
   error: 'red',
-  neutral: 'gray'
+  neutral: 'neutral'
 }
 
 /** Every color alias that isn't primary or neutral. */
@@ -201,17 +201,19 @@ export const SURFACE_GROUPS: Array<{ key: Exclude<TokenGroup, 'colors'>, label: 
  * --ui-bg-default is `white`, not a ramp stop); `ramp` names the scale the slider walks.
  * A token with `follows` is unset in the library and takes the value of that
  * token until a shade is picked, so it has no library default to diff against.
+ * `followsIn` narrows that to the modes where the library leaves it unset.
  */
-export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: TokenRamp, group: TokenGroup, defaults: { light: ShadeStop, dark: ShadeStop }, follows?: string }> = [
+export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: TokenRamp, group: TokenGroup, defaults: { light: ShadeStop, dark: ShadeStop }, follows?: string, followsIn?: Array<'light' | 'dark'> }> = [
   { token: '--ui-primary', label: 'Primary', ramp: 'primary', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-secondary', label: 'Secondary', ramp: 'secondary', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-success', label: 'Success', ramp: 'success', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-info', label: 'Info', ramp: 'info', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-warning', label: 'Warning', ramp: 'warning', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-error', label: 'Error', ramp: 'error', group: 'colors', defaults: { light: 500, dark: 400 } },
-  { token: '--ui-bg-default', label: 'Default', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 } },
+  { token: '--ui-bg-default', label: 'Default', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 950 } },
   // The surface of the floating layers, `bg-default` until a shade is picked
-  { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 }, follows: '--ui-bg-default' },
+  // `bg-default` until a shade is picked in light mode, 900 in dark mode
+  { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 }, follows: '--ui-bg-default', followsIn: ['light'] },
   // The shade the fills and borders are mixed from, at the opacities of TOKEN_OPACITY_TARGETS
   { token: '--ui-ink', label: 'Ink', ramp: 'neutral', group: 'background', defaults: { light: 400, dark: 400 } },
   { token: '--ui-neutral', label: 'Neutral', ramp: 'neutral', group: 'colors', defaults: { light: 900, dark: 50 } },
@@ -236,10 +238,10 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
  * are the library's, like the shades.
  */
 export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group: TokenGroup, defaults: { light: number, dark: number } }> = [
-  { token: '--ui-ink-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 12 } },
-  { token: '--ui-ink-strong', label: 'Strong', group: 'background', defaults: { light: 25, dark: 21 } },
-  { token: '--ui-ink-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 12 } },
-  { token: '--ui-ink-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 30 } }
+  { token: '--ui-ink-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 7 } },
+  { token: '--ui-ink-strong', label: 'Strong', group: 'background', defaults: { light: 25, dark: 12 } },
+  { token: '--ui-ink-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 16 } },
+  { token: '--ui-ink-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 24 } }
 ]
 
 /**
@@ -478,6 +480,11 @@ export function isDefaultStyle(style: StyleOptions = {}): boolean {
 
 /* ------------------------------------------------------ library defaults -- */
 
+/** Whether a shade token takes the value of the one it follows in that mode. */
+export function followsIn(target: { follows?: string, followsIn?: Array<'light' | 'dark'> }, mode: 'light' | 'dark'): boolean {
+  return !!target.follows && (!target.followsIn || target.followsIn.includes(mode))
+}
+
 /**
  * The semantic token defaults as @nuxt/ui ships them (src/runtime/css/base.css),
  * written out from TOKEN_SHADE_TARGETS and TOKEN_OPACITY_TARGETS so the values
@@ -486,7 +493,7 @@ export function isDefaultStyle(style: StyleOptions = {}): boolean {
  * library install.
  */
 export const LIBRARY_TOKEN_DEFAULTS: Record<'light' | 'dark', Record<string, string>> = Object.fromEntries((['light', 'dark'] as const).map(mode => [mode, {
-  ...Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !target.follows).map(target => [target.token, shadeRef(target.ramp, target.defaults[mode])])),
+  ...Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !followsIn(target, mode)).map(target => [target.token, shadeRef(target.ramp, target.defaults[mode])])),
   ...Object.fromEntries(TOKEN_OPACITY_TARGETS.map(target => [target.token, opacityRef(target.defaults[mode])!]))
 }])) as Record<'light' | 'dark', Record<string, string>>
 

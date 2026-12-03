@@ -54,16 +54,14 @@ export const presets: ThemePreset[] = [{
     style: {
       tokenShades: {
         '--ui-primary': { light: 'black', dark: 200 },
-        '--ui-bg-default': { dark: 950 },
         '--ui-text-default': { light: 'black', dark: 50 },
         '--ui-text-strong': { light: 'black', dark: 50 },
         '--ui-text-contrast': { light: 50 }
       },
       tokenOpacities: {
         // Field outlines match the border in light, the library takes them a
-        // step further. Dark borders are hairlines, about white at 10% and 15%
-        '--ui-ink-border-default': { dark: 16 },
-        '--ui-ink-border-strong': { light: 25, dark: 24 }
+        // step further
+        '--ui-ink-border-strong': { light: 25 }
       }
     }
   }
@@ -195,9 +193,6 @@ export const presets: ThemePreset[] = [{
     font: { sans: 'Figtree' },
     icons: 'material',
     style: {
-      tokenShades: {
-        '--ui-bg-default': { dark: 950 }
-      },
       tokenOpacities: {
         // field outlines match the border in light, ink's mid stops are a big step darker
         '--ui-ink-border-strong': { light: 25 }

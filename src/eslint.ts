@@ -14,7 +14,7 @@ const DEFAULT_COLORS: Record<string, string> = {
   info: 'blue',
   warning: 'amber',
   error: 'red',
-  neutral: 'gray'
+  neutral: 'neutral'
 }
 
 // Tailwind's palettes, except `neutral`: Nuxt UI's alias takes over `--color-neutral-*`

@@ -77,7 +77,7 @@ describe('colors plugin', () => {
     const defaults = rule(css, ':where(:root, :host)')
 
     expect(defaults).toContain(`--ui-color-primary-500: var(--color-sky-500, ${colors.sky[500]});`)
-    expect(defaults).toContain(`--ui-color-neutral-950: var(--color-gray-950, ${colors.gray[950]});`)
+    expect(defaults).toContain(`--ui-color-neutral-950: ${colors.neutral[950]};`)
     // Tailwind outputs the palettes the defaults read
     expect(css).toContain(`--color-sky-500: ${colors.sky[500]};`)
   })
