@@ -125,6 +125,7 @@
   --background-color-backdrop: var(--ui-bg-backdrop, color-mix(in oklab, var(--ui-layer-bg-soft, var(--ui-bg-soft)) 75%, transparent));
   --background-color-soft: var(--ui-layer-bg-soft, var(--ui-bg-soft));
   --background-color-strong: var(--ui-layer-bg-strong, var(--ui-bg-strong));
+  --background-color-neutral-strong: var(--ui-neutral-bg-strong, color-mix(in oklab, var(--ui-layer-bg-soft, var(--ui-bg-soft)), var(--ui-layer-bg-strong, var(--ui-bg-strong)) 35%));
   --background-color-neutral-hover: var(--ui-neutral-bg-hover, color-mix(in oklab, var(--ui-neutral) 90%, transparent));
   --background-color-border: var(--ui-layer-border-default, var(--ui-border-default));
   --background-color-accent-hover: var(--ui-accent-bg-hover, color-mix(in oklab, var(--ui-accent) 75%, transparent));
