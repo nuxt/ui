@@ -14,24 +14,24 @@ export default (options: Required<ModuleOptions>) => ({
   variants: {
     size: {
       xs: {
-        root: 'gap-1.5 p-1 rounded-lg text-xs data-[orientation=vertical]:w-20 data-[variant=thumbnail]:w-10',
+        root: 'gap-1 p-1 rounded-lg text-xs data-[orientation=vertical]:w-20 data-[variant=thumbnail]:w-10',
         leading: 'w-7 rounded-md',
         leadingIcon: 'size-3.5',
         description: 'text-[10px]/3'
       },
       sm: {
-        root: 'gap-2 p-1.5 text-xs data-[orientation=vertical]:w-24 data-[variant=thumbnail]:w-12',
+        root: 'gap-1.5 p-1.5 text-xs data-[orientation=vertical]:w-24 data-[variant=thumbnail]:w-12',
         leading: 'w-8',
         leadingIcon: 'size-4'
       },
       md: {
-        root: 'gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14',
+        root: 'gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14',
         leading: 'w-10',
         leadingIcon: 'size-5',
         description: 'mt-0.5'
       },
       lg: {
-        root: 'gap-3 p-2.5 text-sm data-[orientation=vertical]:w-36 data-[variant=thumbnail]:w-20',
+        root: 'gap-2.5 p-2.5 text-sm data-[orientation=vertical]:w-36 data-[variant=thumbnail]:w-20',
         leading: 'w-12',
         leadingIcon: 'size-6',
         description: 'mt-0.5'
