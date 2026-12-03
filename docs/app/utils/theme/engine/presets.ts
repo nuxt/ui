@@ -11,14 +11,11 @@ export interface ThemePreset {
  * The three tokens the library pins to white, routed through the neutral ramp
  * the way picking a neutral in the studio does (selectPalette's remaps), so a
  * tinted ramp reaches the page and the export reproduces the preview. The
- * light surfaces step one deeper with the page: on 50, the stock 100 is a
- * shade or two of lightness off it, and the hover tint, soft at half
- * opacity, disappears. The studio writes its remaps from this table too.
+ * fills and borders are mixed from the ink, so they follow the page to 50 on
+ * their own. The studio writes its remaps from this table too.
  */
 export const tintedNeutralBase = {
   '--ui-bg-default': { light: 50 },
-  '--ui-bg-soft': { light: 200 },
-  '--ui-bg-strong': { light: 300 },
   '--ui-text-contrast': { light: 50 },
   '--ui-text-strong': { dark: 50 }
 } satisfies StyleOptions['tokenShades']
@@ -57,22 +54,16 @@ export const presets: ThemePreset[] = [{
     style: {
       tokenShades: {
         '--ui-primary': { light: 'black', dark: 200 },
-        // dark surfaces step from the 950 page like Crimson's
         '--ui-bg-default': { dark: 950 },
-        '--ui-bg-soft': { dark: 900 },
-        '--ui-bg-strong': { dark: 800 },
         '--ui-text-default': { light: 'black', dark: 50 },
         '--ui-text-strong': { light: 'black', dark: 50 },
-        '--ui-text-contrast': { light: 50 },
-        // field outlines match the border in light, the library steps them up to 300
-        '--ui-border-strong': { light: 200 }
-      }
-    },
-    // Translucent borders aren't shades of the ramp
-    tokens: {
-      dark: {
-        '--ui-border-default': 'color-mix(in oklab, white 10%, transparent)',
-        '--ui-border-strong': 'color-mix(in oklab, white 15%, transparent)'
+        '--ui-text-contrast': { light: 50 }
+      },
+      tokenOpacities: {
+        // Field outlines match the border in light, the library takes them a
+        // step further. Dark borders are hairlines, about white at 10% and 15%
+        '--ui-ink-border-default': { dark: 16 },
+        '--ui-ink-border-strong': { light: 25, dark: 24 }
       }
     }
   }
@@ -142,14 +133,17 @@ export const presets: ThemePreset[] = [{
         // Dark text steps the other way, those stops would put muted next to
         // the default text.
         '--ui-bg-default': { light: 100 },
-        '--ui-bg-soft': { light: 200 },
-        '--ui-bg-strong': { light: 300 },
         '--ui-text-faint': { light: 600, dark: 600 },
         '--ui-text-muted': { light: 700, dark: 500 },
-        '--ui-text-default': { light: 800, dark: 300 },
-        '--ui-border-default': { light: 400 },
-        // field outlines match the border, the stock 300 would be lighter than it
-        '--ui-border-strong': { light: 400 }
+        '--ui-text-default': { light: 800, dark: 300 }
+      },
+      // The ramp's light end is flat, so the fills take more of the ink and
+      // the borders all of it, the 400. Field outlines match the border.
+      tokenOpacities: {
+        '--ui-ink-soft': { light: 35 },
+        '--ui-ink-strong': { light: 62 },
+        '--ui-ink-border-default': { light: 100 },
+        '--ui-ink-border-strong': { light: 100 }
       }
     }
   }
@@ -201,13 +195,12 @@ export const presets: ThemePreset[] = [{
     font: { sans: 'Figtree' },
     icons: 'material',
     style: {
-      // ink's 900 sits barely above its 950, so dark surfaces skip a step
       tokenShades: {
-        '--ui-bg-default': { dark: 950 },
-        '--ui-bg-soft': { dark: 800 },
-        '--ui-bg-strong': { dark: 700 },
-        // field outlines match the border in light, ink's 300 is a big step darker
-        '--ui-border-strong': { light: 200 }
+        '--ui-bg-default': { dark: 950 }
+      },
+      tokenOpacities: {
+        // field outlines match the border in light, ink's mid stops are a big step darker
+        '--ui-ink-border-strong': { light: 25 }
       }
     },
     // the radius ladder stops at 0.75rem, the pill has to come from the slot
@@ -282,10 +275,8 @@ export const presets: ThemePreset[] = [{
         // 600 is the deep cinema red, 500 leans orange; dark holds it rather
         // than lifting to the salmon 400
         '--ui-primary': { light: 600, dark: 500 },
-        // light restates tintedNeutral's steps: these keys replace them wholesale
-        '--ui-bg-default': { light: 50, dark: 950 },
-        '--ui-bg-soft': { light: 200, dark: 900 },
-        '--ui-bg-strong': { light: 300, dark: 800 }
+        // light restates tintedNeutral's page: this key replaces it wholesale
+        '--ui-bg-default': { light: 50, dark: 950 }
       }
     }
   }
@@ -380,17 +371,23 @@ export const presets: ThemePreset[] = [{
       defaults: { variants: { panels: 'subtle', inputs: 'subtle' } },
       tokenShades: {
         '--ui-bg-default': { light: 50, dark: 800 },
-        '--ui-bg-soft': { light: 200, dark: 700 },
-        '--ui-bg-strong': { light: 300, dark: 600 },
         '--ui-text-contrast': { light: 50 },
         '--ui-text-faint': { light: 400, dark: 500 },
         '--ui-text-muted': { light: 600, dark: 400 },
         '--ui-text-default': { light: 800 },
         '--ui-text-strong': { light: 950, dark: 50 },
-        // Light keeps the ink hairline; dark has to run the other way, a
-        // border below the surface's own lightness just reads as a seam.
-        '--ui-border-default': { light: 950, dark: 600 },
-        '--ui-border-strong': { light: 950, dark: 500 }
+        // light mixes from the 950, the ink hairline of the borders
+        '--ui-ink': { light: 950 }
+      },
+      // The fills a step or two deeper than stock, the 200 and 300 of light
+      // and the 700 and 600 of dark over their pages. Light borders are the
+      // ink at full strength; dark has to run the other way, a border below
+      // the surface's own lightness just reads as a seam.
+      tokenOpacities: {
+        '--ui-ink-soft': { light: 10, dark: 17 },
+        '--ui-ink-strong': { light: 16, dark: 36 },
+        '--ui-ink-border-default': { light: 100, dark: 36 },
+        '--ui-ink-border-strong': { light: 100, dark: 62 }
       }
     }
   }
@@ -426,13 +423,7 @@ export const presets: ThemePreset[] = [{
     font: { sans: 'Poppins' },
     icons: 'phosphor',
     style: {
-      tokenShades: {
-        ...tintedNeutral(),
-        // the ramp's light end is spaced wider than tailwind's, the stock
-        // surfaces already sit clear of its 50
-        '--ui-bg-soft': { light: 100 },
-        '--ui-bg-strong': { light: 200 }
-      }
+      tokenShades: tintedNeutral()
     }
   }
 }, {
@@ -483,18 +474,17 @@ export const presets: ThemePreset[] = [{
     radius: 0.375,
     font: { sans: 'DM Sans', heading: 'Source Serif 4' },
     icons: 'heroicons',
-    // Surfaces and borders stepped one deeper to hold on the tinted cream
-    // page. Soft has to stay below the page: the library's hover and
-    // highlight tint is bg-soft at half opacity, a lighter soft vanishes
-    // into it. Dark holds the clay at 500.
+    // The strong fill and the borders take more of the ink to hold on the
+    // tinted cream page, the 300 and 400 over it. Dark holds the clay at 500.
     style: {
       tokenShades: {
         '--ui-primary': { dark: 500 },
-        '--ui-bg-default': { light: 100 },
-        '--ui-bg-soft': { light: 200 },
-        '--ui-bg-strong': { light: 300 },
-        '--ui-border-default': { light: 300 },
-        '--ui-border-strong': { light: 400 }
+        '--ui-bg-default': { light: 100 }
+      },
+      tokenOpacities: {
+        '--ui-ink-strong': { light: 46 },
+        '--ui-ink-border-default': { light: 46 },
+        '--ui-ink-border-strong': { light: 100 }
       }
     }
   }

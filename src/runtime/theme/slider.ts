@@ -4,7 +4,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'relative flex items-center select-none touch-none',
-    track: 'relative bg-strong overflow-hidden rounded-full grow',
+    track: 'relative bg-border-strong overflow-hidden rounded-full grow',
     range: 'absolute rounded-full bg-accent',
     thumb: 'size-(--ui-control-box) rounded-full bg-default ring-2 focus-visible:outline-(length:--ui-focus-width) focus-visible:outline-offset-2 ring-accent outline-accent-focus'
   },

@@ -8,15 +8,14 @@ import { docToSettings, isDefaultTheme, styleComponents, styleTokens, DEFAULT_CO
 import { presets, tintedNeutralBase } from '../utils/theme/engine/presets'
 import { CHART_ALIASES, CHART_COLORS, CHART_SERIES } from '../utils/theme/engine/extras'
 import { generatePalette, applyPaletteEffects, isDefaultEffects, parseCssColor } from '../utils/theme/engine/palette'
-import { sectionFingerprint, stableStringify, mergeSection, canonicalTokenShades, ALL_SECTION_KEYS, SECTION_GROUPS } from '../utils/theme/engine/sections'
+import { sectionFingerprint, stableStringify, mergeSection, canonicalTokenShades, canonicalTokenOpacities, ALL_SECTION_KEYS, SECTION_GROUPS } from '../utils/theme/engine/sections'
 import type { SectionKey, ThemeDoc, ThemePreset, PaletteCurveParams, PaletteEffects, StoredPaletteParams, PalettePin, StyleOptions, Shade, ShadeStop, ColorAlias, TokenRamp, VariantGroup, DefaultVariant } from '../utils/theme/engine'
 
 /**
  * The library hardcodes three tokens to `white` (light `--ui-bg-default`
  * and `--ui-text-contrast`, dark `--ui-text-strong`), so a tinted neutral
  * ramp would never reach them. Choosing a neutral re-routes all three
- * through the ramp, and steps the light surfaces one deeper to keep them off
- * the tinted page, with the values the presets' tintedNeutral carries.
+ * through the ramp, with the values the presets' tintedNeutral carries.
  */
 const NEUTRAL_TOKEN_REMAPS = styleTokens({ tokenShades: tintedNeutralBase })
 
@@ -283,16 +282,20 @@ export function useThemeStudio() {
   }
 
   /**
-   * The style axis a doc implies: its explicit style plus ramp-shaped token
-   * overrides promoted into tokenShades (canonicalTokenShades, shared with
-   * the section dirty/reset comparisons, which depend on this promotion
-   * being identical on both sides).
+   * The style axis a doc implies: its explicit style plus ramp-shaped and
+   * percent token overrides promoted into tokenShades and tokenOpacities
+   * (canonicalTokenShades and canonicalTokenOpacities, shared with the
+   * section dirty/reset comparisons, which depend on this promotion being
+   * identical on both sides).
    */
   function deriveStyle(doc: ThemeDoc): StyleOptions {
-    const derived: StyleOptions = { ...(doc.style || {}) }
+    const { tokenShades: _shades, tokenOpacities: _opacities, ...rest } = doc.style || {}
+    const derived: StyleOptions = rest
     const shades = canonicalTokenShades(doc)
-    // guard: an empty tokenShades object would flip isDefaultStyle
+    const opacities = canonicalTokenOpacities(doc)
+    // guard: an empty object would flip isDefaultStyle
     if (Object.keys(shades).length) derived.tokenShades = shades
+    if (Object.keys(opacities).length) derived.tokenOpacities = opacities
     return derived
   }
 
@@ -359,8 +362,7 @@ export function useThemeStudio() {
 
     // The layout and the charts roll rarely and on short lists too,
     // most shuffles keep the stock room. The text on a solid stays out: a
-    // random one fails contrast, and the overlay border only shows once the
-    // overlay surface is set, which the shuffle never does.
+    // random one fails contrast.
     const layout: NonNullable<ThemeDoc['layout']> = {}
     if (Math.random() < 0.25) layout.density = pick(['compact', 'comfortable'] as const)
     if (Math.random() < 0.2) layout.tint = pick(['subtle', 'vivid'] as const)

@@ -1,5 +1,5 @@
 import type { ThemeDoc, ShadeStop, StyleOptions } from './types'
-import { DEFAULT_COLORS, THEME_DEFAULTS, SEMANTIC_ALIASES, VARIANT_GROUPS, VARIANT_SUPPORT, styleTokens, TOKEN_SHADE_TARGETS, parseUiColorRef } from './types'
+import { DEFAULT_COLORS, THEME_DEFAULTS, SEMANTIC_ALIASES, VARIANT_GROUPS, VARIANT_SUPPORT, styleTokens, knownTokens, TOKEN_SHADE_TARGETS, TOKEN_OPACITY_TARGETS, parseUiColorRef } from './types'
 import type { ThemeLayout } from './extras'
 import { normalizeExtras } from './extras'
 import { FONT_WEIGHT_DEFAULTS } from '../studio'
@@ -15,7 +15,7 @@ import { FONT_WEIGHT_DEFAULTS } from '../studio'
 /** Every colour alias owns its own slice, so one changed alias stays one. */
 export type ColorSection = 'primary' | 'neutral' | typeof SEMANTIC_ALIASES[number]
 
-/** The slices that own semantic tokens: each alias, plus the neutral surface tokens. */
+/** The slices that own semantic tokens: each alias, plus the neutral surface tokens and the ink. */
 type TokenSection = ColorSection | 'surfaces'
 
 export type SectionKey
@@ -61,7 +61,7 @@ function tokenSection(token: string): TokenSection {
   // the alias itself or one of its roles, `--ui-success-text-default`
   const semantic = SEMANTIC_ALIASES.find(alias => token === `--ui-${alias}` || token.startsWith(`--ui-${alias}-`))
   if (semantic) return semantic
-  if (['--ui-bg-', '--ui-text-', '--ui-border-', '--ui-overlay-'].some(prefix => token.startsWith(prefix))) return 'surfaces'
+  if (['--ui-bg-', '--ui-text-', '--ui-border-', '--ui-ink'].some(prefix => token.startsWith(prefix))) return 'surfaces'
   return 'neutral'
 }
 
@@ -87,15 +87,35 @@ export function promotedShades(doc: ThemeDoc): Record<string, { light?: ShadeSto
   return promoted
 }
 
+/** The same promotion for the ink opacities, a `20%` token override counts as the slider at 20. */
+export function promotedOpacities(doc: ThemeDoc): Record<string, { light?: number, dark?: number }> {
+  const promoted: Record<string, { light?: number, dark?: number }> = {}
+  const parse = (value: string | undefined) => {
+    const match = value?.match(/^(\d{1,3}(?:\.\d+)?)%$/)
+    return match ? Number(match[1]) : undefined
+  }
+  for (const target of TOKEN_OPACITY_TARGETS) {
+    if (doc.style?.tokenOpacities?.[target.token]) continue
+    const light = parse(doc.tokens?.light?.[target.token])
+    const dark = parse(doc.tokens?.dark?.[target.token])
+    if (light !== undefined || dark !== undefined) {
+      promoted[target.token] = { ...(light !== undefined ? { light } : {}), ...(dark !== undefined ? { dark } : {}) }
+    }
+  }
+  return promoted
+}
+
 function ownedTokens(doc: ThemeDoc, section: TokenSection) {
   // tokens the doc's own style treatment emits are DERIVED, a live doc
   // carries them merged into tokens, a preset doc never does
   const derived = styleTokens(doc.style ?? {})
   const promoted = promotedShades(doc)
+  const promotedOpacity = promotedOpacities(doc)
   const pickMode = (mode: 'light' | 'dark') =>
     Object.fromEntries(Object.entries(doc.tokens?.[mode] ?? {})
       .filter(([token]) => !(token in derived[mode])
         && promoted[token]?.[mode] === undefined
+        && promotedOpacity[token]?.[mode] === undefined
         && tokenSection(token) === section))
   return { light: pickMode('light'), dark: pickMode('dark') }
 }
@@ -144,7 +164,7 @@ export function pickSection(doc: ThemeDoc, key: SectionKey): unknown {
         shades: ownedTokenShades(doc, key)
       }
     case 'surfaces':
-      return { tokens: ownedTokens(doc, key), shades: ownedTokenShades(doc, key) }
+      return { tokens: ownedTokens(doc, key), shades: ownedTokenShades(doc, key), opacities: canonicalTokenOpacities(doc) }
     // Explicit stock values count as absent throughout: setFontPrefs strips
     // them on apply while a preset doc may spell them out, and a raw
     // comparison would read dirty forever, jamming the toolbar reset.
@@ -213,10 +233,16 @@ export function sectionFingerprint(doc: ThemeDoc, key: SectionKey): string {
 
 /**
  * A doc's effective per-token shade choices: explicit style.tokenShades plus
- * ramp-shaped token overrides. Per-row shade resets restore THESE.
+ * ramp-shaped token overrides. Per-row shade resets restore THESE. A shade
+ * for a token the table no longer lists is dropped (knownTokens).
  */
 export function canonicalTokenShades(doc: ThemeDoc): Record<string, { light?: ShadeStop, dark?: ShadeStop }> {
-  return { ...promotedShades(doc), ...doc.style?.tokenShades }
+  return { ...promotedShades(doc), ...knownTokens(doc.style ?? {}).tokenShades }
+}
+
+/** The same for the ink opacities: explicit style.tokenOpacities plus percent token overrides. */
+export function canonicalTokenOpacities(doc: ThemeDoc): Record<string, { light?: number, dark?: number }> {
+  return { ...promotedOpacities(doc), ...knownTokens(doc.style ?? {}).tokenOpacities }
 }
 
 /* --------------------------------------------------------------- merge -- */
@@ -243,7 +269,8 @@ function pruneEmpty(doc: ThemeDoc) {
     if (!Object.keys(doc.style.defaults).length) delete doc.style.defaults
   }
   if (doc.style?.tokenShades && !Object.keys(doc.style.tokenShades).length) delete doc.style.tokenShades
-  // last: the two prunes above can empty it
+  if (doc.style?.tokenOpacities && !Object.keys(doc.style.tokenOpacities).length) delete doc.style.tokenOpacities
+  // last: the prunes above can empty it
   if (doc.style && !Object.keys(doc.style).length) delete doc.style
 }
 
@@ -277,7 +304,7 @@ function mergeAlias(doc: ThemeDoc, base: ThemeDoc, name: keyof typeof DEFAULT_CO
   }
 }
 
-/** Swap a token section's tokens/token-shades for the base doc's. */
+/** Swap a token section's tokens, token shades and opacities for the base doc's. */
 function mergeColorExtras(doc: ThemeDoc, base: ThemeDoc, section: TokenSection) {
   for (const mode of ['light', 'dark'] as const) {
     const kept = Object.entries(doc.tokens?.[mode] ?? {}).filter(([token]) => tokenSection(token) !== section)
@@ -298,6 +325,15 @@ function mergeColorExtras(doc: ThemeDoc, base: ThemeDoc, section: TokenSection) 
     doc.style.tokenShades = mergedShades as StyleOptions['tokenShades']
   } else if (doc.style) {
     delete doc.style.tokenShades
+  }
+  const keptOpacities = Object.entries(doc.style?.tokenOpacities ?? {}).filter(([token]) => tokenSection(token) !== section)
+  const addedOpacities = Object.entries(base.style?.tokenOpacities ?? {}).filter(([token]) => tokenSection(token) === section)
+  const mergedOpacities = Object.fromEntries([...keptOpacities, ...addedOpacities])
+  if (Object.keys(mergedOpacities).length) {
+    doc.style ??= {}
+    doc.style.tokenOpacities = mergedOpacities as StyleOptions['tokenOpacities']
+  } else if (doc.style) {
+    delete doc.style.tokenOpacities
   }
 }
 

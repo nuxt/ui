@@ -6,9 +6,8 @@
    token, except the focus outline and the two hovers, set in `accent.css`.
    `text-primary` and `text-accent` read the color's text before the color, so
    text can be darker than the solid while `bg-primary` stays on it.
-   The neutral surfaces and borders read `--ui-layer-*` first, which `bg-overlay`
-   and `field-layer` set: they point them one step up on a floating layer or a
-   filled field, and they fall through to the page tokens while those are unset. */
+   The page color and the borders read `--ui-layer-*` first, which `bg-overlay`
+   sets to its own surface, and fall through to the page tokens outside it. */
 @theme default inline {
   --color-primary-50: var(--ui-color-primary-50);
   --color-primary-100: var(--ui-color-primary-100);
@@ -121,13 +120,13 @@
   --text-color-accent-faint: var(--ui-accent-text-faint, color-mix(in oklab, var(--ui-accent-text-default, var(--ui-accent)) 50%, transparent));
   --text-color-accent-contrast: var(--ui-accent-text-contrast, var(--ui-text-contrast));
   --background-color-default: var(--ui-layer-bg-default, var(--ui-bg-default));
-  --background-color-tint: var(--ui-bg-tint, color-mix(in oklab, var(--ui-layer-bg-soft, var(--ui-bg-soft)) 50%, transparent));
-  --background-color-backdrop: var(--ui-bg-backdrop, color-mix(in oklab, var(--ui-layer-bg-soft, var(--ui-bg-soft)) 75%, transparent));
-  --background-color-soft: var(--ui-layer-bg-soft, var(--ui-bg-soft));
-  --background-color-strong: var(--ui-layer-bg-strong, var(--ui-bg-strong));
-  --background-color-neutral-strong: var(--ui-neutral-bg-strong, color-mix(in oklab, var(--ui-layer-bg-soft, var(--ui-bg-soft)), var(--ui-layer-bg-strong, var(--ui-bg-strong)) 35%));
+  --background-color-tint: var(--ui-bg-tint, color-mix(in oklab, var(--ui-bg-soft) 50%, transparent));
+  --background-color-backdrop: var(--ui-bg-backdrop, color-mix(in oklab, var(--ui-bg-soft) 75%, transparent));
+  --background-color-soft: var(--ui-bg-soft);
+  --background-color-strong: var(--ui-bg-strong);
   --background-color-neutral-hover: var(--ui-neutral-bg-hover, color-mix(in oklab, var(--ui-neutral) 90%, transparent));
   --background-color-border: var(--ui-layer-border-default, var(--ui-border-default));
+  --background-color-border-strong: var(--ui-layer-border-strong, var(--ui-border-strong));
   --background-color-accent-hover: var(--ui-accent-bg-hover, color-mix(in oklab, var(--ui-accent) 75%, transparent));
   --background-color-accent-tint: var(--ui-accent-bg-tint, color-mix(in oklab, var(--ui-accent) 5%, transparent));
   --background-color-accent-soft: var(--ui-accent-bg-soft, color-mix(in oklab, var(--ui-accent) 10%, transparent));

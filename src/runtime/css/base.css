@@ -158,10 +158,9 @@
   /* The surface tokens, shades of `neutral` that don't follow `color`, the
      layout sizes and the control scale. In `base` at zero specificity, like the palettes, so an
      override in `base` wins wherever `@nuxt/icon` puts that layer. `--ui-bg-tint`,
-     `--ui-bg-backdrop`, `--ui-outline-focus`, `--ui-neutral-bg-hover` and
-     `--ui-neutral-bg-strong` are unset: their utilities mix `--ui-bg-soft`,
-     `--ui-bg-strong`, `--ui-primary` and `--ui-neutral` on the element, so a
-     subtree that overrides those reaches them.
+     `--ui-bg-backdrop`, `--ui-outline-focus` and `--ui-neutral-bg-hover` are unset:
+     their utilities mix `--ui-bg-soft`, `--ui-primary` and `--ui-neutral` on the
+     element, so a subtree that overrides those reaches them.
      The solid is `--ui-neutral` itself, with `--ui-text-contrast` on it. */
   :where(:root, :host) {
     --ui-header-height: 4rem;
@@ -235,11 +234,13 @@
     --ui-text-contrast: white;
 
     --ui-bg-default: white;
-    --ui-bg-soft: var(--ui-color-neutral-100);
-    --ui-bg-strong: var(--ui-color-neutral-200);
-
-    --ui-border-default: var(--ui-color-neutral-200);
-    --ui-border-strong: var(--ui-color-neutral-300);
+    /* The shade the fills and borders are made of, and how much of it each one
+       takes, see below. A mid shade keeps the tint of the palette */
+    --ui-ink: var(--ui-color-neutral-400);
+    --ui-ink-soft: 12%;
+    --ui-ink-strong: 25%;
+    --ui-ink-border-default: 25%;
+    --ui-ink-border-strong: 45%;
 
     /* The literal values are the fallback when a Tailwind prefix renames the `--color-*` variables */
     --ui-chart-1: var(--ui-primary);
@@ -258,11 +259,11 @@
     --ui-text-contrast: var(--ui-color-neutral-900);
 
     --ui-bg-default: var(--ui-color-neutral-900);
-    --ui-bg-soft: var(--ui-color-neutral-800);
-    --ui-bg-strong: var(--ui-color-neutral-700);
-
-    --ui-border-default: var(--ui-color-neutral-800);
-    --ui-border-strong: var(--ui-color-neutral-700);
+    --ui-ink: var(--ui-color-neutral-400);
+    --ui-ink-soft: 12%;
+    --ui-ink-strong: 21%;
+    --ui-ink-border-default: 12%;
+    --ui-ink-border-strong: 30%;
 
     --ui-chart-1: var(--ui-primary);
     --ui-chart-2: var(--color-blue-400, oklch(70.7% 0.165 254.624));
@@ -274,10 +275,18 @@
 }
 
 @layer base {
-  /* The backdrop of a Modal, a Slideover or a Drawer moves to `bg-default` at
+  /* The fills and borders are the ink of the mode at the opacities above, so they
+     sit one step above any surface they land on, the page, a floating layer or a
+     filled field, with nothing to set there. Declared on every element of a mode,
+     so a `.dark` part of the page reads its own ink and opacities.
+     The backdrop of a Modal, a Slideover or a Drawer moves to `bg-default` at
      75% once `--ui-bg-overlay` lifts the floating layers, so they keep their
      edge on it. Mixing `--ui-bg-overlay` at 0% leaves it unset until then. */
   :where(:root, :host, .light, .dark) {
+    --ui-bg-soft: color-mix(in oklab, var(--ui-ink) var(--ui-ink-soft), transparent);
+    --ui-bg-strong: color-mix(in oklab, var(--ui-ink) var(--ui-ink-strong), transparent);
+    --ui-border-default: color-mix(in oklab, var(--ui-ink) var(--ui-ink-border-default), transparent);
+    --ui-border-strong: color-mix(in oklab, var(--ui-ink) var(--ui-ink-border-strong), transparent);
     --ui-bg-backdrop: color-mix(in oklab, var(--ui-bg-overlay) 0%, color-mix(in oklab, var(--ui-bg-default) 75%, transparent));
   }
 }

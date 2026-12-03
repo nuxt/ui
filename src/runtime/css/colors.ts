@@ -23,7 +23,7 @@ let tokenNames: Set<string> | undefined
  * `text-muted` or `accent` in `bg-accent-soft`, read from `tokens.css` next to
  * this file, and the ones whose variables it sets, in its stylesheets and its
  * themes: `radius` would write over `--ui-radius`, `control-px` over the padding
- * a Button sets, and `overlay` over `--ui-overlay-bg-soft` with its roles and
+ * a Button sets, `ink` over the shade the fills are made of, and `overlay` over
  * the `bg-overlay` utility. Read before the theme is: the color a name adds is
  * in it by then.
  */
@@ -50,7 +50,8 @@ function getTokenNames() {
           tokenNames.add(name!.slice(0, -role.length - 1))
         }
       }
-      for (const [, name] of css.matchAll(/@utility (?:bg|text|border|ring|outline|fill|stroke)-([a-z\d-]+)/g)) {
+      // A functional utility like `bg-opaque-*` takes its name without the `-*`
+      for (const [, name] of css.matchAll(/@utility (?:bg|text|border|ring|outline|fill|stroke)-([a-z\d]+(?:-[a-z\d]+)*)/g)) {
         tokenNames.add(name!)
       }
     }

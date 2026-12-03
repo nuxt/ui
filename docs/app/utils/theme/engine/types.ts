@@ -88,7 +88,7 @@ export interface ThemeDoc {
   layout?: ThemeLayout
   /** The palette or alias of each chart series. */
   charts?: ThemeCharts
-  /** Default variants and semantic token shades. */
+  /** Default variants, semantic token shades and the ink opacities. */
   style?: StyleOptions
   /** L4, per-component overrides merged into `app.config ui.<component>` */
   components?: Record<string, Record<string, unknown>>
@@ -135,6 +135,11 @@ export interface StyleOptions {
    * leak a phantom override for the other into exports.
    */
   tokenShades?: Record<string, { light?: ShadeStop, dark?: ShadeStop }>
+  /**
+   * Semantic token → percent, keys whitelisted in TOKEN_OPACITY_TARGETS.
+   * Sparse per mode like the shades.
+   */
+  tokenOpacities?: Record<string, { light?: number, dark?: number }>
 }
 
 /** The whole input family shares input's variant vocabulary (they extend it via defu). */
@@ -205,20 +210,16 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
   { token: '--ui-warning', label: 'Warning', ramp: 'warning', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-error', label: 'Error', ramp: 'error', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-bg-default', label: 'Default', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 } },
-  { token: '--ui-bg-soft', label: 'Soft', ramp: 'neutral', group: 'background', defaults: { light: 100, dark: 800 } },
-  { token: '--ui-bg-strong', label: 'Strong', ramp: 'neutral', group: 'background', defaults: { light: 200, dark: 700 } },
   // The surface of the floating layers, `bg-default` until a shade is picked
   { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 }, follows: '--ui-bg-default' },
+  // The shade the fills and borders are mixed from, at the opacities of TOKEN_OPACITY_TARGETS
+  { token: '--ui-ink', label: 'Ink', ramp: 'neutral', group: 'background', defaults: { light: 400, dark: 400 } },
   { token: '--ui-neutral', label: 'Neutral', ramp: 'neutral', group: 'colors', defaults: { light: 900, dark: 50 } },
   { token: '--ui-text-faint', label: 'Faint', ramp: 'neutral', group: 'text', defaults: { light: 400, dark: 500 } },
   { token: '--ui-text-muted', label: 'Muted', ramp: 'neutral', group: 'text', defaults: { light: 500, dark: 400 } },
   { token: '--ui-text-default', label: 'Default', ramp: 'neutral', group: 'text', defaults: { light: 700, dark: 200 } },
   { token: '--ui-text-strong', label: 'Strong', ramp: 'neutral', group: 'text', defaults: { light: 900, dark: 'white' } },
   { token: '--ui-text-contrast', label: 'Contrast', ramp: 'neutral', group: 'text', defaults: { light: 'white', dark: 900 } },
-  { token: '--ui-border-default', label: 'Default', ramp: 'neutral', group: 'border', defaults: { light: 200, dark: 800 } },
-  { token: '--ui-border-strong', label: 'Strong', ramp: 'neutral', group: 'border', defaults: { light: 300, dark: 700 } },
-  // The ring and separators of menus, popovers and modals, `border-strong` once `--ui-bg-overlay` lifts them
-  { token: '--ui-overlay-border-default', label: 'Overlay', ramp: 'neutral', group: 'border', defaults: { light: 300, dark: 700 }, follows: '--ui-border-strong' },
   // The text of each color, `--ui-<color>-text-default` and its muted step
   ...(['primary', ...SEMANTIC_ALIASES] as const).flatMap(alias => [
     { token: `--ui-${alias}-text-default`, label: 'Text', ramp: alias, group: 'colors' as const, defaults: { light: 500, dark: 400 } as const, follows: `--ui-${alias}` },
@@ -227,6 +228,46 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
     { token: `--ui-${alias}-text-contrast`, label: 'Contrast text', ramp: alias, group: 'colors' as const, defaults: { light: 'white', dark: 900 } as const, follows: '--ui-text-contrast' }
   ])
 ]
+
+/**
+ * How much of `--ui-ink` each fill and border takes, per-mode percent sliders.
+ * `bg-soft`, `bg-strong`, `border-default` and `border-strong` are mixed from
+ * these, so they sit one step above whatever surface they land on. `defaults`
+ * are the library's, like the shades.
+ */
+export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group: TokenGroup, defaults: { light: number, dark: number } }> = [
+  { token: '--ui-ink-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 12 } },
+  { token: '--ui-ink-strong', label: 'Strong', group: 'background', defaults: { light: 25, dark: 21 } },
+  { token: '--ui-ink-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 12 } },
+  { token: '--ui-ink-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 30 } }
+]
+
+/**
+ * The tokens the studio used to pin to a shade, mixed from `--ui-ink` now. A
+ * stored theme or an older link still carries the reference it wrote, which
+ * would paint an opaque shade over the mix, so sanitizeCSSVariables drops it.
+ * Any other value stays, an override of its own.
+ */
+export const RETIRED_SHADE_TOKENS = new Set([
+  '--ui-bg-soft',
+  '--ui-bg-strong',
+  '--ui-border-default',
+  '--ui-border-strong',
+  '--ui-overlay-bg-soft',
+  '--ui-overlay-bg-strong',
+  '--ui-overlay-border-default',
+  '--ui-overlay-border-strong'
+])
+
+/** Whether a token value is a reference the old studio wrote for a retired token. */
+export function isRetiredShade(token: string, value: unknown): boolean {
+  return RETIRED_SHADE_TOKENS.has(token) && typeof value === 'string' && /^var\(--(?:ui-color|color-custom)-/.test(value)
+}
+
+/** A percent as the variable takes it, `12%`, or undefined for junk. */
+function opacityRef(value: unknown): string | undefined {
+  return typeof value === 'number' && Number.isFinite(value) ? `${Math.min(100, Math.max(0, value))}%` : undefined
+}
 /**
  * A ramp shade reference, or the literal for white/black. Only the 11 standard
  * stops have a `--ui-color-*` indirection, so an in-between stop (what older
@@ -262,7 +303,11 @@ export function withoutCompoundVariants<T extends Record<string, any> | undefine
   })) as T
 }
 
-/** Semantic token shades, the only CSS variables a style still emits. */
+/**
+ * Semantic token shades and opacities, the only CSS variables a style still
+ * emits. An opacity on the library's own value is left out, so it never
+ * reaches an export.
+ */
 export function styleTokens(style: StyleOptions): { light: Record<string, string>, dark: Record<string, string> } {
   const light: Record<string, string> = {}
   const dark: Record<string, string> = {}
@@ -275,7 +320,35 @@ export function styleTokens(style: StyleOptions): { light: Record<string, string
     }
   }
 
+  for (const [token, opacity] of Object.entries(style.tokenOpacities || {})) {
+    const target = TOKEN_OPACITY_TARGETS.find(target => target.token === token)
+    if (!target) continue
+    for (const [mode, vars] of [['light', light], ['dark', dark]] as const) {
+      const value = opacityRef(opacity[mode])
+      if (value && value !== opacityRef(target.defaults[mode])) vars[token] = value
+    }
+  }
+
   return { light, dark }
+}
+
+/**
+ * The shades and opacities of a style the tables still list. A stored theme
+ * or an older link can carry a shade for a token the studio no longer picks,
+ * `--ui-bg-soft` before the ink, which nothing emits: dropped, so it can't
+ * keep the style dirty or ride into the next save.
+ */
+export function knownTokens(style: StyleOptions): Pick<StyleOptions, 'tokenShades' | 'tokenOpacities'> {
+  const tokenShades = Object.fromEntries(Object.entries(style.tokenShades ?? {})
+    .filter(([token, modes]) => modes && typeof modes === 'object' && TOKEN_SHADE_TARGETS.some(target => target.token === token)))
+  const tokenOpacities = Object.fromEntries(Object.entries(style.tokenOpacities ?? {})
+    .filter(([token, modes]) => modes && typeof modes === 'object' && TOKEN_OPACITY_TARGETS.some(target => target.token === token))
+    .map(([token, modes]) => [token, Object.fromEntries((['light', 'dark'] as const).filter(mode => opacityRef(modes[mode]) !== undefined).map(mode => [mode, modes[mode]!]))])
+    .filter(([, modes]) => Object.keys(modes as object).length))
+  return {
+    ...(Object.keys(tokenShades).length ? { tokenShades } : {}),
+    ...(Object.keys(tokenOpacities).length ? { tokenOpacities } : {})
+  }
 }
 
 /** Expand default variant/size/color choices into `ui.<component>` overrides. */
@@ -397,20 +470,22 @@ export function isDefaultStyle(style: StyleOptions = {}): boolean {
     && !Object.values(defaults.variants ?? {}).some(set)
     && !Object.values(defaults.colors ?? {}).some(set)
     && !Object.values(style.tokenShades ?? {}).some(modes => modes && Object.keys(modes).length)
+    && !Object.values(style.tokenOpacities ?? {}).some(modes => modes && Object.keys(modes).length)
 }
 
 /* ------------------------------------------------------ library defaults -- */
 
 /**
  * The semantic token defaults as @nuxt/ui ships them (src/runtime/css/base.css),
- * written out from TOKEN_SHADE_TARGETS so the shades live in one table.
- * Exports diff against THESE, not the docs site's diverging baseline, an
- * exported theme must reproduce the preview on a stock library install.
+ * written out from TOKEN_SHADE_TARGETS and TOKEN_OPACITY_TARGETS so the values
+ * live in one table each. Exports diff against THESE, not the docs site's
+ * diverging baseline, an exported theme must reproduce the preview on a stock
+ * library install.
  */
-export const LIBRARY_TOKEN_DEFAULTS: Record<'light' | 'dark', Record<string, string>> = {
-  light: Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !target.follows).map(target => [target.token, shadeRef(target.ramp, target.defaults.light)])),
-  dark: Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !target.follows).map(target => [target.token, shadeRef(target.ramp, target.defaults.dark)]))
-}
+export const LIBRARY_TOKEN_DEFAULTS: Record<'light' | 'dark', Record<string, string>> = Object.fromEntries((['light', 'dark'] as const).map(mode => [mode, {
+  ...Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !target.follows).map(target => [target.token, shadeRef(target.ramp, target.defaults[mode])])),
+  ...Object.fromEntries(TOKEN_OPACITY_TARGETS.map(target => [target.token, opacityRef(target.defaults[mode])!]))
+}])) as Record<'light' | 'dark', Record<string, string>>
 
 /** The shade a token rests on per mode, for what restates a library default. */
 export function tokenShadeDefaults(token: string): { light: ShadeStop, dark: ShadeStop } {

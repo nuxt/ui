@@ -4,7 +4,8 @@ import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The background, text and border shades the page takes from the neutral
- * ramp, one section per group with its own reset.
+ * ramp, and how much of the ink each fill and border takes, one section per
+ * group with its own reset.
  */
 const props = defineProps<{
   /** Stacked in the mobile menu: the panel takes the trigger's width, like a select. */
@@ -13,15 +14,18 @@ const props = defineProps<{
 
 const { rampChip } = useThemeStudio()
 const { sections } = useTokenShades('neutral')
+const { sections: opacitySections } = useTokenOpacities()
 const { groupDirtyFlags } = useThemeStudioToolbar()
 const studioIcons = useStudioIcons()
 
 const groups = SURFACE_GROUPS.map((group) => {
   const groupSections = sections.filter(section => section.group === group.key)
-  const sliders = groupSections.flatMap(section => Object.values(section.sliders))
+  const groupOpacities = opacitySections.filter(section => section.group === group.key)
+  const sliders = [...groupSections, ...groupOpacities].flatMap(section => Object.values(section.sliders))
   return {
     ...group,
     sections: groupSections,
+    opacities: groupOpacities,
     dirty: computed(() => sliders.some(slider => slider.dirty.value)),
     reset: () => sliders.forEach(slider => slider.reset())
   }
@@ -60,6 +64,14 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
             :label="section.label"
             :sliders="section.sliders"
             :chip="rampChip(section.ramp)"
+          />
+
+          <ThemeStudioColorShadeGroup
+            v-for="section in group.opacities"
+            :key="section.token"
+            :label="section.label"
+            :sliders="section.sliders"
+            percent
           />
         </div>
       </ThemeStudioSection>
