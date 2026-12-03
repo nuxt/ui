@@ -6,7 +6,7 @@ export default extendTheme(select, {
     // A field as large as an item, inset like the items: its padding is theirs, so its
     // icon and text line up with them
     // It holds the focus as long as the menu is open, so it shows no focus outline
-    filter: 'mx-1 mt-1 has-[>:focus-visible]:outline-0',
+    filter: 'mx-1 mt-1 bg-tint has-[>:focus-visible]:outline-0',
     focusScope: 'flex flex-col min-h-0 focus:outline-none',
     viewport: () => 'relative scroll-py-1 overflow-y-auto flex-1',
     content: (content: string) => [content, 'max-h-[min(15rem,var(--reka-combobox-content-available-height,15rem))] origin-(--reka-combobox-content-transform-origin) w-(--reka-combobox-trigger-width)'],

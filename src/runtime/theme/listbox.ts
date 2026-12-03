@@ -7,7 +7,7 @@ export default defineTheme({
     // A field as large as an item, inset like the items: its padding is theirs, so its
     // icon and text line up with them
     // The root shows the focus outline, so the field shows none
-    filter: 'mx-1 mt-1 has-[>:focus-visible]:outline-0',
+    filter: 'mx-1 mt-1 bg-tint has-[>:focus-visible]:outline-0',
     content: 'relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none',
     group: 'p-1 isolate',
     label: 'font-semibold text-strong',
