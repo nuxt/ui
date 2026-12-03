@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
-import type { ListItem, ListGroup, ListSeparator, ListFilter, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectController, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason } from '@ui-sdk/vue/select'
+import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectSharedOptions } from '@ui-sdk/vue/select'
 import theme from '../theme/select'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -100,80 +100,16 @@ export interface SelectInputProps {
 }
 
 /**
- * The options of UI SDK's Select root that don't depend on `multiple`, its `SelectSharedOptions`.
- * Written out until a UI SDK release exports that type: Vue can't resolve the exported `SelectOptions`, a union of conditional types.
+ * UI SDK's root options that don't depend on `multiple`, with their docs and defaults. The items are ours, for our item
+ * type, and the callbacks are emits.
  */
-interface SelectRootProps<V> {
-  /** Whether the list is open. Can be bound with `v-model:open`. */
-  open?: boolean
-  /** Whether the list starts open, when uncontrolled. */
-  defaultOpen?: boolean
-  /** The text in the search field. Can be bound with `v-model:query`. Closing the list empties it. */
-  query?: string
-  /** The search field's text at first, when uncontrolled. */
-  defaultQuery?: string
-  /**
-   * How the search field narrows the list: `'contains'`, `'startsWith'`, a function of the item and the text, whose numeric
-   * result also sorts the items, or `false` to keep every item, for results a server already filtered.
-   * @defaultValue 'contains'
-   */
-  filter?: ListFilter<V>
-  /** Whether results are loading or failed, for the `empty` and `status` slots. Sets `aria-busy` on the list while loading. */
-  status?: 'idle' | 'loading' | 'error'
-  /** What screen readers hear after typing pauses in the search field, without a `status` slot. Return `null` for nothing. */
-  announcement?: (change: ListAnnouncement) => string | null | undefined
-  /** The text the trigger shows while nothing is selected. */
-  placeholder?: string
-  /** The string an item's value submits as and is identified by, for object values. Objects use their `value` or `id` without it. */
-  itemToValue?: (value: V) => string
-  /** The text a value shows in the trigger, for values whose item isn't in `items`, like async results. */
-  itemToLabel?: (value: V) => string
-  /** Whether an item's value is the selected value, for object values that aren't the same object. */
-  isItemEqualToValue?: (itemValue: V, value: V) => boolean
-  /**
-   * Whether arrow keys wrap from the last item to the first.
-   * @defaultValue true
-   */
-  loop?: boolean
-  /**
-   * Keeps focus on the trigger while the list is open, and points at the highlighted item with `aria-activedescendant`.
-   * @defaultValue false
-   */
-  virtualFocus?: boolean
-  /**
-   * `'pointer'`: an outside press only closes the list. `true`: also locks scroll and makes the rest of the page inert.
-   * `false`: outside presses reach what they hit.
-   * @defaultValue 'pointer'
-   */
-  modal?: boolean | 'pointer'
-  /**
-   * How the list presents. `'sheet'` slides it up from the bottom of the screen, where it can be swiped away,
-   * and `'auto'` does that on small touch screens.
-   * @defaultValue 'popover'
-   */
-  presentation?: 'popover' | 'sheet' | 'auto'
+interface SelectRootProps<V> extends Omit<SelectSharedOptions<V>, 'items' | 'emptyItems' | 'onOpenChange' | 'onOpenChangeComplete' | 'onQueryChange' | 'onLoadMore' | 'onHighlight' | 'onDismissAttempt'> {
   /**
    * Whether Escape, an outside press, focus leaving and a sheet's swipe can close the list.
    * Pass `false` and ask in `@dismiss-attempt`.
    * @defaultValue true
    */
   dismissible?: boolean
-  /** Disables the select like a native one: it can't be focused or changed, and the value isn't submitted. */
-  disabled?: boolean
-  /** Keeps the select focusable and its value submitted, but stops changes. */
-  readOnly?: boolean
-  /** Blocks form submission until a value is selected. */
-  required?: boolean
-  /** The name the value submits under. */
-  name?: string
-  /** The id of a form to belong to, when the select isn't inside that form. */
-  form?: string
-  /** A hint for the browser's autofill, like `'country'`. */
-  autoComplete?: string
-  /** Opens, closes, reads and sets the select from anywhere. Create one with `createSelectController()`{lang="ts-type"}. */
-  controller?: SelectController<any, any>
-  /** Renders the list into this element instead of in place, like a container inside a shadow root. */
-  container?: Element | DocumentFragment | null
   /** Logs every state change with its reason to the console, in development builds. */
   debug?: boolean
 }

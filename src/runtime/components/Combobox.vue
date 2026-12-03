@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
-import type { ListFilter, ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxController, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason } from '@ui-sdk/vue/combobox'
+import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -119,7 +119,13 @@ export interface ComboboxInputProps {
   class?: any
 }
 
-export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends UseComponentIconsProps, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'name' | 'placeholder' | 'autofocus' | 'required' | 'form' | 'size'> {
+/**
+ * UI SDK's root options that don't depend on `multiple`, with their docs and defaults. The items are ours, for our item
+ * type, the callbacks are emits, and the position is in `content`.
+ */
+type ComboboxRootProps<V> = Omit<ComboboxSharedOptions<V>, 'items' | 'emptyItems' | 'onOpenChange' | 'onOpenChangeComplete' | 'onQueryChange' | 'onLoadMore' | 'onHighlight' | 'onDismissAttempt' | 'side' | 'align' | 'sideOffset' | 'alignOffset' | 'keepMounted'>
+
+export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends ComboboxRootProps<ComboboxItemValue<T>>, UseComponentIconsProps, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'name' | 'placeholder' | 'autofocus' | 'required' | 'form' | 'size'> {
   id?: string
   /** The items as UI SDK's `ListData`: strings, items, `{ type: 'group' }` and `{ type: 'separator' }`. */
   items?: T
@@ -130,94 +136,15 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
   modelModifiers?: Mod
   /** Whether several items can be selected. The value is then a list shown as chips, the list stays open as items toggle, and the input empties after each choice. */
   multiple?: M & boolean
-  /** With `multiple`, how many items can be selected. Once reached, the other items are disabled. */
-  maxSelected?: number
-  /** Whether the list is open. Can be bound with `v-model:open`. */
-  open?: boolean
-  /** Whether the list starts open, when uncontrolled. */
-  defaultOpen?: boolean
-  /** The input's text, which filters the list. Can be bound with `v-model:query`. Choosing an item sets it to the item's label, or empties it with `multiple`. */
-  query?: string
-  /** The input's text at first, when uncontrolled. Defaults to the selected item's label. */
-  defaultQuery?: string
-  /**
-   * How typing narrows the list: `'contains'`, `'startsWith'`, a function of the item and the text, whose numeric result
-   * also sorts the items, or `false` to keep every item, for results a server already filtered.
-   * @defaultValue 'contains'
-   */
-  filter?: ListFilter<ComboboxItemValue<T>>
   /** Items shown instead of `items` while the input is empty, like recent choices or suggestions. */
   emptyItems?: T
-  /**
-   * Whether results are loading or failed. Sets `aria-busy` on the list while loading.
-   * @defaultValue 'idle'
-   */
-  status?: 'idle' | 'loading' | 'error'
-  /** What screen readers hear after typing pauses, when the `status` slot isn't used, and when a chip is removed. Return `null` for nothing. */
-  announcement?: (change: ListAnnouncement) => string | null | undefined
-  /**
-   * What screen readers hear once the create option has been pending for a second.
-   * @defaultValue t('combobox.loading')
-   */
-  pendingAnnouncement?: string
-  /** The string an item's value submits as and is identified by, for object values. */
-  itemToValue?: (value: ComboboxItemValue<T>) => string
-  /** The text a value shows, for values whose item isn't in `items`, like async results. */
-  itemToLabel?: (value: ComboboxItemValue<T>) => string
-  /** Whether an item's value is the selected value, for object values that aren't the same object. */
-  isItemEqualToValue?: (itemValue: ComboboxItemValue<T>, value: ComboboxItemValue<T>) => boolean
-  /**
-   * Whether the first matching item is highlighted while typing, so Enter chooses it. `'always'` also highlights the
-   * selected item, or the first, when the list opens. `'selected'` highlights only the selected item when the list opens.
-   * @defaultValue false
-   */
-  autoHighlight?: boolean | 'always' | 'selected'
-  /**
-   * With `multiple`, whether the input keeps its text after an item is chosen.
-   * @defaultValue false
-   */
-  keepQuery?: boolean
-  /**
-   * Whether text that matches no item becomes the value, when Enter is pressed with nothing highlighted, or, without
-   * `multiple`, when the list closes. The value is the text itself.
-   * @defaultValue false
-   */
-  allowCustomValue?: boolean
-  /**
-   * Whether arrow keys wrap from the last item to the first.
-   * @defaultValue true
-   */
-  loop?: boolean
-  /**
-   * `false`: the page stays usable while the list is open. `'pointer'`: an outside press only closes the list.
-   * `true`: also locks scroll and makes the rest of the page inert.
-   * @defaultValue false
-   */
-  modal?: boolean | 'pointer'
-  /**
-   * How the list presents. `'sheet'` slides it up from the bottom of the screen with the input in its header,
-   * `'auto'` does that on small touch screens.
-   * @defaultValue 'popover'
-   */
-  presentation?: 'popover' | 'sheet' | 'auto'
   /**
    * Whether Escape, an outside press, focus leaving and a swipe can close the list.
    * @defaultValue true
    */
   dismissible?: boolean
-  disabled?: boolean
-  /** Keeps the combobox focusable and its value submitted, but stops changes. */
-  readOnly?: boolean
-  required?: boolean
-  name?: string
-  /** The id of a form to belong to, when the combobox isn't inside that form. */
-  form?: string
-  /** Opens, closes, reads and sets the combobox from anywhere. Create one with `createComboboxController()`. */
-  controller?: ComboboxController<any, any>
   /** Logs every state change with its reason to the console, in development. */
   debug?: boolean
-  /** Renders the list into this element instead of in place. */
-  container?: Element | DocumentFragment | null
   /**
    * The content of the list. It is anchored to the box.
    * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8 }
@@ -450,7 +377,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
 const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
-// eslint-disable-next-line vue/no-dupe-keys
+
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 const avatarSize = computed(() => getAvatarSize(size.value))
