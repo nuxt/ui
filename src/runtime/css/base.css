@@ -238,7 +238,7 @@
        takes, see below. A mid shade keeps the tint of the palette */
     --ui-ink: var(--ui-color-neutral-400);
     --ui-ink-soft: 12%;
-    --ui-ink-strong: 25%;
+    --ui-ink-strong: 19%;
     --ui-ink-border-default: 25%;
     --ui-ink-border-strong: 45%;
 
@@ -261,7 +261,7 @@
     --ui-bg-default: var(--ui-color-neutral-900);
     --ui-ink: var(--ui-color-neutral-400);
     --ui-ink-soft: 12%;
-    --ui-ink-strong: 21%;
+    --ui-ink-strong: 18%;
     --ui-ink-border-default: 12%;
     --ui-ink-border-strong: 30%;
 
