@@ -174,7 +174,7 @@ export interface MenuProps<T extends readonly MenuItem<any>[] = MenuItem<any>[],
    */
   content?: MenuContentProps
   /**
-   * Display an arrow alongside the menu.
+   * Display an arrow alongside the menu. The gap of `content.sideOffset` is then kept between the trigger and the tip of the arrow.
    * @defaultValue false
    */
   arrow?: boolean
@@ -292,8 +292,13 @@ const appConfig = useThemeConfig() as Menu['AppConfig']
 const overrides = useComponentOverrides((ui: Menu['AppConfig']['ui']) => ui.menu)
 
 const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'itemShortcuts', 'loop', 'delay', 'presentation', 'modal', 'controller', 'dismissible', 'debug', 'container'])
-// The 8px gap is for a menu under its button. At the pointer of a right click it has none.
-const contentProps = toRef(() => defu(props.content, slots.default ? { side: 'bottom', sideOffset: 8, collisionPadding: 8 } : { collisionPadding: 8 }) as MenuContentProps)
+// The 8px gap is for a menu under its button. At the pointer of a right click it has UI SDK's own, 4px.
+// The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:
+// the gap is then kept between the trigger and that tip.
+const contentProps = toRef(() => {
+  const content = defu(props.content, slots.default ? { side: 'bottom', sideOffset: 8, collisionPadding: 8 } : { collisionPadding: 8 }) as MenuContentProps
+  return props.arrow ? { ...content, sideOffset: (content.sideOffset ?? 4) + 7 } : content
+})
 
 // The content typed by the controller's payload, which its state hands to the slots.
 // It stays a direct child of the root: UI SDK renders the `items` itself unless it finds a content among its children.

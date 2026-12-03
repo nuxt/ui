@@ -7,9 +7,11 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     // In the top layer. A submenu is the same part, nested in the list of its parent.
+    // UI SDK moves the focus to the content when the menu opens from a press, or when the pointer leaves the items:
+    // the content shows no focus outline, the highlighted item is the indicator.
     // As a sheet, UI SDK places it at the bottom edge and moves it: no transition of ours there.
     // A submenu then shows in the place of its parent, under its row, as a plain list.
-    content: 'group/menu-content min-w-32 max-h-(--available-height) bg-overlay text-default shadow-lg rounded-md ring ring-default overflow-hidden origin-(--transform-origin) pointer-events-auto data-closed:pointer-events-none! transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none data-[presentation=sheet]:w-full data-[presentation=sheet]:max-h-[min(80dvh,var(--available-height))] data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none data-[presentation=sheet]:scale-100! data-[presentation=sheet]:data-nested:shadow-none data-[presentation=sheet]:data-nested:ring-0 data-[presentation=sheet]:data-nested:rounded-none flex flex-col',
+    content: 'group/menu-content min-w-32 max-h-(--available-height) bg-overlay text-default shadow-lg rounded-md ring ring-default outline-none overflow-hidden origin-(--transform-origin) pointer-events-auto data-closed:pointer-events-none! transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none data-[presentation=sheet]:w-full data-[presentation=sheet]:max-h-[min(80dvh,var(--available-height))] data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none data-[presentation=sheet]:scale-100! data-[presentation=sheet]:data-nested:shadow-none data-[presentation=sheet]:data-nested:ring-0 data-[presentation=sheet]:data-nested:rounded-none flex flex-col',
     list: 'relative isolate p-1 scroll-py-1 overflow-y-auto flex-1 min-h-0',
     // UI SDK has no arrow part for a menu, it gives `--arrow-offset` to place one: a square turned on its edge,
     // with the border of the content on its outer sides
