@@ -151,7 +151,7 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
    */
   content?: Omit<ComboboxContentProps, 'container'>
   /**
-   * Display an arrow alongside the list.
+   * Display an arrow alongside the list. The gap of `content.sideOffset` is then kept between the trigger and the tip of the arrow.
    * @defaultValue false
    */
   arrow?: boolean
@@ -673,7 +673,12 @@ const triggerRef = useTemplateRef('triggerRef')
 const listRef = useTemplateRef('listRef')
 
 // The list is as wide as the box and opens against it, whatever the box holds
-const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8, anchor: rootRef.value }) as ComboboxContentProps)
+// The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:
+// the gap is then kept between the trigger and that tip.
+const contentProps = toRef(() => {
+  const content = defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8, anchor: rootRef.value }) as ComboboxContentProps
+  return props.arrow ? { ...content, sideOffset: (content.sideOffset ?? 0) + 7 } : content
+})
 
 // The box looks like the input, so a click on its padding, on an icon or on plain leading content goes to the input.
 // A chip or a control in there keeps its own click, and so does the list, which renders inside the box.

@@ -99,7 +99,7 @@ exports[`Combobox > renders with arrow correctly 1`] = `
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div class="size-2.5 rotate-45 bg-overlay border-default data-[side=bottom]:border-s data-[side=bottom]:border-t data-[side=top]:border-e data-[side=top]:border-b data-[side=left]:border-e data-[side=left]:border-t data-[side=right]:border-s data-[side=right]:border-b" data-slot="combobox-arrow" aria-hidden="true" data-open=""></div>
+    <div class="size-2.5 rotate-45 bg-overlay border-default data-[side=bottom]:top-0 data-[side=bottom]:-translate-y-1/2 data-[side=bottom]:border-s data-[side=bottom]:border-t data-[side=top]:bottom-0 data-[side=top]:translate-y-1/2 data-[side=top]:border-e data-[side=top]:border-b data-[side=left]:right-0 data-[side=left]:translate-x-1/2 data-[side=left]:border-e data-[side=left]:border-t data-[side=right]:left-0 data-[side=right]:-translate-x-1/2 data-[side=right]:border-s data-[side=right]:border-b" data-slot="combobox-arrow" aria-hidden="true" data-open=""></div>
   </div>
 </div>
 <textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"

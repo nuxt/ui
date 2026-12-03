@@ -57,7 +57,7 @@ export interface TooltipProps {
    */
   content?: Omit<TooltipContentProps, 'container'>
   /**
-   * Display an arrow alongside the tooltip.
+   * Display an arrow alongside the tooltip. The gap of `content.sideOffset` is then kept between the trigger and the tip of the arrow.
    * @defaultValue false
    */
   arrow?: boolean
@@ -108,7 +108,12 @@ const props = useComponentProps('tooltip', _props, theme)
 
 const overrides = useComponentOverrides((ui: Tooltip['AppConfig']['ui']) => ui.tooltip)
 
-const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8 }) as TooltipContentProps)
+// The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:
+// the gap is then kept between the trigger and that tip.
+const contentProps = toRef(() => {
+  const content = defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8 }) as TooltipContentProps
+  return props.arrow ? { ...content, sideOffset: (content.sideOffset ?? 0) + 7 } : content
+})
 
 function onOpenChange(open: boolean, details: ChangeDetails<TooltipOpenChangeReason>) {
   emits('openChange', open, details)

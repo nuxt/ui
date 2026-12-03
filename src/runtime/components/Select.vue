@@ -139,7 +139,7 @@ export interface SelectProps<T extends readonly SelectItem<any>[] = SelectItem<a
    */
   content?: Omit<SelectContentProps, 'container'>
   /**
-   * Display an arrow alongside the list.
+   * Display an arrow alongside the list. The gap of `content.sideOffset` is then kept between the trigger and the tip of the arrow.
    * @defaultValue false
    */
   arrow?: boolean
@@ -313,7 +313,12 @@ const overrides = useComponentOverrides((ui: Select['AppConfig']['ui']) => ui.se
 
 // UI SDK's root is overloaded on `multiple`, which a generic `M` can't pick: the forwarded props go untyped
 const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['modelValue', 'defaultValue', 'multiple', 'open', 'defaultOpen', 'query', 'defaultQuery', 'filter', 'placeholder', 'itemToValue', 'itemToLabel', 'isItemEqualToValue', 'loop', 'virtualFocus', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'autoComplete', 'controller', 'container', 'debug'])
-const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8 }) as SelectContentProps)
+// The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:
+// the gap is then kept between the trigger and that tip.
+const contentProps = toRef(() => {
+  const content = defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8 }) as SelectContentProps
+  return props.arrow ? { ...content, sideOffset: (content.sideOffset ?? 0) + 7 } : content
+})
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, labelId, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props)
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
