@@ -309,7 +309,7 @@ function getQueuedLabel(item: T) {
     || getQueuedFileParts(item).map(part => part.filename ?? part.mediaType).join(', ')
 }
 
-// Sending and editing wait like the textarea while the prompt is disabled or the chat errored
+// Editing waits like the textarea while the prompt is disabled or the chat errored, sending too with `v-model:queue`
 const queueDisabled = computed(() => Boolean(props.error) || props.disabled)
 // The AI SDK pauses its queue on an error, sending a message now is how the user resumes it
 const sendQueuedDisabled = computed(() => props.disabled || (Boolean(props.error) && ownsQueue))
