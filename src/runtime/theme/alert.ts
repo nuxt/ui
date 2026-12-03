@@ -7,7 +7,8 @@ export default defineTheme({
     wrapper: 'min-w-0 flex-1 flex flex-col',
     title: 'text-sm font-medium',
     description: 'text-sm opacity-90',
-    icon: 'shrink-0 size-4',
+    // Centered on the title's first line: the icon is 4px shorter than its line height
+    icon: 'shrink-0 size-4 my-0.5',
     avatar: 'shrink-0',
     actions: 'flex flex-wrap gap-1.5 shrink-0',
     close: '-my-(--ui-control-py) -me-(--ui-control-py)'

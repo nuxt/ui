@@ -7,7 +7,8 @@ export default defineTheme({
     wrapper: 'w-0 flex-1 flex flex-col',
     title: 'text-sm font-medium text-strong',
     description: 'text-sm text-muted',
-    icon: 'shrink-0 size-4 text-accent',
+    // Centered on the title's first line: the icon is 4px shorter than its line height
+    icon: 'shrink-0 size-4 my-0.5 text-accent',
     avatar: 'shrink-0',
     actions: 'flex gap-1.5 shrink-0',
     progress: 'absolute inset-x-0 bottom-0',
