@@ -14,7 +14,7 @@ const items = [
     icon: 'i-lucide-lock',
     slot: 'password' as const
   }
-] satisfies TabsItem[]
+] satisfies TabsItem<{ description: string }>[]
 
 const state = reactive({
   name: 'Benjamin Canac',
