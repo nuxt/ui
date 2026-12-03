@@ -12,6 +12,15 @@ const answer = ref<boolean>()
 async function ask() {
   answer.value = await confirm.open()
 }
+
+const invoices = [{ id: 'INV-002', customer: 'Globex' }, { id: 'INV-003', customer: 'Initech' }]
+const reminder = useTemplateRef('reminder')
+const result = ref<string>()
+
+async function remind(invoice: typeof invoices[number]) {
+  const { reason, returnValue } = await reminder.value!.controller.open({ payload: invoice })
+  result.value = `${invoice.customer}: ${returnValue ?? reason}`
+}
 </script>
 
 <template>
@@ -53,6 +62,61 @@ async function ask() {
     <UDialog title="Fullscreen" fullscreen>
       <UButton label="fullscreen" color="neutral" variant="outline" />
     </UDialog>
+  </Example>
+
+  <Example title="Title element" description="The title is an h2 by default, the as prop renders it as another heading.">
+    <UDialog title="An h3 title" :as="{ title: 'h3' }">
+      <UButton label="as title h3" color="neutral" variant="outline" />
+    </UDialog>
+  </Example>
+
+  <Example title="Trigger" description="trigger.shortcut opens the dialog from the keyboard, here with mod+j.">
+    <UDialog title="Opened with a shortcut" :trigger="{ shortcut: 'mod+j' }">
+      <UButton label="shortcut" color="neutral" variant="outline">
+        <template #trailing>
+          <UKbd value="meta" />
+          <UKbd value="J" />
+        </template>
+      </UButton>
+    </UDialog>
+  </Example>
+
+  <Example title="Controller and payload" description="The exposed controller opens the dialog with a payload the slots read from state, and resolves with the return value passed to close.">
+    <UButton
+      v-for="invoice in invoices"
+      :key="invoice.id"
+      :label="`Remind ${invoice.customer}`"
+      color="neutral"
+      variant="outline"
+      @click="remind(invoice)"
+    />
+    <span v-if="result" class="text-sm text-muted">{{ result }}</span>
+
+    <UDialog ref="reminder" :ui="{ footer: 'justify-end' }">
+      <template #title="{ state }">
+        Remind {{ (state.payload as typeof invoices[number] | undefined)?.customer }}
+      </template>
+
+      <template #footer="{ close }">
+        <UButton label="Cancel" color="neutral" variant="outline" @click="close" />
+        <UButton label="Send" color="neutral" @click="close('send')" />
+      </template>
+    </UDialog>
+  </Example>
+
+  <Example title="Inside a frame" description="content.inline keeps the dialog and its backdrop in their positioned parent.">
+    <div class="relative grid place-items-center w-full h-56 rounded-md border border-dashed border-default overflow-hidden">
+      <UDialog
+        title="Inline"
+        modal="trap-focus"
+        backdrop
+        :close-on-outside-press="false"
+        :content="{ inline: true }"
+        :ui="{ content: 'w-[calc(100%-2rem)]' }"
+      >
+        <UButton label="inline" color="neutral" variant="outline" />
+      </UDialog>
+    </div>
   </Example>
 
   <Example title="Controlled and programmatic" description="v-model:open, and useOverlay, which mounts the dialog itself and resolves with what it closes with.">

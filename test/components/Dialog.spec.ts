@@ -6,6 +6,7 @@ import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import Dialog from '../../src/runtime/components/Dialog.vue'
+import type { DialogSlotProps } from '../../src/runtime/components/Dialog.vue'
 import theme from '#build/ui/dialog'
 
 describe('Dialog', () => {
@@ -18,6 +19,7 @@ describe('Dialog', () => {
     ['with open', { props }],
     ['with title', { props: { ...props, title: 'Title' } }],
     ['with description', { props: { ...props, title: 'Title', description: 'Description' } }],
+    ['with as', { props: { ...props, title: 'Title', as: { title: 'h3' } } }],
     ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, title: 'Title' } }]),
     ['with fullscreen', { props: { ...props, fullscreen: true, title: 'Title', description: 'Description' } }],
     ['without backdrop', { props: { ...props, backdrop: false, title: 'Title', description: 'Description' } }],
@@ -28,6 +30,9 @@ describe('Dialog', () => {
     ['with close', { props: { ...props, close: { color: 'primary' as const, variant: 'solid' as const, label: 'Dismiss' } } }],
     ['with closeIcon', { props: { ...props, closeIcon: 'i-lucide-trash' } }],
     ['with content', { props: { ...props, content: { keepMounted: true }, title: 'Title' } }],
+    ['with content inline', { props: { ...props, modal: 'trap-focus' as const, backdrop: true, content: { inline: true }, title: 'Title' } }],
+    ['with trigger', { props: { ...props, trigger: { shortcut: 'mod+j', disabled: true } }, slots: { default: () => h('button', 'Open') } }],
+    ['with presentation sheet', { props: { ...props, presentation: 'sheet' as const, title: 'Title' } }],
     ['with class', { props: { ...props, class: 'bg-soft' } }],
     ['with ui', { props: { ...props, ui: { close: 'end-2' } } }],
     // Slots
@@ -105,12 +110,53 @@ describe('Dialog', () => {
       expect(wrapper.find(`#${content.attributes('aria-describedby')}`).text()).toBe('Description')
     })
 
+    it('renders the title as a level 2 heading by default', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, title: 'Title' } })
+
+      expect(wrapper.find('[data-slot="dialog-title"]').element.tagName).toBe('H2')
+    })
+
+    it.each([['props', {}], ['content slot', { content: () => 'Content' }]])('renders the title as the `as.title` element and still names the dialog (%s)', async (_name, slots) => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, title: 'Title', as: { title: 'h3' } }, slots })
+
+      const title = wrapper.find('[data-slot="dialog-title"]')
+      expect(title.element.tagName).toBe('H3')
+      expect(title.text()).toBe('Title')
+      expect(wrapper.find('[data-slot="dialog-content"]').attributes('aria-labelledby')).toBe(title.attributes('id'))
+    })
+
     it('keeps the title and description for assistive technology with the content slot', async () => {
       const wrapper = await mountSuspended(Dialog, { props: { open: true, title: 'Title', description: 'Description' }, slots: { content: () => 'Content' } })
 
       expect(wrapper.find('[data-slot="dialog-title"]').classes()).toContain('sr-only')
       expect(wrapper.find('[data-slot="dialog-description"]').classes()).toContain('sr-only')
       expect(wrapper.find('[data-slot="dialog-header"]').exists()).toBe(false)
+    })
+  })
+
+  describe('backdrop', () => {
+    it('renders for a modal dialog by default', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true } })
+
+      expect(wrapper.find('[data-slot="dialog-backdrop"]').exists()).toBe(true)
+    })
+
+    it.each([['trap-focus' as const], [false]])('does not render with modal %s by default', async (modal) => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, modal } })
+
+      expect(wrapper.find('[data-slot="dialog-backdrop"]').exists()).toBe(false)
+    })
+
+    it('renders when asked for, whatever the modal', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, modal: 'trap-focus', backdrop: true } })
+
+      expect(wrapper.find('[data-slot="dialog-backdrop"]').exists()).toBe(true)
+    })
+
+    it('does not render with backdrop false', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, backdrop: false } })
+
+      expect(wrapper.find('[data-slot="dialog-backdrop"]').exists()).toBe(false)
     })
   })
 
@@ -129,6 +175,21 @@ describe('Dialog', () => {
       const trigger = wrapper.find('button')
       expect(trigger.attributes('data-slot')).toBe('dialog-trigger')
       expect(trigger.text()).toBe('Open')
+    })
+
+    it('passes the `trigger` props to the trigger', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { trigger: { shortcut: 'mod+j' } }, slots: { default: () => h('button', 'Open') } })
+
+      expect(wrapper.find('[data-slot="dialog-trigger"]').attributes('aria-keyshortcuts')).toBeTruthy()
+    })
+
+    it('does not open from a disabled trigger', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { trigger: { disabled: true } }, slots: { default: () => h('button', 'Open') } })
+
+      await wrapper.find('[data-slot="dialog-trigger"]').trigger('click')
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="dialog-content"]').exists()).toBe(false)
     })
 
     it('gives the default slot the open state', async () => {
@@ -197,6 +258,34 @@ describe('Dialog', () => {
       expect(wrapper.emitted('update:open')).toEqual([[false]])
     })
 
+    it('reports a string passed to `close` as the return value', async () => {
+      const wrapper = await mountSuspended(Dialog, {
+        props: { defaultOpen: true, title: 'Title' },
+        slots: { footer: ({ close }: { close: (value?: unknown) => void }) => [h('button', { id: 'decline', onClick: close }, 'Decline'), h('button', { id: 'accept', onClick: () => close('accept') }, 'Accept')] }
+      })
+
+      await wrapper.find('#accept').trigger('click')
+      await flushPromises()
+
+      const [open, details] = wrapper.emitted('openChange')![0] as [boolean, { reason: string, returnValue?: string }]
+      expect(open).toBe(false)
+      expect(details.reason).toBe('close-press')
+      expect(details.returnValue).toBe('accept')
+    })
+
+    it('does not report the click event as the return value', async () => {
+      const wrapper = await mountSuspended(Dialog, {
+        props: { defaultOpen: true, title: 'Title' },
+        slots: { footer: ({ close }: { close: (value?: unknown) => void }) => h('button', { id: 'decline', onClick: close }, 'Decline') }
+      })
+
+      await wrapper.find('#decline').trigger('click')
+      await flushPromises()
+
+      const [, details] = wrapper.emitted('openChange')![0] as [boolean, { returnValue?: string }]
+      expect(details.returnValue).toBeUndefined()
+    })
+
     it('binds the close to the element of the close slot', async () => {
       const wrapper = await mountSuspended(Dialog, {
         props: { defaultOpen: true, title: 'Title' },
@@ -217,6 +306,58 @@ describe('Dialog', () => {
       const close = wrapper.find('[data-slot="dialog-actions"] button')
       expect(close.text()).toBe('Dismiss')
       expect(close.classes()).toContain('text-accent-muted')
+    })
+  })
+
+  describe('state and controller', () => {
+    it('gives the slots the state of the content', async () => {
+      const wrapper = await mountSuspended(Dialog, {
+        props: { open: true },
+        slots: {
+          title: ({ state }: Pick<DialogSlotProps, 'state'>) => `${state.open} ${state.presentation}`,
+          body: ({ state }: DialogSlotProps) => `${state.modal} ${state.nested}`
+        }
+      })
+
+      expect(wrapper.find('[data-slot="dialog-title"]').text()).toBe('true dialog')
+      expect(wrapper.find('[data-slot="dialog-body"]').text()).toBe('true false')
+    })
+
+    it('exposes its controller, which opens with a payload the slots read', async () => {
+      const wrapper = await mountSuspended(Dialog, {
+        slots: { title: ({ state }: Pick<DialogSlotProps, 'state'>) => `Remind ${(state.payload as { name: string } | undefined)?.name}` }
+      })
+
+      const result = (wrapper.vm as any).controller.open({ payload: { name: 'Acme' } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="dialog-title"]').text()).toBe('Remind Acme')
+      expect((wrapper.vm as any).controller.isOpen()).toBe(true)
+
+      ;(wrapper.vm as any).controller.close({ returnValue: 'send' })
+      await flushPromises()
+
+      expect((await result).returnValue).toBe('send')
+    })
+
+    it('takes a controller', async () => {
+      const { createDialogController } = await import('@ui-sdk/vue/dialog')
+      const controller = createDialogController<{ name: string }>()
+      // `mountSuspended` can't infer the payload the component is generic over
+      const wrapper = await mountSuspended(Dialog, { props: { controller: controller as any, title: 'Title' } })
+
+      controller.open({ payload: { name: 'Acme' } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="dialog-content"]').exists()).toBe(true)
+      expect(controller.getPayload()).toEqual({ name: 'Acme' })
+    })
+
+    it('keeps the dialog in its frame with `content.inline`', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, modal: 'trap-focus', backdrop: true, content: { inline: true } } })
+
+      expect(wrapper.find('[data-slot="dialog-content"]').classes()).toContain('absolute')
+      expect(wrapper.find('[data-slot="dialog-backdrop"]').classes()).toContain('absolute')
     })
   })
 

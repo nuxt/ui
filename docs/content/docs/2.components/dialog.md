@@ -62,6 +62,10 @@ slots:
 :placeholder{class="h-48"}
 ::
 
+::note
+The title is rendered as an `h2` by default. Use the `as` prop to render it as another heading, for example `:as="{ title: 'h3' }"`{lang="ts-type"}. It still names the Dialog.
+::
+
 ### Description
 
 Use the `description` prop to set the description of the Dialog's header.
@@ -227,7 +231,7 @@ slots:
 
 ### Backdrop
 
-Use the `backdrop` prop to control whether the Dialog has a backdrop or not. Defaults to `true`.
+Use the `backdrop` prop to control whether the Dialog has a backdrop or not. Defaults to `true` for a `modal` Dialog.
 
 ::component-code
 ---
@@ -262,8 +266,16 @@ Use the `modal` prop to control how the Dialog shares the page. Defaults to `tru
 - `false` lets focus leave the Dialog and keeps the page usable.
 
 ::note
-Only a `modal` Dialog renders a backdrop. With `modal` set to `false`, clicking outside no longer closes the Dialog unless you set `close-on-outside-press`.
+With `modal` set to `trap-focus` or `false`, the backdrop is off by default so the page stays clickable. With `modal` set to `false`, clicking outside no longer closes the Dialog unless you set `close-on-outside-press`.
 ::
+
+To keep a part of the page usable while a `modal` Dialog is open, like a chat launcher, pass it to the `persistent-elements` prop: an array of elements or selectors, or a function that returns elements.
+
+```vue
+<template>
+  <UDialog :persistent-elements="['#chat-launcher']" />
+</template>
+```
 
 ::component-code
 ---
@@ -388,9 +400,51 @@ slots:
 :placeholder{class="h-48"}
 ::
 
+### Trigger
+
+Use the `trigger` prop to give the trigger a keyboard `shortcut`, a `payload` for the content, or to disable it with `disabled` and `focusableWhenDisabled`.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+  - trigger.shortcut
+props:
+  trigger:
+    shortcut: 'mod+j'
+  title: 'Dialog with shortcut'
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+
+  body: |
+
+    <Placeholder class="h-48" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+
+#body
+:placeholder{class="h-48"}
+::
+
+::note
+In `mod+j`, `mod` is :kbd{value="meta"} on Apple platforms and :kbd{value="ctrl"} elsewhere. The trigger gets `aria-keyshortcuts`, and a `modal` Dialog pauses the shortcuts of the page while it is open.
+::
+
 ### Content
 
 Use the `content` prop to control where the focus goes when the Dialog opens and closes, with `initialFocus` and `finalFocus`, or to keep its content in the page while it is closed with `keepMounted`.
+
+`initialFocus` defaults to `auto`: an element with `autofocus`, then the first focusable element. Pass `content` to focus the Dialog itself, `none` to leave the focus alone, or a selector, an element or a function. `finalFocus` defaults to the trigger, or to the element focused before the Dialog was opened without one.
+
+```vue
+<template>
+  <UDialog :content="{ initialFocus: '#invite-email', finalFocus: () => nextStep }" />
+</template>
+```
 
 ::component-code
 ---
@@ -494,6 +548,118 @@ name: 'dialog-nested-example'
 ---
 ::
 
+### With scrollable content
+
+The body scrolls between the header and the footer once the Dialog reaches its maximum height. Set `content.initialFocus` to `content` so reading starts at the top.
+
+::component-example
+---
+collapse: true
+name: 'dialog-scrollable-example'
+---
+::
+
+::tip
+The `close` function of the slots takes a string, reported as `returnValue` in the `open-change` event.
+::
+
+### With a form
+
+A form with `method="dialog"` closes the Dialog on a valid submission. The `value` of the button that submitted it is the `returnValue` of the `open-change` event.
+
+::component-example
+---
+collapse: true
+name: 'dialog-form-example'
+---
+::
+
+### With keyboard shortcut
+
+Use `trigger.shortcut` to open the Dialog from the keyboard, and the [Kbd](/docs/components/kbd) component to show the keys in the trigger.
+
+::component-example
+---
+name: 'dialog-shortcut-example'
+---
+::
+
+### Warn before closing
+
+Set `dismissible` to `false` while there are unsaved changes. The escape key, an outside press and the back gesture then keep the Dialog open and emit `dismiss-attempt`.
+
+::component-example
+---
+collapse: true
+name: 'dialog-dismiss-attempt-example'
+---
+::
+
+### From a menu item
+
+Render the Dialog outside of the menu and open it from the item, with `v-model:open` or with its controller.
+
+::component-example
+---
+collapse: true
+name: 'dialog-menu-example'
+---
+::
+
+### With a controller
+
+Every Dialog has a controller, exposed through a template ref, to open it from anywhere. `controller.open({ payload })` hands the content a `payload`, which the slots read from `state.payload`, and returns a promise that resolves once the Dialog closes, with the `reason` and the `returnValue`.
+
+::component-example
+---
+collapse: true
+name: 'dialog-controller-example'
+---
+::
+
+::note
+The slots also receive the rest of the content `state`: `open`, `modal`, `nested`, `nestedOpen`, `stack`, `pending` and `presentation`.
+::
+
+::tip
+You can also pass your own controller to the `controller` prop, to share it or to type its `payload`.
+::
+
+### Inside a frame
+
+Set `content.inline` to keep the Dialog and its backdrop where they are in the page, like inside an app preview. They are placed in their nearest positioned parent. Pair it with `modal="trap-focus"` so the page around the frame stays usable.
+
+::component-example
+---
+collapse: true
+name: 'dialog-inline-example'
+---
+::
+
+### With a custom transition
+
+The content and the backdrop have `data-starting-style` while they open and `data-ending-style` while they close, and stay mounted until the transition ends. Turn the default `transition` off and write your own with the `ui` prop.
+
+::component-example
+---
+name: 'dialog-transition-example'
+---
+::
+
+::note
+The content also has `data-open` or `data-closed`, `data-presentation`, `data-nested` and `data-nested-open` when another Dialog is open above it, and `data-keyboard` while the on-screen keyboard covers the page. It sets the `--dialog-stack`, `--keyboard-inset`, `--visual-viewport-width`, `--visual-viewport-height` and `--visual-viewport-top` CSS variables, and reads `--sheet-backdrop` as a sheet.
+::
+
+### With close slot
+
+Use the `#close` slot to replace the close button. The element you render closes the Dialog, even a link.
+
+::component-example
+---
+name: 'dialog-close-slot-example'
+---
+::
+
 ### With footer slot
 
 Use the `#footer` slot to add content after the Dialog's body.
@@ -532,6 +698,28 @@ This example uses `useLazyFetch` with `immediate: false` to only fetch data when
 ### Emits
 
 :component-emits
+
+The `open-change` event receives the new state and its `details`: the `reason`, the DOM `event`, the `source`, a `cancel()` function and the `returnValue`.
+
+| Reason | When |
+| ---- | ---- |
+| `trigger-press`{lang="ts-type"} | The trigger was pressed. |
+| `close-press`{lang="ts-type"} | The close button or the `close` function of a slot was used, or a form with `method="dialog"` was submitted. |
+| `outside-press`{lang="ts-type"} | A press outside of the Dialog. |
+| `escape-key`{lang="ts-type"} | The escape key. |
+| `parent-close`{lang="ts-type"} | The Dialog it is nested in closed. |
+| `back`{lang="ts-type"} | The Android back button or gesture. |
+| `shortcut`{lang="ts-type"} | The `shortcut` of the trigger. |
+| `swipe`{lang="ts-type"} | A sheet was swiped away. |
+| `imperative`{lang="ts-type"} | The controller. |
+
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `DialogController`{lang="ts-type"}, with `open({ payload })`, `close({ returnValue })`, `setOpen()`, `toggle()`, `isOpen()`, `getPayload()` and `focus()` |
 
 ## Theme
 

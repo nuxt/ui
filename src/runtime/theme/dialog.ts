@@ -36,6 +36,13 @@ export default defineTheme({
         content: 'transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none'
       }
     },
+    // Kept out of the top layer with `content.inline`, it sits in its nearest positioned parent, like a frame
+    inline: {
+      true: {
+        backdrop: 'absolute',
+        content: 'absolute'
+      }
+    },
     // How wide the dialog grows. Fullscreen comes after and lifts the limit.
     size: {
       xs: {

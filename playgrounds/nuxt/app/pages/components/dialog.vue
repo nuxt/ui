@@ -87,6 +87,10 @@ function showToast() {
       </template>
     </UDialog>
 
+    <UDialog title="Dialog with an h3 title" description="The `as` prop renders the title as another heading." :as="{ title: 'h3' }">
+      <UButton label="Open with h3 title" color="neutral" variant="outline" />
+    </UDialog>
+
     <UDialog title="Dialog fullscreen" description="This dialog has `fullscreen: true` prop." fullscreen>
       <UButton label="Open fullscreen" color="neutral" variant="outline" />
     </UDialog>
