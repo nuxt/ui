@@ -217,9 +217,11 @@ export default defineLocale<Messages>({
       clear: 'გასუფთავება',
       filterPlaceholder: 'ძიება…',
       loading: 'Იტვირთება',
+      more: '{count} more',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
-      results: '{count} შედეგი'
+      results: '{count} შედეგი',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'იტვირთება'

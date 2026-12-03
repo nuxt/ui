@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'साफ़ करें',
       filterPlaceholder: 'खोजें…',
       loading: 'लोड हो रहा है',
+      more: '{count} more',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
-      results: '{count} परिणाम'
+      results: '{count} परिणाम',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'लोड हो रहा है'

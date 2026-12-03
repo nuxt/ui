@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Hapus',
       filterPlaceholder: 'Cari…',
       loading: 'Memuat',
+      more: '{count} more',
       noData: 'Tidak ada data',
       noMatch: 'Tidak ada data yang cocok',
-      results: '{count} hasil'
+      results: '{count} hasil',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'memuat'

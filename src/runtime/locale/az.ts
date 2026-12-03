@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Təmizlə',
       filterPlaceholder: 'Axtar…',
       loading: 'Yüklənir',
+      more: '{count} more',
       noData: 'Məlumat yoxdur',
       noMatch: 'Uyğun məlumat tapılmadı',
-      results: '{count} nəticə'
+      results: '{count} nəticə',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'yüklənir'

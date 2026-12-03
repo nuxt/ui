@@ -215,9 +215,11 @@ export default defineLocale<Messages>({
       clear: 'سڕینەوە',
       filterPlaceholder: 'گەڕان…',
       loading: 'بارکردن',
+      more: '{count} more',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
-      results: '{count} ئەنجام'
+      results: '{count} ئەنجام',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'بارکردن'

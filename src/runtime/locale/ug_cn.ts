@@ -215,9 +215,11 @@ export default defineLocale<Messages>({
       clear: 'تازىلاش',
       filterPlaceholder: 'ئىزدەش…',
       loading: 'يۈكلىنىۋاتىدۇ',
+      more: '{count} more',
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
-      results: '{count} نەتىجە'
+      results: '{count} نەتىجە',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'يۈكلىنىۋاتىدۇ'

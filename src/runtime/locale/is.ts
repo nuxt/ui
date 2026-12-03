@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Hreinsa',
       filterPlaceholder: 'Leita…',
       loading: 'Hleður',
+      more: '{count} more',
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
-      results: 'Niðurstöður: {count}'
+      results: 'Niðurstöður: {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'hleður'

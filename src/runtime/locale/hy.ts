@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Մաքրել',
       filterPlaceholder: 'Որոնում…',
       loading: 'Բեռնում',
+      more: '{count} more',
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
-      results: '{count} արդյունք'
+      results: '{count} արդյունք',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'բեռնում'

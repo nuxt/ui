@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Wissen',
       filterPlaceholder: 'Zoeken…',
       loading: 'Laden',
+      more: '{count} more',
       noData: 'Geen gegevens',
       noMatch: 'Geen overeenkomende gegevens',
-      results: '{count} resultaten'
+      results: '{count} resultaten',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'laden'

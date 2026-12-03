@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'ล้าง',
       filterPlaceholder: 'ค้นหา…',
       loading: 'กำลังโหลด',
+      more: '{count} more',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
-      results: '{count} ผลลัพธ์'
+      results: '{count} ผลลัพธ์',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'กำลังโหลด'

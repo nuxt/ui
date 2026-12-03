@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: '지우기',
       filterPlaceholder: '검색…',
       loading: '로딩 중',
+      more: '{count} more',
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
-      results: '결과 {count}개'
+      results: '결과 {count}개',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: '로딩 중'

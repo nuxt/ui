@@ -215,9 +215,11 @@ export default defineLocale<Messages>({
       clear: 'پاک کردن',
       filterPlaceholder: 'جستجو…',
       loading: 'در حال بارگذاری',
+      more: '{count} more',
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
-      results: '{count} نتیجه'
+      results: '{count} نتیجه',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'در حال بارگذاری'

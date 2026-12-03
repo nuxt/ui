@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'សម្អាត',
       filterPlaceholder: 'ស្វែងរក…',
       loading: 'កំពុងផ្ទុក',
+      more: '{count} more',
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
-      results: 'លទ្ធផល {count}'
+      results: 'លទ្ធផល {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'កំពុងផ្ទុក'

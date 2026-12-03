@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Изчистване',
       filterPlaceholder: 'Потърсете…',
       loading: 'Зареждане',
+      more: '{count} more',
       noData: 'Няма данни',
       noMatch: 'Няма съвпадения',
-      results: '{count} резултата'
+      results: '{count} резултата',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'зареждане'

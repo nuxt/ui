@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Εκκαθάριση',
       filterPlaceholder: 'Αναζήτηση…',
       loading: 'Φόρτωση',
+      more: '{count} more',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
-      results: '{count} αποτελέσματα'
+      results: '{count} αποτελέσματα',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'φόρτωση'

@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Effacer',
       filterPlaceholder: 'Rechercher…',
       loading: 'Chargement',
+      more: '{count} more',
       noData: 'Aucune donnée',
       noMatch: 'Aucune donnée correspondante',
-      results: '{count} résultats'
+      results: '{count} résultats',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'chargement'

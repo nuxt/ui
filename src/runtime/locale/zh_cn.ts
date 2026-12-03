@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: '清除',
       filterPlaceholder: '搜索…',
       loading: '加载中',
+      more: '{count} more',
       noData: '没有数据',
       noMatch: '没有匹配的数据',
-      results: '{count} 个结果'
+      results: '{count} 个结果',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: '加载中'

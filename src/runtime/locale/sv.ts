@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Rensa',
       filterPlaceholder: 'Sök…',
       loading: 'Laddar',
+      more: '{count} more',
       noData: 'Inga data',
       noMatch: 'Inga matchande data',
-      results: '{count} resultat'
+      results: '{count} resultat',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'laddar'

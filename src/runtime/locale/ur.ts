@@ -215,9 +215,11 @@ export default defineLocale<Messages>({
       clear: 'صاف کریں',
       filterPlaceholder: 'تلاش کریں…',
       loading: 'لوڈ ہو رہا ہے',
+      more: '{count} more',
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
-      results: '{count} نتائج'
+      results: '{count} نتائج',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'لوڈ ہو رہا ہے'

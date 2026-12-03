@@ -215,9 +215,11 @@ export default defineLocale<Messages>({
       clear: 'مسح',
       filterPlaceholder: 'بحث…',
       loading: 'جارٍ التحميل',
+      more: '{count} more',
       noData: 'لا توجد بيانات',
       noMatch: 'لا توجد نتائج مطابقة',
-      results: '{count} نتيجة'
+      results: '{count} نتيجة',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'جارٍ التحميل'

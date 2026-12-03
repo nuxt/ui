@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Обриши',
       filterPlaceholder: 'Претражи…',
       loading: 'Учитавање',
+      more: '{count} more',
       noData: 'Нема података',
       noMatch: 'Нема одговарајућих података',
-      results: 'Резултати: {count}'
+      results: 'Резултати: {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'учитавање'

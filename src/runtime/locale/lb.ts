@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Läschen',
       filterPlaceholder: 'Sichen…',
       loading: 'Lueden',
+      more: '{count} more',
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
-      results: '{count} Resultater'
+      results: '{count} Resultater',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'Lueden'

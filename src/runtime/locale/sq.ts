@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Pastro',
       filterPlaceholder: 'Kërko…',
       loading: 'Po ngarkohet',
+      more: '{count} more',
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
-      results: '{count} rezultate'
+      results: '{count} rezultate',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'po ngarkohet'

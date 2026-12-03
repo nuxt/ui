@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'ລ້າງ',
       filterPlaceholder: 'ຄົ້ນຫາ…',
       loading: 'ກຳລັງໂຫຼດ',
+      more: '{count} more',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
-      results: 'ຜົນໄດ້ຮັບ {count}'
+      results: 'ຜົນໄດ້ຮັບ {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'ກຳລັງໂຫຼດ'

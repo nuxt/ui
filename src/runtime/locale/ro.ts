@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Șterge',
       filterPlaceholder: 'Caută…',
       loading: 'Se încarcă',
+      more: '{count} more',
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
-      results: 'Rezultate: {count}'
+      results: 'Rezultate: {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'se încarcă'

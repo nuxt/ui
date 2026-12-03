@@ -215,9 +215,11 @@ export default defineLocale<Messages>({
       clear: 'Цэвэрлэх',
       filterPlaceholder: 'Хайх…',
       loading: 'Ачаалж байна',
+      more: '{count} more',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
-      results: '{count} үр дүн'
+      results: '{count} үр дүн',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'ачаалж байна'

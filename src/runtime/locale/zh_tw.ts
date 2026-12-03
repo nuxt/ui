@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: '清除',
       filterPlaceholder: '搜尋…',
       loading: '載入中',
+      more: '{count} more',
       noData: '沒有資料',
       noMatch: '沒有相符的資料',
-      results: '{count} 個結果'
+      results: '{count} 個結果',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: '載入中'

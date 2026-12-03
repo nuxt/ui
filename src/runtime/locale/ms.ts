@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Kosongkan',
       filterPlaceholder: 'Cari…',
       loading: 'Memuatkan',
+      more: '{count} more',
       noData: 'Tiada data',
       noMatch: 'Tiada data yang sepadan',
-      results: '{count} keputusan'
+      results: '{count} keputusan',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'memuatkan'

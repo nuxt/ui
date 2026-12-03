@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Xóa',
       filterPlaceholder: 'Tìm kiếm…',
       loading: 'Đang tải',
+      more: '{count} more',
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
-      results: '{count} kết quả'
+      results: '{count} kết quả',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'đang tải'

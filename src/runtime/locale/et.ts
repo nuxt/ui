@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Tühjenda',
       filterPlaceholder: 'Otsi…',
       loading: 'Laadimine',
+      more: '{count} more',
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
-      results: '{count} tulemust'
+      results: '{count} tulemust',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'laadimine'

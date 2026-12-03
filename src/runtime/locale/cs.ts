@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Vymazat',
       filterPlaceholder: 'Hledat…',
       loading: 'Načítání',
+      more: '{count} more',
       noData: 'Žádná data',
       noMatch: 'Žádná shoda',
-      results: 'Výsledky: {count}'
+      results: 'Výsledky: {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'načítání'

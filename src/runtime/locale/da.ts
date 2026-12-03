@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Ryd',
       filterPlaceholder: 'Søg…',
       loading: 'Indlæser',
+      more: '{count} more',
       noData: 'Ingen data',
       noMatch: 'Ingen matchende data',
-      results: '{count} resultater'
+      results: '{count} resultater',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'indlæser'

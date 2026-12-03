@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Törlés',
       filterPlaceholder: 'Keresés…',
       loading: 'Betöltés',
+      more: '{count} more',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
-      results: '{count} találat'
+      results: '{count} találat',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'betöltés'

@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Ачысціць',
       filterPlaceholder: 'Пошук…',
       loading: 'Загрузка',
+      more: '{count} more',
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
-      results: 'Вынікаў: {count}'
+      results: 'Вынікаў: {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'загрузка'

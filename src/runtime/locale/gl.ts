@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Borrar',
       filterPlaceholder: 'Buscar…',
       loading: 'Cargando',
+      more: '{count} more',
       noData: 'Sen datos',
       noMatch: 'Non hai datos coincidentes',
-      results: '{count} resultados'
+      results: '{count} resultados',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'cargando'

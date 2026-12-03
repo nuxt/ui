@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Tøm',
       filterPlaceholder: 'Søk…',
       loading: 'Laster inn',
+      more: '{count} more',
       noData: 'Ingen data',
       noMatch: 'Ingen samsvarende data',
-      results: '{count} resultater'
+      results: '{count} resultater',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'laster inn'

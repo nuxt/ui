@@ -3,6 +3,9 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import { flushPromises, mount } from '@vue/test-utils'
+import { createSSRApp, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import { createSelectController } from '../../src/runtime/composables/createSelectController'
 import Select from '../../src/runtime/components/Select.vue'
 import type { SelectItem } from '../../src/runtime/components/Select.vue'
 import theme from '#build/ui/select'
@@ -75,6 +78,15 @@ describe('Select', () => {
     ['with clear', { props: { ...props, clear: true, modelValue: 'backlog' } }],
     ['with clear and clearIcon', { props: { ...props, clear: true, clearIcon: 'i-lucide-x', modelValue: 'backlog' } }],
     ['with clear and no value', { props: { ...props, clear: true } }],
+    ['with clear keepMounted and no value', { props: { ...props, clear: { keepMounted: true } } }],
+    ['with selectAll', { props: { ...props, multiple: true, selectAll: true, modelValue: ['backlog'] } }],
+    ['with selectAll label', { props: { ...props, multiple: true, selectAll: { label: 'Every status', class: 'font-medium' } } }],
+    ['with selectAll in a group', { props: { ...props, multiple: true, items: [{ type: 'group' as const, label: 'Open', selectAll: true, items: items.slice(0, 3) }] } }],
+    ['with valueIcon', { props: { ...props, valueIcon: true, modelValue: 'backlog' } }],
+    ['with item mirror', { props: { ...props, items: [{ label: 'Start', value: 'start', icon: 'i-lucide-text-align-start', mirror: true }] } }],
+    ['with maxLabels and getMoreLabel', { props: { ...props, multiple: true, modelValue: ['backlog', 'todo', 'done'], maxLabels: 1, getMoreLabel: (count: number) => `${count} more` } }],
+    ['with emptyItems', { props: { ...props, input: true, emptyItems: ['Recent'] } }],
+    ['with virtualFocus', { props: { ...props, virtualFocus: true } }],
     ['with icon', { props: { icon: 'i-lucide-search' } }],
     ['with leading and icon', { props: { leading: true, icon: 'i-lucide-arrow-left' } }],
     ['with leadingIcon', { props: { leadingIcon: 'i-lucide-arrow-left' } }],
@@ -107,6 +119,8 @@ describe('Select', () => {
     ['with item-label slot', { props, slots: { 'item-label': () => 'Item label slot' } }],
     ['with item-description slot', { props: { ...props, items: itemsWithDescription }, slots: { 'item-description': () => 'Item description slot' } }],
     ['with item-trailing slot', { props, slots: { 'item-trailing': () => 'Item trailing slot' } }],
+    ['with status slot', { props, slots: { status: ({ count }: { count: number }) => `${count} shown` } }],
+    ['with select-all slot', { props: { ...props, multiple: true, selectAll: true }, slots: { 'select-all': () => 'Select all slot' } }],
     ['with empty slot', { props: { ...props, input: true, query: 'zz' }, slots: { empty: () => 'Empty slot' } }],
     ['with content-top slot', { props, slots: { 'content-top': () => 'Content top slot' } }],
     ['with content-bottom slot', { props, slots: { 'content-bottom': () => 'Content bottom slot' } }]
@@ -133,6 +147,22 @@ describe('Select', () => {
       expect(options.length).toBeLessThan(many.length)
       expect(options[0]!.attributes('aria-posinset')).toBe('1')
       expect(options[0]!.attributes('aria-setsize')).toBe('1000')
+      wrapper.unmount()
+    })
+
+    test('keeps the focused row rendered once it is scrolled out of view', async () => {
+      const many = Array.from({ length: 1000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
+      const wrapper = mountOpen({ props: { items: many, virtualize: { rowSize: 32 } } })
+      await flushPromises()
+      const list = wrapper.find('[data-slot="select-list"]')
+
+      await wrapper.findAll('[role="option"]')[0]!.trigger('focusin')
+      Object.defineProperties(list.element, { scrollTop: { value: 16000 }, clientHeight: { value: 320 } })
+      await list.trigger('scroll')
+
+      const options = wrapper.findAll('[role="option"]')
+      expect(options[0]!.text()).toBe('Item 1')
+      expect(options[1]!.attributes('aria-posinset')).toBe('497')
       wrapper.unmount()
     })
   })
@@ -177,12 +207,38 @@ describe('Select', () => {
       wrapper.unmount()
     })
 
+    test('the optional parts follow them too', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, valueIcon: true, defaultValue: ['backlog'] }, slots: { status: () => 'Status' } })
+      await flushPromises()
+
+      const slots = new Set(wrapper.findAll('[data-slot]').map(element => element.attributes('data-slot')))
+
+      expect([...slots]).toEqual(expect.arrayContaining(['select-select-all', 'select-select-all-indicator', 'select-status', 'select-value-icon']))
+      wrapper.unmount()
+    })
+
     test('`class` lands on the root and the other attributes on the trigger', () => {
       const wrapper = mount(Select, { props: { items, class: 'w-48' }, attrs: { 'aria-label': 'Status', 'data-agent-confirm': '' } })
 
       expect(wrapper.find('[data-slot="select"]').classes()).toContain('w-48')
       expect(wrapper.find('[data-slot="select-trigger"]').attributes()).toMatchObject({ 'aria-label': 'Status', 'data-agent-confirm': '' })
       expect(wrapper.find('[data-slot="select-trigger"]').classes()).not.toContain('w-48')
+    })
+  })
+
+  // UI SDK's root renders a bare content of its own when it doesn't find ours among its children
+  describe('content', () => {
+    test('renders once on the first render', () => {
+      const wrapper = mountOpen()
+
+      expect(document.body.querySelectorAll('[data-slot="select-content"]')).toHaveLength(1)
+      wrapper.unmount()
+    })
+
+    test('renders once on the server', async () => {
+      const html = await renderToString(createSSRApp({ render: () => h(Select as any, { items, 'defaultOpen': true, 'aria-label': 'Status' }) }))
+
+      expect(html.match(/data-slot="select-content"/g)).toHaveLength(1)
     })
   })
 
@@ -256,10 +312,149 @@ describe('Select', () => {
       } } })
       await flushPromises()
 
-      expect(received.slice(-2)).toEqual([
-        { item: { value: 'Apple', label: 'Apple' }, index: 0, selected: false },
-        { item: { value: 'Banana', label: 'Banana' }, index: 1, selected: true }
+      expect(received.slice(-2)).toMatchObject([
+        { item: { value: 'Apple', label: 'Apple' }, index: 0, selected: false, matched: false },
+        { item: { value: 'Banana', label: 'Banana' }, index: 1, selected: true, matched: false }
       ])
+      wrapper.unmount()
+    })
+
+    test('`item-label` receives the label in segments, marked where the search matched', async () => {
+      let received: any
+      const wrapper = mountOpen({ props: { items: ['Apple', 'Banana'], input: true, query: 'nan' }, slots: { 'item-label': (slotProps: any) => {
+        received = slotProps
+        return slotProps.item.label
+      } } })
+      await flushPromises()
+
+      expect(received.matched).toBe(true)
+      expect(received.segments).toEqual([{ text: 'Ba', match: false }, { text: 'nan', match: true }, { text: 'a', match: false }])
+      wrapper.unmount()
+    })
+  })
+
+  describe('trigger slots', () => {
+    test('the default slot receives the labels of the selection', () => {
+      let received: any
+      mount(Select, { props: { items, multiple: true, modelValue: ['backlog', 'done'] }, slots: { default: (slotProps: any) => {
+        received = slotProps
+        return ''
+      } } })
+
+      expect(received).toMatchObject({ label: 'Backlog, Done', labels: ['Backlog', 'Done'], open: false })
+    })
+  })
+
+  describe('value', () => {
+    test('maxLabels counts the labels past it with getMoreLabel', () => {
+      const wrapper = mount(Select, { props: { items, multiple: true, modelValue: ['backlog', 'todo', 'done'], maxLabels: 1, getMoreLabel: (count: number) => `${count} more` } })
+
+      expect(wrapper.find('[data-slot="select-value"]').text()).toBe('Backlog and 2 more')
+    })
+  })
+
+  describe('select all', () => {
+    test('is not rendered without multiple', async () => {
+      const wrapper = mountOpen({ props: { selectAll: true } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="select-select-all"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="select-separator"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('is not rendered in a virtualized list', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, virtualize: true } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="select-select-all"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('selects every enabled item, then clears them', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, items: [...items.slice(0, 3), { label: 'Disabled', value: 'disabled', disabled: true }] } })
+      await flushPromises()
+      const selectAll = wrapper.find('[data-slot="select-select-all"]')
+
+      expect(selectAll.attributes('data-unchecked')).toBe('')
+
+      await selectAll.trigger('click')
+      await flushPromises()
+      expect(selectAll.attributes('aria-checked')).toBe('true')
+
+      await selectAll.trigger('click')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['backlog', 'todo', 'in_progress']], [[]]])
+      expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('item-press')
+      wrapper.unmount()
+    })
+
+    test('is mixed while some items are selected', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, defaultValue: ['backlog'] } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="select-select-all"]').attributes('aria-checked')).toBe('mixed')
+      wrapper.unmount()
+    })
+
+    test('covers its group inside a group', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, items: [{ type: 'group', label: 'Open', items: items.slice(0, 3) }, { type: 'group', label: 'Closed', selectAll: { label: 'All closed' }, items: items.slice(3) }] } })
+      await flushPromises()
+      const selectAll = wrapper.findAll('[data-slot="select-select-all"]')
+
+      expect(selectAll).toHaveLength(1)
+      expect(selectAll[0]!.text()).toBe('All closed')
+      expect(selectAll[0]!.element.parentElement).toBe(wrapper.findAll('[data-slot="select-group"]')[1]!.element)
+
+      await selectAll[0]!.trigger('click')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['done', 'canceled']]])
+      wrapper.unmount()
+    })
+  })
+
+  describe('status slot', () => {
+    test('renders a live region with the status and the count', async () => {
+      let received: any
+      const wrapper = mountOpen({ props: { status: 'loading' }, slots: { status: (slotProps: any) => {
+        received = slotProps
+        return 'Loading'
+      } } })
+      await flushPromises()
+
+      expect(received).toMatchObject({ status: 'loading', loading: true, count: items.length })
+      expect(wrapper.find('[data-slot="select-status"]').attributes('data-loading')).toBe('')
+      expect(wrapper.find('[data-slot="select-list"]').attributes('aria-busy')).toBe('true')
+      wrapper.unmount()
+    })
+
+    test('is not rendered without the slot', async () => {
+      const wrapper = mountOpen()
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="select-status"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+  })
+
+  describe('controller', () => {
+    test('sets the value, clears it and opens the list', async () => {
+      const controller = createSelectController<string>()
+      const wrapper = mount(Select, { attachTo: document.body, props: { items, controller }, attrs: { 'aria-label': 'Status' } })
+
+      controller.setValue('todo')
+      await flushPromises()
+      expect(wrapper.find('[data-slot="select-value"]').text()).toBe('Todo')
+      expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('imperative')
+
+      controller.clear()
+      controller.setOpen(true)
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['todo'], [null]])
+      expect(wrapper.find('[data-slot="select-trigger"]').attributes('aria-expanded')).toBe('true')
       wrapper.unmount()
     })
   })
@@ -429,6 +624,12 @@ describe('Select', () => {
       wrapper.unmount()
     })
 
+    it('stays in the page without a value with keepMounted', () => {
+      const wrapper = mount(Select, { props: { items, clear: { keepMounted: true } } })
+
+      expect(wrapper.find('[data-slot="select-clear"]').exists()).toBe(true)
+    })
+
     it('clears to an empty array with multiple', async () => {
       const wrapper = mount(Select, { attachTo: document.body, props: { items, multiple: true, defaultValue: ['backlog', 'todo'], clear: true }, attrs: { 'aria-label': 'Status' } })
 
@@ -496,6 +697,31 @@ describe('Select', () => {
       await flushPromises()
 
       expect(wrapper.findAll('[data-slot="select-group-label"]').map(label => label.text())).toEqual(['Closed'])
+      wrapper.unmount()
+    })
+
+    test('marks what matched in the label', async () => {
+      const wrapper = mountOpen({ props: { input: true } })
+      await flushPromises()
+
+      await wrapper.find('[data-slot="select-input"]').setValue('do')
+      await flushPromises()
+
+      expect(wrapper.findAll('mark').map(mark => mark.text())).toEqual(['do', 'Do'])
+      expect(wrapper.find('[data-slot="select-item-text"]').attributes('data-matched')).toBe('')
+      wrapper.unmount()
+    })
+
+    test('shows emptyItems until the search has text', async () => {
+      const wrapper = mountOpen({ props: { input: true, emptyItems: ['Todo'] } })
+      await flushPromises()
+
+      expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['Todo'])
+
+      await wrapper.find('[data-slot="select-input"]').setValue('b')
+      await flushPromises()
+
+      expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['Backlog'])
       wrapper.unmount()
     })
 

@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Vymazať',
       filterPlaceholder: 'Hľadať…',
       loading: 'Načítava sa',
+      more: '{count} more',
       noData: 'Žiadne dáta',
       noMatch: 'Žiadna zhoda',
-      results: 'Výsledky: {count}'
+      results: 'Výsledky: {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'načítava sa'

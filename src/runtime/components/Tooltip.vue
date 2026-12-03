@@ -46,7 +46,7 @@ export interface TooltipProps {
   shortcut?: string
   /**
    * Opens, closes and inspects the tooltip from anywhere, and connects triggers outside it, like one tooltip shared by a toolbar.
-   * Create one with `createTooltipController()` from `@ui-sdk/vue/tooltip`.
+   * Create one with `createTooltipController()`.
    */
   controller?: TooltipController<any>
   /** Logs every state change with its reason to the console, in development builds. */

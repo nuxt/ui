@@ -218,9 +218,11 @@ export type Messages = {
     clear: string
     filterPlaceholder: string
     loading: string
+    more: string
     noData: string
     noMatch: string
     results: string
+    selectAll: string
   }
   skeleton: {
     label: string

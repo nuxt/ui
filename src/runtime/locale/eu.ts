@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Garbitu',
       filterPlaceholder: 'Bilatu…',
       loading: 'Kargatzen',
+      more: '{count} more',
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
-      results: '{count} emaitza'
+      results: '{count} emaitza',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'kargatzen'

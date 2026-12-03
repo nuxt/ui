@@ -1,61 +1,48 @@
 <script setup lang="ts">
-import { useInfiniteScroll } from '@vueuse/core'
-
-type User = {
-  firstName: string
-}
-
 type UserResponse = {
-  users: User[]
+  users: { firstName: string }[]
   total: number
-  skip: number
-  limit: number
 }
 
 const skip = ref(0)
+const total = ref(0)
+const users = ref<string[]>([])
 
-const { data, status, execute } = await useLazyFetch('https://dummyjson.com/users?limit=10&select=firstName', {
+const { status, execute } = await useLazyFetch('https://dummyjson.com/users?limit=10&select=firstName', {
   key: 'select-users-infinite-scroll',
   query: { skip },
-  transform: (data?: UserResponse) => {
-    return data?.users.map(user => user.firstName)
+  onResponse({ response }) {
+    const data = response._data as UserResponse
+    total.value = data.total
+    users.value = [...users.value, ...data.users.map(user => user.firstName)]
   },
   immediate: false
 })
 
-const users = ref<string[]>([])
-
-watch(data, () => {
-  users.value = [
-    ...users.value,
-    ...(data.value || [])
-  ]
-})
-
 function onOpen() {
-  if (!users.value?.length) {
+  if (!users.value.length) {
     execute()
   }
 }
 
-const select = useTemplateRef('select')
-
-onMounted(() => {
-  useInfiniteScroll(() => select.value?.listRef, () => {
+function onLoadMore() {
+  if (status.value !== 'pending' && users.value.length < total.value) {
     skip.value += 10
-  }, {
-    canLoadMore: () => {
-      return status.value !== 'pending'
-    }
-  })
-})
+  }
+}
 </script>
 
 <template>
   <USelect
-    ref="select"
     placeholder="Select user"
     :items="users"
+    :status="status === 'pending' ? 'loading' : 'idle'"
+    class="w-48"
     @update:open="onOpen"
-  />
+    @load-more="onLoadMore"
+  >
+    <template #status="{ loading, count }">
+      {{ loading ? 'Loading…' : `${count} of ${total} users` }}
+    </template>
+  </USelect>
 </template>

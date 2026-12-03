@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const value = ref<string>()
+const value = ref<string | null>(null)
 
 const { data: users, execute } = await useLazyFetch('https://jsonplaceholder.typicode.com/users', {
   key: 'typicode-users-email',
@@ -26,7 +26,6 @@ function onOpen() {
     v-model="value"
     :items="users"
     placeholder="Select user"
-    value-key="value"
     :ui="{ content: 'min-w-fit' }"
     class="w-48"
     @update:open="onOpen"

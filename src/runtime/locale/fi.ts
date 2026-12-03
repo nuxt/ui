@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Tyhjennä',
       filterPlaceholder: 'Hae…',
       loading: 'Ladataan',
+      more: '{count} more',
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
-      results: '{count} tulosta'
+      results: '{count} tulosta',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'ladataan'

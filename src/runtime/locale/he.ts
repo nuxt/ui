@@ -215,9 +215,11 @@ export default defineLocale<Messages>({
       clear: 'ניקוי',
       filterPlaceholder: 'חפש…',
       loading: 'טוען',
+      more: '{count} more',
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
-      results: '{count} תוצאות'
+      results: '{count} תוצאות',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'טוען'

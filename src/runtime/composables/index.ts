@@ -1,3 +1,6 @@
+export * from './createDialogController'
+export * from './createSelectController'
+export * from './createTooltipController'
 export * from './defineLocale'
 export * from './defineShortcuts'
 export * from './useAvatarGroup'

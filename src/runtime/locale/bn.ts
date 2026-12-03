@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'মুছুন',
       filterPlaceholder: 'অনুসন্ধান করুন…',
       loading: 'লোড হচ্ছে',
+      more: '{count} more',
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি',
-      results: '{count}টি ফলাফল'
+      results: '{count}টি ফলাফল',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'লোড হচ্ছে'

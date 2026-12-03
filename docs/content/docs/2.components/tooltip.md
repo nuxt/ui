@@ -308,7 +308,7 @@ name: 'tooltip-truncated-example'
 
 ### Shared tooltip
 
-A toolbar, a chart or a long list can share one Tooltip instead of rendering one per item. Connect the triggers and the Tooltip to one `createTooltipController()` from `@ui-sdk/vue/tooltip`. Each trigger passes a `payload`, which the `content` slot receives.
+A toolbar, a chart or a long list can share one Tooltip instead of rendering one per item. Connect the triggers and the Tooltip to one `createTooltipController()`. Each trigger passes a `payload`, which the `content` slot receives.
 
 ::component-example
 ---

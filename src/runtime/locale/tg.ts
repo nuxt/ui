@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Тоза кардан',
       filterPlaceholder: 'Ҷустуҷӯ…',
       loading: 'Боргирӣ',
+      more: '{count} more',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
-      results: '{count} натиҷа'
+      results: '{count} натиҷа',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'боргирӣ'

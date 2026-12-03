@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Notīrīt',
       filterPlaceholder: 'Meklēt…',
       loading: 'Ielādē',
+      more: '{count} more',
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
-      results: 'Rezultāti: {count}'
+      results: 'Rezultāti: {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'ielādē'

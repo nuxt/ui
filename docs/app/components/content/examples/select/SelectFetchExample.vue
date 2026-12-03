@@ -24,7 +24,6 @@ function onOpen() {
     :loading="status === 'pending'"
     icon="i-lucide-user"
     placeholder="Select user"
-    value-key="value"
     class="w-48"
     @update:open="onOpen"
   >

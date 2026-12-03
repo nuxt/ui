@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createTooltipController, TooltipTrigger } from '@ui-sdk/vue/tooltip'
+import { TooltipTrigger } from '@ui-sdk/vue/tooltip'
 
 const formats = [
   { icon: 'i-lucide-bold', label: 'Bold' },

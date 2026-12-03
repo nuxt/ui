@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'クリア',
       filterPlaceholder: '検索…',
       loading: '読み込み中',
+      more: '{count} more',
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
-      results: '{count} 件の結果'
+      results: '{count} 件の結果',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: '読み込み中'

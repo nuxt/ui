@@ -214,9 +214,11 @@ export default defineLocale<Messages>({
       clear: 'Išvalyti',
       filterPlaceholder: 'Ieškoti…',
       loading: 'Įkeliama',
+      more: '{count} more',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
-      results: 'Rezultatai: {count}'
+      results: 'Rezultatai: {count}',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'įkeliama'
