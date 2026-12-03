@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'сол'
     },
     combobox: {
+      clear: 'Тоза кардан',
       create: 'Сохтани "{label}"',
+      filterPlaceholder: 'Ҷустуҷӯ…',
+      loading: 'Боргирӣ',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} натиҷа',
+      selectAll: 'Select all',
       trigger: 'Нишон додани имконот'
     },
     numberInput: {

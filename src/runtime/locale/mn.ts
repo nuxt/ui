@@ -143,9 +143,16 @@ export default defineLocale<Messages>({
       year: 'жил'
     },
     combobox: {
+      clear: 'Цэвэрлэх',
       create: '"{label}" үүсгэх',
+      filterPlaceholder: 'Хайх…',
+      loading: 'Ачаалж байна',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} үр дүн',
+      selectAll: 'Select all',
       trigger: 'Сонголтуудыг харуулах'
     },
     numberInput: {

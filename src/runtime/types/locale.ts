@@ -141,9 +141,16 @@ export type Messages = {
     year: string
   }
   combobox: {
+    clear: string
     create: string
+    filterPlaceholder: string
+    loading: string
     noData: string
     noMatch: string
+    remove: string
+    removed: string
+    results: string
+    selectAll: string
     trigger: string
   }
   numberInput: {

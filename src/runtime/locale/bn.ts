@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'বছর'
     },
     combobox: {
+      clear: 'মুছুন',
       create: '"{label}" তৈরি করুন',
+      filterPlaceholder: 'অনুসন্ধান করুন…',
+      loading: 'লোড হচ্ছে',
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count}টি ফলাফল',
+      selectAll: 'Select all',
       trigger: 'বিকল্পগুলি দেখান'
     },
     numberInput: {

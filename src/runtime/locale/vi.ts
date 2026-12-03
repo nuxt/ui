@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'năm'
     },
     combobox: {
+      clear: 'Xóa',
       create: 'Tạo "{label}"',
+      filterPlaceholder: 'Tìm kiếm…',
+      loading: 'Đang tải',
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} kết quả',
+      selectAll: 'Select all',
       trigger: 'Hiển thị tùy chọn'
     },
     numberInput: {

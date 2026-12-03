@@ -40,9 +40,9 @@ const items = ref([
   }
 ] satisfies ComboboxItem[])
 
-const value = ref(items.value[0])
+const value = ref<string | null>('benjamincanac')
 </script>
 
 <template>
-  <UCombobox v-model="value" :avatar="value?.avatar" :items="items" />
+  <UCombobox v-model="value" value-icon :items="items" aria-label="User" />
 </template>

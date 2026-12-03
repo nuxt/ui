@@ -18,7 +18,11 @@ const attrs = reactive({
 const fruits = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
 const vegetables = ['Aubergine', 'Broccoli', 'Carrot', 'Courgette', 'Leek']
 
-const items = [[{ label: 'Fruits', type: 'label' as const }, ...fruits], [{ label: 'Vegetables', type: 'label' as const }, ...vegetables]]
+const items = [
+  { type: 'group', label: 'Fruits', items: fruits },
+  { type: 'separator' },
+  { type: 'group', label: 'Vegetables', items: vegetables }
+] satisfies ComboboxItem[]
 
 const statuses = [{
   label: 'Backlog',
@@ -47,20 +51,20 @@ const statuses = [{
   icon: 'i-lucide-circle-x'
 }] satisfies ComboboxItem[]
 
-const searchTerm = ref('')
-const searchTermDebounced = refDebounced(searchTerm, 200)
+const query = ref('')
+const queryDebounced = refDebounced(query, 200)
 
 const { data: users, status } = await useFetch('https://jsonplaceholder.typicode.com/users', {
-  query: { q: searchTermDebounced },
+  query: { q: queryDebounced },
   transform: (data: User[]) => {
-    return data?.map(user => ({ id: user.id, label: user.name, avatar: { src: `https://i.pravatar.cc/120?img=${user.id}` } })) || []
+    return data?.map(user => ({ value: String(user.id), label: user.name, avatar: { src: `https://i.pravatar.cc/120?img=${user.id}` } })) || []
   },
   lazy: true
 })
 
-const value = ref('Apple')
+const value = ref<string | null>('Apple')
 const valueMultiple = ref([fruits[0]!, vegetables[0]!])
-const statusKey = ref('todo')
+const statusKey = ref<string | null>('todo')
 </script>
 
 <template>
@@ -82,7 +86,9 @@ const statusKey = ref('todo')
       v-bind="props"
       clear
     />
-    <UCombobox placeholder="Autocomplete" mode="autocomplete" :items="items" v-bind="props" />
+    <UCombobox placeholder="Custom value" allow-custom-value :items="items" v-bind="props" />
+    <UCombobox placeholder="Create" multiple create :items="items" v-bind="props" />
+    <UCombobox placeholder="Input in content" input-in-content clear :items="items" v-bind="props" />
     <UCombobox placeholder="Highlight" highlight :items="items" v-bind="props" />
     <UCombobox placeholder="Disabled" disabled :items="items" v-bind="props" />
     <UCombobox placeholder="Required" required :items="items" v-bind="props" />
@@ -106,34 +112,30 @@ const statusKey = ref('todo')
       :items="statuses"
       v-bind="props"
     >
-      <template #leading="{ modelValue, ui }">
-        <UIcon v-if="modelValue" :name="modelValue.icon" :class="ui.leadingIcon()" />
+      <template #leading="{ item, ui }">
+        <UIcon v-if="item" :name="item.icon" :class="ui.leadingIcon()" />
       </template>
     </UCombobox>
     <UCombobox
-      v-model:search-term="searchTerm"
+      v-model:query="query"
       placeholder="Search users..."
       icon="i-lucide-user"
-      ignore-filter
+      :filter="false"
       :items="users"
       :loading="status === 'pending'"
       v-bind="props"
     >
-      <template #leading="{ modelValue }">
-        <UAvatar v-if="modelValue" :size="getAvatarSize(props?.size)" v-bind="modelValue.avatar" />
+      <template #leading="{ item }">
+        <UAvatar v-if="item" :size="getAvatarSize(props?.size)" v-bind="item.avatar" />
       </template>
     </UCombobox>
     <UCombobox
       icon="i-lucide-layout-list"
       placeholder="Search virtualized..."
       virtualize
-      :items="[Array(1000).fill(0).map((_, i) => ({ label: `item-${i}`, value: i }))]"
+      :items="Array(1000).fill(0).map((_, i) => ({ label: `item-${i}`, value: i }))"
       v-bind="props"
     />
-    <UCombobox v-model="statusKey" :items="statuses" value-key="value" v-bind="props">
-      <template #leading="{ item, ui }">
-        <UIcon v-if="item" :name="item.icon" :class="ui.leadingIcon()" />
-      </template>
-    </UCombobox>
+    <UCombobox v-model="statusKey" :items="statuses" value-icon v-bind="props" />
   </Matrix>
 </template>

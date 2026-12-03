@@ -1,23 +1,18 @@
 <script setup lang="ts">
-import { useInfiniteScroll } from '@vueuse/core'
-
-type User = {
-  firstName: string
-}
-
 type UserResponse = {
-  users: User[]
+  users: { firstName: string }[]
   total: number
-  skip: number
-  limit: number
 }
 
 const skip = ref(0)
+const total = ref(Infinity)
 
 const { data, status, execute } = await useLazyFetch('https://dummyjson.com/users?limit=10&select=firstName', {
-  key: 'combobox-users-infinite-scroll',
+  key: 'combobox-users-load-more',
   query: { skip },
   transform: (data?: UserResponse) => {
+    total.value = data?.total ?? 0
+
     return data?.users.map(user => user.firstName)
   },
   immediate: false
@@ -38,24 +33,26 @@ function onOpen() {
   }
 }
 
-const combobox = useTemplateRef('combobox')
-
-onMounted(() => {
-  useInfiniteScroll(() => combobox.value?.viewportRef, () => {
+// Runs when the highlight or scrolling reaches the last item
+function onLoadMore() {
+  if (status.value !== 'pending' && users.value.length < total.value) {
     skip.value += 10
-  }, {
-    canLoadMore: () => {
-      return status.value !== 'pending'
-    }
-  })
-})
+  }
+}
 </script>
 
 <template>
   <UCombobox
-    ref="combobox"
     placeholder="Select user"
+    aria-label="User"
     :items="users"
+    :filter="false"
+    :status="status === 'pending' ? 'loading' : 'idle'"
     @update:open="onOpen"
-  />
+    @load-more="onLoadMore"
+  >
+    <template #status="{ loading, count }">
+      {{ loading ? 'Loading more…' : `${count} loaded` }}
+    </template>
+  </UCombobox>
 </template>

@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: '연도'
     },
     combobox: {
+      clear: '지우기',
       create: '"{label}" 생성',
+      filterPlaceholder: '검색…',
+      loading: '로딩 중',
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '결과 {count}개',
+      selectAll: 'Select all',
       trigger: '옵션 표시'
     },
     numberInput: {

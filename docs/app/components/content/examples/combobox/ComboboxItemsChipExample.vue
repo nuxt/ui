@@ -25,20 +25,9 @@ const items = ref([
   }
 ] satisfies ComboboxItem[])
 
-const value = ref(items.value[0])
+const value = ref<string | null>('bug')
 </script>
 
 <template>
-  <UCombobox v-model="value" :items="items">
-    <template #leading="{ modelValue, ui }">
-      <UChip
-        v-if="modelValue"
-        v-bind="modelValue.chip"
-        inset
-        standalone
-        size="md"
-        :class="ui.itemLeadingChip()"
-      />
-    </template>
-  </UCombobox>
+  <UCombobox v-model="value" value-icon :items="items" aria-label="Label" />
 </template>

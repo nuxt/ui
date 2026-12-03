@@ -22,17 +22,10 @@ function onOpen() {
   <UCombobox
     :items="users"
     :loading="status === 'pending'"
+    value-icon
     icon="i-lucide-user"
     placeholder="Select user"
+    aria-label="User"
     @update:open="onOpen"
-  >
-    <template #leading="{ modelValue, ui }">
-      <UAvatar
-        v-if="modelValue"
-        v-bind="modelValue.avatar"
-        size="3xs"
-        :class="ui.leadingAvatar()"
-      />
-    </template>
-  </UCombobox>
+  />
 </template>

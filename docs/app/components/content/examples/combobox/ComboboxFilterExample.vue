@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { refDebounced } from '@vueuse/core'
 
-const searchTerm = ref('')
-const searchTermDebounced = refDebounced(searchTerm, 200)
+const query = ref('')
+const queryDebounced = refDebounced(query, 200)
 
 const { data: users, status, execute } = await useLazyFetch('https://jsonplaceholder.typicode.com/users', {
   key: 'combobox-users-search',
-  query: { q: searchTermDebounced },
+  query: { q: queryDebounced },
   transform: (data: { id: number, name: string }[]) => {
     return data?.map(user => ({
       label: user.name,
@@ -26,21 +26,19 @@ function onOpen() {
 
 <template>
   <UCombobox
-    v-model:search-term="searchTerm"
+    v-model:query="query"
     :items="users"
+    :filter="false"
+    :status="status === 'pending' ? 'loading' : status === 'error' ? 'error' : 'idle'"
     :loading="status === 'pending'"
-    ignore-filter
+    value-icon
     icon="i-lucide-user"
-    placeholder="Select user"
+    placeholder="Search a user"
+    aria-label="User"
     @update:open="onOpen"
   >
-    <template #leading="{ modelValue, ui }">
-      <UAvatar
-        v-if="modelValue"
-        v-bind="modelValue.avatar"
-        size="3xs"
-        :class="ui.leadingAvatar()"
-      />
+    <template #status="{ status: state, count }">
+      {{ state === 'error' ? 'Could not load users.' : state === 'loading' ? 'Searching…' : `${count} users` }}
     </template>
   </UCombobox>
 </template>

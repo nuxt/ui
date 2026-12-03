@@ -5,10 +5,10 @@ import type { FormSubmitEvent } from '@nuxt/ui'
 const schema = z.object({
   input: z.string({ message: 'Please enter your email' }).min(10, 'Must be at least 10 characters'),
   numberInput: z.number({ message: 'Please enter a number' }).min(10, 'Must be at least 10'),
-  combobox: z.any().refine(option => option?.value === 'option-2', {
+  combobox: z.string().nullable().refine(value => value === 'option-2', {
     message: 'Please select Option 2'
   }),
-  inputMenuMultiple: z.any().refine(values => !!values?.find((option: any) => option.value === 'option-2'), {
+  comboboxMultiple: z.string().array().refine(values => values.includes('option-2'), {
     message: 'Option 2 must be included'
   }),
   textarea: z.string({ message: 'Please enter a message' }).min(10, 'Must be at least 10 characters'),
@@ -111,8 +111,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <UCombobox v-model="state.combobox" :items="items" placeholder="Search an option..." class="w-full" />
       </UField>
 
-      <UField name="inputMenuMultiple" label="Combobox (Multiple)">
-        <UCombobox v-model="state.inputMenuMultiple" multiple :items="items" placeholder="Search options..." class="w-full" />
+      <UField name="comboboxMultiple" label="Combobox (Multiple)">
+        <UCombobox v-model="state.comboboxMultiple" multiple :items="items" placeholder="Search options..." class="w-full" />
       </UField>
 
       <UField label="Textarea" name="textarea">

@@ -143,9 +143,16 @@ export default defineLocale<Messages>({
       year: 'يىل'
     },
     combobox: {
+      clear: 'تازىلاش',
       create: '"{label}" نى قۇرۇش',
+      filterPlaceholder: 'ئىزدەش…',
+      loading: 'يۈكلىنىۋاتىدۇ',
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} نەتىجە',
+      selectAll: 'Select all',
       trigger: 'تاللانمىلارنى كۆرسىتىش'
     },
     numberInput: {

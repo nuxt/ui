@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'il'
     },
     combobox: {
+      clear: 'Təmizlə',
       create: '"{label}" yarat',
+      filterPlaceholder: 'Axtar…',
+      loading: 'Yüklənir',
       noData: 'Məlumat yoxdur',
       noMatch: 'Uyğun məlumat tapılmadı',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} nəticə',
+      selectAll: 'Select all',
       trigger: 'Seçimləri göstər'
     },
     numberInput: {

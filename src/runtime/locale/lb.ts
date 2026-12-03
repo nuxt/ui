@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'Joer'
     },
     combobox: {
+      clear: 'Läschen',
       create: '"{label}" erstellen',
+      filterPlaceholder: 'Sichen…',
+      loading: 'Lueden',
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} Resultater',
+      selectAll: 'Select all',
       trigger: 'Optiounen uweisen'
     },
     numberInput: {

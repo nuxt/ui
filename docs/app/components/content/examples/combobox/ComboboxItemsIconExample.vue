@@ -24,9 +24,9 @@ const items = ref([
   }
 ] satisfies ComboboxItem[])
 
-const value = ref(items.value[0])
+const value = ref<string | null>('backlog')
 </script>
 
 <template>
-  <UCombobox v-model="value" :icon="value?.icon" :items="items" />
+  <UCombobox v-model="value" value-icon :items="items" aria-label="Status" />
 </template>

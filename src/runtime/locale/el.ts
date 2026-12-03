@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'έτος'
     },
     combobox: {
+      clear: 'Εκκαθάριση',
       create: 'Δημιουργία "{label}"',
+      filterPlaceholder: 'Αναζήτηση…',
+      loading: 'Φόρτωση',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} αποτελέσματα',
+      selectAll: 'Select all',
       trigger: 'Εμφάνιση επιλογών'
     },
     numberInput: {

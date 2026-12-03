@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'urtea'
     },
     combobox: {
+      clear: 'Garbitu',
       create: 'Sortu {label}',
+      filterPlaceholder: 'Bilatu…',
+      loading: 'Kargatzen',
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} emaitza',
+      selectAll: 'Select all',
       trigger: 'Erakutsi aukerak'
     },
     numberInput: {

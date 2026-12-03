@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'aasta'
     },
     combobox: {
+      clear: 'Tühjenda',
       create: 'Loo "{label}"',
+      filterPlaceholder: 'Otsi…',
+      loading: 'Laadimine',
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} tulemust',
+      selectAll: 'Select all',
       trigger: 'Kuva valikud'
     },
     numberInput: {

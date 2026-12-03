@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'tahun'
     },
     combobox: {
+      clear: 'Kosongkan',
       create: 'Cipta "{label}"',
+      filterPlaceholder: 'Cari…',
+      loading: 'Memuatkan',
       noData: 'Tiada data',
       noMatch: 'Tiada data yang sepadan',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} keputusan',
+      selectAll: 'Select all',
       trigger: 'Tunjukkan pilihan'
     },
     numberInput: {

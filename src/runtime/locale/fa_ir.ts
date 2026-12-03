@@ -143,9 +143,16 @@ export default defineLocale<Messages>({
       year: 'سال'
     },
     combobox: {
+      clear: 'پاک کردن',
       create: 'ایجاد "{label}"',
+      filterPlaceholder: 'جستجو…',
+      loading: 'در حال بارگذاری',
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} نتیجه',
+      selectAll: 'Select all',
       trigger: 'نمایش گزینه‌ها'
     },
     numberInput: {

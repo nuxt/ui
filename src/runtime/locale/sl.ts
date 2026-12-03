@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'leto'
     },
     combobox: {
+      clear: 'Počisti',
       create: 'Ustvari "{label}"',
+      filterPlaceholder: 'Išči…',
+      loading: 'Nalaganje',
       noData: 'Ni podatkov',
       noMatch: 'Ni ujemanj',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Rezultati: {count}',
+      selectAll: 'Select all',
       trigger: 'Prikaži možnosti'
     },
     numberInput: {

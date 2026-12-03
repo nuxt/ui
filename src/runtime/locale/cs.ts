@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'rok'
     },
     combobox: {
+      clear: 'Vymazat',
       create: 'Vytvořit "{label}"',
+      filterPlaceholder: 'Hledat…',
+      loading: 'Načítání',
       noData: 'Žádná data',
       noMatch: 'Žádná shoda',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Výsledky: {count}',
+      selectAll: 'Select all',
       trigger: 'Zobrazit možnosti'
     },
     numberInput: {

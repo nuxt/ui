@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'año'
     },
     combobox: {
+      clear: 'Borrar',
       create: 'Crear "{label}"',
+      filterPlaceholder: 'Buscar…',
+      loading: 'Cargando',
       noData: 'Sin datos',
       noMatch: 'No hay datos coincidentes',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} resultados',
+      selectAll: 'Select all',
       trigger: 'Mostrar opciones'
     },
     numberInput: {

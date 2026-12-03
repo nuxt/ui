@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'год'
     },
     combobox: {
+      clear: 'Ачысціць',
       create: 'Стварыць "{label}"',
+      filterPlaceholder: 'Пошук…',
+      loading: 'Загрузка',
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Вынікаў: {count}',
+      selectAll: 'Select all',
       trigger: 'Паказаць варыянты'
     },
     numberInput: {

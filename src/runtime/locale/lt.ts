@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'metai'
     },
     combobox: {
+      clear: 'Išvalyti',
       create: 'Sukurti „{label}“',
+      filterPlaceholder: 'Ieškoti…',
+      loading: 'Įkeliama',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Rezultatai: {count}',
+      selectAll: 'Select all',
       trigger: 'Rodyti parinktis'
     },
     numberInput: {

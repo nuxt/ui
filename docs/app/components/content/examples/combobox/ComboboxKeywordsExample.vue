@@ -5,6 +5,8 @@ const { data: users, status, execute } = await useLazyFetch('https://jsonplaceho
     return data?.map(user => ({
       label: user.name,
       email: user.email,
+      // The email matches too, without being part of the label
+      keywords: [user.email],
       value: String(user.id),
       avatar: { src: `https://i.pravatar.cc/120?img=${user.id}`, loading: 'lazy' as const }
     }))
@@ -23,27 +25,15 @@ function onOpen() {
   <UCombobox
     :items="users"
     :loading="status === 'pending'"
-    :filter-fields="['label', 'email']"
+    value-icon
     icon="i-lucide-user"
-    placeholder="Select user"
+    placeholder="Search by name or email"
+    aria-label="User"
     class="w-80"
     @update:open="onOpen"
   >
-    <template #leading="{ modelValue, ui }">
-      <UAvatar
-        v-if="modelValue"
-        v-bind="modelValue.avatar"
-        size="3xs"
-        :class="ui.leadingAvatar()"
-      />
-    </template>
-
-    <template #item-label="{ item }">
-      {{ item.label }}
-
-      <span class="text-muted">
-        {{ item.email }}
-      </span>
+    <template #item-description="{ item }">
+      {{ item.email }}
     </template>
   </UCombobox>
 </template>

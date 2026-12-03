@@ -137,9 +137,16 @@ export default defineLocale<Messages>({
       year: 'ปี'
     },
     combobox: {
+      clear: 'ล้าง',
       create: 'สร้าง "{label}"',
+      filterPlaceholder: 'ค้นหา…',
+      loading: 'กำลังโหลด',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} ผลลัพธ์',
+      selectAll: 'Select all',
       trigger: 'แสดงตัวเลือก'
     },
     numberInput: {

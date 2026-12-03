@@ -24,12 +24,11 @@ function onOpen() {
     :items="users"
     icon="i-lucide-user"
     placeholder="Select user"
+    aria-label="User"
     :ui="{ content: 'min-w-fit' }"
     @update:open="onOpen"
   >
-    <template #item-label="{ item }">
-      {{ item.label }}
-
+    <template #item-trailing="{ item }">
       <span class="text-muted">
         {{ item.email }}
       </span>

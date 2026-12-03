@@ -1,14 +1,18 @@
-import { describe, it, expect, test } from 'vitest'
+import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { renderEach } from '../component-render'
 import { flushPromises, mount } from '@vue/test-utils'
+import { createSSRApp, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import { createComboboxController } from '@ui-sdk/vue/combobox'
+import { renderEach } from '../component-render'
 import Combobox from '../../src/runtime/components/Combobox.vue'
-import { UButton, UFieldGroup } from '#components'
-import type { FormInputEvents } from '../../src/module'
+import type { ComboboxItem } from '../../src/runtime/components/Combobox.vue'
+import { UFieldGroup, UButton } from '#components'
+import theme from '#build/ui/combobox'
 import { renderForm } from '../utils/form'
+import type { FormInputEvents } from '../../src/module'
 import { expectEmitPayloadType } from '../utils/types'
-import theme from '#build/ui/input'
 
 describe('Combobox', () => {
   const sizes = Object.keys(theme.variants.size) as any
@@ -36,34 +40,58 @@ describe('Combobox', () => {
     icon: 'i-lucide-circle-x'
   }]
 
-  const itemsWithDescription = [...items.map(item => ({ ...item, description: 'Description' }))]
+  const itemsWithDescription = items.map(item => ({ ...item, description: 'Description' }))
 
-  const props = { open: true, portal: false, items }
+  const groups = [
+    { type: 'group', label: 'Open', items: items.slice(0, 3) },
+    { type: 'separator' },
+    { type: 'group', label: 'Closed', items: items.slice(3) }
+  ] satisfies ComboboxItem[]
+
+  const props = { open: true, items }
 
   renderEach(Combobox, [
     // Props
     ['with items', { props }],
+    ['with string items', { props: { ...props, items: ['Backlog', 'Todo'] } }],
+    ['with groups and separators', { props: { ...props, items: groups } }],
     ['with items with description', { props: { ...props, items: itemsWithDescription } }],
-    ['with modelValue', { props: { ...props, modelValue: items[0] } }],
-    ['with defaultValue', { props: { ...props, defaultValue: items[0] } }],
-    ['with valueKey', { props: { ...props, valueKey: 'label', defaultValue: 'Backlog' } }],
-    ['with by', { props: { ...props, by: 'value', defaultValue: items[0] } }],
-    ['with labelKey', { props: { ...props, labelKey: 'value' } }],
-    ['with descriptionKey', { props: { ...props, descriptionKey: 'description' } }],
+    ['with items with avatar and chip', { props: { ...props, items: [{ label: 'Avatar', value: 'avatar', avatar: { src: 'https://github.com/benjamincanac.png' } }, { label: 'Chip', value: 'chip', chip: { color: 'success' as const } }] } }],
+    ['with disabled item', { props: { ...props, items: [{ label: 'Disabled', value: 'disabled', disabled: true }] } }],
+    ['with modelValue', { props: { ...props, modelValue: 'backlog' } }],
+    ['with defaultValue', { props: { ...props, defaultValue: 'backlog' } }],
     ['with multiple', { props: { ...props, multiple: true } }],
-    ['with multiple and modelValue', { props: { ...props, multiple: true, modelValue: [items[0], items[1]] } }],
+    ['with multiple and modelValue', { props: { ...props, multiple: true, modelValue: ['backlog', 'todo'] } }],
+    ['with multiple and chipsOverflow', { props: { ...props, multiple: true, chipsOverflow: true, modelValue: ['backlog', 'todo'] } }],
+    ['with multiple and selectAll', { props: { ...props, multiple: true, selectAll: true, modelValue: ['backlog'] } }],
+    ['with multiple and selectAll in a group', { props: { ...props, multiple: true, items: [{ type: 'group' as const, label: 'Open', selectAll: true, items: items.slice(0, 2) }] } }],
+    ['with multiple and maxSelected', { props: { ...props, multiple: true, maxSelected: 1, modelValue: ['backlog'] } }],
+    ['with removeIcon', { props: { ...props, multiple: true, modelValue: ['backlog'], removeIcon: 'i-lucide-trash' } }],
+    ['with itemToValue', { props: { ...props, items: [{ label: 'Ada', value: { id: 1 } }], itemToValue: (value: { id: number }) => String(value.id), modelValue: { id: 1 } } }],
     ['with id', { props: { ...props, id: 'id' } }],
     ['with name', { props: { ...props, name: 'name' } }],
+    ['with name and multiple', { props: { ...props, name: 'name', multiple: true, modelValue: ['backlog', 'todo'] } }],
     ['with placeholder', { props: { ...props, placeholder: 'Search...' } }],
     ['with disabled', { props: { ...props, disabled: true } }],
+    ['with readOnly', { props: { ...props, readOnly: true } }],
     ['with required', { props: { ...props, required: true } }],
-    // Autocomplete
-    ['with autocomplete mode', { props: { ...props, mode: 'autocomplete' as const } }],
-    ['with autocomplete mode and modelValue', { props: { ...props, mode: 'autocomplete' as const, modelValue: 'Backlog' } }],
-    ['with autocomplete mode and defaultValue', { props: { ...props, mode: 'autocomplete' as const, defaultValue: 'Backlog' } }],
-    ['with autocomplete mode and placeholder', { props: { ...props, mode: 'autocomplete' as const, placeholder: 'Type something...' } }],
-    ['with autocomplete mode and content', { props: { ...props, mode: 'autocomplete' as const, content: { hideWhenEmpty: true } } }],
-    ['with html autocomplete attribute', { props: { ...props, autocomplete: 'email' } }],
+    ['with query', { props: { ...props, query: 'do' } }],
+    ['with query and no match', { props: { ...props, query: 'zz' } }],
+    ['with filter false', { props: { ...props, query: 'zz', filter: false as const } }],
+    ['with emptyItems', { props: { ...props, emptyItems: [{ type: 'group' as const, label: 'Recent', items: items.slice(0, 1) }], query: '' } }],
+    // Without `multiple` the create option waits for typed text
+    ['with create', { props: { ...props, multiple: true, create: true, query: 'New' } }],
+    ['with create position top', { props: { ...props, multiple: true, create: { position: 'top' as const }, query: 'New' } }],
+    ['with allowCustomValue', { props: { ...props, allowCustomValue: true, modelValue: 'Anything' } }],
+    ['with status loading', { props: { ...props, items: [], status: 'loading' as const } }],
+    ['with clear', { props: { ...props, clear: true, modelValue: 'backlog' } }],
+    ['with clear and clearIcon', { props: { ...props, clear: true, clearIcon: 'i-lucide-x', modelValue: 'backlog' } }],
+    ['with clear and no value', { props: { ...props, clear: true } }],
+    ['with valueIcon', { props: { ...props, valueIcon: true, modelValue: 'backlog' } }],
+    ['with inputInContent', { props: { ...props, inputInContent: true, placeholder: 'Select a status' } }],
+    ['with inputInContent and modelValue', { props: { ...props, inputInContent: true, modelValue: 'backlog', clear: true } }],
+    ['with inputInContent and multiple', { props: { ...props, inputInContent: { placeholder: 'Find...', icon: 'i-lucide-search' }, multiple: true, modelValue: ['backlog', 'todo'] } }],
+    ['with html autocomplete attribute', { props, attrs: { autocomplete: 'country' } }],
     ['with icon', { props: { icon: 'i-lucide-search' } }],
     ['with leading and icon', { props: { leading: true, icon: 'i-lucide-arrow-left' } }],
     ['with leadingIcon', { props: { leadingIcon: 'i-lucide-arrow-left' } }],
@@ -75,77 +103,182 @@ describe('Combobox', () => {
     ['with loading', { props: { loading: true } }],
     ['with loading and avatar', { props: { loading: true, avatar: { src: 'https://github.com/benjamincanac.png' } } }],
     ['with loading trailing', { props: { loading: true, trailing: true } }],
-    ['with loading trailing and avatar', { props: { loading: true, trailing: true, avatar: { src: 'https://github.com/benjamincanac.png' } } }],
     ['with loadingIcon', { props: { loading: true, loadingIcon: 'i-lucide-loader' } }],
-    ['with trailingIcon', { props: { ...props, trailingIcon: 'i-lucide-chevron-down' } }],
-    ['with selectedIcon', { props: { ...props, selectedIcon: 'i-lucide-check' } }],
-    ['with clear', { props: { ...props, clear: true, modelValue: items[0] } }],
-    ['with clear and clearIcon', { props: { ...props, clear: true, clearIcon: 'i-lucide-x', modelValue: items[0] } }],
+    ['with selectedIcon', { props: { ...props, modelValue: 'backlog', selectedIcon: 'i-lucide-check-check' } }],
     ['with arrow', { props: { ...props, arrow: true } }],
+    ['with content', { props: { ...props, content: { side: 'top' as const, align: 'end' as const, sideOffset: 4 } } }],
     ['with virtualize', { props: { ...props, virtualize: true } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { ...props, variant, highlight: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant, color: 'neutral' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { ...props, variant, color: 'neutral', highlight: true } }]),
+    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, multiple: true, clear: true, modelValue: ['backlog'] } }]),
+    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant } }]),
+    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true } }]),
+    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral' } }]),
+    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true } }]),
     ['with ariaLabel', { props, attrs: { 'aria-label': 'Aria label' } }],
-    ['with as', { props: { ...props, as: 'section' } }],
-    ['with class', { props: { ...props, class: 'absolute' } }],
-    ['with ui', { props: { ...props, ui: { group: 'p-2' } } }],
+    ['with class', { props: { ...props, class: 'w-48' } }],
+    ['with ui', { props: { ...props, ui: { input: 'font-mono', list: 'p-2' } } }],
     // Slots
-    ['with leading slot', { slots: { leading: () => 'Leading slot' } }],
-    ['with default slot', { slots: { default: () => 'Default slot' } }],
-    ['with trailing slot', { slots: { trailing: () => 'Trailing slot' } }],
+    ['with leading slot', { props, slots: { leading: () => 'Leading slot' } }],
+    ['with default slot', { props, slots: { default: () => 'Default slot' } }],
+    ['with trailing slot', { props, slots: { trailing: () => 'Trailing slot' } }],
     ['with item slot', { props, slots: { item: () => 'Item slot' } }],
     ['with item-leading slot', { props, slots: { 'item-leading': () => 'Item leading slot' } }],
     ['with item-label slot', { props, slots: { 'item-label': () => 'Item label slot' } }],
     ['with item-description slot', { props: { ...props, items: itemsWithDescription }, slots: { 'item-description': () => 'Item description slot' } }],
     ['with item-trailing slot', { props, slots: { 'item-trailing': () => 'Item trailing slot' } }],
-    ['with create-item-label slot', { props: { ...props, searchTerm: 'New value', createItem: true }, slots: { 'create-item-label': () => 'Create item slot' } }]
+    ['with chip-text slot', { props: { ...props, multiple: true, modelValue: ['backlog'] }, slots: { 'chip-text': () => 'Chip text slot' } }],
+    ['with chip-remove slot', { props: { ...props, multiple: true, modelValue: ['backlog'] }, slots: { 'chip-remove': () => 'Chip remove slot' } }],
+    ['with chips-overflow slot', { props: { ...props, multiple: true, chipsOverflow: true, modelValue: ['backlog'] }, slots: { 'chips-overflow': () => 'Chips overflow slot' } }],
+    ['with select-all slot', { props: { ...props, multiple: true, selectAll: true }, slots: { 'select-all': () => 'Select all slot' } }],
+    ['with create slot', { props: { ...props, multiple: true, create: true, query: 'New' }, slots: { create: () => 'Create slot' } }],
+    ['with empty slot', { props: { ...props, query: 'zz' }, slots: { empty: () => 'Empty slot' } }],
+    ['with status slot', { props, slots: { status: () => 'Status slot' } }],
+    ['with content-top slot', { props, slots: { 'content-top': () => 'Content top slot' } }],
+    ['with content-bottom slot', { props, slots: { 'content-bottom': () => 'Content bottom slot' } }]
   ])
 
-  renderEach(
-    Combobox,
-    [
-      ['with .trim modifier', { props: { modelModifiers: { trim: true } } }, { input: 'input  ', expected: 'input' }],
-      ['with .number modifier', { props: { modelModifiers: { number: true } } }, { input: '42', expected: 42 }],
-      ['with .nullable modifier', { props: { modelModifiers: { nullable: true } } }, { input: null, expected: null }],
-      ['with .optional modifier', { props: { modelModifiers: { optional: true } } }, { input: undefined, expected: undefined }]
-    ],
-    '%s works',
-    async (_, options, spec) => {
-      const wrapper = mount(Combobox, {
-        ...options
-      })
+  // Chooses an option the way a pointer does
+  async function choose(wrapper: ReturnType<typeof mount>, index: number) {
+    await wrapper.findAll('[data-slot="combobox-item"]')[index]!.trigger('click')
+    await flushPromises()
+  }
 
-      const input = wrapper.findComponent({ name: 'ComboboxRoot' })
-      await input.setValue(spec.input)
+  function mountOpen(options: Record<string, any> = {}) {
+    return mount(Combobox, { attachTo: document.body, ...options, props: { items, defaultOpen: true, ...options.props }, attrs: { 'aria-label': 'Status', ...options.attrs } })
+  }
 
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[spec.expected]] })
-    }
-  )
+  // UI SDK's hidden form inputs are inputs too
+  const input = '[data-slot="combobox-input"]'
 
-  it('with trailing false should not render trailing section', () => {
-    const wrapper = mount(Combobox, {
-      props: {
-        ...props,
-        trailing: false
-      }
+  function options(wrapper: ReturnType<typeof mount>) {
+    return wrapper.findAll('[data-slot="combobox-item"]').map(option => option.text())
+  }
+
+  // UI SDK's root renders a bare content of its own when it doesn't find ours among its children
+  describe('content', () => {
+    test('renders once on the first render', () => {
+      const wrapper = mountOpen()
+
+      expect(document.body.querySelectorAll('[data-slot="combobox-content"]')).toHaveLength(1)
+      wrapper.unmount()
     })
 
-    expect(wrapper.find('[data-slot="combobox-trailing"]').exists()).toBe(false)
+    test('renders once on the first render with inputInContent', () => {
+      const wrapper = mountOpen({ props: { inputInContent: true } })
+
+      expect(document.body.querySelectorAll('[data-slot="combobox-content"]')).toHaveLength(1)
+      expect(document.body.querySelectorAll('[data-slot="combobox-input"]')).toHaveLength(1)
+      wrapper.unmount()
+    })
+
+    test.each([{}, { multiple: true }, { inputInContent: true }])('renders once on the server with %o', async (props) => {
+      const html = await renderToString(createSSRApp({ render: () => h(Combobox as any, { items, 'defaultOpen': true, 'aria-label': 'Status', ...props }) }))
+
+      expect(html.match(/data-slot="combobox-content"/g)).toHaveLength(1)
+    })
+  })
+
+  describe('data-slot', () => {
+    test('follows the UI SDK parts, with ours as `combobox-<key>`', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, chipsOverflow: true, selectAll: true, create: true, defaultQuery: 'New', filter: false, clear: true, arrow: true, icon: 'i-lucide-search', defaultValue: ['backlog'], items: [...groups, { label: 'Other', value: 'other', description: 'Description' }] }, slots: { status: () => 'Status' } })
+      await flushPromises()
+
+      const slots = new Set(wrapper.findAll('[data-slot]').map(element => element.attributes('data-slot')))
+
+      expect([...slots].sort()).toEqual([
+        'combobox',
+        'combobox-arrow',
+        'combobox-chip',
+        'combobox-chip-remove',
+        'combobox-chip-remove-icon',
+        'combobox-chip-text',
+        'combobox-chips',
+        'combobox-chips-overflow',
+        'combobox-clear',
+        'combobox-clear-icon',
+        'combobox-content',
+        'combobox-create',
+        'combobox-empty',
+        'combobox-form-input',
+        'combobox-group',
+        'combobox-group-label',
+        'combobox-input',
+        'combobox-item',
+        'combobox-item-description',
+        'combobox-item-icon',
+        'combobox-item-indicator',
+        'combobox-item-text',
+        'combobox-item-trailing',
+        'combobox-item-wrapper',
+        'combobox-leading',
+        'combobox-leading-icon',
+        'combobox-list',
+        'combobox-select-all',
+        'combobox-select-all-icon',
+        'combobox-separator',
+        'combobox-status',
+        'combobox-trailing-icon',
+        'combobox-trigger',
+        'combobox-value-input'
+      ])
+
+      wrapper.unmount()
+    })
+
+    test('with inputInContent, the trigger shows the value and the input sits in the content', async () => {
+      const wrapper = mountOpen({ props: { inputInContent: { icon: 'i-lucide-search' }, defaultValue: 'backlog' } })
+      await flushPromises()
+
+      const trigger = wrapper.find('[data-slot="combobox"] > [data-slot="combobox-trigger"]')
+      expect(trigger.find('[data-slot="combobox-value"]').text()).toBe('Backlog')
+      expect(wrapper.find('[data-slot="combobox-content"] [data-slot="combobox-input-group"] [data-slot="combobox-input"]').exists()).toBe(true)
+      expect(wrapper.find('[data-slot="combobox-content"] [data-slot="combobox-input-icon"]').exists()).toBe(true)
+      expect(wrapper.find('[data-slot="combobox-chips"]').exists()).toBe(false)
+
+      wrapper.unmount()
+    })
+
+    test('`class` lands on the root and the other attributes on the input', () => {
+      const wrapper = mount(Combobox, { props: { items, class: 'w-48' }, attrs: { 'aria-label': 'Status', 'data-agent-confirm': '', 'autocomplete': 'country' } })
+
+      expect(wrapper.find('[data-slot="combobox"]').classes()).toContain('w-48')
+      expect(wrapper.find('[data-slot="combobox-input"]').attributes()).toMatchObject({ 'aria-label': 'Status', 'data-agent-confirm': '', 'autocomplete': 'country' })
+      expect(wrapper.find('[data-slot="combobox-input"]').classes()).not.toContain('w-48')
+    })
+
+    test('with inputInContent, the attributes land on the trigger', () => {
+      const wrapper = mount(Combobox, { props: { items, inputInContent: true, class: 'w-48' }, attrs: { 'aria-label': 'Status' } })
+
+      expect(wrapper.find('[data-slot="combobox"]').classes()).toContain('w-48')
+      expect(wrapper.find('[data-slot="combobox-trigger"]').attributes('aria-label')).toBe('Status')
+    })
+  })
+
+  it('with trailing false should not render the trigger', () => {
+    const wrapper = mount(Combobox, { props: { ...props, trailing: false } })
+
+    expect(wrapper.find('[data-slot="combobox-trigger"]').exists()).toBe(false)
     expect(wrapper.find('[data-slot="combobox-trailing-icon"]').exists()).toBe(false)
   })
 
-  describe('`item` slot prop', () => {
-    const triggerSlots = ['leading', 'default', 'trailing'] as const
+  // The box has the rounding, from its own position in the group: UI SDK's hidden form controls come after it
+  it('rounds its corners inside a FieldGroup', async () => {
+    const wrapper = await mountSuspended({
+      components: { UFieldGroup, UButton, UCombobox: Combobox },
+      template: `<UFieldGroup><UButton label="Button" /><UCombobox multiple aria-label="Status" /></UFieldGroup>`
+    })
 
-    function renderTriggerSlots(mountProps: Record<string, any>) {
+    expect(wrapper.get('div[data-slot="combobox"]').classes()).toContain('not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-s-none')
+  })
+
+  describe('`item` slot prop', () => {
+    const boxSlots = ['leading', 'default', 'trailing'] as const
+
+    function renderBoxSlots(mountProps: Record<string, any>) {
       const received: Record<string, unknown> = {}
 
       mount(Combobox, {
         props: { items, ...mountProps },
-        slots: Object.fromEntries(triggerSlots.map(name => [name, (slotProps: any) => {
+        slots: Object.fromEntries(boxSlots.map(name => [name, (slotProps: any) => {
           received[name] = slotProps.item
           return ''
         }]))
@@ -155,333 +288,764 @@ describe('Combobox', () => {
     }
 
     test.each([
-      ['with valueKey', { valueKey: 'value', modelValue: 'todo' }, items[1]],
-      ['with object modelValue', { modelValue: items[1] }, items[1]],
-      ['with by and a copied object', { by: 'value', modelValue: { ...items[1] } }, items[1]],
-      ['with object modelValue missing from items', { items: [], modelValue: items[1] }, items[1]],
-      ['with valueKey and modelValue missing from items', { items: [], valueKey: 'value', modelValue: 'todo' }, undefined],
+      ['with modelValue', { modelValue: 'todo' }, items[1]],
+      ['with defaultValue', { defaultValue: 'todo' }, items[1]],
       ['without modelValue', {}, undefined],
-      ['with multiple and valueKey', { multiple: true, valueKey: 'value', modelValue: ['backlog', 'done'] }, [items[0], items[3]]],
-      ['with multiple and no selection', { multiple: true, valueKey: 'value', modelValue: [] }, []],
-      ['with autocomplete mode', { mode: 'autocomplete', valueKey: 'value', modelValue: 'todo' }, undefined],
-      ['with autocomplete mode and multiple', { mode: 'autocomplete', multiple: true, valueKey: 'value', modelValue: 'todo' }, []]
+      ['with a value missing from items', { modelValue: 'missing' }, undefined],
+      ['with multiple', { multiple: true, modelValue: ['backlog', 'done'] }, [items[0], items[3]]],
+      ['with multiple and no selection', { multiple: true, modelValue: [] }, []],
+      ['with a string item', { items: ['Apple', 'Banana'], modelValue: 'Banana' }, { value: 'Banana', label: 'Banana' }]
     ])('%s', (_, mountProps, expected) => {
-      expect(renderTriggerSlots(mountProps)).toStrictEqual({ leading: expected, default: expected, trailing: expected })
+      expect(renderBoxSlots(mountProps)).toStrictEqual({ leading: expected, default: expected, trailing: expected })
     })
 
     test('finds the item inside groups', () => {
-      expect(renderTriggerSlots({ items: [[{ label: 'Status', type: 'label' }, ...items.slice(0, 2)], items.slice(2)], valueKey: 'value', modelValue: 'done' }).default).toStrictEqual(items[3])
+      expect(renderBoxSlots({ items: groups, modelValue: 'done' }).default).toStrictEqual(items[3])
+    })
+
+    test('finds an object value with itemToValue', () => {
+      const users = [{ label: 'Ada', value: { id: 1 } }, { label: 'Bo', value: { id: 2 } }]
+
+      expect(renderBoxSlots({ items: users, itemToValue: (value: { id: number }) => String(value.id), modelValue: { id: 2 } }).default).toStrictEqual(users[1])
+    })
+
+    test('follows an uncontrolled choice, with the labels and the open state', async () => {
+      let received: any
+      const wrapper = mountOpen({ slots: { default: (slotProps: any) => {
+        received = slotProps
+        return ''
+      } } })
+      await flushPromises()
+
+      expect(received.open).toBe(true)
+
+      await choose(wrapper, 3)
+
+      expect(received.item).toStrictEqual(items[3])
+      expect(received.modelValue).toBe('done')
+      expect(received.labels).toEqual(['Done'])
+      expect(received.open).toBe(false)
+      wrapper.unmount()
     })
   })
 
-  // The box has the rounding in every mode, from its own position in the group.
-  it('with multiple rounds its corners inside a FieldGroup', async () => {
-    const wrapper = await mountSuspended({
-      components: { UFieldGroup, UButton, UCombobox: Combobox },
-      template: `<UFieldGroup><UButton label="Button" /><UCombobox multiple /></UFieldGroup>`
+  describe('item slots', () => {
+    test('receive the item as an object, its index, `selected` and the matched segments', async () => {
+      const received: any[] = []
+      const wrapper = mountOpen({ props: { items: ['Apple', 'Banana'], defaultValue: 'Banana' }, slots: { 'item-label': (slotProps: any) => {
+        received.push(slotProps)
+        return slotProps.item.label
+      } } })
+      await flushPromises()
+
+      expect(received.slice(-2).map(({ segments, ...rest }) => rest)).toEqual([
+        { item: { value: 'Apple', label: 'Apple' }, index: 0, selected: false },
+        { item: { value: 'Banana', label: 'Banana' }, index: 1, selected: true }
+      ])
+      expect(Array.isArray(received.at(-1).segments)).toBe(true)
+      wrapper.unmount()
     })
 
-    expect(wrapper.get('div[data-slot="combobox"]').classes()).toContain('not-only:last:rounded-s-none')
-  })
+    test('receive `maxReached` once `maxSelected` is reached', async () => {
+      const received: Record<string, boolean> = {}
+      const wrapper = mountOpen({ props: { multiple: true, maxSelected: 1, defaultValue: ['backlog'] }, slots: { 'item-trailing': (slotProps: any) => {
+        received[slotProps.item.value] = slotProps.maxReached
+        return ''
+      } } })
+      await flushPromises()
 
-  it('with autocomplete mode ignores multiple', () => {
-    const autocomplete = mount(Combobox, { props: { items, mode: 'autocomplete' as const } })
-    const withMultiple = mount(Combobox, { props: { items, mode: 'autocomplete' as const, multiple: true } })
-
-    expect(withMultiple.html()).toBe(autocomplete.html())
-  })
-
-  it('keeps the content mounted when closed with unmountOnHide false', async () => {
-    const wrapper = await mountSuspended(Combobox, { props: { items, portal: false, unmountOnHide: false } })
-
-    expect(wrapper.findAll('[data-slot="combobox-item"]')).toHaveLength(items.length)
-  })
-
-  it('does not select the highlighted item again on enter while closed with unmountOnHide false', async () => {
-    const wrapper = mount(Combobox, { attachTo: document.body, props: { items: ['Option 1', 'Option 2'], portal: false, unmountOnHide: false } })
-
-    await flushPromises()
-
-    const input = wrapper.find('input')
-    await input.trigger('keydown', { key: 'ArrowDown' })
-    await flushPromises()
-    expect(wrapper.find('[data-highlighted]').exists()).toBe(true)
-
-    await input.trigger('keydown', { key: 'Escape' })
-    await flushPromises()
-    expect(input.attributes('aria-expanded')).toBe('false')
-
-    await input.trigger('keydown', { key: 'Enter' })
-    await flushPromises()
-
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-
-    wrapper.unmount()
+      expect(received).toMatchObject({ backlog: false, todo: true })
+      expect(wrapper.findAll('[data-slot="combobox-item"]')[1]!.attributes('data-disabled')).toBeDefined()
+      wrapper.unmount()
+    })
   })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Combobox, {
       props: {
-        items,
-        modelValue: items[0],
-        placeholder: 'Select an item',
-        icon: 'i-lucide-search',
-        trailingIcon: 'i-lucide-chevron-down',
-        required: true
+        ...props,
+        modelValue: 'backlog',
+        required: true,
+        clear: true,
+        avatar: {
+          src: 'https://github.com/benjamincanac.png',
+          alt: 'Benjamin Canac'
+        }
+      },
+      attrs: {
+        'aria-label': 'Select an item'
       }
     })
 
-    expect(await axe(wrapper.element)).toHaveNoViolations()
+    expect(await axe(wrapper.html())).toHaveNoViolations()
   })
 
-  describe('emits', () => {
-    test('update:modelValue event', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'] } })
-      const input = wrapper.findComponent({ name: 'ComboboxRoot' })
-      await input.setValue('Option 1')
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [['Option 1']] })
+  it('passes accessibility tests with multiple', async () => {
+    const wrapper = await mountSuspended(Combobox, {
+      props: { ...props, multiple: true, selectAll: true, modelValue: ['backlog', 'todo'] },
+      attrs: { 'aria-label': 'Select items' }
     })
 
-    test('change event', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'] } })
-      const input = wrapper.findComponent({ name: 'ComboboxRoot' })
-      await input.setValue('Option 1')
-      expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
-    })
+    expect(await axe(wrapper.html())).toHaveNoViolations()
+  })
 
-    test('blur event', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'] } })
-      const input = wrapper.findComponent({ name: 'ComboboxRoot' })
-      await input.vm.$emit('update:open', false)
-      expect(wrapper.emitted()).toMatchObject({ blur: [[{ type: 'blur' }]] })
-    })
+  describe('it should display correct label', () => {
+    function inputValue(mountProps: Record<string, any>) {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, ...mountProps }, attrs: { 'aria-label': 'Status' } })
+      const value = (wrapper.find(input).element as HTMLInputElement).value
+      wrapper.unmount()
+      return value
+    }
 
-    test('remove-tag event', async () => {
-      const wrapper = mount(Combobox, { props: { modelValue: ['Option 1'], items: ['Option 1', 'Option 2'], multiple: true } })
-      const input = wrapper.findComponent({ name: 'TagsInputRoot' })
-      await input.vm.$emit('remove-tag', 'Option 1')
-      expect(wrapper.emitted()).toMatchObject({ 'remove-tag': [['Option 1']] })
-    })
+    test.each([null, undefined])('empty model value %s shows the placeholder', (modelValue) => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, modelValue, placeholder: 'Search...' }, attrs: { 'aria-label': 'Status' } })
 
-    test('update:modelValue event with autocomplete', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'], mode: 'autocomplete' as const } })
-      const input = wrapper.findComponent({ name: 'AutocompleteRoot' })
-      await input.setValue('Option 1')
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [['Option 1']] })
-    })
-
-    test('change event with autocomplete', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'], mode: 'autocomplete' as const } })
-      const input = wrapper.findComponent({ name: 'AutocompleteRoot' })
-      await input.setValue('Option 1')
-      expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
-    })
-
-    test('searchTerm syncs when parent updates modelValue in autocomplete mode', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'], mode: 'autocomplete' as const, modelValue: 'Option 1' } })
-
-      await wrapper.setProps({ modelValue: 'Option 2' })
-
-      const emissions = wrapper.emitted('update:searchTerm')
-      expect(emissions).toBeTruthy()
-      expect(emissions![emissions!.length - 1]).toEqual(['Option 2'])
-    })
-
-    test('searchTerm ignores the label when parent updates modelValue', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'], modelValue: 'Option 1' } })
-      await flushPromises()
-
-      await wrapper.setProps({ modelValue: 'Option 2' })
-      await flushPromises()
-
-      expect(wrapper.emitted('update:searchTerm')?.flat() ?? []).not.toContain('Option 2')
-    })
-
-    test('searchTerm ignores the label after selecting without v-model', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'], defaultValue: 'Option 1', resetSearchTermOnBlur: false, defaultOpen: true, portal: false }, attachTo: document.body })
-      await flushPromises()
-
-      await wrapper.findAll('[role="option"]')[1]!.trigger('click')
-      await flushPromises()
-
-      expect(wrapper.emitted('update:searchTerm')?.flat() ?? []).not.toContain('Option 2')
-
+      expect((wrapper.find(input).element as HTMLInputElement).value).toBe('')
+      expect(wrapper.find(input).attributes('placeholder')).toBe('Search...')
       wrapper.unmount()
     })
 
-    test('searchTerm follows typing the selected label in a menu that starts open', async () => {
-      const wrapper = mount(Combobox, { props: { items: ['Option 1', 'Option 2'], modelValue: 'Option 2', defaultOpen: true, portal: false } })
+    test('with a value', () => {
+      expect(inputValue({ modelValue: 'todo' })).toBe('Todo')
+    })
+
+    test('with string items', () => {
+      expect(inputValue({ items: ['Apple', 'Banana', 'Cherry'], modelValue: 'Banana' })).toBe('Banana')
+    })
+
+    test('with a number value', () => {
+      expect(inputValue({ items: [{ label: 'John Doe', value: 0 }, { label: 'John Lennon', value: 1 }], modelValue: 0 })).toBe('John Doe')
+    })
+
+    test('with itemToLabel, for a value missing from items', () => {
+      expect(inputValue({ items: [], modelValue: 'fr', itemToLabel: (value: string) => value.toUpperCase() })).toBe('FR')
+    })
+
+    test('with multiple, the values are chips and the input is empty', () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, multiple: true, modelValue: ['backlog', 'done'] }, attrs: { 'aria-label': 'Status' } })
+
+      expect(wrapper.findAll('[data-slot="combobox-chip"]').map(chip => chip.text())).toEqual(['Backlog', 'Done'])
+      expect((wrapper.find(input).element as HTMLInputElement).value).toBe('')
+      wrapper.unmount()
+    })
+
+    test('with inputInContent and multiple, the trigger joins the labels', () => {
+      const wrapper = mount(Combobox, { props: { items, inputInContent: true, multiple: true, modelValue: ['backlog', 'done'] }, attrs: { 'aria-label': 'Status' } })
+
+      expect(wrapper.find('[data-slot="combobox-value"]').text()).toBe('Backlog, Done')
+    })
+
+    test('with inputInContent and no value, the trigger shows the placeholder', () => {
+      const wrapper = mount(Combobox, { props: { items, inputInContent: true, placeholder: 'Select a status' }, attrs: { 'aria-label': 'Status' } })
+
+      expect(wrapper.find('[data-slot="combobox-value"]').text()).toBe('Select a status')
+      expect(wrapper.find('[data-slot="combobox-value"]').attributes('data-placeholder')).toBeDefined()
+    })
+  })
+
+  describe('emits', () => {
+    test('update:modelValue and valueChange with its reason', async () => {
+      const wrapper = mountOpen()
       await flushPromises()
 
-      const input = wrapper.find('input')
-      await input.setValue('Option ')
-      await input.setValue('Option 2')
+      await choose(wrapper, 1)
 
-      expect(wrapper.emitted('update:searchTerm')?.at(-1)).toEqual(['Option 2'])
+      expect(wrapper.emitted('update:modelValue')).toEqual([['todo']])
+      expect(wrapper.emitted('valueChange')![0]![0]).toBe('todo')
+      expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('item-press')
+      wrapper.unmount()
+    })
+
+    test('choosing writes the label in the input and closes the list', async () => {
+      const wrapper = mountOpen()
+      await flushPromises()
+
+      await choose(wrapper, 1)
+
+      expect((wrapper.find(input).element as HTMLInputElement).value).toBe('Todo')
+      expect(wrapper.emitted('update:query')!.at(-1)).toEqual(['Todo'])
+      expect(wrapper.emitted('update:open')).toEqual([[false]])
+      expect((wrapper.emitted('openChange')![0]![1] as any).reason).toBe('item-press')
+      wrapper.unmount()
+    })
+
+    test('a canceled valueChange keeps the value', async () => {
+      const wrapper = mountOpen({ props: { onValueChange: (_: unknown, details: any) => details.cancel() } })
+      await flushPromises()
+
+      await choose(wrapper, 1)
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect(wrapper.emitted('change')).toBeUndefined()
+      wrapper.unmount()
+    })
+
+    test('multiple toggles values, keeps the list open and empties the input', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, defaultValue: ['backlog'] } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('to')
+      await flushPromises()
+      await choose(wrapper, 0)
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['backlog', 'todo']]])
+      expect((wrapper.find(input).element as HTMLInputElement).value).toBe('')
+      expect(wrapper.find(input).attributes('aria-expanded')).toBe('true')
+      wrapper.unmount()
+    })
+
+    test('with keepQuery, the input keeps its text after a choice', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, keepQuery: true } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('to')
+      await flushPromises()
+      await choose(wrapper, 0)
+
+      expect((wrapper.find(input).element as HTMLInputElement).value).toBe('to')
+      wrapper.unmount()
+    })
+
+    test('change event', async () => {
+      const wrapper = mountOpen()
+      await flushPromises()
+
+      await choose(wrapper, 1)
+
+      expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
+      wrapper.unmount()
+    })
+
+    test('focus and blur events follow the input', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find(input).trigger('focus')
+      await wrapper.find(input).trigger('blur')
+
+      expect(wrapper.emitted()).toMatchObject({ focus: [[{ type: 'focus' }]], blur: [[{ type: 'blur' }]] })
+      wrapper.unmount()
+    })
+
+    test('typing emits update:query and queryChange, and opens the list', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find(input).setValue('do')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:query')).toEqual([['do']])
+      expect((wrapper.emitted('queryChange')![0]![1] as any).reason).toBe('input-change')
+      expect(wrapper.emitted('update:open')).toEqual([[true]])
+      expect(options(wrapper)).toEqual(['Todo', 'Done'])
+      wrapper.unmount()
+    })
+
+    test('removing a chip emits valueChange with the reason remove-press', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, multiple: true, defaultValue: ['backlog', 'todo'] }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find('[data-slot="combobox-chip-remove"]').trigger('click')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['todo']]])
+      expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('remove-press')
+      wrapper.unmount()
+    })
+
+    test.each([
+      ['with .number modifier', { number: true }, ['1', '2'], 2],
+      ['with .trim modifier', { trim: true }, [' a ', ' b '], 'b']
+    ])('%s', async (_, modelModifiers, values, expected) => {
+      const wrapper = mountOpen({ props: { items: values.map(value => ({ value, label: value })), modelModifiers } })
+      await flushPromises()
+
+      await choose(wrapper, 1)
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[expected]])
+      wrapper.unmount()
+    })
+
+    test('with .optional modifier, clearing emits undefined', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, clear: true, defaultValue: 'todo', modelModifiers: { optional: true } }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find('[data-slot="combobox-clear"]').trigger('click')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[undefined]])
+      wrapper.unmount()
+    })
+  })
+
+  describe('filter', () => {
+    test('matches keywords', async () => {
+      const wrapper = mountOpen({ props: { items: [{ label: 'Pro', value: 'pro', keywords: ['team'] }, { label: 'Free', value: 'free' }] } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('team')
+      await flushPromises()
+
+      expect(options(wrapper)).toEqual(['Pro'])
+      wrapper.unmount()
+    })
+
+    test('startsWith only keeps the labels that start with the text', async () => {
+      const wrapper = mountOpen({ props: { filter: 'startsWith' } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('do')
+      await flushPromises()
+
+      expect(options(wrapper)).toEqual(['Done'])
+      wrapper.unmount()
+    })
+
+    test('shows the empty message when nothing matches', async () => {
+      const wrapper = mountOpen()
+      await flushPromises()
+
+      await wrapper.find(input).setValue('zz')
+      await flushPromises()
+
+      expect(options(wrapper)).toHaveLength(0)
+      expect(wrapper.find('[data-slot="combobox-empty"]').text()).toBe('No matching data')
+      wrapper.unmount()
+    })
+
+    test('hides the groups with no match', async () => {
+      const wrapper = mountOpen({ props: { items: groups } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('done')
+      await flushPromises()
+
+      expect(wrapper.findAll('[data-slot="combobox-group-label"]').map(label => label.text())).toEqual(['Closed'])
+      expect(wrapper.find('[data-slot="combobox-separator"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('keeps every item with filter false', async () => {
+      const wrapper = mountOpen({ props: { filter: false } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('zz')
+      await flushPromises()
+
+      expect(options(wrapper)).toHaveLength(items.length)
+      wrapper.unmount()
+    })
+
+    test('emptyItems show while the input is empty', async () => {
+      const wrapper = mountOpen({ props: { emptyItems: [{ type: 'group', label: 'Recent', items: [items[3]] }] } })
+      await flushPromises()
+
+      expect(options(wrapper)).toEqual(['Done'])
+
+      await wrapper.find(input).setValue('o')
+      await flushPromises()
+
+      expect(options(wrapper).length).toBeGreaterThan(1)
+      wrapper.unmount()
     })
   })
 
   describe('clear', () => {
-    it('does not render the clear button when disabled', () => {
-      const wrapper = mount(Combobox, { props: { items, modelValue: items[0]!, clear: true, disabled: true } })
+    it('does not render the clear button without a value', () => {
+      const wrapper = mount(Combobox, { props: { items, clear: true } })
 
-      expect(wrapper.find('[data-slot="combobox-trailing"] [data-slot="button"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="combobox-clear"]').exists()).toBe(false)
     })
 
-    it('renders the clear button when not disabled', () => {
-      const wrapper = mount(Combobox, { props: { items, modelValue: items[0]!, clear: true } })
+    it('does not render the clear button when disabled or read only', () => {
+      const disabled = mount(Combobox, { props: { items, modelValue: 'backlog', clear: true, disabled: true } })
+      const readOnly = mount(Combobox, { props: { items, modelValue: 'backlog', clear: true, readOnly: true } })
 
-      expect(wrapper.find('[data-slot="combobox-trailing"] [data-slot="button"]').exists()).toBe(true)
+      expect(disabled.find('[data-slot="combobox-clear"]').exists()).toBe(false)
+      expect(readOnly.find('[data-slot="combobox-clear"]').exists()).toBe(false)
+    })
+
+    it('stays in the page with keepMounted', () => {
+      const wrapper = mount(Combobox, { props: { items, clear: { keepMounted: true } } })
+
+      expect(wrapper.find('[data-slot="combobox-clear"]').exists()).toBe(true)
+    })
+
+    it('sits in the box, named, and clears to null', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, defaultValue: 'backlog', clear: true }, attrs: { 'aria-label': 'Status' } })
+      const clear = wrapper.find('[data-slot="combobox-clear"]')
+
+      expect(clear.element.parentElement).toBe(wrapper.find('[data-slot="combobox"]').element)
+      expect(clear.attributes('aria-label')).toBe('Clear')
+
+      await clear.trigger('click')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
+      expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('clear-press')
+      expect((wrapper.find(input).element as HTMLInputElement).value).toBe('')
+      expect(wrapper.find('[data-slot="combobox-clear"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    it('clears to an empty array with multiple', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, multiple: true, defaultValue: ['backlog', 'todo'], clear: true }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find('[data-slot="combobox-clear"]').trigger('click')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[[]]])
+      wrapper.unmount()
     })
   })
 
-  describe('create-item', () => {
-    // With `create-item`, the create item is always registered so reka-ui's collection
-    // never goes from empty to non-empty, leaving the highlight stale when async items load.
-    test('re-highlights first item when items change while open', async () => {
-      const wrapper = mount(Combobox, {
-        attachTo: document.body,
-        props: {
-          open: true,
-          portal: false,
-          ignoreFilter: true,
-          createItem: 'always',
-          multiple: true,
-          items: []
-        }
+  describe('create', () => {
+    test('is not rendered by default', async () => {
+      const wrapper = mountOpen({ props: { defaultQuery: 'New' } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="combobox-create"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('shows while the text matches no label exactly, and runs onCreate with the text', async () => {
+      const onCreate = vi.fn()
+      const wrapper = mountOpen({ props: { create: true, onCreate } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('Tod')
+      await flushPromises()
+      const create = wrapper.find('[data-slot="combobox-create"]')
+
+      expect(create.text()).toBe('Create "Tod"')
+      expect(create.attributes('role')).toBe('option')
+
+      await create.trigger('click')
+      await flushPromises()
+
+      expect(onCreate).toHaveBeenCalledWith('Tod')
+      // Creating doesn't select anything by itself
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+      wrapper.unmount()
+    })
+
+    test('hides when the text is the label of an item', async () => {
+      const wrapper = mountOpen({ props: { create: true } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('Todo')
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="combobox-create"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('waits for minLength', async () => {
+      const wrapper = mountOpen({ props: { create: { minLength: 3 } } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('zz')
+      await flushPromises()
+      expect(wrapper.find('[data-slot="combobox-create"]').exists()).toBe(false)
+
+      await wrapper.find(input).setValue('zzz')
+      await flushPromises()
+      expect(wrapper.find('[data-slot="combobox-create"]').exists()).toBe(true)
+      wrapper.unmount()
+    })
+
+    test('is pending while the Promise of onCreate runs, and hands its error to the slot', async () => {
+      let reject!: (error: Error) => void
+      const errors: unknown[] = []
+      const wrapper = mountOpen({
+        props: { create: true, onCreate: () => new Promise((_, fail) => reject = fail) },
+        slots: { create: (slotProps: any) => {
+          errors.push(slotProps.error)
+          return slotProps.pending ? 'Pending' : 'Create'
+        } }
       })
-
-      const root = wrapper.findComponent({ name: 'ComboboxRoot' })
-      // Track open state (the watcher only re-highlights while the menu is open)
-      await root.vm.$emit('update:open', true)
       await flushPromises()
 
-      // `searchTerm` is reset on mount, so set it afterwards to render the create item.
-      // It becomes the only (highlighted) item, mirroring the autocomplete bug.
-      await wrapper.setProps({ searchTerm: 'a' })
+      await wrapper.find(input).setValue('New')
+      await flushPromises()
+      await wrapper.find('[data-slot="combobox-create"]').trigger('click')
       await flushPromises()
 
-      // Items arrive asynchronously (e.g. fetched from a backend)
-      await wrapper.setProps({ items: ['Option 1', 'Option 2'] })
+      expect(wrapper.find('[data-slot="combobox-create"]').text()).toBe('Pending')
+      expect(wrapper.find('[data-slot="combobox-create"]').attributes('data-pending')).toBeDefined()
+
+      reject(new Error('Too long'))
       await flushPromises()
 
-      const highlighted = wrapper.find('[role="option"][data-highlighted]')
-      expect(highlighted.exists()).toBe(true)
-      expect(highlighted.text()).toContain('Option 1')
+      expect(wrapper.find('[data-slot="combobox-create"]').text()).toBe('Create')
+      expect((errors.at(-1) as Error).message).toBe('Too long')
+      wrapper.unmount()
+    })
 
+    test('sits at the top of the list with position top', async () => {
+      const wrapper = mountOpen({ props: { create: { position: 'top' } } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('o')
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="combobox-list"]').element.firstElementChild?.getAttribute('data-slot')).toBe('combobox-create')
       wrapper.unmount()
     })
   })
 
   describe('multiple', () => {
-    // reka-ui's `TagsInputInput` adds the search term as a tag on `Enter`, which renders a chip
-    // that is not part of the model since `TagsInputRoot` is controlled by the combobox.
-    test('does not add a tag on enter when the search term matches no item', async () => {
-      const wrapper = mount(Combobox, {
-        attachTo: document.body,
-        props: {
-          modelValue: ['Option 1'],
-          items: ['Option 1', 'Option 2'],
-          multiple: true,
-          portal: false
-        }
-      })
-
+    test('enter selects the highlighted item', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, items: ['Option 1', 'Option 2'] } })
       await flushPromises()
 
-      const input = wrapper.find('input')
-      await input.setValue('Option 3')
+      const field = wrapper.find(input)
+      await field.trigger('keydown', { key: 'ArrowDown' })
+      await field.trigger('keydown', { key: 'Enter' })
       await flushPromises()
 
-      await input.trigger('keydown', { key: 'Enter' })
-      await flushPromises()
-
-      expect(wrapper.findAll('[data-slot="combobox-tags-item"]')).toHaveLength(1)
-      expect(wrapper.emitted('update:modelValue')).toBeFalsy()
-
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['Option 1']]])
+      expect(wrapper.findAll('[data-slot="combobox-chip"]')).toHaveLength(1)
       wrapper.unmount()
     })
 
-    test('still selects the highlighted item on enter', async () => {
-      const wrapper = mount(Combobox, {
-        attachTo: document.body,
-        props: {
-          modelValue: ['Option 1'],
-          items: ['Option 1', 'Option 2'],
-          multiple: true,
-          portal: false
-        }
-      })
-
+    test('enter adds nothing when the text matches no item', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, items: ['Option 1', 'Option 2'] } })
       await flushPromises()
 
-      const input = wrapper.find('input')
-      await input.setValue('Option 2')
+      const field = wrapper.find(input)
+      await field.setValue('zz')
+      await flushPromises()
+      await field.trigger('keydown', { key: 'Enter' })
       await flushPromises()
 
-      await input.trigger('keydown', { key: 'Enter' })
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect(wrapper.findAll('[data-slot="combobox-chip"]')).toHaveLength(0)
+      wrapper.unmount()
+    })
+
+    test('with allowCustomValue, enter adds the text', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, allowCustomValue: true, items: ['Option 1', 'Option 2'] } })
       await flushPromises()
 
-      expect(wrapper.emitted('update:modelValue')).toMatchObject([[['Option 1', 'Option 2']]])
+      const field = wrapper.find(input)
+      await field.setValue('zz')
+      await flushPromises()
+      await field.trigger('keydown', { key: 'Enter' })
+      await flushPromises()
 
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['zz']]])
+      expect(wrapper.findAll('[data-slot="combobox-chip"]').map(chip => chip.text())).toEqual(['zz'])
+      wrapper.unmount()
+    })
+
+    test('backspace in the empty input removes the last chip', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, defaultValue: ['backlog', 'todo'] } })
+      await flushPromises()
+
+      await wrapper.find(input).trigger('keydown', { key: 'Backspace' })
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['backlog']]])
+      wrapper.unmount()
+    })
+
+    test('the remove button of a chip is named after its value', () => {
+      const wrapper = mount(Combobox, { props: { items, multiple: true, modelValue: ['backlog'] }, attrs: { 'aria-label': 'Status' } })
+
+      expect(wrapper.find('[data-slot="combobox-chip-remove"]').attributes('aria-label')).toBe('Remove Backlog')
+    })
+
+    test('select all selects every matching item, in the list or in its group', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, items: [{ type: 'group', label: 'Open', selectAll: true, items: items.slice(0, 2) }, ...items.slice(2)] } })
+      await flushPromises()
+      const [all, group] = wrapper.findAll('[data-slot="combobox-select-all"]')
+
+      expect(all!.text()).toBe('Select all')
+      expect(all!.attributes('role')).toBe('option')
+      expect(group!.element.parentElement).toBe(wrapper.find('[data-slot="combobox-group"]').element)
+
+      await group!.trigger('click')
+      await flushPromises()
+      expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual([['backlog', 'todo']])
+      expect(all!.attributes('aria-checked')).toBe('mixed')
+
+      await all!.trigger('click')
+      await flushPromises()
+      expect((wrapper.emitted('update:modelValue')!.at(-1)![0] as string[]).length).toBe(items.length)
+      expect(all!.attributes('aria-checked')).toBe('true')
+      wrapper.unmount()
+    })
+
+    test('select all is not rendered without multiple', async () => {
+      const wrapper = mountOpen({ props: { selectAll: true } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="combobox-select-all"]').exists()).toBe(false)
       wrapper.unmount()
     })
   })
 
-  describe('it should display correct label', () => {
-    test.each([null, undefined, ''])('falsy model value %s should display placeholder', (modelValue) => {
-      const wrapper = mount(Combobox, {
-        props: {
-          items,
-          modelValue,
-          placeholder: 'Select an item'
-        }
-      })
+  describe('allowCustomValue', () => {
+    test('enter with nothing highlighted takes the text as the value', async () => {
+      const wrapper = mountOpen({ props: { allowCustomValue: true } })
+      await flushPromises()
 
-      expect(wrapper.find('input').attributes('placeholder')).toBe('Select an item')
+      const field = wrapper.find(input)
+      await field.setValue('Astronaut')
+      await flushPromises()
+      await field.trigger('keydown', { key: 'Enter' })
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['Astronaut']])
+      wrapper.unmount()
+    })
+  })
+
+  describe('autoHighlight', () => {
+    test('highlights the first match while typing, so enter chooses it', async () => {
+      const wrapper = mountOpen({ props: { autoHighlight: true } })
+      await flushPromises()
+
+      const field = wrapper.find(input)
+      await field.setValue('do')
+      await flushPromises()
+
+      expect(wrapper.find('[data-highlighted]').text()).toBe('Todo')
+
+      await field.trigger('keydown', { key: 'Enter' })
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['todo']])
+      wrapper.unmount()
+    })
+  })
+
+  describe('inputInContent', () => {
+    test('the trigger opens the list, whose input filters it', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, inputInContent: true }, attrs: { 'aria-label': 'Status' } })
+      const trigger = wrapper.find('[data-slot="combobox-trigger"]')
+
+      expect(trigger.attributes('aria-expanded')).toBe('false')
+
+      await trigger.trigger('click')
+      await flushPromises()
+
+      expect(trigger.attributes('aria-expanded')).toBe('true')
+      const field = wrapper.find('[data-slot="combobox-content"] input')
+      expect(field.attributes('aria-label')).toBe('Search…')
+
+      await field.setValue('do')
+      await flushPromises()
+      expect(options(wrapper)).toEqual(['Todo', 'Done'])
+
+      await choose(wrapper, 0)
+      expect(wrapper.emitted('update:modelValue')).toEqual([['todo']])
+      expect(wrapper.find('[data-slot="combobox-value"]').text()).toBe('Todo')
+      wrapper.unmount()
     })
 
-    test('with string array and string value', () => {
-      const wrapper = mount(Combobox, {
-        props: {
-          items: ['Apple', 'Banana', 'Cherry'],
-          modelValue: 'Banana'
-        }
-      })
+    test('the input starts empty each time the list opens', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, inputInContent: true, defaultValue: 'todo' }, attrs: { 'aria-label': 'Status' } })
 
-      expect(wrapper.find('input').element.value).toBe('Banana')
+      await wrapper.find('[data-slot="combobox-trigger"]').trigger('click')
+      await flushPromises()
+
+      expect((wrapper.find('[data-slot="combobox-content"] input').element as HTMLInputElement).value).toBe('')
+      expect(options(wrapper)).toHaveLength(items.length)
+      wrapper.unmount()
     })
 
-    test('with multiple and empty array value should display placeholder', () => {
-      const wrapper = mount(Combobox, {
-        props: {
-          items,
-          multiple: true,
-          modelValue: [],
-          placeholder: 'Select items'
-        }
-      })
-      expect(wrapper.find('input').attributes('placeholder')).toBe('Select items')
+    test('emits focus and blur as the list opens and closes', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, inputInContent: true }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find('[data-slot="combobox-trigger"]').trigger('click')
+      await flushPromises()
+      await choose(wrapper, 1)
+
+      expect(wrapper.emitted()).toMatchObject({ focus: [[{ type: 'focus' }]], blur: [[{ type: 'blur' }]] })
+      wrapper.unmount()
+    })
+  })
+
+  describe('virtualize', () => {
+    test('renders a window of the rows and gives each its position', async () => {
+      const many = Array.from({ length: 1000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
+      const wrapper = mountOpen({ props: { items: many, virtualize: { rowSize: 32 } } })
+      await flushPromises()
+
+      const rows = wrapper.findAll('[data-slot="combobox-item"]')
+      expect(rows.length).toBeGreaterThan(0)
+      expect(rows.length).toBeLessThan(many.length)
+      expect(rows[0]!.attributes('aria-posinset')).toBe('1')
+      expect(rows[0]!.attributes('aria-setsize')).toBe('1000')
+      wrapper.unmount()
     })
 
-    test('with falsy modelValue and options items contain falsy', async () => {
-      const wrapper = mount(Combobox, {
-        props: {
-          items: [
-            {
-              label: 'John Doe',
-              value: null
-            },
-            {
-              label: 'John Lennon',
-              value: 1
-            }
-          ],
-          valueKey: 'value',
-          modelValue: null
-        }
+    test('filters every item, not only the rendered rows', async () => {
+      const many = Array.from({ length: 1000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
+      const wrapper = mountOpen({ props: { items: many, virtualize: true } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('Item 999')
+      await flushPromises()
+
+      expect(options(wrapper)).toEqual(['Item 999'])
+      wrapper.unmount()
+    })
+  })
+
+  describe('controller', () => {
+    test('drives the value, the text and the list', async () => {
+      const controller = createComboboxController<string>()
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, controller }, attrs: { 'aria-label': 'Status' } })
+      await flushPromises()
+
+      controller.setValue('done')
+      await flushPromises()
+      expect(wrapper.emitted('update:modelValue')).toEqual([['done']])
+      expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('imperative')
+
+      controller.setOpen(true)
+      await flushPromises()
+      expect(wrapper.find(input).attributes('aria-expanded')).toBe('true')
+
+      controller.setQuery('back')
+      await flushPromises()
+      expect(options(wrapper)).toEqual(['Backlog'])
+      wrapper.unmount()
+    })
+  })
+
+  describe('label', () => {
+    test('the Field label points at the input', async () => {
+      const wrapper = await renderForm({
+        slotVars: {
+          items: ['Option 1', 'Option 2']
+        },
+        slotTemplate: `
+        <UField name="value" label="Label">
+          <UCombobox :items="items" />
+        </UField>
+        `
       })
-      expect(wrapper.find('input').element.value).toBe('John Doe')
+
+      const field = wrapper.find(input)
+      expect(wrapper.find('label').attributes('for')).toBe(field.attributes('id'))
+    })
+
+    test('with inputInContent, the trigger is named by the Field label', async () => {
+      const wrapper = await renderForm({
+        slotVars: {
+          items: ['Option 1', 'Option 2']
+        },
+        slotTemplate: `
+        <UField name="value" label="Label">
+          <UCombobox :items="items" input-in-content />
+        </UField>
+        `
+      })
+
+      const trigger = wrapper.find('[data-slot="combobox-trigger"]')
+      expect(wrapper.find('label').attributes('for')).toBe(trigger.attributes('id'))
+      expect(wrapper.find(`[id="${trigger.attributes('aria-labelledby')}"]`).text()).toBe('Label')
     })
   })
 
@@ -502,108 +1066,91 @@ describe('Combobox', () => {
         },
         slotTemplate: `
         <UField name="value">
-          <UCombobox id="input" v-model="state.value" :items="items" />
+          <UCombobox id="input" v-model="state.value" :items="items" default-open />
         </UField>
         `
       })
-      const input = wrapper.findComponent({ name: 'ComboboxRoot' })
-      return {
-        wrapper,
-        input
+
+      return wrapper
+    }
+
+    async function open(wrapper: Awaited<ReturnType<typeof createForm>>) {
+      const field = wrapper.find(input)
+      if (field.attributes('aria-expanded') !== 'true') {
+        await field.trigger('click')
+        await flushPromises()
       }
     }
 
     test('validate on blur works', async () => {
-      const { wrapper, input } = await createForm(['blur'])
-      await input.vm.$emit('update:open', false)
+      const wrapper = await createForm(['blur'])
       await flushPromises()
+      const field = wrapper.find(input)
 
+      await wrapper.findAll('[data-slot="combobox-item"]')[0]!.trigger('click')
+      await field.trigger('blur')
+      await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.setValue('Option 2')
-      await input.vm.$emit('update:open', false)
+      await open(wrapper)
+      await wrapper.findAll('[data-slot="combobox-item"]')[1]!.trigger('click')
+      await field.trigger('blur')
       await flushPromises()
-
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('validate on change works', async () => {
-      const { input, wrapper } = await createForm(['change'])
+    test.each(['change', 'input'] as const)('validate on %s works', async (event) => {
+      const wrapper = await createForm([event])
+      await flushPromises()
 
-      input.setValue('Option 1')
+      await wrapper.findAll('[data-slot="combobox-item"]')[0]!.trigger('click')
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      input.setValue('Option 2')
+      await open(wrapper)
+      await wrapper.findAll('[data-slot="combobox-item"]')[1]!.trigger('click')
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
+    })
+
+    test('submits its value under its name, one entry per value with multiple', async () => {
+      const wrapper = mount(Combobox, { props: { items, name: 'status', multiple: true, modelValue: ['backlog', 'todo'] }, attrs: { 'aria-label': 'Status' } })
+
+      expect(wrapper.findAll('input[type="hidden"][name="status"]').map(hidden => hidden.attributes('value'))).toEqual(['backlog', 'todo'])
     })
 
     test('should have the correct types', () => {
       // with object item
       expectEmitPayloadType('update:modelValue', () => Combobox({
         items: [{ label: 'foo', value: 'bar' }]
-      })).toEqualTypeOf<[{ label: string, value: string }]>()
-
-      // with object item and multiple
-      expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: [{ label: 'foo', value: 1 }],
-        multiple: true
-      })).toEqualTypeOf<[{ label: string, value: number }[]]>()
-
-      // with object item and valueKey
-      expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: [{ label: 'foo', value: 'bar' }],
-        valueKey: 'value'
-      })).toEqualTypeOf<[string]>()
-
-      // with object item and multiple and valueKey
-      expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: [{ label: 'foo', value: 1 }],
-        multiple: true,
-        valueKey: 'value'
-      })).toEqualTypeOf<[number[]]>()
-
-      // with object item and object valueKey
-      expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: [{ label: 'foo', value: { id: 1, name: 'bar' } }],
-        valueKey: 'value'
-      })).toEqualTypeOf<[{ id: number, name: string }]>()
+      })).toEqualTypeOf<[string | null]>()
 
       // with string item
       expectEmitPayloadType('update:modelValue', () => Combobox({
         items: ['foo']
-      })).toEqualTypeOf<[string]>()
-
-      // with string item and multiple
-      expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: ['foo'],
-        multiple: true
-      })).toEqualTypeOf<[string[]]>()
+      })).toEqualTypeOf<[string | null]>()
 
       // with groups
       expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: [['foo']]
-      })).toEqualTypeOf<[string]>()
+        items: [{ type: 'group' as const, items: ['foo'] }]
+      })).toEqualTypeOf<[string | null]>()
 
-      // with groups and multiple
+      // with mixed value types
       expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: [['foo']],
+        items: [{ label: 'foo', value: 1 }, { label: 'bar', value: 'bar' }]
+      })).toEqualTypeOf<[string | number | null]>()
+
+      // with multiple
+      expectEmitPayloadType('update:modelValue', () => Combobox({
+        items: [{ label: 'foo', value: 'bar' }],
         multiple: true
       })).toEqualTypeOf<[string[]]>()
 
-      // with groups, multiple and mixed types
+      // with custom fields
+      const users: ComboboxItem<string, { email: string }>[] = [{ label: 'Ada', value: 'ada', email: 'ada@example.com' }]
       expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: [['foo', { value: 1 }], [{ value: 'bar' }, 2]],
-        multiple: true
-      })).toEqualTypeOf<[(string | number | { value: string } | { value: number })[]]>()
-
-      // with groups, multiple, mixed types and valueKey
-      expectEmitPayloadType('update:modelValue', () => Combobox({
-        items: [['foo', { value: 1 }], [{ value: 'bar' }, 2]],
-        multiple: true,
-        valueKey: 'value'
-      })).toEqualTypeOf<[(string | number)[]]>()
+        items: users
+      })).toEqualTypeOf<[string | null]>()
     })
   })
 })

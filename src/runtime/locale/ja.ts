@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: '年'
     },
     combobox: {
+      clear: 'クリア',
       create: '"{label}"を作成',
+      filterPlaceholder: '検索…',
+      loading: '読み込み中',
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} 件の結果',
+      selectAll: 'Select all',
       trigger: 'オプションを表示'
     },
     numberInput: {

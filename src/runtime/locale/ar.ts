@@ -143,9 +143,16 @@ export default defineLocale<Messages>({
       year: 'السنة'
     },
     combobox: {
+      clear: 'مسح',
       create: 'إنشاء "{label}"',
+      filterPlaceholder: 'بحث…',
+      loading: 'جارٍ التحميل',
       noData: 'لا توجد بيانات',
       noMatch: 'لا توجد نتائج مطابقة',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} نتيجة',
+      selectAll: 'Select all',
       trigger: 'إظهار الخيارات'
     },
     numberInput: {

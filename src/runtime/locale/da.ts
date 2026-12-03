@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'år'
     },
     combobox: {
+      clear: 'Ryd',
       create: 'Opret "{label}"',
+      filterPlaceholder: 'Søg…',
+      loading: 'Indlæser',
       noData: 'Ingen data',
       noMatch: 'Ingen matchende data',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} resultater',
+      selectAll: 'Select all',
       trigger: 'Vis muligheder'
     },
     numberInput: {

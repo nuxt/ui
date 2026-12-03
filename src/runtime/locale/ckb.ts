@@ -143,9 +143,16 @@ export default defineLocale<Messages>({
       year: 'ساڵ'
     },
     combobox: {
+      clear: 'سڕینەوە',
       create: 'زیادکردنی "{label}"',
+      filterPlaceholder: 'گەڕان…',
+      loading: 'بارکردن',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} ئەنجام',
+      selectAll: 'Select all',
       trigger: 'پیشاندانی هەڵبژاردەکان'
     },
     numberInput: {

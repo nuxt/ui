@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'év'
     },
     combobox: {
+      clear: 'Törlés',
       create: '"{label}" létrehozása',
+      filterPlaceholder: 'Keresés…',
+      loading: 'Betöltés',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} találat',
+      selectAll: 'Select all',
       trigger: 'Lehetőségek megjelenítése'
     },
     numberInput: {

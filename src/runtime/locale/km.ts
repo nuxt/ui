@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'ឆ្នាំ'
     },
     combobox: {
+      clear: 'សម្អាត',
       create: 'បង្កើត "{label}"',
+      filterPlaceholder: 'ស្វែងរក…',
+      loading: 'កំពុងផ្ទុក',
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'លទ្ធផល {count}',
+      selectAll: 'Select all',
       trigger: 'បង្ហាញជម្រើស'
     },
     numberInput: {

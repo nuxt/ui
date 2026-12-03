@@ -1,26 +1,32 @@
 <script lang="ts">
-import type { ComboboxRootProps, ComboboxRootEmits, ComboboxContentProps, ComboboxContentEmits, ComboboxArrowProps } from 'reka-ui'
-import type { VNode } from 'vue'
+import type { ComputedRef, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
+import type { ListFilter, ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxController, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
-import type { ButtonProps } from './Button.vue'
 import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { InputProps } from './Input.vue'
-import type { LinkPropsKeys } from './Link.vue'
 import type { ModelModifiers, ApplyModifiers } from '../types/input'
 import type { InputHTMLAttributes } from '../types/html'
-import type { AcceptableValue, ArrayOrNested, GetItemKeys, GetItemValue, GetModelValue, GetSelectedItem, NestedItem, EmitsToProps } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Combobox = ComponentConfig<typeof theme, AppConfig, 'combobox'>
 
-export type ComboboxValue = AcceptableValue
-
-export type ComboboxItem = ComboboxValue | {
-  label?: string
+/**
+ * An item of the list: UI SDK's `ListItem`, with the fields Nuxt UI renders.
+ */
+interface ComboboxItemBase<V = string> {
+  type?: 'item'
+  /** Identifies the item and is what choosing it reports. A string, or any value with `itemToValue`. */
+  value: V
+  /** The text shown, matched by the input's text, and written in the input once chosen. */
+  label: string
+  /** More words the input's text matches, like `['team']` for a plan called Pro. */
+  keywords?: string[]
+  disabled?: boolean
   description?: string
   /**
    * @IconifyIcon
@@ -28,33 +34,261 @@ export type ComboboxItem = ComboboxValue | {
   icon?: IconProps['name']
   avatar?: AvatarProps
   chip?: ChipProps
-  /**
-   * The item type.
-   * @defaultValue 'item'
-   */
-  type?: 'label' | 'separator' | 'item'
-  disabled?: boolean
-  onSelect?: (e: Event) => void
   class?: any
-  ui?: Partial<Pick<Combobox['slots'], 'tagsItem' | 'tagsItemText' | 'tagsItemDelete' | 'tagsItemDeleteIcon' | 'label' | 'separator' | 'item' | 'itemLeadingIcon' | 'itemLeadingAvatar' | 'itemLeadingChip' | 'itemWrapper' | 'itemLabel' | 'itemDescription' | 'itemTrailing' | 'itemTrailingIcon'>>
-  [key: string]: any
+  ui?: Partial<Pick<Combobox['slots'], 'item' | 'itemIcon' | 'itemLeadingAvatar' | 'itemLeadingChip' | 'itemWrapper' | 'itemText' | 'itemDescription' | 'itemTrailing' | 'itemIndicator' | 'chip' | 'chipText' | 'chipRemove' | 'chipRemoveIcon'>>
 }
 
-type ExcludeItem = { type: 'label' | 'separator' }
-type IsClearUsed<M extends boolean, C extends boolean | object> = M extends false
-  ? (C extends true ? null : C extends object ? null : never)
-  : never
+/**
+ * An item with the custom fields `TMeta` adds, like `ComboboxItemObject<string, { email: string }>`.
+ * They reach the item slots typed.
+ */
+export type ComboboxItemObject<V = string, TMeta extends object = {}> = ComboboxItemBase<V> & TMeta
 
-export interface ComboboxProps<T extends ArrayOrNested<ComboboxItem> = ArrayOrNested<ComboboxItem>, VK extends GetItemKeys<T> | undefined = undefined, M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>, C extends boolean | object = false> extends Pick<ComboboxRootProps<T>, 'open' | 'defaultOpen' | 'disabled' | 'name' | 'resetSearchTermOnBlur' | 'resetSearchTermOnSelect' | 'resetModelValueOnClear' | 'highlightOnHover' | 'loop' | 'openOnClick' | 'openOnFocus' | 'unmountOnHide' | 'by'>, UseComponentIconsProps, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'name' | 'type' | 'placeholder' | 'autofocus' | 'maxlength' | 'minlength' | 'pattern' | 'size' | 'min' | 'max' | 'step'> {
+export interface ComboboxGroup<V = string, TMeta extends object = {}> {
+  type: 'group'
+  /** The heading of the group, which names it. */
+  label?: string
+  items: (ComboboxItemObject<V, TMeta> | (V & string))[]
+  /** With `multiple`, display an option that selects every item of the group. */
+  selectAll?: boolean
+  class?: any
+  ui?: Partial<Pick<Combobox['slots'], 'group' | 'groupLabel'>>
+}
+
+export interface ComboboxSeparator {
+  type: 'separator'
+  class?: any
+}
+
+/**
+ * UI SDK's `ListData` entry: a string, an item, a group or a separator.
+ */
+export type ComboboxItem<V = string, TMeta extends object = {}> = (V & string) | ComboboxItemObject<V, TMeta> | ComboboxGroup<V, TMeta> | ComboboxSeparator
+
+type EntryItem<I> = I extends { type: 'group', items: readonly (infer G)[] } ? G : I extends { type: 'separator' } ? never : I
+type EntryValue<I> = I extends string ? I : I extends { value: infer V } ? V : never
+export type ComboboxItemValue<T extends readonly unknown[]> = EntryValue<EntryItem<T[number]>>
+export type ComboboxModelValue<T extends readonly unknown[], M extends boolean = false> = M extends true ? ComboboxItemValue<T>[] : ComboboxItemValue<T> | null
+// In the slots a string item is an object too, `{ value, label }`
+type ToObject<I> = I extends string ? ComboboxItemObject<I> : I
+type ItemOf<T extends readonly unknown[]> = ToObject<EntryItem<T[number]>>
+
+/**
+ * The clear button, a part of the combobox styled by its theme.
+ */
+export interface ComboboxClearProps {
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
+   * @IconifyIcon
    */
-  as?: any
-  id?: string
-  type?: InputHTMLAttributes['type']
-  /** The placeholder text when the input is empty. */
+  icon?: IconProps['name']
+  /** The accessible name of the button. */
+  label?: string
+  /** Whether the button stays in the page while there's nothing to clear. */
+  keepMounted?: boolean
+  class?: any
+}
+
+/**
+ * The create option, a part of the combobox styled by its theme.
+ */
+export interface ComboboxCreateProps {
+  /**
+   * How many characters the text needs before the option shows.
+   * @defaultValue 1
+   */
+  minLength?: number
+  /**
+   * Where the option sits in the list.
+   * @defaultValue 'bottom'
+   */
+  position?: 'top' | 'bottom'
+  class?: any
+}
+
+/**
+ * The input, when it sits in the content.
+ */
+export interface ComboboxInputProps {
   placeholder?: string
+  /**
+   * @IconifyIcon
+   */
+  icon?: IconProps['name']
+  /** The accessible name of the input. */
+  label?: string
+  class?: any
+}
+
+export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends UseComponentIconsProps, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'name' | 'placeholder' | 'autofocus' | 'required' | 'form' | 'size'> {
+  id?: string
+  /** The items as UI SDK's `ListData`: strings, items, `{ type: 'group' }` and `{ type: 'separator' }`. */
+  items?: T
+  /** The controlled value of the Combobox. Can be bound with `v-model`. `null` selects nothing. */
+  modelValue?: ApplyModifiers<ComboboxModelValue<T, M>, Mod>
+  /** The value of the Combobox when initially rendered, and after a form reset. */
+  defaultValue?: ApplyModifiers<ComboboxModelValue<T, M>, Mod>
+  modelModifiers?: Mod
+  /** Whether several items can be selected. The value is then a list shown as chips, the list stays open as items toggle, and the input empties after each choice. */
+  multiple?: M & boolean
+  /** With `multiple`, how many items can be selected. Once reached, the other items are disabled. */
+  maxSelected?: number
+  /** Whether the list is open. Can be bound with `v-model:open`. */
+  open?: boolean
+  /** Whether the list starts open, when uncontrolled. */
+  defaultOpen?: boolean
+  /** The input's text, which filters the list. Can be bound with `v-model:query`. Choosing an item sets it to the item's label, or empties it with `multiple`. */
+  query?: string
+  /** The input's text at first, when uncontrolled. Defaults to the selected item's label. */
+  defaultQuery?: string
+  /**
+   * How typing narrows the list: `'contains'`, `'startsWith'`, a function of the item and the text, whose numeric result
+   * also sorts the items, or `false` to keep every item, for results a server already filtered.
+   * @defaultValue 'contains'
+   */
+  filter?: ListFilter<ComboboxItemValue<T>>
+  /** Items shown instead of `items` while the input is empty, like recent choices or suggestions. */
+  emptyItems?: T
+  /**
+   * Whether results are loading or failed. Sets `aria-busy` on the list while loading.
+   * @defaultValue 'idle'
+   */
+  status?: 'idle' | 'loading' | 'error'
+  /** What screen readers hear after typing pauses, when the `status` slot isn't used, and when a chip is removed. Return `null` for nothing. */
+  announcement?: (change: ListAnnouncement) => string | null | undefined
+  /**
+   * What screen readers hear once the create option has been pending for a second.
+   * @defaultValue t('combobox.loading')
+   */
+  pendingAnnouncement?: string
+  /** The string an item's value submits as and is identified by, for object values. */
+  itemToValue?: (value: ComboboxItemValue<T>) => string
+  /** The text a value shows, for values whose item isn't in `items`, like async results. */
+  itemToLabel?: (value: ComboboxItemValue<T>) => string
+  /** Whether an item's value is the selected value, for object values that aren't the same object. */
+  isItemEqualToValue?: (itemValue: ComboboxItemValue<T>, value: ComboboxItemValue<T>) => boolean
+  /**
+   * Whether the first matching item is highlighted while typing, so Enter chooses it. `'always'` also highlights the
+   * selected item, or the first, when the list opens. `'selected'` highlights only the selected item when the list opens.
+   * @defaultValue false
+   */
+  autoHighlight?: boolean | 'always' | 'selected'
+  /**
+   * With `multiple`, whether the input keeps its text after an item is chosen.
+   * @defaultValue false
+   */
+  keepQuery?: boolean
+  /**
+   * Whether text that matches no item becomes the value, when Enter is pressed with nothing highlighted, or, without
+   * `multiple`, when the list closes. The value is the text itself.
+   * @defaultValue false
+   */
+  allowCustomValue?: boolean
+  /**
+   * Whether arrow keys wrap from the last item to the first.
+   * @defaultValue true
+   */
+  loop?: boolean
+  /**
+   * `false`: the page stays usable while the list is open. `'pointer'`: an outside press only closes the list.
+   * `true`: also locks scroll and makes the rest of the page inert.
+   * @defaultValue false
+   */
+  modal?: boolean | 'pointer'
+  /**
+   * How the list presents. `'sheet'` slides it up from the bottom of the screen with the input in its header,
+   * `'auto'` does that on small touch screens.
+   * @defaultValue 'popover'
+   */
+  presentation?: 'popover' | 'sheet' | 'auto'
+  /**
+   * Whether Escape, an outside press, focus leaving and a swipe can close the list.
+   * @defaultValue true
+   */
+  dismissible?: boolean
+  disabled?: boolean
+  /** Keeps the combobox focusable and its value submitted, but stops changes. */
+  readOnly?: boolean
+  required?: boolean
+  name?: string
+  /** The id of a form to belong to, when the combobox isn't inside that form. */
+  form?: string
+  /** Opens, closes, reads and sets the combobox from anywhere. Create one with `createComboboxController()`. */
+  controller?: ComboboxController<any, any>
+  /** Logs every state change with its reason to the console, in development. */
+  debug?: boolean
+  /** Renders the list into this element instead of in place. */
+  container?: Element | DocumentFragment | null
+  /**
+   * The content of the list. It is anchored to the box.
+   * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8 }
+   */
+  content?: Omit<ComboboxContentProps, 'container'>
+  /**
+   * Display an arrow alongside the list.
+   * @defaultValue false
+   */
+  arrow?: boolean
+  /** The placeholder text when the input is empty. With `inputInContent`, the text of the trigger while nothing is selected. */
+  placeholder?: string
+  /**
+   * Display a clear button in place of the trigger while there is a value or a text to clear.
+   * Can be an object: `{ icon, label, keepMounted, class }`.
+   * @defaultValue false
+   */
+  clear?: boolean | ComboboxClearProps
+  /**
+   * The icon displayed in the clear button.
+   * @defaultValue appConfig.ui.icons.close
+   * @IconifyIcon
+   */
+  clearIcon?: IconProps['name']
+  /**
+   * Display an option that creates an item from the input's text, while it matches no item's label exactly.
+   * Can be an object: `{ minLength, position, class }`.
+   * @defaultValue false
+   */
+  create?: boolean | ComboboxCreateProps
+  /**
+   * Runs with the input's text when the create option is chosen. It doesn't change the value by itself.
+   * Return a Promise to mark the option pending until it settles. Also `@create`.
+   */
+  onCreate?: (query: string) => unknown
+  /**
+   * With `multiple`, display an option at the top of the list that selects every matching item.
+   * @defaultValue false
+   */
+  selectAll?: boolean
+  /**
+   * With `multiple`, keep the chips on one line and count the ones that don't fit.
+   * @defaultValue false
+   */
+  chipsOverflow?: boolean
+  /**
+   * Show the icon of the selected item in the leading, without `multiple`.
+   * @defaultValue false
+   */
+  valueIcon?: boolean
+  /**
+   * Render a button that shows the value, and the input inside the list. Can be an object to pass props to the input.
+   * `{ placeholder: t('combobox.filterPlaceholder') }`{lang="ts-type"}
+   * @defaultValue false
+   */
+  inputInContent?: boolean | ComboboxInputProps
+  /**
+   * Render only the rows in view, for large lists. Rows share one height and groups are flattened.
+   * @defaultValue false
+   */
+  virtualize?: boolean | {
+    /**
+     * Number of rows rendered past each edge.
+     * @defaultValue 4
+     */
+    overscan?: number
+    /**
+     * Height of each row, in pixels. Defaults to the item height of the `size`.
+     */
+    rowSize?: number
+  }
   /**
    * @defaultValue 'primary'
    */
@@ -67,11 +301,8 @@ export interface ComboboxProps<T extends ArrayOrNested<ComboboxItem> = ArrayOrNe
    * @defaultValue 'md'
    */
   size?: Combobox['variants']['size']
-  required?: boolean
-  autofocus?: boolean
-  autofocusDelay?: number
   /**
-   * The icon displayed to open the menu.
+   * The icon displayed to open the list.
    * @defaultValue appConfig.ui.icons.chevronDown
    * @IconifyIcon
    */
@@ -83,263 +314,126 @@ export interface ComboboxProps<T extends ArrayOrNested<ComboboxItem> = ArrayOrNe
    */
   selectedIcon?: IconProps['name']
   /**
-   * The icon displayed to delete a tag.
-   * Works only when `multiple` is `true`.
+   * The icon displayed to remove a chip, with `multiple`.
    * @defaultValue appConfig.ui.icons.close
    * @IconifyIcon
    */
-  deleteIcon?: IconProps['name']
-  /**
-   * Display a clear button to reset the model value.
-   * Can be an object to pass additional props to the Button.
-   * @defaultValue false
-   */
-  clear?: (C & boolean) | (C & Partial<Omit<ButtonProps, LinkPropsKeys>>)
-  /**
-   * The icon displayed in the clear button.
-   * @defaultValue appConfig.ui.icons.close
-   * @IconifyIcon
-   */
-  clearIcon?: IconProps['name']
-  /**
-   * The content of the menu.
-   * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8, position: 'popper' }
-   */
-  content?: Omit<ComboboxContentProps, 'as' | 'asChild' | 'forceMount'> & Partial<EmitsToProps<ComboboxContentEmits>>
-  /**
-   * Display an arrow alongside the menu.
-   * `{ rounded: true }`{lang="ts-type"}
-   * @defaultValue false
-   */
-  arrow?: boolean | Omit<ComboboxArrowProps, 'as' | 'asChild'>
-  /**
-   * Render the menu in a portal.
-   * @defaultValue true
-   */
-  portal?: boolean | string | HTMLElement
-  /**
-   * Enable virtualization for large lists.
-   * Note: when enabled, all groups are flattened into a single list due to a limitation of Reka UI (https://github.com/unovue/reka-ui/issues/1885).
-   * @defaultValue false
-   */
-  virtualize?: boolean | {
-    /**
-     * Number of items rendered outside the visible area
-     * @defaultValue 12
-     */
-    overscan?: number
-    /**
-     * Estimated size (in px) of each item, or a function that returns the size for a given index
-     * @defaultValue 32
-     */
-    estimateSize?: number | ((index: number) => number)
-  }
-  /**
-   * When `items` is an array of objects, select the field to use as the value instead of the object itself.
-   * @defaultValue undefined
-   */
-  valueKey?: VK
-  /**
-   * When `items` is an array of objects, select the field to use as the label.
-   * @defaultValue 'label'
-   */
-  labelKey?: GetItemKeys<T>
-  /**
-   * When `items` is an array of objects, select the field to use as the description.
-   * @defaultValue 'description'
-   */
-  descriptionKey?: GetItemKeys<T>
-  items?: T
-  /** The value of the Combobox when initially rendered. Use when you do not need to control the state of the Combobox. */
-  defaultValue?: ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod> | IsClearUsed<M, C>
-  /** The controlled value of the Combobox. Can be binded-with with `v-model`. */
-  modelValue?: ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod> | IsClearUsed<M, C>
-  modelModifiers?: Mod
-  /** Whether multiple options can be selected or not. */
-  multiple?: M & boolean
+  removeIcon?: IconProps['name']
   /** Highlight the ring color like a focus state. */
   highlight?: boolean
-  /**
-   * The behavior of the Combobox.
-   * - `combobox`: select one (or many) items from a list of suggestions.
-   * - `autocomplete`: free-form text input with optional suggestions. The `modelValue` becomes the input text (`string`) instead of a selected item.
-   * @defaultValue 'combobox'
-   */
-  mode?: 'combobox' | 'autocomplete'
-  /**
-   * Determines if custom user input that does not exist in options can be added.
-   * @defaultValue false
-   */
-  createItem?: boolean | 'always' | { position?: 'top' | 'bottom', when?: 'empty' | 'always' }
-  /**
-   * Fields to filter items by.
-   * @defaultValue [labelKey]
-   */
-  filterFields?: string[]
-  /**
-   * When `true`, disable the default filters, useful for custom filtering (useAsyncData, useFetch, etc.).
-   * @defaultValue false
-   */
-  ignoreFilter?: boolean
+  autofocus?: boolean
+  autofocusDelay?: number
   class?: any
   ui?: Combobox['slots']
 }
 
-export interface ComboboxEmits<
-  A extends ArrayOrNested<ComboboxItem>,
-  VK extends GetItemKeys<A> | undefined = undefined,
-  M extends boolean = false,
-  Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>,
-  C extends boolean | object = false
-> extends Pick<ComboboxRootEmits, 'update:open'> {
+export interface ComboboxEmits<T extends readonly ComboboxItem<any>[], M extends boolean, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> {
+  'update:modelValue': [value: ApplyModifiers<ComboboxModelValue<T, M>, Mod>]
+  'update:open': [value: boolean]
+  'update:query': [value: string]
+  /** Runs before `update:modelValue`. `details.reason` says why, and `details.cancel()` stops it. */
+  'valueChange': [value: ComboboxModelValue<T, M>, details: ChangeDetails<ComboboxValueChangeReason>]
+  'openChange': [open: boolean, details: ChangeDetails<ComboboxOpenChangeReason>]
+  'openChangeComplete': [open: boolean]
+  'queryChange': [query: string, details: TextChangeDetails<ComboboxQueryChangeReason>]
+  'highlight': [value: ComboboxItemValue<T> | null, details: ListHighlightDetails]
+  'loadMore': []
+  /** Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back or a swipe. */
+  'dismissAttempt': [details: DismissAttemptDetails<ComboboxDismissReason>]
   'change': [event: Event]
   'blur': [event: FocusEvent]
   'focus': [event: FocusEvent]
-  'create': [item: string]
-  'clear': []
-  /** Event handler when highlighted element changes. */
-  'highlight': [payload: {
-    ref: HTMLElement
-    value: ApplyModifiers<GetModelValue<A, VK, M, ExcludeItem>, Mod> | IsClearUsed<M, C>
-  } | undefined]
-  'remove-tag': [item: ApplyModifiers<GetModelValue<A, VK, M, ExcludeItem>, Mod> | IsClearUsed<M, C>]
-  /** Event handler called when the value changes. */
-  'update:modelValue': [value: ApplyModifiers<GetModelValue<A, VK, M, ExcludeItem>, Mod> | IsClearUsed<M, C>]
 }
 
-type SlotProps<T extends ComboboxItem> = (props: { item: T, index: number, ui: Combobox['ui'] }) => VNode[]
+type ItemSlotProps<I> = (props: { item: I, index: number, selected: boolean, maxReached: boolean, ui: Combobox['ui'] }) => VNode[]
 
-type TriggerSlotProps<
-  A extends ArrayOrNested<ComboboxItem>,
-  VK extends GetItemKeys<A> | undefined,
-  M extends boolean,
-  Mod extends Omit<ModelModifiers, 'lazy'>,
-  C extends boolean | object
-> = (props: {
-  modelValue: ApplyModifiers<GetModelValue<A, VK, M, ExcludeItem>, Mod> | IsClearUsed<M, C>
-  item: GetSelectedItem<A, M, ExcludeItem>
+type BoxSlotProps<T extends readonly ComboboxItem<any>[], M extends boolean, Mod extends Omit<ModelModifiers, 'lazy'>> = (props: {
+  modelValue: ApplyModifiers<ComboboxModelValue<T, M>, Mod>
+  item: M extends true ? ItemOf<T>[] : ItemOf<T> | undefined
+  /** The label of each selected value, in the order they were selected. */
+  labels: string[]
   open: boolean
   ui: Combobox['ui']
 }) => VNode[]
 
-export interface ComboboxSlots<
-  A extends ArrayOrNested<ComboboxItem> = ArrayOrNested<ComboboxItem>,
-  VK extends GetItemKeys<A> | undefined = undefined,
-  M extends boolean = false,
-  Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>,
-  C extends boolean | object = false,
-  T extends NestedItem<A> = NestedItem<A>
-> {
-  'leading'?: TriggerSlotProps<A, VK, M, Mod, C>
-  'default'?: TriggerSlotProps<A, VK, M, Mod, C>
-  'trailing'?: TriggerSlotProps<A, VK, M, Mod, C>
-  'empty'?(props: { searchTerm: string }): VNode[]
-  'item'?: SlotProps<T>
-  'item-leading'?: SlotProps<T>
-  'item-label'?(props: { item: T, index: number }): VNode[]
-  'item-description'?(props: { item: T, index: number }): VNode[]
-  'item-trailing'?: SlotProps<T>
-  'tags-item-text'?(props: { item: T, index: number }): VNode[]
-  'tags-item-delete'?: SlotProps<T>
+export interface ComboboxSlots<T extends readonly ComboboxItem<any>[] = ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>, I = ItemOf<T>> {
+  'leading'?: BoxSlotProps<T, M, Mod>
+  'default'?: BoxSlotProps<T, M, Mod>
+  'trailing'?: BoxSlotProps<T, M, Mod>
+  'chip-text'?(props: { item: I, index: number, label: string }): VNode[]
+  'chip-remove'?(props: { item: I, index: number, label: string, ui: Combobox['ui'] }): VNode[]
+  'chips-overflow'?(props: { count: number, labels: string[] }): VNode[]
+  'empty'?(props: { query: string, loading: boolean }): VNode[]
+  'status'?(props: { status: 'idle' | 'loading' | 'error', loading: boolean, count: number }): VNode[]
+  'item'?: ItemSlotProps<I>
+  'item-leading'?: ItemSlotProps<I>
+  'item-label'?(props: { item: I, index: number, selected: boolean, segments: MatchSegment[] }): VNode[]
+  'item-description'?(props: { item: I, index: number, selected: boolean }): VNode[]
+  'item-trailing'?: ItemSlotProps<I>
+  'select-all'?(props: { checked: boolean, indeterminate: boolean, group?: ComboboxGroup<any> }): VNode[]
+  'create'?(props: { query: string, pending: boolean, error: unknown }): VNode[]
   'content-top'?: (props?: {}) => VNode[]
   'content-bottom'?: (props?: {}) => VNode[]
-  'create-item-label'?(props: { item: string }): VNode[]
 }
 </script>
 
-<script setup lang="ts" generic="T extends ArrayOrNested<ComboboxItem>, VK extends GetItemKeys<T> | undefined = undefined, M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>, C extends boolean | object = false">
-import { computed, ref, useAttrs, useTemplateRef, toRef, onMounted, onScopeDispose, toRaw, nextTick, watch, shallowRef, watchPostEffect } from 'vue'
-import { TagsInputRoot, TagsInputItem, TagsInputItemText, TagsInputItemDelete, TagsInputInput, ComboboxRoot, ComboboxInput, ComboboxAnchor, ComboboxEmpty, ComboboxTrigger, ComboboxCancel, ComboboxGroup, ComboboxLabel, ComboboxContent, ComboboxVirtualizer, ComboboxItem, ComboboxItemIndicator, ComboboxSeparator, ComboboxArrow, ComboboxPortal, AutocompleteRoot, AutocompleteInput, AutocompleteAnchor, AutocompleteEmpty, AutocompleteTrigger, AutocompleteCancel, AutocompleteGroup, AutocompleteLabel, AutocompleteContent, AutocompleteVirtualizer, AutocompleteItem, AutocompleteItemIndicator, AutocompleteSeparator, AutocompleteArrow, AutocompletePortal } from 'reka-ui'
-import { useForwardProps } from '../composables/useForwardProps'
+<script setup lang="ts" generic="T extends readonly ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
+import { computed, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
+import { Combobox as ComboboxRoot, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipRemove, ComboboxChipsOverflow, ComboboxContent, ComboboxEmpty, ComboboxStatus, ComboboxList, ComboboxGroup as ComboboxGroupPart, ComboboxGroupLabel, ComboboxSeparator as ComboboxSeparatorPart, ComboboxItem as ComboboxItemPart, ComboboxItemIcon, ComboboxItemText, ComboboxItemIndicator, ComboboxSelectAll, ComboboxCreate, ComboboxArrow, createComboboxController } from '@ui-sdk/vue/combobox'
 import { defu } from 'defu'
-import { isEqual } from 'ohash/utils'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
-import { useFilter } from '../composables/useFilter'
 import { useLocale } from '../composables/useLocale'
-import { usePortal } from '../composables/usePortal'
-import { compare, get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber } from '../utils'
+import { looseToNumber, omitUnsafeAttrs } from '../utils'
 import { isFieldClick } from '../utils/field'
-import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
+import { getEstimateSize } from '../utils/virtualizer'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
-import UButton from './Button.vue'
 import UChip from './Chip.vue'
-
-const Combobox = { Root: ComboboxRoot, Input: ComboboxInput, Anchor: ComboboxAnchor, Empty: ComboboxEmpty, Trigger: ComboboxTrigger, Cancel: ComboboxCancel, Group: ComboboxGroup, Label: ComboboxLabel, Content: ComboboxContent, Virtualizer: ComboboxVirtualizer, Item: ComboboxItem, ItemIndicator: ComboboxItemIndicator, Separator: ComboboxSeparator, Arrow: ComboboxArrow, Portal: ComboboxPortal }
-const Autocomplete = { Root: AutocompleteRoot, Input: AutocompleteInput, Anchor: AutocompleteAnchor, Empty: AutocompleteEmpty, Trigger: AutocompleteTrigger, Cancel: AutocompleteCancel, Group: AutocompleteGroup, Label: AutocompleteLabel, Content: AutocompleteContent, Virtualizer: AutocompleteVirtualizer, Item: AutocompleteItem, ItemIndicator: AutocompleteItemIndicator, Separator: AutocompleteSeparator, Arrow: AutocompleteArrow, Portal: AutocompletePortal }
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<ComboboxProps<T, VK, M, Mod, C>>(), {
-  type: 'text',
-  autofocusDelay: 0,
-  portal: true,
-  labelKey: 'label',
-  descriptionKey: 'description',
-  resetSearchTermOnBlur: true,
-  resetSearchTermOnSelect: true,
-  resetModelValueOnClear: true,
-  unmountOnHide: true,
-  virtualize: false,
-  mode: 'combobox'
+// The props UI SDK's root takes as they are. Booleans default to `undefined`: a `false` is a choice for UI SDK,
+// like a controlled closed list.
+const _props = withDefaults(defineProps<ComboboxProps<T, M, Mod>>(), {
+  open: undefined,
+  defaultOpen: undefined,
+  multiple: undefined,
+  loop: undefined,
+  modal: undefined,
+  dismissible: undefined,
+  disabled: undefined,
+  readOnly: undefined,
+  required: undefined,
+  filter: undefined,
+  autoHighlight: undefined,
+  keepQuery: undefined,
+  allowCustomValue: undefined,
+  debug: undefined,
+  inputInContent: false,
+  autofocusDelay: 0
 })
-const emits = defineEmits<ComboboxEmits<T, VK, M, Mod, C>>()
-const slots = defineSlots<ComboboxSlots<T, VK, M, Mod, C>>()
+const emits = defineEmits<ComboboxEmits<T, M, Mod>>()
+const slots = defineSlots<ComboboxSlots<T, M, Mod>>()
 
-const props = useComponentProps<ComboboxProps<T, VK, M, Mod, C>>('combobox', _props, theme)
-
-const searchTerm = defineModel<string>('searchTerm', { default: '' })
+const props = useComponentProps<ComboboxProps<T, M, Mod>>('combobox', _props, theme)
+const attrs = useAttrs()
 
 const { t } = useLocale()
 const appConfig = useThemeConfig() as Combobox['AppConfig']
 const overrides = useComponentOverrides((ui: Combobox['AppConfig']['ui']) => ui.combobox)
-const { filterGroups } = useFilter()
 
-const isAutocomplete = computed(() => props.mode === 'autocomplete')
-// `multiple` doesn't apply in autocomplete mode.
-const isMultiple = computed(() => !!props.multiple && !isAutocomplete.value)
+// UI SDK's root is overloaded on `multiple`, which a generic `M` can't pick: the forwarded props go untyped
+const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['modelValue', 'defaultValue', 'multiple', 'maxSelected', 'open', 'defaultOpen', 'query', 'filter', 'itemToValue', 'itemToLabel', 'isItemEqualToValue', 'autoHighlight', 'keepQuery', 'allowCustomValue', 'loop', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'debug', 'container'])
 
-const comboboxRootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'multiple', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'resetModelValueOnClear', 'highlightOnHover', 'loop', 'openOnClick', 'openOnFocus', 'unmountOnHide', 'by'], emits)
-const autocompleteRootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'resetSearchTermOnBlur', 'highlightOnHover', 'loop', 'openOnClick', 'openOnFocus'], emits)
-const rootProps = computed(() => isAutocomplete.value ? autocompleteRootProps.value : comboboxRootProps.value)
-const Component = computed(() => isAutocomplete.value ? Autocomplete : Combobox)
-
-const attrs = useAttrs()
-
-// In multiple non-autocomplete mode `Root` is `as-child`: it renders no element and
-// merges its attributes onto `Anchor`, where the child's own `data-slot` wins the
-// merge. `Anchor` is then the box, so it reads the caller's `data-slot` itself, and
-// is named after the component like any outermost element. In every other mode
-// `Root` renders the box and `Anchor` merges onto the input, which the menu would
-// then be aligned to: `reference` points it back at the box.
-const baseDataSlot = computed(() => isMultiple.value
-  ? ((attrs['data-slot'] as string | undefined) ?? 'combobox')
-  : undefined)
-const portalProps = usePortal(toRef(() => props.portal))
-const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8, position: 'popper' }) as ComboboxContentProps)
-const arrowProps = toRef(() => defu(props.arrow, { rounded: true }) as ComboboxArrowProps)
-const clearProps = computed(() => typeof props.clear === 'object' ? props.clear : {} as Partial<Omit<ButtonProps, LinkPropsKeys>>)
-const virtualizerProps = toRef(() => {
-  if (!props.virtualize) return false
-
-  return defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
-    estimateSize: getEstimateSize(filteredItems.value, size.value ?? 'md', props.descriptionKey as string, !!slots['item-description'])
-  })
-})
-
-const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props)
-
+const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, labelId, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props)
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
-// Pass only the props the composable reads: `defu(props, ...)` copied every prop
-// through the `useComponentProps` proxy and subscribed this computed (and `ui`,
-// which reads `isLeading`/`isTrailing`) to all of them, re-running the whole tv
-// pipeline on unrelated prop changes.
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
   leading: props.leading,
@@ -356,25 +450,16 @@ const color = computed(() => formFieldColor.value ?? props.color)
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
 const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
-
+// eslint-disable-next-line vue/no-dupe-keys
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
-
-const [DefineCreateItemTemplate, ReuseCreateItemTemplate] = createReusableTemplate()
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: ComboboxItem, index: number }>({
-  props: {
-    item: {
-      type: [Object, String, Number, Boolean],
-      required: true
-    },
-    index: {
-      type: Number,
-      required: false
-    }
-  }
-})
 
 const avatarSize = computed(() => getAvatarSize(size.value))
 const itemSize = computed(() => getItemSize(size.value))
+
+// With the input in the content, the trigger is the control: a button that shows the value
+const inContent = computed(() => !!props.inputInContent)
+// The chips, which hold the input
+const chips = computed(() => !!props.multiple && !inContent.value)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
@@ -383,161 +468,224 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: size.value,
   loading: props.loading,
   highlight: highlight.value,
-  leading: isLeading.value || !!props.avatar || !!slots.leading,
   trailing: isTrailing.value || !!slots.trailing,
-  multiple: isMultiple.value,
   fieldGroup: orientation.value,
-  virtualize: !!props.virtualize
+  multiple: chips.value,
+  chipsOverflow: !!props.chipsOverflow,
+  inputInContent: inContent.value
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const items = computed(() => groups.value.flatMap(group => group) as T[])
+const clear = computed<ComboboxClearProps>(() => typeof props.clear === 'object' ? props.clear : {})
+// eslint-disable-next-line vue/no-dupe-keys
+const create = computed<ComboboxCreateProps>(() => typeof props.create === 'object' ? props.create : {})
+const input = computed<ComboboxInputProps>(() => typeof props.inputInContent === 'object' ? props.inputInContent : {})
 
-function resolveSelectedItem(slot: 'leading' | 'default' | 'trailing', value: unknown) {
-  if (!slots[slot]) {
-    return undefined as GetSelectedItem<T, M, ExcludeItem>
-  }
+type Item = ComboboxItemObject<any>
+// The state of UI SDK's `ComboboxValue`
+type Selection = { value: unknown, labels: string[], label: string }
+type Entry = Item | (Omit<ComboboxGroup<any>, 'items'> & { items: Item[] }) | ComboboxSeparator
 
-  // In autocomplete mode `modelValue` is the typed text, so nothing is selected.
-  if (isAutocomplete.value) {
-    return (props.multiple ? [] : undefined) as GetSelectedItem<T, M, ExcludeItem>
-  }
-
-  return getSelectedItem(items.value, value, {
-    valueKey: props.valueKey,
-    by: props.by,
-    multiple: isMultiple.value
-  }) as GetSelectedItem<T, M, ExcludeItem>
+// A string is its own value and label: every item is an object from here on, in the template and in the slots
+function toItem(item: Item | string): Item {
+  return typeof item === 'string' ? { value: item, label: item } : item
 }
 
-function displayValue(value: GetItemValue<T, VK, ExcludeItem>): string {
-  return getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(items.value, value, {
-    labelKey: props.labelKey,
-    valueKey: props.valueKey,
-    by: props.by
-  }) ?? ''
+function toEntries(entries: readonly ComboboxItem<any>[] | undefined): Entry[] | undefined {
+  return entries?.map(entry => typeof entry === 'object' && entry.type === 'group' ? { ...entry, items: entry.items.map(toItem) } : typeof entry === 'object' && entry.type === 'separator' ? entry : toItem(entry))
 }
 
-const groups = computed<ComboboxItem[][]>(() =>
-  props.items?.length
-    ? isArrayOfArray(props.items)
-      ? props.items
-      : [props.items]
-    : []
-)
+// What UI SDK hands back in the list: the same entries, the ones the input's text keeps
+function visible(entries: unknown) {
+  return entries as Entry[]
+}
 
-const filteredGroups = computed(() => {
-  if (props.ignoreFilter || !searchTerm.value) {
-    return groups.value
-  }
-
-  const fields = Array.isArray(props.filterFields) ? props.filterFields : [props.labelKey] as string[]
-
-  return filterGroups(groups.value, searchTerm.value, {
-    fields,
-    isStructural: (item: ComboboxItem) => isInputItem(item) && !!item.type && ['label', 'separator'].includes(item.type)
-  })
-})
-const filteredItems = computed(() => filteredGroups.value.flatMap(group => group))
+function flatten(entries: unknown) {
+  return (entries as Entry[]).flatMap(entry => entry.type === 'group' ? entry.items : entry.type === 'separator' ? [] : [entry])
+}
 
 // eslint-disable-next-line vue/no-dupe-keys
-const createItem = computed(() => {
-  if (!props.createItem || !searchTerm.value) {
-    return false
+const items = computed(() => toEntries(props.items) ?? [])
+// eslint-disable-next-line vue/no-dupe-keys
+const emptyItems = computed(() => toEntries(props.emptyItems))
+
+// The key UI SDK identifies a value by: `itemToValue`, an object's `value` or `id`, or the value itself
+function keyOf(value: any): string {
+  return props.itemToValue?.(value) ?? String(value !== null && typeof value === 'object' ? value.value ?? value.id : value)
+}
+
+const itemsByKey = computed(() => new Map([...flatten(items.value), ...flatten(emptyItems.value ?? [])].map(item => [keyOf(item.value), item])))
+
+function findItem(value: unknown): Item | undefined {
+  if (props.isItemEqualToValue) {
+    return [...itemsByKey.value.values()].find(item => props.isItemEqualToValue!(item.value, value as any))
   }
+  return itemsByKey.value.get(keyOf(value))
+}
 
-  const newItem = props.valueKey ? { [props.valueKey]: searchTerm.value } as NestedItem<T> : searchTerm.value
-
-  if ((typeof props.createItem === 'object' && props.createItem.when === 'always') || props.createItem === 'always') {
-    return !filteredItems.value.find(item => compare(item, newItem, (props.by ?? props.valueKey) as string | undefined))
+// The item or items of the value, for the slots of the box. `any`: their type comes from `items`
+function selectedOf(value: unknown): any {
+  if (props.multiple) {
+    return (Array.isArray(value) ? value : []).flatMap(selected => findItem(selected) ?? [])
   }
+  return value === null || value === undefined ? undefined : findItem(value)
+}
 
-  return !filteredItems.value.length
+// With `valueIcon`, the selected item when it has something to show in the leading. UI SDK's `ComboboxValueIcon` copies
+// the icon an item rendered, which a list rendered from `items` only has once it has opened.
+function valueItemOf(value: unknown): Item | undefined {
+  const item = props.valueIcon && !props.multiple ? selectedOf(value) : undefined
+  return item?.icon || item?.avatar || item?.chip ? item : undefined
+}
+
+// Whether something sits before the input: the icon of the value, the leading icon or avatar, or the slot
+function hasLeading(value: unknown) {
+  return isLeading.value || !!props.avatar || !!slots.leading || !!valueItemOf(value)
+}
+
+// What the slots of the box receive. `any`: the types come from `items`, which the template can't follow
+function boxOf(selection: Selection): any {
+  return { modelValue: selection.value, item: selectedOf(selection.value), labels: selection.labels, open: isOpen.value, ui: ui.value }
+}
+
+// What the slots of an item receive
+function itemOf(item: Item, index: number, state: { selected: boolean, maxReached: boolean }): any {
+  return { item, index, selected: state.selected, maxReached: state.maxReached, ui: ui.value }
+}
+
+// A chip stands for a value, whose item may not be in `items`: a custom value, or an async result
+function chipsOf(selection: Selection) {
+  return (Array.isArray(selection.value) ? selection.value : []).map((value, index) => {
+    const label = selection.labels[index] ?? String(value)
+    return { value, label, item: findItem(value) ?? { value, label } as Item }
+  })
+}
+
+// Virtualized, the way UI SDK's docs window a list: every item stays in `items`, only the rows
+// in view render, each with its `index`, and `@highlight` scrolls the list to the row.
+// A virtualized list renders one row per item, groups flattened.
+const virtualRows = computed(() => {
+  if (!props.virtualize) {
+    return
+  }
+  const options = typeof props.virtualize === 'object' ? props.virtualize : {}
+  const described = !!slots['item-description'] || flatten(items.value).some(item => item.description)
+  return {
+    overscan: options.overscan ?? 4,
+    row: options.rowSize ?? getEstimateSize([], size.value ?? 'md', undefined, described)(0)
+  }
 })
-const createItemPosition = computed(() => typeof props.createItem === 'object' ? props.createItem.position : 'bottom')
 
-const inputRef = useTemplateRef('inputRef')
+const scroll = ref({ top: 0, height: 0 })
 
-function autoFocus() {
-  if (props.autofocus) {
-    inputRef.value?.$el?.focus()
+function onScroll(event: Event) {
+  const el = event.currentTarget as HTMLElement
+  scroll.value = { top: el.scrollTop, height: el.clientHeight }
+}
+
+function windowed(entries: unknown) {
+  const rows = flatten(entries)
+  const { overscan, row } = virtualRows.value!
+  // Before the first scroll the list hasn't been measured, render a screen of rows
+  const height = scroll.value.height || row * 10
+  const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
+  const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)
+  return rows.slice(start, end).map((item, offset) => ({ item, index: start + offset }))
+}
+
+function onHighlight(index: number) {
+  const el = listRef.value?.$el as HTMLElement | undefined
+  if (!virtualRows.value || !el || index < 0) {
+    return
+  }
+  const { row } = virtualRows.value
+  const top = index * row
+  if (top < el.scrollTop) {
+    el.scrollTop = top
+  } else if (top + row > el.scrollTop + el.clientHeight) {
+    el.scrollTop = top + row - el.clientHeight
   }
 }
 
-let autofocusTimeoutId: ReturnType<typeof setTimeout> | undefined
-
-onMounted(() => {
-  nextTick(() => {
-    if (isAutocomplete.value) {
-      searchTerm.value = String(props.modelValue ?? props.defaultValue ?? '')
-    } else {
-      searchTerm.value = ''
-    }
-  })
-
-  autofocusTimeoutId = setTimeout(() => {
-    autoFocus()
-  }, props.autofocusDelay)
-})
-
-onScopeDispose(() => clearTimeout(autofocusTimeoutId))
-
-watch(() => props.modelValue, (newValue) => {
-  if (isAutocomplete.value) {
-    searchTerm.value = String(newValue ?? '')
-  }
-})
-
-function onUpdate(value: any) {
-  if (toRaw(props.modelValue) === value) {
+function onValueChange(next: any, details: ChangeDetails<ComboboxValueChangeReason>) {
+  emits('valueChange', next, details)
+  if (details.canceled) {
     return
   }
 
-  if (props.modelModifiers?.trim && (typeof value === 'string' || value === null || value === undefined)) {
-    value = value?.trim() ?? null
+  if (props.modelModifiers?.trim && typeof next === 'string') {
+    next = next.trim()
   }
-
   if (props.modelModifiers?.number) {
-    value = looseToNumber(value)
+    next = Array.isArray(next) ? next.map(looseToNumber) : looseToNumber(next)
+  }
+  if (props.modelModifiers?.optional && !props.modelModifiers?.nullable) {
+    next ??= undefined
   }
 
-  if (props.modelModifiers?.nullable) {
-    value ??= null
-  }
-
-  if (props.modelModifiers?.optional && !props.modelModifiers?.nullable && value !== null) {
-    value ??= undefined
-  }
+  emits('update:modelValue', next)
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
+  emits('change', new Event('change', { target: { value: next } }))
   emitFormChange()
   emitFormInput()
-
-  if (isAutocomplete.value) {
-    searchTerm.value = String(value ?? '')
-  } else if (props.resetSearchTermOnSelect) {
-    searchTerm.value = ''
-  }
 }
 
-function onInputUpdate(value: string, open: boolean, modelValue: unknown) {
-  if (isAutocomplete.value) {
+// Kept here for the slots of the box: UI SDK holds it while the list is uncontrolled
+const opened = ref(!!props.defaultOpen)
+const isOpen = computed(() => props.open ?? opened.value)
+
+// Moves the focus to the input wherever it renders, a sheet's header included, and empties it
+const ownController = createComboboxController<any, any>()
+const rootController = computed(() => props.controller ?? ownController)
+
+function onOpenChange(open: boolean, details: ChangeDetails<ComboboxOpenChangeReason>) {
+  emits('openChange', open, details)
+  if (details.canceled) {
     return
   }
 
-  // While closed, reka resets the input to the label of the selected item, which isn't a search.
-  if (!open && value && value === displayValue(modelValue as GetItemValue<T, VK, ExcludeItem>)) {
+  opened.value = open
+  emits('update:open', open)
+
+  if (!inContent.value) {
     return
   }
 
-  searchTerm.value = value
+  // With the input in the content, UI SDK's docs wire two things by hand: the input starts empty each time the list
+  // opens, `defaultQuery` covers a list that starts open, and the focus returns to the trigger once it has closed.
+  // The trigger keeps no focus while the list is open, the input in the content has it
+  if (open) {
+    rootController.value.setQuery('')
+    onFocus(new FocusEvent('focus'))
+  } else {
+    onBlur(new FocusEvent('blur'))
+  }
 }
 
-function onBlur(event: FocusEvent) {
-  emits('blur', event)
-  emitFormBlur()
+function onOpenChangeComplete(open: boolean) {
+  emits('openChangeComplete', open)
+
+  // Unless the focus went somewhere else on purpose, like to the field an outside press hit
+  const active = document.activeElement
+  if (inContent.value && !open && (!active || active === document.body || rootRef.value?.contains(active))) {
+    triggerRef.value?.$el?.focus()
+  }
+}
+
+function onQueryChange(query: string, details: TextChangeDetails<ComboboxQueryChangeReason>) {
+  emits('queryChange', query, details)
+  if (details.canceled) {
+    return
+  }
+
+  emits('update:query', query)
+
+  // The matches change, a virtualized list starts over from its first row
+  const el = listRef.value?.$el as HTMLElement | undefined
+  if (virtualRows.value && el?.scrollTop) {
+    el.scrollTop = 0
+  }
 }
 
 function onFocus(event: FocusEvent) {
@@ -545,173 +693,113 @@ function onFocus(event: FocusEvent) {
   emitFormFocus()
 }
 
-const isOpen = ref(false)
-let timeoutId: ReturnType<typeof setTimeout> | undefined
+function onBlur(event: FocusEvent) {
+  emits('blur', event)
+  emitFormBlur()
+}
 
-onScopeDispose(() => clearTimeout(timeoutId))
-
-function onUpdateOpen(value: boolean) {
-  isOpen.value = value
-
-  if (!value) {
-    const event = new FocusEvent('blur')
-
-    emits('blur', event)
-    emitFormBlur()
-
-    // Since we use `displayValue` prop inside ComboboxInput we should reset searchTerm manually
-    // https://reka-ui.com/docs/components/combobox#api-reference
-    if (!isAutocomplete.value && props.resetSearchTermOnBlur) {
-      const STATE_ANIMATION_DELAY_MS = 100
-
-      timeoutId = setTimeout(() => {
-        searchTerm.value = ''
-      }, STATE_ANIMATION_DELAY_MS)
-    }
-  } else {
-    const event = new FocusEvent('focus')
-    emits('focus', event)
-    emitFormFocus()
-    clearTimeout(timeoutId)
+// What UI SDK says out loud after typing pauses and when a chip is removed, from the locale
+function announce(change: ListAnnouncement) {
+  if (props.announcement) {
+    return props.announcement(change)
   }
-}
-
-function onRemoveTag(event: any, modelValue: GetModelValue<T, VK, true, ExcludeItem>) {
-  if (props.multiple) {
-    const filteredValue = modelValue.filter(value => !isEqual(value, event))
-    emits('update:modelValue', filteredValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)
-    emits('remove-tag', event)
-    onUpdate(filteredValue)
+  if (change.type === 'removed') {
+    return t('combobox.removed', { label: change.label })
   }
-}
-
-function onCreate(e: Event) {
-  e.preventDefault()
-  e.stopPropagation()
-
-  emits('create', searchTerm.value)
-}
-
-function onSelect(e: Event, item: ComboboxItem) {
-  if (!isInputItem(item)) {
-    return
+  if (change.loading) {
+    return t('combobox.loading')
   }
+  return change.count ? t('combobox.results', { count: change.count }) : t('combobox.noMatch', { searchTerm: change.query })
+}
 
-  if (item.disabled) {
-    e.preventDefault()
-    return
+// `class` lands on the root, the box. The other attributes land on the control a label and an agent address:
+// the input, or the trigger with the input in the content.
+const controlAttrs = computed(() => ({
+  ...(inContent.value && labelId.value && !attrs['aria-label'] && !attrs['aria-labelledby'] ? { 'aria-labelledby': labelId.value } : {}),
+  ...omitUnsafeAttrs(attrs),
+  ...ariaAttrs.value
+}))
+
+// `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number }>({
+  props: {
+    item: { type: Object, required: true },
+    index: { type: Number, required: true },
+    row: { type: Number, required: false }
   }
-
-  item.onSelect?.(e)
-}
-
-function isInputItem(item: ComboboxItem): item is Exclude<ComboboxItem, ComboboxValue> {
-  return typeof item === 'object' && item !== null
-}
-
-function isModelValueEmpty(modelValue: ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>): boolean {
-  if (props.multiple && Array.isArray(modelValue)) {
-    return modelValue.length === 0
+})
+const [DefineSelectAllTemplate, ReuseSelectAllTemplate] = createReusableTemplate<{ group?: any }>({
+  props: {
+    group: { type: Object, required: false }
   }
-  return modelValue === undefined || modelValue === null || modelValue === ''
-}
-
-function onClear() {
-  if (disabled.value) {
-    return
+})
+const [DefineCreateTemplate, ReuseCreateTemplate] = createReusableTemplate()
+const [DefineLeadingTemplate, ReuseLeadingTemplate] = createReusableTemplate<{ selection: Selection, item?: Item }>({
+  props: {
+    selection: { type: Object, required: true },
+    item: { type: Object, required: false }
   }
-
-  emits('clear')
-}
-
-function onTagsInputKeydown(event: KeyboardEvent) {
-  // `TagsInputInput` adds the search term as a tag on `Enter`, but `TagsInputRoot` is driven by
-  // the combobox so the tag never reaches `modelValue` and renders a chip that isn't selected.
-  // It bails out when the event is already prevented, which is also what the combobox does
-  // when an item is highlighted.
-  if (event.isComposing || !searchTerm.value) {
-    return
-  }
-
-  event.preventDefault()
-}
-
-const viewportRef = useTemplateRef('viewportRef')
-
-const comboboxRootRef = useTemplateRef('comboboxRootRef')
-// Without `multiple`, the box is the parent of the input
-const rootElement = shallowRef<HTMLElement>()
-watchPostEffect(() => {
-  rootElement.value = isMultiple.value ? undefined : (inputRef.value?.$el?.parentElement ?? undefined)
 })
 
-// The box looks like the input, so a click on its padding, on an icon or on plain
-// leading content goes to the input. A tag or a control in there keeps its own click.
+const rootRef = useTemplateRef<HTMLElement>('rootRef')
+const triggerRef = useTemplateRef('triggerRef')
+const listRef = useTemplateRef('listRef')
+
+// The list is as wide as the box and opens against it, whatever the box holds
+const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8, anchor: rootRef.value }) as ComboboxContentProps)
+
+// The box looks like the input, so a click on its padding, on an icon or on plain leading content goes to the input.
+// A chip or a control in there keeps its own click, and so does the list, which renders inside the box.
 function onRootClick(event: MouseEvent) {
-  if (isFieldClick(event)) {
-    inputRef.value?.$el?.focus()
+  if (!inContent.value && !(event.target as HTMLElement).closest('[data-slot="combobox-content"]') && isFieldClick(event)) {
+    rootController.value.focus()
   }
 }
 
-// reka-ui only re-highlights the first item when the list goes from empty to non-empty.
-// With `create-item`, the create item is always registered so the count never drops to 0,
-// leaving the highlight stale when async `items` load. Re-highlight when items change while open.
-// Scoped to `create-item` only, otherwise this fires on infinite-scroll appends too and
-// scrolls the viewport back to the top.
-// Wait an extra tick so freshly mounted items are registered in reka-ui's collection before highlighting.
-watch(() => props.items, async () => {
-  if (!isOpen.value || !props.createItem) {
-    return
-  }
-
-  await nextTick()
-  comboboxRootRef.value?.highlightFirstItem?.()
-}, { flush: 'post' })
+let autofocusTimeoutId: ReturnType<typeof setTimeout> | undefined
+onMounted(() => {
+  autofocusTimeoutId = setTimeout(() => {
+    if (props.autofocus && inContent.value) {
+      triggerRef.value?.$el?.focus({ focusVisible: true })
+    } else if (props.autofocus) {
+      rootController.value.focus()
+    }
+  }, props.autofocusDelay)
+})
+onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
 defineExpose({
-  inputRef: toRef(() => inputRef.value?.$el as HTMLInputElement),
-  viewportRef: toRef(() => viewportRef.value)
+  // The input moves into the header of a sheet while one is open, so it is looked up
+  inputRef: toRef(() => rootRef.value?.querySelector<HTMLInputElement>('[data-slot="combobox-input"]') ?? undefined),
+  triggerRef: toRef(() => triggerRef.value?.$el as HTMLButtonElement | undefined),
+  listRef: toRef(() => listRef.value?.$el as HTMLElement | undefined)
 })
 </script>
 
+<!-- `ComboboxContent` is never inside another component: UI SDK's root looks for it among its children's elements,
+and renders a bare content of its own when it doesn't find it. So `ComboboxValue` stops before it, and the field
+group is reset inside it. -->
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineCreateItemTemplate>
-    <Component.Item
-      data-slot="combobox-item"
-      :class="ui.item({ class: props.ui?.item })"
-      :value="searchTerm"
-      @select="onCreate"
+  <DefineItemTemplate v-slot="{ item, index, row }">
+    <ComboboxItemPart
+      v-slot="{ state }"
+      :value="item.value"
+      :label="item.label"
+      :keywords="item.keywords"
+      :disabled="item.disabled"
+      :index="row"
+      :style="row !== undefined && virtualRows ? { position: 'absolute', insetInline: 0, top: `${row * virtualRows.row}px`, height: `${virtualRows.row}px` } : undefined"
+      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
     >
-      <span data-slot="combobox-item-label" :class="ui.itemLabel({ class: props.ui?.itemLabel })">
-        <slot name="create-item-label" :item="searchTerm">
-          {{ t('combobox.create', { label: searchTerm }) }}
-        </slot>
-      </span>
-    </Component.Item>
-  </DefineCreateItemTemplate>
-
-  <DefineItemTemplate v-slot="{ item, index }">
-    <Component.Label v-if="isInputItem(item) && item.type === 'label'" data-slot="combobox-label" :class="ui.label({ class: [props.ui?.label, item.ui?.label, item.class] })">
-      {{ get(item, props.labelKey as string) }}
-    </Component.Label>
-
-    <Component.Separator v-else-if="isInputItem(item) && item.type === 'separator'" data-slot="combobox-separator" :class="ui.separator({ class: [props.ui?.separator, item.ui?.separator, item.class] })" />
-
-    <Component.Item
-      v-else
-      data-slot="combobox-item"
-      :class="ui.item({ class: [props.ui?.item, isInputItem(item) && item.ui?.item, isInputItem(item) && item.class] })"
-      :disabled="isInputItem(item) && item.disabled"
-      :value="props.valueKey && isInputItem(item) ? get(item, props.valueKey as string) : item"
-      @select="onSelect($event, item)"
-    >
-      <slot name="item" :item="(item as NestedItem<T>)" :index="index" :ui="ui">
-        <slot name="item-leading" :item="(item as NestedItem<T>)" :index="index" :ui="ui">
-          <UIcon v-if="isInputItem(item) && item.icon" :name="item.icon" data-slot="combobox-item-leading-icon" :class="ui.itemLeadingIcon({ class: [props.ui?.itemLeadingIcon, item.ui?.itemLeadingIcon] })" />
-          <UAvatar v-else-if="isInputItem(item) && item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="combobox-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
+      <slot name="item" v-bind="itemOf(item, index, state)">
+        <slot name="item-leading" v-bind="itemOf(item, index, state)">
+          <ComboboxItemIcon v-if="item.icon" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })">
+            <UIcon :name="item.icon" />
+          </ComboboxItemIcon>
+          <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="combobox-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
           <UChip
-            v-else-if="isInputItem(item) && item.chip"
+            v-else-if="item.chip"
             :size="itemSize"
             inset
             standalone
@@ -721,181 +809,236 @@ defineExpose({
           />
         </slot>
 
-        <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, isInputItem(item) && item.ui?.itemWrapper] })">
-          <span data-slot="combobox-item-label" :class="ui.itemLabel({ class: [props.ui?.itemLabel, isInputItem(item) && item.ui?.itemLabel] })">
-            <slot name="item-label" :item="(item as NestedItem<T>)" :index="index">
-              {{ isInputItem(item) ? get(item, props.labelKey as string) : item }}
+        <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
+          <ComboboxItemText v-slot="{ state: text }" :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })">
+            <slot name="item-label" :item="item" :index="index" :selected="state.selected" :segments="text.segments">
+              {{ item.label }}
             </slot>
-          </span>
+          </ComboboxItemText>
 
-          <span v-if="isInputItem(item) && (get(item, props.descriptionKey as string) || !!slots['item-description'])" data-slot="combobox-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, isInputItem(item) && item.ui?.itemDescription] })">
-            <slot name="item-description" :item="(item as NestedItem<T>)" :index="index">
-              {{ get(item, props.descriptionKey as string) }}
+          <span v-if="item.description || !!slots['item-description']" data-slot="combobox-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
+            <slot name="item-description" :item="item" :index="index" :selected="state.selected">
+              {{ item.description }}
             </slot>
           </span>
         </span>
 
-        <span data-slot="combobox-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, isInputItem(item) && item.ui?.itemTrailing] })">
-          <slot name="item-trailing" :item="(item as NestedItem<T>)" :index="index" :ui="ui" />
+        <span data-slot="combobox-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
+          <slot name="item-trailing" v-bind="itemOf(item, index, state)" />
 
-          <Component.ItemIndicator v-if="!isAutocomplete" as-child>
-            <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" data-slot="combobox-item-trailing-icon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, isInputItem(item) && item.ui?.itemTrailingIcon] })" />
-          </Component.ItemIndicator>
+          <ComboboxItemIndicator :class="ui.itemIndicator({ class: [props.ui?.itemIndicator, item.ui?.itemIndicator] })">
+            <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" />
+          </ComboboxItemIndicator>
         </span>
       </slot>
-    </Component.Item>
+    </ComboboxItemPart>
   </DefineItemTemplate>
 
-  <Component.Root
-    ref="comboboxRootRef"
-    v-slot="{ modelValue, open }"
+  <DefineSelectAllTemplate v-slot="{ group }">
+    <ComboboxSelectAll v-slot="{ state }" :class="ui.selectAll({ class: props.ui?.selectAll })">
+      <slot name="select-all" :checked="state.checked" :indeterminate="state.indeterminate" :group="group">
+        <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: props.ui?.itemWrapper })">
+          {{ t('combobox.selectAll') }}
+        </span>
+
+        <span v-if="state.checked || state.indeterminate" data-slot="combobox-item-trailing" :class="ui.itemTrailing({ class: props.ui?.itemTrailing })">
+          <UIcon :name="state.indeterminate ? appConfig.ui.icons.minus : (props.selectedIcon || appConfig.ui.icons.check)" data-slot="combobox-select-all-icon" :class="ui.selectAllIcon({ class: props.ui?.selectAllIcon })" />
+        </span>
+      </slot>
+    </ComboboxSelectAll>
+  </DefineSelectAllTemplate>
+
+  <DefineCreateTemplate>
+    <ComboboxCreate v-slot="{ state }" :min-length="create.minLength" :on-create="props.onCreate" :class="ui.create({ class: [props.ui?.create, create.class] })">
+      <slot name="create" :query="state.query" :pending="state.pending" :error="state.error">
+        <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: props.ui?.itemWrapper })">
+          {{ t('combobox.create', { label: state.query }) }}
+        </span>
+
+        <span v-if="state.pending" data-slot="combobox-item-trailing" :class="ui.itemTrailing({ class: props.ui?.itemTrailing })">
+          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="combobox-create-icon" :class="ui.createIcon({ class: props.ui?.createIcon })" />
+        </span>
+      </slot>
+    </ComboboxCreate>
+  </DefineCreateTemplate>
+
+  <DefineLeadingTemplate v-slot="{ selection, item }">
+    <span data-slot="combobox-leading" :class="ui.leading({ class: props.ui?.leading })">
+      <slot name="leading" v-bind="boxOf(selection)">
+        <UIcon v-if="item?.icon" :name="item.icon" data-slot="combobox-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon, loading: false })" />
+        <UAvatar v-else-if="item?.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="combobox-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
+        <UChip
+          v-else-if="item?.chip"
+          :size="itemSize"
+          inset
+          standalone
+          v-bind="item.chip"
+          data-slot="combobox-leading-chip"
+          :class="ui.leadingChip({ class: props.ui?.leadingChip })"
+        />
+        <UIcon v-else-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="combobox-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+        <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="combobox-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
+      </slot>
+    </span>
+  </DefineLeadingTemplate>
+
+  <ComboboxRoot
     v-bind="rootProps"
+    :items="items"
+    :empty-items="emptyItems"
+    :default-query="props.defaultQuery ?? (inContent ? '' : undefined)"
     :name="name"
     :disabled="disabled"
-    :data-slot="($attrs['data-slot'] as string | undefined) ?? 'combobox'"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
-    :as-child="isMultiple"
-    ignore-filter
-    @click="onRootClick"
-    @update:model-value="onUpdate"
-    @update:open="onUpdateOpen"
+    :status="props.status ?? (props.loading ? 'loading' : undefined)"
+    :announcement="announce"
+    :pending-announcement="props.pendingAnnouncement ?? t('combobox.loading')"
+    :controller="rootController"
+    @value-change="onValueChange"
+    @open-change="onOpenChange"
+    @open-change-complete="onOpenChangeComplete"
+    @query-change="onQueryChange"
+    @highlight="(value, details) => { onHighlight(details.index); emits('highlight', value, details) }"
+    @load-more="emits('loadMore')"
+    @dismiss-attempt="emits('dismissAttempt', $event)"
   >
-    <Component.Anchor :as-child="!isMultiple" :reference="isMultiple ? undefined : rootElement" :data-slot="baseDataSlot">
-      <TagsInputRoot
-        v-if="isMultiple"
-        v-slot="{ modelValue: tags }"
-        :model-value="(modelValue as string[])"
-        :disabled="disabled"
-        :required="props.required"
-        delimiter=""
-        data-slot="combobox-tags"
-        :class="ui.tags({ class: props.ui?.tags })"
-        @blur="onBlur"
-        @focus="onFocus"
-        @remove-tag="onRemoveTag($event, modelValue as GetModelValue<T, VK, true, ExcludeItem>)"
-      >
-        <TagsInputItem v-for="(item, index) in tags" :key="index" :value="item" data-slot="combobox-tags-item" :class="ui.tagsItem({ class: [props.ui?.tagsItem, isInputItem(item) && item.ui?.tagsItem] })">
-          <TagsInputItemText data-slot="combobox-tags-item-text" :class="ui.tagsItemText({ class: [props.ui?.tagsItemText, isInputItem(item) && item.ui?.tagsItemText] })">
-            <slot name="tags-item-text" :item="(item as NestedItem<T>)" :index="index">
-              {{ displayValue(item as GetItemValue<T, VK, ExcludeItem>) }}
+    <div ref="rootRef" data-slot="combobox" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="onRootClick">
+      <ComboboxValue v-slot="{ state: selection }">
+        <ComboboxTrigger
+          v-if="inContent"
+          :id="id"
+          ref="triggerRef"
+          :class="ui.trigger({ class: props.ui?.trigger })"
+          v-bind="controlAttrs"
+        >
+          <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" :item="valueItemOf(selection.value)" />
+
+          <span data-slot="combobox-value" :data-placeholder="selection.label ? undefined : ''" :class="ui.value({ class: props.ui?.value, leading: hasLeading(selection.value) })">
+            <slot v-bind="boxOf(selection)">
+              {{ selection.label || (props.placeholder ?? '&nbsp;') }}
             </slot>
-          </TagsInputItemText>
+          </span>
 
-          <TagsInputItemDelete data-slot="combobox-tags-item-delete" :class="ui.tagsItemDelete({ class: [props.ui?.tagsItemDelete, isInputItem(item) && item.ui?.tagsItemDelete] })" :disabled="disabled">
-            <slot name="tags-item-delete" :item="(item as NestedItem<T>)" :index="index" :ui="ui">
-              <UIcon :name="props.deleteIcon || appConfig.ui.icons.close" data-slot="combobox-tags-item-delete-icon" :class="ui.tagsItemDeleteIcon({ class: [props.ui?.tagsItemDeleteIcon, isInputItem(item) && item.ui?.tagsItemDeleteIcon] })" />
-            </slot>
-          </TagsInputItemDelete>
-        </TagsInputItem>
+          <slot name="trailing" v-bind="boxOf(selection)">
+            <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="combobox-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
+          </slot>
+        </ComboboxTrigger>
 
-        <Component.Input v-model="searchTerm" as-child>
-          <TagsInputInput
-            :id="id"
-            ref="inputRef"
-            v-bind="{ ...$attrs, ...ariaAttrs }"
-            :placeholder="props.placeholder"
-            data-slot="combobox-base"
-            :class="ui.base({ class: props.ui?.base })"
-            @change.stop
-            @keydown.enter="onTagsInputKeydown"
-          />
-        </Component.Input>
-      </TagsInputRoot>
+        <template v-else>
+          <ComboboxChips v-if="chips" :class="ui.chips({ class: props.ui?.chips, leading: hasLeading(selection.value) })">
+            <ComboboxChip v-for="(chip, index) in chipsOf(selection)" :key="keyOf(chip.value)" :value="chip.value" :class="ui.chip({ class: [props.ui?.chip, chip.item.ui?.chip] })">
+              <span data-slot="combobox-chip-text" :class="ui.chipText({ class: [props.ui?.chipText, chip.item.ui?.chipText] })">
+                <slot name="chip-text" :item="(chip.item as any)" :index="index" :label="chip.label">
+                  {{ chip.label }}
+                </slot>
+              </span>
 
-      <Component.Input
-        v-else
-        :id="id"
-        ref="inputRef"
-        v-bind="{ ...(!isAutocomplete ? { displayValue } : {}), ...$attrs, ...ariaAttrs }"
-        data-slot="combobox-base"
-        :class="ui.base({ class: props.ui?.base })"
-        :type="props.type"
-        :placeholder="props.placeholder"
-        :required="props.required"
-        @blur="onBlur"
-        @focus="onFocus"
-        @change.stop
-        @update:model-value="onInputUpdate($event, open, modelValue)"
-      />
+              <ComboboxChipRemove :aria-label="t('combobox.remove', { label: chip.label })" :class="ui.chipRemove({ class: [props.ui?.chipRemove, chip.item.ui?.chipRemove] })">
+                <slot name="chip-remove" :item="(chip.item as any)" :index="index" :label="chip.label" :ui="ui">
+                  <UIcon :name="props.removeIcon || appConfig.ui.icons.close" data-slot="combobox-chip-remove-icon" :class="ui.chipRemoveIcon({ class: [props.ui?.chipRemoveIcon, chip.item.ui?.chipRemoveIcon] })" />
+                </slot>
+              </ComboboxChipRemove>
+            </ComboboxChip>
 
-      <slot :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('default', modelValue)" :open="open" :ui="ui" />
+            <ComboboxChipsOverflow v-if="!!props.chipsOverflow" v-slot="{ state }" :class="ui.chipsOverflow({ class: props.ui?.chipsOverflow })">
+              <slot name="chips-overflow" :count="state.count" :labels="state.labels">
+                +{{ state.count }}
+              </slot>
+            </ComboboxChipsOverflow>
 
-      <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="combobox-leading" :class="ui.leading({ class: props.ui?.leading })">
-        <slot name="leading" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('leading', modelValue)" :open="open" :ui="ui">
-          <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="combobox-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
-          <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="combobox-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
-        </slot>
-      </span>
-
-      <Component.Trigger v-if="isTrailing || !!slots.trailing || !!props.clear" :aria-label="t('combobox.trigger')" data-slot="combobox-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
-        <slot name="trailing" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('trailing', modelValue)" :open="open" :ui="ui">
-          <Component.Cancel v-if="!!props.clear && !disabled && !isModelValueEmpty(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" as-child>
-            <UButton
-              as="span"
-              :icon="props.clearIcon || appConfig.ui.icons.close"
-              :size="size"
-              variant="ghost"
-              color="neutral"
-              tabindex="-1"
-              v-bind="clearProps"
-              data-slot="combobox-trailing-clear"
-              :class="ui.trailingClear({ class: props.ui?.trailingClear })"
-              @click.stop="onClear"
+            <ComboboxInput
+              :id="id"
+              :placeholder="props.placeholder"
+              :class="ui.input({ class: props.ui?.input, leading: hasLeading(selection.value) })"
+              v-bind="controlAttrs"
+              @focus="onFocus"
+              @blur="onBlur"
+              @change.stop
             />
-          </Component.Cancel>
+          </ComboboxChips>
 
-          <UIcon v-else-if="trailingIconName" :name="trailingIconName" data-slot="combobox-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
-        </slot>
-      </Component.Trigger>
-    </Component.Anchor>
+          <ComboboxInput
+            v-else
+            :id="id"
+            :placeholder="props.placeholder"
+            :class="ui.input({ class: props.ui?.input, leading: hasLeading(selection.value) })"
+            v-bind="controlAttrs"
+            @focus="onFocus"
+            @blur="onBlur"
+            @change.stop
+          />
 
-    <Component.Portal v-bind="portalProps">
-      <FieldGroupReset>
-        <Component.Content data-slot="combobox-content" :class="ui.content({ class: props.ui?.content })" v-bind="contentProps" @focus-outside.prevent>
+          <slot v-bind="boxOf(selection)" />
+
+          <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" :item="valueItemOf(selection.value)" />
+        </template>
+
+        <ComboboxClear v-if="!!props.clear && !disabled && !props.readOnly" :keep-mounted="clear.keepMounted" :aria-label="clear.label ?? t('combobox.clear')" :class="ui.clear({ class: [props.ui?.clear, clear.class] })">
+          <UIcon :name="clear.icon || props.clearIcon || appConfig.ui.icons.close" data-slot="combobox-clear-icon" :class="ui.clearIcon({ class: props.ui?.clearIcon })" />
+        </ComboboxClear>
+
+        <ComboboxTrigger v-if="!inContent && (isTrailing || !!slots.trailing)" ref="triggerRef" :aria-label="t('combobox.trigger')" :class="ui.trigger({ class: props.ui?.trigger })">
+          <slot name="trailing" v-bind="boxOf(selection)">
+            <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="combobox-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
+          </slot>
+        </ComboboxTrigger>
+      </ComboboxValue>
+
+      <ComboboxContent :class="ui.content({ class: props.ui?.content })" v-bind="contentProps">
+        <FieldGroupReset>
           <slot name="content-top" />
 
-          <Component.Empty data-slot="combobox-empty" :class="ui.empty({ class: props.ui?.empty })">
-            <slot name="empty" :search-term="searchTerm">
-              {{ searchTerm ? t('combobox.noMatch', { searchTerm }) : t('combobox.noData') }}
-            </slot>
-          </Component.Empty>
-
-          <div ref="viewportRef" role="presentation" data-slot="combobox-viewport" :class="ui.viewport({ class: props.ui?.viewport })">
-            <template v-if="!!props.virtualize">
-              <ReuseCreateItemTemplate v-if="createItem && createItemPosition === 'top'" />
-
-              <Component.Virtualizer
-                v-slot="{ option: item, virtualItem }"
-                :options="(filteredItems as any[])"
-                :text-content="item => isInputItem(item) ? get(item, props.labelKey as string) : String(item)"
-                v-bind="virtualizerProps"
-              >
-                <ReuseItemTemplate :item="item" :index="virtualItem.index" />
-              </Component.Virtualizer>
-
-              <ReuseCreateItemTemplate v-if="createItem && createItemPosition === 'bottom'" />
-            </template>
-
-            <template v-else>
-              <Component.Group v-if="createItem && createItemPosition === 'top'" data-slot="combobox-group" :class="ui.group({ class: props.ui?.group })">
-                <ReuseCreateItemTemplate />
-              </Component.Group>
-
-              <Component.Group v-for="(group, groupIndex) in filteredGroups" :key="`group-${groupIndex}`" data-slot="combobox-group" :class="ui.group({ class: props.ui?.group })">
-                <ReuseItemTemplate v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`" :item="item" :index="index" />
-              </Component.Group>
-
-              <Component.Group v-if="createItem && createItemPosition === 'bottom'" data-slot="combobox-group" :class="ui.group({ class: props.ui?.group })">
-                <ReuseCreateItemTemplate />
-              </Component.Group>
-            </template>
+          <div v-if="inContent" data-slot="combobox-input-group" :class="ui.inputGroup({ class: [props.ui?.inputGroup, input.class] })">
+            <ComboboxInput
+              autofocus
+              :placeholder="input.placeholder ?? t('combobox.filterPlaceholder')"
+              :aria-label="input.label ?? input.placeholder ?? t('combobox.filterPlaceholder')"
+              :class="ui.input({ class: props.ui?.input, leading: false, trailing: false, multiple: false })"
+            />
+            <UIcon v-if="input.icon" :name="input.icon" data-slot="combobox-input-icon" :class="ui.inputIcon({ class: props.ui?.inputIcon })" />
           </div>
+
+          <ComboboxEmpty v-slot="{ state }" :class="ui.empty({ class: props.ui?.empty })">
+            <slot name="empty" :query="state.query" :loading="state.loading">
+              {{ state.loading ? t('combobox.loading') : state.query ? t('combobox.noMatch', { searchTerm: state.query }) : t('combobox.noData') }}
+            </slot>
+          </ComboboxEmpty>
+
+          <ComboboxList ref="listRef" v-slot="{ state }" :class="ui.list({ class: props.ui?.list })" @scroll="onScroll">
+            <ReuseCreateTemplate v-if="!!props.create && create.position === 'top'" />
+            <ReuseSelectAllTemplate v-if="!!props.selectAll && !!props.multiple" />
+
+            <div v-if="virtualRows" :style="{ position: 'relative', height: `${flatten(state.items).length * virtualRows.row}px` }">
+              <ReuseItemTemplate v-for="{ item, index } in windowed(state.items)" :key="keyOf(item.value)" :item="item" :index="index" :row="index" />
+            </div>
+
+            <template v-for="(entry, index) in visible(state.items)" v-else :key="index">
+              <ComboboxSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+
+              <ComboboxGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
+                <ComboboxGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+                  {{ entry.label }}
+                </ComboboxGroupLabel>
+
+                <ReuseSelectAllTemplate v-if="!!entry.selectAll && !!props.multiple" :group="entry" />
+
+                <ReuseItemTemplate v-for="(item, itemIndex) in entry.items" :key="keyOf(item.value)" :item="item" :index="itemIndex" />
+              </ComboboxGroupPart>
+
+              <ReuseItemTemplate v-else :key="keyOf(entry.value)" :item="entry" :index="index" />
+            </template>
+
+            <ReuseCreateTemplate v-if="!!props.create && create.position !== 'top'" />
+          </ComboboxList>
+
+          <ComboboxStatus v-if="!!slots.status" v-slot="{ state }" :class="ui.status({ class: props.ui?.status })">
+            <slot name="status" :status="state.status" :loading="state.loading" :count="state.count" />
+          </ComboboxStatus>
 
           <slot name="content-bottom" />
 
-          <Component.Arrow v-if="!!props.arrow" v-bind="arrowProps" data-slot="combobox-arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
-        </Component.Content>
-      </FieldGroupReset>
-    </Component.Portal>
-  </Component.Root>
+          <ComboboxArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+        </FieldGroupReset>
+      </ComboboxContent>
+    </div>
+  </ComboboxRoot>
 </template>

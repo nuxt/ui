@@ -145,9 +145,16 @@ export default defineLocale<Messages>({
       year: 'წელი'
     },
     combobox: {
+      clear: 'გასუფთავება',
       create: 'დაამატე "{label}"',
+      filterPlaceholder: 'ძიება…',
+      loading: 'Იტვირთება',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} შედეგი',
+      selectAll: 'Select all',
       trigger: 'ვარიანტების ჩვენება'
     },
     numberInput: {

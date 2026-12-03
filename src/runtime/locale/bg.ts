@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'година'
     },
     combobox: {
+      clear: 'Изчистване',
       create: 'Създайте "{label}"',
+      filterPlaceholder: 'Потърсете…',
+      loading: 'Зареждане',
       noData: 'Няма данни',
       noMatch: 'Няма съвпадения',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} резултата',
+      selectAll: 'Select all',
       trigger: 'Показване на опциите'
     },
     numberInput: {

@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'år'
     },
     combobox: {
+      clear: 'Tøm',
       create: 'Opprett "{label}"',
+      filterPlaceholder: 'Søk…',
+      loading: 'Laster inn',
       noData: 'Ingen data',
       noMatch: 'Ingen samsvarende data',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} resultater',
+      selectAll: 'Select all',
       trigger: 'Vis alternativer'
     },
     numberInput: {

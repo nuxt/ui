@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'an'
     },
     combobox: {
+      clear: 'Șterge',
       create: 'Creează "{label}"',
+      filterPlaceholder: 'Caută…',
+      loading: 'Se încarcă',
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Rezultate: {count}',
+      selectAll: 'Select all',
       trigger: 'Afișează opțiunile'
     },
     numberInput: {

@@ -1,18 +1,16 @@
 ---
 title: Combobox
-description: An autocomplete input with real-time suggestions.
+description: An input to search a list of options and choose one or several values.
 category: form
 keywords:
   - combobox
   - typeahead
   - autosuggest
+  - tags
 links:
   - label: Combobox
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/combobox
-  - label: Autocomplete
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/autocomplete
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/combobox
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Combobox.vue
@@ -41,17 +39,23 @@ props:
 ---
 ::
 
+The value is an option of the list. The text in the input is only a query: choosing an item writes its label in the input, and closing the list without choosing restores the label of the value. Nothing selected is `null`.
+
 ::tip
-Use this over an [`Input`](/docs/components/input) to take advantage of Reka UI's [`Combobox`](https://reka-ui.com/docs/components/combobox) component that offers autocomplete capabilities.
+Use this over an [`Input`](/docs/components/input) to take advantage of UI SDK's [`Combobox`](https://ui-sdk.dev/docs/vue/components/combobox) component, which filters the list, moves the highlight with the keyboard and submits the value with a form.
 ::
 
 ::note
-This component is similar to the [`Select`](/docs/components/select) but it's using an Input instead of a Select.
+This component is similar to the [`Select`](/docs/components/select) but it's using an input instead of a button. Use the [`input-in-content`](#input-in-content) prop to render a button with the input inside the list.
+::
+
+::caution
+Name the input: wrap the Combobox in a [Field](/docs/components/field) with a `label`, or pass an `aria-label`.
 ::
 
 ### Items
 
-Use the `items` prop as an array of strings, numbers or booleans:
+Use the `items` prop as an array of strings:
 
 ::component-code
 ---
@@ -74,20 +78,21 @@ props:
 
 You can also pass an array of objects with the following properties:
 
-- `label?: string`{lang="ts-type"}
-- [`type?: "label" | "separator" | "item"`{lang="ts-type"}](#with-items-type)
-- [`icon?: string`{lang="ts-type"}](#with-icons-in-items)
+- `value: string`{lang="ts-type"}
+- `label: string`{lang="ts-type"}
+- [`keywords?: string[]`{lang="ts-type"}](#with-keywords)
+- `description?: string`{lang="ts-type"}
+- [`icon?: string`{lang="ts-type"}](#with-icon-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
 - `disabled?: boolean`{lang="ts-type"}
-- `onSelect?: (e: Event) => void`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
-- `ui?: { tagsItem?: ClassNameValue, tagsItemText?: ClassNameValue, tagsItemDelete?: ClassNameValue, tagsItemDeleteIcon?: ClassNameValue, label?: ClassNameValue, separator?: ClassNameValue, item?: ClassNameValue, itemLeadingIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemLabel?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue }`{lang="ts-type"}
+- `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemWrapper?: ClassNameValue, itemText?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemIndicator?: ClassNameValue, chip?: ClassNameValue, chipText?: ClassNameValue, chipRemove?: ClassNameValue, chipRemoveIcon?: ClassNameValue }`{lang="ts-type"}
 
 ::component-code
 ---
 ignore:
-  - modelValue.label
+  - modelValue
   - items
 external:
   - items
@@ -95,53 +100,32 @@ external:
 externalTypes:
   - ComboboxItem[]
 props:
-  modelValue:
-    label: 'Todo'
+  modelValue: 'backlog'
   items:
     - label: 'Backlog'
+      value: 'backlog'
     - label: 'Todo'
+      value: 'todo'
     - label: 'In Progress'
+      value: 'in_progress'
+      description: 'Currently being worked on'
     - label: 'Done'
+      value: 'done'
+      disabled: true
 ---
 ::
 
-You can also pass an array of arrays to the `items` prop to display separated groups of items.
-
-::component-code
----
-prettier: true
-ignore:
-  - modelValue
-  - items
-external:
-  - items
-  - modelValue
-props:
-  modelValue: 'Apple'
-  items:
-    - - Apple
-      - Banana
-      - Blueberry
-      - Grapes
-      - Pineapple
-    - - Aubergine
-      - Broccoli
-      - Carrot
-      - Courgette
-      - Leek
----
+::caution
+The value is always the `value` of the item, not the object. The `label` is what the input shows and what typing matches.
 ::
 
-### Value Key
-
-You can choose to bind a single property of the object rather than the whole object by using the `value-key` prop. Defaults to `undefined`.
+Use an object with `type: 'group'` to group items under a `label`, and `type: 'separator'` to display a separator. A group whose items don't match hides with its label, and so do the separators around it.
 
 ::component-code
 ---
 collapse: true
 ignore:
   - modelValue
-  - valueKey
   - items
 external:
   - items
@@ -149,31 +133,35 @@ external:
 externalTypes:
   - ComboboxItem[]
 props:
-  modelValue: 'todo'
-  valueKey: 'id'
+  modelValue: 'Apple'
   items:
-    - label: 'Backlog'
-      id: 'backlog'
-    - label: 'Todo'
-      id: 'todo'
-    - label: 'In Progress'
-      id: 'in_progress'
-    - label: 'Done'
-      id: 'done'
+    - type: 'group'
+      label: 'Fruits'
+      items:
+        - Apple
+        - Banana
+        - Blueberry
+        - Grapes
+        - Pineapple
+    - type: 'separator'
+    - type: 'group'
+      label: 'Vegetables'
+      items:
+        - Aubergine
+        - Broccoli
+        - Carrot
+        - Courgette
+        - Leek
 ---
 ::
 
 ::tip
-Use the `by` prop to compare objects by a field instead of reference when the `model-value` is an object.
-::
-
-::note
-The `#leading`, `#default` and `#trailing` slots receive the selected item as `item`, so you can still read its other properties when `model-value` only holds its key.
+Type the custom fields of your items with `ComboboxItem<string, { email: string }>[]`{lang="ts-type"}. They reach the item slots typed.
 ::
 
 ### Multiple
 
-Use the `multiple` prop to allow multiple selections, the selected items will be displayed as tags.
+Use the `multiple` prop to allow multiple selections. The selected items are displayed as chips, the list stays open as items toggle and the input empties after each choice.
 
 ::component-code
 ---
@@ -202,9 +190,105 @@ props:
 Ensure to pass an array to the `default-value` prop or the `v-model` directive.
 ::
 
-### Delete Icon
+::note
+Backspace in the empty input removes the last chip, and the left and right arrows move between the chips.
+::
 
-With `multiple`, use the `delete-icon` prop to customize the delete [Icon](/docs/components/icon) in the tags. Defaults to `i-lucide-x`.
+Use the `keep-query` prop to keep the text in the input after a choice, to choose several matches without typing again.
+
+::component-code
+---
+prettier: true
+ignore:
+  - modelValue
+  - items
+  - multiple
+  - placeholder
+external:
+  - items
+  - modelValue
+props:
+  modelValue:
+    - Todo
+  multiple: true
+  keepQuery: true
+  placeholder: 'Type "do"'
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+---
+::
+
+### Max Selected
+
+With `multiple`, use the `max-selected` prop to limit the selection. Once the limit is reached, the other items are disabled. The item slots receive `maxReached`.
+
+::component-example
+---
+name: 'combobox-max-selected-example'
+---
+::
+
+### Chips Overflow
+
+With `multiple`, use the `chips-overflow` prop to keep the chips on one line. The chips that don't fit are hidden and counted.
+
+::component-code
+---
+prettier: true
+ignore:
+  - modelValue
+  - items
+  - multiple
+  - class
+external:
+  - items
+  - modelValue
+props:
+  modelValue:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+  multiple: true
+  chipsOverflow: true
+  class: 'w-64'
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+---
+::
+
+Use the `#chips-overflow` slot to render the count yourself. It receives the `count` and the `labels` of the hidden chips. The slots of the box receive the `labels` of the selection, to write a summary of it.
+
+::component-example
+---
+name: 'combobox-chips-overflow-example'
+---
+::
+
+### Select All
+
+With `multiple`, use the `select-all` prop to display an option that selects every matching item. Set `selectAll: true` on a group to display one for its items. The option shows a mixed state while only some of its items are selected.
+
+::component-example
+---
+collapse: true
+name: 'combobox-select-all-example'
+---
+::
+
+::tip
+Type to narrow the list, then choose the option: only the matching items are selected.
+::
+
+### Remove Icon
+
+With `multiple`, use the `remove-icon` prop to customize the [Icon](/docs/components/icon) that removes a chip. Defaults to `i-lucide-x`.
 
 ::component-code
 ---
@@ -221,7 +305,7 @@ props:
     - Backlog
     - Todo
   multiple: true
-  deleteIcon: 'i-lucide-trash'
+  removeIcon: 'i-lucide-trash'
   items:
     - Backlog
     - Todo
@@ -263,27 +347,150 @@ props:
 ---
 ::
 
-### Mode :badge{label="4.8+" class="align-text-top"}
+### Filter
 
-Set the `mode` prop to `autocomplete` to turn the Combobox into a free-form text input with suggestions. The `modelValue` becomes the input text (`string`) instead of a selected item.
+Use the `filter` prop to change how typing narrows the list. It defaults to `contains`, which ignores case and accents. Use `startsWith`, a function of the item and the text, or `false` to keep every item when a [server filters the list](#with-server-search).
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - placeholder
+external:
+  - items
+items:
+  filter:
+    - contains
+    - startsWith
+props:
+  filter: 'startsWith'
+  placeholder: 'Type "d"'
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+---
+::
+
+::note
+Use `keywords` on an item for text that should match without being part of its label. See [With keywords](#with-keywords).
+::
+
+### Auto Highlight
+
+Use the `auto-highlight` prop to highlight the first match while typing, so Enter chooses it. With `always`, opening the list also highlights the selected item, or the first. With `selected`, only the selected item is highlighted when the list opens.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - placeholder
+external:
+  - items
+items:
+  autoHighlight:
+    - true
+    - always
+    - selected
+props:
+  autoHighlight: true
+  placeholder: 'Type "do" and press Enter'
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+---
+::
+
+### Allow Custom Value
+
+Use the `allow-custom-value` prop when the suggestions are optional. Text that matches no item becomes the value when Enter is pressed with nothing highlighted, or when the list closes. No item is created.
 
 ::component-example
 ---
-name: 'combobox-mode-example'
+name: 'combobox-custom-value-example'
 ---
 ::
 
-::caution
-When `mode` is `autocomplete`, `multiple`, `by`, `resetSearchTermOnSelect` and `resetModelValueOnClear` are not applicable.
+### Create
+
+Use the `create` prop to display an option that creates an item from the text, while it matches no label exactly. Listen to `@create` to save it: creating doesn't change the value by itself, so add the item and select it.
+
+::component-example
+---
+collapse: true
+name: 'combobox-create-example'
+---
 ::
 
+Return a Promise from the `@create` handler to mark the option as pending until it settles. The `#create` slot receives the `query`, `pending` and the `error` of a rejected Promise.
+
+Pass an object to wait for a number of characters with `minLength`, or to move the option with `position`.
+
+```vue
+<template>
+  <UCombobox :create="{ minLength: 2, position: 'top' }" @create="onCreate" />
+</template>
+```
+
+::note
+Without `multiple`, the option only shows once the user has typed.
+::
+
+### Input In Content
+
+Use the `input-in-content` prop to render a button that shows the value, with the input inside the list. The input starts empty each time the list opens and the focus returns to the button when it closes.
+
+::component-example
+---
+name: 'combobox-input-in-content-example'
+---
+::
+
+Pass an object to set the `placeholder`, the `icon` and the `label` of the input. With `multiple`, the button shows the labels of the values instead of chips.
+
 ::tip
-Use the `content.hideWhenEmpty` prop to hide the menu when there are no matching suggestions.
+This is a [`Select`](/docs/components/select) with its `input` prop, with what only a Combobox has: `create`, `allow-custom-value`, `select-all` and `max-selected`.
+::
+
+### Value Icon
+
+Use the `value-icon` prop to display the `icon`, the `avatar` or the `chip` of the selected item in the leading of the input.
+
+::component-code
+---
+ignore:
+  - modelValue
+  - items
+  - valueIcon
+external:
+  - items
+  - modelValue
+externalTypes:
+  - ComboboxItem[]
+props:
+  modelValue: 'todo'
+  valueIcon: true
+  items:
+    - label: 'Backlog'
+      value: 'backlog'
+      icon: 'i-lucide-circle-help'
+    - label: 'Todo'
+      value: 'todo'
+      icon: 'i-lucide-circle-plus'
+    - label: 'Done'
+      value: 'done'
+      icon: 'i-lucide-circle-check'
+---
 ::
 
 ### Content
 
-Use the `content` prop to control how the Combobox content is rendered, like its `align` or `side` for example.
+Use the `content` prop to control how the Combobox content is rendered, like its `align` or `side` for example. The content is anchored to the box of the input.
 
 ::component-code
 ---
@@ -318,6 +525,12 @@ props:
 ---
 ::
 
+::note
+The content renders in place, next to the input, in the browser's top layer. Use the `container` prop to render it in another element, like one inside a shadow root.
+::
+
+Use `content.keepMounted` to keep the list in the page while it is closed, and `content.anchor` to position it against another element.
+
 ### Arrow
 
 Use the `arrow` prop to display an arrow on the Combobox.
@@ -343,9 +556,9 @@ props:
 ---
 ::
 
-### Unmount
+### Modal
 
-Use the `unmount-on-hide` prop to prevent the content from being unmounted when the Combobox is closed. Defaults to `true`.
+The page stays usable while the list is open. Use `modal="pointer"` to make an outside press only close the list, or the `modal` prop to also lock the scroll and make the rest of the page inert.
 
 ::component-code
 ---
@@ -353,13 +566,46 @@ prettier: true
 ignore:
   - items
   - modelValue
-  - unmountOnHide
 external:
   - items
   - modelValue
+items:
+  modal:
+    - true
+    - false
+    - pointer
 props:
   modelValue: 'Backlog'
-  unmountOnHide: false
+  modal: true
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+---
+::
+
+### Presentation
+
+Use the `presentation` prop to present the list as a sheet that slides up from the bottom of the screen, with the input in its header. Use `auto` to do that on small touch screens only.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - modelValue
+external:
+  - items
+  - modelValue
+items:
+  presentation:
+    - popover
+    - sheet
+    - auto
+props:
+  modelValue: 'Backlog'
+  presentation: 'sheet'
   items:
     - Backlog
     - Todo
@@ -369,7 +615,7 @@ props:
 ::
 
 ::note
-This prop has no effect when `mode` is set to `autocomplete`.
+A sheet is modal, can be swiped down to close, and a tap that opens it leaves the keyboard closed until the input is tapped.
 ::
 
 ### Color
@@ -552,7 +798,9 @@ You can customize this icon globally in your `vite.config.ts` under `icons.check
 
 ### Clear :badge{label="4.4+" class="align-text-top"}
 
-Use the `clear` prop to display a clear button when a value is selected.
+Use the `clear` prop to display a clear button in place of the trigger while there is a value or a text to clear. It empties both and keeps the focus in the input.
+
+Pass an object to change its `icon`, its `label`, or to keep it in the page with `keepMounted`.
 
 ::component-code
 ---
@@ -732,50 +980,36 @@ props:
 ---
 ::
 
-## Examples
+### Read Only
 
-### With items type
-
-You can use the `type` property with `separator` to display a separator between items or `label` to display a label.
+Use the `read-only` prop to keep the Combobox focusable and its value submitted, while refusing changes. It doesn't open.
 
 ::component-code
 ---
-collapse: true
+prettier: true
 ignore:
-  - modelValue
   - items
+  - modelValue
+  - readOnly
 external:
   - items
   - modelValue
-externalTypes:
-  - ComboboxItem[]
 props:
-  modelValue: 'Apple'
+  modelValue: 'Backlog'
+  readOnly: true
   items:
-    - - type: 'label'
-        label: 'Fruits'
-      - Apple
-      - Banana
-      - Blueberry
-      - Grapes
-      - Pineapple
-    - - type: 'label'
-        label: 'Vegetables'
-      - Aubergine
-      - Broccoli
-      - Carrot
-      - Courgette
-      - Leek
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
 ---
 ::
 
-::note
-When using `label` items as group headings, pass an array of arrays so a label gets filtered out together with its group when searching.
-::
+## Examples
 
 ### With icon in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
+You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items. The icon stays out of the name of the item, of the search and of the match marks.
 
 ::component-example
 ---
@@ -785,7 +1019,7 @@ name: 'combobox-items-icon-example'
 ::
 
 ::tip
-You can also use the `#leading` slot to display the selected icon.
+This example uses the [`value-icon`](#value-icon) prop to display the icon of the selected item. You can also use the `#leading` slot, which receives the selected `item`.
 ::
 
 ### With avatar in items
@@ -799,10 +1033,6 @@ name: 'combobox-items-avatar-example'
 ---
 ::
 
-::tip
-You can also use the `#leading` slot to display the selected avatar.
-::
-
 ### With chip in items
 
 You can use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
@@ -814,9 +1044,74 @@ name: 'combobox-items-chip-example'
 ---
 ::
 
-::note
-In this example, the `#leading` slot is used to display the selected chip.
+### With keywords
+
+Use the `keywords` property of an item for text that should match without being part of its label, like an email or a username.
+
+::component-example
+---
+collapse: true
+name: 'combobox-keywords-example'
+---
 ::
+
+### With a ranking filter
+
+When the `filter` function returns a number instead of a boolean, the items are sorted by it, best first.
+
+::component-example
+---
+collapse: true
+name: 'combobox-rank-example'
+---
+::
+
+### With highlighted matches
+
+The text of an item is rendered with the part that matched the input in a `<mark>`, which keeps the look of the text by default. Style it with the `ui.itemText` slot, like `[&_mark]:font-semibold`, or use the `segments` of the `#item-label` slot to render the matches yourself.
+
+::component-example
+---
+collapse: true
+name: 'combobox-highlight-example'
+---
+::
+
+### With recent items
+
+Use the `empty-items` prop to show other items while the input is empty, like recent choices or suggestions. Groups work here too.
+
+::component-example
+---
+collapse: true
+name: 'combobox-empty-items-example'
+---
+::
+
+### With object values
+
+A value can be an object. Use `item-to-value` for the string it is identified by and submits as, `item-to-label` for its text when its item isn't in `items`, and `is-item-equal-to-value` when two different objects can stand for the same option.
+
+```vue
+<script setup lang="ts">
+const people = [
+  { label: 'Ada Lovelace', value: { id: 1 } },
+  { label: 'Grace Hopper', value: { id: 2 } }
+]
+
+const value = ref<{ id: number } | null>({ id: 2 })
+</script>
+
+<template>
+  <UCombobox
+    v-model="value"
+    name="reviewer"
+    :items="people"
+    :item-to-value="person => String(person.id)"
+    :is-item-equal-to-value="(person, value) => person.id === value.id"
+  />
+</template>
+```
 
 ### Control open state
 
@@ -832,53 +1127,67 @@ name: 'combobox-open-example'
 In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcuts), you can toggle the Combobox by pressing :kbd{value="O"}.
 ::
 
-### Control open state on focus
+### Control the query
 
-You can use the `open-on-focus` or `open-on-click` props to open the menu when the input is focused or clicked.
+Use the `v-model:query` directive to control the text of the input, or the `default-query` prop to set it at first.
 
 ::component-example
 ---
-name: 'combobox-open-focus-example'
+name: 'combobox-query-example'
 ---
 ::
 
-### Control search term
+### With change events
 
-Use the `v-model:search-term` directive to control the search term.
+The value, the query and the open state each have a change event that runs before the `v-model` updates: `@value-change`, `@query-change` and `@open-change`. They receive the new state and `details`, with the `reason` of the change and `cancel()` to refuse it.
 
 ::component-example
 ---
-name: 'combobox-search-term-example'
+collapse: true
+name: 'combobox-events-example'
 ---
+::
+
+::note
+The reasons are listed in UI SDK's [Combobox](https://ui-sdk.dev/docs/vue/components/combobox#reasons) documentation: `item-press`, `input-change`, `clear-press`, `remove-press`, `escape-key`, `outside-press`, `focus-out` and more. Focus leaving the input closes the list with `focus-out`: cancel that close in `@open-change` to keep it open.
+::
+
+Use the `dismissible` prop to refuse Escape, an outside press and a swipe, and `@dismiss-attempt` to hear about them. `@open-change-complete` runs once the list has finished opening or closing, after its transition.
+
+### With a controller
+
+Pass a controller from UI SDK's `createComboboxController()` to the `controller` prop to open, close, read and set the Combobox from anywhere. `open()` resolves once the list closes, with the reason.
+
+::component-example
+---
+collapse: true
+name: 'combobox-controller-example'
+---
+::
+
+### With a form
+
+With a `name`, the Combobox submits its value with the form, not the text of the input: one entry, or one per value with `multiple`. `required` blocks an empty submission, a form reset restores the default value, and `form` joins a form from elsewhere in the page.
+
+::component-example
+---
+collapse: true
+name: 'combobox-form-example'
+---
+::
+
+::tip
+Inside a [Form](/docs/components/form) and a [Field](/docs/components/field), the Combobox is validated like any other input.
 ::
 
 ### With floating label :badge{label="4.12+" class="align-text-top"}
 
-You can use the `#default` slot to add a floating label to the Combobox.
+You can use the default slot with the `ui.input` slot to create a floating label.
 
 ::component-example
 ---
 name: 'combobox-floating-label-example'
 ---
-::
-
-### With create item
-
-Use the `create-item` prop to enable users to add custom values that aren't in the predefined options.
-
-::component-example
----
-collapse: true
-name: 'combobox-create-item-example'
----
-::
-
-::note
-The create option shows when no match is found by default. Set it to `always` to show it even when similar values exist.
-::
-
-::tip{to="#emits"}
-Use the `@create` event to handle the creation of the item. You will receive the event and the item as arguments.
 ::
 
 ### With fetched items
@@ -892,46 +1201,42 @@ name: 'combobox-fetch-example'
 ---
 ::
 
-::note
-This example uses `useLazyFetch` with `immediate: false` to only fetch data when the menu opens, avoiding unnecessary API calls on page load.
-::
+### With server search
 
-### With ignore filter
-
-Set the `ignore-filter` prop to `true` to disable the internal search and use your own search logic.
+Set `:filter="false"` when a server filters the list, bind the query with `v-model:query` and pass the `status` of the request. The `#status` slot renders a live region under the list for loading, errors and result counts, and the `#empty` slot receives `loading`.
 
 ::component-example
 ---
 collapse: true
-name: 'combobox-ignore-filter-example'
+name: 'combobox-filter-example'
 ---
 ::
 
 ::note
-This example uses [`refDebounced`](https://vueuse.org/shared/refDebounced/#refdebounced) to debounce the API calls. The fetch is deferred with `immediate: false` so no request is made until the menu opens.
+This example uses [`refDebounced`](https://vueuse.org/shared/refDebounced/#refdebounced) to debounce the API calls. Without the `#status` slot, the number of results is announced to screen readers once typing pauses. Use the `announcement` prop to change the words.
 ::
 
-### With filter fields
+### With load more :badge{label="4.4+" class="align-text-top"}
 
-Use the `filter-fields` prop with an array of fields to filter on. Defaults to `[labelKey]`.
+The `@load-more` event runs when the highlight or scrolling reaches the last item, once for each set of items.
 
 ::component-example
 ---
 collapse: true
-name: 'combobox-filter-fields-example'
+name: 'combobox-load-more-example'
 ---
 ::
 
 ::note
-This example uses `useLazyFetch` with `immediate: false` to only fetch data when the menu opens, avoiding unnecessary API calls on page load.
+This example uses `useLazyFetch` with `immediate: false` so data is only loaded when the list opens.
 ::
 
 ### With virtualization :badge{label="4.1+" class="align-text-top"}
 
-Use the `virtualize` prop to enable virtualization for large lists as a boolean or an object with options like `{ estimateSize: 32, overscan: 12 }`.
+Use the `virtualize` prop to render only the rows in view, for large lists, as a boolean or an object with options like `{ rowSize: 32, overscan: 4 }`. Typing still filters every item, and the keyboard moves through all of them.
 
-::warning{to="https://github.com/unovue/reka-ui/issues/1885" target="_blank"}
-When enabled, all groups are flattened into a single list due to a limitation of Reka UI.
+::warning
+When enabled, the rows share one height and all groups are flattened into a single list.
 ::
 
 ::component-example
@@ -939,26 +1244,6 @@ When enabled, all groups are flattened into a single list due to a limitation of
 prettier: true
 name: 'combobox-virtualize-example'
 ---
-::
-
-### With infinite scroll :badge{label="4.4+" class="align-text-top"}
-
-You can use the [`useInfiniteScroll`](https://vueuse.org/core/useInfiniteScroll/) composable to load more data as the user scrolls.
-
-::component-example
----
-prettier: true
-collapse: true
-highlights:
-  - 41
-  - 51
-overflowHidden: true
-name: 'combobox-infinite-scroll-example'
----
-::
-
-::note
-This example uses `useLazyFetch` with `immediate: false` so data is only loaded as the user scrolls.
 ::
 
 ### With full content width
@@ -990,7 +1275,7 @@ export default defineAppConfig({
 
 ### As a country picker
 
-You can use the Combobox as a country picker with lazy loading. Countries are only fetched when the menu is first opened.
+You can use the Combobox as a country picker with lazy loading. Countries are only fetched when the list is first opened.
 
 ::component-example
 ---
@@ -1000,7 +1285,7 @@ name: 'combobox-countries-example'
 ::
 
 ::note
-This example uses `useLazyFetch` with `immediate: false` to only load countries when the menu is first opened.
+This example uses `useLazyFetch` with `immediate: false` to only load countries when the list is first opened.
 ::
 
 ## API
@@ -1010,7 +1295,7 @@ This example uses `useLazyFetch` with `immediate: false` to only load countries 
 :component-props
 
 ::callout{icon="i-simple-icons-mdnwebdocs" to="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attributes" target="_blank"}
-This component also supports all native `<input>` HTML attributes.
+This component also supports all native `<input>` HTML attributes. They land on the input, and `class` lands on the box around it. With `input-in-content`, they land on the button.
 ::
 
 ### Slots
@@ -1027,10 +1312,24 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `inputRef`{lang="ts-type"} | `Ref<HTMLInputElement \| null>`{lang="ts-type"} |
-| `viewportRef`{lang="ts-type"} | `Ref<HTMLDivElement \| null>`{lang="ts-type"} |
+| `inputRef`{lang="ts-type"} | `Ref<HTMLInputElement \| undefined>`{lang="ts-type"} |
+| `triggerRef`{lang="ts-type"} | `Ref<HTMLButtonElement \| undefined>`{lang="ts-type"} |
+| `listRef`{lang="ts-type"} | `Ref<HTMLElement \| undefined>`{lang="ts-type"} |
+
+### Keyboard
+
+| Key | Does |
+| --- | ---- |
+| Typing | Filters the items and opens the list |
+| :kbd{value="ArrowDown"} :kbd{value="ArrowUp"} | Opens the list, then moves the highlight. Wraps unless `:loop="false"` |
+| :kbd{value="Enter"} | Chooses the highlighted item |
+| :kbd{value="Escape"} | Closes the list, then restores the label of the value |
+| :kbd{value="Backspace"} | In an empty input with chips, removes the last chip |
+| :kbd{value="ArrowLeft"} :kbd{value="ArrowRight"} | Moves between chips, reversed in right-to-left text |
 
 ## Theme
+
+The parts follow UI SDK's Combobox: each one has a `data-slot` like `combobox-input` or `combobox-item`, and shows its state through data attributes such as `data-open`, `data-highlighted`, `data-selected` and `data-disabled`. The content has `data-starting-style` and `data-ending-style` while it opens and closes, which the theme transitions from, and `data-modality="keyboard"` while the keyboard moves the highlight.
 
 :component-theme
 

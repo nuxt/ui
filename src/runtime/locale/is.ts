@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'ár'
     },
     combobox: {
+      clear: 'Hreinsa',
       create: 'Búa til "{label}"',
+      filterPlaceholder: 'Leita…',
+      loading: 'Hleður',
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Niðurstöður: {count}',
+      selectAll: 'Select all',
       trigger: 'Sýna valkosti'
     },
     numberInput: {

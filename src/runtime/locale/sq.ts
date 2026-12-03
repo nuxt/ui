@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'vit'
     },
     combobox: {
+      clear: 'Pastro',
       create: 'Krijo "{label}"',
+      filterPlaceholder: 'Kërko…',
+      loading: 'Po ngarkohet',
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} rezultate',
+      selectAll: 'Select all',
       trigger: 'Shfaq opsionet'
     },
     numberInput: {

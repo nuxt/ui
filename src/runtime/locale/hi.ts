@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'वर्ष'
     },
     combobox: {
+      clear: 'साफ़ करें',
       create: '"{label}" बनाएँ',
+      filterPlaceholder: 'खोजें…',
+      loading: 'लोड हो रहा है',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} परिणाम',
+      selectAll: 'Select all',
       trigger: 'विकल्प दिखाएं'
     },
     numberInput: {

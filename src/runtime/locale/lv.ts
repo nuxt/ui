@@ -137,9 +137,16 @@ export default defineLocale<Messages>({
       year: 'gads'
     },
     combobox: {
+      clear: 'Notīrīt',
       create: 'Izveidot "{label}"',
+      filterPlaceholder: 'Meklēt…',
+      loading: 'Ielādē',
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Rezultāti: {count}',
+      selectAll: 'Select all',
       trigger: 'Rādīt opcijas'
     },
     numberInput: {

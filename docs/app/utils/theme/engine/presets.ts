@@ -238,7 +238,7 @@ export const presets: ThemePreset[] = [{
       button: { slots: { root: 'rounded-full' } },
       input: { slots: { base: 'rounded-full' } },
       select: { slots: { base: 'rounded-full' } },
-      combobox: { slots: { base: 'rounded-full' } }
+      combobox: { slots: { root: 'rounded-full' } }
     }
   }
 }, {

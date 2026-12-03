@@ -184,7 +184,7 @@ describe('useLocale', () => {
   it('labels the Combobox trigger in the App locale', async () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UCombobox))
 
-    expect(wrapper.get('[data-slot="combobox-trailing"]').attributes('aria-label')).toBe('Afficher les options')
+    expect(wrapper.get('[data-slot="combobox-trigger"]').attributes('aria-label')).toBe('Afficher les options')
   })
 
   it('describes NumberInput in the App locale', async () => {

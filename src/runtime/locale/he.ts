@@ -143,9 +143,16 @@ export default defineLocale<Messages>({
       year: 'שנה'
     },
     combobox: {
+      clear: 'ניקוי',
       create: 'צור "{label}"',
+      filterPlaceholder: 'חפש…',
+      loading: 'טוען',
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} תוצאות',
+      selectAll: 'Select all',
       trigger: 'הצגת אפשרויות'
     },
     numberInput: {

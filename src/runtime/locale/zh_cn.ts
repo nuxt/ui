@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: '年'
     },
     combobox: {
+      clear: '清除',
       create: '创建 "{label}"',
+      filterPlaceholder: '搜索…',
+      loading: '加载中',
       noData: '没有数据',
       noMatch: '没有匹配的数据',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} 个结果',
+      selectAll: 'Select all',
       trigger: '显示选项'
     },
     numberInput: {

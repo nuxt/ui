@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'år'
     },
     combobox: {
+      clear: 'Rensa',
       create: 'Skapa "{label}"',
+      filterPlaceholder: 'Sök…',
+      loading: 'Laddar',
       noData: 'Inga data',
       noMatch: 'Inga matchande data',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} resultat',
+      selectAll: 'Select all',
       trigger: 'Visa alternativ'
     },
     numberInput: {

@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'vuosi'
     },
     combobox: {
+      clear: 'Tyhjennä',
       create: 'Luo "{label}"',
+      filterPlaceholder: 'Hae…',
+      loading: 'Ladataan',
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} tulosta',
+      selectAll: 'Select all',
       trigger: 'Näytä vaihtoehdot'
     },
     numberInput: {

@@ -1,3 +1,4 @@
+export * from './createComboboxController'
 export * from './createDialogController'
 export * from './createSelectController'
 export * from './createTooltipController'

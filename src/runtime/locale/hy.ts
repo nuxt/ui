@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'տարի'
     },
     combobox: {
+      clear: 'Մաքրել',
       create: 'Ստեղծել "{label}"',
+      filterPlaceholder: 'Որոնում…',
+      loading: 'Բեռնում',
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} արդյունք',
+      selectAll: 'Select all',
       trigger: 'Ցույց տալ տարբերակները'
     },
     numberInput: {

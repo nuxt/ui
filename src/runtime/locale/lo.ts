@@ -142,9 +142,16 @@ export default defineLocale<Messages>({
       year: 'ປີ'
     },
     combobox: {
+      clear: 'ລ້າງ',
       create: 'ສ້າງ "{label}"',
+      filterPlaceholder: 'ຄົ້ນຫາ…',
+      loading: 'ກຳລັງໂຫຼດ',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'ຜົນໄດ້ຮັບ {count}',
+      selectAll: 'Select all',
       trigger: 'ສະແດງຕົວເລືອກ'
     },
     numberInput: {
