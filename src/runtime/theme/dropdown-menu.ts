@@ -7,7 +7,7 @@ export default defineTheme({
     // A field as large as an item, inset like the items: its padding is theirs, so its
     // icon and text line up with them
     // It holds the focus as long as the menu is open, so it shows no focus outline
-    filter: 'mx-1 mt-1 hover:bg-tint has-[>:focus]:bg-tint has-[>:focus-visible]:outline-0',
+    filter: 'mx-1 mt-1 bg-tint',
     empty: 'p-[calc(var(--ui-control-py)+(--spacing(1)))] text-center text-muted',
     viewport: 'relative divide-y divide-default scroll-py-1 overflow-y-auto flex-1',
     arrow: 'fill-bg stroke-default',
