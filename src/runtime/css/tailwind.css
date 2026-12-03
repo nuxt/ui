@@ -53,7 +53,8 @@
   }
 }
 
-/* The inline axis, so the start fade moves to the right in RTL. */
+/* The inline axis, so the start fade moves to the right in RTL. `:dir()` reads the
+   element's own direction, which is the one its scroll timeline follows. */
 @utility scroll-shadow-x {
   @supports (animation-timeline: scroll()) {
     mask-image: linear-gradient(to right, transparent, #000 calc(var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-start)), #000 calc(100% - var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-end)), transparent);
@@ -61,7 +62,7 @@
     animation-timeline: scroll(self inline);
     animation-range: 0% var(--ui-scroll-shadow-size, 24px), calc(100% - var(--ui-scroll-shadow-size, 24px)) 100%;
 
-    &:where(:dir(rtl), [dir='rtl'], [dir='rtl'] *) {
+    &:dir(rtl) {
       mask-image: linear-gradient(to left, transparent, #000 calc(var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-start)), #000 calc(100% - var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-end)), transparent);
     }
   }
