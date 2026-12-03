@@ -236,6 +236,8 @@
     --ui-text-contrast: white;
 
     --ui-bg-default: white;
+    /* Unset, so `bg-overlay` is `bg-default`, also in a `.light` part of a dark page */
+    --ui-bg-overlay: initial;
     /* The shade the fills and borders are made of, and how much of it each one
        takes, see below. A mid shade keeps the tint of the palette */
     --ui-ink: var(--ui-color-neutral-400);

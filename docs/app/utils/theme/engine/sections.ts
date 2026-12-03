@@ -95,9 +95,10 @@ export function promotedOpacities(doc: ThemeDoc): Record<string, { light?: numbe
     return match ? Number(match[1]) : undefined
   }
   for (const target of TOKEN_OPACITY_TARGETS) {
-    if (doc.style?.tokenOpacities?.[target.token]) continue
-    const light = parse(doc.tokens?.light?.[target.token])
-    const dark = parse(doc.tokens?.dark?.[target.token])
+    // Per mode: an explicit slider value in one mode leaves the other's token override promotable
+    const explicit = doc.style?.tokenOpacities?.[target.token]
+    const light = explicit?.light === undefined ? parse(doc.tokens?.light?.[target.token]) : undefined
+    const dark = explicit?.dark === undefined ? parse(doc.tokens?.dark?.[target.token]) : undefined
     if (light !== undefined || dark !== undefined) {
       promoted[target.token] = { ...(light !== undefined ? { light } : {}), ...(dark !== undefined ? { dark } : {}) }
     }
@@ -242,7 +243,11 @@ export function canonicalTokenShades(doc: ThemeDoc): Record<string, { light?: Sh
 
 /** The same for the ink opacities: explicit style.tokenOpacities plus percent token overrides. */
 export function canonicalTokenOpacities(doc: ThemeDoc): Record<string, { light?: number, dark?: number }> {
-  return { ...promotedOpacities(doc), ...knownTokens(doc.style ?? {}).tokenOpacities }
+  const promoted = promotedOpacities(doc)
+  const explicit = knownTokens(doc.style ?? {}).tokenOpacities ?? {}
+  // Merged per mode, the explicit value wins where both name one
+  return Object.fromEntries([...new Set([...Object.keys(promoted), ...Object.keys(explicit)])]
+    .map(token => [token, { ...promoted[token], ...explicit[token] }]))
 }
 
 /* --------------------------------------------------------------- merge -- */
