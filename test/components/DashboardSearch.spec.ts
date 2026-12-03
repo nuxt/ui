@@ -5,6 +5,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import DashboardGroup from '../../src/runtime/components/DashboardGroup.vue'
 import DashboardSearch from '../../src/runtime/components/DashboardSearch.vue'
 import Dialog from '../../src/runtime/components/Dialog.vue'
+import type { DialogProps } from '../../src/runtime/components/Dialog.vue'
 import Command from '../../src/runtime/components/Command.vue'
 import { renderEach } from '../component-render'
 import theme from '#build/ui/dashboard-search'
@@ -86,7 +87,7 @@ describe('DashboardSearch', () => {
     expect(() => command.vm.$emit('update:modelValue', undefined)).not.toThrow()
     await wrapper.vm.$nextTick()
 
-    expect(wrapper.findComponent(Dialog).props('open')).toBe(false)
+    expect((wrapper.findComponent(Dialog).props() as DialogProps).open).toBe(false)
   })
 
   it('passes accessibility tests', async () => {

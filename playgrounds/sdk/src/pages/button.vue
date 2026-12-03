@@ -23,6 +23,20 @@ function onPress() {
 const onSource: ButtonProps['onClick'] = (_event, details) => {
   source.value = details.source
 }
+
+async function fail() {
+  await new Promise<void>(resolve => setTimeout(resolve, 1000))
+
+  throw new Error('Could not save')
+}
+
+const submitted = ref('')
+
+function onSubmit(event: Event) {
+  submitted.value = String(new FormData(event.currentTarget as HTMLFormElement).get('email'))
+}
+
+const state = reactive({ name: 'Ada' })
 </script>
 
 <template>
@@ -88,6 +102,36 @@ const onSource: ButtonProps['onClick'] = (_event, details) => {
   <Example title="Pending" description="An async @click goes pending for 3 seconds: data-pending, aria-disabled, and a second press is refused.">
     <UButton label="Save" color="neutral" variant="outline" @click="onPress" />
     <span class="text-sm text-muted">Handler ran {{ presses }} times</span>
+  </Example>
+
+  <Example title="Pending content" description="Content is swapped with CSS from data-pending on the button, here with in-data-pending.">
+    <UButton color="neutral" variant="outline" @click="wait">
+      <UIcon name="i-lucide-arrow-down-to-line" class="size-5 in-data-pending:hidden" />
+      <UIcon name="i-lucide-loader-circle" class="hidden size-5 animate-spin in-data-pending:block" />
+      Save
+    </UButton>
+    <UButton color="neutral" variant="outline" @click="wait">
+      <span class="in-data-pending:hidden">Save</span>
+      <span class="hidden in-data-pending:inline">Saving…</span>
+    </UButton>
+  </Example>
+
+  <Example title="State" description="The slots receive the part's state: disabled, pending and error. This one always fails after a second.">
+    <UButton v-slot="{ state: { pending, error } }" color="neutral" variant="outline" @click="fail">
+      {{ pending ? 'Saving…' : error ? 'Try again' : 'Save changes' }}
+    </UButton>
+  </Example>
+
+  <Example title="Forms" description="type submit and reset in a native form. In a UForm, loading-auto follows the submit.">
+    <form class="flex items-center gap-3" @submit.prevent="onSubmit">
+      <input name="email" type="email" value="ada@example.com" aria-label="Email" class="rounded-md px-2.5 py-1.5 text-sm border border-default">
+      <UButton type="submit" label="Subscribe" />
+      <UButton type="reset" label="Reset" color="neutral" variant="outline" />
+      <span class="text-sm text-muted">Submitted: {{ submitted || 'nothing yet' }}</span>
+    </form>
+    <UForm :state="state" class="flex items-center gap-3" @submit="wait">
+      <UButton type="submit" label="Submit a UForm" loading-auto />
+    </UForm>
   </Example>
 
   <Example title="Click details" description="@click receives (event, { source }).">

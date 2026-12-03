@@ -125,9 +125,9 @@ const ui = computed(() => tv(theme, overrides.value)({
         <slot :name="name" v-bind="slotData" />
       </template>
 
-      <template #trailing="{ ui: uiProxy }">
+      <template #trailing="{ ui: uiProxy, state }">
         <span data-slot="content-search-button-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
-          <slot name="trailing" :ui="uiProxy">
+          <slot name="trailing" :ui="uiProxy" :state="state">
             <template v-if="props.kbds?.length">
               <UKbd v-for="(kbd, index) in props.kbds" :key="index" variant="subtle" :size="kbdSize" v-bind="typeof kbd === 'string' ? { value: kbd } : kbd" />
             </template>

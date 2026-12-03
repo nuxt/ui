@@ -82,7 +82,7 @@ export default defineTheme({
     trailing: {
       true: ''
     },
-    // The component turns it off on the trailing icon when the leading one is the loading icon
+    // The component turns it on for the loading icon only, and off for the other one
     loading: {
       true: {
         leadingIcon: 'animate-spin',

@@ -1,4 +1,4 @@
-import { ref, onErrorCaptured } from 'vue'
+import { ref, nextTick, onErrorCaptured } from 'vue'
 import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -34,6 +34,10 @@ describe('Button', () => {
     ['with loadingIcon', { props: { loading: true, loadingIcon: 'i-lucide-loader' } }],
     ['with disabled', { props: { label: 'Button', disabled: true } }],
     ['with disabled and with link', { props: { label: 'Button', disabled: true, to: '/link' } }],
+    ['with disabled and focusableWhenDisabled', { props: { label: 'Button', disabled: true, focusableWhenDisabled: true } }],
+    ['with type', { props: { label: 'Button', type: 'submit' } }],
+    ['with to', { props: { label: 'Button', to: '/link' } }],
+    ['with external href', { props: { label: 'Button', href: 'https://ui.nuxt.com', target: '_blank' } }],
     ['with block', { props: { label: 'Button', block: true } }],
     ['with square', { props: { label: 'Button', square: true } }],
     ['with as', { props: { label: 'Button', as: 'div' } }],
@@ -43,6 +47,7 @@ describe('Button', () => {
     ['with ui', { props: { label: 'Button', ui: { label: 'font-bold' } } }],
     // Slots
     ['with default slot', { slots: { default: () => 'Default slot' } }],
+    ['with default slot state', { slots: { default: ({ state }: any) => `disabled ${state.disabled} pending ${state.pending}` } }],
     ['with leading slot', { slots: { leading: () => 'Leading slot' } }],
     ['with trailing slot', { slots: { trailing: () => 'Trailing slot' } }]
   ])
@@ -73,6 +78,100 @@ describe('Button', () => {
     expect(icon?.vm?.name).toBe('i-lucide-loader-circle')
 
     resolve?.(null)
+  })
+
+  test('goes pending while the Promise of @click runs', async () => {
+    let resolve: any | null = null
+    const onClick = vi.fn(() => new Promise(res => resolve = res))
+    const wrapper = await mountSuspended(Button, { props: { label: 'Save', onClick } })
+
+    const button = wrapper.find('button')
+    await button.trigger('click')
+    await flushPromises()
+
+    expect(button.attributes()).toMatchObject({ 'data-pending': '', 'aria-busy': 'true', 'aria-disabled': 'true' })
+    // Stays focusable, a pending button isn't natively disabled
+    expect(button.attributes('disabled')).toBeUndefined()
+    expect(button.attributes('data-disabled')).toBeUndefined()
+    // No loading icon without `loading-auto`
+    expect(wrapper.findComponent({ name: 'Icon' }).exists()).toBe(false)
+
+    await button.trigger('click')
+    expect(onClick).toHaveBeenCalledOnce()
+
+    resolve?.(null)
+    await flushPromises()
+
+    expect(button.attributes('data-pending')).toBeUndefined()
+    expect(button.attributes('aria-busy')).toBeUndefined()
+  })
+
+  test('passes the click details to @click', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', onClick } })
+
+    await wrapper.find('button').trigger('click')
+
+    expect(onClick).toHaveBeenCalledWith(expect.any(MouseEvent), { source: expect.any(String) })
+  })
+
+  test('gives the state to its slots', async () => {
+    const wrapper = await mountSuspended(Button, {
+      props: { onClick: () => Promise.reject(new Error('click error')) },
+      slots: { default: ({ state }: any) => state.pending ? 'Saving' : state.error ? 'Try again' : 'Save' }
+    })
+
+    expect(wrapper.text()).toBe('Save')
+
+    wrapper.find('button').trigger('click')
+    await nextTick()
+    expect(wrapper.text()).toBe('Saving')
+
+    await flushPromises()
+    expect(wrapper.text()).toBe('Try again')
+  })
+
+  test('does not run @click when disabled', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', disabled: true, focusableWhenDisabled: true, onClick } })
+
+    const button = wrapper.find('button')
+    await button.trigger('click')
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(button.attributes('aria-disabled')).toBe('true')
+    expect(button.attributes('disabled')).toBeUndefined()
+  })
+
+  test('keeps a loading button focusable', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', loading: true, onClick } })
+
+    const button = wrapper.find('button')
+    await button.trigger('click')
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(button.attributes()).toMatchObject({ 'aria-disabled': 'true', 'data-disabled': '' })
+    expect(button.attributes('disabled')).toBeUndefined()
+  })
+
+  test('does not navigate when a link is disabled', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', to: '/link', disabled: true, onClick } })
+
+    const link = wrapper.find('a')
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+    link.element.dispatchEvent(event)
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(event.defaultPrevented).toBe(true)
+    expect(link.attributes()).toMatchObject({ 'href': '/link', 'aria-disabled': 'true', 'tabindex': '-1' })
+  })
+
+  test('does not render the UI SDK options as attributes', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', debug: false, pendingAnnouncement: 'Saving', focusableWhenDisabled: true } })
+
+    expect(Object.keys(wrapper.find('button').attributes()).sort()).toEqual(['class', 'data-slot', 'type'])
   })
 
   test.each([

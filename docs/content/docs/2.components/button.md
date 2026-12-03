@@ -116,6 +116,10 @@ props:
 ---
 ::
 
+::note
+Give an icon-only Button an `aria-label`, so it has an accessible name.
+::
+
 ### Avatar
 
 Use the `avatar` prop to show an [Avatar](/docs/components/avatar) inside the Button.
@@ -158,7 +162,7 @@ props:
 
 ### Link
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. The Button then renders an `<a>` and stays a link: it keeps its `href` and can open in a new tab.
 
 ::component-code
 ---
@@ -171,6 +175,12 @@ slots:
   default: Button
 ---
 ::
+
+::note
+A disabled or pending link does not navigate. It keeps its `href`, gets `aria-disabled` and leaves the tab order when disabled.
+::
+
+Use the `as` prop to render another element or component when the Button is not a link. It gets `role="button"`, joins the tab order and responds to :kbd{value="enter"} and :kbd{value="space"}.
 
 When the Button is a link or when using the `active` prop, you can use the `active-color` and `active-variant` props to customize the active state.
 
@@ -261,34 +271,6 @@ slots:
 Button
 ::
 
-When `@click` returns a Promise, the Button stays pending until it settles. It ignores further presses, keeps focus, sets `aria-busy` and announces itself to screen readers after one second. Use the `loading-auto` prop to also show the loading icon while it's pending.
-
-:component-example{name="button-loading-auto-example"}
-
-::note
-`@click` receives the event and `{ source }`, which says how the Button was pressed, `mouse`, `keyboard` or `agent` for example. If the handler throws or its Promise rejects, the Button is no longer pending and the error reaches `onErrorCaptured`.
-::
-
-Use the `pending-announcement` prop to change what screen readers hear while it's pending. An empty string says nothing.
-
-::component-code
----
-ignore:
-  - loadingAuto
-props:
-  loadingAuto: true
-  pendingAnnouncement: 'Saving'
-slots:
-  default: Save
----
-
-Save
-::
-
-This also works with the [Form](/docs/components/form) component.
-
-:component-example{name="button-loading-auto-form-example"}
-
 ### Loading Icon
 
 Use the `loading-icon` prop to customize the loading icon. Defaults to `i-lucide-loader-circle`.
@@ -316,9 +298,39 @@ You can customize this icon globally in your `vite.config.ts` under `icons.loadi
 :::
 ::
 
+### Pending
+
+Return a Promise from `@click` to keep the Button pending until it settles. It ignores further presses, keeps focus and sets `aria-busy` and `aria-disabled`, so an action can't run twice.
+
+:component-example{name="button-pending-example"}
+
+Use the `loading-auto` prop to also show the loading icon while it's pending.
+
+:component-example{name="button-loading-auto-example"}
+
+After one second, a pending Button announces itself to screen readers. Use the `pending-announcement` prop to change what they hear, it defaults to `Loading` in the current [locale](/docs/getting-started/integrations/i18n/nuxt). An empty string says nothing.
+
+::component-code
+---
+ignore:
+  - loadingAuto
+props:
+  loadingAuto: true
+  pendingAnnouncement: 'Saving'
+slots:
+  default: Save
+---
+
+Save
+::
+
+::note
+A pending Button is not dimmed like a disabled one. It has a `data-pending` attribute and a `progress` cursor.
+::
+
 ### Disabled
 
-Use the `disabled` prop to disable the Button.
+Use the `disabled` prop to disable the Button. It ignores presses and leaves the tab order. A disabled `<fieldset>` around the Button disables it too.
 
 ::component-code
 ---
@@ -345,11 +357,116 @@ slots:
 Button
 ::
 
+### Type
+
+Use the `type` prop to submit or reset a form. Defaults to `button`, which does neither.
+
+::component-code
+---
+items:
+  type:
+    - button
+    - submit
+    - reset
+props:
+  type: submit
+slots:
+  default: Button
+---
+
+Button
+::
+
 ::note
-A disabled link keeps its `href`, gets `aria-disabled` and leaves the tab order.
+The `type` is ignored when the Button renders a link or another element.
 ::
 
 ## Examples
+
+### With pending content
+
+The Button has a `data-pending` attribute while it's pending. Use the `in-data-pending` variant to swap what it shows, like an icon for a spinner.
+
+:component-example{name="button-pending-content-example"}
+
+::tip
+Keep the label and change only the visual. Changing the text renames the Button while it has focus, which screen readers don't reliably announce, and its width shifts. The pending announcement already says it's working.
+::
+
+### With error handling
+
+The slots receive the `state` of the Button: `disabled`, `pending` and `error`. When the `@click` handler throws or its Promise rejects, `state.error` holds the error. The next press clears it and runs the handler again.
+
+:component-example{name="button-state-example"}
+
+### With click details
+
+`@click` receives the event and `{ source }`, which says how the Button was pressed, like `mouse`, `touch`, `keyboard`, `programmatic` or `agent`.
+
+:component-example{name="button-source-example"}
+
+If the handler changes another component after an `await`, wrap that change in `withSource` to keep the original source. Otherwise the later change is reported as `programmatic`.
+
+```vue
+<script setup lang="ts">
+import type { ButtonProps } from '@nuxt/ui'
+import { withSource } from '@nuxt/ui/utils'
+
+const status = ref('')
+
+const onClick: ButtonProps['onClick'] = async (event, { source }) => {
+  await save()
+
+  withSource(source, () => status.value = 'Saved')
+}
+</script>
+
+<template>
+  <UButton label="Save" @click="onClick" />
+</template>
+```
+
+### With a disabled reason
+
+Use `focusable-when-disabled` with `aria-describedby` to explain why the action is unavailable. The Button stays reachable with :kbd{value="tab"} while it's disabled.
+
+:component-example{name="button-focusable-when-disabled-example"}
+
+### Within a form
+
+Use `type="submit"` to submit a form and `type="reset"` to reset it.
+
+:component-example{name="button-form-example"}
+
+The Button tracks the Promise returned by its own `@click`, not the one from the submit handler of the form. Inside a [Form](/docs/components/form), use the `loading-auto` prop on the submit Button to show the loading icon and disable it while the form submits. It keeps focus while it waits.
+
+:component-example{name="button-loading-auto-form-example"}
+
+::note
+With a native `<form>`, keep your own flag and pass it to the `loading` prop while the submit handler runs.
+::
+
+### With data attributes
+
+The Button has `data-pending` while it's pending and `data-disabled` when it's disabled or loading. Use them to style each state.
+
+::component-code
+---
+prettier: true
+ignore:
+  - class
+  - disabled
+props:
+  disabled: true
+  class: 'data-disabled:line-through'
+slots:
+  default: Button
+---
+::
+
+::tip
+Use the `debug` prop to log every state change with its reason to the console, in development.
+::
 
 ### `class` prop
 

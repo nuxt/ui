@@ -325,3 +325,6 @@ export function resolveColor(color: string): string {
 }
 
 export * from './content'
+
+// Keeps the source of a change made after an `await`, like in a Button's click handler
+export { withSource } from '@ui-sdk/vue/observe'
