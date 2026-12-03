@@ -100,7 +100,6 @@ import { useVirtualizer } from '@tanstack/vue-virtual'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { useLocale } from '../composables/useLocale'
-import { useScrollShadow } from '../composables/useScrollShadow'
 
 const _props = withDefaults(defineProps<ScrollAreaProps<T>>(), {
   orientation: 'vertical',
@@ -121,20 +120,15 @@ const isExternalScroll = computed(() => typeof props.virtualize === 'object' && 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation,
-  externalScroll: isExternalScroll.value
+  externalScroll: isExternalScroll.value,
+  shadow: !!props.shadow
 }))
 
 const rootRef = useTemplateRef<ComponentPublicInstance>('rootRef')
 
-const scrollShadowStyle = props.shadow
-  ? useScrollShadow(
-    computed(() => rootRef.value?.$el as HTMLElement | undefined),
-    {
-      orientation: () => props.orientation ?? 'vertical',
-      size: typeof props.shadow === 'object' ? props.shadow.size : undefined
-    }
-  ).style
-  : undefined
+const shadowStyle = computed(() => typeof props.shadow === 'object' && props.shadow.size !== undefined
+  ? { '--ui-scroll-shadow-size': `${props.shadow.size}px` }
+  : undefined)
 
 const isRtl = computed(() => dir.value === 'rtl')
 const isHorizontal = computed(() => props.orientation === 'horizontal')
@@ -308,7 +302,7 @@ defineExpose({
     data-slot="scroll-area"
     :data-orientation="props.orientation"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    :style="scrollShadowStyle"
+    :style="shadowStyle"
   >
     <template v-if="virtualizer">
       <div

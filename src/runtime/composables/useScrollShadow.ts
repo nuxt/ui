@@ -15,6 +15,10 @@ export interface UseScrollShadowOptions {
   orientation?: MaybeRefOrGetter<'vertical' | 'horizontal'>
 }
 
+/**
+ * @deprecated Use the `scroll-shadow-y` and `scroll-shadow-x` CSS utilities instead: the fade is there on the first paint and needs no JavaScript.
+ * @see https://ui.nuxt.com/docs/getting-started/theme/design-system#scroll-shadow
+ */
 export function useScrollShadow(element: MaybeRef<HTMLElement | null | undefined>, options: UseScrollShadowOptions = {}) {
   const { arrivedState, measure } = useScroll(element)
 

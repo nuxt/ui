@@ -5,6 +5,10 @@ description: 'A composable to apply scroll shadow effects on any scrollable elem
 
 ## Usage
 
+::warning{to="/docs/getting-started/theme/design-system#scroll-shadow"}
+`useScrollShadow` is deprecated. Use the `scroll-shadow-y` and `scroll-shadow-x` CSS utilities instead: the fade is there on the first paint and needs no JavaScript.
+::
+
 Use the auto-imported `useScrollShadow` composable to apply fade shadows on the edges of a scrollable element, indicating that more content is available in the scroll direction.
 
 ::component-example
