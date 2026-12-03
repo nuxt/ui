@@ -674,7 +674,7 @@ function onSelect(e: Event, item: T) {
 
             <ReuseItemTemplate
               v-for="(item, index) in group.items"
-              :key="`group-${group.id}-${item.refIndex ?? index}`"
+              :key="`group-${group.id}-${item.refIndex ?? `index-${index}`}`"
               :item="item"
               :index="index"
               :group="(group as CommandPaletteGroup)"
