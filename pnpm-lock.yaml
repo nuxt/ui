@@ -352,11 +352,11 @@ catalogs:
       specifier: ^1.15.9
       version: 1.15.9
     '@ui-sdk/core':
-      specifier: 0.1.0-beta.23
-      version: 0.1.0-beta.23
+      specifier: 0.1.0-beta.24
+      version: 0.1.0-beta.24
     '@ui-sdk/vue':
-      specifier: 0.1.0-beta.23
-      version: 0.1.0-beta.23
+      specifier: 0.1.0-beta.24
+      version: 0.1.0-beta.24
     '@unhead/vue':
       specifier: ^3.5.4
       version: 3.5.4
@@ -619,10 +619,10 @@ importers:
         version: 3.13.54(vue@3.5.46(typescript@6.0.3))
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.23
+        version: 0.1.0-beta.24
       '@ui-sdk/vue':
         specifier: 'catalog:'
-        version: 0.1.0-beta.23(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.154.0)(rolldown@1.2.19)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(@nuxt/schema@4.7.0)(@ui-sdk/core@0.1.0-beta.23)(nuxt@4.7.0(8a95e1749d666ee8116aff26a3a1bcec))(vue@3.5.46(typescript@6.0.3))
+        version: 0.1.0-beta.24(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.154.0)(rolldown@1.2.19)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(@nuxt/schema@4.7.0)(@ui-sdk/core@0.1.0-beta.24)(nuxt@4.7.0(8a95e1749d666ee8116aff26a3a1bcec))(vue@3.5.46(typescript@6.0.3))
       '@unhead/vue':
         specifier: 'catalog:'
         version: 3.5.4(@oxc-project/types@0.156.0)(esbuild@0.28.2)(lightningcss@1.33.0)(oxc-parser@0.154.0)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
@@ -4478,15 +4478,15 @@ packages:
     resolution: {integrity: sha512-dkKR8q+lKciskj1Y3vthHktl+3cMLWGyVUP23bRiPZ5O9BRT++4EqDDV+TVeIKBL1VXVEqrJlz8MYbcnvJcAlg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@ui-sdk/core@0.1.0-beta.23':
-    resolution: {integrity: sha512-lf+hlu/5gijnjXsPL/VtTPTSzzoL18lSt4WJ9jfUg7xdU3QN4WH/AjXs/z6Vdp6+Ctg2gqpliAqidlJkYg8omg==}
+  '@ui-sdk/core@0.1.0-beta.24':
+    resolution: {integrity: sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ==}
 
-  '@ui-sdk/vue@0.1.0-beta.23':
-    resolution: {integrity: sha512-FhLykq3Rp/pPy6f8vhE6VhluNH1sqOI6LxBV1907eTdjVYDaa3lblBmKDzK9m4WSeDcXAS+c0Yf4pzBplbbO2g==}
+  '@ui-sdk/vue@0.1.0-beta.24':
+    resolution: {integrity: sha512-Da9sZh1ljIzIQd8IdNDeyQA9pJ37i7aB3BMUBEvSWRsU7zI6K4Nfn3RZgJL/zHhMbS66ngPLRB+k+s6dRh5qnA==}
     peerDependencies:
       '@nuxt/kit': ^4.7.0
       '@nuxt/schema': ^4.0.0 || ^5.0.0-0
-      '@ui-sdk/core': ^0.1.0-beta.23
+      '@ui-sdk/core': ^0.1.0-beta.24
       nuxt: ^4.0.0 || ^5.0.0-0
       vue: '>=3.5'
     peerDependenciesMeta:
@@ -14048,11 +14048,11 @@ snapshots:
       '@typescript-eslint/types': 8.66.0
       eslint-visitor-keys: 5.0.1
 
-  '@ui-sdk/core@0.1.0-beta.23': {}
+  '@ui-sdk/core@0.1.0-beta.24': {}
 
-  '@ui-sdk/vue@0.1.0-beta.23(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.154.0)(rolldown@1.2.19)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(@nuxt/schema@4.7.0)(@ui-sdk/core@0.1.0-beta.23)(nuxt@4.7.0(8a95e1749d666ee8116aff26a3a1bcec))(vue@3.5.46(typescript@6.0.3))':
+  '@ui-sdk/vue@0.1.0-beta.24(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.154.0)(rolldown@1.2.19)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))))(@nuxt/schema@4.7.0)(@ui-sdk/core@0.1.0-beta.24)(nuxt@4.7.0(8a95e1749d666ee8116aff26a3a1bcec))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.23
+      '@ui-sdk/core': 0.1.0-beta.24
       vue: 3.5.46(typescript@6.0.3)
     optionalDependencies:
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.154.0)(rolldown@1.2.19)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))
