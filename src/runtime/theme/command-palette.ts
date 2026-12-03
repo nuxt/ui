@@ -6,7 +6,7 @@ export default defineTheme({
     // A field as large as an item, inset like the items: its padding is theirs, so its
     // icon and text line up with them. With no trigger, the items keep the padding of their size
     // It holds the focus as long as the menu is open, so it shows no focus outline
-    filter: 'mx-1 mt-1 has-[>:focus-visible]:outline-0',
+    filter: 'mx-1 mt-1 hover:bg-tint has-[>:focus]:bg-tint has-[>:focus-visible]:outline-0',
     back: '',
     close: '',
     content: 'relative overflow-hidden flex flex-col focus:outline-none',
