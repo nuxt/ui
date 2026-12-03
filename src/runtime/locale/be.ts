@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'секунда',
       timeZoneName: 'часавы пояс'
     },
+    menu: {
+      pending: 'Загрузка'
+    },
     listbox: {
       filterPlaceholder: 'Пошук…',
       noData: 'Няма даных',

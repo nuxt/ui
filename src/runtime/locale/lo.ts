@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'ວິນາທີ',
       timeZoneName: 'ເຂດເວລາ'
     },
+    menu: {
+      pending: 'ກຳລັງໂຫຼດ'
+    },
     listbox: {
       filterPlaceholder: 'ຄົ້ນຫາ…',
       noData: 'ບໍ່ມີຂໍ້ມູນ',

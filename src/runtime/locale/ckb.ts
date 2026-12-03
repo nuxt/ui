@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
       second: 'چرکە',
       timeZoneName: 'ناوچەی کات'
     },
+    menu: {
+      pending: 'بارکردن'
+    },
     listbox: {
       filterPlaceholder: 'گەڕان…',
       noData: 'هیچ داتایەک نییە',

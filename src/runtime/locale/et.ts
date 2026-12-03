@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'sekund',
       timeZoneName: 'ajavöönd'
     },
+    menu: {
+      pending: 'Laadimine'
+    },
     listbox: {
       filterPlaceholder: 'Otsi…',
       noData: 'Pole andmeid',

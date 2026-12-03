@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'сония',
       timeZoneName: 'минтақаи вақт'
     },
+    menu: {
+      pending: 'Боргирӣ'
+    },
     listbox: {
       filterPlaceholder: 'Ҷустуҷӯ…',
       noData: 'Маълумот нест',

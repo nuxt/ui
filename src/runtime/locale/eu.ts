@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'segundoa',
       timeZoneName: 'ordu-zona'
     },
+    menu: {
+      pending: 'Kargatzen'
+    },
     listbox: {
       filterPlaceholder: 'Bilatu…',
       noData: 'Daturik gabe',

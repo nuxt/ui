@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'másodperc',
       timeZoneName: 'időzóna'
     },
+    menu: {
+      pending: 'Betöltés'
+    },
     listbox: {
       filterPlaceholder: 'Keresés…',
       noData: 'Nincs adat',

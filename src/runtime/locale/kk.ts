@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'секунд',
       timeZoneName: 'уақыт белдеуі'
     },
+    menu: {
+      pending: 'Жүктелуде'
+    },
     listbox: {
       filterPlaceholder: 'Іздеу…',
       noData: 'Деректер жоқ',

@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'sekund',
       timeZoneName: 'tidssone'
     },
+    menu: {
+      pending: 'Laster inn'
+    },
     listbox: {
       filterPlaceholder: 'Søk…',
       noData: 'Ingen data',

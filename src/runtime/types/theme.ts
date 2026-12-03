@@ -150,6 +150,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   listbox?: Partial<ComponentTypes.ListboxProps>
   main?: Partial<ComponentTypes.MainProps>
   marquee?: Partial<ComponentTypes.MarqueeProps>
+  menu?: Partial<ComponentTypes.MenuProps>
   dialog?: Partial<ComponentTypes.DialogProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>

@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'sekundė',
       timeZoneName: 'laiko juosta'
     },
+    menu: {
+      pending: 'Įkeliama'
+    },
     listbox: {
       filterPlaceholder: 'Ieškoti…',
       noData: 'Nėra duomenų',

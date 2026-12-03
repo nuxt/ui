@@ -164,6 +164,9 @@ export default defineLocale<Messages>({
       second: 'sekunde',
       timeZoneName: 'laika josla'
     },
+    menu: {
+      pending: 'Ielādē'
+    },
     listbox: {
       filterPlaceholder: 'Meklēt…',
       noData: 'Nav datu',

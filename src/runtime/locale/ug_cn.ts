@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
       second: 'سېكۇنت',
       timeZoneName: 'ۋاقىت رايونى'
     },
+    menu: {
+      pending: 'يۈكلىنىۋاتىدۇ'
+    },
     listbox: {
       filterPlaceholder: 'ئىزدەش…',
       noData: 'سانلىق مەلۇمات يوق',

@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
       second: 'секунд',
       timeZoneName: 'убакыт алкагы'
     },
+    menu: {
+      pending: 'Жүктөлүүдө'
+    },
     listbox: {
       filterPlaceholder: 'Издөө…',
       noData: 'Маалымат жок',

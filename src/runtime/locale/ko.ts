@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: '초',
       timeZoneName: '시간대'
     },
+    menu: {
+      pending: '로딩 중'
+    },
     listbox: {
       filterPlaceholder: '검색…',
       noData: '데이터가 없습니다.',

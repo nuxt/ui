@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
       second: 'segundo',
       timeZoneName: 'fuso horário'
     },
+    menu: {
+      pending: 'A carregar'
+    },
     listbox: {
       filterPlaceholder: 'Pesquisar…',
       noData: 'Sem dados',

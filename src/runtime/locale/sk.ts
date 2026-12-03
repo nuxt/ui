@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'sekunda',
       timeZoneName: 'časové pásmo'
     },
+    menu: {
+      pending: 'Načítava sa'
+    },
     listbox: {
       filterPlaceholder: 'Hľadať…',
       noData: 'Žiadne dáta',

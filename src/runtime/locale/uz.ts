@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'soniya',
       timeZoneName: 'vaqt mintaqasi'
     },
+    menu: {
+      pending: 'Yuklanmoqda'
+    },
     listbox: {
       filterPlaceholder: 'Qidirish…',
       noData: 'Maʼlumot yoʻq',

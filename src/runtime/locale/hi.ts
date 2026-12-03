@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'सेकंड',
       timeZoneName: 'समय क्षेत्र'
     },
+    menu: {
+      pending: 'लोड हो रहा है'
+    },
     listbox: {
       filterPlaceholder: 'खोजें…',
       noData: 'कोई डेटा नहीं',

@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'saniye',
       timeZoneName: 'saat dilimi'
     },
+    menu: {
+      pending: 'Yükleniyor'
+    },
     listbox: {
       filterPlaceholder: 'Ara…',
       noData: 'Veri yok',

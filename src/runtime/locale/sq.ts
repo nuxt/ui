@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'sekondë',
       timeZoneName: 'zona kohore'
     },
+    menu: {
+      pending: 'Po ngarkohet'
+    },
     listbox: {
       filterPlaceholder: 'Kërko…',
       noData: 'Nuk ka të dhëna',

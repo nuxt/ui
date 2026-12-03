@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'giây',
       timeZoneName: 'múi giờ'
     },
+    menu: {
+      pending: 'Đang tải'
+    },
     listbox: {
       filterPlaceholder: 'Tìm kiếm…',
       noData: 'Không có dữ liệu',

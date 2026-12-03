@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'saniyə',
       timeZoneName: 'saat qurşağı'
     },
+    menu: {
+      pending: 'Yüklənir'
+    },
     listbox: {
       filterPlaceholder: 'Axtar…',
       noData: 'Məlumat yoxdur',

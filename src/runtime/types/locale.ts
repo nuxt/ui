@@ -168,6 +168,9 @@ export type Messages = {
     second: string
     timeZoneName: string
   }
+  menu: {
+    pending: string
+  }
   listbox: {
     filterPlaceholder: string
     noData: string

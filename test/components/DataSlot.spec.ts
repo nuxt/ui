@@ -28,6 +28,7 @@ const skip: Record<string, string> = {
   App: 'provider wrapper, renders slot content only',
   Theme: 'renderless, renders slot content only',
   Dialog: 'closed overlay, renders nothing by default',
+  Menu: 'closed overlay, renders nothing by default',
   Popover: 'closed overlay, renders nothing by default',
   Slideover: 'closed overlay, renders nothing by default',
   Drawer: 'closed overlay, renders nothing by default',

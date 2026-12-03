@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
       second: 'שנייה',
       timeZoneName: 'אזור זמן'
     },
+    menu: {
+      pending: 'טוען'
+    },
     listbox: {
       filterPlaceholder: 'חפש…',
       noData: 'אין נתונים',

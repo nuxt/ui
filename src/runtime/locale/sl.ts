@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'sekunda',
       timeZoneName: 'časovni pas'
     },
+    menu: {
+      pending: 'Nalaganje'
+    },
     listbox: {
       filterPlaceholder: 'Išči…',
       noData: 'Ni podatkov',

@@ -164,6 +164,9 @@ export default defineLocale<Messages>({
       second: 'second',
       timeZoneName: 'timezone'
     },
+    menu: {
+      pending: 'Loading'
+    },
     listbox: {
       filterPlaceholder: 'Search…',
       noData: 'No data',

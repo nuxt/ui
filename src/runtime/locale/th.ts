@@ -164,6 +164,9 @@ export default defineLocale<Messages>({
       second: 'วินาที',
       timeZoneName: 'เขตเวลา'
     },
+    menu: {
+      pending: 'กำลังโหลด'
+    },
     listbox: {
       filterPlaceholder: 'ค้นหา…',
       noData: 'ไม่มีข้อมูล',

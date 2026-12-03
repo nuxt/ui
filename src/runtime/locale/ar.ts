@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
       second: 'الثانية',
       timeZoneName: 'المنطقة الزمنية'
     },
+    menu: {
+      pending: 'جارٍ التحميل'
+    },
     listbox: {
       filterPlaceholder: 'بحث…',
       noData: 'لا توجد بيانات',

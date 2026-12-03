@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
       second: 'секунд',
       timeZoneName: 'цагийн бүс'
     },
+    menu: {
+      pending: 'Ачаалж байна'
+    },
     listbox: {
       filterPlaceholder: 'Хайх…',
       noData: 'Мэдээлэл байхгүй',

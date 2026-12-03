@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'detik',
       timeZoneName: 'zona waktu'
     },
+    menu: {
+      pending: 'Memuat'
+    },
     listbox: {
       filterPlaceholder: 'Cari…',
       noData: 'Tidak ada data',

@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'sekúnda',
       timeZoneName: 'tímabelti'
     },
+    menu: {
+      pending: 'Hleður'
+    },
     listbox: {
       filterPlaceholder: 'Leita…',
       noData: 'Engin gögn',

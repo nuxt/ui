@@ -172,6 +172,9 @@ export default defineLocale<Messages>({
       second: 'წამი',
       timeZoneName: 'სასაათო სარტყელი'
     },
+    menu: {
+      pending: 'Იტვირთება'
+    },
     listbox: {
       filterPlaceholder: 'ძიება…',
       noData: 'მონაცემები არ არის',

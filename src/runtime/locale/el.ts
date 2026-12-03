@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'δευτερόλεπτο',
       timeZoneName: 'ζώνη ώρας'
     },
+    menu: {
+      pending: 'Φόρτωση'
+    },
     listbox: {
       filterPlaceholder: 'Αναζήτηση…',
       noData: 'Δεν υπάρχουν δεδομένα',

@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'secundă',
       timeZoneName: 'fus orar'
     },
+    menu: {
+      pending: 'Se încarcă'
+    },
     listbox: {
       filterPlaceholder: 'Caută…',
       noData: 'Nu există date',

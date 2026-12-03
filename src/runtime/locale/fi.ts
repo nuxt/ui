@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'sekunti',
       timeZoneName: 'aikavyöhyke'
     },
+    menu: {
+      pending: 'Ladataan'
+    },
     listbox: {
       filterPlaceholder: 'Hae…',
       noData: 'Ei tietoja',

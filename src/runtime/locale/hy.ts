@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: 'վայրկյան',
       timeZoneName: 'ժամային գոտի'
     },
+    menu: {
+      pending: 'Բեռնում'
+    },
     listbox: {
       filterPlaceholder: 'Որոնում…',
       noData: 'Տվյալներ չկան',

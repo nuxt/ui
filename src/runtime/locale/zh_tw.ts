@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: '秒',
       timeZoneName: '時區'
     },
+    menu: {
+      pending: '載入中'
+    },
     listbox: {
       filterPlaceholder: '搜尋…',
       noData: '沒有資料',

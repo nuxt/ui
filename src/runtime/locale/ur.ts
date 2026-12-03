@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
       second: 'سیکنڈ',
       timeZoneName: 'ٹائم زون'
     },
+    menu: {
+      pending: 'لوڈ ہو رہا ہے'
+    },
     listbox: {
       filterPlaceholder: 'تلاش کریں…',
       noData: 'کوئی ڈیٹا نہیں',

@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       second: '秒',
       timeZoneName: 'タイムゾーン'
     },
+    menu: {
+      pending: '読み込み中'
+    },
     listbox: {
       filterPlaceholder: '検索…',
       noData: 'データがありません',
