@@ -13,7 +13,7 @@ const NOT_A_RAMP = ['inherit', 'current', 'transparent', 'black', 'white']
 // Grays included: the primary can take any palette, like Mono's `neutral`
 export const PRIMARY_COLORS = Object.keys(colors).filter(name => !NOT_A_RAMP.includes(name))
 
-export const RADIUSES = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75]
+export const RADIUSES = [0, 0.125, 0.25, 0.3125, 0.375, 0.5, 0.625, 0.75]
 
 /** The three groups every font select offers. */
 export type FontCategory = 'Sans' | 'Serif' | 'Mono'
