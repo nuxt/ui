@@ -22,7 +22,7 @@ const state = reactive({
 </script>
 
 <template>
-  <UTabs :items="items" :ui="{ root: 'w-full max-w-sm items-start', list: 'w-auto' }">
+  <UTabs :items="items" aria-label="Settings" :ui="{ root: 'w-full max-w-sm items-start', list: 'w-auto' }">
     <template #account>
       <UForm :state="state">
         <UCard title="Account" description="Make changes to your account here. Click save when you're done." :ui="{ body: 'flex flex-col gap-4' }">

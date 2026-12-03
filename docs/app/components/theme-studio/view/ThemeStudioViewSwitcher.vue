@@ -117,11 +117,11 @@ const gridUi = {
       <UTabs
         v-model="tab"
         :items="tabs"
-        :content="false"
+        :panel="false"
         color="neutral"
         :ui="{
           root: 'w-72',
-          trigger: 'w-1/2'
+          tab: 'w-1/2'
         }"
         data-keep-panels
         aria-label="View"

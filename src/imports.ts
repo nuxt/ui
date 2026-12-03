@@ -4,6 +4,7 @@ export const publicComposables: Record<string, string[]> = {
   createComboboxController: ['createComboboxController'],
   createDialogController: ['createDialogController'],
   createSelectController: ['createSelectController'],
+  createTabsController: ['createTabsController'],
   createTooltipController: ['createTooltipController'],
   defineLocale: ['defineLocale', 'extendLocale'],
   defineShortcuts: ['defineShortcuts', 'extractShortcuts'],

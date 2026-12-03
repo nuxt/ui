@@ -21,13 +21,13 @@ describe('ColorModeTabs', () => {
     expect(shown.find('[data-slot="tabs-label"]').classes()).not.toContain('sr-only')
   })
 
-  it('renders square triggers unless `square` is false', async () => {
+  it('renders square tabs unless `square` is false', async () => {
     const square = await mountSuspended(ColorModeTabs)
-    expect(square.find('[data-slot="tabs-trigger"]').classes()).toContain('px-[calc(var(--ui-control-py)-var(--ui-tabs-track-padding,0px))]')
-    expect(square.find('[data-slot="tabs-trigger"]').classes()).not.toContain('px-(--ui-control-px)')
+    expect(square.find('[data-slot="tabs-tab"]').classes()).toContain('px-[calc(var(--ui-control-py)-var(--ui-tabs-track-padding,0px))]')
+    expect(square.find('[data-slot="tabs-tab"]').classes()).not.toContain('px-(--ui-control-px)')
 
     const padded = await mountSuspended(ColorModeTabs, { props: { square: false } })
-    expect(padded.find('[data-slot="tabs-trigger"]').classes()).toContain('px-(--ui-control-px)')
+    expect(padded.find('[data-slot="tabs-tab"]').classes()).toContain('px-(--ui-control-px)')
   })
 
   it('selects the preference after hydrating', async () => {
@@ -65,7 +65,7 @@ describe('ColorModeTabs', () => {
     await nextTick()
 
     const light = [...container.querySelectorAll('[role="tab"]')].find(tab => tab.textContent === 'Light') as HTMLElement
-    light.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }))
+    light.click()
     await nextTick()
 
     expect(colorMode.preference).toBe('light')

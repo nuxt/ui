@@ -15,7 +15,7 @@ const items: TabsItem[] = [
 
 <template>
   <UTabs :items="items" class="w-full">
-    <template #content="{ item }">
+    <template #panel="{ item }">
       <p>This is the {{ item.label }} tab.</p>
     </template>
   </UTabs>

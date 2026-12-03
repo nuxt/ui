@@ -33,5 +33,5 @@ const active = computed({
 </script>
 
 <template>
-  <UTabs v-model="active" :content="false" :items="items" />
+  <UTabs v-model="active" :panel="false" :items="items" />
 </template>

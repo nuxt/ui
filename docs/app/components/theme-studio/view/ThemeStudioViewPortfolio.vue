@@ -350,11 +350,11 @@ onUnmounted(() => clearTimeout(appearTimeout))
             root: 'flex items-center gap-4 w-full',
             list: 'relative flex bg-transparent dark:bg-transparent gap-2 px-0',
             indicator: 'absolute duration-200 ease-out focus:outline-none rounded-lg bg-soft/60',
-            trigger: 'px-3 py-2 rounded-lg hover:bg-tint data-[state=active]:text-strong data-[state=inactive]:text-muted',
+            tab: 'px-3 py-2 rounded-lg hover:bg-tint data-selected:text-strong not-data-selected:text-muted',
             label: 'truncate'
           }"
         >
-          <template #content="{ item }">
+          <template #panel="{ item }">
             <UAccordion
               :trailing-icon="appConfig.ui.icons.plus"
               :items="item.questions"

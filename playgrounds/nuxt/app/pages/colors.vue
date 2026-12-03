@@ -667,7 +667,7 @@ const codeColors = buttonColors
               {{ variant }}
             </div>
             <div v-for="color in tabsColors" :key="`${variant}-${color}`" class="flex justify-center w-40">
-              <UTabs :items="tabsItems" :content="false" :color="(color as any)" :variant="(variant as any)" />
+              <UTabs :items="tabsItems" :panel="false" :color="(color as any)" :variant="(variant as any)" />
             </div>
           </template>
         </div>

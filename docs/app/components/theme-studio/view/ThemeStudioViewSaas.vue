@@ -414,11 +414,11 @@ onMounted(() => {
         <UTabs
           v-model="billingCycle"
           :items="billingCycleItems"
-          :content="false"
+          :panel="false"
           color="neutral"
           size="sm"
           class="w-48"
-          :ui="{ list: 'ring ring-strong rounded-full', indicator: 'rounded-full', trigger: 'w-1/2' }"
+          :ui="{ list: 'ring ring-strong rounded-full', indicator: 'rounded-full', tab: 'w-1/2' }"
         />
       </template>
 

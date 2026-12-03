@@ -621,7 +621,7 @@ const pageTitles: Record<Page, string> = {
             <UTabs
               v-model="selectedMailTab"
               :items="mailTabItems"
-              :content="false"
+              :panel="false"
             />
           </template>
         </UDashboardNavbar>

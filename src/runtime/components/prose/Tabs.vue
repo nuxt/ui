@@ -118,11 +118,11 @@ onBeforeUpdate(() => rerenderCount.value++)
     variant="link"
     :items="items"
     :class="props.class"
-    :unmount-on-hide="false"
+    keep-mounted
     :ui="transformUI(ui(), props.ui)"
     @update:model-value="onUpdateModelValue"
   >
-    <template #content="{ item }">
+    <template #panel="{ item }">
       <component :is="item.component" />
     </template>
   </UTabs>

@@ -1,6 +1,7 @@
 export * from './createComboboxController'
 export * from './createDialogController'
 export * from './createSelectController'
+export * from './createTabsController'
 export * from './createTooltipController'
 export * from './defineLocale'
 export * from './defineShortcuts'

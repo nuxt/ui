@@ -453,7 +453,7 @@ function resetEffects() {
     <UTabs
       v-model="tab"
       :items="tabs"
-      :content="false"
+      :panel="false"
       size="sm"
       color="neutral"
     />
