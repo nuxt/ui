@@ -13,9 +13,13 @@ export function useTokenOpacities() {
   // Like the shades: only the touched mode is written, and reset restores the
   // BASELINE preset's value or deletes the entry when the preset made no choice.
   function control(token: string, defaults: { light: number, dark: number }, target: 'light' | 'dark') {
+    const baseline = computed(() => baselineOpacities.value[token]?.[target])
     const model = computed({
       get: () => style.value.tokenOpacities?.[token]?.[target] ?? defaults[target],
       set: (value: number) => {
+        // Back on the library default with no preset choice: no override, like
+        // the export, so the theme isn't dirty while nothing would be written
+        if (baseline.value === undefined && value === defaults[target]) return reset()
         setStyle({
           tokenOpacities: {
             ...style.value.tokenOpacities,
@@ -24,7 +28,6 @@ export function useTokenOpacities() {
         })
       }
     })
-    const baseline = computed(() => baselineOpacities.value[token]?.[target])
     const dirty = computed(() => style.value.tokenOpacities?.[token]?.[target] !== baseline.value)
     function reset() {
       const entry: { light?: number, dark?: number } = { ...style.value.tokenOpacities?.[token] }

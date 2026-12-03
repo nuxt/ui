@@ -259,9 +259,12 @@ export const RETIRED_SHADE_TOKENS = new Set([
   '--ui-overlay-border-strong'
 ])
 
-/** Whether a token value is a reference the old studio wrote for a retired token. */
+/** What the old studio wrote for these tokens: a palette reference, or a white or black mix like Mono's borders. */
+export const RETIRED_SHADE_VALUE = /^(?:var\(--(?:ui-color|color-custom)-|color-mix\(in oklab, (?:white|black) \d+(?:\.\d+)?%, transparent\)$)/
+
+/** Whether a token value is one the old studio wrote for a retired token. */
 export function isRetiredShade(token: string, value: unknown): boolean {
-  return RETIRED_SHADE_TOKENS.has(token) && typeof value === 'string' && /^var\(--(?:ui-color|color-custom)-/.test(value)
+  return RETIRED_SHADE_TOKENS.has(token) && typeof value === 'string' && RETIRED_SHADE_VALUE.test(value)
 }
 
 /** A percent as the variable takes it, `12%`, or undefined for junk. */

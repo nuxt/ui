@@ -5,7 +5,7 @@ import { themeIcons } from '../utils/theme/icons'
 import { cssVariableDefaults } from '../utils/theme/tokens'
 import { THEME_STATE_KEYS, THEME_TAG_IDS, THEME_STORAGE_KEY, clamped, readStoredTheme, snapshotStoredTheme, writeStoredTheme } from '../utils/theme/storage'
 import type { StoredTheme } from '../utils/theme/storage'
-import { mergeUi, styleComponents, withoutCompoundVariants, DEFAULT_COLORS, THEME_DEFAULTS, RETIRED_SHADE_TOKENS } from '../utils/theme/engine/types'
+import { mergeUi, styleComponents, withoutCompoundVariants, DEFAULT_COLORS, THEME_DEFAULTS, RETIRED_SHADE_TOKENS, RETIRED_SHADE_VALUE } from '../utils/theme/engine/types'
 import { buildExtras, EXTRAS_TABLES, EXTRAS_VARIABLES } from '../utils/theme/engine/extras'
 import { SAFE_NAME, sanitizeCustomColors, sanitizeCSSVariables } from '../utils/theme/sanitize'
 
@@ -247,7 +247,7 @@ export default defineNuxtPlugin({
                 var OWNED = ${JSON.stringify(Object.fromEntries([...EXTRAS_VARIABLES].map(name => [name, true])))};
                 /* the shade an older studio pinned an ink token to, sanitizeCSSVariables drops it too */
                 var RETIRED = ${JSON.stringify(Object.fromEntries([...RETIRED_SHADE_TOKENS].map(name => [name, true])))};
-                var SHADE_REF = /^var\\(--(?:ui-color|color-custom)-/;
+                var SHADE_REF = new RegExp(${JSON.stringify(RETIRED_SHADE_VALUE.source)});
                 var merge = function(defs, overrides) {
                   var result = [];
                   var safe = function(v) { return v != null && !BREAKOUT.test(String(v)); };

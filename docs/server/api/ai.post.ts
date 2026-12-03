@@ -104,7 +104,7 @@ const applyTheme = tool({
         properties: {
           light: {
             type: 'object',
-            description: 'CSS variables for light mode (.light). Keys: --ui-text-default, --ui-bg-default, --ui-border-default, --ui-primary, etc. Values: var(--ui-color-<name>-<shade>), hex, white, black.',
+            description: 'CSS variables for light mode (.light). Keys: --ui-text-default, --ui-bg-default, --ui-primary, the --ui-ink-* opacities, etc. Values: var(--ui-color-<name>-<shade>), hex, white, black, or a percentage for --ui-ink-*.',
             additionalProperties: { type: 'string' }
           },
           dark: {
