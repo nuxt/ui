@@ -69,7 +69,7 @@ export interface ToastProps extends Pick<ToastRootProps, 'defaultOpen' | 'open' 
   duration?: number
   /**
    * Display a progress bar showing the toast's remaining duration.
-   * `{ size: 'sm' }`{lang="ts-type"}
+   * `{ size: 'md' }`{lang="ts-type"}
    * @defaultValue true
    */
   progress?: boolean | Pick<ProgressProps, 'color' | 'ui'>
@@ -259,7 +259,7 @@ defineExpose({
       :model-value="remaining / totalDuration * 100"
       :color="props.color"
       v-bind="(typeof props.progress === 'object' ? props.progress as Partial<ProgressProps> : {})"
-      size="sm"
+      size="md"
       data-slot="toast-progress"
       :class="ui.progress({ class: props.ui?.progress })"
     />

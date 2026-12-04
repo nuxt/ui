@@ -142,6 +142,7 @@
   --ring-color-bg: var(--ui-layer-bg-default, var(--ui-bg-default));
   --ring-color-accent-default: var(--ui-accent-border-default, color-mix(in oklab, var(--ui-accent) 25%, transparent));
   --ring-color-accent-strong: var(--ui-accent-border-strong, color-mix(in oklab, var(--ui-accent) 50%, transparent));
+  --ring-color-accent-focus: var(--ui-accent-outline-focus, color-mix(in oklab, var(--ui-accent) 25%, transparent));
   --divide-color-default: var(--ui-layer-border-default, var(--ui-border-default));
   --divide-color-strong: var(--ui-layer-border-strong, var(--ui-border-strong));
   --divide-color-bg: var(--ui-layer-bg-default, var(--ui-bg-default));

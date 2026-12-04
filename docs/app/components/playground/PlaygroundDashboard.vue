@@ -54,7 +54,7 @@ const progress = ref(75)
         <span class="text-muted">Monthly goal</span>
         <span class="font-medium text-strong">{{ progress }}%</span>
       </div>
-      <UProgress v-model="progress" size="sm" />
+      <UProgress v-model="progress" />
     </div>
 
     <USeparator />

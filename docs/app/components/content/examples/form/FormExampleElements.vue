@@ -165,7 +165,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       </UFormField>
 
       <UFormField name="slider" label="Slider">
-        <USlider v-model="state.slider" class="mt-2.5" />
+        <USlider v-model="state.slider" class="mt-1.5" />
       </UFormField>
 
       <UFormField name="rating" label="InputRating">

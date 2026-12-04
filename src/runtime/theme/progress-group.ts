@@ -18,50 +18,36 @@ export default defineTheme({
   variants: {
     color: colorVariant({ indicator: 'bg-accent', itemLeadingIcon: 'text-accent', itemLeadingDot: 'bg-accent' }),
     size: {
-      '2xs': {
+      xs: {
         root: '[--ui-control-thickness:1px]',
         status: 'text-xs',
         list: 'text-xs',
         itemLeadingIcon: 'size-3',
         itemLeadingDot: 'size-1.5'
       },
-      'xs': {
-        root: '[--ui-control-thickness:--spacing(0.5)]',
-        status: 'text-xs',
-        list: 'text-xs',
-        itemLeadingIcon: 'size-3',
-        itemLeadingDot: 'size-1.5'
-      },
-      'sm': {
-        root: '[--ui-control-thickness:--spacing(1)]',
+      sm: {
+        root: '[--ui-control-thickness:2px]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
-      'md': {
-        root: '[--ui-control-thickness:--spacing(2)]',
+      md: {
+        root: '[--ui-control-thickness:4px]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
-      'lg': {
-        root: '[--ui-control-thickness:--spacing(3)]',
+      lg: {
+        root: '[--ui-control-thickness:6px]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
-      'xl': {
-        root: '[--ui-control-thickness:--spacing(4)]',
-        status: 'text-base',
-        list: 'text-base',
-        itemLeadingIcon: 'size-5',
-        itemLeadingDot: 'size-2.5'
-      },
-      '2xl': {
-        root: '[--ui-control-thickness:--spacing(5)]',
+      xl: {
+        root: '[--ui-control-thickness:8px]',
         status: 'text-base',
         list: 'text-base',
         itemLeadingIcon: 'size-5',

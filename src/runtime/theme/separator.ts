@@ -27,9 +27,9 @@ export default defineTheme({
     size: {
       xs: { root: '[--ui-control-thickness:1px]' },
       sm: { root: '[--ui-control-thickness:2px]' },
-      md: { root: '[--ui-control-thickness:3px]' },
-      lg: { root: '[--ui-control-thickness:4px]' },
-      xl: { root: '[--ui-control-thickness:5px]' }
+      md: { root: '[--ui-control-thickness:4px]' },
+      lg: { root: '[--ui-control-thickness:6px]' },
+      xl: { root: '[--ui-control-thickness:8px]' }
     },
     position: {
       start: '',
