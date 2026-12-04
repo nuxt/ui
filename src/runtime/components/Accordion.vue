@@ -99,10 +99,10 @@ export type AccordionSlots<T extends AccordionItem = AccordionItem> = {
 <script setup lang="ts" generic="T extends AccordionItem">
 import { computed } from 'vue'
 import { accordion } from '@ui-sdk/core/accordion'
-import { Accordion as AccordionRoot, AccordionItem as AccordionItemPart, AccordionHeader, AccordionTrigger, AccordionPanel, createAccordionController } from '@ui-sdk/vue/accordion'
+import { Accordion as Root, AccordionItem as Item, AccordionHeader as Header, AccordionTrigger, AccordionPanel as Panel, createAccordionController } from '@ui-sdk/vue/accordion'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { partsAs } from '../utils/parts'
+import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 
@@ -129,7 +129,7 @@ const rootProps = useForwardProps(props, ['modelValue', 'value', 'defaultValue',
 const controller = props.controller ?? createAccordionController()
 
 // The parts whose element `as` can change, ready-made for their own element
-const parts = computed(() => partsAs(accordion, props.as, { root: ['div', AccordionRoot], item: ['div', AccordionItemPart], header: ['h3', AccordionHeader], panel: ['div', AccordionPanel] }))
+const { root: AccordionRoot, item: AccordionItemPart, header: AccordionHeader, panel: AccordionPanel } = usePartsAs(accordion, () => props.as, { root: ['div', Root], item: ['div', Item], header: ['h3', Header], panel: ['div', Panel] })
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
@@ -161,8 +161,7 @@ defineExpose({
 </script>
 
 <template>
-  <component
-    :is="parts.root"
+  <AccordionRoot
     v-bind="rootProps"
     :controller="controller"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -171,8 +170,7 @@ defineExpose({
     @update:value="emits('update:value', $event)"
     @update:model-value="emits('update:modelValue', $event)"
   >
-    <component
-      :is="parts.item"
+    <AccordionItemPart
       v-for="(item, index) in props.items"
       :key="item.value ?? index"
       v-slot="{ state }: { state: AccordionItemState }"
@@ -183,7 +181,7 @@ defineExpose({
       @open-change="(open: boolean, details: ChangeDetails<AccordionValueChangeReason>) => onOpenChange(item, open, details)"
       @open-change-complete="(open: boolean) => onOpenChangeComplete(item, open)"
     >
-      <component :is="parts.header" :class="ui.header({ class: [props.ui?.header, item.ui?.header] })" data-slot="accordion-header">
+      <AccordionHeader :class="ui.header({ class: [props.ui?.header, item.ui?.header] })" data-slot="accordion-header">
         <AccordionTrigger v-bind="item.trigger" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger] })">
           <slot name="leading" v-bind="slotProps(item, index, state)">
             <UIcon v-if="item.icon" :name="item.icon" data-slot="accordion-leading-icon" :class="ui.leadingIcon({ class: [props.ui?.leadingIcon, item.ui?.leadingIcon] })" />
@@ -197,9 +195,9 @@ defineExpose({
             <UIcon :name="item.trailingIcon || props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="accordion-trailing-icon" :class="ui.trailingIcon({ class: [props.ui?.trailingIcon, item.ui?.trailingIcon] })" />
           </slot>
         </AccordionTrigger>
-      </component>
+      </AccordionHeader>
 
-      <component :is="parts.panel" v-if="hasPanel(item)" v-bind="item.panel" :class="ui.panel({ class: [props.ui?.panel, item.ui?.panel] })" data-slot="accordion-panel">
+      <AccordionPanel v-if="hasPanel(item)" v-bind="item.panel" :class="ui.panel({ class: [props.ui?.panel, item.ui?.panel] })" data-slot="accordion-panel">
         <slot :name="((item.slot || 'panel') as keyof AccordionSlots<T>)" v-bind="slotProps((item as Extract<T, { slot: string; }>), index, state)">
           <div data-slot="accordion-body" :class="ui.body({ class: [props.ui?.body, item.ui?.body] })">
             <slot :name="((item.slot ? `${item.slot}-body`: 'body') as keyof AccordionSlots<T>)" v-bind="slotProps((item as Extract<T, { slot: string; }>), index, state)">
@@ -207,7 +205,7 @@ defineExpose({
             </slot>
           </div>
         </slot>
-      </component>
-    </component>
-  </component>
+      </AccordionPanel>
+    </AccordionItemPart>
+  </AccordionRoot>
 </template>

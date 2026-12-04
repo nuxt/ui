@@ -58,6 +58,19 @@ function partAs(primitive: Primitive, key: string, tag: string): Component {
   return built.get(id)!
 }
 
+/**
+ * The parts of `partsAs`, each as a ref a template names like any other part: `<TabsRoot>`, `<TabsList>`.
+ * `as` is read again when it changes, and a part keeps the type of its ready-made component.
+ *
+ * @example
+ * const { root: TabsRoot, list: TabsList } = usePartsAs(tabs, () => props.as, { root: ['div', Root], list: ['div', List] })
+ */
+export function usePartsAs<const M extends Record<string, [tag: string, part: Component]>>(primitive: Primitive, as: () => unknown, parts: M): { [K in keyof M]: ComputedRef<M[K][1]> } {
+  const resolved = computed(() => partsAs(primitive, as(), parts))
+
+  return Object.fromEntries(Object.keys(parts).map(key => [key, computed(() => resolved.value[key])])) as { [K in keyof M]: ComputedRef<M[K][1]> }
+}
+
 type ThemeSlots = Record<string, (props?: Record<string, unknown>) => string>
 
 type PropsOf<C> = C extends abstract new (...args: any) => { $props: infer P } ? P : {}
