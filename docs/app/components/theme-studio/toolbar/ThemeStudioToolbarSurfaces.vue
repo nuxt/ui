@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { SURFACE_GROUPS } from '../../../utils/theme/engine'
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { SHADE_LADDER, SURFACE_GROUPS } from '../../../utils/theme/engine'
+import { keepPanels, paletteShade, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The background, text and border shades the page takes from the neutral
@@ -30,6 +30,18 @@ const groups = SURFACE_GROUPS.map((group) => {
     reset: () => sliders.forEach(slider => slider.reset())
   }
 })
+
+// The shade a neutral token sits on in a mode, as a color
+function shadeColor(token: string, mode: 'light' | 'dark') {
+  const stop = SHADE_LADDER[sections.find(section => section.token === token)?.sliders[mode].model.value ?? 0]!
+  return stop === 'white' || stop === 'black' ? stop : paletteShade(rampChip('neutral'), stop)
+}
+
+// What an opacity paints on the page of its mode: the ink mixed on the page color
+const swatches = computed(() => Object.fromEntries(opacitySections.map(section => [section.token, Object.fromEntries((['light', 'dark'] as const).map(mode => [
+  mode,
+  `color-mix(in oklab, ${shadeColor('--ui-bg-default', mode)}, ${shadeColor('--ui-ink', mode)} ${section.sliders[mode].model.value}%)`
+]))])))
 
 const open = ref(false)
 const dirty = groupDirtyFlags.surfaces
@@ -71,6 +83,7 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
             :key="section.token"
             :label="section.label"
             :sliders="section.sliders"
+            :swatches="swatches[section.token]"
             percent
           />
         </div>
