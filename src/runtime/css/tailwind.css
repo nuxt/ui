@@ -24,8 +24,9 @@
 }
 
 /* A translucent fill painted over the page color, or the floating layer's inside
-   one, so it hides what is under it, like overlapping avatars, the Steps circle on its line or an Alert
-   on a decorative background: `bg-opaque-soft`, `bg-opaque-accent-soft`. */
+   one, so it hides what is under it, like overlapping avatars, the Steps circle
+   on its line or an Alert on a decorative background: `bg-opaque-soft`,
+   `bg-opaque-accent-soft`. */
 @utility bg-opaque-* {
   background-color: var(--ui-layer-bg-default, var(--ui-bg-default));
   background-image: linear-gradient(--value(--background-color-*), --value(--background-color-*));
