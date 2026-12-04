@@ -399,7 +399,7 @@ exports[`Listbox > renders with labelKey correctly 1`] = `
 exports[`Listbox > renders with loading correctly 1`] = `
 "<div dir="ltr" data-slot="root" class="flex flex-col min-h-0 min-w-0 ring ring-inset ring-default rounded-lg overflow-hidden outline-primary/25 has-focus-visible:outline-3 has-focus-visible:ring-primary">
   <!--v-if-->
-  <div data-slot="content" class="relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none divide-y divide-default" role="listbox" tabindex="0" aria-orientation="vertical" aria-multiselectable="false" data-orientation="vertical">
+  <div data-slot="content" class="relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none divide-y divide-default">
     <div data-slot="loading" class="flex items-center justify-center text-muted py-6"><span class="iconify i-lucide:loader-circle animate-spin shrink-0 size-5" aria-hidden="true" data-slot="loadingIcon"></span></div>
   </div>
   <!--v-if-->
@@ -409,7 +409,7 @@ exports[`Listbox > renders with loading correctly 1`] = `
 exports[`Listbox > renders with loadingIcon correctly 1`] = `
 "<div dir="ltr" data-slot="root" class="flex flex-col min-h-0 min-w-0 ring ring-inset ring-default rounded-lg overflow-hidden outline-primary/25 has-focus-visible:outline-3 has-focus-visible:ring-primary">
   <!--v-if-->
-  <div data-slot="content" class="relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none divide-y divide-default" role="listbox" tabindex="0" aria-orientation="vertical" aria-multiselectable="false" data-orientation="vertical">
+  <div data-slot="content" class="relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none divide-y divide-default">
     <div data-slot="loading" class="flex items-center justify-center text-muted py-6"><span class="iconify i-lucide:loader animate-spin shrink-0 size-5" aria-hidden="true" data-slot="loadingIcon"></span></div>
   </div>
   <!--v-if-->
