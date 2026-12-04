@@ -87,7 +87,7 @@ exports[`Separator > renders with position start correctly 1`] = `
 `;
 
 exports[`Separator > renders with size lg correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:4px]">
+"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:6px]">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -96,7 +96,7 @@ exports[`Separator > renders with size lg correctly 1`] = `
 `;
 
 exports[`Separator > renders with size md correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:3px]">
+"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:4px]">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -114,7 +114,7 @@ exports[`Separator > renders with size sm correctly 1`] = `
 `;
 
 exports[`Separator > renders with size xl correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:5px]">
+"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:8px]">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
