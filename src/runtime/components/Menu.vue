@@ -270,16 +270,7 @@ import UKbd from './Kbd.vue'
 
 defineOptions({ inheritAttrs: false })
 
-// Booleans default to `undefined`: a `false` is a choice for UI SDK, like a controlled closed menu
 const _props = withDefaults(defineProps<MenuProps<T, P>>(), {
-  open: undefined,
-  defaultOpen: undefined,
-  itemShortcuts: undefined,
-  loop: undefined,
-  modal: undefined,
-  dismissible: undefined,
-  debug: undefined,
-  disabled: undefined,
   externalIcon: true
 })
 const emits = defineEmits<MenuEmits<P>>()

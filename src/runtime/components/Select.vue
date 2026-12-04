@@ -279,20 +279,7 @@ import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
 
-// Booleans UI SDK's root reads default to `undefined`: a `false` is a choice for it, like a controlled closed list
 const _props = withDefaults(defineProps<SelectProps<T, M, Mod>>(), {
-  open: undefined,
-  defaultOpen: undefined,
-  multiple: undefined,
-  loop: undefined,
-  virtualFocus: undefined,
-  modal: undefined,
-  dismissible: undefined,
-  disabled: undefined,
-  readOnly: undefined,
-  required: undefined,
-  debug: undefined,
-  filter: undefined,
   input: false,
   autofocusDelay: 0
 })

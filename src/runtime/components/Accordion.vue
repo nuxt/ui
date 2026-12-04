@@ -106,15 +106,7 @@ import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 
-// Booleans default to `undefined`: a `false` is a choice for UI SDK, like `collapsible`
-const _props = withDefaults(defineProps<AccordionProps<T>>(), {
-  multiple: undefined,
-  collapsible: undefined,
-  disabled: undefined,
-  keepMounted: undefined,
-  hiddenUntilFound: undefined,
-  debug: undefined
-})
+const _props = defineProps<AccordionProps<T>>()
 const emits = defineEmits<AccordionEmits<T>>()
 const slots = defineSlots<AccordionSlots<T>>()
 

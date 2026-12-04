@@ -92,15 +92,7 @@ import UKbd from './Kbd.vue'
 
 defineOptions({ inheritAttrs: false })
 
-// Booleans default to `undefined`: a `false` is a choice for UI SDK, like a controlled closed tooltip
-const _props = withDefaults(defineProps<TooltipProps>(), {
-  open: undefined,
-  defaultOpen: undefined,
-  disabled: undefined,
-  toggleable: undefined,
-  closeOnPress: undefined,
-  debug: undefined
-})
+const _props = defineProps<TooltipProps>()
 const emits = defineEmits<TooltipEmits>()
 const slots = defineSlots<TooltipSlots>()
 

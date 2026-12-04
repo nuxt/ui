@@ -322,23 +322,7 @@ import UChip from './Chip.vue'
 
 defineOptions({ inheritAttrs: false })
 
-// The props UI SDK's root takes as they are. Booleans default to `undefined`: a `false` is a choice for UI SDK,
-// like a controlled closed list.
 const _props = withDefaults(defineProps<ComboboxProps<T, M, Mod>>(), {
-  open: undefined,
-  defaultOpen: undefined,
-  multiple: undefined,
-  loop: undefined,
-  modal: undefined,
-  dismissible: undefined,
-  disabled: undefined,
-  readOnly: undefined,
-  required: undefined,
-  filter: undefined,
-  autoHighlight: undefined,
-  keepQuery: undefined,
-  allowCustomValue: undefined,
-  debug: undefined,
   inputInContent: false,
   autofocusDelay: 0
 })

@@ -127,14 +127,9 @@ import ULink from './Link.vue'
 
 defineOptions({ inheritAttrs: false })
 
-// Booleans default to `undefined`: a `false` is a choice for UI SDK, like `loop`
 const _props = withDefaults(defineProps<TabsProps<T>>(), {
   orientation: 'horizontal',
-  panel: true,
-  loop: undefined,
-  hiddenUntilFound: undefined,
-  keepMounted: undefined,
-  debug: undefined
+  panel: true
 })
 const emits = defineEmits<TabsEmits>()
 const slots = defineSlots<TabsSlots<T>>()

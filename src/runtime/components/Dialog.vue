@@ -104,15 +104,7 @@ import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
 
-// Booleans default to `undefined`: a `false` is a choice for UI SDK, like a controlled closed dialog
 const _props = withDefaults(defineProps<DialogProps<P>>(), {
-  open: undefined,
-  defaultOpen: undefined,
-  modal: undefined,
-  dismissible: undefined,
-  closeOnOutsidePress: undefined,
-  debug: undefined,
-  backdrop: undefined,
   transition: true,
   close: true
 })
