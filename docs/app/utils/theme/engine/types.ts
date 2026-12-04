@@ -244,11 +244,11 @@ export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group:
 
 /**
  * The tokens the studio used to pin to a shade: the four that are opacities
- * now, and their steps on the floating layers, fills the library no longer
- * has and borders the studio derives from the border sliders. A stored theme
- * or an older link still carries the reference it wrote, which no slider can
- * show, so sanitizeCSSVariables drops it. Any other value stays, an override
- * of its own.
+ * now, and the fills of the floating layers the library no longer has. A
+ * stored theme or an older link still carries the reference it wrote, which
+ * no slider can show, so sanitizeCSSVariables drops it. Any other value
+ * stays, an override of its own. The overlay borders take a shade like any
+ * token.
  */
 export const RETIRED_SHADE_TOKENS = new Set([
   '--ui-bg-soft',
@@ -256,9 +256,7 @@ export const RETIRED_SHADE_TOKENS = new Set([
   '--ui-border-default',
   '--ui-border-strong',
   '--ui-overlay-bg-soft',
-  '--ui-overlay-bg-strong',
-  '--ui-overlay-border-default',
-  '--ui-overlay-border-strong'
+  '--ui-overlay-bg-strong'
 ])
 
 /** What the old studio wrote for these tokens: a palette reference, or a white or black mix like Mono's borders. */
