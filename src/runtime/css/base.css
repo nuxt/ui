@@ -263,8 +263,8 @@
     --ui-bg-default: var(--ui-color-neutral-950);
     --ui-bg-overlay: var(--ui-color-neutral-900);
     --ui-ink: var(--ui-color-neutral-400);
-    --ui-ink-soft: 6%;
-    --ui-ink-strong: 11%;
+    --ui-ink-soft: 10%;
+    --ui-ink-strong: 14%;
     --ui-ink-border-default: 15%;
     --ui-ink-border-strong: 23%;
 
