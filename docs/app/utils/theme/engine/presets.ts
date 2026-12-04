@@ -1,4 +1,4 @@
-import type { ThemeDoc, StyleOptions } from './types'
+import type { ThemeDoc, StyleOptions, ShadeStop } from './types'
 
 export interface ThemePreset {
   id: string
@@ -26,6 +26,17 @@ export const tintedNeutralBase = {
  * per-token object and one in-place write would corrupt all of them.
  */
 const tintedNeutral = () => structuredClone(tintedNeutralBase)
+
+/**
+ * The 950 of a tinted ramp loses most of its tint, so the presets built on one
+ * keep the dark page at 900, with the dark opacities the fills and borders
+ * take on that page. `light` holds a preset's own light values.
+ */
+const tintedDarkPage = (light: ShadeStop = 50) => ({ '--ui-bg-default': { light, dark: 900 } }) satisfies StyleOptions['tokenShades']
+const tintedDarkOpacities = (light: Record<string, number> = {}): StyleOptions['tokenOpacities'] => Object.fromEntries(
+  Object.entries({ '--ui-bg-soft': 12, '--ui-bg-strong': 18, '--ui-border-default': 12, '--ui-border-strong': 30 })
+    .map(([token, dark]) => [token, { ...(light[token] !== undefined ? { light: light[token] } : {}), dark }])
+)
 
 /**
  * Presets are plain ThemeDocs: applying one replaces the current document.
@@ -220,7 +231,8 @@ export const presets: ThemePreset[] = [{
     icons: 'iconoir',
     style: {
       defaults: { variants: { inputs: 'soft' } },
-      tokenShades: tintedNeutral()
+      tokenShades: { ...tintedNeutral(), ...tintedDarkPage() },
+      tokenOpacities: tintedDarkOpacities()
     },
     // the radius ladder stops at 0.75rem, the pill has to come from the slots
     components: {
@@ -248,7 +260,8 @@ export const presets: ThemePreset[] = [{
     style: {
       // the violet stays a line: outlined actions over tinted fields
       defaults: { variants: { buttons: 'outline', inputs: 'subtle' } },
-      tokenShades: tintedNeutral()
+      tokenShades: { ...tintedNeutral(), ...tintedDarkPage() },
+      tokenOpacities: tintedDarkOpacities()
     }
   }
 }, {
@@ -270,9 +283,7 @@ export const presets: ThemePreset[] = [{
         ...tintedNeutral(),
         // 600 is the deep cinema red, 500 leans orange; dark holds it rather
         // than lifting to the salmon 400
-        '--ui-primary': { light: 600, dark: 500 },
-        // light restates tintedNeutral's page: this key replaces it wholesale
-        '--ui-bg-default': { light: 50, dark: 950 }
+        '--ui-primary': { light: 600, dark: 500 }
       }
     }
   }
@@ -293,7 +304,8 @@ export const presets: ThemePreset[] = [{
     style: {
       // fields ring in neutral, the rose stays on actions
       defaults: { colors: { inputs: 'neutral' } },
-      tokenShades: tintedNeutral()
+      tokenShades: { ...tintedNeutral(), ...tintedDarkPage() },
+      tokenOpacities: tintedDarkOpacities()
     },
     components: {
       // Cards float on a shadow instead of sitting in a ring. Dark keeps the
@@ -321,9 +333,11 @@ export const presets: ThemePreset[] = [{
       defaults: { variants: { panels: 'subtle' } },
       tokenShades: {
         ...tintedNeutral(),
+        ...tintedDarkPage(),
         // orange-500 is too light to carry white text, 600 is the burnt stop
         '--ui-primary': { light: 600 }
-      }
+      },
+      tokenOpacities: tintedDarkOpacities()
     },
     components: {
       // solid actions cast a glow of their own color
@@ -417,7 +431,8 @@ export const presets: ThemePreset[] = [{
     font: { sans: 'Poppins' },
     icons: 'phosphor',
     style: {
-      tokenShades: tintedNeutral()
+      tokenShades: { ...tintedNeutral(), ...tintedDarkPage() },
+      tokenOpacities: tintedDarkOpacities()
     }
   }
 }, {
@@ -473,13 +488,9 @@ export const presets: ThemePreset[] = [{
     style: {
       tokenShades: {
         '--ui-primary': { dark: 500 },
-        '--ui-bg-default': { light: 100 }
+        ...tintedDarkPage(100)
       },
-      tokenOpacities: {
-        '--ui-bg-strong': { light: 46 },
-        '--ui-border-default': { light: 46 },
-        '--ui-border-strong': { light: 100 }
-      }
+      tokenOpacities: tintedDarkOpacities({ '--ui-bg-strong': 46, '--ui-border-default': 46, '--ui-border-strong': 100 })
     }
   }
 }]
