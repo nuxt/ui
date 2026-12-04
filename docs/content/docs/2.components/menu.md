@@ -923,22 +923,25 @@ name: 'menu-controller-example'
 ::
 
 ::note
-A button that opens the menu this way does not show `aria-expanded`. For triggers that do, and that take focus back when the menu closes, render the `MenuTrigger` part of `@ui-sdk/vue/menu` with the same `controller` and a `payload`, and bind its props to your button in its `#render` slot.
+A button that opens the menu this way does not show `aria-expanded`. For triggers that do, and that take focus back when the menu closes, use the `MenuTrigger` part of `@nuxt/ui/menu` with the same `controller` and a `payload`. It is a [Button](/docs/components/button) and takes its props.
 ::
 
 ```vue
 <script setup lang="ts">
-import { MenuTrigger } from '@ui-sdk/vue/menu'
+import { MenuTrigger } from '@nuxt/ui/menu'
 
 const menu = createMenuController<File>()
 </script>
 
 <template>
-  <MenuTrigger v-for="file in files" :key="file.name" :controller="menu" :payload="file">
-    <template #render="{ props }">
-      <UButton v-bind="props" icon="i-lucide-ellipsis" :aria-label="`Actions for ${file.name}`" />
-    </template>
-  </MenuTrigger>
+  <MenuTrigger
+    v-for="file in files"
+    :key="file.name"
+    :controller="menu"
+    :payload="file"
+    icon="i-lucide-ellipsis"
+    :aria-label="`Actions for ${file.name}`"
+  />
 
   <UMenu :controller="menu" :items="items" />
 </template>
@@ -994,6 +997,73 @@ export default defineAppConfig({
 ```
 ::
 
+## Parts
+
+The Menu renders its items from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/menu`. Each one comes with the classes of the Menu theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/menu) of the same name.
+
+```vue
+<script setup lang="ts">
+import { MenuRoot, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, MenuSeparator, MenuItem, MenuItemIcon, MenuItemWrapper, MenuItemLabel } from '@nuxt/ui/menu'
+</script>
+
+<template>
+  <MenuRoot size="sm">
+    <MenuTrigger label="Account" color="neutral" variant="outline" />
+
+    <MenuContent>
+      <header class="px-2 py-1.5 text-xs text-muted">
+        Signed in as Ada
+      </header>
+
+      <MenuList>
+        <MenuGroup>
+          <MenuGroupLabel>Account</MenuGroupLabel>
+
+          <MenuItem value="profile">
+            <MenuItemIcon>
+              <UIcon name="i-lucide-user" />
+            </MenuItemIcon>
+
+            <MenuItemWrapper>
+              <MenuItemLabel>Profile</MenuItemLabel>
+            </MenuItemWrapper>
+          </MenuItem>
+        </MenuGroup>
+
+        <MenuSeparator />
+
+        <MenuItem value="delete" color="error">
+          <MenuItemIcon>
+            <UIcon name="i-lucide-trash" />
+          </MenuItemIcon>
+
+          <MenuItemWrapper>
+            <MenuItemLabel>Delete</MenuItemLabel>
+          </MenuItemWrapper>
+        </MenuItem>
+      </MenuList>
+    </MenuContent>
+  </MenuRoot>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `MenuRoot`{lang="ts-type"} | No element. Takes the variants (`size`, `arrow`), `ui`, and the options of UI SDK's root. |
+| `MenuTrigger`{lang="ts-type"} | A [Button](/docs/components/button) that opens the menu, with its props. With a `#render` slot it binds to what you render. With a `controller`, it works outside a `MenuRoot`. |
+| `MenuContextTrigger`{lang="ts-type"} | The area a right click opens the menu from. |
+| `MenuContent`{lang="ts-type"}, `MenuArrow`{lang="ts-type"}, `MenuList`{lang="ts-type"} | The popup, a direct child of `MenuRoot`, and the `div` that scrolls its items. |
+| `MenuGroup`{lang="ts-type"}, `MenuGroupLabel`{lang="ts-type"}, `MenuSeparator`{lang="ts-type"} | A group of items. |
+| `MenuItem`{lang="ts-type"}, `MenuCheckboxItem`{lang="ts-type"}, `MenuRadioGroup`{lang="ts-type"}, `MenuRadioItem`{lang="ts-type"} | An item. The three kinds share the classes of the `item` slot, and each takes `color`, `active` and `loading` for itself. |
+| `MenuSub`{lang="ts-type"}, `MenuSubTrigger`{lang="ts-type"}, `MenuSubContent`{lang="ts-type"} | A submenu. Its trigger has the classes of an item, its content the ones of the content. |
+| `MenuItemIcon`{lang="ts-type"}, `MenuItemIndicator`{lang="ts-type"}, `MenuShortcut`{lang="ts-type"} | The parts inside an item. `MenuItemIcon` wraps an [Icon](/docs/components/icon) and takes `active` and `loading` for itself. |
+| `MenuItemWrapper`{lang="ts-type"}, `MenuItemLabel`{lang="ts-type"}, `MenuItemDescription`{lang="ts-type"}, `MenuItemTrailing`{lang="ts-type"} | A `span` of the theme, for layout. |
+| `MenuItemLabelExternalIcon`{lang="ts-type"}, `MenuItemTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `MenuItemLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
 ## API
 
 ### Props

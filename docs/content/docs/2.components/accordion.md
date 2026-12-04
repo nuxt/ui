@@ -330,6 +330,8 @@ You can customize this icon globally in your `vite.config.ts` under `icons.chevr
 
 Each trigger sits in a heading, an `h3` by default. Use the `as` prop to pick the level that fits the surrounding page, like `{ header: 'h4' }`{lang="ts-type"}. A single value changes the root element.
 
+The `as` prop also takes the `root`, `item` and `panel` elements, so the Accordion can be a list with `{ root: 'ul', item: 'li' }`{lang="ts-type"}.
+
 ::component-code
 ---
 ignore:
@@ -601,6 +603,47 @@ collapse: true
 name: 'accordion-markdown-example'
 class: 'px-8'
 ---
+::
+
+## Parts
+
+The Accordion renders its items from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/accordion`. Each one comes with the classes of the Accordion theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/accordion) of the same name.
+
+```vue
+<script setup lang="ts">
+import { AccordionRoot, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel, AccordionLabel, AccordionBody } from '@nuxt/ui/accordion'
+</script>
+
+<template>
+  <AccordionRoot>
+    <AccordionItem value="shipping">
+      <AccordionHeader>
+        <AccordionTrigger>
+          <AccordionLabel>Shipping</AccordionLabel>
+        </AccordionTrigger>
+      </AccordionHeader>
+
+      <AccordionPanel>
+        <AccordionBody>Orders leave our warehouse within two working days.</AccordionBody>
+      </AccordionPanel>
+    </AccordionItem>
+  </AccordionRoot>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `AccordionRoot`{lang="ts-type"} | A `div`. Takes `ui` and `class`. |
+| `AccordionItem`{lang="ts-type"} | A `div`, with its `value`. |
+| `AccordionHeader`{lang="ts-type"} | An `h3`. |
+| `AccordionTrigger`{lang="ts-type"} | A `button`. |
+| `AccordionPanel`{lang="ts-type"} | A `div`. |
+| `AccordionLabel`{lang="ts-type"} | A `span`, the label of a trigger. |
+| `AccordionBody`{lang="ts-type"} | A `div`, the padding inside a panel. |
+| `AccordionLeadingIcon`{lang="ts-type"}, `AccordionTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
 ::
 
 ## API

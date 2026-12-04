@@ -6,6 +6,8 @@ import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxCont
 import theme from '../theme/combobox'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
+import type { ButtonProps } from './Button.vue'
+import type { LinkPropsKeys } from './Link.vue'
 import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { InputProps } from './Input.vue'
@@ -74,18 +76,11 @@ type ToObject<I> = I extends string ? ComboboxItemObject<I> : I
 type ItemOf<T extends readonly unknown[]> = ToObject<EntryItem<T[number]>>
 
 /**
- * The clear button, a part of the combobox styled by its theme.
+ * The clear button: a Button, with its props, and `keepMounted` to keep it in the page while there is nothing to clear.
  */
-export interface ComboboxClearProps {
-  /**
-   * @IconifyIcon
-   */
-  icon?: IconProps['name']
-  /** The accessible name of the button. */
-  label?: string
+export interface ComboboxClearProps extends Partial<Omit<ButtonProps, LinkPropsKeys>> {
   /** Whether the button stays in the page while there's nothing to clear. */
   keepMounted?: boolean
-  class?: any
 }
 
 /**
@@ -159,7 +154,7 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
   placeholder?: string
   /**
    * Display a clear button in place of the trigger while there is a value or a text to clear.
-   * Can be an object: `{ icon, label, keepMounted, class }`.
+   * Can be an object to pass props to the [Button](https://ui.nuxt.com/docs/components/button), and `keepMounted`.
    * @defaultValue false
    */
   clear?: boolean | ComboboxClearProps
@@ -315,12 +310,13 @@ import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
-import { looseToNumber, omitUnsafeAttrs } from '../utils'
+import { looseToNumber, omit, omitUnsafeAttrs } from '../utils'
 import { isFieldClick } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
 import UIcon from './Icon.vue'
+import UButton from './Button.vue'
 import UAvatar from './Avatar.vue'
 import UChip from './Chip.vue'
 
@@ -904,8 +900,19 @@ group is reset inside it. -->
           <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" :item="valueItemOf(selection.value)" />
         </template>
 
-        <ComboboxClear v-if="!!props.clear && !disabled && !props.readOnly" :keep-mounted="clear.keepMounted" :aria-label="clear.label ?? t('combobox.clear')" :class="ui.clear({ class: [props.ui?.clear, clear.class] })">
-          <UIcon :name="clear.icon || props.clearIcon || appConfig.ui.icons.close" data-slot="combobox-clear-icon" :class="ui.clearIcon({ class: props.ui?.clearIcon })" />
+        <ComboboxClear v-if="!!props.clear && !disabled && !props.readOnly" :keep-mounted="clear.keepMounted">
+          <template #render="{ props: clearProps }">
+            <UButton
+              :icon="props.clearIcon || appConfig.ui.icons.close"
+              :size="size"
+              color="neutral"
+              variant="ghost"
+              :aria-label="t('combobox.clear')"
+              data-slot="combobox-clear"
+              v-bind="{ ...omit(clear, ['keepMounted', 'class']), ...clearProps }"
+              :class="ui.clear({ class: [props.ui?.clear, clear.class] })"
+            />
+          </template>
         </ComboboxClear>
 
         <ComboboxTrigger v-if="!inContent && (isTrailing || !!slots.trailing)" ref="triggerRef" :aria-label="t('combobox.trigger')" :class="ui.trigger({ class: props.ui?.trigger })">

@@ -54,6 +54,42 @@
       "types": "./dist/runtime/composables/*.d.ts",
       "import": "./dist/runtime/composables/*.js"
     },
+    "./accordion": {
+      "types": "./dist/runtime/parts/accordion.d.ts",
+      "import": "./dist/runtime/parts/accordion.js"
+    },
+    "./button": {
+      "types": "./dist/runtime/parts/button.d.ts",
+      "import": "./dist/runtime/parts/button.js"
+    },
+    "./combobox": {
+      "types": "./dist/runtime/parts/combobox.d.ts",
+      "import": "./dist/runtime/parts/combobox.js"
+    },
+    "./dialog": {
+      "types": "./dist/runtime/parts/dialog.d.ts",
+      "import": "./dist/runtime/parts/dialog.js"
+    },
+    "./menu": {
+      "types": "./dist/runtime/parts/menu.d.ts",
+      "import": "./dist/runtime/parts/menu.js"
+    },
+    "./select": {
+      "types": "./dist/runtime/parts/select.d.ts",
+      "import": "./dist/runtime/parts/select.js"
+    },
+    "./tabs": {
+      "types": "./dist/runtime/parts/tabs.d.ts",
+      "import": "./dist/runtime/parts/tabs.js"
+    },
+    "./toast": {
+      "types": "./dist/runtime/parts/toast.d.ts",
+      "import": "./dist/runtime/parts/toast.js"
+    },
+    "./tooltip": {
+      "types": "./dist/runtime/parts/tooltip.d.ts",
+      "import": "./dist/runtime/parts/tooltip.js"
+    },
     "./utils": {
       "types": "./dist/runtime/utils/index.d.ts",
       "import": "./dist/runtime/utils/index.js"
@@ -101,6 +137,33 @@
       ],
       "composables/*": [
         "./dist/runtime/composables/*.d.ts"
+      ],
+      "accordion": [
+        "./dist/runtime/parts/accordion.d.ts"
+      ],
+      "button": [
+        "./dist/runtime/parts/button.d.ts"
+      ],
+      "combobox": [
+        "./dist/runtime/parts/combobox.d.ts"
+      ],
+      "dialog": [
+        "./dist/runtime/parts/dialog.d.ts"
+      ],
+      "menu": [
+        "./dist/runtime/parts/menu.d.ts"
+      ],
+      "select": [
+        "./dist/runtime/parts/select.d.ts"
+      ],
+      "tabs": [
+        "./dist/runtime/parts/tabs.d.ts"
+      ],
+      "toast": [
+        "./dist/runtime/parts/toast.d.ts"
+      ],
+      "tooltip": [
+        "./dist/runtime/parts/tooltip.d.ts"
       ],
       "utils": [
         "./dist/runtime/utils/index.d.ts"

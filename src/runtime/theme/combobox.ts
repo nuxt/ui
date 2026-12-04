@@ -3,7 +3,7 @@ import { defineTheme } from '../utils/theme'
 
 // The look of an option, shared by the items, the select all option and the create option
 const option = 'group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors'
-// The trigger and the clear button: a neutral ghost button, 4px inside the box
+// The trigger: a neutral ghost button, 4px inside the box
 const button = 'flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors'
 
 // `root` is ours, the box: the input or the chips, the leading, the clear button, the trigger and the content are inside it.
@@ -24,8 +24,8 @@ export default defineTheme({
     trigger: 'group/combobox-trigger',
     // The chevron turns over while the list is open
     trailingIcon: 'shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
-    clear: `${button} text-accent-default`,
-    clearIcon: 'shrink-0',
+    // A neutral ghost Button, 4px inside the box like the trigger
+    clear: 'me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm',
     // With `inputInContent`, the text of the trigger: the label of the value, or the placeholder
     value: 'flex-1 min-w-0 truncate text-strong data-placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py)',
     // The chips wrap in their own container, so the leading and the trigger stay centered on the box whatever its
@@ -80,7 +80,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         leadingChip: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         chips: 'min-h-[calc(var(--ui-control-text-xs--line-height)+var(--ui-control-text-step,0px)+2*var(--ui-control-py))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-xs--leading)-var(--ui-control-text-xs--line-height))/2)]',
         chip: 'text-[calc(var(--ui-control-text-xs)-0.125rem)]/[calc(var(--ui-control-text-xs--leading)-0.25rem)]',
         chipsOverflow: 'text-[calc(var(--ui-control-text-xs)-0.125rem)]/[calc(var(--ui-control-text-xs--leading)-0.25rem)]',
@@ -105,7 +104,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         leadingChip: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         chips: 'min-h-[calc(var(--ui-control-text-sm--line-height)+var(--ui-control-text-step,0px)+2*var(--ui-control-py))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-sm--leading)-var(--ui-control-text-sm--line-height))/2)]',
         chip: 'text-[calc(var(--ui-control-text-sm)-0.125rem)]/[calc(var(--ui-control-text-sm--leading)-0.25rem)]',
         chipsOverflow: 'text-[calc(var(--ui-control-text-sm)-0.125rem)]/[calc(var(--ui-control-text-sm--leading)-0.25rem)]',
@@ -130,7 +128,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         leadingChip: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         chips: 'min-h-[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px)+2*var(--ui-control-py))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)]',
         chip: 'text-[calc(var(--ui-control-text-md)-0.125rem)]/[calc(var(--ui-control-text-md--leading)-0.25rem)]',
         chipsOverflow: 'text-[calc(var(--ui-control-text-md)-0.125rem)]/[calc(var(--ui-control-text-md--leading)-0.25rem)]',
@@ -155,7 +152,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         leadingChip: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         chips: 'min-h-[calc(var(--ui-control-text-lg--line-height)+var(--ui-control-text-step,0px)+2*var(--ui-control-py))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-lg--leading)-var(--ui-control-text-lg--line-height))/2)]',
         chip: 'text-[calc(var(--ui-control-text-lg)-0.125rem)]/[calc(var(--ui-control-text-lg--leading)-0.25rem)]',
         chipsOverflow: 'text-[calc(var(--ui-control-text-lg)-0.125rem)]/[calc(var(--ui-control-text-lg--leading)-0.25rem)]',
@@ -180,7 +176,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         leadingChip: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         chips: 'min-h-[calc(var(--ui-control-text-xl--line-height)+2*var(--ui-control-py))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-xl--leading)-var(--ui-control-text-xl--line-height))/2)]',
         chip: 'text-[calc(var(--ui-control-text-xl)-0.125rem)]/[calc(var(--ui-control-text-xl--leading)-0.25rem)]',
         chipsOverflow: 'text-[calc(var(--ui-control-text-xl)-0.125rem)]/[calc(var(--ui-control-text-xl--leading)-0.25rem)]',

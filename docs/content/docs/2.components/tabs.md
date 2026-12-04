@@ -377,6 +377,29 @@ props:
 The indicator is positioned with the `--active-tab-left`, `--active-tab-right`, `--active-tab-top`, `--active-tab-bottom`, `--active-tab-width` and `--active-tab-height` CSS variables, measured from the list. Use them in the `indicator` slot to draw your own marker. Until they are measured, like on a page rendered on the server, the indicator is anchored to the selected tab in CSS.
 ::
 
+### Elements
+
+Use the `as` prop to change the element of the `root`, the `list` or the panels, like `{ root: 'section', panel: 'article' }`{lang="ts-type"}. A single value changes the root element. Roles and state stay on each element.
+
+::component-code
+---
+ignore:
+  - as
+  - items
+external:
+  - items
+props:
+  as:
+    root: section
+    panel: article
+  items:
+    - label: Account
+      content: 'This is the account content.'
+    - label: Password
+      content: 'This is the password content.'
+---
+::
+
 ## Examples
 
 ### Control active item
@@ -489,6 +512,33 @@ name: 'tabs-expose-example'
 
 ::tip
 You can also pass your own `createTabsController()` to the `controller` prop, to share it.
+::
+
+## Parts
+
+The Tabs renders its list and its panels from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/tabs`. Each one comes with the classes of the Tabs theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/tabs) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'tabs-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `TabsRoot`{lang="ts-type"} | A `div`. Takes `color`, `variant`, `size`, `orientation`, `square`, `ui` and `class`. |
+| `TabsList`{lang="ts-type"} | A `div`, the list of tabs. Give it the accessible name. |
+| `TabsTab`{lang="ts-type"} | A `button`, with its `value`. |
+| `TabsTabIcon`{lang="ts-type"} | A `span` around the icon of a tab. |
+| `TabsIndicator`{lang="ts-type"} | A `span`, the marker of the selected tab. |
+| `TabsPanel`{lang="ts-type"} | A `div`, with the `value` of its tab. |
+| `TabsLabel`{lang="ts-type"} | A `span`, the label of a tab. |
+| `TabsLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `TabsTrailingBadge`{lang="ts-type"} | A [Badge](/docs/components/badge). |
+
+::note
+The module also exports `unstyled`, the same parts without a class: `unstyled.Root`, `unstyled.List`, `unstyled.Tab`, `unstyled.TabIcon`, `unstyled.Indicator` and `unstyled.Panel`.
 ::
 
 ## API

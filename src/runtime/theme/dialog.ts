@@ -71,7 +71,10 @@ export default defineTheme({
       }
     }
   },
+  // `transition` and `title` are on unless turned off, for the dialog and for its parts
   defaultVariants: {
-    size: 'md'
+    size: 'md',
+    transition: true,
+    title: true
   }
 })

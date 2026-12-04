@@ -63,7 +63,7 @@ slots:
 ::
 
 ::note
-The title is rendered as an `h2` by default. Use the `as` prop to render it as another heading, for example `:as="{ title: 'h3' }"`{lang="ts-type"}. It still names the Dialog.
+The title is rendered as an `h2` by default. Use the `as` prop to render it as another heading, for example `:as="{ title: 'h3' }"`{lang="ts-type"}. It still names the Dialog. The description is a `p`, and takes `as.description` the same way.
 ::
 
 ### Description
@@ -683,6 +683,50 @@ name: 'dialog-command-example'
 
 ::note
 This example uses `useLazyFetch` with `immediate: false` to only fetch data when the Dialog opens.
+::
+
+## Parts
+
+The Dialog renders its header, body and footer for you. To arrange the DOM yourself, import its parts from `@nuxt/ui/dialog`. Each one comes with the classes of the Dialog theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/dialog) of the same name.
+
+```vue
+<script setup lang="ts">
+import { DialogRoot, DialogTrigger, DialogBackdrop, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogDescription, DialogFooter, DialogClose } from '@nuxt/ui/dialog'
+</script>
+
+<template>
+  <DialogRoot size="sm">
+    <DialogTrigger label="Open" />
+
+    <DialogBackdrop />
+
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>Delete this draft?</DialogTitle>
+      </DialogHeader>
+
+      <DialogBody>
+        <DialogDescription>This can't be undone.</DialogDescription>
+      </DialogBody>
+
+      <DialogFooter>
+        <DialogClose label="Cancel" variant="outline" size="md" />
+      </DialogFooter>
+    </DialogContent>
+  </DialogRoot>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `DialogRoot`{lang="ts-type"} | No element. Takes `size`, `fullscreen`, `transition`, `inline` and `ui`. |
+| `DialogTrigger`{lang="ts-type"}, `DialogClose`{lang="ts-type"} | A [Button](/docs/components/button), with its props. Without a label, `DialogClose` is the close button of the header. With a `#render` slot they bind to what you render. |
+| `DialogTitle`{lang="ts-type"}, `DialogDescription`{lang="ts-type"} | An `h2` and a `p`, or the element `as` names. |
+| `DialogBackdrop`{lang="ts-type"}, `DialogContent`{lang="ts-type"} | A `div`. |
+| `DialogHeader`{lang="ts-type"}, `DialogWrapper`{lang="ts-type"}, `DialogActions`{lang="ts-type"}, `DialogBody`{lang="ts-type"}, `DialogFooter`{lang="ts-type"} | A `div`. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
 ::
 
 ## API

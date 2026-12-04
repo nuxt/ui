@@ -25,6 +25,7 @@ export default defineTheme({
         actions: 'items-start mt-2.5'
       }
     },
+    // A description alone, without a title above it, takes `title: false`
     title: {
       true: {
         description: 'mt-1'
@@ -32,6 +33,8 @@ export default defineTheme({
     }
   },
   defaultVariants: {
-    color: 'primary'
+    color: 'primary',
+    orientation: 'vertical',
+    title: true
   }
 })

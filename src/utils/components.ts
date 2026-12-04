@@ -55,9 +55,16 @@ const IMPORT_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/(prose\/)?(
 /**
  * Pattern to match a theme imported to style a component of the app's own:
  * `import theme from '#build/ui/button'`, `#ui/theme/button` or
- * `@nuxt/ui/runtime/theme/button`.
+ * `@nuxt/ui/runtime/theme/button`. The parts of a component carry its theme too:
+ * `#ui/parts/tabs`, `@nuxt/ui/runtime/parts/tabs`.
  */
-const THEME_IMPORT_PATTERN = /(?:#build\/ui|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?theme)\/(prose\/)?(?:content\/)?([a-z][a-z0-9-]*)(?![\w-])/g
+const THEME_IMPORT_PATTERN = /(?:#build\/ui|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?(?:theme|parts))\/(prose\/)?(?:content\/)?([a-z][a-z0-9-]*)(?![\w-])/g
+
+/**
+ * Pattern to match the parts of a component, imported from its own path: `@nuxt/ui/tabs`.
+ * Only the names of components count, so `@nuxt/ui/vite` or `@nuxt/ui/utils` match nothing.
+ */
+const PARTS_PACKAGE_PATTERN = /@nuxt\/ui\/([a-z][a-z0-9-]*)(?=['"`])/g
 
 /**
  * The component name a pattern match refers to, normalised to prefix-less
@@ -69,6 +76,26 @@ function getMatchedComponent(match: RegExpMatchArray): string | undefined {
   }
 
   return match[1] || match[3]
+}
+
+/**
+ * A component built from its parts (`import { DialogClose } from '../parts/dialog'`) uses the
+ * components its parts module imports, like the Button of a close part. Returns the source of
+ * the component followed by the source of each parts module it imports.
+ */
+const PARTS_IMPORT_PATTERN = /from\s+['"](\.\.\/parts\/[a-z][a-z0-9-]*)['"]/g
+
+async function withParts(componentFile: string, content: string): Promise<string> {
+  let source = content
+  for (const match of content.matchAll(PARTS_IMPORT_PATTERN)) {
+    const base = resolve(dirname(componentFile), match[1]!)
+    // `.ts` in the repository, `.js` in the published build
+    const file = ['.ts', '.js', '.mjs'].map(extension => base + extension).find(candidate => existsSync(candidate))
+    if (file) {
+      source += `\n${await readFile(file, 'utf-8')}`
+    }
+  }
+  return source
 }
 
 /**
@@ -99,7 +126,7 @@ async function buildComponentDependencyGraph(componentDir: string): Promise<Map<
 
   for (const componentFile of [...componentFiles, ...proseFiles]) {
     try {
-      const content = await readFile(componentFile, 'utf-8')
+      const content = await withParts(componentFile, await readFile(componentFile, 'utf-8'))
       const componentName = proseFiles.includes(componentFile) ? `Prose${nameOf(componentFile)}` : nameOf(componentFile)
       const dependencies = new Set<string>()
 
@@ -240,6 +267,10 @@ export async function detectUsedComponents(
     }
     for (const match of content.matchAll(THEME_IMPORT_PATTERN)) {
       themeImports.add(`${match[1] ?? ''}${match[2]}`)
+    }
+    // Names that aren't components are dropped with the rest, once the scan is over
+    for (const match of content.matchAll(PARTS_PACKAGE_PATTERN)) {
+      detectedComponents.add(pascalCase(match[1]!))
     }
     if (file.endsWith('.md')) {
       for (const match of content.matchAll(mdcPattern)) {

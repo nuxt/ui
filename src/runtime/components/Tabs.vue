@@ -3,7 +3,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { TabsOptions, TabsIndicatorProps, TabsValueChangeReason } from '@ui-sdk/vue/tabs'
+import type { TabsOptions, TabsIndicatorProps, TabsPanelState, TabsValueChangeReason } from '@ui-sdk/vue/tabs'
 import theme from '../theme/tabs'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
@@ -11,6 +11,7 @@ import type { IconProps } from './Icon.vue'
 import type { LinkProps, LinkPropsKeys } from './Link.vue'
 import type { DynamicSlots } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
+import type { PartTag } from '../utils/parts'
 
 type Tabs = ComponentConfig<typeof theme, AppConfig, 'tabs'>
 
@@ -54,10 +55,10 @@ export type TabsItem<TMeta extends object = {}> = TabsItemBase & TMeta
 
 export interface TabsProps<T extends TabsItem = TabsItem> extends Omit<TabsOptions, 'value' | 'defaultValue' | 'onValueChange'> {
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
+   * The element each part should render as. A single value is the root.
+   * @defaultValue { root: 'div', list: 'div', panel: 'div' }
    */
-  as?: any
+  as?: PartTag | { root?: PartTag, list?: PartTag, panel?: PartTag }
   items?: T[]
   /** The selected tab's value. Can be bound with `v-model`. `null` selects nothing. */
   modelValue?: string | null
@@ -110,12 +111,13 @@ export type TabsSlots<T extends TabsItem = TabsItem> = {
 
 <script setup lang="ts" generic="T extends TabsItem">
 import { computed } from 'vue'
+import { tabs } from '@ui-sdk/core/tabs'
 import { createTabsController, Tabs as TabsRoot, TabsList, TabsIndicator, TabsTab, TabsTabIcon, TabsPanel } from '@ui-sdk/vue/tabs'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { omit } from '../utils'
 import { pickLinkProps, LinkSlot } from '../utils/link'
-import { Primitive } from '../utils/primitive'
+import { partsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getBadgeSize } from '../utils/size'
 import UIcon from './Icon.vue'
@@ -141,7 +143,11 @@ const props = useComponentProps<TabsProps<T>>('tabs', _props, theme)
 
 const overrides = useComponentOverrides((ui: Tabs['AppConfig']['ui']) => ui.tabs)
 
+// The attributes land on the root, except the accessible name: it is the list's, the element with the `tablist` role
 const rootProps = useForwardProps(props, ['defaultValue', 'orientation', 'activation', 'loop', 'hiddenUntilFound', 'debug'])
+
+// The parts whose element `as` can change, ready-made for their own element
+const parts = computed(() => partsAs(tabs, props.as, { root: ['div', TabsRoot], list: ['div', TabsList], panel: ['div', TabsPanel] }))
 
 // The caller's controller or our own, exposed to select a tab from a template ref
 const controller = props.controller ?? createTabsController()
@@ -165,22 +171,17 @@ defineExpose({
 </script>
 
 <template>
-  <TabsRoot
+  <component
+    :is="parts.root"
     v-bind="{ ...omit($attrs, ['aria-label', 'aria-labelledby']), ...rootProps }"
     :value="props.modelValue"
     :controller="controller"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    data-slot="tabs"
     @update:value="emits('update:modelValue', $event)"
-    @value-change="(value, details) => emits('valueChange', value, details)"
+    @value-change="(value: string | null, details: ChangeDetails<TabsValueChangeReason>) => emits('valueChange', value, details)"
   >
-    <template v-if="props.as" #render="{ props: partProps, children }">
-      <Primitive :as="props.as" v-bind="partProps">
-        <component :is="children" />
-      </Primitive>
-    </template>
-
-    <!-- The accessible name is the list's, the element with the `tablist` role -->
-    <TabsList :aria-label="($attrs['aria-label'] as string)" :aria-labelledby="($attrs['aria-labelledby'] as string)" :class="ui.list({ class: props.ui?.list })">
+    <component :is="parts.list" :aria-label="($attrs['aria-label'] as string)" :aria-labelledby="($attrs['aria-labelledby'] as string)" :class="ui.list({ class: props.ui?.list })" data-slot="tabs-list">
       <TabsIndicator v-bind="props.indicator" :class="ui.indicator({ class: props.ui?.indicator })" />
 
       <slot name="list-leading" />
@@ -230,22 +231,24 @@ defineExpose({
       </component>
 
       <slot name="list-trailing" />
-    </TabsList>
+    </component>
 
     <template v-if="props.panel">
-      <TabsPanel
+      <component
+        :is="parts.panel"
         v-for="(item, index) of props.items"
         :key="item.value ?? index"
-        v-slot="{ state }"
+        v-slot="{ state }: { state: TabsPanelState }"
         :value="item.value ?? String(index)"
         :keep-mounted="item.keepMounted ?? props.keepMounted"
         :hidden-until-found="item.hiddenUntilFound"
         :class="ui.panel({ class: [props.ui?.panel, item.ui?.panel, item.class] })"
+        data-slot="tabs-panel"
       >
         <slot :name="((item.slot || 'panel') as keyof TabsSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :selected="state.selected" :ui="ui">
           {{ item.content }}
         </slot>
-      </TabsPanel>
+      </component>
     </template>
-  </TabsRoot>
+  </component>
 </template>

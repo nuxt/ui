@@ -53,7 +53,7 @@ const linkPropKeys = linkKeys.filter(key => !['as', 'type', 'disabled', 'onClick
 </script>
 
 <script setup lang="ts">
-import { computed, inject, mergeProps } from 'vue'
+import { computed, inject, mergeProps, useAttrs } from 'vue'
 import { Button as ButtonRoot } from '@ui-sdk/vue/button'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -84,6 +84,18 @@ const isLink = computed(() => !!(props.to ?? props.href))
 const linkProps = useForwardProps(props, linkPropKeys)
 
 const tag = computed(() => props.as && !isUnsafeAs(props.as) ? props.as : 'button')
+
+const attrs = useAttrs()
+
+// The link's props, then the part's. UI SDK's part sets its own `data-slot`: the one a caller gives the button wins,
+// like the `alert-close` of an Alert
+function bindings(link: Record<string, any>, part: Record<string, any>) {
+  const merged = mergeProps(omit(link, ['as', 'type', 'disabled']), part)
+  if (attrs['data-slot']) {
+    merged['data-slot'] = attrs['data-slot']
+  }
+  return merged
+}
 
 const formLoading = inject<Ref<boolean> | undefined>(formLoadingInjectionKey, undefined)
 
@@ -152,7 +164,7 @@ const ui = computed(() => tv(theme, overrides.value)({
             ...(active && props.activeVariant ? { variant: props.activeVariant } : {}),
             ...(active && props.activeColor ? { color: props.activeColor } : {})
           })"
-          v-bind="mergeProps(omit(link, ['as', 'type', 'disabled']), part)"
+          v-bind="bindings(link, part)"
           :href="href"
           :rel="rel"
           :target="target"

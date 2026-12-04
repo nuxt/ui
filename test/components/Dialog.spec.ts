@@ -69,8 +69,8 @@ describe('Dialog', () => {
 
       const slots = wrapper.findAll('[data-slot]').map(el => el.attributes('data-slot'))
 
-      // The close is a `UButton`, whose own `data-slot` wins over the part's
-      expect(slots).toEqual(['dialog-trigger', 'dialog-backdrop', 'dialog-content', 'dialog-header', 'dialog-wrapper', 'dialog-title', 'dialog-description', 'dialog-actions', 'button', 'button-leading-icon', 'dialog-body', 'dialog-footer'])
+      // The close is a `UButton`, which takes the `data-slot` of the part
+      expect(slots).toEqual(['dialog-trigger', 'dialog-backdrop', 'dialog-content', 'dialog-header', 'dialog-wrapper', 'dialog-title', 'dialog-description', 'dialog-actions', 'dialog-close', 'button-leading-icon', 'dialog-body', 'dialog-footer'])
     })
   })
 
@@ -123,6 +123,30 @@ describe('Dialog', () => {
       expect(title.element.tagName).toBe('H3')
       expect(title.text()).toBe('Title')
       expect(wrapper.find('[data-slot="dialog-content"]').attributes('aria-labelledby')).toBe(title.attributes('id'))
+    })
+
+    it('follows the `as.title` element when it changes', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, title: 'Title', as: { title: 'h3' } } })
+
+      await wrapper.setProps({ as: { title: 'h4' } })
+
+      const title = wrapper.find('[data-slot="dialog-title"]')
+      expect(title.element.tagName).toBe('H4')
+      expect(wrapper.find('[data-slot="dialog-content"]').attributes('aria-labelledby')).toBe(title.attributes('id'))
+    })
+
+    it('keeps the `h2` for an element that runs or loads code', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, title: 'Title', as: { title: 'script' as any } } })
+
+      expect(wrapper.find('[data-slot="dialog-title"]').element.tagName).toBe('H2')
+    })
+
+    it('renders the description as the `as.description` element and still describes the dialog', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, title: 'Title', description: 'Description', as: { description: 'div' } } })
+
+      const description = wrapper.find('[data-slot="dialog-description"]')
+      expect(description.element.tagName).toBe('DIV')
+      expect(wrapper.find('[data-slot="dialog-content"]').attributes('aria-describedby')).toBe(description.attributes('id'))
     })
 
     it('keeps the title and description for assistive technology with the content slot', async () => {

@@ -185,6 +185,8 @@ describe('Combobox', () => {
       const slots = new Set(wrapper.findAll('[data-slot]').map(element => element.attributes('data-slot')))
 
       expect([...slots].sort()).toEqual([
+        // The icon of the clear button, a `UButton`
+        'button-leading-icon',
         'combobox',
         'combobox-arrow',
         'combobox-chip',
@@ -194,7 +196,6 @@ describe('Combobox', () => {
         'combobox-chips',
         'combobox-chips-overflow',
         'combobox-clear',
-        'combobox-clear-icon',
         'combobox-content',
         'combobox-create',
         'combobox-empty',

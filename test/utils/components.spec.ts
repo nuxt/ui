@@ -315,6 +315,25 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     expect(detected).toContain('PageCTA')
   })
 
+  it('detects the parts of a component imported to arrange its DOM', async () => {
+    const dir = fixtureRoot()
+    writeFileSync(join(dir, 'FileTabs.vue'), [
+      '<script setup lang="ts">',
+      'import { TabsRoot, TabsList } from \'@nuxt/ui/tabs\'',
+      'import { AccordionRoot } from \'#ui/parts/accordion\'',
+      'import ui from \'@nuxt/ui/vite\'',
+      'import { tv } from \'@nuxt/ui/utils\'',
+      '</script>'
+    ].join('\n'))
+
+    const detected = await detectUsedComponents([dir], 'U', componentDir)
+    expect(detected).toContain('Tabs')
+    expect(detected).toContain('Accordion')
+    // The other paths of the package aren't components
+    expect(detected).not.toContain('Vite')
+    expect(detected).not.toContain('Utils')
+  })
+
   it('detects components in HTML files', async () => {
     const dir = fixtureRoot()
     writeFileSync(join(dir, 'index.html'), '<div id="app"><u-calendar></u-calendar></div>\n')

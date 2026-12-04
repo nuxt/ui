@@ -146,6 +146,39 @@ describe('Tabs', () => {
     })
   })
 
+  describe('as', () => {
+    it('renders the root as another element, and the tabs still work', async () => {
+      const wrapper = await mountSuspended(Tabs, { props: { ...props, as: 'section' } })
+
+      expect(wrapper.find('[data-slot="tabs"]').element.tagName).toBe('SECTION')
+
+      await wrapper.findAll('[role="tab"]')[1]!.trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['1']])
+      expect(selected(wrapper)).toEqual(['Tab2'])
+    })
+
+    it('renders the list and the panels as other elements', async () => {
+      const wrapper = await mountSuspended(Tabs, { props: { ...props, as: { list: 'nav', panel: 'article' } } })
+
+      expect(wrapper.find('[data-slot="tabs"]').element.tagName).toBe('DIV')
+      expect(wrapper.find('[data-slot="tabs-list"]').element.tagName).toBe('NAV')
+      expect(wrapper.find('[data-slot="tabs-list"]').attributes('role')).toBe('tablist')
+      expect(wrapper.find('[data-slot="tabs-panel"]').element.tagName).toBe('ARTICLE')
+
+      await wrapper.findAll('[role="tab"]')[1]!.trigger('click')
+
+      expect(selected(wrapper)).toEqual(['Tab2'])
+      expect(wrapper.find('article[role="tabpanel"]').attributes('aria-labelledby')).toBe(wrapper.findAll('[role="tab"]')[1]!.attributes('id'))
+    })
+
+    it('keeps the `div` for an element that runs or loads code', async () => {
+      const wrapper = await mountSuspended(Tabs, { props: { ...props, as: 'script' as any } })
+
+      expect(wrapper.find('[data-slot="tabs"]').element.tagName).toBe('DIV')
+    })
+  })
+
   describe('emits', () => {
     it('emits valueChange with its reason, then update:modelValue', async () => {
       const wrapper = await mountSuspended(Tabs, { props })

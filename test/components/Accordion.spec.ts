@@ -111,6 +111,35 @@ describe('Accordion', () => {
       expect(wrapper.find('h4 > [data-slot="accordion-trigger"]').exists()).toBe(true)
     })
 
+    it('renders the root as another element, and the items still open', async () => {
+      const wrapper = await mountSuspended(Accordion, { props: { ...props, as: { root: 'section', header: 'h2' } } })
+
+      expect(wrapper.find('[data-slot="accordion"]').element.tagName).toBe('SECTION')
+      expect(wrapper.find('[data-slot="accordion-header"]').element.tagName).toBe('H2')
+
+      await triggers(wrapper)[0]!.trigger('click')
+
+      expect(triggers(wrapper)[0]!.attributes('aria-expanded')).toBe('true')
+    })
+
+    it('renders a list of items, with `as` for the root and the items', async () => {
+      const wrapper = await mountSuspended(Accordion, { props: { ...props, as: { root: 'ul', item: 'li', panel: 'section' } } })
+
+      expect(wrapper.find('ul[data-slot="accordion"] > li[data-slot="accordion-item"]').exists()).toBe(true)
+
+      await triggers(wrapper)[0]!.trigger('click')
+
+      expect(triggers(wrapper)[0]!.attributes('aria-expanded')).toBe('true')
+      expect(wrapper.find('li > section[data-slot="accordion-panel"]').exists()).toBe(true)
+    })
+
+    it('keeps the default elements for one that runs or loads code', async () => {
+      const wrapper = await mountSuspended(Accordion, { props: { ...props, as: { root: 'iframe', header: 'script' } as any } })
+
+      expect(wrapper.find('[data-slot="accordion"]').element.tagName).toBe('DIV')
+      expect(wrapper.find('[data-slot="accordion-header"]').element.tagName).toBe('H3')
+    })
+
     it('links a trigger and its panel', async () => {
       const wrapper = await mountSuspended(Accordion, { props: { ...props, defaultValue: ['0'] } })
       const trigger = triggers(wrapper)[0]!

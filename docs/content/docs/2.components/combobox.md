@@ -798,7 +798,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.check
 
 ### Clear :badge{label="4.4+" class="align-text-top"}
 
-Use the `clear` prop to display a clear button in place of the trigger while there is a value or a text to clear. It empties both and keeps the focus in the input.
+Use the `clear` prop to display a clear button in place of the trigger while there is a value or a text to clear. It empties both and keeps the focus in the input. You can pass any property from the [Button](/docs/components/button) component to customize it.
 
 Pass an object to change its `icon`, its `label`, or to keep it in the page with `keepMounted`.
 
@@ -1288,6 +1288,66 @@ name: 'combobox-countries-example'
 This example uses `useLazyFetch` with `immediate: false` to only load countries when the list is first opened.
 ::
 
+## Parts
+
+The Combobox renders its input and its list from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/combobox`. Each one comes with the classes of the Combobox theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/combobox) of the same name.
+
+```vue
+<script setup lang="ts">
+import { ComboboxRoot, ComboboxInput, ComboboxTrigger, ComboboxTrailingIcon, ComboboxContent, ComboboxEmpty, ComboboxList, ComboboxItem, ComboboxItemWrapper, ComboboxItemText, ComboboxItemIndicator } from '@nuxt/ui/combobox'
+
+const items = ['Backlog', 'Todo', 'In Progress', 'Done']
+const value = ref('Backlog')
+</script>
+
+<template>
+  <ComboboxRoot v-model="value" :items="items" trailing>
+    <ComboboxInput aria-label="Status" />
+
+    <ComboboxTrigger>
+      <ComboboxTrailingIcon name="i-lucide-chevron-down" />
+    </ComboboxTrigger>
+
+    <ComboboxContent>
+      <ComboboxEmpty>No status found</ComboboxEmpty>
+
+      <ComboboxList>
+        <ComboboxItem v-for="item in items" :key="item" :value="item" :label="item">
+          <ComboboxItemWrapper>
+            <ComboboxItemText />
+          </ComboboxItemWrapper>
+
+          <ComboboxItemIndicator />
+        </ComboboxItem>
+      </ComboboxList>
+
+      <p class="px-2 py-1.5 text-xs text-muted">
+        Press Enter to select
+      </p>
+    </ComboboxContent>
+  </ComboboxRoot>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `ComboboxRoot`{lang="ts-type"} | The `div` around the input. Takes the variants (`size`, `color`, `variant`, `leading`, `trailing`...), `ui` and `class`, and the options of UI SDK's root. |
+| `ComboboxInput`{lang="ts-type"}, `ComboboxTrigger`{lang="ts-type"} | The input and the button that opens the list. |
+| `ComboboxClear`{lang="ts-type"} | A [Button](/docs/components/button) of the size of the combobox, with its props. With a `#render` slot it binds to what you render. |
+| `ComboboxChips`{lang="ts-type"}, `ComboboxChip`{lang="ts-type"}, `ComboboxChipRemove`{lang="ts-type"}, `ComboboxChipsOverflow`{lang="ts-type"} | The chips of a multiple selection. |
+| `ComboboxContent`{lang="ts-type"}, `ComboboxArrow`{lang="ts-type"} | The popup, a direct child of `ComboboxRoot`. |
+| `ComboboxEmpty`{lang="ts-type"}, `ComboboxStatus`{lang="ts-type"}, `ComboboxSelectAll`{lang="ts-type"}, `ComboboxCreate`{lang="ts-type"} | The states of the list. |
+| `ComboboxList`{lang="ts-type"}, `ComboboxGroup`{lang="ts-type"}, `ComboboxGroupLabel`{lang="ts-type"}, `ComboboxSeparator`{lang="ts-type"} | The list and its groups. |
+| `ComboboxItem`{lang="ts-type"}, `ComboboxItemIcon`{lang="ts-type"}, `ComboboxItemText`{lang="ts-type"}, `ComboboxItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`. |
+| `ComboboxLeading`{lang="ts-type"}, `ComboboxValue`{lang="ts-type"}, `ComboboxChipText`{lang="ts-type"}, `ComboboxInputGroup`{lang="ts-type"}, `ComboboxItemWrapper`{lang="ts-type"}, `ComboboxItemDescription`{lang="ts-type"}, `ComboboxItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
+| `ComboboxLeadingIcon`{lang="ts-type"}, `ComboboxTrailingIcon`{lang="ts-type"}, `ComboboxChipRemoveIcon`{lang="ts-type"}, `ComboboxInputIcon`{lang="ts-type"}, `ComboboxSelectAllIcon`{lang="ts-type"}, `ComboboxCreateIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `ComboboxLeadingAvatar`{lang="ts-type"}, `ComboboxLeadingChip`{lang="ts-type"}, `ComboboxItemLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
+
+Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `ComboboxRoot` takes its size, its error color and its place in the group from them, as the Combobox does.
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
 ## API
 
 ### Props

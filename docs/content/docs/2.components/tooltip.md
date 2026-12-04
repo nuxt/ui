@@ -330,6 +330,48 @@ name: 'tooltip-cursor-example'
 
 Tooltips render in place and show in the browser's top layer, so no ancestor clips or covers them. Use the `container` prop to render the Tooltip somewhere else, like a shadow root or an iframe.
 
+## Parts
+
+The Tooltip renders its text and its shortcut for you. To arrange the DOM yourself, import its parts from `@nuxt/ui/tooltip`. Each one comes with the classes of the Tooltip theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/tooltip) of the same name.
+
+```vue
+<script setup lang="ts">
+import { TooltipRoot, TooltipTrigger, TooltipContent, TooltipText, TooltipKbds } from '@nuxt/ui/tooltip'
+</script>
+
+<template>
+  <TooltipRoot>
+    <TooltipTrigger>
+      <template #render="{ props }">
+        <UButton v-bind="props" label="Save" color="neutral" variant="subtle" />
+      </template>
+    </TooltipTrigger>
+
+    <TooltipContent>
+      <UIcon name="i-lucide-save" class="size-3.5" />
+
+      <TooltipText>Save the draft</TooltipText>
+
+      <TooltipKbds>
+        <UKbd value="meta" size="sm" />
+        <UKbd value="S" size="sm" />
+      </TooltipKbds>
+    </TooltipContent>
+  </TooltipRoot>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `TooltipRoot`{lang="ts-type"} | No element. Takes `ui` and the options of UI SDK's root. |
+| `TooltipTrigger`{lang="ts-type"} | What the tooltip describes, bound through its `#render` slot. With a `controller`, it works outside a `TooltipRoot`. |
+| `TooltipContent`{lang="ts-type"}, `TooltipArrow`{lang="ts-type"} | The popup. |
+| `TooltipShortcut`{lang="ts-type"} | The shortcut of the trigger, announced with it. |
+| `TooltipText`{lang="ts-type"}, `TooltipKbds`{lang="ts-type"} | A `span` of the theme, for the text and the keys. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
 ## API
 
 ### Props

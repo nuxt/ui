@@ -6,6 +6,8 @@ import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighligh
 import theme from '../theme/select'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
+import type { ButtonProps } from './Button.vue'
+import type { LinkPropsKeys } from './Link.vue'
 import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { InputProps } from './Input.vue'
@@ -73,17 +75,9 @@ type ToObject<I> = I extends string ? SelectItemObject<I> : I
 type ItemOf<T extends readonly unknown[]> = ToObject<EntryItem<T[number]>>
 
 /**
- * The clear button, a part of the select styled by its theme.
+ * The clear button: a Button, with its props, and `keepMounted` to keep it in the page while there is nothing to clear.
  */
-export interface SelectClearProps extends SelectClearPartProps {
-  /**
-   * @IconifyIcon
-   */
-  icon?: IconProps['name']
-  /** The accessible name of the button. */
-  label?: string
-  class?: any
-}
+export interface SelectClearProps extends SelectClearPartProps, Partial<Omit<ButtonProps, LinkPropsKeys>> {}
 
 /**
  * The search field, a part of the select styled by its theme.
@@ -145,7 +139,7 @@ export interface SelectProps<T extends readonly SelectItem<any>[] = SelectItem<a
   arrow?: boolean
   /**
    * Display a clear button beside the trigger while there is a value.
-   * Can be an object: `{ icon, label, class, keepMounted }`.
+   * Can be an object to pass props to the [Button](https://ui.nuxt.com/docs/components/button), and `keepMounted`.
    * @defaultValue false
    */
   clear?: boolean | SelectClearProps
@@ -274,13 +268,14 @@ import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
-import { looseToNumber, omitUnsafeAttrs } from '../utils'
+import { looseToNumber, omit, omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UChip from './Chip.vue'
+import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -705,8 +700,19 @@ defineExpose({
         </span>
       </SelectTrigger>
 
-      <SelectClear v-if="!!props.clear" :keep-mounted="clear.keepMounted" :aria-label="clear.label ?? t('select.clear')" :class="ui.clear({ class: [props.ui?.clear, clear.class] })">
-        <UIcon :name="clear.icon || props.clearIcon || appConfig.ui.icons.close" data-slot="select-clear-icon" :class="ui.clearIcon({ class: props.ui?.clearIcon })" />
+      <SelectClear v-if="!!props.clear" :keep-mounted="clear.keepMounted">
+        <template #render="{ props: clearProps }">
+          <UButton
+            :icon="props.clearIcon || appConfig.ui.icons.close"
+            :size="size"
+            color="neutral"
+            variant="ghost"
+            :aria-label="t('select.clear')"
+            data-slot="select-clear"
+            v-bind="{ ...omit(clear, ['keepMounted', 'class']), ...clearProps }"
+            :class="ui.clear({ class: [props.ui?.clear, clear.class] })"
+          />
+        </template>
       </SelectClear>
 
       <SelectContent :class="ui.content({ class: props.ui?.content })" v-bind="contentProps">

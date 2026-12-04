@@ -175,10 +175,11 @@ describe('Select', () => {
       const slots = new Set(wrapper.findAll('[data-slot]').map(element => element.attributes('data-slot')))
 
       expect([...slots].sort()).toEqual([
+        // The icon of the clear button, a `UButton`
+        'button-leading-icon',
         'select',
         'select-arrow',
         'select-clear',
-        'select-clear-icon',
         'select-content',
         'select-empty',
         'select-form-input',

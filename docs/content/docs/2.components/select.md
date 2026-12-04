@@ -376,7 +376,7 @@ props:
 ---
 ::
 
-You can pass an object with `icon`, `label`, `class` and `keepMounted` to customize the button. `keepMounted` keeps it in the page while there is nothing to clear.
+You can pass any property from the [Button](/docs/components/button) component to customize it, and `keepMounted` to keep it in the page while there is nothing to clear.
 
 ::component-code
 ---
@@ -392,7 +392,8 @@ props:
   modelValue: 'Backlog'
   clear:
     icon: 'i-lucide-eraser'
-    label: 'Clear status'
+    color: 'primary'
+    variant: 'soft'
   items:
     - Backlog
     - Todo
@@ -1268,6 +1269,65 @@ The parts of the Select set attributes you can target from the `ui` prop or your
 The content animates with a transition from `data-starting-style` and to `data-ending-style`. The `open-change-complete` event runs once it has finished opening or closing.
 ::
 
+## Parts
+
+The Select renders its trigger and its list from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/select`. Each one comes with the classes of the Select theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/select) of the same name.
+
+```vue
+<script setup lang="ts">
+import { SelectRoot, SelectTrigger, SelectValue, SelectTrailing, SelectTrailingIcon, SelectContent, SelectList, SelectItem, SelectItemWrapper, SelectItemText, SelectItemIndicator } from '@nuxt/ui/select'
+
+const items = ['Backlog', 'Todo', 'In Progress', 'Done']
+const value = ref('Backlog')
+</script>
+
+<template>
+  <SelectRoot v-model="value" :items="items" size="lg" trailing>
+    <SelectTrigger aria-label="Status">
+      <SelectValue />
+
+      <SelectTrailing>
+        <SelectTrailingIcon name="i-lucide-chevron-down" />
+      </SelectTrailing>
+    </SelectTrigger>
+
+    <SelectContent>
+      <p class="px-2 py-1.5 text-xs text-muted">
+        Pick a status
+      </p>
+
+      <SelectList>
+        <SelectItem v-for="item in items" :key="item" :value="item" :label="item">
+          <SelectItemWrapper>
+            <SelectItemText />
+          </SelectItemWrapper>
+
+          <SelectItemIndicator />
+        </SelectItem>
+      </SelectList>
+    </SelectContent>
+  </SelectRoot>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `SelectRoot`{lang="ts-type"} | The `div` around the trigger. Takes the variants (`size`, `color`, `variant`, `leading`, `trailing`...), `ui` and `class`, and the options of UI SDK's root. |
+| `SelectTrigger`{lang="ts-type"}, `SelectValue`{lang="ts-type"}, `SelectValueIcon`{lang="ts-type"} | The button that opens the list, and what it shows. |
+| `SelectClear`{lang="ts-type"} | A [Button](/docs/components/button) of the size of the select, with its props. With a `#render` slot it binds to what you render. |
+| `SelectContent`{lang="ts-type"}, `SelectArrow`{lang="ts-type"} | The popup, a direct child of `SelectRoot`. |
+| `SelectInput`{lang="ts-type"}, `SelectEmpty`{lang="ts-type"}, `SelectStatus`{lang="ts-type"}, `SelectSelectAll`{lang="ts-type"} | The search input and the states of the list. |
+| `SelectList`{lang="ts-type"}, `SelectGroup`{lang="ts-type"}, `SelectGroupLabel`{lang="ts-type"}, `SelectSeparator`{lang="ts-type"} | The list and its groups. |
+| `SelectItem`{lang="ts-type"}, `SelectItemIcon`{lang="ts-type"}, `SelectItemText`{lang="ts-type"}, `SelectItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`. |
+| `SelectLeading`{lang="ts-type"}, `SelectTrailing`{lang="ts-type"}, `SelectInputGroup`{lang="ts-type"}, `SelectItemWrapper`{lang="ts-type"}, `SelectItemDescription`{lang="ts-type"}, `SelectItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
+| `SelectLeadingIcon`{lang="ts-type"}, `SelectTrailingIcon`{lang="ts-type"}, `SelectInputIcon`{lang="ts-type"}, `SelectSelectAllIndicator`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `SelectLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
+
+Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `SelectRoot` takes its size, its error color and its place in the group from them, as the Select does.
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
 ## API
 
 ### Props

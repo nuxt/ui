@@ -168,6 +168,14 @@ describe('Button', () => {
     expect(link.attributes()).toMatchObject({ 'href': '/link', 'aria-disabled': 'true', 'tabindex': '-1' })
   })
 
+  test('takes the data-slot a caller gives it, and its own without one', async () => {
+    const own = await mountSuspended(Button, { props: { label: 'Button' } })
+    const given = await mountSuspended(Button, { props: { label: 'Button' }, attrs: { 'data-slot': 'alert-close' } })
+
+    expect(own.find('button').attributes('data-slot')).toBe('button')
+    expect(given.find('button').attributes('data-slot')).toBe('alert-close')
+  })
+
   test('does not render the UI SDK options as attributes', async () => {
     const wrapper = await mountSuspended(Button, { props: { label: 'Button', debug: false, pendingAnnouncement: 'Saving', focusableWhenDisabled: true } })
 

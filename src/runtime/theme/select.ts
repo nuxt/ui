@@ -18,10 +18,9 @@ export default defineTheme({
     // A copy of the selected item's icon
     valueIcon: 'shrink-0 text-faint *:size-full',
     value: 'truncate pointer-events-none data-placeholder:text-faint',
-    // Over the chevron, 4px inside the box like the buttons of a field. A neutral ghost button.
+    // A neutral ghost Button over the chevron, 4px inside the box like the buttons of a field.
     // Kept mounted, it hides while there is nothing it can clear
-    clear: 'group-has-[>[data-slot=select-trigger][data-placeholder]]/select-root:invisible data-disabled:invisible inline-flex items-center [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) absolute top-1/2 -translate-y-1/2 inset-e-[calc(var(--ui-control-px)-var(--ui-field-inset))] p-(--ui-field-pad) rounded-sm [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-inset:min(var(--ui-field-pad),calc(var(--ui-control-px)-(--spacing(1))))]',
-    clearIcon: 'shrink-0',
+    clear: 'group-has-[>[data-slot=select-trigger][data-placeholder]]/select-root:invisible data-disabled:invisible absolute top-1/2 -translate-y-1/2 inset-e-[calc(var(--ui-control-px)-var(--ui-field-inset))] p-(--ui-field-pad) rounded-sm [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-inset:min(var(--ui-field-pad),calc(var(--ui-control-px)-(--spacing(1))))]',
     // A `div`, no longer an SVG: a square turned on its edge, with the border of the content on its outer sides
     // UI SDK places the arrow along the edge with an inline `left` or `top`. This puts it across the edge, half out of the content
     arrow: 'size-2.5 rotate-45 bg-overlay border-default data-[side=bottom]:top-0 data-[side=bottom]:-translate-y-1/2 data-[side=bottom]:border-s data-[side=bottom]:border-t data-[side=top]:bottom-0 data-[side=top]:translate-y-1/2 data-[side=top]:border-e data-[side=top]:border-b data-[side=left]:right-0 data-[side=left]:translate-x-1/2 data-[side=left]:border-e data-[side=left]:border-t data-[side=right]:left-0 data-[side=right]:-translate-x-1/2 data-[side=right]:border-s data-[side=right]:border-b',
@@ -74,7 +73,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
         valueIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         groupLabel: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-xs--leading)-var(--ui-control-text-xs--line-height))/2)] text-[calc(var(--ui-control-text-xs)-0.125rem)]/[calc(var(--ui-control-text-xs--leading)-0.25rem)] gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) gap-(--ui-control-gap)',
         selectAllIndicator: 'size-(--ui-control-icon-size)',
@@ -93,7 +91,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
         valueIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         groupLabel: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-sm--leading)-var(--ui-control-text-sm--line-height))/2)] text-[calc(var(--ui-control-text-sm)-0.125rem)]/[calc(var(--ui-control-text-sm--leading)-0.25rem)] gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height) gap-(--ui-control-gap)',
         selectAllIndicator: 'size-(--ui-control-icon-size)',
@@ -112,7 +109,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
         valueIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         groupLabel: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] text-[calc(var(--ui-control-text-md)-0.125rem)]/[calc(var(--ui-control-text-md--leading)-0.25rem)] gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)',
         selectAllIndicator: 'size-(--ui-control-icon-size)',
@@ -131,7 +127,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
         valueIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         groupLabel: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-lg--leading)-var(--ui-control-text-lg--line-height))/2)] text-[calc(var(--ui-control-text-lg)-0.125rem)]/[calc(var(--ui-control-text-lg--leading)-0.25rem)] gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) gap-(--ui-control-gap)',
         selectAllIndicator: 'size-(--ui-control-icon-size)',
@@ -150,7 +145,6 @@ export default defineTheme({
         leadingIcon: 'size-(--ui-control-icon-size)',
         trailingIcon: 'size-(--ui-control-icon-size)',
         valueIcon: 'size-(--ui-control-icon-size)',
-        clearIcon: 'size-(--ui-control-icon-size)',
         groupLabel: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-[calc(var(--ui-control-py)-(var(--ui-control-text-xl--leading)-var(--ui-control-text-xl--line-height))/2)] text-[calc(var(--ui-control-text-xl)-0.125rem)]/[calc(var(--ui-control-text-xl--leading)-0.25rem)] gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height) gap-(--ui-control-gap)',
         selectAllIndicator: 'size-(--ui-control-icon-size)',

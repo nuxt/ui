@@ -8,15 +8,16 @@ import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
+import type { PartTag } from '../utils/parts'
 
 type Dialog = ComponentConfig<typeof theme, AppConfig, 'dialog'>
 
 export interface DialogProps<P = unknown> extends Omit<DialogOptions, 'controller' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt'> {
   /**
-   * The element or component the title should render as, like `{ title: 'h3' }`.
-   * @defaultValue { title: 'h2' }
+   * The element each part should render as, like `{ title: 'h3' }`.
+   * @defaultValue { title: 'h2', description: 'p' }
    */
-  as?: { title?: any }
+  as?: { title?: PartTag, description?: PartTag }
   title?: string
   description?: string
   /** Opens, closes and inspects the dialog from anywhere, and gives it a typed `payload`. Create one with `createDialogController()`. */
@@ -90,12 +91,14 @@ export interface DialogSlots<P = unknown> {
 
 <script setup lang="ts" generic="P = unknown">
 import { Comment, Fragment, Text, computed } from 'vue'
+import { dialog } from '@ui-sdk/core/dialog'
 import { Dialog as DialogRoot, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose, createDialogController } from '@ui-sdk/vue/dialog'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { useLocale } from '../composables/useLocale'
-import { Primitive, Slot } from '../utils/primitive'
+import { partsAs } from '../utils/parts'
+import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 
@@ -126,6 +129,9 @@ const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'modal', 'dismi
 
 // The content typed by the controller's payload, which its state hands to the slots
 const DialogContentOf = DialogContent<P>
+
+// The parts whose element `as` can change, ready-made for their own element
+const parts = computed(() => partsAs(dialog, props.as, { title: ['h2', DialogTitle], description: ['p', DialogDescription] }))
 
 // The slots close the dialog through its controller, the caller's or our own
 // eslint-disable-next-line vue/no-dupe-keys
@@ -176,21 +182,17 @@ defineExpose({
     <FieldGroupReset>
       <DialogContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="dialog-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <template v-if="!!slots.content">
-          <DialogTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title, content: true })">
-            <template #render="{ props: titleProps }">
-              <Primitive :as="props.as?.title ?? 'h2'" v-bind="titleProps">
-                <slot name="title" :state="state">
-                  {{ props.title }}
-                </slot>
-              </Primitive>
-            </template>
-          </DialogTitle>
+          <component :is="parts.title" v-if="hasTitle()" :class="ui.title({ class: props.ui?.title, content: true })" data-slot="dialog-title">
+            <slot name="title" :state="state">
+              {{ props.title }}
+            </slot>
+          </component>
 
-          <DialogDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description, content: true })">
+          <component :is="parts.description" v-if="hasDescription()" :class="ui.description({ class: props.ui?.description, content: true })" data-slot="dialog-description">
             <slot name="description" :state="state">
               {{ props.description }}
             </slot>
-          </DialogDescription>
+          </component>
 
           <slot name="content" :close="close" :state="state" />
         </template>
@@ -199,21 +201,17 @@ defineExpose({
           <div v-if="!!slots.header || hasTitle() || hasDescription() || !!slots.actions || hasClose()" data-slot="dialog-header" :class="ui.header({ class: props.ui?.header, title: !!slots.header || hasTitle() || hasDescription() || !!slots.actions })">
             <slot name="header" :close="close" :state="state">
               <div v-if="hasTitle() || hasDescription()" data-slot="dialog-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-                <DialogTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title })">
-                  <template #render="{ props: titleProps }">
-                    <Primitive :as="props.as?.title ?? 'h2'" v-bind="titleProps">
-                      <slot name="title" :state="state">
-                        {{ props.title }}
-                      </slot>
-                    </Primitive>
-                  </template>
-                </DialogTitle>
+                <component :is="parts.title" v-if="hasTitle()" :class="ui.title({ class: props.ui?.title })" data-slot="dialog-title">
+                  <slot name="title" :state="state">
+                    {{ props.title }}
+                  </slot>
+                </component>
 
-                <DialogDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description })">
+                <component :is="parts.description" v-if="hasDescription()" :class="ui.description({ class: props.ui?.description })" data-slot="dialog-description">
                   <slot name="description" :state="state">
                     {{ props.description }}
                   </slot>
-                </DialogDescription>
+                </component>
               </div>
 
               <div v-if="!!slots.actions || hasClose()" data-slot="dialog-actions" :class="ui.actions({ class: props.ui?.actions })">

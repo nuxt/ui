@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Accordion parts > renders the DOM the app arranges 1`] = `
+"<div class="w-full" data-slot="accordion">
+  <ul>
+    <li>
+      <div class="border-b border-default last:border-b-0" data-slot="accordion-item" data-open="" data-index="0">
+        <div class="toolbar">
+          <h3 class="flex" data-slot="accordion-header" data-open=""><button class="group flex-1 flex items-center gap-1.5 font-medium text-sm py-3.5 outline-focus focus-visible:outline-(length:--ui-focus-width) min-w-0 rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity)" data-slot="accordion-trigger" id="ui-sdk-v-0-0-0-trigger-one" type="button" aria-expanded="true" data-open="" aria-controls="ui-sdk-v-0-0-0-panel-one"><span data-slot="accordion-label" class="text-start wrap-break-word">One</span><span class="iconify i-lucide:chevron-down shrink-0 size-4 ms-auto group-data-open:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="accordion-trailing-icon"></span></button></h3><button type="button">Edit</button>
+        </div>
+        <div class="h-(--accordion-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="accordion-panel" role="region" id="ui-sdk-v-0-0-0-panel-one" aria-labelledby="ui-sdk-v-0-0-0-trigger-one" data-open="" style="--accordion-panel-height: auto; --accordion-panel-width: auto;">
+          <div data-slot="accordion-body" class="text-sm pb-3.5">First</div>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="border-b border-default last:border-b-0" data-slot="accordion-item" data-closed="" data-index="1">
+        <div class="toolbar">
+          <h3 class="flex" data-slot="accordion-header" data-closed=""><button class="group flex-1 flex items-center gap-1.5 font-medium text-sm py-3.5 outline-focus focus-visible:outline-(length:--ui-focus-width) min-w-0 rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity)" data-slot="accordion-trigger" id="ui-sdk-v-0-0-0-trigger-two" type="button" aria-expanded="false" data-closed=""><span data-slot="accordion-label" class="text-start wrap-break-word">Two</span><span class="iconify i-lucide:chevron-down shrink-0 size-4 ms-auto group-data-open:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none" aria-hidden="true" data-slot="accordion-trailing-icon"></span></button></h3><button type="button">Edit</button>
+        </div>
+        <!---->
+      </div>
+    </li>
+  </ul>
+</div>"
+`;

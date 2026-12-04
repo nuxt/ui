@@ -506,6 +506,39 @@ slots:
 ---
 ::
 
+## Parts
+
+The Button renders its label, its icons and its avatar for you. To arrange the DOM yourself, import its parts from `@nuxt/ui/button`. Each one comes with the classes of the Button theme. `ButtonRoot` takes the props, slots and events of the [UI SDK Button](https://ui-sdk.dev/docs/vue/components/button).
+
+```vue
+<script setup lang="ts">
+import { ButtonRoot, ButtonLabel, ButtonLeadingIcon } from '@nuxt/ui/button'
+</script>
+
+<template>
+  <ButtonRoot color="neutral" variant="outline" leading>
+    <ButtonLeadingIcon name="i-lucide-save" />
+
+    <ButtonLabel>Save</ButtonLabel>
+
+    <UKbd value="S" size="sm" />
+  </ButtonRoot>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `ButtonRoot`{lang="ts-type"} | A `button`. Takes the variants (`color`, `variant`, `size`, `square`, `block`, `leading`, `trailing`...), `ui` and `class`. |
+| `ButtonLabel`{lang="ts-type"} | A `span`. |
+| `ButtonLeadingIcon`{lang="ts-type"}, `ButtonTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `ButtonLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+
+Inside a [FieldGroup](/docs/components/field-group), `ButtonRoot` takes its size and its place in the group from it, as the Button does.
+
+::note
+`ButtonRoot` is a button. It does not render a link: use the Button with `to` for that.
+::
+
 ## API
 
 ### Props
