@@ -1,11 +1,12 @@
 import { createSSRApp, h, nextTick } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, expectTypeOf } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import type { TabsController } from '@ui-sdk/vue/tabs'
 import Tabs from '../../src/runtime/components/Tabs.vue'
+import type { TabsItem, TabsProps, TabsEmits } from '../../src/runtime/components/Tabs.vue'
 import theme from '#build/ui/tabs'
 
 describe('Tabs', () => {
@@ -111,6 +112,13 @@ describe('Tabs', () => {
       const wrapper = await mountSuspended(Tabs, { props: { items: [{ label: 'Tab1', disabled: true }, { label: 'Tab2' }] } })
 
       expect(selected(wrapper)).toEqual(['Tab2'])
+    })
+
+    it('only takes string values', () => {
+      expectTypeOf<TabsItem['value']>().toEqualTypeOf<string | undefined>()
+      expectTypeOf<TabsProps['modelValue']>().toEqualTypeOf<string | null | undefined>()
+      expectTypeOf<TabsProps['defaultValue']>().toEqualTypeOf<string | null | undefined>()
+      expectTypeOf<TabsEmits['update:modelValue']>().toEqualTypeOf<[value: string | null]>()
     })
 
     it('uses the index as a string when an item has no value', async () => {
