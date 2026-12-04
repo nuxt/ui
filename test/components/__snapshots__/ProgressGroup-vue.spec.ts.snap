@@ -364,32 +364,6 @@ exports[`ProgressGroup > renders with orientation vertical correctly 1`] = `
 </div>"
 `;
 
-exports[`ProgressGroup > renders with size 2xl correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:12px] w-full flex flex-col">
-  <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-base flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-base" class="flex overflow-hidden rounded-full bg-strong w-full h-(--ui-control-thickness) flex-row">
-    <div aria-valuemax="128" aria-valuemin="0" aria-valuenow="24" aria-label="System" role="progressbar" data-state="loading" data-value="24" data-max="128" data-slot="progress-group-segment" class="duration-200 ease-out motion-reduce:transition-none h-full transition-[width]" style="width: 18.75%;">
-      <div data-state="loading" data-value="24" data-max="128" data-slot="progress-group-indicator" class="size-full [--ui-accent:var(--ui-neutral)] bg-accent"></div>
-    </div>
-    <div aria-valuemax="128" aria-valuemin="0" aria-valuenow="8" aria-label="Apps" role="progressbar" data-state="loading" data-value="8" data-max="128" data-slot="progress-group-segment" class="duration-200 ease-out motion-reduce:transition-none h-full transition-[width]" style="width: 6.25%;">
-      <div data-state="loading" data-value="8" data-max="128" data-slot="progress-group-indicator" class="size-full [--ui-accent:var(--ui-error)] bg-accent"></div>
-    </div>
-    <div aria-valuemax="128" aria-valuemin="0" aria-valuenow="12" aria-label="Documents" role="progressbar" data-state="loading" data-value="12" data-max="128" data-slot="progress-group-segment" class="duration-200 ease-out motion-reduce:transition-none h-full transition-[width]" style="width: 9.375%;">
-      <div data-state="loading" data-value="12" data-max="128" data-slot="progress-group-indicator" class="size-full [--ui-accent:var(--ui-warning)] bg-accent"></div>
-    </div>
-    <div aria-valuemax="128" aria-valuemin="0" aria-valuenow="42" aria-label="Multimedia" role="progressbar" data-state="loading" data-value="42" data-max="128" data-slot="progress-group-segment" class="duration-200 ease-out motion-reduce:transition-none h-full transition-[width]" style="width: 32.8125%;">
-      <div data-state="loading" data-value="42" data-max="128" data-slot="progress-group-indicator" class="size-full [--ui-accent:var(--ui-success)] bg-accent"></div>
-    </div>
-  </div>
-  <ul data-slot="progress-group-list" class="flex flex-col gap-1 text-base">
-    <li data-slot="progress-group-item" class="flex items-center gap-1.5 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="progress-group-itemLeadingIcon" class="shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-5"></svg><span data-slot="progress-group-itemLabel" class="truncate">System</span><span data-slot="progress-group-itemTrailing" class="ms-auto shrink-0 text-faint">19% </span></li>
-    <li data-slot="progress-group-item" class="flex items-center gap-1.5 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="progress-group-itemLeadingIcon" class="shrink-0 [--ui-accent:var(--ui-error)] text-accent size-5"></svg><span data-slot="progress-group-itemLabel" class="truncate">Apps</span><span data-slot="progress-group-itemTrailing" class="ms-auto shrink-0 text-faint">6% </span></li>
-    <li data-slot="progress-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="progress-group-itemLeadingDot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2.5"></span><span data-slot="progress-group-itemLabel" class="truncate">Documents</span><span data-slot="progress-group-itemTrailing" class="ms-auto shrink-0 text-faint">9% </span></li>
-    <li data-slot="progress-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="progress-group-itemLeadingDot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2.5"></span><span data-slot="progress-group-itemLabel" class="truncate">Multimedia</span><span data-slot="progress-group-itemTrailing" class="ms-auto shrink-0 text-faint">33% </span></li>
-  </ul>
-</div>"
-`;
-
 exports[`ProgressGroup > renders with size lg correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:6px] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>

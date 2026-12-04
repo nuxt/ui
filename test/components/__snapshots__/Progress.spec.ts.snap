@@ -164,16 +164,6 @@ exports[`Progress > renders with orientation vertical correctly 1`] = `
 </div>"
 `;
 
-exports[`Progress > renders with size 2xl correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:12px] w-full flex flex-col">
-  <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-full bg-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-    <div data-state="indeterminate" data-max="100" data-slot="progress-indicator" class="rounded-full size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]"></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
 exports[`Progress > renders with size lg correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:6px] w-full flex flex-col">
   <!--v-if-->
