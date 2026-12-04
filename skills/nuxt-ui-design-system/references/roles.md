@@ -27,22 +27,25 @@ Aliases: `primary` (sky), `secondary` (violet), `success` (emerald), `info` (blu
 
 | Variable | Read by | Light | Dark |
 | --- | --- | --- | --- |
-| `--ui-bg-default` | Page, cards, `outline` variant | `white` | `neutral-900` |
+| `--ui-bg-default` | Page, cards, `outline` variant | `white` | `neutral-950` |
 | `--ui-bg-tint` | Hovered rows and items, table heads | Unset: `bg-soft` at 50% | Same |
-| `--ui-bg-soft` | Highlighted items, `soft` neutral variant | `neutral-100` | `neutral-800` |
-| `--ui-bg-strong` | Tracks of Progress, Slider, Switch | `neutral-200` | `neutral-700` |
-| `--ui-bg-backdrop` | Behind Modal, Slideover, Drawer | `bg-soft` at 75%, `bg-default` at 75% once `--ui-bg-overlay` is set | Same |
-| `--ui-bg-overlay` | Menus, popovers, tooltips, modals, toasts | Unset: `bg-default` | Same |
-| `--ui-overlay-bg-soft`, `--ui-overlay-bg-strong` | `bg-soft` / `bg-strong` inside a floating layer | Unset: one step up | Same |
+| `--ui-bg-soft` | Highlighted items, `soft` neutral variant | `neutral-400` at 12% | `neutral-400` at 10% |
+| `--ui-bg-strong` | Hovered `soft` and `subtle` neutral variants | `neutral-400` at 19% | `neutral-400` at 14% |
+| `--ui-bg-backdrop` | Behind Modal, Slideover, Drawer | Unset: the color `bg-soft` paints on the page at 75%, `bg-default` at 75% once `--ui-bg-overlay` is set | Same |
+| `--ui-bg-overlay` | Menus, popovers, tooltips, modals, toasts | Unset: `bg-default` | `--ui-bg-default` with `neutral-400` mixed in at 10% |
 | `--ui-neutral-bg-hover` | Hovered `bg-neutral` | Unset: `--ui-neutral` at 90% | Same |
+
+`--ui-bg-soft` and `--ui-bg-strong` are translucent, `color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent)`, so they sit one step above the page, a floating layer or a filled field. On the page `bg-soft` paints `neutral-100` in light mode and half a step above the `neutral-950` page in dark mode. A shade makes them opaque. `bg-opaque-soft` and `bg-opaque-accent-soft` paint the fill over the page color, for something drawn over other content.
 
 ## Border
 
 | Variable | Read by | Light | Dark |
 | --- | --- | --- | --- |
-| `--ui-border-default` | `border-default`, `ring-default`, `divide-default`, `bg-border`: cards, menus, separators | `neutral-200` | `neutral-800` |
-| `--ui-border-strong` | `border-strong`, `ring-strong`: checkboxes, radios, `outline` neutral | `neutral-300` | `neutral-700` |
-| `--ui-overlay-border-default`, `--ui-overlay-border-strong` | The same inside a floating layer | Unset: one step up | Same |
+| `--ui-border-default` | `border-default`, `ring-default`, `divide-default`, `bg-border`: cards, menus, separators | `neutral-400` at 25% | `neutral-400` at 15% |
+| `--ui-border-strong` | `border-strong`, `ring-strong`, `bg-border-strong`: checkboxes, radios, `outline` neutral, tracks of Progress, Slider, Switch | `neutral-400` at 45% | `neutral-400` at 23% |
+| `--ui-overlay-border-default`, `--ui-overlay-border-strong` | Ring and arrow of a floating layer where `--ui-bg-overlay` is set, dark mode by default | The border as an opaque color on `--ui-bg-overlay` | Same |
+
+The borders are translucent like the fills. Where `--ui-bg-overlay` is set, dark mode by default, a border set on `--ui-border-*` doesn't reach the ring and the arrow of a floating layer, set `--ui-overlay-border-*` as well.
 
 ## Per-color roles
 
@@ -63,7 +66,7 @@ Unset by default, for every alias and added color. Set one only when the design 
 | `--ui-<color>-border-strong` | `outline`, `subtle` rings | Color at 50% |
 | `--ui-<color>-outline-focus` | Focus outline | Color at 25% |
 
-`--ui-neutral-<role>` falls back to the neutral token of the same name, except `bg-hover` (`--ui-neutral` at 90%), `bg-strong` (`bg-strong` at 75%), `text-contrast` (`--ui-text-contrast`) and `outline-focus` (`--ui-neutral` at 25%). `--ui-outline-focus` is the focus outline of components without a `color` prop, `primary` at 25%.
+`--ui-neutral-<role>` falls back to the neutral token of the same name, except `bg-hover` (`--ui-neutral` at 90%), `text-contrast` (`--ui-text-contrast`) and `outline-focus` (`--ui-neutral` at 25%). `--ui-outline-focus` is the focus outline of components without a `color` prop, `primary` at 25%.
 
 ## Shape and layout
 

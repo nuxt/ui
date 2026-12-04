@@ -2,7 +2,7 @@
 /**
  * A section of per-mode shade sliders that reset as one group, the sliders
  * carry their own dirty state, so no call site has to fold it by hand. With
- * `percent` they slide from 0 to 100% instead, the ink opacities.
+ * `percent` they slide from 0 to 100% instead, the opacities of the fills and borders.
  */
 export interface ShadeSlider {
   model: { value: number }

@@ -159,8 +159,8 @@
      layout sizes and the control scale. In `base` at zero specificity, like the palettes, so an
      override in `base` wins wherever `@nuxt/icon` puts that layer. `--ui-bg-tint`,
      `--ui-bg-backdrop`, `--ui-outline-focus` and `--ui-neutral-bg-hover` are unset:
-     their utilities mix `--ui-bg-soft`, the ink, `--ui-primary` and `--ui-neutral`
-     on the element, so a subtree that overrides those reaches them.
+     their utilities mix `--ui-bg-soft`, `--ui-bg-default`, `--ui-primary` and
+     `--ui-neutral` on the element, so a subtree that overrides those reaches them.
      The solid is `--ui-neutral` itself, with `--ui-text-contrast` on it. */
   :where(:root, :host) {
     --ui-header-height: 4rem;
@@ -236,13 +236,22 @@
     --ui-bg-default: white;
     /* Unset, so `bg-overlay` is `bg-default`, also in a `.light` part of a dark page */
     --ui-bg-overlay: initial;
-    /* The shade the fills and borders are made of, and how much of it each one
-       takes, see below. A mid shade keeps the tint of the palette */
-    --ui-ink: var(--ui-color-neutral-400);
-    --ui-ink-soft: 12%;
-    --ui-ink-strong: 19%;
-    --ui-ink-border-default: 25%;
-    --ui-ink-border-strong: 45%;
+    /* The fills and borders are shade 400 of `neutral` at an opacity, so they sit
+       one step above any surface they land on, the page, a floating layer or a
+       filled field, with nothing to set there. A mid shade keeps the tint of the
+       palette. */
+    --ui-bg-soft: color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent);
+    --ui-bg-strong: color-mix(in oklab, var(--ui-color-neutral-400) 19%, transparent);
+
+    --ui-border-default: color-mix(in oklab, var(--ui-color-neutral-400) 25%, transparent);
+    --ui-border-strong: color-mix(in oklab, var(--ui-color-neutral-400) 45%, transparent);
+    /* The same borders as opaque colors on the surface of the floating layers, mixed
+       in sRGB like a translucent color is composited: their ring and their arrow are
+       drawn outside them, on the page, and keep the edge they have inside. Unset
+       until `--ui-bg-overlay` lifts the layers: on the page color the translucent
+       borders are already right. */
+    --ui-overlay-border-default: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 25%);
+    --ui-overlay-border-strong: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 45%);
 
     /* The literal values are the fallback when a Tailwind prefix renames the `--color-*` variables */
     --ui-chart-1: var(--ui-primary);
@@ -261,14 +270,16 @@
     --ui-text-contrast: var(--ui-color-neutral-900);
 
     --ui-bg-default: var(--ui-color-neutral-950);
-    /* The floating layers sit one step above the page: the ink mixed on it, opaque,
+    /* The floating layers sit one step above the page: shade 400 mixed on it, opaque,
        so they share the hue of the fills and follow the page color */
-    --ui-bg-overlay: color-mix(in srgb, var(--ui-bg-default), var(--ui-ink) 10%);
-    --ui-ink: var(--ui-color-neutral-400);
-    --ui-ink-soft: 10%;
-    --ui-ink-strong: 14%;
-    --ui-ink-border-default: 15%;
-    --ui-ink-border-strong: 23%;
+    --ui-bg-overlay: color-mix(in srgb, var(--ui-bg-default), var(--ui-color-neutral-400) 10%);
+    --ui-bg-soft: color-mix(in oklab, var(--ui-color-neutral-400) 10%, transparent);
+    --ui-bg-strong: color-mix(in oklab, var(--ui-color-neutral-400) 14%, transparent);
+
+    --ui-border-default: color-mix(in oklab, var(--ui-color-neutral-400) 15%, transparent);
+    --ui-border-strong: color-mix(in oklab, var(--ui-color-neutral-400) 23%, transparent);
+    --ui-overlay-border-default: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 15%);
+    --ui-overlay-border-strong: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 23%);
 
     --ui-chart-1: var(--ui-primary);
     --ui-chart-2: var(--color-blue-400, oklch(70.7% 0.165 254.624));
@@ -280,18 +291,10 @@
 }
 
 @layer base {
-  /* The fills and borders are the ink of the mode at the opacities above, so they
-     sit one step above any surface they land on, the page, a floating layer or a
-     filled field, with nothing to set there. Declared on every element of a mode,
-     so a `.dark` part of the page reads its own ink and opacities.
-     The backdrop of a Modal, a Slideover or a Drawer moves to `bg-default` at
+  /* The backdrop of a Modal, a Slideover or a Drawer moves to `bg-default` at
      75% once `--ui-bg-overlay` lifts the floating layers, so they keep their
      edge on it. Mixing `--ui-bg-overlay` at 0% leaves it unset until then. */
   :where(:root, :host, .light, .dark) {
-    --ui-bg-soft: color-mix(in oklab, var(--ui-ink) var(--ui-ink-soft), transparent);
-    --ui-bg-strong: color-mix(in oklab, var(--ui-ink) var(--ui-ink-strong), transparent);
-    --ui-border-default: color-mix(in oklab, var(--ui-ink) var(--ui-ink-border-default), transparent);
-    --ui-border-strong: color-mix(in oklab, var(--ui-ink) var(--ui-ink-border-strong), transparent);
     --ui-bg-backdrop: color-mix(in oklab, var(--ui-bg-overlay) 0%, color-mix(in oklab, var(--ui-bg-default) 75%, transparent));
   }
 }

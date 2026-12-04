@@ -156,8 +156,8 @@ export function readStoredTheme(): StoredTheme {
     if (!parsed || typeof parsed !== 'object') return {}
     parsed.font = normalizeFont(parsed.font)
     // A shade for a token the studio no longer picks, `--ui-bg-soft` before
-    // the ink, emits nothing and would keep the theme dirty: dropped. The
-    // variable it wrote goes in sanitizeCSSVariables.
+    // it was an opacity, emits nothing and would keep the theme dirty:
+    // dropped. The variable it wrote goes in sanitizeCSSVariables.
     if (parsed.style && typeof parsed.style === 'object') {
       const { tokenShades: _shades, tokenOpacities: _opacities, ...style } = parsed.style as StyleOptions
       parsed.style = { ...style, ...knownTokens(parsed.style) }

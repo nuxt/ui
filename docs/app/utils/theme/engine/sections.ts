@@ -1,5 +1,5 @@
 import type { ThemeDoc, ShadeStop, StyleOptions } from './types'
-import { DEFAULT_COLORS, THEME_DEFAULTS, SEMANTIC_ALIASES, VARIANT_GROUPS, VARIANT_SUPPORT, styleTokens, knownTokens, TOKEN_SHADE_TARGETS, TOKEN_OPACITY_TARGETS, parseUiColorRef } from './types'
+import { DEFAULT_COLORS, THEME_DEFAULTS, SEMANTIC_ALIASES, VARIANT_GROUPS, VARIANT_SUPPORT, styleTokens, knownTokens, TOKEN_SHADE_TARGETS, TOKEN_OPACITY_TARGETS, parseUiColorRef, parseOpacityRef } from './types'
 import type { ThemeLayout } from './extras'
 import { normalizeExtras } from './extras'
 import { FONT_WEIGHT_DEFAULTS } from '../studio'
@@ -15,7 +15,7 @@ import { FONT_WEIGHT_DEFAULTS } from '../studio'
 /** Every colour alias owns its own slice, so one changed alias stays one. */
 export type ColorSection = 'primary' | 'neutral' | typeof SEMANTIC_ALIASES[number]
 
-/** The slices that own semantic tokens: each alias, plus the neutral surface tokens and the ink. */
+/** The slices that own semantic tokens: each alias, plus the neutral surface tokens. */
 type TokenSection = ColorSection | 'surfaces'
 
 export type SectionKey
@@ -61,7 +61,7 @@ function tokenSection(token: string): TokenSection {
   // the alias itself or one of its roles, `--ui-success-text-default`
   const semantic = SEMANTIC_ALIASES.find(alias => token === `--ui-${alias}` || token.startsWith(`--ui-${alias}-`))
   if (semantic) return semantic
-  if (['--ui-bg-', '--ui-text-', '--ui-border-', '--ui-ink'].some(prefix => token.startsWith(prefix))) return 'surfaces'
+  if (['--ui-bg-', '--ui-text-', '--ui-border-', '--ui-overlay-'].some(prefix => token.startsWith(prefix))) return 'surfaces'
   return 'neutral'
 }
 
@@ -87,18 +87,14 @@ export function promotedShades(doc: ThemeDoc): Record<string, { light?: ShadeSto
   return promoted
 }
 
-/** The same promotion for the ink opacities, a `20%` token override counts as the slider at 20. */
+/** The same promotion for the opacities, a token override of shade 400 at 20% counts as the slider at 20. */
 export function promotedOpacities(doc: ThemeDoc): Record<string, { light?: number, dark?: number }> {
   const promoted: Record<string, { light?: number, dark?: number }> = {}
-  const parse = (value: string | undefined) => {
-    const match = value?.match(/^(\d{1,3}(?:\.\d+)?)%$/)
-    return match ? Number(match[1]) : undefined
-  }
   for (const target of TOKEN_OPACITY_TARGETS) {
     // Per mode, and a raw token override counts even next to a slider value:
     // docToSettings applies the token over the style, so the control shows it
-    const light = parse(doc.tokens?.light?.[target.token])
-    const dark = parse(doc.tokens?.dark?.[target.token])
+    const light = parseOpacityRef(doc.tokens?.light?.[target.token])
+    const dark = parseOpacityRef(doc.tokens?.dark?.[target.token])
     if (light !== undefined || dark !== undefined) {
       promoted[target.token] = { ...(light !== undefined ? { light } : {}), ...(dark !== undefined ? { dark } : {}) }
     }
@@ -108,8 +104,10 @@ export function promotedOpacities(doc: ThemeDoc): Record<string, { light?: numbe
 
 function ownedTokens(doc: ThemeDoc, section: TokenSection) {
   // tokens the doc's own style treatment emits are DERIVED, a live doc
-  // carries them merged into tokens, a preset doc never does
-  const derived = styleTokens(doc.style ?? {})
+  // carries them merged into tokens, a preset doc never does. From the
+  // opacities as the sliders show them: a promoted border derives its
+  // overlay border too
+  const derived = styleTokens({ ...doc.style, tokenOpacities: canonicalTokenOpacities(doc) })
   const promoted = promotedShades(doc)
   const promotedOpacity = promotedOpacities(doc)
   const pickMode = (mode: 'light' | 'dark') =>
@@ -241,7 +239,7 @@ export function canonicalTokenShades(doc: ThemeDoc): Record<string, { light?: Sh
   return { ...promotedShades(doc), ...knownTokens(doc.style ?? {}).tokenShades }
 }
 
-/** The same for the ink opacities: explicit style.tokenOpacities plus percent token overrides. */
+/** The same for the opacities: explicit style.tokenOpacities plus the token overrides a slider can show. */
 export function canonicalTokenOpacities(doc: ThemeDoc): Record<string, { light?: number, dark?: number }> {
   const promoted = promotedOpacities(doc)
   const explicit = knownTokens(doc.style ?? {}).tokenOpacities ?? {}

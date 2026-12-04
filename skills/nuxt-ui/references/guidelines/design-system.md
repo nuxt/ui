@@ -107,12 +107,12 @@ Use these everywhere instead of raw palette colors:
 - `bg-tint` — the lightest fill (hovered items, code blocks, table heads)
 - `bg-backdrop` — the layer behind a Modal, a Slideover and a Drawer
 - `bg-soft` — soft fills and raised areas
-- `bg-strong` — strong fills (tracks, the hover of `bg-soft`)
+- `bg-strong` — strong fills (the hover of `bg-soft`)
 - `bg-neutral` — the neutral solid (dark on light, light on dark)
 
 ### Borders
 - `border-default` — standard borders (dividers, separators)
-- `border-strong` — stronger borders (field outlines)
+- `border-strong` — stronger borders (field outlines), `bg-border-strong` for tracks
 - `border-neutral` — the neutral solid as a border
 
 Inside a component with a `color`, the same words with `accent-` follow that color: `bg-accent-soft`, `text-accent-muted`, `ring-accent-default`. `bg-accent` is the color itself, with `text-accent-contrast` on it.

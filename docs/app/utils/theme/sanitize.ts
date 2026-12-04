@@ -1,5 +1,5 @@
 import { EXTRAS_VARIABLES } from './engine/extras'
-import { isRetiredShade } from './engine/types'
+import { isRetiredShade, isStrayOverlayBorder, opacityRef, parseOpacityRef, OVERLAY_BORDER_TOKENS } from './engine/types'
 
 /**
  * The write boundary for untrusted theme input. AI `applyTheme` output and
@@ -23,9 +23,10 @@ const OKLCH_NUMBER = String.raw`\d+(?:\.\d+)?|\.\d+`
 const SAFE_OKLCH = new RegExp(String.raw`^oklch\(\s*(?:${OKLCH_NUMBER})%?\s+(?:${OKLCH_NUMBER}|none)\s+(?:(?:${OKLCH_NUMBER})(?:deg)?|none)\s*\)$`, 'i')
 const SAFE_CSS_VAR_KEY = /^--[\w-]+$/
 // var() refs, hex, keywords, px/% lengths, literal oklch()/rgb() colors (an
-// imported token override is as likely to be a literal as a ramp ref), and a
-// keyword or variable mixed with transparent, Mono's translucent dark borders
-const SAFE_CSS_VAR_VALUE = /^(?:var\(--[\w-]+\)|#[0-9a-f]{3,8}|[a-z]+|-?\d{1,3}(?:\.\d+)?(?:px|%)|oklch\([\w.% -]{1,40}\)|rgba?\([\d.%, /]{1,40}\)|color-mix\(in oklab, (?:[a-z]+|var\(--[\w-]+\)) \d{1,3}(?:\.\d+)?%, transparent\))$/i
+// imported token override is as likely to be a literal as a ramp ref), a
+// keyword or variable mixed with transparent, Mono's translucent dark borders,
+// and shade 400 mixed on `--ui-bg-overlay`, the overlay border of a border slider
+const SAFE_CSS_VAR_VALUE = /^(?:var\(--[\w-]+\)|#[0-9a-f]{3,8}|[a-z]+|-?\d{1,3}(?:\.\d+)?(?:px|%)|oklch\([\w.% -]{1,40}\)|rgba?\([\d.%, /]{1,40}\)|color-mix\(in oklab, (?:[a-z]+|var\(--[\w-]+\)) (?:100|\d{1,2}(?:\.\d+)?)%, transparent\)|color-mix\(in srgb, var\(--ui-bg-overlay\), var\(--ui-color-neutral-400\) (?:100|\d{1,2}(?:\.\d+)?)%\))$/i
 
 // A palette name becomes `--color-<name>-<shade>`, one ident: a space, fine
 // inside a quoted font family, would split the property and drop the ramp.
@@ -47,17 +48,25 @@ export function sanitizeCustomColors(input: Record<string, any>): Record<string,
 }
 
 /**
- * Also drops the variables a studio field owns, see `EXTRAS_VARIABLES`, and the
- * shade an older studio pinned a token mixed from `--ui-ink` to, see
- * `RETIRED_SHADE_TOKENS`.
+ * Also drops the variables a studio field owns, see `EXTRAS_VARIABLES`, the
+ * shade an older studio pinned a token that is an opacity now to, see
+ * `RETIRED_SHADE_TOKENS`, and an overlay border in the studio's form without
+ * its border beside it, see `isStrayOverlayBorder`. A border in the form of a
+ * slider gets its overlay border here, so one the AI sets reaches the ring
+ * and the arrow of the floating layers like one a slider sets.
  */
 export function sanitizeCSSVariables(input: { light?: Record<string, any>, dark?: Record<string, any> }): { light: Record<string, string>, dark: Record<string, string> } {
   const clean = (vars?: Record<string, unknown>) => {
     const result: Record<string, string> = {}
     for (const [key, value] of Object.entries(vars || {})) {
-      if (SAFE_CSS_VAR_KEY.test(key) && !UNSAFE_KEYS.has(key.slice(2)) && !EXTRAS_VARIABLES.has(key) && !isRetiredShade(key, value) && typeof value === 'string' && SAFE_CSS_VAR_VALUE.test(value)) {
+      if (SAFE_CSS_VAR_KEY.test(key) && !UNSAFE_KEYS.has(key.slice(2)) && !EXTRAS_VARIABLES.has(key) && !isRetiredShade(key, value) && !isStrayOverlayBorder(key, value, vars!) && typeof value === 'string' && SAFE_CSS_VAR_VALUE.test(value)) {
         result[key] = value
       }
+    }
+    for (const [overlay, border] of Object.entries(OVERLAY_BORDER_TOKENS)) {
+      const opacity = parseOpacityRef(result[border])
+      // An overlay border of its own, a shade or a literal, stays
+      if (opacity !== undefined && (result[overlay] === undefined || parseOpacityRef(result[overlay], true) !== undefined)) result[overlay] = opacityRef(opacity, true)!
     }
     return result
   }
