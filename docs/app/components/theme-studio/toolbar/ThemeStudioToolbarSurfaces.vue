@@ -70,6 +70,10 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
         :reset-dirty="group.dirty.value"
         @reset="group.reset"
       >
+        <p v-if="group.description" class="text-xs text-muted mb-1">
+          {{ group.description }}
+        </p>
+
         <div class="flex flex-col gap-2">
           <ThemeStudioColorShadeGroup
             v-for="section in group.sections"

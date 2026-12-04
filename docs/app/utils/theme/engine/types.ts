@@ -187,9 +187,11 @@ export const GROUP_STOCK_VARIANT: Record<VariantGroup, DefaultVariant> = {
 export type TokenRamp = 'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error'
 
 /** `colors` sliders sit under their alias in the Colors panel, the rest in the Surfaces panel. */
-export type TokenGroup = 'colors' | 'background' | 'text' | 'border'
+export type TokenGroup = 'colors' | 'ink' | 'background' | 'text' | 'border'
 
-export const SURFACE_GROUPS: Array<{ key: Exclude<TokenGroup, 'colors'>, label: string }> = [
+export const SURFACE_GROUPS: Array<{ key: Exclude<TokenGroup, 'colors'>, label: string, description?: string }> = [
+  // First: the soft and strong backgrounds and both borders are opacities of it
+  { key: 'ink', label: 'Ink', description: 'The shade the soft and strong backgrounds and the borders are made of, each at its own opacity.' },
   { key: 'background', label: 'Background' },
   { key: 'text', label: 'Text' },
   { key: 'border', label: 'Border' }
@@ -213,7 +215,7 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
   // The surface of the floating layers, `bg-default` until a shade is picked
   { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 }, follows: '--ui-bg-default' },
   // The shade the fills and borders are mixed from, at the opacities of TOKEN_OPACITY_TARGETS
-  { token: '--ui-ink', label: 'Ink', ramp: 'neutral', group: 'background', defaults: { light: 400, dark: 400 } },
+  { token: '--ui-ink', label: 'Shade', ramp: 'neutral', group: 'ink', defaults: { light: 400, dark: 400 } },
   { token: '--ui-neutral', label: 'Neutral', ramp: 'neutral', group: 'colors', defaults: { light: 900, dark: 50 } },
   { token: '--ui-text-faint', label: 'Faint', ramp: 'neutral', group: 'text', defaults: { light: 400, dark: 500 } },
   { token: '--ui-text-muted', label: 'Muted', ramp: 'neutral', group: 'text', defaults: { light: 500, dark: 400 } },
