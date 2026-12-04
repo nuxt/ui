@@ -17,6 +17,8 @@ const props = withDefaults(defineProps<{
   chip?: string
   /** Percent sliders in place of the shade ladder. */
   percent?: boolean
+  /** The color each percent row paints on the page of its mode, for its chip. */
+  swatches?: Partial<Record<'light' | 'dark', string>>
 }>(), {
   // an empty record rather than undefined: a `?? {}` in the v-for widens the
   // item to never, and a Partial makes every row possibly-undefined
@@ -48,8 +50,9 @@ function reset() {
       :control="percent ? 'slider' : 'shade'"
       :mode="mode"
       :chip="chip"
+      :swatch="swatches?.[mode]"
       :label="percent ? `${label} ${mode}` : undefined"
-      :icon="percent ? (mode === 'light' ? appConfig.ui.icons.light : appConfig.ui.icons.dark) : undefined"
+      :icon="percent && !swatches?.[mode] ? (mode === 'light' ? appConfig.ui.icons.light : appConfig.ui.icons.dark) : undefined"
       :max="percent ? 100 : undefined"
       :unit="percent ? '%' : undefined"
     />
