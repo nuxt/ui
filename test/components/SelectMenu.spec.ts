@@ -267,6 +267,9 @@ describe('SelectMenu', () => {
         ...props,
         modelValue: items[0]
 
+      },
+      attrs: {
+        'aria-label': 'Select an item'
       }
     })
     expect(await axe(wrapper.element)).toHaveNoViolations()
@@ -281,6 +284,7 @@ describe('SelectMenu', () => {
     ])('keeps controls outside the listbox with %j', async (options) => {
       const wrapper = await mountSuspended(SelectMenu, {
         props: { ...props, ...options, placeholder: 'Select a status' },
+        attrs: { 'aria-label': 'Status' },
         slots: { 'content-top': () => h('button', 'Extra action') }
       })
 
@@ -325,6 +329,18 @@ describe('SelectMenu', () => {
       const trigger = wrapper.get('[data-slot="base"]')
       expect(trigger.attributes('aria-label')).toBeUndefined()
       expect(wrapper.get('label').attributes('for')).toBe(trigger.attributes('id'))
+    })
+
+    test('renders the trigger as a combobox', () => {
+      const wrapper = mount(SelectMenu, { props })
+
+      expect(wrapper.get('[data-slot="base"]').attributes('role')).toBe('combobox')
+    })
+
+    test('keeps a caller role', () => {
+      const wrapper = mount(SelectMenu, { props, attrs: { role: 'button' } })
+
+      expect(wrapper.get('[data-slot="base"]').attributes('role')).toBe('button')
     })
   })
 
