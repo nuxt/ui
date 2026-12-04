@@ -24,7 +24,13 @@ const to = ref('savings')
       </div>
 
       <UFormField label="Amount">
-        <UInputNumber v-model="amount" :format-options="{ style: 'currency', currency: 'USD' }" class="w-full" />
+        <UInputNumber
+          v-model="amount"
+          :min="0"
+          :max="5000"
+          :format-options="{ style: 'currency', currency: 'USD' }"
+          class="w-full"
+        />
         <USlider
           v-model="amount"
           :min="0"
