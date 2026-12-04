@@ -297,6 +297,59 @@ describe('SelectMenu', () => {
 
       expect(await axe(wrapper.element)).toHaveNoViolations()
     })
+
+    it('keeps the empty option inside the controlled listbox', async () => {
+      const wrapper = await mountSuspended(SelectMenu, {
+        attachTo: document.body,
+        props: { open: true, portal: false, items: ['Backlog', 'Todo'], placeholder: 'Select a status' }
+      })
+
+      try {
+        const trigger = wrapper.get('[data-slot="base"]')
+        const input = wrapper.get('input')
+        const listbox = wrapper.get('[role="listbox"]')
+        const listboxId = listbox.attributes('id')
+        expect(listboxId).toBeTruthy()
+        expect(listbox.findAll('[role="option"]')).toHaveLength(2)
+
+        await input.setValue('zzz')
+        await vi.waitFor(() => expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data'))
+
+        expect(await axe(wrapper.element)).toHaveNoViolations()
+        expect(listbox.get('[role="option"][data-slot="empty"]').attributes('aria-disabled')).toBe('true')
+        expect(trigger.attributes('aria-controls')).toBe(listboxId)
+        expect(input.attributes('aria-controls')).toBe(listboxId)
+
+        await input.setValue('')
+        await vi.waitFor(() => expect(listbox.findAll('[role="option"]')).toHaveLength(2))
+        expect(listbox.find('[data-slot="empty"]').exists()).toBe(false)
+        expect(input.attributes('aria-controls')).toBe(listboxId)
+      } finally {
+        wrapper.unmount()
+      }
+    })
+
+    it('keeps the empty option inside the controlled virtualized listbox', async () => {
+      const wrapper = await mountSuspended(SelectMenu, {
+        attachTo: document.body,
+        props: { open: true, portal: false, items: [], virtualize: true, placeholder: 'Select a status' }
+      })
+
+      try {
+        expect(await axe(wrapper.element)).toHaveNoViolations()
+
+        const listbox = wrapper.get('[role="listbox"]')
+        const listboxId = listbox.attributes('id')
+        const empty = listbox.get('[role="option"][data-slot="empty"]')
+        expect(empty.text()).toBe('No data')
+        expect(empty.attributes('aria-disabled')).toBe('true')
+        expect(listboxId).toBeTruthy()
+        expect(wrapper.get('[data-slot="base"]').attributes('aria-controls')).toBe(listboxId)
+        expect(wrapper.get('input').attributes('aria-controls')).toBe(listboxId)
+      } finally {
+        wrapper.unmount()
+      }
+    })
   })
 
   // Reka's `ComboboxTrigger` hard-codes `aria-label="Show popup"`, which would win over the `FormField` label.
