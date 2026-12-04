@@ -259,7 +259,7 @@ defineExpose({
       :model-value="remaining / totalDuration * 100"
       :color="props.color"
       v-bind="(typeof props.progress === 'object' ? props.progress as Partial<ProgressProps> : {})"
-      size="sm"
+      size="md"
       data-slot="toast-progress"
       :class="ui.progress({ class: props.ui?.progress })"
     />
