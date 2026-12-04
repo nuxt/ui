@@ -53,8 +53,8 @@ const tabs = computed<TabsItem[]>(() => [
 // takes it: the view (and so the tabs) stays where it is until a pick.
 const tab = computed({
   get: () => (activeTemplate.value ? 'templates' : view.value),
-  set: (value: string | number) => {
-    if (value !== 'templates') view.value = value as View
+  set: (value: string | null) => {
+    if (value && value !== 'templates') view.value = value as View
   }
 })
 
