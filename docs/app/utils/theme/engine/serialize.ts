@@ -14,7 +14,6 @@ import {
   THEME_DEFAULTS,
   LIBRARY_TOKEN_DEFAULTS,
   TOKEN_SHADE_TARGETS,
-  followsIn,
   tokenShadeDefaults,
   styleComponents,
   styleTokens,
@@ -150,7 +149,7 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   // `initial` for a token the library leaves unset, like a color's text.
   for (const [key, value] of Object.entries(light)) {
     if (key in dark) continue
-    const fallback = LIBRARY_TOKEN_DEFAULTS.dark[key] ?? (TOKEN_SHADE_TARGETS.some(target => target.token === key && followsIn(target, 'dark')) ? 'initial' : undefined)
+    const fallback = LIBRARY_TOKEN_DEFAULTS.dark[key] ?? (TOKEN_SHADE_TARGETS.some(target => target.token === key && target.follows) ? 'initial' : undefined)
     if (fallback && fallback !== value) {
       dark[key] = fallback
     }

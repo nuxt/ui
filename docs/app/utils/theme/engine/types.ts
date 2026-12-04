@@ -203,9 +203,8 @@ export const SURFACE_GROUPS: Array<{ key: Exclude<TokenGroup, 'colors'>, label: 
  * --ui-bg-default is `white`, not a ramp stop); `ramp` names the scale the slider walks.
  * A token with `follows` is unset in the library and takes the value of that
  * token until a shade is picked, so it has no library default to diff against.
- * `followsIn` narrows that to the modes where the library leaves it unset.
  */
-export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: TokenRamp, group: TokenGroup, defaults: { light: ShadeStop, dark: ShadeStop }, follows?: string, followsIn?: Array<'light' | 'dark'> }> = [
+export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: TokenRamp, group: TokenGroup, defaults: { light: ShadeStop, dark: ShadeStop }, follows?: string }> = [
   { token: '--ui-primary', label: 'Primary', ramp: 'primary', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-secondary', label: 'Secondary', ramp: 'secondary', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-success', label: 'Success', ramp: 'success', group: 'colors', defaults: { light: 500, dark: 400 } },
@@ -214,8 +213,9 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
   { token: '--ui-error', label: 'Error', ramp: 'error', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-bg-default', label: 'Default', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 950 } },
   // The surface of the floating layers, `bg-default` until a shade is picked
-  // `bg-default` until a shade is picked in light mode, 900 in dark mode
-  { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 }, follows: '--ui-bg-default', followsIn: ['light'] },
+  // Follows the page until a shade is picked. In dark mode the library lifts it
+  // with the ink, OVERLAY_DARK below, which no shade of the ramp expresses
+  { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 950 }, follows: '--ui-bg-default' },
   // The shade the fills and borders are mixed from, at the opacities of TOKEN_OPACITY_TARGETS
   { token: '--ui-ink', label: 'Shade', ramp: 'neutral', group: 'ink', defaults: { light: 400, dark: 400 } },
   { token: '--ui-neutral', label: 'Neutral', ramp: 'neutral', group: 'colors', defaults: { light: 900, dark: 50 } },
@@ -482,10 +482,8 @@ export function isDefaultStyle(style: StyleOptions = {}): boolean {
 
 /* ------------------------------------------------------ library defaults -- */
 
-/** Whether a shade token takes the value of the one it follows in that mode. */
-export function followsIn(target: { follows?: string, followsIn?: Array<'light' | 'dark'> }, mode: 'light' | 'dark'): boolean {
-  return !!target.follows && (!target.followsIn || target.followsIn.includes(mode))
-}
+/** The dark floating layers in base.css: the page with the ink mixed on it, opaque. */
+const OVERLAY_DARK = 'color-mix(in srgb, var(--ui-bg-default), var(--ui-ink) 10%)'
 
 /**
  * The semantic token defaults as @nuxt/ui ships them (src/runtime/css/base.css),
@@ -495,7 +493,9 @@ export function followsIn(target: { follows?: string, followsIn?: Array<'light' 
  * library install.
  */
 export const LIBRARY_TOKEN_DEFAULTS: Record<'light' | 'dark', Record<string, string>> = Object.fromEntries((['light', 'dark'] as const).map(mode => [mode, {
-  ...Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !followsIn(target, mode)).map(target => [target.token, shadeRef(target.ramp, target.defaults[mode])])),
+  ...Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !target.follows).map(target => [target.token, shadeRef(target.ramp, target.defaults[mode])])),
+  // Restated in `.dark` when only the light overlay is picked, so the export keeps the lift
+  ...(mode === 'dark' ? { '--ui-bg-overlay': OVERLAY_DARK } : {}),
   ...Object.fromEntries(TOKEN_OPACITY_TARGETS.map(target => [target.token, opacityRef(target.defaults[mode])!]))
 }])) as Record<'light' | 'dark', Record<string, string>>
 

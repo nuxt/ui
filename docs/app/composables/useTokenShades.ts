@@ -1,4 +1,4 @@
-import { TOKEN_SHADE_TARGETS, SHADE_LADDER, followsIn, tokenShadeDefaults } from '../utils/theme/engine/types'
+import { TOKEN_SHADE_TARGETS, SHADE_LADDER, tokenShadeDefaults } from '../utils/theme/engine/types'
 import type { ColorAlias, ShadeStop } from '../utils/theme/engine/types'
 import { readableShade } from '../utils/theme/engine/palette'
 
@@ -59,8 +59,8 @@ export function useTokenShades(alias: ColorAlias) {
     .map(target => ({
       ...target,
       sliders: {
-        light: control(target.token, target.defaults, 'light', followsIn(target, 'light') ? target.follows : undefined),
-        dark: control(target.token, target.defaults, 'dark', followsIn(target, 'dark') ? target.follows : undefined)
+        light: control(target.token, target.defaults, 'light', target.follows),
+        dark: control(target.token, target.defaults, 'dark', target.follows)
       }
     }))
 
