@@ -59,6 +59,28 @@ describe('package sources', () => {
     expect(css).toContain('.rounded-md')
     expect(css).not.toContain('.animate-pulse')
   })
+
+  // What covers other content paints the translucent fill over the page color
+  it('builds the opaque fills over the page color, the floating layer\'s inside one', async () => {
+    const css = await build({})
+
+    expect(css).toContain(`.bg-opaque-soft {
+    background-color: var(--ui-layer-bg-default, var(--ui-bg-default));
+    background-image: linear-gradient(var(--ui-bg-soft), var(--ui-bg-soft));`)
+    expect(css).toContain(`.bg-opaque-accent-soft {
+    background-color: var(--ui-layer-bg-default, var(--ui-bg-default));`)
+  })
+
+  it('keeps the opaque borders of a floating layer on itself and its arrow', async () => {
+    const css = await build({})
+
+    expect(css).toContain(`--ui-layer-bg-default: var(--ui-bg-overlay);
+    --ui-layer-border-default: var(--ui-overlay-border-default);
+    --ui-layer-border-strong: var(--ui-overlay-border-strong);
+    & > :not([data-slot$='-arrow'], :has(> [data-slot$='-arrow'])) {
+      --ui-layer-border-default: initial;
+      --ui-layer-border-strong: initial;`)
+  })
 })
 
 describe('colors plugin', () => {

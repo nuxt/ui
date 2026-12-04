@@ -19,7 +19,7 @@
    rest of its content goes back to the translucent borders. */
 @utility bg-overlay {
   background-color: var(--ui-bg-overlay, var(--ui-bg-default));
-  --ui-layer-bg-default: var(--ui-bg-overlay, var(--ui-bg-default));
+  --ui-layer-bg-default: var(--ui-bg-overlay);
   --ui-layer-border-default: var(--ui-overlay-border-default);
   --ui-layer-border-strong: var(--ui-overlay-border-strong);
   & > :not([data-slot$='-arrow'], :has(> [data-slot$='-arrow'])) {
