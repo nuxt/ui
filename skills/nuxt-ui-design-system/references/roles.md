@@ -31,7 +31,7 @@ Aliases: `primary` (sky), `secondary` (violet), `success` (emerald), `info` (blu
 | `--ui-bg-tint` | Hovered rows and items, table heads | Unset: `bg-soft` at 50% | Same |
 | `--ui-bg-soft` | Highlighted items, `soft` neutral variant | `neutral-400` at 12% | `neutral-400` at 10% |
 | `--ui-bg-strong` | Hovered `soft` and `subtle` neutral variants | `neutral-400` at 19% | `neutral-400` at 14% |
-| `--ui-bg-backdrop` | Behind Modal, Slideover, Drawer | Unset: the color `bg-soft` paints on the page at 75%, `bg-default` at 75% once `--ui-bg-overlay` is set | Same |
+| `--ui-bg-backdrop` | Behind Modal, Slideover, Drawer | Unset: the color `bg-soft` paints on the page at 75%, `bg-default` at 75% once `--ui-bg-overlay` is set | `bg-default` at 75% |
 | `--ui-bg-overlay` | Menus, popovers, tooltips, modals, toasts | Unset: `bg-default` | `--ui-bg-default` with `neutral-400` mixed in at 10% |
 | `--ui-neutral-bg-hover` | Hovered `bg-neutral` | Unset: `--ui-neutral` at 90% | Same |
 

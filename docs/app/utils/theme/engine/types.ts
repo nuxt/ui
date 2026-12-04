@@ -199,10 +199,12 @@ export const SURFACE_GROUPS: Array<{ key: Exclude<TokenGroup, 'colors'>, label: 
  * Semantic tokens exposed as per-mode shade sliders. `defaults` are the
  * LIBRARY's real resting values, some are the literal ladder ends (light
  * --ui-bg-default is `white`, not a ramp stop); `ramp` names the scale the slider walks.
- * A token with `follows` is unset in the library and takes the value of that
- * token until a shade is picked, so it has no library default to diff against.
+ * A token with `follows` takes the value of that token until a shade is
+ * picked, so it has no shade default to diff against. `lift` moves its resting
+ * position that many stops toward white in a mode where the library mixes it
+ * above the token it follows.
  */
-export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: TokenRamp, group: TokenGroup, defaults: { light: ShadeStop, dark: ShadeStop }, follows?: string }> = [
+export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: TokenRamp, group: TokenGroup, defaults: { light: ShadeStop, dark: ShadeStop }, follows?: string, lift?: { light?: number, dark?: number } }> = [
   { token: '--ui-primary', label: 'Primary', ramp: 'primary', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-secondary', label: 'Secondary', ramp: 'secondary', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-success', label: 'Success', ramp: 'success', group: 'colors', defaults: { light: 500, dark: 400 } },
@@ -210,10 +212,10 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
   { token: '--ui-warning', label: 'Warning', ramp: 'warning', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-error', label: 'Error', ramp: 'error', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-bg-default', label: 'Default', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 950 } },
-  // The surface of the floating layers, `bg-default` until a shade is picked
-  // Follows the page until a shade is picked. In dark mode the library lifts it
-  // with shade 400, OVERLAY_DARK below, which no shade of the ramp expresses
-  { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 950 }, follows: '--ui-bg-default' },
+  // The surface of the floating layers: the page in light mode until a shade is
+  // picked. In dark mode the library lifts it with shade 400, OVERLAY_DARK below,
+  // about a stop above the page, so the slider rests there
+  { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 950 }, follows: '--ui-bg-default', lift: { dark: 1 } },
   { token: '--ui-neutral', label: 'Neutral', ramp: 'neutral', group: 'colors', defaults: { light: 900, dark: 50 } },
   { token: '--ui-text-faint', label: 'Faint', ramp: 'neutral', group: 'text', defaults: { light: 400, dark: 500 } },
   { token: '--ui-text-muted', label: 'Muted', ramp: 'neutral', group: 'text', defaults: { light: 500, dark: 400 } },
