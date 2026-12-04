@@ -32,7 +32,7 @@ interface TabsItemBase extends Pick<LinkProps, LinkPropsKeys> {
   slot?: string
   content?: string
   /**
-   * Identifies the tab and pairs it with its panel. Defaults to the index, as a string.
+   * Identifies the tab and pairs it with its panel. Always a string, defaults to the index as a string.
    * Also the Vue `key` of the item, so a stable value keeps a panel and its local state
    * when items are added, removed or reordered.
    */

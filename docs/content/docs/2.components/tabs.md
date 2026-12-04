@@ -74,7 +74,7 @@ props:
 ::
 
 ::tip
-The `value` of an item identifies its tab and pairs it with its panel. It is a string and defaults to the index of the item, as a string.
+The `value` of an item identifies its tab and pairs it with its panel. It is always a string and defaults to the index of the item, as a string: `'0'`, `'1'`. Wrap a number in `String()`, like `String(user.id)`.
 ::
 
 ### Icon
@@ -404,7 +404,7 @@ props:
 
 ### Control active item
 
-You can control the selected tab by using the `default-value` prop or the `v-model` directive with the `value` of the item. Without a `default-value`, the first enabled tab is selected. Use `null` to select nothing.
+You can control the selected tab by using the `default-value` prop or the `v-model` directive with the `value` of the item, a string. Without a `default-value`, the first enabled tab is selected. Use `null` to select nothing.
 
 :component-example{name="tabs-model-value-example"}
 

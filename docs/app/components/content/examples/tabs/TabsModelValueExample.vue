@@ -4,20 +4,22 @@ import type { TabsItem } from '@nuxt/ui'
 const items: TabsItem[] = [
   {
     label: 'Account',
-    icon: 'i-lucide-user'
+    icon: 'i-lucide-user',
+    value: 'account'
   },
   {
     label: 'Password',
-    icon: 'i-lucide-lock'
+    icon: 'i-lucide-lock',
+    value: 'password'
   }
 ]
 
-const active = ref('0')
+const active = ref<string | null>('account')
 
 // Note: This is for demonstration purposes only. Don't do this at home.
 onMounted(() => {
   setInterval(() => {
-    active.value = String((Number(active.value) + 1) % items.length)
+    active.value = active.value === 'account' ? 'password' : 'account'
   }, 2000)
 })
 </script>
