@@ -6,7 +6,7 @@ export default defineTheme({
     root: 'relative flex items-center select-none touch-none',
     track: 'relative bg-strong overflow-hidden rounded-full grow',
     range: 'absolute rounded-full bg-accent',
-    thumb: 'size-(--ui-control-box) rounded-full bg-white ring ring-black/10 shadow-md transition-shadow duration-200 ease-out motion-reduce:transition-none not-focus-visible:not-data-disabled:hover:ring-(length:--ui-focus-width) not-focus-visible:not-data-disabled:hover:ring-accent-focus outline-accent-focus focus-visible:outline-(length:--ui-focus-width)'
+    thumb: 'size-(--ui-control-box) rounded-full bg-white ring ring-black/10 shadow-md transition-shadow duration-200 ease-out motion-reduce:transition-none not-focus-visible:not-data-disabled:hover:ring-(length:--ui-focus-width) not-focus-visible:not-data-disabled:hover:ring-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)'
   },
   variants: {
     color: colorVariant({ root: '' }),
