@@ -24,8 +24,8 @@
 }
 
 /* A translucent fill painted over the surface it sits on, so it hides what is
-   under it, like overlapping avatars or the Steps circle on its line:
-   `bg-opaque-soft`, `bg-opaque-accent-soft`. */
+   under it, like overlapping avatars, the Steps circle on its line or an Alert
+   on a decorative background: `bg-opaque-soft`, `bg-opaque-accent-soft`. */
 @utility bg-opaque-* {
   background-color: var(--ui-layer-bg-default, var(--ui-bg-default));
   background-image: linear-gradient(--value(--background-color-*), --value(--background-color-*));

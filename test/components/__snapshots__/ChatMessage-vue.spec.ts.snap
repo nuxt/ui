@@ -177,7 +177,7 @@ exports[`ChatMessage > renders with neutral variant soft correctly 1`] = `
   <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
     <!--v-if-->
     <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
       <!--v-if-->
     </div>
   </div>
@@ -203,7 +203,7 @@ exports[`ChatMessage > renders with neutral variant subtle correctly 1`] = `
   <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
     <!--v-if-->
     <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default ring ring-accent-strong space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default ring ring-accent-strong space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
       <!--v-if-->
     </div>
   </div>
@@ -268,7 +268,7 @@ exports[`ChatMessage > renders with primary variant soft correctly 1`] = `
   <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
     <!--v-if-->
     <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
       <!--v-if-->
     </div>
   </div>
@@ -294,7 +294,7 @@ exports[`ChatMessage > renders with primary variant subtle correctly 1`] = `
   <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
     <!--v-if-->
     <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default ring ring-accent-strong space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default ring ring-accent-strong space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
       <!--v-if-->
     </div>
   </div>
