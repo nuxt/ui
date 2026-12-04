@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`ChatAttachment > renders with as correctly 1`] = `
-"<li data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<li data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -12,7 +12,7 @@ exports[`ChatAttachment > renders with as correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with class correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default w-40">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default w-40">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -23,7 +23,7 @@ exports[`ChatAttachment > renders with class correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with description correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -34,7 +34,7 @@ exports[`ChatAttachment > renders with description correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with errorIcon correctly 1`] = `
-"<div data-status="error" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border bg-default border-error/30">
+"<div data-status="error" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border bg-default border-error/30">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg w-10 bg-error/10 text-error outline-error/30">
     <!--v-if--><span class="iconify i-lucide:circle-x absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -45,7 +45,7 @@ exports[`ChatAttachment > renders with errorIcon correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with icon correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file-text absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -56,7 +56,7 @@ exports[`ChatAttachment > renders with icon correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with image correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10"><img src="https://picsum.photos/200" alt="photo.png" data-slot="image" class="size-full object-cover">
     <!--v-if-->
   </div>
@@ -67,7 +67,7 @@ exports[`ChatAttachment > renders with image correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with image status uploading correctly 1`] = `
-"<div data-status="uploading" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="uploading" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10 has-data-[slot=image]:text-highlighted"><img src="https://picsum.photos/200" alt="photo.png" data-slot="image" class="size-full object-cover opacity-50"><span class="iconify i-lucide:loader-circle absolute shrink-0 size-5 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span></div>
   <div data-slot="wrapper" class="grid grid-cols-[minmax(0,1fr)_auto] items-center min-w-0 flex-1"><span style="--spread: 18px; --duration: 2s;" data-slot="name" class="bg-clip-text bg-no-repeat bg-size-[calc(200%+var(--spread)*2+2px)_100%,auto] bg-[image:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--ui-text-highlighted),#0000_calc(50%+var(--spread))),linear-gradient(var(--ui-text-muted),var(--ui-text-muted))] motion-safe:animate-[shimmer_var(--duration)_linear_infinite] motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite] will-change-[background-position] motion-reduce:bg-none motion-reduce:text-muted block truncate font-medium text-highlighted">photo.png</span><span data-slot="description" class="block truncate row-start-2 text-xs text-muted mt-0.5">PNG</span>
     <!--v-if-->
@@ -76,7 +76,7 @@ exports[`ChatAttachment > renders with image status uploading correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with loadingIcon correctly 1`] = `
-"<div data-status="uploading" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="uploading" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10 has-data-[slot=image]:text-highlighted">
     <!--v-if--><span class="iconify i-lucide:loader absolute shrink-0 size-5 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -87,7 +87,7 @@ exports[`ChatAttachment > renders with loadingIcon correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with name correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -98,7 +98,7 @@ exports[`ChatAttachment > renders with name correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with orientation horizontal correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10"><img src="https://picsum.photos/200" alt="photo.png" data-slot="image" class="size-full object-cover">
     <!--v-if-->
   </div>
@@ -110,7 +110,7 @@ exports[`ChatAttachment > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with orientation vertical correctly 1`] = `
-"<div data-status="idle" data-orientation="vertical" data-variant="card" data-slot="root" class="group/attachment relative flex min-w-0 max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 flex-col rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="vertical" data-variant="card" data-slot="root" class="group/attachment relative flex min-w-0 max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 flex-col rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-full"><img src="https://picsum.photos/200" alt="photo.png" data-slot="image" class="size-full object-cover">
     <!--v-if-->
   </div>
@@ -122,7 +122,7 @@ exports[`ChatAttachment > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with removable correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -134,7 +134,7 @@ exports[`ChatAttachment > renders with removable correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with removeIcon correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -146,7 +146,7 @@ exports[`ChatAttachment > renders with removeIcon correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with size lg correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-3 p-2.5 text-sm data-[orientation=vertical]:w-36 data-[variant=thumbnail]:w-20 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2.5 text-sm data-[orientation=vertical]:w-36 data-[variant=thumbnail]:w-20 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-12">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-6" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -157,7 +157,7 @@ exports[`ChatAttachment > renders with size lg correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with size md correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -168,7 +168,7 @@ exports[`ChatAttachment > renders with size md correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with size sm correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-1.5 text-xs data-[orientation=vertical]:w-24 data-[variant=thumbnail]:w-12 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-1.5 p-1.5 text-xs data-[orientation=vertical]:w-24 data-[variant=thumbnail]:w-12 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-8">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-4" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -190,7 +190,7 @@ exports[`ChatAttachment > renders with size xl correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with size xs correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-1.5 p-1 text-xs data-[orientation=vertical]:w-20 data-[variant=thumbnail]:w-10 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-1 p-1 text-xs data-[orientation=vertical]:w-20 data-[variant=thumbnail]:w-10 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden bg-elevated text-muted w-7 rounded-md">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-3.5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -201,7 +201,7 @@ exports[`ChatAttachment > renders with size xs correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with status error correctly 1`] = `
-"<div data-status="error" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border bg-default border-error/30">
+"<div data-status="error" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border bg-default border-error/30">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg w-10 bg-error/10 text-error outline-error/30">
     <!--v-if--><span class="iconify i-lucide:circle-x absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -212,7 +212,7 @@ exports[`ChatAttachment > renders with status error correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with status uploading correctly 1`] = `
-"<div data-status="uploading" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="uploading" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10 has-data-[slot=image]:text-highlighted">
     <!--v-if--><span class="iconify i-lucide:loader-circle absolute shrink-0 size-5 animate-spin" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -223,7 +223,7 @@ exports[`ChatAttachment > renders with status uploading correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with ui correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10">
     <!--v-if--><span class="iconify i-lucide:file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
@@ -234,7 +234,7 @@ exports[`ChatAttachment > renders with ui correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with variant card correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
+"<div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border border-default bg-default">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-10"><img src="https://picsum.photos/200" alt="photo.png" data-slot="image" class="size-full object-cover">
     <!--v-if-->
   </div>
@@ -246,7 +246,7 @@ exports[`ChatAttachment > renders with variant card correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with variant thumbnail correctly 1`] = `
-"<div data-status="idle" data-orientation="horizontal" data-variant="thumbnail" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center p-0 min-w-0">
+"<div data-status="idle" data-orientation="horizontal" data-variant="thumbnail" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center p-0 min-w-0">
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-elevated text-muted w-full outline -outline-offset-1 outline-default"><img src="https://picsum.photos/200" alt="photo.png" data-slot="image" class="size-full object-cover">
     <!--v-if-->
   </div>
