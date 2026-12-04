@@ -8,7 +8,7 @@ exports[`ChatMessages > renders with assistant correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -36,7 +36,7 @@ exports[`ChatMessages > renders with class correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -64,7 +64,7 @@ exports[`ChatMessages > renders with compact correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-1.5 pb-3">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-2 px-2 py-1 rounded-lg min-h-8"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-2 px-2 py-1 rounded-lg min-h-8"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -92,7 +92,7 @@ exports[`ChatMessages > renders with content slot correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12">Content slot</div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12">Content slot</div>
         <!--v-if-->
       </div>
     </div>
@@ -128,7 +128,7 @@ exports[`ChatMessages > renders with files slot correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -156,7 +156,7 @@ exports[`ChatMessages > renders with footer slot correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -187,7 +187,7 @@ exports[`ChatMessages > renders with indicator slot correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -224,7 +224,7 @@ exports[`ChatMessages > renders with messages correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -252,7 +252,7 @@ exports[`ChatMessages > renders with status error correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -280,7 +280,7 @@ exports[`ChatMessages > renders with status ready correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -308,7 +308,7 @@ exports[`ChatMessages > renders with status streaming correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -336,7 +336,7 @@ exports[`ChatMessages > renders with status submitted correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -375,7 +375,7 @@ exports[`ChatMessages > renders with ui correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -403,7 +403,7 @@ exports[`ChatMessages > renders with user correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <div data-slot="chat-message-leading" class="inline-flex items-center justify-center min-h-6 mt-2"><span data-slot="chat-message-leadingAvatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span></div>
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
@@ -431,7 +431,7 @@ exports[`ChatMessages > renders with viewport slot correctly 1`] = `
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
       <!--v-if-->
       <div data-slot="chat-message-body" class="min-w-0">
-        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
+        <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
       </div>
     </div>
