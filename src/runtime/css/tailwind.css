@@ -13,14 +13,14 @@
    `bg-default` until `--ui-bg-overlay` is set. The fills and borders of its
    content are translucent, so they sit one step above it on their own. It sets
    the page color of its content, for `bg-default` and the `*-bg` utilities, and
-   its borders as opaque colors mixed on it, with the opacities of `base.css`: its
-   ring and its arrow are drawn outside, on the page, and keep the edge they have
-   inside. */
+   its borders as opaque colors mixed on it in sRGB, like a translucent color is
+   composited, with the opacities of `base.css`: its ring and its arrow are drawn
+   outside, on the page, and keep the edge they have inside. */
 @utility bg-overlay {
   background-color: var(--ui-bg-overlay, var(--ui-bg-default));
   --ui-layer-bg-default: var(--ui-bg-overlay, var(--ui-bg-default));
-  --ui-layer-border-default: color-mix(in oklab, var(--ui-layer-bg-default), var(--ui-ink) var(--ui-ink-border-default));
-  --ui-layer-border-strong: color-mix(in oklab, var(--ui-layer-bg-default), var(--ui-ink) var(--ui-ink-border-strong));
+  --ui-layer-border-default: color-mix(in srgb, var(--ui-layer-bg-default), var(--ui-ink) var(--ui-ink-border-default));
+  --ui-layer-border-strong: color-mix(in srgb, var(--ui-layer-bg-default), var(--ui-ink) var(--ui-ink-border-strong));
 }
 
 /* A translucent fill painted over the page color, or the floating layer's inside
