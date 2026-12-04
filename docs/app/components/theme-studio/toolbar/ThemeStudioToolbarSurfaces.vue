@@ -37,10 +37,11 @@ function shadeColor(token: string, mode: 'light' | 'dark') {
   return stop === 'white' || stop === 'black' ? stop : paletteShade(rampChip('neutral'), stop)
 }
 
-// What an opacity paints on the page of its mode: the ink mixed on the page color
+// What an opacity paints on the page of its mode: the ink mixed on the page color,
+// in sRGB like the browser composites the translucent token
 const swatches = computed(() => Object.fromEntries(opacitySections.map(section => [section.token, Object.fromEntries((['light', 'dark'] as const).map(mode => [
   mode,
-  `color-mix(in oklab, ${shadeColor('--ui-bg-default', mode)}, ${shadeColor('--ui-ink', mode)} ${section.sliders[mode].model.value}%)`
+  `color-mix(in srgb, ${shadeColor('--ui-bg-default', mode)}, ${shadeColor('--ui-ink', mode)} ${section.sliders[mode].model.value}%)`
 ]))])))
 
 const open = ref(false)
