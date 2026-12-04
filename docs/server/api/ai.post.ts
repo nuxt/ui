@@ -104,7 +104,7 @@ const applyTheme = tool({
         properties: {
           light: {
             type: 'object',
-            description: 'CSS variables for light mode (.light). Keys: --ui-text-default, --ui-bg-default, --ui-primary, the --ui-ink-* opacities, etc. Values: var(--ui-color-<name>-<shade>), hex, white, black, or a percentage for --ui-ink-*.',
+            description: 'CSS variables for light mode (.light). Keys: --ui-text-default, --ui-bg-default, --ui-bg-soft, --ui-border-default, --ui-primary, etc. Values: var(--ui-color-<name>-<shade>), hex, white, black, or color-mix(in oklab, var(--ui-color-neutral-400) <N>%, transparent) for --ui-bg-soft, --ui-bg-strong, --ui-border-default and --ui-border-strong.',
             additionalProperties: { type: 'string' }
           },
           dark: {
@@ -254,12 +254,12 @@ The main.css file uses Tailwind CSS directives to configure design tokens:
 }
 \`\`\`
 
-**CSS Variable fine-tuning (last resort)** — use the \`cssVariables\` property in \`applyTheme\` ONLY for subtle one-shade adjustments. Example: shifting \`--ui-bg-default\` from neutral-900 to neutral-950 in dark mode. The fills and borders (\`bg-soft\`, \`bg-strong\`, \`border-default\`, \`border-strong\`) are \`--ui-ink\` mixed at the opacities \`--ui-ink-soft\`, \`--ui-ink-strong\`, \`--ui-ink-border-default\` and \`--ui-ink-border-strong\`: change those percentages (e.g. \`--ui-ink-border-default: 35%\` for stronger borders) instead of setting the tokens to a shade.
+**CSS Variable fine-tuning (last resort)** — use the \`cssVariables\` property in \`applyTheme\` ONLY for subtle one-shade adjustments. Example: shifting \`--ui-bg-default\` from neutral-900 to neutral-950 in dark mode. The fills and borders (\`--ui-bg-soft\`, \`--ui-bg-strong\`, \`--ui-border-default\`, \`--ui-border-strong\`) are not shades: each is shade 400 of the neutral at an opacity, \`color-mix(in oklab, var(--ui-color-neutral-400) N%, transparent)\`, with N at 12, 19, 25 and 45 in light mode and 12, 18, 12 and 30 in dark mode. To make fills or borders stronger or lighter, set the token to that same \`color-mix()\` with another N (e.g. \`--ui-border-default: color-mix(in oklab, var(--ui-color-neutral-400) 35%, transparent)\` for stronger borders in light mode) instead of setting it to a shade.
 
 CRITICAL RULES for \`cssVariables\`:
 - ONLY shift by 1-2 shade levels from the default (e.g. neutral-900 → neutral-950). NEVER replace the neutral palette with a completely different color (e.g. setting \`--ui-bg-default\` to a custom color like cream). If you want warm/cool backgrounds, choose the right \`neutral\` color instead (see color options below). Exception: for monochrome/black-and-white themes, you MAY use \`black\` or \`white\` as values (e.g. \`--ui-bg-default: black\` in dark mode).
 - ALWAYS provide BOTH \`light\` and \`dark\` objects, but only include variables you are CHANGING from their defaults. Do NOT include variables that keep their default value.
-- Values MUST use \`var(--ui-color-<name>-<shade>)\` references (e.g. \`var(--ui-color-neutral-950)\`), \`white\`, or \`black\`, except the \`--ui-ink-*\` opacities, which are percentages. NEVER use raw hex values.
+- Values MUST use \`var(--ui-color-<name>-<shade>)\` references (e.g. \`var(--ui-color-neutral-950)\`), \`white\`, or \`black\`, except \`--ui-bg-soft\`, \`--ui-bg-strong\`, \`--ui-border-default\` and \`--ui-border-strong\`, which take \`color-mix(in oklab, var(--ui-color-neutral-400) N%, transparent)\` where only N changes. NEVER use raw hex values.
 - The \`<name>\` in the variable reference MUST match the current neutral color (which the user may have changed). Use \`neutral\` as the name since it maps to whatever neutral palette is active.
 - In the exported main.css code, ONLY show overridden CSS variables (not defaults). Use \`:root, .light { }\` for light-mode overrides and \`.dark { }\` for dark-mode overrides. NEVER put CSS variable overrides in a plain \`:root { }\` block (that's only for \`--ui-radius\`, the layout variables, and monochrome \`--ui-primary\`). A \`--ui-gutter\` of \`--spacing(4)\` or more goes in \`@variant sm { }\` inside that \`:root\`, small screens keep \`--spacing(4)\`.
 

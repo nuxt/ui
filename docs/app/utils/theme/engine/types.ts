@@ -88,7 +88,7 @@ export interface ThemeDoc {
   layout?: ThemeLayout
   /** The palette or alias of each chart series. */
   charts?: ThemeCharts
-  /** Default variants, semantic token shades and the ink opacities. */
+  /** Default variants, semantic token shades and the opacities of the fills and borders. */
   style?: StyleOptions
   /** L4, per-component overrides merged into `app.config ui.<component>` */
   components?: Record<string, Record<string, unknown>>
@@ -187,11 +187,9 @@ export const GROUP_STOCK_VARIANT: Record<VariantGroup, DefaultVariant> = {
 export type TokenRamp = 'neutral' | 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error'
 
 /** `colors` sliders sit under their alias in the Colors panel, the rest in the Surfaces panel. */
-export type TokenGroup = 'colors' | 'ink' | 'background' | 'text' | 'border'
+export type TokenGroup = 'colors' | 'background' | 'text' | 'border'
 
-export const SURFACE_GROUPS: Array<{ key: Exclude<TokenGroup, 'colors'>, label: string, description?: string }> = [
-  // First: the soft and strong backgrounds and both borders are opacities of it
-  { key: 'ink', label: 'Ink', description: 'The shade the soft and strong backgrounds and the borders are made of, each at its own opacity.' },
+export const SURFACE_GROUPS: Array<{ key: Exclude<TokenGroup, 'colors'>, label: string }> = [
   { key: 'background', label: 'Background' },
   { key: 'text', label: 'Text' },
   { key: 'border', label: 'Border' }
@@ -214,8 +212,6 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
   { token: '--ui-bg-default', label: 'Default', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 } },
   // The surface of the floating layers, `bg-default` until a shade is picked
   { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 }, follows: '--ui-bg-default' },
-  // The shade the fills and borders are mixed from, at the opacities of TOKEN_OPACITY_TARGETS
-  { token: '--ui-ink', label: 'Shade', ramp: 'neutral', group: 'ink', defaults: { light: 400, dark: 400 } },
   { token: '--ui-neutral', label: 'Neutral', ramp: 'neutral', group: 'colors', defaults: { light: 900, dark: 50 } },
   { token: '--ui-text-faint', label: 'Faint', ramp: 'neutral', group: 'text', defaults: { light: 400, dark: 500 } },
   { token: '--ui-text-muted', label: 'Muted', ramp: 'neutral', group: 'text', defaults: { light: 500, dark: 400 } },
@@ -232,23 +228,27 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
 ]
 
 /**
- * How much of `--ui-ink` each fill and border takes, per-mode percent sliders.
- * `bg-soft`, `bg-strong`, `border-default` and `border-strong` are mixed from
- * these, so they sit one step above whatever surface they land on. `defaults`
- * are the library's, like the shades.
+ * How much of shade 400 of `neutral` each fill and border takes, per-mode
+ * percent sliders. The tokens are that shade at an opacity, so they sit one
+ * step above whatever surface they land on. `defaults` are the library's,
+ * like the shades. `overlay` is the same border as an opaque color on the
+ * floating layers, for their ring and their arrow: the library mixes it at
+ * the same opacity, so it follows the slider.
  */
-export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group: TokenGroup, defaults: { light: number, dark: number } }> = [
-  { token: '--ui-ink-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 12 } },
-  { token: '--ui-ink-strong', label: 'Strong', group: 'background', defaults: { light: 19, dark: 18 } },
-  { token: '--ui-ink-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 12 } },
-  { token: '--ui-ink-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 30 } }
+export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group: TokenGroup, defaults: { light: number, dark: number }, overlay?: string }> = [
+  { token: '--ui-bg-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 12 } },
+  { token: '--ui-bg-strong', label: 'Strong', group: 'background', defaults: { light: 19, dark: 18 } },
+  { token: '--ui-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 12 }, overlay: '--ui-overlay-border-default' },
+  { token: '--ui-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 30 }, overlay: '--ui-overlay-border-strong' }
 ]
 
 /**
- * The tokens the studio used to pin to a shade, mixed from `--ui-ink` now. A
- * stored theme or an older link still carries the reference it wrote, which
- * would paint an opaque shade over the mix, so sanitizeCSSVariables drops it.
- * Any other value stays, an override of its own.
+ * The tokens the studio used to pin to a shade: the four that are opacities
+ * now, and their steps on the floating layers, fills the library no longer
+ * has and borders the studio derives from the border sliders. A stored theme
+ * or an older link still carries the reference it wrote, which no slider can
+ * show, so sanitizeCSSVariables drops it. Any other value stays, an override
+ * of its own.
  */
 export const RETIRED_SHADE_TOKENS = new Set([
   '--ui-bg-soft',
@@ -262,17 +262,49 @@ export const RETIRED_SHADE_TOKENS = new Set([
 ])
 
 /** What the old studio wrote for these tokens: a palette reference, or a white or black mix like Mono's borders. */
-export const RETIRED_SHADE_VALUE = /^(?:var\(--(?:ui-color|color-custom)-|color-mix\(in oklab, (?:white|black) \d+(?:\.\d+)?%, transparent\)$)/
+export const RETIRED_SHADE_VALUE = /^(?:var\(--(?:ui-color|color-custom)-|color-mix\(in oklab, (?:white|black) \d+(?:\.\d+)?%, transparent\)$)/i
 
 /** Whether a token value is one the old studio wrote for a retired token. */
 export function isRetiredShade(token: string, value: unknown): boolean {
   return RETIRED_SHADE_TOKENS.has(token) && typeof value === 'string' && RETIRED_SHADE_VALUE.test(value)
 }
 
-/** A percent as the variable takes it, `12%`, or undefined for junk. */
-function opacityRef(value: unknown): string | undefined {
-  return typeof value === 'number' && Number.isFinite(value) ? `${Math.min(100, Math.max(0, value))}%` : undefined
+/**
+ * An opacity as the token takes it, shade 400 of `neutral` over transparent,
+ * or undefined for junk. With `overlay`, the same opacity as the library
+ * mixes it on the surface of the floating layers.
+ */
+export function opacityRef(value: unknown, overlay = false): string | undefined {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return undefined
+  const shade = `var(--ui-color-neutral-400) ${Math.min(100, Math.max(0, value))}%`
+  return overlay ? `color-mix(in srgb, var(--ui-bg-overlay), ${shade})` : `color-mix(in oklab, ${shade}, transparent)`
 }
+
+export const OPACITY_RE = /^color-mix\(in oklab, var\(--ui-color-neutral-400\) (100|\d{1,2}(?:\.\d+)?)%, transparent\)$/
+export const OVERLAY_OPACITY_RE = /^color-mix\(in srgb, var\(--ui-bg-overlay\), var\(--ui-color-neutral-400\) (100|\d{1,2}(?:\.\d+)?)%\)$/
+
+/** Parse the color an opacity slider emits back to its percent, or the one it emits for `overlay`. */
+export function parseOpacityRef(value?: unknown, overlay = false): number | undefined {
+  const match = typeof value === 'string' ? value.match(overlay ? OVERLAY_OPACITY_RE : OPACITY_RE) : null
+  return match ? Number(match[1]) : undefined
+}
+
+/** The border each overlay border is derived from. */
+export const OVERLAY_BORDER_TOKENS: Record<string, string> = Object.fromEntries(TOKEN_OPACITY_TARGETS.filter(target => target.overlay).map(target => [target.overlay!, target.token]))
+
+/**
+ * Whether a token value is an overlay border in the form the studio derives,
+ * without the border it is derived from next to it. The studio writes the two
+ * together from the slider, so alone, or at another opacity, it is a leftover:
+ * dropped, and the slider stays the one place that sets it. Any other value
+ * on an overlay border stays, an override of its own.
+ */
+export function isStrayOverlayBorder(token: string, value: unknown, vars: Record<string, unknown>): boolean {
+  const border = OVERLAY_BORDER_TOKENS[token]
+  const opacity = border ? parseOpacityRef(value, true) : undefined
+  return opacity !== undefined && parseOpacityRef(vars[border!]) !== opacity
+}
+
 /**
  * A ramp shade reference, or the literal for white/black. Only the 11 standard
  * stops have a `--ui-color-*` indirection, so an in-between stop (what older
@@ -330,7 +362,9 @@ export function styleTokens(style: StyleOptions): { light: Record<string, string
     if (!target) continue
     for (const [mode, vars] of [['light', light], ['dark', dark]] as const) {
       const value = opacityRef(opacity[mode])
-      if (value && value !== opacityRef(target.defaults[mode])) vars[token] = value
+      if (!value || value === opacityRef(target.defaults[mode])) continue
+      vars[token] = value
+      if (target.overlay) vars[target.overlay] = opacityRef(opacity[mode], true)!
     }
   }
 
@@ -340,8 +374,8 @@ export function styleTokens(style: StyleOptions): { light: Record<string, string
 /**
  * The shades and opacities of a style the tables still list. A stored theme
  * or an older link can carry a shade for a token the studio no longer picks,
- * `--ui-bg-soft` before the ink, which nothing emits: dropped, so it can't
- * keep the style dirty or ride into the next save.
+ * `--ui-bg-soft` before it was an opacity, which nothing emits: dropped, so
+ * it can't keep the style dirty or ride into the next save.
  */
 export function knownTokens(style: StyleOptions): Pick<StyleOptions, 'tokenShades' | 'tokenOpacities'> {
   const tokenShades = Object.fromEntries(Object.entries(style.tokenShades ?? {})
@@ -489,7 +523,10 @@ export function isDefaultStyle(style: StyleOptions = {}): boolean {
  */
 export const LIBRARY_TOKEN_DEFAULTS: Record<'light' | 'dark', Record<string, string>> = Object.fromEntries((['light', 'dark'] as const).map(mode => [mode, {
   ...Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !target.follows).map(target => [target.token, shadeRef(target.ramp, target.defaults[mode])])),
-  ...Object.fromEntries(TOKEN_OPACITY_TARGETS.map(target => [target.token, opacityRef(target.defaults[mode])!]))
+  ...Object.fromEntries(TOKEN_OPACITY_TARGETS.flatMap(target => [
+    [target.token, opacityRef(target.defaults[mode])!],
+    ...(target.overlay ? [[target.overlay, opacityRef(target.defaults[mode], true)!]] : [])
+  ]))
 }])) as Record<'light' | 'dark', Record<string, string>>
 
 /** The shade a token rests on per mode, for what restates a library default. */

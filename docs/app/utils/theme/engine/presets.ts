@@ -11,8 +11,8 @@ export interface ThemePreset {
  * The three tokens the library pins to white, routed through the neutral ramp
  * the way picking a neutral in the studio does (selectPalette's remaps), so a
  * tinted ramp reaches the page and the export reproduces the preview. The
- * fills and borders are mixed from the ink, so they follow the page to 50 on
- * their own. The studio writes its remaps from this table too.
+ * fills and borders are translucent, so they follow the page to 50 on their
+ * own. The studio writes its remaps from this table too.
  */
 export const tintedNeutralBase = {
   '--ui-bg-default': { light: 50 },
@@ -62,8 +62,8 @@ export const presets: ThemePreset[] = [{
       tokenOpacities: {
         // Field outlines match the border in light, the library takes them a
         // step further. Dark borders are hairlines, about white at 10% and 15%
-        '--ui-ink-border-default': { dark: 16 },
-        '--ui-ink-border-strong': { light: 25, dark: 24 }
+        '--ui-border-default': { dark: 16 },
+        '--ui-border-strong': { light: 25, dark: 24 }
       }
     }
   }
@@ -137,13 +137,13 @@ export const presets: ThemePreset[] = [{
         '--ui-text-muted': { light: 700, dark: 500 },
         '--ui-text-default': { light: 800, dark: 300 }
       },
-      // The ramp's light end is flat, so the fills take more of the ink and
-      // the borders all of it, the 400. Field outlines match the border.
+      // The ramp's light end is flat, so the fills take more of the 400 and
+      // the borders all of it. Field outlines match the border.
       tokenOpacities: {
-        '--ui-ink-soft': { light: 35 },
-        '--ui-ink-strong': { light: 62 },
-        '--ui-ink-border-default': { light: 100 },
-        '--ui-ink-border-strong': { light: 100 }
+        '--ui-bg-soft': { light: 35 },
+        '--ui-bg-strong': { light: 62 },
+        '--ui-border-default': { light: 100 },
+        '--ui-border-strong': { light: 100 }
       }
     }
   }
@@ -200,7 +200,7 @@ export const presets: ThemePreset[] = [{
       },
       tokenOpacities: {
         // field outlines match the border in light, ink's mid stops are a big step darker
-        '--ui-ink-border-strong': { light: 25 }
+        '--ui-border-strong': { light: 25 }
       }
     },
     // the radius ladder stops at 0.75rem, the pill has to come from the slot
@@ -337,7 +337,7 @@ export const presets: ThemePreset[] = [{
 }, {
   id: 'carbon',
   name: 'Carbon',
-  description: 'Amber on a warm carbon neutral, with ink-dark borders throughout.',
+  description: 'Amber on a warm carbon neutral, with strong borders throughout.',
   doc: {
     version: 1,
     // Sculpted warm neutral: lilac-tinted paper into pure carbon.
@@ -375,19 +375,17 @@ export const presets: ThemePreset[] = [{
         '--ui-text-faint': { light: 400, dark: 500 },
         '--ui-text-muted': { light: 600, dark: 400 },
         '--ui-text-default': { light: 800 },
-        '--ui-text-strong': { light: 950, dark: 50 },
-        // light mixes from the 950, the ink hairline of the borders
-        '--ui-ink': { light: 950 }
+        '--ui-text-strong': { light: 950, dark: 50 }
       },
       // The fills a step or two deeper than stock, the 200 and 300 of light
       // and the 700 and 600 of dark over their pages. Light borders are the
-      // ink at full strength; dark has to run the other way, a border below
+      // 400 at full strength; dark has to run the other way, a border below
       // the surface's own lightness just reads as a seam.
       tokenOpacities: {
-        '--ui-ink-soft': { light: 10, dark: 17 },
-        '--ui-ink-strong': { light: 16, dark: 36 },
-        '--ui-ink-border-default': { light: 100, dark: 36 },
-        '--ui-ink-border-strong': { light: 100, dark: 62 }
+        '--ui-bg-soft': { light: 27, dark: 17 },
+        '--ui-bg-strong': { light: 43, dark: 36 },
+        '--ui-border-default': { light: 100, dark: 36 },
+        '--ui-border-strong': { light: 100, dark: 62 }
       }
     }
   }
@@ -474,7 +472,7 @@ export const presets: ThemePreset[] = [{
     radius: 0.375,
     font: { sans: 'DM Sans', heading: 'Source Serif 4' },
     icons: 'heroicons',
-    // The strong fill and the borders take more of the ink to hold on the
+    // The strong fill and the borders take more of the 400 to hold on the
     // tinted cream page, the 300 and 400 over it. Dark holds the clay at 500.
     style: {
       tokenShades: {
@@ -482,9 +480,9 @@ export const presets: ThemePreset[] = [{
         '--ui-bg-default': { light: 100 }
       },
       tokenOpacities: {
-        '--ui-ink-strong': { light: 46 },
-        '--ui-ink-border-default': { light: 46 },
-        '--ui-ink-border-strong': { light: 100 }
+        '--ui-bg-strong': { light: 46 },
+        '--ui-border-default': { light: 46 },
+        '--ui-border-strong': { light: 100 }
       }
     }
   }

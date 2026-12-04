@@ -1,8 +1,8 @@
 import { TOKEN_OPACITY_TARGETS } from '../utils/theme/engine/types'
 
 /**
- * Per-mode percent sliders for how much of `--ui-ink` each fill and border
- * takes. The Surfaces panel sets them beside the shades, the same way.
+ * Per-mode percent sliders for how much of shade 400 of `neutral` each fill
+ * and border takes. The Surfaces panel sets them beside the shades, the same way.
  */
 export function useTokenOpacities() {
   const { style, setStyle, baselineDoc } = useThemeStudio()

@@ -283,7 +283,7 @@ export function useThemeStudio() {
 
   /**
    * The style axis a doc implies: its explicit style plus ramp-shaped and
-   * percent token overrides promoted into tokenShades and tokenOpacities
+   * opacity-shaped token overrides promoted into tokenShades and tokenOpacities
    * (canonicalTokenShades and canonicalTokenOpacities, shared with the
    * section dirty/reset comparisons, which depend on this promotion being
    * identical on both sides).
@@ -308,7 +308,8 @@ export function useThemeStudio() {
     style.value = deriveStyle(doc)
 
     if (!isDefaultTheme(doc)) {
-      theme.applyThemeSettings(docToSettings(doc), { track: false })
+      // With the derived style: a border promoted from a raw token writes its overlay border too
+      theme.applyThemeSettings(docToSettings({ ...doc, style: style.value }), { track: false })
       const components = styleComponents(style.value)
       if (Object.keys(components).length) {
         theme.setStyleUi(components)

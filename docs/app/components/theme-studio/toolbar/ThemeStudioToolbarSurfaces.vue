@@ -4,7 +4,7 @@ import { keepPanels, paletteShade, toolbarPanelClass } from '../../../utils/them
 
 /**
  * The background, text and border shades the page takes from the neutral
- * ramp, and how much of the ink each fill and border takes, one section per
+ * ramp, and how much of its 400 each fill and border takes, one section per
  * group with its own reset.
  */
 const props = defineProps<{
@@ -37,11 +37,11 @@ function shadeColor(token: string, mode: 'light' | 'dark') {
   return stop === 'white' || stop === 'black' ? stop : paletteShade(rampChip('neutral'), stop)
 }
 
-// What an opacity paints on the page of its mode: the ink mixed on the page color,
+// What an opacity paints on the page of its mode: shade 400 mixed on the page color,
 // in sRGB like the browser composites the translucent token
 const swatches = computed(() => Object.fromEntries(opacitySections.map(section => [section.token, Object.fromEntries((['light', 'dark'] as const).map(mode => [
   mode,
-  `color-mix(in srgb, ${shadeColor('--ui-bg-default', mode)}, ${shadeColor('--ui-ink', mode)} ${section.sliders[mode].model.value}%)`
+  `color-mix(in srgb, ${shadeColor('--ui-bg-default', mode)}, ${paletteShade(rampChip('neutral'), 400)} ${section.sliders[mode].model.value}%)`
 ]))])))
 
 const open = ref(false)
@@ -70,10 +70,6 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
         :reset-dirty="group.dirty.value"
         @reset="group.reset"
       >
-        <p v-if="group.description" class="text-xs text-muted mb-1">
-          {{ group.description }}
-        </p>
-
         <div class="flex flex-col gap-2">
           <ThemeStudioColorShadeGroup
             v-for="section in group.sections"
