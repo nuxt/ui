@@ -12,15 +12,20 @@
 /* The surface of the floating layers (menus, popovers, tooltips, modals...),
    `bg-default` until `--ui-bg-overlay` is set. The fills and borders of its
    content are translucent, so they sit one step above it on their own. It sets
-   the page color of its content, for `bg-default` and the `*-bg` utilities, and
-   its borders as opaque colors mixed on it in sRGB, like a translucent color is
-   composited, with the opacities of `base.css`: its ring and its arrow are drawn
-   outside, on the page, and keep the edge they have inside. */
+   the page color of its content, for `bg-default` and the `*-bg` utilities.
+   Its own ring and its arrow are drawn outside, on the page: they take its
+   borders as opaque colors mixed on it in sRGB, like a translucent color is
+   composited, with the opacities of `base.css`, so they keep the edge they have
+   inside. The rest of its content goes back to the translucent borders. */
 @utility bg-overlay {
   background-color: var(--ui-bg-overlay, var(--ui-bg-default));
   --ui-layer-bg-default: var(--ui-bg-overlay, var(--ui-bg-default));
   --ui-layer-border-default: color-mix(in srgb, var(--ui-layer-bg-default), var(--ui-ink) var(--ui-ink-border-default));
   --ui-layer-border-strong: color-mix(in srgb, var(--ui-layer-bg-default), var(--ui-ink) var(--ui-ink-border-strong));
+  & > :not([data-slot$='-arrow'], :has(> [data-slot$='-arrow'])) {
+    --ui-layer-border-default: initial;
+    --ui-layer-border-strong: initial;
+  }
 }
 
 /* A translucent fill painted over the page color, or the floating layer's inside
