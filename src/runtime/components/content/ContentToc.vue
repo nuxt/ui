@@ -79,7 +79,6 @@ import { useRouter, useNuxtApp } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useScrollspy } from '../../composables/useScrollspy'
-import { useScrollShadow } from '../../composables/useScrollShadow'
 import { useLocale } from '../../composables/useLocale'
 import { usePrefix } from '../../composables/usePrefix'
 import { tv } from '../../utils/tv'
@@ -105,7 +104,6 @@ const { activeHeadings, updateHeadings } = useScrollspy()
 const prefix = usePrefix()
 
 const contentRef = useTemplateRef<HTMLElement>('contentRef')
-const { style: scrollShadowStyle } = useScrollShadow(contentRef)
 
 const [DefineListTemplate, ReuseListTemplate] = createReusableTemplate<{ links: T[], level: number }>({
   props: {
@@ -322,7 +320,7 @@ onUnmounted(() => {
           <ReuseTriggerTemplate :open="open" />
         </p>
 
-        <div ref="contentRef" data-slot="content-toc-content" :class="ui.content({ class: [props.ui?.content, prefix('hidden lg:flex')] })" :style="[listStyle, scrollShadowStyle]">
+        <div ref="contentRef" data-slot="content-toc-content" :class="ui.content({ class: [props.ui?.content, prefix('hidden lg:flex')] })" :style="listStyle">
           <ReuseContentTemplate />
         </div>
       </template>

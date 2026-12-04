@@ -1,6 +1,6 @@
 /* What Tailwind can't take inside a cascade layer: the sources it scans, the
-   `light` / `dark` variants, the theme tokens and the `bg-overlay` and `field-layer`
-   utilities.
+   `light` / `dark` variants, the theme tokens and the `bg-overlay`, `field-layer`
+   and `scroll-shadow-*` utilities.
    Import it at the top level, `@nuxt/ui` does both halves. */
 @import './sources.css';
 @import '#build/ui.css';
@@ -35,5 +35,37 @@
   & > :is([data-slot$='-leading'], [data-slot$='-trailing'], [data-slot$='-increment'], [data-slot$='-decrement']) {
     --ui-layer-bg-soft: var(--ui-field-layer);
     --ui-layer-bg-strong: color-mix(in oklab, var(--ui-layer-bg-soft), var(--ui-text-strong) 10%);
+  }
+}
+
+/* A fade on the edges of a scroll container that has more to scroll, read from
+   its own scroll timeline, so it is there on the first paint and needs no script.
+   An edge that is reached stays sharp, and an element that doesn't overflow has
+   no timeline, so no fade. It masks the content, so it works on any background.
+   Without scroll-driven animations the edges stay sharp. `--ui-scroll-shadow-size`
+   sets the depth, the keyframes and `@property` rules live in `keyframes.css`.
+   The duration is not left out: Lightning CSS writes the shorthand out with `0s`,
+   which makes each fade jump to its last keyframe. */
+@utility scroll-shadow-y {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-start)), #000 calc(100% - var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-end)), transparent);
+    animation: scroll-shadow-start 1ms linear both, scroll-shadow-end 1ms linear both;
+    animation-timeline: scroll(self y);
+    animation-range: 0% var(--ui-scroll-shadow-size, 24px), calc(100% - var(--ui-scroll-shadow-size, 24px)) 100%;
+  }
+}
+
+/* The inline axis, so the start fade moves to the right in RTL. Same selector as the
+   `rtl` variant: Lightning CSS rewrites a lone `:dir(rtl)` to a list of `:lang()`. */
+@utility scroll-shadow-x {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(to right, transparent, #000 calc(var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-start)), #000 calc(100% - var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-end)), transparent);
+    animation: scroll-shadow-start 1ms linear both, scroll-shadow-end 1ms linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0% var(--ui-scroll-shadow-size, 24px), calc(100% - var(--ui-scroll-shadow-size, 24px)) 100%;
+
+    &:where(:dir(rtl), [dir='rtl'], [dir='rtl'] *) {
+      mask-image: linear-gradient(to left, transparent, #000 calc(var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-start)), #000 calc(100% - var(--ui-scroll-shadow-size, 24px) * var(--ui-scroll-shadow-end)), transparent);
+    }
   }
 }
