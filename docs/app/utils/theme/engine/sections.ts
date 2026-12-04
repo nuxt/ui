@@ -106,13 +106,14 @@ function ownedTokens(doc: ThemeDoc, section: TokenSection) {
   // tokens the doc's own style treatment emits are DERIVED, a live doc
   // carries them merged into tokens, a preset doc never does. From the
   // opacities as the sliders show them: a promoted border derives its
-  // overlay border too
+  // overlay border too. Only the derived value: another one on the same
+  // token is an override of its own
   const derived = styleTokens({ ...doc.style, tokenOpacities: canonicalTokenOpacities(doc) })
   const promoted = promotedShades(doc)
   const promotedOpacity = promotedOpacities(doc)
   const pickMode = (mode: 'light' | 'dark') =>
     Object.fromEntries(Object.entries(doc.tokens?.[mode] ?? {})
-      .filter(([token]) => !(token in derived[mode])
+      .filter(([token, value]) => derived[mode][token] !== value
         && promoted[token]?.[mode] === undefined
         && promotedOpacity[token]?.[mode] === undefined
         && tokenSection(token) === section))
