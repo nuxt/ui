@@ -158,7 +158,7 @@ describe('NavigationMenu', () => {
     })
 
     let event: Event | undefined
-    wrapper.element.addEventListener('click', e => event = e)
+    wrapper.element.addEventListener('click', (e: Event) => event = e)
 
     await wrapper.find('[data-slot="navigation-menu-link-trailing"]').trigger('click')
 
