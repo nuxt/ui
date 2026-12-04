@@ -60,8 +60,9 @@ export const presets: ThemePreset[] = [{
       },
       tokenOpacities: {
         // Field outlines match the border in light, the library takes them a
-        // step further
-        '--ui-ink-border-strong': { light: 25 }
+        // step further. Dark borders are hairlines, about white at 10% and 15%
+        '--ui-ink-border-default': { dark: 16 },
+        '--ui-ink-border-strong': { light: 25, dark: 24 }
       }
     }
   }

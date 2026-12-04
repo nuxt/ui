@@ -101,7 +101,7 @@ export const DEFAULT_COLORS: Record<ColorAlias, string> = {
   info: 'blue',
   warning: 'amber',
   error: 'red',
-  neutral: 'neutral'
+  neutral: 'gray'
 }
 
 /** Every color alias that isn't primary or neutral. */
@@ -238,10 +238,10 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
  * are the library's, like the shades.
  */
 export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group: TokenGroup, defaults: { light: number, dark: number } }> = [
-  { token: '--ui-ink-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 7 } },
-  { token: '--ui-ink-strong', label: 'Strong', group: 'background', defaults: { light: 19, dark: 12 } },
-  { token: '--ui-ink-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 16 } },
-  { token: '--ui-ink-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 24 } }
+  { token: '--ui-ink-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 6 } },
+  { token: '--ui-ink-strong', label: 'Strong', group: 'background', defaults: { light: 19, dark: 11 } },
+  { token: '--ui-ink-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 15 } },
+  { token: '--ui-ink-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 23 } }
 ]
 
 /**

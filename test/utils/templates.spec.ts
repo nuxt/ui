@@ -195,11 +195,10 @@ describe('static css', () => {
   })
 
   // The fallbacks hold Tailwind's palette for a prefixed app, so they follow its version
-  it.each(Object.entries({ primary: 'sky', secondary: 'violet', success: 'emerald', info: 'blue', warning: 'amber', error: 'red', neutral: 'neutral' }))('defaults %s to %s', (alias, palette) => {
+  it.each(Object.entries({ primary: 'sky', secondary: 'violet', success: 'emerald', info: 'blue', warning: 'amber', error: 'red', neutral: 'gray' }))('defaults %s to %s', (alias, palette) => {
     const base = readFileSync(resolve('./runtime/css/base.css'), 'utf8')
     for (const [shade, value] of Object.entries((tailwindColors as any)[palette])) {
-      // `--color-neutral-*` is the alias itself, so `neutral` holds the values alone
-      expect(base).toContain(palette === 'neutral' ? `--ui-color-${alias}-${shade}: ${value};` : `--ui-color-${alias}-${shade}: var(--color-${palette}-${shade}, ${value});`)
+      expect(base).toContain(`--ui-color-${alias}-${shade}: var(--color-${palette}-${shade}, ${value});`)
     }
   })
 
