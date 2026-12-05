@@ -311,12 +311,15 @@ export function useTheme() {
       doc.style = style
     }
 
-    // Diff against LIBRARY defaults (exports sit on a stock install), drop
-    // studio-only vars, and keep only values that diverge from the style
-    // expansion, doc.style already accounts for the rest.
+    // Diff against what the doc already paints, drop studio-only vars: the
+    // style expansion where it sets the token, the LIBRARY default otherwise
+    // (exports sit on a stock install). A default value over another style
+    // value is an override of its own.
     const styleVars = doc.style ? styleTokens(doc.style) : { light: {}, dark: {} }
-    const light = Object.fromEntries(Object.entries(cssVariablesData.value.light || {}).filter(([key, val]) => !key.startsWith('--studio-') && val !== LIBRARY_TOKEN_DEFAULTS.light[key] && val !== (styleVars.light as Record<string, string>)[key]))
-    const dark = Object.fromEntries(Object.entries(cssVariablesData.value.dark || {}).filter(([key, val]) => !key.startsWith('--studio-') && val !== LIBRARY_TOKEN_DEFAULTS.dark[key] && val !== (styleVars.dark as Record<string, string>)[key]))
+    const changed = (mode: 'light' | 'dark') => Object.fromEntries(Object.entries(cssVariablesData.value[mode] || {})
+      .filter(([key, val]) => !key.startsWith('--studio-') && val !== ((styleVars[mode] as Record<string, string>)[key] ?? LIBRARY_TOKEN_DEFAULTS[mode][key])))
+    const light = changed('light')
+    const dark = changed('dark')
     if (Object.keys(light).length || Object.keys(dark).length) {
       doc.tokens = {
         ...(Object.keys(light).length ? { light } : {}),
