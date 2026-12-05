@@ -20,16 +20,18 @@ export function useTokenShades(alias: ColorAlias) {
   // override. Reset restores the BASELINE preset's shade, or deletes the entry
   // when the preset made no choice, a token's real default may not sit on the
   // ramp at all (--ui-bg-default is literally `white`).
-  // A token that follows another shows that one's shade until it is set.
-  function control(token: string, defaults: { light: ShadeStop, dark: ShadeStop }, target: 'light' | 'dark', follows?: string) {
+  // A token that follows another shows that one's shade until it is set, `lift`
+  // stops toward white where the library mixes it above that one.
+  function control(token: string, defaults: { light: ShadeStop, dark: ShadeStop }, target: 'light' | 'dark', follows?: string, lift?: { light?: number, dark?: number }) {
     const model = computed({
       get: () => {
-        const value = style.value.tokenShades?.[token]?.[target]
+        const own = style.value.tokenShades?.[token]?.[target]
+        const value = own
           ?? (follows ? style.value.tokenShades?.[follows]?.[target] : undefined)
           ?? defaults[target]
         // an older theme's off-ladder stop reads indexOf -1, clamp so the
         // slider stays grabbable
-        return Math.max(0, SHADE_LADDER.indexOf(value as ShadeStop))
+        return Math.max(0, SHADE_LADDER.indexOf(value as ShadeStop) - (own === undefined ? lift?.[target] ?? 0 : 0))
       },
       set: (index: number) => {
         setStyle({
@@ -59,8 +61,8 @@ export function useTokenShades(alias: ColorAlias) {
     .map(target => ({
       ...target,
       sliders: {
-        light: control(target.token, target.defaults, 'light', target.follows),
-        dark: control(target.token, target.defaults, 'dark', target.follows)
+        light: control(target.token, target.defaults, 'light', target.follows, target.lift),
+        dark: control(target.token, target.defaults, 'dark', target.follows, target.lift)
       }
     }))
 
