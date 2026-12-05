@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { SURFACE_GROUPS } from '../../../utils/theme/engine'
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { SHADE_LADDER, SURFACE_GROUPS } from '../../../utils/theme/engine'
+import { keepPanels, paletteShade, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The background, text and border shades the page takes from the neutral
- * ramp, one section per group with its own reset.
+ * ramp, and how much of its 400 each fill and border takes, one section per
+ * group with its own reset.
  */
 const props = defineProps<{
   /** Stacked in the mobile menu: the panel takes the trigger's width, like a select. */
@@ -13,19 +14,35 @@ const props = defineProps<{
 
 const { rampChip } = useThemeStudio()
 const { sections } = useTokenShades('neutral')
+const { sections: opacitySections } = useTokenOpacities()
 const { groupDirtyFlags } = useThemeStudioToolbar()
 const studioIcons = useStudioIcons()
 
 const groups = SURFACE_GROUPS.map((group) => {
   const groupSections = sections.filter(section => section.group === group.key)
-  const sliders = groupSections.flatMap(section => Object.values(section.sliders))
+  const groupOpacities = opacitySections.filter(section => section.group === group.key)
+  const sliders = [...groupSections, ...groupOpacities].flatMap(section => Object.values(section.sliders))
   return {
     ...group,
     sections: groupSections,
+    opacities: groupOpacities,
     dirty: computed(() => sliders.some(slider => slider.dirty.value)),
     reset: () => sliders.forEach(slider => slider.reset())
   }
 })
+
+// The shade a neutral token sits on in a mode, as a color
+function shadeColor(token: string, mode: 'light' | 'dark') {
+  const stop = SHADE_LADDER[sections.find(section => section.token === token)?.sliders[mode].model.value ?? 0]!
+  return stop === 'white' || stop === 'black' ? stop : paletteShade(rampChip('neutral'), stop)
+}
+
+// What an opacity paints on the page of its mode: shade 400 mixed on the page color,
+// in sRGB like the browser composites the translucent token
+const swatches = computed(() => Object.fromEntries(opacitySections.map(section => [section.token, Object.fromEntries((['light', 'dark'] as const).map(mode => [
+  mode,
+  `color-mix(in srgb, ${shadeColor('--ui-bg-default', mode)}, ${paletteShade(rampChip('neutral'), 400)} ${section.sliders[mode].model.value}%)`
+]))])))
 
 const open = ref(false)
 const dirty = groupDirtyFlags.surfaces
@@ -60,6 +77,15 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
             :label="section.label"
             :sliders="section.sliders"
             :chip="rampChip(section.ramp)"
+          />
+
+          <ThemeStudioColorShadeGroup
+            v-for="section in group.opacities"
+            :key="section.token"
+            :label="section.label"
+            :sliders="section.sliders"
+            :swatches="swatches[section.token]"
+            percent
           />
         </div>
       </ThemeStudioSection>
