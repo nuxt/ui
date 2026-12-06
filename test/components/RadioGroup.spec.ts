@@ -199,4 +199,17 @@ describe('RadioGroup', () => {
       expect(wrapper.find('[data-testid="custom-label"]').exists()).toBe(true)
     })
   })
+
+  // https://github.com/nuxt/ui/issues/7385
+  test('renders the indicator on every item so the buttons keep the same content', async () => {
+    const wrapper = await mountSuspended(RadioGroup, { props: { items, modelValue: '1' } })
+
+    const indicators = wrapper.findAll('[data-slot="indicator"]')
+
+    expect(indicators).toHaveLength(items.length)
+    expect(indicators[0]!.attributes('data-state')).toBe('checked')
+    expect(indicators[1]!.attributes('data-state')).toBe('unchecked')
+    // the indicator stays mounted when unchecked and is hidden through its `data-state`
+    expect(indicators[1]!.classes()).toContain('data-[state=unchecked]:invisible')
+  })
 })

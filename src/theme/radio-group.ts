@@ -9,7 +9,7 @@ export default (options: Required<ModuleOptions>) => ({
     item: 'flex items-start',
     container: 'flex items-center',
     base: 'rounded-full ring ring-inset ring-accented overflow-hidden focus-visible:outline-none',
-    indicator: 'flex items-center justify-center size-full after:bg-default after:rounded-full',
+    indicator: 'flex items-center justify-center size-full after:bg-default after:rounded-full data-[state=unchecked]:invisible',
     wrapper: 'w-full',
     label: 'block font-medium text-default',
     icon: 'shrink-0',
