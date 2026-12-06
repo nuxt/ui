@@ -38,4 +38,15 @@ describe('Avatar', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  it('does not split emoji when computing initials from alt', async () => {
+    const wrapper = await mountSuspended(Avatar, {
+      props: {
+        alt: 'Rémi 👌'
+      }
+    })
+
+    expect(wrapper.find('[data-slot="fallback"]').text()).toBe('R👌')
+    expect(wrapper.text()).not.toContain('\uFFFD')
+  })
 })

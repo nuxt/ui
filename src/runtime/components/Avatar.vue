@@ -62,7 +62,11 @@ const props = useComponentProps('avatar', _props)
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs<{ root: any, img?: any }>(props.as, { root: 'span' }))
 
-const fallback = computed(() => props.text || (props.alt || '').split(' ').map(word => word.charAt(0)).join('').substring(0, 2))
+// Iterate over code points instead of UTF-16 code units: `charAt` splits an emoji surrogate
+// pair and renders a replacement glyph (e.g. `alt="Rémi 👌"` used to render `R`).
+const initials = (alt: string) => Array.from(alt.split(' ').map(word => Array.from(word)[0] || '').join('')).slice(0, 2).join('')
+
+const fallback = computed(() => props.text || initials(props.alt || ''))
 
 const appConfig = useAppConfig() as Avatar['AppConfig']
 
