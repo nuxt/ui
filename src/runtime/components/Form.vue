@@ -117,6 +117,20 @@ const parentBus = props.nested === true && inject(
   undefined
 )
 
+// Only bind `name` when it is actually set: `name` is a reflected DOM property on `<form>`,
+// so patching it with `undefined` stringifies it into `name="undefined"` (and breaks hydration).
+const rootAttrs = computed(() => {
+  if (parentBus) {
+    return {}
+  }
+
+  return props.name === undefined ? { method: 'post' } : { name: props.name, method: 'post' }
+})
+
+// `tv` returns an empty string when there is nothing to merge, and patching an empty class
+// creates a `class=""` attribute that SSR does not render (and breaks hydration).
+const rootClass = computed(() => ui.value({ class: [props.ui?.base, props.class] }) || undefined)
+
 const parentState = props.nested === true ? inject(formStateInjectionKey, undefined) : undefined
 // eslint-disable-next-line vue/no-dupe-keys
 const state = computed(() => {
@@ -501,9 +515,8 @@ defineExpose(api)
     :is="parentBus ? 'div' : 'form'"
     :id="formId"
     ref="formRef"
-    :name="parentBus ? undefined : props.name"
-    :method="parentBus ? undefined : 'post'"
-    :class="ui({ class: [props.ui?.base, props.class] })"
+    v-bind="rootAttrs"
+    :class="rootClass"
     @submit.prevent="onSubmitWrapper"
   >
     <slot :errors="errors" :loading="loading" />

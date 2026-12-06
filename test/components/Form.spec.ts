@@ -1,7 +1,7 @@
-import { nextTick, reactive, watch } from 'vue'
+import { h, nextTick, reactive, watch } from 'vue'
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { axe } from 'vitest-axe'
-import { flushPromises } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import * as z from 'zod'
 import * as yup from 'yup'
 import Joi from 'joi'
@@ -966,5 +966,37 @@ describe('Form', () => {
         }
       }))
     })
+  })
+})
+
+describe('Form root element', () => {
+  it('does not render a `name` or `class` attribute when none is set', () => {
+    const wrapper = mount(UForm, { props: { state: {} } })
+    const form = wrapper.find('form')
+
+    // `name` is a reflected DOM property on `<form>`: patching it with `undefined` stringifies it to `name="undefined"`
+    expect(form.attributes('name')).toBeUndefined()
+    // an empty class is patched as `class=""` while SSR does not render the attribute at all
+    expect(form.attributes('class')).toBeUndefined()
+  })
+
+  it('renders the `name` and `method` attributes when a name is set', () => {
+    const wrapper = mount(UForm, { props: { state: {}, name: 'contact' } })
+    const form = wrapper.find('form')
+
+    expect(form.attributes('name')).toBe('contact')
+    expect(form.attributes('method')).toBe('post')
+  })
+
+  it('does not bind `name` or `method` on a nested form', () => {
+    const wrapper = mount({
+      render: () => h(UForm, { state: {} }, { default: () => h(UForm, { nested: true, name: 'contact', state: {} }) })
+    })
+
+    const root = wrapper.find('div')
+
+    expect(root.exists()).toBe(true)
+    expect(root.attributes('name')).toBeUndefined()
+    expect(root.attributes('method')).toBeUndefined()
   })
 })
