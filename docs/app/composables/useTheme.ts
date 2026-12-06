@@ -393,11 +393,15 @@ export function useTheme() {
   }
 
   function injectCSSVariables(cssVariables: { light?: Record<string, string>, dark?: Record<string, string> }) {
-    // A border the patch replaces leaves behind the overlay border derived from the old one
-    const fresh = (vars: Record<string, string>) => Object.fromEntries(Object.entries(vars).filter(([token, value]) => !isStrayOverlayBorder(token, value, vars)))
+    // A border the patch replaces leaves behind the overlay border derived from
+    // the old one. The one a border slider derives stays: the export writes it
+    // from the style either way, so the page keeps matching it.
+    const styleVars = styleTokens(stylePrefs.value)
+    const fresh = (vars: Record<string, string>, mode: 'light' | 'dark') => Object.fromEntries(Object.entries(vars)
+      .filter(([token, value]) => value === (styleVars[mode] as Record<string, string>)[token] || !isStrayOverlayBorder(token, value, vars)))
     const merged = {
-      light: fresh({ ...cssVariablesData.value.light, ...cssVariables.light }),
-      dark: fresh({ ...cssVariablesData.value.dark, ...cssVariables.dark })
+      light: fresh({ ...cssVariablesData.value.light, ...cssVariables.light }, 'light'),
+      dark: fresh({ ...cssVariablesData.value.dark, ...cssVariables.dark }, 'dark')
     }
     cssVariablesData.value = merged
   }
