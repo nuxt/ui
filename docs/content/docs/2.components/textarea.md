@@ -24,6 +24,32 @@ props:
 ---
 ::
 
+### Model modifiers
+
+Use [model modifiers](https://vuejs.org/guide/essentials/forms.html#modifiers) on the `v-model` directive to customize how the model value is read and emitted.
+
+| Modifier | Description |
+| --- | --- |
+| `trim` | Trims the value on input and on change. |
+| `number` | Casts the value to a number. Empty values stay empty strings unless combined with `nullable` or `optional`. |
+| `nullable` | Converts empty values to `null`. |
+| `optional` | Converts empty values to `undefined`. Ignored when `nullable` is used. |
+| `lazy` | Updates the model value on `change` instead of `input`. |
+
+```vue [MyComponent.vue]
+<script setup lang="ts">
+const description = ref<string | null>(null)
+</script>
+
+<template>
+  <UTextarea v-model.nullable.trim="description" placeholder="Optional description" />
+</template>
+```
+
+::note
+`nullable` and `optional` also update the type of the model value, so `ref<string \| null>()` and `ref<string \| undefined>()` are correctly typed.
+::
+
 ### Rows
 
 Use the `rows` prop to set the number of rows. Defaults to `3`.

@@ -316,6 +316,24 @@ name: 'input-number-slots-example'
 ---
 ::
 
+### With optional value
+
+Use the `optional` [model modifier](https://vuejs.org/guide/essentials/forms.html#modifiers) to emit `undefined` when the InputNumber is empty, instead of `null`.
+
+```vue [MyComponent.vue]
+<script setup lang="ts">
+const quantity = ref<number | undefined>()
+</script>
+
+<template>
+  <UInputNumber v-model.optional="quantity" />
+</template>
+```
+
+::note
+`optional` also updates the type of the model value, so `ref<number \| undefined>()` is correctly typed. The InputNumber does not support the `trim`, `number` or `lazy` modifiers since its value is always a number.
+::
+
 ## API
 
 ### Props

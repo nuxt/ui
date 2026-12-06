@@ -337,6 +337,45 @@ name: 'input-phone-number-example'
 ---
 ::
 
+### With model modifiers
+
+Use [model modifiers](https://vuejs.org/guide/essentials/forms.html#modifiers) on the `v-model` directive to customize how the model value is read and emitted.
+
+::component-example
+---
+name: 'input-model-modifiers-example'
+---
+::
+
+| Modifier | Description |
+| --- | --- |
+| `trim` | Trims the value on input and on change. |
+| `number` | Casts the value to a number. Empty values stay empty strings unless combined with `nullable` or `optional`. |
+| `nullable` | Converts empty values to `null`. |
+| `optional` | Converts empty values to `undefined`. Ignored when `nullable` is used. |
+| `lazy` | Updates the model value on `change` instead of `input`. |
+
+::note
+`nullable` and `optional` also update the type of the model value, so `ref<string \| null>()` and `ref<string \| undefined>()` are correctly typed.
+::
+
+The same modifiers can be passed as an object through the `modelModifiers` prop, which is handy when the modifiers are dynamic:
+
+```vue [MyComponent.vue]
+<script setup lang="ts">
+const value = ref<string | null>('')
+const modifiers = computed(() => ({ nullable: !props.required }))
+</script>
+
+<template>
+  <UInput v-model="value" :model-modifiers="modifiers" />
+</template>
+```
+
+::tip{to="/docs/components/select"}
+The `nullable` and `optional` modifiers are also available on the [Select](/docs/components/select), [SelectMenu](/docs/components/select-menu), [InputMenu](/docs/components/input-menu) and [Listbox](/docs/components/listbox) components.
+::
+
 ## API
 
 ### Props
