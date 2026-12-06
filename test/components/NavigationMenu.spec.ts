@@ -197,4 +197,20 @@ describe('NavigationMenu', () => {
       items: [[{ label: 'foo', value: 'bar', custom: 'nice' }]]
     })).toEqualTypeOf<{ item: { label: string, value: string, custom: string }, index: number, active: boolean, ui: NavigationMenu['ui'] }>()
   })
+
+  it('keeps the label accessible when collapsed', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, {
+      props: {
+        orientation: 'vertical',
+        collapsed: true,
+        items: [{ label: 'Documentation', icon: 'i-lucide-book-open' }]
+      }
+    })
+
+    const label = wrapper.find('[data-slot="linkLabel"]')
+
+    expect(label.text()).toBe('Documentation')
+    expect(label.classes()).toContain('sr-only')
+    expect(label.classes()).not.toContain('hidden')
+  })
 })
