@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Pranešimas',
       viewport: 'Pranešimai ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Įkeliama',
+      pending: 'Įkeliama'
     }
   }
 })

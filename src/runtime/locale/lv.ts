@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Paziņojums',
       viewport: 'Paziņojumi ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Ielādē',
+      pending: 'Ielādē'
     }
   }
 })

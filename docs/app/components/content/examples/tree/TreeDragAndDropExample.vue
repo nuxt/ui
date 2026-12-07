@@ -4,34 +4,38 @@ import { useSortable } from '@vueuse/integrations/useSortable'
 
 const items = shallowRef<TreeItem[]>([
   {
+    value: 'app',
     label: 'app/',
-    defaultExpanded: true,
     children: [
       {
+        value: 'app/composables',
         label: 'composables/',
         children: [
-          { label: 'useAuth.ts', icon: 'i-vscode-icons-file-type-typescript' },
-          { label: 'useUser.ts', icon: 'i-vscode-icons-file-type-typescript' }
+          { value: 'app/composables/useAuth.ts', label: 'useAuth.ts', icon: 'i-vscode-icons-file-type-typescript' },
+          { value: 'app/composables/useUser.ts', label: 'useUser.ts', icon: 'i-vscode-icons-file-type-typescript' }
         ]
       },
       {
+        value: 'app/components',
         label: 'components/',
-        defaultExpanded: true,
         children: [
-          { label: 'Card.vue', icon: 'i-vscode-icons-file-type-vue' },
-          { label: 'Button.vue', icon: 'i-vscode-icons-file-type-vue' }
+          { value: 'app/components/Card.vue', label: 'Card.vue', icon: 'i-vscode-icons-file-type-vue' },
+          { value: 'app/components/Button.vue', label: 'Button.vue', icon: 'i-vscode-icons-file-type-vue' }
         ]
       }
     ]
   },
-  { label: 'app.vue', icon: 'i-vscode-icons-file-type-vue' },
-  { label: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt' }
+  { value: 'app.vue', label: 'app.vue', icon: 'i-vscode-icons-file-type-vue' },
+  { value: 'nuxt.config.ts', label: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt' }
 ])
 
-function flatten(items: TreeItem[], parent = items): { item: TreeItem, parent: TreeItem[], index: number }[] {
-  return items.flatMap((item, index) => [
-    { item, parent, index },
-    ...(item.children?.length && item.defaultExpanded ? flatten(item.children, item.children) : [])
+const expanded = ref(['app', 'app/components'])
+
+// The rows as they show, each with the list it belongs to and its place in it
+function flatten(list: TreeItem[]): { item: TreeItem, parent: TreeItem[], index: number }[] {
+  return list.flatMap((item, index) => [
+    { item, parent: list, index },
+    ...(item.children?.length && expanded.value.includes(item.value) ? flatten(item.children) : [])
   ])
 }
 
@@ -47,17 +51,17 @@ function moveItem(oldIndex: number, newIndex: number) {
   const [moved] = source.parent.splice(source.index, 1)
   if (!moved) return
 
-  const updatedFlat = flatten(items.value)
-  const updatedTarget = updatedFlat.find(({ item }) => item === target.item)
+  const updatedTarget = flatten(items.value).find(({ item }) => item === target.item)
   if (!updatedTarget) return
 
   const insertIndex = oldIndex < newIndex ? updatedTarget.index + 1 : updatedTarget.index
   updatedTarget.parent.splice(insertIndex, 0, moved)
+  triggerRef(items)
 }
 
-const tree = useTemplateRef<HTMLElement>('tree')
+const container = useTemplateRef('container')
 
-useSortable(tree, items, {
+useSortable(() => container.value?.querySelector<HTMLElement>('[data-slot="tree"]') ?? null, items, {
   animation: 150,
   ghostClass: 'opacity-50',
   onUpdate: (e: any) => moveItem(e.oldIndex, e.newIndex)
@@ -65,5 +69,7 @@ useSortable(tree, items, {
 </script>
 
 <template>
-  <UTree ref="tree" :nested="false" :unmount-on-hide="false" :items="items" />
+  <div ref="container">
+    <UTree v-model:expanded="expanded" :nested="false" :items="items" aria-label="Files" />
+  </div>
 </template>

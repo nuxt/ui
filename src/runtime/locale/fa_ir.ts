@@ -267,6 +267,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'اعلان',
       viewport: 'اعلان‌ها ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'در حال بارگذاری',
+      pending: 'در حال بارگذاری'
     }
   }
 })

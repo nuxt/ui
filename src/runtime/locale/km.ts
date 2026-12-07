@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'ការជូនដំណឹង',
       viewport: 'ការជូនដំណឹង ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'កំពុងផ្ទុក',
+      pending: 'កំពុងផ្ទុក'
     }
   }
 })

@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Thông báo',
       viewport: 'Thông báo ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Đang tải',
+      pending: 'Đang tải'
     }
   }
 })

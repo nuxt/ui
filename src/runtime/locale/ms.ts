@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Pemberitahuan',
       viewport: 'Pemberitahuan ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Memuatkan',
+      pending: 'Memuatkan'
     }
   }
 })

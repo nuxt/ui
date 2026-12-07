@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Teavitus',
       viewport: 'Teavitused ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Laadimine',
+      pending: 'Laadimine'
     }
   }
 })

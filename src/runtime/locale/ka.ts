@@ -268,6 +268,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'შეტყობინება',
       viewport: 'შეტყობინებები ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Იტვირთება',
+      pending: 'Იტვირთება'
     }
   }
 })

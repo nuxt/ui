@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Bildirishnoma',
       viewport: 'Bildirishnomalar ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Yuklanmoqda',
+      pending: 'Yuklanmoqda'
     }
   }
 })

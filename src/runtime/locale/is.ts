@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Tilkynning',
       viewport: 'Tilkynningar ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Hleður',
+      pending: 'Hleður'
     }
   }
 })

@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Avisering',
       viewport: 'Aviseringar ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Laddar',
+      pending: 'Laddar'
     }
   }
 })

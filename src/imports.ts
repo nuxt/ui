@@ -16,6 +16,7 @@ export const publicComposables: Record<string, string[]> = {
   createSwitchController: ['createSwitchController'],
   createTabsController: ['createTabsController'],
   createTooltipController: ['createTooltipController'],
+  createTreeController: ['createTreeController'],
   defineLocale: ['defineLocale', 'extendLocale'],
   defineShortcuts: ['defineShortcuts', 'extractShortcuts'],
   useComponentTheme: ['useComponentTheme'],

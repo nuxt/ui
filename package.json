@@ -106,6 +106,10 @@
       "types": "./dist/runtime/parts/tooltip.d.ts",
       "import": "./dist/runtime/parts/tooltip.js"
     },
+    "./tree": {
+      "types": "./dist/runtime/parts/tree.d.ts",
+      "import": "./dist/runtime/parts/tree.js"
+    },
     "./utils": {
       "types": "./dist/runtime/utils/index.d.ts",
       "import": "./dist/runtime/utils/index.js"
@@ -192,6 +196,9 @@
       ],
       "tooltip": [
         "./dist/runtime/parts/tooltip.d.ts"
+      ],
+      "tree": [
+        "./dist/runtime/parts/tree.d.ts"
       ],
       "utils": [
         "./dist/runtime/utils/index.d.ts"

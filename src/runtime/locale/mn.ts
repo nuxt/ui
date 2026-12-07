@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Мэдэгдэл',
       viewport: 'Мэдэгдлүүд ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Ачаалж байна',
+      pending: 'Ачаалж байна'
     }
   }
 })

@@ -267,6 +267,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'ئۇقتۇرۇش',
       viewport: 'ئۇقتۇرۇشلار ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'يۈكلىنىۋاتىدۇ',
+      pending: 'يۈكلىنىۋاتىدۇ'
     }
   }
 })

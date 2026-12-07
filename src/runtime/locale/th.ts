@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'การแจ้งเตือน',
       viewport: 'การแจ้งเตือน ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'กำลังโหลด',
+      pending: 'กำลังโหลด'
     }
   }
 })

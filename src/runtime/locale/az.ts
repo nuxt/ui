@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Bildiriş',
       viewport: 'Bildirişlər ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Yüklənir',
+      pending: 'Yüklənir'
     }
   }
 })

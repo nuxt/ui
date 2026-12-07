@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'ການແຈ້ງເຕືອນ',
       viewport: 'ການແຈ້ງເຕືອນ ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'ກຳລັງໂຫຼດ',
+      pending: 'ກຳລັງໂຫຼດ'
     }
   }
 })

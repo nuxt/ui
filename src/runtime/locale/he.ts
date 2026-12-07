@@ -267,6 +267,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'התראה',
       viewport: 'התראות ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'טוען',
+      pending: 'טוען'
     }
   }
 })

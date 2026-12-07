@@ -271,6 +271,13 @@ export type Messages = {
     label: string
     viewport: string
   }
+  tree: {
+    collapsed: string
+    expanded: string
+    loadFailed: string
+    loading: string
+    pending: string
+  }
 }
 
 export type Direction = 'ltr' | 'rtl'

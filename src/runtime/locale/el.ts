@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Ειδοποίηση',
       viewport: 'Ειδοποιήσεις ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Φόρτωση',
+      pending: 'Φόρτωση'
     }
   }
 })

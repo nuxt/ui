@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'বিজ্ঞপ্তি',
       viewport: 'বিজ্ঞপ্তিসমূহ ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'লোড হচ্ছে',
+      pending: 'লোড হচ্ছে'
     }
   }
 })

@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Огоҳинома',
       viewport: 'Огоҳиномаҳо ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Боргирӣ',
+      pending: 'Боргирӣ'
     }
   }
 })

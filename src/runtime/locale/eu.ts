@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Jakinarazpena',
       viewport: 'Jakinarazpenak ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Kargatzen',
+      pending: 'Kargatzen'
     }
   }
 })

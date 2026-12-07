@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Értesítés',
       viewport: 'Értesítések ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Betöltés',
+      pending: 'Betöltés'
     }
   }
 })

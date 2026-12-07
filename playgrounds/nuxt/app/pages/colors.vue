@@ -148,8 +148,8 @@ const navigationMenuItems = [[{
 // Tree
 const treeColors = Object.keys(treeTheme.variants.color)
 const treeItems = [
-  { label: 'app.vue', icon: 'i-vscode-icons-file-type-vue' },
-  { label: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt' }
+  { value: 'app.vue', label: 'app.vue', icon: 'i-vscode-icons-file-type-vue' },
+  { value: 'nuxt.config.ts', label: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt' }
 ] satisfies TreeItem[]
 
 // PageCard
@@ -760,7 +760,7 @@ const codeColors = buttonColors
             tree
           </div>
           <div v-for="color in treeColors" :key="`tree-${color}`" class="flex justify-center w-40">
-            <UTree :items="treeItems" :default-value="treeItems[0]" :color="(color as any)" />
+            <UTree :items="treeItems" :default-value="treeItems[0]!.value" aria-label="Files" :color="(color as any)" />
           </div>
         </div>
       </div>

@@ -266,6 +266,13 @@ export default defineLocale<Messages>({
     toaster: {
       label: 'Varsel',
       viewport: 'Varsler ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Laster inn',
+      pending: 'Laster inn'
     }
   }
 })
