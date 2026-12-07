@@ -177,7 +177,7 @@ export default defineTheme({
       indicator: 'hidden',
       highlight: true,
       class: {
-        item: 'not-has-disabled:not-has-aria-disabled:border-accent not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-accent'
+        item: 'not-has-disabled:border-accent not-has-disabled:has-data-[state=checked]:border-accent'
       }
     }
   ],
