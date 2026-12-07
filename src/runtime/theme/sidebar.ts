@@ -15,7 +15,7 @@ export default defineTheme({
     close: '-my-(--ui-control-py) -me-(--ui-control-py)',
     body: 'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4',
     footer: 'flex items-center gap-1.5 overflow-hidden p-4',
-    rail: 'absolute inset-y-0 z-20 hidden w-4 after:absolute after:inset-y-0 after:left-1/2 after:w-px hover:after:bg-(--ui-border-strong) after:transition-colors'
+    rail: 'absolute inset-y-0 z-20 hidden w-4 after:absolute after:inset-y-0 after:left-1/2 after:w-px hover:after:bg-border-strong after:transition-colors'
   },
   variants: {
     // A header with only the close keeps it on the title line but drops its divider and bottom padding
