@@ -6,7 +6,7 @@ import { NEUTRAL_COLORS, THEME_STUDIO_VIEWS } from '../utils/theme/studio'
 // every docs page, which would put the exporter in the entry chunk.
 import { docToSettings, isDefaultTheme, styleComponents, styleTokens, DEFAULT_COLORS, SHADES, nearestShade } from '../utils/theme/engine/types'
 import { presets, tintedNeutralBase } from '../utils/theme/engine/presets'
-import { CHART_ALIASES, CHART_COLORS, CHART_SERIES } from '../utils/theme/engine/extras'
+import { CHART_ALIASES, CHART_COLORS, CHART_SERIES, TINT_LEVELS } from '../utils/theme/engine/extras'
 import { generatePalette, applyPaletteEffects, isDefaultEffects, parseCssColor } from '../utils/theme/engine/palette'
 import { sectionFingerprint, stableStringify, mergeSection, canonicalTokenShades, canonicalTokenOpacities, ALL_SECTION_KEYS, SECTION_GROUPS } from '../utils/theme/engine/sections'
 import type { SectionKey, ThemeDoc, ThemePreset, PaletteCurveParams, PaletteEffects, StoredPaletteParams, PalettePin, StyleOptions, Shade, ShadeStop, ColorAlias, TokenRamp, VariantGroup, DefaultVariant } from '../utils/theme/engine'
@@ -366,7 +366,7 @@ export function useThemeStudio() {
     // random one fails contrast.
     const layout: NonNullable<ThemeDoc['layout']> = {}
     if (Math.random() < 0.25) layout.density = pick(['compact', 'comfortable'] as const)
-    if (Math.random() < 0.2) layout.tint = pick(['subtle', 'vivid'] as const)
+    if (Math.random() < 0.2) layout.tint = { ...TINT_LEVELS[pick(['subtle', 'vivid'] as const)] }
     if (Math.random() < 0.15) layout.gutter = pick([16, 32])
     if (Math.random() < 0.1) layout.containerWidth = pick([1152, 1440])
     if (Math.random() < 0.1) layout.headerHeight = pick([56, 72])

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { upperFirst } from 'scule'
-import { SHADE_LADDER, SURFACE_GROUPS, TINTS } from '../../../utils/theme/engine'
-import type { Tint } from '../../../utils/theme/engine/extras'
+import { SHADE_LADDER, SURFACE_GROUPS, TINT_ROLES } from '../../../utils/theme/engine'
+import type { WritableComputedRef } from 'vue'
+import type { TintRole } from '../../../utils/theme/engine/extras'
 import { keepPanels, paletteShade, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
@@ -49,14 +49,23 @@ const swatches = computed(() => Object.fromEntries(opacitySections.map(section =
 
 const { layout, setLayout } = useTheme()
 
-const tintItems = TINTS.map(value => ({ label: upperFirst(value), value, defaultTag: value === 'default' }))
-
 // The opacity of every color's fills and borders, the `soft`, `subtle` and
-// `outline` variants: one choice writes the five roles of the six colors
-const tint = computed({
-  get: (): Tint => layout.value.tint ?? 'default',
-  set: (value: Tint) => setLayout({ ...layout.value, tint: value === 'default' ? undefined : value })
-})
+// `outline` variants, one slider per role for the six colors at once. Back on
+// the library's recipe, the role leaves the layout
+const tintRows: Array<{ role: TintRole, label: string }> = [
+  { role: 'bg-soft', label: 'Soft' },
+  { role: 'bg-strong', label: 'Strong' },
+  { role: 'border-default', label: 'Border' },
+  { role: 'border-strong', label: 'Ring' }
+]
+const tint = Object.fromEntries(tintRows.map(({ role }) => [role, computed({
+  get: () => layout.value.tint?.[role] ?? TINT_ROLES[role],
+  set: (value: number) => {
+    const next = { ...layout.value.tint, [role]: value }
+    if (value === TINT_ROLES[role]) Reflect.deleteProperty(next, role)
+    setLayout({ ...layout.value, tint: Object.keys(next).length ? next : undefined })
+  }
+})])) as Record<TintRole, WritableComputedRef<number>>
 
 const open = ref(false)
 const dirty = groupDirtyFlags.surfaces
@@ -105,14 +114,18 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
       </ThemeStudioSection>
 
       <ThemeStudioSection label="Colors" section-key="tint">
-        <ThemeStudioRow
-          v-model="tint"
-          control="select"
-          label="Tint"
-          :control-icon="studioIcons.layers"
-          :items="tintItems"
-          aria-label="Tint of the color fills and borders"
-        />
+        <div class="flex flex-col gap-2">
+          <ThemeStudioRow
+            v-for="row in tintRows"
+            :key="row.role"
+            v-model="tint[row.role].value"
+            control="slider"
+            :label="row.label"
+            :max="100"
+            unit="%"
+            :aria-label="`${row.label} of the colors`"
+          />
+        </div>
       </ThemeStudioSection>
     </template>
   </UPopover>
