@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Κλείσιμο'
     },
+    alertDialog: {
+      cancel: 'Ακύρωση',
+      confirm: 'Συνέχεια',
+      pending: 'Φόρτωση'
+    },
     authForm: {
       hidePassword: 'Απόκρυψη κωδικού',
       showPassword: 'Εμφάνιση κωδικού',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Άνοιγμα πλευρικής μπάρας'
     },
     drawer: {
-      close: 'Κλείσιμο'
+      close: 'Κλείσιμο',
+      pending: 'Φόρτωση',
+      resize: 'Αλλαγή μεγέθους'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'φόρτωση'
-    },
-    slideover: {
-      close: 'Κλείσιμο'
     },
     slider: {
       max: 'Μέγιστο',

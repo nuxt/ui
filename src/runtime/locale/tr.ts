@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Kapat'
     },
+    alertDialog: {
+      cancel: 'İptal',
+      confirm: 'Devam et',
+      pending: 'Yükleniyor'
+    },
     authForm: {
       hidePassword: 'Şifreyi gizle',
       showPassword: 'Şifreyi göster',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Kenar çubuğunu aç'
     },
     drawer: {
-      close: 'Kapat'
+      close: 'Kapat',
+      pending: 'Yükleniyor',
+      resize: 'Yeniden boyutlandır'
     },
     editorEmojiMenu: {
       label: 'Emojiler'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'yükleniyor'
-    },
-    slideover: {
-      close: 'Kapat'
     },
     slider: {
       max: 'Maksimum',

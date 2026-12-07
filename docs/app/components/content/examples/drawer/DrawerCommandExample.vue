@@ -24,7 +24,7 @@ function onOpen() {
 </script>
 
 <template>
-  <UDrawer :handle="false" @update:open="onOpen">
+  <UDrawer @update:open="onOpen">
     <UButton
       label="Search users..."
       color="neutral"

@@ -2,6 +2,11 @@ export type Messages = {
   alert: {
     close: string
   }
+  alertDialog: {
+    cancel: string
+    confirm: string
+    pending: string
+  }
   authForm: {
     hidePassword: string
     showPassword: string
@@ -119,6 +124,8 @@ export type Messages = {
   }
   drawer: {
     close: string
+    pending: string
+    resize: string
   }
   editorEmojiMenu: {
     label: string
@@ -247,9 +254,6 @@ export type Messages = {
   }
   skeleton: {
     label: string
-  }
-  slideover: {
-    close: string
   }
   slider: {
     max: string

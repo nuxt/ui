@@ -56,7 +56,6 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
       const detected = await detectUsedComponents([fixtureUsing(`<U${component} />`)], 'U', componentDir)
 
       expect(detected).toContain('Dialog')
-      expect(detected).toContain('Slideover')
       expect(detected).toContain('Drawer')
     }
   })

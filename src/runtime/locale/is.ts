@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Loka'
     },
+    alertDialog: {
+      cancel: 'Hætta við',
+      confirm: 'Áfram',
+      pending: 'Hleður'
+    },
     authForm: {
       hidePassword: 'Fela lykilorð',
       showPassword: 'Sýna lykilorð',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Opna hliðarstiku'
     },
     drawer: {
-      close: 'Loka'
+      close: 'Loka',
+      pending: 'Hleður',
+      resize: 'Breyta stærð'
     },
     editorEmojiMenu: {
       label: 'Tjáknmyndir'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'hleður'
-    },
-    slideover: {
-      close: 'Loka'
     },
     slider: {
       max: 'Hámark',

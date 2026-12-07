@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Бастан'
     },
+    alertDialog: {
+      cancel: 'Бекор кардан',
+      confirm: 'Идома додан',
+      pending: 'Боргирӣ'
+    },
     authForm: {
       hidePassword: 'Пинҳон кардани парол',
       showPassword: 'Намоиши парол',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Кушодан'
     },
     drawer: {
-      close: 'Бастан'
+      close: 'Бастан',
+      pending: 'Боргирӣ',
+      resize: 'Тағйири андоза'
     },
     editorEmojiMenu: {
       label: 'Эмодзиҳо'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'боргирӣ'
-    },
-    slideover: {
-      close: 'Бастан'
     },
     slider: {
       max: 'Ҳадди аксар',

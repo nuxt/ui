@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { LazySlideoverProgrammaticComponentExample } from '#components'
+import { LazyDrawerProgrammaticComponentExample } from '#components'
 
 const count = ref(0)
 
 const toast = useToast()
 const overlay = useOverlay()
 
-const slideover = overlay.create(LazySlideoverProgrammaticComponentExample)
+const drawer = overlay.create(LazyDrawerProgrammaticComponentExample)
 
 async function open() {
-  const instance = slideover.open({
+  const instance = drawer.open({
     count: count.value
   })
 
@@ -21,11 +21,11 @@ async function open() {
     toast.add({
       title: `Success: ${shouldIncrement}`,
       color: 'success',
-      id: 'slideover-success'
+      id: 'drawer-success'
     })
 
     // Update the count
-    slideover.patch({
+    drawer.patch({
       count: count.value
     })
     return
@@ -34,7 +34,7 @@ async function open() {
   toast.add({
     title: `Dismissed: ${shouldIncrement}`,
     color: 'error',
-    id: 'slideover-dismiss'
+    id: 'drawer-dismiss'
   })
 }
 </script>

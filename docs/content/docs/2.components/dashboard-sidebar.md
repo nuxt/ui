@@ -193,7 +193,7 @@ class: '!p-0 !justify-end'
 
 ### Mode
 
-Use the `mode` prop to change the mode of the sidebar menu. Defaults to `slideover`.
+Use the `mode` prop to change the mode of the sidebar menu. Defaults to `drawer`, from the side of the sidebar.
 
 Use the `body` slot to fill the menu body (under the header) or the `content` slot to fill the entire menu.
 
@@ -215,7 +215,6 @@ options:
     default: 'drawer'
     items:
       - modal
-      - slideover
       - drawer
 props:
   class: 'w-full'

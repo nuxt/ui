@@ -1,18 +1,17 @@
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { Component, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/header'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
 import type { DialogProps } from './Dialog.vue'
-import type { SlideoverProps } from './Slideover.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type Header = ComponentConfig<typeof theme, AppConfig, 'header'>
 
-type HeaderMode = 'modal' | 'slideover' | 'drawer'
-type HeaderMenu<T> = T extends 'modal' ? DialogProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
+type HeaderMode = 'modal' | 'drawer'
+type HeaderMenu<T> = T extends 'modal' ? DialogProps : T extends 'drawer' ? DrawerProps : never
 
 export interface HeaderProps<T extends HeaderMode = HeaderMode> {
   /**
@@ -119,17 +118,19 @@ watch(() => route.fullPath, () => {
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-const { slideover: USlideover, modal: UDialog, drawer: UDrawer } = lazyOverlays
+const { modal: UDialog, drawer: UDrawer } = lazyOverlays
 
-const Menu = computed(() => ({
-  slideover: USlideover,
-  modal: UDialog,
-  drawer: UDrawer
-})[props.mode as HeaderMode])
+const Menu = computed(() => (props.mode === 'modal' ? UDialog : UDrawer) as Component)
 
-const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : {}) as HeaderMenu<T>)
+// The drawer comes from the end of the screen, against the edge
+const menuDefaults = { modal: { fullscreen: true, transition: false }, drawer: { side: 'right', inset: false, size: 'sm' } }
 
-const renderMenu = useLazyOverlay(() => open.value || (props.menu as SlideoverProps | undefined)?.unmountOnHide === false || !!(props.menu as DialogProps | undefined)?.content?.keepMounted, () => loadOverlay(props.mode as HeaderMode))
+const menuProps = toRef(() => defu(props.menu, {}, menuDefaults[props.mode as HeaderMode]) as HeaderMenu<T>)
+
+// A bottom or top sheet has no room for the header row
+const hasMenuHeader = computed(() => !['top', 'bottom'].includes((menuProps.value as DrawerProps).side ?? ''))
+
+const renderMenu = useLazyOverlay(() => open.value || !!props.menu?.content?.keepMounted, () => loadOverlay(props.mode === 'modal' ? 'modal' : 'drawer'))
 
 function toggleOpen() {
   open.value = !open.value
@@ -199,13 +200,13 @@ function toggleOpen() {
     :description="locale.messages.header?.description"
     v-bind="menuProps"
     :ui="{
-      [props.mode === 'modal' ? 'backdrop' : 'overlay']: ui.overlay({ class: props.ui?.overlay }),
+      backdrop: ui.overlay({ class: props.ui?.overlay }),
       content: ui.content({ class: props.ui?.content })
     }"
   >
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
-        <div v-if="props.mode !== 'drawer'" data-slot="header-header" :class="ui.header({ class: props.ui?.header })">
+        <div v-if="hasMenuHeader" data-slot="header-header" :class="ui.header({ class: props.ui?.header })">
           <ReuseLeftTemplate />
 
           <ReuseRightTemplate />

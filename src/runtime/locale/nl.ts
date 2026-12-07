@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sluiten'
     },
+    alertDialog: {
+      cancel: 'Annuleren',
+      confirm: 'Doorgaan',
+      pending: 'Laden'
+    },
     authForm: {
       hidePassword: 'Wachtwoord verbergen',
       showPassword: 'Wachtwoord tonen',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Zijbalk openen'
     },
     drawer: {
-      close: 'Sluiten'
+      close: 'Sluiten',
+      pending: 'Laden',
+      resize: 'Formaat wijzigen'
     },
     editorEmojiMenu: {
       label: 'Emoji\'s'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'laden'
-    },
-    slideover: {
-      close: 'Sluiten'
     },
     slider: {
       max: 'Maximum',

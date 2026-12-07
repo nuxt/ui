@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'ປິດ'
     },
+    alertDialog: {
+      cancel: 'ຍົກເລີກ',
+      confirm: 'ດຳເນີນການຕໍ່',
+      pending: 'ກຳລັງໂຫຼດ'
+    },
     authForm: {
       hidePassword: 'ເຊື່ອງລະຫັດຜ່ານ',
       showPassword: 'ສະແດງລະຫັດຜ່ານ',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'ເປີດແຖບດ້ານຂ້າງ'
     },
     drawer: {
-      close: 'ປິດ'
+      close: 'ປິດ',
+      pending: 'ກຳລັງໂຫຼດ',
+      resize: 'ປັບຂະໜາດ'
     },
     editorEmojiMenu: {
       label: 'ອີໂມຈິ'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'ກຳລັງໂຫຼດ'
-    },
-    slideover: {
-      close: 'ປິດ'
     },
     slider: {
       max: 'ສູງສຸດ',

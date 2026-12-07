@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Bezárás'
     },
+    alertDialog: {
+      cancel: 'Mégse',
+      confirm: 'Folytatás',
+      pending: 'Betöltés'
+    },
     authForm: {
       hidePassword: 'Jelszó elrejtése',
       showPassword: 'Jelszó megjelenítése',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Oldalsáv megnyitása'
     },
     drawer: {
-      close: 'Bezárás'
+      close: 'Bezárás',
+      pending: 'Betöltés',
+      resize: 'Átméretezés'
     },
     editorEmojiMenu: {
       label: 'Emojik'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'betöltés'
-    },
-    slideover: {
-      close: 'Bezárás'
     },
     slider: {
       max: 'Maximum',

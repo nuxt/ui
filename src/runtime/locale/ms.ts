@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Tutup'
     },
+    alertDialog: {
+      cancel: 'Batal',
+      confirm: 'Teruskan',
+      pending: 'Memuatkan'
+    },
     authForm: {
       hidePassword: 'Sembunyikan kata laluan',
       showPassword: 'Tunjukkan kata laluan',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Buka bar sisi'
     },
     drawer: {
-      close: 'Tutup'
+      close: 'Tutup',
+      pending: 'Memuatkan',
+      resize: 'Ubah saiz'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'memuatkan'
-    },
-    slideover: {
-      close: 'Tutup'
     },
     slider: {
       max: 'Maksimum',

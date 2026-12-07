@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'დახურვა'
     },
+    alertDialog: {
+      cancel: 'გაუქმება',
+      confirm: 'გაგრძელება',
+      pending: 'Იტვირთება'
+    },
     authForm: {
       hidePassword: 'პაროლის დამალვა',
       showPassword: 'პაროლის ჩვენება',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'გვერდითი ზოლის გახსნა'
     },
     drawer: {
-      close: 'დახურვა'
+      close: 'დახურვა',
+      pending: 'Იტვირთება',
+      resize: 'ზომის შეცვლა'
     },
     editorEmojiMenu: {
       label: 'ემოჯები'
@@ -245,9 +252,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'იტვირთება'
-    },
-    slideover: {
-      close: 'დახურვა'
     },
     slider: {
       max: 'მაქსიმუმი',

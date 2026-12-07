@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'סגור'
     },
+    alertDialog: {
+      cancel: 'ביטול',
+      confirm: 'המשך',
+      pending: 'טוען'
+    },
     authForm: {
       hidePassword: 'הסתר סיסמה',
       showPassword: 'הצג סיסמה',
@@ -122,7 +127,9 @@ export default defineLocale<Messages>({
       open: 'פתח סרגל צד'
     },
     drawer: {
-      close: 'סגור'
+      close: 'סגור',
+      pending: 'טוען',
+      resize: 'שינוי גודל'
     },
     editorEmojiMenu: {
       label: 'אמוג׳י'
@@ -244,9 +251,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'טוען'
-    },
-    slideover: {
-      close: 'סגור'
     },
     slider: {
       max: 'מקסימום',

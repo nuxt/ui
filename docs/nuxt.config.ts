@@ -107,6 +107,7 @@ export default defineNuxtConfig({
     '/docs/components/select-menu': { redirect: { to: '/docs/components/select', statusCode: 301 }, prerender: false },
     // Components renamed in v5
     '/docs/components/modal': { redirect: { to: '/docs/components/dialog', statusCode: 301 }, prerender: false },
+    '/docs/components/slideover': { redirect: { to: '/docs/components/drawer', statusCode: 301 }, prerender: false },
     '/docs/components/input-menu': { redirect: { to: '/docs/components/combobox', statusCode: 301 }, prerender: false },
     '/docs/components/command-palette': { redirect: { to: '/docs/components/command', statusCode: 301 }, prerender: false },
     '/docs/components/input-number': { redirect: { to: '/docs/components/number-input', statusCode: 301 }, prerender: false },
@@ -216,7 +217,7 @@ export default defineNuxtConfig({
     '/pro/components/dashboard-panel-handle': { redirect: { to: '/components/dashboard-resize-handle', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-section': { redirect: { to: '/components/page-card', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-sidebar-links': { redirect: { to: '/components/navigation-menu', statusCode: 301 }, prerender: false },
-    '/pro/components/dashboard-slideover': { redirect: { to: '/components/slideover', statusCode: 301 }, prerender: false },
+    '/pro/components/dashboard-slideover': { redirect: { to: '/components/drawer', statusCode: 301 }, prerender: false },
     '/pro/components/navigation-accordion': { redirect: { to: '/components/content-navigation', statusCode: 301 }, prerender: false },
     '/pro/components/navigation-links': { redirect: { to: '/components/content-navigation', statusCode: 301 }, prerender: false },
     '/pro/components/navigation-tree': { redirect: { to: '/components/content-navigation', statusCode: 301 }, prerender: false },

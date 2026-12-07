@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Mbyll'
     },
+    alertDialog: {
+      cancel: 'Anulo',
+      confirm: 'Vazhdo',
+      pending: 'Po ngarkohet'
+    },
     authForm: {
       hidePassword: 'Fshih fjalëkalimin',
       showPassword: 'Shfaq fjalëkalimin',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Hap panelin anësor'
     },
     drawer: {
-      close: 'Mbyll'
+      close: 'Mbyll',
+      pending: 'Po ngarkohet',
+      resize: 'Ndrysho madhësinë'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'po ngarkohet'
-    },
-    slideover: {
-      close: 'Mbyll'
     },
     slider: {
       max: 'Maksimumi',

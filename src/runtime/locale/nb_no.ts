@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Lukk'
     },
+    alertDialog: {
+      cancel: 'Avbryt',
+      confirm: 'Fortsett',
+      pending: 'Laster inn'
+    },
     authForm: {
       hidePassword: 'Skjul passord',
       showPassword: 'Vis passord',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Åpne sidepanel'
     },
     drawer: {
-      close: 'Lukk'
+      close: 'Lukk',
+      pending: 'Laster inn',
+      resize: 'Endre størrelse'
     },
     editorEmojiMenu: {
       label: 'Emojier'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'laster inn'
-    },
-    slideover: {
-      close: 'Lukk'
     },
     slider: {
       max: 'Maksimum',

@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Luk'
     },
+    alertDialog: {
+      cancel: 'Annuller',
+      confirm: 'Fortsæt',
+      pending: 'Indlæser'
+    },
     authForm: {
       hidePassword: 'Skjul adgangskode',
       showPassword: 'Vis adgangskode',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Åbn sidemenu'
     },
     drawer: {
-      close: 'Luk'
+      close: 'Luk',
+      pending: 'Indlæser',
+      resize: 'Tilpas størrelse'
     },
     editorEmojiMenu: {
       label: 'Emojis'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'indlæser'
-    },
-    slideover: {
-      close: 'Luk'
     },
     slider: {
       max: 'Maksimum',

@@ -5,7 +5,7 @@ description: 'A composable to programmatically control overlays.'
 
 ## Usage
 
-Use the auto-imported `useOverlay` composable to programmatically control [Dialog](/docs/components/dialog), [Slideover](/docs/components/slideover) and [Drawer](/docs/components/drawer) components.
+Use the auto-imported `useOverlay` composable to programmatically control [Dialog](/docs/components/dialog) and [Drawer](/docs/components/drawer) components.
 
 ::component-example
 ---
@@ -245,14 +245,14 @@ This example demonstrates how to manage multiple overlays and pass data between 
 
 ```vue
 <script setup lang="ts">
-import { ModalA, ModalB, SlideoverA } from '#components'
+import { ModalA, ModalB, DrawerA } from '#components'
 
 const overlay = useOverlay()
 
 // Create with default props
 const modalA = overlay.create(ModalA, { props: { title: 'Welcome' } })
 const modalB = overlay.create(ModalB)
-const slideoverA = overlay.create(SlideoverA)
+const drawerA = overlay.create(DrawerA)
 
 const openModalA = () => {
   // Open modalA, but override the title prop
@@ -263,8 +263,8 @@ const openModalB = async () => {
   // Open modalB, and wait for its result
   const input = await modalB.open()
 
-  // Pass the result from modalB to the slideover, and open it
-  slideoverA.open({ input })
+  // Pass the result from modalB to the drawer, and open it
+  drawerA.open({ input })
 }
 </script>
 
@@ -359,7 +359,7 @@ const handleDelete = async () => {
 
 ### Provide / Inject
 
-When opening overlays programmatically (modals, slideovers and so on), the overlay component can only access values provided on the app (`app.provide()`, plugins), not from a component. This is because `useOverlay` mounts its overlays itself, outside of the page.
+When opening overlays programmatically (dialogs, drawers and so on), the overlay component can only access values provided on the app (`app.provide()`, plugins), not from a component. This is because `useOverlay` mounts its overlays itself, outside of the page.
 
 As such, using `provide()` in pages or parent components isn't supported directly. To pass provided values to overlays, the recommended approach is to use props instead:
 

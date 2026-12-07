@@ -1,24 +1,23 @@
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { Component, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/dashboard-sidebar'
 import type { UseResizableProps } from '../composables/useResizable'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
 import type { DialogProps } from './Dialog.vue'
-import type { SlideoverProps } from './Slideover.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type DashboardSidebar = ComponentConfig<typeof theme, AppConfig, 'dashboardSidebar'>
 
-type DashboardSidebarMode = 'modal' | 'slideover' | 'drawer'
-type DashboardSidebarMenu<T> = T extends 'modal' ? DialogProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
+type DashboardSidebarMode = 'modal' | 'drawer'
+type DashboardSidebarMenu<T> = T extends 'modal' ? DialogProps : T extends 'drawer' ? DrawerProps : never
 
 export interface DashboardSidebarProps<T extends DashboardSidebarMode = DashboardSidebarMode> extends Pick<UseResizableProps, 'id' | 'side' | 'minSize' | 'maxSize' | 'defaultSize' | 'resizable' | 'collapsible' | 'collapsedSize'> {
   /**
    * The mode of the sidebar menu.
-   * @defaultValue 'slideover'
+   * @defaultValue 'drawer'
    */
   mode?: T
   /**
@@ -74,7 +73,7 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<DashboardSidebarProps<T>>(), {
   side: 'left',
-  mode: 'slideover' as never,
+  mode: 'drawer' as never,
   autoClose: true,
   toggle: true,
   toggleSide: 'left',
@@ -132,17 +131,16 @@ const ui = computed(() => tv(theme, overrides.value)({
   side: props.side
 }))
 
-const { slideover: USlideover, modal: UDialog, drawer: UDrawer } = lazyOverlays
+const { modal: UDialog, drawer: UDrawer } = lazyOverlays
 
-const Menu = computed(() => ({
-  slideover: USlideover,
-  modal: UDialog,
-  drawer: UDrawer
-})[props.mode as DashboardSidebarMode])
+const Menu = computed(() => (props.mode === 'modal' ? UDialog : UDrawer) as Component)
 
-const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : props.mode === 'slideover' ? { side: 'left' } : {}) as DashboardSidebarMenu<T>)
+const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : { side: props.side, inset: false, size: 'sm' }) as DashboardSidebarMenu<T>)
 
-const renderMenu = useLazyOverlay(() => open.value || (props.menu as SlideoverProps | undefined)?.unmountOnHide === false || !!(props.menu as DialogProps | undefined)?.content?.keepMounted, () => loadOverlay(props.mode as DashboardSidebarMode))
+// A bottom or top sheet has no room for the header row
+const hasMenuHeader = computed(() => !['top', 'bottom'].includes((menuProps.value as DrawerProps).side ?? ''))
+
+const renderMenu = useLazyOverlay(() => open.value || !!props.menu?.content?.keepMounted, () => loadOverlay(props.mode === 'modal' ? 'modal' : 'drawer'))
 
 function toggleOpen() {
   open.value = !open.value
@@ -210,18 +208,18 @@ function toggleOpen() {
     :description="locale.messages.dashboardSidebar?.description"
     v-bind="menuProps"
     :ui="{
-      [props.mode === 'modal' ? 'backdrop' : 'overlay']: ui.overlay({ class: props.ui?.overlay }),
+      backdrop: ui.overlay({ class: props.ui?.overlay }),
       content: ui.content({ class: props.ui?.content })
     }"
   >
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
-        <div v-if="!!slots.header || props.mode !== 'drawer'" data-slot="dashboard-sidebar-header" :class="ui.header({ class: props.ui?.header, menu: true })">
-          <ReuseToggleTemplate v-if="props.mode !== 'drawer' && props.toggleSide === 'left'" />
+        <div v-if="!!slots.header || hasMenuHeader" data-slot="dashboard-sidebar-header" :class="ui.header({ class: props.ui?.header, menu: true })">
+          <ReuseToggleTemplate v-if="hasMenuHeader && props.toggleSide === 'left'" />
 
           <slot name="header" :collapsed="false" :collapse="() => {}" />
 
-          <ReuseToggleTemplate v-if="props.mode !== 'drawer' && props.toggleSide === 'right'" />
+          <ReuseToggleTemplate v-if="hasMenuHeader && props.toggleSide === 'right'" />
         </div>
 
         <div data-slot="dashboard-sidebar-body" :class="ui.body({ class: props.ui?.body, menu: true })">

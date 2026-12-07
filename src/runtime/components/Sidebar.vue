@@ -1,20 +1,19 @@
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { Component, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/sidebar'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
 import type { IconProps } from './Icon.vue'
 import type { DialogProps } from './Dialog.vue'
-import type { SlideoverProps } from './Slideover.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type Sidebar = ComponentConfig<typeof theme, AppConfig, 'sidebar'>
 
 type SidebarState = 'expanded' | 'collapsed'
-type SidebarMode = 'modal' | 'slideover' | 'drawer'
-type SidebarMenu<T> = T extends 'modal' ? DialogProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
+type SidebarMode = 'modal' | 'drawer'
+type SidebarMenu<T> = T extends 'modal' ? DialogProps : T extends 'drawer' ? DrawerProps : never
 
 export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   /**
@@ -79,7 +78,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   breakpoint?: Sidebar['variants']['breakpoint']
   /**
    * The mode of the sidebar menu on mobile.
-   * @defaultValue 'slideover'
+   * @defaultValue 'drawer'
    */
   mode?: T
   /**
@@ -126,7 +125,7 @@ const _props = withDefaults(defineProps<SidebarProps<T>>(), {
   transition: true,
   rail: false,
   breakpoint: 'lg',
-  mode: 'slideover' as never
+  mode: 'drawer' as never
 })
 const slots = defineSlots<SidebarSlots>()
 
@@ -215,24 +214,20 @@ const ui = computed(() => tv(theme, overrides.value)({
   transition: props.transition
 }))
 
-const { slideover: USlideover, modal: UDialog, drawer: UDrawer } = lazyOverlays
+const { modal: UDialog, drawer: UDrawer } = lazyOverlays
 
-const Menu = computed(() => ({
-  slideover: USlideover,
-  modal: UDialog,
-  drawer: UDrawer
-})[props.mode as SidebarMode])
+const Menu = computed(() => (props.mode === 'modal' ? UDialog : UDrawer) as Component)
 
 const menuProps = toRef(() => defu(props.menu, {
   title: props.title,
   description: props.description,
   close: props.close,
   closeIcon: props.closeIcon
-}, props.mode === 'modal' ? { } : props.mode === 'slideover' ? { side: props.side, inset: props.variant === 'inset' } : {}) as SidebarMenu<T>)
+}, props.mode === 'modal' ? { } : { side: props.side, inset: props.variant === 'inset', size: 'sm' }) as SidebarMenu<T>)
 
-const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as SlideoverProps | undefined)?.unmountOnHide === false || !!(props.menu as DialogProps | undefined)?.content?.keepMounted, async () => {
+const renderMenu = useLazyOverlay(() => openMobile.value || !!props.menu?.content?.keepMounted, async () => {
   if (isMobile.value) {
-    await loadOverlay(props.mode as SidebarMode)
+    await loadOverlay(props.mode === 'modal' ? 'modal' : 'drawer')
   }
 })
 </script>

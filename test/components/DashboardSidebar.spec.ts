@@ -4,7 +4,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import DashboardGroup from '../../src/runtime/components/DashboardGroup.vue'
 import DashboardSidebar from '../../src/runtime/components/DashboardSidebar.vue'
-import Slideover from '../../src/runtime/components/Slideover.vue'
+import Drawer from '../../src/runtime/components/Drawer.vue'
 import { renderEach } from '../component-render'
 
 const DashboardWrapper = defineComponent({
@@ -35,12 +35,12 @@ describe('DashboardSidebar', () => {
       ['with resizable', { props: { resizable: true } }],
       ['with collapsedSize', { props: { collapsed: true, collapsedSize: 10 } }],
       ['with collapsible', { props: { collapsible: true } }],
-      ['with mode modal', { props: { open: true, mode: 'modal' as const, menu: { portal: false } } }],
-      ['with mode slideover', { props: { open: true, mode: 'slideover' as const, menu: { portal: false } } }],
-      ['with mode drawer', { props: { open: true, mode: 'drawer' as const, menu: { portal: false } } }],
-      ['without toggle', { props: { toggle: false, menu: { portal: false } } }],
-      ['with toggle', { props: { toggle: { color: 'primary' as const, variant: 'solid' as const }, menu: { portal: false } } }],
-      ['with toggleSide', { props: { open: true, toggleSide: 'right' as const, menu: { portal: false } } }],
+      ['with mode modal', { props: { open: true, mode: 'modal' as const } }],
+      ['with mode drawer from the bottom', { props: { open: true, mode: 'drawer' as const, menu: { side: 'bottom' as const } } }],
+      ['with mode drawer', { props: { open: true, mode: 'drawer' as const } }],
+      ['without toggle', { props: { toggle: false } }],
+      ['with toggle', { props: { toggle: { color: 'primary' as const, variant: 'solid' as const } } }],
+      ['with toggleSide', { props: { open: true, toggleSide: 'right' as const } }],
       ['with class', { props: { class: 'border-none' } }],
       ['with ui', { props: { ui: { body: 'py-4' } } }],
       // Slots
@@ -59,7 +59,7 @@ describe('DashboardSidebar', () => {
   )
 
   it('labels the menu dialog with the translated toggle label', async () => {
-    const wrapper = await mountSuspended(DashboardWrapper, { props: { open: true, menu: { portal: false } } })
+    const wrapper = await mountSuspended(DashboardWrapper, { props: { open: true } })
     await vi.dynamicImportSettled()
 
     const dialog = wrapper.find('[role="dialog"]')
@@ -71,9 +71,9 @@ describe('DashboardSidebar', () => {
   })
 
   it('mounts the menu once opened', async () => {
-    const wrapper = await mountSuspended(DashboardWrapper, { props: { menu: { portal: false } }, slots: { default: () => 'Default slot' } })
+    const wrapper = await mountSuspended(DashboardWrapper, { props: {}, slots: { default: () => 'Default slot' } })
 
-    expect(wrapper.findComponent(Slideover).exists()).toBe(false)
+    expect(wrapper.findComponent(Drawer).exists()).toBe(false)
 
     await wrapper.setProps({ open: true } as any)
     await vi.dynamicImportSettled()
@@ -81,8 +81,8 @@ describe('DashboardSidebar', () => {
     expect(wrapper.find('[role="dialog"]').text()).toContain('Default slot')
   })
 
-  it('mounts the menu before opening with `unmountOnHide: false`', async () => {
-    const wrapper = await mountSuspended(DashboardWrapper, { props: { menu: { portal: false, unmountOnHide: false } }, slots: { default: () => 'Default slot' } })
+  it('mounts the menu before opening with `content.keepMounted`', async () => {
+    const wrapper = await mountSuspended(DashboardWrapper, { props: { menu: { content: { keepMounted: true } } }, slots: { default: () => 'Default slot' } })
     await vi.dynamicImportSettled()
 
     expect(wrapper.find('[role="dialog"]').text()).toContain('Default slot')

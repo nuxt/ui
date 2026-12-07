@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'ปิด'
     },
+    alertDialog: {
+      cancel: 'ยกเลิก',
+      confirm: 'ดำเนินการต่อ',
+      pending: 'กำลังโหลด'
+    },
     authForm: {
       hidePassword: 'ซ่อนรหัสผ่าน',
       showPassword: 'แสดงรหัสผ่าน',
@@ -116,7 +121,9 @@ export default defineLocale<Messages>({
       open: 'เปิดแถบด้านข้าง'
     },
     drawer: {
-      close: 'ปิด'
+      close: 'ปิด',
+      pending: 'กำลังโหลด',
+      resize: 'ปรับขนาด'
     },
     editorEmojiMenu: {
       label: 'อีโมจิ'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'กำลังโหลด'
-    },
-    slideover: {
-      close: 'ปิด'
     },
     slider: {
       max: 'สูงสุด',

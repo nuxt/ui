@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Жабуу'
     },
+    alertDialog: {
+      cancel: 'Жокко чыгаруу',
+      confirm: 'Улантуу',
+      pending: 'Жүктөлүүдө'
+    },
     authForm: {
       hidePassword: 'Сырсөздү жашыруу',
       showPassword: 'Сырсөздү көрсөтүү',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Каптал тилкесин ачуу'
     },
     drawer: {
-      close: 'Жабуу'
+      close: 'Жабуу',
+      pending: 'Жүктөлүүдө',
+      resize: 'Өлчөмүн өзгөртүү'
     },
     editorEmojiMenu: {
       label: 'Эмодзилер'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'жүктөлүүдө'
-    },
-    slideover: {
-      close: 'Жабуу'
     },
     slider: {
       max: 'Максимум',

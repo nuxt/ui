@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'إغلاق'
     },
+    alertDialog: {
+      cancel: 'إلغاء',
+      confirm: 'متابعة',
+      pending: 'جارٍ التحميل'
+    },
     authForm: {
       hidePassword: 'إخفاء كلمة المرور',
       showPassword: 'إظهار كلمة المرور',
@@ -122,7 +127,9 @@ export default defineLocale<Messages>({
       open: 'فتح الشريط الجانبي'
     },
     drawer: {
-      close: 'إغلاق'
+      close: 'إغلاق',
+      pending: 'جارٍ التحميل',
+      resize: 'تغيير الحجم'
     },
     editorEmojiMenu: {
       label: 'الرموز التعبيرية'
@@ -244,9 +251,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'جارٍ التحميل'
-    },
-    slideover: {
-      close: 'إغلاق'
     },
     slider: {
       max: 'الحد الأقصى',

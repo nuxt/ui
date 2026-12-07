@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Închide'
     },
+    alertDialog: {
+      cancel: 'Anulează',
+      confirm: 'Continuă',
+      pending: 'Se încarcă'
+    },
     authForm: {
       hidePassword: 'Ascunde parola',
       showPassword: 'Arată parola',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Deschide bara laterală'
     },
     drawer: {
-      close: 'Închide'
+      close: 'Închide',
+      pending: 'Se încarcă',
+      resize: 'Redimensionează'
     },
     editorEmojiMenu: {
       label: 'Emoji-uri'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'se încarcă'
-    },
-    slideover: {
-      close: 'Închide'
     },
     slider: {
       max: 'Maxim',

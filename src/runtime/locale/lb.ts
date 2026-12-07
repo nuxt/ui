@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Zoumaachen'
     },
+    alertDialog: {
+      cancel: 'Ofbriechen',
+      confirm: 'Fortschécken',
+      pending: 'Lueden'
+    },
     authForm: {
       hidePassword: 'Passwuert verstoppen',
       showPassword: 'Passwuert uweisen',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Sidebar opmaachen'
     },
     drawer: {
-      close: 'Zoumaachen'
+      close: 'Zoumaachen',
+      pending: 'Lueden',
+      resize: 'Gréisst änneren'
     },
     editorEmojiMenu: {
       label: 'Emojien'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'Lueden'
-    },
-    slideover: {
-      close: 'Zoumaachen'
     },
     slider: {
       max: 'Maximum',

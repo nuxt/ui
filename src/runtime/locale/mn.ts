@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Хаах'
     },
+    alertDialog: {
+      cancel: 'Цуцлах',
+      confirm: 'Үргэлжлүүлэх',
+      pending: 'Ачаалж байна'
+    },
     authForm: {
       hidePassword: 'Нууц үгийг нуух',
       showPassword: 'Нууц үгийг харуулах',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Хажуугийн самбарыг нээх'
     },
     drawer: {
-      close: 'Хаах'
+      close: 'Хаах',
+      pending: 'Ачаалж байна',
+      resize: 'Хэмжээ өөрчлөх'
     },
     editorEmojiMenu: {
       label: 'Эможи'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'ачаалж байна'
-    },
-    slideover: {
-      close: 'Хаах'
     },
     slider: {
       max: 'Хамгийн их',

@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Yopish'
     },
+    alertDialog: {
+      cancel: 'Bekor qilish',
+      confirm: 'Davom etish',
+      pending: 'Yuklanmoqda'
+    },
     authForm: {
       hidePassword: 'Parolni yashirish',
       showPassword: 'Parolni koʻrsatish',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Yon panelni ochish'
     },
     drawer: {
-      close: 'Yopish'
+      close: 'Yopish',
+      pending: 'Yuklanmoqda',
+      resize: 'Oʻlchamini oʻzgartirish'
     },
     editorEmojiMenu: {
       label: 'Emojilar'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'yuklanmoqda'
-    },
-    slideover: {
-      close: 'Yopish'
     },
     slider: {
       max: 'Maksimum',

@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Đóng'
     },
+    alertDialog: {
+      cancel: 'Hủy',
+      confirm: 'Tiếp tục',
+      pending: 'Đang tải'
+    },
     authForm: {
       hidePassword: 'Ẩn mật khẩu',
       showPassword: 'Hiển thị mật khẩu',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Mở thanh bên'
     },
     drawer: {
-      close: 'Đóng'
+      close: 'Đóng',
+      pending: 'Đang tải',
+      resize: 'Đổi kích thước'
     },
     editorEmojiMenu: {
       label: 'Biểu tượng cảm xúc'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'đang tải'
-    },
-    slideover: {
-      close: 'Đóng'
     },
     slider: {
       max: 'Tối đa',

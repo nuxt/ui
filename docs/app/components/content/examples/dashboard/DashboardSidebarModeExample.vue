@@ -2,7 +2,7 @@
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 defineProps<{
-  mode: 'drawer' | 'slideover' | 'modal'
+  mode: 'drawer' | 'modal'
 }>()
 
 const items: NavigationMenuItem[] = [{

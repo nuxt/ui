@@ -3,7 +3,7 @@ const first = ref(false)
 const second = ref(false)
 const third = ref(false)
 
-const ui = { container: 'max-w-xl mx-auto', footer: 'flex-row justify-end' }
+const ui = { content: 'max-w-xl mx-auto', footer: 'justify-end' }
 </script>
 
 <template>

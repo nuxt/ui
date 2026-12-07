@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Aizvērt'
     },
+    alertDialog: {
+      cancel: 'Atcelt',
+      confirm: 'Turpināt',
+      pending: 'Ielādē'
+    },
     authForm: {
       hidePassword: 'Paslēpt paroli',
       showPassword: 'Rādīt paroli',
@@ -116,7 +121,9 @@ export default defineLocale<Messages>({
       open: 'Atvērt sānjoslu'
     },
     drawer: {
-      close: 'Aizvērt'
+      close: 'Aizvērt',
+      pending: 'Ielādē',
+      resize: 'Mainīt izmēru'
     },
     editorEmojiMenu: {
       label: 'Emocijzīmes'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'ielādē'
-    },
-    slideover: {
-      close: 'Aizvērt'
     },
     slider: {
       max: 'Maksimums',

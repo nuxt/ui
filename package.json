@@ -58,6 +58,10 @@
       "types": "./dist/runtime/parts/accordion.d.ts",
       "import": "./dist/runtime/parts/accordion.js"
     },
+    "./alert-dialog": {
+      "types": "./dist/runtime/parts/alert-dialog.d.ts",
+      "import": "./dist/runtime/parts/alert-dialog.js"
+    },
     "./autocomplete": {
       "types": "./dist/runtime/parts/autocomplete.d.ts",
       "import": "./dist/runtime/parts/autocomplete.js"
@@ -77,6 +81,10 @@
     "./dialog": {
       "types": "./dist/runtime/parts/dialog.d.ts",
       "import": "./dist/runtime/parts/dialog.js"
+    },
+    "./drawer": {
+      "types": "./dist/runtime/parts/drawer.d.ts",
+      "import": "./dist/runtime/parts/drawer.js"
     },
     "./listbox": {
       "types": "./dist/runtime/parts/listbox.d.ts",
@@ -161,6 +169,9 @@
       "accordion": [
         "./dist/runtime/parts/accordion.d.ts"
       ],
+      "alert-dialog": [
+        "./dist/runtime/parts/alert-dialog.d.ts"
+      ],
       "autocomplete": [
         "./dist/runtime/parts/autocomplete.d.ts"
       ],
@@ -175,6 +186,9 @@
       ],
       "dialog": [
         "./dist/runtime/parts/dialog.d.ts"
+      ],
+      "drawer": [
+        "./dist/runtime/parts/drawer.d.ts"
       ],
       "listbox": [
         "./dist/runtime/parts/listbox.d.ts"

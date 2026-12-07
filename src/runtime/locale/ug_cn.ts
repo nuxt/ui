@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'تاقاش'
     },
+    alertDialog: {
+      cancel: 'بىكار قىلىش',
+      confirm: 'دەۋام قىلىش',
+      pending: 'يۈكلىنىۋاتىدۇ'
+    },
     authForm: {
       hidePassword: 'پارولنى يوشۇرۇش',
       showPassword: 'پارولنى كۆرسىتىش',
@@ -122,7 +127,9 @@ export default defineLocale<Messages>({
       open: 'ئېچىش'
     },
     drawer: {
-      close: 'تاقاش'
+      close: 'تاقاش',
+      pending: 'يۈكلىنىۋاتىدۇ',
+      resize: 'چوڭلۇقىنى ئۆزگەرتىش'
     },
     editorEmojiMenu: {
       label: 'ئىموجىلار'
@@ -244,9 +251,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'يۈكلىنىۋاتىدۇ'
-    },
-    slideover: {
-      close: 'تاقاش'
     },
     slider: {
       max: 'ئەڭ چوڭ',

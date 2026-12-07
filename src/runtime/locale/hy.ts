@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Փակել'
     },
+    alertDialog: {
+      cancel: 'Չեղարկել',
+      confirm: 'Շարունակել',
+      pending: 'Բեռնում'
+    },
     authForm: {
       hidePassword: 'Թաքցնել գաղտնաբառը',
       showPassword: 'Ցույց տալ գաղտնաբառը',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Բացել կողային վահանակը'
     },
     drawer: {
-      close: 'Փակել'
+      close: 'Փակել',
+      pending: 'Բեռնում',
+      resize: 'Փոխել չափը'
     },
     editorEmojiMenu: {
       label: 'Էմոջիներ'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'բեռնում'
-    },
-    slideover: {
-      close: 'Փակել'
     },
     slider: {
       max: 'Առավելագույն',

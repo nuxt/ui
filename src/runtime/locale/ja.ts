@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: '閉じる'
     },
+    alertDialog: {
+      cancel: 'キャンセル',
+      confirm: '続ける',
+      pending: '読み込み中'
+    },
     authForm: {
       hidePassword: 'パスワードを隠す',
       showPassword: 'パスワードを表示',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'サイドバーを開く'
     },
     drawer: {
-      close: '閉じる'
+      close: '閉じる',
+      pending: '読み込み中',
+      resize: 'サイズを変更'
     },
     editorEmojiMenu: {
       label: '絵文字'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: '読み込み中'
-    },
-    slideover: {
-      close: '閉じる'
     },
     slider: {
       max: '最大',

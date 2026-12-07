@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'داخستن'
     },
+    alertDialog: {
+      cancel: 'هەڵوەشاندنەوە',
+      confirm: 'بەردەوام بە',
+      pending: 'بارکردن'
+    },
     authForm: {
       hidePassword: 'شاردنەوەی تێپەڕەوشە',
       showPassword: 'پیشاندانی تێپەڕەوشە',
@@ -122,7 +127,9 @@ export default defineLocale<Messages>({
       open: 'کردنەوەی لاتەنیشت'
     },
     drawer: {
-      close: 'داخستن'
+      close: 'داخستن',
+      pending: 'بارکردن',
+      resize: 'گۆڕینی قەبارە'
     },
     editorEmojiMenu: {
       label: 'ئیمۆجییەکان'
@@ -244,9 +251,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'بارکردن'
-    },
-    slideover: {
-      close: 'داخستن'
     },
     slider: {
       max: 'زۆرترین',

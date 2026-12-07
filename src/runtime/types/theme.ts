@@ -72,6 +72,7 @@ interface ThemeGlobalDefaults {
 export interface ThemeDefaults extends ThemeGlobalDefaults {
   accordion?: Partial<ComponentTypes.AccordionProps>
   alert?: Partial<ComponentTypes.AlertProps>
+  alertDialog?: Partial<ComponentTypes.AlertDialogProps>
   authForm?: Partial<ComponentTypes.AuthFormProps>
   autocomplete?: Partial<ComponentTypes.AutocompleteProps>
   avatar?: Partial<ComponentTypes.AvatarProps>
@@ -214,7 +215,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   separator?: Partial<ComponentTypes.SeparatorProps>
   sidebar?: Partial<ComponentTypes.SidebarProps>
   skeleton?: Partial<ComponentTypes.SkeletonProps>
-  slideover?: Partial<ComponentTypes.SlideoverProps>
   slider?: Partial<ComponentTypes.SliderProps>
   splitter?: Partial<ComponentTypes.SplitterProps>
   stepper?: Partial<ComponentTypes.StepperProps>

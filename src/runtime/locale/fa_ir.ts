@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'بستن'
     },
+    alertDialog: {
+      cancel: 'لغو',
+      confirm: 'ادامه',
+      pending: 'در حال بارگذاری'
+    },
     authForm: {
       hidePassword: 'پنهان کردن رمز عبور',
       showPassword: 'نمایش رمز عبور',
@@ -122,7 +127,9 @@ export default defineLocale<Messages>({
       open: 'باز کردن نوار کناری'
     },
     drawer: {
-      close: 'بستن'
+      close: 'بستن',
+      pending: 'در حال بارگذاری',
+      resize: 'تغییر اندازه'
     },
     editorEmojiMenu: {
       label: 'ایموجی‌ها'
@@ -244,9 +251,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'در حال بارگذاری'
-    },
-    slideover: {
-      close: 'بستن'
     },
     slider: {
       max: 'حداکثر',

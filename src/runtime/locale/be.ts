@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Закрыць'
     },
+    alertDialog: {
+      cancel: 'Скасаваць',
+      confirm: 'Працягнуць',
+      pending: 'Загрузка'
+    },
     authForm: {
       hidePassword: 'Схаваць пароль',
       showPassword: 'Паказаць пароль',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Адкрыць бакавую панэль'
     },
     drawer: {
-      close: 'Закрыць'
+      close: 'Закрыць',
+      pending: 'Загрузка',
+      resize: 'Змяніць памер'
     },
     editorEmojiMenu: {
       label: 'Эмодзі'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'загрузка'
-    },
-    slideover: {
-      close: 'Закрыць'
     },
     slider: {
       max: 'Максімум',

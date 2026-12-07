@@ -3,7 +3,7 @@ const open = ref(false)
 </script>
 
 <template>
-  <UDrawer v-model:open="open" title="Drawer with footer" description="This is useful when you want a form in a Drawer." :ui="{ container: 'max-w-xl mx-auto' }">
+  <UDrawer v-model:open="open" title="Drawer with footer" description="This is useful when you want a form in a Drawer." :ui="{ content: 'max-w-xl mx-auto', footer: 'justify-end' }">
     <UButton label="Open" color="neutral" variant="subtle" />
 
     <template #body>
@@ -11,8 +11,8 @@ const open = ref(false)
     </template>
 
     <template #footer>
-      <UButton label="Submit" color="neutral" class="justify-center" />
-      <UButton label="Cancel" color="neutral" variant="outline" class="justify-center" @click="open = false" />
+      <UButton label="Cancel" color="neutral" variant="outline" @click="open = false" />
+      <UButton label="Submit" color="neutral" />
     </template>
   </UDrawer>
 </template>

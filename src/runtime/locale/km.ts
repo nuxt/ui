@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'បិទ'
     },
+    alertDialog: {
+      cancel: 'បោះបង់',
+      confirm: 'បន្ត',
+      pending: 'កំពុងផ្ទុក'
+    },
     authForm: {
       hidePassword: 'លាក់ពាក្យសម្ងាត់',
       showPassword: 'បង្ហាញពាក្យសម្ងាត់',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'បើកបារចំហៀង'
     },
     drawer: {
-      close: 'បិទ'
+      close: 'បិទ',
+      pending: 'កំពុងផ្ទុក',
+      resize: 'ប្តូរទំហំ'
     },
     editorEmojiMenu: {
       label: 'អេម៉ូជិ'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'កំពុងផ្ទុក'
-    },
-    slideover: {
-      close: 'បិទ'
     },
     slider: {
       max: 'អតិបរមា',

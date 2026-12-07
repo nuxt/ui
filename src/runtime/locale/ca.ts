@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Tancar'
     },
+    alertDialog: {
+      cancel: 'Cancel·la',
+      confirm: 'Continuar',
+      pending: 'Carregant'
+    },
     authForm: {
       hidePassword: 'Amagar contrasenya',
       showPassword: 'Mostrar contrasenya',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Obrir barra lateral'
     },
     drawer: {
-      close: 'Tancar'
+      close: 'Tancar',
+      pending: 'Carregant',
+      resize: 'Canvia la mida'
     },
     editorEmojiMenu: {
       label: 'Emojis'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'carregant'
-    },
-    slideover: {
-      close: 'Tancar'
     },
     slider: {
       max: 'Màxim',

@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sulje'
     },
+    alertDialog: {
+      cancel: 'Peruuta',
+      confirm: 'Jatka',
+      pending: 'Ladataan'
+    },
     authForm: {
       hidePassword: 'Piilota salasana',
       showPassword: 'Näytä salasana',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Avaa sivupalkki'
     },
     drawer: {
-      close: 'Sulje'
+      close: 'Sulje',
+      pending: 'Ladataan',
+      resize: 'Muuta kokoa'
     },
     editorEmojiMenu: {
       label: 'Emojit'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'ladataan'
-    },
-    slideover: {
-      close: 'Sulje'
     },
     slider: {
       max: 'Maksimi',

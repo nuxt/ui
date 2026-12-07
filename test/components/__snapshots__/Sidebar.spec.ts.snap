@@ -385,7 +385,7 @@ exports[`Sidebar > renders with mode drawer correctly 1`] = `
 <!--v-if-->"
 `;
 
-exports[`Sidebar > renders with mode modal correctly 1`] = `
+exports[`Sidebar > renders with mode drawer from the bottom correctly 1`] = `
 "<!-- Non-collapsible: simple inline sidebar -->
 <!-- Collapsible: fixed sidebar with gap spacer + mobile menu -->
 <aside data-slot="sidebar" data-state="expanded" data-variant="sidebar" data-side="left" class="peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem] group/sidebar hidden lg:block">
@@ -404,7 +404,7 @@ exports[`Sidebar > renders with mode modal correctly 1`] = `
 <!--v-if-->"
 `;
 
-exports[`Sidebar > renders with mode slideover correctly 1`] = `
+exports[`Sidebar > renders with mode modal correctly 1`] = `
 "<!-- Non-collapsible: simple inline sidebar -->
 <!-- Collapsible: fixed sidebar with gap spacer + mobile menu -->
 <aside data-slot="sidebar" data-state="expanded" data-variant="sidebar" data-side="left" class="peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem] group/sidebar hidden lg:block">

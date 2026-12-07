@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: '닫기'
     },
+    alertDialog: {
+      cancel: '취소',
+      confirm: '계속',
+      pending: '로딩 중'
+    },
     authForm: {
       hidePassword: '비밀번호 숨기기',
       showPassword: '비밀번호 표시',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: '사이드바 열기'
     },
     drawer: {
-      close: '닫기'
+      close: '닫기',
+      pending: '로딩 중',
+      resize: '크기 조정'
     },
     editorEmojiMenu: {
       label: '이모지'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: '로딩 중'
-    },
-    slideover: {
-      close: '닫기'
     },
     slider: {
       max: '최대',

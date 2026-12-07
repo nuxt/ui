@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Stäng'
     },
+    alertDialog: {
+      cancel: 'Avbryt',
+      confirm: 'Fortsätt',
+      pending: 'Laddar'
+    },
     authForm: {
       hidePassword: 'Dölj lösenord',
       showPassword: 'Visa lösenord',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Öppna sidofältet'
     },
     drawer: {
-      close: 'Stäng'
+      close: 'Stäng',
+      pending: 'Laddar',
+      resize: 'Ändra storlek'
     },
     editorEmojiMenu: {
       label: 'Emojier'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'laddar'
-    },
-    slideover: {
-      close: 'Stäng'
     },
     slider: {
       max: 'Maximum',

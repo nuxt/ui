@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Fechar'
     },
+    alertDialog: {
+      cancel: 'Cancelar',
+      confirm: 'Continuar',
+      pending: 'A carregar'
+    },
     authForm: {
       hidePassword: 'Ocultar palavra-passe',
       showPassword: 'Mostrar palavra-passe',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Abrir barra lateral'
     },
     drawer: {
-      close: 'Fechar'
+      close: 'Fechar',
+      pending: 'A carregar',
+      resize: 'Redimensionar'
     },
     editorEmojiMenu: {
       label: 'Emojis'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'a carregar'
-    },
-    slideover: {
-      close: 'Fechar'
     },
     slider: {
       max: 'Máximo',

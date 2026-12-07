@@ -7,7 +7,7 @@ const emit = defineEmits(['close'])
 </script>
 
 <template>
-  <USlideover :description="`This slideover was opened programmatically ${count} times`">
+  <UDrawer side="right" :inset="false" title="Programmatic drawer" :description="`This drawer was opened programmatically ${count} times`" @open-change="(open: boolean) => !open && emit('close')">
     <template #body>
       <Placeholder class="h-full" />
     </template>
@@ -15,5 +15,5 @@ const emit = defineEmits(['close'])
     <template #footer>
       <UButton color="neutral" label="Close" @click="emit('close')" />
     </template>
-  </USlideover>
+  </UDrawer>
 </template>

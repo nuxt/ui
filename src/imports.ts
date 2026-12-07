@@ -2,12 +2,14 @@
 // Used by both the Nuxt module (`addImports`) and Vite plugin (`unplugin-auto-import`).
 export const publicComposables: Record<string, string[]> = {
   createAccordionController: ['createAccordionController'],
+  createAlertDialogController: ['createAlertDialogController', 'createConfirm'],
   createAutocompleteController: ['createAutocompleteController'],
   createCheckboxController: ['createCheckboxController'],
   createCheckboxGroupController: ['createCheckboxGroupController'],
   createComboboxController: ['createComboboxController'],
   createCommandController: ['createCommandController'],
   createDialogController: ['createDialogController'],
+  createDrawerController: ['createDrawerController'],
   createListboxController: ['createListboxController'],
   createMenuController: ['createMenuController'],
   createPopoverController: ['createPopoverController'],

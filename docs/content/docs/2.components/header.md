@@ -137,7 +137,6 @@ options:
     default: 'drawer'
     items:
       - modal
-      - slideover
       - drawer
 props:
   class: 'w-full'

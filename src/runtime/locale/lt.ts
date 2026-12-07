@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Uždaryti'
     },
+    alertDialog: {
+      cancel: 'Atšaukti',
+      confirm: 'Tęsti',
+      pending: 'Įkeliama'
+    },
     authForm: {
       hidePassword: 'Slėpti slaptažodį',
       showPassword: 'Rodyti slaptažodį',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Atidaryti šoninę juostą'
     },
     drawer: {
-      close: 'Uždaryti'
+      close: 'Uždaryti',
+      pending: 'Įkeliama',
+      resize: 'Keisti dydį'
     },
     editorEmojiMenu: {
       label: 'Jaustukai'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'įkeliama'
-    },
-    slideover: {
-      close: 'Uždaryti'
     },
     slider: {
       max: 'Maksimumas',

@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Itxi'
     },
+    alertDialog: {
+      cancel: 'Utzi',
+      confirm: 'Jarraitu',
+      pending: 'Kargatzen'
+    },
     authForm: {
       hidePassword: 'Pasahitza ezkutatu',
       showPassword: 'Pasahitza erakutsi',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Alboko barra zabaldu'
     },
     drawer: {
-      close: 'Itxi'
+      close: 'Itxi',
+      pending: 'Kargatzen',
+      resize: 'Aldatu tamaina'
     },
     editorEmojiMenu: {
       label: 'Emojiak'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'kargatzen'
-    },
-    slideover: {
-      close: 'Itxi'
     },
     slider: {
       max: 'Maximoa',

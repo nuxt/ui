@@ -1,63 +1,55 @@
 <script lang="ts">
-import type { VNode, InjectionKey, ComputedRef } from 'vue'
-import type { DrawerRootProps, DrawerRootEmits, DrawerOpenChangeDetails, DrawerContentProps, DrawerContentEmits } from 'reka-ui'
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { DialogOpenChangeDetails } from '@ui-sdk/vue/dialog'
+import type { DrawerOptions, DrawerController, DrawerTriggerProps, DrawerContentProps, DrawerContentState, DrawerOpenChangeReason, DrawerPayloadChangeReason, DrawerSnapPointChangeReason, DrawerDismissAttemptDetails, SnapPoint } from '@ui-sdk/vue/drawer'
 import theme from '../theme/drawer'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
-import type { EmitsToProps } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
+import type { PartTag } from '../utils/parts'
 
 type Drawer = ComponentConfig<typeof theme, AppConfig, 'drawer'>
 
-/** How many open drawers a nested drawer adds to the stack, and the size of the frontmost one. */
-interface DrawerStackEntry {
-  depth: number
-  width: number
-  height: number
-}
-const drawerStackInjectionKey: InjectionKey<Set<ComputedRef<DrawerStackEntry>>> = Symbol('nuxt-ui.drawer-stack')
-
-export interface DrawerProps extends Pick<DrawerRootProps, 'modal' | 'open' | 'defaultOpen' | 'snapPoints' | 'snapPoint' | 'defaultSnapPoint' | 'snapToSequentialPoints'> {
+export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controller' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt' | 'onSnapPointChange'> {
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
+   * The element each part should render as, like `{ title: 'h3' }`.
+   * @defaultValue { title: 'h2', description: 'p' }
    */
-  as?: any
+  as?: { title?: PartTag, description?: PartTag }
   title?: string
   description?: string
+  /** Opens, closes, moves and inspects the drawer from anywhere, and gives it a typed `payload`. Create one with `createDrawerController()`. */
+  controller?: DrawerController<P, any>
+  /** The trigger of the drawer: its keyboard `shortcut`, the `payload` it opens the drawer with, `disabled` and `focusableWhenDisabled`. */
+  trigger?: Omit<DrawerTriggerProps, 'controller'>
+  /** The content of the drawer: where focus goes when it opens and closes, `keepMounted` and its own `container`. */
+  content?: DrawerContentProps
   /**
-   * The side of the screen the drawer slides in from and is swiped back to.
-   * @defaultValue 'bottom'
+   * Render a backdrop behind the drawer. Defaults to `true` for a `modal` drawer, and to `false` with `modal` set to `'trap-focus'` or `false`, where the page stays clickable.
    */
-  side?: 'top' | 'right' | 'bottom' | 'left'
+  backdrop?: boolean
   /**
-   * Whether to inset the drawer from the edges.
+   * Whether to inset the drawer from the edges of the screen.
    * @defaultValue true
    */
   inset?: boolean
-  /** The content of the drawer. */
-  content?: Omit<DrawerContentProps, 'as' | 'asChild' | 'forceMount'> & Partial<EmitsToProps<DrawerContentEmits>>
   /**
-   * Render an overlay behind the drawer.
-   * @defaultValue true
-   */
-  overlay?: boolean
-  /**
-   * Render a handle on the drawer.
+   * Render a handle on the drawer. With more than one snap point, it's a button that moves the drawer between them.
    * @defaultValue false
    */
   handle?: boolean
   /**
-   * Render the drawer in a portal.
-   * @defaultValue true
+   * How wide the drawer grows from the `left` or the `right`.
+   * @defaultValue 'md'
    */
-  portal?: boolean | string | HTMLElement
+  size?: Drawer['variants']['size']
   /**
    * Display a close button to dismiss the drawer.
    * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
-   * @defaultValue false
+   * @defaultValue true
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
@@ -66,254 +58,198 @@ export interface DrawerProps extends Pick<DrawerRootProps, 'modal' | 'open' | 'd
    * @IconifyIcon
    */
   closeIcon?: IconProps['name']
-  /**
-   * When `false`, the drawer will not close when clicking outside, pressing escape, or swiping.
-   * @defaultValue true
-   */
-  dismissible?: boolean
   class?: any
   ui?: Drawer['slots']
 }
 
-export interface DrawerEmits extends DrawerRootEmits {
-  'close:prevent': []
-  'after:enter': []
-  'after:leave': []
+export interface DrawerEmits<P = unknown> {
+  'update:open': [open: boolean]
+  'openChange': [open: boolean, details: DialogOpenChangeDetails<DrawerOpenChangeReason>]
+  'openChangeComplete': [open: boolean]
+  'payloadChange': [payload: P, details: ChangeDetails<DrawerPayloadChangeReason>]
+  'dismissAttempt': [details: DrawerDismissAttemptDetails]
+  'update:snapPoint': [snapPoint: SnapPoint]
+  'snapPointChange': [snapPoint: SnapPoint, details: ChangeDetails<DrawerSnapPointChangeReason>]
 }
 
-export interface DrawerSlots {
-  default?(props?: {}): VNode[]
-  content?(props?: {}): VNode[]
-  header?(props?: {}): VNode[]
-  title?(props?: {}): VNode[]
-  description?(props?: {}): VNode[]
-  actions?(props?: {}): VNode[]
+export interface DrawerSlotProps<P = unknown> {
+  /** Closes the drawer. A string is reported as `returnValue` in `@open-change` and by the controller's `open()`. */
+  close: (returnValue?: unknown) => void
+  /** The state of the content: `open`, `modal`, `nested`, `nestedOpen`, `stack`, `payload`, `pending`, `snapPoint`, `expanded`, `dragging`, `side` and `interactive`. */
+  state: DrawerContentState<P>
+}
+
+export interface DrawerSlots<P = unknown> {
+  default?(props: { open: boolean }): VNode[]
+  content?(props: DrawerSlotProps<P>): VNode[]
+  header?(props: DrawerSlotProps<P>): VNode[]
+  title?(props: Pick<DrawerSlotProps<P>, 'state'>): VNode[]
+  description?(props: Pick<DrawerSlotProps<P>, 'state'>): VNode[]
+  actions?(props: Pick<DrawerSlotProps<P>, 'state'>): VNode[]
   close?(props: { ui: Drawer['ui'] }): VNode[]
-  body?(props?: {}): VNode[]
-  footer?(props?: {}): VNode[]
+  body?(props: DrawerSlotProps<P>): VNode[]
+  footer?(props: DrawerSlotProps<P>): VNode[]
 }
 </script>
 
-<script setup lang="ts">
-import { computed, inject, onBeforeUnmount, provide, ref, shallowReactive, toRef, useTemplateRef, watch } from 'vue'
-import { DrawerRoot, DrawerTrigger, DrawerPortal, DrawerOverlay, DrawerContent, DrawerTitle, DrawerDescription, DrawerHandle, DrawerClose, VisuallyHidden } from 'reka-ui'
-import { useForwardProps } from '../composables/useForwardProps'
-import { useResizeObserver } from '@vueuse/core'
+<script setup lang="ts" generic="P = unknown">
+import { Comment, Fragment, Text, computed } from 'vue'
+import { drawer } from '@ui-sdk/core/drawer'
+import { Drawer as DrawerRoot, DrawerTrigger, DrawerBackdrop, DrawerContent, DrawerHandle, DrawerTitle as Title, DrawerDescription as Description, DrawerClose, createDrawerController } from '@ui-sdk/vue/drawer'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { useLocale } from '../composables/useLocale'
-import { usePortal } from '../composables/usePortal'
-import { pointerDownOutside } from '../utils/overlay'
+import { usePartsAs } from '../utils/parts'
+import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 
-const _props = withDefaults(defineProps<DrawerProps>(), {
-  side: 'bottom',
-  inset: true,
-  portal: true,
-  overlay: true,
-  modal: true,
-  dismissible: true
-})
-const emits = defineEmits<DrawerEmits>()
-const slots = defineSlots<DrawerSlots>()
+defineOptions({ inheritAttrs: false })
 
-const props = useComponentProps('drawer', _props, theme)
+const _props = withDefaults(defineProps<DrawerProps<P>>(), {
+  inset: true,
+  close: true
+})
+const emits = defineEmits<DrawerEmits<P>>()
+const slots = defineSlots<DrawerSlots<P>>()
+
+const props = useComponentProps<DrawerProps<P>>('drawer', _props, theme)
 
 const { t } = useLocale()
 const appConfig = useThemeConfig() as Drawer['AppConfig']
 const overrides = useComponentOverrides((ui: Drawer['AppConfig']['ui']) => ui.drawer)
 
-const SWIPE_DIRECTION = { top: 'up', bottom: 'down', left: 'left', right: 'right' } as const
-const swipeDirection = computed(() => SWIPE_DIRECTION[props.side])
+const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'modal', 'dismissible', 'closeOnOutsidePress', 'persistentElements', 'container', 'debug', 'snapPoints', 'snapPoint', 'defaultSnapPoint', 'side', 'modalAbove', 'driver', 'expandOnScroll', 'physics', 'themeColor', 'preventEdgeSwipe'], emits)
 
-// reka-ui's `--nested-drawers` only counts one level and clears once the nested drawer
-// has left, so the stack is counted here and flips as soon as a nested drawer closes.
-const isOpen = ref(props.open ?? props.defaultOpen ?? false)
-watch(() => props.open, (value) => {
-  if (value !== undefined) {
-    isOpen.value = value
-  }
-})
+// The content typed by the controller's payload, which its state hands to the slots
+const DrawerContentOf = DrawerContent<P>
 
-// A swipe closes without a DOM event, so `dismissible` is checked on the close reason.
-const ALLOWED_CLOSE_REASONS = new Set(['close-press', 'trigger-press'])
-function onOpenChange(value: boolean, details: DrawerOpenChangeDetails) {
-  if (!value && !props.dismissible && !ALLOWED_CLOSE_REASONS.has(details.reason ?? '')) {
-    details.cancel()
-    emits('close:prevent')
-    return
-  }
+// The parts whose element `as` can change, ready-made for their own element
+const { title: DrawerTitle, description: DrawerDescription } = usePartsAs(drawer, () => props.as, { title: ['h2', Title], description: ['p', Description] })
 
-  // eslint-disable-next-line vue/require-explicit-emits -- `update:open` is declared via `DrawerEmits extends DrawerRootEmits`, which the rule doesn't resolve through
-  emits('update:open', value, details)
-  if (!details.isCanceled && props.open === undefined) {
-    isOpen.value = value
-  }
+// The slots close the drawer through its controller, the caller's or our own
+// eslint-disable-next-line vue/no-dupe-keys
+const controller = (props.controller ?? createDrawerController()) as DrawerController<P, any>
+
+// A button's `@click` hands its event over, only a string is a return value
+// eslint-disable-next-line vue/no-dupe-keys
+function close(returnValue?: unknown) {
+  controller.close({ reason: 'close-press', returnValue: typeof returnValue === 'string' ? returnValue : undefined })
 }
 
-const nestedStack = shallowReactive(new Set<ComputedRef<DrawerStackEntry>>())
-provide(drawerStackInjectionKey, nestedStack)
-const frontmost = computed(() => [...nestedStack].reduce<DrawerStackEntry>((deepest, entry) => entry.value.depth > deepest.depth ? entry.value : deepest, { depth: 0, width: 0, height: 0 }))
-const stack = computed(() => frontmost.value.depth)
-
-// A stacked top or bottom drawer collapses to the frontmost height, so its own height is
-// only measured while nothing is open above it.
-const contentRef = useTemplateRef<InstanceType<typeof DrawerContent>>('contentRef')
-const size = ref({ width: 0, height: 0 })
-// `$el` isn't reactive and is a comment node while closed, so `isOpen` re-runs the target.
-useResizeObserver(() => isOpen.value && contentRef.value?.$el?.nodeType === 1 ? contentRef.value.$el : undefined, ([entry]) => {
-  const el = entry?.target as HTMLElement | undefined
-  if (!el) {
-    return
-  }
-  size.value = { width: el.offsetWidth, height: stack.value > 0 ? size.value.height : el.offsetHeight }
-}, { box: 'border-box' })
-// The observer doesn't fire if the drawer comes back to the same size it was stacked at.
-watch(stack, (value) => {
-  const el = contentRef.value?.$el
-  if (value === 0 && el?.nodeType === 1) {
-    size.value = { width: el.offsetWidth, height: el.offsetHeight }
-  }
-}, { flush: 'post' })
-
-const parentStack = inject(drawerStackInjectionKey, undefined)
-const stackEntry = computed<DrawerStackEntry>(() => {
-  if (!isOpen.value) {
-    return { depth: 0, width: 0, height: 0 }
-  }
-  return { ...(stack.value > 0 ? frontmost.value : size.value), depth: stack.value + 1 }
-})
-parentStack?.add(stackEntry)
-onBeforeUnmount(() => parentStack?.delete(stackEntry))
-
-const stackStyle = computed(() => stack.value > 0
-  ? { '--drawer-stack': stack.value, '--drawer-own-width': `${size.value.width}px`, '--drawer-stack-width': `${frontmost.value.width}px`, '--drawer-stack-height': `${frontmost.value.height}px` }
-  : undefined)
-
-const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'modal', 'snapPoints', 'snapPoint', 'defaultSnapPoint', 'snapToSequentialPoints'])
-
-function onSnapPointChange(value: NonNullable<DrawerRootProps['snapPoint']> | null) {
-  // eslint-disable-next-line vue/require-explicit-emits -- declared via `DrawerEmits extends DrawerRootEmits`, which the rule doesn't resolve through
-  emits('update:snapPoint', value)
+// A part binds to the element its slot renders, a bare text gets the part's own button
+function hasElement(nodes: VNode[] | undefined): boolean {
+  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
 }
 
-function onOpenComplete(value: boolean) {
-  // eslint-disable-next-line vue/require-explicit-emits -- declared via `DrawerEmits extends DrawerRootEmits`, which the rule doesn't resolve through
-  emits('update:openComplete', value)
-  if (value) {
-    emits('after:enter')
-  } else {
-    emits('after:leave')
-  }
-}
+// Functions and not computeds: slots aren't reactive in production, so they read them on each render
+const hasTitle = () => !!(props.title || slots.title)
+const hasDescription = () => !!(props.description || slots.description)
+const hasClose = () => !!(props.close || slots.close)
 
-const portalProps = usePortal(toRef(() => props.portal))
-const contentProps = toRef(() => props.content)
-const contentEvents = { pointerDownOutside }
+// A snap point other than `content` needs the drawer as large as it can be, since a snap point can't make it larger
+const sizedSnapPoints = computed(() => (props.snapPoints ?? []).filter(point => point !== 'content'))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
-  side: props.side,
   inset: props.inset,
-  snapPoints: props.snapPoints && props.snapPoints.length > 0
+  snapPoints: sizedSnapPoints.value.length > 0,
+  size: props.size
 }))
+
+defineExpose({
+  /** The controller of the drawer: `open({ payload })`, `close({ returnValue })`, `toggle()`, `isOpen()`, `getPayload()`, `focus()`, `getSnapPoint()` and `setSnapPoint()`. */
+  controller
+})
 </script>
 
 <template>
-  <DrawerRoot
-    v-bind="rootProps"
-    :swipe-direction="swipeDirection"
-    @update:open="onOpenChange"
-    @update:open-complete="onOpenComplete"
-    @update:snap-point="onSnapPointChange"
-  >
-    <DrawerTrigger v-if="!!slots.default" as-child :class="props.class">
-      <slot />
+  <DrawerRoot v-bind="rootProps" :controller="controller" :pending-announcement="props.pendingAnnouncement ?? t('drawer.pending')">
+    <DrawerTrigger v-if="!!slots.default" v-bind="props.trigger">
+      <template #render="{ props: triggerProps, state }">
+        <component :is="hasElement(slots.default({ open: state.open })) ? Slot : 'button'" v-bind="triggerProps" :class="props.class">
+          <slot :open="state.open" />
+        </component>
+      </template>
     </DrawerTrigger>
 
-    <DrawerPortal v-bind="portalProps">
-      <FieldGroupReset>
-        <DrawerOverlay v-if="props.overlay" data-slot="drawer-overlay" :class="ui.overlay({ class: props.ui?.overlay })" />
+    <DrawerBackdrop v-if="props.backdrop ?? (props.modal ?? true) === true" :class="ui.backdrop({ class: props.ui?.backdrop })" />
 
-        <DrawerContent
-          ref="contentRef"
-          data-slot="drawer-content"
-          :data-stacked="stack > 0 ? '' : undefined"
-          :style="stackStyle"
-          :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })"
-          v-bind="contentProps"
-          v-on="contentEvents"
-        >
-          <DrawerHandle v-if="props.handle" data-slot="drawer-handle" :class="ui.handle({ class: props.ui?.handle })" />
+    <FieldGroupReset>
+      <DrawerContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="drawer-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
+        <template v-if="props.handle">
+          <DrawerHandle v-if="(props.snapPoints?.length ?? 0) > 1" :aria-label="t('drawer.resize')" :class="ui.handle({ class: props.ui?.handle })" />
+          <div v-else data-slot="drawer-handle" aria-hidden="true" :class="ui.handle({ class: props.ui?.handle })" />
+        </template>
 
-          <VisuallyHidden v-if="(!props.title && !slots.title) || (!props.description && !slots.description) || !!slots.content">
-            <DrawerTitle v-if="!props.title && !slots.title" />
-            <DrawerTitle v-else-if="!!slots.content">
-              <slot name="title">
-                {{ props.title }}
-              </slot>
-            </DrawerTitle>
+        <template v-if="!!slots.content">
+          <DrawerTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title, content: true })" data-slot="drawer-title">
+            <slot name="title" :state="state">
+              {{ props.title }}
+            </slot>
+          </DrawerTitle>
 
-            <DrawerDescription v-if="!props.description && !slots.description" />
-            <DrawerDescription v-else-if="!!slots.content">
-              <slot name="description">
-                {{ props.description }}
-              </slot>
-            </DrawerDescription>
-          </VisuallyHidden>
+          <DrawerDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description, content: true })" data-slot="drawer-description">
+            <slot name="description" :state="state">
+              {{ props.description }}
+            </slot>
+          </DrawerDescription>
 
-          <slot name="content">
-            <div data-slot="drawer-container" :class="ui.container({ class: props.ui?.container })">
-              <div v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.actions" data-slot="drawer-header" :class="ui.header({ class: props.ui?.header })">
-                <slot name="header">
-                  <div v-if="props.title || !!slots.title || props.description || !!slots.description" data-slot="drawer-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-                    <DrawerTitle v-if="props.title || !!slots.title" data-slot="drawer-title" :class="ui.title({ class: props.ui?.title })">
-                      <slot name="title">
-                        {{ props.title }}
-                      </slot>
-                    </DrawerTitle>
+          <slot name="content" :close="close" :state="state" />
+        </template>
 
-                    <DrawerDescription v-if="props.description || !!slots.description" data-slot="drawer-description" :class="ui.description({ class: props.ui?.description })">
-                      <slot name="description">
-                        {{ props.description }}
-                      </slot>
-                    </DrawerDescription>
-                  </div>
+        <template v-else>
+          <div v-if="!!slots.header || hasTitle() || hasDescription() || !!slots.actions || hasClose()" data-slot="drawer-header" :class="ui.header({ class: props.ui?.header, title: !!slots.header || hasTitle() || hasDescription() || !!slots.actions })">
+            <slot name="header" :close="close" :state="state">
+              <div v-if="hasTitle() || hasDescription()" data-slot="drawer-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
+                <DrawerTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title })" data-slot="drawer-title">
+                  <slot name="title" :state="state">
+                    {{ props.title }}
+                  </slot>
+                </DrawerTitle>
 
-                  <div v-if="!!slots.actions || props.close || !!slots.close" data-slot="drawer-actions" :class="ui.actions({ class: props.ui?.actions })">
-                    <slot name="actions" />
+                <DrawerDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description })" data-slot="drawer-description">
+                  <slot name="description" :state="state">
+                    {{ props.description }}
+                  </slot>
+                </DrawerDescription>
+              </div>
 
-                    <DrawerClose v-if="props.close || !!slots.close" as-child>
+              <div v-if="!!slots.actions || hasClose()" data-slot="drawer-actions" :class="ui.actions({ class: props.ui?.actions })">
+                <slot name="actions" :state="state" />
+
+                <DrawerClose v-if="hasClose()">
+                  <template #render="{ props: closeProps }">
+                    <component :is="!slots.close || hasElement(slots.close({ ui })) ? Slot : 'button'" v-bind="closeProps">
                       <slot name="close" :ui="ui">
                         <UButton
-                          v-if="props.close"
                           :icon="props.closeIcon || appConfig.ui.icons.close"
                           color="neutral"
                           variant="ghost"
                           size="xs"
                           :aria-label="t('drawer.close')"
-                          v-bind="(typeof props.close === 'object' ? props.close : {})"
                           data-slot="drawer-close"
+                          v-bind="typeof props.close === 'object' ? props.close : {}"
                           :class="ui.close({ class: props.ui?.close })"
                         />
                       </slot>
-                    </DrawerClose>
-                  </div>
-                </slot>
+                    </component>
+                  </template>
+                </DrawerClose>
               </div>
+            </slot>
+          </div>
 
-              <div v-if="!!slots.body" data-slot="drawer-body" :class="ui.body({ class: props.ui?.body })">
-                <slot name="body" />
-              </div>
+          <div v-if="!!slots.body" data-slot="drawer-body" :class="ui.body({ class: props.ui?.body })">
+            <slot name="body" :close="close" :state="state" />
+          </div>
 
-              <div v-if="!!slots.footer" data-slot="drawer-footer" :class="ui.footer({ class: props.ui?.footer })">
-                <slot name="footer" />
-              </div>
-            </div>
-          </slot>
-        </DrawerContent>
-      </FieldGroupReset>
-    </DrawerPortal>
+          <div v-if="!!slots.footer" data-slot="drawer-footer" :class="ui.footer({ class: props.ui?.footer })">
+            <slot name="footer" :close="close" :state="state" />
+          </div>
+        </template>
+      </DrawerContentOf>
+    </FieldGroupReset>
   </DrawerRoot>
 </template>

@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'بند کریں'
     },
+    alertDialog: {
+      cancel: 'منسوخ کریں',
+      confirm: 'جاری رکھیں',
+      pending: 'لوڈ ہو رہا ہے'
+    },
     authForm: {
       hidePassword: 'پاس ورڈ چھپائیں',
       showPassword: 'پاس ورڈ دکھائیں',
@@ -122,7 +127,9 @@ export default defineLocale<Messages>({
       open: 'سائیڈ بار کھولیں'
     },
     drawer: {
-      close: 'بند کریں'
+      close: 'بند کریں',
+      pending: 'لوڈ ہو رہا ہے',
+      resize: 'سائز تبدیل کریں'
     },
     editorEmojiMenu: {
       label: 'ایموجیز'
@@ -244,9 +251,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'لوڈ ہو رہا ہے'
-    },
-    slideover: {
-      close: 'بند کریں'
     },
     slider: {
       max: 'زیادہ سے زیادہ',

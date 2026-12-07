@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sulge'
     },
+    alertDialog: {
+      cancel: 'Tühista',
+      confirm: 'Jätka',
+      pending: 'Laadimine'
+    },
     authForm: {
       hidePassword: 'Peida parool',
       showPassword: 'Näita parooli',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Ava külgriba'
     },
     drawer: {
-      close: 'Sulge'
+      close: 'Sulge',
+      pending: 'Laadimine',
+      resize: 'Muuda suurust'
     },
     editorEmojiMenu: {
       label: 'Emojid'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'laadimine'
-    },
-    slideover: {
-      close: 'Sulge'
     },
     slider: {
       max: 'Maksimum',

@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Bağla'
     },
+    alertDialog: {
+      cancel: 'Ləğv et',
+      confirm: 'Davam et',
+      pending: 'Yüklənir'
+    },
     authForm: {
       hidePassword: 'Şifrəni gizlət',
       showPassword: 'Şifrəni göstər',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Yan paneli aç'
     },
     drawer: {
-      close: 'Bağla'
+      close: 'Bağla',
+      pending: 'Yüklənir',
+      resize: 'Ölçünü dəyiş'
     },
     editorEmojiMenu: {
       label: 'Emojilər'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'yüklənir'
-    },
-    slideover: {
-      close: 'Bağla'
     },
     slider: {
       max: 'Maksimum',

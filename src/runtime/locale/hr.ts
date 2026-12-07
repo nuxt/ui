@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Zatvori'
     },
+    alertDialog: {
+      cancel: 'Odustani',
+      confirm: 'Nastavi',
+      pending: 'Učitavanje'
+    },
     authForm: {
       hidePassword: 'Sakrij lozinku',
       showPassword: 'Prikaži lozinku',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Otvori bočnu traku'
     },
     drawer: {
-      close: 'Zatvori'
+      close: 'Zatvori',
+      pending: 'Učitavanje',
+      resize: 'Promijeni veličinu'
     },
     editorEmojiMenu: {
       label: 'Emojiji'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'učitavanje'
-    },
-    slideover: {
-      close: 'Zatvori'
     },
     slider: {
       max: 'Maksimum',

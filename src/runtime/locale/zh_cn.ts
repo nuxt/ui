@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: '关闭'
     },
+    alertDialog: {
+      cancel: '取消',
+      confirm: '继续',
+      pending: '加载中'
+    },
     authForm: {
       hidePassword: '隐藏密码',
       showPassword: '显示密码',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: '打开侧边栏'
     },
     drawer: {
-      close: '关闭'
+      close: '关闭',
+      pending: '加载中',
+      resize: '调整大小'
     },
     editorEmojiMenu: {
       label: '表情符号'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: '加载中'
-    },
-    slideover: {
-      close: '关闭'
     },
     slider: {
       max: '最大值',

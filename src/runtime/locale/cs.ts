@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Zavřít'
     },
+    alertDialog: {
+      cancel: 'Zrušit',
+      confirm: 'Pokračovat',
+      pending: 'Načítání'
+    },
     authForm: {
       hidePassword: 'Skrýt heslo',
       showPassword: 'Zobrazit heslo',
@@ -121,7 +126,9 @@ export default defineLocale<Messages>({
       open: 'Otevřít postranní panel'
     },
     drawer: {
-      close: 'Zavřít'
+      close: 'Zavřít',
+      pending: 'Načítání',
+      resize: 'Změnit velikost'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -243,9 +250,6 @@ export default defineLocale<Messages>({
     },
     skeleton: {
       label: 'načítání'
-    },
-    slideover: {
-      close: 'Zavřít'
     },
     slider: {
       max: 'Maximum',

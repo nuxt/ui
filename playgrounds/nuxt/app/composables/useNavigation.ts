@@ -3,6 +3,7 @@ import { upperName } from '../utils'
 const components = [
   'accordion',
   'alert',
+  'alert-dialog',
   'auth-form',
   'autocomplete',
   'avatar',
@@ -82,7 +83,6 @@ const components = [
   'shortcuts',
   'sidebar',
   'skeleton',
-  'slideover',
   'slider',
   'splitter',
   'stepper',

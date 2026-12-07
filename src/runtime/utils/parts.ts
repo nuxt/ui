@@ -419,7 +419,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
       const ui = useSlots(slot)
       const { forwarded, overrides } = split(attrs)
 
-      return h(elements[slot] as Component, { 'data-slot': `${name}-${kebab(slot)}`, ...forwarded, 'class': ui.value[slot]!({ ...overrides, class: attrs.class }) }, slots)
+      return h(elements[slot] as Component, { 'data-slot': `${kebab(name)}-${kebab(slot)}`, ...forwarded, 'class': ui.value[slot]!({ ...overrides, class: attrs.class }) }, slots)
     }
     styled.displayName = `${pascal(name)}${pascal(slot)}`
     styled.inheritAttrs = false
