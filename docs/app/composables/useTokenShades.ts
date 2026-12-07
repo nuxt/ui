@@ -20,20 +20,30 @@ export function useTokenShades(alias: ColorAlias) {
   // override. Reset restores the BASELINE preset's shade, or deletes the entry
   // when the preset made no choice, a token's real default may not sit on the
   // ramp at all (--ui-bg-default is literally `white`).
-  // A token that follows another shows that one's shade until it is set.
+  // A token that follows another shows that one's shade until it is set, along
+  // the whole chain: muted text follows the text, which follows the color.
+  function followed(token: string | undefined, target: 'light' | 'dark'): ShadeStop | undefined {
+    const seen = new Set<string>()
+    while (token && !seen.has(token)) {
+      seen.add(token)
+      const value = style.value.tokenShades?.[token]?.[target]
+      if (value !== undefined) return value
+      token = TOKEN_SHADE_TARGETS.find(target => target.token === token)?.follows
+    }
+    return undefined
+  }
+
   function control(token: string, defaults: { light: ShadeStop, dark: ShadeStop }, target: 'light' | 'dark', follows?: string) {
     const model = computed({
       get: () => {
         const value = style.value.tokenShades?.[token]?.[target]
-          ?? (follows ? style.value.tokenShades?.[follows]?.[target] : undefined)
+          ?? followed(follows, target)
           ?? defaults[target]
         // an older theme's off-ladder stop reads indexOf -1, clamp so the
         // slider stays grabbable
         return Math.max(0, SHADE_LADDER.indexOf(value as ShadeStop))
       },
       set: (index: number) => {
-        // Picking the library default drops the override, so the theme doesn't turn dirty
-        if (!follows && baseline.value === undefined && SHADE_LADDER[index] === defaults[target]) return reset()
         setStyle({
           tokenShades: {
             ...style.value.tokenShades,
