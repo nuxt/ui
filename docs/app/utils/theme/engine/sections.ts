@@ -1,5 +1,5 @@
 import type { ThemeDoc, ShadeStop, StyleOptions } from './types'
-import { DEFAULT_COLORS, THEME_DEFAULTS, SEMANTIC_ALIASES, VARIANT_GROUPS, VARIANT_SUPPORT, styleTokens, TOKEN_SHADE_TARGETS, parseUiColorRef } from './types'
+import { DEFAULT_COLORS, THEME_DEFAULTS, SEMANTIC_ALIASES, VARIANT_GROUPS, VARIANT_SUPPORT, styleTokens, knownTokens, TOKEN_SHADE_TARGETS, TOKEN_OPACITY_TARGETS, parseUiColorRef, parseOpacityRef } from './types'
 import type { ThemeLayout } from './extras'
 import { normalizeExtras } from './extras'
 import { FONT_WEIGHT_DEFAULTS } from '../studio'
@@ -87,15 +87,35 @@ export function promotedShades(doc: ThemeDoc): Record<string, { light?: ShadeSto
   return promoted
 }
 
+/** The same promotion for the opacities, a token override of shade 400 at 20% counts as the slider at 20. */
+export function promotedOpacities(doc: ThemeDoc): Record<string, { light?: number, dark?: number }> {
+  const promoted: Record<string, { light?: number, dark?: number }> = {}
+  for (const target of TOKEN_OPACITY_TARGETS) {
+    // Per mode, and a raw token override counts even next to a slider value:
+    // docToSettings applies the token over the style, so the control shows it
+    const light = parseOpacityRef(doc.tokens?.light?.[target.token])
+    const dark = parseOpacityRef(doc.tokens?.dark?.[target.token])
+    if (light !== undefined || dark !== undefined) {
+      promoted[target.token] = { ...(light !== undefined ? { light } : {}), ...(dark !== undefined ? { dark } : {}) }
+    }
+  }
+  return promoted
+}
+
 function ownedTokens(doc: ThemeDoc, section: TokenSection) {
   // tokens the doc's own style treatment emits are DERIVED, a live doc
-  // carries them merged into tokens, a preset doc never does
-  const derived = styleTokens(doc.style ?? {})
+  // carries them merged into tokens, a preset doc never does. From the
+  // opacities as the sliders show them: a promoted border derives its
+  // overlay border too. Only the derived value: another one on the same
+  // token is an override of its own
+  const derived = styleTokens({ ...doc.style, tokenOpacities: canonicalTokenOpacities(doc) })
   const promoted = promotedShades(doc)
+  const promotedOpacity = promotedOpacities(doc)
   const pickMode = (mode: 'light' | 'dark') =>
     Object.fromEntries(Object.entries(doc.tokens?.[mode] ?? {})
-      .filter(([token]) => !(token in derived[mode])
+      .filter(([token, value]) => derived[mode][token] !== value
         && promoted[token]?.[mode] === undefined
+        && promotedOpacity[token]?.[mode] === undefined
         && tokenSection(token) === section))
   return { light: pickMode('light'), dark: pickMode('dark') }
 }
@@ -144,7 +164,7 @@ export function pickSection(doc: ThemeDoc, key: SectionKey): unknown {
         shades: ownedTokenShades(doc, key)
       }
     case 'surfaces':
-      return { tokens: ownedTokens(doc, key), shades: ownedTokenShades(doc, key) }
+      return { tokens: ownedTokens(doc, key), shades: ownedTokenShades(doc, key), opacities: canonicalTokenOpacities(doc) }
     // Explicit stock values count as absent throughout: setFontPrefs strips
     // them on apply while a preset doc may spell them out, and a raw
     // comparison would read dirty forever, jamming the toolbar reset.
@@ -213,10 +233,20 @@ export function sectionFingerprint(doc: ThemeDoc, key: SectionKey): string {
 
 /**
  * A doc's effective per-token shade choices: explicit style.tokenShades plus
- * ramp-shaped token overrides. Per-row shade resets restore THESE.
+ * ramp-shaped token overrides. Per-row shade resets restore THESE. A shade
+ * for a token the table no longer lists is dropped (knownTokens).
  */
 export function canonicalTokenShades(doc: ThemeDoc): Record<string, { light?: ShadeStop, dark?: ShadeStop }> {
-  return { ...promotedShades(doc), ...doc.style?.tokenShades }
+  return { ...promotedShades(doc), ...knownTokens(doc.style ?? {}).tokenShades }
+}
+
+/** The same for the opacities: explicit style.tokenOpacities plus the token overrides a slider can show. */
+export function canonicalTokenOpacities(doc: ThemeDoc): Record<string, { light?: number, dark?: number }> {
+  const promoted = promotedOpacities(doc)
+  const explicit = knownTokens(doc.style ?? {}).tokenOpacities ?? {}
+  // Merged per mode, the raw token wins where both name one, like it does when applied
+  return Object.fromEntries([...new Set([...Object.keys(promoted), ...Object.keys(explicit)])]
+    .map(token => [token, { ...explicit[token], ...promoted[token] }]))
 }
 
 /* --------------------------------------------------------------- merge -- */
@@ -243,7 +273,8 @@ function pruneEmpty(doc: ThemeDoc) {
     if (!Object.keys(doc.style.defaults).length) delete doc.style.defaults
   }
   if (doc.style?.tokenShades && !Object.keys(doc.style.tokenShades).length) delete doc.style.tokenShades
-  // last: the two prunes above can empty it
+  if (doc.style?.tokenOpacities && !Object.keys(doc.style.tokenOpacities).length) delete doc.style.tokenOpacities
+  // last: the prunes above can empty it
   if (doc.style && !Object.keys(doc.style).length) delete doc.style
 }
 
@@ -277,7 +308,7 @@ function mergeAlias(doc: ThemeDoc, base: ThemeDoc, name: keyof typeof DEFAULT_CO
   }
 }
 
-/** Swap a token section's tokens/token-shades for the base doc's. */
+/** Swap a token section's tokens, token shades and opacities for the base doc's. */
 function mergeColorExtras(doc: ThemeDoc, base: ThemeDoc, section: TokenSection) {
   for (const mode of ['light', 'dark'] as const) {
     const kept = Object.entries(doc.tokens?.[mode] ?? {}).filter(([token]) => tokenSection(token) !== section)
@@ -298,6 +329,15 @@ function mergeColorExtras(doc: ThemeDoc, base: ThemeDoc, section: TokenSection) 
     doc.style.tokenShades = mergedShades as StyleOptions['tokenShades']
   } else if (doc.style) {
     delete doc.style.tokenShades
+  }
+  const keptOpacities = Object.entries(doc.style?.tokenOpacities ?? {}).filter(([token]) => tokenSection(token) !== section)
+  const addedOpacities = Object.entries(base.style?.tokenOpacities ?? {}).filter(([token]) => tokenSection(token) === section)
+  const mergedOpacities = Object.fromEntries([...keptOpacities, ...addedOpacities])
+  if (Object.keys(mergedOpacities).length) {
+    doc.style ??= {}
+    doc.style.tokenOpacities = mergedOpacities as StyleOptions['tokenOpacities']
+  } else if (doc.style) {
+    delete doc.style.tokenOpacities
   }
 }
 

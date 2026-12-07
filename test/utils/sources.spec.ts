@@ -59,6 +59,28 @@ describe('package sources', () => {
     expect(css).toContain('.rounded-md')
     expect(css).not.toContain('.animate-pulse')
   })
+
+  // What covers other content paints the translucent fill over the page color
+  it('builds the opaque fills over the page color, the floating layer\'s inside one', async () => {
+    const css = await build({})
+
+    expect(css).toContain(`.bg-opaque-soft {
+    background-color: var(--ui-layer-bg-default, var(--ui-bg-default));
+    background-image: linear-gradient(var(--ui-bg-soft), var(--ui-bg-soft));`)
+    expect(css).toContain(`.bg-opaque-accent-soft {
+    background-color: var(--ui-layer-bg-default, var(--ui-bg-default));`)
+  })
+
+  it('keeps the opaque borders of a floating layer on itself and its arrow', async () => {
+    const css = await build({})
+
+    expect(css).toContain(`--ui-layer-bg-default: var(--ui-bg-overlay);
+    --ui-layer-border-default: var(--ui-overlay-border-default);
+    --ui-layer-border-strong: var(--ui-overlay-border-strong);
+    & > :not([data-slot$='-arrow'], :has(> [data-slot$='-arrow'])) {
+      --ui-layer-border-default: initial;
+      --ui-layer-border-strong: initial;`)
+  })
 })
 
 describe('colors plugin', () => {
@@ -157,7 +179,7 @@ describe('colors plugin', () => {
   it('gives an alias on a gray palette neutral\'s surface roles', async () => {
     const gray = await build({}, undefined, '@plugin "@nuxt/ui/colors" { primary: neutral 900 50; }')
     expect(gray).toContain(':root, :host, .light, .dark {')
-    expect(gray).toContain('--ui-primary-bg-soft: var(--ui-layer-bg-soft, var(--ui-bg-soft));')
+    expect(gray).toContain('--ui-primary-bg-soft: var(--ui-bg-soft);')
     // its strong text is `text-strong`, like neutral's
     expect(gray).toContain('--ui-primary-text-strong: var(--ui-text-strong);')
     // neutral's hover mixes the color itself, so primary's mixes primary
@@ -220,7 +242,7 @@ describe('colors plugin', () => {
     it('takes neutral\'s surface roles on a gray palette', async () => {
       const css = await build({}, undefined, plugin('tertiary: zinc;'))
 
-      expect(css).toContain('--ui-tertiary-bg-soft: var(--ui-layer-bg-soft, var(--ui-bg-soft));')
+      expect(css).toContain('--ui-tertiary-bg-soft: var(--ui-bg-soft);')
     })
 
     it('rejects a name that isn\'t one, or that a utility already has, and a missing palette', async () => {

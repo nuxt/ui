@@ -1,5 +1,5 @@
 import type { ThemeDoc, ThemeLayout, ThemeCharts, StoredPaletteParams, StyleOptions } from './engine'
-import { DEFAULT_COLORS, THEME_DEFAULTS } from './engine/types'
+import { DEFAULT_COLORS, THEME_DEFAULTS, knownTokens } from './engine/types'
 import { normalizeExtras } from './engine/extras'
 import { SAFE_NAME } from './sanitize'
 import { FONT_WEIGHT_DEFAULTS } from './studio'
@@ -155,6 +155,13 @@ export function readStoredTheme(): StoredTheme {
     const parsed = JSON.parse(raw)
     if (!parsed || typeof parsed !== 'object') return {}
     parsed.font = normalizeFont(parsed.font)
+    // A shade for a token the studio no longer picks, `--ui-bg-soft` before
+    // it was an opacity, emits nothing and would keep the theme dirty:
+    // dropped. The variable it wrote goes in sanitizeCSSVariables.
+    if (parsed.style && typeof parsed.style === 'object') {
+      const { tokenShades: _shades, tokenOpacities: _opacities, ...style } = parsed.style as StyleOptions
+      parsed.style = { ...style, ...knownTokens(parsed.style) }
+    }
     const extras = normalizeExtras(parsed)
     parsed.layout = extras.layout
     parsed.charts = extras.charts

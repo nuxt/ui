@@ -23,10 +23,10 @@ export default defineTheme({
         root: 'text-accent-default bg-default ring ring-inset ring-accent-strong'
       },
       soft: {
-        root: 'bg-accent-soft text-accent-default'
+        root: 'bg-opaque-accent-soft text-accent-default'
       },
       subtle: {
-        root: 'bg-accent-soft text-accent-default ring ring-inset ring-accent-strong'
+        root: 'bg-opaque-accent-soft text-accent-default ring ring-inset ring-accent-strong'
       }
     },
     orientation: {
