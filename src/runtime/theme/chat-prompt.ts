@@ -2,11 +2,13 @@ import { colorVariant } from './color'
 import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
+  // The `soft` and `subtle` prompt and the queue float over the messages: half the
+  // page color under the tint keeps them as covering as an opaque tint at 50% was
   slots: {
     root: 'relative flex flex-col items-stretch gap-2 px-2.5 py-2 w-full rounded-lg isolate before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:backdrop-blur-sm mt-(--chat-prompt-queue-height)',
     header: 'flex items-center gap-1.5',
     files: 'flex flex-wrap items-center gap-1.5 mt-0.5',
-    queue: 'absolute bottom-full inset-x-[max(--spacing(2.5),calc(var(--ui-radius)*2))] -z-1 flex flex-col px-1 rounded-t-lg border border-b-0 border-default bg-tint backdrop-blur-sm overflow-hidden',
+    queue: 'absolute bottom-full inset-x-[max(--spacing(2.5),calc(var(--ui-radius)*2))] -z-1 flex flex-col px-1 rounded-t-lg border border-b-0 border-default bg-default/50 bg-linear-to-b from-tint to-tint backdrop-blur-sm overflow-hidden',
     queueTrigger: 'flex items-center gap-1.5 w-full p-1.5 text-xs font-medium text-muted hover:text-default outline-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:-outline-offset-(--ui-focus-width) rounded-md',
     queueTriggerIcon: 'shrink-0 size-4 data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
     queueCount: 'text-faint tabular-nums',
@@ -29,11 +31,11 @@ export default defineTheme({
       },
       // Highlight the prompt like a focused input when the text surface (native textarea or editor's contenteditable) is focused, without reacting to header/footer controls.
       soft: {
-        root: 'bg-tint outline-accent-focus has-[textarea:focus-visible]:outline-(length:--ui-focus-width) has-[[contenteditable]:focus-visible]:outline-(length:--ui-focus-width)',
+        root: 'bg-default/50 bg-linear-to-b from-tint to-tint outline-accent-focus has-[textarea:focus-visible]:outline-(length:--ui-focus-width) has-[[contenteditable]:focus-visible]:outline-(length:--ui-focus-width)',
         queue: 'border-0'
       },
       subtle: {
-        root: 'bg-tint ring ring-default outline-accent-focus has-[textarea:focus-visible]:outline-(length:--ui-focus-width) has-[textarea:focus-visible]:ring-accent has-[[contenteditable]:focus-visible]:outline-(length:--ui-focus-width) has-[[contenteditable]:focus-visible]:ring-accent',
+        root: 'bg-default/50 bg-linear-to-b from-tint to-tint ring ring-default outline-accent-focus has-[textarea:focus-visible]:outline-(length:--ui-focus-width) has-[textarea:focus-visible]:ring-accent has-[[contenteditable]:focus-visible]:outline-(length:--ui-focus-width) has-[[contenteditable]:focus-visible]:ring-accent',
         queue: 'bottom-[calc(100%+1px)]'
       },
       naked: {

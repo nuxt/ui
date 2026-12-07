@@ -9,7 +9,7 @@ import { SAFE_NAME, sanitizeComponentOverride, sanitizeCustomColors, sanitizeCSS
 // Tables only, never the engine barrel: this composable rides the entry
 // chunk on every page, and the barrel would drag presets, the palette math
 // and the serializer with it. The serializer loads on demand below.
-import { mergeUi, isDefaultStyle, isDefaultTheme, styleTokens, DEFAULT_COLORS, DEFAULT_PRESET_ID, THEME_DEFAULTS, SEMANTIC_ALIASES, LIBRARY_TOKEN_DEFAULTS, tokenShadeDefaults, withoutCompoundVariants } from '../utils/theme/engine/types'
+import { mergeUi, isDefaultStyle, isDefaultTheme, styleTokens, DEFAULT_COLORS, DEFAULT_PRESET_ID, THEME_DEFAULTS, SEMANTIC_ALIASES, LIBRARY_TOKEN_DEFAULTS, tokenShadeDefaults, withoutCompoundVariants, withOverlayBorders } from '../utils/theme/engine/types'
 import { normalizeExtras, themeExtras } from '../utils/theme/engine/extras'
 import type { ThemeDoc, ThemeLayout, ThemeCharts, ThemePalette, StyleOptions, StoredPaletteParams } from '../utils/theme/engine'
 import colors from 'tailwindcss/colors'
@@ -225,11 +225,11 @@ export function useTheme() {
     const data = cssVariablesData.value
     const parts: string[] = []
     if (Object.keys(data.light || {}).length) {
-      const full = { ...cssVariableDefaults.light, ...data.light }
+      const full = withOverlayBorders({ ...cssVariableDefaults.light, ...data.light })
       parts.push(`.light { ${Object.entries(full).map(([k, v]) => `${k}: ${v};`).join(' ')} }`)
     }
     if (Object.keys(data.dark || {}).length) {
-      const full = { ...cssVariableDefaults.dark, ...data.dark }
+      const full = withOverlayBorders({ ...cssVariableDefaults.dark, ...data.dark })
       parts.push(`.dark { ${Object.entries(full).map(([k, v]) => `${k}: ${v};`).join(' ')} }`)
     }
     // same sentinel rationale as customColorsStyle
@@ -311,12 +311,15 @@ export function useTheme() {
       doc.style = style
     }
 
-    // Diff against LIBRARY defaults (exports sit on a stock install), drop
-    // studio-only vars, and keep only values that diverge from the style
-    // expansion, doc.style already accounts for the rest.
+    // Diff against what the doc already paints, drop studio-only vars: the
+    // style expansion where it sets the token, the LIBRARY default otherwise
+    // (exports sit on a stock install). A default value over another style
+    // value is an override of its own.
     const styleVars = doc.style ? styleTokens(doc.style) : { light: {}, dark: {} }
-    const light = Object.fromEntries(Object.entries(cssVariablesData.value.light || {}).filter(([key, val]) => !key.startsWith('--studio-') && val !== LIBRARY_TOKEN_DEFAULTS.light[key] && val !== (styleVars.light as Record<string, string>)[key]))
-    const dark = Object.fromEntries(Object.entries(cssVariablesData.value.dark || {}).filter(([key, val]) => !key.startsWith('--studio-') && val !== LIBRARY_TOKEN_DEFAULTS.dark[key] && val !== (styleVars.dark as Record<string, string>)[key]))
+    const changed = (mode: 'light' | 'dark') => Object.fromEntries(Object.entries(cssVariablesData.value[mode] || {})
+      .filter(([key, val]) => !key.startsWith('--studio-') && val !== ((styleVars[mode] as Record<string, string>)[key] ?? LIBRARY_TOKEN_DEFAULTS[mode][key])))
+    const light = changed('light')
+    const dark = changed('dark')
     if (Object.keys(light).length || Object.keys(dark).length) {
       doc.tokens = {
         ...(Object.keys(light).length ? { light } : {}),

@@ -10,7 +10,7 @@ export default defineTheme({
     trigger: 'rounded-full text-center align-middle flex items-center justify-center font-semibold group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft focus-visible:outline-(length:--ui-focus-width) group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent outline-accent-focus',
     indicator: 'flex items-center justify-center size-full',
     icon: 'shrink-0',
-    separator: 'absolute rounded-full group-data-disabled:opacity-(--ui-disabled-opacity) bg-strong group-data-[state=completed]:bg-accent',
+    separator: 'absolute rounded-full group-data-disabled:opacity-(--ui-disabled-opacity) bg-border-strong group-data-[state=completed]:bg-accent',
     wrapper: '',
     title: 'font-medium text-default',
     description: 'text-muted text-wrap',

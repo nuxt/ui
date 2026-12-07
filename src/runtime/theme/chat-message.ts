@@ -24,10 +24,10 @@ export default defineTheme({
         content: 'text-accent-default bg-default ring ring-accent-strong'
       },
       soft: {
-        content: 'bg-accent-soft text-accent-default'
+        content: 'bg-opaque-accent-soft text-accent-default'
       },
       subtle: {
-        content: 'bg-accent-soft text-accent-default ring ring-accent-strong'
+        content: 'bg-opaque-accent-soft text-accent-default ring ring-accent-strong'
       },
       naked: {
         content: 'text-accent-default'
