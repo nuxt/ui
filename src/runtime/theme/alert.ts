@@ -19,7 +19,7 @@ export default defineTheme({
       solid: {
         root: 'bg-accent text-accent-contrast',
         // The close takes the solid's text through its neutral roles, so its `variant` and `color` props still win
-        close: '[--ui-neutral-text-default:currentColor] [--ui-neutral-text-muted:color-mix(in_oklab,currentColor_75%,transparent)] [--ui-neutral-bg-soft:color-mix(in_oklab,currentColor_10%,transparent)] [--ui-neutral-bg-strong:color-mix(in_oklab,currentColor_15%,transparent)] [--ui-neutral-border-strong:color-mix(in_oklab,currentColor_30%,transparent)] [--ui-layer-bg-default:transparent]'
+        close: '[--ui-neutral-text-default:currentColor] [--ui-neutral-text-muted:color-mix(in_oklab,currentColor_75%,transparent)] [--ui-neutral-bg-soft:color-mix(in_oklab,currentColor_10%,transparent)] [--ui-neutral-bg-strong:color-mix(in_oklab,currentColor_15%,transparent)] [--ui-neutral-border-strong:color-mix(in_oklab,currentColor_30%,transparent)] [--ui-neutral-outline-focus:color-mix(in_oklab,currentColor_25%,transparent)] [[class~="[--ui-accent:var(--ui-neutral)]"]]:[--ui-layer-bg-default:transparent]'
       },
       outline: {
         root: 'text-accent-default bg-default ring ring-inset ring-accent-strong'
