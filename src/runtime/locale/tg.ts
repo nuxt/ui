@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} фикр кард'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Интихоби ҳама'
     },
     colorMode: {
       dark: 'Торик',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} натиҷа',
-      selectAll: 'Select all',
+      selectAll: 'Интихоби ҳама',
       trigger: 'Нишон додани имконот'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
       results: '{count} натиҷа',
-      selectAll: 'Select all'
+      selectAll: 'Интихоби ҳама'
     },
     skeleton: {
       label: 'боргирӣ'

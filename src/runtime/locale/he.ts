@@ -78,7 +78,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'חשב במשך {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'בחר הכול'
     },
     colorMode: {
       dark: 'כהה',
@@ -172,7 +172,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} תוצאות',
-      selectAll: 'Select all',
+      selectAll: 'בחר הכול',
       trigger: 'הצגת אפשרויות'
     },
     numberInput: {
@@ -247,7 +247,7 @@ export default defineLocale<Messages>({
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
       results: '{count} תוצאות',
-      selectAll: 'Select all'
+      selectAll: 'בחר הכול'
     },
     skeleton: {
       label: 'טוען'

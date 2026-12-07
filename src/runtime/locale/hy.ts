@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Մտածեց {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Ընտրել բոլորը'
     },
     colorMode: {
       dark: 'Մուգ',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} արդյունք',
-      selectAll: 'Select all',
+      selectAll: 'Ընտրել բոլորը',
       trigger: 'Ցույց տալ տարբերակները'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
       results: '{count} արդյունք',
-      selectAll: 'Select all'
+      selectAll: 'Ընտրել բոլորը'
     },
     skeleton: {
       label: 'բեռնում'

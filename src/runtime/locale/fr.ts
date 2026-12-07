@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Réflexion pendant {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Tout sélectionner'
     },
     colorMode: {
       dark: 'Sombre',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} résultats',
-      selectAll: 'Select all',
+      selectAll: 'Tout sélectionner',
       trigger: 'Afficher les options'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Aucune donnée',
       noMatch: 'Aucune donnée correspondante',
       results: '{count} résultats',
-      selectAll: 'Select all'
+      selectAll: 'Tout sélectionner'
     },
     skeleton: {
       label: 'chargement'

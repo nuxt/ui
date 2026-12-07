@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} бодсон'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Бүгдийг сонгох'
     },
     colorMode: {
       dark: 'Хар',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} үр дүн',
-      selectAll: 'Select all',
+      selectAll: 'Бүгдийг сонгох',
       trigger: 'Сонголтуудыг харуулах'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
       results: '{count} үр дүн',
-      selectAll: 'Select all'
+      selectAll: 'Бүгдийг сонгох'
     },
     skeleton: {
       label: 'ачаалж байна'

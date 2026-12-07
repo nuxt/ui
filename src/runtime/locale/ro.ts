@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'A gândit timp de {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Selectează tot'
     },
     colorMode: {
       dark: 'Întunecat',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Rezultate: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Selectează tot',
       trigger: 'Afișează opțiunile'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
       results: 'Rezultate: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Selectează tot'
     },
     skeleton: {
       label: 'se încarcă'

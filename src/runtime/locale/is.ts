@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Hugsaði í {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Velja allt'
     },
     colorMode: {
       dark: 'Dökkt',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Niðurstöður: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Velja allt',
       trigger: 'Sýna valkosti'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
       results: 'Niðurstöður: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Velja allt'
     },
     skeleton: {
       label: 'hleður'

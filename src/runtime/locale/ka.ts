@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} ფიქრობდა'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'ყველას მონიშვნა'
     },
     colorMode: {
       dark: 'ბნელი',
@@ -173,7 +173,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} შედეგი',
-      selectAll: 'Select all',
+      selectAll: 'ყველას მონიშვნა',
       trigger: 'ვარიანტების ჩვენება'
     },
     numberInput: {
@@ -248,7 +248,7 @@ export default defineLocale<Messages>({
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
       results: '{count} შედეგი',
-      selectAll: 'Select all'
+      selectAll: 'ყველას მონიშვნა'
     },
     skeleton: {
       label: 'იტვირთება'

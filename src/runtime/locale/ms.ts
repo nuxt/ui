@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Berfikir selama {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Pilih semua'
     },
     colorMode: {
       dark: 'Gelap',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} keputusan',
-      selectAll: 'Select all',
+      selectAll: 'Pilih semua',
       trigger: 'Tunjukkan pilihan'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Tiada data',
       noMatch: 'Tiada data yang sepadan',
       results: '{count} keputusan',
-      selectAll: 'Select all'
+      selectAll: 'Pilih semua'
     },
     skeleton: {
       label: 'memuatkan'

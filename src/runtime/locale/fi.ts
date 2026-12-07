@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Ajatteli {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Valitse kaikki'
     },
     colorMode: {
       dark: 'Tumma',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} tulosta',
-      selectAll: 'Select all',
+      selectAll: 'Valitse kaikki',
       trigger: 'Näytä vaihtoehdot'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
       results: '{count} tulosta',
-      selectAll: 'Select all'
+      selectAll: 'Valitse kaikki'
     },
     skeleton: {
       label: 'ladataan'

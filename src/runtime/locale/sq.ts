@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Mendoi për {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Zgjidh të gjitha'
     },
     colorMode: {
       dark: 'I errët',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} rezultate',
-      selectAll: 'Select all',
+      selectAll: 'Zgjidh të gjitha',
       trigger: 'Shfaq opsionet'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
       results: '{count} rezultate',
-      selectAll: 'Select all'
+      selectAll: 'Zgjidh të gjitha'
     },
     skeleton: {
       label: 'po ngarkohet'

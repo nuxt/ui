@@ -78,7 +78,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'به مدت {duration} فکر کرد'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'انتخاب همه'
     },
     colorMode: {
       dark: 'تیره',
@@ -172,7 +172,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} نتیجه',
-      selectAll: 'Select all',
+      selectAll: 'انتخاب همه',
       trigger: 'نمایش گزینه‌ها'
     },
     numberInput: {
@@ -247,7 +247,7 @@ export default defineLocale<Messages>({
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
       results: '{count} نتیجه',
-      selectAll: 'Select all'
+      selectAll: 'انتخاب همه'
     },
     skeleton: {
       label: 'در حال بارگذاری'

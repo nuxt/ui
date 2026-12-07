@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'ຄິດເປັນເວລາ {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'ເລືອກທັງໝົດ'
     },
     colorMode: {
       dark: 'ມືດ',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'ຜົນໄດ້ຮັບ {count}',
-      selectAll: 'Select all',
+      selectAll: 'ເລືອກທັງໝົດ',
       trigger: 'ສະແດງຕົວເລືອກ'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
       results: 'ຜົນໄດ້ຮັບ {count}',
-      selectAll: 'Select all'
+      selectAll: 'ເລືອກທັງໝົດ'
     },
     skeleton: {
       label: 'ກຳລັງໂຫຼດ'

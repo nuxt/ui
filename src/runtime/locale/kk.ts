@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} ойланды'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Барлығын таңдау'
     },
     colorMode: {
       dark: 'Қараңғы',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} нәтиже',
-      selectAll: 'Select all',
+      selectAll: 'Барлығын таңдау',
       trigger: 'Нұсқаларды көрсету'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Деректер жоқ',
       noMatch: 'Сәйкес келетін деректер жоқ',
       results: '{count} нәтиже',
-      selectAll: 'Select all'
+      selectAll: 'Барлығын таңдау'
     },
     skeleton: {
       label: 'жүктелуде'

@@ -72,7 +72,7 @@ export default defineLocale<Messages>({
       stop: 'หยุดการสร้าง'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'เลือกทั้งหมด'
     },
     colorMode: {
       dark: 'มืด',
@@ -166,7 +166,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} ผลลัพธ์',
-      selectAll: 'Select all',
+      selectAll: 'เลือกทั้งหมด',
       trigger: 'แสดงตัวเลือก'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
       results: '{count} ผลลัพธ์',
-      selectAll: 'Select all'
+      selectAll: 'เลือกทั้งหมด'
     },
     skeleton: {
       label: 'กำลังโหลด'

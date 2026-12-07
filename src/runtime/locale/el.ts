@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Σκέφτηκε για {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Επιλογή όλων'
     },
     colorMode: {
       dark: 'Σκοτεινό',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} αποτελέσματα',
-      selectAll: 'Select all',
+      selectAll: 'Επιλογή όλων',
       trigger: 'Εμφάνιση επιλογών'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
       results: '{count} αποτελέσματα',
-      selectAll: 'Select all'
+      selectAll: 'Επιλογή όλων'
     },
     skeleton: {
       label: 'φόρτωση'

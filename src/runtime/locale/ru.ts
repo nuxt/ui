@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Размышление заняло {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Выбрать все'
     },
     colorMode: {
       dark: 'Тёмная',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Результатов: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Выбрать все',
       trigger: 'Показать варианты'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Нет данных',
       noMatch: 'Совпадений не найдено',
       results: 'Результатов: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Выбрать все'
     },
     skeleton: {
       label: 'загрузка'

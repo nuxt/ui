@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Mąstė {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Pasirinkti viską'
     },
     colorMode: {
       dark: 'Tamsus',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Rezultatai: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Pasirinkti viską',
       trigger: 'Rodyti parinktis'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
       results: 'Rezultatai: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Pasirinkti viską'
     },
     skeleton: {
       label: 'įkeliama'

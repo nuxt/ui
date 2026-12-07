@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Tænkte i {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Vælg alle'
     },
     colorMode: {
       dark: 'Mørk',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} resultater',
-      selectAll: 'Select all',
+      selectAll: 'Vælg alle',
       trigger: 'Vis muligheder'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Ingen data',
       noMatch: 'Ingen matchende data',
       results: '{count} resultater',
-      selectAll: 'Select all'
+      selectAll: 'Vælg alle'
     },
     skeleton: {
       label: 'indlæser'

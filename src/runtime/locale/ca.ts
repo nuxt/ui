@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Ha pensat durant {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Selecciona-ho tot'
     },
     colorMode: {
       dark: 'Fosc',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} resultats',
-      selectAll: 'Select all',
+      selectAll: 'Selecciona-ho tot',
       trigger: 'Mostrar les opcions'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
       results: '{count} resultats',
-      selectAll: 'Select all'
+      selectAll: 'Selecciona-ho tot'
     },
     skeleton: {
       label: 'carregant'

@@ -72,7 +72,7 @@ export default defineLocale<Messages>({
       stop: 'Apturēt ģenerēšanu'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Atlasīt visu'
     },
     colorMode: {
       dark: 'Tumšs',
@@ -166,7 +166,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Rezultāti: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Atlasīt visu',
       trigger: 'Rādīt opcijas'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
       results: 'Rezultāti: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Atlasīt visu'
     },
     skeleton: {
       label: 'ielādē'

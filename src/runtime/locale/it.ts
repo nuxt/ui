@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Ha pensato per {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Seleziona tutto'
     },
     colorMode: {
       dark: 'Scuro',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} risultati',
-      selectAll: 'Select all',
+      selectAll: 'Seleziona tutto',
       trigger: 'Mostra opzioni'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Nessun dato',
       noMatch: 'Nessun dato corrispondente',
       results: '{count} risultati',
-      selectAll: 'Select all'
+      selectAll: 'Seleziona tutto'
     },
     skeleton: {
       label: 'caricamento'

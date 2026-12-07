@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'គិតរយៈពេល {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'ជ្រើសរើសទាំងអស់'
     },
     colorMode: {
       dark: 'ងងឹត',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'លទ្ធផល {count}',
-      selectAll: 'Select all',
+      selectAll: 'ជ្រើសរើសទាំងអស់',
       trigger: 'បង្ហាញជម្រើស'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
       results: 'លទ្ធផល {count}',
-      selectAll: 'Select all'
+      selectAll: 'ជ្រើសរើសទាំងអស់'
     },
     skeleton: {
       label: 'កំពុងផ្ទុក'

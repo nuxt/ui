@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} düşündü'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Hamısını seç'
     },
     colorMode: {
       dark: 'Qaranlıq',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} nəticə',
-      selectAll: 'Select all',
+      selectAll: 'Hamısını seç',
       trigger: 'Seçimləri göstər'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Məlumat yoxdur',
       noMatch: 'Uyğun məlumat tapılmadı',
       results: '{count} nəticə',
-      selectAll: 'Select all'
+      selectAll: 'Hamısını seç'
     },
     skeleton: {
       label: 'yüklənir'

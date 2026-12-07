@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} ойлонду'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Баарын тандоо'
     },
     colorMode: {
       dark: 'Караңгы',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} жыйынтык',
-      selectAll: 'Select all',
+      selectAll: 'Баарын тандоо',
       trigger: 'Варианттарды көрсөтүү'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Маалымат жок',
       noMatch: 'Эч нерсе табылган жок',
       results: '{count} жыйынтык',
-      selectAll: 'Select all'
+      selectAll: 'Баарын тандоо'
     },
     skeleton: {
       label: 'жүктөлүүдө'

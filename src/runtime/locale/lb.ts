@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} nogeduecht'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Alles auswielen'
     },
     colorMode: {
       dark: 'Donkel',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} Resultater',
-      selectAll: 'Select all',
+      selectAll: 'Alles auswielen',
       trigger: 'Optiounen uweisen'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
       results: '{count} Resultater',
-      selectAll: 'Select all'
+      selectAll: 'Alles auswielen'
     },
     skeleton: {
       label: 'Lueden'

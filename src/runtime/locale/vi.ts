@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Đã suy nghĩ {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Chọn tất cả'
     },
     colorMode: {
       dark: 'Tối',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} kết quả',
-      selectAll: 'Select all',
+      selectAll: 'Chọn tất cả',
       trigger: 'Hiển thị tùy chọn'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
       results: '{count} kết quả',
-      selectAll: 'Select all'
+      selectAll: 'Chọn tất cả'
     },
     skeleton: {
       label: 'đang tải'

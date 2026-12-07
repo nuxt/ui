@@ -78,7 +78,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'بە ماوەی {duration} بیری کردەوە'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'هەمووی دیاری بکە'
     },
     colorMode: {
       dark: 'تاریک',
@@ -172,7 +172,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} ئەنجام',
-      selectAll: 'Select all',
+      selectAll: 'هەمووی دیاری بکە',
       trigger: 'پیشاندانی هەڵبژاردەکان'
     },
     numberInput: {
@@ -247,7 +247,7 @@ export default defineLocale<Messages>({
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
       results: '{count} ئەنجام',
-      selectAll: 'Select all'
+      selectAll: 'هەمووی دیاری بکە'
     },
     skeleton: {
       label: 'بارکردن'

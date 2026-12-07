@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} pentsatu du'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Hautatu dena'
     },
     colorMode: {
       dark: 'Iluna',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} emaitza',
-      selectAll: 'Select all',
+      selectAll: 'Hautatu dena',
       trigger: 'Erakutsi aukerak'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
       results: '{count} emaitza',
-      selectAll: 'Select all'
+      selectAll: 'Hautatu dena'
     },
     skeleton: {
       label: 'kargatzen'

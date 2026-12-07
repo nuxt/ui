@@ -78,7 +78,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'فكّر لمدة {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'تحديد الكل'
     },
     colorMode: {
       dark: 'داكن',
@@ -172,7 +172,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} نتيجة',
-      selectAll: 'Select all',
+      selectAll: 'تحديد الكل',
       trigger: 'إظهار الخيارات'
     },
     numberInput: {
@@ -247,7 +247,7 @@ export default defineLocale<Messages>({
       noData: 'لا توجد بيانات',
       noMatch: 'لا توجد نتائج مطابقة',
       results: '{count} نتيجة',
-      selectAll: 'Select all'
+      selectAll: 'تحديد الكل'
     },
     skeleton: {
       label: 'جارٍ التحميل'

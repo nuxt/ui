@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '思考了 {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: '全选'
     },
     colorMode: {
       dark: '深色',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} 个结果',
-      selectAll: 'Select all',
+      selectAll: '全选',
       trigger: '显示选项'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: '没有数据',
       noMatch: '没有匹配的数据',
       results: '{count} 个结果',
-      selectAll: 'Select all'
+      selectAll: '全选'
     },
     skeleton: {
       label: '加载中'

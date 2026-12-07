@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Думаў {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Выбраць усё'
     },
     colorMode: {
       dark: 'Цёмная',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Вынікаў: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Выбраць усё',
       trigger: 'Паказаць варыянты'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
       results: 'Вынікаў: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Выбраць усё'
     },
     skeleton: {
       label: 'загрузка'

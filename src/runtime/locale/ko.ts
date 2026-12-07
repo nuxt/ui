@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} 동안 생각했습니다'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: '모두 선택'
     },
     colorMode: {
       dark: '다크',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '결과 {count}개',
-      selectAll: 'Select all',
+      selectAll: '모두 선택',
       trigger: '옵션 표시'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
       results: '결과 {count}개',
-      selectAll: 'Select all'
+      selectAll: '모두 선택'
     },
     skeleton: {
       label: '로딩 중'

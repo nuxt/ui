@@ -78,7 +78,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} سوچا'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'سب منتخب کریں'
     },
     colorMode: {
       dark: 'تاریک',
@@ -172,7 +172,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} نتائج',
-      selectAll: 'Select all',
+      selectAll: 'سب منتخب کریں',
       trigger: 'اختیارات دکھائیں'
     },
     numberInput: {
@@ -247,7 +247,7 @@ export default defineLocale<Messages>({
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
       results: '{count} نتائج',
-      selectAll: 'Select all'
+      selectAll: 'سب منتخب کریں'
     },
     skeleton: {
       label: 'لوڈ ہو رہا ہے'

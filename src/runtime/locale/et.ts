@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Mõtles {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Vali kõik'
     },
     colorMode: {
       dark: 'Tume',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} tulemust',
-      selectAll: 'Select all',
+      selectAll: 'Vali kõik',
       trigger: 'Kuva valikud'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
       results: '{count} tulemust',
-      selectAll: 'Select all'
+      selectAll: 'Vali kõik'
     },
     skeleton: {
       label: 'laadimine'

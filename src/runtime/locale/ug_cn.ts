@@ -78,7 +78,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} ئويلاندى'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'ھەممىنى تاللاش'
     },
     colorMode: {
       dark: 'قاراڭغۇ',
@@ -172,7 +172,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} نەتىجە',
-      selectAll: 'Select all',
+      selectAll: 'ھەممىنى تاللاش',
       trigger: 'تاللانمىلارنى كۆرسىتىش'
     },
     numberInput: {
@@ -247,7 +247,7 @@ export default defineLocale<Messages>({
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
       results: '{count} نەتىجە',
-      selectAll: 'Select all'
+      selectAll: 'ھەممىنى تاللاش'
     },
     skeleton: {
       label: 'يۈكلىنىۋاتىدۇ'

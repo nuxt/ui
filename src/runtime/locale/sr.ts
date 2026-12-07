@@ -72,7 +72,7 @@ export default defineLocale<Messages>({
       stop: 'Заустави генерисање'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Изабери све'
     },
     colorMode: {
       dark: 'Тамно',
@@ -166,7 +166,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Резултати: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Изабери све',
       trigger: 'Прикажи опције'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Нема података',
       noMatch: 'Нема одговарајућих података',
       results: 'Резултати: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Изабери све'
     },
     skeleton: {
       label: 'учитавање'

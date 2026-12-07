@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} सोचा'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'सभी चुनें'
     },
     colorMode: {
       dark: 'गहरा',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} परिणाम',
-      selectAll: 'Select all',
+      selectAll: 'सभी चुनें',
       trigger: 'विकल्प दिखाएं'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
       results: '{count} परिणाम',
-      selectAll: 'Select all'
+      selectAll: 'सभी चुनें'
     },
     skeleton: {
       label: 'लोड हो रहा है'

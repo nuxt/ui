@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} gondolkodott'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Összes kijelölése'
     },
     colorMode: {
       dark: 'Sötét',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} találat',
-      selectAll: 'Select all',
+      selectAll: 'Összes kijelölése',
       trigger: 'Lehetőségek megjelenítése'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
       results: '{count} találat',
-      selectAll: 'Select all'
+      selectAll: 'Összes kijelölése'
     },
     skeleton: {
       label: 'betöltés'

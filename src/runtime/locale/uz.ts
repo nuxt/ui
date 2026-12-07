@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration} davomida oʻyladi'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Hammasini tanlash'
     },
     colorMode: {
       dark: 'Qorongʻi',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} ta natija',
-      selectAll: 'Select all',
+      selectAll: 'Hammasini tanlash',
       trigger: 'Variantlarni koʻrsatish'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Maʼlumot yoʻq',
       noMatch: 'Mos keluvchi natija topilmadi',
       results: '{count} ta natija',
-      selectAll: 'Select all'
+      selectAll: 'Hammasini tanlash'
     },
     skeleton: {
       label: 'yuklanmoqda'

@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: '{duration}考えました'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'すべて選択'
     },
     colorMode: {
       dark: 'ダーク',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: '{count} 件の結果',
-      selectAll: 'Select all',
+      selectAll: 'すべて選択',
       trigger: 'オプションを表示'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
       results: '{count} 件の結果',
-      selectAll: 'Select all'
+      selectAll: 'すべて選択'
     },
     skeleton: {
       label: '読み込み中'

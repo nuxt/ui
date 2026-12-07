@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Razmišljal {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Izberi vse'
     },
     colorMode: {
       dark: 'Temno',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Rezultati: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Izberi vse',
       trigger: 'Prikaži možnosti'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Ni podatkov',
       noMatch: 'Ni ujemanj',
       results: 'Rezultati: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Izberi vse'
     },
     skeleton: {
       label: 'nalaganje'

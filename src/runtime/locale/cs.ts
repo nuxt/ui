@@ -77,7 +77,7 @@ export default defineLocale<Messages>({
       thoughtFor: 'Přemýšlel {duration}'
     },
     checkboxGroup: {
-      selectAll: 'Select all'
+      selectAll: 'Vybrat vše'
     },
     colorMode: {
       dark: 'Tmavý',
@@ -171,7 +171,7 @@ export default defineLocale<Messages>({
       remove: 'Remove {label}',
       removed: '{label} removed',
       results: 'Výsledky: {count}',
-      selectAll: 'Select all',
+      selectAll: 'Vybrat vše',
       trigger: 'Zobrazit možnosti'
     },
     numberInput: {
@@ -246,7 +246,7 @@ export default defineLocale<Messages>({
       noData: 'Žádná data',
       noMatch: 'Žádná shoda',
       results: 'Výsledky: {count}',
-      selectAll: 'Select all'
+      selectAll: 'Vybrat vše'
     },
     skeleton: {
       label: 'načítání'
