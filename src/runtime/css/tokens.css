@@ -1,13 +1,8 @@
-/* The Tailwind tokens behind the semantic utilities (`bg-default`, `text-muted`,
-   `ring-strong`...), the color aliases and the accent roles. Each lives in the
-   namespace of the property it styles, so `bg-accent-soft` exists and
-   `text-accent-soft` doesn't. An accent role is the neutral token of the same
-   name with `accent-` in front, and `color="neutral"` resolves it to that
-   token, except the focus outline and the two hovers, set in `accent.css`.
-   `text-primary` and `text-accent` read the color's text before the color, so
-   text can be darker than the solid while `bg-primary` stays on it.
-   The page color and the borders read `--ui-layer-*` first, which `bg-overlay`
-   sets to its own surface, and fall through to the page tokens outside it. */
+/* The Tailwind tokens behind the semantic utilities, the color aliases and the
+   accent roles. Each lives in the namespace of the property it styles, so
+   `bg-accent-soft` exists and `text-accent-soft` doesn't. `text-primary` reads
+   the color's text before the color, so text can be darker than the solid.
+   The page color and the borders read `--ui-layer-*` first, which `bg-overlay` sets. */
 @theme default inline {
   --color-primary-50: var(--ui-color-primary-50);
   --color-primary-100: var(--ui-color-primary-100);
@@ -159,9 +154,8 @@
   --fill-default: var(--ui-layer-border-default, var(--ui-border-default));
 }
 
-/* Not inline, so `--font-heading` is a real variable an app can set at
-   runtime or on a part of the page. `--ui-font-heading` is never set: it
-   leaves `--font-heading` invalid, so headings inherit the body font. */
+/* Not inline, so an app can set `--font-heading` at runtime or on part of the
+   page. `--ui-font-heading` is never set, so headings inherit the body font. */
 @theme default {
   --font-heading: var(--ui-font-heading);
 }
