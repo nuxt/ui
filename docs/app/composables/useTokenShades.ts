@@ -1,4 +1,4 @@
-import { TOKEN_SHADE_TARGETS, SHADE_LADDER, OVERLAY_LIFT, tokenShadeDefaults } from '../utils/theme/engine/types'
+import { TOKEN_SHADE_TARGETS, SHADE_LADDER, OVERLAY_LIFT, LIBRARY_TOKEN_DEFAULTS, tokenShadeDefaults } from '../utils/theme/engine/types'
 import type { ColorAlias, ShadeStop } from '../utils/theme/engine/types'
 import { readableShade } from '../utils/theme/engine/palette'
 import { paletteShade } from '../utils/theme/studio'
@@ -10,6 +10,7 @@ import { paletteShade } from '../utils/theme/studio'
  */
 export function useTokenShades(alias: ColorAlias) {
   const { style, setStyle, baselineDoc, paletteShades, rampChip } = useThemeStudio()
+  const { cssVariablesData } = useTheme()
 
   /**
    * The active preset's own shade choices, what a row reset restores. Read as
@@ -55,9 +56,12 @@ export function useTokenShades(alias: ColorAlias) {
       setStyle({ tokenShades })
     }
     // A lifted token left unset isn't a shade: the library mixes shade 400 on
-    // the one it follows, so the row says `auto` and its chip shows that mix
+    // the one it follows, so the row says `auto` and its chip shows that mix.
+    // Not when a token override replaces it, a literal from a shared theme
     const auto = computed(() => {
       if (!lift?.[target] || style.value.tokenShades?.[token]?.[target] !== undefined) return undefined
+      const live = cssVariablesData.value[target]?.[token]
+      if (live !== undefined && live !== LIBRARY_TOKEN_DEFAULTS[target][token]) return undefined
       const stop = (follows ? style.value.tokenShades?.[follows]?.[target] : undefined) ?? defaults[target]
       const color = (shade: ShadeStop) => shade === 'white' || shade === 'black' ? shade : paletteShade(rampChip(alias), shade)
       return `color-mix(in srgb, ${color(stop)}, ${color(400)} ${OVERLAY_LIFT}%)`
