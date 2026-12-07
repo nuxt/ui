@@ -227,7 +227,15 @@ export function buildExtras(input: ExtrasInput, tables: ExtrasTables, spacing: (
     layout.tint = tint
     const mix = (color: string, value: number) => `color-mix(in oklab, var(--ui-${color}) ${value}%, transparent)`
     for (const color of tables.tint.colors) {
-      for (const [role, value] of Object.entries(tint)) root[`--ui-${color}-${role}`] = mix(color, value)
+      for (const [role, value] of Object.entries(tint)) {
+        // The strong border takes less of the color in dark mode, 21% for the library's 30%
+        if (role === 'border-strong') {
+          light[`--ui-${color}-${role}`] = mix(color, value)
+          dark[`--ui-${color}-${role}`] = mix(color, Math.round(value * 0.7))
+        } else {
+          root[`--ui-${color}-${role}`] = mix(color, value)
+        }
+      }
       if (tint['bg-soft'] !== undefined) root[`--ui-${color}-bg-tint`] = mix(color, tint['bg-soft'] / 2)
     }
   }
