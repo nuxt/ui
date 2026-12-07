@@ -17,7 +17,7 @@ export default defineTheme({
     color: colorVariant({ root: '' }),
     to: {
       true: {
-        root: 'outline-[color-mix(in_oklab,var(--ui-text-contrast)_25%,transparent)] -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover'
+        root: 'outline-[color-mix(in_oklab,var(--ui-accent-text-contrast,var(--ui-text-contrast))_25%,transparent)] -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover'
       }
     }
   },
