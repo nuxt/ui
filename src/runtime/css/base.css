@@ -234,6 +234,8 @@
     --ui-text-contrast: white;
 
     --ui-bg-default: white;
+    /* Unset, so `bg-overlay` is `bg-default`, also in a `.light` part of a dark page */
+    --ui-bg-overlay: initial;
     /* The fills and borders are shade 400 of `neutral` at an opacity, so they sit
        one step above any surface they land on, the page, a floating layer or a
        filled field, with nothing to set there. A mid shade keeps the tint of the
@@ -267,14 +269,17 @@
     --ui-text-strong: white;
     --ui-text-contrast: var(--ui-color-neutral-900);
 
-    --ui-bg-default: var(--ui-color-neutral-900);
-    --ui-bg-soft: color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent);
-    --ui-bg-strong: color-mix(in oklab, var(--ui-color-neutral-400) 18%, transparent);
+    --ui-bg-default: var(--ui-color-neutral-950);
+    /* The floating layers sit one step above the page: shade 400 mixed on it, opaque,
+       so they share the hue of the fills and follow the page color */
+    --ui-bg-overlay: color-mix(in srgb, var(--ui-bg-default), var(--ui-color-neutral-400) 10%);
+    --ui-bg-soft: color-mix(in oklab, var(--ui-color-neutral-400) 10%, transparent);
+    --ui-bg-strong: color-mix(in oklab, var(--ui-color-neutral-400) 14%, transparent);
 
-    --ui-border-default: color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent);
-    --ui-border-strong: color-mix(in oklab, var(--ui-color-neutral-400) 30%, transparent);
-    --ui-overlay-border-default: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 12%);
-    --ui-overlay-border-strong: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 30%);
+    --ui-border-default: color-mix(in oklab, var(--ui-color-neutral-400) 15%, transparent);
+    --ui-border-strong: color-mix(in oklab, var(--ui-color-neutral-400) 23%, transparent);
+    --ui-overlay-border-default: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 15%);
+    --ui-overlay-border-strong: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 23%);
 
     --ui-chart-1: var(--ui-primary);
     --ui-chart-2: var(--color-blue-400, oklch(70.7% 0.165 254.624));

@@ -199,8 +199,8 @@ export const SURFACE_GROUPS: Array<{ key: Exclude<TokenGroup, 'colors'>, label: 
  * Semantic tokens exposed as per-mode shade sliders. `defaults` are the
  * LIBRARY's real resting values, some are the literal ladder ends (light
  * --ui-bg-default is `white`, not a ramp stop); `ramp` names the scale the slider walks.
- * A token with `follows` is unset in the library and takes the value of that
- * token until a shade is picked, so it has no library default to diff against.
+ * A token with `follows` takes the value of that token until a shade is
+ * picked, so it has no shade default to diff against.
  */
 export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: TokenRamp, group: TokenGroup, defaults: { light: ShadeStop, dark: ShadeStop }, follows?: string }> = [
   { token: '--ui-primary', label: 'Primary', ramp: 'primary', group: 'colors', defaults: { light: 500, dark: 400 } },
@@ -209,9 +209,7 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
   { token: '--ui-info', label: 'Info', ramp: 'info', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-warning', label: 'Warning', ramp: 'warning', group: 'colors', defaults: { light: 500, dark: 400 } },
   { token: '--ui-error', label: 'Error', ramp: 'error', group: 'colors', defaults: { light: 500, dark: 400 } },
-  { token: '--ui-bg-default', label: 'Default', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 } },
-  // The surface of the floating layers, `bg-default` until a shade is picked
-  { token: '--ui-bg-overlay', label: 'Overlay', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 900 }, follows: '--ui-bg-default' },
+  { token: '--ui-bg-default', label: 'Default', ramp: 'neutral', group: 'background', defaults: { light: 'white', dark: 950 } },
   { token: '--ui-neutral', label: 'Neutral', ramp: 'neutral', group: 'colors', defaults: { light: 900, dark: 50 } },
   { token: '--ui-text-faint', label: 'Faint', ramp: 'neutral', group: 'text', defaults: { light: 400, dark: 500 } },
   { token: '--ui-text-muted', label: 'Muted', ramp: 'neutral', group: 'text', defaults: { light: 500, dark: 400 } },
@@ -233,13 +231,16 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
  * step above whatever surface they land on. `defaults` are the library's,
  * like the shades. `overlay` is the same border as an opaque color on the
  * floating layers, for their ring and their arrow: the library mixes it at
- * the same opacity, so it follows the slider.
+ * the same opacity, so it follows the slider. A `lift` token is opaque, the
+ * page with that much of shade 400 mixed on it: the surface of the floating
+ * layers, which the library leaves on the page in light mode (0) and lifts in dark.
  */
-export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group: TokenGroup, defaults: { light: number, dark: number }, overlay?: string }> = [
-  { token: '--ui-bg-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 12 } },
-  { token: '--ui-bg-strong', label: 'Strong', group: 'background', defaults: { light: 19, dark: 18 } },
-  { token: '--ui-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 12 }, overlay: '--ui-overlay-border-default' },
-  { token: '--ui-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 30 }, overlay: '--ui-overlay-border-strong' }
+export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group: TokenGroup, defaults: { light: number, dark: number }, overlay?: string, lift?: boolean }> = [
+  { token: '--ui-bg-overlay', label: 'Overlay', group: 'background', defaults: { light: 0, dark: 10 }, lift: true },
+  { token: '--ui-bg-soft', label: 'Soft', group: 'background', defaults: { light: 12, dark: 10 } },
+  { token: '--ui-bg-strong', label: 'Strong', group: 'background', defaults: { light: 19, dark: 14 } },
+  { token: '--ui-border-default', label: 'Default', group: 'border', defaults: { light: 25, dark: 15 }, overlay: '--ui-overlay-border-default' },
+  { token: '--ui-border-strong', label: 'Strong', group: 'border', defaults: { light: 45, dark: 23 }, overlay: '--ui-overlay-border-strong' }
 ]
 
 /**
@@ -285,6 +286,32 @@ export const OVERLAY_OPACITY_RE = /^color-mix\(in srgb, var\(--ui-bg-overlay\), 
 export function parseOpacityRef(value?: unknown, overlay = false): number | undefined {
   const match = typeof value === 'string' ? value.match(overlay ? OVERLAY_OPACITY_RE : OPACITY_RE) : null
   return match ? Number(match[1]) : undefined
+}
+
+/** A `lift` as the token takes it, shade 400 mixed on the page, opaque like base.css writes it. */
+export function liftRef(value: unknown): string | undefined {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return undefined
+  return `color-mix(in srgb, var(--ui-bg-default), var(--ui-color-neutral-400) ${Math.min(100, Math.max(0, value))}%)`
+}
+
+const LIFT_RE = /^color-mix\(in srgb, var\(--ui-bg-default\), var\(--ui-color-neutral-400\) (100|\d{1,2}(?:\.\d+)?)%\)$/
+
+/** The value an opacity target emits for a percent, translucent or lifted. */
+export function targetRef(target: { lift?: boolean }, value: unknown): string | undefined {
+  return target.lift ? liftRef(value) : opacityRef(value)
+}
+
+/** Parse what `targetRef` emits back to its percent. */
+export function parseTargetRef(target: { lift?: boolean }, value: unknown): number | undefined {
+  if (!target.lift) return parseOpacityRef(value)
+  const match = typeof value === 'string' ? value.match(LIFT_RE) : null
+  return match ? Number(match[1]) : undefined
+}
+
+/** Whether a value is the lift a slider emits for its token, the one srgb mix sanitizeCSSVariables lets through. */
+export function isLiftRef(token: string, value: unknown): boolean {
+  const target = TOKEN_OPACITY_TARGETS.find(target => target.lift && target.token === token)
+  return !!target && parseTargetRef(target, value) !== undefined
 }
 
 /** The border each overlay border is derived from. */
@@ -373,8 +400,8 @@ export function styleTokens(style: StyleOptions): { light: Record<string, string
     const target = TOKEN_OPACITY_TARGETS.find(target => target.token === token)
     if (!target) continue
     for (const [mode, vars] of [['light', light], ['dark', dark]] as const) {
-      const value = opacityRef(opacity[mode])
-      if (!value || value === opacityRef(target.defaults[mode])) continue
+      const value = targetRef(target, opacity[mode])
+      if (!value || value === targetRef(target, target.defaults[mode])) continue
       vars[token] = value
     }
   }
@@ -534,8 +561,9 @@ export function isDefaultStyle(style: StyleOptions = {}): boolean {
  */
 export const LIBRARY_TOKEN_DEFAULTS: Record<'light' | 'dark', Record<string, string>> = Object.fromEntries((['light', 'dark'] as const).map(mode => [mode, {
   ...Object.fromEntries(TOKEN_SHADE_TARGETS.filter(target => !target.follows).map(target => [target.token, shadeRef(target.ramp, target.defaults[mode])])),
+  // A lift of 0 is the library leaving the token unset, on the page
   ...Object.fromEntries(TOKEN_OPACITY_TARGETS.flatMap(target => [
-    [target.token, opacityRef(target.defaults[mode])!],
+    ...(target.lift && !target.defaults[mode] ? [] : [[target.token, targetRef(target, target.defaults[mode])!]]),
     ...(target.overlay ? [[target.overlay, opacityRef(target.defaults[mode], true)!]] : [])
   ]))
 }])) as Record<'light' | 'dark', Record<string, string>>

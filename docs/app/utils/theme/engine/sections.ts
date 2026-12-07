@@ -1,5 +1,5 @@
 import type { ThemeDoc, ShadeStop, StyleOptions } from './types'
-import { DEFAULT_COLORS, THEME_DEFAULTS, SEMANTIC_ALIASES, VARIANT_GROUPS, VARIANT_SUPPORT, styleTokens, knownTokens, TOKEN_SHADE_TARGETS, TOKEN_OPACITY_TARGETS, parseUiColorRef, parseOpacityRef } from './types'
+import { DEFAULT_COLORS, THEME_DEFAULTS, SEMANTIC_ALIASES, VARIANT_GROUPS, VARIANT_SUPPORT, styleTokens, knownTokens, TOKEN_SHADE_TARGETS, TOKEN_OPACITY_TARGETS, parseUiColorRef, parseTargetRef } from './types'
 import type { ThemeLayout } from './extras'
 import { normalizeExtras } from './extras'
 import { FONT_WEIGHT_DEFAULTS } from '../studio'
@@ -93,8 +93,8 @@ export function promotedOpacities(doc: ThemeDoc): Record<string, { light?: numbe
   for (const target of TOKEN_OPACITY_TARGETS) {
     // Per mode, and a raw token override counts even next to a slider value:
     // docToSettings applies the token over the style, so the control shows it
-    const light = parseOpacityRef(doc.tokens?.light?.[target.token])
-    const dark = parseOpacityRef(doc.tokens?.dark?.[target.token])
+    const light = parseTargetRef(target, doc.tokens?.light?.[target.token])
+    const dark = parseTargetRef(target, doc.tokens?.dark?.[target.token])
     if (light !== undefined || dark !== undefined) {
       promoted[target.token] = { ...(light !== undefined ? { light } : {}), ...(dark !== undefined ? { dark } : {}) }
     }
