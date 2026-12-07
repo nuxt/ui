@@ -4,12 +4,14 @@ export default defineTheme({
   slots: {
     root: '',
     list: 'flex items-center gap-1',
-    ellipsis: 'pointer-events-none',
+    item: 'flex',
+    link: '',
     label: 'min-w-5 text-center',
     first: '',
-    prev: '',
-    item: '',
+    previous: '',
     next: '',
-    last: ''
+    last: '',
+    ellipsis: 'pointer-events-none',
+    ellipsisIcon: ''
   }
 })
