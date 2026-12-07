@@ -94,6 +94,10 @@
       "types": "./dist/runtime/parts/menu.d.ts",
       "import": "./dist/runtime/parts/menu.js"
     },
+    "./pagination": {
+      "types": "./dist/runtime/parts/pagination.d.ts",
+      "import": "./dist/runtime/parts/pagination.js"
+    },
     "./popover": {
       "types": "./dist/runtime/parts/popover.d.ts",
       "import": "./dist/runtime/parts/popover.js"
@@ -195,6 +199,9 @@
       ],
       "menu": [
         "./dist/runtime/parts/menu.d.ts"
+      ],
+      "pagination": [
+        "./dist/runtime/parts/pagination.d.ts"
       ],
       "popover": [
         "./dist/runtime/parts/popover.d.ts"

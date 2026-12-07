@@ -109,7 +109,7 @@ describe('useLocale', () => {
 
   it('flips Pagination icons with the App dir prop and no locale', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      render: () => h(UApp, { dir: 'rtl' }, () => h(UPagination, { total: 100, page: 5, showEdges: true }))
+      render: () => h(UApp, { dir: 'rtl' }, () => h(UPagination, { total: 100, page: 5 }))
     }))
     teardowns.push(() => wrapper.unmount())
 

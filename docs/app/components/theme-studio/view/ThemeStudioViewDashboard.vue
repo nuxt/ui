@@ -981,7 +981,7 @@ const pageTitles: Record<Page, string> = {
 
             <UPagination
               v-model:page="customerPage"
-              :items-per-page="5"
+              :page-size="5"
               :total="displayedCustomers.length"
             />
           </div>

@@ -444,7 +444,7 @@ onMounted(() => {
         <UPagination
           :disabled="!!virtualize"
           :page="pagination.pageIndex + 1"
-          :items-per-page="pagination.pageSize"
+          :page-size="pagination.pageSize"
           :total="table?.tableApi?.getFilteredRowModel().rows.length || 0"
           @update:page="(p: number) => table?.tableApi?.setPageIndex(p - 1)"
         />
