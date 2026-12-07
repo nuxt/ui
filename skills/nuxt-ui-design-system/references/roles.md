@@ -62,8 +62,8 @@ Unset by default, for every alias and added color. Set one only when the design 
 | `--ui-<color>-text-muted` | `link` Button, Avatar fallback | Text at 75% |
 | `--ui-<color>-text-faint` | Menu item icons, Callout list markers | Text at 50% |
 | `--ui-<color>-text-contrast` | Text on `solid` | `--ui-text-contrast` |
-| `--ui-<color>-border-default` | Callouts, colored separators | Color at 25% |
-| `--ui-<color>-border-strong` | `outline`, `subtle` rings | Color at 50% |
+| `--ui-<color>-border-default` | Callouts, colored separators | Color at 15% |
+| `--ui-<color>-border-strong` | `outline`, `subtle` rings | Color at 30% |
 | `--ui-<color>-outline-focus` | Focus outline | Color at 25% |
 
 `--ui-neutral-<role>` falls back to the neutral token of the same name, except `bg-hover` (`--ui-neutral` at 90%), `text-contrast` (`--ui-text-contrast`) and `outline-focus` (`--ui-neutral` at 25%). `--ui-outline-focus` is the focus outline of components without a `color` prop, `primary` at 25%.
