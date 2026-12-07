@@ -245,6 +245,15 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
 
   const middleware = buildFloatingUIMiddleware(floatingUIOptions)
 
+  // The edge of the menu facing its trigger
+  const transformOrigin = (placement: Placement) => {
+    const [side, align] = placement.split('-') as [string, string | undefined]
+    const opposite = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }[side]
+    const vertical = side === 'top' || side === 'bottom'
+    const cross = align === 'start' ? (vertical ? 'left' : 'top') : align === 'end' ? (vertical ? 'right' : 'bottom') : 'center'
+    return vertical ? `${cross} ${opposite}` : `${opposite} ${cross}`
+  }
+
   // Helper function to update menu position using floating-ui
   const updatePosition = (el: HTMLElement) => {
     if (!triggerClientRect) return
@@ -260,12 +269,14 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
       placement: floatingUIOptions.placement,
       strategy: floatingUIOptions.strategy,
       middleware
-    }).then(({ x, y, strategy }) => {
+    }).then(({ x, y, strategy, placement }) => {
       el.style.width = 'max-content'
       el.style.position = strategy
       el.style.top = '0'
       el.style.left = '0'
       el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`
+      // Scale from the side the menu opens on, like Reka's popper content
+      el.style.setProperty('--ui-editor-menu-transform-origin', transformOrigin(placement))
     })
   }
 

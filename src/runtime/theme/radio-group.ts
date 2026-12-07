@@ -10,7 +10,7 @@ export default defineTheme({
     item: 'flex items-start',
     container: 'flex items-center',
     base: 'rounded-full ring ring-inset ring-strong overflow-hidden focus-visible:outline-none',
-    indicator: 'flex items-center justify-center size-full after:bg-default after:rounded-full bg-accent',
+    indicator: 'flex items-center justify-center size-full text-accent-contrast after:bg-current after:rounded-full bg-accent',
     wrapper: 'w-full',
     label: 'block font-medium text-default',
     icon: 'shrink-0',
@@ -177,7 +177,7 @@ export default defineTheme({
       indicator: 'hidden',
       highlight: true,
       class: {
-        item: 'not-has-disabled:border-accent not-has-disabled:has-data-[state=checked]:border-accent'
+        item: 'not-has-disabled:not-has-aria-disabled:border-accent not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-accent'
       }
     }
   ],
