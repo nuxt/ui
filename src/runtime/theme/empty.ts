@@ -41,7 +41,7 @@ export default defineTheme({
     },
     variant: {
       solid: {
-        root: 'bg-neutral',
+        root: 'bg-neutral text-contrast',
         title: 'text-contrast',
         description: 'text-faint'
       },
