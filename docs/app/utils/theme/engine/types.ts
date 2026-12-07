@@ -245,8 +245,7 @@ export const TOKEN_OPACITY_TARGETS: Array<{ token: string, label: string, group:
 
 /**
  * The tokens the studio used to pin to a shade: the four that are opacities
- * now, the overlay that is a lift, and the fills of the floating layers the
- * library no longer has. A
+ * now, and the fills of the floating layers the library no longer has. A
  * stored theme or an older link still carries the reference it wrote, which
  * no slider can show, so sanitizeCSSVariables drops it. Any other value
  * stays, an override of its own. The overlay borders take a shade like any
@@ -257,7 +256,6 @@ export const RETIRED_SHADE_TOKENS = new Set([
   '--ui-bg-strong',
   '--ui-border-default',
   '--ui-border-strong',
-  '--ui-bg-overlay',
   '--ui-overlay-bg-soft',
   '--ui-overlay-bg-strong'
 ])

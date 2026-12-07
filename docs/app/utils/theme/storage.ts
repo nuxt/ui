@@ -1,5 +1,5 @@
 import type { ThemeDoc, ThemeLayout, ThemeCharts, StoredPaletteParams, StyleOptions } from './engine'
-import { DEFAULT_COLORS, THEME_DEFAULTS, knownTokens } from './engine/types'
+import { DEFAULT_COLORS, THEME_DEFAULTS, RETIRED_SHADE_VALUE, knownTokens } from './engine/types'
 import { normalizeExtras } from './engine/extras'
 import { SAFE_NAME } from './sanitize'
 import { FONT_WEIGHT_DEFAULTS } from './studio'
@@ -157,10 +157,20 @@ export function readStoredTheme(): StoredTheme {
     parsed.font = normalizeFont(parsed.font)
     // A shade for a token the studio no longer picks, `--ui-bg-soft` before
     // it was an opacity, emits nothing and would keep the theme dirty:
-    // dropped. The variable it wrote goes in sanitizeCSSVariables.
+    // dropped. The variable it wrote goes in sanitizeCSSVariables, or here
+    // for a token that still takes a palette reference as an override of its
+    // own, `--ui-bg-overlay` before it was a lift: only next to its shade.
     if (parsed.style && typeof parsed.style === 'object') {
-      const { tokenShades: _shades, tokenOpacities: _opacities, ...style } = parsed.style as StyleOptions
-      parsed.style = { ...style, ...knownTokens(parsed.style) }
+      const { tokenShades: shades, tokenOpacities: _opacities, ...style } = parsed.style as StyleOptions
+      const known = knownTokens(parsed.style)
+      for (const [token, modes] of Object.entries(shades ?? {})) {
+        if (known.tokenShades?.[token] || !modes || typeof modes !== 'object') continue
+        for (const mode of ['light', 'dark'] as const) {
+          const vars = parsed.cssVariables?.[mode]
+          if (modes[mode] !== undefined && vars && typeof vars === 'object' && RETIRED_SHADE_VALUE.test(String(vars[token]))) delete vars[token]
+        }
+      }
+      parsed.style = { ...style, ...known }
     }
     const extras = normalizeExtras(parsed)
     parsed.layout = extras.layout
