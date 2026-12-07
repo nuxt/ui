@@ -67,13 +67,14 @@ export function useThemeStudioToolbar() {
   const groupDirtyFlags = {
     colors: afterMount(groupDirty('colors')),
     defaults: afterMount(groupDirty('defaults')),
-    surfaces: afterMount(sectionDirty('surfaces')),
+    // the tint of the colors sits with the neutral fills and borders
+    surfaces: afterMount(sectionDirty(['surfaces', 'tint'])),
     font: afterMount(sectionDirty(['font', 'type', 'weights'])),
     icons: afterMount(sectionDirty('icons')),
     // the header's theme menu still shows radius as its own row
     radius: afterMount(sectionDirty('radius')),
     // radius rides the layout panel in the bar
-    layout: afterMount(sectionDirty(['radius', 'controls', 'page', 'states', 'tint']))
+    layout: afterMount(sectionDirty(['radius', 'controls', 'page', 'states']))
   }
 
   // Two-stage reset: edits reset back to the preset, a second press clears
