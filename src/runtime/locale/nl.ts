@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Terug',
       close: 'Sluiten',
       filterPlaceholder: 'Typ een commando of zoek…',
+      loading: 'Laden',
       noData: 'Geen gegevens',
       noMatch: 'Geen overeenkomende gegevens',
-      results: 'Resultaten'
+      pending: 'Laden',
+      results: '{count} resultaten'
     },
     contentSearch: {
       links: 'Links',

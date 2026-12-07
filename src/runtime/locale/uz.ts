@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Orqaga',
       close: 'Yopish',
       filterPlaceholder: 'Buyruq kiriting yoki qidiring…',
+      loading: 'Yuklanmoqda',
       noData: 'Maʼlumot yoʻq',
       noMatch: 'Mos keluvchi natija topilmadi',
-      results: 'Natijalar'
+      pending: 'Yuklanmoqda',
+      results: '{count} ta natija'
     },
     contentSearch: {
       links: 'Havolalar',

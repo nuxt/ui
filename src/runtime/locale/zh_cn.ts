@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: '返回',
       close: '关闭',
       filterPlaceholder: '输入命令或搜索…',
+      loading: '加载中',
       noData: '没有数据',
       noMatch: '没有匹配的数据',
-      results: '搜索结果'
+      pending: '加载中',
+      results: '{count} 个结果'
     },
     contentSearch: {
       links: '链接',

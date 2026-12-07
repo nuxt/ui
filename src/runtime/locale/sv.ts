@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Tillbaka',
       close: 'Stäng',
       filterPlaceholder: 'Skriv ett kommando eller sök…',
+      loading: 'Laddar',
       noData: 'Inga data',
       noMatch: 'Inga matchande data',
-      results: 'Resultat'
+      pending: 'Laddar',
+      results: '{count} resultat'
     },
     contentSearch: {
       links: 'Länkar',

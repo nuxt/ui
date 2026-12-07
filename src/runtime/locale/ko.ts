@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: '뒤로',
       close: '닫기',
       filterPlaceholder: '명령을 입력하거나 검색…',
+      loading: '로딩 중',
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
-      results: '결과'
+      pending: '로딩 중',
+      results: '결과 {count}개'
     },
     contentSearch: {
       links: '링크',

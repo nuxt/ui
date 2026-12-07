@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Артқа',
       close: 'Жабу',
       filterPlaceholder: 'Команда енгізіңіз немесе іздеңіз…',
+      loading: 'Жүктелуде',
       noData: 'Деректер жоқ',
       noMatch: 'Сәйкес келетін деректер жоқ',
-      results: 'Нәтижелер'
+      pending: 'Жүктелуде',
+      results: '{count} нәтиже'
     },
     contentSearch: {
       links: 'Сілтемелер',

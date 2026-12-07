@@ -48,7 +48,6 @@ export default defineNuxtConfig({
         '@tanstack/charts/scales/point',
         '@tanstack/charts/vue',
         '@vueuse/core',
-        '@vueuse/integrations/useFuse',
         '@vueuse/shared',
         'ai',
         'cn/engine',

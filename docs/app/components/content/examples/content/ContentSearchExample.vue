@@ -9,18 +9,17 @@ const { data: files } = useLazyAsyncData('content-search-example', () => queryCo
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
-const searchTerm = ref('')
+const query = ref('')
 </script>
 
 <template>
   <ClientOnly>
     <LazyUContentSearch
-      v-model:search-term="searchTerm"
+      v-model:query="query"
       open
       :autofocus="false"
       :files="files"
       :navigation="navigation"
-      :fuse="{ resultLimit: 42 }"
     />
   </ClientOnly>
 </template>

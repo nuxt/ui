@@ -40,7 +40,7 @@ provide('components', components)
       <UError :error="error" />
     </UDashboardPanel>
 
-    <UDashboardSearch :groups="groups" />
+    <UDashboardSearch :items="groups" />
   </UDashboardGroup>
 
   <UToaster />

@@ -85,10 +85,11 @@ export default defineLocale<Messages>({
       back: 'Буцах',
       close: 'Хаах',
       filterPlaceholder: 'Команд бичих эсвэл хайлт хийх…',
+      loading: 'Ачаалж байна',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
-
-      results: 'Үр дүн'
+      pending: 'Ачаалж байна',
+      results: '{count} үр дүн'
     },
     contentSearch: {
       links: 'Холбоосууд',

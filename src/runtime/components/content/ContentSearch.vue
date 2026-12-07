@@ -3,12 +3,11 @@
 import type { VNode } from 'vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { AppConfig } from '@nuxt/schema'
-import type { UseFuseOptions } from '@vueuse/integrations/useFuse'
 import theme from '../../theme/content/content-search'
 import type { ButtonProps } from '../Button.vue'
 import type { LinkProps, LinkPropsKeys } from '../Link.vue'
 import type { DialogProps } from '../Dialog.vue'
-import type { CommandProps, CommandSlots, CommandGroup, CommandItem } from '../Command.vue'
+import type { CommandProps, CommandSlots, CommandActionItem, CommandItem } from '../Command.vue'
 import type { IconProps } from '../Icon.vue'
 import type { ComponentConfig } from '../../types/tv'
 
@@ -51,15 +50,9 @@ export type ContentSearchStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 export type ContentSearchFn = (query: string, opts?: ContentSearchOptions) => Promise<ContentSearchResult[]>
 
-export interface ContentSearchItem extends Omit<LinkProps, 'custom' | 'ui'>, CommandItem {
-  level?: number
-  /**
-   * @IconifyIcon
-   */
-  icon?: IconProps['name']
-}
+export type ContentSearchItem = CommandActionItem<{ level?: number }>
 
-export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchLink> extends Pick<DialogProps, 'title' | 'description' | 'backdrop' | 'transition' | 'content' | 'dismissible' | 'fullscreen' | 'modal'>, Pick<CommandProps<CommandGroup<ContentSearchItem>, ContentSearchItem>, 'selectedIcon' | 'childrenIcon' | 'loading' | 'loadingIcon' | 'closeIcon' | 'back' | 'backIcon' | 'disabled' | 'highlightOnHover' | 'loop' | 'labelKey' | 'descriptionKey' | 'preserveGroupOrder' | 'virtualize' | 'groups'> {
+export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchLink> extends Pick<DialogProps, 'title' | 'description' | 'backdrop' | 'transition' | 'content' | 'dismissible' | 'fullscreen' | 'modal'>, Pick<CommandProps<CommandItem<{ level?: number }>[]>, 'items' | 'input' | 'status' | 'loading' | 'loadingIcon' | 'closeIcon' | 'back' | 'backIcon' | 'autoHighlight' | 'loop' | 'virtualize' | 'onAction'> {
   /**
    * @defaultValue 'md'
    */
@@ -72,13 +65,6 @@ export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchL
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
-   * Whether to display a filter input or not.
-   * Can be an object to pass additional props to the input, set `icon: false` to hide its icon.
-   * `{ placeholder: t('command.filterPlaceholder'), icon: appConfig.ui.icons.search, autofocus: true, variant: 'soft' }`{lang="ts-type"}
-   * @defaultValue true
-   */
-  filter?: CommandProps['filter']
-  /**
    * Keyboard shortcut to open the search (used by [`defineShortcuts`](https://ui.nuxt.com/docs/composables/define-shortcuts))
    * @defaultValue 'meta_k'
    */
@@ -88,23 +74,8 @@ export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchL
   navigation?: ContentNavigationItem[]
   files?: ContentSearchFile[]
   /**
-   * Options for [useFuse](https://vueuse.org/integrations/useFuse) passed to the [Command](https://ui.nuxt.com/docs/components/command).
-   * @defaultValue {
-      fuseOptions: {
-        ignoreLocation: true,
-        includeMatches: true,
-        useTokenSearch: true,
-        threshold: 0.1,
-        keys: ['label', 'description', 'suffix']
-      },
-      resultLimit: 12,
-      matchAllWhenSearchEmpty: true
-    }
-   */
-  fuse?: UseFuseOptions<T>
-  /**
    * Async search function (e.g. from [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection)).
-   * When provided, ContentSearch calls it on each keystroke and uses the results instead of Fuse.
+   * When provided, ContentSearch calls it on each keystroke and lists its results instead of the navigation.
    * Results are mapped, sanitized, and grouped by navigation internally.
    */
   search?: ContentSearchFn
@@ -121,15 +92,15 @@ export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchL
    */
   searchDelay?: number
   /**
-   * When `true`, the theme command will be added to the groups.
+   * When `true`, the theme command will be added to the items.
    * @defaultValue true
    */
   colorMode?: boolean
   class?: any
-  ui?: ContentSearch['slots'] & CommandProps<CommandGroup<ContentSearchItem>, ContentSearchItem>['ui']
+  ui?: ContentSearch['slots'] & CommandProps['ui']
 }
 
-export type ContentSearchSlots = CommandSlots<ContentSearchItem> & {
+export type ContentSearchSlots = CommandSlots & {
   content?(props: { close: () => void }): VNode[]
 }
 
@@ -137,8 +108,8 @@ export type ContentSearchSlots = CommandSlots<ContentSearchItem> & {
 
 <script setup lang="ts" generic="T extends ContentSearchLink">
 import { computed, defineAsyncComponent, shallowRef, useAttrs, useTemplateRef, watch } from 'vue'
-import { defu } from 'defu'
 import { refDebounced } from '@vueuse/core'
+import { fuzzyScore } from '@ui-sdk/vue/text-match'
 import { useColorMode, defineShortcuts } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
@@ -160,34 +131,18 @@ const slots = defineSlots<ContentSearchSlots>()
 
 const props = useComponentProps<ContentSearchProps<T>>('contentSearch', _props, theme)
 
-const searchTerm = defineModel<string>('searchTerm', { default: '' })
+const query = defineModel<string>('query', { default: '' })
 
 const { t, locale } = useLocale()
-const { open, mapNavigationItems, mapLinks, mapSearchResults, postFilter } = useContentSearch()
+const { open, mapNavigationItems, mapLinks, mapSearchResults, firstLevel } = useContentSearch()
 // eslint-disable-next-line vue/no-dupe-keys
 const colorMode = useColorMode()
 const appConfig = useThemeConfig() as ContentSearch['AppConfig']
 const overrides = useComponentOverrides((ui: ContentSearch['AppConfig']['ui']) => ui.contentSearch)
 
-const commandPaletteProps = useForwardProps(props, ['size', 'selectedIcon', 'childrenIcon', 'loading', 'loadingIcon', 'close', 'closeIcon', 'back', 'backIcon', 'disabled', 'highlightOnHover', 'loop', 'labelKey', 'descriptionKey', 'preserveGroupOrder', 'virtualize', 'searchDelay'])
+const commandProps = useForwardProps(props, ['size', 'input', 'status', 'loading', 'loadingIcon', 'close', 'closeIcon', 'back', 'backIcon', 'autoHighlight', 'loop', 'virtualize'])
 const modalProps = useForwardProps(props, ['backdrop', 'transition', 'content', 'dismissible', 'fullscreen', 'modal'])
-const filterProps = computed(() => {
-  if (props.filter === false) {
-    return false
-  }
-  return typeof props.filter === 'object' ? props.filter : {}
-})
-
 const getProxySlots = () => omit(slots, ['content'])
-
-// eslint-disable-next-line vue/no-dupe-keys
-const fuse = computed(() => defu({}, props.fuse, {
-  fuseOptions: {
-    includeMatches: true,
-    useTokenSearch: true
-  },
-  resultLimit: 12
-} as UseFuseOptions<T>))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
@@ -197,16 +152,16 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 const attrs = useAttrs()
 
-const loadCommandPalette = () => import('../Command.vue')
+const loadCommand = () => import('../Command.vue')
 
 const UDialog = lazyOverlays.modal
-const UCommand = defineAsyncComponent(loadCommandPalette)
+const UCommand = defineAsyncComponent(loadCommand)
 
-const renderModal = useLazyOverlay(() => open.value || (attrs.open !== undefined && attrs.open !== false) || !!props.content?.keepMounted, () => Promise.all([loadOverlay('modal'), loadCommandPalette()]))
+const renderModal = useLazyOverlay(() => open.value || (attrs.open !== undefined && attrs.open !== false) || !!props.content?.keepMounted, () => Promise.all([loadOverlay('modal'), loadCommand()]))
 
-const commandPaletteRef = useTemplateRef('commandPaletteRef')
+const commandRef = useTemplateRef('commandRef')
 
-const debouncedSearchTerm = refDebounced(searchTerm, () => props.searchDelay!)
+const debouncedQuery = refDebounced(query, () => props.searchDelay!)
 
 const rawSearchResults = shallowRef<ContentSearchResult[]>([])
 const searchResults = computed(() => mapSearchResults(rawSearchResults.value, props.navigation))
@@ -225,7 +180,7 @@ async function runSearch(term: string) {
   }
   try {
     const results = await props.search(term, {
-      limit: (fuse.value as UseFuseOptions<T>).resultLimit,
+      limit: 12,
       snippet: { columns: ['title', 'content'], around: 20 }
     })
     // Discard stale responses: a newer request started before this one resolved.
@@ -238,117 +193,93 @@ async function runSearch(term: string) {
   }
 }
 
-watch(debouncedSearchTerm, runSearch)
+watch(debouncedQuery, runSearch)
 
 watch(() => props.search, () => {
-  if (debouncedSearchTerm.value) {
-    runSearch(debouncedSearchTerm.value)
+  if (debouncedQuery.value) {
+    runSearch(debouncedQuery.value)
   }
 })
 
 watch(() => props.searchStatus, (status) => {
-  if (status === 'ready' && debouncedSearchTerm.value) {
-    runSearch(debouncedSearchTerm.value)
+  if (status === 'ready' && debouncedQuery.value) {
+    runSearch(debouncedQuery.value)
   }
 })
 
-const linksGroup = computed(() => {
+const linksGroup = computed<CommandItem<{ level?: number }> | undefined>(() => {
   if (!props.links?.length) {
-    return null
+    return
   }
 
-  return { id: 'links', label: t('contentSearch.links'), items: mapLinks(props.links) }
+  return { type: 'group', label: t('contentSearch.links'), items: mapLinks(props.links) }
 })
 
-const searchGroups = computed(() => {
-  if (!searchTerm.value || !searchResults.value.length) return []
-
-  return [{ id: 'search', label: t('contentSearch.search'), items: searchResults.value, ignoreFilter: true }]
-})
-
-const navigationGroups = computed(() => {
+const navigationGroups = computed<CommandItem<{ level?: number }>[]>(() => {
   if (!props.navigation?.length) {
     return []
   }
 
   if (props.navigation.some(link => !!link.children?.length)) {
     return props.navigation.map(group => ({
-      id: group.path,
+      type: 'group',
       label: group.title,
-      items: mapNavigationItems(group.children || [], props.files || []),
-      postFilter
+      items: mapNavigationItems(group.children || [], props.files || [])
     }))
-  } else {
-    return [{ id: 'docs', items: mapNavigationItems(props.navigation, props.files || []), postFilter }]
   }
+
+  return [{ type: 'group', items: mapNavigationItems(props.navigation, props.files || []) }]
 })
 
-const themeGroup = computed(() => {
+const themeGroup = computed<CommandItem | undefined>(() => {
   if (!props.colorMode || colorMode?.forced) {
-    return null
-  }
-
-  return {
-    id: 'theme',
-    label: t('contentSearch.theme'),
-    items: [{
-      label: t('colorMode.system'),
-      icon: appConfig.ui.icons.system,
-      active: colorMode.preference === 'system',
-      onSelect: () => {
-        colorMode.preference = 'system'
-      }
-    }, {
-      label: t('colorMode.light'),
-      icon: appConfig.ui.icons.light,
-      active: colorMode.preference === 'light',
-      onSelect: () => {
-        colorMode.preference = 'light'
-      }
-    }, {
-      label: t('colorMode.dark'),
-      icon: appConfig.ui.icons.dark,
-      active: colorMode.preference === 'dark',
-      onSelect: () => {
-        colorMode.preference = 'dark'
-      }
-    }]
-  }
-})
-
-const groups = computed(() => {
-  const groups = []
-
-  if (linksGroup.value) {
-    groups.push(linksGroup.value)
-  }
-
-  if (props.search) {
-    groups.push(...searchGroups.value)
-  } else {
-    groups.push(...navigationGroups.value)
-  }
-
-  groups.push(...(props.groups || []))
-
-  if (themeGroup.value) {
-    groups.push(themeGroup.value)
-  }
-
-  return groups
-})
-
-function onSelect(item: ContentSearchItem | undefined) {
-  // `selectionBehavior: 'toggle'` emits `undefined` when the selected item is selected again,
-  // treat it as a regular selection and close the modal
-  if (item?.disabled) {
     return
   }
 
-  // Close modal on select
+  return {
+    type: 'group',
+    label: t('contentSearch.theme'),
+    items: (['system', 'light', 'dark'] as const).map(preference => ({
+      value: `color-mode-${preference}`,
+      label: t(`colorMode.${preference}`),
+      icon: appConfig.ui.icons[preference],
+      onSelect: () => {
+        colorMode.preference = preference
+      }
+    }))
+  }
+})
+
+const entries = computed(() => [
+  linksGroup.value,
+  ...(props.search
+    ? (query.value && searchResults.value.length ? [{ type: 'group' as const, label: t('contentSearch.search'), items: searchResults.value }] : [])
+    : navigationGroups.value),
+  ...(props.items || []),
+  themeGroup.value
+].filter(item => item !== undefined))
+
+// While the search is empty, the pages and not each of their sections
+const emptyItems = computed(() => props.search
+  ? undefined
+  : [linksGroup.value, ...firstLevel(navigationGroups.value), ...(props.items || []), themeGroup.value].filter(item => item !== undefined))
+
+// The results of `search` are already matched by the server, the other commands are matched here like UI SDK's fuzzy filter does
+const searchValues = computed(() => new Set(searchResults.value.map(item => item.value)))
+
+function filter(item: { value: string, label: string, keywords?: string[] }, term: string) {
+  if (searchValues.value.has(item.value)) {
+    return 1
+  }
+  return Math.max(...[item.label, ...(item.keywords || [])].map(text => fuzzyScore(text, term)))
+}
+
+// A command ran: the dialog closes and the search is cleared for the next time
+function onAction(...args: Parameters<NonNullable<ContentSearchProps['onAction']>>) {
+  const result = props.onAction?.(...args)
   open.value = false
-  // Reset search term on select
-  searchTerm.value = ''
+  query.value = ''
+  return result
 }
 
 defineShortcuts({
@@ -359,7 +290,7 @@ defineShortcuts({
 })
 
 defineExpose({
-  commandPaletteRef
+  commandRef
 })
 </script>
 
@@ -376,18 +307,18 @@ defineExpose({
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
         <UCommand
-          ref="commandPaletteRef"
-          v-model:search-term="searchTerm"
-          v-bind="commandPaletteProps"
-          :groups="groups"
-          :fuse="fuse"
-          :filter="filterProps"
+          ref="commandRef"
+          v-model:query="query"
+          v-bind="commandProps"
+          :items="entries"
+          :empty-items="emptyItems"
+          :filter="props.search ? filter : undefined"
           :ui="transformUI(omit(ui, ['modal']), props.ui)"
-          @update:model-value="onSelect"
+          @action="onAction"
           @update:open="open = $event"
         >
           <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
-            <slot :name="name" v-bind="slotData" />
+            <slot :name="name" v-bind="(slotData as any)" />
           </template>
         </UCommand>
       </slot>

@@ -1,6 +1,6 @@
 ---
 title: Command
-description: A command palette with full-text search powered by Fuse.js for efficient fuzzy matching.
+description: A command palette to search and run actions from the keyboard.
 category: navigation
 keywords:
   - command menu
@@ -8,13 +8,9 @@ keywords:
   - spotlight
   - global search
 links:
-  - label: Fuse.js
-    icon: i-custom-fuse-js
-    to: https://fusejs.io/
-    target: _blank
-  - label: Listbox
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/listbox
+  - label: Command
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/command
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Command.vue
@@ -22,522 +18,274 @@ links:
 
 ## Usage
 
-Use the `v-model` directive to control the value of the Command or the `default-value` prop to set the initial value when you do not need to control its state.
+Use the `items` prop to list the commands. Typing in the search field narrows them and ranks the best matches first. Focus stays in the field: the arrow keys move the highlight and :kbd{value="Enter"} runs the highlighted command.
 
 ::component-code
 ---
+prettier: true
 collapse: true
-hide:
-  - filter.autofocus
 ignore:
-  - groups
-  - modelValue
+  - items
   - class
 external:
-  - groups
-  - modelValue
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  modelValue: {}
-  filter:
-    autofocus: false
-  groups:
-    - id: 'users'
-      label: 'Users'
+  items:
+    - type: group
+      label: Users
       items:
         - label: 'Benjamin Canac'
-          suffix: 'benjamincanac'
+          description: 'benjamincanac'
           avatar:
             src: 'https://github.com/benjamincanac.png'
             loading: lazy
         - label: 'Hugo Richard'
-          suffix: 'HugoRCD'
+          description: 'HugoRCD'
           avatar:
             src: 'https://github.com/HugoRCD.png'
             loading: lazy
         - label: 'Sébastien Chopin'
-          suffix: 'atinux'
+          description: 'atinux'
           avatar:
             src: 'https://github.com/atinux.png'
             loading: lazy
         - label: 'Romain Hamel'
-          suffix: 'romhml'
+          description: 'romhml'
           avatar:
             src: 'https://github.com/romhml.png'
             loading: lazy
-        - label: 'Sandro Circi'
-          suffix: 'sandros94'
-          avatar:
-            src: 'https://github.com/sandros94.png'
-            loading: lazy
-        - label: 'Jakub Michálek'
-          suffix: 'J-Michalek'
-          avatar:
-            src: 'https://github.com/J-Michalek.png'
-            loading: lazy
-        - label: 'Alex'
-          suffix: 'hywax'
-          avatar:
-            src: 'https://github.com/hywax.png'
-            loading: lazy
-        - label: 'Maxime Pauvert'
-          suffix: 'maximepvrt'
-          avatar:
-            src: 'https://github.com/maximepvrt.png'
-            loading: lazy
+    - type: separator
+    - type: group
+      label: Actions
+      items:
+        - label: 'Add new file'
+          icon: 'i-lucide-file-plus'
+          shortcut: 'mod+alt+n'
+        - label: 'Add new folder'
+          icon: 'i-lucide-folder-plus'
+          shortcut: 'mod+alt+shift+n'
+        - label: 'Add label'
+          icon: 'i-lucide-tag'
+          keywords:
+            - tag
   class: 'flex-1 h-80'
 ---
 ::
 
-::tip{to="#control-selected-items"}
-You can also use the `@update:model-value` event to listen to the selected item(s).
-::
+### Items
 
-### Groups
+Use the `items` prop as an array of entries. A string is a command whose label and value match. An object is one of:
 
-The Command component filters groups and ranks matching commands by relevance as users type. It provides dynamic, instant search results for efficient command discovery. Use the `groups` prop as an array of objects with the following properties:
+- a command, with or without `type: 'item'`{lang="ts-type"}
+- `{ type: 'group' }`{lang="ts-type"}, commands under an optional `label`
+- `{ type: 'separator' }`{lang="ts-type"}, a line between commands or groups
+- a command with [`items`](#pages), which opens a page of its own
 
-- `id: string`{lang="ts-type"}
-- `label?: string`{lang="ts-type"}
-- `slot?: string`{lang="ts-type"}
-- `items?: CommandItem[]`{lang="ts-type"}
-- [`ignoreFilter?: boolean`{lang="ts-type"}](#with-ignore-filter)
-- [`postFilter?: (searchTerm: string, items: T[]) => T[]`{lang="ts-type"}](#with-post-filtered-items)
-- `highlightedIcon?: string`{lang="ts-type"}
+A command takes the following properties:
 
-::caution
-You must provide an `id` for each group otherwise the group will be ignored.
-::
-
-Each group contains an `items` array of objects that define the commands. Each item can have the following properties:
-
-- `prefix?: string`{lang="ts-type"}
-- `label?: string`{lang="ts-type"}
-- `suffix?: string`{lang="ts-type"}
+- `label?: string`{lang="ts-type"}, the text the search matches
+- `value?: string`{lang="ts-type"}, passed to `@action`. Defaults to the label, and must be unique across the list.
+- [`keywords?: string[]`{lang="ts-type"}](#filter-and-keywords)
+- `description?: string`{lang="ts-type"}
 - `icon?: string`{lang="ts-type"}
+- `mirror?: boolean`{lang="ts-type"}, flips the icon in right-to-left text
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `chip?: ChipProps`{lang="ts-type"}
-- `kbds?: string[] | KbdProps[]`{lang="ts-type"}
-- `active?: boolean`{lang="ts-type"}
-- `loading?: boolean`{lang="ts-type"}
-- `disabled?: boolean`{lang="ts-type"}
+- [`shortcut?: string`{lang="ts-type"}](#shortcuts)
+- [`disabled?: boolean`{lang="ts-type"}](#disabled)
+- [`loading?: boolean`{lang="ts-type"}](#with-pending-commands)
+- [`items?: CommandItem[]`{lang="ts-type"}](#pages)
+- [`placeholder?: string`{lang="ts-type"}](#pages)
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
-- `placeholder?: string`{lang="ts-type"}
-- `children?: CommandItem[]`{lang="ts-type"}
-- `onSelect?: (e: Event) => void`{lang="ts-type"}
+- [`onSelect?: (event: Event) => unknown`{lang="ts-type"}](#run-a-command)
 - `class?: any`{lang="ts-type"}
-- `ui?: { item?: ClassNameValue, itemLeadingIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemLabel?: ClassNameValue, itemLabelPrefix?: ClassNameValue, itemLabelBase?: ClassNameValue, itemLabelSuffix?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingKbds?: ClassNameValue, itemTrailingHighlightedIcon?: ClassNameValue, itemTrailingIcon?: ClassNameValue }`{lang="ts-type"}
+- `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemWrapper?: ClassNameValue, itemText?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, shortcut?: ClassNameValue }`{lang="ts-type"}
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
-
-::component-code
----
-collapse: true
-hide:
-  - filter.autofocus
-ignore:
-  - groups
-  - modelValue
-  - class
-external:
-  - groups
-  - modelValue
-externalTypes:
-  - CommandGroup[]
-class: '!p-0'
-props:
-  modelValue: {}
-  filter:
-    autofocus: false
-  groups:
-    - id: 'users'
-      label: 'Users'
-      items:
-        - label: 'Benjamin Canac'
-          suffix: 'benjamincanac'
-          avatar:
-            src: 'https://github.com/benjamincanac.png'
-            loading: lazy
-        - label: 'Hugo Richard'
-          suffix: 'HugoRCD'
-          avatar:
-            src: 'https://github.com/HugoRCD.png'
-            loading: lazy
-        - label: 'Sébastien Chopin'
-          suffix: 'atinux'
-          avatar:
-            src: 'https://github.com/atinux.png'
-            loading: lazy
-        - label: 'Romain Hamel'
-          suffix: 'romhml'
-          avatar:
-            src: 'https://github.com/romhml.png'
-            loading: lazy
-        - label: 'Sandro Circi'
-          suffix: 'sandros94'
-          avatar:
-            src: 'https://github.com/sandros94.png'
-            loading: lazy
-        - label: 'Jakub Michálek'
-          suffix: 'J-Michalek'
-          avatar:
-            src: 'https://github.com/J-Michalek.png'
-            loading: lazy
-        - label: 'Alex'
-          suffix: 'hywax'
-          avatar:
-            src: 'https://github.com/hywax.png'
-            loading: lazy
-        - label: 'Maxime Pauvert'
-          suffix: 'maximepvrt'
-          avatar:
-            src: 'https://github.com/maximepvrt.png'
-            loading: lazy
-  class: 'flex-1'
----
-::
-
-::tip{to="#with-children-in-items"}
-Each item can take a `children` array of objects with the following properties to create submenus:
-::
-
-### Multiple
-
-Use the `multiple` prop to allow multiple selections.
-
-::component-code
----
-collapse: true
-hide:
-  - filter.autofocus
-ignore:
-  - groups
-  - modelValue
-  - multiple
-  - class
-external:
-  - groups
-  - modelValue
-externalTypes:
-  - CommandGroup[]
-class: '!p-0'
-props:
-  multiple: true
-  filter:
-    autofocus: false
-  modelValue: []
-  groups:
-    - id: 'users'
-      label: 'Users'
-      items:
-        - label: 'Benjamin Canac'
-          suffix: 'benjamincanac'
-          avatar:
-            src: 'https://github.com/benjamincanac.png'
-            loading: lazy
-        - label: 'Hugo Richard'
-          suffix: 'HugoRCD'
-          avatar:
-            src: 'https://github.com/HugoRCD.png'
-            loading: lazy
-        - label: 'Sébastien Chopin'
-          suffix: 'atinux'
-          avatar:
-            src: 'https://github.com/atinux.png'
-            loading: lazy
-        - label: 'Romain Hamel'
-          suffix: 'romhml'
-          avatar:
-            src: 'https://github.com/romhml.png'
-            loading: lazy
-        - label: 'Sandro Circi'
-          suffix: 'sandros94'
-          avatar:
-            src: 'https://github.com/sandros94.png'
-            loading: lazy
-        - label: 'Jakub Michálek'
-          suffix: 'J-Michalek'
-          avatar:
-            src: 'https://github.com/J-Michalek.png'
-            loading: lazy
-        - label: 'Alex'
-          suffix: 'hywax'
-          avatar:
-            src: 'https://github.com/hywax.png'
-            loading: lazy
-        - label: 'Maxime Pauvert'
-          suffix: 'maximepvrt'
-          avatar:
-            src: 'https://github.com/maximepvrt.png'
-            loading: lazy
-  class: 'flex-1'
----
-::
-
-::caution
-Ensure to pass an array to the `default-value` prop or the `v-model` directive.
-::
-
-### Filter
-
-Use the `filter` prop to customize or hide the filter input (with `false` value). Defaults to `true`.
-
-You can pass any property from the [Input](/docs/components/input) component to customize it, like its `placeholder` or its `icon`.
-
-::component-code
----
-collapse: true
-hide:
-  - filter.autofocus
-ignore:
-  - class
-  - groups
-external:
-  - groups
-externalTypes:
-  - CommandGroup[]
-class: '!p-0'
-props:
-  filter:
-    autofocus: false
-    placeholder: 'Search an app...'
-    icon: 'i-lucide-box'
-  groups:
-    - id: 'apps'
-      items:
-        - label: 'Calendar'
-          icon: 'i-lucide-calendar'
-        - label: 'Music'
-          icon: 'i-lucide-music'
-        - label: 'Maps'
-          icon: 'i-lucide-map'
-  class: 'flex-1'
----
-::
+You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. The command is then rendered as a link: :kbd{value="Enter"} follows it like a click.
 
 ::tip
-The icon of the filter input defaults to `i-lucide-search`, set `icon: false` to hide it.
+Type your items with `CommandItem[]`{lang="ts-type"}. Custom fields go in its generic, like `CommandItem<{ id: number }>[]`{lang="ts-type"}, and reach the item slots typed.
 ::
 
-::framework-only
-#nuxt
-:::tip{to="/docs/getting-started/integrations/icons/nuxt#theme"}
-You can customize this icon globally in your `app.config.ts` under `ui.icons.search` key.
-:::
+### Run a command
 
-#vue
-:::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.search` key.
-:::
+Give a command an `onSelect` function, or listen to `@action` on the Command, which runs for every command with its `value`.
+
+::component-example
+---
+collapse: true
+name: 'command-action-example'
+class: '!p-0'
+---
 ::
 
-### Size :badge{label="4.4+" class="align-text-top"}
+The `onSelect` of a command runs first, with the event that ran it. Call `event.preventDefault()` there to skip `@action`. Return a Promise from either to [keep the command pending](#with-pending-commands) until it settles.
+
+::note
+Side effects belong in `onSelect` and `@action`, not in a `click` listener: a keyboard shortcut and an agent run a command without a click.
+::
+
+### Filter and keywords
+
+The search matches the `label` and the `keywords` of each command. Use `keywords` for synonyms or names someone might type instead, like `['preferences']` for Settings. The matched letters of the label are marked.
+
+The `filter` prop decides how typing narrows the list:
+
+- `'fuzzy'`{lang="ts-type"} keeps the commands with the letters of the query in order, best matches first. It is the default.
+- `'contains'`{lang="ts-type"} and `'startsWith'`{lang="ts-type"} match the text itself.
+- A function returns a score, where `0` hides the command and higher scores rank first, or a boolean.
+- `false`{lang="ts-type"} keeps every command, for results a server already filtered.
+
+This function matches each word of the query to the start of a word, so `new fo` finds New folder:
+
+::component-example
+---
+collapse: true
+name: 'command-filter-example'
+class: '!p-0'
+---
+::
+
+::note
+A function filter marks no letters, it only decides which commands stay.
+::
+
+### Pages
+
+Give a command `items` to open them on a page of their own. The search field shows the `placeholder` of that command, and the back button goes back. :kbd{value="Backspace"} in the empty field goes back too, and :kbd{value="Escape"} clears the search first, then goes back.
+
+Use the `v-model:pages` directive to read or set the stack of open pages, from the first page opened to the current one.
+
+::component-example
+---
+collapse: true
+name: 'command-pages-example'
+class: '!p-0'
+---
+::
+
+### Shortcuts
+
+Use the `shortcut` property of a command to display its keys with [Kbd](/docs/components/kbd) components and set `aria-keyshortcuts`. `mod+s` reads as :kbd{value="⌘"} :kbd{value="S" class="ms-px"} on Apple platforms and :kbd{value="Ctrl"} :kbd{value="S" class="ms-px"} elsewhere.
+
+The shortcut runs the command while the Command is in the page, even when the search hides it.
+
+::component-example
+---
+collapse: true
+name: 'command-shortcuts-example'
+class: '!p-0'
+---
+::
+
+::warning
+A shortcut is live, so it overrides the browser's own: leave out keys like :kbd{value="meta"} :kbd{value="F"} or :kbd{value="meta"} :kbd{value="R"}.
+::
+
+### Empty items
+
+Use the `empty-items` prop to show other commands while the search is empty, like recent or suggested ones. They take the shape of `items`, and the search goes back to `items`.
+
+::component-example
+---
+collapse: true
+name: 'command-empty-items-example'
+class: '!p-0'
+---
+::
+
+### Input
+
+Use the `input` prop to customize or hide the search field. Its `placeholder`, `icon` and `label` default to the [locale](/docs/getting-started/integrations/i18n/nuxt) and the search icon. Set `icon: false` to hide the icon.
+
+::component-code
+---
+prettier: true
+collapse: true
+ignore:
+  - items
+  - class
+external:
+  - items
+externalTypes:
+  - CommandItem[]
+class: '!p-0'
+props:
+  input:
+    placeholder: 'Search an app...'
+    icon: 'i-lucide-app-window'
+  items:
+    - label: 'Calendar'
+      icon: 'i-lucide-calendar'
+    - label: 'Music'
+      icon: 'i-lucide-music'
+    - label: 'Maps'
+      icon: 'i-lucide-map'
+  class: 'flex-1'
+---
+::
+
+::note
+Without the search field, the arrow keys have nothing to move the highlight from. Keep it unless you drive the Command from a [controller](#with-a-controller).
+::
+
+### Size
 
 Use the `size` prop to change the size of the Command.
 
 ::component-code
 ---
-collapse: true
-hide:
-  - filter.autofocus
-ignore:
-  - class
-  - groups
-external:
-  - groups
-externalTypes:
-  - CommandGroup[]
-class: '!p-0'
-props:
-  filter:
-    autofocus: false
-  size: 'xl'
-  groups:
-    - id: 'apps'
-      items:
-        - label: 'Calendar'
-          icon: 'i-lucide-calendar'
-        - label: 'Music'
-          icon: 'i-lucide-music'
-        - label: 'Maps'
-          icon: 'i-lucide-map'
-  class: 'flex-1'
----
-::
-
-### Selected Icon
-
-Use the `selected-icon` prop to customize the selected item [Icon](/docs/components/icon). Defaults to `i-lucide-check`.
-
-::component-code
----
-collapse: true
-hide:
-  - filter.autofocus
-ignore:
-  - groups
-  - modelValue
-  - multiple
-  - class
-external:
-  - groups
-  - modelValue
-externalTypes:
-  - CommandGroup[]
-class: '!p-0'
-props:
-  multiple: true
-  filter:
-    autofocus: false
-  modelValue:
-    - label: 'Benjamin Canac'
-      suffix: 'benjamincanac'
-      avatar:
-        src: 'https://github.com/benjamincanac.png'
-        loading: lazy
-  selectedIcon: 'i-lucide-circle-check'
-  groups:
-    - id: 'users'
-      label: 'Users'
-      items:
-        - label: 'Benjamin Canac'
-          suffix: 'benjamincanac'
-          avatar:
-            src: 'https://github.com/benjamincanac.png'
-            loading: lazy
-        - label: 'Hugo Richard'
-          suffix: 'HugoRCD'
-          avatar:
-            src: 'https://github.com/HugoRCD.png'
-            loading: lazy
-        - label: 'Sébastien Chopin'
-          suffix: 'atinux'
-          avatar:
-            src: 'https://github.com/atinux.png'
-            loading: lazy
-        - label: 'Romain Hamel'
-          suffix: 'romhml'
-          avatar:
-            src: 'https://github.com/romhml.png'
-            loading: lazy
-        - label: 'Sandro Circi'
-          suffix: 'sandros94'
-          avatar:
-            src: 'https://github.com/sandros94.png'
-            loading: lazy
-        - label: 'Jakub Michálek'
-          suffix: 'J-Michalek'
-          avatar:
-            src: 'https://github.com/J-Michalek.png'
-            loading: lazy
-        - label: 'Alex'
-          suffix: 'hywax'
-          avatar:
-            src: 'https://github.com/hywax.png'
-            loading: lazy
-        - label: 'Maxime Pauvert'
-          suffix: 'maximepvrt'
-          avatar:
-            src: 'https://github.com/maximepvrt.png'
-            loading: lazy
-  class: 'flex-1'
----
-::
-
-::framework-only
-#nuxt
-:::tip{to="/docs/getting-started/integrations/icons/nuxt#theme"}
-You can customize this icon globally in your `app.config.ts` under `ui.icons.check` key.
-:::
-
-#vue
-:::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.check` key.
-:::
-::
-
-### Children Icon
-
-Use the `children-icon` prop to customize the trailing [Icon](/docs/components/icon) when an item has children. Defaults to `i-lucide-chevron-right`.
-
-::component-code
----
-collapse: true
 prettier: true
-hide:
-  - filter.autofocus
+collapse: true
 ignore:
-  - groups
+  - items
   - class
 external:
-  - groups
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  filter:
-    autofocus: false
-  childrenIcon: 'i-lucide-arrow-right'
-  groups:
-    - id: 'actions'
-      items:
-        - label: 'Share'
-          icon: 'i-lucide-share'
-          children:
-            - label: 'Email'
-              icon: 'i-lucide-mail'
-            - label: 'Copy'
-              icon: 'i-lucide-copy'
-            - label: 'Link'
-              icon: 'i-lucide-link'
+  size: 'xl'
+  items:
+    - label: 'Calendar'
+      icon: 'i-lucide-calendar'
+    - label: 'Music'
+      icon: 'i-lucide-music'
+    - label: 'Maps'
+      icon: 'i-lucide-map'
   class: 'flex-1'
 ---
-::
-
-::framework-only
-#nuxt
-:::tip{to="/docs/getting-started/integrations/icons/nuxt#theme"}
-You can customize this icon globally in your `app.config.ts` under `ui.icons.chevronRight` key.
-:::
-
-#vue
-:::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.chevronRight` key.
-:::
 ::
 
 ### Loading
 
-Use the `loading` prop to show a loading icon on the Command.
+Use the `loading` prop to show the loading icon in the search field. It also sets `status` to `'loading'`, which marks the list as busy.
 
 ::component-code
 ---
+prettier: true
 collapse: true
-hide:
-  - filter.autofocus
 ignore:
+  - items
   - class
-  - groups
 external:
-  - groups
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  filter:
-    autofocus: false
   loading: true
-  groups:
-    - id: 'apps'
-      items:
-        - label: 'Calendar'
-          icon: 'i-lucide-calendar'
-        - label: 'Music'
-          icon: 'i-lucide-music'
-        - label: 'Maps'
-          icon: 'i-lucide-map'
+  items:
+    - label: 'Calendar'
+      icon: 'i-lucide-calendar'
+    - label: 'Music'
+      icon: 'i-lucide-music'
+    - label: 'Maps'
+      icon: 'i-lucide-map'
   class: 'flex-1'
 ---
 ::
@@ -548,31 +296,26 @@ Use the `loading-icon` prop to customize the loading icon. Defaults to `i-lucide
 
 ::component-code
 ---
+prettier: true
 collapse: true
-hide:
-  - filter.autofocus
 ignore:
+  - items
   - class
-  - groups
 external:
-  - groups
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  filter:
-    autofocus: false
   loading: true
   loadingIcon: 'i-lucide-loader'
-  groups:
-    - id: 'apps'
-      items:
-        - label: 'Calendar'
-          icon: 'i-lucide-calendar'
-        - label: 'Music'
-          icon: 'i-lucide-music'
-        - label: 'Maps'
-          icon: 'i-lucide-map'
+  items:
+    - label: 'Calendar'
+      icon: 'i-lucide-calendar'
+    - label: 'Music'
+      icon: 'i-lucide-music'
+    - label: 'Maps'
+      icon: 'i-lucide-map'
   class: 'flex-1'
 ---
 ::
@@ -585,83 +328,40 @@ You can customize this icon globally in your `app.config.ts` under `ui.icons.loa
 
 #vue
 :::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.loading` key.
+You can customize this icon globally in your `vite.config.ts` under `ui.icons.loading` key.
 :::
 ::
 
 ### Close
 
-Use the `close` prop to display a [Button](/docs/components/button) to dismiss the Command.
-
-::tip
-An `update:open` event will be emitted when the close button is clicked.
-::
-
-::component-code
----
-collapse: true
-hide:
-  - filter.autofocus
-ignore:
-  - class
-  - groups
-  - close
-external:
-  - groups
-externalTypes:
-  - CommandGroup[]
-class: '!p-0'
-props:
-  filter:
-    autofocus: false
-  close: true
-  groups:
-    - id: 'apps'
-      items:
-        - label: 'Calendar'
-          icon: 'i-lucide-calendar'
-        - label: 'Music'
-          icon: 'i-lucide-music'
-        - label: 'Maps'
-          icon: 'i-lucide-map'
-  class: 'flex-1'
----
-::
+Use the `close` prop to display a [Button](/docs/components/button) to dismiss the Command. It emits `update:open` with `false`, for a Command inside a [Dialog](#within-a-dialog).
 
 You can pass any property from the [Button](/docs/components/button) component to customize it.
 
 ::component-code
 ---
-collapse: true
 prettier: true
-hide:
-  - filter.autofocus
+collapse: true
 ignore:
-  - close.color
-  - close.variant
-  - groups
+  - items
   - class
 external:
-  - groups
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  filter:
-    autofocus: false
   close:
     color: primary
     variant: outline
     class: 'rounded-full'
-  groups:
-    - id: 'apps'
-      items:
-        - label: 'Calendar'
-          icon: 'i-lucide-calendar'
-        - label: 'Music'
-          icon: 'i-lucide-music'
-        - label: 'Maps'
-          icon: 'i-lucide-map'
+  items:
+    - label: 'Calendar'
+      icon: 'i-lucide-calendar'
+    - label: 'Music'
+      icon: 'i-lucide-music'
+    - label: 'Maps'
+      icon: 'i-lucide-map'
   class: 'flex-1'
 ---
 ::
@@ -672,32 +372,26 @@ Use the `close-icon` prop to customize the close button [Icon](/docs/components/
 
 ::component-code
 ---
+prettier: true
 collapse: true
-hide:
-  - filter.autofocus
 ignore:
+  - items
   - class
-  - groups
-  - close
 external:
-  - groups
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  filter:
-    autofocus: false
   close: true
   closeIcon: 'i-lucide-arrow-right'
-  groups:
-    - id: 'apps'
-      items:
-        - label: 'Calendar'
-          icon: 'i-lucide-calendar'
-        - label: 'Music'
-          icon: 'i-lucide-music'
-        - label: 'Maps'
-          icon: 'i-lucide-map'
+  items:
+    - label: 'Calendar'
+      icon: 'i-lucide-calendar'
+    - label: 'Music'
+      icon: 'i-lucide-music'
+    - label: 'Maps'
+      icon: 'i-lucide-map'
   class: 'flex-1'
 ---
 ::
@@ -710,48 +404,45 @@ You can customize this icon globally in your `app.config.ts` under `ui.icons.clo
 
 #vue
 :::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.close` key.
+You can customize this icon globally in your `vite.config.ts` under `ui.icons.close` key.
 :::
 ::
 
 ### Back
 
-Use the `back` prop to customize or hide the back button (with `false` value) displayed when navigating into a submenu.
+Use the `back` prop to customize or hide the back button (with `false` value) shown on a [page](#pages).
 
 You can pass any property from the [Button](/docs/components/button) component to customize it.
 
 ::component-code
 ---
-collapse: true
 prettier: true
-hide:
-  - filter.autofocus
+collapse: true
 ignore:
-  - back.color
-  - groups
+  - items
+  - pages
   - class
 external:
-  - groups
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  filter:
-    autofocus: false
+  pages:
+    - 'Apps'
   back:
     color: primary
-  groups:
-    - id: 'actions'
+    variant: outline
+    class: 'rounded-full'
+  items:
+    - label: 'Apps'
       items:
-        - label: 'Share'
-          icon: 'i-lucide-share'
-          children:
-            - label: 'Email'
-              icon: 'i-lucide-mail'
-            - label: 'Copy'
-              icon: 'i-lucide-copy'
-            - label: 'Link'
-              icon: 'i-lucide-link'
+        - label: 'Calendar'
+          icon: 'i-lucide-calendar'
+        - label: 'Music'
+          icon: 'i-lucide-music'
+        - label: 'Maps'
+          icon: 'i-lucide-map'
   class: 'flex-1'
 ---
 ::
@@ -762,35 +453,30 @@ Use the `back-icon` prop to customize the back button [Icon](/docs/components/ic
 
 ::component-code
 ---
+prettier: true
 collapse: true
-hide:
-  - filter.autofocus
 ignore:
+  - items
+  - pages
   - class
-  - groups
-  - back
 external:
-  - groups
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  filter:
-    autofocus: false
-  back: true
+  pages:
+    - 'Apps'
   backIcon: 'i-lucide-house'
-  groups:
-    - id: 'actions'
+  items:
+    - label: 'Apps'
       items:
-        - label: 'Share'
-          icon: 'i-lucide-share'
-          children:
-            - label: 'Email'
-              icon: 'i-lucide-mail'
-            - label: 'Copy'
-              icon: 'i-lucide-copy'
-            - label: 'Link'
-              icon: 'i-lucide-link'
+        - label: 'Calendar'
+          icon: 'i-lucide-calendar'
+        - label: 'Music'
+          icon: 'i-lucide-music'
+        - label: 'Maps'
+          icon: 'i-lucide-map'
   class: 'flex-1'
 ---
 ::
@@ -803,245 +489,174 @@ You can customize this icon globally in your `app.config.ts` under `ui.icons.arr
 
 #vue
 :::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.arrowLeft` key.
+You can customize this icon globally in your `vite.config.ts` under `ui.icons.arrowLeft` key.
 :::
 ::
 
+### Keyboard navigation
+
+The first command is highlighted, and the best match while typing, so :kbd{value="Enter"} runs it. Set the `auto-highlight` prop to `false` to wait for an arrow key or the pointer. The arrow keys wrap from the last command to the first, set the `loop` prop to `false` to stop at the ends.
+
+| Key | Does |
+| --- | --- |
+| Typing | Filters the commands and highlights the best match |
+| :kbd{value="ArrowDown"} :kbd{value="ArrowUp"} | Moves the highlight |
+| :kbd{value="PageDown"} :kbd{value="PageUp"} | Moves the highlight by a page |
+| :kbd{value="command"} :kbd{value="ArrowDown"} :kbd{value="ArrowUp"} | On macOS, moves the highlight to the last or first command |
+| :kbd{value="Home"} :kbd{value="End"} | Move the caret in the search, not the highlight |
+| :kbd{value="Enter"} | Runs the highlighted command, or follows it when it is a link |
+| :kbd{value="Escape"} | Clears the search, then goes back a page |
+| :kbd{value="Backspace"} | In an empty search, goes back a page and restores its search |
+| A command's shortcut | Runs it while the Command is in the page, even when the search hides it |
+
 ### Disabled
 
-Use the `disabled` prop to disable the Command.
+Use the `disabled` property of a command to keep it from running. The arrow keys and the pointer skip it.
 
 ::component-code
 ---
+prettier: true
 collapse: true
-hide:
-  - filter.autofocus
 ignore:
-  - groups
+  - items
   - class
 external:
-  - groups
+  - items
 externalTypes:
-  - CommandGroup[]
+  - CommandItem[]
 class: '!p-0'
 props:
-  filter:
-    autofocus: false
-  disabled: true
-  groups:
-    - id: 'apps'
-      items:
-        - label: 'Calendar'
-          icon: 'i-lucide-calendar'
-        - label: 'Music'
-          icon: 'i-lucide-music'
-        - label: 'Maps'
-          icon: 'i-lucide-map'
+  items:
+    - label: 'Calendar'
+      icon: 'i-lucide-calendar'
+    - label: 'Music'
+      icon: 'i-lucide-music'
+      disabled: true
+    - label: 'Maps'
+      icon: 'i-lucide-map'
   class: 'flex-1'
 ---
 ::
 
 ## Examples
 
-### Control selected item(s)
+### Control the highlighted command
 
-You can control the selected item(s) by using the `default-value` prop or the `v-model` directive, by using the `onSelect` field on each item or by using the `@update:model-value` event.
+Use the `v-model` directive to read or set the highlighted command by its value. `null` highlights nothing until an arrow key, the pointer or the search moves the highlight, so start it on a command to keep `auto-highlight` on load.
 
 ::component-example
 ---
 collapse: true
-name: 'command-select-example'
+name: 'command-highlight-example'
 class: '!p-0'
-props:
-  filter:
-    autofocus: false
 ---
 ::
 
 ::tip
-Use the `value-key` prop to select a field of an item to use as the value instead of the object itself. Use the `by` prop to compare objects by a field instead of reference.
+`@value-change` runs before `v-model` updates, with the `reason` and the `index` of the command in its second argument. Call `details.cancel()` to keep the highlight.
 ::
 
-### Control search term
+### Control the search
 
-Use the `v-model:search-term` directive to control the search term.
+Use the `v-model:query` directive to read or set the search. `@query-change` runs before it, with the `reason` of the change.
 
 ::component-example
 ---
 collapse: true
-name: 'command-search-term-example'
+name: 'command-query-example'
 class: '!p-0'
-props:
-  filter:
-    autofocus: false
 ---
-::
-
-::note
-This example uses the `@update:model-value` event to reset the search term when an item is selected.
-::
-
-### With children in items
-
-You can create hierarchical menus by using the `children` property in items. When an item has children, it will automatically display a chevron icon and enable navigation into a submenu.
-
-::component-example
----
-collapse: true
-prettier: true
-name: 'command-items-children-example'
-class: '!p-0'
-props:
-  filter:
-    autofocus: false
----
-::
-
-::note
-When navigating into a submenu:
-- The search term is reset
-- A back button appears in the input
-- You can go back to the previous group by pressing the :kbd{value="backspace"} key
 ::
 
 ### With fetched items
 
-You can fetch items from an API and use them in the Command.
+Fetch the commands as the user types and set the `filter` prop to `false` to keep the order of the server. Use the `loading` prop while results load, and the `status` prop with `'error'` when they fail.
 
 ::component-example
 ---
 collapse: true
 name: 'command-fetch-example'
 class: '!p-0'
-props:
-  filter:
-    autofocus: false
 ---
 ::
 
-::note
-This example uses `useLazyFetch` with `server: false` to fetch data on the client without blocking the initial render. The loading state checks for both `pending` and `idle` status to display a loading indicator before and during the fetch.
-::
+### With more results on scroll
 
-### With ignore filter
-
-You can set the `ignoreFilter` field to `true` on a group to disable the internal search and use your own search logic.
+Listen to `@load-more` to fetch the next page when the highlight or scrolling reaches the last command. It doesn't run again for the same commands, unless the last load failed. Use the `status` slot to describe what loads, in a live region under the list.
 
 ::component-example
 ---
 collapse: true
-name: 'command-ignore-filter-example'
+name: 'command-load-more-example'
 class: '!p-0'
-props:
-  filter:
-    autofocus: false
 ---
 ::
 
 ::note
-This example uses [`refDebounced`](https://vueuse.org/shared/refDebounced/#refdebounced) to debounce the API calls. The loading state checks for both `pending` and `idle` status to display a loading indicator before and during the fetch.
+Without the `status` slot, screen readers hear the number of results after typing pauses. Set the `announcement` prop to a function to change what they hear.
+::
+
+### With pending commands
+
+Return a Promise from the `onSelect` of a command or from `@action` to keep the command pending until it settles. It shows the loading icon and gets `data-pending` and `aria-busy`, and running it again does nothing. A rejection is the `error` of the command in the item slots, until it runs again.
+
+After a second, screen readers hear the `pending-announcement` prop, which comes from the [locale](/docs/getting-started/integrations/i18n/nuxt) by default.
+
+::component-example
+---
+collapse: true
+name: 'command-pending-example'
+class: '!p-0'
+---
 ::
 
 ::tip
-Set the `ignore-filter` prop to `true` to disable the internal search for every group at once. A group can opt back in by setting its `ignoreFilter` field to `false`.
+Use the `loading` property of a command to show the loading icon yourself.
 ::
 
-### With post-filtered items
+### With virtualization
 
-You can use the `postFilter` field on a group to filter items after the search happened.
-
-::component-example
----
-collapse: true
-name: 'command-post-filter-example'
-class: '!p-0'
-props:
-  filter:
-    autofocus: false
----
-::
-
-::note
-Start typing to see items with higher level appear.
-::
-
-### With custom fuse search
-
-You can use the `fuse` prop to override the options of [useFuse](https://vueuse.org/integrations/useFuse) which defaults to:
-
-```ts
-{
-  fuseOptions: {
-    ignoreLocation: true,
-    threshold: 0.1,
-    keys: ['label', 'description', 'suffix']
-  },
-  resultLimit: 12,
-  matchAllWhenSearchEmpty: true
-}
-```
-
-::tip
-The `fuseOptions` are the options of [Fuse.js](https://www.fusejs.io/), the `resultLimit` is the maximum number of results to return and the `matchAllWhenSearchEmpty` is a boolean to match all items when the search term is empty.
-::
-
-You can for example set `{ fuseOptions: { includeMatches: true } }`{lang="ts-type"} to highlight the search term in the items.
-
-::component-example
----
-collapse: true
-name: 'command-fuse-example'
-class: '!p-0'
-props:
-  filter:
-    autofocus: false
----
-::
-
-### With virtualization :badge{label="4.1+" class="align-text-top"}
-
-Use the `virtualize` prop to enable virtualization for large lists as a boolean or an object with options like `{ estimateSize: 32, overscan: 12 }`.
-
-::warning{to="https://github.com/unovue/reka-ui/issues/1885" target="_blank"}
-When enabled, all groups are flattened into a single list due to a limitation of Reka UI.
-::
+Use the `virtualize` prop to render only the commands in view, for large lists. Every command shares one row height and groups are flattened. Pass an object to set the `overscan` and the `rowSize` in pixels.
 
 ::component-example
 ---
 collapse: true
 name: 'command-virtualize-example'
 class: '!p-0'
-props:
-  filter:
-    autofocus: false
+---
+::
+
+### With a controller
+
+Use `createCommandController()` to read and drive the Command from anywhere, and pass it as the `controller` prop. It reads and sets the highlight, the search and the pages, opens a page with `push()`, goes back with `pop()`, runs a command with `run()` and focuses the search with `focus()`.
+
+::component-example
+---
+collapse: true
+name: 'command-controller-example'
+class: '!p-0'
 ---
 ::
 
 ### Within a Popover
 
-You can use the Command component inside a [Popover](/docs/components/popover)'s content.
+You can use the Command inside the content of a [Popover](/docs/components/popover). Close it from `@action`.
 
 ::component-example
 ---
 collapse: true
 name: 'popover-command-example'
-props:
-  filter:
-    autofocus: false
 ---
 ::
 
 ### Within a Dialog
 
-You can use the Command component inside a [Dialog](/docs/components/dialog)'s content.
+You can use the Command inside the content of a [Dialog](/docs/components/dialog). The Dialog moves focus to the search field, handles dismissal and gives focus back to its trigger.
 
 ::component-example
 ---
 collapse: true
 name: 'dialog-command-example'
-props:
-  filter:
-    autofocus: false
 ---
 ::
 
@@ -1051,20 +666,13 @@ This example uses `useLazyFetch` with `immediate: false` to only fetch data when
 
 ### Within a Drawer
 
-You can use the Command component inside a [Drawer](/docs/components/drawer)'s content.
+You can use the Command inside the content of a [Drawer](/docs/components/drawer).
 
 ::component-example
 ---
 collapse: true
 name: 'drawer-command-example'
-props:
-  filter:
-    autofocus: false
 ---
-::
-
-::note
-This example uses `useLazyFetch` with `immediate: false` to only fetch data when the Drawer opens.
 ::
 
 ### Listen open state
@@ -1075,14 +683,11 @@ When using the `close` prop, you can listen to the `update:open` event when the 
 ---
 collapse: true
 name: 'command-open-example'
-props:
-  filter:
-    autofocus: false
 ---
 ::
 
 ::note
-This can be useful when using the Command inside a [`Dialog`](/docs/components/dialog) for example.
+This can be useful when using the Command inside a [Dialog](/docs/components/dialog) for example.
 ::
 
 ### With footer slot
@@ -1094,41 +699,92 @@ Use the `#footer` slot to add custom content at the bottom of the Command, such 
 collapse: true
 name: 'command-footer-slot-example'
 class: '!p-0'
-props:
-  filter:
-    autofocus: false
 ---
 ::
 
 ### With custom slot
 
-Use the `slot` property to customize a specific item or group.
+Use the `slot` property to customize a specific command.
 
 You will have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-leading`{lang="ts-type"}
 - `#{{ item.slot }}-label`{lang="ts-type"}
+- `#{{ item.slot }}-description`{lang="ts-type"}
 - `#{{ item.slot }}-trailing`{lang="ts-type"}
-
-- `#{{ group.slot }}`{lang="ts-type"}
-- `#{{ group.slot }}-leading`{lang="ts-type"}
-- `#{{ group.slot }}-label`{lang="ts-type"}
-- `#{{ group.slot }}-trailing`{lang="ts-type"}
 
 ::component-example
 ---
 collapse: true
 name: 'command-custom-slot-example'
 class: '!p-0'
-props:
-  filter:
-    autofocus: false
 ---
 ::
 
 ::tip{to="#slots"}
-You can also use the `#item`, `#item-leading`, `#item-label` and `#item-trailing` slots to customize all items.
+You can also use the `#item`, `#item-leading`, `#item-label`, `#item-description` and `#item-trailing` slots to customize all commands. The label slots get the `segments` of the label, each `matched` or not, to mark the search yourself.
+::
+
+## Parts
+
+The Command renders its commands from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/command`. Each one comes with the classes of the Command theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/command) of the same name.
+
+```vue
+<script setup lang="ts">
+import { CommandRoot, CommandInputGroup, CommandInput, CommandInputIcon, CommandEmpty, CommandList, CommandGroup, CommandGroupLabel, CommandItem, CommandItemIcon, CommandItemWrapper, CommandItemText, CommandItemTrailing, CommandShortcut } from '@nuxt/ui/command'
+</script>
+
+<template>
+  <CommandRoot size="sm" @action="(value) => console.log(value)">
+    <CommandInputGroup>
+      <CommandInput placeholder="Search..." />
+      <CommandInputIcon name="i-lucide-search" />
+    </CommandInputGroup>
+
+    <CommandEmpty>No results</CommandEmpty>
+
+    <CommandList>
+      <CommandGroup>
+        <CommandGroupLabel>Files</CommandGroupLabel>
+
+        <CommandItem value="new-file" shortcut="mod+alt+n">
+          <CommandItemIcon>
+            <UIcon name="i-lucide-file-plus" />
+          </CommandItemIcon>
+
+          <CommandItemWrapper>
+            <CommandItemText>New file</CommandItemText>
+          </CommandItemWrapper>
+
+          <CommandItemTrailing>
+            <CommandShortcut>
+              <UKbd value="meta" />
+              <UKbd value="alt" />
+              <UKbd value="n" />
+            </CommandShortcut>
+          </CommandItemTrailing>
+        </CommandItem>
+      </CommandGroup>
+    </CommandList>
+  </CommandRoot>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `CommandRoot`{lang="ts-type"} | The `div` around the command. Takes the variants (`size`, `loading`), `ui`, and the options of UI SDK's root. |
+| `CommandInputGroup`{lang="ts-type"}, `CommandInput`{lang="ts-type"}, `CommandInputIcon`{lang="ts-type"} | The search field, the `div` around it and its [Icon](/docs/components/icon). |
+| `CommandBack`{lang="ts-type"}, `CommandClose`{lang="ts-type"} | A [Button](/docs/components/button) with the classes of the theme. Wire them to `controller.pop()` and to what closes the command. |
+| `CommandEmpty`{lang="ts-type"}, `CommandStatus`{lang="ts-type"} | What shows while nothing matches, and the live region for loading and result counts. |
+| `CommandList`{lang="ts-type"}, `CommandPage`{lang="ts-type"}, `CommandItems`{lang="ts-type"} | The `div` that scrolls the commands, a page of commands, and the commands of `items` rendered for you. |
+| `CommandGroup`{lang="ts-type"}, `CommandGroupLabel`{lang="ts-type"}, `CommandSeparator`{lang="ts-type"} | A group of commands. |
+| `CommandItem`{lang="ts-type"}, `CommandItemIcon`{lang="ts-type"}, `CommandItemText`{lang="ts-type"}, `CommandShortcut`{lang="ts-type"} | A command and the parts inside it. `CommandItemText` marks the letters the search matched. |
+| `CommandItemWrapper`{lang="ts-type"}, `CommandItemDescription`{lang="ts-type"}, `CommandItemTrailing`{lang="ts-type"}, `CommandFooter`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
+| `CommandItemTrailingIcon`{lang="ts-type"}, `CommandItemLeadingAvatar`{lang="ts-type"}, `CommandItemLeadingChip`{lang="ts-type"} | An [Icon](/docs/components/icon), an [Avatar](/docs/components/avatar) and a [Chip](/docs/components/chip). |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
 ::
 
 ## API
@@ -1145,9 +801,29 @@ You can also use the `#item`, `#item-leading`, `#item-label` and `#item-trailing
 
 :component-emits
 
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `ComputedRef<CommandController>`{lang="ts-type"} |
+| `listRef`{lang="ts-type"} | `ComputedRef<HTMLElement \| undefined>`{lang="ts-type"} |
+
 ## Theme
 
 :component-theme
+
+The parts of the Command carry state attributes to style them from the `ui` prop:
+
+| Part | Attributes |
+| --- | --- |
+| `root` | `data-loading` |
+| `list` | `data-has-icons` |
+| `item` | `data-highlighted`, `data-disabled`, `data-pending`, `data-has-icon` |
+| `itemText` | `data-matched` |
+| `itemIcon` | `data-mirror` |
+| `empty` | `data-empty`, `data-loading` |
 
 ## Changelog
 

@@ -86,9 +86,11 @@ export default defineLocale<Messages>({
       back: 'واپس',
       close: 'بند کریں',
       filterPlaceholder: 'کمانڈ ٹائپ کریں یا تلاش کریں…',
+      loading: 'لوڈ ہو رہا ہے',
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
-      results: 'نتائج'
+      pending: 'لوڈ ہو رہا ہے',
+      results: '{count} نتائج'
     },
     contentSearch: {
       links: 'لنکس',

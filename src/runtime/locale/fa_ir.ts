@@ -86,9 +86,11 @@ export default defineLocale<Messages>({
       back: 'بازگشت',
       close: 'بستن',
       filterPlaceholder: 'یک دستور وارد کنید یا جستجو کنید…',
+      loading: 'در حال بارگذاری',
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
-      results: 'نتایج'
+      pending: 'در حال بارگذاری',
+      results: '{count} نتیجه'
     },
     contentSearch: {
       links: 'پیوندها',

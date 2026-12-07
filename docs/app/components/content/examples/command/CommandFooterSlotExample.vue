@@ -1,51 +1,48 @@
 <script setup lang="ts">
-const groups = [
+const items = [
   {
-    id: 'actions',
+    type: 'group' as const,
+    label: 'Actions',
     items: [
       {
         label: 'Add new file',
-        suffix: 'Create a new file in the current directory',
-        icon: 'i-lucide-file-plus',
-        kbds: ['meta', 'N']
+        description: 'Create a new file in the current directory',
+        icon: 'i-lucide-file-plus'
       },
       {
         label: 'Add new folder',
-        suffix: 'Create a new folder in the current directory',
-        icon: 'i-lucide-folder-plus',
-        kbds: ['meta', 'F']
+        description: 'Create a new folder in the current directory',
+        icon: 'i-lucide-folder-plus'
       },
       {
         label: 'Search files',
-        suffix: 'Search across all files in the project',
-        icon: 'i-lucide-search',
-        kbds: ['meta', 'P']
+        description: 'Search across all files in the project',
+        icon: 'i-lucide-search'
       },
       {
         label: 'Settings',
-        suffix: 'Open application settings',
-        icon: 'i-lucide-settings',
-        kbds: ['meta', ',']
+        description: 'Open application settings',
+        icon: 'i-lucide-settings'
       }
     ]
   },
   {
-    id: 'recent',
+    type: 'group' as const,
     label: 'Recent',
     items: [
       {
         label: 'project.vue',
-        suffix: 'components/',
+        description: 'components/',
         icon: 'i-vscode-icons-file-type-vue'
       },
       {
         label: 'readme.md',
-        suffix: 'docs/',
+        description: 'docs/',
         icon: 'i-vscode-icons-file-type-markdown'
       },
       {
         label: 'package.json',
-        suffix: 'root/',
+        description: 'root/',
         icon: 'i-vscode-icons-file-type-node'
       }
     ]
@@ -54,10 +51,10 @@ const groups = [
 </script>
 
 <template>
-  <UCommand :groups="groups" class="flex-1 h-80">
+  <UCommand :items="items" class="flex-1 h-80">
     <template #footer>
       <div class="flex items-center justify-between gap-2">
-        <UIcon name="i-simple-icons-nuxtdotjs" class="size-5 text-faint ml-1" />
+        <UIcon name="i-simple-icons-nuxtdotjs" class="size-5 text-faint ms-1" />
         <div class="flex items-center gap-1">
           <UButton color="neutral" variant="ghost" label="Open Command" class="text-faint" size="xs">
             <template #trailing>

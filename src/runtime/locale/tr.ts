@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Geri',
       close: 'Kapat',
       filterPlaceholder: 'Bir komut yazın veya arama yapın…',
+      loading: 'Yükleniyor',
       noData: 'Veri yok',
       noMatch: 'Eşleşen veri yok',
-      results: 'Sonuçlar'
+      pending: 'Yükleniyor',
+      results: '{count} sonuç'
     },
     contentSearch: {
       links: 'Bağlantılar',

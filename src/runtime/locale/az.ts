@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Geri',
       close: 'Bağla',
       filterPlaceholder: 'Əmr daxil edin və ya axtarın…',
+      loading: 'Yüklənir',
       noData: 'Məlumat yoxdur',
       noMatch: 'Uyğun məlumat tapılmadı',
-      results: 'Nəticələr'
+      pending: 'Yüklənir',
+      results: '{count} nəticə'
     },
     contentSearch: {
       links: 'Bağlantılar',

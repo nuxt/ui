@@ -86,9 +86,11 @@ export default defineLocale<Messages>({
       back: 'חזור',
       close: 'סגור',
       filterPlaceholder: 'הקלד פקודה או חפש…',
+      loading: 'טוען',
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
-      results: 'תוצאות'
+      pending: 'טוען',
+      results: '{count} תוצאות'
     },
     contentSearch: {
       links: 'קישורים',

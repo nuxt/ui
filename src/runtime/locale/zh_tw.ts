@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: '返回',
       close: '關閉',
       filterPlaceholder: '輸入命令或搜尋…',
+      loading: '載入中',
       noData: '沒有資料',
       noMatch: '沒有相符的資料',
-      results: '搜尋結果'
+      pending: '載入中',
+      results: '{count} 個結果'
     },
     contentSearch: {
       links: '連結',

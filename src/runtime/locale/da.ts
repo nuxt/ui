@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Tilbage',
       close: 'Luk',
       filterPlaceholder: 'Skriv en kommando eller søg…',
+      loading: 'Indlæser',
       noData: 'Ingen data',
       noMatch: 'Ingen matchende data',
-      results: 'Resultater'
+      pending: 'Indlæser',
+      results: '{count} resultater'
     },
     contentSearch: {
       links: 'Links',

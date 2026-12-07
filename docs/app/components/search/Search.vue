@@ -10,17 +10,9 @@ const { status, search, init } = useSearchCollection('docs', {
   ignoredTags: ['style']
 })
 
-const { links, groups, searchTerm } = useSearch()
+const { links, items, query } = useSearch()
 const { open } = useContentSearch()
 const { track } = useAnalytics()
-
-const fuse = {
-  resultLimit: 20,
-  fuseOptions: {
-    useTokenSearch: false,
-    threshold: 0
-  }
-}
 
 // The index is the SQLite wasm and the whole docs dump, about 850 KB: it
 // loads on the first open, not on every page view. The modal mounts on that
@@ -35,7 +27,7 @@ watch(open, (value) => {
   }
 }, { immediate: true })
 
-watchDebounced(searchTerm, (term) => {
+watchDebounced(query, (term) => {
   if (term) {
     track('Search Performed', { term })
   }
@@ -44,13 +36,12 @@ watchDebounced(searchTerm, (term) => {
 
 <template>
   <UContentSearch
-    v-model:search-term="searchTerm"
+    v-model:query="query"
     :links="links"
-    :groups="groups"
+    :items="items"
     :navigation="navigation"
     :search="search"
     :search-status="status"
-    :fuse="fuse"
     :transition="false"
     :unmount-on-hide="!opened"
   />

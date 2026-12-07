@@ -172,7 +172,7 @@ describe('useLocale', () => {
   it('labels the Command listbox in the App locale', async () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UCommand as Component))
 
-    expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('Résultats')
+    expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('Tapez une commande ou recherchez…')
   })
 
   it('labels DateInput segments in the App locale', async () => {

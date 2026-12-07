@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Πίσω',
       close: 'Κλείσιμο',
       filterPlaceholder: 'Πληκτρολογήστε μια εντολή ή αναζητήστε…',
+      loading: 'Φόρτωση',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
-      results: 'Αποτελέσματα'
+      pending: 'Φόρτωση',
+      results: '{count} αποτελέσματα'
     },
     contentSearch: {
       links: 'Σύνδεσμοι',

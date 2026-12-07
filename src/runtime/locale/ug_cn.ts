@@ -86,9 +86,11 @@ export default defineLocale<Messages>({
       back: 'قايتىش',
       close: 'تاقاش',
       filterPlaceholder: 'بۇيرۇق كىرگۈزۈڭ ياكى ئىزدەڭ…',
+      loading: 'يۈكلىنىۋاتىدۇ',
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
-      results: 'نەتىجىلەر'
+      pending: 'يۈكلىنىۋاتىدۇ',
+      results: '{count} نەتىجە'
     },
     contentSearch: {
       links: 'ئۇلانمىلار',

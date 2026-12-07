@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Հետ',
       close: 'Փակել',
       filterPlaceholder: 'Մուտքագրեք հրաման կամ որոնեք…',
+      loading: 'Բեռնում',
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
-      results: 'Արդյունքներ'
+      pending: 'Բեռնում',
+      results: '{count} արդյունք'
     },
     contentSearch: {
       links: 'Հղումներ',

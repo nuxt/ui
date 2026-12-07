@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Atgal',
       close: 'Uždaryti',
       filterPlaceholder: 'Įveskite komandą arba ieškokite…',
+      loading: 'Įkeliama',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
-      results: 'Rezultatai'
+      pending: 'Įkeliama',
+      results: 'Rezultatai: {count}'
     },
     contentSearch: {
       links: 'Nuorodos',

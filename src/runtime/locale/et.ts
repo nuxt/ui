@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Tagasi',
       close: 'Sulge',
       filterPlaceholder: 'Sisesta käsk või otsi…',
+      loading: 'Laadimine',
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
-      results: 'Tulemused'
+      pending: 'Laadimine',
+      results: '{count} tulemust'
     },
     contentSearch: {
       links: 'Lingid',

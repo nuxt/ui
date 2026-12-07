@@ -104,21 +104,20 @@ export const useNavigation = () => {
   const appConfig = useAppConfig()
 
   const items = [{ label: 'Home', icon: 'i-lucide-home', to: '/' }, { label: 'Chat', icon: 'i-lucide-message-circle', to: '/chat' }, { label: 'Colors', icon: 'i-lucide-palette', to: '/colors' }, { label: 'Tokens', icon: 'i-lucide-swatch-book', to: '/tokens' }, { label: 'Typography', icon: 'i-lucide-type', to: '/typography' }]
+  // The commands of the search, each with its route as its value, as the labels of the links and the components could repeat
   const groups = computed(() => [
-    { id: 'links', items },
-    { id: 'components', label: 'Components', items: components },
+    { type: 'group' as const, items: items.map(item => ({ ...item, value: item.to })) },
+    { type: 'group' as const, label: 'Components', items: components.map(component => ({ ...component, value: component.to })) },
     {
-      id: 'dir',
+      type: 'group' as const,
       label: 'Direction',
       items: [{
         label: 'LTR',
         icon: 'i-lucide-arrow-right',
-        active: appConfig.dir === 'ltr',
         onSelect: () => appConfig.dir = 'ltr'
       }, {
         label: 'RTL',
         icon: 'i-lucide-arrow-left',
-        active: appConfig.dir === 'rtl',
         onSelect: () => appConfig.dir = 'rtl'
       }]
     }

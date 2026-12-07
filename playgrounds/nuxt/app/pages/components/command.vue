@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// import { createReusableTemplate, refDebounced } from '@vueuse/core'
 import { createReusableTemplate } from '@vueuse/core'
+import type { CommandItem } from '@nuxt/ui'
 import type { User } from '~/types'
 import theme from '#build/ui/command'
 
@@ -8,161 +8,123 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate()
 const toast = useToast()
 
 const open = ref(false)
-const searchTerm = ref('')
-// const searchTermDebounced = refDebounced(searchTerm, 200)
-const selected = ref([])
+const query = ref('')
+const highlighted = ref<string | null>(null)
+const pages = ref<string[]>([])
 const virtualize = ref(false)
-const preserveGroupOrder = ref(false)
 
 const sizes = Object.keys(theme.variants.size)
 const size = ref(theme.defaultVariants.size)
 
 const { data: users, status } = await useFetch('https://jsonplaceholder.typicode.com/users', {
-  // params: { q: searchTermDebounced },
   transform: (data: User[]) => {
-    return data?.map(user => ({ id: user.id, label: user.name, suffix: user.email, avatar: { src: `https://i.pravatar.cc/120?img=${user.id}` } })) || []
+    return data?.map(user => ({ label: user.name, description: user.email, avatar: { src: `https://i.pravatar.cc/120?img=${user.id}` } })) || []
   },
   lazy: true
 })
 
-const loading = ref(false)
+function wait(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
 
-const groups = computed(() => [{
-  id: 'users',
-  label: searchTerm.value ? `Users matching “${searchTerm.value}”...` : 'Users',
+const items = computed<CommandItem[]>(() => [{
+  type: 'group',
+  label: query.value ? `Users matching “${query.value}”...` : 'Users',
   items: users.value || []
 }, {
-  id: 'actions',
+  type: 'separator'
+}, {
+  type: 'group',
+  label: 'Actions',
   items: [{
     label: 'Add new file',
-    suffix: 'Create a new file in the current directory or workspace.',
+    description: 'Create a new file in the current directory or workspace.',
     icon: 'i-lucide-file-plus',
-    loading: loading.value,
-    onSelect(e: Event) {
-      e.preventDefault()
-
+    shortcut: 'mod+alt+n',
+    onSelect: async () => {
+      await wait(2000)
       toast.add({ title: 'New file added!' })
-
-      loading.value = true
-
-      setTimeout(() => {
-        loading.value = false
-      }, 2000)
-    },
-    kbds: ['meta', 'N']
+    }
   }, {
     label: 'Add new folder',
-    suffix: 'Create a new folder in the current directory or workspace.',
+    description: 'Create a new folder in the current directory or workspace.',
     icon: 'i-lucide-folder-plus',
-    onSelect(e: Event) {
-      e.preventDefault()
-
-      toast.add({ title: 'New folder added!' })
-    },
-    kbds: ['meta', 'F']
+    shortcut: 'mod+alt+shift+n'
   }, {
     label: 'Add hashtag',
-    suffix: 'Add a hashtag to the current item.',
+    description: 'Add a hashtag to the current item.',
     icon: 'i-lucide-hash',
-    onSelect(e: Event) {
-      e.preventDefault()
-
-      toast.add({ title: 'Hashtag added!' })
-    },
-    kbds: ['meta', 'H']
+    disabled: true
   }, {
     label: 'Add label',
-    suffix: 'Add a label to the current item.',
+    description: 'Add a label to the current item.',
     icon: 'i-lucide-tag',
-    onSelect(e: Event) {
-      e.preventDefault()
-
-      toast.add({ title: 'Label added!' })
-    },
-    kbds: ['meta', 'L']
+    keywords: ['tag']
   }, {
     label: 'More actions',
     description: 'More actions to perform on the current item.',
     icon: 'i-lucide-ellipsis',
     placeholder: 'Search actions...',
-    children: [{
+    items: [{
       label: 'Create new file',
-      suffix: 'Create a new file in the current directory or workspace.',
-      icon: 'i-lucide-file-plus',
-      onSelect(e: Event) {
-        e.preventDefault()
-
-        toast.add({ title: 'New file added!' })
-      }
+      icon: 'i-lucide-file-plus'
     }, {
       label: 'Create new folder',
-      suffix: 'Create a new folder in the current directory or workspace.',
-      icon: 'i-lucide-folder-plus',
-      onSelect(e: Event) {
-        e.preventDefault()
-
-        toast.add({ title: 'New folder added!' })
-      }
+      icon: 'i-lucide-folder-plus'
     }, {
       label: 'Share',
       placeholder: 'Search share options...',
       icon: 'i-lucide-share',
-      children: [{
+      items: [{
         label: 'Share with everyone',
-        suffix: 'Share with everyone in the current directory or workspace.',
-        icon: 'i-lucide-share',
-        onSelect(e: Event) {
-          e.preventDefault()
-
-          toast.add({ title: 'Shared with everyone!' })
-        }
+        icon: 'i-lucide-share'
       }, {
         label: 'Share with team',
-        suffix: 'Share with the team in the current directory or workspace.',
-        icon: 'i-lucide-users',
-        onSelect(e: Event) {
-          e.preventDefault()
-
-          toast.add({ title: 'Shared with team!' })
-        }
+        icon: 'i-lucide-users'
       }]
     }]
+  }, {
+    label: 'GitHub',
+    icon: 'i-simple-icons-github',
+    to: 'https://github.com/nuxt/ui',
+    target: '_blank'
   }]
 }])
 
 const labels = [{
   label: 'bug',
-  chip: {
-    color: 'error' as const
-  }
+  chip: { color: 'error' as const }
 }, {
   label: 'feature',
-  chip: {
-    color: 'success' as const
-  }
+  chip: { color: 'success' as const }
 }, {
   label: 'enhancement',
-  chip: {
-    color: 'info' as const
-  }
+  chip: { color: 'info' as const }
 }]
-const label = ref()
 
-// function onSelect(item: typeof groups.value[number]['items'][number]) {
-function onSelect(item: any) {
-  console.log('Selected', item)
+const labelOpen = ref(false)
+const label = ref<string>()
+
+const many = Array.from({ length: 1000 }, (_, index) => ({ label: `item-${index}`, icon: 'i-lucide-file' }))
+
+function onAction(value: string) {
+  toast.add({ title: `Ran ${value}` })
+  open.value = false
+}
+
+function onLabel(value: string) {
+  label.value = value
+  labelOpen.value = false
 }
 
 defineShortcuts({
-  meta_k: () => open.value = !open.value,
-  ...extractShortcuts(groups.value)
+  meta_k: () => open.value = !open.value
 })
 </script>
 
 <template>
   <Navbar>
     <USwitch v-model="virtualize" label="Virtualize" />
-    <USwitch v-model="preserveGroupOrder" label="Preserve order" />
     <USelect v-model="size" :items="sizes" />
 
     <UDialog v-model:open="open">
@@ -181,15 +143,15 @@ defineShortcuts({
       </template>
     </UDrawer>
 
-    <UPopover :content="{ side: 'right', align: 'start' }">
-      <UButton label="Select label (popover)" color="neutral" variant="outline" />
+    <UPopover v-model:open="labelOpen" :content="{ side: 'right', align: 'start' }">
+      <UButton :label="label || 'Add label (popover)'" color="neutral" variant="outline" />
 
       <template #content>
         <UCommand
-          v-model="label"
           :size="size"
-          :filter="{ placeholder: 'Search labels...' }"
-          :groups="[{ id: 'labels', items: labels }]"
+          :input="{ placeholder: 'Search labels...' }"
+          :items="labels"
+          @action="onLabel"
         />
       </template>
     </UPopover>
@@ -197,24 +159,18 @@ defineShortcuts({
 
   <DefineTemplate>
     <UCommand
-      v-model="selected"
-      v-model:search-term="searchTerm"
+      v-model="highlighted"
+      v-model:query="query"
+      v-model:pages="pages"
       :size="size"
       :loading="status === 'pending'"
-      :groups="groups"
-      :fuse="{
-        fuseOptions: {
-          includeMatches: true
-        }
-      }"
-      multiple
-      :preserve-group-order="preserveGroupOrder"
+      :items="items"
       class="sm:max-h-96"
-      @update:model-value="onSelect"
+      @action="onAction"
     >
       <template #footer>
         <div class="flex items-center justify-between gap-2">
-          <UIcon name="i-simple-icons-nuxtdotjs" class="size-5 text-faint ml-1" />
+          <UIcon name="i-simple-icons-nuxtdotjs" class="size-5 text-faint ms-1" />
           <div class="flex items-center gap-1">
             <UButton color="neutral" variant="ghost" label="Open" size="xs">
               <template #trailing>
@@ -241,12 +197,15 @@ defineShortcuts({
       v-if="virtualize"
       virtualize
       :size="size"
-      :fuse="{ resultLimit: 1000 }"
-      :filter="{ placeholder: 'Search virtualized items...' }"
-      :groups="[{ id: 'items', items: Array(1000).fill(0).map((_, i) => ({ label: `item-${i}`, value: i, icon: 'i-lucide-file' })) }]"
+      :input="{ placeholder: 'Search virtualized items...' }"
+      :items="many"
       class="sm:max-h-96"
     />
 
     <ReuseTemplate v-else />
   </UCard>
+
+  <p class="text-sm text-muted">
+    Highlighted: {{ highlighted ?? 'nothing' }} · Pages: {{ pages.join(' > ') || 'none' }}
+  </p>
 </template>

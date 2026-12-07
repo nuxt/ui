@@ -1,48 +1,40 @@
 <script setup lang="ts">
 import type { CommandItem } from '@nuxt/ui'
 
-const items = ref([
-  {
-    label: 'bug',
-    value: 'bug',
-    chip: {
-      color: 'error'
-    }
-  },
-  {
-    label: 'feature',
-    value: 'feature',
-    chip: {
-      color: 'success'
-    }
-  },
-  {
-    label: 'enhancement',
-    value: 'enhancement',
-    chip: {
-      color: 'info'
-    }
-  }
-] satisfies CommandItem[])
+const items = [{
+  label: 'bug',
+  chip: { color: 'error' }
+}, {
+  label: 'feature',
+  chip: { color: 'success' }
+}, {
+  label: 'enhancement',
+  chip: { color: 'info' }
+}] satisfies CommandItem[]
 
-const label = ref([])
+const open = ref(false)
+const label = ref<string>()
+
+function onAction(value: string) {
+  label.value = value
+  open.value = false
+}
 </script>
 
 <template>
-  <UPopover :content="{ side: 'right', align: 'start' }">
+  <UPopover v-model:open="open" :content="{ side: 'right', align: 'start' }">
     <UButton
       icon="i-lucide-tag"
-      label="Select labels"
+      :label="label || 'Add label'"
       color="neutral"
       variant="subtle"
     />
 
     <template #content>
       <UCommand
-        v-model="label"
-        multiple
-        :filter="{ placeholder: 'Search labels...' }"
-        :groups="[{ id: 'labels', items }]"
+        :items="items"
+        :input="{ placeholder: 'Search labels...' }"
+        @action="onAction"
       />
     </template>
   </UPopover>

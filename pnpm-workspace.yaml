@@ -97,7 +97,6 @@ catalog:
   eslint: ^10.16.0
   eslint-plugin-better-tailwindcss: ^4.11.0
   fflate: ^0.8.3
-  fuse.js: ^7.5.0
   happy-dom: ^20.14.6
   hookable: ^6.1.2
   jiti: ^2.7.0

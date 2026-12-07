@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Quay lại',
       close: 'Đóng',
       filterPlaceholder: 'Nhập lệnh hoặc tìm kiếm…',
+      loading: 'Đang tải',
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
-      results: 'Kết quả'
+      pending: 'Đang tải',
+      results: '{count} kết quả'
     },
     contentSearch: {
       links: 'Liên kết',

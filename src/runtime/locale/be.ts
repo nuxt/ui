@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Назад',
       close: 'Закрыць',
       filterPlaceholder: 'Увядзіце каманду або выканайце пошук…',
+      loading: 'Загрузка',
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
-      results: 'Вынікі'
+      pending: 'Загрузка',
+      results: 'Вынікаў: {count}'
     },
     contentSearch: {
       links: 'Спасылкі',

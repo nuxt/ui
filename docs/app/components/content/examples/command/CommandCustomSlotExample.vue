@@ -1,17 +1,16 @@
 <script setup lang="ts">
-const groups = [
+const items = [
   {
-    id: 'settings',
+    type: 'group' as const,
+    label: 'Settings',
     items: [
       {
         label: 'Profile',
-        icon: 'i-lucide-user',
-        kbds: ['meta', 'P']
+        icon: 'i-lucide-user'
       },
       {
         label: 'Billing',
         icon: 'i-lucide-credit-card',
-        kbds: ['meta', 'B'],
         slot: 'billing' as const
       },
       {
@@ -25,55 +24,62 @@ const groups = [
     ]
   },
   {
-    id: 'users',
+    type: 'group' as const,
     label: 'Users',
-    slot: 'users' as const,
     items: [
       {
         label: 'Benjamin Canac',
-        suffix: 'benjamincanac',
+        description: 'benjamincanac',
+        slot: 'user' as const,
         to: 'https://github.com/benjamincanac',
         target: '_blank'
       },
       {
         label: 'Romain Hamel',
-        suffix: 'romhml',
+        description: 'romhml',
+        slot: 'user' as const,
         to: 'https://github.com/romhml',
         target: '_blank'
       },
       {
         label: 'Sébastien Chopin',
-        suffix: 'atinux',
+        description: 'atinux',
+        slot: 'user' as const,
         to: 'https://github.com/atinux',
         target: '_blank'
       },
       {
         label: 'Hugo Richard',
-        suffix: 'HugoRCD',
+        description: 'HugoRCD',
+        slot: 'user' as const,
         to: 'https://github.com/HugoRCD',
         target: '_blank'
       },
       {
         label: 'Sandro Circi',
-        suffix: 'sandros94',
+        description: 'sandros94',
+        slot: 'user' as const,
         to: 'https://github.com/sandros94',
         target: '_blank'
       },
       {
         label: 'Daniel Roe',
-        suffix: 'danielroe',
+        description: 'danielroe',
+        slot: 'user' as const,
         to: 'https://github.com/danielroe',
         target: '_blank'
       },
       {
         label: 'Jakub Michálek',
-        suffix: 'J-Michalek',
+        description: 'J-Michalek',
+        slot: 'user' as const,
         to: 'https://github.com/J-Michalek',
         target: '_blank'
       },
       {
         label: 'Eugen Istoc',
-        suffix: 'genu',
+        description: 'genu',
+        slot: 'user' as const,
         to: 'https://github.com/genu',
         target: '_blank'
       }
@@ -83,9 +89,9 @@ const groups = [
 </script>
 
 <template>
-  <UCommand :groups="groups" class="flex-1 h-80">
-    <template #users-leading="{ item }">
-      <UAvatar :src="`https://github.com/${item.suffix}.png`" size="3xs" loading="lazy" />
+  <UCommand :items="items" class="flex-1 h-80">
+    <template #user-leading="{ item }">
+      <UAvatar :src="`https://github.com/${item.description}.png`" size="3xs" loading="lazy" />
     </template>
 
     <template #billing-label="{ item }">

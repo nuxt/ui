@@ -420,9 +420,6 @@ catalogs:
     fflate:
       specifier: ^0.8.3
       version: 0.8.3
-    fuse.js:
-      specifier: ^7.5.0
-      version: 7.5.0
     happy-dom:
       specifier: ^20.14.6
       version: 20.14.6
@@ -629,9 +626,6 @@ importers:
       '@vueuse/core':
         specifier: 'catalog:'
         version: 14.4.0(vue@3.5.46(typescript@6.0.3))
-      '@vueuse/integrations':
-        specifier: 'catalog:'
-        version: 14.4.0(axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(change-case@5.4.4)(fuse.js@7.5.0)(sortablejs@1.15.7)(vue@3.5.46(typescript@6.0.3))
       '@vueuse/shared':
         specifier: 'catalog:'
         version: 14.4.0(vue@3.5.46(typescript@6.0.3))
@@ -647,9 +641,6 @@ importers:
       defu:
         specifier: 'catalog:'
         version: 6.1.7
-      fuse.js:
-        specifier: 'catalog:'
-        version: 7.5.0
       hookable:
         specifier: 'catalog:'
         version: 6.1.2
@@ -16086,7 +16077,8 @@ snapshots:
 
   function-timeout@1.0.2: {}
 
-  fuse.js@7.5.0: {}
+  fuse.js@7.5.0:
+    optional: true
 
   fuzzysort@4.0.2: {}
 

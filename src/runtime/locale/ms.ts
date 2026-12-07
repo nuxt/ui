@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Kembali',
       close: 'Tutup',
       filterPlaceholder: 'Taip arahan atau carian…',
+      loading: 'Memuatkan',
       noData: 'Tiada data',
       noMatch: 'Tiada data yang sepadan',
-      results: 'Keputusan'
+      pending: 'Memuatkan',
+      results: '{count} keputusan'
     },
     contentSearch: {
       links: 'Pautan',

@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Atzera',
       close: 'Itxi',
       filterPlaceholder: 'Idatzi komando bat edo bilatu…',
+      loading: 'Kargatzen',
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
-      results: 'Emaitzak'
+      pending: 'Kargatzen',
+      results: '{count} emaitza'
     },
     contentSearch: {
       links: 'Estekak',

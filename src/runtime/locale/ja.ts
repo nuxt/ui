@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: '戻る',
       close: '閉じる',
       filterPlaceholder: 'コマンドを入力するか検索…',
+      loading: '読み込み中',
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
-      results: '検索結果'
+      pending: '読み込み中',
+      results: '{count} 件の結果'
     },
     contentSearch: {
       links: 'リンク',

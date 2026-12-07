@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Wstecz',
       close: 'Zamknij',
       filterPlaceholder: 'Wpisz polecenie lub wyszukaj…',
+      loading: 'Ładowanie',
       noData: 'Brak danych',
       noMatch: 'Brak pasujących danych',
-      results: 'Wyniki'
+      pending: 'Ładowanie',
+      results: 'Wyniki: {count}'
     },
     contentSearch: {
       links: 'Linki',

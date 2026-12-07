@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The DashboardSearch component extends the [Command](/docs/components/command) component, so you can pass any property such as `filter`, `back`, etc.
+The DashboardSearch component extends the [Command](/docs/components/command) component, so you can pass any property such as `items`, `input`, `back`, etc.
 
 Use it inside the default slot of the [DashboardGroup](/docs/components/dashboard-group) component:
 
@@ -42,10 +42,9 @@ Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/c
 ```vue [app.vue]{4}
 <template>
   <UDashboardSearch
-    v-model:search-term="searchTerm"
+    v-model:query="query"
     shortcut="meta_k"
-    :groups="groups"
-    :fuse="{ resultLimit: 42 }"
+    :items="items"
   />
 </template>
 ```
@@ -67,10 +66,9 @@ You can disable this behavior by setting the `color-mode` prop to `false`:
 ```vue [app.vue]{4}
 <template>
   <UDashboardSearch
-    v-model:search-term="searchTerm"
+    v-model:query="query"
     :color-mode="false"
-    :groups="groups"
-    :fuse="{ resultLimit: 42 }"
+    :items="items"
   />
 </template>
 ```
@@ -95,7 +93,7 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `commandPaletteRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommand> \| null>`{lang="ts-type"} |
+| `commandRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommand> \| null>`{lang="ts-type"} |
 
 ## Theme
 

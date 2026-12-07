@@ -80,9 +80,11 @@ export default defineLocale<Messages>({
       back: 'ย้อนกลับ',
       close: 'ปิด',
       filterPlaceholder: 'พิมพ์คำสั่งหรือค้นหา…',
+      loading: 'กำลังโหลด',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
-      results: 'ผลลัพธ์'
+      pending: 'กำลังโหลด',
+      results: '{count} ผลลัพธ์'
     },
     contentSearch: {
       links: 'ลิงก์',

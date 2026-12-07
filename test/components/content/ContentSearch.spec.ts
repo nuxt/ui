@@ -127,15 +127,15 @@ describe('ContentSearch', () => {
   renderEach(ContentSearch, [
     // Props
     ['with links', { props }],
-    ['with filter icon', { props: { ...props, filter: { icon: 'i-lucide-home' } } }],
-    ['with filter placeholder', { props: { ...props, filter: { placeholder: 'Search' } } }],
+    ['with input icon', { props: { ...props, input: { icon: 'i-lucide-home' } } }],
+    ['with input placeholder', { props: { ...props, input: { placeholder: 'Search' } } }],
     ['with loading', { props: { ...props, loading: true } }],
     ['with loadingIcon', { props: { ...props, loading: true, loadingIcon: 'i-lucide-loading' } }],
     ['without colorMode', { props: { ...props, colorMode: false } }],
     ['with fullscreen', { props: { ...props, fullscreen: true } }],
     ['with search function', { props: { ...props, search: async () => [], files: undefined } }],
     ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
-    ['with ui', { props: { ...props, ui: { filter: '[&>input]:text-lg' } } }],
+    ['with ui', { props: { ...props, ui: { inputGroup: 'text-lg' } } }],
     ['with class', { props: { ...props, class: 'sm:max-w-5xl' } }]
   ], async (_, options) => {
     const wrapper = await mountSuspended(ContentSearch, options)
@@ -177,19 +177,36 @@ describe('ContentSearch', () => {
     expect(wrapper.findComponent(Command).text()).toContain('Docs')
   })
 
-  it('closes the modal on an `undefined` selection when an item is toggled off', async () => {
+  it('closes the modal and clears the search when a command runs', async () => {
     const { open } = useContentSearch()
-    const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, content: { keepMounted: true } } })
+    const wrapper = await mountSuspended(ContentSearch, { props: { links, navigation, files, query: 'docs', content: { keepMounted: true } } })
     await vi.dynamicImportSettled()
 
     open.value = true
     await wrapper.vm.$nextTick()
 
-    const command = wrapper.findComponent({ name: 'Command' })
-    expect(() => command.vm.$emit('update:modelValue', undefined)).not.toThrow()
+    await wrapper.findComponent(Command).find('[role="option"]').trigger('click')
     await wrapper.vm.$nextTick()
 
     expect(open.value).toBe(false)
+    expect(wrapper.emitted('update:query')!.at(-1)).toEqual([''])
+  })
+
+  it('lists the pages and not their sections while the search is empty', async () => {
+    const wrapper = await mountSuspended(ContentSearch, { props })
+    await vi.dynamicImportSettled()
+
+    const labels = wrapper.findComponent(Command).findAll('[role="option"] [data-slot="command-item-text"]').map(label => label.text())
+    expect(labels).toContain('Introduction')
+    expect(labels).not.toContain('Tailwind CSS')
+  })
+
+  it('searches the sections by title', async () => {
+    const wrapper = await mountSuspended(ContentSearch, { props: { ...props, query: 'tailwind' } })
+    await vi.dynamicImportSettled()
+
+    const labels = wrapper.findComponent(Command).findAll('[role="option"] [data-slot="command-item-text"]').map(label => label.text())
+    expect(labels).toEqual(['Tailwind CSS', 'Tailwind Variants'])
   })
 
   describe('async search', () => {
@@ -206,11 +223,11 @@ describe('ContentSearch', () => {
           open: true,
           navigation,
           search,
-          searchTerm: ''
+          query: ''
         }
       })
 
-      await wrapper.setProps({ searchTerm: 'foo' })
+      await wrapper.setProps({ query: 'foo' })
       expect(search).not.toHaveBeenCalled()
 
       await vi.advanceTimersByTimeAsync(150)
@@ -244,15 +261,15 @@ describe('ContentSearch', () => {
           open: true,
           navigation,
           search,
-          searchTerm: ''
+          query: ''
         }
       })
 
-      await wrapper.setProps({ searchTerm: 'lorem' })
+      await wrapper.setProps({ query: 'lorem' })
       await vi.advanceTimersByTimeAsync(150)
       await wrapper.vm.$nextTick()
 
-      expect(wrapper.text()).toContain('Getting Started > Introduction > Usage >')
+      expect(wrapper.text()).toContain('Getting Started > Introduction > Usage')
 
       wrapper.unmount()
     })
@@ -291,27 +308,27 @@ describe('ContentSearch', () => {
           open: true,
           navigation: deepNavigation,
           search,
-          searchTerm: ''
+          query: ''
         }
       })
 
-      await wrapper.setProps({ searchTerm: 'lorem' })
+      await wrapper.setProps({ query: 'lorem' })
       await vi.advanceTimersByTimeAsync(150)
       await wrapper.vm.$nextTick()
 
-      expect(wrapper.text()).toContain('Docs > Guide > Best Practices >')
+      expect(wrapper.text()).toContain('Docs > Guide > Best Practices')
 
       wrapper.unmount()
     })
 
-    it('renders angle brackets in result content as text', async () => {
+    it('renders angle brackets in a result title as text', async () => {
       vi.useFakeTimers({ shouldAdvanceTime: true })
       const search = vi.fn(async () => [{
         id: '/getting-started#some-section',
-        title: 'Some Section',
+        title: 'Wrap it in <UButton> to style it',
         titles: [],
         level: 2,
-        content: 'Wrap it in <UButton> to style it'
+        content: 'lorem ipsum'
       }])
 
       const wrapper = await mountSuspended(ContentSearch, {
@@ -319,11 +336,11 @@ describe('ContentSearch', () => {
           open: true,
           navigation,
           search,
-          searchTerm: ''
+          query: ''
         }
       })
 
-      await wrapper.setProps({ searchTerm: 'wrap' })
+      await wrapper.setProps({ query: 'wrap' })
       await vi.advanceTimersByTimeAsync(150)
       await wrapper.vm.$nextTick()
 

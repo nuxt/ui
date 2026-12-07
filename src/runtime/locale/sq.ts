@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Prapa',
       close: 'Mbyll',
       filterPlaceholder: 'Shkruaj një komandë ose kërko…',
+      loading: 'Po ngarkohet',
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
-      results: 'Rezultatet'
+      pending: 'Po ngarkohet',
+      results: '{count} rezultate'
     },
     contentSearch: {
       links: 'Lidhje',

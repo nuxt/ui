@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Zpět',
       close: 'Zavřít',
       filterPlaceholder: 'Zadejte příkaz nebo hledejte…',
+      loading: 'Načítání',
       noData: 'Žádná data',
       noMatch: 'Žádná shoda',
-      results: 'Výsledky'
+      pending: 'Načítání',
+      results: 'Výsledky: {count}'
     },
     contentSearch: {
       links: 'Odkazy',

@@ -80,9 +80,11 @@ export default defineLocale<Messages>({
       back: 'Nazad',
       close: 'Zatvori',
       filterPlaceholder: 'Unesi komandu ili pretraži…',
+      loading: 'Učitavanje',
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka',
-      results: 'Rezultati'
+      pending: 'Učitavanje',
+      results: 'Rezultati: {count}'
     },
     contentSearch: {
       links: 'Linkovi',

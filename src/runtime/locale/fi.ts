@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Takaisin',
       close: 'Sulje',
       filterPlaceholder: 'Kirjoita komento tai hae…',
+      loading: 'Ladataan',
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
-      results: 'Tulokset'
+      pending: 'Ladataan',
+      results: '{count} tulosta'
     },
     contentSearch: {
       links: 'Linkit',

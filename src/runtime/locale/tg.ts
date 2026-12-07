@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Бозгашт',
       close: 'Бастан',
       filterPlaceholder: 'Фармонро нависед ё ҷустуҷӯ кунед…',
+      loading: 'Боргирӣ',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
-      results: 'Натиҷаҳо'
+      pending: 'Боргирӣ',
+      results: '{count} натиҷа'
     },
     contentSearch: {
       links: 'Пайвандҳо',

@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Zréck',
       close: 'Zoumaachen',
       filterPlaceholder: 'Tippt e Befeel oder sicht…',
+      loading: 'Lueden',
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
-      results: 'Resultater'
+      pending: 'Lueden',
+      results: '{count} Resultater'
     },
     contentSearch: {
       links: 'Linken',

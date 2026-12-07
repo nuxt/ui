@@ -70,6 +70,10 @@
       "types": "./dist/runtime/parts/combobox.d.ts",
       "import": "./dist/runtime/parts/combobox.js"
     },
+    "./command": {
+      "types": "./dist/runtime/parts/command.d.ts",
+      "import": "./dist/runtime/parts/command.js"
+    },
     "./dialog": {
       "types": "./dist/runtime/parts/dialog.d.ts",
       "import": "./dist/runtime/parts/dialog.js"
@@ -161,6 +165,9 @@
       ],
       "combobox": [
         "./dist/runtime/parts/combobox.d.ts"
+      ],
+      "command": [
+        "./dist/runtime/parts/command.d.ts"
       ],
       "dialog": [
         "./dist/runtime/parts/dialog.d.ts"
@@ -254,13 +261,11 @@
     "@ui-sdk/vue": "catalog:",
     "@unhead/vue": "catalog:",
     "@vueuse/core": "catalog:",
-    "@vueuse/integrations": "catalog:",
     "@vueuse/shared": "catalog:",
     "cn": "catalog:",
     "colortranslator": "catalog:",
     "consola": "catalog:",
     "defu": "catalog:",
-    "fuse.js": "catalog:",
     "hookable": "catalog:",
     "knitwork": "catalog:",
     "magic-string": "catalog:",

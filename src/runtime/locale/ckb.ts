@@ -86,9 +86,11 @@ export default defineLocale<Messages>({
       back: 'گەڕانەوە',
       close: 'داخستن',
       filterPlaceholder: 'فەرمانێک بنووسە یان بگەڕێ…',
+      loading: 'بارکردن',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
-      results: 'ئەنجامەکان'
+      pending: 'بارکردن',
+      results: '{count} ئەنجام'
     },
     contentSearch: {
       links: 'بەستەرەکان',

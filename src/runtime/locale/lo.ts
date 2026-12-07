@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'ກັບຄືນ',
       close: 'ປິດ',
       filterPlaceholder: 'ພິມຄຳສັ່ງ ຫຼື ຄົ້ນຫາ…',
+      loading: 'ກຳລັງໂຫຼດ',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
-      results: 'ຜົນໄດ້ຮັບ'
+      pending: 'ກຳລັງໂຫຼດ',
+      results: 'ຜົນໄດ້ຮັບ {count}'
     },
     contentSearch: {
       links: 'ລິ້ງ',

@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'वापस',
       close: 'बंद करें',
       filterPlaceholder: 'एक आदेश या खोज टाइप करें…',
+      loading: 'लोड हो रहा है',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
-      results: 'परिणाम'
+      pending: 'लोड हो रहा है',
+      results: '{count} परिणाम'
     },
     contentSearch: {
       links: 'लिंक्स',

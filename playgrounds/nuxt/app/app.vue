@@ -69,7 +69,7 @@ provideLocale(undefined, { dir: () => appConfig.dir as 'ltr' | 'rtl' })
       </template>
     </UDashboardPanel>
 
-    <UDashboardSearch :groups="groups" :fuse="{ resultLimit: 100 }" />
+    <UDashboardSearch :items="groups" />
   </UDashboardGroup>
 
   <UToaster v-bind="appConfig.toaster" />

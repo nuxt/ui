@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'ফিরে যান',
       close: 'বন্ধ করুন',
       filterPlaceholder: 'কমান্ড টাইপ করুন বা অনুসন্ধান করুন…',
+      loading: 'লোড হচ্ছে',
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি',
-      results: 'ফলাফল'
+      pending: 'লোড হচ্ছে',
+      results: '{count}টি ফলাফল'
     },
     contentSearch: {
       links: 'লিংকসমূহ',

@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Natrag',
       close: 'Zatvori',
       filterPlaceholder: 'Upišite naredbu ili pretraživanje…',
+      loading: 'Učitavanje',
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka',
-      results: 'Rezultati'
+      pending: 'Učitavanje',
+      results: 'Rezultati: {count}'
     },
     contentSearch: {
       links: 'Poveznice',

@@ -85,10 +85,11 @@ export default defineLocale<Messages>({
       back: 'უკან',
       close: 'დახურვა',
       filterPlaceholder: 'ჩაწერეთ ბრძანება ან მოძებნეთ…',
+      loading: 'Იტვირთება',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
-
-      results: 'შედეგები'
+      pending: 'Იტვირთება',
+      results: '{count} შედეგი'
     },
     contentSearch: {
       links: 'ბმულები',

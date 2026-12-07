@@ -74,8 +74,10 @@ export type Messages = {
     back: string
     close: string
     filterPlaceholder: string
+    loading: string
     noData: string
     noMatch: string
+    pending: string
     results: string
   }
   contentSearch: {

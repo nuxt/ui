@@ -80,9 +80,11 @@ export default defineLocale<Messages>({
       back: 'Atpakaļ',
       close: 'Aizvērt',
       filterPlaceholder: 'Ievadi komandu vai meklē…',
+      loading: 'Ielādē',
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
-      results: 'Rezultāti'
+      pending: 'Ielādē',
+      results: 'Rezultāti: {count}'
     },
     contentSearch: {
       links: 'Saites',

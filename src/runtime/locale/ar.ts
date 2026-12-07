@@ -86,9 +86,11 @@ export default defineLocale<Messages>({
       back: 'رجوع',
       close: 'إغلاق',
       filterPlaceholder: 'اكتب أمرًا أو ابحث…',
+      loading: 'جارٍ التحميل',
       noData: 'لا توجد بيانات',
       noMatch: 'لا توجد نتائج مطابقة',
-      results: 'النتائج'
+      pending: 'جارٍ التحميل',
+      results: '{count} نتيجة'
     },
     contentSearch: {
       links: 'الروابط',

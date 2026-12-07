@@ -85,10 +85,11 @@ export default defineLocale<Messages>({
       back: 'Артка',
       close: 'Жабуу',
       filterPlaceholder: 'Буйрук киргизиңиз же издеңиз…',
+      loading: 'Жүктөлүүдө',
       noData: 'Маалымат жок',
       noMatch: 'Эч нерсе табылган жок',
-
-      results: 'Жыйынтыктар'
+      pending: 'Жүктөлүүдө',
+      results: '{count} жыйынтык'
     },
     contentSearch: {
       links: 'Шилтемелер',

@@ -4,7 +4,7 @@ const open = ref(false)
 const users = [
   {
     label: 'Benjamin Canac',
-    suffix: 'benjamincanac',
+    description: 'benjamincanac',
     to: 'https://github.com/benjamincanac',
     target: '_blank',
     avatar: {
@@ -14,7 +14,7 @@ const users = [
   },
   {
     label: 'Hugo Richard',
-    suffix: 'HugoRCD',
+    description: 'HugoRCD',
     to: 'https://github.com/HugoRCD',
     target: '_blank',
     avatar: {
@@ -24,7 +24,7 @@ const users = [
   },
   {
     label: 'Sébastien Chopin',
-    suffix: 'atinux',
+    description: 'atinux',
     to: 'https://github.com/atinux',
     target: '_blank',
     avatar: {
@@ -34,7 +34,7 @@ const users = [
   },
   {
     label: 'Romain Hamel',
-    suffix: 'romhml',
+    description: 'romhml',
     to: 'https://github.com/romhml',
     target: '_blank',
     avatar: {
@@ -44,7 +44,7 @@ const users = [
   },
   {
     label: 'Sandro Circi',
-    suffix: 'sandros94',
+    description: 'sandros94',
     to: 'https://github.com/sandros94',
     target: '_blank',
     avatar: {
@@ -54,7 +54,7 @@ const users = [
   },
   {
     label: 'Jakub Michálek',
-    suffix: 'J-Michalek',
+    description: 'J-Michalek',
     to: 'https://github.com/J-Michalek',
     target: '_blank',
     avatar: {
@@ -64,7 +64,7 @@ const users = [
   },
   {
     label: 'Alex',
-    suffix: 'hywax',
+    description: 'hywax',
     to: 'https://github.com/hywax',
     target: '_blank',
     avatar: {
@@ -74,7 +74,7 @@ const users = [
   },
   {
     label: 'Maxime Pauvert',
-    suffix: 'maximepvrt',
+    description: 'maximepvrt',
     to: 'https://github.com/maximepvrt',
     target: '_blank',
     avatar: {
@@ -95,7 +95,7 @@ const users = [
     />
 
     <template #content>
-      <UCommand close :groups="[{ id: 'users', items: users }]" @update:open="open = $event" />
+      <UCommand close :items="users" @update:open="open = $event" @action="open = false" />
     </template>
   </UDialog>
 </template>

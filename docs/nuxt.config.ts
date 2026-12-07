@@ -286,7 +286,6 @@ export default defineNuxtConfig({
         'shiki/dist/langs/typescript.mjs',
         'shiki/dist/langs/vue.mjs',
         'shiki/dist/langs/yaml.mjs',
-        '@vueuse/integrations/useFuse',
         '@floating-ui/dom',
         '@tiptap/core',
         '@tiptap/vue-3',

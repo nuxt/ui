@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Vissza',
       close: 'Bezárás',
       filterPlaceholder: 'Írjon be egy parancsot vagy keressen…',
+      loading: 'Betöltés',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
-      results: 'Eredmények'
+      pending: 'Betöltés',
+      results: '{count} találat'
     },
     contentSearch: {
       links: 'Linkek',

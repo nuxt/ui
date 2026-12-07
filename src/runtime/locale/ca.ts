@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Enrere',
       close: 'Tancar',
       filterPlaceholder: 'Escriu una ordre o cerca…',
+      loading: 'Carregant',
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
-      results: 'Resultats'
+      pending: 'Carregant',
+      results: '{count} resultats'
     },
     contentSearch: {
       links: 'Enllaços',

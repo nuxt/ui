@@ -18,7 +18,7 @@ This component is only available when the `@nuxt/content` module is installed.
 
 ## Usage
 
-The ContentSearch component extends the [Command](/docs/components/command) component with built-in [`@nuxt/content`](https://content.nuxt.com) search support, navigation grouping and color mode commands. It supports both client-side [Fuse.js](https://www.fusejs.io/) filtering and server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html). You can pass any Command property such as `filter`, `back`, etc.
+The ContentSearch component extends the [Command](/docs/components/command) component with built-in [`@nuxt/content`](https://content.nuxt.com) search support, navigation grouping and color mode commands. It searches in the browser or with server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html). You can pass any Command property such as `items`, `input`, `back`, etc.
 
 ::component-example
 ---
@@ -59,7 +59,7 @@ const { data: navigation } = await useAsyncData('navigation', () => queryCollect
 
 ### Files
 
-Use the `files` prop with [`queryCollectionSearchSections`](https://content.nuxt.com/docs/utils/query-collection-search-sections) to load all search sections upfront and use client-side [Fuse.js](https://www.fusejs.io/) filtering:
+Use the `files` prop with [`queryCollectionSearchSections`](https://content.nuxt.com/docs/utils/query-collection-search-sections) to load all search sections upfront and search them in the browser:
 
 ```vue [app.vue] {4-8, 16}
 <script setup lang="ts">
@@ -77,19 +77,18 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
     <LazyUContentSearch
       :navigation="navigation"
       :files="files"
-      :fuse="{ resultLimit: 20, fuseOptions: { threshold: 0.2 } }"
     />
   </ClientOnly>
 </template>
 ```
 
-::tip
-Use the `fuse` prop to configure [useFuse](https://vueuse.org/integrations/useFuse) options passed to the underlying [Command](/docs/components/command) such as `resultLimit` (default `12`) and `fuseOptions.threshold` (default `0.1`).
+::note
+The search matches the title of each page and section, and the titles of the sections it sits in. While the search is empty, the pages are listed without their sections.
 ::
 
 ### Search :badge{label="4.8+" class="align-text-top"}
 
-Use the `search` prop with [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection) for server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html) with highlighted snippets instead of client-side filtering:
+Use the `search` prop with [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection) for server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html) instead of searching in the browser:
 
 ::warning
 Requires `@nuxt/content` v3.14+.
@@ -126,11 +125,11 @@ watch(open, (value) => {
 ```
 
 ::tip
-Pass `search-status` so the component can automatically re-trigger the search once the index becomes ready. Use `search-delay` (default `100ms`) to control how long typing must pause before the search fires. The `fuse.resultLimit` option caps the total results returned across all groups (search results, links, theme, etc.).
+Pass `search-status` so the component can automatically re-trigger the search once the index becomes ready. Use `search-delay` (default `100ms`) to control how long typing must pause before the search fires.
 ::
 
 ::note
-When using the `search` prop, you don't need to pass `files`. The component calls the async search function on each keystroke instead of Fuse.js. Results are automatically mapped and grouped by navigation with highlighted snippets. Unlike the `files` approach which loads all search sections upfront and lets you browse navigation items before typing, the `search` prop only returns results after a query is entered.
+When using the `search` prop, you don't need to pass `files`. The component calls the async search function on each keystroke instead of searching in the browser. Results are automatically mapped, with the titles of the sections they sit in. Unlike the `files` approach which loads all search sections upfront and lets you browse navigation items before typing, the `search` prop only returns results after a query is entered.
 ::
 
 ### Shortcut
@@ -221,7 +220,7 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `commandPaletteRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommand> \| null>`{lang="ts-type"} |
+| `commandRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommand> \| null>`{lang="ts-type"} |
 
 ## Theme
 

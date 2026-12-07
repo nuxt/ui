@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Til baka',
       close: 'Loka',
       filterPlaceholder: 'Sláðu inn skipun eða leitaðu…',
+      loading: 'Hleður',
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
-      results: 'Niðurstöður'
+      pending: 'Hleður',
+      results: 'Niðurstöður: {count}'
     },
     contentSearch: {
       links: 'Tenglar',

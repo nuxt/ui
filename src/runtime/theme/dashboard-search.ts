@@ -3,7 +3,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     modal: '',
-    filter: ''
+    inputGroup: ''
   },
   variants: {
     fullscreen: {

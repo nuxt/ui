@@ -85,9 +85,11 @@ export default defineLocale<Messages>({
       back: 'Înapoi',
       close: 'Închide',
       filterPlaceholder: 'Tastează o comandă sau caută…',
+      loading: 'Se încarcă',
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
-      results: 'Rezultate'
+      pending: 'Se încarcă',
+      results: 'Rezultate: {count}'
     },
     contentSearch: {
       links: 'Linkuri',

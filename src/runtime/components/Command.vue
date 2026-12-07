@@ -1,95 +1,132 @@
-<!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { ListboxRootProps, ListboxRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
-import type { FuseResult } from 'fuse.js'
 import type { AppConfig } from '@nuxt/schema'
-import type { UseFuseOptions } from '@vueuse/integrations/useFuse'
+import type { ChangeDetails, TextChangeDetails } from '@ui-sdk/core'
+import type { CommandOptions, CommandController, CommandData, CommandActionDetails, CommandValueChangeDetails, CommandQueryChangeReason, CommandPagesChangeReason, CommandStatusState, ListAnnouncement, MatchSegment } from '@ui-sdk/vue/command'
 import theme from '../theme/command'
-import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
 import type { ButtonProps } from './Button.vue'
 import type { ChipProps } from './Chip.vue'
-import type { KbdProps } from './Kbd.vue'
-import type { InputProps } from './Input.vue'
-import type { LinkProps, LinkPropsKeys } from './Link.vue'
 import type { IconProps } from './Icon.vue'
-import type { GetItemKeys } from '../types/utils'
+import type { LinkProps, LinkPropsKeys } from './Link.vue'
+import type { DynamicSlots, MergeTypes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Command = ComponentConfig<typeof theme, AppConfig, 'command'>
 
-export interface CommandItem extends Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> {
-  prefix?: string
-  label?: string
-  suffix?: string
-  description?: string
+/**
+ * A command: UI SDK's data command, with the fields Nuxt UI renders. With `to` or `href` it is a link.
+ * `TMeta` adds custom fields, like `CommandActionItem<{ id: number }>`. They reach the item slots typed.
+ */
+export type CommandActionItem<TMeta extends object = {}> = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & {
+  'type'?: 'item'
+  /** The text of the command, which the search matches. */
+  'label'?: string
+  /** Identifies the command, and is passed to `@action` when it runs. Unique across the whole list. Defaults to the label. */
+  'value'?: string
+  /** More words the search matches, like `['preferences']` for Settings. */
+  'keywords'?: string[]
+  'description'?: string
   /**
    * @IconifyIcon
    */
-  icon?: IconProps['name']
-  avatar?: AvatarProps
-  chip?: ChipProps
-  kbds?: KbdProps['value'][] | KbdProps[]
-  active?: boolean
-  loading?: boolean
-  disabled?: boolean
-  slot?: string
-  /**
-   * The placeholder to display when the item has children.
-   */
-  placeholder?: string
-  children?: CommandItem[]
-  onSelect?: (e: Event) => void
+  'icon'?: IconProps['name']
+  /** Flips the icon in right-to-left text, for icons that point a way, like arrows. */
+  'mirror'?: boolean
+  'avatar'?: AvatarProps
+  'chip'?: ChipProps
+  /** A keyboard shortcut like `'mod+n'`, where `mod` is Command on Apple platforms and Control elsewhere. Its keys are displayed in the item, and it runs the command while the list is in the page. */
+  'shortcut'?: string
+  /** Keeps the command from running. Arrow keys and the pointer skip it. */
+  'disabled'?: boolean
+  /** Shows the loading icon. A command is also loading while the Promise its `onSelect` or `@action` returned is pending. */
+  'loading'?: boolean
+  /** Commands on a page of their own. Choosing this command opens the page, and Backspace in the empty field goes back. */
+  'items'?: CommandItem<TMeta>[]
+  /** The placeholder of the search field while the page of this command is open. */
+  'placeholder'?: string
+  /** The accessible name of a row without text, like an icon alone. `aria-*` and `data-*` attributes go to the row. */
+  'aria-label'?: string
+  /** The name of a slot to render this command with, and `<slot>-leading`, `<slot>-label`, `<slot>-description`, `<slot>-trailing`. */
+  'slot'?: string
+  /** Runs when the command runs, before `@action`. `event.preventDefault()` skips `@action` and the page. Return a Promise to keep the command pending until it settles. */
+  'onSelect'?: (event: Event) => unknown
+  'class'?: any
+  'ui'?: Partial<Pick<Command['slots'], 'item' | 'itemIcon' | 'itemLeadingAvatar' | 'itemLeadingChip' | 'itemWrapper' | 'itemText' | 'itemDescription' | 'itemTrailing' | 'itemTrailingIcon' | 'shortcut'>>
+} & TMeta
+
+export interface CommandGroup<TMeta extends object = {}> {
+  type: 'group'
+  /** The heading of the group, which names it. */
+  label?: string
+  items: CommandItem<TMeta>[]
   class?: any
-  ui?: Partial<Pick<Command['slots'], 'item' | 'itemLeadingIcon' | 'itemLeadingAvatar' | 'itemLeadingChip' | 'itemWrapper' | 'itemLabel' | 'itemDescription' | 'itemLabelPrefix' | 'itemLabelBase' | 'itemLabelSuffix' | 'itemTrailing' | 'itemTrailingKbds' | 'itemTrailingHighlightedIcon' | 'itemTrailingIcon'>>
-  [key: string]: any
+  ui?: Partial<Pick<Command['slots'], 'group' | 'groupLabel'>>
 }
 
-export interface CommandGroup<T extends CommandItem = CommandItem> {
-  id: string
-  label?: string
-  slot?: string
-  items?: T[]
+export interface CommandSeparator {
+  type: 'separator'
+  class?: any
+}
+
+/**
+ * UI SDK's `CommandData` entry: a string, a command, a group or a separator.
+ */
+export type CommandItem<TMeta extends object = {}> = string | CommandActionItem<TMeta> | CommandGroup<TMeta> | CommandSeparator
+
+// The commands, at any depth: what the item slots receive. A string is an object there, `{ value, label }`.
+type RowOf<I> = I extends string ? CommandActionItem
+  : I extends { type: 'separator' } ? never
+    : I extends { type: 'group', items: readonly (infer N)[] } ? RowOf<N>
+      : I extends { items: readonly (infer N)[] } ? I | RowOf<N>
+        : I
+
+/**
+ * The search field, a part of the command styled by its theme.
+ */
+export interface CommandInputProps {
+  placeholder?: string
   /**
-   * Whether to filter group items with [useFuse](https://vueuse.org/integrations/useFuse).
-   * When `true`, items will not be filtered which is useful for custom filtering (useAsyncData, useFetch, etc.).
-   * @defaultValue false
-   */
-  ignoreFilter?: boolean
-  /** Filter group items after the search happened. */
-  postFilter?: (searchTerm: string, items: T[]) => T[]
-  /**
-   * The icon displayed when an item is highlighted.
+   * Set to `false` to hide the icon.
+   * @defaultValue appConfig.ui.icons.search
    * @IconifyIcon
    */
-  highlightedIcon?: IconProps['name']
+  icon?: IconProps['name'] | false
+  /** The accessible name of the field. */
+  label?: string
+  class?: any
 }
 
-export interface CommandProps<G extends CommandGroup<T> = CommandGroup<any>, T extends CommandItem = CommandItem> extends Pick<ListboxRootProps, 'multiple' | 'disabled' | 'modelValue' | 'defaultValue' | 'highlightOnHover' | 'loop' | 'selectionBehavior' | 'by'>, Pick<UseComponentIconsProps, 'loading' | 'loadingIcon'> {
+export interface CommandProps<T extends readonly CommandItem<any>[] = CommandItem<any>[]> extends Omit<CommandOptions, 'value' | 'items' | 'emptyItems' | 'controller' | 'onValueChange' | 'onQueryChange' | 'onPagesChange' | 'onLoadMore'> {
+  /** The commands as UI SDK's `CommandData`: strings, commands, `{ type: 'group' }` and `{ type: 'separator' }`. A command with `items` opens a page. */
+  items?: T
+  /** Commands shown instead of `items` on the first page while the search is empty, like recent or suggested ones. */
+  emptyItems?: readonly CommandItem<any>[]
+  /** The highlighted command's value. Can be bound with `v-model`. `null` highlights nothing. */
+  modelValue?: string | null
+  /** Reads and drives the command from anywhere. Create one with `createCommandController()`. */
+  controller?: CommandController
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
+   * Display the search field. Can be an object to pass props to it.
+   * Without it, the arrow keys have nothing to move the highlight from.
+   * `{ placeholder: t('command.filterPlaceholder'), icon: appConfig.ui.icons.search }`{lang="ts-type"}
+   * @defaultValue true
    */
-  as?: any
+  input?: boolean | CommandInputProps
   /**
    * @defaultValue 'md'
    */
   size?: Command['variants']['size']
+  /** Shows the loading icon in the search field, and sets `status` to `'loading'`. */
+  loading?: boolean
   /**
-   * The icon displayed when an item is selected.
-   * @defaultValue appConfig.ui.icons.check
+   * The icon displayed when loading, and on a pending command.
+   * @defaultValue appConfig.ui.icons.loading
    * @IconifyIcon
    */
-  selectedIcon?: IconProps['name']
+  loadingIcon?: IconProps['name']
   /**
-   * The icon displayed when an item has children.
-   * @defaultValue appConfig.ui.icons.chevronRight
-   * @IconifyIcon
-   */
-  childrenIcon?: IconProps['name']
-  /**
-   * Display a close button in the input (useful when inside a Dialog for example).
+   * Display a close button in the search field (useful when inside a Dialog for example).
    * `{ size: 'md', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @emits 'update:open'
    * @defaultValue false
@@ -102,7 +139,7 @@ export interface CommandProps<G extends CommandGroup<T> = CommandGroup<any>, T e
    */
   closeIcon?: IconProps['name']
   /**
-   * Display a button to navigate back in history.
+   * Display a button in the search field to go back a page.
    * `{ size: 'md', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue true
    */
@@ -114,178 +151,109 @@ export interface CommandProps<G extends CommandGroup<T> = CommandGroup<any>, T e
    */
   backIcon?: IconProps['name']
   /**
-   * Whether to display a filter input or not.
-   * Can be an object to pass additional props to the input, set `icon: false` to hide its icon.
-   * `{ placeholder: t('command.filterPlaceholder'), icon: appConfig.ui.icons.search, autofocus: true, variant: 'soft' }`{lang="ts-type"}
-   * @defaultValue true
-   */
-  filter?: boolean | (Omit<InputProps, 'modelValue' | 'defaultValue' | 'icon'> & { icon?: IconProps['name'] | false })
-  groups?: G[]
-  /**
-   * Options for [useFuse](https://vueuse.org/integrations/useFuse).
-   * @defaultValue {
-      fuseOptions: {
-        ignoreLocation: true,
-        threshold: 0.1,
-        keys: ['label', 'description', 'suffix']
-      },
-      resultLimit: 12,
-      matchAllWhenSearchEmpty: true
-    }
-   */
-  fuse?: UseFuseOptions<T>
-  /**
-   * Enable virtualization for large lists.
-   * Note: when enabled, all groups are flattened into a single list due to a limitation of Reka UI (https://github.com/unovue/reka-ui/issues/1885).
+   * Render only the rows in view, for large lists. Rows share one height and groups are flattened.
    * @defaultValue false
    */
   virtualize?: boolean | {
     /**
-     * Number of items rendered outside the visible area
-     * @defaultValue 12
+     * Number of rows rendered past each edge.
+     * @defaultValue 4
      */
     overscan?: number
     /**
-     * Estimated size (in px) of each item, or a function that returns the size for a given index
-     * @defaultValue 32
+     * Height of each row, in pixels. Defaults to the item height of the `size`.
      */
-    estimateSize?: number | ((index: number) => number)
+    rowSize?: number
   }
-  /**
-   * When `items` is an array of objects, select the field to use as the value instead of the object itself.
-   * @defaultValue undefined
-   */
-  valueKey?: GetItemKeys<T>
-  /**
-   * The key used to get the label from the item.
-   * @defaultValue 'label'
-   */
-  labelKey?: GetItemKeys<T>
-  /**
-   * The key used to get the description from the item.
-   * @defaultValue 'description'
-   */
-  descriptionKey?: GetItemKeys<T>
-  /**
-   * Whether to preserve the order of groups as defined in the `groups` prop when filtering.
-   * When `false`, groups will appear based on item matches.
-   * @defaultValue false
-   */
-  preserveGroupOrder?: boolean
-  /**
-   * When `true`, items will not be filtered which is useful for custom filtering (useAsyncData, useFetch, etc.).
-   * Applies to every group, unless the group sets its own `ignoreFilter` field.
-   * @defaultValue false
-   */
-  ignoreFilter?: boolean
-  /**
-   * Delay (in milliseconds) before the search term is passed to Fuse (debounced).
-   * Useful when indexing large datasets where fuzzy search becomes the bottleneck — the input stays responsive while Fuse and the result pipeline only re-run after typing settles.
-   * Set to `0` (the default) to disable.
-   * @defaultValue 0
-   */
-  searchDelay?: number
   class?: any
   ui?: Command['slots']
 }
 
-export type CommandEmits<T extends CommandItem = CommandItem> = Omit<ListboxRootEmits<T>, 'invalid'> & {
-  'update:open': [value: boolean]
+export interface CommandEmits {
+  'update:modelValue': [value: string | null]
+  'update:query': [query: string]
+  'update:pages': [pages: string[]]
+  /** Runs before `update:modelValue`. `details.reason` says why, `details.index` where the command is, and `details.cancel()` stops it. */
+  'valueChange': [value: string | null, details: CommandValueChangeDetails]
+  'queryChange': [query: string, details: TextChangeDetails<CommandQueryChangeReason>]
+  'pagesChange': [pages: string[], details: ChangeDetails<CommandPagesChangeReason>]
+  /** Runs when the highlight or scrolling reaches the last command, so the next page can load. */
+  'loadMore': []
+  /** Runs when the close button is pressed. */
+  'update:open': [open: boolean]
 }
 
-type SlotProps<T> = (props: { item: T, index: number, ui: Command['ui'] }) => VNode[]
-type GroupSlotProps<T extends CommandItem = CommandItem, G extends CommandGroup<T> = CommandGroup<T>> = (props: { group: G, label: string, ui: Command['ui'] }) => VNode[]
+type ItemSlotProps<I> = {
+  item: I
+  index: number
+  /** Whether the command is a link to the current route. */
+  active: boolean
+  /** Whether the Promise the command's `onSelect` or `@action` returned is running. */
+  pending: boolean
+  /** Why the last run of the command failed, until it runs again. */
+  error: unknown
+}
 
-type GroupSlots<T extends CommandItem = CommandItem, G extends CommandGroup<T> = CommandGroup<T>> = {
-  'group-label'?: GroupSlotProps<T, G>
-} & Record<`${string}-group-label`, GroupSlotProps<T, G>>
+type ItemSlotPropsWithUi<I> = { [K in keyof (ItemSlotProps<I> & { ui: Command['ui'] })]: (ItemSlotProps<I> & { ui: Command['ui'] })[K] }
 
-export type CommandSlots<T extends CommandItem = CommandItem, G extends CommandGroup<T> = CommandGroup<T>> = {
-  'empty'?(props: { searchTerm: string }): VNode[]
+export type CommandSlots<T extends readonly CommandItem<any>[] = CommandItem<any>[], I extends object = Extract<RowOf<T[number]>, object>> = {
+  'empty'?(props: { query: string, loading: boolean }): VNode[]
+  /** Renders a live region under the list, for loading and result counts. */
+  'status'?(props: CommandStatusState): VNode[]
   'footer'?(props: { ui: Command['ui'] }): VNode[]
   'back'?(props: { ui: Command['ui'] }): VNode[]
   'close'?(props: { ui: Command['ui'] }): VNode[]
-  'item'?: SlotProps<T>
-  'item-leading'?: SlotProps<T>
-  'item-label'?: SlotProps<T>
-  'item-description'?: SlotProps<T>
-  'item-trailing'?: SlotProps<T>
-} & Record<string, SlotProps<T>> & GroupSlots<T, G>
-
+  'item'?(props: ItemSlotPropsWithUi<I>): VNode[]
+  'item-leading'?(props: ItemSlotPropsWithUi<I>): VNode[]
+  /** `segments` is the label in pieces, each marked when the search matched it. */
+  'item-label'?(props: ItemSlotProps<I> & { segments: MatchSegment[], matched: boolean }): VNode[]
+  'item-description'?(props: ItemSlotProps<I>): VNode[]
+  'item-trailing'?(props: ItemSlotPropsWithUi<I>): VNode[]
+}
+& DynamicSlots<MergeTypes<I>, 'label', Omit<ItemSlotProps<I>, 'item'> & { segments: MatchSegment[], matched: boolean }>
+& DynamicSlots<MergeTypes<I>, 'description', Omit<ItemSlotProps<I>, 'item'>>
+& DynamicSlots<MergeTypes<I>, 'leading' | 'trailing', Omit<ItemSlotProps<I>, 'item'> & { ui: Command['ui'] }>
 </script>
 
-<script setup lang="ts" generic="G extends CommandGroup<T>, T extends CommandItem">
-import { computed, ref, useTemplateRef, toRef, watch, nextTick } from 'vue'
-import { ListboxRoot, ListboxFilter, ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxVirtualizer, ListboxItem, ListboxItemIndicator } from 'reka-ui'
-import { useForwardProps } from '../composables/useForwardProps'
-import { defu } from 'defu'
-import { createReusableTemplate, refDebounced, refThrottled } from '@vueuse/core'
-import { useFuse } from '@vueuse/integrations/useFuse'
+<script setup lang="ts" generic="T extends readonly CommandItem<any>[]">
+import { computed, mergeProps, ref, useTemplateRef } from 'vue'
+import { Command as CommandRoot, CommandInput, CommandEmpty, CommandList, CommandStatus, CommandGroup as CommandGroupPart, CommandGroupLabel, CommandSeparator as CommandSeparatorPart, CommandItem as CommandItemPart, CommandItemIcon, CommandItemText, CommandShortcut, createCommandController } from '@ui-sdk/vue/command'
+import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
-import { omit, get } from '../utils'
-import { highlight } from '../utils/search'
-import { pickLinkProps } from '../utils/link'
-import { getEstimateSize } from '../utils/virtualizer'
-import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
-import UIcon from './Icon.vue'
+import { getEstimateSize } from '../utils/virtualizer'
+import { pickLinkProps } from '../utils/link'
+import { tv } from '../utils/tv'
+import ULinkBase from './LinkBase.vue'
+import ULink from './Link.vue'
 import UAvatar from './Avatar.vue'
 import UButton from './Button.vue'
 import UChip from './Chip.vue'
-import ULinkBase from './LinkBase.vue'
-import ULink from './Link.vue'
-import UInput from './Input.vue'
+import UIcon from './Icon.vue'
 import UKbd from './Kbd.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<CommandProps<G, T>>(), {
-  labelKey: 'label',
-  descriptionKey: 'description',
-  filter: true,
-  back: true,
-  preserveGroupOrder: false,
-  virtualize: false,
-  highlightOnHover: true,
-  searchDelay: 0
+const _props = withDefaults(defineProps<CommandProps<T>>(), {
+  input: true,
+  back: true
 })
-const emits = defineEmits<CommandEmits<T>>()
-const slots = defineSlots<CommandSlots<T, G>>()
+const emits = defineEmits<CommandEmits>()
+const slots = defineSlots<CommandSlots<T>>()
 
-const props = useComponentProps<CommandProps<G, T>>('command', _props, theme)
-
-const searchTerm = defineModel<string>('searchTerm', { default: '' })
+const props = useComponentProps<CommandProps<T>>('command', _props, theme)
 
 const { t } = useLocale()
 const appConfig = useThemeConfig() as Command['AppConfig']
 const overrides = useComponentOverrides((ui: Command['AppConfig']['ui']) => ui.command)
 
-const rootProps = useForwardProps(props, ['as', 'disabled', 'multiple', 'modelValue', 'defaultValue', 'highlightOnHover', 'loop', 'by'], emits)
-const virtualizerProps = toRef(() => {
-  if (!props.virtualize) return false
+const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'query', 'defaultQuery', 'pages', 'defaultPages', 'filter', 'autoHighlight', 'loop', 'debug'])
 
-  return defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
-    estimateSize: getEstimateSize(filteredItems.value, 'md', props.descriptionKey as string, !!slots['item-description'])
-  })
-})
-
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: CommandItem, group?: CommandGroup, index: number }>({
-  props: {
-    item: {
-      type: Object,
-      required: true
-    },
-    group: {
-      type: Object,
-      required: false
-    },
-    index: {
-      type: Number,
-      required: false
-    }
-  }
-})
+// The back button goes back through UI SDK's own `pop()`: the app's controller, or one of ours
+const ownController = createCommandController()
+const commandController = computed(() => props.controller ?? ownController)
 
 const avatarSize = computed(() => getAvatarSize(props.size))
 const itemSize = computed(() => getItemSize(props.size))
@@ -293,389 +261,385 @@ const itemSize = computed(() => getItemSize(props.size))
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   size: props.size,
-  virtualize: !!props.virtualize
+  loading: props.loading
 }))
 
-// eslint-disable-next-line vue/no-dupe-keys
-const fuse = computed(() => defu({}, props.fuse, {
-  fuseOptions: {
-    ignoreLocation: true,
-    threshold: 0.1,
-    keys: [props.labelKey, props.descriptionKey, 'suffix']
-  },
-  resultLimit: 12,
-  matchAllWhenSearchEmpty: true
-}) as UseFuseOptions<T>)
-
-const history = ref<(CommandGroup & { placeholder?: string })[]>([])
-
-const filterProps = computed(() => {
-  const filter = typeof props.filter === 'object' ? props.filter : {}
-
-  return defu({ ...filter, icon: filter.icon === false ? undefined : (filter.icon ?? appConfig.ui.icons.search) }, { autofocus: true, variant: 'soft' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>
-})
-
-const placeholder = computed(() => history.value[history.value.length - 1]?.placeholder || filterProps.value.placeholder || t('command.filterPlaceholder'))
-
-// eslint-disable-next-line vue/no-dupe-keys
-const groups = computed(() => history.value?.length ? [history.value[history.value.length - 1] as G] : props.groups)
-
-function isFilterIgnored(group: G) {
-  return group.ignoreFilter ?? props.ignoreFilter
+// A prop that is `true` or an object of options, as the options
+function optionsOf<O extends object>(prop: boolean | O | undefined): O {
+  return (typeof prop === 'object' ? prop : {}) as O
 }
 
-const items = computed(() => groups.value?.filter((group) => {
-  if (!group.id) {
-    console.warn(`[@nuxt/ui] Command group is missing an \`id\` property`)
-    return false
-  }
-  if (isFilterIgnored(group)) {
-    return false
-  }
-  return true
-})?.flatMap(group => group.items?.map(item => ({ ...item, group: group.id })) || []) || [])
+// eslint-disable-next-line vue/no-dupe-keys
+const input = computed(() => optionsOf<CommandInputProps>(props.input))
 
-// Opt-in debounce for the value piped into Fuse. Default `0` short-circuits inside `refDebounced`
-// so generic uses (menus, pickers) stay effectively instant, while large consumers (e.g. ContentSearch)
-// can opt in to avoid running fuzzy search on every keystroke.
-const fuseSearchTerm = refDebounced(searchTerm, () => props.searchDelay!)
+type Entry = Record<string, any>
 
-const { results: fuseResults } = useFuse<typeof items.value[number]>(fuseSearchTerm, items, fuse)
-
-const throttledFuseResults = refThrottled(fuseResults, 16, true)
-
-function processGroupItems(group: G, items: (T & { matches?: FuseResult<T>['matches'] })[]) {
-  let processedItems = items
-
-  if (group?.postFilter && typeof group.postFilter === 'function') {
-    processedItems = group.postFilter(fuseSearchTerm.value, processedItems)
-  }
-
-  return {
-    ...group,
-    items: processedItems.slice(0, fuse.value.resultLimit).map((item) => {
-      return {
-        ...item,
-        labelHtml: item.labelHtml ?? highlight<T>(item, fuseSearchTerm.value, props.labelKey!, undefined, fuse.value.fuseOptions?.useTokenSearch),
-        suffixHtml: item.suffixHtml ?? highlight<T>(item, fuseSearchTerm.value, 'suffix' as GetItemKeys<T>, [props.labelKey!], fuse.value.fuseOptions?.useTokenSearch),
-        descriptionHtml: item.descriptionHtml ?? highlight<T>(item, fuseSearchTerm.value, props.descriptionKey as GetItemKeys<T>, [props.labelKey!, 'suffix' as GetItemKeys<T>], fuse.value.fuseOptions?.useTokenSearch)
-      }
-    })
-  }
-}
-
-const filteredGroups = computed(() => {
-  const currentGroups = groups.value
-
-  const groupsById = throttledFuseResults.value.reduce((acc, result) => {
-    const { item, matches } = result
-    if (!item.group) {
-      return acc
+// A string is its own value and label, and a command without a `value` reports its label:
+// every command is an object from here on, in the template, in the slots and for UI SDK, which reads the pages and the shortcuts from it
+function toEntries(entries: readonly CommandItem<any>[] | undefined): Entry[] | undefined {
+  return entries?.map((entry) => {
+    if (typeof entry === 'string') {
+      return { value: entry, label: entry }
     }
-
-    acc[item.group] ||= []
-    acc[item.group]?.push({ ...item, matches })
-
-    return acc
-  }, {} as Record<string, (T & { matches?: FuseResult<T>['matches'] })[]>)
-
-  if (props.preserveGroupOrder) {
-    const processedGroups: Array<ReturnType<typeof processGroupItems>> = []
-
-    for (const group of currentGroups || []) {
-      if (!group.items?.length) {
-        continue
-      }
-
-      const items = isFilterIgnored(group) ? group.items : groupsById[group.id]
-      if (!items?.length) {
-        continue
-      }
-
-      const processedGroup = processGroupItems(group, items)
-
-      // Filter out groups that become empty after postFilter
-      if (processedGroup.items?.length) {
-        processedGroups.push(processedGroup)
-      }
+    if (entry.type === 'group') {
+      return { ...entry, items: toEntries(entry.items) }
     }
-
-    return processedGroups
-  }
-
-  const fuseGroups = Object.entries(groupsById).map(([id, items]) => {
-    const group = currentGroups?.find(group => group.id === id)
-    if (!group) {
-      return
+    if (entry.type === 'separator') {
+      return entry
     }
-
-    const processedGroup = processGroupItems(group, items)
-    // Filter out groups without items after postFilter
-    return processedGroup.items?.length ? processedGroup : undefined
-  }).filter(group => !!group)
-
-  const result = [...fuseGroups]
-
-  for (const group of currentGroups || []) {
-    if (!isFilterIgnored(group) || !group.items?.length) {
-      continue
-    }
-
-    const processedGroup = processGroupItems(group, group.items)
-    if (!processedGroup.items?.length) {
-      continue
-    }
-
-    const originalIndex = currentGroups!.indexOf(group)
-    const precedingIds = new Set<string>()
-    for (let i = 0; i < originalIndex; i++) {
-      precedingIds.add(currentGroups![i]!.id)
-    }
-
-    let insertAfter = -1
-    for (let i = 0; i < result.length; i++) {
-      if (precedingIds.has(result[i]!.id)) {
-        insertAfter = i
-      }
-    }
-
-    result.splice(insertAfter + 1, 0, processedGroup)
-  }
-
-  return result
-})
-
-const filteredItems = computed(() => filteredGroups.value.flatMap(group => group.items || []))
-
-const rootRef = useTemplateRef('rootRef')
-
-watch(filteredGroups, () => {
-  nextTick(() => {
-    // Re-highlight the first item when results change (e.g. after debounced or
-    // async data renders). Only scroll it into view when the palette already has
-    // focus — otherwise results resolving while the palette is below the fold
-    // (e.g. `useLazyFetch`) would scroll the whole page to it.
-    const root = rootRef.value
-    // `$el` is on the component instance but not part of reka-ui's exposed type.
-    const rootEl = (root as unknown as { $el?: HTMLElement } | null)?.$el
-    if (rootEl?.contains(document.activeElement)) {
-      root?.highlightFirstItem()
-    } else {
-      root?.highlightSelected(undefined, false)
-    }
+    return { ...entry, value: entry.value ?? entry.label, items: toEntries(entry.items) }
   })
+}
+
+const entries = computed(() => toEntries(props.items) ?? [])
+const emptyEntries = computed(() => toEntries(props.emptyItems))
+
+function find(entries: Entry[] | undefined, value: string): Entry | undefined {
+  for (const entry of entries ?? []) {
+    if (entry.type === 'separator') {
+      continue
+    }
+    if (entry.type !== 'group' && entry.value === value) {
+      return entry
+    }
+    const found = find(entry.items, value)
+    if (found) {
+      return found
+    }
+  }
+}
+
+function flatten(entries: Entry[]): Entry[] {
+  return entries.flatMap(entry => entry.type === 'group' ? entry.items : entry.type === 'separator' ? [] : [entry])
+}
+
+// A pressed command runs its `onSelect`, then the command's `@action`. A shortcut of a command the search
+// hides only runs `@action`: the command's `onSelect` runs from there, unless the command just ran it.
+let selected = false
+
+function onSelect(item: Entry, event: Event) {
+  selected = true
+  queueMicrotask(() => selected = false)
+  return item.onSelect?.(event)
+}
+
+function onAction(value: string, details: CommandActionDetails) {
+  const item = selected ? undefined : (find(entries.value, value) ?? find(emptyEntries.value, value))
+  const results = [item?.onSelect?.(details.event ?? new Event('select')), props.onAction?.(value, details)].filter(result => result instanceof Promise)
+  return results.length ? Promise.all(results) : undefined
+}
+
+// The placeholder of the open page: the one of the command that opened it
+function placeholderOf(page: string | null) {
+  const command = page === null ? undefined : (find(entries.value, page) ?? find(emptyEntries.value, page))
+  return command?.placeholder ?? input.value.placeholder ?? t('command.filterPlaceholder')
+}
+
+// What UI SDK says out loud after a search, from the locale
+function announce(change: ListAnnouncement) {
+  if (props.announcement) {
+    return props.announcement(change)
+  }
+  if (change.type !== 'results') {
+    return undefined
+  }
+  if (change.loading) {
+    return t('command.loading')
+  }
+  return change.count ? t('command.results', { count: change.count }) : t('command.noMatch', { searchTerm: change.query })
+}
+
+function onValueChange(value: string | null, details: CommandValueChangeDetails) {
+  emits('valueChange', value, details)
+  scrollTo(details.index)
+  if (!details.canceled) {
+    emits('update:modelValue', value)
+  }
+}
+
+function onQueryChange(query: string, details: TextChangeDetails<CommandQueryChangeReason>) {
+  emits('queryChange', query, details)
+  if (!details.canceled) {
+    emits('update:query', query)
+  }
+}
+
+function onPagesChange(pages: string[], details: ChangeDetails<CommandPagesChangeReason>) {
+  emits('pagesChange', pages, details)
+  if (!details.canceled) {
+    emits('update:pages', pages)
+  }
+}
+
+// UI SDK's `mod+shift+n` as the keys `UKbd` draws. Its `mod` is our `meta`.
+function kbds(shortcut: string) {
+  return shortcut.split('+').map(key => key === 'mod' ? 'meta' : key)
+}
+
+// `aria-*` and `data-*` set on a command go to its row. A link gets them through `pickLinkProps`.
+function rowAttrs(item: Entry) {
+  return Object.fromEntries(Object.entries(item).filter(([key]) => key.startsWith('aria-') || key.startsWith('data-')))
+}
+
+// The slot of a row, or of one of its parts: the `slot` of the item names it, `item` otherwise
+function slotName(item: { slot?: string }): 'item'
+function slotName(item: { slot?: string }, part: 'leading' | 'trailing'): 'item-leading'
+function slotName(item: { slot?: string }, part: 'label'): 'item-label'
+function slotName(item: { slot?: string }, part: 'description'): 'item-description'
+function slotName(item: { slot?: string }, part?: string) {
+  return [item.slot || 'item', part].filter(Boolean).join('-')
+}
+
+// Virtualized, the way UI SDK's docs window a list: every command stays in `items`, only the rows in view render,
+// each with its `index` and its place from it, and `@value-change` scrolls the list to the row.
+// A virtualized list renders one row per command: groups are flattened.
+const virtual = computed(() => {
+  if (!props.virtualize) {
+    return
+  }
+  const options = optionsOf(props.virtualize)
+  const described = !!slots['item-description'] || flatten(entries.value).some(item => item.description)
+  return {
+    overscan: options.overscan ?? 4,
+    row: options.rowSize ?? getEstimateSize([], props.size ?? 'md', undefined, described)(0)
+  }
 })
 
-function navigate(item: T) {
-  if (!item.children?.length) {
+const listRef = useTemplateRef('listRef')
+const scroll = ref({ top: 0, height: 0 })
+
+function onScroll(event: Event) {
+  const el = event.currentTarget as HTMLElement
+  scroll.value = { top: el.scrollTop, height: el.clientHeight }
+}
+
+function visibleRows(rows: Entry[]) {
+  const { overscan, row } = virtual.value!
+  // Before the first scroll the list hasn't been measured, render a screen of rows
+  const height = scroll.value.height || row * 10
+  const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
+  const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)
+  return rows.slice(start, end).map((item, offset) => ({ item, index: start + offset }))
+}
+
+function scrollTo(index: number) {
+  const el = listRef.value?.$el as HTMLElement | undefined
+  if (!virtual.value || !el || index < 0) {
     return
   }
-
-  history.value.push({
-    id: `history-${history.value.length}`,
-    label: item.label,
-    slot: item.slot,
-    placeholder: item.placeholder,
-    items: item.children,
-    // Children come from the item itself so the `ignoreFilter` prop doesn't apply to them
-    ignoreFilter: false
-  } as any)
-
-  searchTerm.value = ''
-
-  rootRef.value?.highlightFirstItem()
-}
-
-function navigateBack() {
-  if (!history.value.length) {
-    return
-  }
-
-  history.value.pop()
-
-  searchTerm.value = ''
-
-  rootRef.value?.highlightFirstItem()
-}
-
-function onBackspace() {
-  if (!searchTerm.value) {
-    navigateBack()
+  const { row } = virtual.value
+  const top = index * row
+  if (top < el.scrollTop) {
+    el.scrollTop = top
+  } else if (top + row > el.scrollTop + el.clientHeight) {
+    el.scrollTop = top + row - el.clientHeight
   }
 }
 
-function onSelect(e: Event, item: T) {
-  if (item.children?.length) {
-    e.preventDefault()
-
-    navigate(item)
-  } else {
-    item.onSelect?.(e)
+// `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, active?: boolean, pending?: boolean, error?: unknown }>({
+  props: {
+    item: { type: Object, required: true },
+    index: { type: Number, required: true },
+    active: Boolean,
+    pending: Boolean,
+    error: null
   }
-}
+})
+const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ item: any, index: number, row?: number }>({
+  props: {
+    item: { type: Object, required: true },
+    index: { type: Number, required: true },
+    row: { type: Number, required: false }
+  }
+})
+
+defineExpose({
+  controller: commandController,
+  listRef: computed(() => listRef.value?.$el as HTMLElement | undefined)
+})
 </script>
 
-<!-- eslint-disable vue/no-v-html -->
+<!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineItemTemplate v-slot="{ item, index, group }">
-    <ULink v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(item)" custom>
-      <ListboxItem
-        :value="props.valueKey ? get(item, props.valueKey as string) : omit(item, ['matches' as any, 'group' as any, 'onSelect', 'labelHtml', 'suffixHtml', 'descriptionHtml', 'children'])"
-        :disabled="item.disabled"
-        as-child
-        @select="onSelect($event, item as T)"
-      >
-        <ULinkBase v-bind="slotProps" data-slot="command-item" :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class], active: active || item.active })">
-          <slot :name="((item.slot || group?.slot || 'item') as keyof CommandSlots<T>)" :item="(item as any)" :index="index" :ui="ui">
-            <slot :name="((item.slot ? `${item.slot}-leading` : group?.slot ? `${group.slot}-leading` : `item-leading`) as keyof CommandSlots<T>)" :item="(item as any)" :index="index" :ui="ui">
-              <UIcon v-if="item.loading" :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="command-item-leading-icon" :class="ui.itemLeadingIcon({ class: [props.ui?.itemLeadingIcon, item.ui?.itemLeadingIcon], loading: true })" />
-              <UIcon v-else-if="item.icon" :name="item.icon" data-slot="command-item-leading-icon" :class="ui.itemLeadingIcon({ class: [props.ui?.itemLeadingIcon, item.ui?.itemLeadingIcon], active: active || item.active })" />
-              <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="command-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar], active: active || item.active })" />
-              <UChip
-                v-else-if="item.chip"
-                :size="itemSize"
-                inset
-                standalone
-                v-bind="item.chip"
-                data-slot="command-item-leading-chip"
-                :class="ui.itemLeadingChip({ class: [props.ui?.itemLeadingChip, item.ui?.itemLeadingChip], active: active || item.active })"
-              />
-            </slot>
+  <DefineItemTemplate v-slot="{ item, index, active = false, pending = false, error }">
+    <slot :name="slotName(item)" v-bind="{ item, index, active, pending, error }" :ui="ui">
+      <slot :name="slotName(item, 'leading')" v-bind="{ item, index, active, pending, error }" :ui="ui">
+        <CommandItemIcon v-if="pending || item.loading" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon], loading: true })">
+          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" />
+        </CommandItemIcon>
+        <CommandItemIcon v-else-if="item.icon" :mirror="item.mirror" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon], active, loading: false })">
+          <UIcon :name="item.icon" />
+        </CommandItemIcon>
+        <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="command-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
+        <UChip
+          v-else-if="item.chip"
+          :size="itemSize"
+          inset
+          standalone
+          v-bind="item.chip"
+          data-slot="command-item-leading-chip"
+          :class="ui.itemLeadingChip({ class: [props.ui?.itemLeadingChip, item.ui?.itemLeadingChip] })"
+        />
+      </slot>
 
-            <span v-if="(item.prefix || (item.labelHtml || get(item, props.labelKey as string)) || (item.suffixHtml || item.suffix) || !!slots[(item.slot ? `${item.slot}-label` : group?.slot ? `${group.slot}-label` : `item-label`) as keyof CommandSlots<T>]) || (get(item, props.descriptionKey as string) || !!slots[(item.slot ? `${item.slot}-description` : group?.slot ? `${group.slot}-description` : `item-description`) as keyof CommandSlots<T>])" data-slot="command-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-              <span data-slot="command-item-label" :class="ui.itemLabel({ class: [props.ui?.itemLabel, item.ui?.itemLabel], active: active || item.active })">
-                <slot :name="((item.slot ? `${item.slot}-label` : group?.slot ? `${group.slot}-label` : `item-label`) as keyof CommandSlots<T>)" :item="(item as any)" :index="index" :ui="ui">
-                  <span v-if="item.prefix" data-slot="command-item-label-prefix" :class="ui.itemLabelPrefix({ class: [props.ui?.itemLabelPrefix, item.ui?.itemLabelPrefix] })">{{ item.prefix }}</span>
+      <span data-slot="command-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
+        <CommandItemText v-if="!!slots[slotName(item, 'label')]" v-slot="{ state: text }" :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })">
+          <slot :name="slotName(item, 'label')" v-bind="{ item, index, active, pending, error }" :segments="text.segments" :matched="text.matched" />
+        </CommandItemText>
+        <CommandItemText v-else :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })" />
 
-                  <span v-if="item.labelHtml" data-slot="command-item-label-base" :class="ui.itemLabelBase({ class: [props.ui?.itemLabelBase, item.ui?.itemLabelBase], active: active || item.active })" v-html="item.labelHtml" />
-                  <span v-else data-slot="command-item-label-base" :class="ui.itemLabelBase({ class: [props.ui?.itemLabelBase, item.ui?.itemLabelBase], active: active || item.active })">{{ get(item, props.labelKey as string) }}</span>
-
-                  <span v-if="item.suffixHtml" data-slot="command-item-label-suffix" :class="ui.itemLabelSuffix({ class: [props.ui?.itemLabelSuffix, item.ui?.itemLabelSuffix], active: active || item.active })" v-html="item.suffixHtml" />
-                  <span v-else-if="item.suffix" data-slot="command-item-label-suffix" :class="ui.itemLabelSuffix({ class: [props.ui?.itemLabelSuffix, item.ui?.itemLabelSuffix], active: active || item.active })">{{ item.suffix }}</span>
-                </slot>
-              </span>
-
-              <span v-if="item.descriptionHtml" data-slot="command-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })" v-html="item.descriptionHtml" />
-              <span v-else-if="get(item, props.descriptionKey as string) || !!slots[(item.slot ? `${item.slot}-description` : group?.slot ? `${group.slot}-description` : `item-description`) as keyof CommandSlots<T>]" data-slot="command-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
-                <slot :name="((item.slot ? `${item.slot}-description` : group?.slot ? `${group.slot}-description` : `item-description`) as keyof CommandSlots<T>)" :item="(item as any)" :index="index" :ui="ui">
-                  {{ get(item, props.descriptionKey as string) }}
-                </slot>
-              </span>
-            </span>
-
-            <span data-slot="command-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
-              <slot :name="((item.slot ? `${item.slot}-trailing` : group?.slot ? `${group.slot}-trailing` : `item-trailing`) as keyof CommandSlots<T>)" :item="(item as any)" :index="index" :ui="ui">
-                <UIcon
-                  v-if="item.children && item.children.length > 0"
-                  :name="props.childrenIcon || appConfig.ui.icons.chevronRight"
-                  data-slot="command-item-trailing-icon"
-                  :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })"
-                />
-
-                <span v-else-if="item.kbds?.length" data-slot="command-item-trailing-kbds" :class="ui.itemTrailingKbds({ class: [props.ui?.itemTrailingKbds, item.ui?.itemTrailingKbds] })">
-                  <UKbd v-for="(kbd, kbdIndex) in item.kbds" :key="kbdIndex" :size="itemSize" v-bind="typeof kbd === 'string' ? { value: kbd } : kbd" />
-                </span>
-
-                <UIcon v-else-if="group?.highlightedIcon" :name="group.highlightedIcon" data-slot="command-item-trailing-highlighted-icon" :class="ui.itemTrailingHighlightedIcon({ class: [props.ui?.itemTrailingHighlightedIcon, item.ui?.itemTrailingHighlightedIcon] })" />
-              </slot>
-
-              <ListboxItemIndicator v-if="!item.children?.length" as-child>
-                <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" data-slot="command-item-trailing-icon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })" />
-              </ListboxItemIndicator>
-            </span>
+        <span v-if="item.description || !!slots[slotName(item, 'description')]" data-slot="command-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
+          <slot :name="slotName(item, 'description')" v-bind="{ item, index, active, pending, error }">
+            {{ item.description }}
           </slot>
-        </ULinkBase>
-      </ListboxItem>
-    </ULink>
+        </span>
+      </span>
+
+      <span v-if="item.items?.length || item.shortcut || !!slots[slotName(item, 'trailing')]" data-slot="command-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
+        <slot :name="slotName(item, 'trailing')" v-bind="{ item, index, active, pending, error }" :ui="ui">
+          <UIcon v-if="item.items?.length" :name="appConfig.ui.icons.chevronRight" data-slot="command-item-trailing-icon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })" />
+          <CommandShortcut v-else-if="item.shortcut" :class="ui.shortcut({ class: [props.ui?.shortcut, item.ui?.shortcut] })">
+            <UKbd v-for="(key, keyIndex) in kbds(item.shortcut)" :key="keyIndex" :size="itemSize" :value="key" />
+          </CommandShortcut>
+        </slot>
+      </span>
+    </slot>
   </DefineItemTemplate>
 
-  <ListboxRoot ref="rootRef" data-slot="command" v-bind="{ ...rootProps, ...$attrs }" :selection-behavior="props.selectionBehavior" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <ListboxFilter v-if="props.filter" v-model="searchTerm" as-child>
-      <UInput
-        :size="props.size"
-        :loading="props.loading"
-        :loading-icon="props.loadingIcon"
-        v-bind="filterProps"
-        :placeholder="placeholder"
-        data-slot="command-filter"
-        :class="ui.filter({ class: props.ui?.filter })"
-        @keydown.backspace="onBackspace"
+  <DefineRowTemplate v-slot="{ item, index, row }">
+    <ULink v-if="item.to || item.href" v-slot="{ active, ...linkProps }" v-bind="pickLinkProps(item)" custom>
+      <CommandItemPart
+        :value="item.value"
+        :label="item.label"
+        :keywords="item.keywords"
+        :disabled="item.disabled"
+        :shortcut="item.shortcut"
+        :index="row"
+        :on-select="(event: Event) => onSelect(item, event)"
       >
-        <template v-if="history?.length && (props.back || !!slots.back)" #leading>
-          <slot name="back" :ui="ui">
-            <UButton
-              :size="props.size"
-              :icon="props.backIcon || appConfig.ui.icons.arrowLeft"
-              color="neutral"
-              variant="ghost"
-              :aria-label="t('command.back')"
-              v-bind="(typeof props.back === 'object' ? props.back : {})"
-              data-slot="command-back"
-              :class="ui.back({ class: props.ui?.back })"
-              @click="navigateBack"
-            />
-          </slot>
+        <template #render="{ props: itemProps, state }">
+          <ULinkBase
+            data-slot="command-item"
+            v-bind="mergeProps(linkProps, itemProps)"
+            :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
+            :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class], active })"
+          >
+            <ReuseItemTemplate :item="item" :index="index" :active="active" :pending="state.pending" :error="state.error" />
+          </ULinkBase>
         </template>
+      </CommandItemPart>
+    </ULink>
 
-        <template v-if="props.close || !!slots.close" #trailing>
-          <slot name="close" :ui="ui">
-            <UButton
-              v-if="props.close"
-              :size="props.size"
-              :icon="props.closeIcon || appConfig.ui.icons.close"
-              color="neutral"
-              variant="ghost"
-              :aria-label="t('command.close')"
-              v-bind="(typeof props.close === 'object' ? props.close : {})"
-              data-slot="command-close"
-              :class="ui.close({ class: props.ui?.close })"
-              @click="emits('update:open', false)"
-            />
-          </slot>
-        </template>
-      </UInput>
-    </ListboxFilter>
+    <CommandItemPart
+      v-else
+      v-slot="{ state }"
+      v-bind="rowAttrs(item)"
+      :value="item.value"
+      :label="item.label"
+      :keywords="item.keywords"
+      :disabled="item.disabled"
+      :shortcut="item.shortcut"
+      :index="row"
+      :on-select="(event: Event) => onSelect(item, event)"
+      :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
+      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class], active: false })"
+    >
+      <ReuseItemTemplate :item="item" :index="index" :pending="state.pending" :error="state.error" />
+    </CommandItemPart>
+  </DefineRowTemplate>
 
-    <ListboxContent data-slot="command-content" :aria-label="t('command.results')" :class="ui.content({ class: props.ui?.content })">
-      <div v-if="filteredGroups?.length" role="presentation" data-slot="command-viewport" :class="ui.viewport({ class: props.ui?.viewport })">
-        <ListboxVirtualizer
-          v-if="!!props.virtualize"
-          v-slot="{ option: item, virtualItem }"
-          :options="(filteredItems as any[])"
-          :text-content="item => get(item, props.labelKey as string)"
-          v-bind="virtualizerProps"
-        >
-          <ReuseItemTemplate :item="item" :index="virtualItem.index" />
-        </ListboxVirtualizer>
+  <CommandRoot
+    v-slot="{ state: command }"
+    v-bind="{ ...rootProps, ...$attrs }"
+    :items="(entries as CommandData)"
+    :empty-items="(emptyEntries as CommandData | undefined)"
+    :controller="commandController"
+    :status="props.status ?? (props.loading ? 'loading' : undefined)"
+    :announcement="announce"
+    :pending-announcement="props.pendingAnnouncement ?? t('command.pending')"
+    :on-action="onAction"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    @value-change="onValueChange"
+    @query-change="onQueryChange"
+    @pages-change="onPagesChange"
+    @load-more="emits('loadMore')"
+  >
+    <div v-if="!!props.input" data-slot="command-input-group" :class="ui.inputGroup({ class: [props.ui?.inputGroup, input.class] })">
+      <CommandInput
+        :placeholder="placeholderOf(command.page)"
+        :aria-label="input.label ?? input.placeholder ?? t('command.filterPlaceholder')"
+        autocomplete="off"
+        :class="ui.input({ class: props.ui?.input })"
+      />
 
-        <template v-else>
-          <ListboxGroup v-for="group in filteredGroups" :key="`group-${group.id}`" data-slot="command-group" :class="ui.group({ class: props.ui?.group })">
-            <ListboxGroupLabel v-if="get(group, props.labelKey as string) || !!slots[(group.slot ? `${group.slot}-group-label` : 'group-label') as keyof CommandSlots<T, G>]" data-slot="command-label" :class="ui.label({ class: props.ui?.label })">
-              <slot :name="((group.slot ? `${group.slot}-group-label` : 'group-label') as keyof GroupSlots<T, G>)" :group="group" :label="get(group, props.labelKey as string)" :ui="ui">
-                {{ get(group, props.labelKey as string) }}
-              </slot>
-            </ListboxGroupLabel>
-
-            <ReuseItemTemplate
-              v-for="(item, index) in group.items"
-              :key="`group-${group.id}-${index}`"
-              :item="item"
-              :index="index"
-              :group="(group as CommandGroup)"
-            />
-          </ListboxGroup>
-        </template>
-      </div>
-
-      <div v-else data-slot="command-empty" :class="ui.empty({ class: props.ui?.empty })">
-        <slot name="empty" :search-term="searchTerm">
-          {{ searchTerm ? t('command.noMatch', { searchTerm }) : t('command.noData') }}
+      <template v-if="command.page !== null && (!!props.back || !!slots.back)">
+        <slot name="back" :ui="ui">
+          <UButton
+            :size="props.size"
+            :icon="props.backIcon || appConfig.ui.icons.arrowLeft"
+            color="neutral"
+            variant="ghost"
+            :aria-label="t('command.back')"
+            v-bind="optionsOf(props.back)"
+            data-slot="command-back"
+            :class="ui.back({ class: props.ui?.back })"
+            @click="commandController.pop()"
+          />
         </slot>
+      </template>
+      <UIcon v-else-if="props.loading || input.icon !== false" :name="props.loading ? (props.loadingIcon || appConfig.ui.icons.loading) : (input.icon || appConfig.ui.icons.search)" data-slot="command-input-icon" :class="ui.inputIcon({ class: props.ui?.inputIcon })" />
+
+      <template v-if="!!props.close || !!slots.close">
+        <slot name="close" :ui="ui">
+          <UButton
+            v-if="props.close"
+            :size="props.size"
+            :icon="props.closeIcon || appConfig.ui.icons.close"
+            color="neutral"
+            variant="ghost"
+            :aria-label="t('command.close')"
+            v-bind="optionsOf(props.close)"
+            data-slot="command-close"
+            :class="ui.close({ class: props.ui?.close })"
+            @click="emits('update:open', false)"
+          />
+        </slot>
+      </template>
+    </div>
+
+    <CommandEmpty v-slot="{ state }" :class="ui.empty({ class: props.ui?.empty })">
+      <slot name="empty" :query="state.query" :loading="state.loading">
+        {{ state.query ? t('command.noMatch', { searchTerm: state.query }) : t('command.noData') }}
+      </slot>
+    </CommandEmpty>
+
+    <CommandList ref="listRef" v-slot="{ state }" :class="ui.list({ class: props.ui?.list })" @scroll="onScroll">
+      <div v-if="virtual" :style="{ position: 'relative', height: `${flatten(state.items as Entry[]).length * virtual.row}px` }">
+        <ReuseRowTemplate v-for="{ item, index } in visibleRows(flatten(state.items as Entry[]))" :key="item.value" :item="item" :index="index" :row="index" />
       </div>
-    </ListboxContent>
+
+      <template v-for="(entry, index) in (state.items as Entry[])" v-else :key="entry.type === 'group' ? `group-${entry.label ?? index}` : entry.type === 'separator' ? `separator-${index}` : entry.value">
+        <CommandSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+
+        <CommandGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
+          <CommandGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+            {{ entry.label }}
+          </CommandGroupLabel>
+
+          <ReuseRowTemplate v-for="(item, itemIndex) in entry.items" :key="item.value" :item="item" :index="Number(itemIndex)" />
+        </CommandGroupPart>
+
+        <ReuseRowTemplate v-else :item="entry" :index="index" />
+      </template>
+    </CommandList>
+
+    <CommandStatus v-if="!!slots.status" v-slot="{ state }" :class="ui.status({ class: props.ui?.status })">
+      <slot name="status" :status="state.status" :loading="state.loading" :count="state.count" />
+    </CommandStatus>
 
     <div v-if="!!slots.footer" data-slot="command-footer" :class="ui.footer({ class: props.ui?.footer })">
       <slot name="footer" :ui="ui" />
     </div>
-  </ListboxRoot>
+  </CommandRoot>
 </template>
