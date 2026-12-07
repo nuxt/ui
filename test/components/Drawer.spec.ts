@@ -28,13 +28,13 @@ describe('Drawer', () => {
     ['with handle and snap points', { props: { ...props, handle: true, snapPoints: [0.4, 1], title: 'Title' } }],
     ['without backdrop', { props: { ...props, backdrop: false, title: 'Title', description: 'Description' } }],
     ['with modal trap-focus', { props: { ...props, modal: 'trap-focus' as const, title: 'Title', description: 'Description' } }],
-    ['without close', { props: { ...props, close: false, title: 'Title', description: 'Description' } }],
-    ['with close', { props: { ...props, close: { color: 'primary' as const, variant: 'solid' as const, label: 'Dismiss' } } }],
-    ['with closeIcon', { props: { ...props, closeIcon: 'i-lucide-trash' } }],
+    ['with close', { props: { ...props, close: true, title: 'Title', description: 'Description' } }],
+    ['with close props', { props: { ...props, close: { color: 'primary' as const, variant: 'solid' as const, label: 'Dismiss' } } }],
+    ['with closeIcon', { props: { ...props, close: true, closeIcon: 'i-lucide-trash' } }],
     ['with content', { props: { ...props, content: { keepMounted: true }, title: 'Title' } }],
     ['with trigger', { props: { ...props, trigger: { shortcut: 'mod+j', disabled: true } }, slots: { default: () => h('button', 'Open') } }],
     ['with class', { props: { ...props, class: 'bg-soft' } }],
-    ['with ui', { props: { ...props, ui: { close: 'end-2' } } }],
+    ['with ui', { props: { ...props, close: true, ui: { close: 'end-2' } } }],
     // Slots
     ['with default slot', { props, slots: { default: () => 'Default slot' } }],
     ['with default slot element', { props, slots: { default: () => h('a', { href: '#' }, 'Default slot') } }],
@@ -59,7 +59,7 @@ describe('Drawer', () => {
   describe('data-slot', () => {
     it('follows the UI SDK parts, with our own elements under the drawer namespace', async () => {
       const wrapper = await mountSuspended(Drawer, {
-        props: { open: true, handle: true, title: 'Title', description: 'Description' },
+        props: { open: true, handle: true, close: true, title: 'Title', description: 'Description' },
         slots: { default: () => h('button', 'Open'), body: () => 'Body', footer: () => 'Footer' }
       })
 
@@ -204,7 +204,7 @@ describe('Drawer', () => {
     })
 
     it('closes from the close button with its reason', async () => {
-      const wrapper = await mountSuspended(Drawer, { props: { defaultOpen: true, title: 'Title' } })
+      const wrapper = await mountSuspended(Drawer, { props: { defaultOpen: true, title: 'Title', close: true } })
 
       await wrapper.find('button[aria-label="Close"]').trigger('click')
       await flushPromises()

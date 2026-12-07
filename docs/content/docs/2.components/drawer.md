@@ -97,7 +97,7 @@ slots:
 
 ### Close
 
-Use the `close` prop to customize or hide the close button (with `false` value) displayed in the Drawer's header.
+Use the `close` prop to display a close button in the Drawer's header. Defaults to `false`.
 
 You can pass any property from the [Button](/docs/components/button) component to customize it.
 

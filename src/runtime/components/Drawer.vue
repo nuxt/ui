@@ -49,7 +49,7 @@ export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controlle
   /**
    * Display a close button to dismiss the drawer.
    * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
-   * @defaultValue true
+   * @defaultValue false
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
@@ -108,8 +108,7 @@ import UButton from './Button.vue'
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<DrawerProps<P>>(), {
-  inset: true,
-  close: true
+  inset: true
 })
 const emits = defineEmits<DrawerEmits<P>>()
 const slots = defineSlots<DrawerSlots<P>>()

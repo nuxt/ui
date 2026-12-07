@@ -8,10 +8,9 @@ exports[`Drawer > renders with actions slot correctly 1`] = `
     <!--v-if-->
     <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
       <!--v-if-->
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start">Actions slot<button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start">Actions slot
+        <!--v-if-->
+      </div>
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -30,10 +29,7 @@ exports[`Drawer > renders with as correctly 1`] = `
         <h3 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h3>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -47,13 +43,7 @@ exports[`Drawer > renders with body slot correctly 1`] = `
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
   <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer">
     <!--v-if-->
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
-      <!--v-if-->
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
-    </div>
+    <!--v-if-->
     <div data-slot="drawer-body" class="flex-1 min-h-0 p-(--ui-gutter) overflow-y-auto">Body slot</div>
     <!--v-if-->
   </div>
@@ -66,8 +56,24 @@ exports[`Drawer > renders with class correctly 1`] = `
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
   <div data-slot="drawer-content" class="group/drawer relative flex flex-col divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg bg-soft" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer">
     <!--v-if-->
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
-      <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Drawer > renders with close correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop" data-slot="drawer-backdrop" role="presentation" data-open=""></div>
+<div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
+  <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer" aria-describedby="ui-sdk-v-0-0-0-description">
+    <!--v-if-->
+    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+      <div data-slot="drawer-wrapper" class="min-w-0 flex-1">
+        <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+        <p class="mt-1 text-muted text-sm" data-slot="drawer-description" id="ui-sdk-v-0-0-0-description">Description</p>
+      </div>
       <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
@@ -79,7 +85,7 @@ exports[`Drawer > renders with class correctly 1`] = `
 </div>"
 `;
 
-exports[`Drawer > renders with close correctly 1`] = `
+exports[`Drawer > renders with close props correctly 1`] = `
 "<!--v-if-->
 <div class="fixed inset-0 bg-backdrop" data-slot="drawer-backdrop" role="presentation" data-open=""></div>
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
@@ -143,10 +149,7 @@ exports[`Drawer > renders with content correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -172,13 +175,7 @@ exports[`Drawer > renders with default slot correctly 1`] = `
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
   <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer">
     <!--v-if-->
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
-      <!--v-if-->
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
-    </div>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -191,13 +188,7 @@ exports[`Drawer > renders with default slot element correctly 1`] = `
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
   <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer">
     <!--v-if-->
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
-      <!--v-if-->
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
-    </div>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -215,10 +206,7 @@ exports[`Drawer > renders with description correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <p class="mt-1 text-muted text-sm" data-slot="drawer-description" id="ui-sdk-v-0-0-0-description">Description</p>
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -237,10 +225,7 @@ exports[`Drawer > renders with description slot correctly 1`] = `
         <!--v-if-->
         <p class="mt-1 text-muted text-sm" data-slot="drawer-description" id="ui-sdk-v-0-0-0-description">Description slot</p>
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -254,13 +239,7 @@ exports[`Drawer > renders with footer slot correctly 1`] = `
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
   <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer">
     <!--v-if-->
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
-      <!--v-if-->
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
-    </div>
+    <!--v-if-->
     <!--v-if-->
     <div data-slot="drawer-footer" class="flex items-center gap-1.5 px-(--ui-gutter) py-4">Footer slot</div>
   </div>
@@ -277,10 +256,7 @@ exports[`Drawer > renders with handle and snap points correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -299,10 +275,7 @@ exports[`Drawer > renders with handle correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -334,10 +307,7 @@ exports[`Drawer > renders with modal trap-focus correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <p class="mt-1 text-muted text-sm" data-slot="drawer-description" id="ui-sdk-v-0-0-0-description">Description</p>
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -351,13 +321,7 @@ exports[`Drawer > renders with open correctly 1`] = `
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
   <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer">
     <!--v-if-->
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
-      <!--v-if-->
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
-    </div>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -375,10 +339,7 @@ exports[`Drawer > renders with side bottom correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -397,10 +358,7 @@ exports[`Drawer > renders with side bottom without inset correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -419,10 +377,7 @@ exports[`Drawer > renders with side end correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -441,10 +396,7 @@ exports[`Drawer > renders with side end without inset correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -463,10 +415,7 @@ exports[`Drawer > renders with side left correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -485,10 +434,7 @@ exports[`Drawer > renders with side left without inset correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -507,10 +453,7 @@ exports[`Drawer > renders with side right correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -529,10 +472,7 @@ exports[`Drawer > renders with side right without inset correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -551,10 +491,7 @@ exports[`Drawer > renders with side start correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -573,10 +510,7 @@ exports[`Drawer > renders with side start without inset correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -595,10 +529,7 @@ exports[`Drawer > renders with side top correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -617,10 +548,7 @@ exports[`Drawer > renders with side top without inset correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -639,10 +567,7 @@ exports[`Drawer > renders with size lg correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -661,10 +586,7 @@ exports[`Drawer > renders with size md correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -683,10 +605,7 @@ exports[`Drawer > renders with size sm correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -705,10 +624,7 @@ exports[`Drawer > renders with size xl correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -727,10 +643,7 @@ exports[`Drawer > renders with size xs correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -749,10 +662,7 @@ exports[`Drawer > renders with title correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -771,10 +681,7 @@ exports[`Drawer > renders with title slot correctly 1`] = `
         <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title slot</h2>
         <!--v-if-->
       </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
+      <!--v-if-->
     </div>
     <!--v-if-->
     <!--v-if-->
@@ -788,13 +695,7 @@ exports[`Drawer > renders with trigger correctly 1`] = `
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
   <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer">
     <!--v-if-->
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)] min-h-0 py-[calc((var(--ui-header-height)-1lh-1px)/2)_0] border-b-0">
-      <!--v-if-->
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
-    </div>
+    <!--v-if-->
     <!--v-if-->
     <!--v-if-->
   </div>
@@ -823,28 +724,6 @@ exports[`Drawer > renders with ui correctly 1`] = `
 exports[`Drawer > renders without backdrop correctly 1`] = `
 "<!--v-if-->
 <!--v-if-->
-<div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
-  <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer" aria-describedby="ui-sdk-v-0-0-0-description">
-    <!--v-if-->
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
-      <div data-slot="drawer-wrapper" class="min-w-0 flex-1">
-        <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="drawer-title" id="ui-sdk-v-0-0-0-title">Title</h2>
-        <p class="mt-1 text-muted text-sm" data-slot="drawer-description" id="ui-sdk-v-0-0-0-description">Description</p>
-      </div>
-      <div data-slot="drawer-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="drawer-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button></div>
-    </div>
-    <!--v-if-->
-    <!--v-if-->
-  </div>
-</div>"
-`;
-
-exports[`Drawer > renders without close correctly 1`] = `
-"<!--v-if-->
-<div class="fixed inset-0 bg-backdrop" data-slot="drawer-backdrop" role="presentation" data-open=""></div>
 <div data-slot="drawer-viewport" data-side="bottom" data-open="" style="position: fixed; inset: 0 0 var(--keyboard-inset, 0px) 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border: 0px; background: transparent; color: inherit; overflow: visible; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none;">
   <div data-slot="drawer-content" class="group/drawer relative flex flex-col bg-overlay divide-y divide-default ring ring-default shadow-lg focus:outline-none scale-[calc(1-var(--drawer-stack,0)*0.05)] data-[side=top]:top-[calc(var(--drawer-stack,0)*1rem)] data-[side=bottom]:top-[calc(var(--drawer-stack,0)*-1rem)] data-[side=left]:left-[calc(var(--drawer-stack,0)*1rem)] data-[side=right]:left-[calc(var(--drawer-stack,0)*-1rem)] data-nested-open:brightness-95 after:pointer-events-none after:absolute after:bg-inherit data-[side=top]:origin-bottom data-[side=bottom]:origin-top data-[side=left]:w-full data-[side=left]:origin-right data-[side=right]:w-full data-[side=right]:origin-left m-4 rounded-lg overflow-hidden after:hidden data-[side=top]:w-[calc(100%-2rem)] data-[side=top]:max-h-[calc(100%-2rem)] data-[side=bottom]:w-[calc(100%-2rem)] data-[side=bottom]:max-h-[calc(100%-2rem)] data-[side=left]:h-[calc(100%-2rem)] data-[side=right]:h-[calc(100%-2rem)] data-[side=left]:max-w-lg data-[side=right]:max-w-lg" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" data-side="bottom" data-snap-point="content" style="pointer-events: auto; overscroll-behavior: contain; will-change: translate;" data-driver="pointer" aria-describedby="ui-sdk-v-0-0-0-description">
     <!--v-if-->

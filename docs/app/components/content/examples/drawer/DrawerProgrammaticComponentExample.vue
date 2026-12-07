@@ -7,7 +7,7 @@ const emit = defineEmits<{ close: [boolean] }>()
 </script>
 
 <template>
-  <UDrawer side="right" :inset="false" :title="`This drawer was opened programmatically ${count} times`" @open-change="(open: boolean) => !open && emit('close', false)">
+  <UDrawer side="right" :inset="false" close :title="`This drawer was opened programmatically ${count} times`" @open-change="(open: boolean) => !open && emit('close', false)">
     <template #body>
       <Placeholder class="h-full" />
     </template>

@@ -190,9 +190,9 @@ function showAttempt({ reason }: { reason: string }) {
     </UDrawer>
 
     <UDrawer
-      title="Drawer without close button"
-      description="This drawer has `close: false` prop."
-      :close="false"
+      title="Drawer with close button"
+      description="This drawer has the `close` prop."
+      close
       :side="side"
       :size="size"
       :inset="inset"

@@ -42,7 +42,7 @@ describe('Drawer parts', () => {
     ['snap points', { snapPoints: [0.5, 1] }]
   ])('gives each part the classes UDrawer gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { open: true, ...variants } } })
-    const drawer = await mountSuspended(UDrawer, { props: { open: true, handle: true, title: 'Title', description: 'Description', ...variants } as any, slots: { body: () => 'Body', footer: () => 'Footer' } })
+    const drawer = await mountSuspended(UDrawer, { props: { open: true, handle: true, close: true, title: 'Title', description: 'Description', ...variants } as any, slots: { body: () => 'Body', footer: () => 'Footer' } })
 
     for (const slot of ['drawer-backdrop', 'drawer-content', 'drawer-handle', 'drawer-header', 'drawer-wrapper', 'drawer-title', 'drawer-description', 'drawer-actions', 'drawer-body', 'drawer-footer']) {
       expect(classes(parts, `[data-slot="${slot}"]`), slot).toEqual(classes(drawer, `[data-slot="${slot}"]`))
