@@ -167,7 +167,7 @@ export function readStoredTheme(): StoredTheme {
         if (known.tokenShades?.[token] || !modes || typeof modes !== 'object') continue
         for (const mode of ['light', 'dark'] as const) {
           const vars = parsed.cssVariables?.[mode]
-          if (modes[mode] !== undefined && vars && typeof vars === 'object' && RETIRED_SHADE_VALUE.test(String(vars[token]))) delete vars[token]
+          if (modes[mode] !== undefined && vars && typeof vars === 'object' && RETIRED_SHADE_VALUE.test(String(vars[token]))) Reflect.deleteProperty(vars, token)
         }
       }
       parsed.style = { ...style, ...known }
