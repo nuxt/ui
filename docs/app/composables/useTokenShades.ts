@@ -1,6 +1,7 @@
-import { TOKEN_SHADE_TARGETS, SHADE_LADDER, tokenShadeDefaults } from '../utils/theme/engine/types'
+import { TOKEN_SHADE_TARGETS, SHADE_LADDER, OVERLAY_LIFT, tokenShadeDefaults } from '../utils/theme/engine/types'
 import type { ColorAlias, ShadeStop } from '../utils/theme/engine/types'
 import { readableShade } from '../utils/theme/engine/palette'
+import { paletteShade } from '../utils/theme/studio'
 
 /**
  * Per-mode shade sliders for the semantic tokens riding one ramp, the accent
@@ -53,7 +54,15 @@ export function useTokenShades(alias: ColorAlias) {
       else Reflect.deleteProperty(tokenShades, token)
       setStyle({ tokenShades })
     }
-    return { model, dirty, reset }
+    // A lifted token left unset isn't a shade: the library mixes shade 400 on
+    // the one it follows, so the row says `auto` and its chip shows that mix
+    const auto = computed(() => {
+      if (!lift?.[target] || style.value.tokenShades?.[token]?.[target] !== undefined) return undefined
+      const stop = (follows ? style.value.tokenShades?.[follows]?.[target] : undefined) ?? defaults[target]
+      const color = (shade: ShadeStop) => shade === 'white' || shade === 'black' ? shade : paletteShade(rampChip(alias), shade)
+      return `color-mix(in srgb, ${color(stop)}, ${color(400)} ${OVERLAY_LIFT}%)`
+    })
+    return { model, dirty, reset, auto }
   }
 
   const sections = TOKEN_SHADE_TARGETS

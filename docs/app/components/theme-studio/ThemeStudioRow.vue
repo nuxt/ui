@@ -33,6 +33,8 @@ const props = withDefaults(defineProps<{
   chip?: string
   /** The color the label chip shows on a row that isn't a shade, like the result of an opacity. */
   swatch?: string
+  /** A shade row that follows the library's own mix until a stop is picked, its readout says `auto`. */
+  auto?: boolean
   mode?: 'light' | 'dark'
   /** `reset` deletes the override, writing the default would pin a lookalike. */
   resettable?: boolean
@@ -86,7 +88,7 @@ const stopItems = SHADE_LADDER.map((entry, index) => ({ label: String(entry), va
 
 // USelect speaks strings; the value is an index into the ladder.
 const stopModel = computed({
-  get: () => String(model.value ?? 0),
+  get: () => props.auto ? undefined : String(model.value ?? 0),
   set: (value: string) => (model.value = Number(value))
 })
 
@@ -169,6 +171,7 @@ const showTextLabel = computed(() => !props.icon && !chipLabel.value)
         v-if="shade"
         v-model="stopModel"
         :items="stopItems"
+        :placeholder="auto ? 'auto' : undefined"
         size="xs"
         color="neutral"
         variant="none"

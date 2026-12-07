@@ -529,8 +529,11 @@ export function isDefaultStyle(style: StyleOptions = {}): boolean {
 
 /* ------------------------------------------------------ library defaults -- */
 
+/** How much of shade 400 base.css mixes on the dark page for the floating layers. */
+export const OVERLAY_LIFT = 10
+
 /** The dark floating layers in base.css: the page with shade 400 mixed on it, opaque. */
-const OVERLAY_DARK = 'color-mix(in srgb, var(--ui-bg-default), var(--ui-color-neutral-400) 10%)'
+const OVERLAY_DARK = `color-mix(in srgb, var(--ui-bg-default), var(--ui-color-neutral-400) ${OVERLAY_LIFT}%)`
 
 /**
  * The semantic token defaults as @nuxt/ui ships them (src/runtime/css/base.css),
