@@ -12,19 +12,19 @@ export default defineTheme({
     color: colorVariant({ root: '' }),
     size: {
       xs: {
-        root: '[--ui-control-thickness:1px] [--ui-control-box:var(--ui-control-box-xs)]'
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xs)] [--ui-control-box:var(--ui-control-box-xs)]'
       },
       sm: {
-        root: '[--ui-control-thickness:2px] [--ui-control-box:var(--ui-control-box-sm)]'
+        root: '[--ui-control-thickness:var(--ui-control-thickness-sm)] [--ui-control-box:var(--ui-control-box-sm)]'
       },
       md: {
-        root: '[--ui-control-thickness:4px] [--ui-control-box:var(--ui-control-box-md)]'
+        root: '[--ui-control-thickness:var(--ui-control-thickness-md)] [--ui-control-box:var(--ui-control-box-md)]'
       },
       lg: {
-        root: '[--ui-control-thickness:6px] [--ui-control-box:var(--ui-control-box-lg)]'
+        root: '[--ui-control-thickness:var(--ui-control-thickness-lg)] [--ui-control-box:var(--ui-control-box-lg)]'
       },
       xl: {
-        root: '[--ui-control-thickness:8px] [--ui-control-box:var(--ui-control-box-xl)]'
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xl)] [--ui-control-box:var(--ui-control-box-xl)]'
       }
     },
     orientation: {
