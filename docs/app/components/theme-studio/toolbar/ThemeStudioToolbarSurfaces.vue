@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { SHADE_LADDER, SURFACE_GROUPS } from '../../../utils/theme/engine'
+import { SHADE_LADDER, SURFACE_GROUPS, TINT_ROLES } from '../../../utils/theme/engine'
+import type { WritableComputedRef } from 'vue'
+import type { TintRole } from '../../../utils/theme/engine/extras'
 import { keepPanels, paletteShade, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The background, text and border shades the page takes from the neutral
  * ramp, and how much of its 400 each fill and border takes, one section per
- * group with its own reset.
+ * group with its own reset. The tint of the colors closes it: the same fills
+ * and borders on every other color.
  */
 const props = defineProps<{
   /** Stacked in the mobile menu: the panel takes the trigger's width, like a select. */
@@ -43,6 +46,26 @@ const swatches = computed(() => Object.fromEntries(opacitySections.map(section =
   mode,
   `color-mix(in srgb, ${shadeColor('--ui-bg-default', mode)}, ${paletteShade(rampChip('neutral'), 400)} ${section.sliders[mode].model.value}%)`
 ]))])))
+
+const { layout, setLayout } = useTheme()
+
+// The opacity of every color's fills and borders, the `soft`, `subtle` and
+// `outline` variants, one slider per role for the six colors at once. Back on
+// the library's recipe, the role leaves the layout
+const tintRows: Array<{ role: TintRole, label: string }> = [
+  { role: 'bg-soft', label: 'Soft' },
+  { role: 'bg-strong', label: 'Strong' },
+  { role: 'border-default', label: 'Border' },
+  { role: 'border-strong', label: 'Ring' }
+]
+const tint = Object.fromEntries(tintRows.map(({ role }) => [role, computed({
+  get: () => layout.value.tint?.[role] ?? TINT_ROLES[role],
+  set: (value: number) => {
+    const next = { ...layout.value.tint, [role]: value }
+    if (value === TINT_ROLES[role]) Reflect.deleteProperty(next, role)
+    setLayout({ ...layout.value, tint: Object.keys(next).length ? next : undefined })
+  }
+})])) as Record<TintRole, WritableComputedRef<number>>
 
 const open = ref(false)
 const dirty = groupDirtyFlags.surfaces
@@ -86,6 +109,21 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
             :sliders="section.sliders"
             :swatches="swatches[section.token]"
             percent
+          />
+        </div>
+      </ThemeStudioSection>
+
+      <ThemeStudioSection label="Colors" section-key="tint">
+        <div class="flex flex-col gap-2">
+          <ThemeStudioRow
+            v-for="row in tintRows"
+            :key="row.role"
+            v-model="tint[row.role].value"
+            control="slider"
+            :label="row.label"
+            :max="100"
+            unit="%"
+            :aria-label="`${row.label} of the colors`"
           />
         </div>
       </ThemeStudioSection>

@@ -65,7 +65,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
 
             <!-- neutral text is the page text, no pair of its own to show here -->
             <p v-if="alias === 'neutral'" class="text-xs text-muted">
-              Neutral text, backgrounds and borders are set in Surfaces.
+              Neutral text, backgrounds and borders, and the tint of every color, are set in Surfaces.
             </p>
 
             <!-- The text sliders follow the solid until one is moved, this
