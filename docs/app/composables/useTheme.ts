@@ -9,7 +9,7 @@ import { SAFE_NAME, sanitizeComponentOverride, sanitizeCustomColors, sanitizeCSS
 // Tables only, never the engine barrel: this composable rides the entry
 // chunk on every page, and the barrel would drag presets, the palette math
 // and the serializer with it. The serializer loads on demand below.
-import { mergeUi, isDefaultStyle, isDefaultTheme, styleTokens, DEFAULT_COLORS, DEFAULT_PRESET_ID, THEME_DEFAULTS, SEMANTIC_ALIASES, LIBRARY_TOKEN_DEFAULTS, tokenShadeDefaults, withoutCompoundVariants, isStrayOverlayBorder } from '../utils/theme/engine/types'
+import { mergeUi, isDefaultStyle, isDefaultTheme, styleTokens, DEFAULT_COLORS, DEFAULT_PRESET_ID, THEME_DEFAULTS, SEMANTIC_ALIASES, LIBRARY_TOKEN_DEFAULTS, tokenShadeDefaults, withoutCompoundVariants, withOverlayBorders } from '../utils/theme/engine/types'
 import { normalizeExtras, themeExtras } from '../utils/theme/engine/extras'
 import type { ThemeDoc, ThemeLayout, ThemeCharts, ThemePalette, StyleOptions, StoredPaletteParams } from '../utils/theme/engine'
 import colors from 'tailwindcss/colors'
@@ -225,11 +225,11 @@ export function useTheme() {
     const data = cssVariablesData.value
     const parts: string[] = []
     if (Object.keys(data.light || {}).length) {
-      const full = { ...cssVariableDefaults.light, ...data.light }
+      const full = withOverlayBorders({ ...cssVariableDefaults.light, ...data.light })
       parts.push(`.light { ${Object.entries(full).map(([k, v]) => `${k}: ${v};`).join(' ')} }`)
     }
     if (Object.keys(data.dark || {}).length) {
-      const full = { ...cssVariableDefaults.dark, ...data.dark }
+      const full = withOverlayBorders({ ...cssVariableDefaults.dark, ...data.dark })
       parts.push(`.dark { ${Object.entries(full).map(([k, v]) => `${k}: ${v};`).join(' ')} }`)
     }
     // same sentinel rationale as customColorsStyle
@@ -393,15 +393,9 @@ export function useTheme() {
   }
 
   function injectCSSVariables(cssVariables: { light?: Record<string, string>, dark?: Record<string, string> }) {
-    // A border the patch replaces leaves behind the overlay border derived from
-    // the old one. The one a border slider derives stays: the export writes it
-    // from the style either way, so the page keeps matching it.
-    const styleVars = styleTokens(stylePrefs.value)
-    const fresh = (vars: Record<string, string>, mode: 'light' | 'dark') => Object.fromEntries(Object.entries(vars)
-      .filter(([token, value]) => value === (styleVars[mode] as Record<string, string>)[token] || !isStrayOverlayBorder(token, value, vars)))
     const merged = {
-      light: fresh({ ...cssVariablesData.value.light, ...cssVariables.light }, 'light'),
-      dark: fresh({ ...cssVariablesData.value.dark, ...cssVariables.dark }, 'dark')
+      light: { ...cssVariablesData.value.light, ...cssVariables.light },
+      dark: { ...cssVariablesData.value.dark, ...cssVariables.dark }
     }
     cssVariablesData.value = merged
   }
