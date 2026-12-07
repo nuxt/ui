@@ -308,6 +308,12 @@ export function parseTargetRef(target: { lift?: boolean }, value: unknown): numb
   return match ? Number(match[1]) : undefined
 }
 
+/** Whether a value is the lift a slider emits for its token, the one srgb mix sanitizeCSSVariables lets through. */
+export function isLiftRef(token: string, value: unknown): boolean {
+  const target = TOKEN_OPACITY_TARGETS.find(target => target.lift && target.token === token)
+  return !!target && parseTargetRef(target, value) !== undefined
+}
+
 /** The border each overlay border is derived from. */
 export const OVERLAY_BORDER_TOKENS: Record<string, string> = Object.fromEntries(TOKEN_OPACITY_TARGETS.filter(target => target.overlay).map(target => [target.overlay!, target.token]))
 
