@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { upperFirst } from 'scule'
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { keepPanelsOpen, toolbarPanelClass } from '../../../utils/theme/studio'
 import type { VariantGroup } from '../../../utils/theme/engine'
 import { GROUP_VARIANTS, GROUP_STOCK_VARIANT } from '../../../utils/theme/engine'
 
@@ -128,7 +128,7 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       :label="defaultsLabel"
       :icon="studioIcons.options"
@@ -180,7 +180,7 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
             <UPopover
               v-model:open="variantGridOpen[field.key]"
               :content="{ side: 'bottom', align: 'center' }"
-              :ui="{ content: 'p-1 grid grid-cols-2 gap-1 w-(--reka-popover-trigger-width)' }"
+              :ui="{ content: 'p-1 grid grid-cols-2 gap-1 w-(--anchor-width)' }"
               class="flex-1"
             >
               <UButton

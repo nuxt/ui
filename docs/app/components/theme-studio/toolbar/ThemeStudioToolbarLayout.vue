@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { upperFirst } from 'scule'
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { keepPanelsOpen, toolbarPanelClass } from '../../../utils/theme/studio'
 import type { Density, LayoutField, Tint } from '../../../utils/theme/engine/extras'
 import { CONTROL_COLUMNS, CONTROL_SIZES, DENSITIES, LAYOUT_FIELDS, TINTS, controlBase, controlVariable } from '../../../utils/theme/engine/extras'
 
@@ -105,7 +105,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       label="Variables"
       :icon="studioIcons.spacing"

@@ -12,7 +12,7 @@ const modelValue = shallowRef({
 <template>
   <UDateInput ref="dateInput" v-model="modelValue" range>
     <template #trailing>
-      <UPopover :reference="dateInput?.inputsRef[0]?.$el">
+      <UPopover :content="{ anchor: dateInput?.inputsRef[0]?.$el }">
         <UButton
           color="neutral"
           variant="ghost"

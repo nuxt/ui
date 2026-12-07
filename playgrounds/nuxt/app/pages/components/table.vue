@@ -423,7 +423,7 @@ onMounted(() => {
       </UTable>
     </UContextMenu>
 
-    <UPopover :content="{ side: 'top', sideOffset: 16, updatePositionStrategy: 'always' }" :open="popoverOpenDebounced" :reference="reference">
+    <UPopover :content="{ side: 'top', sideOffset: 16, anchor: reference }" :open="popoverOpenDebounced">
       <template #content>
         <div class="p-4">
           {{ popoverRow?.original?.id }}

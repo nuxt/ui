@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { keepPanelsOpen, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The toolbar's pick-one controls (preset, icons): the shared trigger
@@ -77,7 +77,7 @@ watch(open, (isOpen) => {
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content: toolbarPanelClass(vertical) }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content: toolbarPanelClass(vertical) }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       :label="triggerLabel"
       :icon="icon"

@@ -9,7 +9,7 @@ const modelValue = shallowRef(new CalendarDate(2022, 1, 10))
 <template>
   <UDateInput ref="dateInput" v-model="modelValue">
     <template #trailing>
-      <UPopover :reference="dateInput?.inputsRef[3]?.$el">
+      <UPopover :content="{ anchor: dateInput?.inputsRef[3]?.$el }">
         <UButton
           color="neutral"
           variant="ghost"

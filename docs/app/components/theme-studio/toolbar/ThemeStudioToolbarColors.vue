@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SEMANTIC_ALIASES } from '../../../utils/theme/engine'
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { keepPanelsOpen, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /** The Colors control: a chip-pair trigger opening the per-alias sections. */
 const props = defineProps<{
@@ -17,7 +17,7 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'p-3 flex 
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       :label="colorLabel"
       :dirty="dirty"

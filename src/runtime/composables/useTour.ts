@@ -47,7 +47,7 @@ export interface UseTourReturn {
   index: Ref<number>
   /** The current step object, or `undefined` when there are no steps. */
   current: ComputedRef<TourStep | undefined>
-  /** The resolved anchor for the current step, to pass to `<UPopover :reference>`. */
+  /** The resolved anchor for the current step, to pass to `<UPopover :content="{ anchor }">`. */
   reference: ComputedRef<ReferenceElement | undefined>
   /** Total number of steps. */
   total: ComputedRef<number>
@@ -79,7 +79,7 @@ export interface UseTourReturn {
  * ])
  * ```
  * ```vue
- * <UPopover :open="tour.open.value" :reference="tour.reference.value">
+ * <UPopover :open="tour.open.value" :content="{ anchor: tour.reference.value }">
  *   <template #content>…your content + buttons…</template>
  * </UPopover>
  * ```

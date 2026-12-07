@@ -34,7 +34,7 @@ describe('unsafe components from markdown', () => {
     ['Field forged VNode `as`', Field, { props: { as: vnode() } }],
     ['Icon forged VNode `name`', Icon, { props: { name: vnode() } }],
     ['Icon element-like `template`', Icon, { props: { name: { template: { nodeType: 1, innerHTML: '<b>{{ 7 * 191 }}</b>' } } } }],
-    ['Popover `content.as`', Popover, { props: { open: true, portal: false, content: { as: payload() } }, slots: { content: () => 'Content' } }]
+    ['Popover `content.as`', Popover, { props: { open: true, content: { as: payload() } }, slots: { content: () => 'Content' } }]
   ])('does not render a template from %s', async (_, component: any, options) => {
     const wrapper = await mountSuspended(component, options)
     expect(wrapper.html()).not.toContain('1337')

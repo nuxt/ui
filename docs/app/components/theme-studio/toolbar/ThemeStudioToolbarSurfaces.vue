@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SURFACE_GROUPS } from '../../../utils/theme/engine'
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { keepPanelsOpen, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The background, text and border shades the page takes from the neutral
@@ -34,7 +34,7 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       label="Surfaces"
       :icon="studioIcons.layers"

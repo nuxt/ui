@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { keepPanels, toolbarPanelClass, FONT_WEIGHT_DEFAULTS, loadFontPreviews } from '../../../utils/theme/studio'
+import { keepPanelsOpen, toolbarPanelClass, FONT_WEIGHT_DEFAULTS, loadFontPreviews } from '../../../utils/theme/studio'
 import { THEME_DEFAULTS } from '../../../utils/theme/engine/types'
 
 /**
@@ -81,7 +81,7 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       :label="fontLabel"
       :icon="studioIcons.text"

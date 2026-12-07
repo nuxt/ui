@@ -66,7 +66,7 @@ function hover(color: string) {
   <UPopover
     v-model:open="open"
     :content="{ side: 'bottom', align: 'center' }"
-    :ui="{ content: 'p-2 grid grid-cols-3 gap-1 w-[calc(var(--reka-popover-trigger-width)+1rem)]' }"
+    :ui="{ content: 'p-2 grid grid-cols-3 gap-1 w-[calc(var(--anchor-width)+1rem)]' }"
   >
     <UButton
       color="neutral"

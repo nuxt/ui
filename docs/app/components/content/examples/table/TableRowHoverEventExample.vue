@@ -146,9 +146,8 @@ function onHover(_e: Event, row: TableRow<Payment> | null) {
     />
 
     <UPopover
-      :content="{ side: 'top', sideOffset: 16, updatePositionStrategy: 'always' }"
+      :content="{ side: 'top', sideOffset: 16, anchor: reference }"
       :open="openDebounced"
-      :reference="reference"
     >
       <template #content>
         <div class="p-4">

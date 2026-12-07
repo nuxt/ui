@@ -81,7 +81,7 @@ export interface TooltipSlots {
 </script>
 
 <script setup lang="ts">
-import { Comment, Fragment, Text, computed, toRef } from 'vue'
+import { Comment, Fragment, Text, computed, mergeProps, toRef } from 'vue'
 import { defu } from 'defu'
 import { Tooltip as TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow, TooltipShortcut } from '@ui-sdk/vue/tooltip'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
@@ -150,10 +150,10 @@ const ui = computed(() => tv(theme, overrides.value)())
   >
     <TooltipTrigger v-if="!!slots.default">
       <template #render="{ props: triggerProps, state: triggerState }">
-        <Slot v-if="hasElement(triggerState.open)" v-bind="{ ...$attrs, ...triggerProps }" :class="props.class">
+        <Slot v-if="hasElement(triggerState.open)" v-bind="mergeProps($attrs, triggerProps)" :class="props.class">
           <slot :open="triggerState.open" />
         </Slot>
-        <span v-else v-bind="{ ...$attrs, ...triggerProps }" :class="props.class">
+        <span v-else v-bind="mergeProps($attrs, triggerProps)" :class="props.class">
           <slot :open="triggerState.open" />
         </span>
       </template>

@@ -1,34 +1,16 @@
 <script setup lang="ts">
 const open = ref(false)
 const anchor = ref({ x: 0, y: 0 })
-
-const reference = computed(() => ({
-  getBoundingClientRect: () =>
-    ({
-      width: 0,
-      height: 0,
-      left: anchor.value.x,
-      right: anchor.value.x,
-      top: anchor.value.y,
-      bottom: anchor.value.y,
-      ...anchor.value
-    } as DOMRect)
-}))
 </script>
 
 <template>
-  <UPopover
-    :open="open"
-    :reference="reference"
-    :content="{ side: 'top', sideOffset: 16, updatePositionStrategy: 'always' }"
-  >
+  <UPopover :open="open" :content="{ anchor, side: 'top', sideOffset: 16, initialFocus: 'none' }">
     <div
       class="flex items-center justify-center rounded-md border border-dashed border-strong text-sm aspect-video w-72"
       @pointerenter="open = true"
       @pointerleave="open = false"
       @pointermove="(ev: PointerEvent) => {
-        anchor.x = ev.clientX
-        anchor.y = ev.clientY
+        anchor = { x: ev.clientX, y: ev.clientY }
       }"
     >
       Hover me
