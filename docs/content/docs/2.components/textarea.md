@@ -47,7 +47,7 @@ const description = ref<string | null>(null)
 ```
 
 ::note
-`nullable` and `optional` also update the type of the model value, so `ref<string \| null>()` and `ref<string \| undefined>()` are correctly typed.
+`nullable` and `optional` also update the type of the model value, so `ref<string | null>()` and `ref<string | undefined>()` are correctly typed.
 ::
 
 ### Rows

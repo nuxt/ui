@@ -331,7 +331,7 @@ const quantity = ref<number | undefined>()
 ```
 
 ::note
-`optional` also updates the type of the model value, so `ref<number \| undefined>()` is correctly typed. The InputNumber does not support the `trim`, `number` or `lazy` modifiers since its value is always a number.
+`optional` also updates the type of the model value, so `ref<number | undefined>()` is correctly typed. The InputNumber does not support the `trim`, `number` or `lazy` modifiers since its value is always a number.
 ::
 
 ## API

@@ -356,7 +356,7 @@ name: 'input-model-modifiers-example'
 | `lazy` | Updates the model value on `change` instead of `input`. |
 
 ::note
-`nullable` and `optional` also update the type of the model value, so `ref<string \| null>()` and `ref<string \| undefined>()` are correctly typed.
+`nullable` and `optional` also update the type of the model value, so `ref<string | null>()` and `ref<string | undefined>()` are correctly typed.
 ::
 
 The same modifiers can be passed as an object through the `modelModifiers` prop, which is handy when the modifiers are dynamic:
