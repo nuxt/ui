@@ -164,7 +164,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
                 @reset="clearScale"
               >
                 <!-- scrolls on a phone, the grid is wider than the viewport there -->
-                <div class="grid grid-cols-[auto_repeat(7,3rem)] gap-1 items-center text-xs overflow-x-auto">
+                <div class="grid grid-cols-[auto_repeat(8,3rem)] gap-1 items-center text-xs overflow-x-auto">
                   <span />
                   <span v-for="column in CONTROL_COLUMNS" :key="column.key" class="text-center text-muted">{{ column.label }}</span>
 
