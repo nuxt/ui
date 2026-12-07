@@ -203,14 +203,27 @@ describe('NavigationMenu', () => {
       props: {
         orientation: 'vertical',
         collapsed: true,
-        items: [{ label: 'Documentation', icon: 'i-lucide-book-open' }]
+        items: [{ label: 'Documentation', icon: 'i-lucide-book-open', to: '/docs' }, { label: 'Guides', icon: 'i-lucide-book' }]
       }
     })
 
-    const label = wrapper.find('[data-slot="linkLabel"]')
+    const labels = wrapper.findAll('[data-slot="linkLabel"]')
 
-    expect(label.text()).toBe('Documentation')
-    expect(label.classes()).toContain('sr-only')
-    expect(label.classes()).not.toContain('hidden')
+    for (const label of labels) {
+      expect(label.classes()).toContain('sr-only')
+      expect(label.classes()).not.toContain('hidden')
+      // the label is the accessible name of the interactive element, not a hidden decoration
+      expect(label.attributes('aria-hidden')).toBeUndefined()
+    }
+
+    const [anchor, button] = wrapper.findAll('[data-slot="link"]')
+
+    expect(anchor!.element.tagName).toBe('A')
+    expect(anchor!.text()).toContain('Documentation')
+    expect(anchor!.attributes('aria-label')).toBeUndefined()
+
+    expect(button!.element.tagName).toBe('BUTTON')
+    expect(button!.text()).toContain('Guides')
+    expect(button!.attributes('aria-label')).toBeUndefined()
   })
 })
