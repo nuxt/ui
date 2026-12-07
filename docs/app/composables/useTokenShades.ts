@@ -32,6 +32,8 @@ export function useTokenShades(alias: ColorAlias) {
         return Math.max(0, SHADE_LADDER.indexOf(value as ShadeStop))
       },
       set: (index: number) => {
+        // Picking the library default drops the override, so the theme doesn't turn dirty
+        if (!follows && baseline.value === undefined && SHADE_LADDER[index] === defaults[target]) return reset()
         setStyle({
           tokenShades: {
             ...style.value.tokenShades,
