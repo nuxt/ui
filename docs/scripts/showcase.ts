@@ -1,16 +1,16 @@
 /**
- * Proposes showcase entries from nuxt.fyi, which lists Nuxt sites shared on Bluesky.
+ * Keeps `content/showcase.yml` up to date, using nuxt.fyi to find new sites.
  *
- * Every hit scanned since the last run is fetched and kept when its HTML has the
- * `<style id="nuxt-ui-colors">` tag rendered by the colors plugin. Candidates are inserted
- * in `content/showcase.yml` with a screenshot, and recorded in `showcase.json` so a site
- * removed during review is never proposed again. Current entries that stopped responding
- * or lost the tag are listed in the pull request body, never removed.
+ * Current entries are removed with their screenshot when they fail to load or no longer
+ * render the `<style id="nuxt-ui-colors">` tag of the colors plugin, in a plain request
+ * and then in a browser. Every nuxt.fyi hit scanned since the last run is fetched and kept
+ * when its HTML has that tag. Candidates are inserted with a screenshot, and recorded in
+ * `showcase.json` so a site removed during review is never proposed again.
  *
  * Usage: node scripts/showcase.ts [--max=20] [--body=path/to/body.md]
  */
 import { existsSync } from 'node:fs'
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import captureWebsite from 'capture-website'
@@ -56,6 +56,11 @@ interface Candidate {
   host: string
   hit: Hit
   screenshot: boolean
+}
+
+interface Removal {
+  entry: Entry
+  reason: string
 }
 
 type Check = { ok: true, nuxtUI: boolean } | { ok: false, reason: string }
@@ -164,8 +169,33 @@ async function check(url: string): Promise<Check> {
     }
     return { ok: true, nuxtUI: MARKER.test(await res.text()) }
   } catch (error) {
-    return { ok: false, reason: error instanceof Error ? error.message : String(error) }
+    return { ok: false, reason: errorMessage(error) }
   }
+}
+
+/** Second opinion for client only apps, which add the tag late, and sites that block plain requests */
+async function checkInBrowser(url: string): Promise<Check> {
+  let result: Check = { ok: false, reason: 'Page did not load' }
+  try {
+    await captureWebsite.buffer(url, {
+      timeout: 30,
+      launchOptions: { headless: true },
+      beforeScreenshot: async (page) => {
+        const { status, nuxtUI } = await page.evaluate(() => ({
+          status: (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.responseStatus ?? 0,
+          nuxtUI: !!document.getElementById('nuxt-ui-colors')
+        }))
+        result = status >= 400 ? { ok: false, reason: `HTTP ${status}` } : { ok: true, nuxtUI }
+      }
+    })
+  } catch (error) {
+    return { ok: false, reason: errorMessage(error) }
+  }
+  return result
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
 }
 
 async function mapInBatches<T, R>(items: T[], fn: (item: T) => Promise<R>, stop: (result: R, item: T) => boolean): Promise<void> {
@@ -184,6 +214,30 @@ const state: State = JSON.parse(await readFile(statePath, 'utf8'))
 const lines = (await readFile(showcasePath, 'utf8')).trimEnd().split('\n')
 const entries = parseEntries(lines)
 const known = new Set([...state.reviewed, ...entries.map(entry => hostOf(entry.url))])
+
+// Remove current entries that are down or no longer use Nuxt UI
+const removals: Removal[] = []
+await mapInBatches(entries, async (entry): Promise<Removal | null> => {
+  const result = await check(entry.url)
+  if (result.ok && result.nuxtUI) {
+    return null
+  }
+  const browser = await checkInBrowser(entry.url)
+  if (browser.ok && browser.nuxtUI) {
+    return null
+  }
+  return { entry, reason: browser.ok ? 'No longer uses Nuxt UI' : browser.reason }
+}, (removal) => {
+  if (removal) {
+    removals.push(removal)
+  }
+  return false
+})
+for (const { entry } of removals.toSorted((a, b) => b.entry.start - a.entry.start)) {
+  lines.splice(entry.start, entry.end - entry.start)
+  await rm(screenshotPath(entry.name), { force: true })
+}
+console.log(`${removals.length} entries removed`)
 
 // Look for new sites
 const hits = await fetchHits(state.cursor)
@@ -235,38 +289,34 @@ for (const candidate of candidates) {
   }
 }
 
-if (candidates.length) {
+if (candidates.length || removals.length) {
   await writeFile(showcasePath, `${lines.join('\n')}\n`)
   state.cursor = cursor
   state.reviewed = [...new Set([...state.reviewed, ...candidates.map(candidate => candidate.host)])].sort()
   await writeFile(statePath, `${JSON.stringify(state, null, 2)}\n`)
 }
 
-// Check current entries
-const issues: string[] = []
-await mapInBatches(entries, async entry => ({ entry, result: await check(entry.url) }), ({ entry, result }) => {
-  if (!result.ok) {
-    issues.push(`- [${entry.name}](${entry.url}): ${result.reason}`)
-  } else if (!result.nuxtUI) {
-    issues.push(`- [${entry.name}](${entry.url}): no \`nuxt-ui-colors\` tag`)
-  }
-  return false
-})
-console.log(`${issues.length} current entries to check`)
-
 if (args.body) {
-  const body = [
-    `Sites from [nuxt.fyi](https://nuxt.fyi) that render the \`nuxt-ui-colors\` style tag. Remove the ones that don't belong in the showcase before merging, they won't be proposed again.`,
-    '',
-    '| Site | Rank | Category | Capture |',
-    '| --- | --- | --- | --- |',
-    ...candidates.map(({ name, url, hit, screenshot }) => {
-      const preview = hit.image?.screenshotKey ? `<img src="${IMAGES}${hit.image.screenshotKey}?tr=w-480" width="240">` : ''
-      return `| [${name}](${url})<br>[nuxt.fyi](https://nuxt.fyi/hits/${hit.domain})${screenshot ? '' : '<br>Screenshot failed'} | ${hit.rank ?? ''} | ${hit.siteCategory ?? ''} | ${preview} |`
-    })
-  ]
-  if (issues.length) {
-    body.push('', 'These current entries failed to load or lost the tag. A site that only renders on the client never has it.', '', ...issues)
+  const body: string[] = []
+  if (candidates.length) {
+    body.push(
+      `Sites from [nuxt.fyi](https://nuxt.fyi) that render the \`nuxt-ui-colors\` style tag. Remove the ones that don't belong in the showcase before merging, they won't be proposed again.`,
+      '',
+      '| Site | Rank | Category | Capture |',
+      '| --- | --- | --- | --- |',
+      ...candidates.map(({ name, url, hit, screenshot }) => {
+        const preview = hit.image?.screenshotKey ? `<img src="${IMAGES}${hit.image.screenshotKey}?tr=w-480" width="240">` : ''
+        return `| [${name}](${url})<br>[nuxt.fyi](https://nuxt.fyi/hits/${hit.domain})${screenshot ? '' : '<br>Screenshot failed'} | ${hit.rank ?? ''} | ${hit.siteCategory ?? ''} | ${preview} |`
+      }),
+      ''
+    )
   }
-  await writeFile(args.body, `${body.join('\n')}\n`)
+  if (removals.length) {
+    body.push(
+      'These entries were removed after failing both a plain request and a browser check. Restore one by reverting its lines and screenshot before merging.',
+      '',
+      ...removals.map(({ entry, reason }) => `- [${entry.name}](${entry.url}): ${reason}`)
+    )
+  }
+  await writeFile(args.body, `${body.join('\n').trim()}\n`)
 }

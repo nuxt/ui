@@ -16,8 +16,8 @@ concurrency:
   group: ${{ github.workflow }}
 
 jobs:
-  # propose sites from nuxt.fyi that use Nuxt UI, see docs/scripts/showcase.ts
-  nuxt-fyi:
+  # drop sites that are down or left Nuxt UI, propose new ones from nuxt.fyi, see docs/scripts/showcase.ts
+  update:
     if: github.repository == 'nuxt/ui'
     runs-on: ubuntu-latest
 
@@ -61,7 +61,7 @@ jobs:
           add-paths: |
             docs/content/showcase.yml
             docs/scripts/showcase.json
-            docs/public/assets/showcase/*.png
-          commit-message: 'docs(showcase): add sites from nuxt.fyi'
-          title: 'docs(showcase): add sites from nuxt.fyi'
+            docs/public/assets/showcase
+          commit-message: 'docs(showcase): update sites'
+          title: 'docs(showcase): update sites'
           body-path: ${{ runner.temp }}/showcase.md
