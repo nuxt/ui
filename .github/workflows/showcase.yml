@@ -1,0 +1,67 @@
+name: showcase
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Maximum number of sites to propose'
+        required: false
+        default: '20'
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  # propose sites from nuxt.fyi that use Nuxt UI, see docs/scripts/showcase.ts
+  nuxt-fyi:
+    if: github.repository == 'nuxt/ui'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # Ubuntu 24.04 blocks the user namespaces Chrome's sandbox needs for screenshots
+      - name: Allow Chrome sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Find sites
+        working-directory: docs
+        env:
+          MAX: ${{ inputs.max || '20' }}
+        run: node scripts/showcase.ts --max="$MAX" --body="$RUNNER_TEMP/showcase.md"
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: showcase/nuxt-fyi
+          delete-branch: true
+          add-paths: |
+            docs/content/showcase.yml
+            docs/scripts/showcase.json
+            docs/public/assets/showcase/*.png
+          commit-message: 'docs(showcase): add sites from nuxt.fyi'
+          title: 'docs(showcase): add sites from nuxt.fyi'
+          body-path: ${{ runner.temp }}/showcase.md
