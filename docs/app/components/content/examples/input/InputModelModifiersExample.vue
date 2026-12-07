@@ -13,7 +13,9 @@ function display(value: string | null | undefined) {
 <template>
   <div class="flex flex-col gap-4 w-full">
     <div class="flex flex-col gap-1">
-      <UInput v-model.nullable="nullable" placeholder="Type something, then clear me" />
+      <label for="input-nullable" class="text-sm font-medium text-default">Nullable value</label>
+
+      <UInput id="input-nullable" v-model.nullable="nullable" placeholder="Type something, then clear me" />
 
       <span class="text-xs text-muted">
         value: <code>{{ display(nullable) }}</code>
@@ -21,7 +23,9 @@ function display(value: string | null | undefined) {
     </div>
 
     <div class="flex flex-col gap-1">
-      <UInput v-model.optional="optional" placeholder="Type something, then clear me" />
+      <label for="input-optional" class="text-sm font-medium text-default">Optional value</label>
+
+      <UInput id="input-optional" v-model.optional="optional" placeholder="Type something, then clear me" />
 
       <span class="text-xs text-muted">
         value: <code>{{ display(optional) }}</code>
