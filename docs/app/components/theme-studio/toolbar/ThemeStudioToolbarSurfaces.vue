@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { SHADE_LADDER, SURFACE_GROUPS } from '../../../utils/theme/engine'
+import { upperFirst } from 'scule'
+import { SHADE_LADDER, SURFACE_GROUPS, TINTS } from '../../../utils/theme/engine'
+import type { Tint } from '../../../utils/theme/engine/extras'
 import { keepPanels, paletteShade, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The background, text and border shades the page takes from the neutral
  * ramp, and how much of its 400 each fill and border takes, one section per
- * group with its own reset.
+ * group with its own reset. The tint of the colors closes it: the same fills
+ * and borders on every other color.
  */
 const props = defineProps<{
   /** Stacked in the mobile menu: the panel takes the trigger's width, like a select. */
@@ -43,6 +46,17 @@ const swatches = computed(() => Object.fromEntries(opacitySections.map(section =
   mode,
   `color-mix(in srgb, ${shadeColor('--ui-bg-default', mode)}, ${paletteShade(rampChip('neutral'), 400)} ${section.sliders[mode].model.value}%)`
 ]))])))
+
+const { layout, setLayout } = useTheme()
+
+const tintItems = TINTS.map(value => ({ label: upperFirst(value), value, defaultTag: value === 'default' }))
+
+// The opacity of every color's fills and borders, the `soft`, `subtle` and
+// `outline` variants: one choice writes the five roles of the six colors
+const tint = computed({
+  get: (): Tint => layout.value.tint ?? 'default',
+  set: (value: Tint) => setLayout({ ...layout.value, tint: value === 'default' ? undefined : value })
+})
 
 const open = ref(false)
 const dirty = groupDirtyFlags.surfaces
@@ -88,6 +102,17 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
             percent
           />
         </div>
+      </ThemeStudioSection>
+
+      <ThemeStudioSection label="Colors" section-key="tint">
+        <ThemeStudioRow
+          v-model="tint"
+          control="select"
+          label="Tint"
+          :control-icon="studioIcons.layers"
+          :items="tintItems"
+          aria-label="Tint of the color fills and borders"
+        />
       </ThemeStudioSection>
     </template>
   </UPopover>
