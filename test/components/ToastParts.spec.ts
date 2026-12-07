@@ -2,9 +2,9 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
 import { defineComponent, h, onMounted } from 'vue'
-import Toaster from '../../src/runtime/components/Toaster.vue'
+import UToaster from '../../src/runtime/components/Toaster.vue'
 import { useToast } from '../../src/runtime/composables/useToast'
-import { ToasterRoot, ToastRoot, ToastWrapper, ToastTitle, ToastDescription, ToastIcon, ToastActions, ToastClose } from '../../src/runtime/parts/toast'
+import { ToastRegion, Toast, ToastWrapper, ToastTitle, ToastDescription, ToastIcon, ToastActions, ToastClose } from '../../src/runtime/parts/toast'
 import { expectSameClasses } from '../utils/parts'
 
 // Every region renders UI SDK's shared queue, so one left mounted by a test slows down the next ones
@@ -25,8 +25,8 @@ describe('Toast parts', () => {
     setup(props) {
       add(props.toast)
 
-      return () => h(ToasterRoot, { 'aria-label': 'Notifications' }, {
-        default: ({ toast }: { toast: { title?: string, description?: string } }) => h(ToastRoot, props.root, () => [
+      return () => h(ToastRegion, { 'aria-label': 'Notifications' }, {
+        default: ({ toast }: { toast: { title?: string, description?: string } }) => h(Toast, props.root, () => [
           h(ToastActions, { orientation: 'horizontal' }, () => h(ToastClose)),
           h(ToastIcon, { name: 'i-lucide-check' }),
           h(ToastWrapper, () => [
@@ -43,7 +43,7 @@ describe('Toast parts', () => {
     props: { toast: { type: Object, default: () => ({}) } },
     setup(props) {
       add(props.toast)
-      return () => h(Toaster)
+      return () => h(UToaster)
     }
   })
 

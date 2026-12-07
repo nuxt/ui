@@ -3,8 +3,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import Select from '../../src/runtime/components/Select.vue'
-import { SelectRoot, SelectTrigger, SelectValue, SelectClear, SelectTrailing, SelectTrailingIcon, SelectContent, SelectList, SelectItem, SelectItemWrapper, SelectItemText, SelectItemIndicator } from '../../src/runtime/parts/select'
+import USelect from '../../src/runtime/components/Select.vue'
+import { Select, SelectTrigger, SelectValue, SelectClear, SelectTrailing, SelectTrailingIcon, SelectContent, SelectList, SelectItem, SelectItemWrapper, SelectItemText, SelectItemIndicator } from '../../src/runtime/parts/select'
 import { expectSameClasses } from '../utils/parts'
 
 describe('Select parts', () => {
@@ -12,7 +12,7 @@ describe('Select parts', () => {
 
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(SelectRoot, { items, trailing: true, ...props.root }, () => [
+    setup: props => () => h(Select, { items, trailing: true, ...props.root }, () => [
       h(SelectTrigger, { 'aria-label': 'Fruit' }, () => [
         h(SelectValue),
         h(SelectTrailing, () => h(SelectTrailingIcon, { name: 'i-lucide-chevron-down' }))
@@ -32,7 +32,7 @@ describe('Select parts', () => {
     ['a size, a color and a variant', { size: 'xs', color: 'neutral', variant: 'soft' }]
   ])('gives each part the classes USelect gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { defaultOpen: true, defaultValue: 'Apple', ...variants } } })
-    const select = await mountSuspended(Select, { props: { 'items': items as any, 'defaultOpen': true, 'defaultValue': 'Apple', 'aria-label': 'Fruit', ...variants } as any })
+    const select = await mountSuspended(USelect, { props: { 'items': items as any, 'defaultOpen': true, 'defaultValue': 'Apple', 'aria-label': 'Fruit', ...variants } as any })
     await flushPromises()
 
     expectSameClasses(parts, select, ['select', 'select-trigger', 'select-value', 'select-trailing', 'select-trailing-icon', 'select-content', 'select-list', 'select-item', 'select-item-wrapper', 'select-item-text', 'select-item-indicator'])
@@ -40,7 +40,7 @@ describe('Select parts', () => {
 
   it('renders the clear part as a Button of the size of its root', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      setup: () => () => h(SelectRoot, { items, defaultValue: 'Apple', size: 'xs' }, () => [
+      setup: () => () => h(Select, { items, defaultValue: 'Apple', size: 'xs' }, () => [
         h(SelectTrigger, { 'aria-label': 'Fruit' }, () => h(SelectValue)),
         h(SelectClear)
       ])

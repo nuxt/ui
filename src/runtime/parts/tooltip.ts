@@ -4,10 +4,10 @@ import { styledParts } from '../utils/parts'
 
 /**
  * The parts of Tooltip with the classes of its theme, to arrange its DOM yourself.
- * `TooltipRoot` renders no element and takes `ui`. Each part is UI SDK's, with the same props, slots and events.
+ * `Tooltip` renders no element and takes `ui`. Each part is UI SDK's, with the same props, slots and events.
  */
 export const {
-  root: TooltipRoot,
+  root: Tooltip,
   trigger: TooltipTrigger,
   content: TooltipContent,
   arrow: TooltipArrow,

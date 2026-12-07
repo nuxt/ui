@@ -6,11 +6,11 @@ import { styledParts } from '../utils/parts'
 
 /**
  * The parts of Accordion with the classes of its theme, to arrange its DOM yourself.
- * `AccordionRoot` takes `ui` and `class`. Each part is UI SDK's, with the same props, slots and events.
- * `AccordionRoot`, `AccordionItem`, `AccordionHeader` and `AccordionPanel` take `as`.
+ * `Accordion` takes `ui` and `class`. Each part is UI SDK's, with the same props, slots and events.
+ * `Accordion`, `AccordionItem`, `AccordionHeader` and `AccordionPanel` take `as`.
  */
 export const {
-  root: AccordionRoot,
+  root: Accordion,
   item: AccordionItem,
   header: AccordionHeader,
   trigger: AccordionTrigger,

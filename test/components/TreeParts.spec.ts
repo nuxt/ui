@@ -1,15 +1,15 @@
 import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h } from 'vue'
-import Tree from '../../src/runtime/components/Tree.vue'
-import { TreeRoot, TreeItem, TreeItemLabel, TreeItemCheckbox, TreeItemIndicator, TreeGroup, TreeItemIcon, TreeItemText, TreeItemTrailing, treeFromPaths, visibleTreeRows } from '../../src/runtime/parts/tree'
+import UTree from '../../src/runtime/components/Tree.vue'
+import { Tree, TreeItem, TreeItemLabel, TreeItemCheckbox, TreeItemIndicator, TreeGroup, TreeItemIcon, TreeItemText, TreeItemTrailing, treeFromPaths, visibleTreeRows } from '../../src/runtime/parts/tree'
 import { expectSameClasses } from '../utils/parts'
 
 describe('Tree parts', () => {
   // A row with a count, which UTree only takes through a slot of its own
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(TreeRoot, { 'aria-label': 'Files', 'defaultExpanded': ['app'], 'checkable': true, ...props.root }, () => [
+    setup: props => () => h(Tree, { 'aria-label': 'Files', 'defaultExpanded': ['app'], 'checkable': true, ...props.root }, () => [
       h(TreeItem, { value: 'app', label: 'app', branch: true }, () => [
         h(TreeItemLabel, () => [
           h(TreeItemCheckbox),
@@ -33,7 +33,7 @@ describe('Tree parts', () => {
     ['a color', { color: 'neutral' }]
   ])('gives each part the classes UTree gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: variants } })
-    const tree = await mountSuspended(Tree, { props: { items, defaultExpanded: ['app'], checkable: true, ...variants } as any })
+    const tree = await mountSuspended(UTree, { props: { items, defaultExpanded: ['app'], checkable: true, ...variants } as any })
 
     expectSameClasses(parts, tree, ['tree', 'tree-item', 'tree-label', 'tree-checkbox', 'tree-item-icon', 'tree-item-text', 'tree-item-trailing', 'tree-indicator', 'tree-group'])
   })
@@ -58,7 +58,7 @@ describe('Tree parts', () => {
     expect(visibleTreeRows(items, ['app']).map(row => row.item.value)).toEqual(['app', 'app/app.vue', 'nuxt.config.ts'])
   })
 
-  it('throws outside a TreeRoot', async () => {
-    await expect(mountSuspended(defineComponent({ setup: () => () => h(TreeItemLabel) }))).rejects.toThrow('<TreeItemLabel> must be used inside <TreeRoot>.')
+  it('throws outside a Tree', async () => {
+    await expect(mountSuspended(defineComponent({ setup: () => () => h(TreeItemLabel) }))).rejects.toThrow('<TreeItemLabel> must be used inside <Tree>.')
   })
 })

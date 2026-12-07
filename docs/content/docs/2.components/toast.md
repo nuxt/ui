@@ -373,16 +373,16 @@ name: 'toast-html-example'
 
 `UToaster` renders each toast for you. To arrange the DOM of a toast yourself, import the parts from `@nuxt/ui/toast`. Each one comes with the classes of the Toast theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/toast) of the same name.
 
-`ToasterRoot` is the region the toasts stack in, with the classes of the Toaster theme. It renders its default slot once per toast.
+`ToastRegion` is the region the toasts stack in, with the classes of the Toaster theme. It renders its default slot once per toast.
 
 ```vue
 <script setup lang="ts">
-import { ToasterRoot, ToastRoot, ToastIcon, ToastWrapper, ToastTitle, ToastDescription, ToastActions, ToastClose } from '@nuxt/ui/toast'
+import { ToastRegion, Toast, ToastIcon, ToastWrapper, ToastTitle, ToastDescription, ToastActions, ToastClose } from '@nuxt/ui/toast'
 </script>
 
 <template>
-  <ToasterRoot v-slot="{ toast }" aria-label="Notifications">
-    <ToastRoot color="success">
+  <ToastRegion v-slot="{ toast }" aria-label="Notifications">
+    <Toast color="success">
       <ToastIcon name="i-lucide-circle-check" />
 
       <ToastWrapper>
@@ -395,15 +395,15 @@ import { ToasterRoot, ToastRoot, ToastIcon, ToastWrapper, ToastTitle, ToastDescr
       <ToastActions orientation="horizontal">
         <ToastClose />
       </ToastActions>
-    </ToastRoot>
-  </ToasterRoot>
+    </Toast>
+  </ToastRegion>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `ToasterRoot`{lang="ts-type"} | The region. Takes `side`, `ui`, `class` and the options of UI SDK's region. |
-| `ToastRoot`{lang="ts-type"} | A toast, placed in the stack. Takes the variants (`color`, `orientation`, `title`), `ui` and `class`. |
+| `ToastRegion`{lang="ts-type"} | The region. Takes `side`, `ui`, `class` and the options of UI SDK's region. |
+| `Toast`{lang="ts-type"} | A toast, placed in the stack. Takes the variants (`color`, `orientation`, `title`), `ui` and `class`. |
 | `ToastTitle`{lang="ts-type"}, `ToastDescription`{lang="ts-type"} | The texts that name and describe the toast. |
 | `ToastAction`{lang="ts-type"}, `ToastClose`{lang="ts-type"} | A [Button](/docs/components/button), with its props. Without a label, `ToastClose` is the close button of the toast. With a `#render` slot they bind to what you render. |
 | `ToastWrapper`{lang="ts-type"}, `ToastActions`{lang="ts-type"} | A `div` of the theme, for layout. |

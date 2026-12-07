@@ -2,14 +2,14 @@ import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
-import Drawer from '../../src/runtime/components/Drawer.vue'
-import { DrawerRoot, DrawerTrigger, DrawerBackdrop, DrawerContent, DrawerHandle, DrawerTitle, DrawerDescription, DrawerClose, DrawerHeader, DrawerWrapper, DrawerActions, DrawerBody, DrawerFooter } from '../../src/runtime/parts/drawer'
+import UDrawer from '../../src/runtime/components/Drawer.vue'
+import { Drawer, DrawerTrigger, DrawerBackdrop, DrawerContent, DrawerHandle, DrawerTitle, DrawerDescription, DrawerClose, DrawerHeader, DrawerWrapper, DrawerActions, DrawerBody, DrawerFooter } from '../../src/runtime/parts/drawer'
 
 describe('Drawer parts', () => {
   // The close sits in the footer: UDrawer keeps it in its header
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(DrawerRoot, props.root, () => [
+    setup: props => () => h(Drawer, props.root, () => [
       h(DrawerTrigger, () => 'Open'),
       h(DrawerBackdrop),
       h(DrawerContent, () => [
@@ -42,7 +42,7 @@ describe('Drawer parts', () => {
     ['snap points', { snapPoints: [0.5, 1] }]
   ])('gives each part the classes UDrawer gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { open: true, ...variants } } })
-    const drawer = await mountSuspended(Drawer, { props: { open: true, handle: true, title: 'Title', description: 'Description', ...variants } as any, slots: { body: () => 'Body', footer: () => 'Footer' } })
+    const drawer = await mountSuspended(UDrawer, { props: { open: true, handle: true, title: 'Title', description: 'Description', ...variants } as any, slots: { body: () => 'Body', footer: () => 'Footer' } })
 
     for (const slot of ['drawer-backdrop', 'drawer-content', 'drawer-handle', 'drawer-header', 'drawer-wrapper', 'drawer-title', 'drawer-description', 'drawer-actions', 'drawer-body', 'drawer-footer']) {
       expect(classes(parts, `[data-slot="${slot}"]`), slot).toEqual(classes(drawer, `[data-slot="${slot}"]`))

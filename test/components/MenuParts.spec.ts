@@ -3,8 +3,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import { createMenuController } from '@ui-sdk/vue/menu'
-import Menu from '../../src/runtime/components/Menu.vue'
-import { MenuRoot, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, MenuSeparator, MenuItem, MenuItemWrapper, MenuItemLabel, MenuCheckboxItem, MenuSub, MenuSubTrigger, MenuSubContent } from '../../src/runtime/parts/menu'
+import UMenu from '../../src/runtime/components/Menu.vue'
+import { Menu, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, MenuSeparator, MenuItem, MenuItemWrapper, MenuItemLabel, MenuCheckboxItem, MenuSub, MenuSubTrigger, MenuSubContent } from '../../src/runtime/parts/menu'
 import { expectSameClasses } from '../utils/parts'
 
 describe('Menu parts', () => {
@@ -12,7 +12,7 @@ describe('Menu parts', () => {
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
     emits: ['select'],
-    setup: (props, { emit }) => () => h(MenuRoot, props.root, () => [
+    setup: (props, { emit }) => () => h(Menu, props.root, () => [
       h(MenuTrigger, { label: 'Open' }),
       h(MenuContent, () => [
         h('header', { class: 'account' }, 'Signed in as Ada'),
@@ -40,7 +40,7 @@ describe('Menu parts', () => {
     ['a size', { size: 'xs' }]
   ])('gives each part the classes UMenu gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { defaultOpen: true, ...variants } } })
-    const menu = await mountSuspended(Menu, { props: { items, defaultOpen: true, ...variants } as any, slots: { default: () => h('button', 'Open') } })
+    const menu = await mountSuspended(UMenu, { props: { items, defaultOpen: true, ...variants } as any, slots: { default: () => h('button', 'Open') } })
     await flushPromises()
 
     expectSameClasses(parts, menu, ['menu-content', 'menu-list', 'menu-group', 'menu-group-label', 'menu-separator', 'menu-item', 'menu-item-wrapper', 'menu-item-label'])
@@ -48,7 +48,7 @@ describe('Menu parts', () => {
 
   it('styles one item with its own variants', async () => {
     const parts = await mountSuspended(Composed, { props: { root: { defaultOpen: true } } })
-    const menu = await mountSuspended(Menu, { props: { items, defaultOpen: true } as any, slots: { default: () => h('button', 'Open') } })
+    const menu = await mountSuspended(UMenu, { props: { items, defaultOpen: true } as any, slots: { default: () => h('button', 'Open') } })
     await flushPromises()
 
     const classes = (wrapper: { findAll: typeof parts['findAll'] }) => wrapper.findAll('[data-slot="menu-item"]').find(item => item.text() === 'Delete')!.classes().sort()
@@ -65,7 +65,7 @@ describe('Menu parts', () => {
 
   it('gives a submenu the classes of an item and of the content', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      setup: () => () => h(MenuRoot, { defaultOpen: true }, () => [
+      setup: () => () => h(Menu, { defaultOpen: true }, () => [
         h(MenuTrigger, { label: 'Open' }),
         h(MenuContent, () => h(MenuList, () => [
           h(MenuItem, { value: 'profile' }, () => h(MenuItemWrapper, () => h(MenuItemLabel, () => 'Profile'))),
@@ -93,7 +93,7 @@ describe('Menu parts', () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => [
         h(MenuTrigger, { controller, 'icon': 'i-lucide-ellipsis', 'aria-label': 'Actions' }),
-        h(Menu, { controller, items: items as any })
+        h(UMenu, { controller, items: items as any })
       ]
     }))
 

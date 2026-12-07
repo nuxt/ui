@@ -761,14 +761,14 @@ The Listbox renders its items from `items`. To arrange the DOM yourself, import 
 
 ```vue
 <script setup lang="ts">
-import { ListboxRoot, ListboxItem, ListboxItemWrapper, ListboxItemLabel, ListboxItemTrailing, ListboxItemIndicator } from '@nuxt/ui/listbox'
+import { Listbox, ListboxItem, ListboxItemWrapper, ListboxItemLabel, ListboxItemTrailing, ListboxItemIndicator } from '@nuxt/ui/listbox'
 
 const items = ['Backlog', 'Todo', 'In Progress', 'Done']
 const value = ref('Backlog')
 </script>
 
 <template>
-  <ListboxRoot v-model="value" :items="items" size="lg" aria-label="Status">
+  <Listbox v-model="value" :items="items" size="lg" aria-label="Status">
     <ListboxItem v-for="item in items" :key="item" :value="item">
       <ListboxItemWrapper>
         <ListboxItemLabel>{{ item }}</ListboxItemLabel>
@@ -780,22 +780,22 @@ const value = ref('Backlog')
         </ListboxItemIndicator>
       </ListboxItemTrailing>
     </ListboxItem>
-  </ListboxRoot>
+  </Listbox>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `ListboxRoot`{lang="ts-type"} | The list, `role="listbox"`. Takes the variants (`size`, `color`, `highlight`), `ui` and `class`, and the options of UI SDK's root. |
+| `Listbox`{lang="ts-type"} | The list, `role="listbox"`. Takes the variants (`size`, `color`, `highlight`), `ui` and `class`, and the options of UI SDK's root. |
 | `ListboxGroup`{lang="ts-type"}, `ListboxGroupLabel`{lang="ts-type"}, `ListboxSeparator`{lang="ts-type"} | A group and its label, and a separator. |
 | `ListboxItem`{lang="ts-type"}, `ListboxItemIcon`{lang="ts-type"}, `ListboxItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`, its icon and its check. With a `#render` slot an item renders as your element, like a link. |
 | `ListboxItemWrapper`{lang="ts-type"}, `ListboxItemLabel`{lang="ts-type"}, `ListboxItemDescription`{lang="ts-type"}, `ListboxItemTrailing`{lang="ts-type"} | A `span` of the theme, for layout. |
 | `ListboxItemLeadingAvatar`{lang="ts-type"}, `ListboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
 
-Inside a [Field](/docs/components/field), `ListboxRoot` takes its size, its error color and its label from it, as the Listbox does.
+Inside a [Field](/docs/components/field), `Listbox` takes its size, its error color and its label from it, as `UListbox` does.
 
 ::note
-A part sits inside `ListboxRoot`, which holds only items, groups and separators. The empty and loading messages of the Listbox sit beside the list, so they are not parts: render your own next to it. The module also exports `unstyled`, the same parts without a class.
+A part sits inside `Listbox`, which holds only items, groups and separators. The empty and loading messages of `UListbox` sit beside the list, so they are not parts: render your own next to it. The module also exports `unstyled`, the same parts without a class.
 ::
 
 ## API

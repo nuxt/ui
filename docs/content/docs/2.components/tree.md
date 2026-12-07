@@ -1013,7 +1013,7 @@ You can also pass your own `createTreeController()` to the `controller` prop, to
 
 ## Parts
 
-The Tree renders its items from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/tree`. Each one comes with the classes of the Tree theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/tree) it wraps. Pass the `items` to `TreeRoot` too, so the keyboard and the controller know the whole hierarchy.
+The Tree renders its items from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/tree`. Each one comes with the classes of the Tree theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/tree) it wraps. Pass the `items` to `Tree` too, so the keyboard and the controller know the whole hierarchy.
 
 ::component-example
 ---
@@ -1024,7 +1024,7 @@ name: 'tree-parts-example'
 
 | Part | Renders |
 | ---- | ---- |
-| `TreeRoot`{lang="ts-type"} | A `div`, UI SDK's `Tree`. Takes `color`, `size`, `nested`, `virtualize`, `ui` and `class`. |
+| `Tree`{lang="ts-type"} | A `div`. Takes `color`, `size`, `nested`, `virtualize`, `ui` and `class`. |
 | `TreeItem`{lang="ts-type"} | A `div`, UI SDK's `TreeItem`, with its `value`. It holds the focus and the group of its children. |
 | `TreeItemLabel`{lang="ts-type"} | A `span`, UI SDK's `TreeItemLabel`: the row. |
 | `TreeItemIndicator`{lang="ts-type"} | A `span`, UI SDK's `TreeItemIndicator`. Pressing it expands the branch. |

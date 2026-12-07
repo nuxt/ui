@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TreeRoot, TreeItem, TreeItemLabel, TreeItemIndicator, TreeGroup, TreeItemIcon, TreeItemText, TreeItemTrailing } from '@nuxt/ui/tree'
+import { Tree, TreeItem, TreeItemLabel, TreeItemIndicator, TreeGroup, TreeItemIcon, TreeItemText, TreeItemTrailing } from '@nuxt/ui/tree'
 
 const folders = [
   { value: 'inbox', label: 'Inbox', icon: 'i-lucide-inbox', unread: 4, children: [{ value: 'updates', label: 'Updates', unread: 3 }, { value: 'forums', label: 'Forums', unread: 1 }] },
@@ -11,7 +11,7 @@ const value = ref<string | null>('updates')
 </script>
 
 <template>
-  <TreeRoot v-model:value="value" :items="folders" :default-expanded="['inbox']" aria-label="Mail" class="w-60">
+  <Tree v-model:value="value" :items="folders" :default-expanded="['inbox']" aria-label="Mail" class="w-60">
     <TreeItem v-for="folder in folders" :key="folder.value" :value="folder.value" :label="folder.label">
       <TreeItemLabel>
         <TreeItemIcon :name="folder.icon" />
@@ -35,5 +35,5 @@ const value = ref<string | null>('updates')
         </TreeItem>
       </TreeGroup>
     </TreeItem>
-  </TreeRoot>
+  </Tree>
 </template>

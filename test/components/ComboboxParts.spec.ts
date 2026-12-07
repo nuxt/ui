@@ -3,8 +3,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import Combobox from '../../src/runtime/components/Combobox.vue'
-import { ComboboxRoot, ComboboxInput, ComboboxClear, ComboboxTrigger, ComboboxTrailingIcon, ComboboxContent, ComboboxList, ComboboxItem, ComboboxItemWrapper, ComboboxItemText, ComboboxItemIndicator } from '../../src/runtime/parts/combobox'
+import UCombobox from '../../src/runtime/components/Combobox.vue'
+import { Combobox, ComboboxInput, ComboboxClear, ComboboxTrigger, ComboboxTrailingIcon, ComboboxContent, ComboboxList, ComboboxItem, ComboboxItemWrapper, ComboboxItemText, ComboboxItemIndicator } from '../../src/runtime/parts/combobox'
 import { expectSameClasses } from '../utils/parts'
 
 describe('Combobox parts', () => {
@@ -12,7 +12,7 @@ describe('Combobox parts', () => {
 
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(ComboboxRoot, { items, trailing: true, ...props.root }, () => [
+    setup: props => () => h(Combobox, { items, trailing: true, ...props.root }, () => [
       h(ComboboxInput, { 'aria-label': 'Fruit' }),
       h(ComboboxTrigger, () => h(ComboboxTrailingIcon, { name: 'i-lucide-chevron-down' })),
       h(ComboboxContent, () => [
@@ -30,7 +30,7 @@ describe('Combobox parts', () => {
     ['a size, a color and a variant', { size: 'xs', color: 'neutral', variant: 'soft' }]
   ])('gives each part the classes UCombobox gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { defaultOpen: true, defaultValue: 'Apple', ...variants } } })
-    const combobox = await mountSuspended(Combobox, { props: { 'items': items as any, 'defaultOpen': true, 'defaultValue': 'Apple', 'aria-label': 'Fruit', ...variants } as any })
+    const combobox = await mountSuspended(UCombobox, { props: { 'items': items as any, 'defaultOpen': true, 'defaultValue': 'Apple', 'aria-label': 'Fruit', ...variants } as any })
     await flushPromises()
 
     expectSameClasses(parts, combobox, ['combobox', 'combobox-input', 'combobox-trigger', 'combobox-trailing-icon', 'combobox-content', 'combobox-list', 'combobox-item', 'combobox-item-wrapper', 'combobox-item-text', 'combobox-item-indicator'])
@@ -38,7 +38,7 @@ describe('Combobox parts', () => {
 
   it('renders the clear part as a Button of the size of its root', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      setup: () => () => h(ComboboxRoot, { items, defaultValue: 'Apple', size: 'xs' }, () => [
+      setup: () => () => h(Combobox, { items, defaultValue: 'Apple', size: 'xs' }, () => [
         h(ComboboxInput, { 'aria-label': 'Fruit' }),
         h(ComboboxClear)
       ])

@@ -318,8 +318,8 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     const dir = fixtureRoot()
     writeFileSync(join(dir, 'FileTabs.vue'), [
       '<script setup lang="ts">',
-      'import { TabsRoot, TabsList } from \'@nuxt/ui/tabs\'',
-      'import { AccordionRoot } from \'#ui/parts/accordion\'',
+      'import { Tabs, TabsList } from \'@nuxt/ui/tabs\'',
+      'import { Accordion } from \'#ui/parts/accordion\'',
       'import ui from \'@nuxt/ui/vite\'',
       'import { tv } from \'@nuxt/ui/utils\'',
       '</script>'

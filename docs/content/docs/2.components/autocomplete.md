@@ -992,14 +992,14 @@ The Autocomplete renders its input and its suggestions from `items`. To arrange 
 
 ```vue
 <script setup lang="ts">
-import { AutocompleteRoot, AutocompleteInput, AutocompleteTrigger, AutocompleteTrailingIcon, AutocompleteContent, AutocompleteEmpty, AutocompleteList, AutocompleteItem, AutocompleteItemWrapper, AutocompleteItemText } from '@nuxt/ui/autocomplete'
+import { Autocomplete, AutocompleteInput, AutocompleteTrigger, AutocompleteTrailingIcon, AutocompleteContent, AutocompleteEmpty, AutocompleteList, AutocompleteItem, AutocompleteItemWrapper, AutocompleteItemText } from '@nuxt/ui/autocomplete'
 
 const items = ['Apple', 'Banana', 'Mango', 'Orange']
 const value = ref('')
 </script>
 
 <template>
-  <AutocompleteRoot v-model="value" :items="items" trailing>
+  <Autocomplete v-model="value" :items="items" trailing>
     <AutocompleteInput aria-label="Fruit" />
 
     <AutocompleteTrigger aria-label="Show fruits">
@@ -1021,16 +1021,16 @@ const value = ref('')
         Any fruit, listed or not
       </p>
     </AutocompleteContent>
-  </AutocompleteRoot>
+  </Autocomplete>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `AutocompleteRoot`{lang="ts-type"} | The `div` around the input. Takes the variants (`size`, `color`, `variant`, `leading`, `trailing`...), `ui` and `class`, and the options of UI SDK's root. |
+| `Autocomplete`{lang="ts-type"} | The `div` around the input. Takes the variants (`size`, `color`, `variant`, `leading`, `trailing`...), `ui` and `class`, and the options of UI SDK's root. |
 | `AutocompleteInput`{lang="ts-type"}, `AutocompleteTrigger`{lang="ts-type"} | The input and the button that opens the suggestions. |
 | `AutocompleteClear`{lang="ts-type"} | A [Button](/docs/components/button) of the size of the autocomplete, with its props. With a `#render` slot it binds to what you render. |
-| `AutocompleteContent`{lang="ts-type"}, `AutocompleteArrow`{lang="ts-type"} | The popup, a direct child of `AutocompleteRoot`. |
+| `AutocompleteContent`{lang="ts-type"}, `AutocompleteArrow`{lang="ts-type"} | The popup, a direct child of `Autocomplete`. |
 | `AutocompleteEmpty`{lang="ts-type"}, `AutocompleteStatus`{lang="ts-type"} | The states of the list. |
 | `AutocompleteList`{lang="ts-type"}, `AutocompleteGroup`{lang="ts-type"}, `AutocompleteGroupLabel`{lang="ts-type"}, `AutocompleteSeparator`{lang="ts-type"} | The list and its groups. |
 | `AutocompleteItem`{lang="ts-type"}, `AutocompleteItemIcon`{lang="ts-type"}, `AutocompleteItemText`{lang="ts-type"} | A suggestion, with its `value` and `label`. |
@@ -1038,7 +1038,7 @@ const value = ref('')
 | `AutocompleteLeadingIcon`{lang="ts-type"}, `AutocompleteTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `AutocompleteLeadingAvatar`{lang="ts-type"}, `AutocompleteItemLeadingAvatar`{lang="ts-type"}, `AutocompleteItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
 
-Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `AutocompleteRoot` takes its size, its error color and its place in the group from them, as the Autocomplete does.
+Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Autocomplete` takes its size, its error color and its place in the group from them, as `UAutocomplete` does.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

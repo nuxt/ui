@@ -527,7 +527,7 @@ name: 'tabs-parts-example'
 
 | Part | Renders |
 | ---- | ---- |
-| `TabsRoot`{lang="ts-type"} | A `div`. Takes `color`, `variant`, `size`, `orientation`, `square`, `ui` and `class`. |
+| `Tabs`{lang="ts-type"} | A `div`. Takes `color`, `variant`, `size`, `orientation`, `square`, `ui` and `class`. |
 | `TabsList`{lang="ts-type"} | A `div`, the list of tabs. Give it the accessible name. |
 | `TabsTab`{lang="ts-type"} | A `button`, with its `value`. |
 | `TabsTabIcon`{lang="ts-type"} | A `span` around the icon of a tab. |

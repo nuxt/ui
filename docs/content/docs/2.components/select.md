@@ -1275,14 +1275,14 @@ The Select renders its trigger and its list from `items`. To arrange the DOM you
 
 ```vue
 <script setup lang="ts">
-import { SelectRoot, SelectTrigger, SelectValue, SelectTrailing, SelectTrailingIcon, SelectContent, SelectList, SelectItem, SelectItemWrapper, SelectItemText, SelectItemIndicator } from '@nuxt/ui/select'
+import { Select, SelectTrigger, SelectValue, SelectTrailing, SelectTrailingIcon, SelectContent, SelectList, SelectItem, SelectItemWrapper, SelectItemText, SelectItemIndicator } from '@nuxt/ui/select'
 
 const items = ['Backlog', 'Todo', 'In Progress', 'Done']
 const value = ref('Backlog')
 </script>
 
 <template>
-  <SelectRoot v-model="value" :items="items" size="lg" trailing>
+  <Select v-model="value" :items="items" size="lg" trailing>
     <SelectTrigger aria-label="Status">
       <SelectValue />
 
@@ -1306,16 +1306,16 @@ const value = ref('Backlog')
         </SelectItem>
       </SelectList>
     </SelectContent>
-  </SelectRoot>
+  </Select>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `SelectRoot`{lang="ts-type"} | The `div` around the trigger. Takes the variants (`size`, `color`, `variant`, `leading`, `trailing`...), `ui` and `class`, and the options of UI SDK's root. |
+| `Select`{lang="ts-type"} | The `div` around the trigger. Takes the variants (`size`, `color`, `variant`, `leading`, `trailing`...), `ui` and `class`, and the options of UI SDK's root. |
 | `SelectTrigger`{lang="ts-type"}, `SelectValue`{lang="ts-type"}, `SelectValueIcon`{lang="ts-type"} | The button that opens the list, and what it shows. |
 | `SelectClear`{lang="ts-type"} | A [Button](/docs/components/button) of the size of the select, with its props. With a `#render` slot it binds to what you render. |
-| `SelectContent`{lang="ts-type"}, `SelectArrow`{lang="ts-type"} | The popup, a direct child of `SelectRoot`. |
+| `SelectContent`{lang="ts-type"}, `SelectArrow`{lang="ts-type"} | The popup, a direct child of `Select`. |
 | `SelectInput`{lang="ts-type"}, `SelectEmpty`{lang="ts-type"}, `SelectStatus`{lang="ts-type"}, `SelectSelectAll`{lang="ts-type"} | The search input and the states of the list. |
 | `SelectList`{lang="ts-type"}, `SelectGroup`{lang="ts-type"}, `SelectGroupLabel`{lang="ts-type"}, `SelectSeparator`{lang="ts-type"} | The list and its groups. |
 | `SelectItem`{lang="ts-type"}, `SelectItemIcon`{lang="ts-type"}, `SelectItemText`{lang="ts-type"}, `SelectItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`. |
@@ -1323,7 +1323,7 @@ const value = ref('Backlog')
 | `SelectLeadingIcon`{lang="ts-type"}, `SelectTrailingIcon`{lang="ts-type"}, `SelectInputIcon`{lang="ts-type"}, `SelectSelectAllIndicator`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `SelectLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
 
-Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `SelectRoot` takes its size, its error color and its place in the group from them, as the Select does.
+Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Select` takes its size, its error color and its place in the group from them, as `USelect` does.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

@@ -5,12 +5,12 @@ import { styledParts } from '../utils/parts'
 
 /**
  * The parts of Tree with the classes of its theme, to arrange its DOM yourself.
- * `TreeRoot` takes the variants (`size`, `color`, `nested`, `virtualize`) and `ui`.
+ * `Tree` takes the variants (`size`, `color`, `nested`, `virtualize`) and `ui`.
  * `TreeItem` holds the focus and the group of its children, `TreeItemLabel` is the row.
- * Each part is UI SDK's, under its name apart from the root, with the same props, slots and events.
+ * Each part is UI SDK's, under its name, with the same props, slots and events.
  */
 export const {
-  root: TreeRoot,
+  root: Tree,
   item: TreeItem,
   itemLabel: TreeItemLabel,
   itemCheckbox: TreeItemCheckbox,

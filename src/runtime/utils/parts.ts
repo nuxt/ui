@@ -233,7 +233,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
   function useSlots(part: string, slot = part) {
     const ui = inject(key, undefined)
     if (!ui && slot in (theme.slots ?? {})) {
-      throw new Error(`<${pascal(name)}${pascal(part)}> must be used inside <${pascal(name)}Root>.`)
+      throw new Error(`<${pascal(name)}${pascal(part)}> must be used inside <${pascal(name)}>.`)
     }
     return ui ?? none
   }
@@ -288,7 +288,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
 
   const result: Record<string, Component> = {
     root: defineComponent({
-      name: `${pascal(name)}Root`,
+      name: pascal(name),
       inheritAttrs: false,
       props: { ...variantProps, ui: Object, class: null, ...(takesAs('root') ? { as: String } : {}) },
       setup(props, { attrs, slots }) {

@@ -691,11 +691,11 @@ The Dialog renders its header, body and footer for you. To arrange the DOM yours
 
 ```vue
 <script setup lang="ts">
-import { DialogRoot, DialogTrigger, DialogBackdrop, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogDescription, DialogFooter, DialogClose } from '@nuxt/ui/dialog'
+import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogDescription, DialogFooter, DialogClose } from '@nuxt/ui/dialog'
 </script>
 
 <template>
-  <DialogRoot size="sm">
+  <Dialog size="sm">
     <DialogTrigger label="Open" />
 
     <DialogBackdrop />
@@ -713,13 +713,13 @@ import { DialogRoot, DialogTrigger, DialogBackdrop, DialogContent, DialogHeader,
         <DialogClose label="Cancel" variant="outline" size="md" />
       </DialogFooter>
     </DialogContent>
-  </DialogRoot>
+  </Dialog>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `DialogRoot`{lang="ts-type"} | No element. Takes `size`, `fullscreen`, `transition`, `inline` and `ui`. |
+| `Dialog`{lang="ts-type"} | No element. Takes `size`, `fullscreen`, `transition`, `inline` and `ui`. |
 | `DialogTrigger`{lang="ts-type"}, `DialogClose`{lang="ts-type"} | A [Button](/docs/components/button), with its props. Without a label, `DialogClose` is the close button of the header. With a `#render` slot they bind to what you render. |
 | `DialogTitle`{lang="ts-type"}, `DialogDescription`{lang="ts-type"} | An `h2` and a `p`, or the element `as` names. |
 | `DialogBackdrop`{lang="ts-type"}, `DialogContent`{lang="ts-type"} | A `div`. |

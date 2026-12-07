@@ -1294,14 +1294,14 @@ The Combobox renders its input and its list from `items`. To arrange the DOM you
 
 ```vue
 <script setup lang="ts">
-import { ComboboxRoot, ComboboxInput, ComboboxTrigger, ComboboxTrailingIcon, ComboboxContent, ComboboxEmpty, ComboboxList, ComboboxItem, ComboboxItemWrapper, ComboboxItemText, ComboboxItemIndicator } from '@nuxt/ui/combobox'
+import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxTrailingIcon, ComboboxContent, ComboboxEmpty, ComboboxList, ComboboxItem, ComboboxItemWrapper, ComboboxItemText, ComboboxItemIndicator } from '@nuxt/ui/combobox'
 
 const items = ['Backlog', 'Todo', 'In Progress', 'Done']
 const value = ref('Backlog')
 </script>
 
 <template>
-  <ComboboxRoot v-model="value" :items="items" trailing>
+  <Combobox v-model="value" :items="items" trailing>
     <ComboboxInput aria-label="Status" />
 
     <ComboboxTrigger>
@@ -1325,17 +1325,17 @@ const value = ref('Backlog')
         Press Enter to select
       </p>
     </ComboboxContent>
-  </ComboboxRoot>
+  </Combobox>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `ComboboxRoot`{lang="ts-type"} | The `div` around the input. Takes the variants (`size`, `color`, `variant`, `leading`, `trailing`...), `ui` and `class`, and the options of UI SDK's root. |
+| `Combobox`{lang="ts-type"} | The `div` around the input. Takes the variants (`size`, `color`, `variant`, `leading`, `trailing`...), `ui` and `class`, and the options of UI SDK's root. |
 | `ComboboxInput`{lang="ts-type"}, `ComboboxTrigger`{lang="ts-type"} | The input and the button that opens the list. |
 | `ComboboxClear`{lang="ts-type"} | A [Button](/docs/components/button) of the size of the combobox, with its props. With a `#render` slot it binds to what you render. |
 | `ComboboxChips`{lang="ts-type"}, `ComboboxChip`{lang="ts-type"}, `ComboboxChipRemove`{lang="ts-type"}, `ComboboxChipsOverflow`{lang="ts-type"} | The chips of a multiple selection. |
-| `ComboboxContent`{lang="ts-type"}, `ComboboxArrow`{lang="ts-type"} | The popup, a direct child of `ComboboxRoot`. |
+| `ComboboxContent`{lang="ts-type"}, `ComboboxArrow`{lang="ts-type"} | The popup, a direct child of `Combobox`. |
 | `ComboboxEmpty`{lang="ts-type"}, `ComboboxStatus`{lang="ts-type"}, `ComboboxSelectAll`{lang="ts-type"}, `ComboboxCreate`{lang="ts-type"} | The states of the list. |
 | `ComboboxList`{lang="ts-type"}, `ComboboxGroup`{lang="ts-type"}, `ComboboxGroupLabel`{lang="ts-type"}, `ComboboxSeparator`{lang="ts-type"} | The list and its groups. |
 | `ComboboxItem`{lang="ts-type"}, `ComboboxItemIcon`{lang="ts-type"}, `ComboboxItemText`{lang="ts-type"}, `ComboboxItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`. |
@@ -1343,7 +1343,7 @@ const value = ref('Backlog')
 | `ComboboxLeadingIcon`{lang="ts-type"}, `ComboboxTrailingIcon`{lang="ts-type"}, `ComboboxChipRemoveIcon`{lang="ts-type"}, `ComboboxInputIcon`{lang="ts-type"}, `ComboboxSelectAllIcon`{lang="ts-type"}, `ComboboxCreateIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `ComboboxLeadingAvatar`{lang="ts-type"}, `ComboboxLeadingChip`{lang="ts-type"}, `ComboboxItemLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
 
-Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `ComboboxRoot` takes its size, its error color and its place in the group from them, as the Combobox does.
+Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Combobox` takes its size, its error color and its place in the group from them, as `UCombobox` does.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

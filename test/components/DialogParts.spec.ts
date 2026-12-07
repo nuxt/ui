@@ -2,14 +2,14 @@ import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
-import Dialog from '../../src/runtime/components/Dialog.vue'
-import { DialogRoot, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose, DialogHeader, DialogWrapper, DialogActions, DialogBody, DialogFooter } from '../../src/runtime/parts/dialog'
+import UDialog from '../../src/runtime/components/Dialog.vue'
+import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose, DialogHeader, DialogWrapper, DialogActions, DialogBody, DialogFooter } from '../../src/runtime/parts/dialog'
 
 describe('Dialog parts', () => {
   // The actions sit above the title, and the description in the body: UDialog keeps both in its header
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(DialogRoot, props.root, () => [
+    setup: props => () => h(Dialog, props.root, () => [
       h(DialogTrigger, () => 'Open'),
       h(DialogBackdrop),
       h(DialogContent, () => [
@@ -39,7 +39,7 @@ describe('Dialog parts', () => {
     ['fullscreen and no transition', { fullscreen: true, transition: false }]
   ])('gives each part the classes UDialog gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { open: true, ...variants } } })
-    const dialog = await mountSuspended(Dialog, { props: { open: true, title: 'Title', description: 'Description', ...variants } as any, slots: { body: () => 'Body', footer: () => 'Footer' } })
+    const dialog = await mountSuspended(UDialog, { props: { open: true, title: 'Title', description: 'Description', ...variants } as any, slots: { body: () => 'Body', footer: () => 'Footer' } })
 
     for (const slot of ['dialog-backdrop', 'dialog-content', 'dialog-header', 'dialog-wrapper', 'dialog-title', 'dialog-description', 'dialog-actions', 'dialog-body', 'dialog-footer']) {
       expect(classes(parts, slot), slot).toEqual(classes(dialog, slot))

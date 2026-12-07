@@ -568,11 +568,11 @@ The Popover renders its header for you. To arrange the DOM yourself, import its 
 
 ```vue
 <script setup lang="ts">
-import { PopoverRoot, PopoverTrigger, PopoverShortcut, PopoverContent, PopoverHeader, PopoverWrapper, PopoverTitle, PopoverDescription, PopoverClose, PopoverArrow } from '@nuxt/ui/popover'
+import { Popover, PopoverTrigger, PopoverShortcut, PopoverContent, PopoverHeader, PopoverWrapper, PopoverTitle, PopoverDescription, PopoverClose, PopoverArrow } from '@nuxt/ui/popover'
 </script>
 
 <template>
-  <PopoverRoot>
+  <Popover>
     <PopoverTrigger label="Invite" shortcut="mod+i">
       <template #trailing>
         <UKbd><PopoverShortcut /></UKbd>
@@ -591,13 +591,13 @@ import { PopoverRoot, PopoverTrigger, PopoverShortcut, PopoverContent, PopoverHe
 
       <PopoverArrow />
     </PopoverContent>
-  </PopoverRoot>
+  </Popover>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `PopoverRoot`{lang="ts-type"} | No element. Takes `ui`. |
+| `Popover`{lang="ts-type"} | No element. Takes `ui`. |
 | `PopoverTrigger`{lang="ts-type"}, `PopoverClose`{lang="ts-type"} | A [Button](/docs/components/button), with its props. Without a label, `PopoverClose` is the close button of the header. With a `#render` slot they bind to what you render. |
 | `PopoverTitle`{lang="ts-type"}, `PopoverDescription`{lang="ts-type"} | An `h2` and a `p`, or the element `as` names. |
 | `PopoverContent`{lang="ts-type"}, `PopoverArrow`{lang="ts-type"} | A `div`. |

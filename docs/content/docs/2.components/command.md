@@ -732,11 +732,11 @@ The Command renders its commands from `items`. To arrange the DOM yourself, impo
 
 ```vue
 <script setup lang="ts">
-import { CommandRoot, CommandInputGroup, CommandInput, CommandInputIcon, CommandEmpty, CommandList, CommandGroup, CommandGroupLabel, CommandItem, CommandItemIcon, CommandItemWrapper, CommandItemText, CommandItemTrailing, CommandShortcut } from '@nuxt/ui/command'
+import { Command, CommandInputGroup, CommandInput, CommandInputIcon, CommandEmpty, CommandList, CommandGroup, CommandGroupLabel, CommandItem, CommandItemIcon, CommandItemWrapper, CommandItemText, CommandItemTrailing, CommandShortcut } from '@nuxt/ui/command'
 </script>
 
 <template>
-  <CommandRoot size="sm" @action="(value) => console.log(value)">
+  <Command size="sm" @action="(value) => console.log(value)">
     <CommandInputGroup>
       <CommandInput placeholder="Search..." />
       <CommandInputIcon name="i-lucide-search" />
@@ -767,13 +767,13 @@ import { CommandRoot, CommandInputGroup, CommandInput, CommandInputIcon, Command
         </CommandItem>
       </CommandGroup>
     </CommandList>
-  </CommandRoot>
+  </Command>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `CommandRoot`{lang="ts-type"} | The `div` around the command. Takes the variants (`size`, `loading`), `ui`, and the options of UI SDK's root. |
+| `Command`{lang="ts-type"} | The `div` around the command. Takes the variants (`size`, `loading`), `ui`, and the options of UI SDK's root. |
 | `CommandInputGroup`{lang="ts-type"}, `CommandInput`{lang="ts-type"}, `CommandInputIcon`{lang="ts-type"} | The search field, the `div` around it and its [Icon](/docs/components/icon). |
 | `CommandBack`{lang="ts-type"}, `CommandClose`{lang="ts-type"} | A [Button](/docs/components/button) with the classes of the theme. Wire them to `controller.pop()` and to what closes the command. |
 | `CommandEmpty`{lang="ts-type"}, `CommandStatus`{lang="ts-type"} | What shows while nothing matches, and the live region for loading and result counts. |

@@ -17,14 +17,14 @@ const closeDefaults: ButtonDefaults = (slots, attrs) => {
 
 /**
  * The parts of Drawer with the classes of its theme, to arrange its DOM yourself.
- * `DrawerRoot` renders no element: it takes the variants (`inset`, `snapPoints`, `size`) and `ui`, and `side` like UI SDK's.
+ * `Drawer` renders no element: it takes the variants (`inset`, `snapPoints`, `size`) and `ui`, and `side` like UI SDK's.
  * Each part is UI SDK's, with the same props, slots and events. `DrawerTitle` and `DrawerDescription` take `as`.
  * `DrawerHandle` is UI SDK's button that moves between snap points, styled as a grip: name it with `aria-label`.
  * `DrawerTrigger` and `DrawerClose` are a Button and take its props. With a `#render` slot they are bound to what you render.
  * `DrawerOutlet` has no class of ours: it makes another element follow the drawer with `keyframes`.
  */
 export const {
-  root: DrawerRoot,
+  root: Drawer,
   trigger: DrawerTrigger,
   backdrop: DrawerBackdrop,
   content: DrawerContent,

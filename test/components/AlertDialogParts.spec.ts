@@ -2,14 +2,14 @@ import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
-import AlertDialog from '../../src/runtime/components/AlertDialog.vue'
-import { AlertDialogRoot, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogConfirm, AlertDialogHeader, AlertDialogWrapper, AlertDialogBody, AlertDialogFooter } from '../../src/runtime/parts/alert-dialog'
+import UAlertDialog from '../../src/runtime/components/AlertDialog.vue'
+import { AlertDialog, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogConfirm, AlertDialogHeader, AlertDialogWrapper, AlertDialogBody, AlertDialogFooter } from '../../src/runtime/parts/alert-dialog'
 
 describe('AlertDialog parts', () => {
   // The description sits in the body: UAlertDialog keeps it in its header
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) }, confirm: { type: Object, default: () => ({}) } },
-    setup: props => () => h(AlertDialogRoot, props.root, () => [
+    setup: props => () => h(AlertDialog, props.root, () => [
       h(AlertDialogTrigger, () => 'Delete'),
       h(AlertDialogBackdrop),
       h(AlertDialogContent, () => [
@@ -36,7 +36,7 @@ describe('AlertDialog parts', () => {
     ['no transition', { transition: false }]
   ])('gives each part the classes UAlertDialog gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { open: true, ...variants } } })
-    const alertDialog = await mountSuspended(AlertDialog, { props: { open: true, title: 'Title', description: 'Description', ...variants } as any, slots: { body: () => 'Body' } })
+    const alertDialog = await mountSuspended(UAlertDialog, { props: { open: true, title: 'Title', description: 'Description', ...variants } as any, slots: { body: () => 'Body' } })
 
     for (const slot of ['alert-dialog-backdrop', 'alert-dialog-content', 'alert-dialog-header', 'alert-dialog-wrapper', 'alert-dialog-title', 'alert-dialog-description', 'alert-dialog-body', 'alert-dialog-footer']) {
       expect(classes(parts, `[data-slot="${slot}"]`), slot).toEqual(classes(alertDialog, `[data-slot="${slot}"]`))

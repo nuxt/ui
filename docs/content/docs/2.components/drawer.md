@@ -604,11 +604,11 @@ The Drawer renders its header, body and footer for you. To arrange the DOM yours
 
 ```vue
 <script setup lang="ts">
-import { DrawerRoot, DrawerTrigger, DrawerBackdrop, DrawerContent, DrawerHandle, DrawerHeader, DrawerWrapper, DrawerTitle, DrawerBody, DrawerFooter, DrawerClose } from '@nuxt/ui/drawer'
+import { Drawer, DrawerTrigger, DrawerBackdrop, DrawerContent, DrawerHandle, DrawerHeader, DrawerWrapper, DrawerTitle, DrawerBody, DrawerFooter, DrawerClose } from '@nuxt/ui/drawer'
 </script>
 
 <template>
-  <DrawerRoot :snap-points="[0.4, 1]">
+  <Drawer :snap-points="[0.4, 1]">
     <DrawerTrigger label="Open" />
 
     <DrawerBackdrop />
@@ -630,13 +630,13 @@ import { DrawerRoot, DrawerTrigger, DrawerBackdrop, DrawerContent, DrawerHandle,
         <DrawerClose label="Done" variant="outline" size="md" />
       </DrawerFooter>
     </DrawerContent>
-  </DrawerRoot>
+  </Drawer>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `DrawerRoot`{lang="ts-type"} | No element. Takes `inset`, `size`, `ui`, and `side` and `snap-points` like UI SDK's root. |
+| `Drawer`{lang="ts-type"} | No element. Takes `inset`, `size`, `ui`, and `side` and `snap-points` like UI SDK's root. |
 | `DrawerTrigger`{lang="ts-type"}, `DrawerClose`{lang="ts-type"} | A [Button](/docs/components/button), with its props. Without a label, `DrawerClose` is the close button of the header. With a `#render` slot they bind to what you render. |
 | `DrawerTitle`{lang="ts-type"}, `DrawerDescription`{lang="ts-type"} | An `h2` and a `p`, or the element `as` names. |
 | `DrawerHandle`{lang="ts-type"} | A `button` styled as a grip, that moves the Drawer between its snap points. Name it with `aria-label`. |

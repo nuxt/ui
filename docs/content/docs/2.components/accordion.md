@@ -611,11 +611,11 @@ The Accordion renders its items from `items`. To arrange the DOM yourself, impor
 
 ```vue
 <script setup lang="ts">
-import { AccordionRoot, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel, AccordionLabel, AccordionBody } from '@nuxt/ui/accordion'
+import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel, AccordionLabel, AccordionBody } from '@nuxt/ui/accordion'
 </script>
 
 <template>
-  <AccordionRoot>
+  <Accordion>
     <AccordionItem value="shipping">
       <AccordionHeader>
         <AccordionTrigger>
@@ -627,13 +627,13 @@ import { AccordionRoot, AccordionItem, AccordionHeader, AccordionTrigger, Accord
         <AccordionBody>Orders leave our warehouse within two working days.</AccordionBody>
       </AccordionPanel>
     </AccordionItem>
-  </AccordionRoot>
+  </Accordion>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `AccordionRoot`{lang="ts-type"} | A `div`. Takes `ui` and `class`. |
+| `Accordion`{lang="ts-type"} | A `div`. Takes `ui` and `class`. |
 | `AccordionItem`{lang="ts-type"} | A `div`, with its `value`. |
 | `AccordionHeader`{lang="ts-type"} | An `h3`. |
 | `AccordionTrigger`{lang="ts-type"} | A `button`. |

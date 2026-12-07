@@ -17,12 +17,12 @@ const closeDefaults: ButtonDefaults = (slots, attrs) => {
 
 /**
  * The parts of Dialog with the classes of its theme, to arrange its DOM yourself.
- * `DialogRoot` renders no element: it takes the variants (`size`, `fullscreen`, `transition`, `inline`) and `ui`.
+ * `Dialog` renders no element: it takes the variants (`size`, `fullscreen`, `transition`, `inline`) and `ui`.
  * Each part is UI SDK's, with the same props, slots and events. `DialogTitle` and `DialogDescription` take `as`.
  * `DialogTrigger` and `DialogClose` are a Button and take its props. With a `#render` slot they are bound to what you render.
  */
 export const {
-  root: DialogRoot,
+  root: Dialog,
   trigger: DialogTrigger,
   backdrop: DialogBackdrop,
   content: DialogContent,

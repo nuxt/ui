@@ -3,8 +3,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import Autocomplete from '../../src/runtime/components/Autocomplete.vue'
-import { AutocompleteRoot, AutocompleteInput, AutocompleteClear, AutocompleteTrigger, AutocompleteTrailingIcon, AutocompleteContent, AutocompleteList, AutocompleteItem, AutocompleteItemWrapper, AutocompleteItemText } from '../../src/runtime/parts/autocomplete'
+import UAutocomplete from '../../src/runtime/components/Autocomplete.vue'
+import { Autocomplete, AutocompleteInput, AutocompleteClear, AutocompleteTrigger, AutocompleteTrailingIcon, AutocompleteContent, AutocompleteList, AutocompleteItem, AutocompleteItemWrapper, AutocompleteItemText } from '../../src/runtime/parts/autocomplete'
 import { expectSameClasses } from '../utils/parts'
 
 describe('Autocomplete parts', () => {
@@ -12,7 +12,7 @@ describe('Autocomplete parts', () => {
 
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(AutocompleteRoot, { items, trailing: true, ...props.root }, () => [
+    setup: props => () => h(Autocomplete, { items, trailing: true, ...props.root }, () => [
       h(AutocompleteInput, { 'aria-label': 'Fruit' }),
       h(AutocompleteTrigger, () => h(AutocompleteTrailingIcon, { name: 'i-lucide-chevron-down' })),
       h(AutocompleteContent, () => [
@@ -29,7 +29,7 @@ describe('Autocomplete parts', () => {
     ['a size, a color and a variant', { size: 'xs', color: 'neutral', variant: 'soft' }]
   ])('gives each part the classes UAutocomplete gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { defaultOpen: true, ...variants } } })
-    const autocomplete = await mountSuspended(Autocomplete, { props: { 'items': items as any, 'defaultOpen': true, 'aria-label': 'Fruit', ...variants } as any })
+    const autocomplete = await mountSuspended(UAutocomplete, { props: { 'items': items as any, 'defaultOpen': true, 'aria-label': 'Fruit', ...variants } as any })
     await flushPromises()
 
     expectSameClasses(parts, autocomplete, ['autocomplete', 'autocomplete-input', 'autocomplete-trigger', 'autocomplete-trailing-icon', 'autocomplete-content', 'autocomplete-list', 'autocomplete-item', 'autocomplete-item-wrapper', 'autocomplete-item-text'])
@@ -37,7 +37,7 @@ describe('Autocomplete parts', () => {
 
   it('renders the clear part as a Button of the size of its root', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      setup: () => () => h(AutocompleteRoot, { items, defaultValue: 'Apple', size: 'xs' }, () => [
+      setup: () => () => h(Autocomplete, { items, defaultValue: 'Apple', size: 'xs' }, () => [
         h(AutocompleteInput, { 'aria-label': 'Fruit' }),
         h(AutocompleteClear)
       ])

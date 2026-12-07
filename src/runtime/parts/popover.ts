@@ -17,12 +17,12 @@ const closeDefaults: ButtonDefaults = (slots, attrs) => {
 
 /**
  * The parts of Popover with the classes of its theme, to arrange its DOM yourself.
- * `PopoverRoot` renders no element and takes `ui`. Each part is UI SDK's, with the same props, slots and events.
+ * `Popover` renders no element and takes `ui`. Each part is UI SDK's, with the same props, slots and events.
  * `PopoverTitle` and `PopoverDescription` take `as`. `PopoverTrigger` and `PopoverClose` are a Button and take its props.
  * With a `#render` slot they are bound to what you render.
  */
 export const {
-  root: PopoverRoot,
+  root: Popover,
   trigger: PopoverTrigger,
   content: PopoverContent,
   arrow: PopoverArrow,

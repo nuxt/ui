@@ -2,15 +2,15 @@ import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
-import Popover from '../../src/runtime/components/Popover.vue'
-import { PopoverRoot, PopoverTrigger, PopoverContent, PopoverArrow, PopoverTitle, PopoverDescription, PopoverClose, PopoverShortcut, PopoverHeader, PopoverWrapper } from '../../src/runtime/parts/popover'
+import UPopover from '../../src/runtime/components/Popover.vue'
+import { Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverTitle, PopoverDescription, PopoverClose, PopoverShortcut, PopoverHeader, PopoverWrapper } from '../../src/runtime/parts/popover'
 import { expectSameClasses } from '../utils/parts'
 
 describe('Popover parts', () => {
   // The close sits above the title, and the description below the content: UPopover keeps both in its header
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(PopoverRoot, props.root, () => [
+    setup: props => () => h(Popover, props.root, () => [
       h(PopoverTrigger, { shortcut: 'mod+i' }, () => ['Open', h(PopoverShortcut)]),
       h(PopoverContent, () => [
         h(PopoverHeader, () => [
@@ -34,7 +34,7 @@ describe('Popover parts', () => {
 
   it('gives each part the classes UPopover gives it', async () => {
     const parts = await mountSuspended(Composed, { props: { root: { open: true } } })
-    const popover = await mountSuspended(Popover, { props: { open: true, arrow: true, title: 'Title', description: 'Description', close: true } })
+    const popover = await mountSuspended(UPopover, { props: { open: true, arrow: true, title: 'Title', description: 'Description', close: true } })
     await flushPromises()
 
     expectSameClasses(parts, popover, ['popover-content', 'popover-header', 'popover-wrapper', 'popover-title', 'popover-description', 'popover-close', 'popover-arrow'])

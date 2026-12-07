@@ -19,14 +19,14 @@ const clearDefaults: ButtonDefaults = (slots, attrs, variants) => {
 
 /**
  * The parts of Autocomplete with the classes of its theme, to arrange its DOM yourself.
- * `AutocompleteRoot` renders the `div` around the input and takes the variants (`color`, `variant`, `size`,
+ * `Autocomplete` renders the `div` around the input and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `trailing`, `loading`), `ui` and `class`. Like `UAutocomplete`, it takes
  * its size, its error color and its highlight from the Field and the FieldGroup around it.
  * Each part is UI SDK's, with the same props, slots and events. `AutocompleteClear` is a Button and takes its props.
  * With a `#render` slot it is bound to what you render.
  */
 export const {
-  root: AutocompleteRoot,
+  root: Autocomplete,
   input: AutocompleteInput,
   trigger: AutocompleteTrigger,
   clear: AutocompleteClear,

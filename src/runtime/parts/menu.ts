@@ -7,14 +7,14 @@ import { styledParts } from '../utils/parts'
 
 /**
  * The parts of Menu with the classes of its theme, to arrange its DOM yourself.
- * `MenuRoot` renders no element: it takes the variants (`size`, `arrow`, `color`) and `ui`.
+ * `Menu` renders no element: it takes the variants (`size`, `arrow`, `color`) and `ui`.
  * An item takes `color`, `active` and `loading` for itself. The checkbox and radio items,
  * and a submenu's trigger and content, share the classes of the item and of the content.
  * Each part is UI SDK's, with the same props, slots and events. `MenuTrigger` is a Button and takes its props.
- * With a `#render` slot it is bound to what you render, and with a `controller` it works outside a `MenuRoot`.
+ * With a `#render` slot it is bound to what you render, and with a `controller` it works outside a `Menu`.
  */
 export const {
-  root: MenuRoot,
+  root: Menu,
   trigger: MenuTrigger,
   contextTrigger: MenuContextTrigger,
   content: MenuContent,

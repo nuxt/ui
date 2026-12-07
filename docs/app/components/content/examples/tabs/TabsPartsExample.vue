@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TabsRoot, TabsList, TabsTab, TabsIndicator, TabsPanel, TabsLabel } from '@nuxt/ui/tabs'
+import { Tabs, TabsList, TabsTab, TabsIndicator, TabsPanel, TabsLabel } from '@nuxt/ui/tabs'
 
 const files = [
   { value: 'app', label: 'app.vue', lines: 42 },
@@ -11,7 +11,7 @@ const value = ref<string | null>('app')
 </script>
 
 <template>
-  <TabsRoot v-model:value="value" variant="link" size="sm" color="neutral" class="w-full gap-0 rounded-lg ring ring-default overflow-hidden">
+  <Tabs v-model:value="value" variant="link" size="sm" color="neutral" class="w-full gap-0 rounded-lg ring ring-default overflow-hidden">
     <header class="flex w-full items-center gap-3 border-b border-default bg-soft px-3">
       <h3 class="text-sm font-medium text-strong">
         Files
@@ -38,5 +38,5 @@ const value = ref<string | null>('app')
     <TabsPanel v-for="file in files" :key="file.value" :value="file.value" class="p-4 text-sm text-muted">
       {{ file.label }} has {{ file.lines }} lines.
     </TabsPanel>
-  </TabsRoot>
+  </Tabs>
 </template>

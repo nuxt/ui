@@ -1003,11 +1003,11 @@ The Menu renders its items from `items`. To arrange the DOM yourself, import its
 
 ```vue
 <script setup lang="ts">
-import { MenuRoot, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, MenuSeparator, MenuItem, MenuItemIcon, MenuItemWrapper, MenuItemLabel } from '@nuxt/ui/menu'
+import { Menu, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, MenuSeparator, MenuItem, MenuItemIcon, MenuItemWrapper, MenuItemLabel } from '@nuxt/ui/menu'
 </script>
 
 <template>
-  <MenuRoot size="sm">
+  <Menu size="sm">
     <MenuTrigger label="Account" color="neutral" variant="outline" />
 
     <MenuContent>
@@ -1043,16 +1043,16 @@ import { MenuRoot, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel
         </MenuItem>
       </MenuList>
     </MenuContent>
-  </MenuRoot>
+  </Menu>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `MenuRoot`{lang="ts-type"} | No element. Takes the variants (`size`, `arrow`), `ui`, and the options of UI SDK's root. |
-| `MenuTrigger`{lang="ts-type"} | A [Button](/docs/components/button) that opens the menu, with its props. With a `#render` slot it binds to what you render. With a `controller`, it works outside a `MenuRoot`. |
+| `Menu`{lang="ts-type"} | No element. Takes the variants (`size`, `arrow`), `ui`, and the options of UI SDK's root. |
+| `MenuTrigger`{lang="ts-type"} | A [Button](/docs/components/button) that opens the menu, with its props. With a `#render` slot it binds to what you render. With a `controller`, it works outside a `Menu`. |
 | `MenuContextTrigger`{lang="ts-type"} | The area a right click opens the menu from. |
-| `MenuContent`{lang="ts-type"}, `MenuArrow`{lang="ts-type"}, `MenuList`{lang="ts-type"} | The popup, a direct child of `MenuRoot`, and the `div` that scrolls its items. |
+| `MenuContent`{lang="ts-type"}, `MenuArrow`{lang="ts-type"}, `MenuList`{lang="ts-type"} | The popup, a direct child of `Menu`, and the `div` that scrolls its items. |
 | `MenuGroup`{lang="ts-type"}, `MenuGroupLabel`{lang="ts-type"}, `MenuSeparator`{lang="ts-type"} | A group of items. |
 | `MenuItem`{lang="ts-type"}, `MenuCheckboxItem`{lang="ts-type"}, `MenuRadioGroup`{lang="ts-type"}, `MenuRadioItem`{lang="ts-type"} | An item. The three kinds share the classes of the `item` slot, and each takes `color`, `active` and `loading` for itself. |
 | `MenuSub`{lang="ts-type"}, `MenuSubTrigger`{lang="ts-type"}, `MenuSubContent`{lang="ts-type"} | A submenu. Its trigger has the classes of an item, its content the ones of the content. |

@@ -19,14 +19,14 @@ const clearDefaults: ButtonDefaults = (slots, attrs, variants) => {
 
 /**
  * The parts of Select with the classes of its theme, to arrange its DOM yourself.
- * `SelectRoot` renders the `div` around the trigger and takes the variants (`color`, `variant`, `size`,
+ * `Select` renders the `div` around the trigger and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `trailing`, `loading`), `ui` and `class`. Like `USelect`, it takes its size,
  * its error color and its highlight from the Field and the FieldGroup around it.
  * Each part is UI SDK's, with the same props, slots and events. `SelectClear` is a Button and takes its props.
  * With a `#render` slot it is bound to what you render.
  */
 export const {
-  root: SelectRoot,
+  root: Select,
   trigger: SelectTrigger,
   value: SelectValue,
   valueIcon: SelectValueIcon,

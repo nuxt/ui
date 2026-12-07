@@ -3,8 +3,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
-import Tabs from '../../src/runtime/components/Tabs.vue'
-import { TabsRoot, TabsList, TabsTab, TabsIndicator, TabsPanel, TabsLabel, unstyled } from '../../src/runtime/parts/tabs'
+import UTabs from '../../src/runtime/components/Tabs.vue'
+import { Tabs, TabsList, TabsTab, TabsIndicator, TabsPanel, TabsLabel, unstyled } from '../../src/runtime/parts/tabs'
 
 describe('Tabs parts', () => {
   const items = [{ value: 'one', label: 'One', content: 'First' }, { value: 'two', label: 'Two', content: 'Second' }]
@@ -12,7 +12,7 @@ describe('Tabs parts', () => {
   // A card: the list sits in a header with a title, the panels in the body. `UTabs` keeps them siblings.
   const Card = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(TabsRoot, props.root, () => [
+    setup: props => () => h(Tabs, props.root, () => [
       h('header', [
         h('h3', 'Files'),
         h(TabsList, { 'aria-label': 'Files' }, () => [
@@ -40,7 +40,7 @@ describe('Tabs parts', () => {
     ['a vertical orientation', { orientation: 'vertical', variant: 'link' }]
   ])('gives each part the classes UTabs gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Card, { props: { root: variants } })
-    const tabs = await mountSuspended(Tabs, { props: { items, ...variants } as any })
+    const tabs = await mountSuspended(UTabs, { props: { items, ...variants } as any })
 
     for (const slot of ['tabs', 'tabs-list', 'tabs-indicator', 'tabs-tab', 'tabs-label', 'tabs-panel']) {
       expect(classes(parts, slot), slot).toEqual(classes(tabs, slot))
@@ -59,7 +59,7 @@ describe('Tabs parts', () => {
 
   it('takes `ui` and `class` on the root, and a `class` on each part', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      setup: () => () => h(TabsRoot, { class: 'w-96', ui: { list: 'gap-4' } }, () => h(TabsList, { class: 'px-2' }))
+      setup: () => () => h(Tabs, { class: 'w-96', ui: { list: 'gap-4' } }, () => h(TabsList, { class: 'px-2' }))
     }))
 
     expect(wrapper.find('[data-slot="tabs"]').classes()).toContain('w-96')
@@ -67,7 +67,7 @@ describe('Tabs parts', () => {
   })
 
   it('refuses a part outside its root', async () => {
-    await expect(mountSuspended(defineComponent({ setup: () => () => h(TabsLabel, () => 'One') }))).rejects.toThrow('<TabsLabel> must be used inside <TabsRoot>.')
+    await expect(mountSuspended(defineComponent({ setup: () => () => h(TabsLabel, () => 'One') }))).rejects.toThrow('<TabsLabel> must be used inside <Tabs>.')
   })
 
   it('exports the parts without a class too', async () => {
@@ -80,7 +80,7 @@ describe('Tabs parts', () => {
   })
 
   it('types the root with the variants and the options of UI SDK, and a part with its UI SDK props and the variants', () => {
-    type RootProps = ComponentProps<typeof TabsRoot>
+    type RootProps = ComponentProps<typeof Tabs>
 
     expectTypeOf<RootProps['variant']>().toEqualTypeOf<'pill' | 'link' | undefined>()
     expectTypeOf<RootProps>().toHaveProperty('value')

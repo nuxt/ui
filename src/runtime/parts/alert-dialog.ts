@@ -34,14 +34,14 @@ const confirmDefaults: ButtonDefaults = (slots, attrs) => {
 
 /**
  * The parts of AlertDialog with the classes of its theme, to arrange its DOM yourself.
- * `AlertDialogRoot` renders no element: it takes the variants (`size`, `transition`, `inline`) and `ui`.
+ * `AlertDialog` renders no element: it takes the variants (`size`, `transition`, `inline`) and `ui`.
  * Each part is UI SDK's, with the same props, slots and events. `AlertDialogTitle` and `AlertDialogDescription` take `as`.
  * `AlertDialogCancel` and `AlertDialogConfirm` are UI SDK's Close part as a Button, and take its props: put Cancel first,
  * it has the focus when the alert dialog opens. `AlertDialogConfirm` closes it with `value` `'confirm'`.
  * With a `#render` slot they are bound to what you render.
  */
 export const {
-  root: AlertDialogRoot,
+  root: AlertDialog,
   trigger: AlertDialogTrigger,
   backdrop: AlertDialogBackdrop,
   content: AlertDialogContent,

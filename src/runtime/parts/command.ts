@@ -8,12 +8,12 @@ import { styledParts } from '../utils/parts'
 
 /**
  * The parts of Command with the classes of its theme, to arrange its DOM yourself.
- * `CommandRoot` renders the `div` around the command and takes the variants (`size`, `loading`), `ui` and `class`.
+ * `Command` renders the `div` around the command and takes the variants (`size`, `loading`), `ui` and `class`.
  * Each part is UI SDK's, with the same props, slots and events. `CommandBack` and `CommandClose` are Buttons
  * with the classes of the theme: wire them to `controller.pop()` and to what closes the command.
  */
 export const {
-  root: CommandRoot,
+  root: Command,
   input: CommandInput,
   status: CommandStatus,
   empty: CommandEmpty,

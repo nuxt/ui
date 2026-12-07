@@ -336,11 +336,11 @@ The Tooltip renders its text and its shortcut for you. To arrange the DOM yourse
 
 ```vue
 <script setup lang="ts">
-import { TooltipRoot, TooltipTrigger, TooltipContent, TooltipText, TooltipKbds } from '@nuxt/ui/tooltip'
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipText, TooltipKbds } from '@nuxt/ui/tooltip'
 </script>
 
 <template>
-  <TooltipRoot>
+  <Tooltip>
     <TooltipTrigger>
       <template #render="{ props }">
         <UButton v-bind="props" label="Save" color="neutral" variant="subtle" />
@@ -357,14 +357,14 @@ import { TooltipRoot, TooltipTrigger, TooltipContent, TooltipText, TooltipKbds }
         <UKbd value="S" size="sm" />
       </TooltipKbds>
     </TooltipContent>
-  </TooltipRoot>
+  </Tooltip>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `TooltipRoot`{lang="ts-type"} | No element. Takes `ui` and the options of UI SDK's root. |
-| `TooltipTrigger`{lang="ts-type"} | What the tooltip describes, bound through its `#render` slot. With a `controller`, it works outside a `TooltipRoot`. |
+| `Tooltip`{lang="ts-type"} | No element. Takes `ui` and the options of UI SDK's root. |
+| `TooltipTrigger`{lang="ts-type"} | What the tooltip describes, bound through its `#render` slot. With a `controller`, it works outside a `Tooltip`. |
 | `TooltipContent`{lang="ts-type"}, `TooltipArrow`{lang="ts-type"} | The popup. |
 | `TooltipShortcut`{lang="ts-type"} | The shortcut of the trigger, announced with it. |
 | `TooltipText`{lang="ts-type"}, `TooltipKbds`{lang="ts-type"} | A `span` of the theme, for the text and the keys. |

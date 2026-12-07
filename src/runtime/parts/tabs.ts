@@ -7,11 +7,11 @@ import { styledParts } from '../utils/parts'
 
 /**
  * The parts of Tabs with the classes of its theme, to arrange its DOM yourself.
- * `TabsRoot` takes the variants (`color`, `variant`, `size`, `orientation`, `square`), `ui` and `class`.
- * Each part is UI SDK's, with the same props, slots and events. `TabsRoot`, `TabsList` and `TabsPanel` take `as`.
+ * `Tabs` takes the variants (`color`, `variant`, `size`, `orientation`, `square`), `ui` and `class`.
+ * Each part is UI SDK's, with the same props, slots and events. `Tabs`, `TabsList` and `TabsPanel` take `as`.
  */
 export const {
-  root: TabsRoot,
+  root: Tabs,
   list: TabsList,
   tab: TabsTab,
   tabIcon: TabsTabIcon,

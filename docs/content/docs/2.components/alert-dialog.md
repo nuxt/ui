@@ -316,11 +316,11 @@ The AlertDialog renders its header, footer and answers for you. To arrange the D
 
 ```vue
 <script setup lang="ts">
-import { AlertDialogRoot, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogConfirm } from '@nuxt/ui/alert-dialog'
+import { AlertDialog, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogConfirm } from '@nuxt/ui/alert-dialog'
 </script>
 
 <template>
-  <AlertDialogRoot size="sm">
+  <AlertDialog size="sm">
     <AlertDialogTrigger label="Delete project" color="error" variant="subtle" />
 
     <AlertDialogBackdrop />
@@ -336,13 +336,13 @@ import { AlertDialogRoot, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogCo
         <AlertDialogConfirm label="Delete" color="error" />
       </AlertDialogFooter>
     </AlertDialogContent>
-  </AlertDialogRoot>
+  </AlertDialog>
 </template>
 ```
 
 | Part | Renders |
 | ---- | ---- |
-| `AlertDialogRoot`{lang="ts-type"} | No element. Takes `size`, `transition`, `inline` and `ui`. |
+| `AlertDialog`{lang="ts-type"} | No element. Takes `size`, `transition`, `inline` and `ui`. |
 | `AlertDialogTrigger`{lang="ts-type"} | A [Button](/docs/components/button), with its props. With a `#render` slot it binds to what you render. |
 | `AlertDialogCancel`{lang="ts-type"}, `AlertDialogConfirm`{lang="ts-type"} | A [Button](/docs/components/button), with its props, labelled Cancel and Continue unless given a label. `AlertDialogConfirm` closes with the `value` `confirm`. Put Cancel first. |
 | `AlertDialogTitle`{lang="ts-type"}, `AlertDialogDescription`{lang="ts-type"} | An `h2` and a `p`, or the element `as` names. |

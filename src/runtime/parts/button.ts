@@ -7,12 +7,12 @@ import { styledParts } from '../utils/parts'
 
 /**
  * The parts of Button with the classes of its theme, to arrange its DOM yourself.
- * `ButtonRoot` is UI SDK's button and takes the variants (`color`, `variant`, `size`, `block`, `square`,
+ * `Button` is UI SDK's button and takes the variants (`color`, `variant`, `size`, `block`, `square`,
  * `leading`, `trailing`, `loading`, `active`), `ui` and `class`. Like `UButton`, it takes its size from
  * the FieldGroup around it. It has no link of its own: render one through its `#render` slot.
  */
 export const {
-  root: ButtonRoot,
+  root: Button,
   label: ButtonLabel,
   leadingIcon: ButtonLeadingIcon,
   leadingAvatar: ButtonLeadingAvatar,

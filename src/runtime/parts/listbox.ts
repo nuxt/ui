@@ -6,13 +6,13 @@ import { fieldVariants, styledParts } from '../utils/parts'
 
 /**
  * The parts of Listbox with the classes of its theme, to arrange its DOM yourself.
- * `ListboxRoot` is the `role="listbox"` element and takes the variants (`color`, `size`, `highlight`), `ui` and `class`.
+ * `Listbox` is the `role="listbox"` element and takes the variants (`color`, `size`, `highlight`), `ui` and `class`.
  * Like `UListbox`, it takes its size, its error color and its highlight from the Field around it.
- * Each part is UI SDK's, with the same props, slots and events. A part must sit inside `ListboxRoot`, so the empty
+ * Each part is UI SDK's, with the same props, slots and events. A part must sit inside `Listbox`, so the empty
  * and loading messages of `UListbox`, which sit beside the list, are not parts: render your own next to it.
  */
 export const {
-  root: ListboxRoot,
+  root: Listbox,
   group: ListboxGroup,
   groupLabel: ListboxGroupLabel,
   separator: ListboxSeparator,
