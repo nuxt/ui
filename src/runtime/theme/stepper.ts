@@ -22,13 +22,13 @@ export default defineTheme({
       horizontal: {
         root: 'flex-col',
         container: 'flex justify-center',
-        separator: 'top-[calc(50%-1px)] inset-s-[calc(50%+var(--ui-control-size)/2+6px)] inset-e-[calc(-50%+var(--ui-control-size)/2+6px)] h-0.5',
+        separator: 'top-[calc(50%-(--spacing(0.25)))] inset-s-[calc(50%+var(--ui-control-size)/2+6px)] inset-e-[calc(-50%+var(--ui-control-size)/2+6px)] h-0.5',
         wrapper: 'mt-1'
       },
       vertical: {
         header: 'flex-col gap-4',
         item: 'flex text-start gap-(--ui-control-gap)',
-        separator: 'inset-s-[calc(50%-1px)] top-[calc(var(--ui-control-size)+6px)] -bottom-2.5 w-0.5'
+        separator: 'inset-s-[calc(50%-(--spacing(0.25)))] top-[calc(var(--ui-control-size)+6px)] -bottom-2.5 w-0.5'
       }
     },
 

@@ -246,12 +246,14 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
   const middleware = buildFloatingUIMiddleware(floatingUIOptions)
 
   // The edge of the menu facing its trigger
-  const transformOrigin = (placement: Placement) => {
+  // Floating UI aligns `start` to the right edge in RTL, so the horizontal edges swap there
+  const opposites: Record<string, string> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }
+  const transformOrigin = (placement: Placement, rtl: boolean) => {
     const [side, align] = placement.split('-') as [string, string | undefined]
-    const opposite = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }[side]
     const vertical = side === 'top' || side === 'bottom'
-    const cross = align === 'start' ? (vertical ? 'left' : 'top') : align === 'end' ? (vertical ? 'right' : 'bottom') : 'center'
-    return vertical ? `${cross} ${opposite}` : `${opposite} ${cross}`
+    const [start, end] = vertical ? (rtl ? ['right', 'left'] : ['left', 'right']) : ['top', 'bottom']
+    const cross = align === 'start' ? start : align === 'end' ? end : 'center'
+    return vertical ? `${cross} ${opposites[side]}` : `${opposites[side]} ${cross}`
   }
 
   // Helper function to update menu position using floating-ui
@@ -276,7 +278,7 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
       el.style.left = '0'
       el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`
       // Scale from the side the menu opens on, like Reka's popper content
-      el.style.setProperty('--ui-editor-menu-transform-origin', transformOrigin(placement))
+      el.style.setProperty('--ui-editor-menu-transform-origin', transformOrigin(placement, getComputedStyle(el).direction === 'rtl'))
     })
   }
 
