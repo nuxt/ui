@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Jelszó megjelenítése',
       submit: 'Folytatás'
     },
+    autocomplete: {
+      clear: 'Törlés',
+      loading: 'Betöltés',
+      noData: 'Nincs adat',
+      noMatch: 'Nincs találat',
+      results: '{count} találat',
+      trigger: 'Lehetőségek megjelenítése'
+    },
     banner: {
       close: 'Bezárás'
     },

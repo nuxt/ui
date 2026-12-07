@@ -39,7 +39,7 @@ props:
 ---
 ::
 
-The value is an option of the list. The text in the input is only a query: choosing an item writes its label in the input, and closing the list without choosing restores the label of the value. Nothing selected is `null`.
+The value is an option of the list. The text in the input is only a query: choosing an item writes its label in the input, and closing the list without choosing restores the label of the value. Nothing selected is `null`. To keep any text the user types, with the list as suggestions, use an [Autocomplete](/docs/components/autocomplete).
 
 ::tip
 Use this over an [`Input`](/docs/components/input) to take advantage of UI SDK's [`Combobox`](https://ui-sdk.dev/docs/vue/components/combobox) component, which filters the list, moves the highlight with the keyboard and submits the value with a form.

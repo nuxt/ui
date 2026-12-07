@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Vis passord',
       submit: 'Fortsett'
     },
+    autocomplete: {
+      clear: 'Tøm',
+      loading: 'Laster inn',
+      noData: 'Ingen data',
+      noMatch: 'Ingen samsvarende data',
+      results: '{count} resultater',
+      trigger: 'Vis alternativer'
+    },
     banner: {
       close: 'Lukk'
     },

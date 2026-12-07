@@ -73,6 +73,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   accordion?: Partial<ComponentTypes.AccordionProps>
   alert?: Partial<ComponentTypes.AlertProps>
   authForm?: Partial<ComponentTypes.AuthFormProps>
+  autocomplete?: Partial<ComponentTypes.AutocompleteProps>
   avatar?: Partial<ComponentTypes.AvatarProps>
   avatarGroup?: Partial<ComponentTypes.AvatarGroupProps>
   badge?: Partial<ComponentTypes.BadgeProps>

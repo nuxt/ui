@@ -58,6 +58,10 @@
       "types": "./dist/runtime/parts/accordion.d.ts",
       "import": "./dist/runtime/parts/accordion.js"
     },
+    "./autocomplete": {
+      "types": "./dist/runtime/parts/autocomplete.d.ts",
+      "import": "./dist/runtime/parts/autocomplete.js"
+    },
     "./button": {
       "types": "./dist/runtime/parts/button.d.ts",
       "import": "./dist/runtime/parts/button.js"
@@ -144,6 +148,9 @@
       ],
       "accordion": [
         "./dist/runtime/parts/accordion.d.ts"
+      ],
+      "autocomplete": [
+        "./dist/runtime/parts/autocomplete.d.ts"
       ],
       "button": [
         "./dist/runtime/parts/button.d.ts"

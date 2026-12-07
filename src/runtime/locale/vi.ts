@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Hiển thị mật khẩu',
       submit: 'Tiếp tục'
     },
+    autocomplete: {
+      clear: 'Xóa',
+      loading: 'Đang tải',
+      noData: 'Không có dữ liệu',
+      noMatch: 'Không có kết quả phù hợp',
+      results: '{count} kết quả',
+      trigger: 'Hiển thị tùy chọn'
+    },
     banner: {
       close: 'Đóng'
     },

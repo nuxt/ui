@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Tampilkan kata sandi',
       submit: 'Lanjutkan'
     },
+    autocomplete: {
+      clear: 'Hapus',
+      loading: 'Memuat',
+      noData: 'Tidak ada data',
+      noMatch: 'Tidak ada data yang cocok',
+      results: '{count} hasil',
+      trigger: 'Tampilkan opsi'
+    },
     banner: {
       close: 'Tutup'
     },

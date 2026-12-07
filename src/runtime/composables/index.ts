@@ -1,4 +1,5 @@
 export * from './createAccordionController'
+export * from './createAutocompleteController'
 export * from './createComboboxController'
 export * from './createDialogController'
 export * from './createListboxController'

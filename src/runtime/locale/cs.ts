@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Zobrazit heslo',
       submit: 'Pokračovat'
     },
+    autocomplete: {
+      clear: 'Vymazat',
+      loading: 'Načítání',
+      noData: 'Žádná data',
+      noMatch: 'Žádná shoda',
+      results: 'Výsledky: {count}',
+      trigger: 'Zobrazit možnosti'
+    },
     banner: {
       close: 'Zavřít'
     },

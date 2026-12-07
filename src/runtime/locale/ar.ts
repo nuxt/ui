@@ -14,6 +14,14 @@ export default defineLocale<Messages>({
       showPassword: 'إظهار كلمة المرور',
       submit: 'متابعة'
     },
+    autocomplete: {
+      clear: 'مسح',
+      loading: 'جارٍ التحميل',
+      noData: 'لا توجد بيانات',
+      noMatch: 'لا توجد نتائج مطابقة',
+      results: '{count} نتيجة',
+      trigger: 'إظهار الخيارات'
+    },
     banner: {
       close: 'إغلاق'
     },

@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Shfaq fjalëkalimin',
       submit: 'Vazhdo'
     },
+    autocomplete: {
+      clear: 'Pastro',
+      loading: 'Po ngarkohet',
+      noData: 'Nuk ka të dhëna',
+      noMatch: 'Nuk ka të dhëna që përputhen',
+      results: '{count} rezultate',
+      trigger: 'Shfaq opsionet'
+    },
     banner: {
       close: 'Mbyll'
     },

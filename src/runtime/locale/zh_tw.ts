@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: '顯示密碼',
       submit: '繼續'
     },
+    autocomplete: {
+      clear: '清除',
+      loading: '載入中',
+      noData: '沒有資料',
+      noMatch: '沒有相符的資料',
+      results: '{count} 個結果',
+      trigger: '顯示選項'
+    },
     banner: {
       close: '關閉'
     },

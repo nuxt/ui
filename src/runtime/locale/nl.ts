@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Wachtwoord tonen',
       submit: 'Doorgaan'
     },
+    autocomplete: {
+      clear: 'Wissen',
+      loading: 'Laden',
+      noData: 'Geen gegevens',
+      noMatch: 'Geen overeenkomende gegevens',
+      results: '{count} resultaten',
+      trigger: 'Opties tonen'
+    },
     banner: {
       close: 'Sluiten'
     },

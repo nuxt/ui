@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Sýna lykilorð',
       submit: 'Áfram'
     },
+    autocomplete: {
+      clear: 'Hreinsa',
+      loading: 'Hleður',
+      noData: 'Engin gögn',
+      noMatch: 'Engin gögn fundust',
+      results: 'Niðurstöður: {count}',
+      trigger: 'Sýna valkosti'
+    },
     banner: {
       close: 'Loka'
     },

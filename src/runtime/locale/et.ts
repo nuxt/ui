@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Näita parooli',
       submit: 'Jätka'
     },
+    autocomplete: {
+      clear: 'Tühjenda',
+      loading: 'Laadimine',
+      noData: 'Pole andmeid',
+      noMatch: 'Pole vastavaid andmeid',
+      results: '{count} tulemust',
+      trigger: 'Kuva valikud'
+    },
     banner: {
       close: 'Sulge'
     },

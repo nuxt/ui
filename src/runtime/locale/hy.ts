@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Ցույց տալ գաղտնաբառը',
       submit: 'Շարունակել'
     },
+    autocomplete: {
+      clear: 'Մաքրել',
+      loading: 'Բեռնում',
+      noData: 'Տվյալներ չկան',
+      noMatch: 'Համընկնումներ չեն գտնվել',
+      results: '{count} արդյունք',
+      trigger: 'Ցույց տալ տարբերակները'
+    },
     banner: {
       close: 'Փակել'
     },

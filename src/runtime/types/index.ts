@@ -1,6 +1,7 @@
 export * from '../components/Accordion.vue'
 export * from '../components/Alert.vue'
 export * from '../components/AuthForm.vue'
+export * from '../components/Autocomplete.vue'
 export * from '../components/Avatar.vue'
 export * from '../components/AvatarGroup.vue'
 export * from '../components/Badge.vue'

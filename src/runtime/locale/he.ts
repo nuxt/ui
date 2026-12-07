@@ -14,6 +14,14 @@ export default defineLocale<Messages>({
       showPassword: 'הצג סיסמה',
       submit: 'המשך'
     },
+    autocomplete: {
+      clear: 'ניקוי',
+      loading: 'טוען',
+      noData: 'אין נתונים',
+      noMatch: 'לא נמצאה התאמה',
+      results: '{count} תוצאות',
+      trigger: 'הצגת אפשרויות'
+    },
     banner: {
       close: 'סגור'
     },

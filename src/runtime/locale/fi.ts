@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Näytä salasana',
       submit: 'Jatka'
     },
+    autocomplete: {
+      clear: 'Tyhjennä',
+      loading: 'Ladataan',
+      noData: 'Ei tietoja',
+      noMatch: 'Ei vastaavia tietoja',
+      results: '{count} tulosta',
+      trigger: 'Näytä vaihtoehdot'
+    },
     banner: {
       close: 'Sulje'
     },

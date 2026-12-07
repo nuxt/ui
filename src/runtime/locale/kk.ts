@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Құпия сөзді көрсету',
       submit: 'Жалғастыру'
     },
+    autocomplete: {
+      clear: 'Тазалау',
+      loading: 'Жүктелуде',
+      noData: 'Деректер жоқ',
+      noMatch: 'Сәйкес келетін деректер жоқ',
+      results: '{count} нәтиже',
+      trigger: 'Нұсқаларды көрсету'
+    },
     banner: {
       close: 'Жабу'
     },

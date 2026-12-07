@@ -14,6 +14,14 @@ export default defineLocale<Messages>({
       showPassword: 'پیشاندانی تێپەڕەوشە',
       submit: 'بەردەوام بە'
     },
+    autocomplete: {
+      clear: 'سڕینەوە',
+      loading: 'بارکردن',
+      noData: 'هیچ داتایەک نییە',
+      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
+      results: '{count} ئەنجام',
+      trigger: 'پیشاندانی هەڵبژاردەکان'
+    },
     banner: {
       close: 'داخستن'
     },

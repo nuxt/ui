@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Rodyti slaptažodį',
       submit: 'Tęsti'
     },
+    autocomplete: {
+      clear: 'Išvalyti',
+      loading: 'Įkeliama',
+      noData: 'Nėra duomenų',
+      noMatch: 'Nėra atitinkančių duomenų',
+      results: 'Rezultatai: {count}',
+      trigger: 'Rodyti parinktis'
+    },
     banner: {
       close: 'Uždaryti'
     },

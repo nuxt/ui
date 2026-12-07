@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Vis adgangskode',
       submit: 'Fortsæt'
     },
+    autocomplete: {
+      clear: 'Ryd',
+      loading: 'Indlæser',
+      noData: 'Ingen data',
+      noMatch: 'Ingen matchende data',
+      results: '{count} resultater',
+      trigger: 'Vis muligheder'
+    },
     banner: {
       close: 'Luk'
     },

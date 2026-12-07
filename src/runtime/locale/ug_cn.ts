@@ -14,6 +14,14 @@ export default defineLocale<Messages>({
       showPassword: 'پارولنى كۆرسىتىش',
       submit: 'دەۋام قىلىش'
     },
+    autocomplete: {
+      clear: 'تازىلاش',
+      loading: 'يۈكلىنىۋاتىدۇ',
+      noData: 'سانلىق مەلۇمات يوق',
+      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
+      results: '{count} نەتىجە',
+      trigger: 'تاللانمىلارنى كۆرسىتىش'
+    },
     banner: {
       close: 'تاقاش'
     },

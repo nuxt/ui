@@ -4,6 +4,7 @@ const components = [
   'accordion',
   'alert',
   'auth-form',
+  'autocomplete',
   'avatar',
   'badge',
   'banner',

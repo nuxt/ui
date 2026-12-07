@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Сырсөздү көрсөтүү',
       submit: 'Улантуу'
     },
+    autocomplete: {
+      clear: 'Тазалоо',
+      loading: 'Жүктөлүүдө',
+      noData: 'Маалымат жок',
+      noMatch: 'Эч нерсе табылган жок',
+      results: '{count} жыйынтык',
+      trigger: 'Варианттарды көрсөтүү'
+    },
     banner: {
       close: 'Жабуу'
     },

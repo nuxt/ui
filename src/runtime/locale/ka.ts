@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'პაროლის ჩვენება',
       submit: 'გაგრძელება'
     },
+    autocomplete: {
+      clear: 'გასუფთავება',
+      loading: 'Იტვირთება',
+      noData: 'მონაცემები არ არის',
+      noMatch: 'შესატყვისი მონაცემები არ არის',
+      results: '{count} შედეგი',
+      trigger: 'ვარიანტების ჩვენება'
+    },
     banner: {
       close: 'დახურვა'
     },

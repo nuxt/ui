@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Нууц үгийг харуулах',
       submit: 'Үргэлжлүүлэх'
     },
+    autocomplete: {
+      clear: 'Цэвэрлэх',
+      loading: 'Ачаалж байна',
+      noData: 'Мэдээлэл байхгүй',
+      noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      results: '{count} үр дүн',
+      trigger: 'Сонголтуудыг харуулах'
+    },
     banner: {
       close: 'Хаах'
     },

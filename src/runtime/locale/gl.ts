@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Amosar contrasinal',
       submit: 'Continuar'
     },
+    autocomplete: {
+      clear: 'Borrar',
+      loading: 'Cargando',
+      noData: 'Sen datos',
+      noMatch: 'Non hai datos coincidentes',
+      results: '{count} resultados',
+      trigger: 'Amosar opcións'
+    },
     banner: {
       close: 'Pechar'
     },

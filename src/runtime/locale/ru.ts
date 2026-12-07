@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Показать пароль',
       submit: 'Продолжить'
     },
+    autocomplete: {
+      clear: 'Очистить',
+      loading: 'Загрузка',
+      noData: 'Нет данных',
+      noMatch: 'Совпадений не найдено',
+      results: 'Результатов: {count}',
+      trigger: 'Показать варианты'
+    },
     banner: {
       close: 'Закрыть'
     },

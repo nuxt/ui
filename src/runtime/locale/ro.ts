@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Arată parola',
       submit: 'Continuă'
     },
+    autocomplete: {
+      clear: 'Șterge',
+      loading: 'Se încarcă',
+      noData: 'Nu există date',
+      noMatch: 'Nu există date corespunzătoare',
+      results: 'Rezultate: {count}',
+      trigger: 'Afișează opțiunile'
+    },
     banner: {
       close: 'Închide'
     },

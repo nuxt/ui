@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'ສະແດງລະຫັດຜ່ານ',
       submit: 'ດຳເນີນການຕໍ່'
     },
+    autocomplete: {
+      clear: 'ລ້າງ',
+      loading: 'ກຳລັງໂຫຼດ',
+      noData: 'ບໍ່ມີຂໍ້ມູນ',
+      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
+      results: 'ຜົນໄດ້ຮັບ {count}',
+      trigger: 'ສະແດງຕົວເລືອກ'
+    },
     banner: {
       close: 'ປິດ'
     },

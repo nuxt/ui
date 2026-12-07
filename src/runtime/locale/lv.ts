@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Rādīt paroli',
       submit: 'Turpināt'
     },
+    autocomplete: {
+      clear: 'Notīrīt',
+      loading: 'Ielādē',
+      noData: 'Nav datu',
+      noMatch: 'Nav atbilstošu datu',
+      results: 'Rezultāti: {count}',
+      trigger: 'Rādīt opcijas'
+    },
     banner: {
       close: 'Aizvērt'
     },

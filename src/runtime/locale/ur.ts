@@ -14,6 +14,14 @@ export default defineLocale<Messages>({
       showPassword: 'پاس ورڈ دکھائیں',
       submit: 'جاری رکھیں'
     },
+    autocomplete: {
+      clear: 'صاف کریں',
+      loading: 'لوڈ ہو رہا ہے',
+      noData: 'کوئی ڈیٹا نہیں',
+      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
+      results: '{count} نتائج',
+      trigger: 'اختیارات دکھائیں'
+    },
     banner: {
       close: 'بند کریں'
     },

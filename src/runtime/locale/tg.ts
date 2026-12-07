@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Намоиши парол',
       submit: 'Идома додан'
     },
+    autocomplete: {
+      clear: 'Тоза кардан',
+      loading: 'Боргирӣ',
+      noData: 'Маълумот нест',
+      noMatch: 'Маълумоти мувофиқ ёфт нашуд',
+      results: '{count} натиҷа',
+      trigger: 'Нишон додани имконот'
+    },
     banner: {
       close: 'Бастан'
     },

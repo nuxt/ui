@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Εμφάνιση κωδικού',
       submit: 'Συνέχεια'
     },
+    autocomplete: {
+      clear: 'Εκκαθάριση',
+      loading: 'Φόρτωση',
+      noData: 'Δεν υπάρχουν δεδομένα',
+      noMatch: 'Δεν βρέθηκαν δεδομένα',
+      results: '{count} αποτελέσματα',
+      trigger: 'Εμφάνιση επιλογών'
+    },
     banner: {
       close: 'Κλείσιμο'
     },

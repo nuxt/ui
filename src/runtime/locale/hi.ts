@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'पासवर्ड दिखाएं',
       submit: 'जारी रखें'
     },
+    autocomplete: {
+      clear: 'साफ़ करें',
+      loading: 'लोड हो रहा है',
+      noData: 'कोई डेटा नहीं',
+      noMatch: 'कोई मेल खाता डेटा नहीं',
+      results: '{count} परिणाम',
+      trigger: 'विकल्प दिखाएं'
+    },
     banner: {
       close: 'बंद करें'
     },

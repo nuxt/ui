@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Tunjukkan kata laluan',
       submit: 'Teruskan'
     },
+    autocomplete: {
+      clear: 'Kosongkan',
+      loading: 'Memuatkan',
+      noData: 'Tiada data',
+      noMatch: 'Tiada data yang sepadan',
+      results: '{count} keputusan',
+      trigger: 'Tunjukkan pilihan'
+    },
     banner: {
       close: 'Tutup'
     },

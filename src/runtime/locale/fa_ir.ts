@@ -14,6 +14,14 @@ export default defineLocale<Messages>({
       showPassword: 'نمایش رمز عبور',
       submit: 'ادامه'
     },
+    autocomplete: {
+      clear: 'پاک کردن',
+      loading: 'در حال بارگذاری',
+      noData: 'داده‌ای موجود نیست',
+      noMatch: 'داده‌ای یافت نشد',
+      results: '{count} نتیجه',
+      trigger: 'نمایش گزینه‌ها'
+    },
     banner: {
       close: 'بستن'
     },

@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Pasahitza erakutsi',
       submit: 'Jarraitu'
     },
+    autocomplete: {
+      clear: 'Garbitu',
+      loading: 'Kargatzen',
+      noData: 'Daturik gabe',
+      noMatch: 'Ez da datu bat ere aurkitu',
+      results: '{count} emaitza',
+      trigger: 'Erakutsi aukerak'
+    },
     banner: {
       close: 'Itxi'
     },

@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: 'Prikaži geslo',
       submit: 'Nadaljuj'
     },
+    autocomplete: {
+      clear: 'Počisti',
+      loading: 'Nalaganje',
+      noData: 'Ni podatkov',
+      noMatch: 'Ni ujemanj',
+      results: 'Rezultati: {count}',
+      trigger: 'Prikaži možnosti'
+    },
     banner: {
       close: 'Zapri'
     },

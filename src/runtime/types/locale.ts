@@ -7,6 +7,14 @@ export type Messages = {
     showPassword: string
     submit: string
   }
+  autocomplete: {
+    clear: string
+    loading: string
+    noData: string
+    noMatch: string
+    results: string
+    trigger: string
+  }
   banner: {
     close: string
   }

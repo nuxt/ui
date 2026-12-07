@@ -13,6 +13,14 @@ export default defineLocale<Messages>({
       showPassword: '显示密码',
       submit: '继续'
     },
+    autocomplete: {
+      clear: '清除',
+      loading: '加载中',
+      noData: '没有数据',
+      noMatch: '没有匹配的数据',
+      results: '{count} 个结果',
+      trigger: '显示选项'
+    },
     banner: {
       close: '关闭'
     },
