@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'იფიქრა',
       thoughtFor: '{duration} ფიქრობდა'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'ბნელი',
       light: 'ნათელი',

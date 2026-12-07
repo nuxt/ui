@@ -213,9 +213,9 @@ describe('Popover', () => {
         attachTo: document.body
       })
 
-      // The trigger binds to the root of the control
-      wrapper.find('[data-slot="popover-trigger"]').element.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse', bubbles: true }))
-      wrapper.find('[data-slot="popover-trigger"]').element.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }))
+      // The trigger binds to the root of the control, a field that keeps its own `data-slot`
+      wrapper.find('[data-slot="field"]').element.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse', bubbles: true }))
+      wrapper.find('[data-slot="field"]').element.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }))
 
       await vi.waitFor(() => expect(wrapper.find('[data-slot="popover-content"]').exists()).toBe(true))
       wrapper.unmount()

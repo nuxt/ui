@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Gondolkodott',
       thoughtFor: '{duration} gondolkodott'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Sötét',
       light: 'Világos',

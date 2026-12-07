@@ -6,9 +6,9 @@ keywords:
   - multi select
   - checklist
 links:
-  - label: CheckboxGroup
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/checkbox#group-root
+  - label: Checkbox
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/checkbox
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/CheckboxGroup.vue
@@ -17,7 +17,7 @@ links:
 
 ## Usage
 
-Use the `v-model` directive to control the value of the CheckboxGroup or the `default-value` prop to set the initial value when you do not need to control its state.
+Use the `v-model` directive to control the value of the CheckboxGroup or the `default-value` prop to set the initial value when you do not need to control its state. The value is an array of strings, in the order the items were checked.
 
 ::component-code
 ---
@@ -40,7 +40,7 @@ props:
 
 ### Items
 
-Use the `items` prop as an array of strings or numbers:
+Use the `items` prop as an array of strings, each one its label and its value:
 
 ::component-code
 ---
@@ -65,11 +65,11 @@ You can also pass an array of objects with the following properties:
 
 - `label?: string`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
-- [`value?: string`{lang="ts-type"}](#value-key)
+- `value?: string`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
 - [`icon?: string`{lang="ts-type"}](#indicator)
 - `class?: any`{lang="ts-type"}
-- `ui?: { item?: ClassNameValue, container?: ClassNameValue, base?: ClassNameValue, 'indicator'?: ClassNameValue, icon?: ClassNameValue, wrapper?: ClassNameValue, label?: ClassNameValue, description?: ClassNameValue }`{lang="ts-type"}
+- `ui?: { item?: ClassNameValue, container?: ClassNameValue, checkbox?: ClassNameValue, indicator?: ClassNameValue, icon?: ClassNameValue, wrapper?: ClassNameValue, label?: ClassNameValue, description?: ClassNameValue }`{lang="ts-type"}
 
 ::component-code
 ---
@@ -98,39 +98,7 @@ props:
 ::
 
 ::caution
-When using objects, you need to reference the `value` property of the object in the `v-model` directive or the `default-value` prop.
-::
-
-### Value Key
-
-You can change the property that is used to set the value by using the `value-key` prop. Defaults to `value`.
-
-::component-code
----
-ignore:
-  - modelValue
-  - items
-  - valueKey
-external:
-  - items
-  - modelValue
-externalTypes:
-  - CheckboxGroupItem[]
-props:
-  modelValue:
-    - 'light'
-  valueKey: 'id'
-  items:
-    - label: 'System'
-      description: 'Matches your device settings.'
-      id: 'system'
-    - label: 'Light'
-      description: 'Always uses the light theme.'
-      id: 'light'
-    - label: 'Dark'
-      description: 'Always uses the dark theme.'
-      id: 'dark'
----
+When using objects, you need to reference the `value` property of the object in the `v-model` directive or the `default-value` prop. An item without a `value` takes its index as a string.
 ::
 
 ### Legend
@@ -363,9 +331,9 @@ props:
 ---
 ::
 
-### Max :badge{label="4.12+" class="align-text-top"}
+### Select All
 
-Use the `max` prop to limit the number of items that can be checked. Once the limit is reached, the unchecked items can't be checked anymore.
+Use the `select-all` prop to render a first checkbox that checks or unchecks every enabled item. It shows mixed while some are checked, and submits nothing itself. Pass an object to set its `label` and `description`.
 
 ::component-code
 ---
@@ -376,15 +344,82 @@ ignore:
 external:
   - items
 props:
-  max: 2
+  selectAll: true
   defaultValue:
     - 'System'
-    - 'Light'
   items:
     - 'System'
     - 'Light'
     - 'Dark'
 ---
+::
+
+### Read Only
+
+Use the `read-only` prop to stop changes while keeping the checkboxes focusable and submitted.
+
+::component-code
+---
+prettier: true
+ignore:
+  - defaultValue
+  - items
+external:
+  - items
+props:
+  readOnly: true
+  defaultValue:
+    - 'System'
+  items:
+    - 'System'
+    - 'Light'
+    - 'Dark'
+---
+::
+
+## Examples
+
+### Cancel a change
+
+The `value-change` event receives the new value and its `details`. Call `details.cancel()` to reject the change, `v-model` then keeps its value.
+
+:component-example{name="checkbox-group-value-change-example"}
+
+### Within a form
+
+Set `name` to include the CheckboxGroup in a native form. Each checked item submits its `value` under that name.
+
+::component-example
+---
+collapse: true
+name: 'checkbox-group-form-example'
+---
+::
+
+### With custom fields
+
+Type the items with `CheckboxGroupItem<{ ... }>`{lang="ts-type"} to add your own fields. They reach the `label` and `description` slots typed.
+
+::component-example
+---
+collapse: true
+name: 'checkbox-group-custom-fields-example'
+---
+::
+
+### With a controller
+
+Every CheckboxGroup has a controller, exposed through a template ref, to set its value or move focus to it from anywhere. `setValue()` runs `value-change` like a press, and returns `false` when the change is canceled.
+
+::component-example
+---
+collapse: true
+name: 'checkbox-group-expose-example'
+---
+::
+
+::tip
+You can also pass your own `createCheckboxGroupController()` to the `controller` prop, to share it.
 ::
 
 ## API
@@ -400,6 +435,23 @@ props:
 ### Emits
 
 :component-emits
+
+The `value-change` event receives the new value and its `details`: the `reason`, the DOM `event`, the `source` and a `cancel()` function.
+
+| Reason | When |
+| ---- | ---- |
+| `item-press`{lang="ts-type"} | A checkbox or its label was pressed, or :kbd{value="space"} was pressed. |
+| `reset`{lang="ts-type"} | A form reset. |
+| `restore`{lang="ts-type"} | The browser restored the state, like after going back. |
+| `imperative`{lang="ts-type"} | The controller. |
+
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `CheckboxGroupController`{lang="ts-type"}, with `setValue(value)`, `getValue()` and `focus()` |
 
 ## Theme
 

@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Pentsatu du',
       thoughtFor: '{duration} pentsatu du'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Iluna',
       light: 'Argia',

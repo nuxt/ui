@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Ajatteli',
       thoughtFor: 'Ajatteli {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Tumma',
       light: 'Vaalea',

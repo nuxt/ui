@@ -72,6 +72,9 @@ export default defineLocale<Messages>({
       thought: 'بیری کردەوە',
       thoughtFor: 'بە ماوەی {duration} بیری کردەوە'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'تاریک',
       light: 'ڕووناک',

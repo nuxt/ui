@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Mendoi',
       thoughtFor: 'Mendoi për {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'I errët',
       light: 'I ndritshëm',

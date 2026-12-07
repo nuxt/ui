@@ -37,14 +37,14 @@ describe('Tooltip', () => {
   it.each([
     ['Checkbox', Checkbox],
     ['Switch', Switch]
-  ])('opens when hovering the %s label', async (name, component) => {
+  ])('opens when hovering the %s label', async (_name, component) => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(Tooltip, { text: 'Help', delay: 0 }, {
         default: () => h(component as Component, { label: 'Accept terms' })
       })
     }), { attachTo: document.body })
 
-    await wrapper.find(`[data-slot="${name.toLowerCase()}-label"]`).trigger('pointermove', { pointerType: 'mouse' })
+    await wrapper.find('[data-slot="field-label"]').trigger('pointermove', { pointerType: 'mouse' })
 
     await vi.waitFor(() => expect(wrapper.find('[role="tooltip"]').exists()).toBe(true))
     wrapper.unmount()

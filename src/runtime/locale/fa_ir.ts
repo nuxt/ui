@@ -72,6 +72,9 @@ export default defineLocale<Messages>({
       thought: 'فکر کرد',
       thoughtFor: 'به مدت {duration} فکر کرد'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'تیره',
       light: 'روشن',

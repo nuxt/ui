@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'ভেবেছে',
       thoughtFor: '{duration} ভেবেছে'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'গাঢ়',
       light: 'হালকা',

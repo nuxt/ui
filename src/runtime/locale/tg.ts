@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Фикр кард',
       thoughtFor: '{duration} фикр кард'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Торик',
       light: 'Рӯшно',

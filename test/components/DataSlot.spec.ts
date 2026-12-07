@@ -72,12 +72,22 @@ const entries = [...Object.entries(modules).map(([path, component]) => [path.spl
 // Components on UI SDK parts, which own their `data-slot`: the caller's attributes go to a part, not the root.
 const partOwned: Record<string, string> = {
   Accordion: 'the root is UI SDK\'s Accordion part, `data-slot="accordion"`',
+  Checkbox: 'the root is UI SDK\'s Field part, `data-slot="field"`, attributes land on the checkbox',
+  CheckboxGroup: 'the root is UI SDK\'s CheckboxGroup part, `data-slot="checkbox-group"`',
+  RadioGroup: 'the root is UI SDK\'s RadioGroup part, `data-slot="radio-group"`',
+  Switch: 'the root is UI SDK\'s Field part, `data-slot="field"`, attributes land on the switch',
   Select: 'attributes land on the trigger, `class` on the root',
   Combobox: 'attributes land on the input, `class` on the root',
   Autocomplete: 'attributes land on the input, `class` on the root',
   Button: 'the root is UI SDK\'s Button part, `data-slot="button"`',
   Tabs: 'the root is UI SDK\'s Tabs part, `data-slot="tabs"`',
   Listbox: 'the root is UI SDK\'s Listbox part, `data-slot="listbox"`'
+}
+
+// Components whose root is UI SDK's Field part, which names it `field`.
+const fieldRoot: Record<string, string> = {
+  Checkbox: 'the checkbox and its label in a Field',
+  Switch: 'the switch and its label in a Field'
 }
 
 // Components whose root is a `UButton`, so a UI SDK part names it `button`.
@@ -103,7 +113,7 @@ describe('data-slot', () => {
 
   // Left to itself, the outermost element is named after the component:
   // `data-slot="card"`, the hook a stylesheet targets it by.
-  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot)))('%s names its root after the component', async (name, component) => {
+  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot) && !(name in fieldRoot)))('%s names its root after the component', async (name, component) => {
     const wrapper = await mountSuspended(component, options[name])
 
     expect(wrapper.html().match(/<[a-z][^>]*>/i)?.[0]).toContain(`data-slot="${namespaces[name]}"`)

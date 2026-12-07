@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Бодсон',
       thoughtFor: '{duration} бодсон'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Хар',
       light: 'Цагаан',

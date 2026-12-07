@@ -72,6 +72,9 @@ export default defineLocale<Messages>({
       thought: 'سوچا',
       thoughtFor: '{duration} سوچا'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'تاریک',
       light: 'روشن',

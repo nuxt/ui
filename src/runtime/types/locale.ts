@@ -60,6 +60,9 @@ export type Messages = {
     reload: string
     stop: string
   }
+  checkboxGroup: {
+    selectAll: string
+  }
   colorMode: {
     dark: string
     light: string

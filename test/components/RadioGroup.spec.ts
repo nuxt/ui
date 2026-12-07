@@ -3,10 +3,12 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import RadioGroup from '../../src/runtime/components/RadioGroup.vue'
+import type { RadioGroupItem } from '../../src/runtime/components/RadioGroup.vue'
 import theme from '#build/ui/radio-group'
 import { flushPromises, mount } from '@vue/test-utils'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
+import { createRadioGroupController } from '@ui-sdk/vue/radio'
 
 describe('RadioGroup', () => {
   const sizes = Object.keys(theme.variants.size) as any
@@ -23,12 +25,14 @@ describe('RadioGroup', () => {
 
   renderEach(RadioGroup, [
     ['with items', { props }],
+    ['with string items', { props: { items: ['Option 1', 'Option 2'] } }],
+    ['with items without value', { props: { items: [{ label: 'Option 1' }, { label: 'Option 2' }], defaultValue: '0' } }],
     ['with modelValue', { props: { ...props, modelValue: '1' } }],
     ['with defaultValue', { props: { ...props, defaultValue: '1' } }],
-    ['with valueKey', { props: { ...props, valueKey: 'label', defaultValue: 'Option 1' } }],
-    ['with labelKey', { props: { ...props, labelKey: 'value' } }],
-    ['with descriptionKey', { props: { ...props, descriptionKey: 'value' } }],
+    ['with name', { props: { ...props, name: 'name', defaultValue: '1' } }],
     ['with disabled', { props: { ...props, disabled: true } }],
+    ['with disabled item', { props: { items: [items[0], { ...items[1], disabled: true }] } }],
+    ['with readOnly', { props: { ...props, readOnly: true, defaultValue: '1' } }],
     ['with description', { props: { items: items.map((opt, count) => ({ ...opt, description: `Description ${count}` })) } }],
     ['with icon', { props: { items: items.map(opt => ({ ...opt, icon: 'i-lucide-rocket' })), indicator: 'hidden' } }],
     ['with icon card', { props: { items: items.map(opt => ({ ...opt, icon: 'i-lucide-rocket' })), indicator: 'hidden', variant: 'card', defaultValue: '1' } }],
@@ -47,9 +51,9 @@ describe('RadioGroup', () => {
     ['with class', { props: { ...props, class: 'absolute' } }],
     ['with ui', { props: { ...props, ui: { wrapper: 'ms-4' } } }],
     // Slots
-    ['with legend slot', { props, slots: { label: () => 'Legend slot' } }],
+    ['with legend slot', { props, slots: { legend: () => 'Legend slot' } }],
     ['with label slot', { props, slots: { label: () => 'Label slot' } }],
-    ['with description slot', { props, slots: { label: () => 'Description slot' } }]
+    ['with description slot', { props, slots: { description: () => 'Description slot' } }]
   ])
 
   it('passes accessibility tests', async () => {
@@ -89,22 +93,88 @@ describe('RadioGroup', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
-  describe('emits', () => {
-    test('update:modelValue event', async () => {
-      const wrapper = mount(RadioGroup, { props: { items: ['Option 1', 'Option 2'] } })
-      const input = wrapper.findComponent({ name: 'RadioGroupRoot' })
-      await input.setValue('Option 1')
+  it('labels each radio with a `<label>` tied to it in every variant', async () => {
+    for (const variant of variants) {
+      const wrapper = await mountSuspended(RadioGroup, { props: { items, modelValue: '1', variant } })
+      const label = wrapper.find('[data-slot="field-label"]')
 
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [['Option 1']] })
+      expect(label.element.tagName).toBe('LABEL')
+      expect(label.attributes('for')).toBe(wrapper.find('[data-slot="radio"]').attributes('id'))
+    }
+  })
+
+  it('passes the item and the value to the label slot', async () => {
+    const wrapper = await mountSuspended(RadioGroup, {
+      props: { items: [{ value: 'a', label: 'A', price: '$1' }] as RadioGroupItem<{ price: string }>[], modelValue: 'a' },
+      slots: { label: ({ item, modelValue }: any) => `${item.label} ${item.price} ${modelValue}` }
+    })
+    expect(wrapper.find('[data-slot="field-label"]').text()).toBe('A $1 a')
+  })
+
+  describe('emits', () => {
+    test('update:modelValue, valueChange and change on click', async () => {
+      const wrapper = mount(RadioGroup, { props: { items: ['Option 1', 'Option 2'] } })
+      await wrapper.findAll('[data-slot="radio"]')[1]!.trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['Option 2']])
+      expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'item-press' })
+      expect(wrapper.emitted('change')).toMatchObject([[{ type: 'change' }]])
     })
 
-    test('change event', async () => {
-      const wrapper = mount(RadioGroup, { props: { items: ['Option 1', 'Option 2'] } })
+    test('arrow keys check the next radio and loop', async () => {
+      const wrapper = mount(RadioGroup, { props: { items: ['a', 'b', 'c'], modelValue: 'c' }, attachTo: document.body })
+      const radios = wrapper.findAll('[data-slot="radio"]')
 
-      const input = wrapper.findComponent({ name: 'RadioGroupRoot' })
-      await input.setValue('Option 1')
+      await radios[2]!.trigger('keydown', { key: 'ArrowDown' })
+      expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['a'])
+      expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'list-navigation' })
+      wrapper.unmount()
+    })
 
-      expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
+    test('a disabled item does not change', async () => {
+      const wrapper = mount(RadioGroup, { props: { items: [{ label: 'a', value: 'a', disabled: true }] } })
+      await wrapper.find('[data-slot="radio"]').trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+
+    test('readOnly keeps the value', async () => {
+      const wrapper = mount(RadioGroup, { props: { items: ['a', 'b'], readOnly: true } })
+      await wrapper.find('[data-slot="radio"]').trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+  })
+
+  describe('controller', () => {
+    test('exposes its own controller', async () => {
+      const wrapper = mount(RadioGroup, { props: { items: ['a', 'b'] } })
+      ;(wrapper.vm as any).controller.setValue('b')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['b']])
+    })
+
+    test('uses the controller it is given', async () => {
+      const controller = createRadioGroupController()
+      const wrapper = mount(RadioGroup, { props: { items: ['a', 'b'], controller } })
+      controller.setValue('a')
+      await flushPromises()
+
+      expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'imperative' })
+      expect(controller.getValue()).toBe('a')
+    })
+  })
+
+  describe('native form', () => {
+    test('submits the checked value under its name', async () => {
+      const wrapper = mount({
+        components: { RadioGroup },
+        template: `<form><RadioGroup name="plan" :items="['free', 'pro']" default-value="pro" /></form>`
+      }, { attachTo: document.body })
+
+      expect([...new FormData(wrapper.find('form').element).entries()]).toEqual([['plan', 'pro']])
+      wrapper.unmount()
     })
   })
 
@@ -129,74 +199,31 @@ describe('RadioGroup', () => {
         </UField>
         `
       })
-      const input = wrapper.findComponent({ name: 'RadioGroupRoot' })
+      const radios = wrapper.findAll('[data-slot="radio"]')
       return {
         wrapper,
-        input
+        radios
       }
     }
 
-    test('validate on change works', async () => {
-      const { input, wrapper } = await createForm(['change'])
+    test.each([['change'], ['input']] as const)('validate on %s works', async (event) => {
+      const { radios, wrapper } = await createForm([event])
 
-      input.setValue('Option 1')
+      await radios[0]!.trigger('click')
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      input.setValue('Option 2')
+      await radios[1]!.trigger('click')
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('validate on input works', async () => {
-      const { input, wrapper } = await createForm(['input'])
-
-      input.setValue('Option 1')
-      await flushPromises()
-      expect(wrapper.text()).toContain('Error message')
-
-      input.setValue('Option 2')
-      await flushPromises()
-      expect(wrapper.text()).not.toContain('Error message')
-    })
-
-    test('no label for=... on Field', async () => {
+    test('the group is named by the field label, which points at no control', async () => {
       const { wrapper } = await createForm()
-      const formFieldLabel = wrapper.findAll('label').map(label => label.attributes()).filter(label => !label.for?.includes('Option'))[0]
-      expect(formFieldLabel?.for).toBeUndefined()
-    })
-  })
+      const fieldLabel = wrapper.findAll('label').find(label => label.text() === 'Radio group')!
 
-  // https://github.com/nuxt/ui/issues/6033
-  describe('label element', () => {
-    test('is a <label> in the default (list) variant', async () => {
-      const wrapper = await mountSuspended(RadioGroup, { props: { items, modelValue: '1' } })
-      const label = wrapper.find('[data-slot="radio-group-label"]')
-
-      expect(label.exists()).toBe(true)
-      expect(label.element.tagName).toBe('LABEL')
-      expect(label.attributes('for')).toBeTruthy()
-    })
-
-    test.each(['card', 'table'] as const)('is a <div> in the %s variant', async (variant) => {
-      const wrapper = await mountSuspended(RadioGroup, { props: { items, modelValue: '1', variant } })
-      const label = wrapper.find('[data-slot="radio-group-label"]')
-
-      expect(label.exists()).toBe(true)
-      expect(label.element.tagName).toBe('DIV')
-      expect(label.attributes('for')).toBeUndefined()
-    })
-
-    test('is a <div> in the card variant with custom content', async () => {
-      const wrapper = await mountSuspended(RadioGroup, {
-        props: { items, modelValue: '1', variant: 'card' },
-        slots: { label: '<span data-testid="custom-label">Custom</span>' }
-      })
-      const label = wrapper.find('[data-slot="radio-group-label"]')
-
-      expect(label.element.tagName).toBe('DIV')
-      expect(label.attributes('for')).toBeUndefined()
-      expect(wrapper.find('[data-testid="custom-label"]').exists()).toBe(true)
+      expect(fieldLabel.attributes('for')).toBeUndefined()
+      expect(wrapper.find('[data-slot="radio-group"]').attributes('aria-labelledby')).toBe(fieldLabel.attributes('id'))
     })
   })
 })

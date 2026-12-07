@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Մտածեց',
       thoughtFor: 'Մտածեց {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Մուգ',
       light: 'Լուսավոր',

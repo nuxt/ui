@@ -66,6 +66,9 @@ export default defineLocale<Messages>({
       reload: 'Mēģināt vēlreiz',
       stop: 'Apturēt ģenerēšanu'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Tumšs',
       light: 'Gaišs',

@@ -52,14 +52,14 @@ describe('Table', () => {
 
   const columns: TableColumn<typeof data[number]>[] = [{
     id: 'select',
-    header: ({ table }) => h(UCheckbox<boolean>, {
+    header: ({ table }) => h(UCheckbox, {
       'modelValue': table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
-      'onUpdate:modelValue': value => table.toggleAllPageRowsSelected(!!value),
+      'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
       'label': 'Select all'
     }),
-    cell: ({ row }) => h(UCheckbox<boolean>, {
+    cell: ({ row }) => h(UCheckbox, {
       'modelValue': row.getIsSelected(),
-      'onUpdate:modelValue': value => row.toggleSelected(!!value),
+      'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
       'aria-label': 'Select row'
     }),
     enableSorting: false,

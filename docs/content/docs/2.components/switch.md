@@ -6,8 +6,8 @@ keywords:
   - toggle switch
 links:
   - label: Switch
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/switch
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/switch
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Switch.vue
@@ -28,14 +28,14 @@ props:
 ---
 ::
 
-Use the `default-value` prop to set the initial value when you do not need to control its state.
+Use the `default-checked` prop to set the initial state when you do not need to control it. A form reset returns to it.
 
 ::component-code
 ---
 ignore:
-  - defaultValue
+  - defaultChecked
 props:
-  defaultValue: true
+  defaultChecked: true
 ---
 ::
 
@@ -72,7 +72,7 @@ ignore:
   - label
 props:
   label: Check me
-  description: 'This is a checkbox.'
+  description: 'This is a switch.'
 ---
 ::
 
@@ -85,58 +85,13 @@ Use the `checked-icon` and `unchecked-icon` props to set the icons of the Switch
 prettier: true
 ignore:
   - label
-  - defaultValue
+  - defaultChecked
 props:
   uncheckedIcon: 'i-lucide-x'
   checkedIcon: 'i-lucide-check'
-  defaultValue: true
+  defaultChecked: true
   label: Check me
 ---
-::
-
-### Loading
-
-Use the `loading` prop to show a loading icon on the Switch.
-
-::component-code
----
-ignore:
-  - label
-  - defaultValue
-props:
-  loading: true
-  defaultValue: true
-  label: Check me
----
-::
-
-### Loading Icon
-
-Use the `loading-icon` prop to customize the loading icon. Defaults to `i-lucide-loader-circle`.
-
-::component-code
----
-ignore:
-  - label
-  - defaultValue
-props:
-  loading: true
-  loadingIcon: 'i-lucide-loader'
-  defaultValue: true
-  label: Check me
----
-::
-
-::framework-only
-#nuxt
-:::tip{to="/docs/getting-started/integrations/icons/nuxt#theme"}
-You can customize this icon globally in your `app.config.ts` under `ui.icons.loading` key.
-:::
-
-#vue
-:::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.loading` key.
-:::
 ::
 
 ### Color
@@ -147,11 +102,29 @@ Use the `color` prop to change the color of the Switch.
 ---
 ignore:
   - label
-  - defaultValue
+  - defaultChecked
 props:
   color: neutral
-  defaultValue: true
+  defaultChecked: true
   label: Check me
+---
+::
+
+### Variant
+
+Use the `variant` prop to change the variant of the Switch. With `card`, a press anywhere on the card toggles it.
+
+::component-code
+---
+ignore:
+  - label
+  - description
+  - defaultChecked
+props:
+  variant: card
+  defaultChecked: true
+  label: Check me
+  description: 'This is a switch.'
 ---
 ::
 
@@ -163,17 +136,17 @@ Use the `size` prop to change the size of the Switch.
 ---
 ignore:
   - label
-  - defaultValue
+  - defaultChecked
 props:
   size: xl
-  defaultValue: true
+  defaultChecked: true
   label: Check me
 ---
 ::
 
 ### Disabled
 
-Use the `disabled` prop to disable the Switch.
+Use the `disabled` prop to disable the Switch. It can't be focused or changed, and isn't submitted.
 
 ::component-code
 ---
@@ -183,6 +156,61 @@ props:
   disabled: true
   label: Check me
 ---
+::
+
+### Read Only
+
+Use the `read-only` prop to stop changes while keeping the Switch focusable and submitted. Use it for a setting managed somewhere else.
+
+::component-code
+---
+ignore:
+  - label
+  - defaultChecked
+props:
+  readOnly: true
+  defaultChecked: true
+  label: Check me
+---
+::
+
+## Examples
+
+### Save on toggle
+
+Call `details.cancel()` in the `checked-change` event to keep the current state while a save runs. When it finishes, set the state through the controller with the `imperative` reason, and let that reason through.
+
+::component-example
+---
+collapse: true
+name: 'switch-save-example'
+---
+::
+
+### Within a form
+
+Set `name` to include the Switch in a native form. A Switch that is on submits its `value`, `on` by default, and one that is off submits nothing.
+
+::component-example
+---
+collapse: true
+name: 'switch-form-example'
+---
+::
+
+### With a controller
+
+Every Switch has a controller, exposed through a template ref, to change it or move focus to it from anywhere. `toggle()` and `setChecked()` run `checked-change` like a press, and return `false` when the change is canceled.
+
+::component-example
+---
+collapse: true
+name: 'switch-expose-example'
+---
+::
+
+::tip
+You can also pass your own `createSwitchController()` to the `controller` prop, to share it.
 ::
 
 ## API
@@ -202,6 +230,23 @@ This component also supports all native `<button>` HTML attributes.
 ### Emits
 
 :component-emits
+
+The `checked-change` event receives the new state and its `details`: the `reason`, the DOM `event`, the `source` and a `cancel()` function.
+
+| Reason | When |
+| ---- | ---- |
+| `press`{lang="ts-type"} | The Switch or its label was pressed, or :kbd{value="space"} was pressed. |
+| `reset`{lang="ts-type"} | A form reset. |
+| `restore`{lang="ts-type"} | The browser restored the state, like after going back. |
+| `imperative`{lang="ts-type"} | The controller. |
+
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `SwitchController`{lang="ts-type"}, with `toggle()`, `setChecked(checked)`, `getChecked()` and `focus()` |
 
 ## Theme
 

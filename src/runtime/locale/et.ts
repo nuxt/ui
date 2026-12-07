@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Mõtles',
       thoughtFor: 'Mõtles {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Tume',
       light: 'Hele',

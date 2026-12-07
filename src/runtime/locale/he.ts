@@ -72,6 +72,9 @@ export default defineLocale<Messages>({
       thought: 'חשב',
       thoughtFor: 'חשב במשך {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'כהה',
       light: 'בהיר',

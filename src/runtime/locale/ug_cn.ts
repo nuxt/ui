@@ -72,6 +72,9 @@ export default defineLocale<Messages>({
       thought: 'ئويلاندى',
       thoughtFor: '{duration} ئويلاندى'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'قاراڭغۇ',
       light: 'يورۇق',

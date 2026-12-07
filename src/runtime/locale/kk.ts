@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Ойланды',
       thoughtFor: '{duration} ойланды'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Қараңғы',
       light: 'Ашық',

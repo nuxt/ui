@@ -66,6 +66,9 @@ export default defineLocale<Messages>({
       reload: 'Покушај поново',
       stop: 'Заустави генерисање'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Тамно',
       light: 'Светло',

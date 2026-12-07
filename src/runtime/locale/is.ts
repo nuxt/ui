@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Hugsaði',
       thoughtFor: 'Hugsaði í {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Dökkt',
       light: 'Ljóst',

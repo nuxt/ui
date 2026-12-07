@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'ຄິດແລ້ວ',
       thoughtFor: 'ຄິດເປັນເວລາ {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'ມືດ',
       light: 'ແຈ້ງ',

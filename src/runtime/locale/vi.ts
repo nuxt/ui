@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Đã suy nghĩ',
       thoughtFor: 'Đã suy nghĩ {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Tối',
       light: 'Sáng',

@@ -66,6 +66,9 @@ export default defineLocale<Messages>({
       reload: 'ลองอีกครั้ง',
       stop: 'หยุดการสร้าง'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'มืด',
       light: 'สว่าง',

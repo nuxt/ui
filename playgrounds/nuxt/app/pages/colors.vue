@@ -541,19 +541,19 @@ const codeColors = buttonColors
             on
           </div>
           <div v-for="color in switchColors" :key="`on-${color}`" class="flex justify-center">
-            <USwitch :default-value="true" :color="(color as any)" />
+            <USwitch default-checked :color="(color as any)" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             off
           </div>
           <div v-for="color in switchColors" :key="`off-${color}`" class="flex justify-center">
-            <USwitch :default-value="false" :color="(color as any)" />
+            <USwitch :color="(color as any)" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             disabled
           </div>
           <div v-for="color in switchColors" :key="`disabled-${color}`" class="flex justify-center">
-            <USwitch :default-value="true" disabled :color="(color as any)" />
+            <USwitch default-checked disabled :color="(color as any)" />
           </div>
         </div>
       </div>

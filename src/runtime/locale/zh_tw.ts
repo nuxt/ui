@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: '已思考',
       thoughtFor: '思考了 {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: '深色',
       light: '淺色',

@@ -7,8 +7,8 @@ keywords:
   - boolean
 links:
   - label: Checkbox
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/checkbox
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/checkbox
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Checkbox.vue
@@ -16,7 +16,7 @@ links:
 
 ## Usage
 
-Use the `v-model` directive to control the checked state of the Checkbox.
+Use the `v-model` directive to control the checked state of the Checkbox. It holds `true`, `false` or `'indeterminate'`.
 
 ::component-code
 ---
@@ -29,27 +29,27 @@ props:
 ---
 ::
 
-Use the `default-value` prop to set the initial value when you do not need to control its state.
+Use the `default-checked` prop to set the initial state when you do not need to control it. A form reset returns to it.
 
 ::component-code
 ---
 ignore:
-  - defaultValue
+  - defaultChecked
 props:
-  defaultValue: true
+  defaultChecked: true
 ---
 ::
 
 ### Indeterminate
 
-Use the `indeterminate` value in the `v-model` directive or `default-value` prop to set the Checkbox to an [indeterminate state](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox#indeterminate_state_checkboxes).
+Use the `indeterminate` value in the `v-model` directive or `default-checked` prop to set the Checkbox to an [indeterminate state](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox#indeterminate_state_checkboxes).
 
 ::component-code
 ---
 ignore:
-  - defaultValue
+  - defaultChecked
 props:
-  defaultValue: 'indeterminate'
+  defaultChecked: 'indeterminate'
 ---
 ::
 
@@ -60,9 +60,9 @@ Use the `indeterminate-icon` prop to customize the indeterminate icon. Defaults 
 ::component-code
 ---
 ignore:
-  - defaultValue
+  - defaultChecked
 props:
-  defaultValue: 'indeterminate'
+  defaultChecked: 'indeterminate'
   indeterminateIcon: 'i-lucide-plus'
 ---
 ::
@@ -124,10 +124,10 @@ Use the `icon` prop to set the icon of the Checkbox when it is checked. Defaults
 ---
 ignore:
   - label
-  - defaultValue
+  - defaultChecked
 props:
   icon: 'i-lucide-heart'
-  defaultValue: true
+  defaultChecked: true
   label: Check me
 ---
 ::
@@ -152,10 +152,10 @@ Use the `color` prop to change the color of the Checkbox.
 ---
 ignore:
   - label
-  - defaultValue
+  - defaultChecked
 props:
   color: neutral
-  defaultValue: true
+  defaultChecked: true
   label: Check me
 ---
 ::
@@ -168,11 +168,11 @@ Use the `variant` prop to change the variant of the Checkbox.
 ---
 ignore:
   - label
-  - defaultValue
+  - defaultChecked
 props:
   color: 'primary'
   variant: 'card'
-  defaultValue: true
+  defaultChecked: true
   label: Check me
 ---
 ::
@@ -185,11 +185,11 @@ Use the `size` prop to change the size of the Checkbox.
 ---
 ignore:
   - label
-  - defaultValue
+  - defaultChecked
 props:
   size: xl
   variant: list
-  defaultValue: true
+  defaultChecked: true
   label: Check me
 ---
 ::
@@ -208,19 +208,19 @@ prettier: true
 ignore:
   - label
   - icon
-  - defaultValue
+  - defaultChecked
 props:
   indicator: 'hidden'
   variant: 'card'
   icon: 'i-lucide-heart'
-  defaultValue: true
+  defaultChecked: true
   label: Check me
 ---
 ::
 
 ### Disabled
 
-Use the `disabled` prop to disable the Checkbox.
+Use the `disabled` prop to disable the Checkbox. It can't be focused or changed, and isn't submitted.
 
 ::component-code
 ---
@@ -230,6 +230,56 @@ props:
   disabled: true
   label: Check me
 ---
+::
+
+### Read Only
+
+Use the `read-only` prop to stop changes while keeping the Checkbox focusable and submitted. Use it for a setting managed somewhere else.
+
+::component-code
+---
+ignore:
+  - label
+  - defaultChecked
+props:
+  readOnly: true
+  defaultChecked: true
+  label: Check me
+---
+::
+
+## Examples
+
+### Cancel a change
+
+The `checked-change` event receives the new state and its `details`. Call `details.cancel()` to reject the change, `v-model` then keeps its value.
+
+:component-example{name="checkbox-checked-change-example"}
+
+### Within a form
+
+Set `name` to include the Checkbox in a native form. A checked Checkbox submits its `value`, `on` by default, and an unchecked one submits nothing. Set `form` to the id of a form to join it from elsewhere on the page.
+
+::component-example
+---
+collapse: true
+name: 'checkbox-form-example'
+---
+::
+
+### With a controller
+
+Every Checkbox has a controller, exposed through a template ref, to change it or move focus to it from anywhere. `toggle()` and `setChecked()` run `checked-change` like a press, and return `false` when the change is canceled.
+
+::component-example
+---
+collapse: true
+name: 'checkbox-expose-example'
+---
+::
+
+::tip
+You can also pass your own `createCheckboxController()` to the `controller` prop, to share it.
 ::
 
 ## API
@@ -249,6 +299,23 @@ This component also supports all native `<button>` HTML attributes.
 ### Emits
 
 :component-emits
+
+The `checked-change` event receives the new state and its `details`: the `reason`, the DOM `event`, the `source` and a `cancel()` function.
+
+| Reason | When |
+| ---- | ---- |
+| `press`{lang="ts-type"} | The Checkbox or its label was pressed, or :kbd{value="space"} was pressed. |
+| `reset`{lang="ts-type"} | A form reset. |
+| `restore`{lang="ts-type"} | The browser restored the state, like after going back. |
+| `imperative`{lang="ts-type"} | The controller. |
+
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `CheckboxController`{lang="ts-type"}, with `toggle()`, `setChecked(checked)`, `getChecked()` and `focus()` |
 
 ## Theme
 

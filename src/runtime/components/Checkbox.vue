@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { CheckboxRootProps, CheckboxRootEmits } from 'reka-ui'
-import { Primitive } from '../utils/primitive'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { CheckboxOptions, CheckboxCheckedChangeReason, CheckedState } from '@ui-sdk/vue/checkbox'
 import theme from '../theme/checkbox'
 import type { IconProps } from './Icon.vue'
 import type { ButtonHTMLAttributes } from '../types/html'
@@ -10,12 +10,15 @@ import type { ComponentConfig } from '../types/tv'
 
 type Checkbox = ComponentConfig<typeof theme, AppConfig, 'checkbox'>
 
-export interface CheckboxProps<T = boolean> extends Pick<CheckboxRootProps<T>, 'disabled' | 'required' | 'name' | 'value' | 'id' | 'defaultValue' | 'modelValue' | 'trueValue' | 'falseValue'>, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled' | 'name'> {
+export interface CheckboxProps extends Omit<CheckboxOptions, 'checked' | 'onCheckedChange'>, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled' | 'name' | 'value' | 'form'> {
   /**
-   * The element or component this component should render as.
+   * The element or component the field around the checkbox renders as.
    * @defaultValue 'div'
    */
   as?: any
+  id?: string
+  /** Whether it's checked, `true`, `false` or `'indeterminate'`. Can be bound with `v-model`. */
+  modelValue?: CheckedState
   label?: string
   description?: string
   /**
@@ -53,8 +56,10 @@ export interface CheckboxProps<T = boolean> extends Pick<CheckboxRootProps<T>, '
   ui?: Checkbox['slots']
 }
 
-export interface CheckboxEmits<T = boolean> extends CheckboxRootEmits<T> {
-  change: [event: Event]
+export interface CheckboxEmits {
+  'update:modelValue': [value: CheckedState]
+  'checkedChange': [value: CheckedState, details: ChangeDetails<CheckboxCheckedChangeReason>]
+  'change': [event: Event]
 }
 
 export interface CheckboxSlots {
@@ -63,10 +68,10 @@ export interface CheckboxSlots {
 }
 </script>
 
-<script setup lang="ts" generic="T = boolean">
-import { computed, useId } from 'vue'
-import { CheckboxRoot, CheckboxIndicator, Label, injectCheckboxGroupRootContext } from 'reka-ui'
-import { isEqual } from 'ohash/utils'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { Checkbox as CheckboxRoot, CheckboxIndicator, createCheckboxController } from '@ui-sdk/vue/checkbox'
+import { Field, FieldLabel, FieldDescription } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
@@ -76,19 +81,21 @@ import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = defineProps<CheckboxProps<T>>()
+const _props = defineProps<CheckboxProps>()
 const slots = defineSlots<CheckboxSlots>()
-const emits = defineEmits<CheckboxEmits<T>>()
+const emits = defineEmits<CheckboxEmits>()
 
-const props = useComponentProps<CheckboxProps<T>>('checkbox', _props, theme)
+const props = useComponentProps<CheckboxProps>('checkbox', _props, theme)
 
 const appConfig = useThemeConfig() as Checkbox['AppConfig']
 const overrides = useComponentOverrides((ui: Checkbox['AppConfig']['ui']) => ui.checkbox)
 
-const rootProps = useForwardProps(props, ['required', 'value', 'defaultValue', 'modelValue', 'trueValue', 'falseValue'], emits)
+const rootProps = useForwardProps(props, ['defaultChecked', 'readOnly', 'required', 'value', 'form', 'parent', 'debug'])
 
-const { id: _id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<CheckboxProps<T>>(_props)
-const id = _id.value ?? useId()
+const { id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<CheckboxProps>(_props)
+
+// The caller's controller or our own, exposed to change the checkbox from a template ref
+const controller = props.controller ?? createCheckboxController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -99,29 +106,9 @@ const size = computed(() => formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
-// Once a CheckboxGroup reaches its `max`, the unchecked checkboxes stay focusable but can't be checked.
-const checkboxGroupContext = injectCheckboxGroupRootContext(null)
-const maxReached = computed(() => {
-  const max = checkboxGroupContext?.max.value
-  if (!checkboxGroupContext || max === null || max === undefined) {
-    return false
-  }
-
-  // Same check as Reka UI, whose `value` prop defaults to `on`.
-  const values = checkboxGroupContext.modelValue.value ?? []
-  const checkboxValue = props.value === undefined ? 'on' : props.value
-  return values.length >= max && !values.some(value => isEqual(value, checkboxValue))
-})
-
 // When the indicator is hidden the checked icon is never visible, so `icon` renders above the
 // label instead. No `appConfig` fallback here, an unset `icon` must render nothing.
 const labelIcon = computed(() => props.indicator === 'hidden' ? props.icon : undefined)
-
-// `list` (and the default, which has no `variant`) renders the label as a `<Label>` tied to the
-// input. Every other variant renders the whole root as the `<Label>`, so the text only needs a
-// generic block wrapper there: a `<p>` cannot contain block-level content, so a slot that put a
-// `<div>` inside it made the browser close the tag early and broke hydration. See #6033.
-const isListVariant = computed(() => !props.variant || props.variant === 'list')
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
@@ -131,52 +118,71 @@ const ui = computed(() => tv(theme, overrides.value)({
   indicator: props.indicator,
   highlight: highlight.value,
   required: props.required,
-  disabled: disabled.value || maxReached.value
+  disabled: disabled.value
 }))
 
-function onUpdate(value: any) {
+function onCheckedChange(value: CheckedState, details: ChangeDetails<CheckboxCheckedChangeReason>) {
+  emits('checkedChange', value, details)
+  if (details.canceled) {
+    return
+  }
+
+  emits('update:modelValue', value)
+
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
+  emits('change', new Event('change', { target: { value } }))
   emitFormChange()
   emitFormInput()
 }
+
+defineExpose({
+  /** The controller of the checkbox: `toggle()`, `getChecked()`, `setChecked(checked)` and `focus()`. */
+  controller
+})
 </script>
 
-<!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <Primitive :as="isListVariant ? props.as : Label" v-bind="getFormControlAttrs($attrs, 'root')" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'checkbox'" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <Field
+    :disabled="disabled"
+    v-bind="getFormControlAttrs($attrs, 'root')"
+    :class="ui.field({ class: [props.ui?.field, props.class] })"
+  >
+    <template v-if="props.as" #render="{ props: part, children }">
+      <component :is="props.as" v-bind="part">
+        <component :is="children" />
+      </component>
+    </template>
+
     <div data-slot="checkbox-container" :class="ui.container({ class: props.ui?.container })">
       <CheckboxRoot
         :id="id"
         v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base'), ...ariaAttrs }"
+        :checked="props.modelValue"
         :name="name"
         :disabled="disabled"
-        data-slot="checkbox-base"
-        :class="ui.base({ class: props.ui?.base })"
-        @update:model-value="onUpdate"
+        :controller="controller"
+        :class="ui.root({ class: props.ui?.root })"
+        @checked-change="onCheckedChange"
       >
-        <template #default="{ state }">
-          <CheckboxIndicator v-if="props.indicator !== 'hidden'" data-slot="checkbox-indicator" :class="ui.indicator({ class: props.ui?.indicator })">
-            <UIcon v-if="state === 'indeterminate'" :name="props.indeterminateIcon || appConfig.ui.icons.minus" data-slot="checkbox-icon" :class="ui.icon({ class: props.ui?.icon })" />
-            <UIcon v-else :name="props.icon || appConfig.ui.icons.check" data-slot="checkbox-icon" :class="ui.icon({ class: props.ui?.icon })" />
-          </CheckboxIndicator>
-        </template>
+        <CheckboxIndicator v-if="props.indicator !== 'hidden'" v-slot="{ state }" :class="ui.indicator({ class: props.ui?.indicator })">
+          <UIcon v-if="state.indeterminate" :name="props.indeterminateIcon || appConfig.ui.icons.minus" data-slot="checkbox-icon" :class="ui.icon({ class: props.ui?.icon })" />
+          <UIcon v-else :name="props.icon || appConfig.ui.icons.check" data-slot="checkbox-icon" :class="ui.icon({ class: props.ui?.icon })" />
+        </CheckboxIndicator>
       </CheckboxRoot>
     </div>
 
     <div v-if="labelIcon || (props.label || !!slots.label) || (props.description || !!slots.description)" data-slot="checkbox-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
       <UIcon v-if="labelIcon" :name="labelIcon" data-slot="checkbox-icon" :class="ui.icon({ class: props.ui?.icon })" />
-      <component :is="isListVariant ? Label : 'div'" v-if="props.label || !!slots.label" :for="isListVariant ? id : undefined" data-slot="checkbox-label" :class="ui.label({ class: props.ui?.label })">
+      <FieldLabel v-if="props.label || !!slots.label" :class="ui.label({ class: props.ui?.label })">
         <slot name="label" :label="props.label">
           {{ props.label }}
         </slot>
-      </component>
-      <p v-if="props.description || !!slots.description" data-slot="checkbox-description" :class="ui.description({ class: props.ui?.description })">
+      </FieldLabel>
+      <FieldDescription v-if="props.description || !!slots.description" :class="ui.description({ class: props.ui?.description })">
         <slot name="description" :description="props.description">
           {{ props.description }}
         </slot>
-      </p>
+      </FieldDescription>
     </div>
-  </Primitive>
+  </Field>
 </template>

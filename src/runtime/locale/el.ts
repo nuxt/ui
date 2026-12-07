@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Σκέφτηκε',
       thoughtFor: 'Σκέφτηκε για {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Σκοτεινό',
       light: 'Φωτεινό',

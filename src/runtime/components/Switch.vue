@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { SwitchRootProps, SwitchRootEmits } from 'reka-ui'
-import { Primitive } from '../utils/primitive'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { SwitchOptions, SwitchCheckedChangeReason } from '@ui-sdk/vue/switch'
 import theme from '../theme/switch'
 import type { IconProps } from './Icon.vue'
 import type { ButtonHTMLAttributes } from '../types/html'
@@ -10,30 +10,29 @@ import type { ComponentConfig } from '../types/tv'
 
 type Switch = ComponentConfig<typeof theme, AppConfig, 'switch'>
 
-export interface SwitchProps<T = boolean> extends Pick<SwitchRootProps<T>, 'disabled' | 'id' | 'name' | 'required' | 'value' | 'defaultValue' | 'modelValue' | 'trueValue' | 'falseValue'>, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled' | 'name'> {
+export interface SwitchProps extends Omit<SwitchOptions, 'checked' | 'onCheckedChange'>, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled' | 'name' | 'value' | 'form'> {
   /**
-   * The element or component this component should render as.
+   * The element or component the field around the switch renders as.
    * @defaultValue 'div'
    */
   as?: any
+  id?: string
+  /** Whether it's on. Can be bound with `v-model`. */
+  modelValue?: boolean
   /**
    * @defaultValue 'primary'
    */
   color?: Switch['variants']['color']
+  /**
+   * @defaultValue 'list'
+   */
+  variant?: Switch['variants']['variant']
   /**
    * @defaultValue 'md'
    */
   size?: Switch['variants']['size']
   /** Highlight the ring color like a focus state. */
   highlight?: boolean
-  /** When `true`, the loading icon will be displayed. */
-  loading?: boolean
-  /**
-   * The icon when the `loading` prop is `true`.
-   * @defaultValue appConfig.ui.icons.loading
-   * @IconifyIcon
-   */
-  loadingIcon?: IconProps['name']
   /**
    * Display an icon when the switch is checked.
    * @IconifyIcon
@@ -50,8 +49,10 @@ export interface SwitchProps<T = boolean> extends Pick<SwitchRootProps<T>, 'disa
   ui?: Switch['slots']
 }
 
-export interface SwitchEmits<T = boolean> extends SwitchRootEmits<T> {
-  change: [event: Event]
+export interface SwitchEmits {
+  'update:modelValue': [value: boolean]
+  'checkedChange': [value: boolean, details: ChangeDetails<SwitchCheckedChangeReason>]
+  'change': [event: Event]
 }
 
 export interface SwitchSlots {
@@ -60,11 +61,12 @@ export interface SwitchSlots {
 }
 </script>
 
-<script setup lang="ts" generic="T = boolean">
-import { computed, useId } from 'vue'
-import { SwitchRoot, SwitchThumb, Label } from 'reka-ui'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { Switch as SwitchRoot, SwitchThumb, createSwitchController } from '@ui-sdk/vue/switch'
+import { Field, FieldLabel, FieldDescription } from '@ui-sdk/vue/field'
+import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
@@ -72,19 +74,20 @@ import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = defineProps<SwitchProps<T>>()
+const _props = defineProps<SwitchProps>()
 const slots = defineSlots<SwitchSlots>()
-const emits = defineEmits<SwitchEmits<T>>()
+const emits = defineEmits<SwitchEmits>()
 
-const props = useComponentProps<SwitchProps<T>>('switch', _props, theme)
+const props = useComponentProps<SwitchProps>('switch', _props, theme)
 
-const appConfig = useThemeConfig() as Switch['AppConfig']
 const overrides = useComponentOverrides((ui: Switch['AppConfig']['ui']) => ui.switch)
 
-const rootProps = useForwardProps(props, ['required', 'value', 'defaultValue', 'modelValue', 'trueValue', 'falseValue'], emits)
+const rootProps = useForwardProps(props, ['defaultChecked', 'readOnly', 'required', 'value', 'form', 'debug'])
 
-const { id: _id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<SwitchProps<T>>(_props)
-const id = _id.value ?? useId()
+const { id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<SwitchProps>(_props)
+
+// The caller's controller or our own, exposed to change the switch from a template ref
+const controller = props.controller ?? createSwitchController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -99,53 +102,73 @@ const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 const ui = computed(() => tv(theme, overrides.value)({
   size: size.value,
   color: color.value,
+  variant: props.variant,
   highlight: highlight.value,
   required: props.required,
-  loading: props.loading,
-  disabled: disabled.value || props.loading
+  disabled: disabled.value
 }))
 
-function onUpdate(value: any) {
+function onCheckedChange(value: boolean, details: ChangeDetails<SwitchCheckedChangeReason>) {
+  emits('checkedChange', value, details)
+  if (details.canceled) {
+    return
+  }
+
+  emits('update:modelValue', value)
+
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
+  emits('change', new Event('change', { target: { value } }))
   emitFormChange()
   emitFormInput()
 }
+
+defineExpose({
+  /** The controller of the switch: `toggle()`, `getChecked()`, `setChecked(checked)` and `focus()`. */
+  controller
+})
 </script>
 
 <template>
-  <Primitive :as="props.as" v-bind="getFormControlAttrs($attrs, 'root')" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'switch'" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <Field
+    :disabled="disabled"
+    v-bind="getFormControlAttrs($attrs, 'root')"
+    :class="ui.field({ class: [props.ui?.field, props.class] })"
+  >
+    <template v-if="props.as" #render="{ props: part, children }">
+      <component :is="props.as" v-bind="part">
+        <component :is="children" />
+      </component>
+    </template>
+
     <div data-slot="switch-container" :class="ui.container({ class: props.ui?.container })">
       <SwitchRoot
         :id="id"
         v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base'), ...ariaAttrs }"
+        :checked="props.modelValue"
         :name="name"
-        :disabled="disabled || props.loading"
-        data-slot="switch-base"
-        :class="ui.base({ class: props.ui?.base })"
-        @update:model-value="onUpdate"
+        :disabled="disabled"
+        :controller="controller"
+        :class="ui.root({ class: props.ui?.root })"
+        @checked-change="onCheckedChange"
       >
-        <SwitchThumb data-slot="switch-thumb" :class="ui.thumb({ class: props.ui?.thumb })">
-          <UIcon v-if="props.loading" :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="switch-icon" :class="ui.icon({ class: props.ui?.icon, checked: true, unchecked: true })" />
-          <template v-else>
-            <UIcon v-if="props.checkedIcon" :name="props.checkedIcon" data-slot="switch-icon" :class="ui.icon({ class: props.ui?.icon, checked: true })" />
-            <UIcon v-if="props.uncheckedIcon" :name="props.uncheckedIcon" data-slot="switch-icon" :class="ui.icon({ class: props.ui?.icon, unchecked: true })" />
-          </template>
+        <SwitchThumb :class="ui.thumb({ class: props.ui?.thumb })">
+          <UIcon v-if="props.checkedIcon" :name="props.checkedIcon" data-slot="switch-icon" :class="ui.icon({ class: props.ui?.icon, checked: true })" />
+          <UIcon v-if="props.uncheckedIcon" :name="props.uncheckedIcon" data-slot="switch-icon" :class="ui.icon({ class: props.ui?.icon, unchecked: true })" />
         </SwitchThumb>
       </SwitchRoot>
     </div>
+
     <div v-if="(props.label || !!slots.label) || (props.description || !!slots.description)" data-slot="switch-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-      <Label v-if="props.label || !!slots.label" :for="id" data-slot="switch-label" :class="ui.label({ class: props.ui?.label })">
+      <FieldLabel v-if="props.label || !!slots.label" :class="ui.label({ class: props.ui?.label })">
         <slot name="label" :label="props.label">
           {{ props.label }}
         </slot>
-      </Label>
-      <p v-if="props.description || !!slots.description" data-slot="switch-description" :class="ui.description({ class: props.ui?.description })">
+      </FieldLabel>
+      <FieldDescription v-if="props.description || !!slots.description" :class="ui.description({ class: props.ui?.description })">
         <slot name="description" :description="props.description">
           {{ props.description }}
         </slot>
-      </p>
+      </FieldDescription>
     </div>
-  </Primitive>
+  </Field>
 </template>

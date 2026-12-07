@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Pamąstė',
       thoughtFor: 'Mąstė {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Tamsus',
       light: 'Šviesus',

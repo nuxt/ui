@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'គិតរួចហើយ',
       thoughtFor: 'គិតរយៈពេល {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'ងងឹត',
       light: 'ភ្លឺ',

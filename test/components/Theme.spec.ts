@@ -551,8 +551,8 @@ describe('Theme', () => {
     // Field-injected `size` (xl) wins over `<UTheme :props>` size (xs).
     // `useFormField` reads `_props.size` (raw, undefined here) so it falls back
     // to the Field context — proving the proxy isn't shadowing field injection.
-    expect(wrapper.find('[data-slot="checkbox"]').classes()).toContain('[--ui-control-box:var(--ui-control-box-xl)]')
-    expect(wrapper.find('[data-slot="checkbox"]').classes()).not.toContain('[--ui-control-box:var(--ui-control-box-xs)]')
+    expect([...wrapper.find('[data-slot="checkbox-container"]').element.parentElement!.classList]).toContain('[--ui-control-box:var(--ui-control-box-xl)]')
+    expect([...wrapper.find('[data-slot="checkbox-container"]').element.parentElement!.classList]).not.toContain('[--ui-control-box:var(--ui-control-box-xs)]')
   })
 
   // Field validation errors must always win over `<UTheme :props>` color.
@@ -589,7 +589,7 @@ describe('Theme', () => {
       `
     })
 
-    expect(wrapper.find('[data-slot="checkbox"]').classes()).toContain('[--ui-accent:var(--ui-primary)]')
+    expect([...wrapper.find('[data-slot="checkbox-container"]').element.parentElement!.classList]).toContain('[--ui-accent:var(--ui-primary)]')
     expect(wrapper.find('button[role="checkbox"]').classes()).toContain('ring-accent')
     expect(wrapper.find('button[role="checkbox"]').classes()).not.toContain('ring-strong')
   })
@@ -667,15 +667,15 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, CheckboxGroup },
       template: `
-        <Theme :props="{ checkboxGroup: { ui: { base: 'rounded-full' } } }">
-          <CheckboxGroup :items="[{ label: 'A', value: 'a' }]" :ui="{ base: 'shadow-lg' }" />
+        <Theme :props="{ checkboxGroup: { ui: { checkbox: 'rounded-full' } } }">
+          <CheckboxGroup :items="[{ label: 'A', value: 'a' }]" :ui="{ checkbox: 'shadow-lg' }" />
         </Theme>
       `
     })
 
-    const base = wrapper.find('[data-slot="checkbox-base"]').classes()
-    expect(base).toContain('rounded-full')
-    expect(base).toContain('shadow-lg')
+    const checkbox = wrapper.find('button[role="checkbox"]').classes()
+    expect(checkbox).toContain('rounded-full')
+    expect(checkbox).toContain('shadow-lg')
   })
 
   // The group resolves `color` once and hands it to every child, so a Field

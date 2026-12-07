@@ -71,6 +71,9 @@ export default defineLocale<Messages>({
       thought: 'Oʻyladi',
       thoughtFor: '{duration} davomida oʻyladi'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Qorongʻi',
       light: 'Yorugʻ',
