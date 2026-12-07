@@ -212,4 +212,14 @@ describe('RadioGroup', () => {
     // the indicator stays mounted when unchecked and is hidden through its `data-state`
     expect(indicators[1]!.classes()).toContain('data-[state=unchecked]:invisible')
   })
+
+  // https://github.com/nuxt/ui/issues/7385
+  test('keeps hiding the unchecked indicator when the `indicator` slot classes are replaced', async () => {
+    const wrapper = await mountSuspended(RadioGroup, { props: { items, modelValue: '1', ui: { indicator: 'custom-indicator' } } })
+
+    const indicator = wrapper.findAll('[data-slot="indicator"]')[1]!
+
+    expect(indicator.classes()).toContain('custom-indicator')
+    expect(indicator.classes()).toContain('data-[state=unchecked]:invisible')
+  })
 })
