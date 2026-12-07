@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: '読み込み中'
     },
     listbox: {
-      filterPlaceholder: '検索…',
-      noData: 'データがありません',
-      noMatch: '一致するデータがありません'
+      noData: 'データがありません'
     },
     dialog: {
       close: '閉じる',

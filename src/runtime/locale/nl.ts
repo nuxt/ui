@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Laden'
     },
     listbox: {
-      filterPlaceholder: 'Zoeken…',
-      noData: 'Geen gegevens',
-      noMatch: 'Geen overeenkomende gegevens'
+      noData: 'Geen gegevens'
     },
     dialog: {
       close: 'Sluiten',

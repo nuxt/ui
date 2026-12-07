@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: '載入中'
     },
     listbox: {
-      filterPlaceholder: '搜尋…',
-      noData: '沒有資料',
-      noMatch: '沒有相符的資料'
+      noData: '沒有資料'
     },
     dialog: {
       close: '關閉',

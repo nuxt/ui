@@ -70,6 +70,10 @@
       "types": "./dist/runtime/parts/dialog.d.ts",
       "import": "./dist/runtime/parts/dialog.js"
     },
+    "./listbox": {
+      "types": "./dist/runtime/parts/listbox.d.ts",
+      "import": "./dist/runtime/parts/listbox.js"
+    },
     "./menu": {
       "types": "./dist/runtime/parts/menu.d.ts",
       "import": "./dist/runtime/parts/menu.js"
@@ -149,6 +153,9 @@
       ],
       "dialog": [
         "./dist/runtime/parts/dialog.d.ts"
+      ],
+      "listbox": [
+        "./dist/runtime/parts/listbox.d.ts"
       ],
       "menu": [
         "./dist/runtime/parts/menu.d.ts"

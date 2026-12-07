@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Laadimine'
     },
     listbox: {
-      filterPlaceholder: 'Otsi…',
-      noData: 'Pole andmeid',
-      noMatch: 'Pole vastavaid andmeid'
+      noData: 'Pole andmeid'
     },
     dialog: {
       close: 'Sulge',

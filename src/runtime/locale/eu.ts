@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Kargatzen'
     },
     listbox: {
-      filterPlaceholder: 'Bilatu…',
-      noData: 'Daturik gabe',
-      noMatch: 'Ez da datu bat ere aurkitu'
+      noData: 'Daturik gabe'
     },
     dialog: {
       close: 'Itxi',

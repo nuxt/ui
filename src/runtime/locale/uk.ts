@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Завантаження'
     },
     listbox: {
-      filterPlaceholder: 'Пошук…',
-      noData: 'Немає даних',
-      noMatch: 'Збігів не знайдено'
+      noData: 'Немає даних'
     },
     dialog: {
       close: 'Закрити',

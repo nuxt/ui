@@ -174,9 +174,7 @@ export default defineLocale<Messages>({
       pending: 'Ачаалж байна'
     },
     listbox: {
-      filterPlaceholder: 'Хайх…',
-      noData: 'Мэдээлэл байхгүй',
-      noMatch: 'Тохирох мэдээлэл олдсонгүй'
+      noData: 'Мэдээлэл байхгүй'
     },
     dialog: {
       close: 'Хаах',

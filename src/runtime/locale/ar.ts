@@ -174,9 +174,7 @@ export default defineLocale<Messages>({
       pending: 'جارٍ التحميل'
     },
     listbox: {
-      filterPlaceholder: 'بحث…',
-      noData: 'لا توجد بيانات',
-      noMatch: 'لا توجد نتائج مطابقة'
+      noData: 'لا توجد بيانات'
     },
     dialog: {
       close: 'إغلاق',

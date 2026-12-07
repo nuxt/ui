@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Betöltés'
     },
     listbox: {
-      filterPlaceholder: 'Keresés…',
-      noData: 'Nincs adat',
-      noMatch: 'Nincs találat'
+      noData: 'Nincs adat'
     },
     dialog: {
       close: 'Bezárás',

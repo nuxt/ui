@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Memuatkan'
     },
     listbox: {
-      filterPlaceholder: 'Cari…',
-      noData: 'Tiada data',
-      noMatch: 'Tiada data yang sepadan'
+      noData: 'Tiada data'
     },
     dialog: {
       close: 'Tutup',

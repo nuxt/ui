@@ -168,9 +168,7 @@ export default defineLocale<Messages>({
       pending: 'Ielādē'
     },
     listbox: {
-      filterPlaceholder: 'Meklēt…',
-      noData: 'Nav datu',
-      noMatch: 'Nav atbilstošu datu'
+      noData: 'Nav datu'
     },
     dialog: {
       close: 'Aizvērt',

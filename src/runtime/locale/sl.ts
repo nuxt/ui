@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Nalaganje'
     },
     listbox: {
-      filterPlaceholder: 'Išči…',
-      noData: 'Ni podatkov',
-      noMatch: 'Ni ujemanj'
+      noData: 'Ni podatkov'
     },
     dialog: {
       close: 'Zapri',

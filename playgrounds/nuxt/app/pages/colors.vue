@@ -941,7 +941,7 @@ const codeColors = buttonColors
             listbox
           </div>
           <div v-for="color in listboxColors" :key="`listbox-${color}`" class="flex justify-center w-36">
-            <UListbox :items="selectItems.map(label => ({ label, value: label }))" value-key="value" default-value="Banana" :color="(color as any)" class="w-full" />
+            <UListbox :items="selectItems" default-value="Banana" :color="(color as any)" :aria-label="`Listbox ${color}`" class="w-full" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             progress group

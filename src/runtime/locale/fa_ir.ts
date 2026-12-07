@@ -174,9 +174,7 @@ export default defineLocale<Messages>({
       pending: 'در حال بارگذاری'
     },
     listbox: {
-      filterPlaceholder: 'جستجو…',
-      noData: 'داده‌ای موجود نیست',
-      noMatch: 'داده‌ای یافت نشد'
+      noData: 'داده‌ای موجود نیست'
     },
     dialog: {
       close: 'بستن',

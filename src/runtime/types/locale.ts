@@ -172,9 +172,7 @@ export type Messages = {
     pending: string
   }
   listbox: {
-    filterPlaceholder: string
     noData: string
-    noMatch: string
   }
   dialog: {
     close: string

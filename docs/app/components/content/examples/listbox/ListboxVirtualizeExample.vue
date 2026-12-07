@@ -1,21 +1,14 @@
 <script setup lang="ts">
-import type { ListboxItem } from '@nuxt/ui'
-
-const items: ListboxItem[] = Array.from({ length: 1000 }, (_, i) => ({
-  label: `Item ${i + 1}`,
-  icon: 'i-lucide-file',
-  value: i + 1
-}))
-
-const value = ref<ListboxItem[]>([])
+const items = Array.from({ length: 10000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
+const value = ref<string | null>(null)
 </script>
 
 <template>
   <UListbox
     v-model="value"
     :items="items"
-    multiple
     virtualize
-    class="w-full"
+    aria-label="Items"
+    class="w-48"
   />
 </template>

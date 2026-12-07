@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Đang tải'
     },
     listbox: {
-      filterPlaceholder: 'Tìm kiếm…',
-      noData: 'Không có dữ liệu',
-      noMatch: 'Không có kết quả phù hợp'
+      noData: 'Không có dữ liệu'
     },
     dialog: {
       close: 'Đóng',

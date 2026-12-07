@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Yüklənir'
     },
     listbox: {
-      filterPlaceholder: 'Axtar…',
-      noData: 'Məlumat yoxdur',
-      noMatch: 'Uyğun məlumat tapılmadı'
+      noData: 'Məlumat yoxdur'
     },
     dialog: {
       close: 'Bağla',

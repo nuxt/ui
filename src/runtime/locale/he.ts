@@ -174,9 +174,7 @@ export default defineLocale<Messages>({
       pending: 'טוען'
     },
     listbox: {
-      filterPlaceholder: 'חפש…',
-      noData: 'אין נתונים',
-      noMatch: 'לא נמצאה התאמה'
+      noData: 'אין נתונים'
     },
     dialog: {
       close: 'סגור',

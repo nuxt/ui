@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Yükleniyor'
     },
     listbox: {
-      filterPlaceholder: 'Ara…',
-      noData: 'Veri yok',
-      noMatch: 'Eşleşen veri yok'
+      noData: 'Veri yok'
     },
     dialog: {
       close: 'Kapat',

@@ -75,7 +75,8 @@ const partOwned: Record<string, string> = {
   Select: 'attributes land on the trigger, `class` on the root',
   Combobox: 'attributes land on the input, `class` on the root',
   Button: 'the root is UI SDK\'s Button part, `data-slot="button"`',
-  Tabs: 'the root is UI SDK\'s Tabs part, `data-slot="tabs"`'
+  Tabs: 'the root is UI SDK\'s Tabs part, `data-slot="tabs"`',
+  Listbox: 'the root is UI SDK\'s Listbox part, `data-slot="listbox"`'
 }
 
 // Components whose root is a `UButton`, so a UI SDK part names it `button`.

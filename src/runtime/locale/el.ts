@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Φόρτωση'
     },
     listbox: {
-      filterPlaceholder: 'Αναζήτηση…',
-      noData: 'Δεν υπάρχουν δεδομένα',
-      noMatch: 'Δεν βρέθηκαν δεδομένα'
+      noData: 'Δεν υπάρχουν δεδομένα'
     },
     dialog: {
       close: 'Κλείσιμο',

@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Боргирӣ'
     },
     listbox: {
-      filterPlaceholder: 'Ҷустуҷӯ…',
-      noData: 'Маълумот нест',
-      noMatch: 'Маълумоти мувофиқ ёфт нашуд'
+      noData: 'Маълумот нест'
     },
     dialog: {
       close: 'Бастан',

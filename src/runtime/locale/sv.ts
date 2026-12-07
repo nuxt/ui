@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Laddar'
     },
     listbox: {
-      filterPlaceholder: 'Sök…',
-      noData: 'Inga data',
-      noMatch: 'Inga matchande data'
+      noData: 'Inga data'
     },
     dialog: {
       close: 'Stäng',

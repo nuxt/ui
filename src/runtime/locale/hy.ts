@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Բեռնում'
     },
     listbox: {
-      filterPlaceholder: 'Որոնում…',
-      noData: 'Տվյալներ չկան',
-      noMatch: 'Համընկնումներ չեն գտնվել'
+      noData: 'Տվյալներ չկան'
     },
     dialog: {
       close: 'Փակել',

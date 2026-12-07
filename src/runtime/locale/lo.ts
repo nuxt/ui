@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'ກຳລັງໂຫຼດ'
     },
     listbox: {
-      filterPlaceholder: 'ຄົ້ນຫາ…',
-      noData: 'ບໍ່ມີຂໍ້ມູນ',
-      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
+      noData: 'ບໍ່ມີຂໍ້ມູນ'
     },
     dialog: {
       close: 'ປິດ',

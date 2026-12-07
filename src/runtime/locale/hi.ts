@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'लोड हो रहा है'
     },
     listbox: {
-      filterPlaceholder: 'खोजें…',
-      noData: 'कोई डेटा नहीं',
-      noMatch: 'कोई मेल खाता डेटा नहीं'
+      noData: 'कोई डेटा नहीं'
     },
     dialog: {
       close: 'बंद करें',

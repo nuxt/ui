@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: '로딩 중'
     },
     listbox: {
-      filterPlaceholder: '검색…',
-      noData: '데이터가 없습니다.',
-      noMatch: '일치하는 데이터가 없습니다.'
+      noData: '데이터가 없습니다.'
     },
     dialog: {
       close: '닫기',

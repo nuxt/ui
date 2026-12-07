@@ -174,9 +174,7 @@ export default defineLocale<Messages>({
       pending: 'Жүктөлүүдө'
     },
     listbox: {
-      filterPlaceholder: 'Издөө…',
-      noData: 'Маалымат жок',
-      noMatch: 'Эч нерсе табылган жок'
+      noData: 'Маалымат жок'
     },
     dialog: {
       close: 'Жабуу',

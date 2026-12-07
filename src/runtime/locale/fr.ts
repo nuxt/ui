@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Chargement'
     },
     listbox: {
-      filterPlaceholder: 'Rechercher…',
-      noData: 'Aucune donnée',
-      noMatch: 'Aucune donnée correspondante'
+      noData: 'Aucune donnée'
     },
     dialog: {
       close: 'Fermer',

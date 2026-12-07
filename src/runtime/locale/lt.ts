@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Įkeliama'
     },
     listbox: {
-      filterPlaceholder: 'Ieškoti…',
-      noData: 'Nėra duomenų',
-      noMatch: 'Nėra atitinkančių duomenų'
+      noData: 'Nėra duomenų'
     },
     dialog: {
       close: 'Uždaryti',

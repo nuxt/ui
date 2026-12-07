@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Hleður'
     },
     listbox: {
-      filterPlaceholder: 'Leita…',
-      noData: 'Engin gögn',
-      noMatch: 'Engin gögn fundust'
+      noData: 'Engin gögn'
     },
     dialog: {
       close: 'Loka',

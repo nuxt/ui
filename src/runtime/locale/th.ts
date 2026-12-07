@@ -168,9 +168,7 @@ export default defineLocale<Messages>({
       pending: 'กำลังโหลด'
     },
     listbox: {
-      filterPlaceholder: 'ค้นหา…',
-      noData: 'ไม่มีข้อมูล',
-      noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
+      noData: 'ไม่มีข้อมูล'
     },
     dialog: {
       close: 'ปิด',

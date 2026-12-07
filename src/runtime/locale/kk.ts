@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Жүктелуде'
     },
     listbox: {
-      filterPlaceholder: 'Іздеу…',
-      noData: 'Деректер жоқ',
-      noMatch: 'Сәйкес келетін деректер жоқ'
+      noData: 'Деректер жоқ'
     },
     dialog: {
       close: 'Жабу',

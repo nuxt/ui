@@ -174,9 +174,7 @@ export default defineLocale<Messages>({
       pending: 'لوڈ ہو رہا ہے'
     },
     listbox: {
-      filterPlaceholder: 'تلاش کریں…',
-      noData: 'کوئی ڈیٹا نہیں',
-      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
+      noData: 'کوئی ڈیٹا نہیں'
     },
     dialog: {
       close: 'بند کریں',

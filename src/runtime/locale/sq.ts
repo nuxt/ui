@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Po ngarkohet'
     },
     listbox: {
-      filterPlaceholder: 'Kërko…',
-      noData: 'Nuk ka të dhëna',
-      noMatch: 'Nuk ka të dhëna që përputhen'
+      noData: 'Nuk ka të dhëna'
     },
     dialog: {
       close: 'Mbyll',

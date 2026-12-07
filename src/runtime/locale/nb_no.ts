@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Laster inn'
     },
     listbox: {
-      filterPlaceholder: 'Søk…',
-      noData: 'Ingen data',
-      noMatch: 'Ingen samsvarende data'
+      noData: 'Ingen data'
     },
     dialog: {
       close: 'Lukk',

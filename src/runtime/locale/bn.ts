@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'লোড হচ্ছে'
     },
     listbox: {
-      filterPlaceholder: 'অনুসন্ধান করুন…',
-      noData: 'কোনো তথ্য নেই',
-      noMatch: 'কোনো মিল পাওয়া যায়নি'
+      noData: 'কোনো তথ্য নেই'
     },
     dialog: {
       close: 'বন্ধ করুন',

@@ -71,8 +71,7 @@ function onTabsClick(event: MouseEvent) {
   open.value = triggers.indexOf(trigger) === tabs.value.length - 1 ? !open.value : false
 }
 
-// Reka's single-select listbox toggles the selected item OFF on a second
-// click and emits undefined; a re-click on the current template just closes.
+// A press on the current template keeps the value, the click closes the panel.
 function select(value: unknown) {
   if (value) view.value = value as View
   open.value = false
@@ -84,10 +83,8 @@ function select(value: unknown) {
  * option has keyboard focus: neither belongs around a grid of tiles.
  */
 const gridUi = {
-  root: 'ring-0 rounded-none overflow-visible has-focus-visible:outline-0',
-  content: 'max-h-none overflow-visible',
-  group: 'p-0 grid grid-cols-4 gap-0',
-  item: 'flex-col p-2 rounded-lg ring-inset before:rounded-lg gap-2 data-[state=checked]:before:bg-tint',
+  root: 'ring-0 rounded-none p-0 max-h-none overflow-visible has-focus-visible:outline-0 grid grid-cols-4 gap-0',
+  item: 'flex-col p-2 rounded-lg ring-inset before:rounded-lg gap-2 data-selected:before:bg-tint',
   itemDescription: 'whitespace-normal line-clamp-2 text-xs p-0',
   itemTrailing: 'hidden'
 }
@@ -142,12 +139,10 @@ const gridUi = {
       <UListbox
         :model-value="view"
         :items="templates"
-        value-key="value"
-        highlight-on-hover
-        orientation="vertical"
         :ui="gridUi"
         aria-label="Templates"
         @update:model-value="select"
+        @click="open = false"
       >
         <template #item-leading="{ item }">
           <UColorModeImage

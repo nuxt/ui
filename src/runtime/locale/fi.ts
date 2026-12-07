@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Ladataan'
     },
     listbox: {
-      filterPlaceholder: 'Hae…',
-      noData: 'Ei tietoja',
-      noMatch: 'Ei vastaavia tietoja'
+      noData: 'Ei tietoja'
     },
     dialog: {
       close: 'Sulje',

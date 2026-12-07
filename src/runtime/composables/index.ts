@@ -1,6 +1,7 @@
 export * from './createAccordionController'
 export * from './createComboboxController'
 export * from './createDialogController'
+export * from './createListboxController'
 export * from './createMenuController'
 export * from './createSelectController'
 export * from './createTabsController'

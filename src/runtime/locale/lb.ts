@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Lueden'
     },
     listbox: {
-      filterPlaceholder: 'Sichen…',
-      noData: 'Keng Donnéeën',
-      noMatch: 'Keng entspriechend Donnéeën'
+      noData: 'Keng Donnéeën'
     },
     dialog: {
       close: 'Zoumaachen',

@@ -176,9 +176,7 @@ export default defineLocale<Messages>({
       pending: 'Იტვირთება'
     },
     listbox: {
-      filterPlaceholder: 'ძიება…',
-      noData: 'მონაცემები არ არის',
-      noMatch: 'შესატყვისი მონაცემები არ არის'
+      noData: 'მონაცემები არ არის'
     },
     dialog: {
       close: 'დახურვა',

@@ -36,10 +36,10 @@ const schema = z.object({
   checkboxGroup: z.any().refine(values => !!values?.find((option: any) => option === 'option-2'), {
     message: 'Option 2 must be included'
   }),
-  listbox: z.any().refine(option => option?.value === 'option-2', {
+  listbox: z.string().nullable().refine(value => value === 'option-2', {
     message: 'Please select Option 2'
   }),
-  listboxMultiple: z.any().refine(values => !!values?.find((option: any) => option.value === 'option-2'), {
+  listboxMultiple: z.string().array().refine(values => values.includes('option-2'), {
     message: 'Option 2 must be included'
   }),
   inputTags: z.array(z.string(), { message: 'Please add at least one tag' }).min(1, 'Please add at least one tag'),

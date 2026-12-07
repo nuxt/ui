@@ -168,9 +168,7 @@ export default defineLocale<Messages>({
       pending: 'Учитавање'
     },
     listbox: {
-      filterPlaceholder: 'Претражи…',
-      noData: 'Нема података',
-      noMatch: 'Нема одговарајућих података'
+      noData: 'Нема података'
     },
     dialog: {
       close: 'Затвори',

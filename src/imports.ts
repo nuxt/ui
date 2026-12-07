@@ -4,6 +4,7 @@ export const publicComposables: Record<string, string[]> = {
   createAccordionController: ['createAccordionController'],
   createComboboxController: ['createComboboxController'],
   createDialogController: ['createDialogController'],
+  createListboxController: ['createListboxController'],
   createMenuController: ['createMenuController'],
   createSelectController: ['createSelectController'],
   createTabsController: ['createTabsController'],

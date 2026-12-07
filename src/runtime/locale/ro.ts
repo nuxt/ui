@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Se încarcă'
     },
     listbox: {
-      filterPlaceholder: 'Caută…',
-      noData: 'Nu există date',
-      noMatch: 'Nu există date corespunzătoare'
+      noData: 'Nu există date'
     },
     dialog: {
       close: 'Închide',

@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Načítava sa'
     },
     listbox: {
-      filterPlaceholder: 'Hľadať…',
-      noData: 'Žiadne dáta',
-      noMatch: 'Žiadna zhoda'
+      noData: 'Žiadne dáta'
     },
     dialog: {
       close: 'Zatvoriť',

@@ -174,9 +174,7 @@ export default defineLocale<Messages>({
       pending: 'بارکردن'
     },
     listbox: {
-      filterPlaceholder: 'گەڕان…',
-      noData: 'هیچ داتایەک نییە',
-      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
+      noData: 'هیچ داتایەک نییە'
     },
     dialog: {
       close: 'داخستن',

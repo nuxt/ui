@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: 'Yuklanmoqda'
     },
     listbox: {
-      filterPlaceholder: 'Qidirish…',
-      noData: 'Maʼlumot yoʻq',
-      noMatch: 'Mos keluvchi natija topilmadi'
+      noData: 'Maʼlumot yoʻq'
     },
     dialog: {
       close: 'Yopish',

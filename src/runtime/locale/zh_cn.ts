@@ -173,9 +173,7 @@ export default defineLocale<Messages>({
       pending: '加载中'
     },
     listbox: {
-      filterPlaceholder: '搜索…',
-      noData: '没有数据',
-      noMatch: '没有匹配的数据'
+      noData: '没有数据'
     },
     dialog: {
       close: '关闭',
