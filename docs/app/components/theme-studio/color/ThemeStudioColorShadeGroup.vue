@@ -8,8 +8,6 @@ export interface ShadeSlider {
   model: { value: number }
   dirty: { value: boolean }
   reset: () => void
-  /** The color a lifted row paints while unset, it reads `auto` instead of a shade. */
-  auto?: { value: string | undefined }
 }
 
 const props = withDefaults(defineProps<{
@@ -52,8 +50,7 @@ function reset() {
       :control="percent ? 'slider' : 'shade'"
       :mode="mode"
       :chip="chip"
-      :swatch="swatches?.[mode] ?? slider.auto?.value"
-      :auto="!!slider.auto?.value"
+      :swatch="swatches?.[mode]"
       :label="percent ? `${label} ${mode}` : undefined"
       :icon="percent && !swatches?.[mode] ? (mode === 'light' ? appConfig.ui.icons.light : appConfig.ui.icons.dark) : undefined"
       :max="percent ? 100 : undefined"
