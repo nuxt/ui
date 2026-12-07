@@ -90,8 +90,8 @@ export const TINT_COLORS = ['primary', 'secondary', 'success', 'info', 'warning'
  * `bg-soft`, so it stays above it at every step.
  */
 export const TINT_LEVELS: Record<Exclude<Tint, 'default'>, Record<string, number>> = {
-  subtle: { 'bg-tint': 3, 'bg-soft': 6, 'bg-strong': 10, 'border-default': 15, 'border-strong': 35 },
-  vivid: { 'bg-tint': 10, 'bg-soft': 20, 'bg-strong': 30, 'border-default': 40, 'border-strong': 70 }
+  subtle: { 'bg-tint': 3, 'bg-soft': 6, 'bg-strong': 10, 'border-default': 10, 'border-strong': 20 },
+  vivid: { 'bg-tint': 10, 'bg-soft': 20, 'bg-strong': 30, 'border-default': 25, 'border-strong': 50 }
 }
 
 /* --------------------------------------------------------------- charts -- */
