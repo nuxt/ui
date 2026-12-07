@@ -24,14 +24,16 @@ export const CONTROL_COLUMNS = [
   { key: 'icon-size', label: 'Icon', values: [14, 14, 16, 16, 20], density: false },
   { key: 'box', label: 'Box', values: [12, 14, 16, 18, 20], density: false },
   { key: 'text', label: 'Text', values: [12, 12, 14, 14, 16], density: false },
-  { key: 'text--line-height', label: 'Line', values: [14, 14, 16, 16, 20], density: false }
+  { key: 'text--line-height', label: 'Line', values: [14, 14, 16, 16, 20], density: false },
+  // the reading line of text that wraps, a Textarea or the description of a Checkbox
+  { key: 'text--leading', label: 'Leading', values: [16, 16, 20, 20, 24], density: false }
 ] as const
 
 export type ControlColumn = typeof CONTROL_COLUMNS[number]['key']
 
 /** `--ui-control-text-md--line-height` keeps the size before the suffix. */
 export function controlVariable(column: ControlColumn, size: ControlSize): string {
-  return column === 'text--line-height' ? `--ui-control-text-${size}--line-height` : `--ui-control-${column}-${size}`
+  return column.startsWith('text--') ? `--ui-control-text-${size}${column.slice(4)}` : `--ui-control-${column}-${size}`
 }
 
 export type Density = 'compact' | 'default' | 'comfortable'
