@@ -290,17 +290,31 @@ export function parseOpacityRef(value?: unknown, overlay = false): number | unde
 /** The border each overlay border is derived from. */
 export const OVERLAY_BORDER_TOKENS: Record<string, string> = Object.fromEntries(TOKEN_OPACITY_TARGETS.filter(target => target.overlay).map(target => [target.overlay!, target.token]))
 
+const BORDER_OVERLAY_TOKENS: Record<string, string> = Object.fromEntries(Object.entries(OVERLAY_BORDER_TOKENS).map(([overlay, border]) => [border, overlay]))
+
+/** Whether a value is an overlay border in the form `withOverlayBorders` derives. */
+export function isDerivedOverlayBorder(token: string, value: unknown): boolean {
+  return token in OVERLAY_BORDER_TOKENS && parseOpacityRef(value, true) !== undefined
+}
+
 /**
- * Whether a token value is an overlay border in the form the studio derives,
- * without the border it is derived from next to it. The studio writes the two
- * together from the slider, so alone, or at another opacity, it is a leftover:
- * dropped, and the slider stays the one place that sets it. Any other value
- * on an overlay border stays, an override of its own.
+ * The variables with each overlay border mixed from its border at the same
+ * opacity, next to it. The studio never stores a derived one: it is written
+ * from the final border wherever CSS is, the page, the first paint and the
+ * export, so they can't disagree. An overlay border of its own, a shade or a
+ * literal, stays.
  */
-export function isStrayOverlayBorder(token: string, value: unknown, vars: Record<string, unknown>): boolean {
-  const border = OVERLAY_BORDER_TOKENS[token]
-  const opacity = border ? parseOpacityRef(value, true) : undefined
-  return opacity !== undefined && parseOpacityRef(vars[border!]) !== opacity
+export function withOverlayBorders(vars: Record<string, string>): Record<string, string> {
+  const result: Record<string, string> = {}
+  for (const [token, value] of Object.entries(vars)) {
+    if (isDerivedOverlayBorder(token, value)) continue
+    result[token] = value
+    const overlay = BORDER_OVERLAY_TOKENS[token]
+    const own = overlay !== undefined && vars[overlay] !== undefined && !isDerivedOverlayBorder(overlay, vars[overlay])
+    const opacity = overlay && !own ? parseOpacityRef(value) : undefined
+    if (opacity !== undefined) result[overlay!] = opacityRef(opacity, true)!
+  }
+  return result
 }
 
 /**
@@ -362,7 +376,6 @@ export function styleTokens(style: StyleOptions): { light: Record<string, string
       const value = opacityRef(opacity[mode])
       if (!value || value === opacityRef(target.defaults[mode])) continue
       vars[token] = value
-      if (target.overlay) vars[target.overlay] = opacityRef(opacity[mode], true)!
     }
   }
 

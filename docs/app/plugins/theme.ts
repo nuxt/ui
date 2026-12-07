@@ -5,7 +5,7 @@ import { themeIcons } from '../utils/theme/icons'
 import { cssVariableDefaults } from '../utils/theme/tokens'
 import { THEME_STATE_KEYS, THEME_TAG_IDS, THEME_STORAGE_KEY, clamped, readStoredTheme, snapshotStoredTheme, writeStoredTheme } from '../utils/theme/storage'
 import type { StoredTheme } from '../utils/theme/storage'
-import { mergeUi, styleComponents, withoutCompoundVariants, DEFAULT_COLORS, THEME_DEFAULTS, RETIRED_SHADE_TOKENS, RETIRED_SHADE_VALUE, OVERLAY_BORDER_TOKENS, OPACITY_RE, OVERLAY_OPACITY_RE } from '../utils/theme/engine/types'
+import { mergeUi, styleComponents, withoutCompoundVariants, DEFAULT_COLORS, THEME_DEFAULTS, RETIRED_SHADE_TOKENS, RETIRED_SHADE_VALUE, OVERLAY_BORDER_TOKENS, OPACITY_RE, OVERLAY_OPACITY_RE, opacityRef } from '../utils/theme/engine/types'
 import { buildExtras, EXTRAS_TABLES, EXTRAS_VARIABLES } from '../utils/theme/engine/extras'
 import { SAFE_NAME, sanitizeCustomColors, sanitizeCSSVariables } from '../utils/theme/sanitize'
 
@@ -248,16 +248,24 @@ export default defineNuxtPlugin({
                 /* the shade an older studio pinned an opacity token to, sanitizeCSSVariables drops it too */
                 var RETIRED = ${JSON.stringify(Object.fromEntries([...RETIRED_SHADE_TOKENS].map(name => [name, true])))};
                 var SHADE_REF = new RegExp(${JSON.stringify(RETIRED_SHADE_VALUE.source)}, ${JSON.stringify(RETIRED_SHADE_VALUE.flags)});
-                /* an overlay border in the studio's form without its border at the same opacity beside it, isStrayOverlayBorder */
+                /* each overlay border mixed from its border, withOverlayBorders */
                 var OVERLAY = ${JSON.stringify(OVERLAY_BORDER_TOKENS)};
+                var BORDER = ${JSON.stringify(Object.fromEntries(Object.entries(OVERLAY_BORDER_TOKENS).map(([overlay, border]) => [border, overlay])))};
                 var MIX = new RegExp(${JSON.stringify(OPACITY_RE.source)});
                 var OVERLAY_MIX = new RegExp(${JSON.stringify(OVERLAY_OPACITY_RE.source)});
+                var OVERLAY_REF = ${JSON.stringify(String(opacityRef(0, true)).split(' 0%'))};
                 var merge = function(defs, overrides) {
                   var result = [];
-                  var stray = function(k, v) { var mix = OVERLAY[k] && OVERLAY_MIX.exec(v); var border = mix && MIX.exec(String(overrides[OVERLAY[k]])); return !!mix && !(border && Number(border[1]) === Number(mix[1])); };
-                  var safe = function(k, v) { return v != null && !BREAKOUT.test(String(v)) && !(RETIRED[k] && SHADE_REF.test(String(v))) && !stray(k, String(v)); };
-                  for (var key in defs) { result.push(key + ': ' + (safe(key, overrides[key]) ? overrides[key] : defs[key]) + ';'); }
-                  for (var key2 in overrides) { if (!defs[key2] && !OWNED[key2] && VAR_KEY.test(key2) && safe(key2, overrides[key2])) result.push(key2 + ': ' + overrides[key2] + ';'); }
+                  var derived = function(k, v) { return !!OVERLAY[k] && OVERLAY_MIX.test(String(v)); };
+                  var safe = function(k, v) { return v != null && !BREAKOUT.test(String(v)) && !(RETIRED[k] && SHADE_REF.test(String(v))) && !derived(k, v); };
+                  var push = function(k, v) {
+                    if (derived(k, v)) return;
+                    result.push(k + ': ' + v + ';');
+                    var mix = BORDER[k] && !safe(BORDER[k], overrides[BORDER[k]]) && MIX.exec(String(v));
+                    if (mix) result.push(BORDER[k] + ': ' + OVERLAY_REF.join(' ' + Number(mix[1]) + '%') + ';');
+                  };
+                  for (var key in defs) { push(key, safe(key, overrides[key]) ? overrides[key] : defs[key]); }
+                  for (var key2 in overrides) { if (!defs[key2] && !OWNED[key2] && VAR_KEY.test(key2) && safe(key2, overrides[key2])) push(key2, overrides[key2]); }
                   return result;
                 };
                 var parts = [];
