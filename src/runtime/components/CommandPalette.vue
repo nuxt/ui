@@ -363,11 +363,19 @@ function processGroupItems(group: G, items: (T & { matches?: FuseResult<T>['matc
     processedItems = group.postFilter(fuseSearchTerm.value, processedItems)
   }
 
+  const refIndexes = new Set<number>()
+
   return {
     ...group,
     items: processedItems.slice(0, fuse.value.resultLimit).map((item) => {
+      const refIndex = item.refIndex !== undefined && !refIndexes.has(item.refIndex) ? item.refIndex : undefined
+      if (refIndex !== undefined) {
+        refIndexes.add(refIndex)
+      }
+
       return {
         ...item,
+        refIndex,
         labelHtml: item.labelHtml ?? highlight<T>(item, fuseSearchTerm.value, props.labelKey!, undefined, fuse.value.fuseOptions?.useTokenSearch),
         suffixHtml: item.suffixHtml ?? highlight<T>(item, fuseSearchTerm.value, 'suffix' as GetItemKeys<T>, [props.labelKey!], fuse.value.fuseOptions?.useTokenSearch),
         descriptionHtml: item.descriptionHtml ?? highlight<T>(item, fuseSearchTerm.value, props.descriptionKey as GetItemKeys<T>, [props.labelKey!, 'suffix' as GetItemKeys<T>], fuse.value.fuseOptions?.useTokenSearch)

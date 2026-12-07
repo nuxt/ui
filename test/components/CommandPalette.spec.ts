@@ -250,6 +250,21 @@ describe('CommandPalette', () => {
     warn.mockRestore()
   })
 
+  it('keeps item keys unique when postFilter clones a result', async () => {
+    const warn = vi.spyOn(console, 'warn')
+    const wrapper = await mountSuspended(CommandPalette, {
+      props: {
+        groups: [{ id: 'fruits', items: [{ label: 'Apple' }, { label: 'Banana' }, { label: 'Cherry' }], postFilter: (_: string, items: any[]) => items.flatMap(item => [item, { ...item, label: `Buy ${item.label}` }]) }]
+      }
+    })
+    await wrapper.find('input').setValue('ban')
+    await new Promise(resolve => setTimeout(resolve, 30))
+
+    expect(wrapper.findAll('[data-slot="itemLabelBase"]').map(label => label.text())).toEqual(['Banana', 'Buy Banana'])
+    expect(warn.mock.calls.some(([message]) => String(message).includes('Duplicate keys'))).toBe(false)
+    warn.mockRestore()
+  })
+
   // Results arriving after mount (e.g. `useLazyFetch({ server: false })`) must
   // re-highlight the first item without scrolling the whole page to a palette
   // that is below the fold and was never interacted with.
