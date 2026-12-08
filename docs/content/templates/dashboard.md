@@ -14,8 +14,8 @@ By the end of this tutorial, you'll have an admin dashboard with:
 - **A home page** with stats, a revenue chart and a date range picker
 - **A customers table** with sorting, filtering, pagination, row selection and row actions
 - **Modals** to add and delete customers, with a form validated by [Zod](https://zod.dev)
-- **An inbox** with a resizable list of mails, where the selected mail opens in a slideover on mobile
-- **Notifications** in a slideover and **keyboard shortcuts** to move around
+- **An inbox** with a resizable list of mails, where the selected mail opens in a drawer on mobile
+- **Notifications** in a drawer and **keyboard shortcuts** to move around
 - **Settings pages** with forms, switches and a list of members
 
 ::callout{icon="i-simple-icons-github"}
@@ -1943,7 +1943,7 @@ The Table documentation has an example for each of these features, like row acti
 
 ## Building the inbox
 
-The inbox displays two panels side by side: a resizable list of mails, and the selected mail next to it. On mobile, the mail opens in a slideover instead.
+The inbox displays two panels side by side: a resizable list of mails, and the selected mail next to it. On mobile, the mail opens in a drawer instead.
 
 ### Installing VueUse
 
@@ -2481,11 +2481,11 @@ const isMobile = breakpoints.smaller('lg')
   </div>
 
   <ClientOnly>
-    <USlideover v-if="isMobile" v-model:open="isMailPanelOpen">
+    <UDrawer v-if="isMobile" v-model:open="isMailPanelOpen" side="right" :inset="false" size="sm">
       <template #content>
         <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
       </template>
-    </USlideover>
+    </UDrawer>
   </ClientOnly>
 </template>
 ```
@@ -2505,11 +2505,11 @@ The [`UTabs`](/docs/components/tabs) component in the navbar switches between al
 
 **On mobile**
 
-Below the `lg` breakpoint, the mail opens in a [`USlideover`](/docs/components/slideover) instead. Closing it through `isMailPanelOpen` clears the selection. The slideover is wrapped in `ClientOnly` since the breakpoints aren't known on the server.
+Below the `lg` breakpoint, the mail opens in a [`UDrawer`](/docs/components/drawer) instead. Closing it through `isMailPanelOpen` clears the selection. The drawer is wrapped in `ClientOnly` since the breakpoints aren't known on the server.
 
 ## Adding notifications and shortcuts
 
-The notifications open in a slideover from a bell button on the home page, or with the :kbd{value="n"} key. A few more shortcuts navigate between the pages.
+The notifications open in a drawer from a bell button on the home page, or with the :kbd{value="n"} key. A few more shortcuts navigate between the pages.
 
 ### Creating the notifications API route
 
@@ -2618,7 +2618,7 @@ export default defineEventHandler(async () => {
 
 ### Sharing the state
 
-The open state of the slideover is needed by the slideover itself and by the button that opens it. Keep it in a composable shared with `createSharedComposable`, which also registers the shortcuts once for the whole app:
+The open state of the drawer is needed by the drawer itself and by the button that opens it. Keep it in a composable shared with `createSharedComposable`, which also registers the shortcuts once for the whole app:
 
 ::code-tree-intersection
 ```ts [app/composables/useDashboard.ts]
@@ -2654,7 +2654,7 @@ The `g-h` syntax defines a sequence: press :kbd{value="g"} then :kbd{value="h"} 
 
 ### Displaying the notifications
 
-Create the slideover, with a [`UChip`](/docs/components/chip) on the avatar of each unread notification:
+Create the drawer, with a [`UChip`](/docs/components/chip) on the avatar of each unread notification:
 
 ::code-tree-intersection
 :::code-collapse
@@ -2670,9 +2670,13 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
 </script>
 
 <template>
-  <USlideover
+  <UDrawer
     v-model:open="isNotificationsSlideoverOpen"
     title="Notifications"
+    side="right"
+    :inset="false"
+    size="sm"
+    close
   >
     <template #body>
       <NuxtLink
@@ -2711,7 +2715,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
         </div>
       </NuxtLink>
     </template>
-  </USlideover>
+  </UDrawer>
 </template>
 ```
 
@@ -3451,7 +3455,7 @@ You've built an admin dashboard with:
 - **A resizable and collapsible layout** with Nuxt UI's dashboard components
 - **A command palette and keyboard shortcuts** to move around
 - **Charts and tables** with `UChart` and `UTable`, built on TanStack
-- **Forms, modals and slideovers** to add, edit and delete data
+- **Forms, dialogs and drawers** to add, edit and delete data
 
 **Resources:**
 
