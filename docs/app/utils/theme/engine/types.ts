@@ -2,11 +2,9 @@
  * The theme document: its schema, the tables it expands into, and the
  * library defaults it is diffed against.
  *
- * A theme doc is sparse, so serializing it IS the minimal export. Two style
- * axes survive on v4, and both map onto public API: default variants/sizes/
- * colors (`defaultVariants` per component) and semantic token shades
- * (`--ui-*`). Shadow and border treatments wait on v5's `--ui-shadow-*` /
- * `--ui-border-width`, the library has no semantic tokens for them yet.
+ * A theme doc is sparse, so serializing it gives the minimal export. Every
+ * axis maps to public API, the `defaultVariants` of each component or a
+ * `--ui-*` token. The library has no tokens for shadows or border widths.
  */
 import colors from 'tailwindcss/colors'
 import type { ThemeLayout, ThemeCharts } from './extras'
@@ -219,7 +217,8 @@ export const TOKEN_SHADE_TARGETS: Array<{ token: string, label: string, ramp: To
   // The text of each color, `--ui-<color>-text-default` and its muted step
   ...(['primary', ...SEMANTIC_ALIASES] as const).flatMap(alias => [
     { token: `--ui-${alias}-text-default`, label: 'Text', ramp: alias, group: 'colors' as const, defaults: { light: 500, dark: 400 } as const, follows: `--ui-${alias}` },
-    { token: `--ui-${alias}-text-muted`, label: 'Muted text', ramp: alias, group: 'colors' as const, defaults: { light: 500, dark: 400 } as const, follows: `--ui-${alias}` },
+    // unset, it is the text at 75%, so the slider starts on the text shade
+    { token: `--ui-${alias}-text-muted`, label: 'Muted text', ramp: alias, group: 'colors' as const, defaults: { light: 500, dark: 400 } as const, follows: `--ui-${alias}-text-default` },
     // the text on its solid, dark text on a light solid like amber
     { token: `--ui-${alias}-text-contrast`, label: 'Contrast text', ramp: alias, group: 'colors' as const, defaults: { light: 'white', dark: 900 } as const, follows: '--ui-text-contrast' }
   ])
@@ -288,9 +287,10 @@ export function parseOpacityRef(value?: unknown, overlay = false): number | unde
   return match ? Number(match[1]) : undefined
 }
 
-/** A `lift` as the token takes it, shade 400 mixed on the page, opaque like base.css writes it. */
+/** A `lift` as the token takes it, shade 400 mixed on the page, opaque like base.css writes it. No lift unsets it so the backdrop and borders keep their recipes. */
 export function liftRef(value: unknown): string | undefined {
   if (typeof value !== 'number' || !Number.isFinite(value)) return undefined
+  if (value <= 0) return 'initial'
   return `color-mix(in srgb, var(--ui-bg-default), var(--ui-color-neutral-400) ${Math.min(100, Math.max(0, value))}%)`
 }
 
@@ -304,6 +304,7 @@ export function targetRef(target: { lift?: boolean }, value: unknown): string | 
 /** Parse what `targetRef` emits back to its percent. */
 export function parseTargetRef(target: { lift?: boolean }, value: unknown): number | undefined {
   if (!target.lift) return parseOpacityRef(value)
+  if (value === 'initial') return 0
   const match = typeof value === 'string' ? value.match(LIFT_RE) : null
   return match ? Number(match[1]) : undefined
 }
