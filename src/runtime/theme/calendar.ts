@@ -34,9 +34,10 @@ export default defineTheme({
         cellTrigger: 'data-selected:bg-accent-soft data-selected:text-accent-default data-selected:ring data-selected:ring-inset data-selected:ring-accent-strong data-selected:focus-visible:ring-accent'
       }
     },
+    // A cell is as tall as a control of its size
     size: {
       xs: {
-        root: '[--ui-control-size:--spacing(6)] [--ui-control-px:--spacing(2)]',
+        root: '[--ui-control-size:calc(var(--ui-control-text-xs--line-height)+2*var(--ui-control-py-xs))] [--ui-control-px:--spacing(2)]',
         headingLabel: 'text-xs',
         cell: 'text-xs',
         cellWeek: 'text-xs',
@@ -45,7 +46,7 @@ export default defineTheme({
         body: 'space-y-2 pt-2'
       },
       sm: {
-        root: '[--ui-control-size:--spacing(7)] [--ui-control-px:--spacing(2)]',
+        root: '[--ui-control-size:calc(var(--ui-control-text-sm--line-height)+2*var(--ui-control-py-sm))] [--ui-control-px:--spacing(2)]',
         headingLabel: 'text-xs',
         headCell: 'text-xs',
         headCellWeek: 'text-xs',
@@ -53,7 +54,7 @@ export default defineTheme({
         cell: 'text-xs'
       },
       md: {
-        root: '[--ui-control-size:--spacing(8)] [--ui-control-px:--spacing(3)]',
+        root: '[--ui-control-size:calc(var(--ui-control-text-md--line-height)+2*var(--ui-control-py-md))] [--ui-control-px:--spacing(3)]',
         headingLabel: 'text-sm',
         headCell: 'text-xs',
         headCellWeek: 'text-xs',
@@ -61,20 +62,20 @@ export default defineTheme({
         cell: 'text-sm'
       },
       lg: {
-        root: '[--ui-control-size:--spacing(9)] [--ui-control-px:--spacing(4)]',
-        headingLabel: 'text-base',
-        headCell: 'text-base',
-        headCellWeek: 'text-base',
-        cellWeek: 'text-base',
-        cell: 'text-base'
+        root: '[--ui-control-size:calc(var(--ui-control-text-lg--line-height)+2*var(--ui-control-py-lg))] [--ui-control-px:--spacing(4)]',
+        headingLabel: 'text-sm',
+        headCell: 'text-xs',
+        headCellWeek: 'text-xs',
+        cellWeek: 'text-xs',
+        cell: 'text-sm'
       },
       xl: {
-        root: '[--ui-control-size:--spacing(10)] [--ui-control-px:--spacing(5)]',
-        headingLabel: 'text-lg',
-        headCell: 'text-lg',
-        headCellWeek: 'text-lg',
-        cellWeek: 'text-lg',
-        cell: 'text-lg'
+        root: '[--ui-control-size:calc(var(--ui-control-text-xl--line-height)+2*var(--ui-control-py-xl))] [--ui-control-px:--spacing(5)]',
+        headingLabel: 'text-base',
+        headCell: 'text-sm',
+        headCellWeek: 'text-sm',
+        cellWeek: 'text-sm',
+        cell: 'text-base'
       }
     },
     view: {
