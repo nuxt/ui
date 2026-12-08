@@ -64,8 +64,7 @@ describe('Toast', () => {
     try {
       expect(wrapper.findComponent(ToastProviderStub).props('disableHoverPause')).toBe(true)
       expect(wrapper.findComponent(ToastProviderStub).props('disableWindowBlurPause')).toBe(true)
-    }
-    finally {
+    } finally {
       wrapper.unmount()
     }
   })
