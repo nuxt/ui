@@ -259,6 +259,17 @@
     --ui-overlay-border-default: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 25%);
     --ui-overlay-border-strong: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 45%);
 
+    /* How much of a color each accent role mixes in, for every color but neutral,
+       which reads the neutral tokens. A translucent color stands out more on a dark
+       page, so dark mode puts more in the hover and less in the strong border */
+    --ui-accent-bg-tint-mix: 5%;
+    --ui-accent-bg-soft-mix: 10%;
+    --ui-accent-bg-strong-mix: 15%;
+    --ui-accent-bg-hover-mix: 75%;
+    --ui-accent-border-default-mix: 15%;
+    --ui-accent-border-strong-mix: 30%;
+    --ui-accent-outline-focus-mix: 25%;
+
     /* The literal values are the fallback when a Tailwind prefix renames the `--color-*` variables */
     --ui-chart-1: var(--ui-primary);
     --ui-chart-2: var(--color-blue-500, oklch(62.3% 0.214 259.815));
@@ -286,6 +297,8 @@
     --ui-border-strong: color-mix(in oklab, var(--ui-color-neutral-400) 23%, transparent);
     --ui-overlay-border-default: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 15%);
     --ui-overlay-border-strong: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 23%);
+    --ui-accent-bg-hover-mix: 85%;
+    --ui-accent-border-strong-mix: 21%;
 
     --ui-chart-1: var(--ui-primary);
     --ui-chart-2: var(--color-blue-400, oklch(70.7% 0.165 254.624));
