@@ -185,7 +185,7 @@ exports[`Banner > renders with neutral color correctly 1`] = `
 `;
 
 exports[`Banner > renders with target correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)] outline-(--ui-bg-default)/25 -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover" data-banner-id="banner-banner" data-slot="banner"><a href="https://nuxt.com" rel="noopener noreferrer" target="_blank" class="focus:outline-none"><span class="absolute inset-0" aria-hidden="true"></span></a>
+"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)] outline-[color-mix(in_oklab,var(--ui-accent-text-contrast,var(--ui-text-contrast))_25%,transparent)] -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover" data-banner-id="banner-banner" data-slot="banner"><a href="https://nuxt.com" rel="noopener noreferrer" target="_blank" class="focus:outline-none"><span class="absolute inset-0" aria-hidden="true"></span></a>
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
     <div data-slot="banner-center" class="flex items-center gap-1.5 min-w-0">
@@ -235,7 +235,7 @@ exports[`Banner > renders with title slot correctly 1`] = `
 `;
 
 exports[`Banner > renders with to correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)] outline-(--ui-bg-default)/25 -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover" data-banner-id="banner-banner" data-slot="banner"><a href="/getting-started" class="focus:outline-none"><span class="absolute inset-0" aria-hidden="true"></span></a>
+"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)] outline-[color-mix(in_oklab,var(--ui-accent-text-contrast,var(--ui-text-contrast))_25%,transparent)] -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover" data-banner-id="banner-banner" data-slot="banner"><a href="/getting-started" class="focus:outline-none"><span class="absolute inset-0" aria-hidden="true"></span></a>
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
     <div data-slot="banner-center" class="flex items-center gap-1.5 min-w-0">
