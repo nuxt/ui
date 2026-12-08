@@ -14,11 +14,11 @@ export default defineTheme({
   },
   variants: {
     size: {
-      xs: { root: 'text-xs' },
-      sm: { root: 'text-xs' },
-      md: { root: 'text-sm' },
-      lg: { root: 'text-sm' },
-      xl: { root: 'text-base' }
+      xs: { root: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--leading)' },
+      sm: { root: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--leading)' },
+      md: { root: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)' },
+      lg: { root: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--leading)' },
+      xl: { root: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--leading)' }
     },
     required: {
       true: {
