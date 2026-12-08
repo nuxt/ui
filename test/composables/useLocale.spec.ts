@@ -3,6 +3,7 @@ import { defineComponent, h, provide, shallowRef } from 'vue'
 import type { Component, VNode } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { ToastProvider } from 'reka-ui'
+import { CalendarDate, Time } from '@internationalized/date'
 import { localeContextInjectionKey, useLocale } from '../../src/runtime/composables/useLocale'
 import UApp from '../../src/runtime/components/App.vue'
 import UBreadcrumb from '../../src/runtime/components/Breadcrumb.vue'
@@ -127,6 +128,13 @@ describe('useLocale', () => {
       'Nächste Seite',
       'Letzte Seite'
     ])
+    expect(wrapper.get('nav').attributes('aria-label')).toBe('Seitennavigation')
+  })
+
+  it('lets an aria-label attribute override the Pagination label', async () => {
+    const wrapper = await mountInApp({ locale: de }, () => h(UPagination, { 'total': 30, 'aria-label': 'Ergebnisse' }))
+
+    expect(wrapper.get('nav').attributes('aria-label')).toBe('Ergebnisse')
   })
 
   it('labels Breadcrumb in the App locale', async () => {
@@ -153,7 +161,9 @@ describe('useLocale', () => {
   })
 
   it('labels the CommandPalette listbox in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UCommandPalette as Component))
+    const wrapper = await mountInApp({ locale: fr }, () => h(UCommandPalette as Component, {
+      groups: [{ id: 'actions', items: [{ label: 'Open file' }] }]
+    }))
 
     expect(wrapper.get('[role="listbox"]').attributes('aria-label')).toBe('Résultats')
   })
@@ -162,6 +172,14 @@ describe('useLocale', () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UInputDate))
 
     expect(['day', 'month', 'year'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['jour', 'mois', 'année'])
+  })
+
+  it('describes empty InputDate segments in the App locale', async () => {
+    const empty = await mountInApp({ locale: fr }, () => h(UInputDate))
+    const filled = await mountInApp({ locale: fr }, () => h(UInputDate, { modelValue: new CalendarDate(2025, 1, 15) }))
+
+    expect(['day', 'month', 'year'].map(part => empty.get(`[data-segment="${part}"]`).attributes('aria-valuetext'))).toEqual(['Vide', 'Vide', 'Vide'])
+    expect(filled.get('[data-segment="year"]').attributes('aria-valuetext')).toBe('2025')
   })
 
   it('labels the InputMenu trigger in the App locale', async () => {
@@ -186,6 +204,14 @@ describe('useLocale', () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UInputTime, { granularity: 'second' }))
 
     expect(['hour', 'minute', 'second'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['heure', 'minute', 'seconde'])
+  })
+
+  it('describes empty InputTime segments in the App locale', async () => {
+    const empty = await mountInApp({ locale: fr }, () => h(UInputTime, { granularity: 'second' }))
+    const filled = await mountInApp({ locale: fr }, () => h(UInputTime, { granularity: 'second', modelValue: new Time(9, 30, 15) }))
+
+    expect(['hour', 'minute', 'second'].map(part => empty.get(`[data-segment="${part}"]`).attributes('aria-valuetext'))).toEqual(['Vide', 'Vide', 'Vide'])
+    expect(filled.get('[data-segment="minute"]').attributes('aria-valuetext')).toBe('30')
   })
 
   it('labels PinInput inputs in the App locale', async () => {
@@ -217,6 +243,12 @@ describe('useLocale', () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UStepper, { items: [{ title: 'A' }] }))
 
     expect(wrapper.findComponent(UStepper).attributes('aria-label')).toBe('progression')
+  })
+
+  it('announces the Stepper step in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UStepper, { items: [{ title: 'A' }, { title: 'B' }] }))
+
+    expect(wrapper.get('[role="status"]').text()).toBe('Étape 1 sur 2')
   })
 
   it('labels Toaster in the App locale', async () => {

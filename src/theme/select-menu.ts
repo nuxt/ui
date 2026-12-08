@@ -14,7 +14,8 @@ export default (options: Required<ModuleOptions>) => {
     variants: {
       virtualize: {
         true: {
-          viewport: 'p-1 isolate'
+          viewport: 'p-1 isolate',
+          empty: '-m-1'
         },
         false: {
           viewport: 'divide-y divide-default'

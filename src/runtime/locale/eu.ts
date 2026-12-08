@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'eguna',
       dayPeriod: 'AM/PM',
+      empty: 'Hutsik',
       era: 'aroa',
       hour: 'ordua',
       minute: 'minutua',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Lehen orria',
+      label: 'orrikatzea',
       last: 'Azken orria',
       next: 'Hurrengo orria',
       page: '{page}. orria',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total}(e)tik {index}. balioa'
     },
     stepper: {
+      announcement: '{total}(e)tik {step}. urratsa',
       label: 'aurrerapena'
     },
     table: {

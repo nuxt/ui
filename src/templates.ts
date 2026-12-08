@@ -309,8 +309,12 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
       return `${sources}
 
 @layer base {
+  html {
+    @apply ${prefix}scheme-light ${prefix}dark:scheme-dark;
+  }
+
   body {
-    @apply ${prefix}antialiased ${prefix}text-default ${prefix}bg-default ${prefix}scheme-light ${prefix}dark:scheme-dark;
+    @apply ${prefix}antialiased ${prefix}text-default ${prefix}bg-default;
   }
 }
 
@@ -322,7 +326,7 @@ ${themeBlocks}`
   // `package.json` `imports` so tooling that resolves `#build/ui.css` through
   // Node module resolution (Prettier, Tailwind IntelliSense) has something to
   // read. Strips `@source` directives (paths don't exist on consumer machines)
-  // and the body rule (runtime template handles it with the user's prefix).
+  // and the base rules (runtime template handles them with the user's prefix).
   templates.push({
     filename: 'ui.static.css',
     write: true,

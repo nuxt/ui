@@ -4,7 +4,7 @@ import type { VNode } from 'vue'
 import type { ToasterProps } from './Toaster.vue'
 import type { Locale, Messages } from '../types/locale'
 
-export interface AppProps<T extends Messages = Messages> extends Omit<ConfigProviderProps, 'useId' | 'locale' | 'teleportTo'> {
+export interface AppProps<T extends Messages = Messages> extends Omit<ConfigProviderProps, 'useId' | 'locale' | 'teleportTo' | 'translations'> {
   tooltip?: TooltipProviderProps
   toaster?: ToasterProps | null
   locale?: Locale<T>
@@ -25,6 +25,7 @@ import { computed, toRef, useId, inject, provide } from 'vue'
 import { ConfigProvider, TooltipProvider, useForwardProps } from 'reka-ui'
 import { localeContextInjectionKey } from '../composables/useLocale'
 import { portalTargetInjectionKey } from '../composables/usePortal'
+import { buildTranslator } from '../utils/locale'
 import UToaster from './Toaster.vue'
 import UOverlayProvider from './OverlayProvider.vue'
 import en from '../locale/en'
@@ -45,12 +46,16 @@ const locale = toRef(() => {
 })
 provide(localeContextInjectionKey, locale)
 
+// Reka UI's own text that no component prop can set.
+const t = buildTranslator(computed(() => locale.value || en))
+const translations = computed(() => ({ dateFieldEmpty: t('inputDate.empty') }))
+
 const portal = toRef(() => props.portal)
 provide(portalTargetInjectionKey, portal)
 </script>
 
 <template>
-  <ConfigProvider :use-id="() => (useId() as string)" :dir="props.dir || locale?.dir" :locale="locale?.code" v-bind="configProviderProps">
+  <ConfigProvider :use-id="() => (useId() as string)" :dir="props.dir || locale?.dir" :locale="locale?.code" :translations="translations" v-bind="configProviderProps">
     <TooltipProvider v-bind="tooltipProps">
       <UToaster v-if="toaster !== null" v-bind="toasterProps">
         <slot />

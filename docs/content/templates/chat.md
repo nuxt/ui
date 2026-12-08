@@ -529,7 +529,7 @@ if (!chatData.value) {
 const input = ref('')
 
 // Initialize the useChat composable from AI SDK
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   id: chatData.value.id,
   messages: chatData.value.messages,
   transport: new DefaultChatTransport({
@@ -599,7 +599,6 @@ onMounted(() => {
             <UChatPrompt
               v-model="input"
               :status="status"
-              :error="error"
               variant="subtle"
               @submit="handleSubmit"
             >
@@ -803,7 +802,7 @@ if (!chatData.value) {
 const input = ref('')
 
 // Initialize the useChat composable from AI SDK
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   id: chatData.value.id,
   messages: chatData.value.messages,
   transport: new DefaultChatTransport({
@@ -876,7 +875,6 @@ onMounted(() => {
             <UChatPrompt
               v-model="input"
               :status="status"
-              :error="error"
               variant="subtle"
               @submit="handleSubmit"
             >
@@ -964,7 +962,7 @@ Update the chat page to include the model selector and pass the selected model t
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/chat/[id].vue] {8,23-25,96-98}
+```vue [app/pages/chat/[id].vue] {8,23-25,95-97}
 <script setup lang="ts">
 import { DefaultChatTransport, isReasoningUIPart, isTextUIPart } from 'ai'
 import { useChat } from '@ai-sdk/vue'
@@ -982,7 +980,7 @@ if (!chatData.value) {
 
 const input = ref('')
 
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   id: chatData.value.id,
   messages: chatData.value.messages,
   transport: new DefaultChatTransport({
@@ -1056,7 +1054,6 @@ onMounted(() => {
             <UChatPrompt
               v-model="input"
               :status="status"
-              :error="error"
               variant="subtle"
               @submit="handleSubmit"
             >
@@ -1335,7 +1332,7 @@ if (!chatData.value) {
 
 const input = ref('')
 
-const { messages, status, error, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
+const { messages, status, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
   id: chatData.value.id,
   messages: chatData.value.messages,
   transport: new DefaultChatTransport({
@@ -1422,7 +1419,6 @@ onMounted(() => {
             <UChatPrompt
               v-model="input"
               :status="status"
-              :error="error"
               variant="subtle"
               @submit="handleSubmit"
             >
@@ -1457,7 +1453,7 @@ The AI SDK doesn't queue messages: calling `sendMessage` during a response start
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/chat/[id].vue] {2,18,45-46,56-59,61-65,67-71,73-80,135-136,140}
+```vue [app/pages/chat/[id].vue] {2,18,45-46,56-59,61-65,67-71,73-80,135-136,139}
 <script setup lang="ts">
 import type { ChatPromptQueueItem } from '@nuxt/ui'
 import { DefaultChatTransport, getToolName, isReasoningUIPart, isTextUIPart, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses } from 'ai'
@@ -1477,7 +1473,7 @@ if (!chatData.value) {
 const input = ref('')
 const queue = ref<ChatPromptQueueItem[]>([])
 
-const { messages, status, error, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
+const { messages, status, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
   id: chatData.value.id,
   messages: chatData.value.messages,
   transport: new DefaultChatTransport({
@@ -1594,7 +1590,6 @@ onMounted(() => {
               v-model="input"
               v-model:queue="queue"
               :status="awaitingApproval ? 'submitted' : status"
-              :error="error"
               variant="subtle"
               @submit="handleSubmit"
               @send="onSend"
@@ -1621,7 +1616,7 @@ onMounted(() => {
 :::
 ::
 
-The prompt lists the queued messages in a panel above it, where users can send one now, put it back in the prompt to edit it, or remove it. Picking one to send now emits `send` with that message at the front of the queue, so `onSend` stops the current response and the `status` watcher sends it. A response waiting for a tool approval is `ready` too, so the prompt gets the `submitted` status until the user answers, which keeps new messages in the queue, and `sendNext` waits as well. After an `error`, the prompt is disabled and the queue waits until the user reloads the failed response.
+The prompt lists the queued messages in a panel above it, where users can send one now, put it back in the prompt to edit it, or remove it. Picking one to send now emits `send` with that message at the front of the queue, so `onSend` stops the current response and the `status` watcher sends it. A response waiting for a tool approval is `ready` too, so the prompt gets the `submitted` status until the user answers, which keeps new messages in the queue, and `sendNext` waits as well. After an `error`, the queue waits until the user sends a new message or reloads the failed response.
 
 ## Attaching files :badge{label="4.13+" class="align-text-top"}
 
@@ -1630,7 +1625,7 @@ Bind `v-model:files` on the prompt to let users attach images and PDFs. They can
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/chat/[id].vue] {5,19-21,51-71,75-77,81,87,126-134,170-172,178-185}
+```vue [app/pages/chat/[id].vue] {5,19-21,51-71,75-77,81,87,126-134,170-172,177-184}
 <script setup lang="ts">
 import type { ChatPromptQueueItem } from '@nuxt/ui'
 import { DefaultChatTransport, getToolName, isReasoningUIPart, isTextUIPart, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses } from 'ai'
@@ -1653,7 +1648,7 @@ const files = ref<File[]>([])
 // Reading the files is async, the prompt queues new messages meanwhile
 const reading = ref(false)
 
-const { messages, status, error, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
+const { messages, status, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
   id: chatData.value.id,
   messages: chatData.value.messages,
   transport: new DefaultChatTransport({
@@ -1803,7 +1798,6 @@ onMounted(() => {
               v-model:files="files"
               accept="image/*,application/pdf"
               :status="reading || awaitingApproval ? 'submitted' : status"
-              :error="error"
               variant="subtle"
               @submit="handleSubmit"
               @send="onSend"

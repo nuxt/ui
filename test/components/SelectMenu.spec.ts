@@ -1,9 +1,10 @@
-import { describe, it, expect, test } from 'vitest'
+import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import type { Component } from 'vue'
 import { defineComponent, h, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
+import { FocusScope } from 'reka-ui'
 import SelectMenu from '../../src/runtime/components/SelectMenu.vue'
 import theme from '#build/ui/input'
 import { renderForm } from '../utils/form'
@@ -132,6 +133,99 @@ describe('SelectMenu', () => {
     expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(false)
   })
 
+  describe('unmountOnHide false', () => {
+    it('does not pause an outer focus trap while closed', async () => {
+      const wrapper = mount(defineComponent({
+        components: { FocusScope, SelectMenu },
+        setup: () => ({ items, show: ref(false) }),
+        template: `
+          <div>
+            <FocusScope trapped>
+              <button id="inside" @click="show = true">Inside</button>
+              <SelectMenu v-if="show" :items="items" :portal="false" :unmount-on-hide="false" />
+            </FocusScope>
+            <button id="outside">Outside</button>
+          </div>
+        `
+      }), { attachTo: document.body })
+
+      await flushPromises()
+
+      // A select menu rendered after the trap is active, like one shown inside an open modal
+      await wrapper.find('#inside').trigger('click')
+      await flushPromises()
+
+      const inside = wrapper.find('#inside').element as HTMLElement
+      inside.focus()
+      ;(wrapper.find('#outside').element as HTMLElement).focus()
+      await flushPromises()
+
+      expect(document.activeElement).toBe(inside)
+
+      wrapper.unmount()
+    })
+
+    it('keeps the content mounted when closed', async () => {
+      const wrapper = await mountSuspended(SelectMenu, { props: { items, portal: false, unmountOnHide: false } })
+
+      expect(wrapper.findAll('[data-slot="item"]')).toHaveLength(items.length)
+    })
+
+    it('keeps the focus on the trigger when closed before the open focus runs', async () => {
+      const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false, autofocusDelay: 50 } })
+      const trigger = wrapper.find('[data-slot="base"]')
+
+      await flushPromises()
+      await new Promise(resolve => setTimeout(resolve, 60))
+
+      await trigger.trigger('click')
+      await wrapper.find('[data-slot="input"] input').trigger('keydown', { key: 'Escape' })
+      await new Promise(resolve => setTimeout(resolve, 100))
+
+      expect(document.activeElement).toBe(trigger.element)
+
+      wrapper.unmount()
+    })
+
+    it('moves the focus on every open and close', async () => {
+      const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false } })
+      const trigger = wrapper.find('[data-slot="base"]')
+
+      await flushPromises()
+      const input = wrapper.find('[data-slot="input"] input')
+      expect(document.activeElement).not.toBe(input.element)
+
+      for (let i = 0; i < 2; i++) {
+        await trigger.trigger('click')
+        await vi.waitFor(() => expect(document.activeElement).toBe(input.element))
+
+        await input.trigger('keydown', { key: 'Escape' })
+        await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element))
+      }
+
+      wrapper.unmount()
+    })
+
+    it.each([
+      ['with search input', {}],
+      ['without search input', { searchInput: false }]
+    ])('moves the focus when the parent opens it %s', async (_, extraProps) => {
+      const wrapper = mount(SelectMenu, { attachTo: document.body, props: { items, portal: false, unmountOnHide: false, open: false, ...extraProps } })
+
+      await flushPromises()
+
+      for (let i = 0; i < 2; i++) {
+        await wrapper.setProps({ open: true })
+        await vi.waitFor(() => expect(wrapper.find('[data-slot="focusScope"]').element.contains(document.activeElement)).toBe(true))
+
+        await wrapper.setProps({ open: false })
+        await flushPromises()
+      }
+
+      wrapper.unmount()
+    })
+  })
+
   describe('`item` slot prop', () => {
     const triggerSlots = ['leading', 'default', 'trailing'] as const
 
@@ -202,6 +296,59 @@ describe('SelectMenu', () => {
       }
 
       expect(await axe(wrapper.element)).toHaveNoViolations()
+    })
+
+    it('keeps the empty option inside the controlled listbox', async () => {
+      const wrapper = await mountSuspended(SelectMenu, {
+        attachTo: document.body,
+        props: { open: true, portal: false, items: ['Backlog', 'Todo'], placeholder: 'Select a status' }
+      })
+
+      try {
+        const trigger = wrapper.get('[data-slot="base"]')
+        const input = wrapper.get('input')
+        const listbox = wrapper.get('[role="listbox"]')
+        const listboxId = listbox.attributes('id')
+        expect(listboxId).toBeTruthy()
+        expect(listbox.findAll('[role="option"]')).toHaveLength(2)
+
+        await input.setValue('zzz')
+        await vi.waitFor(() => expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data'))
+
+        expect(await axe(wrapper.element)).toHaveNoViolations()
+        expect(listbox.get('[role="option"][data-slot="empty"]').attributes('aria-disabled')).toBe('true')
+        expect(trigger.attributes('aria-controls')).toBe(listboxId)
+        expect(input.attributes('aria-controls')).toBe(listboxId)
+
+        await input.setValue('')
+        await vi.waitFor(() => expect(listbox.findAll('[role="option"]')).toHaveLength(2))
+        expect(listbox.find('[data-slot="empty"]').exists()).toBe(false)
+        expect(input.attributes('aria-controls')).toBe(listboxId)
+      } finally {
+        wrapper.unmount()
+      }
+    })
+
+    it('keeps the empty option inside the controlled virtualized listbox', async () => {
+      const wrapper = await mountSuspended(SelectMenu, {
+        attachTo: document.body,
+        props: { open: true, portal: false, items: [], virtualize: true, placeholder: 'Select a status' }
+      })
+
+      try {
+        expect(await axe(wrapper.element)).toHaveNoViolations()
+
+        const listbox = wrapper.get('[role="listbox"]')
+        const listboxId = listbox.attributes('id')
+        const empty = listbox.get('[role="option"][data-slot="empty"]')
+        expect(empty.text()).toBe('No data')
+        expect(empty.attributes('aria-disabled')).toBe('true')
+        expect(listboxId).toBeTruthy()
+        expect(wrapper.get('[data-slot="base"]').attributes('aria-controls')).toBe(listboxId)
+        expect(wrapper.get('input').attributes('aria-controls')).toBe(listboxId)
+      } finally {
+        wrapper.unmount()
+      }
     })
   })
 

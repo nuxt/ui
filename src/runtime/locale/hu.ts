@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'nap',
       dayPeriod: 'AM/PM',
+      empty: 'Üres',
       era: 'korszak',
       hour: 'óra',
       minute: 'perc',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Első oldal',
+      label: 'lapozás',
       last: 'Utolsó oldal',
       next: 'Következő oldal',
       page: '{page}. oldal',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{index}. érték (összesen {total})'
     },
     stepper: {
+      announcement: '{step}. lépés (összesen {total})',
       label: 'előrehaladás'
     },
     table: {
