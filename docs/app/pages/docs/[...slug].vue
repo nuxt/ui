@@ -177,7 +177,6 @@ const links = computed(() => [{
             <UAvatar v-bind="link.avatar" size="2xs" :alt="`${link.label} avatar`" />
           </template>
         </UButton>
-        <PageHeaderLinks />
       </template>
     </UPageHeader>
 

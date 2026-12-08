@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
-import type { ContentNavigationLink, ContentSurroundLink, DropdownMenuItem, PageLink } from '@nuxt/ui'
+import type { ContentNavigationLink, ContentSurroundLink, PageLink } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki()]
@@ -50,13 +50,6 @@ const surround: ContentSurroundLink[] = [{
   title: 'Markdown Syntax',
   description: 'Headings, lists, links and everything Markdown supports.'
 }]
-
-// PageHeaderLinks dropdown, minus the real clipboard / external navigations.
-const copyItems = computed<DropdownMenuItem[]>(() => [
-  { label: 'Copy Markdown link', icon: studioIcons.link },
-  { label: 'Open in ChatGPT', icon: 'i-simple-icons:openai' },
-  { label: 'Open in Claude', icon: 'i-simple-icons:anthropic' }
-])
 
 // Right column: UContentToc is content-coupled and router-driven, so the
 // same sticky layout is hand-rolled with faked active states.
@@ -246,24 +239,7 @@ export default defineAppConfig({
             headline="Getting Started"
             title="Usage"
             description="Learn how to write and customize your documentation."
-          >
-            <template #links>
-              <UDropdownMenu
-                :items="copyItems"
-                :content="{ align: 'end', side: 'bottom', sideOffset: 8 }"
-                :ui="{ content: 'w-48' }"
-              >
-                <UButton
-                  :icon="appConfig.ui.icons.copy"
-                  :trailing-icon="appConfig.ui.icons.chevronDown"
-                  size="sm"
-                  color="neutral"
-                  variant="outline"
-                  aria-label="Open copy actions menu"
-                />
-              </UDropdownMenu>
-            </template>
-          </UPageHeader>
+          />
 
           <UPageBody>
             <Markdown :value="content" :plugins="plugins" />
