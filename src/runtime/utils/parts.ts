@@ -101,10 +101,10 @@ export type StyledRoot<C, T extends Record<string, any>, N extends string, A = n
  * for the ones that change per part, like the `color` of one menu item. A button part takes
  * the props of the button instead.
  */
-export type StyledPart<C, T extends Record<string, any>, N extends string, K = never, A = never, B = {}> = new () => {
+export type StyledPart<C, T extends Record<string, any>, N extends string, K = never, A = never, B = {}, X extends string = never> = new () => {
   $props: (K extends keyof B
     ? Omit<PropsOf<C>, keyof PropsOf<B[K]> | 'class'> & Partial<PropsOf<B[K]>>
-    : Omit<PropsOf<C>, keyof Variants<T, N> | 'class'> & Variants<T, N>) & { class?: any } & AsProp<K, A>
+    : Omit<PropsOf<C>, Exclude<keyof Variants<T, N>, X> | 'class'> & Omit<Variants<T, N>, X>) & { class?: any } & AsProp<K, A>
   $slots: SlotsOf<C>
 }
 
@@ -120,10 +120,10 @@ export type StyledElement<C, T extends Record<string, any>, N extends string> = 
 }
 
 /** What `styledParts` returns, by key. `root` is the root, whatever the theme's `root` slot is on. */
-export type StyledParts<T extends Record<string, any>, N extends string, P extends { root: unknown }, E, A = never, B = {}> = {
+export type StyledParts<T extends Record<string, any>, N extends string, P extends { root: unknown }, E, A = never, B = {}, X extends string = never> = {
   root: StyledRoot<PartOf<P['root']>, T, N, A>
 } & {
-  [K in Exclude<keyof P, 'root'>]: StyledPart<PartOf<P[K]>, T, N, K, A, B>
+  [K in Exclude<keyof P, 'root'>]: StyledPart<PartOf<P[K]>, T, N, K, A, B, X>
 } & {
   [K in Exclude<keyof E, 'root'>]: StyledElement<E[K], T, N>
 }
@@ -155,7 +155,7 @@ export type ButtonDefaults = (slots: Slots, attrs: Record<string, unknown>, vari
 type ButtonSpec = readonly [component: Component, defaults?: ButtonDefaults]
 type ButtonsOf<B> = { [K in keyof B]: B[K] extends readonly [infer C, ...unknown[]] ? C : never }
 
-export interface StyledPartsOptions<A extends string = string, B extends Record<string, ButtonSpec> = Record<string, ButtonSpec>> {
+export interface StyledPartsOptions<A extends string = string, B extends Record<string, ButtonSpec> = Record<string, ButtonSpec>, X extends string = string> {
   /**
    * The variants that come from around the root and not from its props, like the `size` a Field
    * or a FieldGroup gives. Runs in the root's setup with its props, as given and resolved through
@@ -181,6 +181,11 @@ export interface StyledPartsOptions<A extends string = string, B extends Record<
    * the part is UI SDK's as it is, bound to what the app renders, without the classes of ours.
    */
   buttons?: B
+  /**
+   * The variants that are also a native attribute of a part, like the `type` of an input.
+   * A part takes them as both: the attribute reaches its element and picks the variant.
+   */
+  attributes?: readonly X[]
 }
 
 /**
@@ -198,13 +203,13 @@ export interface StyledPartsOptions<A extends string = string, B extends Record<
  * @example
  * const parts = styledParts('tabs', theme, { root: Tabs, list: TabsList }, { label: 'span' })
  */
-export function styledParts<T extends TVTheme, N extends string, const P extends { root: PartSpec } & Record<string, PartSpec>, const E extends Record<string, Component | string> = {}, const A extends string = never, const B extends Record<string, ButtonSpec> = {}>(
+export function styledParts<T extends TVTheme, N extends string, const P extends { root: PartSpec } & Record<string, PartSpec>, const E extends Record<string, Component | string> = {}, const A extends string = never, const B extends Record<string, ButtonSpec> = {}, const X extends string = never>(
   name: N,
   theme: T & TVThemeCheck<T>,
   parts: P,
   elements?: E,
-  options: StyledPartsOptions<A, B> = {}
-): StyledParts<T, N, P, E, A, ButtonsOf<B>> {
+  options: StyledPartsOptions<A, B, X> = {}
+): StyledParts<T, N, P, E, A, ButtonsOf<B>, X> {
   const key: InjectionKey<ComputedRef<ThemeSlots>> = Symbol(name)
   const variantsKey: InjectionKey<ComputedRef<Record<string, unknown>>> = Symbol(`${name}:variants`)
   const kebab = (value: string) => value.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
@@ -248,6 +253,9 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
       for (const attr in attrs) {
         if (own.includes(attr)) {
           overrides[attr] = attrs[attr] === '' ? true : attrs[attr]
+          if (options.attributes?.includes(attr as X)) {
+            forwarded[attr] = attrs[attr]
+          }
         } else if (!as || attr !== 'as') {
           forwarded[attr] = attrs[attr]
         }
@@ -426,5 +434,5 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
     result[slot] = styled
   }
 
-  return result as StyledParts<T, N, P, E, A, ButtonsOf<B>>
+  return result as StyledParts<T, N, P, E, A, ButtonsOf<B>, X>
 }

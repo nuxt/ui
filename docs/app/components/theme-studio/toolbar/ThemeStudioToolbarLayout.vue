@@ -178,7 +178,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
                       inputmode="decimal"
                       variant="soft"
                       size="xs"
-                      :ui="{ base: ['px-1 text-center font-mono', layout.scale?.[cell.variable] !== undefined ? 'text-strong' : 'text-muted'] }"
+                      :ui="{ root: ['px-1 text-center font-mono', layout.scale?.[cell.variable] !== undefined ? 'text-strong' : 'text-muted'] }"
                       :aria-label="cell.variable"
                       @change="setCell(cell.variable, $event.target as HTMLInputElement)"
                     />

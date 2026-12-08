@@ -19,7 +19,7 @@ const clearDefaults: ButtonDefaults = (slots, attrs, variants) => {
  * `InputGroup` is UI SDK's group, the box, and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `trailing`, `loading`, `type`), `ui` and `class`. Like `UInput`, it takes
  * its size, its error color and its highlight from the Field and the FieldGroup around it.
- * `Input` is UI SDK's native input, with the same props, slots and events. `InputClear` is a Button
+ * `Input` is UI SDK's native input, with the same props, slots and events. Its `type` is the attribute and the variant. `InputClear` is a Button
  * and takes its props: put it in an `InputTrailing`. With a `#render` slot it is bound to what you render.
  */
 export const {
@@ -37,6 +37,7 @@ export const {
   trailing: 'span'
 }, {
   variants: fieldVariants,
+  attributes: ['type'],
   buttons: {
     clear: [UButton, clearDefaults]
   }

@@ -63,6 +63,21 @@ describe('Input parts', () => {
     expect(wrapper.find('[data-slot="input"]').classes()).toEqual(expect.arrayContaining(['font-mono', 'px-6']))
   })
 
+  it('gives the input its type as an attribute and as a variant', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h('div', [
+        h(InputGroup, () => h(Input, { 'type': 'search', 'aria-label': 'Search' })),
+        h(InputGroup, () => h(Input, { 'type': 'file', 'aria-label': 'File' }))
+      ])
+    }))
+
+    const [search, file] = wrapper.findAll('[data-slot="input"]')
+    expect(search!.attributes('type')).toBe('search')
+    expect(file!.attributes('type')).toBe('file')
+    expect(file!.classes()).toContain('file:font-medium')
+    expect(search!.classes()).not.toContain('file:font-medium')
+  })
+
   it('exports the parts without a class too', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(unstyled.Group, () => h(unstyled.Input, { 'aria-label': 'Code' }))
@@ -84,7 +99,7 @@ describe('Textarea parts', () => {
   it('gives each part the classes UTextarea gives it', async () => {
     for (const root of [{}, { variant: 'subtle', size: 'xl', autoResize: true }]) {
       const parts = await mountSuspended(defineComponent({
-        setup: () => () => h(TextareaGroup, root, () => h(Textarea, { 'aria-label': 'Message' }))
+        setup: () => () => h(TextareaGroup, root as ComponentProps<typeof TextareaGroup>, () => h(Textarea, { 'aria-label': 'Message' }))
       }))
       const textarea = await mountSuspended(UTextarea, { props: { 'aria-label': 'Message', ...root } as any })
 

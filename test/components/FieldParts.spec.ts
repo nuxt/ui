@@ -1,6 +1,7 @@
 import { describe, it, expect, expectTypeOf } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h, nextTick } from 'vue'
+import type { Component } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import UField from '../../src/runtime/components/Field.vue'
 import UInput from '../../src/runtime/components/Input.vue'
@@ -12,7 +13,8 @@ describe('Field parts', () => {
     props: { root: { type: Object, default: () => ({}) } },
     setup: props => () => h(Field, { name: 'username', ...props.root }, () => [
       h(FieldLabel, () => 'Username'),
-      h(UInput, { required: true }),
+      // `h` can't infer the generics of `UInput` from its props
+      h(UInput as Component, { required: true }),
       h(FieldError, { match: 'valueMissing' }, () => 'Choose a username.'),
       h(FieldDescription, () => 'Lowercase letters and numbers.')
     ])
