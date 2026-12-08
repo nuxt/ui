@@ -91,7 +91,8 @@ describe('Tree', () => {
     ['label', 'v', 0, false],
     ['name', 'v', 0, false],
     ['label', 'c', 2, true],
-    ['name', 'c', 2, true]
+    ['name', 'c', 2, true],
+    ['code', '3', 2, false]
   ] as const)('handles virtualized typeahead with labelKey %s, key %s, target %s and missing label %s', async (labelKey, key, focusedIndex, missingLabel) => {
     const height = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(300)
     const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(300)
@@ -100,7 +101,7 @@ describe('Tree', () => {
       props: {
         items: ['Alpha', 'Bravo', 'Charlie'].map((label, index) => ({
           id: String(index),
-          ...(missingLabel && index === 1 ? {} : { [labelKey]: label })
+          ...(missingLabel && index === 1 ? {} : { [labelKey]: labelKey === 'code' ? index + 1 : label })
         })),
         getKey: item => item.id,
         labelKey,
