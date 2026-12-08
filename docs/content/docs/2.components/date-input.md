@@ -214,7 +214,7 @@ Use a [Calendar](/docs/components/calendar) and a [Popover](/docs/components/pop
 
 ::component-example
 ---
-name: 'date-date-input-picker-example'
+name: 'date-input-date-picker-example'
 ---
 ::
 
@@ -224,7 +224,7 @@ Use a [Calendar](/docs/components/calendar) and a [Popover](/docs/components/pop
 
 ::component-example
 ---
-name: 'date-date-input-range-picker-example'
+name: 'date-input-date-range-picker-example'
 ---
 ::
 

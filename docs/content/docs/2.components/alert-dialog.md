@@ -1,4 +1,5 @@
 ---
+title: AlertDialog
 description: A modal dialog that interrupts the user with a question and waits for an answer.
 category: overlay
 keywords:

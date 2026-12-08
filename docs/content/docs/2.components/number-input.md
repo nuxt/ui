@@ -99,7 +99,7 @@ props:
 
 ### Locale
 
-The value is formatted in the locale of the [App](/docs/components/app). Use the `locale` prop to format it in another one.
+The value is formatted in the locale set with [`provideLocale`](/docs/getting-started/integrations/i18n/nuxt#locale). Use the `locale` prop to format it in another one.
 
 ::component-code
 ---
