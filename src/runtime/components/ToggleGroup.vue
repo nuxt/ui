@@ -12,7 +12,9 @@ type ToggleGroup = ComponentConfig<typeof theme, AppConfig, 'toggleGroup'>
 
 interface ToggleGroupItemBase extends Omit<ButtonProps, Exclude<LinkPropsKeys, 'activeClass' | 'inactiveClass'> | 'type' | 'loadingAuto' | 'focusableWhenDisabled' | 'debug'> {
   /** What the group's value holds while this toggle is pressed. Always a string, defaults to the index as a string. */
-  value?: string
+  'value'?: string
+  /** Names a toggle that shows only an icon, for screen readers. */
+  'aria-label'?: string
 }
 
 /**
@@ -104,7 +106,7 @@ const overrides = useComponentOverrides((ui: ToggleGroup['AppConfig']['ui']) => 
 const rootProps = useForwardProps(props, ['multiple', 'deselectable', 'orientation', 'loop', 'debug'])
 
 const { id: _id, size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, labelId, ariaAttrs, emitFormChange, emitFormInput } = useFormField<ToggleGroupProps<T>>(_props, { bind: false })
-const id = _id.value ?? useId()
+const groupId = _id.value ?? useId()
 
 const { size: fieldGroupSize } = useFieldGroup<ToggleGroupProps<T>>(_props)
 
@@ -133,7 +135,7 @@ provide(fieldGroupInjectionKey, computed(() => ({
 
 const normalizedItems = computed(() => (props.items ?? []).map((item, index) => ({ ...item, value: item.value ?? String(index) }) as T & { value: string }))
 
-function getButtonProps(item: T & { value: string }): ButtonProps {
+function getButtonProps(item: T & { value: string }): Record<string, unknown> {
   return {
     color: color.value,
     variant: props.variant,
@@ -166,7 +168,7 @@ defineExpose({
 
 <template>
   <ToggleGroupRoot
-    :id="id"
+    :id="groupId"
     v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : labelId), ...rootProps, ...$attrs, ...ariaAttrs }"
     :value="props.modelValue"
     :default-value="props.defaultValue"
@@ -186,13 +188,10 @@ defineExpose({
       :key="item.value"
       :value="item.value"
       :disabled="item.disabled"
+      :class="ui.toggle({ class: [props.ui?.toggle, item.class] })"
     >
       <template #render="{ props: part, state }">
-        <UButton
-          v-bind="mergeProps(getButtonProps(item), part)"
-          :active="state.pressed"
-          :class="ui.toggle({ class: [props.ui?.toggle, item.class] })"
-        >
+        <UButton v-bind="mergeProps(getButtonProps(item), part)" :active="state.pressed">
           <template v-if="!!slots.leading" #leading="{ ui: buttonUi }">
             <slot name="leading" :item="item" :index="index" :pressed="state.pressed" :ui="buttonUi" />
           </template>

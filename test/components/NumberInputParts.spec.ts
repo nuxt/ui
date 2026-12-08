@@ -4,7 +4,7 @@ import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import UNumberInput from '../../src/runtime/components/NumberInput.vue'
-import { NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement, NumberInputDecrement, NumberInputScrubArea, NumberInputScrubAreaCursor, NumberInputLeading, NumberInputTrailing, unstyled } from '../../src/runtime/parts/number-input'
+import { NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement, NumberInputDecrement, NumberInputScrubArea, NumberInputScrubAreaCursor, NumberInputTrailing, unstyled } from '../../src/runtime/parts/number-input'
 
 describe('NumberInput parts', () => {
   // A scrub area as the label, which `UNumberInput` doesn't render

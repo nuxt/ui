@@ -34,7 +34,7 @@ describe('Toggle parts', () => {
   it('gives each part the classes UToggleGroup gives it', async () => {
     for (const root of [{}, { attached: true, variant: 'outline' }]) {
       const parts = await mountSuspended(Composed, { props: { root: 'attached' in root ? { fieldGroup: 'horizontal' } : {} } })
-      const group = await mountSuspended(UToggleGroup, { props: { items, defaultValue: ['center'], ...root } })
+      const group = await mountSuspended(UToggleGroup, { props: { items, defaultValue: ['center'], ...root } as any })
 
       expect(classes(parts, '[data-slot="toggle-group"]')).toEqual(classes(group, '[data-slot="toggle-group"]'))
       if (!('attached' in root)) {
@@ -54,7 +54,7 @@ describe('Toggle parts', () => {
 
   it('takes a UToggle as a toggle of the group', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      setup: () => () => h(ToggleGroup, { 'aria-label': 'Marks', 'multiple': true }, () => values.map(value => h(UToggle, { value, 'label': value })))
+      setup: () => () => h(ToggleGroup, { 'aria-label': 'Marks', 'multiple': true }, () => values.map(value => h(UToggle, { value, label: value })))
     }))
     const buttons = wrapper.findAll('button')
 

@@ -228,21 +228,21 @@ defineExpose({
 </script>
 
 <template>
-  <DefineStep v-slot="{ name }">
-    <component :is="steps[name].part" v-if="!!steps[name].button" :disabled="steps[name].disabled || (typeof steps[name].button === 'object' && steps[name].button.disabled) || undefined">
+  <DefineStep v-slot="{ name: step }">
+    <component :is="steps[step].part" v-if="!!steps[step].button" :disabled="steps[step].disabled || (typeof steps[step].button === 'object' && steps[step].button.disabled) || undefined">
       <template #render="{ props: part, state }">
-        <component :is="hasElement(slots[name]({ atBound: state.atBound, disabled: state.disabled })) ? Slot : 'button'" v-if="slots[name]" v-bind="part" :class="ui[name]({ class: props.ui?.[name] })">
-          <slot :name="name" :at-bound="state.atBound" :disabled="state.disabled" />
+        <component :is="hasElement(slots[step]({ atBound: state.atBound, disabled: state.disabled })) ? Slot : 'button'" v-if="slots[step]" v-bind="part" :class="ui[step]({ class: props.ui?.[step] })">
+          <slot :name="step" :at-bound="state.atBound" :disabled="state.disabled" />
         </component>
         <UButton
           v-else
-          :icon="steps[name].icon"
+          :icon="steps[step].icon"
           color="neutral"
           variant="ghost"
           :size="size"
-          :aria-label="steps[name].label"
-          v-bind="{ ...(typeof steps[name].button === 'object' ? steps[name].button : {}), ...part }"
-          :class="ui[name]({ class: [props.ui?.[name], typeof steps[name].button === 'object' && steps[name].button.class] })"
+          :aria-label="steps[step].label"
+          v-bind="{ ...(typeof steps[step].button === 'object' ? steps[step].button : {}), ...part }"
+          :class="ui[step]({ class: [props.ui?.[step], typeof steps[step].button === 'object' && steps[step].button.class] })"
         />
       </template>
     </component>

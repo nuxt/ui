@@ -113,6 +113,8 @@ defineExpose({
     :pressed="props.modelValue"
     :disabled="disabled"
     :controller="controller"
+    data-slot="toggle"
+    :class="ui.root({ class: props.class })"
     @pressed-change="onPressedChange"
   >
     <template #render="{ props: part, state }">
@@ -122,7 +124,6 @@ defineExpose({
         :color="color"
         :size="size"
         :active="state.pressed"
-        :class="ui.root({ class: props.class })"
       >
         <template v-for="(_, slotName) in slots" #[slotName]="slotData">
           <slot :name="slotName" v-bind="slotData" />

@@ -364,7 +364,7 @@ props:
 
 ### Disabled
 
-Use the `disabled` prop to disable the ToggleGroup. An item takes its own `disabled` too, and the arrow keys skip it.
+Use the `disabled` prop to disable the ToggleGroup. An item takes its own `disabled` too. A disabled item stays reachable with the arrow keys and reports `aria-disabled`, but ignores presses.
 
 ::component-code
 ---
