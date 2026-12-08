@@ -12,20 +12,16 @@ const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
  */
 export type ColorsOptions = Partial<Record<Color, string>> & Record<string, string | undefined>
 
-// Names a color can't take beyond the ones a color utility already has: CSS
-// keywords Tailwind has utilities for, and variables Nuxt UI sets under `--ui-<name>`
+// Names taken by CSS keywords Tailwind has utilities for, or by variables under `--ui-<name>`
 const reserved = ['inherit', 'current', 'transparent', 'highlight', 'layer']
 
 let tokenNames: Set<string> | undefined
 
 /**
- * The names Nuxt UI's color utilities already have, like `muted` in
- * `text-muted` or `accent` in `bg-accent-soft`, read from `tokens.css` next to
- * this file, and the ones whose variables it sets, in its stylesheets and its
- * themes: `radius` would write over `--ui-radius`, `control-px` over the padding
- * a Button sets, and `overlay` over `--ui-overlay-border-default` with the
- * `bg-overlay` utility. Read before the theme is: the color a name adds is
- * in it by then.
+ * The names Nuxt UI's utilities and variables already use, read from the
+ * stylesheets and themes next to this file. A color named `radius` would write
+ * over `--ui-radius`. They're read from the files, not from the Tailwind theme,
+ * which already holds the added color.
  */
 function getTokenNames() {
   if (!tokenNames) {
@@ -68,15 +64,13 @@ const isShade = (word: string) => word === 'black' || word === 'white' || shades
 // `black` and `white` aren't shades of a palette, so they are the color itself
 const shadeValue = (alias: string, shade: string) => shade === 'black' || shade === 'white' ? shade : `var(--ui-color-${alias}-${shade})`
 
-// Tailwind's gray palettes. An alias on one of them, or on the palette `neutral`
-// uses, is a monochrome color: it takes neutral's surface roles, see below.
+// An alias on one of Tailwind's grays, or on neutral's palette, takes neutral's surface roles
 const grays = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'taupe', 'mauve', 'mist', 'olive']
 
 let neutralRoles: Array<[role: string, value: string]> | undefined
 
 /**
- * The `--ui-accent-<role>` declarations of a scope's block, as written in
- * `src` or minified in `dist`, where they lose their spaces and the last `;`.
+ * The `--ui-accent-<role>` declarations of a block, as written in `src` or minified in `dist`.
  */
 function declarations(block: string): Array<[role: string, value: string]> {
   return block.split(';').flatMap((declaration) => {
@@ -87,9 +81,8 @@ function declarations(block: string): Array<[role: string, value: string]> {
 
 /**
  * The roles the neutral scope points at the surface tokens, read from
- * `accent.css` next to this file so the two can't drift. A role neutral leaves
- * to its recipe, like `text-contrast`, isn't listed. Read from this module's own URL:
- * the runtime ships file by file, so it sits next to `accent.css` in `dist` too.
+ * `accent.css` so the two can't drift. The runtime ships file by file, so
+ * `accent.css` sits next to this module in `dist` too.
  */
 function getNeutralRoles() {
   if (!neutralRoles) {
@@ -117,9 +110,8 @@ export function parseNeutralRoles(css: string): Array<[role: string, value: stri
 let accentRoles: string[] | undefined
 
 /**
- * The roles a color's scope points at its own variables, `--ui-accent-<role>`
- * at `--ui-<color>-<role>`, read from `primary`'s scope in `accent.css` like
- * neutral's above, for the scope of a color added here.
+ * The roles a color's scope maps to its own `--ui-<color>-<role>`, read from
+ * `primary`'s scope in `accent.css`.
  */
 function getAccentRoles() {
   if (!accentRoles) {
@@ -143,7 +135,7 @@ export function parseAccentRoles(css: string): string[] {
 // The selector of a scope class, like `[--ui-accent:var(--ui-tertiary)]`
 const scopeSelector = (variable: string, color: string) => `.\\[--${variable}\\:var\\(--ui-${color}\\)\\]`
 
-// Edits between two words, for the palette a typo was probably meant as
+// Edit distance, to suggest the palette a typo meant
 function distance(a: string, b: string) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i)
   for (let i = 1; i <= a.length; i++) {
@@ -174,25 +166,6 @@ function closestPalette(name: string, shadesByName: unknown) {
   return closest
 }
 
-/**
- * Points the color aliases at Tailwind palettes, one line per alias:
- * `@plugin "@nuxt/ui/colors" { primary: indigo; neutral: zinc; }`. Each writes
- * the alias's shades (`--ui-color-primary-50` to `950`) with the palette's
- * values, resolved when Tailwind compiles, so a prefixed or customized palette
- * works too.
- *
- * The shades an alias uses follow the palette, `500` in light mode and `400`
- * in dark mode by default (`900` and `50` for `neutral`): `primary: neutral
- * 900 200` picks others, always both, `black` and `white` work as shades,
- * and shades alone (`primary: black white`) keep the palette.
- *
- * The defaults are plain CSS in `base.css`, at zero specificity, so the
- * aliases you set win wherever you register it.
- *
- * A name outside the built-in aliases adds a color, `tertiary: indigo`, with
- * the same shades and defaults: the plugin also writes its scopes and its
- * utilities (`bg-tertiary`, `text-tertiary`), and every `color` prop takes it.
- */
 // The palette an alias's value names, if any
 const paletteOf = (value?: string) => {
   const word = value && String(value).replace(/["']/g, '').trim().split(/\s+/)[0]
@@ -202,8 +175,7 @@ const paletteOf = (value?: string) => {
 // A name outside the built-in aliases adds a color
 const isAdded = (alias: string) => !(colors as readonly string[]).includes(alias)
 
-// The utilities of a color added here, `bg-tertiary` to `bg-tertiary-950`, and
-// `text-tertiary` on its strong text like the built-in colors in `tokens.css`
+// The utilities of an added color, with `text-<color>` on its strong text like the built-in ones
 function bridge(alias: string) {
   return {
     colors: { DEFAULT: `var(--ui-${alias})`, ...Object.fromEntries(shades.map(shade => [shade, `var(--ui-color-${alias}-${shade})`])) },
@@ -211,6 +183,18 @@ function bridge(alias: string) {
   }
 }
 
+/**
+ * Points the color aliases at Tailwind palettes, one line per alias, like
+ * `@plugin "@nuxt/ui/colors" { primary: indigo; neutral: zinc; }`.
+ *
+ * An alias uses shade `500` in light mode and `400` in dark mode, or `900` and
+ * `50` for `neutral`. Two shades after the palette pick others, like
+ * `primary: neutral 900 200`, and shades alone keep the palette. `black` and
+ * `white` work as shades.
+ *
+ * A name outside the built-in aliases adds a color, like `tertiary: indigo`,
+ * with its scopes and utilities.
+ */
 const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugin.withOptions<ColorsOptions>(options => ({ addBase, theme }) => {
   const aliases: Record<string, string | undefined> = options ?? {}
 
@@ -255,10 +239,8 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
         dark[`--ui-${alias}`] = shadeValue(alias, '400')
       }
       if (added) {
-        // The scopes components put on an element for this color, which the
-        // engine builds from its name, so no stylesheet lists them for Tailwind
-        // to find: each rule sets its variable itself. The accent scope also
-        // points the roles at this color's own, like `primary`'s in `accent.css`.
+        // The engine builds these scope classes from the color name, so Tailwind never
+        // finds them in a source and each rule sets its own variable
         scopes[scopeSelector('ui-accent', alias)] = {
           '--ui-accent': `var(--ui-${alias})`,
           ...Object.fromEntries(getAccentRoles().map(role => [`--ui-accent-${role}`, `var(--ui-${alias}-${role})`]))
@@ -272,13 +254,11 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
         }
         continue
       }
-      // A color value like `#5865f2` or `oklch(...)` isn't a palette: the alias
-      // itself takes it, as a CSS variable
+      // A color value like `#5865f2` belongs in `--ui-<alias>`, not here
       if (/^#|\(/.test(palette)) {
         throw new Error(`[@nuxt/ui] \`${alias}: ${palette}\` takes a palette name, not a color. To use a color of your own, set \`--ui-${alias}\` in your CSS, or declare a palette in \`@theme\` and give its name.`)
       }
-      // An alias's palette is the alias itself (`--color-primary-500` reads
-      // `--ui-color-primary-500`), so pointing one at another loops
+      // `--color-primary-500` reads `--ui-color-primary-500`, so pointing an alias at another loops
       if ((added && palette === alias) || (palette !== 'neutral' && (colors as readonly string[]).includes(palette))) {
         throw new Error(`[@nuxt/ui] \`${alias}: ${palette}\` points a color alias at another. Give it a Tailwind palette, like \`indigo\`.`)
       }
@@ -318,9 +298,8 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
     addBase(scopes)
   }
 
-  // An alias on a gray takes neutral's roles, like `color="neutral"`: soft,
-  // subtle and ghost variants on the neutral fills, not tinted by the gray.
-  // Set as its per-color roles, so an override of those still wins.
+  // An alias on a gray takes neutral's roles, so its soft and ghost variants use the
+  // neutral fills. Set as its per-color roles, so an override of those still wins.
   const neutralPalette = paletteOf(aliases.neutral) ?? 'gray'
   const roles: Record<string, string> = {}
   for (const [alias, value] of Object.entries(aliases)) {

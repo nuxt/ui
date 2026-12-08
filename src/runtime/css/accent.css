@@ -1,13 +1,10 @@
-/* The accent roles of the color scopes, keyed on the scope class the `color`
-   variant puts on a component, `[--ui-accent:var(--ui-primary)]`, as a class
-   selector: the browser matches it through the class hash, where an attribute
-   selector would be tested against every element. With `tailwindPrefix`,
-   `#build/ui.base.css` repeats these rules for the prefixed class. */
+/* The accent roles of each color scope, keyed on the class the `color` variant
+   adds, like `[--ui-accent:var(--ui-primary)]`. A class selector is matched through
+   the class hash, while an attribute selector is tested on every element. With
+   `tailwindPrefix`, `#build/ui.base.css` repeats these rules for the prefixed class. */
 @layer base {
-  /* Any `--ui-accent` scope resets the accent roles, so a colored component nested
-     in another doesn't inherit them and every role falls back to its recipe. At zero
-     specificity, so a color's own scope wins wherever it lands, like the prefixed
-     scopes `#build/ui.base.css` adds. */
+  /* Any accent scope resets the roles, so a colored component nested in another
+     doesn't inherit them. Zero specificity lets a color's own scope win, prefixed ones too. */
   :where([class*="[--ui-accent:"]) {
     --ui-accent-bg-hover: initial;
     --ui-accent-bg-tint: initial;
@@ -24,9 +21,7 @@
   }
 
   /* A color's scope reads its roles from `--ui-<color>-<role>`. An unset variable
-     leaves the role unset, so it keeps its recipe, or for neutral the neutral
-     token of the same name. `text-accent` reads the strong step before the solid,
-     the color's text, which for neutral is `--ui-text-strong`. */
+     leaves the role on its recipe, or for neutral on the neutral token of the same name. */
   .\[--ui-accent\:var\(--ui-primary\)\] {
     --ui-accent-bg-hover: var(--ui-primary-bg-hover);
     --ui-accent-bg-tint: var(--ui-primary-bg-tint);

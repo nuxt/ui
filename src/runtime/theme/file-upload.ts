@@ -4,7 +4,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'relative flex flex-col',
-    base: 'w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg focus-visible:outline-(length:--ui-focus-width) transition-[background] ease-out outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:border-accent',
+    base: 'w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:border-accent',
     wrapper: 'flex flex-col items-center justify-center text-center',
     icon: 'shrink-0',
     avatar: 'shrink-0',
@@ -72,11 +72,12 @@ export default defineTheme({
         root: 'gap-2 items-start',
         files: 'flex flex-col w-full gap-2',
         file: 'min-w-0 flex items-center border border-default rounded-md w-full',
-        fileTrailingButton: 'ms-auto -me-(--ui-control-py)'
+        fileTrailingButton: 'ms-auto -my-(--ui-control-py) -me-(--ui-control-py)'
       },
       grid: {
         fileWrapper: 'hidden',
         fileLeadingAvatar: 'size-full rounded-lg',
+        // The solid remove sits on the corner as a badge, its icon alone
         fileTrailingButton: 'absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg'
       }
     },

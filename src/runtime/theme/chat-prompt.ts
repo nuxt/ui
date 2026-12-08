@@ -9,7 +9,7 @@ export default defineTheme({
     header: 'flex items-center gap-1.5',
     files: 'flex flex-wrap items-center gap-1.5 mt-0.5',
     queue: 'absolute bottom-full inset-x-[max(--spacing(2.5),calc(var(--ui-radius)*2))] -z-1 flex flex-col px-1 rounded-t-lg border border-b-0 border-default bg-default/50 bg-linear-to-b from-tint to-tint backdrop-blur-sm overflow-hidden',
-    queueTrigger: 'flex items-center gap-1.5 w-full p-1.5 text-xs font-medium text-muted hover:text-default outline-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:-outline-offset-(--ui-focus-width) rounded-md',
+    queueTrigger: 'flex items-center gap-1.5 w-full p-1.5 text-xs font-medium text-muted hover:text-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:-outline-offset-(--ui-focus-width) rounded-md',
     queueTriggerIcon: 'shrink-0 size-4 data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
     queueCount: 'text-faint tabular-nums',
     queueList: 'flex flex-col max-h-60 overflow-y-auto pb-1',
@@ -20,7 +20,7 @@ export default defineTheme({
     // The prompt keeps the larger text of a field on every breakpoint
     body: 'items-start gap-1.5 [--ui-control-text-step:0.125rem]',
     footer: 'flex items-center justify-between gap-1.5',
-    base: 'px-0 rounded-none'
+    base: 'px-0'
   },
   variants: {
     color: colorVariant({ root: '' }),
