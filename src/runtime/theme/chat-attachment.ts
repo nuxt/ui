@@ -46,7 +46,7 @@ export default defineTheme({
     orientation: {
       horizontal: {
         root: 'items-center min-w-40 pe-2.5',
-        remove: 'col-start-2 row-start-1 -my-1 ms-1'
+        remove: 'col-start-2 row-start-1 -my-(--ui-control-py) ms-1'
       },
       vertical: {
         root: 'flex-col',
@@ -66,7 +66,8 @@ export default defineTheme({
         wrapper: 'contents',
         name: 'sr-only',
         description: 'sr-only',
-        remove: 'absolute -top-1.5 -inset-e-1.5 m-0 p-0 rounded-full bg-neutral text-contrast hover:bg-neutral-hover active:bg-neutral-hover ring-2 ring-bg [@media(hover:hover)]:opacity-0 group-hover/attachment:opacity-100 group-focus-within/attachment:opacity-100 transition-opacity ease-out'
+        // The solid remove sits on the corner as a badge, its icon alone
+        remove: 'absolute -top-1.5 -inset-e-1.5 m-0 p-0 rounded-full ring-2 ring-bg [@media(hover:hover)]:opacity-0 group-hover/attachment:opacity-100 group-focus-within/attachment:opacity-100 transition-opacity ease-out'
       }
     },
     status: {
