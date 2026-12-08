@@ -3,6 +3,7 @@ import { h, createSSRApp, defineComponent } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { addIcon, setCustomIconLoader } from '@iconify/vue'
+import { useAppConfig } from '#imports'
 import Icon from '../../src/runtime/vue/components/Icon.vue'
 import IconNuxt from '../../src/runtime/components/Icon.vue'
 
@@ -50,6 +51,28 @@ describe('Icon', () => {
     })
 
     expect(wrapper.html()).toContain('<path')
+  })
+
+  it('applies the global `customize` from the app config', async () => {
+    addIcon('mock:customized-icon', {
+      body: '<path d="M2 2h20v20H2z" />',
+      width: 24,
+      height: 24
+    })
+
+    const appConfig = useAppConfig()
+    const icon = appConfig.icon
+    appConfig.icon = { ...icon, customize: (content: string) => content.replace('<path', '<path data-customized') }
+
+    try {
+      const wrapper = await mountSuspended(Icon, {
+        props: { name: 'i-mock-customized-icon', mode: 'svg' }
+      })
+
+      expect(wrapper.html()).toContain('data-customized')
+    } finally {
+      appConfig.icon = icon
+    }
   })
 
   it('falls back to an empty svg on the client when the icon is unknown', async () => {

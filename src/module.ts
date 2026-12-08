@@ -282,7 +282,14 @@ export default defineNuxtModule<ModuleOptions>({
       }
     })
 
-    nuxt.options.build.transpile.push('reka-ui')
+    // Transpiling `reka-ui` serves its ~600 modules unbundled in dev, so only do it when the app or a layer resolves another copy
+    const [uiRekaUi, ...layerRekaUis] = await Promise.all([
+      tryResolveModule('reka-ui', import.meta.url),
+      ...getLayerDirectories(nuxt).map(layer => tryResolveModule('reka-ui', directoryToURL(layer.root)))
+    ])
+    if (layerRekaUis.some(path => path && path !== uiRekaUi)) {
+      nuxt.options.build.transpile.push('reka-ui')
+    }
 
     // Isolate root node from portaled components
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}

@@ -109,6 +109,44 @@ describe('Listbox', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('removes the listbox when the filter has no results and restores it when cleared', async () => {
+    const wrapper = mount(Listbox, {
+      attachTo: document.body,
+      props: { ...props, filter: true, ui: { content: 'custom-content' } }
+    })
+
+    try {
+      const input = wrapper.get('input')
+      input.element.focus()
+      expect(wrapper.get('[role="listbox"]').findAll('[role="option"]')).toHaveLength(items.length)
+
+      await input.setValue('zzz')
+      expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data')
+      expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+      expect(wrapper.get('[data-slot="content"]').classes()).toContain('custom-content')
+      expect(document.activeElement).toBe(input.element)
+
+      await input.setValue('')
+      expect(wrapper.get('[role="listbox"]').findAll('[role="option"]')).toHaveLength(items.length)
+      expect(wrapper.find('[data-slot="empty"]').exists()).toBe(false)
+      expect(document.activeElement).toBe(input.element)
+
+      await input.trigger('keydown', { key: 'End' })
+      await wrapper.vm.$nextTick()
+      const lastOption = wrapper.get('[role="option"]:last-child')
+      expect(input.attributes('aria-activedescendant')).toBe(lastOption.attributes('id'))
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('shows loading outside the listbox and before the empty state', () => {
+    const wrapper = mount(Listbox, { props: { items: [], loading: true } })
+    expect(wrapper.find('[data-slot="loading"]').exists()).toBe(true)
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="empty"]').exists()).toBe(false)
+  })
+
   describe('emits', () => {
     test('update:modelValue event', async () => {
       const wrapper = mount(Listbox, { props })

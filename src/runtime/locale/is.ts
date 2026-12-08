@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dagur',
       dayPeriod: 'AM/PM',
+      empty: 'Tómt',
       era: 'tímabil',
       hour: 'klukkustund',
       minute: 'mínúta',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Fyrsta síða',
+      label: 'síðuskipting',
       last: 'Síðasta síða',
       next: 'Næsta síða',
       page: 'Síða {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Gildi {index} af {total}'
     },
     stepper: {
+      announcement: 'Skref {step} af {total}',
       label: 'framvinda'
     },
     table: {

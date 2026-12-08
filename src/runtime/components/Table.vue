@@ -760,7 +760,7 @@ defineExpose({
             ]"
           >
             <slot :name="`${header.id}-header`" v-bind="header.getContext()">
-              <FlexRender v-if="!header.isPlaceholder" :render="header.column.columnDef.header" :props="header.getContext()" />
+              <FlexRender v-if="!header.isPlaceholder && header.column.columnDef.header !== ''" :render="header.column.columnDef.header" :props="header.getContext()" />
             </slot>
           </th>
         </tr>
@@ -843,7 +843,7 @@ defineExpose({
             ]"
           >
             <slot :name="`${header.id}-footer`" v-bind="header.getContext()">
-              <FlexRender v-if="!header.isPlaceholder" :render="header.column.columnDef.footer" :props="header.getContext()" />
+              <FlexRender v-if="!header.isPlaceholder && header.column.columnDef.footer !== ''" :render="header.column.columnDef.footer" :props="header.getContext()" />
             </slot>
           </th>
         </tr>

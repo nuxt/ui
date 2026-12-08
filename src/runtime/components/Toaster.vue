@@ -96,7 +96,7 @@ const appConfig = useAppConfig() as Toaster['AppConfig']
 
 provide(toastMaxInjectionKey, toRef(() => props.max))
 
-const providerProps = useForwardProps(props, ['duration', 'swipeThreshold', 'disableSwipe'])
+const providerProps = useForwardProps(props, ['duration', 'swipeThreshold', 'disableSwipe', 'disableHoverPause', 'disableWindowBlurPause'])
 const portalProps = usePortal(toRef(() => props.portal))
 
 const swipeDirection = computed(() => {

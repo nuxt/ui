@@ -129,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ditë',
       dayPeriod: 'AM/PM',
+      empty: 'Bosh',
       era: 'epokë',
       hour: 'orë',
       minute: 'minutë',
@@ -168,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Faqja e parë',
+      label: 'faqosja',
       last: 'Faqja e fundit',
       next: 'Faqja tjetër',
       page: 'Faqja {page}',
@@ -223,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Vlera {index} nga {total}'
     },
     stepper: {
+      announcement: 'Hapi {step} nga {total}',
       label: 'përparimi'
     },
     table: {
