@@ -34,8 +34,8 @@ exports[`ChatAttachment > renders with description correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with errorIcon correctly 1`] = `
-"<div data-status="error" data-orientation="horizontal" data-variant="card" data-slot="chat-attachment" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border bg-default border-error/30">
-  <div data-slot="chat-attachment-leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg w-10 bg-error/10 text-error outline-error/30">
+"<div data-status="error" data-orientation="horizontal" data-variant="card" data-slot="chat-attachment" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border bg-default [--ui-accent:var(--ui-error)] border-accent-strong">
+  <div data-slot="chat-attachment-leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg w-10 bg-accent-soft text-error outline-accent-strong">
     <!--v-if--><span class="iconify i-lucide:circle-x absolute shrink-0 size-5" aria-hidden="true" data-slot="chat-attachment-leadingIcon"></span>
   </div>
   <div data-slot="chat-attachment-wrapper" class="grid grid-cols-[minmax(0,1fr)_auto] items-center min-w-0 flex-1"><span data-slot="chat-attachment-name" class="block truncate font-medium text-strong">report.pdf</span><span data-slot="chat-attachment-description" class="block truncate row-start-2 text-xs mt-0.5 text-error">PDF</span>
@@ -201,8 +201,8 @@ exports[`ChatAttachment > renders with size xs correctly 1`] = `
 `;
 
 exports[`ChatAttachment > renders with status error correctly 1`] = `
-"<div data-status="error" data-orientation="horizontal" data-variant="card" data-slot="chat-attachment" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border bg-default border-error/30">
-  <div data-slot="chat-attachment-leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg w-10 bg-error/10 text-error outline-error/30">
+"<div data-status="error" data-orientation="horizontal" data-variant="card" data-slot="chat-attachment" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-sm data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-xl border bg-default [--ui-accent:var(--ui-error)] border-accent-strong">
+  <div data-slot="chat-attachment-leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg w-10 bg-accent-soft text-error outline-accent-strong">
     <!--v-if--><span class="iconify i-lucide:circle-x absolute shrink-0 size-5" aria-hidden="true" data-slot="chat-attachment-leadingIcon"></span>
   </div>
   <div data-slot="chat-attachment-wrapper" class="grid grid-cols-[minmax(0,1fr)_auto] items-center min-w-0 flex-1"><span data-slot="chat-attachment-name" class="block truncate font-medium text-strong">report.pdf</span><span data-slot="chat-attachment-description" class="block truncate row-start-2 text-xs mt-0.5 text-error">PDF</span>
