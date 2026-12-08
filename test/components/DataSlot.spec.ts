@@ -84,7 +84,9 @@ const partOwned: Record<string, string> = {
   Tabs: 'the root is UI SDK\'s Tabs part, `data-slot="tabs"`',
   Listbox: 'the root is UI SDK\'s Listbox part, `data-slot="listbox"`',
   Tree: 'the root is UI SDK\'s Tree part, `data-slot="tree"`',
-  Pagination: 'the root is UI SDK\'s Pagination part, `data-slot="pagination"`'
+  Pagination: 'the root is UI SDK\'s Pagination part, `data-slot="pagination"`',
+  ToggleGroup: 'the root is UI SDK\'s ToggleGroup part, `data-slot="toggle-group"`',
+  NumberInput: 'the root is UI SDK\'s NumberInput part, `data-slot="number-input"`, attributes land on the input'
 }
 
 // Components whose root is UI SDK's Field part, which names it `field`.

@@ -24,7 +24,7 @@ const to = ref('savings')
       </div>
 
       <UField label="Amount">
-        <UNumberInput v-model="amount" :format-options="{ style: 'currency', currency: 'USD' }" class="w-full" />
+        <UNumberInput v-model="amount" :format="{ style: 'currency', currency: 'USD' }" class="w-full" />
       </UField>
 
       <UField label="From">

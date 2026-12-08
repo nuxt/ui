@@ -94,6 +94,10 @@
       "types": "./dist/runtime/parts/menu.d.ts",
       "import": "./dist/runtime/parts/menu.js"
     },
+    "./number-input": {
+      "types": "./dist/runtime/parts/number-input.d.ts",
+      "import": "./dist/runtime/parts/number-input.js"
+    },
     "./pagination": {
       "types": "./dist/runtime/parts/pagination.d.ts",
       "import": "./dist/runtime/parts/pagination.js"
@@ -113,6 +117,10 @@
     "./toast": {
       "types": "./dist/runtime/parts/toast.d.ts",
       "import": "./dist/runtime/parts/toast.js"
+    },
+    "./toggle": {
+      "types": "./dist/runtime/parts/toggle.d.ts",
+      "import": "./dist/runtime/parts/toggle.js"
     },
     "./tooltip": {
       "types": "./dist/runtime/parts/tooltip.d.ts",
@@ -200,6 +208,9 @@
       "menu": [
         "./dist/runtime/parts/menu.d.ts"
       ],
+      "number-input": [
+        "./dist/runtime/parts/number-input.d.ts"
+      ],
       "pagination": [
         "./dist/runtime/parts/pagination.d.ts"
       ],
@@ -214,6 +225,9 @@
       ],
       "toast": [
         "./dist/runtime/parts/toast.d.ts"
+      ],
+      "toggle": [
+        "./dist/runtime/parts/toggle.d.ts"
       ],
       "tooltip": [
         "./dist/runtime/parts/tooltip.d.ts"
