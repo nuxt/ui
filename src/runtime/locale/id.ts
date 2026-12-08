@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Tutup'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Sebutan'
+    },
+    editorSuggestionMenu: {
+      label: 'Saran'
+    },
     error: {
       clear: 'Kembali ke beranda'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'hari',
       dayPeriod: 'AM/PM',
+      empty: 'Kosong',
       era: 'era',
       hour: 'jam',
       minute: 'menit',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Halaman pertama',
+      label: 'navigasi halaman',
       last: 'Halaman terakhir',
       next: 'Halaman selanjutnya',
       page: 'Halaman {page}',
@@ -173,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Ciutkan',
+        label: '{text} {name}',
         name: 'kode',
         openText: 'Perluas'
       },
       collapsible: {
         closeText: 'Sembunyikan',
+        label: '{text} {name}',
         name: 'properti',
         openText: 'Tampilkan'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Nilai {index} dari {total}'
     },
     stepper: {
+      announcement: 'Langkah {step} dari {total}',
       label: 'kemajuan'
     },
     table: {

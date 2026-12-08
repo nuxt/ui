@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'ជ្រើសរើស​ស្លាយ​ដើម្បី​បង្ហាញ',
-      goto: 'ឡើងទៅស្លាយ {slide}',
+      goto: 'ទៅកាន់ស្លាយ {slide}',
       next: 'បន្ទាប់',
       prev: 'មុន',
       roledescription: 'ការ៉ូសែល',
@@ -44,14 +44,14 @@ export default defineLocale<Messages>({
       autoScroll: 'រំកិលចុះក្រោម'
     },
     chatPrompt: {
-      placeholder: 'សួរស្រឡាញ់មួយបីនេះមានប្រភេទបានទាមទារទេ…',
+      placeholder: 'វាយសាររបស់អ្នកនៅទីនេះ…',
       queue: 'សារក្នុងជួរ',
       sendNow: 'ផ្ញើឥឡូវនេះ',
       edit: 'កែសម្រួល',
       remove: 'ដកចេញ'
     },
     chatPromptSubmit: {
-      label: 'សាក់',
+      label: 'ផ្ញើ',
       reload: 'ព្យាយាមម្តងទៀត',
       stop: 'បញ្ឈប់ការបង្កើត'
     },
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'បិទ'
     },
+    editorEmojiMenu: {
+      label: 'អេម៉ូជិ'
+    },
+    editorMentionMenu: {
+      label: 'ការលើកឡើង'
+    },
+    editorSuggestionMenu: {
+      label: 'ការណែនាំ'
+    },
     error: {
       clear: 'ត្រឡប់ទៅទំព័រដើម'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ថ្ងៃ',
       dayPeriod: 'AM/PM',
+      empty: 'ទទេ',
       era: 'សករាជ',
       hour: 'ម៉ោង',
       minute: 'នាទី',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'ទំព័រដំបូង',
+      label: 'ការបែងចែកទំព័រ',
       last: 'ទំព័រចុងក្រោយ',
       next: 'ទំព័របន្ទាប់',
       page: 'ទំព័រ {page}',
@@ -168,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'លេខកូដ PIN តួអក្សរទី {index} នៃ {length}'
     },
     pricingTable: {
-      caption: 'បញ្ជីតម្លៃបន្ទប់បន្ទប់'
+      caption: 'ការប្រៀបធៀបគម្រោងតម្លៃ'
     },
     prose: {
       codeCollapse: {
         closeText: 'បង្រួម',
+        label: '{text} {name}',
         name: 'កូដ',
         openText: 'ពង្រីក'
       },
       collapsible: {
         closeText: 'លាក់',
+        label: '{text} {name}',
         name: 'លក្ខណៈសម្បត្តិ',
         openText: 'បង្ហាញ'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'តម្លៃទី {index} នៃ {total}'
     },
     stepper: {
+      announcement: 'ជំហានទី {step} នៃ {total}',
       label: 'វឌ្ឍនភាព'
     },
     table: {

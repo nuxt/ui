@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Харуулах слайдыг сонгоно уу',
-      goto: '{slide}-р хуудсанд шилжих',
+      goto: '{slide}-р слайд руу шилжих',
       next: 'Дараах',
       prev: 'Өмнөх',
       roledescription: 'карусель',
@@ -72,7 +72,7 @@ export default defineLocale<Messages>({
       close: 'Хаах',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
-      placeholder: 'Комманд бичих эсвэл хайлт хийх…',
+      placeholder: 'Команд бичих эсвэл хайлт хийх…',
       results: 'Үр дүн'
     },
     contentSearch: {
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Хаах'
     },
+    editorEmojiMenu: {
+      label: 'Эможи'
+    },
+    editorMentionMenu: {
+      label: 'Дурдалтууд'
+    },
+    editorSuggestionMenu: {
+      label: 'Санал болголт'
+    },
     error: {
       clear: 'Нүүр хуудас руу буцах'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'өдөр',
       dayPeriod: 'AM/PM',
+      empty: 'Хоосон',
       era: 'эрин',
       hour: 'цаг',
       minute: 'минут',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Эхний хуудас',
+      label: 'хуудаслалт',
       last: 'Сүүлийн хуудас',
       next: 'Дараах хуудас',
       page: 'Хуудас {page}',
@@ -172,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Хураах',
-        name: 'код',
-        openText: 'Дэлгэх'
+        closeText: 'хураах',
+        label: '{name} {text}',
+        name: 'Кодыг',
+        openText: 'дэлгэх'
       },
       collapsible: {
-        closeText: 'Нуух',
-        name: 'шинж чанарууд',
-        openText: 'Харуулах'
+        closeText: 'нуух',
+        label: '{name} {text}',
+        name: 'Шинж чанаруудыг',
+        openText: 'харуулах'
       },
       pre: {
         copy: 'Кодыг санах ойд хуулах'
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total} утгын {index}-р утга'
     },
     stepper: {
+      announcement: '{total} алхмын {step}-р алхам',
       label: 'явц'
     },
     table: {

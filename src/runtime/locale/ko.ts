@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: '표시할 슬라이드 선택',
-      goto: '{slide} 페이지로 이동',
+      goto: '{slide}번 슬라이드로 이동',
       next: '다음',
       prev: '이전',
       roledescription: '캐러셀',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: '닫기'
     },
+    editorEmojiMenu: {
+      label: '이모지'
+    },
+    editorMentionMenu: {
+      label: '멘션'
+    },
+    editorSuggestionMenu: {
+      label: '제안'
+    },
     error: {
       clear: '홈으로 돌아가기'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: '일',
       dayPeriod: '오전/오후',
+      empty: '비어 있음',
       era: '연호',
       hour: '시',
       minute: '분',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: '첫 페이지',
+      label: '페이지 매김',
       last: '마지막 페이지',
       next: '다음 페이지',
       page: '{page} 페이지',
@@ -173,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: '접기',
+        label: '{name} {text}',
         name: '코드',
         openText: '펼치기'
       },
       collapsible: {
         closeText: '숨기기',
+        label: '{name} {text}',
         name: '속성',
         openText: '보기'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total}개 중 {index}번째 값'
     },
     stepper: {
+      announcement: '{total}단계 중 {step}단계',
       label: '진행 상황'
     },
     table: {

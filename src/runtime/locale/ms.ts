@@ -24,15 +24,15 @@ export default defineLocale<Messages>({
       monthPicker: 'Pemilih bulan',
       nextMonth: 'Bulan seterusnya',
       nextYear: 'Tahun seterusnya',
-      prevMonth: 'Bulan sebelum',
-      prevYear: 'Tahun sebelum',
+      prevMonth: 'Bulan sebelumnya',
+      prevYear: 'Tahun sebelumnya',
       yearPicker: 'Pemilih tahun'
     },
     carousel: {
       dots: 'Pilih slaid untuk dipaparkan',
       goto: 'Pergi ke slaid {slide}',
       next: 'Seterusnya',
-      prev: 'Sebelum',
+      prev: 'Sebelumnya',
       roledescription: 'karusel',
       slide: 'slaid'
     },
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Tutup'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Sebutan'
+    },
+    editorSuggestionMenu: {
+      label: 'Cadangan'
+    },
     error: {
       clear: 'Kembali ke laman utama'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'hari',
       dayPeriod: 'AM/PM',
+      empty: 'Kosong',
       era: 'era',
       hour: 'jam',
       minute: 'minit',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Halaman pertama',
+      label: 'penomboran halaman',
       last: 'Halaman terakhir',
       next: 'Halaman seterusnya',
       page: 'Halaman {page}',
@@ -173,12 +184,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Runtuhkan',
+        label: '{text} {name}',
         name: 'kod',
         openText: 'Kembangkan'
       },
       collapsible: {
         closeText: 'Sembunyikan',
-        name: 'ciri',
+        label: '{text} {name}',
+        name: 'sifat',
         openText: 'Tunjukkan'
       },
       pre: {
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Nilai {index} daripada {total}'
     },
     stepper: {
+      announcement: 'Langkah {step} daripada {total}',
       label: 'kemajuan'
     },
     table: {

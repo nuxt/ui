@@ -102,6 +102,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Close'
     },
+    editorEmojiMenu: {
+      label: 'Emojis'
+    },
+    editorMentionMenu: {
+      label: 'Mentions'
+    },
+    editorSuggestionMenu: {
+      label: 'Suggestions'
+    },
     error: {
       clear: 'Back to home'
     },
@@ -115,6 +124,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'day',
       dayPeriod: 'AM/PM',
+      empty: 'Empty',
       era: 'era',
       hour: 'hour',
       minute: 'minute',
@@ -154,6 +164,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'First page',
+      label: 'pagination',
       last: 'Last page',
       next: 'Next page',
       page: 'Page {page}',
@@ -168,11 +179,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Collapse',
+        label: '{text} {name}',
         name: 'code',
         openText: 'Expand'
       },
       collapsible: {
         closeText: 'Hide',
+        label: '{text} {name}',
         name: 'properties',
         openText: 'Show'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Value {index} of {total}'
     },
     stepper: {
+      announcement: 'Step {step} of {total}',
       label: 'progress'
     },
     table: {

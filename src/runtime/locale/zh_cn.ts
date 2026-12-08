@@ -23,16 +23,16 @@ export default defineLocale<Messages>({
       label: '事件日期',
       monthPicker: '月份选择器',
       nextMonth: '下个月',
-      nextYear: '明年',
+      nextYear: '下一年',
       prevMonth: '上个月',
-      prevYear: '去年',
+      prevYear: '上一年',
       yearPicker: '年份选择器'
     },
     carousel: {
       dots: '选择要显示的幻灯片',
-      goto: '跳转到第 {slide} 页',
-      next: '下一页',
-      prev: '上一页',
+      goto: '跳转到第 {slide} 张幻灯片',
+      next: '下一张',
+      prev: '上一张',
       roledescription: '轮播',
       slide: '幻灯片'
     },
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: '关闭'
     },
+    editorEmojiMenu: {
+      label: '表情符号'
+    },
+    editorMentionMenu: {
+      label: '提及'
+    },
+    editorSuggestionMenu: {
+      label: '建议'
+    },
     error: {
       clear: '返回首页'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: '日',
       dayPeriod: '上午/下午',
+      empty: '空',
       era: '纪元',
       hour: '小时',
       minute: '分钟',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: '第一页',
+      label: '分页',
       last: '最后一页',
       next: '下一页',
       page: '第 {page} 页',
@@ -168,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'PIN 码，第 {index} 位，共 {length} 位'
     },
     pricingTable: {
-      caption: '价格计划比较'
+      caption: '价格方案比较'
     },
     prose: {
       codeCollapse: {
         closeText: '收起',
+        label: '{text}{name}',
         name: '代码',
         openText: '展开'
       },
       collapsible: {
         closeText: '隐藏',
+        label: '{text}{name}',
         name: '属性',
         openText: '显示'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: '第 {index} 个值，共 {total} 个'
     },
     stepper: {
+      announcement: '第 {step} 步，共 {total} 步',
       label: '进度'
     },
     table: {

@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Chọn slide để hiển thị',
-      goto: 'Đi tới ô {slide}',
+      goto: 'Đi tới slide {slide}',
       next: 'Sau',
       prev: 'Trước',
       roledescription: 'băng chuyền',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Đóng'
     },
+    editorEmojiMenu: {
+      label: 'Biểu tượng cảm xúc'
+    },
+    editorMentionMenu: {
+      label: 'Đề cập'
+    },
+    editorSuggestionMenu: {
+      label: 'Gợi ý'
+    },
     error: {
       clear: 'Quay lại trang chủ'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ngày',
       dayPeriod: 'SA/CH',
+      empty: 'Trống',
       era: 'kỷ nguyên',
       hour: 'giờ',
       minute: 'phút',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Trang đầu tiên',
+      label: 'phân trang',
       last: 'Trang cuối cùng',
       next: 'Trang tiếp theo',
       page: 'Trang {page}',
@@ -168,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'mã PIN, ký tự {index} trên {length}'
     },
     pricingTable: {
-      caption: 'So sánh các kế hoạch giá'
+      caption: 'So sánh các gói giá'
     },
     prose: {
       codeCollapse: {
         closeText: 'Thu gọn',
+        label: '{text} {name}',
         name: 'mã',
         openText: 'Mở rộng'
       },
       collapsible: {
         closeText: 'Ẩn',
+        label: '{text} {name}',
         name: 'thuộc tính',
         openText: 'Hiển thị'
       },
@@ -191,7 +204,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Đóng',
-      toggle: 'Chuyển đổi'
+      toggle: 'Mở/đóng'
     },
     selectMenu: {
       create: 'Tạo "{label}"',
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Giá trị {index} trên {total}'
     },
     stepper: {
+      announcement: 'Bước {step} trên {total}',
       label: 'tiến trình'
     },
     table: {

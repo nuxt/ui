@@ -47,7 +47,7 @@ export default defineLocale<Messages>({
     chatPrompt: {
       placeholder: 'اینجا پیام خود را بنویسید…',
       queue: 'پیام‌های در صف',
-      sendNow: 'اکنون ارسال شود',
+      sendNow: 'ارسال فوری',
       edit: 'ویرایش',
       remove: 'حذف'
     },
@@ -108,6 +108,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'بستن'
     },
+    editorEmojiMenu: {
+      label: 'ایموجی‌ها'
+    },
+    editorMentionMenu: {
+      label: 'اشاره‌ها'
+    },
+    editorSuggestionMenu: {
+      label: 'پیشنهادها'
+    },
     error: {
       clear: 'بازگشت به صفحه اصلی'
     },
@@ -121,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'روز',
       dayPeriod: 'ق.ظ/ب.ظ',
+      empty: 'خالی',
       era: 'دوره',
       hour: 'ساعت',
       minute: 'دقیقه',
@@ -160,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'صفحه‌ی اول',
+      label: 'صفحه‌بندی',
       last: 'صفحه‌ی آخر',
       next: 'صفحه‌ی بعد',
       page: 'صفحه‌ی {page}',
@@ -174,11 +185,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'جمع کردن',
+        label: '{text} {name}',
         name: 'کد',
         openText: 'گسترش'
       },
       collapsible: {
-        closeText: 'پنهان',
+        closeText: 'پنهان کردن',
+        label: '{text} {name}',
         name: 'ویژگی‌ها',
         openText: 'نمایش'
       },
@@ -213,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'مقدار {index} از {total}'
     },
     stepper: {
+      announcement: 'مرحله‌ی {step} از {total}',
       label: 'پیشرفت'
     },
     table: {

@@ -44,7 +44,7 @@ export default defineLocale<Messages>({
       autoScroll: 'नीचे स्क्रॉल करें'
     },
     chatPrompt: {
-      placeholder: 'यहाँ आपका संदेश लिखें…',
+      placeholder: 'यहाँ अपना संदेश लिखें…',
       queue: 'कतार में संदेश',
       sendNow: 'अभी भेजें',
       edit: 'संपादित करें',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'बंद करें'
     },
+    editorEmojiMenu: {
+      label: 'इमोजी'
+    },
+    editorMentionMenu: {
+      label: 'उल्लेख'
+    },
+    editorSuggestionMenu: {
+      label: 'सुझाव'
+    },
     error: {
       clear: 'होम पेज पर वापस जाएं'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'दिन',
       dayPeriod: 'AM/PM',
+      empty: 'खाली',
       era: 'युग',
       hour: 'घंटा',
       minute: 'मिनट',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'पहला पृष्ठ',
+      label: 'पृष्ठांकन',
       last: 'अंतिम पृष्ठ',
       next: 'अगला पृष्ठ',
       page: 'पृष्ठ {page}',
@@ -173,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'संकुचित करें',
+        label: '{name} {text}',
         name: 'कोड',
-        openText: 'विस्तार करें'
+        openText: 'विस्तृत करें'
       },
       collapsible: {
         closeText: 'छिपाएँ',
+        label: '{name} {text}',
         name: 'गुण',
         openText: 'दिखाएँ'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total} में से मान {index}'
     },
     stepper: {
+      announcement: '{total} में से चरण {step}',
       label: 'प्रगति'
     },
     table: {

@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'เลือกสไลด์ที่จะแสดง',
-      goto: 'ไปที่ {slide}',
+      goto: 'ไปที่สไลด์ {slide}',
       next: 'ถัดไป',
       prev: 'ย้อนกลับ',
       roledescription: 'ภาพหมุนเวียน',
@@ -102,6 +102,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'ปิด'
     },
+    editorEmojiMenu: {
+      label: 'อีโมจิ'
+    },
+    editorMentionMenu: {
+      label: 'การกล่าวถึง'
+    },
+    editorSuggestionMenu: {
+      label: 'คำแนะนำ'
+    },
     error: {
       clear: 'กลับไปยังหน้าหลัก'
     },
@@ -115,6 +124,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'วัน',
       dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
+      empty: 'ว่าง',
       era: 'สมัย',
       hour: 'ชั่วโมง',
       minute: 'นาที',
@@ -154,6 +164,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'หน้าแรก',
+      label: 'การแบ่งหน้า',
       last: 'หน้าสุดท้าย',
       next: 'หน้าต่อไป',
       page: 'หน้า {page}',
@@ -168,11 +179,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'ย่อ',
+        label: '{text} {name}',
         name: 'โค้ด',
         openText: 'ขยาย'
       },
       collapsible: {
         closeText: 'ซ่อน',
+        label: '{text} {name}',
         name: 'คุณสมบัติ',
         openText: 'แสดง'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'ค่าที่ {index} จาก {total}'
     },
     stepper: {
+      announcement: 'ขั้นตอนที่ {step} จาก {total}',
       label: 'ความคืบหน้า'
     },
     table: {

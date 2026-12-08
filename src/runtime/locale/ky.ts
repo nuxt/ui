@@ -56,7 +56,7 @@ export default defineLocale<Messages>({
       stop: 'Генерацияны токтотуу'
     },
     chatReasoning: {
-      thinking: 'Ойлонуда…',
+      thinking: 'Ойлонууда…',
       thought: 'Ойлонду',
       thoughtFor: '{duration} ойлонду'
     },
@@ -72,7 +72,7 @@ export default defineLocale<Messages>({
       close: 'Жабуу',
       noData: 'Маалымат жок',
       noMatch: 'Эч нерсе табылган жок',
-      placeholder: 'Буйрук киргизиңиз же издөө…',
+      placeholder: 'Буйрук киргизиңиз же издеңиз…',
       results: 'Жыйынтыктар'
     },
     contentSearch: {
@@ -87,7 +87,7 @@ export default defineLocale<Messages>({
       title: 'Бул бетте'
     },
     dropdownMenu: {
-      noMatch: 'Сүйлөшкөн маалыматтар жок',
+      noMatch: 'Эч нерсе табылган жок',
       search: 'Издөө…'
     },
     dashboardSearch: {
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Жабуу'
     },
+    editorEmojiMenu: {
+      label: 'Эмодзилер'
+    },
+    editorMentionMenu: {
+      label: 'Белгилөөлөр'
+    },
+    editorSuggestionMenu: {
+      label: 'Сунуштар'
+    },
     error: {
       clear: 'Башкы бетке кайтуу'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'күн',
       dayPeriod: 'AM/PM',
+      empty: 'Бош',
       era: 'заман',
       hour: 'саат',
       minute: 'мүнөт',
@@ -151,7 +161,7 @@ export default defineLocale<Messages>({
     },
     listbox: {
       noData: 'Маалымат жок',
-      noMatch: 'Сүйлөшкөн маалыматтар жок',
+      noMatch: 'Эч нерсе табылган жок',
       search: 'Издөө…'
     },
     modal: {
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Биринчи бет',
+      label: 'беттөө',
       last: 'Акыркы бет',
       next: 'Кийинки бет',
       page: '{page}-бет',
@@ -172,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Жыйноо',
-        name: 'код',
-        openText: 'Кеңейтүү'
+        closeText: 'жыйноо',
+        label: '{name} {text}',
+        name: 'Кодду',
+        openText: 'кеңейтүү'
       },
       collapsible: {
-        closeText: 'Жашыруу',
-        name: 'касиеттер',
-        openText: 'Көрсөтүү'
+        closeText: 'жашыруу',
+        label: '{name} {text}',
+        name: 'Касиеттерди',
+        openText: 'көрсөтүү'
       },
       pre: {
         copy: 'Кодду алмашуу буферине көчүрүү'
@@ -191,12 +204,12 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Жабуу',
-      toggle: 'Которуу'
+      toggle: 'Ачуу/жабуу'
     },
     selectMenu: {
       create: '"{label}" жасоо',
       noData: 'Маалымат жок',
-      noMatch: 'Сүйлөшкөн маалыматтар жок',
+      noMatch: 'Эч нерсе табылган жок',
       search: 'Издөө…'
     },
     skeleton: {
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total} ичинен {index}-маани'
     },
     stepper: {
+      announcement: '{total} ичинен {step}-кадам',
       label: 'прогресс'
     },
     table: {

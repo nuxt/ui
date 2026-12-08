@@ -34,7 +34,7 @@ const initialMessages: UIMessage[] = [{
   parts: [{ type: 'text', text: 'Define your palette once in @theme and map it to the primary and neutral aliases in app.config.ts. Every component reads from those semantic tokens, so buttons, badges, inputs and even this chat pick up your brand automatically, exactly what this preview is showing you right now.' }]
 }]
 
-const { messages, status, error, sendMessage, regenerate, stop, clearError } = useChat({
+const { messages, status, sendMessage, regenerate, stop, clearError } = useChat({
   messages: initialMessages
 })
 
@@ -86,12 +86,12 @@ const historyItems: NavigationMenuItem[] = [
 
 // The template's ModelSelect, over its own list (chat/shared/utils/models.ts).
 const models = [
-  { label: 'Claude Haiku 4.5', value: 'anthropic/claude-haiku-4.5', icon: 'i-simple-icons-anthropic' },
+  { label: 'Claude Haiku 5.5', value: 'anthropic/claude-haiku-5.5', icon: 'i-simple-icons-anthropic' },
   { label: 'Gemini 3 Flash', value: 'google/gemini-3-flash', icon: 'i-simple-icons-google' },
-  { label: 'GPT-5 Nano', value: 'openai/gpt-5-nano', icon: 'i-simple-icons-openai' }
+  { label: 'GPT-5.6 Luna', value: 'openai/gpt-5.6-luna', icon: 'i-simple-icons-openai' }
 ]
 
-const model = ref('anthropic/claude-haiku-4.5')
+const model = ref('anthropic/claude-haiku-5.5')
 const activeModel = computed(() => models.find(m => m.value === model.value))
 
 const ui = {
@@ -260,7 +260,6 @@ const ui = {
                   <UChatPrompt
                     v-model="input"
                     :status="status"
-                    :error="error"
                     color="neutral"
                     variant="subtle"
                     placeholder="Ask anything about Nuxt UI..."

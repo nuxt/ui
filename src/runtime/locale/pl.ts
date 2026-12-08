@@ -22,15 +22,15 @@ export default defineLocale<Messages>({
     calendar: {
       label: 'Data wydarzenia',
       monthPicker: 'Wybór miesiąca',
-      nextMonth: 'Przyszły miesiąc',
-      nextYear: 'Przyszły rok',
+      nextMonth: 'Następny miesiąc',
+      nextYear: 'Następny rok',
       prevMonth: 'Poprzedni miesiąc',
       prevYear: 'Poprzedni rok',
       yearPicker: 'Wybór roku'
     },
     carousel: {
       dots: 'Wybierz slajd do wyświetlenia',
-      goto: 'Idź do {slide}',
+      goto: 'Przejdź do slajdu {slide}',
       next: 'Następny',
       prev: 'Poprzedni',
       roledescription: 'karuzela',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Zamknij'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Wzmianki'
+    },
+    editorSuggestionMenu: {
+      label: 'Sugestie'
+    },
     error: {
       clear: 'Powrót do strony głównej'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dzień',
       dayPeriod: 'AM/PM',
+      empty: 'Puste',
       era: 'era',
       hour: 'godzina',
       minute: 'minuta',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Pierwsza strona',
+      label: 'paginacja',
       last: 'Ostatnia strona',
       next: 'Następna strona',
       page: 'Strona {page}',
@@ -173,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Zwiń',
+        label: '{text} {name}',
         name: 'kod',
         openText: 'Rozwiń'
       },
       collapsible: {
         closeText: 'Ukryj',
+        label: '{text} {name}',
         name: 'właściwości',
         openText: 'Pokaż'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Wartość {index} z {total}'
     },
     stepper: {
+      announcement: 'Krok {step} z {total}',
       label: 'postęp'
     },
     table: {

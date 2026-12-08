@@ -108,6 +108,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'داخستن'
     },
+    editorEmojiMenu: {
+      label: 'ئیمۆجییەکان'
+    },
+    editorMentionMenu: {
+      label: 'ئاماژەکان'
+    },
+    editorSuggestionMenu: {
+      label: 'پێشنیارەکان'
+    },
     error: {
       clear: 'گەڕانەوە بۆ سەرەتا'
     },
@@ -121,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ڕۆژ',
       dayPeriod: 'AM/PM',
+      empty: 'بەتاڵ',
       era: 'سەردەم',
       hour: 'کاتژمێر',
       minute: 'خولەک',
@@ -130,7 +140,7 @@ export default defineLocale<Messages>({
       year: 'ساڵ'
     },
     inputMenu: {
-      create: '"{label}" زیادکردنی',
+      create: 'زیادکردنی "{label}"',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
       trigger: 'پیشاندانی هەڵبژاردەکان'
@@ -160,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'پەڕەی یەکەم',
+      label: 'پەڕەبەندی',
       last: 'پەڕەی کۆتایی',
       next: 'پەڕەی دواتر',
       page: 'پەڕە {page}',
@@ -173,14 +184,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'داخستن',
+        closeText: 'داخستنی',
+        label: '{text} {name}',
         name: 'کۆد',
-        openText: 'فراوانکردن'
+        openText: 'فراوانکردنی'
       },
       collapsible: {
-        closeText: 'شاردنەوە',
+        closeText: 'شاردنەوەی',
+        label: '{text} {name}',
         name: 'تایبەتمەندییەکان',
-        openText: 'پیشاندان'
+        openText: 'پیشاندانی'
       },
       pre: {
         copy: 'لەبەرگرتنەوەی کۆد'
@@ -195,7 +208,7 @@ export default defineLocale<Messages>({
       toggle: 'گۆڕین'
     },
     selectMenu: {
-      create: '"{label}" زیادکردنی',
+      create: 'زیادکردنی "{label}"',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
       search: 'گەڕان…'
@@ -213,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'بەهای {index} لە {total}'
     },
     stepper: {
+      announcement: 'هەنگاوی {step} لە {total}',
       label: 'پێشکەوتن'
     },
     table: {

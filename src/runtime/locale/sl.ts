@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Izberite diapozitiv za prikaz',
-      goto: 'Pojdi na {slide}',
+      goto: 'Pojdi na diapozitiv {slide}',
       next: 'Naprej',
       prev: 'Nazaj',
       roledescription: 'vrtiljak',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Zapri'
     },
+    editorEmojiMenu: {
+      label: 'Čustvenčki'
+    },
+    editorMentionMenu: {
+      label: 'Omembe'
+    },
+    editorSuggestionMenu: {
+      label: 'Predlogi'
+    },
     error: {
       clear: 'Nazaj na domačo stran'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dan',
       dayPeriod: 'AM/PM',
+      empty: 'Prazno',
       era: 'doba',
       hour: 'ura',
       minute: 'minuta',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Prva stran',
+      label: 'paginacija',
       last: 'Zadnja stran',
       next: 'Naslednja stran',
       page: 'Stran {page}',
@@ -173,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Strni',
-        name: 'koda',
+        label: '{text} {name}',
+        name: 'kodo',
         openText: 'Razširi'
       },
       collapsible: {
         closeText: 'Skrij',
+        label: '{text} {name}',
         name: 'lastnosti',
         openText: 'Prikaži'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Vrednost {index} od {total}'
     },
     stepper: {
+      announcement: 'Korak {step} od {total}',
       label: 'napredek'
     },
     table: {

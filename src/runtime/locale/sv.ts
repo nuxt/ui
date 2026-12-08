@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Välj bild att visa',
-      goto: 'Gå till {slide}',
+      goto: 'Gå till bild {slide}',
       next: 'Nästa',
       prev: 'Föregående',
       roledescription: 'karusell',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Stäng'
     },
+    editorEmojiMenu: {
+      label: 'Emojier'
+    },
+    editorMentionMenu: {
+      label: 'Omnämnanden'
+    },
+    editorSuggestionMenu: {
+      label: 'Förslag'
+    },
     error: {
       clear: 'Tillbaka till startsidan'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dag',
       dayPeriod: 'fm/em',
+      empty: 'Tom',
       era: 'era',
       hour: 'timme',
       minute: 'minut',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Första sidan',
+      label: 'sidnavigering',
       last: 'Sista sidan',
       next: 'Nästa sida',
       page: 'Sida {page}',
@@ -168,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'PIN-kod, tecken {index} av {length}'
     },
     pricingTable: {
-      caption: 'Prisplanering'
+      caption: 'Jämförelse av prisplaner'
     },
     prose: {
       codeCollapse: {
         closeText: 'Minimera',
+        label: '{text} {name}',
         name: 'kod',
         openText: 'Expandera'
       },
       collapsible: {
         closeText: 'Dölj',
+        label: '{text} {name}',
         name: 'egenskaper',
         openText: 'Visa'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Värde {index} av {total}'
     },
     stepper: {
+      announcement: 'Steg {step} av {total}',
       label: 'förlopp'
     },
     table: {

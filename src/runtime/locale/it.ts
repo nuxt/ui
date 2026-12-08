@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Scegli diapositiva da visualizzare',
-      goto: 'Vai alla slide {slide}',
+      goto: 'Vai alla diapositiva {slide}',
       next: 'Successiva',
       prev: 'Precedente',
       roledescription: 'carosello',
@@ -56,7 +56,7 @@ export default defineLocale<Messages>({
       stop: 'Interrompi generazione'
     },
     chatReasoning: {
-      thinking: 'Pensando…',
+      thinking: 'Sto pensando…',
       thought: 'Ha pensato',
       thoughtFor: 'Ha pensato per {duration}'
     },
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Chiudi'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Menzioni'
+    },
+    editorSuggestionMenu: {
+      label: 'Suggerimenti'
+    },
     error: {
       clear: 'Torna alla home'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'giorno',
       dayPeriod: 'AM/PM',
+      empty: 'Vuoto',
       era: 'era',
       hour: 'ora',
       minute: 'minuto',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Prima pagina',
+      label: 'paginazione',
       last: 'Ultima pagina',
       next: 'Pagina seguente',
       page: 'Pagina {page}',
@@ -173,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Comprimi',
+        label: '{text} {name}',
         name: 'codice',
         openText: 'Espandi'
       },
       collapsible: {
         closeText: 'Nascondi',
+        label: '{text} {name}',
         name: 'proprietà',
         openText: 'Mostra'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Valore {index} di {total}'
     },
     stepper: {
+      announcement: 'Passaggio {step} di {total}',
       label: 'avanzamento'
     },
     table: {

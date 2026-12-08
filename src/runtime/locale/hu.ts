@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Válassza ki a megjelenítendő diát',
-      goto: 'Ugrás ide {slide}',
+      goto: '{slide}. dia megjelenítése',
       next: 'Következő',
       prev: 'Előző',
       roledescription: 'körhinta',
@@ -44,7 +44,7 @@ export default defineLocale<Messages>({
       autoScroll: 'Görgetés az aljára'
     },
     chatPrompt: {
-      placeholder: 'Írd be a kérdésedet itt…',
+      placeholder: 'Írja be ide az üzenetét…',
       queue: 'Várakozó üzenetek',
       sendNow: 'Küldés most',
       edit: 'Szerkesztés',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Bezárás'
     },
+    editorEmojiMenu: {
+      label: 'Emojik'
+    },
+    editorMentionMenu: {
+      label: 'Említések'
+    },
+    editorSuggestionMenu: {
+      label: 'Javaslatok'
+    },
     error: {
       clear: 'Vissza a főoldalra'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'nap',
       dayPeriod: 'AM/PM',
+      empty: 'Üres',
       era: 'korszak',
       hour: 'óra',
       minute: 'perc',
@@ -135,8 +145,8 @@ export default defineLocale<Messages>({
       trigger: 'Lehetőségek megjelenítése'
     },
     inputNumber: {
-      decrement: 'Csökkent',
-      increment: 'Növel',
+      decrement: 'Csökkentés',
+      increment: 'Növelés',
       roledescription: 'számmező'
     },
     inputRating: {
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Első oldal',
+      label: 'lapozás',
       last: 'Utolsó oldal',
       next: 'Következő oldal',
       page: '{page}. oldal',
@@ -172,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Összecsuk',
-        name: 'kód',
-        openText: 'Kinyit'
+        closeText: 'összecsukása',
+        label: '{name} {text}',
+        name: 'Kód',
+        openText: 'kibontása'
       },
       collapsible: {
-        closeText: 'Elrejt',
-        name: 'tulajdonságok',
-        openText: 'Mutat'
+        closeText: 'elrejtése',
+        label: '{name} {text}',
+        name: 'Tulajdonságok',
+        openText: 'megjelenítése'
       },
       pre: {
         copy: 'Kód másolása a vágólapra'
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{index}. érték (összesen {total})'
     },
     stepper: {
+      announcement: '{step}. lépés (összesen {total})',
       label: 'előrehaladás'
     },
     table: {

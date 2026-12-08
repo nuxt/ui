@@ -45,7 +45,7 @@ export default defineLocale<Messages>({
     },
     chatPrompt: {
       placeholder: 'Įveskite savo žinutę čia…',
-      queue: 'Eilėje esantys pranešimai',
+      queue: 'Eilėje esančios žinutės',
       sendNow: 'Siųsti dabar',
       edit: 'Redaguoti',
       remove: 'Pašalinti'
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Uždaryti'
     },
+    editorEmojiMenu: {
+      label: 'Jaustukai'
+    },
+    editorMentionMenu: {
+      label: 'Paminėjimai'
+    },
+    editorSuggestionMenu: {
+      label: 'Pasiūlymai'
+    },
     error: {
       clear: 'Grįžti į pradžią'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'diena',
       dayPeriod: 'AM/PM',
+      empty: 'Tuščia',
       era: 'era',
       hour: 'valanda',
       minute: 'minutė',
@@ -129,7 +139,7 @@ export default defineLocale<Messages>({
       year: 'metai'
     },
     inputMenu: {
-      create: 'Sukurti „{label}"',
+      create: 'Sukurti „{label}“',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
       trigger: 'Rodyti parinktis'
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Pirmas puslapis',
+      label: 'puslapiavimas',
       last: 'Paskutinis puslapis',
       next: 'Kitas puslapis',
       page: 'Puslapis {page}',
@@ -173,12 +184,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Suskleisti',
-        name: 'kodas',
+        label: '{text} {name}',
+        name: 'kodą',
         openText: 'Išplėsti'
       },
       collapsible: {
         closeText: 'Slėpti',
-        name: 'savybės',
+        label: '{text} {name}',
+        name: 'savybes',
         openText: 'Rodyti'
       },
       pre: {
@@ -194,7 +207,7 @@ export default defineLocale<Messages>({
       toggle: 'Perjungti'
     },
     selectMenu: {
-      create: 'Sukurti „{label}"',
+      create: 'Sukurti „{label}“',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
       search: 'Ieškoti…'
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Reikšmė {index} iš {total}'
     },
     stepper: {
+      announcement: '{step} žingsnis iš {total}',
       label: 'eiga'
     },
     table: {

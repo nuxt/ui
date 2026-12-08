@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Vælg dias til visning',
-      goto: 'Gå til slide {slide}',
+      goto: 'Gå til dias {slide}',
       next: 'Næste',
       prev: 'Forrige',
       roledescription: 'karrusel',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Luk'
     },
+    editorEmojiMenu: {
+      label: 'Emojis'
+    },
+    editorMentionMenu: {
+      label: 'Omtaler'
+    },
+    editorSuggestionMenu: {
+      label: 'Forslag'
+    },
     error: {
       clear: 'Tilbage til forsiden'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dag',
       dayPeriod: 'AM/PM',
+      empty: 'Tom',
       era: 'æra',
       hour: 'time',
       minute: 'minut',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Første side',
+      label: 'sideinddeling',
       last: 'Sidste side',
       next: 'Næste side',
       page: 'Side {page}',
@@ -168,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'pinkode, tegn {index} af {length}'
     },
     pricingTable: {
-      caption: 'Prisplaneringssammenligning'
+      caption: 'Sammenligning af prisplaner'
     },
     prose: {
       codeCollapse: {
         closeText: 'Sammenfold',
+        label: '{text} {name}',
         name: 'kode',
         openText: 'Udvid'
       },
       collapsible: {
         closeText: 'Skjul',
+        label: '{text} {name}',
         name: 'egenskaber',
         openText: 'Vis'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Værdi {index} af {total}'
     },
     stepper: {
+      announcement: 'Trin {step} af {total}',
       label: 'fremskridt'
     },
     table: {

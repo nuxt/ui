@@ -44,7 +44,7 @@ export default defineLocale<Messages>({
       autoScroll: 'ქვემოთ გადახვევა'
     },
     chatPrompt: {
-      placeholder: 'დაწერეთ თქვენი მესიჯი აქ…',
+      placeholder: 'დაწერეთ თქვენი შეტყობინება აქ…',
       queue: 'რიგში მყოფი შეტყობინებები',
       sendNow: 'ახლავე გაგზავნა',
       edit: 'რედაქტირება',
@@ -63,8 +63,8 @@ export default defineLocale<Messages>({
     colorMode: {
       dark: 'ბნელი',
       light: 'ნათელი',
-      switchToDark: 'ბნელ რეჯიმზე გადასვლა',
-      switchToLight: 'ნათელ რეჯიმზე გადასვლა',
+      switchToDark: 'ბნელ რეჟიმზე გადასვლა',
+      switchToLight: 'ნათელ რეჟიმზე გადასვლა',
       system: 'სისტემური'
     },
     commandPalette: {
@@ -72,7 +72,7 @@ export default defineLocale<Messages>({
       close: 'დახურვა',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
-      placeholder: 'ჩაწერეთ ბრძანება ან ძიება…',
+      placeholder: 'ჩაწერეთ ბრძანება ან მოძებნეთ…',
       results: 'შედეგები'
     },
     contentSearch: {
@@ -107,13 +107,22 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'დახურვა'
     },
+    editorEmojiMenu: {
+      label: 'ემოჯები'
+    },
+    editorMentionMenu: {
+      label: 'მოხსენიებები'
+    },
+    editorSuggestionMenu: {
+      label: 'შემოთავაზებები'
+    },
     error: {
       // While "home" translates as "სახლი", I chose to use "მთავარი" (meaning "main") as contextually this sounds better.
       // If any Georgian prefers literal translation, please submit patch.
       clear: 'მთავარზე დაბრუნება'
     },
     fileUpload: {
-      removeFile: 'მოაშორე {filename}'
+      removeFile: '{filename}-ის წაშლა'
     },
     header: {
       close: 'მენიუს დახურვა',
@@ -122,6 +131,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'დღე',
       dayPeriod: 'AM/PM',
+      empty: 'ცარიელი',
       era: 'ეპოქა',
       hour: 'საათი',
       minute: 'წუთი',
@@ -131,7 +141,7 @@ export default defineLocale<Messages>({
       year: 'წელი'
     },
     inputMenu: {
-      create: 'შექმენი "{label}"',
+      create: 'დაამატე "{label}"',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
       trigger: 'ვარიანტების ჩვენება'
@@ -161,6 +171,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'პირველი გვერდი',
+      label: 'გვერდების ნავიგაცია',
       last: 'ბოლო გვერდი',
       next: 'შემდეგი გვერდი',
       page: 'გვერდი {page}',
@@ -175,12 +186,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'ჩაკეცვა',
-        name: 'კოდი',
+        label: '{name} {text}',
+        name: 'კოდის',
         openText: 'გაშლა'
       },
       collapsible: {
-        closeText: 'დახურვა',
-        name: 'თვისებები',
+        closeText: 'დამალვა',
+        label: '{name} {text}',
+        name: 'თვისებების',
         openText: 'ჩვენება'
       },
       pre: {
@@ -214,6 +227,7 @@ export default defineLocale<Messages>({
       value: 'მნიშვნელობა {index} {total}-დან'
     },
     stepper: {
+      announcement: 'ნაბიჯი {step} {total}-დან',
       label: 'პროგრესი'
     },
     table: {

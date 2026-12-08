@@ -132,6 +132,7 @@ export default defineConfig({
 Create a server API endpoint to handle chat requests using [`streamText`](https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text). You can use the [Vercel AI Gateway](https://vercel.com/ai-gateway) to access AI models through a centralized endpoint:
 
 ```ts [server/api/chat.post.ts]
+import { defineEventHandler, readBody } from 'nuxt/server'
 import { streamText, convertToModelMessages, toUIMessageStream, createUIMessageStreamResponse } from 'ai'
 
 export default defineEventHandler(async (event) => {
@@ -168,7 +169,7 @@ const plugins = [shiki()]
 
 const input = ref('')
 
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   onError(error) {
     console.error(error)
   }
@@ -220,7 +221,6 @@ function onSubmit() {
   <UChatPrompt
     v-model="input"
     :status="status"
-    :error="error"
     @submit="onSubmit"
   >
     <UChatPromptSubmit
@@ -246,7 +246,7 @@ const plugins = [shiki()]
 
 const input = ref('')
 
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   onError(error) {
     console.error(error)
   }
@@ -298,7 +298,6 @@ function onSubmit() {
   <UChatPrompt
     v-model="input"
     :status="status"
-    :error="error"
     @submit="onSubmit"
   >
     <UChatPromptSubmit

@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Kapat'
     },
+    editorEmojiMenu: {
+      label: 'Emojiler'
+    },
+    editorMentionMenu: {
+      label: 'Bahsetmeler'
+    },
+    editorSuggestionMenu: {
+      label: 'Öneriler'
+    },
     error: {
       clear: 'Ana sayfaya dön'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'gün',
       dayPeriod: 'ÖÖ/ÖS',
+      empty: 'Boş',
       era: 'çağ',
       hour: 'saat',
       minute: 'dakika',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'İlk sayfa',
+      label: 'sayfalama',
       last: 'Son sayfa',
       next: 'Sonraki sayfa',
       page: 'Sayfa {page}',
@@ -172,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Daralt',
-        name: 'kod',
-        openText: 'Genişlet'
+        closeText: 'daralt',
+        label: '{name} {text}',
+        name: 'Kodu',
+        openText: 'genişlet'
       },
       collapsible: {
-        closeText: 'Gizle',
-        name: 'özellikler',
-        openText: 'Göster'
+        closeText: 'gizle',
+        label: '{name} {text}',
+        name: 'Özellikleri',
+        openText: 'göster'
       },
       pre: {
         copy: 'Kodu panoya kopyala'
@@ -191,7 +204,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Kapat',
-      toggle: 'Değiştir'
+      toggle: 'Aç/kapat'
     },
     selectMenu: {
       create: '"{label}" oluştur',
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{index}. değer (toplam {total})'
     },
     stepper: {
+      announcement: 'Adım {step}/{total}',
       label: 'ilerleme'
     },
     table: {

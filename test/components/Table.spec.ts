@@ -1,4 +1,5 @@
-import { h, ref, computed } from 'vue'
+import { h, ref, computed, readonly, createSSRApp } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { flushPromises } from '@vue/test-utils'
@@ -199,6 +200,7 @@ describe('Table', () => {
     ['with columns', { props: { ...props, columns } }],
     ['with sticky', { props: { ...props, sticky: true } }],
     ['with loading', { props: { ...props, loading: true } }],
+    ['with loading without data', { props: { columns, loading: true } }],
     ...loadingColors.map((loadingColor: string) => [`with loading color ${loadingColor}`, { props: { ...props, loading: true, loadingColor } }]),
     ...loadingAnimations.map((loadingAnimation: string) => [`with loading animation ${loadingAnimation}`, { props: { ...props, loading: true, loadingAnimation } }]),
     ['with meta prop', { props: { ...props, meta: { class: { tr: 'custom-row-class' }, style: { tr: { backgroundColor: 'lightgray' } } } } }],
@@ -667,6 +669,28 @@ describe('Table', () => {
     expect(expanded.findAll('td').find(td => td.text() === 'Expanded slot')?.attributes('colspan')).toBe(visibleColumns)
   })
 
+  it('accepts readonly data', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: { data: readonly(data) }
+    })
+
+    expect(wrapper.findAll('tbody tr')).toHaveLength(data.length)
+  })
+
+  it('shows the loading row instead of the empty one while loading without data', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: { columns: columns as any, loading: true, empty: 'There is no data' }
+    })
+
+    expect(wrapper.find('[data-slot="loading"]').text()).toBe('')
+    expect(wrapper.find('[data-slot="empty"]').exists()).toBe(false)
+
+    await wrapper.setProps({ loading: false })
+
+    expect(wrapper.find('[data-slot="loading"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="empty"]').text()).toBe('There is no data')
+  })
+
   it.each([
     ['default index attribute', undefined, 'data-index'],
     ['custom index attribute', 'data-row-index', 'data-row-index']
@@ -813,5 +837,27 @@ describe('Table', () => {
     expect(renderCell).not.toHaveBeenCalled()
 
     wrapper.unmount()
+  })
+
+  it.each([
+    ['header', { id: 'a', header: '' }],
+    ['footer', { id: 'a', header: 'A', footer: '' }]
+  ])('hydrates a column with an empty %s without mismatch', async (_, column) => {
+    const render = () => h(Table as any, { columns: [column] })
+    const container = document.createElement('div')
+    container.innerHTML = await renderToString(createSSRApp({ render }))
+
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const app = createSSRApp({ render })
+    app.mount(container)
+
+    const messages = [...warn.mock.calls, ...error.mock.calls].flat().join(' ')
+    app.unmount()
+    warn.mockRestore()
+    error.mockRestore()
+
+    // Vue only logs a hydration mismatch once per process, run these in isolation when debugging.
+    expect(messages).not.toMatch(/hydration/i)
   })
 })

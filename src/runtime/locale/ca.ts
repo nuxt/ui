@@ -29,7 +29,7 @@ export default defineLocale<Messages>({
       yearPicker: 'Selector d\'any'
     },
     carousel: {
-      dots: 'Tria la diapositiva a mostrar',
+      dots: 'Triar la diapositiva a mostrar',
       goto: 'Anar a la diapositiva {slide}',
       next: 'Següent',
       prev: 'Anterior',
@@ -46,9 +46,9 @@ export default defineLocale<Messages>({
     chatPrompt: {
       placeholder: 'Escriu el teu missatge aquí…',
       queue: 'Missatges a la cua',
-      sendNow: 'Envia ara',
-      edit: 'Edita',
-      remove: 'Elimina'
+      sendNow: 'Enviar ara',
+      edit: 'Editar',
+      remove: 'Eliminar'
     },
     chatPromptSubmit: {
       label: 'Enviar',
@@ -88,7 +88,7 @@ export default defineLocale<Messages>({
     },
     dropdownMenu: {
       noMatch: 'No hi ha dades coincidents',
-      search: 'Cerca…'
+      search: 'Cercar…'
     },
     dashboardSearch: {
       theme: 'Tema'
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Tancar'
     },
+    editorEmojiMenu: {
+      label: 'Emojis'
+    },
+    editorMentionMenu: {
+      label: 'Mencions'
+    },
+    editorSuggestionMenu: {
+      label: 'Suggeriments'
+    },
     error: {
       clear: 'Tornar a l\'inici'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dia',
       dayPeriod: 'AM/PM',
+      empty: 'Buit',
       era: 'era',
       hour: 'hora',
       minute: 'minut',
@@ -132,7 +142,7 @@ export default defineLocale<Messages>({
       create: 'Crear "{label}"',
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
-      trigger: 'Mostra les opcions'
+      trigger: 'Mostrar les opcions'
     },
     inputNumber: {
       decrement: 'Decrementar',
@@ -152,13 +162,14 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
-      search: 'Cerca…'
+      search: 'Cercar…'
     },
     modal: {
       close: 'Tancar'
     },
     pagination: {
       first: 'Primera pàgina',
+      label: 'paginació',
       last: 'Última pàgina',
       next: 'Pàgina següent',
       page: 'Pàgina {page}',
@@ -172,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Replega',
+        closeText: 'Replegar',
+        label: '{text} {name}',
         name: 'codi',
-        openText: 'Desplega'
+        openText: 'Desplegar'
       },
       collapsible: {
-        closeText: 'Amaga',
+        closeText: 'Amagar',
+        label: '{text} {name}',
         name: 'propietats',
-        openText: 'Mostra'
+        openText: 'Mostrar'
       },
       pre: {
         copy: 'Copiar codi al portapapers'
@@ -191,13 +204,13 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Tancar',
-      toggle: 'Canviar'
+      toggle: 'Alternar'
     },
     selectMenu: {
       create: 'Crear "{label}"',
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
-      search: 'Cerca…'
+      search: 'Cercar…'
     },
     skeleton: {
       label: 'carregant'
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Valor {index} de {total}'
     },
     stepper: {
+      announcement: 'Pas {step} de {total}',
       label: 'progrés'
     },
     table: {

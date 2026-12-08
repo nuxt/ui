@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Pechar'
     },
+    editorEmojiMenu: {
+      label: 'Emojis'
+    },
+    editorMentionMenu: {
+      label: 'Mencións'
+    },
+    editorSuggestionMenu: {
+      label: 'Suxestións'
+    },
     error: {
       clear: 'Volver ao inicio'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'día',
       dayPeriod: 'AM/PM',
+      empty: 'Baleiro',
       era: 'era',
       hour: 'hora',
       minute: 'minuto',
@@ -132,7 +142,7 @@ export default defineLocale<Messages>({
       create: 'Crear "{label}"',
       noData: 'Sen datos',
       noMatch: 'Non hai datos coincidentes',
-      trigger: 'Mostrar opcións'
+      trigger: 'Amosar opcións'
     },
     inputNumber: {
       decrement: 'Diminuír',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Primeira páxina',
+      label: 'paxinación',
       last: 'Última páxina',
       next: 'Páxina seguinte',
       page: 'Páxina {page}',
@@ -173,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Contraer',
+        label: '{text} {name}',
         name: 'código',
         openText: 'Despregar'
       },
       collapsible: {
         closeText: 'Ocultar',
+        label: '{text} {name}',
         name: 'propiedades',
         openText: 'Amosar'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Valor {index} de {total}'
     },
     stepper: {
+      announcement: 'Paso {step} de {total}',
       label: 'progreso'
     },
     table: {

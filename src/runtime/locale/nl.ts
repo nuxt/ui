@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Sluiten'
     },
+    editorEmojiMenu: {
+      label: 'Emoji\'s'
+    },
+    editorMentionMenu: {
+      label: 'Vermeldingen'
+    },
+    editorSuggestionMenu: {
+      label: 'Suggesties'
+    },
     error: {
       clear: 'Terug naar home'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dag',
       dayPeriod: 'AM/PM',
+      empty: 'Leeg',
       era: 'tijdperk',
       hour: 'uur',
       minute: 'minuut',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Eerste pagina',
+      label: 'paginering',
       last: 'Laatste pagina',
       next: 'Volgende pagina',
       page: 'Pagina {page}',
@@ -172,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Invouwen',
-        name: 'code',
-        openText: 'Uitvouwen'
+        closeText: 'invouwen',
+        label: '{name} {text}',
+        name: 'Code',
+        openText: 'uitvouwen'
       },
       collapsible: {
-        closeText: 'Verbergen',
-        name: 'eigenschappen',
-        openText: 'Tonen'
+        closeText: 'verbergen',
+        label: '{name} {text}',
+        name: 'Eigenschappen',
+        openText: 'tonen'
       },
       pre: {
         copy: 'Code naar klembord kopiëren'
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Waarde {index} van {total}'
     },
     stepper: {
+      announcement: 'Stap {step} van {total}',
       label: 'voortgang'
     },
     table: {

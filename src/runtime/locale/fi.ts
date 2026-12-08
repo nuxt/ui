@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Valitse näytettävä dia',
-      goto: 'Siirry sivulle {slide}',
+      goto: 'Siirry diaan {slide}',
       next: 'Seuraava',
       prev: 'Edellinen',
       roledescription: 'karuselli',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Sulje'
     },
+    editorEmojiMenu: {
+      label: 'Emojit'
+    },
+    editorMentionMenu: {
+      label: 'Maininnat'
+    },
+    editorSuggestionMenu: {
+      label: 'Ehdotukset'
+    },
     error: {
       clear: 'Takaisin etusivulle'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'päivä',
       dayPeriod: 'AM/PM',
+      empty: 'Tyhjä',
       era: 'aikakausi',
       hour: 'tunti',
       minute: 'minuutti',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Ensimmäinen sivu',
+      label: 'sivutus',
       last: 'Viimeinen sivu',
       next: 'Seuraava sivu',
       page: 'Sivu {page}',
@@ -168,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'PIN-koodi, merkki {index}/{length}'
     },
     pricingTable: {
-      caption: 'Hinnoitellut suunnitelmat'
+      caption: 'Hinnoittelupakettien vertailu'
     },
     prose: {
       codeCollapse: {
         closeText: 'Supista',
+        label: '{text} {name}',
         name: 'koodi',
         openText: 'Laajenna'
       },
       collapsible: {
         closeText: 'Piilota',
+        label: '{text} {name}',
         name: 'ominaisuudet',
         openText: 'Näytä'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Arvo {index}/{total}'
     },
     stepper: {
+      announcement: 'Vaihe {step}/{total}',
       label: 'edistyminen'
     },
     table: {

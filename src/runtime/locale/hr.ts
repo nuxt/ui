@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Zatvori'
     },
+    editorEmojiMenu: {
+      label: 'Emojiji'
+    },
+    editorMentionMenu: {
+      label: 'Spominjanja'
+    },
+    editorSuggestionMenu: {
+      label: 'Prijedlozi'
+    },
     error: {
       clear: 'Natrag na početnu'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dan',
       dayPeriod: 'AM/PM',
+      empty: 'Prazno',
       era: 'era',
       hour: 'sat',
       minute: 'minuta',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Prva stranica',
+      label: 'straničenje',
       last: 'Posljednja stranica',
       next: 'Sljedeća stranica',
       page: 'Stranica {page}',
@@ -172,12 +183,14 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Smanji',
+        closeText: 'Sažmi',
+        label: '{text} {name}',
         name: 'kod',
         openText: 'Proširi'
       },
       collapsible: {
         closeText: 'Sakrij',
+        label: '{text} {name}',
         name: 'svojstva',
         openText: 'Prikaži'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Vrijednost {index} od {total}'
     },
     stepper: {
+      announcement: 'Korak {step} od {total}',
       label: 'napredak'
     },
     table: {

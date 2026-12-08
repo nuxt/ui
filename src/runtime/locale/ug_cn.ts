@@ -31,9 +31,9 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'كۆرسىتىدىغان سلايدنى تاللاڭ',
-      goto: '{slide}-بەتكە ئاتلاش',
-      next: 'كېيىنكى بەت',
-      prev: 'ئالدىنقى بەت',
+      goto: '{slide}-سلايدقا ئاتلاش',
+      next: 'كېيىنكى',
+      prev: 'ئالدىنقى',
       roledescription: 'ئايلانما كۆرسەتكۈچ',
       slide: 'سلايد'
     },
@@ -47,7 +47,7 @@ export default defineLocale<Messages>({
     chatPrompt: {
       placeholder: 'خەت كىرگۈزۈڭ…',
       queue: 'ئۆچىرەتتىكى ئۇچۇرلار',
-      sendNow: 'ھازىرلا يوللا',
+      sendNow: 'ھازىرلا يوللاش',
       edit: 'تەھرىرلەش',
       remove: 'چىقىرىۋېتىش'
     },
@@ -82,7 +82,7 @@ export default defineLocale<Messages>({
       theme: 'تېما'
     },
     contentSearchButton: {
-      label: 'ئىزدەش'
+      label: 'ئىزدەش…'
     },
     contentToc: {
       title: 'مەزمۇن'
@@ -95,7 +95,7 @@ export default defineLocale<Messages>({
       theme: 'تېما'
     },
     dashboardSearchButton: {
-      label: 'ئىزدەش'
+      label: 'ئىزدەش…'
     },
     dashboardSidebarCollapse: {
       collapse: 'تارايتىش',
@@ -108,11 +108,20 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'تاقاش'
     },
+    editorEmojiMenu: {
+      label: 'ئىموجىلار'
+    },
+    editorMentionMenu: {
+      label: 'تىلغا ئېلىشلار'
+    },
+    editorSuggestionMenu: {
+      label: 'تەكلىپلەر'
+    },
     error: {
-      clear: 'تازىلاش'
+      clear: 'باش بەتكە قايتىش'
     },
     fileUpload: {
-      removeFile: '{filename} ئۆچۈرۈش'
+      removeFile: '{filename} نى ئۆچۈرۈش'
     },
     header: {
       close: 'تاقاش',
@@ -121,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'كۈن',
       dayPeriod: 'AM/PM',
+      empty: 'بوش',
       era: 'دەۋر',
       hour: 'سائەت',
       minute: 'مىنۇت',
@@ -160,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'بىرىنچى بەت',
+      label: 'بەتلەش',
       last: 'ئاخىرقى بەت',
       next: 'كېيىنكى بەت',
       page: '{page}-بەت',
@@ -174,12 +185,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'تارايتىش',
-        name: 'كود',
+        label: '{name} {text}',
+        name: 'كودنى',
         openText: 'كېڭەيتىش'
       },
       collapsible: {
         closeText: 'يوشۇرۇش',
-        name: 'خاسلىقلار',
+        label: '{name} {text}',
+        name: 'خاسلىقلارنى',
         openText: 'كۆرسىتىش'
       },
       pre: {
@@ -213,6 +226,7 @@ export default defineLocale<Messages>({
       value: '{index}-قىممەت، جەمئىي {total}'
     },
     stepper: {
+      announcement: '{step}-قەدەم، جەمئىي {total}',
       label: 'ئىلگىرىلەش'
     },
     table: {

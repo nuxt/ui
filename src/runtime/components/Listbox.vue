@@ -163,7 +163,7 @@ export type ListboxSlots<T extends ArrayOrNested<ListboxItem> = ArrayOrNested<Li
 import { computed, toRaw, toRef } from 'vue'
 import { ListboxRoot, ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxVirtualizer, ListboxItem as RekaListboxItem, ListboxItemIndicator, ListboxFilter } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
-import { createReusableTemplate, reactivePick } from '@vueuse/core'
+import { createReusableTemplate } from '@vueuse/core'
 import { defu } from 'defu'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -203,7 +203,7 @@ const { filterGroups } = useFilter()
 const labelAttrs = ['aria-label', 'aria-labelledby']
 const fieldAttrs = ['aria-describedby', 'aria-invalid']
 
-const rootProps = useForwardProps(reactivePick(props, 'as', 'modelValue', 'defaultValue', 'multiple', 'selectionBehavior', 'highlightOnHover', 'loop', 'by', 'orientation', 'required'), emits)
+const rootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'multiple', 'selectionBehavior', 'highlightOnHover', 'loop', 'by', 'orientation', 'required'], emits)
 
 const virtualizerProps = toRef(() => {
   if (!props.virtualize) return false
@@ -248,7 +248,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.listbox || {}) }
 }))
 
 function onUpdate(value: any) {
-  if (toRaw(props.modelValue) === value) {
+  // An uncontrolled deselect emits `undefined` too, so only skip unchanged controlled values.
+  if (props.modelValue !== undefined && toRaw(props.modelValue) === value) {
     return
   }
 
@@ -389,6 +390,7 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
     </ListboxFilter>
 
     <ListboxContent
+      v-if="!props.loading && filteredItems.length"
       data-slot="content"
       v-bind="{ ...pick($attrs, fieldAttrs), ...ariaAttrs }"
       :aria-required="props.required || undefined"
@@ -396,19 +398,8 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
       :aria-labelledby="($attrs['aria-labelledby'] as string | undefined) ?? ($attrs['aria-label'] ? undefined : labelId)"
       :class="ui.content({ class: props.ui?.content })"
     >
-      <div v-if="props.loading" data-slot="loading" :class="ui.loading({ class: props.ui?.loading })">
-        <slot name="loading">
-          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="loadingIcon" :class="ui.loadingIcon({ class: props.ui?.loadingIcon })" />
-        </slot>
-      </div>
-      <div v-else-if="!filteredItems.length" data-slot="empty" :class="ui.empty({ class: props.ui?.empty })">
-        <slot name="empty" :search-term="searchTerm">
-          {{ searchTerm ? t('listbox.noMatch', { searchTerm }) : t('listbox.noData') }}
-        </slot>
-      </div>
-
       <ListboxVirtualizer
-        v-else-if="!!props.virtualize"
+        v-if="!!props.virtualize"
         v-slot="{ option: item, virtualItem }"
         :options="(filteredItems as any[])"
         :text-content="(item: any) => get(item, props.labelKey as string)"
@@ -423,5 +414,18 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
         </ListboxGroup>
       </template>
     </ListboxContent>
+
+    <div v-else data-slot="content" :class="ui.content({ class: props.ui?.content })">
+      <div v-if="props.loading" data-slot="loading" :class="ui.loading({ class: props.ui?.loading })">
+        <slot name="loading">
+          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="loadingIcon" :class="ui.loadingIcon({ class: props.ui?.loadingIcon })" />
+        </slot>
+      </div>
+      <div v-else data-slot="empty" :class="ui.empty({ class: props.ui?.empty })">
+        <slot name="empty" :search-term="searchTerm">
+          {{ searchTerm ? t('listbox.noMatch', { searchTerm }) : t('listbox.noData') }}
+        </slot>
+      </div>
+    </div>
   </ListboxRoot>
 </template>

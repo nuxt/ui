@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Choisir la diapositive à afficher',
-      goto: 'Aller à {slide}',
+      goto: 'Aller à la diapositive {slide}',
       next: 'Suivant',
       prev: 'Précédent',
       roledescription: 'carrousel',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Fermer'
     },
+    editorEmojiMenu: {
+      label: 'Émojis'
+    },
+    editorMentionMenu: {
+      label: 'Mentions'
+    },
+    editorSuggestionMenu: {
+      label: 'Suggestions'
+    },
     error: {
       clear: 'Retour à l\'accueil'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'jour',
       dayPeriod: 'AM/PM',
+      empty: 'Vide',
       era: 'ère',
       hour: 'heure',
       minute: 'minute',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Première page',
+      label: 'pagination',
       last: 'Dernière page',
       next: 'Page suivante',
       page: 'Page {page}',
@@ -173,12 +184,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Réduire',
-        name: 'code',
+        label: '{text} {name}',
+        name: 'le code',
         openText: 'Développer'
       },
       collapsible: {
         closeText: 'Masquer',
-        name: 'propriétés',
+        label: '{text} {name}',
+        name: 'les propriétés',
         openText: 'Afficher'
       },
       pre: {
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Valeur {index} sur {total}'
     },
     stepper: {
+      announcement: 'Étape {step} sur {total}',
       label: 'progression'
     },
     table: {

@@ -102,6 +102,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Aizvērt'
     },
+    editorEmojiMenu: {
+      label: 'Emocijzīmes'
+    },
+    editorMentionMenu: {
+      label: 'Pieminējumi'
+    },
+    editorSuggestionMenu: {
+      label: 'Ieteikumi'
+    },
     error: {
       clear: 'Atpakaļ uz sākumlapu'
     },
@@ -115,6 +124,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'diena',
       dayPeriod: 'AM/PM',
+      empty: 'Tukšs',
       era: 'ēra',
       hour: 'stunda',
       minute: 'minūte',
@@ -154,6 +164,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Pirmā lapa',
+      label: 'lapošana',
       last: 'Pēdējā lapa',
       next: 'Nākamā lapa',
       page: 'Lapa {page}',
@@ -163,16 +174,18 @@ export default defineLocale<Messages>({
       input: 'PIN kods, rakstzīme {index} no {length}'
     },
     pricingTable: {
-      caption: 'Cenu salīdzinājums'
+      caption: 'Cenu plānu salīdzinājums'
     },
     prose: {
       codeCollapse: {
         closeText: 'Sakļaut',
-        name: 'kods',
+        label: '{text} {name}',
+        name: 'kodu',
         openText: 'Izvērst'
       },
       collapsible: {
         closeText: 'Paslēpt',
+        label: '{text} {name}',
         name: 'īpašības',
         openText: 'Rādīt'
       },
@@ -181,7 +194,7 @@ export default defineLocale<Messages>({
       },
       prompt: {
         copy: 'Kopēt vaicājumu',
-        openIn: 'Atvērt iekš {name}'
+        openIn: 'Atvērt ar {name}'
       }
     },
     chatReasoning: {
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Vērtība {index} no {total}'
     },
     stepper: {
+      announcement: 'Solis {step} no {total}',
       label: 'norise'
     },
     table: {

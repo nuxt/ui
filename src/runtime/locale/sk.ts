@@ -30,7 +30,7 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Vyberte snímku na zobrazenie',
-      goto: 'Prejsť na {slide}',
+      goto: 'Prejsť na snímku {slide}',
       next: 'Nasledujúci',
       prev: 'Predchádzajúci',
       roledescription: 'karusel',
@@ -44,7 +44,7 @@ export default defineLocale<Messages>({
       autoScroll: 'Posunúť nadol'
     },
     chatPrompt: {
-      placeholder: 'Tu napíšte svoje správu…',
+      placeholder: 'Tu napíšte svoju správu…',
       queue: 'Správy vo fronte',
       sendNow: 'Odoslať teraz',
       edit: 'Upraviť',
@@ -69,7 +69,7 @@ export default defineLocale<Messages>({
     },
     commandPalette: {
       back: 'Späť',
-      close: 'Zavrieť',
+      close: 'Zatvoriť',
       noData: 'Žiadne dáta',
       noMatch: 'Žiadna zhoda',
       placeholder: 'Zadajte príkaz alebo vyhľadajte…',
@@ -107,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Zatvoriť'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Zmienky'
+    },
+    editorSuggestionMenu: {
+      label: 'Návrhy'
+    },
     error: {
       clear: 'Späť na domovskú stránku'
     },
@@ -120,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'deň',
       dayPeriod: 'AM/PM',
+      empty: 'Prázdne',
       era: 'letopočet',
       hour: 'hodina',
       minute: 'minúta',
@@ -159,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Prvá stránka',
+      label: 'stránkovanie',
       last: 'Posledná stránka',
       next: 'Ďalšia stránka',
       page: 'Stránka {page}',
@@ -173,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Zbaliť',
+        label: '{text} {name}',
         name: 'kód',
         openText: 'Rozbaliť'
       },
       collapsible: {
         closeText: 'Skryť',
+        label: '{text} {name}',
         name: 'vlastnosti',
         openText: 'Zobraziť'
       },
@@ -212,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Hodnota {index} z {total}'
     },
     stepper: {
+      announcement: 'Krok {step} z {total}',
       label: 'priebeh'
     },
     table: {
