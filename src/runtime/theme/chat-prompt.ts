@@ -20,7 +20,7 @@ export default defineTheme({
     // The prompt keeps the larger text of a field on every breakpoint
     body: 'items-start gap-1.5 [--ui-control-text-step:0.125rem]',
     footer: 'flex items-center justify-between gap-1.5',
-    base: 'px-0 rounded-none'
+    base: 'px-0'
   },
   variants: {
     color: colorVariant({ root: '' }),
