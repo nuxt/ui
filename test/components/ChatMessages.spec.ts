@@ -122,12 +122,16 @@ describe('ChatMessages', () => {
     wrapper.unmount()
   })
 
-  it('measures the room and scrolls on the frame after a submit', async () => {
+  // Below earlier messages, the top padding scrolls out of view and the room depends on the message's scroll margin.
+  // The first message can't scroll up to its scroll margin, it stays below the top padding.
+  it.each([
+    ['below earlier messages', 100, '326px'],
+    ['at the top of the content', 16, '334px']
+  ])('measures the room and scrolls on the frame after a submit %s', async (_, messageTop, room) => {
     const messages = shallowRef([props.messages[1]!, { ...props.messages[0]!, id: 'm-user' }])
     const status = ref<'ready' | 'submitted'>('ready')
     const Parent = defineComponent({
       setup() {
-        // The top padding scrolls out of view, the room depends on the message's scroll margin instead
         return () => h('div', { style: 'overflow-y: auto; padding-top: 16px' }, [h(ChatMessages, { messages: messages.value, status: status.value, shouldScrollToBottom: false }, { footer: () => 'Prompt' })])
       }
     })
@@ -141,6 +145,7 @@ describe('ChatMessages', () => {
     for (const article of wrapper.findAll('article')) {
       (article.element as HTMLElement).style.scrollMarginTop = '24px'
       vi.spyOn(article.element as HTMLElement, 'offsetHeight', 'get').mockReturnValue(50)
+      vi.spyOn(article.element, 'getBoundingClientRect').mockReturnValue({ top: messageTop } as DOMRect)
     }
 
     status.value = 'submitted'
@@ -153,7 +158,7 @@ describe('ChatMessages', () => {
     await new Promise(resolve => requestAnimationFrame(resolve))
     await nextTick()
 
-    expect((wrapper.find('[role="log"]').element as HTMLElement).style.getPropertyValue('--last-message-height')).toBe('326px')
+    expect((wrapper.find('[role="log"]').element as HTMLElement).style.getPropertyValue('--last-message-height')).toBe(room)
     expect(scrollTo).toHaveBeenCalledOnce()
 
     wrapper.unmount()

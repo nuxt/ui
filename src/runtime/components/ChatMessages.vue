@@ -177,6 +177,20 @@ function registerMessageRef(id: string, element: ComponentPublicInstance | null)
   }
 }
 
+// Where a message sits in the scroll parent's content, and how far below the top `scrollToMessage` stops it:
+// the container's scroll padding (e.g. a floating header) and the message's scroll margin
+function getMessageOffset(element: HTMLElement, parent: HTMLElement) {
+  const isDocument = parent === document.documentElement
+  const parentTop = isDocument ? 0 : parent.getBoundingClientRect().top + parent.clientTop
+  const scrollMarginTop = Number.parseFloat(window.getComputedStyle(element).scrollMarginTop) || 0
+  const scrollPaddingTop = Number.parseFloat(window.getComputedStyle(parent).scrollPaddingTop) || 0
+
+  return {
+    top: parent.scrollTop + element.getBoundingClientRect().top - parentTop,
+    stop: scrollMarginTop + scrollPaddingTop
+  }
+}
+
 function scrollToMessage(id: string, smooth: boolean = true) {
   const element = messagesRefs.value.get(id)
   if (!element || !parent.value) {
@@ -184,13 +198,9 @@ function scrollToMessage(id: string, smooth: boolean = true) {
   }
 
   // Scroll the parent only, `scrollIntoView` would also scroll outer containers and move the page
-  const isDocument = parent.value === document.documentElement
-  const parentTop = isDocument ? 0 : parent.value.getBoundingClientRect().top + parent.value.clientTop
-  const scrollMarginTop = Number.parseFloat(window.getComputedStyle(element).scrollMarginTop) || 0
-  const scrollPaddingTop = Number.parseFloat(window.getComputedStyle(parent.value).scrollPaddingTop) || 0
-  const top = parent.value.scrollTop + element.getBoundingClientRect().top - parentTop - scrollMarginTop - scrollPaddingTop
+  const { top, stop } = getMessageOffset(element, parent.value)
 
-  parent.value.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' })
+  parent.value.scrollTo({ top: top - stop, behavior: smooth ? 'smooth' : 'instant' })
 }
 
 function scrollToBottom(smooth: boolean = true) {
@@ -322,9 +332,9 @@ function updateLastMessageHeight() {
   // One gap after the last message, two when the footer follows it in the flow
   spacingOffset += (Number.parseFloat(elComputedStyle.rowGap) || Number.parseFloat(elComputedStyle.gap) || 0) * (slots.footer ? 2 : 1)
   spacingOffset += Number.parseFloat(parentComputedStyle.paddingBottom) || 0
-  // `scrollToMessage` stops below the container's scroll padding (e.g. a floating header) and the message's scroll margin
-  spacingOffset += Number.parseFloat(parentComputedStyle.scrollPaddingTop) || 0
-  spacingOffset += Number.parseFloat(window.getComputedStyle(lastMessageEl).scrollMarginTop) || 0
+  // A message near the top of the content can't scroll up to its stop, it rests where it is (e.g. the first one below the container's top padding)
+  const { top, stop } = getMessageOffset(lastMessageEl, parent.value)
+  spacingOffset += Math.min(top, stop)
 
   lastMessageHeight.value = Math.max(parentHeight - lastMessageEl.offsetHeight - spacingOffset, 0)
 
