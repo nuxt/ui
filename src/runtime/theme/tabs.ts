@@ -4,7 +4,9 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'flex items-center gap-2',
-    list: 'relative flex group',
+    // The anchor name stays inside its list. Without a scope, every indicator on the page
+    // looks through every selected tab, which made 100 Tabs mount 5 times slower
+    list: 'relative flex group [anchor-scope:--tabs-tab]',
     // UI SDK measures the selected tab into `--active-tab-*` in the browser. Until then,
     // like on a page rendered on the server, the indicator is anchored to that tab in CSS
     indicator: 'absolute [position-anchor:--tabs-tab] transition-[left,top,width,height] duration-200 ease-out data-[activation-direction=none]:transition-none motion-reduce:transition-none',
