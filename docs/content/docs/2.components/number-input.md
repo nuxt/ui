@@ -7,9 +7,9 @@ keywords:
   - spinbutton
   - counter
 links:
-  - label: NumberField
-    icon: i-custom-reka-ui
-    to: https://www.reka-ui.com/docs/components/number-field
+  - label: NumberInput
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/number-input
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/NumberInput.vue
@@ -42,7 +42,7 @@ props:
 ::
 
 ::note
-This component relies on the [`@internationalized/number`](https://react-spectrum.adobe.com/internationalized/number/index.html) package which provides utilities for formatting and parsing numbers across locales and numbering systems.
+The `update:model-value` event runs as a typed number becomes valid and on every step, while `change` runs once the value is committed: on Enter, when focus leaves, or when a step key or button is released.
 ::
 
 ### Min / Max
@@ -64,7 +64,7 @@ props:
 
 ### Step
 
-Use the `step` prop to set the step value of the NumberInput.
+Use the `step` prop to set the step value of the NumberInput. Shift with an arrow key, Page Up or Page Down step by `large-step`, ten steps by default, and Alt with an arrow key by `small-step`, a tenth of a step by default.
 
 ::component-code
 ---
@@ -75,24 +75,47 @@ external:
 props:
   modelValue: 5
   step: 2
+  largeStep: 20
 ---
 ::
 
-### Starting Value :badge{label="4.12+" class="align-text-top"}
+### Format
 
-Use the `starting-value` prop to set the value of the first increment or decrement when the NumberInput is empty. It is clamped to `min` / `max` but not snapped to `step`. Defaults to `min`, or `0` when `min` is not set.
+Use the `format` prop to format the value with the options of [`Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options). Typed text in that format is read back as a number.
 
 ::component-code
 ---
+ignore:
+  - modelValue
+external:
+  - modelValue
 props:
-  startingValue: 18
-  placeholder: 'Age'
+  modelValue: 0.25
+  step: 0.01
+  format:
+    style: 'percent'
 ---
 ::
 
-### Allow Invalid :badge{label="4.12+" class="align-text-top"}
+### Locale
 
-Use the `allow-invalid` prop to keep a typed value that is out of the `min` / `max` range or off the `step` grid. Stepping towards the range still brings the value back in range and on the `step` grid.
+The value is formatted in the locale of the [App](/docs/components/app). Use the `locale` prop to format it in another one.
+
+::component-code
+---
+ignore:
+  - modelValue
+external:
+  - modelValue
+props:
+  modelValue: 1234.5
+  locale: 'de-DE'
+---
+::
+
+### Wheel
+
+Use the `wheel` prop to step the value with the mouse wheel while the input is focused.
 
 ::component-code
 ---
@@ -102,14 +125,8 @@ external:
   - modelValue
 props:
   modelValue: 5
-  min: 0
-  max: 10
-  allowInvalid: true
+  wheel: true
 ---
-::
-
-::note
-The NumberInput doesn't flag the value as invalid, validating it is up to you.
 ::
 
 ### Orientation
@@ -206,6 +223,22 @@ props:
 ---
 ::
 
+### Read-only
+
+Use the `read-only` prop to show the value without letting it change. The value can still be selected and copied, and it is still submitted with a form.
+
+::component-code
+---
+ignore:
+  - modelValue
+external:
+  - modelValue
+props:
+  modelValue: 5
+  readOnly: true
+---
+::
+
 ### Increment / Decrement
 
 Use the `increment` and `decrement` props to customize the increment and decrement buttons with any [Button](/docs/components/button) props. Defaults to `{ color: 'neutral', variant: 'ghost' }`{lang="ts-type"}.
@@ -258,7 +291,7 @@ props:
 
 ### With decimal format
 
-Use the `format-options` prop to customize the format of the value.
+Use the `format` prop to customize the format of the value.
 
 ::component-example
 ---
@@ -268,7 +301,7 @@ name: 'number-input-decimal-example'
 
 ### With percentage format
 
-Use the `format-options` prop with `style: 'percent'` to customize the format of the value.
+Use the `format` prop with `style: 'percent'` to customize the format of the value.
 
 ::component-example
 ---
@@ -278,7 +311,7 @@ name: 'number-input-percentage-example'
 
 ### With currency format
 
-Use the `format-options` prop with `style: 'currency'` to customize the format of the value.
+Use the `format` prop with `style: 'currency'` to customize the format of the value.
 
 ::component-example
 ---
@@ -288,7 +321,7 @@ name: 'number-input-currency-example'
 
 ### With a unit
 
-Use the `#leading` and `#trailing` slots to display a unit that `format-options` doesn't cover. It stays out of the value, so name the unit in the label of the input for screen readers.
+Use the `#leading` and `#trailing` slots to display a unit that `format` doesn't cover. It stays out of the value, so name the unit in the label of the input for screen readers.
 
 ::component-example
 ---
@@ -318,12 +351,64 @@ name: 'number-input-field-example'
 
 ### With slots
 
-Use the `#increment` and `#decrement` slots to customize the buttons.
+Use the `#increment` and `#decrement` slots to customize the buttons. An element you put there becomes the button, and the slots get `{ atBound, disabled }`.
 
 ::component-example
 ---
 name: 'number-input-slots-example'
 ---
+::
+
+### Control the value
+
+Use the `v-model` directive or the `model-value` prop to control the value. The `value-change` event receives the new value and its `details`, with the `reason` of the change. Call `details.cancel()` to keep the current value. The `value-commit` event runs once the value is committed.
+
+:component-example{name="number-input-value-change-example"}
+
+### In a form
+
+Use the `name` prop to submit the value with a form, as a hidden input next to the visible one. A form reset restores the default value.
+
+:component-example{name="number-input-form-example"}
+
+### With a controller
+
+Every NumberInput has a controller, exposed through a template ref, to change or focus it from other controls. `increment()` and `decrement()` step the value, by `large-step` with `{ large: true }`, and `setValue()` sets it.
+
+::component-example
+---
+collapse: true
+name: 'number-input-controller-example'
+---
+::
+
+::tip
+You can also pass your own `createNumberInputController()` to the `controller` prop, to share it.
+::
+
+## Parts
+
+The NumberInput renders its buttons from its props. To arrange the DOM yourself, for example to drag the value with a scrub area, import its parts from `@nuxt/ui/number-input`. Each one comes with the classes of the NumberInput theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/number-input) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'number-input-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `NumberInput`{lang="ts-type"} | A `div`, with the hidden input a form submits. Takes the variants of the theme, `ui` and `class`. |
+| `NumberInputGroup`{lang="ts-type"} | The box, a `div` with the `group` role. |
+| `NumberInputControl`{lang="ts-type"} | The text `input`. Give it the accessible name. |
+| `NumberInputIncrement`{lang="ts-type"}, `NumberInputDecrement`{lang="ts-type"} | A [Button](/docs/components/button), with the icon of its step. |
+| `NumberInputLeading`{lang="ts-type"}, `NumberInputTrailing`{lang="ts-type"} | A `span` before or after the input in the box. |
+| `NumberInputScrubArea`{lang="ts-type"} | A `span` that changes the value as the pointer drags across it. |
+| `NumberInputScrubAreaCursor`{lang="ts-type"} | The cursor shown while scrubbing, inside the scrub area. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
 ::
 
 ## API
@@ -344,6 +429,19 @@ This component also supports all native `<input>` HTML attributes.
 
 :component-emits
 
+The `value-change` and `value-commit` events receive the value and its `details`: the `reason`, the DOM `event` and, on `value-change`, a `cancel()` function.
+
+| Reason | When |
+| ---- | ---- |
+| `input-change`{lang="ts-type"} | A typed number became valid. |
+| `input-commit`{lang="ts-type"} | Enter, or focus leaving, committed what was typed. |
+| `step-key`{lang="ts-type"} | An arrow key, Page Up, Page Down, Home or End. |
+| `increment-press`{lang="ts-type"}, `decrement-press`{lang="ts-type"} | A step button was pressed or held. |
+| `wheel`{lang="ts-type"} | The mouse wheel, with `wheel`. |
+| `scrub`{lang="ts-type"} | A drag on a scrub area. |
+| `reset`{lang="ts-type"} | A form reset. |
+| `imperative`{lang="ts-type"} | The controller. |
+
 ### Expose
 
 When accessing the component via a template ref, you can use the following:
@@ -351,6 +449,7 @@ When accessing the component via a template ref, you can use the following:
 | Name | Type |
 | ---- | ---- |
 | `inputRef`{lang="ts-type"} | `Ref<HTMLInputElement \| null>`{lang="ts-type"} |
+| `controller`{lang="ts-type"} | `NumberInputController`{lang="ts-type"}, with `getValue()`, `setValue(value)`, `increment()`, `decrement()` and `focus()` |
 
 ## Theme
 

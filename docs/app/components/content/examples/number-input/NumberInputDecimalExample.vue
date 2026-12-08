@@ -5,7 +5,7 @@ const value = ref(5)
 <template>
   <UNumberInput
     v-model="value"
-    :format-options="{
+    :format="{
       signDisplay: 'exceptZero',
       minimumFractionDigits: 1
     }"

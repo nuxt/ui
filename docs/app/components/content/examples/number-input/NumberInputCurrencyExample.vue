@@ -5,7 +5,7 @@ const value = ref(1500)
 <template>
   <UNumberInput
     v-model="value"
-    :format-options="{
+    :format="{
       style: 'currency',
       currency: 'EUR',
       currencyDisplay: 'code',
