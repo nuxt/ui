@@ -44,7 +44,7 @@ describe('theme templates', () => {
 
     expect(css).toContain(`@source not "${themeDir}";`)
     expect(classes).toContain('origin-(--reka-select-content-transform-origin)')
-    expect(classes).toContain('dark:disabled:bg-transparent')
+    expect(classes).toContain('focus:bg-soft')
     expect(classes).not.toContain('animate-pulse')
   })
 

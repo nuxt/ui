@@ -1,6 +1,5 @@
-/* Nuxt UI's styles, which can go in a cascade layer:
-   `@import "@nuxt/ui/base" layer(framework);` next to a top-level
-   `@import "@nuxt/ui/tailwind";`. */
+/* Nuxt UI's styles. They can go in a cascade layer, like
+   `@import "@nuxt/ui/base" layer(framework);` next to a top-level `@import "@nuxt/ui/tailwind";`. */
 @import './keyframes.css';
 @import './accent.css';
 @import '#build/ui.base.css';
@@ -18,9 +17,8 @@
     }
   }
 
-  /* Both variables are unset, which leaves the inherited weight and font. At
-     zero specificity, so an app's own `body` or `h1` rule in `base` wins
-     wherever it comes in the source. */
+  /* Both variables are unset, so the inherited weight and font apply. Zero
+     specificity lets an app's own `body` or `h1` rule win. */
   :where(body) {
     font-weight: var(--ui-font-weight-body);
   }
@@ -29,18 +27,17 @@
     font-family: --theme(--font-heading, inherit);
   }
 
-  /* Chromium applies an `outline-offset` on focused links, reset it so focus outlines hug elements consistently */
+  /* Chromium offsets the outline of focused links, so it is reset to hug them like other elements */
   a:focus-visible {
     outline-offset: 0;
   }
 }
 
 @layer base {
-  /* The default palette of each color alias, at zero specificity so any
-     `@plugin "@nuxt/ui/colors"` or `:root` rule wins. In `base` with that
-     output, not `theme`: `@nuxt/icon` can declare `base` first, which puts it
-     below `theme`, and a default in `theme` would then win. The fallback is the
-     palette's value, for a Tailwind prefix, which renames `--color-*`. */
+  /* The default palette of each alias, at zero specificity so `@plugin "@nuxt/ui/colors"`
+     or any `:root` rule wins. It sits in `base` because `@nuxt/icon` can declare
+     `base` first, and a default in `theme` would then beat the plugin's output.
+     The literal fallback covers a Tailwind prefix, which renames `--color-*`. */
   :where(:root, :host) {
     --ui-color-primary-50: var(--color-sky-50, oklch(97.7% 0.013 236.62));
     --ui-color-primary-100: var(--color-sky-100, oklch(95.1% 0.026 236.824));
@@ -129,10 +126,9 @@
 }
 
 @layer base {
-  /* Each color alias is a shade of its palette, lighter in dark mode, and
-     `neutral` the ends of its own, which makes it the neutral solid. In `base` at zero
-     specificity, like the palettes, so the shades `@plugin "@nuxt/ui/colors"`
-     picks win. */
+  /* Each alias is a shade of its palette, lighter in dark mode. `neutral` takes
+     the ends of its palette, which makes it the neutral solid. Zero specificity,
+     like the palettes, so the shades the plugin picks win. */
   :where(:root, :host, .light) {
     --ui-primary: var(--ui-color-primary-500);
     --ui-secondary: var(--ui-color-secondary-500);
@@ -155,13 +151,10 @@
 }
 
 @layer base {
-  /* The surface tokens, shades of `neutral` that don't follow `color`, the
-     layout sizes and the control scale. In `base` at zero specificity, like the palettes, so an
-     override in `base` wins wherever `@nuxt/icon` puts that layer. `--ui-bg-tint`,
-     `--ui-bg-backdrop`, `--ui-outline-focus` and `--ui-neutral-bg-hover` are unset:
-     their utilities mix `--ui-bg-soft`, `--ui-bg-default`, `--ui-primary` and
-     `--ui-neutral` on the element, so a subtree that overrides those reaches them.
-     The solid is `--ui-neutral` itself, with `--ui-text-contrast` on it. */
+  /* The surface tokens, the layout sizes and the control scale, at zero
+     specificity like the palettes. `--ui-bg-tint`, `--ui-outline-focus` and
+     `--ui-neutral-bg-hover` stay unset, so their utilities mix on the element
+     and follow a subtree that overrides `--ui-bg-soft`, `--ui-primary` or `--ui-neutral`. */
   :where(:root, :host) {
     --ui-header-height: 4rem;
     --ui-radius: 0.25rem;
@@ -170,13 +163,11 @@
     --ui-focus-width: 3px;
     --ui-disabled-opacity: 75%;
 
-    /* The control scale: the padding, gap, icon and text of each size of
-       Button, the fields, the menus and the other controls, and the box of
-       Checkbox, RadioGroup and the Switch and Slider thumbs. Each size copies the padding,
-       gap, icon and box to `--ui-control-*` and reads the text as is. The
-       line height of a size is the line of a one-line control and matches its
-       icon, so an icon alone is as tall as a label. The line heights are lengths,
-       so `--ui-control-text-step` doesn't grow a field */
+    /* The control scale of Button, the fields, the menus and the other controls,
+       and the box of Checkbox, RadioGroup and the Switch and Slider thumbs. The
+       line height of a size matches its icon, so an icon alone is as tall as a label.
+       A field adds `--ui-control-text-step` to its text and line and takes half of it off each `py`,
+       so the step doesn't grow the field */
     --ui-control-px-xs: --spacing(2);
     --ui-control-px-sm: --spacing(2.5);
     --ui-control-px-md: --spacing(2.5);
@@ -212,9 +203,7 @@
     --ui-control-text-lg--line-height: --spacing(4);
     --ui-control-text-xl: --theme(--text-base, 1rem);
     --ui-control-text-xl--line-height: --spacing(5);
-    /* The reading line of each size, for text that wraps or stacks: the labels and
-       descriptions of Checkbox, RadioGroup and Switch, Textarea, the description
-       of a menu item and the tags of a field */
+    /* The line height of each size for text that wraps, like Textarea or a Checkbox label */
     --ui-control-text-xs--leading: --spacing(4);
     --ui-control-text-sm--leading: --spacing(4);
     --ui-control-text-md--leading: --spacing(5);
@@ -240,22 +229,18 @@
     --ui-text-contrast: white;
 
     --ui-bg-default: white;
-    /* Unset, so `bg-overlay` is `bg-default`, also in a `.light` part of a dark page */
+    /* Unset so `bg-overlay` falls back to `bg-default`, also in a `.light` part of a dark page */
     --ui-bg-overlay: initial;
-    /* The fills and borders are shade 400 of `neutral` at an opacity, so they sit
-       one step above any surface they land on, the page, a floating layer or a
-       filled field, with nothing to set there. A mid shade keeps the tint of the
-       palette. */
+    /* A mid shade of `neutral` at an opacity, so fills and borders sit one step
+       above any surface they land on and keep the tint of the palette. */
     --ui-bg-soft: color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent);
     --ui-bg-strong: color-mix(in oklab, var(--ui-color-neutral-400) 19%, transparent);
 
     --ui-border-default: color-mix(in oklab, var(--ui-color-neutral-400) 25%, transparent);
     --ui-border-strong: color-mix(in oklab, var(--ui-color-neutral-400) 45%, transparent);
-    /* The same borders as opaque colors on the surface of the floating layers, mixed
-       in sRGB like a translucent color is composited: their ring and their arrow are
-       drawn outside them, on the page, and keep the edge they have inside. Unset
-       until `--ui-bg-overlay` lifts the layers: on the page color the translucent
-       borders are already right. */
+    /* The same borders made opaque on the floating layer surface, mixed in sRGB
+       like compositing. A layer's ring and arrow are drawn on the page and use these
+       to match the borders inside. They stay invalid until `--ui-bg-overlay` is set. */
     --ui-overlay-border-default: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 25%);
     --ui-overlay-border-strong: color-mix(in srgb, var(--ui-bg-overlay), var(--ui-color-neutral-400) 45%);
 
@@ -287,8 +272,8 @@
     --ui-text-contrast: var(--ui-color-neutral-900);
 
     --ui-bg-default: var(--ui-color-neutral-950);
-    /* The floating layers sit one step above the page: shade 400 mixed on it, opaque,
-       so they share the hue of the fills and follow the page color */
+    /* The floating layers sit one step above the page, mixed from the same shade
+       as the fills so they share their hue */
     --ui-bg-overlay: color-mix(in srgb, var(--ui-bg-default), var(--ui-color-neutral-400) 10%);
     --ui-bg-soft: color-mix(in oklab, var(--ui-color-neutral-400) 10%, transparent);
     --ui-bg-strong: color-mix(in oklab, var(--ui-color-neutral-400) 14%, transparent);
@@ -310,9 +295,8 @@
 }
 
 @layer base {
-  /* The backdrop of a Modal, a Slideover or a Drawer moves to `bg-default` at
-     75% once `--ui-bg-overlay` lifts the floating layers, so they keep their
-     edge on it. Mixing `--ui-bg-overlay` at 0% leaves it unset until then. */
+  /* Once `--ui-bg-overlay` is set, the overlay backdrop becomes `bg-default` at 75%
+     so the lifted layers keep their edge. Mixing `--ui-bg-overlay` at 0% leaves it invalid until then. */
   :where(:root, :host, .light, .dark) {
     --ui-bg-backdrop: color-mix(in oklab, var(--ui-bg-overlay) 0%, color-mix(in oklab, var(--ui-bg-default) 75%, transparent));
   }
