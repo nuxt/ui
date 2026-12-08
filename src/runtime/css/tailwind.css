@@ -1,7 +1,5 @@
-/* What Tailwind can't take inside a cascade layer: the sources it scans, the
-   `light` / `dark` variants, the theme tokens and the `bg-overlay` and `bg-opaque-*`
-   utilities.
-   Import it at the top level, `@nuxt/ui` does both halves. */
+/* The sources, variants, theme tokens and utilities, which Tailwind can't take
+   inside a cascade layer. Import it at the top level. `@nuxt/ui` imports both halves. */
 @import './sources.css';
 @import '#build/ui.css';
 @import './tokens.css';
@@ -9,14 +7,10 @@
 @custom-variant light (&:where(.light, .light *));
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The surface of the floating layers (menus, popovers, tooltips, modals...),
-   `bg-default` until `--ui-bg-overlay` is set. The fills and borders of its
-   content are translucent, so they sit one step above it on their own. It sets
-   the page color of its content, for `bg-default` and the `*-bg` utilities.
-   Its own ring and its arrow are drawn outside, on the page: once
-   `--ui-bg-overlay` is set they take `--ui-overlay-border-*`, the borders as
-   opaque colors on its surface, so they keep the edge they have inside. The
-   rest of its content goes back to the translucent borders. */
+/* The surface of the floating layers, `bg-default` until `--ui-bg-overlay` is set,
+   and the page color of their content. The ring and arrow are drawn on the page,
+   so they take the opaque `--ui-overlay-border-*` while the rest of the content
+   goes back to the translucent borders. */
 @utility bg-overlay {
   background-color: var(--ui-bg-overlay, var(--ui-bg-default));
   --ui-layer-bg-default: var(--ui-bg-overlay);
@@ -28,10 +22,8 @@
   }
 }
 
-/* A translucent fill painted over the page color, or the floating layer's inside
-   one, so it hides what is under it, like overlapping avatars, the Steps circle
-   on its line or an Alert on a decorative background: `bg-opaque-soft`,
-   `bg-opaque-accent-soft`. */
+/* Paints a translucent fill such as `bg-opaque-soft` over the page color, so it
+   hides what is under it, like overlapping avatars */
 @utility bg-opaque-* {
   background-color: var(--ui-layer-bg-default, var(--ui-bg-default));
   background-image: linear-gradient(--value(--background-color-*), --value(--background-color-*));
