@@ -237,10 +237,10 @@ export const presets: ThemePreset[] = [{
     // the radius ladder stops at 0.75rem, the pill has to come from the slots
     components: {
       button: { slots: { base: 'rounded-full' } },
-      input: { slots: { base: 'rounded-full' } },
+      input: { slots: { root: 'rounded-full' } },
       select: { slots: { base: 'rounded-full' } },
       selectMenu: { slots: { base: 'rounded-full' } },
-      inputMenu: { slots: { base: 'rounded-full' } }
+      inputMenu: { slots: { root: 'rounded-full' } }
     }
   }
 }, {
