@@ -3,23 +3,22 @@ import { Accordion as Root, AccordionItem as Item, AccordionHeader as Header, Ac
 import theme from '../theme/accordion'
 import UIcon from '../components/Icon.vue'
 import { styledParts } from '../utils/parts'
+import type { StyledParts } from '../utils/parts'
 
-/**
- * The parts of Accordion with the classes of its theme, to arrange its DOM yourself.
- * `Accordion` takes `ui` and `class`. Each part is UI SDK's, with the same props, slots and events.
- * `Accordion`, `AccordionItem`, `AccordionHeader` and `AccordionPanel` take `as`.
- */
-export const {
-  root: Accordion,
-  item: AccordionItem,
-  header: AccordionHeader,
-  trigger: AccordionTrigger,
-  panel: AccordionPanel,
-  label: AccordionLabel,
-  body: AccordionBody,
-  leadingIcon: AccordionLeadingIcon,
-  trailingIcon: AccordionTrailingIcon
-} = styledParts('accordion', theme, {
+type Parts = StyledParts<typeof theme, 'accordion', {
+  root: typeof Root
+  item: typeof Item
+  header: typeof Header
+  trigger: typeof Trigger
+  panel: typeof Panel
+}, {
+  label: 'span'
+  body: 'div'
+  leadingIcon: typeof UIcon
+  trailingIcon: typeof UIcon
+}, 'root' | 'item' | 'header' | 'panel'>
+
+const parts: Parts = styledParts('accordion', theme, {
   root: Root,
   item: Item,
   header: Header,
@@ -34,5 +33,26 @@ export const {
   as: { primitive: accordion, parts: ['root', 'item', 'header', 'panel'] }
 })
 
+/**
+ * The parts of Accordion with the classes of its theme, to arrange its DOM yourself.
+ * `Accordion` takes `ui` and `class`. Each part is UI SDK's, with the same props, slots and events.
+ * `Accordion`, `AccordionItem`, `AccordionHeader` and `AccordionPanel` take `as`.
+ */
+export const Accordion: Parts['root'] = parts.root
+export const AccordionItem: Parts['item'] = parts.item
+export const AccordionHeader: Parts['header'] = parts.header
+export const AccordionTrigger: Parts['trigger'] = parts.trigger
+export const AccordionPanel: Parts['panel'] = parts.panel
+export const AccordionLabel: Parts['label'] = parts.label
+export const AccordionBody: Parts['body'] = parts.body
+export const AccordionLeadingIcon: Parts['leadingIcon'] = parts.leadingIcon
+export const AccordionTrailingIcon: Parts['trailingIcon'] = parts.trailingIcon
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Item, Header, Trigger, Panel }
+export const unstyled: {
+  Root: typeof Root
+  Item: typeof Item
+  Header: typeof Header
+  Trigger: typeof Trigger
+  Panel: typeof Panel
+} = { Root, Item, Header, Trigger, Panel }

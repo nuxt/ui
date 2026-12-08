@@ -5,7 +5,7 @@ import UButton from '../components/Button.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { styledParts } from '../utils/parts'
-import type { ButtonDefaults } from '../utils/parts'
+import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // The close of every overlay: a ghost button with the close icon, named for screen readers unless it has a label
 const closeDefaults: ButtonDefaults = (slots, attrs) => {
@@ -15,30 +15,28 @@ const closeDefaults: ButtonDefaults = (slots, attrs) => {
   return () => ({ color: 'neutral', variant: 'ghost', size: 'xs', ...(slots.default || attrs.label ? {} : { 'icon': appConfig.ui.icons.close, 'aria-label': t('drawer.close') }) })
 }
 
-/**
- * The parts of Drawer with the classes of its theme, to arrange its DOM yourself.
- * `Drawer` renders no element: it takes the variants (`inset`, `snapPoints`, `size`) and `ui`, and `side` like UI SDK's.
- * Each part is UI SDK's, with the same props, slots and events. `DrawerTitle` and `DrawerDescription` take `as`.
- * `DrawerHandle` is UI SDK's button that moves between snap points, styled as a grip: name it with `aria-label`.
- * `DrawerTrigger` and `DrawerClose` are a Button and take its props. With a `#render` slot they are bound to what you render.
- * `DrawerOutlet` has no class of ours: it makes another element follow the drawer with `keyframes`.
- */
-export const {
-  root: Drawer,
-  trigger: DrawerTrigger,
-  backdrop: DrawerBackdrop,
-  content: DrawerContent,
-  handle: DrawerHandle,
-  title: DrawerTitle,
-  description: DrawerDescription,
-  close: DrawerClose,
-  outlet: DrawerOutlet,
-  header: DrawerHeader,
-  wrapper: DrawerWrapper,
-  actions: DrawerActions,
-  body: DrawerBody,
-  footer: DrawerFooter
-} = styledParts('drawer', theme, {
+type Parts = StyledParts<typeof theme, 'drawer', {
+  root: typeof Root
+  trigger: typeof Trigger
+  backdrop: typeof Backdrop
+  content: typeof Content
+  handle: typeof Handle
+  title: typeof Title
+  description: typeof Description
+  close: typeof Close
+  outlet: typeof Outlet
+}, {
+  header: 'div'
+  wrapper: 'div'
+  actions: 'div'
+  body: 'div'
+  footer: 'div'
+}, 'title' | 'description', {
+  trigger: typeof UButton
+  close: typeof UButton
+}>
+
+const parts: Parts = styledParts('drawer', theme, {
   root: Root,
   trigger: Trigger,
   backdrop: Backdrop,
@@ -64,5 +62,38 @@ export const {
   }
 })
 
+/**
+ * The parts of Drawer with the classes of its theme, to arrange its DOM yourself.
+ * `Drawer` renders no element: it takes the variants (`inset`, `snapPoints`, `size`) and `ui`, and `side` like UI SDK's.
+ * Each part is UI SDK's, with the same props, slots and events. `DrawerTitle` and `DrawerDescription` take `as`.
+ * `DrawerHandle` is UI SDK's button that moves between snap points, styled as a grip: name it with `aria-label`.
+ * `DrawerTrigger` and `DrawerClose` are a Button and take its props. With a `#render` slot they are bound to what you render.
+ * `DrawerOutlet` has no class of ours: it makes another element follow the drawer with `keyframes`.
+ */
+export const Drawer: Parts['root'] = parts.root
+export const DrawerTrigger: Parts['trigger'] = parts.trigger
+export const DrawerBackdrop: Parts['backdrop'] = parts.backdrop
+export const DrawerContent: Parts['content'] = parts.content
+export const DrawerHandle: Parts['handle'] = parts.handle
+export const DrawerTitle: Parts['title'] = parts.title
+export const DrawerDescription: Parts['description'] = parts.description
+export const DrawerClose: Parts['close'] = parts.close
+export const DrawerOutlet: Parts['outlet'] = parts.outlet
+export const DrawerHeader: Parts['header'] = parts.header
+export const DrawerWrapper: Parts['wrapper'] = parts.wrapper
+export const DrawerActions: Parts['actions'] = parts.actions
+export const DrawerBody: Parts['body'] = parts.body
+export const DrawerFooter: Parts['footer'] = parts.footer
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Trigger, Backdrop, Content, Handle, Title, Description, Close, Outlet }
+export const unstyled: {
+  Root: typeof Root
+  Trigger: typeof Trigger
+  Backdrop: typeof Backdrop
+  Content: typeof Content
+  Handle: typeof Handle
+  Title: typeof Title
+  Description: typeof Description
+  Close: typeof Close
+  Outlet: typeof Outlet
+} = { Root, Trigger, Backdrop, Content, Handle, Title, Description, Close, Outlet }

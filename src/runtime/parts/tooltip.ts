@@ -1,20 +1,20 @@
 import { Tooltip as Root, TooltipTrigger as Trigger, TooltipContent as Content, TooltipArrow as Arrow, TooltipShortcut as Shortcut } from '@ui-sdk/vue/tooltip'
 import theme from '../theme/tooltip'
 import { styledParts } from '../utils/parts'
+import type { StyledParts } from '../utils/parts'
 
-/**
- * The parts of Tooltip with the classes of its theme, to arrange its DOM yourself.
- * `Tooltip` renders no element and takes `ui`. Each part is UI SDK's, with the same props, slots and events.
- */
-export const {
-  root: Tooltip,
-  trigger: TooltipTrigger,
-  content: TooltipContent,
-  arrow: TooltipArrow,
-  shortcut: TooltipShortcut,
-  text: TooltipText,
-  kbds: TooltipKbds
-} = styledParts('tooltip', theme, {
+type Parts = StyledParts<typeof theme, 'tooltip', {
+  root: typeof Root
+  trigger: typeof Trigger
+  content: typeof Content
+  arrow: typeof Arrow
+  shortcut: typeof Shortcut
+}, {
+  text: 'span'
+  kbds: 'span'
+}>
+
+const parts: Parts = styledParts('tooltip', theme, {
   root: Root,
   trigger: Trigger,
   content: Content,
@@ -25,5 +25,23 @@ export const {
   kbds: 'span'
 })
 
+/**
+ * The parts of Tooltip with the classes of its theme, to arrange its DOM yourself.
+ * `Tooltip` renders no element and takes `ui`. Each part is UI SDK's, with the same props, slots and events.
+ */
+export const Tooltip: Parts['root'] = parts.root
+export const TooltipTrigger: Parts['trigger'] = parts.trigger
+export const TooltipContent: Parts['content'] = parts.content
+export const TooltipArrow: Parts['arrow'] = parts.arrow
+export const TooltipShortcut: Parts['shortcut'] = parts.shortcut
+export const TooltipText: Parts['text'] = parts.text
+export const TooltipKbds: Parts['kbds'] = parts.kbds
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Trigger, Content, Arrow, Shortcut }
+export const unstyled: {
+  Root: typeof Root
+  Trigger: typeof Trigger
+  Content: typeof Content
+  Arrow: typeof Arrow
+  Shortcut: typeof Shortcut
+} = { Root, Trigger, Content, Arrow, Shortcut }

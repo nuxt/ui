@@ -7,7 +7,7 @@ import theme from '../theme/alert-dialog'
 import UButton from '../components/Button.vue'
 import { useLocale } from '../composables/useLocale'
 import { styledParts } from '../utils/parts'
-import type { ButtonDefaults } from '../utils/parts'
+import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // The Close part that agrees: its `value` is `'confirm'` unless it's given another
 const ConfirmClose = defineComponent({
@@ -32,29 +32,28 @@ const confirmDefaults: ButtonDefaults = (slots, attrs) => {
   return state => ({ loading: state.pending, ...(slots.default || attrs.label ? {} : { label: t('alertDialog.confirm') }) })
 }
 
-/**
- * The parts of AlertDialog with the classes of its theme, to arrange its DOM yourself.
- * `AlertDialog` renders no element: it takes the variants (`size`, `transition`, `inline`) and `ui`.
- * Each part is UI SDK's, with the same props, slots and events. `AlertDialogTitle` and `AlertDialogDescription` take `as`.
- * `AlertDialogCancel` and `AlertDialogConfirm` are UI SDK's Close part as a Button, and take its props: put Cancel first,
- * it has the focus when the alert dialog opens. `AlertDialogConfirm` closes it with `value` `'confirm'`.
- * With a `#render` slot they are bound to what you render.
- */
-export const {
-  root: AlertDialog,
-  trigger: AlertDialogTrigger,
-  backdrop: AlertDialogBackdrop,
-  content: AlertDialogContent,
-  title: AlertDialogTitle,
-  description: AlertDialogDescription,
-  cancel: AlertDialogCancel,
-  confirm: AlertDialogConfirm,
-  header: AlertDialogHeader,
-  wrapper: AlertDialogWrapper,
-  actions: AlertDialogActions,
-  body: AlertDialogBody,
-  footer: AlertDialogFooter
-} = styledParts('alertDialog', theme, {
+type Parts = StyledParts<typeof theme, 'alertDialog', {
+  root: typeof Root
+  trigger: typeof Trigger
+  backdrop: typeof Backdrop
+  content: typeof Content
+  title: typeof Title
+  description: typeof Description
+  cancel: [typeof Close, 'cancel']
+  confirm: [typeof ConfirmClose, 'confirm']
+}, {
+  header: 'div'
+  wrapper: 'div'
+  actions: 'div'
+  body: 'div'
+  footer: 'div'
+}, 'title' | 'description', {
+  trigger: typeof UButton
+  cancel: typeof UButton
+  confirm: typeof UButton
+}>
+
+const parts: Parts = styledParts('alertDialog', theme, {
   root: Root,
   trigger: Trigger,
   backdrop: Backdrop,
@@ -78,5 +77,35 @@ export const {
   }
 })
 
+/**
+ * The parts of AlertDialog with the classes of its theme, to arrange its DOM yourself.
+ * `AlertDialog` renders no element: it takes the variants (`size`, `transition`, `inline`) and `ui`.
+ * Each part is UI SDK's, with the same props, slots and events. `AlertDialogTitle` and `AlertDialogDescription` take `as`.
+ * `AlertDialogCancel` and `AlertDialogConfirm` are UI SDK's Close part as a Button, and take its props: put Cancel first,
+ * it has the focus when the alert dialog opens. `AlertDialogConfirm` closes it with `value` `'confirm'`.
+ * With a `#render` slot they are bound to what you render.
+ */
+export const AlertDialog: Parts['root'] = parts.root
+export const AlertDialogTrigger: Parts['trigger'] = parts.trigger
+export const AlertDialogBackdrop: Parts['backdrop'] = parts.backdrop
+export const AlertDialogContent: Parts['content'] = parts.content
+export const AlertDialogTitle: Parts['title'] = parts.title
+export const AlertDialogDescription: Parts['description'] = parts.description
+export const AlertDialogCancel: Parts['cancel'] = parts.cancel
+export const AlertDialogConfirm: Parts['confirm'] = parts.confirm
+export const AlertDialogHeader: Parts['header'] = parts.header
+export const AlertDialogWrapper: Parts['wrapper'] = parts.wrapper
+export const AlertDialogActions: Parts['actions'] = parts.actions
+export const AlertDialogBody: Parts['body'] = parts.body
+export const AlertDialogFooter: Parts['footer'] = parts.footer
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Trigger, Backdrop, Content, Title, Description, Close }
+export const unstyled: {
+  Root: typeof Root
+  Trigger: typeof Trigger
+  Backdrop: typeof Backdrop
+  Content: typeof Content
+  Title: typeof Title
+  Description: typeof Description
+  Close: typeof Close
+} = { Root, Trigger, Backdrop, Content, Title, Description, Close }

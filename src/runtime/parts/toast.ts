@@ -7,7 +7,7 @@ import UIcon from '../components/Icon.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { styledParts } from '../utils/parts'
-import type { ButtonDefaults } from '../utils/parts'
+import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // A small button, pending while the Promise of its action runs
 const actionDefaults: ButtonDefaults = () => state => ({ size: 'xs', loading: state.pending })
@@ -21,28 +21,33 @@ const closeDefaults: ButtonDefaults = (slots, attrs) => {
 }
 
 // The region, and the place of each toast in its stack, come from the Toaster theme
-const toaster = styledParts('toaster', toasterTheme, { root: [Region, 'region'], toast: [Root, 'base'] })
+type ToasterParts = StyledParts<typeof toasterTheme, 'toaster', {
+  root: [typeof Region, 'region']
+  toast: [typeof Root, 'base']
+}, {}>
+
+const toaster: ToasterParts = styledParts('toaster', toasterTheme, { root: [Region, 'region'], toast: [Root, 'base'] })
 
 /** The region the toasts stack in, with the classes of the Toaster theme. It takes `side`, `ui` and `class`. */
-export const ToastRegion = toaster.root
+export const ToastRegion: ToasterParts['root'] = toaster.root
 
-/**
- * The parts of Toast with the classes of its theme, to arrange its DOM yourself.
- * `Toast` goes inside `ToastRegion`, which places it in the stack. It takes the variants (`color`,
- * `orientation`, `title`), `ui` and `class`. Each part is UI SDK's, with the same props, slots and events.
- * `ToastAction` and `ToastClose` are a Button and take its props. With a `#render` slot they are bound to what you render.
- */
-export const {
-  root: Toast,
-  title: ToastTitle,
-  description: ToastDescription,
-  action: ToastAction,
-  close: ToastClose,
-  wrapper: ToastWrapper,
-  icon: ToastIcon,
-  avatar: ToastAvatar,
-  actions: ToastActions
-} = styledParts('toast', theme, {
+type Parts = StyledParts<typeof theme, 'toast', {
+  root: ToasterParts['toast']
+  title: typeof Title
+  description: typeof Description
+  action: typeof Action
+  close: typeof Close
+}, {
+  wrapper: 'div'
+  icon: typeof UIcon
+  avatar: typeof UAvatar
+  actions: 'div'
+}, never, {
+  action: typeof UButton
+  close: typeof UButton
+}>
+
+const parts: Parts = styledParts('toast', theme, {
   root: toaster.toast,
   title: Title,
   description: Description,
@@ -60,5 +65,28 @@ export const {
   }
 })
 
+/**
+ * The parts of Toast with the classes of its theme, to arrange its DOM yourself.
+ * `Toast` goes inside `ToastRegion`, which places it in the stack. It takes the variants (`color`,
+ * `orientation`, `title`), `ui` and `class`. Each part is UI SDK's, with the same props, slots and events.
+ * `ToastAction` and `ToastClose` are a Button and take its props. With a `#render` slot they are bound to what you render.
+ */
+export const Toast: Parts['root'] = parts.root
+export const ToastTitle: Parts['title'] = parts.title
+export const ToastDescription: Parts['description'] = parts.description
+export const ToastAction: Parts['action'] = parts.action
+export const ToastClose: Parts['close'] = parts.close
+export const ToastWrapper: Parts['wrapper'] = parts.wrapper
+export const ToastIcon: Parts['icon'] = parts.icon
+export const ToastAvatar: Parts['avatar'] = parts.avatar
+export const ToastActions: Parts['actions'] = parts.actions
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Region, Root, Title, Description, Action, Close }
+export const unstyled: {
+  Region: typeof Region
+  Root: typeof Root
+  Title: typeof Title
+  Description: typeof Description
+  Action: typeof Action
+  Close: typeof Close
+} = { Region, Root, Title, Description, Action, Close }

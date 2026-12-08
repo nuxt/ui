@@ -7,7 +7,7 @@ import UIcon from '../components/Icon.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { fieldVariants, styledParts } from '../utils/parts'
-import type { ButtonDefaults } from '../utils/parts'
+import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // The clear button of a field: a neutral ghost button of its size with the close icon, named for screen readers unless it has a label
 const clearDefaults: ButtonDefaults = (slots, attrs, variants) => {
@@ -17,48 +17,46 @@ const clearDefaults: ButtonDefaults = (slots, attrs, variants) => {
   return () => ({ color: 'neutral', variant: 'ghost', size: variants().size, ...(slots.default || attrs.label ? {} : { 'icon': appConfig.ui.icons.close, 'aria-label': t('select.clear') }) })
 }
 
-/**
- * The parts of Select with the classes of its theme, to arrange its DOM yourself.
- * `Select` renders the `div` around the trigger and takes the variants (`color`, `variant`, `size`,
- * `highlight`, `leading`, `trailing`, `loading`), `ui` and `class`. Like `USelect`, it takes its size,
- * its error color and its highlight from the Field and the FieldGroup around it.
- * Each part is UI SDK's, with the same props, slots and events. `SelectClear` is a Button and takes its props.
- * With a `#render` slot it is bound to what you render.
- */
-export const {
-  root: Select,
-  trigger: SelectTrigger,
-  value: SelectValue,
-  valueIcon: SelectValueIcon,
-  clear: SelectClear,
-  content: SelectContent,
-  input: SelectInput,
-  empty: SelectEmpty,
-  list: SelectList,
-  status: SelectStatus,
-  selectAll: SelectSelectAll,
-  group: SelectGroup,
-  groupLabel: SelectGroupLabel,
-  separator: SelectSeparator,
-  item: SelectItem,
-  itemIcon: SelectItemIcon,
-  itemText: SelectItemText,
-  itemIndicator: SelectItemIndicator,
-  arrow: SelectArrow,
-  leading: SelectLeading,
-  leadingIcon: SelectLeadingIcon,
-  leadingAvatar: SelectLeadingAvatar,
-  trailing: SelectTrailing,
-  trailingIcon: SelectTrailingIcon,
-  inputGroup: SelectInputGroup,
-  inputIcon: SelectInputIcon,
-  selectAllIndicator: SelectSelectAllIndicator,
-  itemLeadingAvatar: SelectItemLeadingAvatar,
-  itemLeadingChip: SelectItemLeadingChip,
-  itemWrapper: SelectItemWrapper,
-  itemDescription: SelectItemDescription,
-  itemTrailing: SelectItemTrailing
-} = styledParts('select', theme, {
+type Parts = StyledParts<typeof theme, 'select', {
+  root: typeof Root
+  trigger: typeof Trigger
+  value: typeof Value
+  valueIcon: typeof ValueIcon
+  clear: typeof Clear
+  content: typeof Content
+  input: typeof Input
+  empty: typeof Empty
+  list: typeof List
+  status: typeof Status
+  selectAll: typeof SelectAll
+  group: typeof Group
+  groupLabel: typeof GroupLabel
+  separator: typeof Separator
+  item: typeof Item
+  itemIcon: typeof ItemIcon
+  itemText: typeof ItemText
+  itemIndicator: typeof ItemIndicator
+  arrow: typeof Arrow
+}, {
+  root: 'div'
+  leading: 'span'
+  leadingIcon: typeof UIcon
+  leadingAvatar: typeof UAvatar
+  trailing: 'span'
+  trailingIcon: typeof UIcon
+  inputGroup: 'div'
+  inputIcon: typeof UIcon
+  selectAllIndicator: 'span'
+  itemLeadingAvatar: typeof UAvatar
+  itemLeadingChip: typeof UChip
+  itemWrapper: 'span'
+  itemDescription: 'span'
+  itemTrailing: 'span'
+}, never, {
+  clear: typeof UButton
+}>
+
+const parts: Parts = styledParts('select', theme, {
   root: Root,
   trigger: Trigger,
   value: Value,
@@ -99,5 +97,66 @@ export const {
   buttons: { clear: [UButton, clearDefaults] }
 })
 
+/**
+ * The parts of Select with the classes of its theme, to arrange its DOM yourself.
+ * `Select` renders the `div` around the trigger and takes the variants (`color`, `variant`, `size`,
+ * `highlight`, `leading`, `trailing`, `loading`), `ui` and `class`. Like `USelect`, it takes its size,
+ * its error color and its highlight from the Field and the FieldGroup around it.
+ * Each part is UI SDK's, with the same props, slots and events. `SelectClear` is a Button and takes its props.
+ * With a `#render` slot it is bound to what you render.
+ */
+export const Select: Parts['root'] = parts.root
+export const SelectTrigger: Parts['trigger'] = parts.trigger
+export const SelectValue: Parts['value'] = parts.value
+export const SelectValueIcon: Parts['valueIcon'] = parts.valueIcon
+export const SelectClear: Parts['clear'] = parts.clear
+export const SelectContent: Parts['content'] = parts.content
+export const SelectInput: Parts['input'] = parts.input
+export const SelectEmpty: Parts['empty'] = parts.empty
+export const SelectList: Parts['list'] = parts.list
+export const SelectStatus: Parts['status'] = parts.status
+export const SelectSelectAll: Parts['selectAll'] = parts.selectAll
+export const SelectGroup: Parts['group'] = parts.group
+export const SelectGroupLabel: Parts['groupLabel'] = parts.groupLabel
+export const SelectSeparator: Parts['separator'] = parts.separator
+export const SelectItem: Parts['item'] = parts.item
+export const SelectItemIcon: Parts['itemIcon'] = parts.itemIcon
+export const SelectItemText: Parts['itemText'] = parts.itemText
+export const SelectItemIndicator: Parts['itemIndicator'] = parts.itemIndicator
+export const SelectArrow: Parts['arrow'] = parts.arrow
+export const SelectLeading: Parts['leading'] = parts.leading
+export const SelectLeadingIcon: Parts['leadingIcon'] = parts.leadingIcon
+export const SelectLeadingAvatar: Parts['leadingAvatar'] = parts.leadingAvatar
+export const SelectTrailing: Parts['trailing'] = parts.trailing
+export const SelectTrailingIcon: Parts['trailingIcon'] = parts.trailingIcon
+export const SelectInputGroup: Parts['inputGroup'] = parts.inputGroup
+export const SelectInputIcon: Parts['inputIcon'] = parts.inputIcon
+export const SelectSelectAllIndicator: Parts['selectAllIndicator'] = parts.selectAllIndicator
+export const SelectItemLeadingAvatar: Parts['itemLeadingAvatar'] = parts.itemLeadingAvatar
+export const SelectItemLeadingChip: Parts['itemLeadingChip'] = parts.itemLeadingChip
+export const SelectItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
+export const SelectItemDescription: Parts['itemDescription'] = parts.itemDescription
+export const SelectItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Trigger, Value, ValueIcon, Clear, Content, Input, Empty, List, Status, SelectAll, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, Arrow }
+export const unstyled: {
+  Root: typeof Root
+  Trigger: typeof Trigger
+  Value: typeof Value
+  ValueIcon: typeof ValueIcon
+  Clear: typeof Clear
+  Content: typeof Content
+  Input: typeof Input
+  Empty: typeof Empty
+  List: typeof List
+  Status: typeof Status
+  SelectAll: typeof SelectAll
+  Group: typeof Group
+  GroupLabel: typeof GroupLabel
+  Separator: typeof Separator
+  Item: typeof Item
+  ItemIcon: typeof ItemIcon
+  ItemText: typeof ItemText
+  ItemIndicator: typeof ItemIndicator
+  Arrow: typeof Arrow
+} = { Root, Trigger, Value, ValueIcon, Clear, Content, Input, Empty, List, Status, SelectAll, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, Arrow }

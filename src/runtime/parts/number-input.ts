@@ -4,7 +4,7 @@ import UButton from '../components/Button.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { fieldVariants, styledParts } from '../utils/parts'
-import type { ButtonDefaults } from '../utils/parts'
+import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // A step: a neutral ghost button of the input's size with its icon, named for screen readers unless it has content
 function stepDefaults(step: 'increment' | 'decrement'): ButtonDefaults {
@@ -23,26 +23,23 @@ function stepDefaults(step: 'increment' | 'decrement'): ButtonDefaults {
   }
 }
 
-/**
- * The parts of NumberInput with the classes of its theme, to arrange its DOM yourself.
- * `NumberInput` is UI SDK's root and takes the variants (`color`, `variant`, `size`, `highlight`,
- * `orientation`, `increment`, `decrement`, `leading`, `trailing`), `ui` and `class`. Like `UNumberInput`,
- * it takes its size, its error color and its highlight from the Field and the FieldGroup around it.
- * Each part is UI SDK's, with the same props, slots and events. `NumberInputIncrement` and
- * `NumberInputDecrement` are a Button and take its props. With a `#render` slot they are bound to what you render.
- * `NumberInputScrubArea` and `NumberInputScrubAreaCursor` have no class of ours.
- */
-export const {
-  root: NumberInput,
-  group: NumberInputGroup,
-  control: NumberInputControl,
-  increment: NumberInputIncrement,
-  decrement: NumberInputDecrement,
-  scrubArea: NumberInputScrubArea,
-  scrubAreaCursor: NumberInputScrubAreaCursor,
-  leading: NumberInputLeading,
-  trailing: NumberInputTrailing
-} = styledParts('numberInput', theme, {
+type Parts = StyledParts<typeof theme, 'numberInput', {
+  root: typeof Root
+  group: typeof Group
+  control: typeof Control
+  increment: typeof Increment
+  decrement: typeof Decrement
+  scrubArea: typeof ScrubArea
+  scrubAreaCursor: typeof ScrubAreaCursor
+}, {
+  leading: 'span'
+  trailing: 'span'
+}, never, {
+  increment: typeof UButton
+  decrement: typeof UButton
+}>
+
+const parts: Parts = styledParts('numberInput', theme, {
   root: Root,
   group: Group,
   control: Control,
@@ -61,5 +58,32 @@ export const {
   }
 })
 
+/**
+ * The parts of NumberInput with the classes of its theme, to arrange its DOM yourself.
+ * `NumberInput` is UI SDK's root and takes the variants (`color`, `variant`, `size`, `highlight`,
+ * `orientation`, `increment`, `decrement`, `leading`, `trailing`), `ui` and `class`. Like `UNumberInput`,
+ * it takes its size, its error color and its highlight from the Field and the FieldGroup around it.
+ * Each part is UI SDK's, with the same props, slots and events. `NumberInputIncrement` and
+ * `NumberInputDecrement` are a Button and take its props. With a `#render` slot they are bound to what you render.
+ * `NumberInputScrubArea` and `NumberInputScrubAreaCursor` have no class of ours.
+ */
+export const NumberInput: Parts['root'] = parts.root
+export const NumberInputGroup: Parts['group'] = parts.group
+export const NumberInputControl: Parts['control'] = parts.control
+export const NumberInputIncrement: Parts['increment'] = parts.increment
+export const NumberInputDecrement: Parts['decrement'] = parts.decrement
+export const NumberInputScrubArea: Parts['scrubArea'] = parts.scrubArea
+export const NumberInputScrubAreaCursor: Parts['scrubAreaCursor'] = parts.scrubAreaCursor
+export const NumberInputLeading: Parts['leading'] = parts.leading
+export const NumberInputTrailing: Parts['trailing'] = parts.trailing
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Group, Control, Increment, Decrement, ScrubArea, ScrubAreaCursor }
+export const unstyled: {
+  Root: typeof Root
+  Group: typeof Group
+  Control: typeof Control
+  Increment: typeof Increment
+  Decrement: typeof Decrement
+  ScrubArea: typeof ScrubArea
+  ScrubAreaCursor: typeof ScrubAreaCursor
+} = { Root, Group, Control, Increment, Decrement, ScrubArea, ScrubAreaCursor }

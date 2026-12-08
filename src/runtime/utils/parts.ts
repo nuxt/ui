@@ -119,7 +119,11 @@ export type StyledElement<C, T extends Record<string, any>, N extends string> = 
   $slots: C extends string ? { default?: () => VNode[] } : SlotsOf<C>
 }
 
-/** What `styledParts` returns, by key. `root` is the root, whatever the theme's `root` slot is on. */
+/**
+ * What `styledParts` returns, by key. `root` is the root, whatever the theme's `root` slot is on.
+ * A parts module writes it once and types each export with it: the build can't name the type
+ * of a UI SDK part when it is inferred, and writes it out in full for every part.
+ */
 export type StyledParts<T extends Record<string, any>, N extends string, P extends { root: unknown }, E, A = never, B = {}, X extends string = never> = {
   root: StyledRoot<PartOf<P['root']>, T, N, A>
 } & {

@@ -5,7 +5,7 @@ import UButton from '../components/Button.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { styledParts } from '../utils/parts'
-import type { ButtonDefaults } from '../utils/parts'
+import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // The close of every overlay: a ghost button with the close icon, named for screen readers unless it has a label
 const closeDefaults: ButtonDefaults = (slots, attrs) => {
@@ -15,26 +15,26 @@ const closeDefaults: ButtonDefaults = (slots, attrs) => {
   return () => ({ color: 'neutral', variant: 'ghost', size: 'xs', ...(slots.default || attrs.label ? {} : { 'icon': appConfig.ui.icons.close, 'aria-label': t('dialog.close') }) })
 }
 
-/**
- * The parts of Dialog with the classes of its theme, to arrange its DOM yourself.
- * `Dialog` renders no element: it takes the variants (`size`, `fullscreen`, `transition`, `inline`) and `ui`.
- * Each part is UI SDK's, with the same props, slots and events. `DialogTitle` and `DialogDescription` take `as`.
- * `DialogTrigger` and `DialogClose` are a Button and take its props. With a `#render` slot they are bound to what you render.
- */
-export const {
-  root: Dialog,
-  trigger: DialogTrigger,
-  backdrop: DialogBackdrop,
-  content: DialogContent,
-  title: DialogTitle,
-  description: DialogDescription,
-  close: DialogClose,
-  header: DialogHeader,
-  wrapper: DialogWrapper,
-  actions: DialogActions,
-  body: DialogBody,
-  footer: DialogFooter
-} = styledParts('dialog', theme, {
+type Parts = StyledParts<typeof theme, 'dialog', {
+  root: typeof Root
+  trigger: typeof Trigger
+  backdrop: typeof Backdrop
+  content: typeof Content
+  title: typeof Title
+  description: typeof Description
+  close: typeof Close
+}, {
+  header: 'div'
+  wrapper: 'div'
+  actions: 'div'
+  body: 'div'
+  footer: 'div'
+}, 'title' | 'description', {
+  trigger: typeof UButton
+  close: typeof UButton
+}>
+
+const parts: Parts = styledParts('dialog', theme, {
   root: Root,
   trigger: Trigger,
   backdrop: Backdrop,
@@ -57,5 +57,32 @@ export const {
   }
 })
 
+/**
+ * The parts of Dialog with the classes of its theme, to arrange its DOM yourself.
+ * `Dialog` renders no element: it takes the variants (`size`, `fullscreen`, `transition`, `inline`) and `ui`.
+ * Each part is UI SDK's, with the same props, slots and events. `DialogTitle` and `DialogDescription` take `as`.
+ * `DialogTrigger` and `DialogClose` are a Button and take its props. With a `#render` slot they are bound to what you render.
+ */
+export const Dialog: Parts['root'] = parts.root
+export const DialogTrigger: Parts['trigger'] = parts.trigger
+export const DialogBackdrop: Parts['backdrop'] = parts.backdrop
+export const DialogContent: Parts['content'] = parts.content
+export const DialogTitle: Parts['title'] = parts.title
+export const DialogDescription: Parts['description'] = parts.description
+export const DialogClose: Parts['close'] = parts.close
+export const DialogHeader: Parts['header'] = parts.header
+export const DialogWrapper: Parts['wrapper'] = parts.wrapper
+export const DialogActions: Parts['actions'] = parts.actions
+export const DialogBody: Parts['body'] = parts.body
+export const DialogFooter: Parts['footer'] = parts.footer
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Trigger, Backdrop, Content, Title, Description, Close }
+export const unstyled: {
+  Root: typeof Root
+  Trigger: typeof Trigger
+  Backdrop: typeof Backdrop
+  Content: typeof Content
+  Title: typeof Title
+  Description: typeof Description
+  Close: typeof Close
+} = { Root, Trigger, Backdrop, Content, Title, Description, Close }

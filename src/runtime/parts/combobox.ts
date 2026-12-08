@@ -7,7 +7,7 @@ import UIcon from '../components/Icon.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { fieldVariants, styledParts } from '../utils/parts'
-import type { ButtonDefaults } from '../utils/parts'
+import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // The clear button of a field: a neutral ghost button of its size with the close icon, named for screen readers unless it has a label
 const clearDefaults: ButtonDefaults = (slots, attrs, variants) => {
@@ -17,55 +17,53 @@ const clearDefaults: ButtonDefaults = (slots, attrs, variants) => {
   return () => ({ color: 'neutral', variant: 'ghost', size: variants().size, ...(slots.default || attrs.label ? {} : { 'icon': appConfig.ui.icons.close, 'aria-label': t('combobox.clear') }) })
 }
 
-/**
- * The parts of Combobox with the classes of its theme, to arrange its DOM yourself.
- * `Combobox` renders the `div` around the input and takes the variants (`color`, `variant`, `size`,
- * `highlight`, `leading`, `trailing`, `loading`, `multiple`), `ui` and `class`. Like `UCombobox`, it takes
- * its size, its error color and its highlight from the Field and the FieldGroup around it.
- * Each part is UI SDK's, with the same props, slots and events. `ComboboxClear` is a Button and takes its props.
- * With a `#render` slot it is bound to what you render.
- */
-export const {
-  root: Combobox,
-  input: ComboboxInput,
-  trigger: ComboboxTrigger,
-  clear: ComboboxClear,
-  chips: ComboboxChips,
-  chip: ComboboxChip,
-  chipRemove: ComboboxChipRemove,
-  chipsOverflow: ComboboxChipsOverflow,
-  content: ComboboxContent,
-  empty: ComboboxEmpty,
-  status: ComboboxStatus,
-  list: ComboboxList,
-  group: ComboboxGroup,
-  groupLabel: ComboboxGroupLabel,
-  separator: ComboboxSeparator,
-  item: ComboboxItem,
-  itemIcon: ComboboxItemIcon,
-  itemText: ComboboxItemText,
-  itemIndicator: ComboboxItemIndicator,
-  selectAll: ComboboxSelectAll,
-  create: ComboboxCreate,
-  arrow: ComboboxArrow,
-  leading: ComboboxLeading,
-  leadingIcon: ComboboxLeadingIcon,
-  leadingAvatar: ComboboxLeadingAvatar,
-  leadingChip: ComboboxLeadingChip,
-  trailingIcon: ComboboxTrailingIcon,
-  value: ComboboxValue,
-  chipText: ComboboxChipText,
-  chipRemoveIcon: ComboboxChipRemoveIcon,
-  inputGroup: ComboboxInputGroup,
-  inputIcon: ComboboxInputIcon,
-  itemLeadingAvatar: ComboboxItemLeadingAvatar,
-  itemLeadingChip: ComboboxItemLeadingChip,
-  itemWrapper: ComboboxItemWrapper,
-  itemDescription: ComboboxItemDescription,
-  itemTrailing: ComboboxItemTrailing,
-  selectAllIcon: ComboboxSelectAllIcon,
-  createIcon: ComboboxCreateIcon
-} = styledParts('combobox', theme, {
+type Parts = StyledParts<typeof theme, 'combobox', {
+  root: typeof Root
+  input: typeof Input
+  trigger: typeof Trigger
+  clear: typeof Clear
+  chips: typeof Chips
+  chip: typeof Chip
+  chipRemove: typeof ChipRemove
+  chipsOverflow: typeof ChipsOverflow
+  content: typeof Content
+  empty: typeof Empty
+  status: typeof Status
+  list: typeof List
+  group: typeof Group
+  groupLabel: typeof GroupLabel
+  separator: typeof Separator
+  item: typeof Item
+  itemIcon: typeof ItemIcon
+  itemText: typeof ItemText
+  itemIndicator: typeof ItemIndicator
+  selectAll: typeof SelectAll
+  create: typeof Create
+  arrow: typeof Arrow
+}, {
+  root: 'div'
+  leading: 'span'
+  leadingIcon: typeof UIcon
+  leadingAvatar: typeof UAvatar
+  leadingChip: typeof UChip
+  trailingIcon: typeof UIcon
+  value: 'span'
+  chipText: 'span'
+  chipRemoveIcon: typeof UIcon
+  inputGroup: 'div'
+  inputIcon: typeof UIcon
+  itemLeadingAvatar: typeof UAvatar
+  itemLeadingChip: typeof UChip
+  itemWrapper: 'span'
+  itemDescription: 'span'
+  itemTrailing: 'span'
+  selectAllIcon: typeof UIcon
+  createIcon: typeof UIcon
+}, never, {
+  clear: typeof UButton
+}>
+
+const parts: Parts = styledParts('combobox', theme, {
   root: Root,
   input: Input,
   trigger: Trigger,
@@ -113,5 +111,76 @@ export const {
   buttons: { clear: [UButton, clearDefaults] }
 })
 
+/**
+ * The parts of Combobox with the classes of its theme, to arrange its DOM yourself.
+ * `Combobox` renders the `div` around the input and takes the variants (`color`, `variant`, `size`,
+ * `highlight`, `leading`, `trailing`, `loading`, `multiple`), `ui` and `class`. Like `UCombobox`, it takes
+ * its size, its error color and its highlight from the Field and the FieldGroup around it.
+ * Each part is UI SDK's, with the same props, slots and events. `ComboboxClear` is a Button and takes its props.
+ * With a `#render` slot it is bound to what you render.
+ */
+export const Combobox: Parts['root'] = parts.root
+export const ComboboxInput: Parts['input'] = parts.input
+export const ComboboxTrigger: Parts['trigger'] = parts.trigger
+export const ComboboxClear: Parts['clear'] = parts.clear
+export const ComboboxChips: Parts['chips'] = parts.chips
+export const ComboboxChip: Parts['chip'] = parts.chip
+export const ComboboxChipRemove: Parts['chipRemove'] = parts.chipRemove
+export const ComboboxChipsOverflow: Parts['chipsOverflow'] = parts.chipsOverflow
+export const ComboboxContent: Parts['content'] = parts.content
+export const ComboboxEmpty: Parts['empty'] = parts.empty
+export const ComboboxStatus: Parts['status'] = parts.status
+export const ComboboxList: Parts['list'] = parts.list
+export const ComboboxGroup: Parts['group'] = parts.group
+export const ComboboxGroupLabel: Parts['groupLabel'] = parts.groupLabel
+export const ComboboxSeparator: Parts['separator'] = parts.separator
+export const ComboboxItem: Parts['item'] = parts.item
+export const ComboboxItemIcon: Parts['itemIcon'] = parts.itemIcon
+export const ComboboxItemText: Parts['itemText'] = parts.itemText
+export const ComboboxItemIndicator: Parts['itemIndicator'] = parts.itemIndicator
+export const ComboboxSelectAll: Parts['selectAll'] = parts.selectAll
+export const ComboboxCreate: Parts['create'] = parts.create
+export const ComboboxArrow: Parts['arrow'] = parts.arrow
+export const ComboboxLeading: Parts['leading'] = parts.leading
+export const ComboboxLeadingIcon: Parts['leadingIcon'] = parts.leadingIcon
+export const ComboboxLeadingAvatar: Parts['leadingAvatar'] = parts.leadingAvatar
+export const ComboboxLeadingChip: Parts['leadingChip'] = parts.leadingChip
+export const ComboboxTrailingIcon: Parts['trailingIcon'] = parts.trailingIcon
+export const ComboboxValue: Parts['value'] = parts.value
+export const ComboboxChipText: Parts['chipText'] = parts.chipText
+export const ComboboxChipRemoveIcon: Parts['chipRemoveIcon'] = parts.chipRemoveIcon
+export const ComboboxInputGroup: Parts['inputGroup'] = parts.inputGroup
+export const ComboboxInputIcon: Parts['inputIcon'] = parts.inputIcon
+export const ComboboxItemLeadingAvatar: Parts['itemLeadingAvatar'] = parts.itemLeadingAvatar
+export const ComboboxItemLeadingChip: Parts['itemLeadingChip'] = parts.itemLeadingChip
+export const ComboboxItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
+export const ComboboxItemDescription: Parts['itemDescription'] = parts.itemDescription
+export const ComboboxItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+export const ComboboxSelectAllIcon: Parts['selectAllIcon'] = parts.selectAllIcon
+export const ComboboxCreateIcon: Parts['createIcon'] = parts.createIcon
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Input, Trigger, Clear, Chips, Chip, ChipRemove, ChipsOverflow, Content, Empty, Status, List, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, SelectAll, Create, Arrow }
+export const unstyled: {
+  Root: typeof Root
+  Input: typeof Input
+  Trigger: typeof Trigger
+  Clear: typeof Clear
+  Chips: typeof Chips
+  Chip: typeof Chip
+  ChipRemove: typeof ChipRemove
+  ChipsOverflow: typeof ChipsOverflow
+  Content: typeof Content
+  Empty: typeof Empty
+  Status: typeof Status
+  List: typeof List
+  Group: typeof Group
+  GroupLabel: typeof GroupLabel
+  Separator: typeof Separator
+  Item: typeof Item
+  ItemIcon: typeof ItemIcon
+  ItemText: typeof ItemText
+  ItemIndicator: typeof ItemIndicator
+  SelectAll: typeof SelectAll
+  Create: typeof Create
+  Arrow: typeof Arrow
+} = { Root, Input, Trigger, Clear, Chips, Chip, ChipRemove, ChipsOverflow, Content, Empty, Status, List, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, SelectAll, Create, Arrow }

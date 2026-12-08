@@ -3,29 +3,26 @@ import theme from '../theme/listbox'
 import UAvatar from '../components/Avatar.vue'
 import UChip from '../components/Chip.vue'
 import { fieldVariants, styledParts } from '../utils/parts'
+import type { StyledParts } from '../utils/parts'
 
-/**
- * The parts of Listbox with the classes of its theme, to arrange its DOM yourself.
- * `Listbox` is the `role="listbox"` element and takes the variants (`color`, `size`, `highlight`), `ui` and `class`.
- * Like `UListbox`, it takes its size, its error color and its highlight from the Field around it.
- * Each part is UI SDK's, with the same props, slots and events. A part must sit inside `Listbox`, so the empty
- * and loading messages of `UListbox`, which sit beside the list, are not parts: render your own next to it.
- */
-export const {
-  root: Listbox,
-  group: ListboxGroup,
-  groupLabel: ListboxGroupLabel,
-  separator: ListboxSeparator,
-  item: ListboxItem,
-  itemIcon: ListboxItemIcon,
-  itemIndicator: ListboxItemIndicator,
-  itemLeadingAvatar: ListboxItemLeadingAvatar,
-  itemLeadingChip: ListboxItemLeadingChip,
-  itemWrapper: ListboxItemWrapper,
-  itemLabel: ListboxItemLabel,
-  itemDescription: ListboxItemDescription,
-  itemTrailing: ListboxItemTrailing
-} = styledParts('listbox', theme, {
+type Parts = StyledParts<typeof theme, 'listbox', {
+  root: typeof Root
+  group: typeof Group
+  groupLabel: typeof GroupLabel
+  separator: typeof Separator
+  item: typeof Item
+  itemIcon: typeof ItemIcon
+  itemIndicator: typeof ItemIndicator
+}, {
+  itemLeadingAvatar: typeof UAvatar
+  itemLeadingChip: typeof UChip
+  itemWrapper: 'span'
+  itemLabel: 'span'
+  itemDescription: 'span'
+  itemTrailing: 'span'
+}>
+
+const parts: Parts = styledParts('listbox', theme, {
   root: Root,
   group: Group,
   groupLabel: GroupLabel,
@@ -44,5 +41,34 @@ export const {
   variants: fieldVariants
 })
 
+/**
+ * The parts of Listbox with the classes of its theme, to arrange its DOM yourself.
+ * `Listbox` is the `role="listbox"` element and takes the variants (`color`, `size`, `highlight`), `ui` and `class`.
+ * Like `UListbox`, it takes its size, its error color and its highlight from the Field around it.
+ * Each part is UI SDK's, with the same props, slots and events. A part must sit inside `Listbox`, so the empty
+ * and loading messages of `UListbox`, which sit beside the list, are not parts: render your own next to it.
+ */
+export const Listbox: Parts['root'] = parts.root
+export const ListboxGroup: Parts['group'] = parts.group
+export const ListboxGroupLabel: Parts['groupLabel'] = parts.groupLabel
+export const ListboxSeparator: Parts['separator'] = parts.separator
+export const ListboxItem: Parts['item'] = parts.item
+export const ListboxItemIcon: Parts['itemIcon'] = parts.itemIcon
+export const ListboxItemIndicator: Parts['itemIndicator'] = parts.itemIndicator
+export const ListboxItemLeadingAvatar: Parts['itemLeadingAvatar'] = parts.itemLeadingAvatar
+export const ListboxItemLeadingChip: Parts['itemLeadingChip'] = parts.itemLeadingChip
+export const ListboxItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
+export const ListboxItemLabel: Parts['itemLabel'] = parts.itemLabel
+export const ListboxItemDescription: Parts['itemDescription'] = parts.itemDescription
+export const ListboxItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+
 /** UI SDK's parts as they are, without a class, for full control. */
-export const unstyled = { Root, Group, GroupLabel, Separator, Item, ItemIcon, ItemIndicator }
+export const unstyled: {
+  Root: typeof Root
+  Group: typeof Group
+  GroupLabel: typeof GroupLabel
+  Separator: typeof Separator
+  Item: typeof Item
+  ItemIcon: typeof ItemIcon
+  ItemIndicator: typeof ItemIndicator
+} = { Root, Group, GroupLabel, Separator, Item, ItemIcon, ItemIndicator }

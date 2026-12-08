@@ -4,20 +4,18 @@ import UAvatar from '../components/Avatar.vue'
 import UIcon from '../components/Icon.vue'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { styledParts } from '../utils/parts'
+import type { StyledParts } from '../utils/parts'
 
-/**
- * The parts of Button with the classes of its theme, to arrange its DOM yourself.
- * `Button` is UI SDK's button and takes the variants (`color`, `variant`, `size`, `block`, `square`,
- * `leading`, `trailing`, `loading`, `active`), `ui` and `class`. Like `UButton`, it takes its size from
- * the FieldGroup around it. It has no link of its own: render one through its `#render` slot.
- */
-export const {
-  root: Button,
-  label: ButtonLabel,
-  leadingIcon: ButtonLeadingIcon,
-  leadingAvatar: ButtonLeadingAvatar,
-  trailingIcon: ButtonTrailingIcon
-} = styledParts('button', theme, {
+type Parts = StyledParts<typeof theme, 'button', {
+  root: typeof Root
+}, {
+  label: 'span'
+  leadingIcon: typeof UIcon
+  leadingAvatar: typeof UAvatar
+  trailingIcon: typeof UIcon
+}>
+
+const parts: Parts = styledParts('button', theme, {
   root: Root
 }, {
   label: 'span',
@@ -31,5 +29,19 @@ export const {
   }
 })
 
+/**
+ * The parts of Button with the classes of its theme, to arrange its DOM yourself.
+ * `Button` is UI SDK's button and takes the variants (`color`, `variant`, `size`, `block`, `square`,
+ * `leading`, `trailing`, `loading`, `active`), `ui` and `class`. Like `UButton`, it takes its size from
+ * the FieldGroup around it. It has no link of its own: render one through its `#render` slot.
+ */
+export const Button: Parts['root'] = parts.root
+export const ButtonLabel: Parts['label'] = parts.label
+export const ButtonLeadingIcon: Parts['leadingIcon'] = parts.leadingIcon
+export const ButtonLeadingAvatar: Parts['leadingAvatar'] = parts.leadingAvatar
+export const ButtonTrailingIcon: Parts['trailingIcon'] = parts.trailingIcon
+
 /** UI SDK's part as it is, without a class, for full control. */
-export const unstyled = { Root }
+export const unstyled: {
+  Root: typeof Root
+} = { Root }
