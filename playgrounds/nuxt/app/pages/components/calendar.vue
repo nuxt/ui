@@ -39,6 +39,8 @@ const attrs = reactive({
 const multiple = ref(false)
 const range = ref(false)
 const week = ref(false)
+
+const showWeekRange = computed(() => week.value && attrs.type.includes('date') && Object.values(attrs).every(values => values.length > 0))
 </script>
 
 <template>
@@ -63,7 +65,7 @@ const week = ref(false)
     <UCalendar v-else v-model="singleValue" v-bind="props" />
   </Matrix>
 
-  <output v-if="week && weekValue?.start && weekValue.end" class="block p-4 text-sm">
+  <output v-if="showWeekRange && weekValue?.start && weekValue.end" class="block p-4 text-sm">
     {{ weekValue.start.toString() }} – {{ weekValue.end.toString() }}
   </output>
 </template>

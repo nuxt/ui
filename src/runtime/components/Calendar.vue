@@ -3,7 +3,7 @@ import type { CalendarRootProps, CalendarRootEmits, RangeCalendarRootProps, Rang
 import { getLastFirstDayOfWeek, getWeekNumber, getWeekStartsOn } from 'reka-ui/date'
 import type { Component, ComponentPublicInstance, ComputedRef, VNode } from 'vue'
 import type { DateValue } from '@internationalized/date'
-import { getLocalTimeZone, isSameDay, toCalendarDate, today } from '@internationalized/date'
+import { getLocalTimeZone, isSameDay, isSameMonth, toCalendarDate, today } from '@internationalized/date'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/ui/calendar'
 import type { ButtonProps } from './Button.vue'
@@ -272,13 +272,14 @@ function getWeekDates(start: DateValue) {
 }
 
 function isWeekDisabled(day: DateValue) {
-  const { minValue, maxValue, maximumDays, isDateDisabled, isDateUnavailable } = props
+  const { disableDaysOutsideCurrentView, minValue, maxValue, maximumDays, isDateDisabled, isDateUnavailable } = props
   if (maximumDays && maximumDays < DAYS_IN_WEEK) return true
-  if (!minValue && !maxValue && !isDateDisabled && !isDateUnavailable) return false
+  if (!disableDaysOutsideCurrentView && !minValue && !maxValue && !isDateDisabled && !isDateUnavailable) return false
 
   const start = getLastFirstDayOfWeek(day, weekStartsOn.value, calendarLocale.value)
   return getWeekDates(start).some(date =>
-    (minValue && date.compare(minValue) < 0)
+    (disableDaysOutsideCurrentView && !isSameMonth(date, day))
+    || (minValue && date.compare(minValue) < 0)
     || (maxValue && date.compare(maxValue) > 0)
     || isDateDisabled?.(date)
     || isDateUnavailable?.(date)

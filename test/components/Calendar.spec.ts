@@ -160,6 +160,22 @@ describe('Calendar', () => {
       expect(wrapper.findAll(selected)).toHaveLength(0)
     })
 
+    test('blocks weeks spanning two months when days outside the current view are disabled', async () => {
+      const wrapper = await mountSuspended(Calendar, {
+        props: { placeholder, selectionMode: 'week', weekStartsOn: 1, disableDaysOutsideCurrentView: true }
+      })
+      const outsideWeek = wrapper.get(day('2025-01-01'))
+
+      expect(outsideWeek.attributes('aria-disabled')).toBe('true')
+      await outsideWeek.trigger('click')
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+      await wrapper.get(day('2025-01-08')).trigger('click')
+      expect(wrapper.emitted('update:modelValue')).toEqual([[
+        { start: new CalendarDate(2025, 1, 6), end: new CalendarDate(2025, 1, 12) }
+      ]])
+    })
+
     test.each([
       ['the minimum date', { minValue: new CalendarDate(2025, 1, 1) }],
       ['the maximum date', { maxValue: new CalendarDate(2025, 1, 4) }],
