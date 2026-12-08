@@ -147,7 +147,7 @@ export default defineTheme({
     active: false,
     variant: 'pill',
     class: {
-      link: 'hover:text-strong hover:before:bg-tint transition-colors before:transition-colors',
+      link: 'hover:text-default hover:before:bg-tint transition-colors before:transition-colors',
       linkLeadingIcon: 'group-hover:text-default transition-colors'
     }
   }, {
@@ -156,7 +156,7 @@ export default defineTheme({
     variant: 'pill',
     orientation: 'horizontal',
     class: {
-      link: 'data-[state=open]:text-strong',
+      link: 'data-[state=open]:text-default',
       linkLeadingIcon: 'group-data-[state=open]:text-default'
     }
   }, {
@@ -203,7 +203,7 @@ export default defineTheme({
     active: false,
     variant: 'link',
     class: {
-      link: 'hover:text-strong transition-colors',
+      link: 'hover:text-default transition-colors',
       linkLeadingIcon: 'group-hover:text-default transition-colors'
     }
   }, {
@@ -212,7 +212,7 @@ export default defineTheme({
     variant: 'link',
     orientation: 'horizontal',
     class: {
-      link: 'data-[state=open]:text-strong',
+      link: 'data-[state=open]:text-default',
       linkLeadingIcon: 'group-data-[state=open]:text-default'
     }
   }, {

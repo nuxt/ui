@@ -21,13 +21,13 @@ export default defineTheme({
         content: 'bg-accent text-accent-contrast'
       },
       outline: {
-        content: 'text-accent-default bg-default ring ring-accent-strong'
+        content: 'text-accent-default bg-default ring ring-inset ring-accent-strong'
       },
       soft: {
         content: 'bg-opaque-accent-soft text-accent-default'
       },
       subtle: {
-        content: 'bg-opaque-accent-soft text-accent-default ring ring-accent-strong'
+        content: 'bg-opaque-accent-soft text-accent-default ring ring-inset ring-accent-strong'
       },
       naked: {
         content: 'text-accent-default'
