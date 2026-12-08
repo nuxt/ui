@@ -220,6 +220,12 @@
     --ui-control-text-md--leading: --spacing(5);
     --ui-control-text-lg--leading: --spacing(5);
     --ui-control-text-xl--leading: --spacing(6);
+    /* The track of Slider, Progress and ProgressGroup and the line of Separator */
+    --ui-control-thickness-xs: 1px;
+    --ui-control-thickness-sm: 2px;
+    --ui-control-thickness-md: 4px;
+    --ui-control-thickness-lg: 6px;
+    --ui-control-thickness-xl: 8px;
 
     @variant sm {
       --ui-gutter: --spacing(6);

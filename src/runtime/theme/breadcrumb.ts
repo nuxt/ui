@@ -4,14 +4,14 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'relative min-w-0',
-    list: 'flex items-center gap-1.5',
+    list: 'flex items-center gap-(--ui-control-gap-md)',
     item: 'flex min-w-0',
-    link: 'group relative flex items-center gap-1.5 text-sm min-w-0 rounded-md outline-accent-focus focus-visible:outline-(length:--ui-focus-width)',
-    linkLeadingIcon: 'shrink-0 size-4',
+    link: 'group relative flex items-center gap-(--ui-control-gap-md) text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) min-w-0 rounded-md outline-accent-focus focus-visible:outline-(length:--ui-focus-width)',
+    linkLeadingIcon: 'shrink-0 size-(--ui-control-icon-size-md)',
     linkLeadingAvatar: 'shrink-0',
     linkLabel: 'truncate',
     separator: 'flex',
-    separatorIcon: 'shrink-0 size-4 text-muted'
+    separatorIcon: 'shrink-0 size-(--ui-control-icon-size-md) text-muted'
   },
   variants: {
     active: {

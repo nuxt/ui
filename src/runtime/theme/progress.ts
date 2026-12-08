@@ -20,27 +20,27 @@ export default defineTheme({
     color: colorVariant({ root: '' }),
     size: {
       xs: {
-        root: '[--ui-control-thickness:1px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xs)]',
         status: 'text-xs',
         steps: 'text-xs'
       },
       sm: {
-        root: '[--ui-control-thickness:2px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-sm)]',
         status: 'text-sm',
         steps: 'text-sm'
       },
       md: {
-        root: '[--ui-control-thickness:4px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-md)]',
         status: 'text-sm',
         steps: 'text-sm'
       },
       lg: {
-        root: '[--ui-control-thickness:6px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-lg)]',
         status: 'text-sm',
         steps: 'text-sm'
       },
       xl: {
-        root: '[--ui-control-thickness:8px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xl)]',
         status: 'text-base',
         steps: 'text-base'
       }
