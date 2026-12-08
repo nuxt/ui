@@ -182,7 +182,7 @@ const ui = computed(() => tv(theme, overrides.value)({
         v-if="props.removable"
         :icon="props.removeIcon || appConfig.ui.icons.close"
         color="neutral"
-        variant="ghost"
+        :variant="props.variant === 'thumbnail' ? 'solid' : 'ghost'"
         size="xs"
         :aria-label="t('fileInput.removeFile', { filename: fileName ?? '' })"
         data-slot="chat-attachment-remove"

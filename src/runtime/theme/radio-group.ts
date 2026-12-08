@@ -10,7 +10,7 @@ export default defineTheme({
     item: 'relative flex items-start',
     container: 'relative flex items-center',
     radio: 'rounded-full ring ring-inset ring-strong overflow-hidden focus-visible:outline-none',
-    indicator: 'flex items-center justify-center size-full after:bg-default after:rounded-full bg-accent',
+    indicator: 'flex items-center justify-center size-full text-accent-contrast after:bg-current after:rounded-full bg-accent',
     wrapper: 'w-full',
     label: 'block font-medium text-default',
     icon: 'shrink-0',
@@ -25,11 +25,11 @@ export default defineTheme({
       },
       card: {
         fieldset: 'flex-wrap',
-        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:border-accent/50 has-data-checked:bg-accent-soft ${focusCard}`,
+        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:border-accent-strong has-data-checked:bg-accent-soft ${focusCard}`,
         label: coverCard
       },
       table: {
-        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:bg-accent-soft has-data-checked:border-accent/50 has-data-checked:z-2 ${focusCard}`,
+        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default has-data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:bg-accent-soft has-data-checked:border-accent-strong has-data-checked:z-2 ${focusCard}`,
         label: coverCard
       }
     },

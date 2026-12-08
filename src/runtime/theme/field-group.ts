@@ -8,8 +8,8 @@ const vertical = 'nth-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[d
 
 export const fieldGroupVariant = {
   fieldGroup: {
-    horizontal: { base: `${horizontal} focus-visible:z-[1]` },
-    vertical: { base: `${vertical} focus-visible:z-[1]` }
+    horizontal: { base: `${horizontal} focus-visible:z-1` },
+    vertical: { base: `${vertical} focus-visible:z-1` }
   }
 }
 

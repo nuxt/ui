@@ -80,6 +80,7 @@ export default defineTheme({
         loading: 'py-8',
         loadingIcon: 'size-(--ui-control-icon-size-xl)',
         item: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height) gap-(--ui-control-gap)',
+        itemDescription: 'leading-(--ui-control-text-xl--leading)',
         itemIcon: 'size-(--ui-control-icon-size)',
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         itemIndicator: 'size-(--ui-control-icon-size)'

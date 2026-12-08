@@ -13,10 +13,10 @@ export default defineTheme({
   variants: {
     toggleSide: {
       left: {
-        toggle: ''
+        toggle: '-ms-(--ui-control-py)'
       },
       right: {
-        toggle: ''
+        toggle: '-me-(--ui-control-py)'
       }
     }
   }

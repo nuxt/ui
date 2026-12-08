@@ -27,7 +27,7 @@ export default defineTheme({
     // As a sheet, UI SDK places it at the bottom edge and moves it itself, so its own transition is off
     content: 'max-h-[min(15rem,var(--available-height,15rem))] w-(--anchor-width) bg-overlay shadow-lg rounded-md ring ring-default overflow-hidden has-[>[data-slot=select-arrow]]:overflow-visible origin-(--transform-origin) pointer-events-auto data-closed:pointer-events-none! transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none flex flex-col data-[presentation=sheet]:w-full data-[presentation=sheet]:max-h-[80dvh] data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none',
     // The search field: a soft field as large as an item, inset like the items. It holds the focus while the list is open, so it shows no focus outline
-    inputGroup: 'relative flex items-center mx-1 mt-1 rounded-md cursor-text bg-tint hover:bg-soft has-[>:focus]:bg-soft hover:field-layer has-[>:focus]:field-layer transition-colors',
+    inputGroup: 'relative flex items-center mx-1 mt-1 rounded-md cursor-text bg-tint',
     input: 'w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py)',
     // After the input in the DOM, so the input keeps the first place
     inputIcon: 'order-first shrink-0 ms-(--ui-control-px) size-(--ui-control-icon-size) text-faint',
@@ -59,10 +59,10 @@ export default defineTheme({
       vertical: { root: 'first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-b-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-t-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1' }
     },
     variant: {
-      outline: { trigger: 'bg-default hover:bg-soft hover:field-layer disabled:bg-default ring ring-inset ring-strong outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent' },
-      soft: { trigger: 'bg-tint hover:bg-soft focus:bg-soft hover:field-layer focus:field-layer disabled:bg-tint outline-accent-focus focus-visible:outline-(length:--ui-focus-width)' },
-      subtle: { trigger: 'bg-soft field-layer hover:bg-neutral-strong disabled:bg-soft ring ring-inset ring-strong outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent' },
-      ghost: { trigger: 'bg-transparent hover:bg-soft focus:bg-soft hover:field-layer focus:field-layer disabled:bg-transparent dark:disabled:bg-transparent outline-accent-focus focus-visible:outline-(length:--ui-focus-width)' },
+      outline: { trigger: 'bg-default hover:bg-soft disabled:bg-default ring ring-inset ring-strong outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent' },
+      soft: { trigger: 'bg-tint hover:bg-soft focus:bg-soft disabled:bg-tint outline-accent-focus focus-visible:outline-(length:--ui-focus-width)' },
+      subtle: { trigger: 'bg-soft hover:bg-strong disabled:bg-soft ring ring-inset ring-strong outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent' },
+      ghost: { trigger: 'bg-transparent hover:bg-soft focus:bg-soft disabled:bg-transparent outline-accent-focus focus-visible:outline-(length:--ui-focus-width)' },
       none: { trigger: 'bg-transparent focus:outline-none' }
     },
     color: colorVariant({ trigger: '' }),

@@ -32,7 +32,7 @@ export default defineTheme({
     // number of lines. They sit on the reading line, so their row gives back the difference, and keeps the height
     // of the field when it only holds the input
     chips: 'flex flex-wrap items-center flex-1 min-w-0 gap-(--ui-control-gap) px-(--ui-control-px) py-(--ui-control-py)',
-    chip: 'px-1.5 py-0.5 rounded-sm font-medium inline-flex items-center gap-0.5 ring ring-inset ring-strong bg-soft text-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-disabled:cursor-not-allowed',
+    chip: 'px-1.5 py-0.5 rounded-sm font-medium inline-flex items-center gap-0.5 ring ring-inset ring-strong bg-soft text-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-disabled:cursor-not-allowed max-w-full',
     chipText: 'truncate',
     chipRemove: 'inline-flex items-center rounded-xs text-faint hover:text-default hover:bg-strong disabled:pointer-events-none transition-colors',
     chipRemoveIcon: 'shrink-0',
@@ -43,7 +43,7 @@ export default defineTheme({
     // Presented as a sheet, UI SDK moves the input into a header at the top of the content
     content: 'group/combobox-content max-h-[min(15rem,var(--available-height,15rem))] w-(--anchor-width) bg-overlay shadow-lg rounded-md ring ring-default overflow-hidden has-[>[data-slot=combobox-arrow]]:overflow-visible origin-(--transform-origin) pointer-events-auto data-closed:pointer-events-none! transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none flex flex-col cursor-default *:data-[slot=combobox-header]:flex *:data-[slot=combobox-header]:border-b *:data-[slot=combobox-header]:border-default',
     // With `inputInContent`, the box of the input: a soft field as large as an item, inset like the items
-    inputGroup: 'relative flex items-center mx-1 mt-1 rounded-md cursor-text bg-tint hover:bg-soft has-[>:focus]:bg-soft hover:field-layer has-[>:focus]:field-layer transition-colors',
+    inputGroup: 'relative flex items-center mx-1 mt-1 rounded-md cursor-text bg-tint',
     // After the input in the DOM, so the input keeps the first place
     inputIcon: 'order-first shrink-0 ms-(--ui-control-px) size-(--ui-control-icon-size) text-faint',
     // Always in the page, a live region: its padding only shows while nothing matches. The create option takes its place
@@ -198,9 +198,9 @@ export default defineTheme({
     // The input takes the focus, in the box or in the chips. With `inputInContent` the trigger does
     variant: {
       outline: { root: 'bg-default ring ring-inset ring-strong outline-accent-focus has-[input:focus-visible]:outline-(length:--ui-focus-width) has-[input:focus-visible]:ring-accent has-[>button:focus-visible]:outline-(length:--ui-focus-width) has-[>button:focus-visible]:ring-accent' },
-      soft: { root: 'bg-tint hover:bg-soft has-[input:focus]:bg-soft has-[>button:focus]:bg-soft hover:field-layer has-[input:focus]:field-layer has-[>button:focus]:field-layer has-[input:disabled]:bg-tint has-[>button:disabled]:bg-tint outline-accent-focus has-[input:focus-visible]:outline-(length:--ui-focus-width) has-[>button:focus-visible]:outline-(length:--ui-focus-width)' },
-      subtle: { root: 'bg-soft field-layer ring ring-inset ring-strong outline-accent-focus has-[input:focus-visible]:outline-(length:--ui-focus-width) has-[input:focus-visible]:ring-accent has-[>button:focus-visible]:outline-(length:--ui-focus-width) has-[>button:focus-visible]:ring-accent' },
-      ghost: { root: 'bg-transparent hover:bg-soft has-[input:focus]:bg-soft has-[>button:focus]:bg-soft hover:field-layer has-[input:focus]:field-layer has-[>button:focus]:field-layer has-[input:disabled]:bg-transparent dark:has-[input:disabled]:bg-transparent has-[>button:disabled]:bg-transparent dark:has-[>button:disabled]:bg-transparent outline-accent-focus has-[input:focus-visible]:outline-(length:--ui-focus-width) has-[>button:focus-visible]:outline-(length:--ui-focus-width)' },
+      soft: { root: 'bg-tint hover:bg-soft has-[input:focus]:bg-soft has-[>button:focus]:bg-soft has-[input:disabled]:bg-tint has-[>button:disabled]:bg-tint outline-accent-focus has-[input:focus-visible]:outline-(length:--ui-focus-width) has-[>button:focus-visible]:outline-(length:--ui-focus-width)' },
+      subtle: { root: 'bg-soft ring ring-inset ring-strong outline-accent-focus has-[input:focus-visible]:outline-(length:--ui-focus-width) has-[input:focus-visible]:ring-accent has-[>button:focus-visible]:outline-(length:--ui-focus-width) has-[>button:focus-visible]:ring-accent' },
+      ghost: { root: 'bg-transparent hover:bg-soft has-[input:focus]:bg-soft has-[>button:focus]:bg-soft has-[input:disabled]:bg-transparent dark:has-[input:disabled]:bg-transparent has-[>button:disabled]:bg-transparent dark:has-[>button:disabled]:bg-transparent outline-accent-focus has-[input:focus-visible]:outline-(length:--ui-focus-width) has-[>button:focus-visible]:outline-(length:--ui-focus-width)' },
       none: { root: 'bg-transparent' }
     },
     color: colorVariant({ root: '' }),

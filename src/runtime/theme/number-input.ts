@@ -31,9 +31,9 @@ export default defineTheme({
     },
     variant: {
       outline: { group: 'bg-default ring ring-inset ring-strong outline-accent-focus has-[>input:focus-visible]:outline-(length:--ui-focus-width) has-[>input:focus-visible]:ring-accent' },
-      soft: { group: 'bg-tint hover:bg-soft has-[>input:focus]:bg-soft hover:field-layer has-[>input:focus]:field-layer has-[>input:disabled]:bg-tint outline-accent-focus has-[>input:focus-visible]:outline-(length:--ui-focus-width)' },
-      subtle: { group: 'bg-soft field-layer ring ring-inset ring-strong outline-accent-focus has-[>input:focus-visible]:outline-(length:--ui-focus-width) has-[>input:focus-visible]:ring-accent' },
-      ghost: { group: 'bg-transparent hover:bg-soft has-[>input:focus]:bg-soft hover:field-layer has-[>input:focus]:field-layer has-[>input:disabled]:bg-transparent dark:has-[>input:disabled]:bg-transparent outline-accent-focus has-[>input:focus-visible]:outline-(length:--ui-focus-width)' },
+      soft: { group: 'bg-tint hover:bg-soft has-[>input:focus]:bg-soft has-[>input:disabled]:bg-tint outline-accent-focus has-[>input:focus-visible]:outline-(length:--ui-focus-width)' },
+      subtle: { group: 'bg-soft ring ring-inset ring-strong outline-accent-focus has-[>input:focus-visible]:outline-(length:--ui-focus-width) has-[>input:focus-visible]:ring-accent' },
+      ghost: { group: 'bg-transparent hover:bg-soft has-[>input:focus]:bg-soft has-[>input:disabled]:bg-transparent dark:has-[>input:disabled]:bg-transparent outline-accent-focus has-[>input:focus-visible]:outline-(length:--ui-focus-width)' },
       none: { group: 'bg-transparent' }
     },
     // The box dims as a whole, so its buttons don't dim a second time

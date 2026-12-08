@@ -20,10 +20,12 @@ export default defineTheme({
         root: 'bg-default ring ring-default divide-y divide-default'
       },
       soft: {
-        root: 'bg-tint divide-y divide-default'
+        root: 'bg-tint divide-y divide-default',
+        description: 'text-default'
       },
       subtle: {
-        root: 'bg-tint ring ring-default divide-y divide-default'
+        root: 'bg-tint ring ring-default divide-y divide-default',
+        description: 'text-default'
       }
     }
   },

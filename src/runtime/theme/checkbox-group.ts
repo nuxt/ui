@@ -40,7 +40,7 @@ export default defineTheme({
       },
       table: {
         // Each item is a field of the `checkbox` theme, which writes the tokens of its size
-        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default has-data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:bg-accent-soft has-data-checked:border-accent/50 has-data-checked:z-2`,
+        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default has-data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:bg-accent-soft has-data-checked:border-accent-strong has-data-checked:z-2`,
         // Focus shows on the cell, not on the checkbox inside it
         checkbox: 'focus-visible:outline-none',
         // The label stretches over the cell, so a press anywhere toggles its checkbox

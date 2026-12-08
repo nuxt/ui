@@ -4,7 +4,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'gap-2',
-    base: 'flex overflow-hidden rounded-full bg-strong',
+    base: 'flex overflow-hidden rounded-full bg-border-strong',
     segment: 'duration-200 ease-out motion-reduce:transition-none',
     indicator: 'size-full',
     status: 'flex text-faint duration-200 ease-out motion-reduce:transition-none',
@@ -18,50 +18,36 @@ export default defineTheme({
   variants: {
     color: colorVariant({ indicator: 'bg-accent', itemLeadingIcon: 'text-accent', itemLeadingDot: 'bg-accent' }),
     size: {
-      '2xs': {
-        root: '[--ui-control-thickness:1px]',
+      xs: {
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xs)]',
         status: 'text-xs',
         list: 'text-xs',
         itemLeadingIcon: 'size-3',
         itemLeadingDot: 'size-1.5'
       },
-      'xs': {
-        root: '[--ui-control-thickness:--spacing(0.5)]',
-        status: 'text-xs',
-        list: 'text-xs',
-        itemLeadingIcon: 'size-3',
-        itemLeadingDot: 'size-1.5'
-      },
-      'sm': {
-        root: '[--ui-control-thickness:--spacing(1)]',
+      sm: {
+        root: '[--ui-control-thickness:var(--ui-control-thickness-sm)]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
-      'md': {
-        root: '[--ui-control-thickness:--spacing(2)]',
+      md: {
+        root: '[--ui-control-thickness:var(--ui-control-thickness-md)]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
-      'lg': {
-        root: '[--ui-control-thickness:--spacing(3)]',
+      lg: {
+        root: '[--ui-control-thickness:var(--ui-control-thickness-lg)]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
-      'xl': {
-        root: '[--ui-control-thickness:--spacing(4)]',
-        status: 'text-base',
-        list: 'text-base',
-        itemLeadingIcon: 'size-5',
-        itemLeadingDot: 'size-2.5'
-      },
-      '2xl': {
-        root: '[--ui-control-thickness:--spacing(5)]',
+      xl: {
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xl)]',
         status: 'text-base',
         list: 'text-base',
         itemLeadingIcon: 'size-5',

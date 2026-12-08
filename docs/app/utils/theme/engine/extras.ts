@@ -24,14 +24,16 @@ export const CONTROL_COLUMNS = [
   { key: 'icon-size', label: 'Icon', values: [14, 14, 16, 16, 20], density: false },
   { key: 'box', label: 'Box', values: [12, 14, 16, 18, 20], density: false },
   { key: 'text', label: 'Text', values: [12, 12, 14, 14, 16], density: false },
-  { key: 'text--line-height', label: 'Line', values: [14, 14, 16, 16, 20], density: false }
+  { key: 'text--line-height', label: 'Line', values: [14, 14, 16, 16, 20], density: false },
+  // the reading line of text that wraps, a Textarea or the description of a Checkbox
+  { key: 'text--leading', label: 'Leading', values: [16, 16, 20, 20, 24], density: false }
 ] as const
 
 export type ControlColumn = typeof CONTROL_COLUMNS[number]['key']
 
 /** `--ui-control-text-md--line-height` keeps the size before the suffix. */
 export function controlVariable(column: ControlColumn, size: ControlSize): string {
-  return column === 'text--line-height' ? `--ui-control-text-${size}--line-height` : `--ui-control-${column}-${size}`
+  return column.startsWith('text--') ? `--ui-control-text-${size}${column.slice(4)}` : `--ui-control-${column}-${size}`
 }
 
 export type Density = 'compact' | 'default' | 'comfortable'
@@ -72,26 +74,30 @@ export interface ThemeLayout extends Partial<Record<LayoutField, number>> {
   density?: Exclude<Density, 'default'>
   /** Cells of the control scale, by variable, in px, only where they differ from the density. */
   scale?: Record<string, number>
-  tint?: Exclude<Tint, 'default'>
+  /** The opacity of every color's fills and borders, by role, in %, only where it differs from the library. */
+  tint?: Partial<Record<TintRole, number>>
 }
 
 /* ----------------------------------------------------------------- tint -- */
 
+/** A named step of the tint, what the AI picks and what older themes stored. */
 export type Tint = 'subtle' | 'default' | 'vivid'
 
 export const TINTS: Tint[] = ['subtle', 'default', 'vivid']
 
-/** The colors a tint reaches, neutral's fills are surfaces of their own. */
-export const TINT_COLORS = ['primary', 'secondary', 'success', 'info', 'warning', 'error'] as const
-
 /**
- * The opacity of each color's fills and borders per tint, the recipes of
- * src/runtime/css/tokens.css at `default`. `bg-strong` is the hover of
- * `bg-soft`, so it stays above it at every step.
+ * The opacity of each color's fills and borders, the recipes of
+ * src/runtime/css/tokens.css. `bg-tint` isn't a slider: it stays half of
+ * `bg-soft` like the library's, and like neutral's `bg-tint`.
  */
-export const TINT_LEVELS: Record<Exclude<Tint, 'default'>, Record<string, number>> = {
-  subtle: { 'bg-tint': 3, 'bg-soft': 6, 'bg-strong': 10, 'border-default': 15, 'border-strong': 35 },
-  vivid: { 'bg-tint': 10, 'bg-soft': 20, 'bg-strong': 30, 'border-default': 40, 'border-strong': 70 }
+export const TINT_ROLES = { 'bg-soft': 10, 'bg-strong': 15, 'border-default': 15, 'border-strong': 30 } as const
+
+export type TintRole = keyof typeof TINT_ROLES
+
+/** The named steps on either side of the recipes, `bg-strong` stays above `bg-soft`, its hover. */
+export const TINT_LEVELS: Record<Exclude<Tint, 'default'>, Record<TintRole, number>> = {
+  subtle: { 'bg-soft': 6, 'bg-strong': 10, 'border-default': 10, 'border-strong': 20 },
+  vivid: { 'bg-soft': 20, 'bg-strong': 30, 'border-default': 25, 'border-strong': 50 }
 }
 
 /* --------------------------------------------------------------- charts -- */
@@ -142,7 +148,7 @@ export const EXTRAS_TABLES = {
     unit: column.key === 'text' ? 'rem' : 'spacing'
   }]))),
   density: DENSITY_STEPS,
-  tint: { colors: TINT_COLORS, levels: TINT_LEVELS },
+  tint: { roles: TINT_ROLES, levels: TINT_LEVELS },
   fields: LAYOUT_FIELDS,
   gutterBase: GUTTER_BASE,
   charts: { defaults: CHART_DEFAULTS, colors: CHART_COLORS },
@@ -161,7 +167,7 @@ export const EXTRAS_VARIABLES = new Set([
   ...Object.keys(EXTRAS_TABLES.scale),
   ...Object.values(LAYOUT_FIELDS).map(field => field.variable),
   ...CHART_SERIES.map(series => `--ui-chart-${series}`),
-  ...TINT_COLORS.flatMap(color => Object.keys(TINT_LEVELS.vivid).map(role => `--ui-${color}-${role}`))
+  ...['bg-tint', ...Object.keys(TINT_ROLES)].map(role => `--ui-accent-${role}-mix`)
 ])
 
 export interface ExtrasInput {
@@ -187,6 +193,10 @@ export interface ThemeExtras {
  * library. `spacing` spells a length in px as a `--spacing` step:
  * `--spacing(n)` in an export Tailwind compiles, a `calc()` in a style tag.
  *
+ * The tint writes the `--ui-accent-*-mix` shares of base.css, on `.light` too
+ * since base.css restates them there. The strong border
+ * takes 70% of its value in dark mode, like the library's 30% and 21%.
+ *
  * The FOUC script inlines this function's source, so it reads nothing from
  * outside its arguments, and its body holds no line comments: the script is
  * collapsed onto one line.
@@ -208,13 +218,23 @@ export function buildExtras(input: ExtrasInput, tables: ExtrasTables, spacing: (
   const rawLayout = record(input.layout)
   const layout: ThemeLayout = {}
   if (rawLayout.density === 'compact' || rawLayout.density === 'comfortable') layout.density = rawLayout.density
-  if (rawLayout.tint === 'subtle' || rawLayout.tint === 'vivid') {
-    layout.tint = rawLayout.tint
-    for (const color of tables.tint.colors) {
-      for (const [role, value] of Object.entries(tables.tint.levels[layout.tint])) {
-        root[`--ui-${color}-${role}`] = `color-mix(in oklab, var(--ui-${color}) ${value}%, transparent)`
+  const rawTint = rawLayout.tint === 'subtle' || rawLayout.tint === 'vivid' ? tables.tint.levels[rawLayout.tint] : record(rawLayout.tint)
+  const tint: Partial<Record<keyof typeof tables.tint.roles, number>> = {}
+  for (const [role, fallback] of Object.entries(tables.tint.roles) as Array<[keyof typeof tables.tint.roles, number]>) {
+    const own = number(rawTint[role], 0, 100)
+    if (own !== undefined && own !== fallback) tint[role] = own
+  }
+  if (Object.keys(tint).length) {
+    layout.tint = tint
+    for (const [role, value] of Object.entries(tint)) {
+      if (role === 'border-strong') {
+        light[`--ui-accent-${role}-mix`] = `${value}%`
+        dark[`--ui-accent-${role}-mix`] = `${Math.round(value * 0.7)}%`
+      } else {
+        light[`--ui-accent-${role}-mix`] = `${value}%`
       }
     }
+    if (tint['bg-soft'] !== undefined) light['--ui-accent-bg-tint-mix'] = `${tint['bg-soft'] / 2}%`
   }
   const step = layout.density ? tables.density[layout.density] : 0
   const rawScale = record(rawLayout.scale)
@@ -250,7 +270,7 @@ export function buildExtras(input: ExtrasInput, tables: ExtrasTables, spacing: (
     return entries.length ? `${selector} { ${entries.map(([key, value]) => `${key}: ${value};`).join(' ')} }` : ''
   }
   const smBlock = block(':root', sm)
-  const css = [block(':root', root), smBlock && `@media ${tables.smMedia} { ${smBlock} }`, block(':root', light), block('.dark', dark)].filter(Boolean).join(' ')
+  const css = [block(':root', root), smBlock && `@media ${tables.smMedia} { ${smBlock} }`, block(':root, .light', light), block('.dark', dark)].filter(Boolean).join(' ')
 
   return {
     layout: Object.keys(layout).length ? layout : undefined,

@@ -172,7 +172,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       </UField>
 
       <UField name="slider" label="Slider">
-        <USlider v-model="state.slider" class="mt-2.5" />
+        <USlider v-model="state.slider" class="mt-1.5" />
       </UField>
 
       <UField name="rating" label="Rating">

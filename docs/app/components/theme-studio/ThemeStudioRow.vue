@@ -31,6 +31,8 @@ const props = withDefaults(defineProps<{
   unit?: string
   /** Palette the shade stops resolve against. */
   chip?: string
+  /** The color the label chip shows on a row that isn't a shade, like the result of an opacity. */
+  swatch?: string
   mode?: 'light' | 'dark'
   /** `reset` deletes the override, writing the default would pin a lookalike. */
   resettable?: boolean
@@ -69,13 +71,14 @@ const shade = computed(() => props.control === 'shade')
 const sliderMax = computed(() => props.max ?? SHADE_LADDER.length - 1)
 const stop = computed(() => SHADE_LADDER[model.value as number])
 const sliderColor = computed(() => {
+  if (props.swatch) return props.swatch
   if (!shade.value || !props.chip || stop.value === undefined) return undefined
   // the ladder's ends are literals no ramp variable can express
   return stop.value === 'white' || stop.value === 'black' ? stop.value : paletteShade(props.chip, stop.value)
 })
 
 // ×1000 turns the lightness difference into a hard black/white switch.
-const contrastColor = computed(() => shade.value
+const contrastColor = computed(() => sliderColor.value
   ? `oklch(from ${sliderColor.value} clamp(0.12, (0.66 - l) * 1000, 0.95) 0 h / 0.65)`
   : undefined)
 
@@ -120,7 +123,10 @@ function commitReadout(event: Event) {
 // Switch labels read as sentences: natural width, toggle pushed to the end.
 const spread = computed(() => props.control === 'switch')
 
-const showTextLabel = computed(() => !props.icon && !shade.value)
+// A shade or a swatch row shows the mode icon and its chip in place of the text
+const chipLabel = computed(() => shade.value || !!props.swatch)
+
+const showTextLabel = computed(() => !props.icon && !chipLabel.value)
 </script>
 
 <template>
@@ -138,8 +144,8 @@ const showTextLabel = computed(() => !props.icon && !shade.value)
       container: ['flex-1 flex items-center gap-2 mt-0', spread && 'justify-end']
     }"
   >
-    <template v-if="icon || shade" #label>
-      <UIcon v-if="icon" :name="icon" class="size-3 text-faint" />
+    <template v-if="icon || chipLabel" #label>
+      <UIcon v-if="icon && !chipLabel" :name="icon" class="size-3 text-faint" />
 
       <span v-else class="flex items-center gap-2 w-full">
         <UIcon :name="mode === 'light' ? appConfig.ui.icons.light : appConfig.ui.icons.dark" class="size-3 text-faint shrink-0" />

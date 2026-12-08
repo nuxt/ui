@@ -28,7 +28,7 @@ exports[`Alert > renders with as correctly 1`] = `
 `;
 
 exports[`Alert > renders with avatar correctly 1`] = `
-"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast items-start"><span data-slot="alert-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-accent-soft [--ui-accent:var(--ui-neutral)] size-11 text-[1.375rem] shrink-0"><img src="https://github.com/benjamincanac.png" width="44" height="44" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast items-start"><span data-slot="alert-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-11 text-[1.375rem] shrink-0"><img src="https://github.com/benjamincanac.png" width="44" height="44" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
   <div data-slot="alert-wrapper" class="min-w-0 flex-1 flex flex-col">
     <div data-slot="alert-title" class="text-sm font-medium">Alert</div>
     <!--v-if-->
@@ -59,7 +59,7 @@ exports[`Alert > renders with close correctly 1`] = `
     <!--v-if-->
   </div>
   <div data-slot="alert-actions" class="flex flex-wrap gap-1.5 shrink-0 items-center">
-    <!--v-if--><button data-slot="alert-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <!--v-if--><button data-slot="alert-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py) [--ui-neutral-text-default:currentColor] [--ui-neutral-text-muted:color-mix(in_oklab,currentColor_75%,transparent)] [--ui-neutral-bg-soft:color-mix(in_oklab,currentColor_10%,transparent)] [--ui-neutral-bg-strong:color-mix(in_oklab,currentColor_15%,transparent)] [--ui-neutral-border-strong:color-mix(in_oklab,currentColor_30%,transparent)] [--ui-neutral-outline-focus:color-mix(in_oklab,currentColor_25%,transparent)] [[class~=&quot;[--ui-accent:var(--ui-neutral)]&quot;]]:[--ui-layer-bg-default:transparent]" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
       <!--v-if-->
       <!--v-if-->
     </button>
@@ -88,7 +88,7 @@ exports[`Alert > renders with closeIcon correctly 1`] = `
     <!--v-if-->
   </div>
   <div data-slot="alert-actions" class="flex flex-wrap gap-1.5 shrink-0 items-center">
-    <!--v-if--><button data-slot="alert-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:trash shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <!--v-if--><button data-slot="alert-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py) [--ui-neutral-text-default:currentColor] [--ui-neutral-text-muted:color-mix(in_oklab,currentColor_75%,transparent)] [--ui-neutral-bg-soft:color-mix(in_oklab,currentColor_10%,transparent)] [--ui-neutral-bg-strong:color-mix(in_oklab,currentColor_15%,transparent)] [--ui-neutral-border-strong:color-mix(in_oklab,currentColor_30%,transparent)] [--ui-neutral-outline-focus:color-mix(in_oklab,currentColor_25%,transparent)] [[class~=&quot;[--ui-accent:var(--ui-neutral)]&quot;]]:[--ui-layer-bg-default:transparent]" aria-label="Close" type="button"><span class="iconify i-lucide:trash shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
       <!--v-if-->
       <!--v-if-->
     </button>
@@ -121,7 +121,7 @@ exports[`Alert > renders with description slot correctly 1`] = `
 `;
 
 exports[`Alert > renders with icon correctly 1`] = `
-"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast items-start"><span class="iconify i-lucide:lightbulb shrink-0 size-4" aria-hidden="true" data-slot="alert-icon"></span>
+"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast items-start"><span class="iconify i-lucide:lightbulb shrink-0 size-4 my-0.5" aria-hidden="true" data-slot="alert-icon"></span>
   <div data-slot="alert-wrapper" class="min-w-0 flex-1 flex flex-col">
     <div data-slot="alert-title" class="text-sm font-medium">Alert</div>
     <!--v-if-->
@@ -156,7 +156,7 @@ exports[`Alert > renders with neutral variant outline correctly 1`] = `
 `;
 
 exports[`Alert > renders with neutral variant soft correctly 1`] = `
-"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-neutral)] bg-accent-soft text-accent-default items-start">
+"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-neutral)] bg-opaque-accent-soft text-accent-default items-start">
   <!--v-if-->
   <div data-slot="alert-wrapper" class="min-w-0 flex-1 flex flex-col">
     <div data-slot="alert-title" class="text-sm font-medium">Alert</div>
@@ -180,7 +180,7 @@ exports[`Alert > renders with neutral variant solid correctly 1`] = `
 `;
 
 exports[`Alert > renders with neutral variant subtle correctly 1`] = `
-"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-neutral)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong items-start">
+"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-neutral)] bg-opaque-accent-soft text-accent-default ring ring-inset ring-accent-strong items-start">
   <!--v-if-->
   <div data-slot="alert-wrapper" class="min-w-0 flex-1 flex flex-col">
     <div data-slot="alert-title" class="text-sm font-medium">Alert</div>
@@ -192,7 +192,7 @@ exports[`Alert > renders with neutral variant subtle correctly 1`] = `
 `;
 
 exports[`Alert > renders with orientation horizontal correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast items-center"><span class="iconify i-lucide:lightbulb shrink-0 size-4" aria-hidden="true" data-slot="alert-icon"></span>
+"<div data-orientation="horizontal" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast items-center"><span class="iconify i-lucide:lightbulb shrink-0 size-4 my-0.5" aria-hidden="true" data-slot="alert-icon"></span>
   <div data-slot="alert-wrapper" class="min-w-0 flex-1 flex flex-col">
     <div data-slot="alert-title" class="text-sm font-medium">Alert</div>
     <div data-slot="alert-description" class="text-sm opacity-90 mt-1">This is a description</div>
@@ -208,7 +208,7 @@ exports[`Alert > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`Alert > renders with orientation vertical correctly 1`] = `
-"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast items-start"><span class="iconify i-lucide:lightbulb shrink-0 size-4" aria-hidden="true" data-slot="alert-icon"></span>
+"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast items-start"><span class="iconify i-lucide:lightbulb shrink-0 size-4 my-0.5" aria-hidden="true" data-slot="alert-icon"></span>
   <div data-slot="alert-wrapper" class="min-w-0 flex-1 flex flex-col">
     <div data-slot="alert-title" class="text-sm font-medium">Alert</div>
     <div data-slot="alert-description" class="text-sm opacity-90 mt-1">This is a description</div>
@@ -234,7 +234,7 @@ exports[`Alert > renders with primary variant outline correctly 1`] = `
 `;
 
 exports[`Alert > renders with primary variant soft correctly 1`] = `
-"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default items-start">
+"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-opaque-accent-soft text-accent-default items-start">
   <!--v-if-->
   <div data-slot="alert-wrapper" class="min-w-0 flex-1 flex flex-col">
     <div data-slot="alert-title" class="text-sm font-medium">Alert</div>
@@ -258,7 +258,7 @@ exports[`Alert > renders with primary variant solid correctly 1`] = `
 `;
 
 exports[`Alert > renders with primary variant subtle correctly 1`] = `
-"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong items-start">
+"<div data-orientation="vertical" data-slot="alert" class="relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5 [--ui-accent:var(--ui-primary)] bg-opaque-accent-soft text-accent-default ring ring-inset ring-accent-strong items-start">
   <!--v-if-->
   <div data-slot="alert-wrapper" class="min-w-0 flex-1 flex flex-col">
     <div data-slot="alert-title" class="text-sm font-medium">Alert</div>

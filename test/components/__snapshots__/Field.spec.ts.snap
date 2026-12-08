@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Field > renders with as correctly 1`] = `
-"<section data-orientation="vertical" class="text-sm" data-slot="field">
+"<section data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <!--v-if-->
@@ -14,7 +14,7 @@ exports[`Field > renders with as correctly 1`] = `
 `;
 
 exports[`Field > renders with class correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm relative" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) relative" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <!--v-if-->
@@ -27,7 +27,7 @@ exports[`Field > renders with class correctly 1`] = `
 `;
 
 exports[`Field > renders with default slot correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <!--v-if-->
@@ -40,7 +40,7 @@ exports[`Field > renders with default slot correctly 1`] = `
 `;
 
 exports[`Field > renders with description slot correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <p class="text-muted" data-slot="field-description" id="ui-sdk-v-0-0-0-description">Description slot</p>
@@ -53,7 +53,7 @@ exports[`Field > renders with description slot correctly 1`] = `
 `;
 
 exports[`Field > renders with error correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field" data-invalid="">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <!--v-if-->
@@ -66,7 +66,7 @@ exports[`Field > renders with error correctly 1`] = `
 `;
 
 exports[`Field > renders with error slot correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <!--v-if-->
@@ -79,7 +79,7 @@ exports[`Field > renders with error slot correctly 1`] = `
 `;
 
 exports[`Field > renders with help correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <!--v-if-->
@@ -92,7 +92,7 @@ exports[`Field > renders with help correctly 1`] = `
 `;
 
 exports[`Field > renders with help slot correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <!--v-if-->
@@ -105,7 +105,7 @@ exports[`Field > renders with help slot correctly 1`] = `
 `;
 
 exports[`Field > renders with hint correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1">
       <!--v-if--><span data-slot="field-description" id="ui-sdk-v-0-0-0-description" class="text-muted">Use letters, numbers, and special characters</span>
@@ -120,7 +120,7 @@ exports[`Field > renders with hint correctly 1`] = `
 `;
 
 exports[`Field > renders with hint slot correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1">
       <!--v-if--><span data-slot="field-description" id="ui-sdk-v-0-0-0-description" class="text-muted">Hint slot</span>
@@ -135,7 +135,7 @@ exports[`Field > renders with hint slot correctly 1`] = `
 `;
 
 exports[`Field > renders with invalid correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field" data-invalid="">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control" data-invalid="">Username</label>
       <!--v-if-->
@@ -150,7 +150,7 @@ exports[`Field > renders with invalid correctly 1`] = `
 `;
 
 exports[`Field > renders with label and description correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
       <!--v-if-->
@@ -165,7 +165,7 @@ exports[`Field > renders with label and description correctly 1`] = `
 `;
 
 exports[`Field > renders with label slot correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Label slot</label>
       <!--v-if-->
@@ -180,7 +180,7 @@ exports[`Field > renders with label slot correctly 1`] = `
 `;
 
 exports[`Field > renders with orientation horizontal correctly 1`] = `
-"<div data-orientation="horizontal" class="text-sm flex justify-between place-items-baseline gap-2" data-slot="field">
+"<div data-orientation="horizontal" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) flex justify-between place-items-baseline gap-2" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
       <!--v-if-->
@@ -195,7 +195,7 @@ exports[`Field > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`Field > renders with orientation vertical correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
       <!--v-if-->
@@ -210,7 +210,7 @@ exports[`Field > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`Field > renders with size lg correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-lg)/(--ui-control-text-lg--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
       <!--v-if-->
@@ -225,7 +225,7 @@ exports[`Field > renders with size lg correctly 1`] = `
 `;
 
 exports[`Field > renders with size md correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
       <!--v-if-->
@@ -240,7 +240,7 @@ exports[`Field > renders with size md correctly 1`] = `
 `;
 
 exports[`Field > renders with size sm correctly 1`] = `
-"<div data-orientation="vertical" class="text-xs" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-sm)/(--ui-control-text-sm--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
       <!--v-if-->
@@ -255,7 +255,7 @@ exports[`Field > renders with size sm correctly 1`] = `
 `;
 
 exports[`Field > renders with size xl correctly 1`] = `
-"<div data-orientation="vertical" class="text-base" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-xl)/(--ui-control-text-xl--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
       <!--v-if-->
@@ -270,7 +270,7 @@ exports[`Field > renders with size xl correctly 1`] = `
 `;
 
 exports[`Field > renders with size xs correctly 1`] = `
-"<div data-orientation="vertical" class="text-xs" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-xs)/(--ui-control-text-xs--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
       <!--v-if-->
@@ -285,7 +285,7 @@ exports[`Field > renders with size xs correctly 1`] = `
 `;
 
 exports[`Field > renders with ui correctly 1`] = `
-"<div data-orientation="vertical" class="text-sm" data-slot="field">
+"<div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
   <div data-slot="field-wrapper" class="">
     <!--v-if-->
     <!--v-if-->

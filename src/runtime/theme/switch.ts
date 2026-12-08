@@ -5,7 +5,7 @@ import { focusCard, coverCard } from './checkbox'
 export default defineTheme({
   slots: {
     field: 'relative flex items-start',
-    root: 'group/switch inline-flex items-center shrink-0 rounded-full border-2 border-transparent data-unchecked:bg-strong transition-[background] duration-200 ease-out data-checked:bg-accent',
+    root: 'group/switch inline-flex items-center shrink-0 rounded-full border-2 border-transparent data-unchecked:bg-border-strong transition-[background] duration-200 ease-out data-checked:bg-accent',
     container: 'flex items-center',
     thumb: 'group pointer-events-none rounded-full bg-default shadow-lg ring-0 transition-[transform,translate,scale,rotate,width] duration-200 ease-out motion-reduce:transition-none data-unchecked:translate-x-0 data-unchecked:rtl:translate-x-0 flex items-center justify-center',
     icon: 'absolute shrink-0 group-data-unchecked:text-faint opacity-0 size-10/12 transition-[color,opacity] duration-200 ease-out group-data-checked:text-accent',
@@ -20,7 +20,7 @@ export default defineTheme({
         root: 'outline-accent-focus focus-visible:outline-(length:--ui-focus-width)'
       },
       card: {
-        field: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:border-accent/50 has-data-checked:bg-accent-soft`,
+        field: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:border-accent-strong has-data-checked:bg-accent-soft`,
         root: 'focus-visible:outline-none',
         label: coverCard
       }

@@ -17,6 +17,7 @@ import {
   tokenShadeDefaults,
   styleComponents,
   styleTokens,
+  withOverlayBorders,
   mergeUi
 } from './types'
 import { buildExtras, EXTRAS_TABLES } from './extras'
@@ -40,8 +41,8 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   // Style expansion, chart series and explicit token overrides merge, explicit
   // last like the page's own style tags, and so a round-tripped doc collapses
   // instead of printing every variable twice.
-  const light: Record<string, string> = { ...style.light, ...extras.light, ...doc.tokens?.light }
-  const dark: Record<string, string> = { ...style.dark, ...extras.dark, ...doc.tokens?.dark }
+  const light: Record<string, string> = withOverlayBorders({ ...style.light, ...extras.light, ...doc.tokens?.light })
+  const dark: Record<string, string> = withOverlayBorders({ ...style.dark, ...extras.dark, ...doc.tokens?.dark })
 
   // An alias pinned to other shades of its own palette goes on its plugin line,
   // `primary: neutral 900 200`, instead of a variable

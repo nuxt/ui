@@ -122,7 +122,8 @@ describe('theme templates', () => {
     const contents = themeContents({ tailwindPrefix: 'tw' })
 
     expect(await contents('ui.css')).not.toContain('@layer')
-    expect(await contents('ui.css')).not.toContain('--ui-accent-')
+    // The accent roles are declared in `ui.base.css`, a theme class may still read one
+    expect(await contents('ui.css')).not.toContain('--ui-accent-bg-hover:')
     expect(await themeContents({})('ui.base.css')).toBe('')
   })
 

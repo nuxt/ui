@@ -7,7 +7,7 @@ export default defineTheme({
     root: 'flex flex-col min-h-0 min-w-0',
     // The search field: a soft field as large as an item, inset like the items, like Select's.
     // It holds the focus while the command is in use, so it shows no focus outline
-    inputGroup: 'relative flex items-center mx-1 mt-1 rounded-md cursor-text bg-tint hover:bg-soft has-[>:focus]:bg-soft hover:field-layer has-[>:focus]:field-layer transition-colors',
+    inputGroup: 'relative flex items-center mx-1 mt-1 rounded-md cursor-text bg-tint',
     input: 'w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py)',
     // After the input in the DOM, so the input keeps the first place
     inputIcon: 'order-first shrink-0 ms-(--ui-control-px) size-(--ui-control-icon-size) text-faint',
@@ -89,7 +89,7 @@ export default defineTheme({
         itemIcon: 'size-(--ui-control-icon-size)',
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         itemTrailingIcon: 'size-(--ui-control-icon-size)',
-        shortcut: 'gap-0.5'
+        shortcut: 'gap-1'
       },
       xl: {
         root: '[--ui-control-px:var(--ui-control-py-xl)] [--ui-control-py:var(--ui-control-py-xl)] [--ui-control-gap:var(--ui-control-gap-xl)] [--ui-control-icon-size:var(--ui-control-icon-size-xl)]',
@@ -102,7 +102,7 @@ export default defineTheme({
         itemIcon: 'size-(--ui-control-icon-size)',
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         itemTrailingIcon: 'size-(--ui-control-icon-size)',
-        shortcut: 'gap-0.5'
+        shortcut: 'gap-1'
       }
     },
     active: {

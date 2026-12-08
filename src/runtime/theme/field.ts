@@ -21,11 +21,11 @@ export default defineTheme({
   },
   variants: {
     size: {
-      xs: { root: 'text-xs', set: 'text-xs' },
-      sm: { root: 'text-xs', set: 'text-xs' },
-      md: { root: 'text-sm', set: 'text-sm' },
-      lg: { root: 'text-sm', set: 'text-sm' },
-      xl: { root: 'text-base', set: 'text-base' }
+      xs: { root: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--leading)', set: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--leading)' },
+      sm: { root: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--leading)', set: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--leading)' },
+      md: { root: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)', set: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)' },
+      lg: { root: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--leading)', set: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--leading)' },
+      xl: { root: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--leading)', set: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--leading)' }
     },
     orientation: {
       vertical: {

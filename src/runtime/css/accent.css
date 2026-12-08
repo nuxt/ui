@@ -1,13 +1,10 @@
-/* The accent roles of the color scopes, keyed on the scope class the `color`
-   variant puts on a component, `[--ui-accent:var(--ui-primary)]`, as a class
-   selector: the browser matches it through the class hash, where an attribute
-   selector would be tested against every element. With `tailwindPrefix`,
-   `#build/ui.base.css` repeats these rules for the prefixed class. */
+/* The accent roles of each color scope, keyed on the class the `color` variant
+   adds, like `[--ui-accent:var(--ui-primary)]`. A class selector is matched through
+   the class hash, while an attribute selector is tested on every element. With
+   `tailwindPrefix`, `#build/ui.base.css` repeats these rules for the prefixed class. */
 @layer base {
-  /* Any `--ui-accent` scope resets the accent roles, so a colored component nested
-     in another doesn't inherit them and every role falls back to its recipe. At zero
-     specificity, so a color's own scope wins wherever it lands, like the prefixed
-     scopes `#build/ui.base.css` adds. */
+  /* Any accent scope resets the roles, so a colored component nested in another
+     doesn't inherit them. Zero specificity lets a color's own scope win, prefixed ones too. */
   :where([class*="[--ui-accent:"]) {
     --ui-accent-bg-hover: initial;
     --ui-accent-bg-tint: initial;
@@ -24,9 +21,7 @@
   }
 
   /* A color's scope reads its roles from `--ui-<color>-<role>`. An unset variable
-     leaves the role unset, so it keeps its recipe, or for neutral the neutral
-     token of the same name. `text-accent` reads the strong step before the solid,
-     the color's text, which for neutral is `--ui-text-strong`. */
+     leaves the role on its recipe, or for neutral on the neutral token of the same name. */
   .\[--ui-accent\:var\(--ui-primary\)\] {
     --ui-accent-bg-hover: var(--ui-primary-bg-hover);
     --ui-accent-bg-tint: var(--ui-primary-bg-tint);
@@ -119,9 +114,9 @@
 
   .\[--ui-accent\:var\(--ui-neutral\)\] {
     --ui-accent-bg-hover: var(--ui-neutral-bg-hover, color-mix(in oklab, var(--ui-neutral) 90%, transparent));
-    --ui-accent-bg-tint: var(--ui-neutral-bg-tint, var(--ui-bg-tint, color-mix(in oklab, var(--ui-layer-bg-soft, var(--ui-bg-soft)) 50%, transparent)));
-    --ui-accent-bg-soft: var(--ui-neutral-bg-soft, var(--ui-layer-bg-soft, var(--ui-bg-soft)));
-    --ui-accent-bg-strong: var(--ui-neutral-bg-strong, color-mix(in oklab, var(--ui-layer-bg-soft, var(--ui-bg-soft)), var(--ui-layer-bg-strong, var(--ui-bg-strong)) 35%));
+    --ui-accent-bg-tint: var(--ui-neutral-bg-tint, var(--ui-bg-tint, color-mix(in oklab, var(--ui-bg-soft) 50%, transparent)));
+    --ui-accent-bg-soft: var(--ui-neutral-bg-soft, var(--ui-bg-soft));
+    --ui-accent-bg-strong: var(--ui-neutral-bg-strong, var(--ui-bg-strong));
     --ui-accent-text-contrast: var(--ui-neutral-text-contrast);
     --ui-accent-text-strong: var(--ui-neutral-text-strong, var(--ui-text-strong));
     --ui-accent-text-default: var(--ui-neutral-text-default, var(--ui-text-default));
@@ -129,6 +124,6 @@
     --ui-accent-text-faint: var(--ui-neutral-text-faint, var(--ui-text-faint));
     --ui-accent-border-default: var(--ui-neutral-border-default, var(--ui-layer-border-default, var(--ui-border-default)));
     --ui-accent-border-strong: var(--ui-neutral-border-strong, var(--ui-layer-border-strong, var(--ui-border-strong)));
-    --ui-accent-outline-focus: var(--ui-neutral-outline-focus);
+    --ui-accent-outline-focus: var(--ui-neutral-outline-focus, color-mix(in oklab, var(--ui-neutral) 25%, transparent));
   }
 }

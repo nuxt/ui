@@ -77,6 +77,10 @@ const overrides = useComponentOverrides((ui: Empty['AppConfig']['ui']) => ui.emp
 
 const iconName = computed(() => props.loading ? (props.loadingIcon || appConfig.ui.icons.loading) : props.icon)
 
+// The avatar goes a few sizes up through its own `size`, so `avatar.size` still wins
+const avatarSizes: Record<string, AvatarProps['size']> = { xs: 'md', sm: 'lg', md: 'xl', lg: '2xl', xl: '3xl' }
+const avatarSize = computed(() => avatarSizes[props.size ?? 'md'])
+
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h2' }))
 
@@ -93,7 +97,14 @@ const ui = computed(() => tv(theme, overrides.value)({
     <div v-if="!!slots.header || (iconName || props.avatar || !!slots.leading) || (props.title || !!slots.title) || (props.description || !!slots.description)" data-slot="empty-header" :class="ui.header({ class: props.ui?.header })">
       <slot name="header">
         <slot name="leading" :ui="ui">
-          <UAvatar v-if="iconName || props.avatar" :icon="iconName" v-bind="typeof props.avatar === 'object' ? props.avatar : {}" data-slot="empty-avatar" :class="ui.avatar({ class: props.ui?.avatar })" />
+          <UAvatar
+            v-if="iconName || props.avatar"
+            :icon="iconName"
+            :size="avatarSize"
+            v-bind="typeof props.avatar === 'object' ? props.avatar : {}"
+            data-slot="empty-avatar"
+            :class="ui.avatar({ class: props.ui?.avatar })"
+          />
         </slot>
 
         <Primitive v-if="props.title || !!slots.title" :as="as.title" data-slot="empty-title" :class="ui.title({ class: props.ui?.title })">
