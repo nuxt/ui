@@ -1,4 +1,4 @@
-import { defineComponent } from 'vue'
+import { defineComponent, h } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -31,8 +31,43 @@ const ToastWrapper = defineComponent({
 </UToaster>`
 })
 
+const ToastProviderStub = defineComponent({
+  name: 'ToastProvider',
+  props: {
+    disableHoverPause: Boolean,
+    disableWindowBlurPause: Boolean
+  },
+  setup(_, { slots }) {
+    return () => h('div', slots.default?.())
+  }
+})
+
 describe('Toast', () => {
   const props = { title: 'Toast' }
+
+  it('forwards pause options to ToastProvider', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      components: {
+        UToaster: Toaster
+      },
+      template: '<UToaster :portal="false" :disable-hover-pause="true" :disable-window-blur-pause="true" />'
+    }), {
+      global: {
+        stubs: {
+          ToastProvider: ToastProviderStub,
+          ToastPortal: true,
+          ToastViewport: true
+        }
+      }
+    })
+
+    try {
+      expect(wrapper.findComponent(ToastProviderStub).props('disableHoverPause')).toBe(true)
+      expect(wrapper.findComponent(ToastProviderStub).props('disableWindowBlurPause')).toBe(true)
+    } finally {
+      wrapper.unmount()
+    }
+  })
 
   renderEach(ToastWrapper, [
     // Props

@@ -7,7 +7,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type Toaster = ComponentConfig<typeof theme, AppConfig, 'toaster'>
 
-export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager' | 'disableHoverPause' | 'disableWindowBlurPause'> {
+export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager'> {
   /**
    * The position on the screen to display the toasts.
    * @defaultValue 'bottom-right'
@@ -96,7 +96,7 @@ const appConfig = useAppConfig() as Toaster['AppConfig']
 
 provide(toastMaxInjectionKey, toRef(() => props.max))
 
-const providerProps = useForwardProps(props, ['duration', 'swipeThreshold', 'disableSwipe'])
+const providerProps = useForwardProps(props, ['duration', 'swipeThreshold', 'disableSwipe', 'disableHoverPause', 'disableWindowBlurPause'])
 const portalProps = usePortal(toRef(() => props.portal))
 
 const swipeDirection = computed(() => {
