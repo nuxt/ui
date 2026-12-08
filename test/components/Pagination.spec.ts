@@ -26,7 +26,7 @@ describe('Pagination', () => {
     ['with getHref', { props: { ...props, page: 1, getHref: (page: number) => `?page=${page}` } }],
     ['without showControls', { props: { ...props, showControls: false } }],
     ['with firstIcon', { props: { ...props, firstIcon: 'i-lucide-arrow-left' } }],
-    ['with previousIcon', { props: { ...props, previousIcon: 'i-lucide-arrow-left' } }],
+    ['with prevIcon', { props: { ...props, prevIcon: 'i-lucide-arrow-left' } }],
     ['with nextIcon', { props: { ...props, nextIcon: 'i-lucide-arrow-right' } }],
     ['with lastIcon', { props: { ...props, lastIcon: 'i-lucide-arrow-right' } }],
     ['with ellipsisIcon', { props: { ...props, ellipsisIcon: 'i-lucide-ellipsis-vertical', page: 5 } }],

@@ -26,7 +26,7 @@ export interface PaginationProps extends Omit<PaginationOptions, 'onPageChange'>
    * @defaultValue appConfig.ui.icons.chevronLeft
    * @IconifyIcon
    */
-  previousIcon?: IconProps['name']
+  prevIcon?: IconProps['name']
   /**
    * The icon to use for the next page control.
    * @defaultValue appConfig.ui.icons.chevronRight
@@ -132,7 +132,7 @@ const rtl = computed(() => dir.value === 'rtl')
 
 const steps = computed<Record<Step, { part: Component, icon: string, label: string }>>(() => ({
   first: { part: PaginationFirst, icon: props.firstIcon || (rtl.value ? appConfig.ui.icons.chevronDoubleRight : appConfig.ui.icons.chevronDoubleLeft), label: t('pagination.first') },
-  previous: { part: PaginationPrevious, icon: props.previousIcon || (rtl.value ? appConfig.ui.icons.chevronRight : appConfig.ui.icons.chevronLeft), label: t('pagination.prev') },
+  previous: { part: PaginationPrevious, icon: props.prevIcon || (rtl.value ? appConfig.ui.icons.chevronRight : appConfig.ui.icons.chevronLeft), label: t('pagination.prev') },
   next: { part: PaginationNext, icon: props.nextIcon || (rtl.value ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight), label: t('pagination.next') },
   last: { part: PaginationLast, icon: props.lastIcon || (rtl.value ? appConfig.ui.icons.chevronDoubleLeft : appConfig.ui.icons.chevronDoubleRight), label: t('pagination.last') }
 }))
