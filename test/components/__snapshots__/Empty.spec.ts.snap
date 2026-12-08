@@ -242,7 +242,7 @@ exports[`Empty > renders with primary variant soft correctly 1`] = `
 `;
 
 exports[`Empty > renders with primary variant solid correctly 1`] = `
-"<div data-slot="empty" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-neutral">
+"<div data-slot="empty" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-neutral text-contrast">
   <div data-slot="empty-header" class="flex flex-col items-center gap-2 max-w-sm text-center"><span data-slot="empty-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-10 text-xl shrink-0 mb-2"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
     <h2 data-slot="empty-title" class="text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-medium)) text-base text-contrast">Title</h2>
     <div data-slot="empty-description" class="text-balance text-center text-sm text-faint">Description</div>

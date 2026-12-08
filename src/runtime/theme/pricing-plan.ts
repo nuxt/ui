@@ -39,14 +39,16 @@ export default defineTheme({
     },
     variant: {
       solid: {
-        root: 'bg-neutral',
+        root: 'bg-neutral text-contrast',
         title: 'text-contrast',
         description: 'text-faint',
         price: 'text-contrast',
         discount: 'text-faint',
         billingCycle: 'text-faint',
         billingPeriod: 'text-faint',
-        featureTitle: 'text-faint'
+        featureTitle: 'text-faint',
+        tagline: 'text-contrast',
+        terms: 'text-faint'
       },
       outline: {
         root: 'bg-default ring ring-default'
