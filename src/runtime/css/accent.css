@@ -129,6 +129,6 @@
     --ui-accent-text-faint: var(--ui-neutral-text-faint, var(--ui-text-faint));
     --ui-accent-border-default: var(--ui-neutral-border-default, var(--ui-layer-border-default, var(--ui-border-default)));
     --ui-accent-border-strong: var(--ui-neutral-border-strong, var(--ui-layer-border-strong, var(--ui-border-strong)));
-    --ui-accent-outline-focus: var(--ui-neutral-outline-focus);
+    --ui-accent-outline-focus: var(--ui-neutral-outline-focus, color-mix(in oklab, var(--ui-neutral) 25%, transparent));
   }
 }
