@@ -5,7 +5,8 @@ export default defineTheme({
     root: '',
     content: 'relative size-full flex-1',
     base: [
-      'w-full outline-none *:my-5 *:first:mt-0 *:last:mb-0 sm:px-8 selection:bg-primary/20',
+      // The editor has no `color`, so selections use `primary`
+      'w-full outline-none *:my-5 *:first:mt-0 *:last:mb-0 sm:px-8 [--ui-accent:var(--ui-primary)] selection:bg-accent-strong',
       // Paragraph
       '[&_p]:leading-7',
       // Links
@@ -46,7 +47,7 @@ export default defineTheme({
       // Images
       '[&_img]:rounded-md [&_img]:block [&_img]:max-w-full [&_img.ProseMirror-selectednode]:outline-2 [&_img.ProseMirror-selectednode]:outline-primary',
       // Selected nodes
-      '[&_.ProseMirror-selectednode:not(img):not(pre):not([data-node-view-wrapper])]:bg-primary/20'
+      '[&_.ProseMirror-selectednode:not(img):not(pre):not([data-node-view-wrapper])]:bg-accent-strong'
     ]
   },
   variants: {

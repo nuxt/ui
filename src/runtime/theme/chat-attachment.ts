@@ -77,8 +77,8 @@ export default defineTheme({
         image: 'opacity-50'
       },
       error: {
-        root: 'border-error/30',
-        leading: 'bg-error/10 text-error outline-error/30',
+        root: '[--ui-accent:var(--ui-error)] border-accent-strong',
+        leading: 'bg-accent-soft text-error outline-accent-strong',
         image: 'opacity-50',
         description: 'text-error'
       }
