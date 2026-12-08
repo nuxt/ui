@@ -94,7 +94,7 @@ export default defineTheme({
         itemTrailing: 'gap-(--ui-control-gap)',
         itemTrailingIcon: 'size-(--ui-control-icon-size)',
         itemTrailingHighlightedIcon: 'size-(--ui-control-icon-size)',
-        itemTrailingKbds: 'gap-0.5'
+        itemTrailingKbds: 'gap-1'
       },
       xl: {
         content: '[--ui-control-py:var(--ui-control-py-xl)] [--ui-control-gap:var(--ui-control-gap-xl)] [--ui-control-icon-size:var(--ui-control-icon-size-xl)]',
@@ -108,7 +108,7 @@ export default defineTheme({
         itemTrailing: 'gap-(--ui-control-gap)',
         itemTrailingIcon: 'size-(--ui-control-icon-size)',
         itemTrailingHighlightedIcon: 'size-(--ui-control-icon-size)',
-        itemTrailingKbds: 'gap-0.5'
+        itemTrailingKbds: 'gap-1'
       }
     },
     active: {

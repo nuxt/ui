@@ -19,35 +19,35 @@ export default defineTheme({
     color: colorVariant({ indicator: 'bg-accent', itemLeadingIcon: 'text-accent', itemLeadingDot: 'bg-accent' }),
     size: {
       xs: {
-        root: '[--ui-control-thickness:1px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xs)]',
         status: 'text-xs',
         list: 'text-xs',
         itemLeadingIcon: 'size-3',
         itemLeadingDot: 'size-1.5'
       },
       sm: {
-        root: '[--ui-control-thickness:2px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-sm)]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
       md: {
-        root: '[--ui-control-thickness:4px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-md)]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
       lg: {
-        root: '[--ui-control-thickness:6px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-lg)]',
         status: 'text-sm',
         list: 'text-sm',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
       xl: {
-        root: '[--ui-control-thickness:8px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xl)]',
         status: 'text-base',
         list: 'text-base',
         itemLeadingIcon: 'size-5',

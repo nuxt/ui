@@ -2,7 +2,7 @@
 
 exports[`Form > custom validation works > with error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -15,7 +15,7 @@ exports[`Form > custom validation works > with error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -33,7 +33,7 @@ exports[`Form > custom validation works > with error 1`] = `
 
 exports[`Form > custom validation works > without error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -46,7 +46,7 @@ exports[`Form > custom validation works > without error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -64,7 +64,7 @@ exports[`Form > custom validation works > without error 1`] = `
 
 exports[`Form > joi validation works > with error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -77,7 +77,7 @@ exports[`Form > joi validation works > with error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -95,7 +95,7 @@ exports[`Form > joi validation works > with error 1`] = `
 
 exports[`Form > joi validation works > without error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -108,7 +108,7 @@ exports[`Form > joi validation works > without error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -142,7 +142,7 @@ exports[`Form > renders with ui correctly 1`] = `"<form id="v-0" method="post" d
 
 exports[`Form > superstruct validation works > with error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -155,7 +155,7 @@ exports[`Form > superstruct validation works > with error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -173,7 +173,7 @@ exports[`Form > superstruct validation works > with error 1`] = `
 
 exports[`Form > superstruct validation works > without error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -186,7 +186,7 @@ exports[`Form > superstruct validation works > without error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -204,7 +204,7 @@ exports[`Form > superstruct validation works > without error 1`] = `
 
 exports[`Form > valibot validation works > with error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -217,7 +217,7 @@ exports[`Form > valibot validation works > with error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -235,7 +235,7 @@ exports[`Form > valibot validation works > with error 1`] = `
 
 exports[`Form > valibot validation works > without error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -248,7 +248,7 @@ exports[`Form > valibot validation works > without error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -266,7 +266,7 @@ exports[`Form > valibot validation works > without error 1`] = `
 
 exports[`Form > yup validation works > with error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -279,7 +279,7 @@ exports[`Form > yup validation works > with error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -297,7 +297,7 @@ exports[`Form > yup validation works > with error 1`] = `
 
 exports[`Form > yup validation works > without error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -310,7 +310,7 @@ exports[`Form > yup validation works > without error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -328,7 +328,7 @@ exports[`Form > yup validation works > without error 1`] = `
 
 exports[`Form > zod validation works > with error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -341,7 +341,7 @@ exports[`Form > zod validation works > with error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -359,7 +359,7 @@ exports[`Form > zod validation works > with error 1`] = `
 
 exports[`Form > zod validation works > without error 1`] = `
 "<form id="42" method="post" data-slot="form" class="">
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="emailField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="emailField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -372,7 +372,7 @@ exports[`Form > zod validation works > without error 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <div data-orientation="vertical" data-slot="form-field" class="text-sm" id="passwordField">
+  <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" id="passwordField">
     <div data-slot="form-field-wrapper" class="">
       <!--v-if-->
       <!--v-if-->
