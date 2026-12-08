@@ -72,11 +72,12 @@ export default defineTheme({
         root: 'gap-2 items-start',
         files: 'flex flex-col w-full gap-2',
         file: 'min-w-0 flex items-center border border-default rounded-md w-full',
-        fileTrailingButton: 'ms-auto -me-(--ui-control-py)'
+        fileTrailingButton: 'ms-auto -my-(--ui-control-py) -me-(--ui-control-py)'
       },
       grid: {
         fileWrapper: 'hidden',
         fileLeadingAvatar: 'size-full rounded-lg',
+        // The solid remove sits on the corner as a badge, its icon alone
         fileTrailingButton: 'absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg'
       }
     },
