@@ -90,7 +90,7 @@ describe('Calendar', () => {
   describe('week selection', () => {
     const placeholder = new CalendarDate(2025, 1, 1)
     const week = { start: new CalendarDate(2024, 12, 30), end: new CalendarDate(2025, 1, 5) }
-    const day = (date: string) => `[data-reka-calendar-cell-trigger][data-value="${date}"]`
+    const day = (date: string) => `[data-reka-calendar-cell-trigger][data-value="${date}"]:not([data-outside-view])`
     const selected = '[data-reka-calendar-cell-trigger][data-selected]'
 
     test('selects all seven days across a month boundary with one click', async () => {
@@ -174,6 +174,25 @@ describe('Calendar', () => {
       expect(wrapper.emitted('update:modelValue')).toEqual([[
         { start: new CalendarDate(2025, 1, 6), end: new CalendarDate(2025, 1, 12) }
       ]])
+    })
+
+    test('selects a week spanning two displayed months and updates availability when paging', async () => {
+      const wrapper = await mountSuspended(Calendar, {
+        props: { placeholder, selectionMode: 'week', weekStartsOn: 1, numberOfMonths: 2, disableDaysOutsideCurrentView: true }
+      })
+      const januaryWeek = { start: new CalendarDate(2025, 1, 27), end: new CalendarDate(2025, 2, 2) }
+
+      await wrapper.get(day('2025-02-01')).trigger('keydown', { key: 'Enter' })
+      expect(wrapper.emitted('update:modelValue')).toEqual([[januaryWeek]])
+      expect(wrapper.get(day('2025-01-31')).attributes('aria-disabled')).toBeUndefined()
+      expect(wrapper.get(day('2025-02-26')).attributes('aria-disabled')).toBe('true')
+
+      await wrapper.get('button[aria-label="Next month"]').trigger('click')
+      expect(wrapper.get(day('2025-02-26')).attributes('aria-disabled')).toBeUndefined()
+
+      await wrapper.get(day('2025-02-26')).trigger('click')
+      const februaryWeek = { start: new CalendarDate(2025, 2, 24), end: new CalendarDate(2025, 3, 2) }
+      expect(wrapper.emitted('update:modelValue')).toEqual([[januaryWeek], [februaryWeek]])
     })
 
     test.each([

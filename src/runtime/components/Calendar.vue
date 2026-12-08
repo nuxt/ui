@@ -3,7 +3,7 @@ import type { CalendarRootProps, CalendarRootEmits, RangeCalendarRootProps, Rang
 import { getLastFirstDayOfWeek, getWeekNumber, getWeekStartsOn } from 'reka-ui/date'
 import type { Component, ComponentPublicInstance, ComputedRef, VNode } from 'vue'
 import type { DateValue } from '@internationalized/date'
-import { getLocalTimeZone, isSameDay, isSameMonth, toCalendarDate, today } from '@internationalized/date'
+import { getLocalTimeZone, isSameDay, toCalendarDate, today } from '@internationalized/date'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/ui/calendar'
 import type { ButtonProps } from './Button.vue'
@@ -147,9 +147,9 @@ export interface CalendarSlots {
 </script>
 
 <script setup lang="ts" generic="R extends boolean, M extends boolean, S extends CalendarSelectionMode">
-import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, defineComponent, h, nextTick, onScopeDispose, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { useForwardProps } from '../composables/useForwardProps'
-import { CalendarRoot, CalendarHeader, CalendarHeading, CalendarGrid, CalendarCell, CalendarHeadCell, CalendarNext, CalendarPrev, CalendarGridHead, CalendarGridBody, CalendarGridRow, CalendarCellTrigger, RangeCalendarRoot, RangeCalendarHeader, RangeCalendarHeading, RangeCalendarGrid, RangeCalendarCell, RangeCalendarHeadCell, RangeCalendarNext, RangeCalendarPrev, RangeCalendarGridHead, RangeCalendarGridBody, RangeCalendarGridRow, RangeCalendarCellTrigger, MonthPickerRoot, MonthPickerHeader, MonthPickerHeading, MonthPickerGrid, MonthPickerCell, MonthPickerNext, MonthPickerPrev, MonthPickerGridBody, MonthPickerGridRow, MonthPickerCellTrigger, MonthRangePickerRoot, MonthRangePickerHeader, MonthRangePickerHeading, MonthRangePickerGrid, MonthRangePickerCell, MonthRangePickerNext, MonthRangePickerPrev, MonthRangePickerGridBody, MonthRangePickerGridRow, MonthRangePickerCellTrigger, YearPickerRoot, YearPickerHeader, YearPickerHeading, YearPickerGrid, YearPickerCell, YearPickerNext, YearPickerPrev, YearPickerGridBody, YearPickerGridRow, YearPickerCellTrigger, YearRangePickerRoot, YearRangePickerHeader, YearRangePickerHeading, YearRangePickerGrid, YearRangePickerCell, YearRangePickerNext, YearRangePickerPrev, YearRangePickerGridBody, YearRangePickerGridRow, YearRangePickerCellTrigger } from 'reka-ui'
+import { CalendarRoot, CalendarHeader, CalendarHeading, CalendarGrid, CalendarCell, CalendarHeadCell, CalendarNext, CalendarPrev, CalendarGridHead, CalendarGridBody, CalendarGridRow, CalendarCellTrigger, RangeCalendarRoot, RangeCalendarHeader, RangeCalendarHeading, RangeCalendarGrid, RangeCalendarCell, RangeCalendarHeadCell, RangeCalendarNext, RangeCalendarPrev, RangeCalendarGridHead, RangeCalendarGridBody, RangeCalendarGridRow, RangeCalendarCellTrigger, MonthPickerRoot, MonthPickerHeader, MonthPickerHeading, MonthPickerGrid, MonthPickerCell, MonthPickerNext, MonthPickerPrev, MonthPickerGridBody, MonthPickerGridRow, MonthPickerCellTrigger, MonthRangePickerRoot, MonthRangePickerHeader, MonthRangePickerHeading, MonthRangePickerGrid, MonthRangePickerCell, MonthRangePickerNext, MonthRangePickerPrev, MonthRangePickerGridBody, MonthRangePickerGridRow, MonthRangePickerCellTrigger, YearPickerRoot, YearPickerHeader, YearPickerHeading, YearPickerGrid, YearPickerCell, YearPickerNext, YearPickerPrev, YearPickerGridBody, YearPickerGridRow, YearPickerCellTrigger, YearRangePickerRoot, YearRangePickerHeader, YearRangePickerHeading, YearRangePickerGrid, YearRangePickerCell, YearRangePickerNext, YearRangePickerPrev, YearRangePickerGridBody, YearRangePickerGridRow, YearRangePickerCellTrigger, injectCalendarRootContext } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -271,6 +271,20 @@ function getWeekDates(start: DateValue) {
   return Array.from({ length: DAYS_IN_WEEK }, (_, index) => start.add({ days: index }))
 }
 
+const isOutsideVisibleView = shallowRef<(date: DateValue) => boolean>()
+const WeekCalendarBody = defineComponent({
+  setup(_, { slots }) {
+    const calendar = injectCalendarRootContext()
+    isOutsideVisibleView.value = calendar.isOutsideVisibleView
+
+    onScopeDispose(() => {
+      isOutsideVisibleView.value = undefined
+    })
+
+    return () => h('div', slots.default?.())
+  }
+})
+
 function isWeekDisabled(day: DateValue) {
   const { disableDaysOutsideCurrentView, minValue, maxValue, maximumDays, isDateDisabled, isDateUnavailable } = props
   if (maximumDays && maximumDays < DAYS_IN_WEEK) return true
@@ -278,7 +292,7 @@ function isWeekDisabled(day: DateValue) {
 
   const start = getLastFirstDayOfWeek(day, weekStartsOn.value, calendarLocale.value)
   return getWeekDates(start).some(date =>
-    (disableDaysOutsideCurrentView && !isSameMonth(date, day))
+    (disableDaysOutsideCurrentView && isOutsideVisibleView.value?.(date))
     || (minValue && date.compare(minValue) < 0)
     || (maxValue && date.compare(maxValue) > 0)
     || isDateDisabled?.(date)
@@ -453,7 +467,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.calendar || {}) 
         <UButton :icon="nextYearIcon" :size="props.size" color="neutral" variant="ghost" v-bind="props.nextYear" />
       </Picker.Next>
     </Picker.Header>
-    <div data-slot="body" :class="ui.body({ class: props.ui?.body })">
+    <component :is="isWeekView && props.disableDaysOutsideCurrentView ? WeekCalendarBody : 'div'" data-slot="body" :class="ui.body({ class: props.ui?.body })">
       <Picker.Grid
         v-for="month in (Array.isArray(grid) ? grid : [grid])"
         :key="month.value.toString()"
@@ -516,6 +530,6 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.calendar || {}) 
           </Picker.GridRow>
         </Picker.GridBody>
       </Picker.Grid>
-    </div>
+    </component>
   </Picker.Root>
 </template>
