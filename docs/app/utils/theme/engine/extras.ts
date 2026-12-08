@@ -85,9 +85,6 @@ export type Tint = 'subtle' | 'default' | 'vivid'
 
 export const TINTS: Tint[] = ['subtle', 'default', 'vivid']
 
-/** The colors whose own fill and border overrides older themes stored, neutral's fills are surfaces of their own. */
-export const TINT_COLORS = ['primary', 'secondary', 'success', 'info', 'warning', 'error'] as const
-
 /**
  * The opacity of each color's fills and borders, the recipes of
  * src/runtime/css/tokens.css. `bg-tint` isn't a slider: it stays half of
@@ -151,7 +148,7 @@ export const EXTRAS_TABLES = {
     unit: column.key === 'text' ? 'rem' : 'spacing'
   }]))),
   density: DENSITY_STEPS,
-  tint: { colors: TINT_COLORS, roles: TINT_ROLES, levels: TINT_LEVELS },
+  tint: { roles: TINT_ROLES, levels: TINT_LEVELS },
   fields: LAYOUT_FIELDS,
   gutterBase: GUTTER_BASE,
   charts: { defaults: CHART_DEFAULTS, colors: CHART_COLORS },
@@ -170,7 +167,6 @@ export const EXTRAS_VARIABLES = new Set([
   ...Object.keys(EXTRAS_TABLES.scale),
   ...Object.values(LAYOUT_FIELDS).map(field => field.variable),
   ...CHART_SERIES.map(series => `--ui-chart-${series}`),
-  ...TINT_COLORS.flatMap(color => ['bg-tint', ...Object.keys(TINT_ROLES)].map(role => `--ui-${color}-${role}`)),
   ...['bg-tint', ...Object.keys(TINT_ROLES)].map(role => `--ui-accent-${role}-mix`)
 ])
 

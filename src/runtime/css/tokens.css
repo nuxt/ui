@@ -151,7 +151,7 @@
   --ring-offset-color-strong: var(--ui-layer-border-strong, var(--ui-border-strong));
   --ring-offset-color-bg: var(--ui-layer-bg-default, var(--ui-bg-default));
   --outline-color-default: var(--ui-layer-border-default, var(--ui-border-default));
-  --outline-color-focus: var(--ui-outline-focus, color-mix(in oklab, var(--ui-primary) 25%, transparent));
+  --outline-color-focus: var(--ui-outline-focus, color-mix(in oklab, var(--ui-primary) var(--ui-accent-outline-focus-mix), transparent));
   --outline-color-accent-focus: var(--ui-accent-outline-focus, color-mix(in oklab, var(--ui-accent) var(--ui-accent-outline-focus-mix), transparent));
   --stroke-bg: var(--ui-layer-bg-default, var(--ui-bg-default));
   --stroke-default: var(--ui-layer-border-default, var(--ui-border-default));
