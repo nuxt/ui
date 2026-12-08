@@ -1,10 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const toast = useToast()
-// `copied` drives the Copy page button, so the link copy takes its own
-// clipboard: its feedback is the toast
-const { copy, copied } = useClipboard()
-const { copy: copyLink } = useClipboard()
+const { copy } = useClipboard()
 const site = useSiteConfig()
 const { track } = useAnalytics()
 const appConfig = useAppConfig()
@@ -19,20 +16,11 @@ const items = computed(() => [
     icon: studioIcons.link,
     onSelect() {
       track('Page Action', { action: 'Copy Markdown Link', page: route.path })
-      copyLink(mdPath.value)
+      copy(mdPath.value)
       toast.add({
         title: 'Copied to clipboard',
         icon: appConfig.ui.icons.success
       })
-    }
-  },
-  {
-    label: 'View as Markdown',
-    icon: 'i-simple-icons:markdown',
-    target: '_blank',
-    to: `/raw${route.path}.md`,
-    onSelect() {
-      track('Page Action', { action: 'View as Markdown', page: route.path })
     }
   },
   {
@@ -54,43 +42,27 @@ const items = computed(() => [
     }
   }
 ])
-
-async function copyPage() {
-  track('Page Action', { action: 'Copy Page', page: route.path })
-  copy(await $fetch<string>(`/raw${route.path}.md`))
-}
 </script>
 
 <template>
-  <UFieldGroup>
+  <UDropdownMenu
+    :items="items"
+    :content="{
+      align: 'end',
+      side: 'bottom',
+      sideOffset: 8
+    }"
+    :ui="{
+      content: 'w-48'
+    }"
+  >
     <UButton
-      label="Copy page"
-      :icon="copied ? appConfig.ui.icons.copyCheck : appConfig.ui.icons.copy"
+      :icon="appConfig.ui.icons.copy"
+      :trailing-icon="appConfig.ui.icons.chevronDown"
+      size="sm"
       color="neutral"
       variant="outline"
-      :ui="{
-        leadingIcon: [copied && 'text-primary', 'size-3.5']
-      }"
-      @click="copyPage"
+      aria-label="Open copy actions menu"
     />
-    <UDropdownMenu
-      :items="items"
-      :content="{
-        align: 'end',
-        side: 'bottom',
-        sideOffset: 8
-      }"
-      :ui="{
-        content: 'w-48'
-      }"
-    >
-      <UButton
-        :icon="appConfig.ui.icons.chevronDown"
-        size="sm"
-        color="neutral"
-        variant="outline"
-        aria-label="Open copy actions menu"
-      />
-    </UDropdownMenu>
-  </UFieldGroup>
+  </UDropdownMenu>
 </template>

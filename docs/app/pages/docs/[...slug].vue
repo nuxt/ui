@@ -117,12 +117,19 @@ if (import.meta.server) {
 
 const { open, ask } = useChat()
 const studioIcons = useStudioIcons()
+const { track } = useAnalytics()
 
 const links = computed(() => [{
   icon: studioIcons.pencil,
   label: 'Edit this page',
   to: `https://github.com/nuxt/ui/edit/v4/docs/content/${page?.value?.stem}.md`,
   target: '_blank'
+}, {
+  icon: 'i-simple-icons:markdown',
+  label: 'Open as Markdown',
+  to: `/raw${path.value}.md`,
+  target: '_blank',
+  onClick: () => track('Page Action', { action: 'Open as Markdown', page: route.path })
 }, {
   // Nuxi, the same mark every Ask trigger wears, so it doesn't skin with the pack
   icon: 'i-custom-nuxi',
@@ -160,6 +167,7 @@ const links = computed(() => [{
         <UButton
           v-for="link in page.links"
           :key="link.label"
+          size="sm"
           color="neutral"
           variant="outline"
           :target="link.to?.startsWith('http') ? '_blank' : undefined"

@@ -54,7 +54,6 @@ const surround: ContentSurroundLink[] = [{
 // PageHeaderLinks dropdown, minus the real clipboard / external navigations.
 const copyItems = computed<DropdownMenuItem[]>(() => [
   { label: 'Copy Markdown link', icon: studioIcons.link },
-  { label: 'View as Markdown', icon: 'i-simple-icons:markdown' },
   { label: 'Open in ChatGPT', icon: 'i-simple-icons:openai' },
   { label: 'Open in Claude', icon: 'i-simple-icons:anthropic' }
 ])
@@ -75,6 +74,7 @@ const tocLinks = [
 
 const communityLinks = computed<PageLink[]>(() => [
   { label: 'Edit this page', icon: appConfig.ui.icons.external },
+  { label: 'Open as Markdown', icon: 'i-simple-icons:markdown' },
   { label: 'Star on GitHub', icon: appConfig.ui.icons.star },
   { label: 'Nuxt UI docs', icon: studioIcons.bookOpen }
 ])
@@ -248,28 +248,20 @@ export default defineAppConfig({
             description="Learn how to write and customize your documentation."
           >
             <template #links>
-              <UFieldGroup>
+              <UDropdownMenu
+                :items="copyItems"
+                :content="{ align: 'end', side: 'bottom', sideOffset: 8 }"
+                :ui="{ content: 'w-48' }"
+              >
                 <UButton
-                  label="Copy page"
                   :icon="appConfig.ui.icons.copy"
+                  :trailing-icon="appConfig.ui.icons.chevronDown"
+                  size="sm"
                   color="neutral"
                   variant="outline"
-                  :ui="{ leadingIcon: 'size-3.5' }"
+                  aria-label="Open copy actions menu"
                 />
-                <UDropdownMenu
-                  :items="copyItems"
-                  :content="{ align: 'end', side: 'bottom', sideOffset: 8 }"
-                  :ui="{ content: 'w-48' }"
-                >
-                  <UButton
-                    :icon="appConfig.ui.icons.chevronDown"
-                    size="sm"
-                    color="neutral"
-                    variant="outline"
-                    aria-label="Open copy actions menu"
-                  />
-                </UDropdownMenu>
-              </UFieldGroup>
+              </UDropdownMenu>
             </template>
           </UPageHeader>
 
