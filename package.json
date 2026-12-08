@@ -282,7 +282,7 @@
     "vue-plugin.d.ts"
   ],
   "scripts": {
-    "build": "nuxt-module-build build",
+    "build": "NODE_OPTIONS=--max-old-space-size=8192 nuxt-module-build build",
     "prepack": "nuxt-module-build prepare && pnpm build",
     "cli": "node ./cli/index.mjs",
     "dev": "nuxt dev playgrounds/nuxt",
