@@ -7,7 +7,7 @@ export default defineTheme({
     item: 'group relative flex flex-1 gap-3',
     container: 'relative flex items-center gap-1.5',
     indicator: 'group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent',
-    separator: 'flex-1 rounded-full bg-soft',
+    separator: 'flex-1 rounded-full bg-border-strong',
     wrapper: 'w-full',
     date: 'text-faint text-xs/5',
     title: 'font-medium text-strong text-sm',
