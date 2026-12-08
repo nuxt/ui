@@ -50,7 +50,8 @@ const swatches = computed(() => Object.fromEntries(opacitySections.map(section =
 const { layout, setLayout } = useTheme()
 
 // The opacity of every color's fills and borders, the `soft`, `subtle` and
-// `outline` variants, one slider per role for the six colors at once. Back on
+// `outline` variants, one slider per role for every color at once, except
+// neutral and a color on a gray palette, which keep the neutral surfaces. Back on
 // the library's recipe, the role leaves the layout
 const tintRows: Array<{ role: TintRole, label: string }> = [
   { role: 'bg-soft', label: 'Soft' },

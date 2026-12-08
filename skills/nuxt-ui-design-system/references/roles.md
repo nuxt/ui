@@ -53,7 +53,7 @@ Unset by default, for every alias and added color. Set one only when the design 
 
 | Variable | Read by | Recipe |
 | --- | --- | --- |
-| `--ui-<color>-bg-hover` | Hovered `solid` | Color at 75% |
+| `--ui-<color>-bg-hover` | Hovered `solid` | Color at 75%, 85% in dark |
 | `--ui-<color>-bg-tint` | Callouts, highlighted menu items | Color at 5% |
 | `--ui-<color>-bg-soft` | `soft`, `subtle` | Color at 10% |
 | `--ui-<color>-bg-strong` | Hovered `soft`, `subtle` | Color at 15% |
@@ -63,8 +63,10 @@ Unset by default, for every alias and added color. Set one only when the design 
 | `--ui-<color>-text-faint` | Menu item icons, Callout list markers | Text at 50% |
 | `--ui-<color>-text-contrast` | Text on `solid` | `--ui-text-contrast` |
 | `--ui-<color>-border-default` | Callouts, colored separators | Color at 15% |
-| `--ui-<color>-border-strong` | `outline`, `subtle` rings | Color at 30% |
+| `--ui-<color>-border-strong` | `outline`, `subtle` rings | Color at 30%, 21% in dark |
 | `--ui-<color>-outline-focus` | Focus outline | Color at 25% |
+
+The percentages are `--ui-accent-<role>-mix` on `:root` and `.dark` (`bg-tint`, `bg-soft`, `bg-strong`, `bg-hover`, `border-default`, `border-strong`, `outline-focus`). Set those to retune every color at once, the per-color variables for one color.
 
 `--ui-neutral-<role>` falls back to the neutral token of the same name, except `bg-hover` (`--ui-neutral` at 90%), `text-contrast` (`--ui-text-contrast`) and `outline-focus` (`--ui-neutral` at 25%). `--ui-outline-focus` is the focus outline of components without a `color` prop, `primary` at 25%.
 
