@@ -302,7 +302,8 @@ function updateLastMessageHeight() {
     return
   }
 
-  const parentHeight = parent.value.getBoundingClientRect().height
+  // The visible height, without the container's borders and scrollbar (the viewport when the page scrolls)
+  const parentHeight = parent.value.clientHeight
 
   const lastMessage = props.messages.findLast(m => m.role === 'user')
   if (!lastMessage) {

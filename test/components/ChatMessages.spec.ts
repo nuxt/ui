@@ -133,7 +133,9 @@ describe('ChatMessages', () => {
     })
 
     const wrapper = await mountSuspended(Parent, { attachTo: document.body })
-    vi.spyOn(wrapper.element, 'getBoundingClientRect').mockReturnValue({ top: 0, height: 500 } as DOMRect)
+    // A 1px border on each side, the room is measured against the visible height inside it
+    vi.spyOn(wrapper.element, 'getBoundingClientRect').mockReturnValue({ top: 0, height: 502 } as DOMRect)
+    vi.spyOn(wrapper.element, 'clientHeight', 'get').mockReturnValue(500)
     const scrollTo = vi.fn()
     wrapper.element.scrollTo = scrollTo
     const footer = wrapper.find('[data-slot="footer"]').element
