@@ -80,6 +80,19 @@ describe('Field parts', () => {
     expect(wrapper.findAll('[data-slot="field-group"] > [data-slot="field"]')).toHaveLength(2)
   })
 
+  it('takes a description right inside the set, outside a field', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(FieldSet, () => [
+        h(FieldLegend, () => 'Address'),
+        h(FieldDescription, () => 'We need your address to deliver your order.')
+      ])
+    }))
+
+    const description = wrapper.find('fieldset > [data-slot="field-description"]')
+    expect(description.classes()).toContain('text-muted')
+    expect(wrapper.find('fieldset').attributes('aria-describedby')).toBe(description.attributes('id'))
+  })
+
   it('exports the parts without a class too', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(unstyled.Root, () => h(unstyled.Label, () => 'Username'))

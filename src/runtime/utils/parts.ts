@@ -192,6 +192,8 @@ export interface StyledPartsOptions<A extends string = string, B extends Record<
   attributes?: readonly X[]
 }
 
+const contexts = new Map<string, { key: InjectionKey<ComputedRef<ThemeSlots>>, variantsKey: InjectionKey<ComputedRef<Record<string, unknown>>> }>()
+
 /**
  * The parts of a UI SDK component, each with the classes of the theme slot of the same name.
  * The assembled component is built from them, and an app arranges the DOM of a component with them.
@@ -214,8 +216,12 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
   elements?: E,
   options: StyledPartsOptions<A, B, X> = {}
 ): StyledParts<T, N, P, E, A, ButtonsOf<B>, X> {
-  const key: InjectionKey<ComputedRef<ThemeSlots>> = Symbol(name)
-  const variantsKey: InjectionKey<ComputedRef<Record<string, unknown>>> = Symbol(`${name}:variants`)
+  // The sets of parts of one theme share what their roots provide: `FieldDescription` works inside `Field` and inside `FieldSet`
+  let context = contexts.get(name)
+  if (!context) {
+    contexts.set(name, context = { key: Symbol(name), variantsKey: Symbol(`${name}:variants`) })
+  }
+  const { key, variantsKey } = context
   const kebab = (value: string) => value.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
   const pascal = (value: string) => kebab(value).replace(/(^|-)(\w)/g, (_, _dash, letter: string) => letter.toUpperCase())
 
