@@ -53,7 +53,7 @@ Unset by default, for every alias and added color. Set one only when the design 
 
 | Variable | Read by | Recipe |
 | --- | --- | --- |
-| `--ui-<color>-bg-hover` | Hovered `solid` | Color at 75% |
+| `--ui-<color>-bg-hover` | Hovered `solid` | Color at 75%, 85% in dark |
 | `--ui-<color>-bg-tint` | Callouts, highlighted menu items | Color at 5% |
 | `--ui-<color>-bg-soft` | `soft`, `subtle` | Color at 10% |
 | `--ui-<color>-bg-strong` | Hovered `soft`, `subtle` | Color at 15% |
@@ -63,8 +63,10 @@ Unset by default, for every alias and added color. Set one only when the design 
 | `--ui-<color>-text-faint` | Menu item icons, Callout list markers | Text at 50% |
 | `--ui-<color>-text-contrast` | Text on `solid` | `--ui-text-contrast` |
 | `--ui-<color>-border-default` | Callouts, colored separators | Color at 15% |
-| `--ui-<color>-border-strong` | `outline`, `subtle` rings | Color at 30% |
+| `--ui-<color>-border-strong` | `outline`, `subtle` rings | Color at 30%, 21% in dark |
 | `--ui-<color>-outline-focus` | Focus outline | Color at 25% |
+
+The percentages are `--ui-accent-<role>-mix` on `:root` and `.dark` (`bg-tint`, `bg-soft`, `bg-strong`, `bg-hover`, `border-default`, `border-strong`, `outline-focus`). Set those to retune every color at once, the per-color variables for one color.
 
 `--ui-neutral-<role>` falls back to the neutral token of the same name, except `bg-hover` (`--ui-neutral` at 90%), `text-contrast` (`--ui-text-contrast`) and `outline-focus` (`--ui-neutral` at 25%). `--ui-outline-focus` is the focus outline of components without a `color` prop, `primary` at 25%.
 
@@ -101,11 +103,11 @@ Shadows: menus, popovers, modals and toasts use `shadow-lg`, tooltips `shadow-sm
 | `lg` | 36px | `--spacing(2.5)` | `--spacing(3)` | `--spacing(2)` | `--spacing(4)` | `--text-sm` / `--spacing(4)` |
 | `xl` | 40px | `--spacing(2.5)` | `--spacing(3)` | `--spacing(2)` | `--spacing(5)` | `--text-base` / `--spacing(5)` |
 
-The heights are those of Button and the fields: the text line height plus twice `py`, so `--ui-control-py-md: --spacing(1.5)` makes `md` 28px. The line height matches the icon, keep them equal so an icon-only button stays as tall as one with a label. Text that wraps or stacks reads `--ui-control-text-<size>--leading` (`--spacing(4)` at `xs` and `sm`, `--spacing(5)` at `md` and `lg`, `--spacing(6)` at `xl`): the labels and descriptions of Checkbox, RadioGroup and Switch, Textarea, FileUpload, menu item descriptions, and menu group labels and field tags (minus `0.25rem`). Textarea, FileUpload, group labels and tags take half the difference off `py`. Retune it with the line height so wrapped text stays readable. FileUpload reads the scale for its file items, its icon and the padding of its `button` variant, its `area` variant keeps `p-4` (`base` slot). The other components keep their own values, retune a size in their app config: the slot is `base` on Badge, `root` on InputDate, InputTime, Checkbox, RadioGroup, Calendar and Stepper, and `link` (per `orientation`) and `label` on NavigationMenu. PinInput only reads the text, its boxes are a fixed square per size on `base`:
+The heights are those of Button and the fields: the text line height plus twice `py`, so `--ui-control-py-md: --spacing(1.5)` makes `md` 28px. The line height matches the icon, keep them equal so an icon-only button stays as tall as one with a label. Text that wraps or stacks reads `--ui-control-text-<size>--leading` (`--spacing(4)` at `xs` and `sm`, `--spacing(5)` at `md` and `lg`, `--spacing(6)` at `xl`): the labels and descriptions of Checkbox, RadioGroup and Switch, Textarea, FileUpload, menu item descriptions, and menu group labels and field tags (minus `0.25rem`). Textarea, FileUpload, group labels and tags take half the difference off `py`. Retune it with the line height so wrapped text stays readable. FileUpload reads the scale for its file items, its icon and the padding of its `button` variant, its `area` variant keeps `p-4` (`base` slot). InputDate and InputTime read the scale's padding and icon size, with gaps of their own that `--ui-control-gap-<size>` doesn't set, like PinInput's `gap-1.5` (retune those in the component's app config), NavigationMenu and Breadcrumb read its `md` values, and the PinInput and Calendar cells are as tall as a control of their size. The Calendar text keeps `text-*` classes on `cell`, `headCell` and `headingLabel`, retune it in the `calendar` app config. The other components keep their own values, retune a size in their app config: the slot is `base` on Badge and `root` on Checkbox, RadioGroup and Stepper:
 
-`badge`, `pinInput`, `inputDate`, `inputTime`, `checkbox`, `radioGroup`, `navigationMenu`, `calendar`, `stepper`. Retune the ones the app uses.
+`badge`, `checkbox`, `radioGroup`, `stepper`. Retune the ones the app uses.
 
-The MCP `get-component-theme` tool lists the variables a component sets. Without it, read `node_modules/@nuxt/ui/dist/runtime/theme/<name>.js`. `--ui-control-size` (Calendar cells, Stepper indicators, the room around Timeline indicators) and `--ui-control-thickness` (Slider, Progress, ProgressGroup, Separator) are set per size the same way, on `root`: `calendar`, `stepper`, `timeline`, `slider`, `progress`, `progressGroup`, `separator`.
+The MCP `get-component-theme` tool lists the variables a component sets. Without it, read `node_modules/@nuxt/ui/dist/runtime/theme/<name>.js`. `--ui-control-size` (Calendar cells, Stepper indicators, the room around Timeline indicators) and `--ui-control-thickness` (Slider, Progress, ProgressGroup, Separator) are set per size the same way, on `root`: `calendar`, `stepper`, `timeline`, `slider`, `progress`, `progressGroup`, `separator`. The thickness of every size comes from `--ui-control-thickness-<size>` on `:root`, `1px`, `2px`, `4px`, `6px` and `8px` from `xs` to `xl`.
 
 ## Names an added color can't take
 

@@ -25,10 +25,10 @@ export default defineTheme({
     itemTrailingKbds: 'hidden lg:inline-flex items-center shrink-0',
     itemWrapper: 'flex-1 flex flex-col text-start min-w-0',
     itemLabel: 'truncate space-x-1 text-faint',
-    itemLabelBase: 'text-strong [&>mark]:text-primary [&>mark]:bg-primary/15',
+    itemLabelBase: 'text-strong [--ui-accent:var(--ui-primary)] [&>mark]:text-accent [&>mark]:bg-accent-soft',
     itemLabelPrefix: 'text-default',
-    itemLabelSuffix: 'text-faint [&>mark]:text-primary [&>mark]:bg-primary/15',
-    itemDescription: 'truncate text-muted [&>mark]:text-primary [&>mark]:bg-primary/15'
+    itemLabelSuffix: 'text-faint [--ui-accent:var(--ui-primary)] [&>mark]:text-accent [&>mark]:bg-accent-soft',
+    itemDescription: 'truncate text-muted [--ui-accent:var(--ui-primary)] [&>mark]:text-accent [&>mark]:bg-accent-soft'
   },
   variants: {
     virtualize: {
@@ -94,7 +94,7 @@ export default defineTheme({
         itemTrailing: 'gap-(--ui-control-gap)',
         itemTrailingIcon: 'size-(--ui-control-icon-size)',
         itemTrailingHighlightedIcon: 'size-(--ui-control-icon-size)',
-        itemTrailingKbds: 'gap-0.5'
+        itemTrailingKbds: 'gap-1'
       },
       xl: {
         content: '[--ui-control-py:var(--ui-control-py-xl)] [--ui-control-gap:var(--ui-control-gap-xl)] [--ui-control-icon-size:var(--ui-control-icon-size-xl)]',
@@ -108,7 +108,7 @@ export default defineTheme({
         itemTrailing: 'gap-(--ui-control-gap)',
         itemTrailingIcon: 'size-(--ui-control-icon-size)',
         itemTrailingHighlightedIcon: 'size-(--ui-control-icon-size)',
-        itemTrailingKbds: 'gap-0.5'
+        itemTrailingKbds: 'gap-1'
       }
     },
     active: {
