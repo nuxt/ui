@@ -5,6 +5,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import { flushPromises } from '@vue/test-utils'
 import NumberInput from '../../src/runtime/components/NumberInput.vue'
+import { createNumberInputController } from '../../src/runtime/composables/createNumberInputController'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
 import theme from '#build/ui/number-input'
@@ -33,11 +34,16 @@ describe('NumberInput', () => {
     ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true } }]),
     ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral' } }]),
     ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true } }]),
+    ['with min and max', { props: { min: 0, max: 10, defaultValue: 10 } }],
+    ['with readOnly', { props: { readOnly: true, defaultValue: 5 } }],
+    ['with format', { props: { defaultValue: 0.25, format: { style: 'percent' } } }],
+    ['with locale', { props: { defaultValue: 1234.5, locale: 'de-DE' } }],
+    ['with incrementDisabled', { props: { incrementDisabled: true } }],
+    ['with increment button props', { props: { increment: { color: 'primary', variant: 'soft' } } }],
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
     ['with .optional modifier', { props: { modelModifiers: { optional: true } } }, { input: '', expected: undefined }],
-    ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'absolute' } }],
-    ['with ui', { props: { ui: { base: 'rounded-full' } } }],
+    ['with ui', { props: { ui: { root: 'w-full', group: 'rounded-full', control: 'font-mono', increment: 'rounded-full' } } }],
     // Slots
     ['with increment slot', { slots: { increment: () => '+' } }],
     ['with decrement slot', { slots: { decrement: () => '-' } }],
@@ -46,24 +52,102 @@ describe('NumberInput', () => {
     ['with leading and trailing slots vertical', { props: { orientation: 'vertical' }, slots: { leading: () => '$', trailing: () => 'px' } }]
   ])
 
-  it.each(['increment', 'decrement'])('starts from startingValue on the first %s of an empty field', async (slot) => {
-    const wrapper = await mountSuspended(NumberInput, { props: { startingValue: 18 } })
-
-    const button = wrapper.find(`[data-slot="number-input-${slot}"] button`)
+  const control = (wrapper: { find: (selector: string) => any }) => wrapper.find('[data-slot="number-input-control"]')
+  const press = async (button: any) => {
     await button.trigger('pointerdown', { button: 0, pointerType: 'mouse' })
     await button.trigger('pointerup', { button: 0, pointerType: 'mouse' })
+    await flushPromises()
+  }
 
-    expect(wrapper.emitted('update:modelValue')).toEqual([[18]])
+  it('renders the parts of UI SDK', async () => {
+    const wrapper = await mountSuspended(NumberInput, { props: { name: 'amount', defaultValue: 5 } })
+
+    expect(wrapper.find('[data-slot="number-input"] > [data-slot="number-input-group"][role="group"]').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="number-input"] > [data-slot="number-input-hidden-input"]').attributes()).toMatchObject({ type: 'hidden', name: 'amount', value: '5' })
+    expect(control(wrapper).attributes('id')).toBe(wrapper.find('[data-slot="number-input-increment"]').attributes('aria-controls'))
   })
 
-  it('keeps an out of range typed value with allowInvalid', async () => {
-    const wrapper = await mountSuspended(NumberInput, { props: { max: 10, allowInvalid: true } })
+  it.each([['increment', 6], ['decrement', 4]] as const)('steps with the %s button', async (step, expected) => {
+    // The release that commits the value is listened to on the document
+    const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 5 }, attachTo: document.body })
 
-    const input = wrapper.find('input')
-    await input.setValue('15')
-    await input.trigger('blur')
+    await press(wrapper.find(`[data-slot="number-input-${step}"]`))
+    expect(wrapper.emitted('update:modelValue')).toEqual([[expected]])
+    expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ reason: `${step}-press` })
+    expect(wrapper.emitted('valueCommit')).toHaveLength(1)
+    expect(wrapper.emitted('change')).toHaveLength(1)
 
-    expect(wrapper.emitted('update:modelValue')).toEqual([[15]])
+    wrapper.unmount()
+  })
+
+  it('steps with the keyboard, by largeStep with Shift', async () => {
+    const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 4, step: 2, largeStep: 10 } })
+
+    await control(wrapper).trigger('keydown', { key: 'ArrowUp' })
+    await control(wrapper).trigger('keydown', { key: 'ArrowUp', shiftKey: true })
+    await control(wrapper).trigger('keydown', { key: 'ArrowDown' })
+    expect(wrapper.emitted('update:modelValue')).toEqual([[6], [16], [14]])
+  })
+
+  it('disables the button at a bound', async () => {
+    const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 10, max: 10 } })
+    const increment = wrapper.find('[data-slot="number-input-increment"]')
+
+    expect(increment.attributes()).toMatchObject({ 'data-at-bound': '', 'disabled': '' })
+    await press(increment)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('formats the value with format and locale', async () => {
+    const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 1234.5, format: { style: 'currency', currency: 'EUR' }, locale: 'de-DE' } })
+
+    expect((control(wrapper).element as HTMLInputElement).value.replace(/\s/g, ' ')).toBe('1.234,50 €')
+  })
+
+  it('steps on the wheel only with wheel', async () => {
+    const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 5 }, attachTo: document.body })
+    ;(control(wrapper).element as HTMLInputElement).focus()
+    await control(wrapper).trigger('wheel', { deltaY: -100 })
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    wrapper.unmount()
+
+    const wheel = await mountSuspended(NumberInput, { props: { defaultValue: 5, wheel: true }, attachTo: document.body })
+    ;(control(wheel).element as HTMLInputElement).focus()
+    await control(wheel).trigger('wheel', { deltaY: -100 })
+    expect(wheel.emitted('update:modelValue')).toEqual([[6]])
+    wheel.unmount()
+  })
+
+  it('keeps its value when the change is canceled', async () => {
+    const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 5, onValueChange: (_: number | null, details: { cancel: () => void }) => details.cancel() } })
+
+    await press(wrapper.find('[data-slot="number-input-increment"]'))
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect((control(wrapper).element as HTMLInputElement).value).toBe('5')
+  })
+
+  it('is stepped from a controller', async () => {
+    const controller = createNumberInputController()
+    const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 5, largeStep: 10, controller } })
+
+    controller.increment({ large: true })
+    await flushPromises()
+    expect(controller.getValue()).toBe(15)
+    controller.setValue(2)
+    await flushPromises()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[15], [2]])
+    expect(wrapper.vm.controller).toBe(controller)
+  })
+
+  it('passes the state of the button to the step slots', async () => {
+    const wrapper = await mountSuspended(NumberInput, {
+      props: { defaultValue: 10, max: 10 },
+      slots: { increment: ({ atBound }: any) => `at bound: ${atBound}` }
+    })
+    const increment = wrapper.find('[data-slot="number-input-increment"]')
+
+    expect(increment.element.tagName).toBe('BUTTON')
+    expect(increment.text()).toBe('at bound: true')
   })
 
   it('passes accessibility tests', async () => {
@@ -80,90 +164,33 @@ describe('NumberInput', () => {
   })
 
   describe('emits', () => {
-    test('update:modelValue event', async () => {
+    test('update:modelValue event as a typed number becomes valid', async () => {
       const wrapper = await mountSuspended(NumberInput)
-      const input = wrapper.findComponent({ name: 'NumberFieldRoot' })
-      await input.setValue(1)
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[1]] })
-      expect(1).toBe(1)
+      await control(wrapper).setValue('12')
+      expect(wrapper.emitted('update:modelValue')).toEqual([[12]])
+      expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ reason: 'input-change' })
+      expect(wrapper.emitted('change')).toBeUndefined()
     })
 
-    test('increments uncontrolled defaultValue without v-model', async () => {
-      const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 5 }, attachTo: document.body })
-      const increment = wrapper.find('[data-slot="number-input-increment"] button')
-
-      await increment.trigger('pointerdown')
-      await increment.trigger('pointerup')
-      await wrapper.find('input').trigger('blur')
-      await flushPromises()
-
-      expect(wrapper.emitted('update:modelValue')).toEqual([[6]])
-      expect((wrapper.find('input').element as HTMLInputElement).value).toBe('6')
-
-      wrapper.unmount()
-    })
-
-    test('emits once when controlled and blurred', async () => {
-      const wrapper = await mountSuspended(NumberInput, {
-        attachTo: document.body,
-        props: {
-          'modelValue': 5,
-          'onUpdate:modelValue': (value: number | null | undefined) => wrapper.setProps({ modelValue: value })
-        }
-      })
-      const increment = wrapper.find('[data-slot="number-input-increment"] button')
-
-      await increment.trigger('pointerdown')
-      await increment.trigger('pointerup')
-      await flushPromises()
-      await wrapper.find('input').trigger('blur')
-      await flushPromises()
-
-      expect(wrapper.emitted('update:modelValue')).toEqual([[6]])
-      expect(wrapper.emitted('change')).toHaveLength(1)
-
-      wrapper.unmount()
-    })
-
-    test('emits undefined once when cleared with .optional modifier', async () => {
-      const wrapper = await mountSuspended(NumberInput, {
-        props: {
-          'modelValue': 5,
-          'modelModifiers': { optional: true },
-          'onUpdate:modelValue': (value: number | null | undefined) => wrapper.setProps({ modelValue: value })
-        }
-      })
-      const input = wrapper.find('input')
-
-      await input.setValue('')
-      await input.trigger('blur')
-      await flushPromises()
-      await input.trigger('blur')
-      await flushPromises()
-
-      expect(wrapper.emitted('update:modelValue')).toEqual([[undefined]])
-    })
-
-    test('does not emit when blurred with a null modelValue', async () => {
-      const wrapper = await mountSuspended(NumberInput, { props: { modelValue: null } })
-
-      await wrapper.find('input').trigger('blur')
-      await flushPromises()
-
-      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    })
-
-    test('change event', async () => {
+    test('change event on commit', async () => {
       const wrapper = await mountSuspended(NumberInput)
-      const input = wrapper.findComponent({ name: 'NumberFieldRoot' })
-      await input.setValue(1)
+      await control(wrapper).setValue('12')
+      await control(wrapper).trigger('keydown', { key: 'Enter' })
+      expect(wrapper.emitted('valueCommit')).toHaveLength(1)
       expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
+    })
+
+    test('emits undefined when cleared with .optional modifier', async () => {
+      const wrapper = await mountSuspended(NumberInput, { props: { defaultValue: 5, modelModifiers: { optional: true } } })
+
+      await control(wrapper).setValue('')
+      await flushPromises()
+      expect(wrapper.emitted('update:modelValue')).toEqual([[undefined]])
     })
 
     test('blur event', async () => {
       const wrapper = await mountSuspended(NumberInput)
-      const input = wrapper.findComponent({ name: 'NumberFieldInput' })
-      await input.trigger('blur')
+      await control(wrapper).trigger('blur')
       expect(wrapper.emitted()).toMatchObject({ blur: [[{ type: 'blur' }]] })
     })
   })
@@ -187,23 +214,21 @@ describe('NumberInput', () => {
         </UField>
         `
       })
-      const input = wrapper.findComponent({ name: 'NumberFieldRoot' })
       return {
         wrapper,
-        input
+        input: wrapper.find('#input')
       }
     }
 
     test('validate on blur works', async () => {
       const { input, wrapper } = await createForm(['blur'])
-      const inputDom = wrapper.find('#input')
 
-      await inputDom.trigger('blur')
+      await input.trigger('blur')
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.setValue(1)
-      await inputDom.trigger('blur')
+      await input.setValue('1')
+      await input.trigger('blur')
       await flushPromises()
       expect(wrapper.html()).not.toContain('Error message')
     })
@@ -211,11 +236,13 @@ describe('NumberInput', () => {
     test('validate on change works', async () => {
       const { input, wrapper } = await createForm(['change'])
 
-      await input.setValue(2)
+      await input.setValue('2')
+      await input.trigger('keydown', { key: 'Enter' })
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.setValue(1)
+      await input.setValue('1')
+      await input.trigger('keydown', { key: 'Enter' })
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })
@@ -223,11 +250,11 @@ describe('NumberInput', () => {
     test('validate on input works', async () => {
       const { input, wrapper } = await createForm(['input'])
 
-      await input.setValue(10)
+      await input.setValue('10')
       await flushPromises()
       expect(wrapper.html()).toContain('Error message')
 
-      await input.setValue(1)
+      await input.setValue('1')
       await flushPromises()
       expect(wrapper.html()).not.toContain('Error message')
     })

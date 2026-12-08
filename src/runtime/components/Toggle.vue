@@ -1,6 +1,7 @@
 <script lang="ts">
-import type { ToggleProps as RekaToggleProps } from 'reka-ui'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { ToggleOptions, TogglePressedChangeReason } from '@ui-sdk/vue/toggle'
 import theme from '../theme/toggle'
 import type { ButtonProps, ButtonSlots } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -8,8 +9,10 @@ import type { ComponentConfig } from '../types/tv'
 
 type Toggle = ComponentConfig<typeof theme, AppConfig, 'toggle'>
 
-export interface ToggleProps extends Omit<ButtonProps, Exclude<LinkPropsKeys, 'activeClass' | 'inactiveClass'> | 'type' | 'loadingAuto' | 'color' | 'variant' | 'activeColor' | 'activeVariant'>, Pick<RekaToggleProps, 'defaultValue' | 'modelValue' | 'name' | 'required'> {
+export interface ToggleProps extends Omit<ToggleOptions, 'pressed' | 'onPressedChange'>, Omit<ButtonProps, Exclude<LinkPropsKeys, 'activeClass' | 'inactiveClass'> | 'type' | 'loadingAuto' | 'focusableWhenDisabled' | 'debug' | 'color' | 'variant' | 'activeColor' | 'activeVariant'> {
   id?: string
+  /** Whether it's pressed. Can be bound with `v-model`. */
+  modelValue?: boolean
   /**
    * @defaultValue 'neutral'
    */
@@ -32,6 +35,7 @@ export interface ToggleProps extends Omit<ButtonProps, Exclude<LinkPropsKeys, 'a
 
 export interface ToggleEmits {
   'update:modelValue': [value: boolean]
+  'pressedChange': [value: boolean, details: ChangeDetails<TogglePressedChangeReason>]
   'change': [event: Event]
 }
 
@@ -39,8 +43,8 @@ export interface ToggleSlots extends ButtonSlots {}
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { Toggle } from 'reka-ui'
+import { computed, mergeProps } from 'vue'
+import { Toggle as ToggleRoot, createToggleController } from '@ui-sdk/vue/toggle'
 import { reactiveOmit } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -54,8 +58,7 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<ToggleProps>(), {
   variant: 'ghost',
   activeColor: 'primary',
-  activeVariant: 'soft',
-  modelValue: undefined
+  activeVariant: 'soft'
 })
 const emits = defineEmits<ToggleEmits>()
 const slots = defineSlots<ToggleSlots>()
@@ -64,10 +67,13 @@ const props = useComponentProps('toggle', _props, theme)
 
 const overrides = useComponentOverrides((ui: Toggle['AppConfig']['ui']) => ui.toggle)
 
-const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'required'], emits)
-const buttonProps = useForwardProps(reactiveOmit(props, 'id', 'modelValue', 'defaultValue', 'disabled', 'name', 'required', 'color', 'size', 'class'))
+const rootProps = useForwardProps(props, ['defaultPressed', 'value', 'focusableWhenDisabled', 'debug'])
+const buttonProps = useForwardProps(reactiveOmit(props, 'id', 'modelValue', 'defaultPressed', 'value', 'disabled', 'focusableWhenDisabled', 'controller', 'debug', 'color', 'size', 'class'))
 
-const { id, name, size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, ariaAttrs, emitFormChange, emitFormInput } = useFormField<ToggleProps>(_props)
+const { id, size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, ariaAttrs, emitFormChange, emitFormInput } = useFormField<ToggleProps>(_props)
+
+// The caller's controller or our own, exposed to press the toggle from a template ref
+const controller = props.controller ?? createToggleController()
 
 // The `neutral` default lives here rather than in `withDefaults`, so `useFormField` doesn't return it over `<UTheme :props>`
 // eslint-disable-next-line vue/no-dupe-keys
@@ -81,36 +87,47 @@ const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 const ui = computed(() => tv(theme, overrides.value)())
 
-function onUpdate(value: boolean) {
+function onPressedChange(value: boolean, details: ChangeDetails<TogglePressedChangeReason>) {
+  emits('pressedChange', value, details)
+  if (details.canceled) {
+    return
+  }
+
+  emits('update:modelValue', value)
+
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
+  emits('change', new Event('change', { target: { value } }))
   emitFormChange()
   emitFormInput()
 }
+
+defineExpose({
+  /** The controller of the toggle: `isPressed()`, `setPressed(pressed)`, `toggle()` and `focus()`. */
+  controller
+})
 </script>
 
 <template>
-  <Toggle
-    v-slot="{ pressed }"
+  <ToggleRoot
     v-bind="rootProps"
-    :name="name"
+    :pressed="props.modelValue"
     :disabled="disabled"
-    as-child
-    @update:model-value="onUpdate"
+    :controller="controller"
+    @pressed-change="onPressedChange"
   >
-    <UButton
-      :id="id"
-      data-slot="toggle"
-      v-bind="{ ...buttonProps, ...ariaAttrs, ...$attrs }"
-      :color="color"
-      :size="size"
-      :active="pressed"
-      :class="ui.base({ class: props.class })"
-    >
-      <template v-for="(_, slotName) in slots" #[slotName]="slotData">
-        <slot :name="slotName" v-bind="slotData" />
-      </template>
-    </UButton>
-  </Toggle>
+    <template #render="{ props: part, state }">
+      <UButton
+        :id="id"
+        v-bind="mergeProps(buttonProps, ariaAttrs ?? {}, $attrs, part)"
+        :color="color"
+        :size="size"
+        :active="state.pressed"
+        :class="ui.root({ class: props.class })"
+      >
+        <template v-for="(_, slotName) in slots" #[slotName]="slotData">
+          <slot :name="slotName" v-bind="slotData" />
+        </template>
+      </UButton>
+    </template>
+  </ToggleRoot>
 </template>

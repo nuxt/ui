@@ -1,7 +1,8 @@
 <script lang="ts">
-import type { NumberFieldRootProps } from 'reka-ui'
-import type { VNode } from 'vue'
+import type { PropType, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails, CommitDetails } from '@ui-sdk/core'
+import type { NumberInputOptions, NumberInputValueChangeReason } from '@ui-sdk/vue/number-input'
 import theme from '../theme/number-input'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
@@ -12,18 +13,14 @@ import type { ComponentConfig } from '../types/tv'
 
 type NumberInput = ComponentConfig<typeof theme, AppConfig, 'numberInput'>
 
-type InputNumberValue = number | null
+type NumberInputValue = number | null
 
-type ApplyModifiers<T extends InputNumberValue, Mod extends Pick<ModelModifiers, 'optional'>>
+type ApplyModifiers<T extends NumberInputValue, Mod extends Pick<ModelModifiers, 'optional'>>
   = | T
     | (Mod extends { optional: true } ? undefined : never)
 
-export interface NumberInputProps<T extends InputNumberValue = InputNumberValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>> extends Pick<NumberFieldRootProps, | 'min' | 'max' | 'step' | 'stepSnapping' | 'startingValue' | 'allowInvalid' | 'disabled' | 'required' | 'id' | 'name' | 'formatOptions' | 'disableWheelChange' | 'invertWheelChange' | 'readonly' | 'focusOnChange' | 'locale'>, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'min' | 'max' | 'readonly' | 'required' | 'step' | 'name' | 'placeholder' | 'type' | 'autofocus' | 'maxlength' | 'minlength' | 'pattern' | 'size'> {
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
+export interface NumberInputProps<T extends NumberInputValue = NumberInputValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>> extends Omit<NumberInputOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit'>, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'min' | 'max' | 'readonly' | 'required' | 'step' | 'name' | 'form' | 'placeholder' | 'type' | 'autofocus' | 'maxlength' | 'minlength' | 'pattern' | 'size'> {
+  id?: string
   /** The placeholder text when the input is empty. */
   placeholder?: string
   color?: NumberInput['variants']['color']
@@ -64,36 +61,44 @@ export interface NumberInputProps<T extends InputNumberValue = InputNumberValue,
   decrementDisabled?: boolean
   autofocus?: boolean
   autofocusDelay?: number
-  defaultValue?: NonNullable<T>
+  /** The value at first, when uncontrolled. A form reset returns to it. */
+  defaultValue?: T
+  /** The value, or `null` for an empty field. Can be bound with `v-model`. */
   modelValue?: ApplyModifiers<T, Mod>
   modelModifiers?: Mod
   class?: any
   ui?: NumberInput['slots']
 }
 
-export interface NumberInputEmits<T extends InputNumberValue = InputNumberValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>> {
+export interface NumberInputEmits<T extends NumberInputValue = NumberInputValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>> {
   'update:modelValue': [value: ApplyModifiers<T, Mod>]
+  'valueChange': [value: NumberInputValue, details: ChangeDetails<NumberInputValueChangeReason>]
+  'valueCommit': [value: NumberInputValue, details: CommitDetails<NumberInputValueChangeReason>]
   'blur': [event: FocusEvent]
   'change': [event: Event]
 }
 
+type StepSlotProps = (props: { atBound: boolean, disabled: boolean }) => VNode[]
+
 export interface NumberInputSlots {
   leading?(props: { ui: NumberInput['ui'] }): VNode[]
   trailing?(props: { ui: NumberInput['ui'] }): VNode[]
-  increment?(props?: {}): VNode[]
-  decrement?(props?: {}): VNode[]
+  increment?: StepSlotProps
+  decrement?: StepSlotProps
 }
 </script>
 
-<script setup lang="ts" generic="T extends InputNumberValue = InputNumberValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>">
-import { onMounted, onScopeDispose, computed, useTemplateRef, toRef } from 'vue'
-import { NumberFieldRoot, NumberFieldInput, NumberFieldDecrement, NumberFieldIncrement } from 'reka-ui'
+<script setup lang="ts" generic="T extends NumberInputValue = NumberInputValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>">
+import { Comment, Fragment, Text, onMounted, onScopeDispose, computed, useTemplateRef, toRef } from 'vue'
+import { NumberInput as NumberInputRoot, NumberInputGroup, NumberInputControl, NumberInputDecrement, NumberInputIncrement, createNumberInputController } from '@ui-sdk/vue/number-input'
+import { createReusableTemplate } from '@vueuse/core'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { isFieldClick } from '../utils/field'
+import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 
@@ -110,15 +115,18 @@ const slots = defineSlots<NumberInputSlots>()
 
 const props = useComponentProps<NumberInputProps<T, Mod>>('numberInput', _props, theme)
 
-const { t } = useLocale()
+const { t, code } = useLocale()
 const appConfig = useThemeConfig() as NumberInput['AppConfig']
 const overrides = useComponentOverrides((ui: NumberInput['AppConfig']['ui']) => ui.numberInput)
 
-const rootProps = useForwardProps(props, ['as', 'stepSnapping', 'startingValue', 'allowInvalid', 'formatOptions', 'disableWheelChange', 'invertWheelChange', 'required', 'readonly', 'focusOnChange', 'locale'])
+const rootProps = useForwardProps(props, ['min', 'max', 'step', 'largeStep', 'smallStep', 'format', 'wheel', 'readOnly', 'required', 'form', 'debug'])
 
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, id, color: formFieldColor, size: formFieldSize, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<NumberInputProps<T, Mod>>(_props)
 
 const { orientation, size: fieldGroupSize } = useFieldGroup<NumberInputProps<T, Mod>>(_props)
+
+// The caller's controller or our own, exposed to step the value from a template ref
+const controller = props.controller ?? createNumberInputController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -149,26 +157,38 @@ const incrementIcon = computed(() => props.incrementIcon || (props.orientation =
 // eslint-disable-next-line vue/no-dupe-keys
 const decrementIcon = computed(() => props.decrementIcon || (props.orientation === 'horizontal' ? appConfig.ui.icons.minus : appConfig.ui.icons.chevronDown))
 
-const inputRef = useTemplateRef('inputRef')
+const steps = computed(() => ({
+  increment: { part: NumberInputIncrement, icon: incrementIcon.value, label: t('numberInput.increment'), disabled: props.incrementDisabled, button: props.increment },
+  decrement: { part: NumberInputDecrement, icon: decrementIcon.value, label: t('numberInput.decrement'), disabled: props.decrementDisabled, button: props.decrement }
+}))
 
-function onUpdate(value: ApplyModifiers<T, Mod> | undefined) {
-  if (props.modelModifiers?.optional) {
-    value = value ?? undefined
-  }
+function hasElement(nodes: VNode[] | undefined): boolean {
+  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
+}
 
-  // In controlled mode reka emits on every write, even when nothing changed (blur, Enter, stepping at a bound).
-  if (value === props.modelValue || (value == null && props.modelValue == null)) {
+type Step = 'increment' | 'decrement'
+
+const [DefineStep, ReuseStep] = createReusableTemplate<{ name: Step }>({ props: { name: String as PropType<Step> } })
+
+const inputRef = useTemplateRef<{ $el: HTMLInputElement }>('inputRef')
+
+function onValueChange(value: NumberInputValue, details: ChangeDetails<NumberInputValueChangeReason>) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
     return
   }
 
-  emits('update:modelValue', value as ApplyModifiers<T, Mod>)
+  emits('update:modelValue', (props.modelModifiers?.optional ? value ?? undefined : value) as ApplyModifiers<T, Mod>)
+  emitFormInput()
+}
+
+// A change is committed once the interaction ends: typing on Enter or blur, a step when the key or the button is released
+function onValueCommit(value: NumberInputValue, details: CommitDetails<NumberInputValueChangeReason>) {
+  emits('valueCommit', value, details)
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
-
+  emits('change', new Event('change', { target: { value } }))
   emitFormChange()
-  emitFormInput()
 }
 
 function onBlur(event: FocusEvent) {
@@ -178,15 +198,15 @@ function onBlur(event: FocusEvent) {
 
 // The box looks like the input, so a click on plain leading or trailing content
 // goes to the input. A control in there keeps its own click.
-function onRootClick(event: MouseEvent) {
+function onGroupClick(event: MouseEvent) {
   if (isFieldClick(event)) {
-    inputRef.value?.$el?.focus()
+    controller.focus()
   }
 }
 
 function autoFocus() {
   if (props.autofocus) {
-    inputRef.value?.$el?.focus()
+    controller.focus()
   }
 }
 
@@ -201,74 +221,68 @@ onMounted(() => {
 onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
 defineExpose({
-  inputRef: toRef(() => inputRef.value?.$el as HTMLInputElement)
+  inputRef: toRef(() => inputRef.value?.$el),
+  /** The controller of the input: `getValue()`, `setValue(value)`, `increment()`, `decrement()` and `focus()`. */
+  controller
 })
 </script>
 
 <template>
-  <NumberFieldRoot
+  <DefineStep v-slot="{ name }">
+    <component :is="steps[name].part" v-if="!!steps[name].button" :disabled="steps[name].disabled || (typeof steps[name].button === 'object' && steps[name].button.disabled) || undefined">
+      <template #render="{ props: part, state }">
+        <component :is="hasElement(slots[name]({ atBound: state.atBound, disabled: state.disabled })) ? Slot : 'button'" v-if="slots[name]" v-bind="part" :class="ui[name]({ class: props.ui?.[name] })">
+          <slot :name="name" :at-bound="state.atBound" :disabled="state.disabled" />
+        </component>
+        <UButton
+          v-else
+          :icon="steps[name].icon"
+          color="neutral"
+          variant="ghost"
+          :size="size"
+          :aria-label="steps[name].label"
+          v-bind="{ ...(typeof steps[name].button === 'object' ? steps[name].button : {}), ...part }"
+          :class="ui[name]({ class: [props.ui?.[name], typeof steps[name].button === 'object' && steps[name].button.class] })"
+        />
+      </template>
+    </component>
+  </DefineStep>
+
+  <NumberInputRoot
     v-bind="rootProps"
-    :id="id"
+    :value="props.modelValue"
     :default-value="props.defaultValue"
-    :model-value="props.modelValue"
-    :min="props.min"
-    :max="props.max"
-    :step="props.step"
-    :data-slot="($attrs['data-slot'] as string | undefined) ?? 'number-input'"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :locale="props.locale ?? code"
     :name="name"
     :disabled="disabled"
-    @update:model-value="(val) => onUpdate(val as ApplyModifiers<T, Mod>)"
-    @click="onRootClick"
+    :controller="controller"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    @value-change="onValueChange"
+    @value-commit="onValueCommit"
   >
-    <NumberFieldInput
-      ref="inputRef"
-      :aria-roledescription="t('numberInput.roledescription')"
-      v-bind="{ ...$attrs, ...ariaAttrs }"
-      :placeholder="props.placeholder"
-      :required="props.required"
-      data-slot="number-input-base"
-      :class="ui.base({ class: props.ui?.base })"
-      @blur="onBlur"
-      @focus="emitFormFocus"
-    />
+    <NumberInputGroup :class="ui.group({ class: props.ui?.group })" @click="onGroupClick">
+      <ReuseStep name="decrement" />
 
-    <span v-if="!!slots.trailing" data-slot="number-input-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
-      <slot name="trailing" :ui="ui" />
-    </span>
+      <NumberInputControl
+        :id="id"
+        ref="inputRef"
+        :aria-roledescription="t('numberInput.roledescription')"
+        v-bind="{ ...$attrs, ...ariaAttrs }"
+        :placeholder="props.placeholder"
+        :class="ui.control({ class: props.ui?.control })"
+        @blur="onBlur"
+        @focus="emitFormFocus"
+      />
 
-    <div v-if="!!props.increment" data-slot="number-input-increment" :class="ui.increment({ class: props.ui?.increment })">
-      <NumberFieldIncrement as-child :disabled="disabled || props.incrementDisabled">
-        <slot name="increment">
-          <UButton
-            :icon="incrementIcon"
-            color="neutral"
-            :size="size"
-            variant="ghost"
-            :aria-label="t('numberInput.increment')"
-            v-bind="typeof props.increment === 'object' ? props.increment : undefined"
-          />
-        </slot>
-      </NumberFieldIncrement>
-    </div>
+      <span v-if="!!slots.trailing" data-slot="number-input-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
+        <slot name="trailing" :ui="ui" />
+      </span>
 
-    <div v-if="!!props.decrement" data-slot="number-input-decrement" :class="ui.decrement({ class: props.ui?.decrement })">
-      <NumberFieldDecrement as-child :disabled="disabled || props.decrementDisabled">
-        <slot name="decrement">
-          <UButton
-            :icon="decrementIcon"
-            color="neutral"
-            :size="size"
-            variant="ghost"
-            :aria-label="t('numberInput.decrement')"
-            v-bind="typeof props.decrement === 'object' ? props.decrement : undefined"
-          />
-        </slot>
-      </NumberFieldDecrement>
-    </div>
+      <ReuseStep name="increment" />
 
-    <span v-if="!!slots.leading" data-slot="number-input-leading" :class="ui.leading({ class: props.ui?.leading })">
-      <slot name="leading" :ui="ui" />
-    </span>
-  </NumberFieldRoot>
+      <span v-if="!!slots.leading" data-slot="number-input-leading" :class="ui.leading({ class: props.ui?.leading })">
+        <slot name="leading" :ui="ui" />
+      </span>
+    </NumberInputGroup>
+  </NumberInputRoot>
 </template>

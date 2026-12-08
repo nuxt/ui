@@ -13,9 +13,9 @@ const bold = ref(true)
     </div>
 
     <div class="flex items-center gap-2">
-      <UToggle label="Bold" icon="i-lucide-bold" :default-value="true" />
-      <UToggle label="Outline" variant="outline" active-variant="subtle" :default-value="true" />
-      <UToggle label="Solid" active-color="neutral" active-variant="solid" :default-value="true" />
+      <UToggle label="Bold" icon="i-lucide-bold" default-pressed />
+      <UToggle label="Outline" variant="outline" active-variant="subtle" default-pressed />
+      <UToggle label="Solid" active-color="neutral" active-variant="solid" default-pressed />
     </div>
   </div>
 </template>
