@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterAll, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { nextTick } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import type { DateValue } from '@internationalized/date'
 import { CalendarDate } from '@internationalized/date'
 import { renderEach } from '../component-render'
 import Calendar from '../../src/runtime/components/Calendar.vue'
@@ -83,6 +84,95 @@ describe('Calendar', () => {
 
       await wrapper.setValue(date)
       expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[date]] })
+    })
+  })
+
+  describe('week selection', () => {
+    const placeholder = new CalendarDate(2025, 1, 1)
+    const week = { start: new CalendarDate(2024, 12, 30), end: new CalendarDate(2025, 1, 5) }
+    const day = (date: string) => `[data-reka-calendar-cell-trigger][data-value="${date}"]`
+    const selected = '[data-reka-calendar-cell-trigger][data-selected]'
+
+    test('selects all seven days across a month boundary with one click', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { placeholder, selectionMode: 'week', weekStartsOn: 1, locale: 'en-US' } })
+
+      await wrapper.get(day('2025-01-01')).trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[week]])
+      expect(wrapper.findAll(selected).map(cell => cell.attributes('data-value'))).toEqual([
+        '2024-12-30', '2024-12-31', '2025-01-01', '2025-01-02', '2025-01-03', '2025-01-04', '2025-01-05'
+      ])
+      expect(wrapper.get('[data-slot="heading"]').text()).toBe('January 2025')
+      expect(wrapper.findAll('[role="gridcell"][aria-selected="true"]')).toHaveLength(7)
+      expect(await axe(wrapper.element)).toHaveNoViolations()
+
+      await wrapper.get(day('2025-01-02')).trigger('click')
+      expect(wrapper.emitted('update:modelValue')).toEqual([[week]])
+    })
+
+    test.each([
+      ['Enter', 'en-US', { start: new CalendarDate(2024, 12, 29), end: new CalendarDate(2025, 1, 4) }],
+      [' ', 'en-GB', week]
+    ] as const)('selects a week with %j in %s', async (key, locale, expectedWeek) => {
+      const wrapper = await mountSuspended(Calendar, { props: { placeholder, selectionMode: 'week', locale }, attachTo: document.body })
+
+      const target = wrapper.get(day('2025-01-01'))
+      ;(target.element as HTMLElement).focus()
+      await target.trigger('keydown', { key })
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[expectedWeek]])
+      expect(wrapper.findAll(selected)).toHaveLength(7)
+
+      await target.trigger('keydown', { key: 'ArrowDown' })
+      await nextTick()
+      expect(document.activeElement).toBe(wrapper.get(day('2025-01-08')).element)
+      expect(wrapper.emitted('update:modelValue')).toEqual([[expectedWeek]])
+
+      wrapper.unmount()
+    })
+
+    test('keeps the default week after drilling through calendar views', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { placeholder, selectionMode: 'week', weekStartsOn: 1, defaultValue: week } })
+
+      expect(wrapper.findAll(selected)).toHaveLength(7)
+      for (let i = 0; i < 3; i++) {
+        await wrapper.get('[data-slot="heading"] button').trigger('click')
+      }
+
+      expect(wrapper.findAll(selected)).toHaveLength(7)
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+
+    test('reflects controlled changes and clears the current week', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { placeholder, selectionMode: 'week', weekStartsOn: 1, modelValue: week } })
+      const nextWeek = { start: new CalendarDate(2025, 1, 6), end: new CalendarDate(2025, 1, 12) }
+
+      await wrapper.get(day('2025-01-08')).trigger('click')
+      expect(wrapper.emitted('update:modelValue')).toEqual([[nextWeek]])
+      expect(wrapper.get(day('2025-01-01')).attributes('data-selected')).toBeDefined()
+      expect(wrapper.get(day('2025-01-08')).attributes('data-selected')).toBeUndefined()
+
+      await wrapper.setProps({ modelValue: nextWeek })
+      expect(wrapper.get(day('2025-01-08')).attributes('data-selected')).toBeDefined()
+      expect(wrapper.findAll(selected)).toHaveLength(7)
+
+      await wrapper.setProps({ modelValue: null })
+      expect(wrapper.findAll(selected)).toHaveLength(0)
+    })
+
+    test.each([
+      ['the minimum date', { minValue: new CalendarDate(2025, 1, 1) }],
+      ['the maximum date', { maxValue: new CalendarDate(2025, 1, 4) }],
+      ['a limit below seven days', { maximumDays: 6 }],
+      ['a disabled date', { isDateDisabled: (date: DateValue) => date.toString() === '2025-01-02' }],
+      ['an unavailable date', { isDateUnavailable: (date: DateValue) => date.toString() === '2025-01-02' }]
+    ] as const)('blocks an entire week with %s', async (_, props) => {
+      const wrapper = await mountSuspended(Calendar, { props: { ...props, placeholder, selectionMode: 'week', weekStartsOn: 1 } })
+      const target = wrapper.get(day('2025-01-01'))
+
+      expect(target.attributes('aria-disabled')).toBe('true')
+      await target.trigger('click')
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     })
   })
 

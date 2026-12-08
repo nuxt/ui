@@ -1,9 +1,9 @@
 <script lang="ts">
 import type { CalendarRootProps, CalendarRootEmits, RangeCalendarRootProps, RangeCalendarRootEmits, MonthPickerRootProps, YearPickerRootProps, DateRange, CalendarCellTriggerProps } from 'reka-ui'
-import { getWeekNumber } from 'reka-ui/date'
+import { getLastFirstDayOfWeek, getWeekNumber, getWeekStartsOn } from 'reka-ui/date'
 import type { Component, ComponentPublicInstance, ComputedRef, VNode } from 'vue'
 import type { DateValue } from '@internationalized/date'
-import { getLocalTimeZone, today } from '@internationalized/date'
+import { getLocalTimeZone, isSameDay, toCalendarDate, today } from '@internationalized/date'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/ui/calendar'
 import type { ButtonProps } from './Button.vue'
@@ -15,24 +15,24 @@ type Calendar = ComponentConfig<typeof theme, AppConfig, 'calendar'>
 
 export type CalendarType = 'date' | 'month' | 'year'
 export type CalendarView = 'day' | 'month' | 'year'
+type CalendarSelectionMode = 'day' | 'week'
 
-type CalendarDefaultValue<R extends boolean = false, M extends boolean = false> = R extends true
+type CalendarDefaultValue<R extends boolean, M extends boolean, S extends CalendarSelectionMode> = S extends 'week'
   ? DateRange
-  : M extends true
-    ? DateValue[]
-    : DateValue
-type CalendarModelValue<R extends boolean = false, M extends boolean = false> = R extends true
-  ? (DateRange | null)
-  : M extends true
-    ? (DateValue[] | undefined)
-    : (DateValue | undefined)
+  : R extends true
+    ? DateRange
+    : M extends true
+      ? DateValue[]
+      : DateValue
+type CalendarModelValue<R extends boolean, M extends boolean, S extends CalendarSelectionMode> = CalendarDefaultValue<R, M, S>
+  | (S extends 'week' ? null : R extends true ? null : undefined)
 
 type _CalendarRootProps = Omit<CalendarRootProps, 'as' | 'asChild' | 'modelValue' | 'defaultValue' | 'dir' | 'calendarLabel' | 'multiple'>
 type _RangeCalendarRootProps = Omit<RangeCalendarRootProps, 'as' | 'asChild' | 'modelValue' | 'defaultValue' | 'dir' | 'calendarLabel' | 'multiple'>
 type _MonthPickerRootProps = Pick<MonthPickerRootProps, 'isMonthDisabled' | 'isMonthUnavailable'>
 type _YearPickerRootProps = Pick<YearPickerRootProps, 'isYearDisabled' | 'isYearUnavailable' | 'yearsPerPage'>
 
-export interface CalendarProps<R extends boolean = false, M extends boolean = false> extends _RangeCalendarRootProps, _CalendarRootProps, _MonthPickerRootProps, _YearPickerRootProps {
+export interface CalendarProps<R extends boolean = false, M extends boolean = false, S extends CalendarSelectionMode = 'day'> extends _RangeCalendarRootProps, _CalendarRootProps, _MonthPickerRootProps, _YearPickerRootProps {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -113,19 +113,25 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
   range?: R & boolean
   /** Whether or not multiple dates can be selected */
   multiple?: M & boolean
+  /**
+   * Select one day or an entire week in the day calendar.
+   * Week selection returns a date range.
+   * @defaultValue 'day'
+   */
+  selectionMode?: S
   /** Show month controls */
   monthControls?: boolean
   /** Show year controls */
   yearControls?: boolean
-  defaultValue?: CalendarDefaultValue<R, M>
-  modelValue?: CalendarModelValue<R, M>
+  defaultValue?: CalendarDefaultValue<R, M, S>
+  modelValue?: CalendarModelValue<R, M, S>
   weekNumbers?: boolean
   class?: any
   ui?: Calendar['slots']
 }
 
-export interface CalendarEmits<R extends boolean = false, M extends boolean = false> extends Omit<CalendarRootEmits & RangeCalendarRootEmits, 'update:modelValue'> {
-  'update:modelValue': [value: CalendarModelValue<R, M>]
+export interface CalendarEmits<R extends boolean = false, M extends boolean = false, S extends CalendarSelectionMode = 'day'> extends Omit<CalendarRootEmits & RangeCalendarRootEmits, 'update:modelValue'> {
+  'update:modelValue': [value: CalendarModelValue<R, M, S>]
   'update:placeholder': [date: DateValue]
   'update:startValue': [date: DateValue | undefined]
   'update:validModelValue': [date: DateRange]
@@ -140,7 +146,7 @@ export interface CalendarSlots {
 }
 </script>
 
-<script setup lang="ts" generic="R extends boolean, M extends boolean">
+<script setup lang="ts" generic="R extends boolean, M extends boolean, S extends CalendarSelectionMode">
 import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { useForwardProps } from '../composables/useForwardProps'
 import { CalendarRoot, CalendarHeader, CalendarHeading, CalendarGrid, CalendarCell, CalendarHeadCell, CalendarNext, CalendarPrev, CalendarGridHead, CalendarGridBody, CalendarGridRow, CalendarCellTrigger, RangeCalendarRoot, RangeCalendarHeader, RangeCalendarHeading, RangeCalendarGrid, RangeCalendarCell, RangeCalendarHeadCell, RangeCalendarNext, RangeCalendarPrev, RangeCalendarGridHead, RangeCalendarGridBody, RangeCalendarGridRow, RangeCalendarCellTrigger, MonthPickerRoot, MonthPickerHeader, MonthPickerHeading, MonthPickerGrid, MonthPickerCell, MonthPickerNext, MonthPickerPrev, MonthPickerGridBody, MonthPickerGridRow, MonthPickerCellTrigger, MonthRangePickerRoot, MonthRangePickerHeader, MonthRangePickerHeading, MonthRangePickerGrid, MonthRangePickerCell, MonthRangePickerNext, MonthRangePickerPrev, MonthRangePickerGridBody, MonthRangePickerGridRow, MonthRangePickerCellTrigger, YearPickerRoot, YearPickerHeader, YearPickerHeading, YearPickerGrid, YearPickerCell, YearPickerNext, YearPickerPrev, YearPickerGridBody, YearPickerGridRow, YearPickerCellTrigger, YearRangePickerRoot, YearRangePickerHeader, YearRangePickerHeading, YearRangePickerGrid, YearRangePickerCell, YearRangePickerNext, YearRangePickerPrev, YearRangePickerGridBody, YearRangePickerGridRow, YearRangePickerCellTrigger } from 'reka-ui'
@@ -158,34 +164,42 @@ const MonthRangePicker = { Root: MonthRangePickerRoot, Header: MonthRangePickerH
 const YearPicker = { Root: YearPickerRoot, Header: YearPickerHeader, Heading: YearPickerHeading, Grid: YearPickerGrid, Cell: YearPickerCell, Next: YearPickerNext, Prev: YearPickerPrev, GridBody: YearPickerGridBody, GridRow: YearPickerGridRow, CellTrigger: YearPickerCellTrigger }
 const YearRangePicker = { Root: YearRangePickerRoot, Header: YearRangePickerHeader, Heading: YearRangePickerHeading, Grid: YearRangePickerGrid, Cell: YearRangePickerCell, Next: YearRangePickerNext, Prev: YearRangePickerPrev, GridBody: YearRangePickerGridBody, GridRow: YearRangePickerGridRow, CellTrigger: YearRangePickerCellTrigger }
 
-const _props = withDefaults(defineProps<CalendarProps<R, M>>(), {
+const _props = withDefaults(defineProps<CalendarProps<R, M, S>>(), {
   type: 'date',
   fixedWeeks: true,
   monthControls: true,
   yearControls: true,
   viewControl: true
 })
-const emits = defineEmits<CalendarEmits<R, M>>()
+const emits = defineEmits<CalendarEmits<R, M, S>>()
 
 defineSlots<CalendarSlots>()
 
-const props = useComponentProps<CalendarProps<R, M>>('calendar', _props)
+const props = useComponentProps<CalendarProps<R, M, S>>('calendar', _props)
 
 const { dir, t, locale } = useLocale()
 const appConfig = useAppConfig() as Calendar['AppConfig']
 
 const VIEWS: CalendarView[] = ['day', 'month', 'year']
+const DAYS_IN_WEEK = 7
 
-const minView = computed<CalendarView>(() => props.type === 'year' ? 'year' : props.type === 'month' ? 'month' : 'day')
+const isWeekSelection = computed(() => props.selectionMode === 'week')
+const minView = computed<CalendarView>(() => {
+  if (isWeekSelection.value) return 'day'
+  return props.type === 'year' ? 'year' : props.type === 'month' ? 'month' : 'day'
+})
 const maxView: CalendarView = 'year'
 
 const view = ref<CalendarView>(minView.value)
-watch(() => props.type, () => {
+watch([() => props.type, isWeekSelection], () => {
   view.value = minView.value
 })
 
 const switchable = computed(() => minView.value !== maxView)
 const isMinView = computed(() => view.value === minView.value)
+const isWeekView = computed(() => isWeekSelection.value && isMinView.value)
+const calendarLocale = computed(() => props.locale ?? locale.value.code)
+const weekStartsOn = computed(() => props.weekStartsOn ?? getWeekStartsOn(calendarLocale.value))
 
 function clampView(value: CalendarView): CalendarView {
   const min = VIEWS.indexOf(minView.value)
@@ -232,8 +246,8 @@ function resolveDateValue(value: DateValue | DateValue[] | DateRange | null | un
 
 const placeholder = shallowRef<DateValue>(
   props.placeholder
-  ?? resolveDateValue(props.modelValue as CalendarModelValue<R, M>)
-  ?? resolveDateValue(props.defaultValue as CalendarDefaultValue<R, M>)
+  ?? resolveDateValue(props.modelValue)
+  ?? resolveDateValue(props.defaultValue)
   ?? today(getLocalTimeZone())
 )
 watch(() => props.placeholder, (value) => {
@@ -253,10 +267,56 @@ watch(() => props.modelValue, (value) => {
   uncontrolledValue.value = value
 })
 
-function onSelect(value: DateValue | DateRange) {
+function getWeekDates(start: DateValue) {
+  return Array.from({ length: DAYS_IN_WEEK }, (_, index) => start.add({ days: index }))
+}
+
+function isWeekDisabled(day: DateValue) {
+  const { minValue, maxValue, maximumDays, isDateDisabled, isDateUnavailable } = props
+  if (maximumDays && maximumDays < DAYS_IN_WEEK) return true
+  if (!minValue && !maxValue && !isDateDisabled && !isDateUnavailable) return false
+
+  const start = getLastFirstDayOfWeek(day, weekStartsOn.value, calendarLocale.value)
+  return getWeekDates(start).some(date =>
+    (minValue && date.compare(minValue) < 0)
+    || (maxValue && date.compare(maxValue) > 0)
+    || isDateDisabled?.(date)
+    || isDateUnavailable?.(date)
+  )
+}
+
+let selectedWeekDay: DateValue | undefined
+const pickerModelValue = computed(() => {
+  if (!isMinView.value) return
+  if (!isWeekView.value) return props.modelValue
+
+  const value = props.modelValue === undefined ? uncontrolledValue.value : props.modelValue
+  if (!value || !('start' in value) || !value.start || !value.end) return []
+
+  const end = toCalendarDate(value.end)
+  const days = getWeekDates(value.start).filter(day => toCalendarDate(day).compare(end) <= 0)
+  const selectedDay = selectedWeekDay
+  const selectedIndex = selectedDay ? days.findIndex(day => isSameDay(day, selectedDay)) : -1
+  // Reka uses the last selected date to determine the visible month.
+  days.push(...days.splice(Math.max(0, selectedIndex), 1))
+  return days
+})
+
+function onSelect(value: DateValue | DateValue[] | DateRange | null | undefined) {
   if (isMinView.value) {
-    uncontrolledValue.value = value as CalendarDefaultValue<R, M>
-    emits('update:modelValue', value as CalendarModelValue<R, M>)
+    let selection = value
+    if (isWeekView.value) {
+      const day = Array.isArray(value) ? value.at(-1) : undefined
+      if (!day) return
+
+      selectedWeekDay = day
+      const start = getLastFirstDayOfWeek(day, weekStartsOn.value, calendarLocale.value)
+      selection = { start, end: start.add({ days: DAYS_IN_WEEK - 1 }) }
+    }
+
+    const modelValue = selection as CalendarModelValue<R, M, S>
+    uncontrolledValue.value = modelValue
+    emits('update:modelValue', modelValue)
     return
   }
 
@@ -281,10 +341,10 @@ const Picker = computed(() => {
   if (view.value === 'month') {
     return range ? MonthRangePicker : MonthPicker
   }
-  return props.range ? RangeCalendar : SingleCalendar
+  return props.range && !isWeekView.value ? RangeCalendar : SingleCalendar
 }) as unknown as ComputedRef<Record<string, Component>>
 
-const omittedProps = ['type', 'placeholder', 'range', 'modelValue', 'defaultValue', 'color', 'variant', 'size', 'monthControls', 'yearControls', 'viewControl', 'class', 'ui']
+const omittedProps = ['type', 'placeholder', 'range', 'selectionMode', 'modelValue', 'defaultValue', 'color', 'variant', 'size', 'monthControls', 'yearControls', 'viewControl', 'class', 'ui']
 // Only declared by the day `Calendar` / `RangeCalendar` primitives, omitted in other views to avoid fallthrough attributes.
 const dayOnlyProps = ['pagedNavigation', 'weekStartsOn', 'weekdayFormat', 'fixedWeeks', 'numberOfMonths', 'isDateDisabled', 'isDateUnavailable', 'isDateHighlightable', 'disableDaysOutsideCurrentView', 'maximumDays']
 const monthOnlyProps = ['isMonthDisabled', 'isMonthUnavailable']
@@ -292,13 +352,20 @@ const yearOnlyProps = ['isYearDisabled', 'isYearUnavailable', 'yearsPerPage']
 // Only declared by the range pickers, omitted when drilling above the terminal view since the picker is not a range picker there.
 const rangeOnlyProps = ['allowNonContiguousRanges', 'fixedDate']
 
-const rootProps = useForwardProps(reactiveOmit(props, (_, key) =>
+const forwardedProps = useForwardProps(reactiveOmit(props, (_, key) =>
   omittedProps.includes(key as string)
   || (view.value !== 'day' && dayOnlyProps.includes(key as string))
   || (view.value !== 'month' && monthOnlyProps.includes(key as string))
   || (view.value !== 'year' && yearOnlyProps.includes(key as string))
-  || (!isMinView.value && rangeOnlyProps.includes(key as string))
+  || ((!isMinView.value || isWeekSelection.value) && rangeOnlyProps.includes(key as string))
+  || (isWeekSelection.value && (key === 'multiple' || key === 'maximumDays'))
 ))
+
+// Use the calendar's multiple selection to render all seven selected days and handle keyboard selection.
+const rootProps = computed(() => isWeekView.value
+  ? { ...forwardedProps.value, multiple: true, preventDeselect: true, locale: calendarLocale.value, isDateDisabled: isWeekDisabled }
+  : forwardedProps.value
+)
 
 function cellProps(cellDate: DateValue, monthValue: DateValue) {
   if (view.value === 'month') {
@@ -339,8 +406,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.calendar || {}) 
     v-slot="{ weekDays, grid, date }"
     v-bind="rootProps"
     :calendar-label="calendarLabel"
-    :model-value="(isMinView ? (props.modelValue as DateValue | DateValue[] | DateRange) : undefined)"
-    :default-value="(isMinView ? (uncontrolledValue as DateValue | DateValue[] | DateRange) : undefined)"
+    :model-value="pickerModelValue"
+    :default-value="(isMinView && !isWeekView ? uncontrolledValue : undefined)"
     :placeholder="placeholder"
     data-slot="root"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -419,7 +486,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.calendar || {}) 
               data-slot="cellWeek"
               :class="ui.cellWeek({ class: props.ui?.cellWeek })"
             >
-              {{ getWeekNumber(row[0], props.locale ?? locale.code) }}
+              {{ getWeekNumber(row[0], calendarLocale) }}
             </td>
             <Picker.Cell
               v-for="cellDate in row"

@@ -1,5 +1,5 @@
 ---
-description: A calendar component for selecting single dates, multiple dates or date ranges.
+description: A calendar component for selecting single dates, multiple dates, date ranges or whole weeks.
 category: element
 keywords:
   - date picker
@@ -159,6 +159,32 @@ props:
   modelValue:
     start: [2022, 2, 1]
     end: [2022, 6, 1]
+---
+::
+
+### Week Selection :badge{label="Soon" class="align-text-top"}
+
+Set `selection-mode="week"` to select a whole week by picking any day in it. The model is a `DateRange` with the first and last days of the selected week.
+
+The week starts on the first day of the current locale, or on the day set by `week-starts-on`. All seven days must be selectable.
+
+::component-code
+---
+prettier: true
+cast:
+  modelValue: DateRange
+ignore:
+  - selectionMode
+  - modelValue.start
+  - modelValue.end
+external:
+  - modelValue
+props:
+  selectionMode: week
+  weekStartsOn: 1
+  modelValue:
+    start: [2022, 2, 7]
+    end: [2022, 2, 13]
 ---
 ::
 

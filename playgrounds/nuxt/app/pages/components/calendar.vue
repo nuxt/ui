@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { CalendarDate } from '@internationalized/date'
+import type { DateRange } from 'reka-ui'
 import theme from '#build/ui/calendar'
 
 const singleValue = shallowRef(new CalendarDate(2022, 1, 10))
@@ -7,6 +8,10 @@ const multipleValue = shallowRef([new CalendarDate(2022, 1, 10), new CalendarDat
 const rangeValue = shallowRef({
   start: new CalendarDate(2022, 1, 10),
   end: new CalendarDate(2022, 1, 20)
+})
+const weekValue = shallowRef<DateRange | null>({
+  start: new CalendarDate(2022, 1, 10),
+  end: new CalendarDate(2022, 1, 16)
 })
 const monthValue = shallowRef(new CalendarDate(2022, 6, 1))
 const monthRangeValue = shallowRef({
@@ -33,6 +38,7 @@ const attrs = reactive({
 
 const multiple = ref(false)
 const range = ref(false)
+const week = ref(false)
 </script>
 
 <template>
@@ -43,6 +49,7 @@ const range = ref(false)
     <USelect v-model="attrs.type" :items="types" multiple />
     <USwitch v-model="multiple" label="Multiple" />
     <USwitch v-model="range" label="Range" />
+    <USwitch v-model="week" label="Week" />
   </Navbar>
 
   <Matrix v-slot="props" :attrs="attrs">
@@ -50,8 +57,13 @@ const range = ref(false)
     <UCalendar v-else-if="props?.type === 'month'" v-model="monthValue" v-bind="props" />
     <UCalendar v-else-if="props?.type === 'year' && range" v-model="yearRangeValue" range v-bind="props" />
     <UCalendar v-else-if="props?.type === 'year'" v-model="yearValue" v-bind="props" />
+    <UCalendar v-else-if="week" v-model="weekValue" selection-mode="week" :week-starts-on="1" v-bind="props" />
     <UCalendar v-else-if="range" v-model="rangeValue" range v-bind="props" />
     <UCalendar v-else-if="multiple" v-model="multipleValue" multiple v-bind="props" />
     <UCalendar v-else v-model="singleValue" v-bind="props" />
   </Matrix>
+
+  <output v-if="week && weekValue?.start && weekValue.end" class="block p-4 text-sm">
+    {{ weekValue.start.toString() }} – {{ weekValue.end.toString() }}
+  </output>
 </template>
