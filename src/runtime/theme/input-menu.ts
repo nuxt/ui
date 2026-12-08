@@ -11,8 +11,9 @@ export default extendTheme(input, {
     // and keeps the height of the field when it only holds the input
     tags: 'flex flex-wrap items-center flex-1 min-w-0 gap-(--ui-control-gap) px-(--ui-control-px) py-(--ui-control-py)',
     // The trigger holds the clear or the chevron, in a button box 4px inside the field
-    trailing: () => 'group group/input-menu flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors',
-    trailingClear: 'p-0',
+    trailing: () => 'group group/input-menu flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:not-has-data-[slot=input-menu-trailingClear]:hover:bg-accent-soft enabled:not-has-data-[slot=input-menu-trailingClear]:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors',
+    // The clear takes the box of the trigger, like the SelectMenu one, so only one hover shows
+    trailingClear: '-m-[calc(var(--ui-field-py)-(--spacing(1)))] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm',
     // The chevron turns over while the menu is open, the named group keeps an open
     // ancestor from turning it
     trailingIcon: 'group-data-[state=open]/input-menu:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
@@ -32,7 +33,7 @@ export default extendTheme(input, {
     itemWrapper: 'flex-1 flex flex-col min-w-0',
     itemLabel: 'truncate',
     itemDescription: 'truncate text-muted',
-    tagsItem: 'px-1.5 py-0.5 rounded-sm font-medium inline-flex items-center gap-0.5 ring ring-inset ring-strong bg-soft text-default data-disabled:cursor-not-allowed',
+    tagsItem: 'px-1.5 py-0.5 rounded-sm font-medium inline-flex items-center gap-0.5 ring ring-inset ring-strong bg-soft text-default data-disabled:cursor-not-allowed max-w-full data-[state=active]:bg-strong',
     tagsItemText: 'truncate',
     tagsItemDelete: 'inline-flex items-center rounded-xs text-faint hover:text-default hover:bg-strong disabled:pointer-events-none transition-colors',
     tagsItemDeleteIcon: 'shrink-0'

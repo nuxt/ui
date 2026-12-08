@@ -115,7 +115,8 @@ export default defineTheme({
     orientation: 'vertical',
     collapsed: false,
     class: {
-      childList: 'ms-5 border-s border-default',
+      // Under the center of the parent's icon, its padding plus half the icon
+      childList: 'ms-4.5 border-s border-default',
       childItem: 'ps-1.5 -ms-px',
       content: 'data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden'
     }

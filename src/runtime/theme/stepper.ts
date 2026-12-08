@@ -5,12 +5,12 @@ export default defineTheme({
   slots: {
     root: 'flex gap-4',
     header: 'flex',
-    item: 'group text-center relative w-full',
+    item: 'group text-center relative w-full data-disabled:opacity-(--ui-disabled-opacity) data-disabled:cursor-not-allowed',
     container: 'relative',
     trigger: 'rounded-full text-center align-middle flex items-center justify-center font-semibold group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft focus-visible:outline-(length:--ui-focus-width) group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent outline-accent-focus',
     indicator: 'flex items-center justify-center size-full',
     icon: 'shrink-0',
-    separator: 'absolute rounded-full group-data-disabled:opacity-(--ui-disabled-opacity) bg-border-strong group-data-[state=completed]:bg-accent',
+    separator: 'absolute rounded-full bg-border-strong group-data-[state=completed]:bg-accent',
     wrapper: '',
     title: 'font-medium text-default',
     description: 'text-muted text-wrap',
@@ -22,13 +22,13 @@ export default defineTheme({
       horizontal: {
         root: 'flex-col',
         container: 'flex justify-center',
-        separator: 'top-[calc(50%-2px)] inset-s-[calc(50%+var(--ui-control-size)/2+6px)] inset-e-[calc(-50%+var(--ui-control-size)/2+6px)] h-0.5',
+        separator: 'top-[calc(50%-(--spacing(0.25)))] inset-s-[calc(50%+var(--ui-control-size)/2+6px)] inset-e-[calc(-50%+var(--ui-control-size)/2+6px)] h-0.5',
         wrapper: 'mt-1'
       },
       vertical: {
         header: 'flex-col gap-4',
         item: 'flex text-start gap-(--ui-control-gap)',
-        separator: 'inset-s-[calc(50%-1px)] top-[calc(var(--ui-control-size)+6px)] -bottom-2.5 w-0.5'
+        separator: 'inset-s-[calc(50%-(--spacing(0.25)))] top-[calc(var(--ui-control-size)+6px)] -bottom-2.5 w-0.5'
       }
     },
 
