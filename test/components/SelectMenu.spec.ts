@@ -305,7 +305,8 @@ describe('SelectMenu', () => {
     it('keeps the empty option inside the controlled listbox', async () => {
       const wrapper = await mountSuspended(SelectMenu, {
         attachTo: document.body,
-        props: { open: true, portal: false, items: ['Backlog', 'Todo'], placeholder: 'Select a status' }
+        props: { open: true, portal: false, items: ['Backlog', 'Todo'], placeholder: 'Select a status' },
+        attrs: { 'aria-label': 'Status' }
       })
 
       try {
@@ -336,7 +337,8 @@ describe('SelectMenu', () => {
     it('keeps the empty option inside the controlled virtualized listbox', async () => {
       const wrapper = await mountSuspended(SelectMenu, {
         attachTo: document.body,
-        props: { open: true, portal: false, items: [], virtualize: true, placeholder: 'Select a status' }
+        props: { open: true, portal: false, items: [], virtualize: true, placeholder: 'Select a status' },
+        attrs: { 'aria-label': 'Status' }
       })
 
       try {
