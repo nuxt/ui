@@ -66,6 +66,8 @@ Unset by default, for every alias and added color. Set one only when the design 
 | `--ui-<color>-border-strong` | `outline`, `subtle` rings | Color at 30%, 21% in dark |
 | `--ui-<color>-outline-focus` | Focus outline | Color at 25% |
 
+The percentages are `--ui-accent-<role>-mix` on `:root` and `.dark` (`bg-tint`, `bg-soft`, `bg-strong`, `bg-hover`, `border-default`, `border-strong`, `outline-focus`). Set those to retune every color at once, the per-color variables for one color.
+
 `--ui-neutral-<role>` falls back to the neutral token of the same name, except `bg-hover` (`--ui-neutral` at 90%), `text-contrast` (`--ui-text-contrast`) and `outline-focus` (`--ui-neutral` at 25%). `--ui-outline-focus` is the focus outline of components without a `color` prop, `primary` at 25%.
 
 ## Shape and layout

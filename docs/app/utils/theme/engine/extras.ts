@@ -85,7 +85,7 @@ export type Tint = 'subtle' | 'default' | 'vivid'
 
 export const TINTS: Tint[] = ['subtle', 'default', 'vivid']
 
-/** The colors a tint reaches, neutral's fills are surfaces of their own. */
+/** The colors whose own fill and border overrides older themes stored, neutral's fills are surfaces of their own. */
 export const TINT_COLORS = ['primary', 'secondary', 'success', 'info', 'warning', 'error'] as const
 
 /**
@@ -170,7 +170,8 @@ export const EXTRAS_VARIABLES = new Set([
   ...Object.keys(EXTRAS_TABLES.scale),
   ...Object.values(LAYOUT_FIELDS).map(field => field.variable),
   ...CHART_SERIES.map(series => `--ui-chart-${series}`),
-  ...TINT_COLORS.flatMap(color => ['bg-tint', ...Object.keys(TINT_ROLES)].map(role => `--ui-${color}-${role}`))
+  ...TINT_COLORS.flatMap(color => ['bg-tint', ...Object.keys(TINT_ROLES)].map(role => `--ui-${color}-${role}`)),
+  ...['bg-tint', ...Object.keys(TINT_ROLES)].map(role => `--ui-accent-${role}-mix`)
 ])
 
 export interface ExtrasInput {
@@ -196,8 +197,9 @@ export interface ThemeExtras {
  * library. `spacing` spells a length in px as a `--spacing` step:
  * `--spacing(n)` in an export Tailwind compiles, a `calc()` in a style tag.
  *
- * A strong border tint takes 70% of its value in dark mode, like the library's
- * 30% and 21%.
+ * The tint writes the `--ui-accent-*-mix` shares of base.css, on `.light` too
+ * since base.css restates them there. The strong border
+ * takes 70% of its value in dark mode, like the library's 30% and 21%.
  *
  * The FOUC script inlines this function's source, so it reads nothing from
  * outside its arguments, and its body holds no line comments: the script is
@@ -228,18 +230,15 @@ export function buildExtras(input: ExtrasInput, tables: ExtrasTables, spacing: (
   }
   if (Object.keys(tint).length) {
     layout.tint = tint
-    const mix = (color: string, value: number) => `color-mix(in oklab, var(--ui-${color}) ${value}%, transparent)`
-    for (const color of tables.tint.colors) {
-      for (const [role, value] of Object.entries(tint)) {
-        if (role === 'border-strong') {
-          light[`--ui-${color}-${role}`] = mix(color, value)
-          dark[`--ui-${color}-${role}`] = mix(color, Math.round(value * 0.7))
-        } else {
-          root[`--ui-${color}-${role}`] = mix(color, value)
-        }
+    for (const [role, value] of Object.entries(tint)) {
+      if (role === 'border-strong') {
+        light[`--ui-accent-${role}-mix`] = `${value}%`
+        dark[`--ui-accent-${role}-mix`] = `${Math.round(value * 0.7)}%`
+      } else {
+        light[`--ui-accent-${role}-mix`] = `${value}%`
       }
-      if (tint['bg-soft'] !== undefined) root[`--ui-${color}-bg-tint`] = mix(color, tint['bg-soft'] / 2)
     }
+    if (tint['bg-soft'] !== undefined) light['--ui-accent-bg-tint-mix'] = `${tint['bg-soft'] / 2}%`
   }
   const step = layout.density ? tables.density[layout.density] : 0
   const rawScale = record(rawLayout.scale)
