@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Banner > renders with actions correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -19,7 +19,7 @@ exports[`Banner > renders with actions correctly 1`] = `
 `;
 
 exports[`Banner > renders with actions slot correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -36,7 +36,7 @@ exports[`Banner > renders with actions slot correctly 1`] = `
 `;
 
 exports[`Banner > renders with as correctly 1`] = `
-"<section class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<section class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -53,7 +53,7 @@ exports[`Banner > renders with as correctly 1`] = `
 `;
 
 exports[`Banner > renders with class correctly 1`] = `
-"<div class="banner relative w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)] z-10" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)] z-10" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -70,7 +70,7 @@ exports[`Banner > renders with class correctly 1`] = `
 `;
 
 exports[`Banner > renders with close correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -79,7 +79,7 @@ exports[`Banner > renders with close correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
     </div>
-    <div data-slot="banner-right" class="lg:flex-1 flex items-center justify-end"><button type="button" data-slot="banner-close" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) text-accent-contrast hover:bg-default/10 focus-visible:bg-default/10 -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="banner-right" class="lg:flex-1 flex items-center justify-end"><button type="button" data-slot="banner-close" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) [--ui-neutral-text-default:currentColor] [--ui-neutral-text-muted:color-mix(in_oklab,currentColor_75%,transparent)] [--ui-neutral-bg-soft:color-mix(in_oklab,currentColor_10%,transparent)] [--ui-neutral-bg-strong:color-mix(in_oklab,currentColor_15%,transparent)] [--ui-neutral-border-strong:color-mix(in_oklab,currentColor_30%,transparent)] [--ui-neutral-outline-focus:color-mix(in_oklab,currentColor_25%,transparent)] [[class~=&quot;[--ui-accent:var(--ui-neutral)]&quot;]]:[--ui-layer-bg-default:transparent] -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -88,7 +88,7 @@ exports[`Banner > renders with close correctly 1`] = `
 `;
 
 exports[`Banner > renders with close slot correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -103,7 +103,7 @@ exports[`Banner > renders with close slot correctly 1`] = `
 `;
 
 exports[`Banner > renders with closeIcon correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -120,7 +120,7 @@ exports[`Banner > renders with closeIcon correctly 1`] = `
 `;
 
 exports[`Banner > renders with icon correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -136,7 +136,7 @@ exports[`Banner > renders with icon correctly 1`] = `
 `;
 
 exports[`Banner > renders with id correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -153,7 +153,7 @@ exports[`Banner > renders with id correctly 1`] = `
 `;
 
 exports[`Banner > renders with leading slot correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -169,7 +169,7 @@ exports[`Banner > renders with leading slot correctly 1`] = `
 `;
 
 exports[`Banner > renders with neutral color correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-neutral)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-neutral)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -185,7 +185,7 @@ exports[`Banner > renders with neutral color correctly 1`] = `
 `;
 
 exports[`Banner > renders with target correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)] outline-[color-mix(in_oklab,var(--ui-accent-text-contrast,var(--ui-text-contrast))_25%,transparent)] -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover" data-banner-id="banner-banner" data-slot="banner"><a href="https://nuxt.com" rel="noopener noreferrer" target="_blank" class="focus:outline-none"><span class="absolute inset-0" aria-hidden="true"></span></a>
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)] outline-[color-mix(in_oklab,var(--ui-accent-text-contrast,var(--ui-text-contrast))_25%,transparent)] -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover" data-banner-id="banner-banner" data-slot="banner"><a href="https://nuxt.com" rel="noopener noreferrer" target="_blank" class="focus:outline-none"><span class="absolute inset-0" aria-hidden="true"></span></a>
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
     <div data-slot="banner-center" class="flex items-center gap-1.5 min-w-0">
@@ -201,7 +201,7 @@ exports[`Banner > renders with target correctly 1`] = `
 `;
 
 exports[`Banner > renders with title correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -218,7 +218,7 @@ exports[`Banner > renders with title correctly 1`] = `
 `;
 
 exports[`Banner > renders with title slot correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
@@ -235,7 +235,7 @@ exports[`Banner > renders with title slot correctly 1`] = `
 `;
 
 exports[`Banner > renders with to correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)] outline-[color-mix(in_oklab,var(--ui-accent-text-contrast,var(--ui-text-contrast))_25%,transparent)] -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover" data-banner-id="banner-banner" data-slot="banner"><a href="/getting-started" class="focus:outline-none"><span class="absolute inset-0" aria-hidden="true"></span></a>
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)] outline-[color-mix(in_oklab,var(--ui-accent-text-contrast,var(--ui-text-contrast))_25%,transparent)] -outline-offset-(--ui-focus-width) has-[>a:focus-visible]:outline-(length:--ui-focus-width) hover:bg-accent-hover" data-banner-id="banner-banner" data-slot="banner"><a href="/getting-started" class="focus:outline-none"><span class="absolute inset-0" aria-hidden="true"></span></a>
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-12">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
     <div data-slot="banner-center" class="flex items-center gap-1.5 min-w-0">
@@ -251,7 +251,7 @@ exports[`Banner > renders with to correctly 1`] = `
 `;
 
 exports[`Banner > renders with ui correctly 1`] = `
-"<div class="banner relative z-50 w-full transition-colors bg-accent [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
+"<div class="banner relative z-50 w-full transition-colors bg-accent text-accent-contrast [--ui-accent:var(--ui-primary)]" data-banner-id="banner-banner" data-slot="banner">
   <!--v-if-->
   <div data-slot="banner-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between h-12 gap-6">
     <div data-slot="banner-left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
