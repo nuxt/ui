@@ -25,11 +25,11 @@ export default defineTheme({
       }
     },
     size: {
-      xs: { root: '[--ui-control-thickness:1px]' },
-      sm: { root: '[--ui-control-thickness:2px]' },
-      md: { root: '[--ui-control-thickness:4px]' },
-      lg: { root: '[--ui-control-thickness:6px]' },
-      xl: { root: '[--ui-control-thickness:8px]' }
+      xs: { root: '[--ui-control-thickness:var(--ui-control-thickness-xs)]' },
+      sm: { root: '[--ui-control-thickness:var(--ui-control-thickness-sm)]' },
+      md: { root: '[--ui-control-thickness:var(--ui-control-thickness-md)]' },
+      lg: { root: '[--ui-control-thickness:var(--ui-control-thickness-lg)]' },
+      xl: { root: '[--ui-control-thickness:var(--ui-control-thickness-xl)]' }
     },
     position: {
       start: '',
