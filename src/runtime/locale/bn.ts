@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'সব নির্বাচন করুন',
       trigger: 'বিকল্পগুলি দেখান'
     },
+    input: {
+      clear: 'মুছুন'
+    },
     numberInput: {
       decrement: 'হ্রাস করুন',
       increment: 'বৃদ্ধি করুন',

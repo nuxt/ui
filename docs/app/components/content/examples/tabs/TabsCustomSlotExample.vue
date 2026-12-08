@@ -50,13 +50,13 @@ const state = reactive({
       </p>
 
       <UForm :state="state" class="flex flex-col gap-4">
-        <UField label="Current Password" name="current" required>
+        <UField label="Current Password" name="current">
           <UInput v-model="state.currentPassword" type="password" required class="w-full" />
         </UField>
-        <UField label="New Password" name="new" required>
+        <UField label="New Password" name="new">
           <UInput v-model="state.newPassword" type="password" required class="w-full" />
         </UField>
-        <UField label="Confirm Password" name="confirm" required>
+        <UField label="Confirm Password" name="confirm">
           <UInput v-model="state.confirmPassword" type="password" required class="w-full" />
         </UField>
 

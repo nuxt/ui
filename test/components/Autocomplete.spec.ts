@@ -220,7 +220,7 @@ describe('Autocomplete', () => {
       template: `<UFieldGroup><UButton label="Button" /><UAutocomplete aria-label="Status" /></UFieldGroup>`
     })
 
-    expect(wrapper.get('div[data-slot="autocomplete"]').classes()).toContain('not-only:last:rounded-s-none')
+    expect(wrapper.get('div[data-slot="autocomplete"]').classes().some(name => name.startsWith('nth-last-[1_of_') && name.endsWith(':rounded-s-none'))).toBe(true)
   })
 
   describe('box slots', () => {

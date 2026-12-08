@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
       selectAll: 'ھەممىنى تاللاش',
       trigger: 'تاللانمىلارنى كۆرسىتىش'
     },
+    input: {
+      clear: 'تازىلاش'
+    },
     numberInput: {
       decrement: 'ئازايتىش',
       increment: 'كۆپەيتىش',

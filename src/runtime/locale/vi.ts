@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Chọn tất cả',
       trigger: 'Hiển thị tùy chọn'
     },
+    input: {
+      clear: 'Xóa'
+    },
     numberInput: {
       decrement: 'Giảm',
       increment: 'Tăng',

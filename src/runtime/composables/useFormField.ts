@@ -7,7 +7,6 @@ import type { FormErrorWithId, FormEvent, FormInputEvents, FormFieldInjectedOpti
 import type { GetObjectField } from '../types/utils'
 
 type Props<T> = {
-  id?: string
   name?: string
   size?: GetObjectField<T, 'size'>
   color?: GetObjectField<T, 'color'>
@@ -19,13 +18,13 @@ export const formOptionsInjectionKey: InjectionKey<ComputedRef<FormInjectedOptio
 export const formBusInjectionKey: InjectionKey<UseEventBusReturn<FormEvent<any>, string>> = Symbol('nuxt-ui.form-events')
 export const formStateInjectionKey: InjectionKey<ComputedRef<Record<string, any> | undefined>> = Symbol('nuxt-ui.form-state')
 export const formFieldInjectionKey: InjectionKey<ComputedRef<FormFieldInjectedOptions<FieldProps>> | undefined> = Symbol('nuxt-ui.field')
-export const inputIdInjectionKey: InjectionKey<Ref<string | undefined>> = Symbol('nuxt-ui.input-id')
 export const formInputsInjectionKey: InjectionKey<Ref<Record<string, { id?: string, pattern?: RegExp }>>> = Symbol('nuxt-ui.form-inputs')
 export const formLoadingInjectionKey: InjectionKey<Readonly<Ref<boolean>>> = Symbol('nuxt-ui.form-loading')
 export const formErrorsInjectionKey: InjectionKey<Readonly<Ref<FormErrorWithId[]>>> = Symbol('nuxt-ui.form-errors')
 
 /**
- * Wires an input to its wrapping `<UField>` (id/name/aria, validation events, error-driven color).
+ * Wires an input to its wrapping `<UField>` (name, validation events, error-driven color, disabled).
+ * The id, the label and the descriptions are UI SDK's Field's, which wires them on its control.
  *
  * **Always pass the raw `_props`, never the `useComponentProps` proxy.**
  * The internal fallback `props?.x ?? formField?.value.x` must distinguish
@@ -50,24 +49,13 @@ export const formErrorsInjectionKey: InjectionKey<Readonly<Ref<FormErrorWithId[]
  * Final precedence: `explicit > Field > <UTheme :props> > app.config > withDefaults > tv defaults`,
  * matching what `useComponentProps` resolves.
  */
-export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, deferInputValidation?: boolean }) {
+export function useFormField<T>(props?: Props<T>, opts?: { deferInputValidation?: boolean }) {
   const formOptions = inject(formOptionsInjectionKey, undefined)
   const formBus = inject(formBusInjectionKey, undefined)
   const formField = inject(formFieldInjectionKey, undefined)
-  const inputId = inject(inputIdInjectionKey, undefined)
 
   // Blocks the Field injection to avoid duplicating events when nesting input components.
   provide(formFieldInjectionKey, undefined)
-
-  if (formField && inputId) {
-    if (opts?.bind === false) {
-      // Removes for="..." attribute on label for RadioGroup and alike.
-      inputId.value = undefined
-    } else if (props?.id) {
-      // Updates for="..." attribute on label if props.id is provided.
-      inputId.value = props?.id
-    }
-  }
 
   function emitFormEvent(type: FormInputEvents, name?: string, flags?: { eager?: boolean, track?: boolean, validate?: boolean }) {
     if (formBus && formField && name) {
@@ -113,33 +101,14 @@ export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, defer
   }
 
   return {
-    id: computed(() => props?.id ?? inputId?.value),
-    labelId: computed(() => formField?.value.labelId),
     name: computed(() => props?.name ?? formField?.value.name),
     size: computed(() => props?.size ?? formField?.value.size),
     color: computed(() => formField?.value.error ? 'error' : props?.color),
     highlight: computed(() => formField?.value.error ? true : (props?.highlight || undefined)),
-    disabled: computed(() => formOptions?.value.disabled || props?.disabled || undefined),
+    disabled: computed(() => formOptions?.value.disabled || props?.disabled || formField?.value.disabled || undefined),
     emitFormBlur,
     emitFormInput,
     emitFormChange,
-    emitFormFocus,
-    ariaAttrs: computed(() => {
-      if (!formField?.value) return
-
-      const descriptiveAttrs = ['error' as const, 'hint' as const, 'description' as const, 'help' as const]
-        .filter(type => formField?.value?.[type])
-        .map(type => `${formField?.value.ariaId}-${type}`) || []
-
-      const attrs: Record<string, any> = {
-        'aria-invalid': !!formField?.value.error
-      }
-
-      if (descriptiveAttrs.length > 0) {
-        attrs['aria-describedby'] = descriptiveAttrs.join(' ')
-      }
-
-      return attrs
-    })
+    emitFormFocus
   }
 }

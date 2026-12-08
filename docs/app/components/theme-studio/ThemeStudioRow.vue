@@ -191,8 +191,8 @@ const showTextLabel = computed(() => !props.icon && !shade.value)
         size="xs"
         class="w-10 shrink-0"
         :ui="{
-          root: 'has-[>:focus]:ring-1 ring-inset transition-all has-[>:focus]:ring-default hover:ring-1 ring-default',
-          base: 'px-1 text-xs text-right font-mono text-faint focus:text-default'
+          group: 'has-[>:focus]:ring-1 ring-inset transition-all has-[>:focus]:ring-default hover:ring-1 ring-default',
+          root: 'px-1 text-xs text-right font-mono text-faint focus:text-default'
         }"
         :aria-label="`${label ?? 'Value'} (arrow keys to adjust, Shift for ×10)`"
         @keydown="onReadoutKeydown"

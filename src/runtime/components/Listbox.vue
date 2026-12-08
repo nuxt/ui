@@ -174,7 +174,7 @@ const overrides = useComponentOverrides((ui: Listbox['AppConfig']['ui']) => ui.l
 
 const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['modelValue', 'defaultValue', 'multiple', 'activation', 'deselectable', 'orientation', 'loop', 'virtualFocus', 'keepInView', 'itemToValue', 'isItemEqualToValue', 'readOnly', 'required', 'form', 'controller', 'debug'])
 
-const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, id, name, labelId, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props, { bind: false })
+const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -315,9 +315,7 @@ function onHighlight(value: any, details: ListHighlightDetails) {
 
 // The list is the control: a Field's label names it and its error describes it
 const rootAttrs = computed(() => ({
-  ...(labelId.value && !attrs['aria-label'] && !attrs['aria-labelledby'] ? { 'aria-labelledby': labelId.value } : {}),
-  ...omitUnsafeAttrs(attrs),
-  ...ariaAttrs.value
+  ...omitUnsafeAttrs(attrs)
 }))
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
@@ -385,7 +383,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
   </DefineItemTemplate>
 
   <ListboxRoot
-    :id="id"
+    :id="props.id"
     ref="rootRef"
     v-bind="{ ...rootProps, ...rootAttrs }"
     :items="entries"

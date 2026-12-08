@@ -19,7 +19,7 @@ export interface ChatPromptQueueItem {
   [key: string]: any
 }
 
-export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus' | 'autofocusDelay' | 'autoresize' | 'autoresizeDelay' | 'maxrows' | 'icon' | 'avatar' | 'loading' | 'loadingIcon' | 'disabled'> {
+export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus' | 'autofocusDelay' | 'autoResize' | 'maxrows' | 'icon' | 'avatar' | 'loading' | 'loadingIcon' | 'disabled'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'form'
@@ -124,7 +124,7 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<ChatPromptProps>(), {
   as: 'form',
   autofocus: true,
-  autoresize: true,
+  autoResize: true,
   rows: 1,
   submitOnEnter: true,
   accept: '*',
@@ -143,7 +143,7 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as ChatPrompt['AppConfig']
 const overrides = useComponentOverrides((ui: ChatPrompt['AppConfig']['ui']) => ui.chatPrompt)
 
-const textareaProps = useForwardProps(props, ['rows', 'autofocus', 'autofocusDelay', 'autoresize', 'autoresizeDelay', 'maxrows', 'icon', 'avatar', 'loading', 'loadingIcon'])
+const textareaProps = useForwardProps(props, ['rows', 'autofocus', 'autofocusDelay', 'autoResize', 'maxrows', 'icon', 'avatar', 'loading', 'loadingIcon'])
 
 const getProxySlots = () => omit(slots, ['header', 'footer', 'body', 'files', 'queue'])
 
@@ -455,7 +455,7 @@ defineExpose({
         :disabled="Boolean(props.error) || props.disabled"
         variant="none"
         v-bind="{ ...textareaProps, ...$attrs }"
-        :ui="transformUI(omit(ui, ['root', 'body', 'header', 'footer', 'files', 'queue', 'queueTrigger', 'queueTriggerIcon', 'queueCount', 'queueList', 'queueItem', 'queueItemLeading', 'queueItemLabel', 'queueItemActions']), props.ui)"
+        :ui="{ ...transformUI(omit(ui, ['root', 'base', 'body', 'header', 'footer', 'files', 'queue', 'queueTrigger', 'queueTriggerIcon', 'queueCount', 'queueList', 'queueItem', 'queueItemLeading', 'queueItemLabel', 'queueItemActions']), omit(props.ui ?? {}, ['root', 'base'])), root: ui.base({ class: props.ui?.base }) }"
         data-slot="chat-prompt-body"
         :class="ui.body({ class: props.ui?.body })"
         @keydown="onKeydown"

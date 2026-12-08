@@ -86,6 +86,14 @@
       "types": "./dist/runtime/parts/drawer.d.ts",
       "import": "./dist/runtime/parts/drawer.js"
     },
+    "./field": {
+      "types": "./dist/runtime/parts/field.d.ts",
+      "import": "./dist/runtime/parts/field.js"
+    },
+    "./input": {
+      "types": "./dist/runtime/parts/input.d.ts",
+      "import": "./dist/runtime/parts/input.js"
+    },
     "./listbox": {
       "types": "./dist/runtime/parts/listbox.d.ts",
       "import": "./dist/runtime/parts/listbox.js"
@@ -113,6 +121,10 @@
     "./tabs": {
       "types": "./dist/runtime/parts/tabs.d.ts",
       "import": "./dist/runtime/parts/tabs.js"
+    },
+    "./textarea": {
+      "types": "./dist/runtime/parts/textarea.d.ts",
+      "import": "./dist/runtime/parts/textarea.js"
     },
     "./toast": {
       "types": "./dist/runtime/parts/toast.d.ts",
@@ -202,6 +214,12 @@
       "drawer": [
         "./dist/runtime/parts/drawer.d.ts"
       ],
+      "field": [
+        "./dist/runtime/parts/field.d.ts"
+      ],
+      "input": [
+        "./dist/runtime/parts/input.d.ts"
+      ],
       "listbox": [
         "./dist/runtime/parts/listbox.d.ts"
       ],
@@ -222,6 +240,9 @@
       ],
       "tabs": [
         "./dist/runtime/parts/tabs.d.ts"
+      ],
+      "textarea": [
+        "./dist/runtime/parts/textarea.d.ts"
       ],
       "toast": [
         "./dist/runtime/parts/toast.d.ts"

@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Баарын тандоо',
       trigger: 'Варианттарды көрсөтүү'
     },
+    input: {
+      clear: 'Тазалоо'
+    },
     numberInput: {
       decrement: 'Азайтуу',
       increment: 'Кошуу',

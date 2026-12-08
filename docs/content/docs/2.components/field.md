@@ -6,6 +6,9 @@ keywords:
   - field wrapper
   - form label
 links:
+  - label: Field
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/field
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Field.vue
@@ -34,10 +37,10 @@ slots:
 ::
 
 ::note
-The label `for` attribute and the form control are associated with a unique `id` if not provided.
+The Field finds the control inside it and wires its `id`, the label's `for` and the control's `aria-describedby`. A control without an `id` gets one.
 ::
 
-When using the `required` prop, an asterisk is added next to the label.
+Set `required` on the control and the Field marks the label with an asterisk.
 
 ::component-code
 ---
@@ -46,14 +49,13 @@ ignore:
   - label
 props:
   label: Email
-  required: true
 slots:
   default: |
 
-    <UInput placeholder="Enter your email" />
+    <UInput placeholder="Enter your email" required />
 ---
 
-:u-input{placeholder="Enter your email"}
+:u-input{placeholder="Enter your email" required}
 ::
 
 ### Description
@@ -146,6 +148,8 @@ slots:
 This sets the `color` to `error` on the form control. Change what `error` looks like in your CSS with the `@nuxt/ui/colors` plugin.
 ::
 
+Set `error` to `true` to mark the field invalid without a message, or to `false` to hide every error, the browser's included.
+
 ### Error Pattern
 
 Use the `error-pattern` prop to match form errors with a regular expression. This is especially relevant for components with array values such as [InputTags](/docs/components/input-tags), where errors include array indices in their name (e.g. `tags.0`).
@@ -203,6 +207,92 @@ slots:
 ---
 
 :u-input{placeholder="Enter your email" class="w-full"}
+::
+
+### Disabled
+
+Use the `disabled` prop to disable the control inside the Field. Every part of the Field gets a `data-disabled` attribute.
+
+::component-code
+---
+prettier: true
+ignore:
+  - label
+props:
+  label: Email
+  disabled: true
+slots:
+  default: |
+
+    <UInput placeholder="Enter your email" />
+---
+
+:u-input{placeholder="Enter your email"}
+::
+
+## Examples
+
+### Native validation
+
+Outside a [Form](/docs/components/form), the Field shows the browser's validation of its control: `required`, `type="email"`, `pattern` and the other native constraints. The error appears after a submit attempt and updates as the value changes, and the first invalid control takes the focus.
+
+::component-example
+---
+name: 'field-validation-example'
+---
+::
+
+### Character count
+
+Keep the text in a ref and show its length in the description. Set `maxlength` on the control to enforce the limit.
+
+::component-example
+---
+name: 'field-character-count-example'
+---
+::
+
+### Field set
+
+Group related fields under a legend with the `FieldSet`, `FieldLegend` and `FieldGroup` parts. The set is a native `fieldset`: its legend names the group, a description right inside it describes the group, and `disabled` disables every field in it.
+
+::component-example
+---
+collapse: true
+name: 'field-set-example'
+---
+::
+
+::note
+The `FieldGroup` part stacks the fields of a set. It is not the [FieldGroup](/docs/components/field-group) component, which joins controls into one.
+::
+
+## Parts
+
+The Field renders its label, descriptions and error from its props. To arrange the DOM yourself, import its parts from `@nuxt/ui/field`. Each one comes with the classes of the Field theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/field) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'field-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Field`{lang="ts-type"} | The root, a `div`. Takes `size`, `orientation`, `ui` and `class`. |
+| `FieldLabel`{lang="ts-type"} | The `label` of the control. |
+| `FieldDescription`{lang="ts-type"} | A text the control is described by. The Field renders its `description`, `hint` and `help` with it. |
+| `FieldError`{lang="ts-type"} | The error, shown while the field is invalid. `match` picks the native validity it shows for, like `valueMissing`. |
+| `FieldControl`{lang="ts-type"} | A native `input`, when you have no control component. |
+| `FieldSet`{lang="ts-type"}, `FieldLegend`{lang="ts-type"}, `FieldGroup`{lang="ts-type"} | A `fieldset`, its `legend` and a column of fields. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
+
+::tip{to="https://ui-sdk.dev/docs/vue/components/field#custom-controls"}
+A control of your own joins the Field around it through UI SDK's `useFieldControl`.
 ::
 
 ## API

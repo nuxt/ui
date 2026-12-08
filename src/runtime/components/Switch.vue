@@ -64,11 +64,12 @@ export interface SwitchSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Switch as SwitchRoot, SwitchThumb, createSwitchController } from '@ui-sdk/vue/switch'
-import { Field, FieldLabel, FieldDescription } from '@ui-sdk/vue/field'
+import { Field, FieldLabel, FieldDescription, useFieldControl } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
+import { Primitive } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 
@@ -80,11 +81,15 @@ const emits = defineEmits<SwitchEmits>()
 
 const props = useComponentProps<SwitchProps>('switch', _props, theme)
 
+// Inside a UField and without a label or a description of its own, the UField labels and describes it
+const inField = !!useFieldControl()
+const ownField = computed(() => !inField || !!(props.label || slots.label || props.description || slots.description))
+
 const overrides = useComponentOverrides((ui: Switch['AppConfig']['ui']) => ui.switch)
 
 const rootProps = useForwardProps(props, ['defaultChecked', 'readOnly', 'required', 'value', 'form', 'debug'])
 
-const { id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<SwitchProps>(_props)
+const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled } = useFormField<SwitchProps>(_props)
 
 // The caller's controller or our own, exposed to change the switch from a template ref
 const controller = props.controller ?? createSwitchController()
@@ -129,12 +134,13 @@ defineExpose({
 </script>
 
 <template>
-  <Field
-    :disabled="disabled"
-    v-bind="getFormControlAttrs($attrs, 'root')"
+  <component
+    :is="ownField ? Field : Primitive"
+    data-slot="switch-field"
+    v-bind="{ ...(ownField ? { disabled } : { as: props.as }), ...getFormControlAttrs($attrs, 'root') }"
     :class="ui.field({ class: [props.ui?.field, props.class] })"
   >
-    <template v-if="props.as" #render="{ props: part, children }">
+    <template v-if="ownField && props.as" #render="{ props: part, children }">
       <component :is="props.as" v-bind="part">
         <component :is="children" />
       </component>
@@ -142,8 +148,8 @@ defineExpose({
 
     <div data-slot="switch-container" :class="ui.container({ class: props.ui?.container })">
       <SwitchRoot
-        :id="id"
-        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base'), ...ariaAttrs }"
+        :id="props.id"
+        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base') }"
         :checked="props.modelValue"
         :name="name"
         :disabled="disabled"
@@ -170,5 +176,5 @@ defineExpose({
         </slot>
       </FieldDescription>
     </div>
-  </Field>
+  </component>
 </template>

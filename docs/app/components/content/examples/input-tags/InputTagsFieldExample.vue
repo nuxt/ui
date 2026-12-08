@@ -3,7 +3,7 @@ const tags = ref(['Vue'])
 </script>
 
 <template>
-  <UField label="Tags" required>
-    <UInputTags v-model="tags" placeholder="Enter tags..." />
+  <UField label="Tags">
+    <UInputTags v-model="tags" placeholder="Enter tags..." required />
   </UField>
 </template>

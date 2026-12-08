@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       selectAll: 'เลือกทั้งหมด',
       trigger: 'แสดงตัวเลือก'
     },
+    input: {
+      clear: 'ล้าง'
+    },
     numberInput: {
       decrement: 'ลด',
       increment: 'เพิ่ม',

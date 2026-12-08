@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Hamısını seç',
       trigger: 'Seçimləri göstər'
     },
+    input: {
+      clear: 'Təmizlə'
+    },
     numberInput: {
       decrement: 'Azalt',
       increment: 'Artır',

@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Hautatu dena',
       trigger: 'Erakutsi aukerak'
     },
+    input: {
+      clear: 'Garbitu'
+    },
     numberInput: {
       decrement: 'Murriztu',
       increment: 'Handitu',

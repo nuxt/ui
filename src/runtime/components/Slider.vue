@@ -73,7 +73,7 @@ const overrides = useComponentOverrides((ui: Slider['AppConfig']['ui']) => ui.sl
 
 const rootProps = useForwardProps(props, ['as', 'orientation', 'min', 'max', 'step', 'minStepsBetweenThumbs', 'inverted'])
 
-const { id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<SliderProps>(_props)
+const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, disabled: formFieldDisabled } = useFormField<SliderProps>(_props)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -139,7 +139,6 @@ function onChange(value: any) {
 
 <template>
   <SliderRoot
-    :id="id"
     v-model="sliderValue"
     data-slot="slider"
     :role="thumbs > 1 && ($attrs['aria-label'] || $attrs['aria-labelledby']) ? 'group' : undefined"
@@ -162,9 +161,9 @@ function onChange(value: any) {
         :close-on-press="false"
         v-bind="(typeof props.tooltip === 'object' ? props.tooltip : {})"
       >
-        <SliderThumb data-slot="slider-thumb" :class="ui.thumb({ class: props.ui?.thumb })" v-bind="{ ...(thumbs === 1 ? pick($attrs, thumbAttrs) : {}), ...ariaAttrs }" :aria-label="thumbLabel(thumb - 1)" />
+        <SliderThumb data-slot="slider-thumb" :class="ui.thumb({ class: props.ui?.thumb })" v-bind="{ ...(thumbs === 1 ? pick($attrs, thumbAttrs) : {}) }" :aria-label="thumbLabel(thumb - 1)" />
       </UTooltip>
-      <SliderThumb v-else data-slot="slider-thumb" :class="ui.thumb({ class: props.ui?.thumb })" v-bind="{ ...(thumbs === 1 ? pick($attrs, thumbAttrs) : {}), ...ariaAttrs }" :aria-label="thumbLabel(thumb - 1)" />
+      <SliderThumb v-else data-slot="slider-thumb" :class="ui.thumb({ class: props.ui?.thumb })" v-bind="{ ...(thumbs === 1 ? pick($attrs, thumbAttrs) : {}) }" :aria-label="thumbLabel(thumb - 1)" />
     </template>
   </SliderRoot>
 </template>

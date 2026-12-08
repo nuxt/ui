@@ -45,11 +45,13 @@ export interface ToggleSlots extends ButtonSlots {}
 <script setup lang="ts">
 import { computed, mergeProps } from 'vue'
 import { Toggle as ToggleRoot, createToggleController } from '@ui-sdk/vue/toggle'
+import { useFieldControl } from '@ui-sdk/vue/field'
 import { reactiveOmit } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useFieldGroup } from '../composables/useFieldGroup'
+import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 
@@ -70,7 +72,10 @@ const overrides = useComponentOverrides((ui: Toggle['AppConfig']['ui']) => ui.to
 const rootProps = useForwardProps(props, ['defaultPressed', 'value', 'focusableWhenDisabled', 'debug'])
 const buttonProps = useForwardProps(reactiveOmit(props, 'id', 'modelValue', 'defaultPressed', 'value', 'disabled', 'focusableWhenDisabled', 'controller', 'debug', 'color', 'size', 'class'))
 
-const { id, size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, ariaAttrs, emitFormChange, emitFormInput } = useFormField<ToggleProps>(_props)
+const { size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, emitFormChange, emitFormInput } = useFormField<ToggleProps>(_props)
+
+// UI SDK's Toggle doesn't join a Field: the field labels, describes and invalidates the button through its control attributes
+const fieldControl = useFieldControl()
 
 // The caller's controller or our own, exposed to press the toggle from a template ref
 const controller = props.controller ?? createToggleController()
@@ -119,8 +124,7 @@ defineExpose({
   >
     <template #render="{ props: part, state }">
       <UButton
-        :id="id"
-        v-bind="mergeProps(buttonProps, ariaAttrs ?? {}, $attrs, part)"
+        v-bind="mergeProps(buttonProps, $attrs, part, fieldControl ? omit(fieldControl.props({ id: props.id }), ['data-slot']) : { id: props.id })"
         :color="color"
         :size="size"
         :active="state.pressed"

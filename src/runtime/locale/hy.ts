@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Ընտրել բոլորը',
       trigger: 'Ցույց տալ տարբերակները'
     },
+    input: {
+      clear: 'Մաքրել'
+    },
     numberInput: {
       decrement: 'Պակասեցնել',
       increment: 'Ավելացնել',

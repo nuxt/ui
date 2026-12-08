@@ -1,31 +1,35 @@
 <script lang="ts">
-import type { Ref, VNode } from 'vue'
+import type { VNode, Ref } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { FieldOptions, FieldState, FieldErrorState } from '@ui-sdk/vue/field'
 import theme from '../theme/field'
 import type { ComponentConfig } from '../types/tv'
 
 type Field = ComponentConfig<typeof theme, AppConfig, 'field'>
 
-export interface FieldProps {
+export interface FieldProps extends FieldOptions {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
    */
   as?: any
-  /** The name of the Field. Also used to match form errors. */
+  /** The name the control submits under, when it has none of its own. Also used to match form errors. */
   name?: string
-  /** A regular expression to match form error names. Useful for components with array values such as InputTags, where errors include array indices in their name (e.g. `tags.0`). */
+  /** A regular expression to match form error names. Useful for components with array values such as a multiple Combobox, where errors include array indices in their name (e.g. `tags.0`). */
   errorPattern?: RegExp
   label?: string
   description?: string
   help?: string
+  /**
+   * An error from your code, like a form or a server: a message to show, or `true` to only mark the field invalid.
+   * `false` hides every error, the browser's included.
+   */
   error?: boolean | string
   hint?: string
   /**
    * @defaultValue 'md'
    */
   size?: Field['variants']['size']
-  required?: boolean
   /** If true, validation on input will be active immediately instead of waiting for a blur event. */
   eagerValidation?: boolean
   /**
@@ -43,21 +47,20 @@ export interface FieldProps {
 }
 
 export interface FieldSlots {
-  label?(props: { label: string | undefined }): VNode[]
-  hint?(props: { hint: string | undefined }): VNode[]
-  description?(props: { description: string | undefined }): VNode[]
-  help?(props: { help: string | undefined }): VNode[]
-  error?(props: { error: string | true | undefined }): VNode[]
-  default?(props: { error: string | true | undefined }): VNode[]
+  label?(props: { label: string | undefined, state: FieldState }): VNode[]
+  hint?(props: { hint: string | undefined, state: FieldState }): VNode[]
+  description?(props: { description: string | undefined, state: FieldState }): VNode[]
+  help?(props: { help: string | undefined, state: FieldState }): VNode[]
+  error?(props: { error: string | true | undefined, state: FieldErrorState }): VNode[]
+  default?(props: { error: string | true | undefined, state: FieldState }): VNode[]
 }
 </script>
 
 <script setup lang="ts">
-import { computed, ref, inject, provide, useId, watch } from 'vue'
-import { Label } from 'reka-ui'
-import { Primitive } from '../utils/primitive'
+import { computed, inject, provide, watch, useTemplateRef } from 'vue'
+import { Field as FieldRoot, FieldLabel, FieldDescription, FieldError } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
+import { formFieldInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
 
@@ -79,7 +82,6 @@ const overrides = useComponentOverrides((ui: Field['AppConfig']['ui']) => ui.fie
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   size: props.size,
-  required: props.required,
   orientation: props.orientation
 }))
 
@@ -88,70 +90,114 @@ const formErrors = inject<Ref<FormError[]> | null>(formErrorsInjectionKey, null)
 // eslint-disable-next-line vue/no-dupe-keys
 const error = computed(() => props.error || formErrors?.value?.find(error => error.name === props.name || (props.errorPattern && error.name?.match(props.errorPattern)))?.message)
 
-const id = ref(useId())
-// Copies id's initial value to bind aria-attributes such as aria-describedby.
-// This is required for the RadioGroup component which unsets the id value.
-const ariaId = id.value
+const message = computed(() => typeof error.value === 'string' && error.value ? error.value : undefined)
+
+// An error from code shows now, `false` hides every error, and without either the browser's validation shows after a submit
+
+const invalid = computed(() => props.invalid ?? (error.value ? true : props.error === false ? false : undefined))
+
+// While code marks the field invalid, the error part shows its message or the slot, and nothing without either.
+// Otherwise it shows the browser's message for any problem.
+const match = computed(() => invalid.value === true ? !!(message.value || slots.error) : undefined)
+
+const rootRef = useTemplateRef<{ $el: HTMLElement }>('rootRef')
+
+// The id UI SDK gives the control, read when the form reports its errors. The label points at it
+function controlId() {
+  const el = rootRef.value?.$el
+  if (!el?.querySelector) {
+    return undefined
+  }
+
+  return el.querySelector<HTMLLabelElement>('label[data-slot="field-label"][for]')?.htmlFor
+    || el.querySelector('[aria-labelledby][id], input:not([type="hidden"])[id], textarea[id], select[id]')?.id
+    || undefined
+}
 
 const formInputs = inject(formInputsInjectionKey, undefined)
-watch(id, () => {
-  if (formInputs && props.name) {
-    formInputs.value[props.name] = { id: id.value, pattern: props.errorPattern }
+watch(() => [props.name, props.errorPattern] as const, ([name, pattern]) => {
+  if (formInputs && name) {
+    formInputs.value[name] = {
+      get id() {
+        return controlId()
+      },
+      pattern
+    }
   }
 }, { immediate: true })
-
-provide(inputIdInjectionKey, id)
 
 provide(formFieldInjectionKey, computed(() => ({
   error: error.value,
   name: props.name,
   size: providedProps.size,
+  disabled: props.disabled,
   eagerValidation: props.eagerValidation,
   validateOnInputDelay: props.validateOnInputDelay,
-  errorPattern: props.errorPattern,
-  hint: props.hint,
-  description: props.description,
-  help: props.help,
-  ariaId,
-  labelId: (props.label || !!slots.label) ? `${ariaId}-label` : undefined
+  errorPattern: props.errorPattern
 }) as FormFieldInjectedOptions<FieldProps>))
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="field" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div data-slot="field-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-      <div v-if="props.label || !!slots.label" data-slot="field-label-wrapper" :class="ui.labelWrapper({ class: props.ui?.labelWrapper })">
-        <Label :id="`${ariaId}-label`" :for="id" data-slot="field-label" :class="ui.label({ class: props.ui?.label })">
-          <slot name="label" :label="props.label">
-            {{ props.label }}
+  <FieldRoot
+    ref="rootRef"
+    :name="props.name"
+    :disabled="props.disabled"
+    :invalid="invalid"
+    :debug="props.debug"
+    :data-orientation="props.orientation"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+  >
+    <template v-if="props.as" #render="{ props: part, children }">
+      <component :is="props.as" v-bind="part">
+        <component :is="children" />
+      </component>
+    </template>
+
+    <template #default="{ state }">
+      <div data-slot="field-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
+        <div v-if="props.label || !!slots.label || props.hint || !!slots.hint" data-slot="field-label-wrapper" :class="ui.labelWrapper({ class: props.ui?.labelWrapper })">
+          <FieldLabel v-if="props.label || !!slots.label" :class="ui.label({ class: props.ui?.label })">
+            <slot name="label" :label="props.label" :state="state">
+              {{ props.label }}
+            </slot>
+          </FieldLabel>
+          <FieldDescription v-if="props.hint || !!slots.hint">
+            <template #render="{ props: part }">
+              <span data-slot="field-hint" v-bind="part" :class="ui.hint({ class: props.ui?.hint })">
+                <slot name="hint" :hint="props.hint" :state="state">
+                  {{ props.hint }}
+                </slot>
+              </span>
+            </template>
+          </FieldDescription>
+        </div>
+
+        <FieldDescription v-if="props.description || !!slots.description" :class="ui.description({ class: props.ui?.description })">
+          <slot name="description" :description="props.description" :state="state">
+            {{ props.description }}
           </slot>
-        </Label>
-        <span v-if="props.hint || !!slots.hint" :id="`${ariaId}-hint`" data-slot="field-hint" :class="ui.hint({ class: props.ui?.hint })">
-          <slot name="hint" :hint="props.hint">
-            {{ props.hint }}
-          </slot>
-        </span>
+        </FieldDescription>
       </div>
 
-      <p v-if="props.description || !!slots.description" :id="`${ariaId}-description`" data-slot="field-description" :class="ui.description({ class: props.ui?.description })">
-        <slot name="description" :description="props.description">
-          {{ props.description }}
-        </slot>
-      </p>
-    </div>
+      <div data-slot="field-container" :class="[(props.label || !!slots.label || props.description || !!slots.description) && ui.container({ class: props.ui?.container })]">
+        <slot :error="error" :state="state" />
 
-    <div data-slot="field-container" :class="[(props.label || !!slots.label || props.description || !!slots.description) && ui.container({ class: props.ui?.container })]">
-      <slot :error="error" />
-      <div v-if="props.error !== false && ((typeof error === 'string' && error) || !!slots.error)" :id="`${ariaId}-error`" data-slot="field-error" :class="ui.error({ class: props.ui?.error })">
-        <slot name="error" :error="error">
-          {{ error }}
-        </slot>
+        <FieldError v-slot="{ state: errorState }" :match="match" :class="ui.error({ class: props.ui?.error })">
+          <slot name="error" :error="error" :state="errorState">
+            {{ message ?? errorState.message }}
+          </slot>
+        </FieldError>
+
+        <FieldDescription v-if="(props.help || !!slots.help) && !state.invalid">
+          <template #render="{ props: part }">
+            <div data-slot="field-help" v-bind="part" :class="ui.help({ class: props.ui?.help })">
+              <slot name="help" :help="props.help" :state="state">
+                {{ props.help }}
+              </slot>
+            </div>
+          </template>
+        </FieldDescription>
       </div>
-      <div v-else-if="props.help || !!slots.help" :id="`${ariaId}-help`" data-slot="field-help" :class="ui.help({ class: props.ui?.help })">
-        <slot name="help" :help="props.help">
-          {{ props.help }}
-        </slot>
-      </div>
-    </div>
-  </Primitive>
+    </template>
+  </FieldRoot>
 </template>

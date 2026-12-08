@@ -249,7 +249,7 @@ const overrides = useComponentOverrides((ui: Autocomplete['AppConfig']['ui']) =>
 
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'filter', 'inlineComplete', 'autoHighlight', 'openOnFocus', 'submitOnSelect', 'loop', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'debug', 'container'])
 
-const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props)
+const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
@@ -436,8 +436,7 @@ function announce(change: ListAnnouncement) {
 
 // `class` lands on the root, the box. The other attributes land on the input, which a label and an agent address
 const inputAttrs = computed(() => ({
-  ...omitUnsafeAttrs(attrs),
-  ...ariaAttrs.value
+  ...omitUnsafeAttrs(attrs)
 }))
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
@@ -595,7 +594,7 @@ and renders a bare content of its own when it doesn't find it. So the field grou
   >
     <div ref="rootRef" data-slot="autocomplete" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="onRootClick">
       <AutocompleteInput
-        :id="id"
+        :id="props.id"
         :placeholder="props.placeholder"
         :class="ui.input({ class: props.ui?.input })"
         v-bind="inputAttrs"

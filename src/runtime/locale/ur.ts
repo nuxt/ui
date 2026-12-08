@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
       selectAll: 'سب منتخب کریں',
       trigger: 'اختیارات دکھائیں'
     },
+    input: {
+      clear: 'صاف کریں'
+    },
     numberInput: {
       decrement: 'کمی',
       increment: 'اضافہ',

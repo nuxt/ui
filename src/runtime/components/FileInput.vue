@@ -151,12 +151,14 @@ export interface FileInputSlots<M extends boolean = false, T extends FileInputIt
 <script setup lang="ts" generic="M extends boolean = false, T extends FileInputItem = File">
 import { computed, toRef, toRefs, watch } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
+import { useFieldControl } from '@ui-sdk/vue/field'
 import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { useLocale } from '../composables/useLocale'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { useFileUpload } from '../composables/useFileUpload'
+import { omit } from '../utils'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
 import UAvatar from './Avatar.vue'
@@ -185,6 +187,10 @@ const modelValue = defineModel<FileUploadFiles<T | File, M>>()
 
 const props = useComponentProps<FileInputProps<M, T>>('fileInput', _props, theme)
 
+// UI SDK's Field labels and describes the button that opens the dialog, the control a user reaches
+const fieldControl = useFieldControl()
+const fieldAttrs = computed(() => fieldControl ? omit(fieldControl.props({}), ['data-slot']) : {})
+
 const appConfig = useThemeConfig() as FileInput['AppConfig']
 const overrides = useComponentOverrides((ui: FileInput['AppConfig']['ui']) => ui.fileInput)
 
@@ -202,7 +208,7 @@ const { isDragging, open, inputRef, dropzoneRef } = useFileUpload({
   onUpdate,
   onReject
 })
-const { emitFormInput, emitFormChange, id, name, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<FileInputProps>(_props)
+const { emitFormInput, emitFormChange, name, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<FileInputProps>(_props)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -397,6 +403,7 @@ defineExpose({
         :disabled="variant === 'button' ? disabled : undefined"
         :aria-disabled="variant === 'button' ? undefined : (disabled || undefined)"
         :data-dragging="isDragging"
+        v-bind="fieldAttrs"
         data-slot="file-input-base"
         :class="ui.base({ class: props.ui?.base })"
         :tabindex="props.interactive && !disabled ? 0 : -1"
@@ -437,7 +444,7 @@ defineExpose({
     </slot>
 
     <VisuallyHidden
-      :id="id"
+      :id="props.id"
       ref="inputRef"
       as="input"
       type="file"
@@ -447,7 +454,7 @@ defineExpose({
       :multiple="(multiple as boolean)"
       :required="props.required"
       :disabled="disabled"
-      v-bind="{ ...$attrs, ...ariaAttrs, 'data-slot': undefined }"
+      v-bind="{ ...$attrs, 'data-slot': undefined }"
     />
   </Primitive>
 </template>

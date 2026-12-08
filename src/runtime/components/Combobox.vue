@@ -339,7 +339,7 @@ const overrides = useComponentOverrides((ui: Combobox['AppConfig']['ui']) => ui.
 // UI SDK's root is overloaded on `multiple`, which a generic `M` can't pick: the forwarded props go untyped
 const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['modelValue', 'defaultValue', 'multiple', 'maxSelected', 'open', 'defaultOpen', 'query', 'filter', 'itemToValue', 'itemToLabel', 'isItemEqualToValue', 'autoHighlight', 'keepQuery', 'allowCustomValue', 'loop', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'debug', 'container'])
 
-const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, labelId, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props)
+const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
@@ -622,9 +622,7 @@ function announce(change: ListAnnouncement) {
 // `class` lands on the root, the box. The other attributes land on the control a label and an agent address:
 // the input, or the trigger with the input in the content.
 const controlAttrs = computed(() => ({
-  ...(inContent.value && labelId.value && !attrs['aria-label'] && !attrs['aria-labelledby'] ? { 'aria-labelledby': labelId.value } : {}),
-  ...omitUnsafeAttrs(attrs),
-  ...ariaAttrs.value
+  ...omitUnsafeAttrs(attrs)
 }))
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
@@ -817,7 +815,7 @@ group is reset inside it. -->
       <ComboboxValue v-slot="{ state: selection }">
         <ComboboxTrigger
           v-if="inContent"
-          :id="id"
+          :id="props.id"
           ref="triggerRef"
           :class="ui.trigger({ class: props.ui?.trigger })"
           v-bind="controlAttrs"
@@ -858,7 +856,7 @@ group is reset inside it. -->
             </ComboboxChipsOverflow>
 
             <ComboboxInput
-              :id="id"
+              :id="props.id"
               :placeholder="props.placeholder"
               :class="ui.input({ class: props.ui?.input, leading: hasLeading(selection.value) })"
               v-bind="controlAttrs"
@@ -870,7 +868,7 @@ group is reset inside it. -->
 
           <ComboboxInput
             v-else
-            :id="id"
+            :id="props.id"
             :placeholder="props.placeholder"
             :class="ui.input({ class: props.ui?.input, leading: hasLeading(selection.value) })"
             v-bind="controlAttrs"

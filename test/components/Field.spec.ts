@@ -1,5 +1,6 @@
 import { defineComponent } from 'vue'
 import { describe, it, expect, test, vi } from 'vitest'
+import { flushPromises } from '@vue/test-utils'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -75,7 +76,7 @@ describe('Field', () => {
   renderEach(FormFieldWrapper, [
     // Props
     ['with label and description', { props: { label: 'Username', description: 'Enter your username' } }],
-    ['with required', { props: { label: 'Username', required: true } }],
+    ['with invalid', { props: { label: 'Username', invalid: true } }],
     ['with help', { props: { help: 'Username must be unique' } }],
     ['with error', { props: { error: 'Username is already taken' } }],
     ['with hint', { props: { hint: 'Use letters, numbers, and special characters' } }],
@@ -107,103 +108,68 @@ describe('Field', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  // UI SDK's Field wires its control once it's mounted: the control's part does it as it renders,
+  // and a control on Reka UI is found in the field and wired from there
+  async function control(props: Partial<FieldProps>, inputComponent: typeof inputComponents[number]) {
+    const wrapper = await renderFormField({ props, inputComponent })
+    await flushPromises()
+    const root = wrapper.element as HTMLElement
+    const idOf = (text: string) => [...root.querySelectorAll<HTMLElement>('[id]')].find(el => el.textContent?.trim() === text)?.id
+    const describing = (id: string | undefined) => id ? root.querySelector<HTMLElement>(`[aria-describedby~="${id}"]`) : null
+    return { wrapper, root, idOf, describing }
+  }
+
   describe.each(inputComponents.map(inputComponent => [(inputComponent as any).__name, inputComponent]))('%s integration', async (name: string, inputComponent: any) => {
-    if (name === 'RadioGroup') {
-      test('unbinds label for', async () => {
-        const wrapper = await renderFormField({
-          props: { label: 'Label' },
-          inputComponent
-        })
+    test('labels the control', async () => {
+      const { root } = await control({ label: 'Label' }, inputComponent)
+      const label = root.querySelector<HTMLLabelElement>('label[data-slot="field-label"]')!
+      expect(label.id).toBeTruthy()
 
-        const label = wrapper.find('label[for=v-0-0]')
-        expect(label.exists()).toBe(false)
-      })
-    } else {
-      test('binds label for', async () => {
-        const wrapper = await renderFormField({
-          props: { label: 'Label' },
-          inputComponent
-        })
-        const label = wrapper.find('label[for=v-0-0]')
-        expect(label.exists()).toBe(true)
-
-        const input = wrapper.find('[id=v-0-0]')
-        expect(input.exists()).toBe(true)
-      })
-    }
+      // A native label points at a control it can label, the others are named by `aria-labelledby`
+      const labelled = root.querySelector(`[aria-labelledby~="${label.id}"]`) ?? (label.htmlFor ? root.querySelector(`[id="${label.htmlFor}"]`) : null)
+      expect(labelled).not.toBeNull()
+      expect(labelled).not.toBe(label)
+    })
 
     if (name === 'Slider') {
       test('binds aria attributes on the thumb', async () => {
-        const wrapper = await renderFormField({
-          props: { error: 'Error' },
-          inputComponent
-        })
-
-        const invalid = wrapper.findAll('[aria-invalid="true"]')
+        const { root, idOf } = await control({ error: 'Error' }, inputComponent)
+        const invalid = root.querySelectorAll('[aria-invalid="true"]')
         expect(invalid).toHaveLength(1)
-        expect(invalid[0]!.attributes('role')).toBe('slider')
-        expect(invalid[0]!.attributes('aria-describedby')).toBe('v-0-0-error')
+        expect(invalid[0]!.getAttribute('role')).toBe('slider')
+        expect(invalid[0]!.getAttribute('aria-describedby')).toContain(idOf('Error'))
       })
     }
 
     test('binds hints with aria-describedby', async () => {
-      const wrapper = await renderFormField({
-        props: { hint: 'somehint' },
-        inputComponent
-      })
-
-      const attr = wrapper.find('[aria-describedby=v-0-0-hint]')
-      expect(attr.exists()).toBe(true)
+      const { idOf, describing } = await control({ hint: 'somehint' }, inputComponent)
+      expect(describing(idOf('somehint'))).not.toBeNull()
     })
 
     test('binds description with aria-describedby', async () => {
-      const wrapper = await renderFormField({
-        props: { description: 'somedescription' },
-        inputComponent
-      })
+      const { idOf, describing } = await control({ description: 'somedescription' }, inputComponent)
+      expect(describing(idOf('somedescription'))).not.toBeNull()
+    })
 
-      const attr = wrapper.find('[aria-describedby=v-0-0-description]')
-      expect(attr.exists()).toBe(true)
+    test('binds help with aria-describedby', async () => {
+      const { idOf, describing } = await control({ help: 'somehelp' }, inputComponent)
+      expect(describing(idOf('somehelp'))).not.toBeNull()
     })
 
     test('binds error with aria-describedby', async () => {
-      const wrapper = await renderFormField({
-        props: { error: 'someerror' },
-        inputComponent
-      })
-
-      const attr = wrapper.find('[aria-describedby=v-0-0-error]')
-      expect(attr.exists()).toBe(true)
+      const { idOf, describing } = await control({ error: 'someerror' }, inputComponent)
+      expect(describing(idOf('someerror'))).not.toBeNull()
     })
 
     test('binds aria-invalid on error', async () => {
-      const wrapper = await renderFormField({
-        props: { error: 'someerror' },
-        inputComponent
-      })
-
-      const attr = wrapper.find('[aria-invalid=true]')
-      expect(attr.exists()).toBe(true)
+      const { root } = await control({ error: 'someerror' }, inputComponent)
+      expect(root.querySelector('[aria-invalid="true"]')).not.toBeNull()
     })
 
-    test('renders id for aria describedby when help prop is provided', async () => {
-      const wrapper = await renderFormField({
-        props: { help: 'somehelp' },
-        inputComponent
-      })
-
-      const attr = wrapper.find('[id=v-0-0-help]')
-      expect(attr.exists()).toBe(true)
-    })
-
-    test('renders no id for aria describedby when no help prop is provided', async () => {
-      const wrapper = await renderFormField({
-        props: { label: 'Username', description: 'Enter your username' },
-        inputComponent
-      })
-
-      const attr = wrapper.find('[id=v-0-0-help]')
-      expect(attr.exists()).toBe(false)
+    test('renders no help when no help prop is provided', async () => {
+      const { root } = await control({ label: 'Username', description: 'Enter your username' }, inputComponent)
+      expect(root.querySelector('[data-slot="field-help"]')).toBeNull()
+      expect(root.querySelectorAll('[data-slot="field-description"]')).toHaveLength(1)
     })
   })
 })

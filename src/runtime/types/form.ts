@@ -106,11 +106,7 @@ export interface FormFieldInjectedOptions<T> {
   eagerValidation?: boolean
   validateOnInputDelay?: number
   errorPattern?: RegExp
-  hint?: string
-  description?: string
-  help?: string
-  ariaId: string
-  labelId?: string
+  disabled?: boolean
 }
 
 export interface ValidateReturnSchema<T> {

@@ -1,7 +1,12 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { InputOptions, InputGroupState, InputValueChangeReason } from '@ui-sdk/vue/input'
 import theme from '../theme/input'
+import type { ButtonProps } from './Button.vue'
+import type { IconProps } from './Icon.vue'
+import type { LinkPropsKeys } from './Link.vue'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { InputHTMLAttributes } from '../types/html'
 import type { ModelModifiers, ApplyModifiers } from '../types/input'
@@ -12,7 +17,12 @@ type Input = ComponentConfig<typeof theme, AppConfig, 'input'>
 
 export type InputValue = AcceptableValue
 
-export interface InputProps<T extends InputValue = InputValue, Mod extends ModelModifiers = ModelModifiers> extends UseComponentIconsProps, /** @vue-ignore */ Omit<InputHTMLAttributes, 'name' | 'type' | 'placeholder' | 'required' | 'autocomplete' | 'autofocus' | 'disabled'> {
+/**
+ * The clear button: a Button, with its props.
+ */
+export interface InputClearProps extends Partial<Omit<ButtonProps, LinkPropsKeys>> {}
+
+export interface InputProps<T extends InputValue = InputValue, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends Omit<InputOptions, 'value' | 'defaultValue' | 'onValueChange'>, UseComponentIconsProps, /** @vue-ignore */ Omit<InputHTMLAttributes, 'name' | 'type' | 'placeholder' | 'required' | 'autocomplete' | 'autofocus' | 'disabled' | 'readonly'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -36,46 +46,62 @@ export interface InputProps<T extends InputValue = InputValue, Mod extends Model
    */
   size?: Input['variants']['size']
   required?: boolean
+  readOnly?: boolean
   autocomplete?: InputHTMLAttributes['autocomplete']
   autofocus?: boolean
   autofocusDelay?: number
   disabled?: boolean
   /** Highlight the ring color like a focus state. */
   highlight?: boolean
+  /**
+   * Display a clear button in the trailing while there is text to clear. Escape clears it too.
+   * @defaultValue false
+   */
+  clear?: boolean | InputClearProps
+  /**
+   * The icon displayed in the clear button.
+   * @defaultValue appConfig.ui.icons.close
+   * @IconifyIcon
+   */
+  clearIcon?: IconProps['name']
   modelValue?: ApplyModifiers<T, Mod>
+  /** The value at first, when uncontrolled. A form reset returns to it. */
   defaultValue?: ApplyModifiers<T, Mod>
   modelModifiers?: Mod
   class?: any
   ui?: Input['slots']
 }
 
-export interface InputEmits<T extends InputValue = InputValue, Mod extends ModelModifiers = ModelModifiers> {
+export interface InputEmits<T extends InputValue = InputValue, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> {
   'update:modelValue': [value: ApplyModifiers<T, Mod>]
+  'valueChange': [value: string, details: ChangeDetails<InputValueChangeReason>]
   'blur': [event: FocusEvent]
   'change': [event: Event]
 }
 
+type SlotProps = (props: { ui: Input['ui'], state: InputGroupState }) => VNode[]
+
 export interface InputSlots {
-  leading?(props: { ui: Input['ui'] }): VNode[]
-  default?(props: { ui: Input['ui'] }): VNode[]
-  trailing?(props: { ui: Input['ui'] }): VNode[]
+  leading?: SlotProps
+  default?: SlotProps
+  trailing?: SlotProps
 }
 </script>
 
-<script setup lang="ts" generic="T extends InputValue, Mod extends ModelModifiers">
-import { useTemplateRef, computed, onMounted, onScopeDispose } from 'vue'
-import { Primitive } from '../utils/primitive'
-import { useVModel } from '@vueuse/core'
-import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+<script setup lang="ts" generic="T extends InputValue, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
+import { ref, toRef, watch, computed, useTemplateRef, onMounted, onScopeDispose } from 'vue'
+import { Input as InputRoot, InputGroup, InputClear, createInputController } from '@ui-sdk/vue/input'
+import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
-import { isEmpty, looseToNumber } from '../utils'
-import { isFieldClick } from '../utils/field'
+import { useLocale } from '../composables/useLocale'
+import { isEmpty, looseToNumber, omit } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
+import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -89,15 +115,17 @@ const slots = defineSlots<InputSlots>()
 
 const props = useComponentProps<InputProps<T, Mod>>('input', _props, theme)
 
-// eslint-disable-next-line vue/no-dupe-keys
-const modelValue = useVModel<InputProps<T, Mod>, 'modelValue', 'update:modelValue'>(props, 'modelValue', emits, { defaultValue: props.defaultValue })
-
+const { t } = useLocale()
+const appConfig = useThemeConfig() as Input['AppConfig']
 const overrides = useComponentOverrides((ui: Input['AppConfig']['ui']) => ui.input)
 
-const { emitFormBlur, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, emitFormFocus, ariaAttrs } = useFormField<InputProps<T>>(_props, { deferInputValidation: true })
+const { emitFormBlur, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled, emitFormFocus } = useFormField<InputProps<T>>(_props, { deferInputValidation: true })
 
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps<T>>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
+
+// The caller's controller or our own, exposed to set, clear and focus the input from a template ref
+const controller = props.controller ?? createInputController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -109,6 +137,8 @@ const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 const avatarSize = computed(() => getAvatarSize(size.value))
+
+const clearProps = computed<InputClearProps>(() => typeof props.clear === 'object' ? props.clear : {})
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
@@ -123,12 +153,25 @@ const ui = computed(() => tv(theme, overrides.value)({
   fieldGroup: orientation.value
 }))
 
-const inputRef = useTemplateRef('inputRef')
+// The clear button sits in the trailing, which is there while it shows. Read from our own text and
+// props, not the group's state: an input whose props read that state can't be emptied by typing
+function hasTrailing() {
+  return isTrailing.value || !!slots.trailing || (!!props.clear && text.value !== '' && !disabled.value && !props.readOnly)
+}
 
-// Custom function to handle the v-model properties
-function updateInput(value: string | null | undefined) {
-  if (props.modelModifiers?.trim && (typeof value === 'string' || value === null || value === undefined)) {
-    value = value?.trim() ?? null
+// The attributes the input only gets when they're set, so the Field around it gives its own
+const inputAttrs = computed(() => Object.fromEntries(Object.entries({ id: props.id, name: name.value, disabled: disabled.value }).filter(([, value]) => value !== undefined)))
+
+function toText(value: unknown) {
+  return value === null || value === undefined ? '' : String(value)
+}
+
+// The modifiers, applied to the text as `v-model` on a native input does
+function toModel(text: string): ApplyModifiers<T, Mod> {
+  let value: unknown = text
+
+  if (props.modelModifiers?.trim) {
+    value = text.trim()
   }
 
   if (props.modelModifiers?.number || props.type === 'number') {
@@ -144,26 +187,34 @@ function updateInput(value: string | null | undefined) {
     value = undefined
   }
 
-  modelValue.value = value as ApplyModifiers<T, Mod>
+  return value as ApplyModifiers<T, Mod>
+}
+
+// The text the input shows. The model follows it through the modifiers, so `1.50` stays as
+// typed with `.number`, and it follows the model when the model changes to something else.
+const text = ref(toText(props.modelValue ?? props.defaultValue))
+
+watch(() => props.modelValue, (value) => {
+  if (value !== toModel(text.value)) {
+    text.value = toText(value)
+  }
+})
+
+function onValueChange(value: string, details: ChangeDetails<InputValueChangeReason>) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
+    return
+  }
+
+  text.value = value
+  emits('update:modelValue', toModel(value))
   emitFormInput()
 }
 
-function onInput(event: Event) {
-  if (!props.modelModifiers?.lazy) {
-    updateInput((event.target as HTMLInputElement).value)
-  }
-}
-
 function onChange(event: Event) {
-  const value = (event.target as HTMLInputElement).value
-
-  if (props.modelModifiers?.lazy) {
-    updateInput(value)
-  }
-
-  // Update trimmed input so that it has same behavior as native input https://github.com/vuejs/core/blob/5ea8a8a4fab4e19a71e123e4d27d051f5e927172/packages/runtime-dom/src/directives/vModel.ts#L63
+  // The text is trimmed once it's committed, as `v-model.trim` does on a native input
   if (props.modelModifiers?.trim) {
-    (event.target as HTMLInputElement).value = value.trim()
+    text.value = text.value.trim()
   }
 
   emitFormChange()
@@ -175,17 +226,11 @@ function onBlur(event: FocusEvent) {
   emits('blur', event)
 }
 
-// The box looks like the input, so a click on an icon or on plain leading or
-// trailing content goes to the input. A control in there keeps its own click.
-function onRootClick(event: MouseEvent) {
-  if (isFieldClick(event)) {
-    inputRef.value?.focus()
-  }
-}
+const inputRef = useTemplateRef<{ $el: HTMLInputElement }>('inputRef')
 
 function autoFocus() {
   if (props.autofocus) {
-    inputRef.value?.focus()
+    controller.focus()
   }
 }
 
@@ -200,44 +245,68 @@ onMounted(() => {
 onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
 defineExpose({
-  inputRef
+  inputRef: toRef(() => inputRef.value?.$el),
+  /** The controller of the input: `getValue()`, `setValue(value)`, `clear()` and `focus()`. */
+  controller
 })
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'input'" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="onRootClick">
-    <input
-      :id="id"
-      ref="inputRef"
-      :type="props.type"
-      :value="modelValue"
-      :name="name"
-      :placeholder="props.placeholder"
-      :class="ui.base({ class: props.ui?.base })"
-      :disabled="disabled"
-      :required="props.required"
-      :autocomplete="props.autocomplete"
-      v-bind="{ ...$attrs, ...ariaAttrs }"
-      data-slot="input-base"
-      @input="onInput"
-      @blur="onBlur"
-      @change="onChange"
-      @focus="emitFormFocus"
-    >
+  <InputGroup :debug="props.debug" :class="ui.group({ class: [props.ui?.group, props.class] })">
+    <template v-if="props.as" #render="{ props: group, children }">
+      <component :is="props.as" v-bind="group">
+        <component :is="children" />
+      </component>
+    </template>
 
-    <slot :ui="ui" />
+    <template #default="{ state }">
+      <InputRoot
+        ref="inputRef"
+        :value="text"
+        :type="props.type"
+        :placeholder="props.placeholder"
+        :read-only="props.readOnly"
+        :required="props.required"
+        :autocomplete="props.autocomplete"
+        :controller="controller"
+        :debug="props.debug"
+        v-bind="{ ...$attrs, ...inputAttrs }"
+        :class="ui.root({ class: props.ui?.root, trailing: hasTrailing() })"
+        @value-change="onValueChange"
+        @change="onChange"
+        @blur="onBlur"
+        @focus="emitFormFocus"
+      />
 
-    <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="input-leading" :class="ui.leading({ class: props.ui?.leading })">
-      <slot name="leading" :ui="ui">
-        <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="input-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
-        <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="input-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
-      </slot>
-    </span>
+      <slot :ui="ui" :state="state" />
 
-    <span v-if="isTrailing || !!slots.trailing" data-slot="input-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
-      <slot name="trailing" :ui="ui">
-        <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="input-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
-      </slot>
-    </span>
-  </Primitive>
+      <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="input-leading" :class="ui.leading({ class: props.ui?.leading })">
+        <slot name="leading" :ui="ui" :state="state">
+          <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="input-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+          <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="input-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
+        </slot>
+      </span>
+
+      <span v-if="hasTrailing()" data-slot="input-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
+        <InputClear v-if="!!props.clear">
+          <template #render="{ props: clearPart }">
+            <UButton
+              :icon="props.clearIcon || appConfig.ui.icons.close"
+              :size="size"
+              color="neutral"
+              variant="ghost"
+              :aria-label="t('input.clear')"
+              data-slot="input-clear"
+              v-bind="{ ...omit(clearProps, ['class']), ...clearPart }"
+              :class="ui.clear({ class: [props.ui?.clear, clearProps.class] })"
+            />
+          </template>
+        </InputClear>
+
+        <slot name="trailing" :ui="ui" :state="state">
+          <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="input-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
+        </slot>
+      </span>
+    </template>
+  </InputGroup>
 </template>

@@ -179,8 +179,8 @@ describe('\'*\' default variants', () => {
       template: `<UTheme :props="{ '*': { color: 'error', size: 'sm' } }"><UInput highlight /></UTheme>`
     })
 
-    expect(wrapper.find('[data-slot="input"]').classes()).toContain('[--ui-accent:var(--ui-error)]')
-    expect(wrapper.find('[data-slot="input"]').classes()).toContain('text-[calc(var(--ui-control-text-sm)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-sm--line-height)+var(--ui-control-text-step,0px))]')
+    expect(wrapper.find('[data-slot="input-group"]').classes()).toContain('[--ui-accent:var(--ui-error)]')
+    expect(wrapper.find('[data-slot="input-group"]').classes()).toContain('text-[calc(var(--ui-control-text-sm)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-sm--line-height)+var(--ui-control-text-step,0px))]')
   })
 
   it('lets a component\'s own key win', async () => {
@@ -231,7 +231,7 @@ describe('\'*\' default variants', () => {
       `
     })
 
-    expect(wrapper.find('[data-slot="input"]').classes()).toContain('text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)')
+    expect(wrapper.find('[data-slot="input-group"]').classes()).toContain('text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)')
     expect(wrapper.find('[data-slot="button"]').classes()).toContain('text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)')
     expect(wrapper.find('[data-slot="avatar-group-base"]').classes()).toContain('size-10')
   })
@@ -242,7 +242,7 @@ describe('\'*\' default variants', () => {
       template: `<UTheme :props="{ '*': { size: 'xs' } }"><UField label="Field"><UInput /></UField></UTheme>`
     })
 
-    expect(wrapper.find('[data-slot="input"]').classes()).toEqual(expect.arrayContaining(['[--ui-control-px:var(--ui-control-px-xs)]', '[--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)]']))
+    expect(wrapper.find('[data-slot="input-group"]').classes()).toEqual(expect.arrayContaining(['[--ui-control-px:var(--ui-control-px-xs)]', '[--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)]']))
   })
 
   describe('from app.config', () => {

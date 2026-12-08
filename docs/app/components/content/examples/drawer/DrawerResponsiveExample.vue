@@ -17,7 +17,7 @@ const description = 'Make changes to your profile here. Click save when you\'re 
 <template>
   <DefineFormTemplate>
     <UForm :state="state" class="space-y-4">
-      <UField label="Email" name="email" required>
+      <UField label="Email" name="email">
         <UInput v-model="state.email" placeholder="you@example.com" required />
       </UField>
 

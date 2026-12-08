@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Pasirinkti viską',
       trigger: 'Rodyti parinktis'
     },
+    input: {
+      clear: 'Išvalyti'
+    },
     numberInput: {
       decrement: 'Sumažinti',
       increment: 'Padidinti',

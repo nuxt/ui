@@ -242,7 +242,7 @@ function onOpenAutoFocus(event: Event, filter: DropdownMenuItem['filter']) {
     return
   }
 
-  const input = (event.target as HTMLElement | null)?.querySelector<HTMLElement>('[data-slot="dropdown-menu-filter"] input')
+  const input = (event.target as HTMLElement | null)?.querySelector<HTMLElement>('[data-slot="input-group"] > [data-slot="input"]')
   setTimeout(() => input?.focus(), filterProps.autofocusDelay ?? 0)
 }
 

@@ -169,6 +169,9 @@ export default defineLocale<Messages>({
       selectAll: 'Atlasīt visu',
       trigger: 'Rādīt opcijas'
     },
+    input: {
+      clear: 'Notīrīt'
+    },
     numberInput: {
       decrement: 'Samazināt',
       increment: 'Palielināt',

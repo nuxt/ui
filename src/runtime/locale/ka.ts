@@ -176,6 +176,9 @@ export default defineLocale<Messages>({
       selectAll: 'ყველას მონიშვნა',
       trigger: 'ვარიანტების ჩვენება'
     },
+    input: {
+      clear: 'გასუფთავება'
+    },
     numberInput: {
       decrement: 'დაკლება',
       increment: 'დამატება',

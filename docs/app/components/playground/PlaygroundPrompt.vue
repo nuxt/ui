@@ -169,7 +169,7 @@ function onSubmit() {
     v-model:files="files"
     variant="naked"
     :rows="3"
-    autoresize
+    auto-resize
     :autofocus="false"
     placeholder="Paste a doc, an email, or a question to get started"
     :ui="{ root: 'rounded-none p-2.5 backdrop-filter-none', body: 'p-1.5', base: 'p-0' }"

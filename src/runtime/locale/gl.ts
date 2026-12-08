@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Seleccionar todo',
       trigger: 'Amosar opcións'
     },
+    input: {
+      clear: 'Borrar'
+    },
     numberInput: {
       decrement: 'Diminuír',
       increment: 'Aumentar',

@@ -5,7 +5,7 @@ const time = shallowRef(new Time(12, 30, 0))
 </script>
 
 <template>
-  <UField label="Time" help="Specify the time" required>
-    <UTimeInput v-model="time" />
+  <UField label="Time" help="Specify the time">
+    <UTimeInput v-model="time" required />
   </UField>
 </template>

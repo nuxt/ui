@@ -91,7 +91,7 @@ const overrides = useComponentOverrides((ui: Rating['AppConfig']['ui']) => ui.ra
 
 const rootProps = useForwardProps(props, ['as', 'length', 'step', 'hoverable', 'clearable', 'required', 'modelValue', 'defaultValue'], emits)
 
-const { id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<RatingProps>(_props)
+const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, disabled: formFieldDisabled } = useFormField<RatingProps>(_props)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -124,10 +124,10 @@ function onUpdate(value: number) {
 
 <template>
   <RatingRoot
-    :id="id"
+    :id="props.id"
     v-slot="{ items }"
     data-slot="rating"
-    v-bind="{ ...rootProps, ...$attrs, ...ariaAttrs }"
+    v-bind="{ ...rootProps, ...$attrs }"
     :name="name"
     :disabled="rootDisabled"
     :aria-readonly="props.readonly || undefined"

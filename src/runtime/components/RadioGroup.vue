@@ -109,7 +109,7 @@ const overrides = useComponentOverrides((ui: RadioGroup['AppConfig']['ui']) => u
 
 const rootProps = useForwardProps(props, ['readOnly', 'required', 'form', 'loop', 'debug'])
 
-const { emitFormChange, emitFormInput, color: formFieldColor, name, size: formFieldSize, highlight: formFieldHighlight, labelId, disabled: formFieldDisabled, ariaAttrs } = useFormField<RadioGroupProps<T>>(_props, { bind: false })
+const { emitFormChange, emitFormInput, color: formFieldColor, name, size: formFieldSize, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<RadioGroupProps<T>>(_props)
 
 const legendId = useId()
 
@@ -150,7 +150,7 @@ function labelIcon(item: { icon?: string }) {
 }
 
 // The group is named by its legend, or by the label of the `UField` around it
-const ariaLabelledby = computed(() => (props.legend || !!slots.legend) ? legendId : labelId.value)
+const ariaLabelledby = computed(() => (props.legend || !!slots.legend) ? legendId : undefined)
 
 function onValueChange(value: string | null, details: ChangeDetails<RadioGroupValueChangeReason>) {
   emits('valueChange', value, details)
@@ -174,7 +174,7 @@ defineExpose({
 
 <template>
   <RadioGroupRoot
-    v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : ariaLabelledby), 'aria-orientation': props.orientation, ...rootProps, ...$attrs, ...ariaAttrs }"
+    v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : ariaLabelledby), 'aria-orientation': props.orientation, ...rootProps, ...$attrs }"
     :value="props.modelValue"
     :default-value="props.defaultValue"
     :name="name"

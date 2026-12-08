@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
       selectAll: 'انتخاب همه',
       trigger: 'نمایش گزینه‌ها'
     },
+    input: {
+      clear: 'پاک کردن'
+    },
     numberInput: {
       decrement: 'کاهش',
       increment: 'افزایش',

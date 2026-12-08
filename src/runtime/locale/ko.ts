@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: '모두 선택',
       trigger: '옵션 표시'
     },
+    input: {
+      clear: '지우기'
+    },
     numberInput: {
       decrement: '감소',
       increment: '증가',

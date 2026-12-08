@@ -91,27 +91,27 @@ const state = reactive<Partial<Schema>>({
       <UForm :schema="schema" :state="state" class="space-y-6">
         <UPageCard title="Payment method" description="All transactions are secure and encrypted" variant="naked" />
 
-        <UField name="name" label="Name" required>
-          <UInput v-model="state.name" placeholder="John Doe" class="w-full" />
+        <UField name="name" label="Name">
+          <UInput v-model="state.name" placeholder="John Doe" class="w-full" required />
         </UField>
 
         <div class="grid grid-cols-3 gap-4">
-          <UField name="cardNumber" label="Card number" help="Enter your 16-digit number." required class="col-span-2">
-            <UInput v-model="state.cardNumber" placeholder="1234 5678 9012 3456" class="w-full" />
+          <UField name="cardNumber" label="Card number" help="Enter your 16-digit number." class="col-span-2">
+            <UInput v-model="state.cardNumber" placeholder="1234 5678 9012 3456" class="w-full" required />
           </UField>
 
-          <UField name="cvv" label="CVV" required>
-            <UInput v-model="state.cvv" placeholder="123" class="w-full" />
+          <UField name="cvv" label="CVV">
+            <UInput v-model="state.cvv" placeholder="123" class="w-full" required />
           </UField>
         </div>
 
         <div class="grid grid-cols-2 gap-4">
-          <UField name="month" label="Month" required>
-            <USelect v-model="state.month" :items="months" placeholder="MM" value-key="value" class="w-full" />
+          <UField name="month" label="Month">
+            <USelect v-model="state.month" :items="months" placeholder="MM" value-key="value" class="w-full" required />
           </UField>
 
-          <UField name="year" label="Year" required>
-            <USelect v-model="state.year" :items="years" placeholder="YYYY" value-key="value" class="w-full" />
+          <UField name="year" label="Year">
+            <USelect v-model="state.year" :items="years" placeholder="YYYY" value-key="value" class="w-full" required />
           </UField>
         </div>
 

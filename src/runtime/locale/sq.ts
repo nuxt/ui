@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Zgjidh të gjitha',
       trigger: 'Shfaq opsionet'
     },
+    input: {
+      clear: 'Pastro'
+    },
     numberInput: {
       decrement: 'Zvogëlo',
       increment: 'Rrit',

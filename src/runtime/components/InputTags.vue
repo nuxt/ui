@@ -95,7 +95,7 @@ const overrides = useComponentOverrides((ui: InputTags['AppConfig']['ui']) => ui
 
 const rootProps = useForwardProps(props, ['as', 'addOnPaste', 'addOnTab', 'addOnBlur', 'duplicate', 'delimiter', 'max', 'convertValue', 'displayValue', 'required'], emits)
 
-const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputTagsProps>(_props)
+const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputTagsProps>(_props)
 
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputTagsProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
@@ -178,7 +178,7 @@ defineExpose({
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
   <TagsInputRoot
-    :id="id"
+    :id="props.id"
     v-slot="{ modelValue: tags }"
     :model-value="props.modelValue"
     :default-value="props.defaultValue"
@@ -215,7 +215,7 @@ defineExpose({
 
       <TagsInputInput
         ref="inputRef"
-        v-bind="{ ...$attrs, ...ariaAttrs }"
+        v-bind="{ ...$attrs }"
         :placeholder="props.placeholder"
         :max-length="props.maxLength"
         data-slot="input-tags-base"

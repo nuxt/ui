@@ -9,7 +9,7 @@ function onSubmit(event: Event) {
 
 <template>
   <form class="flex flex-col gap-4 w-64" @submit.prevent="onSubmit" @reset="submitted = ''">
-    <UField label="Country" required>
+    <UField label="Country">
       <UCombobox name="country" required :items="countries" placeholder="Select a country" class="w-full" />
     </UField>
 

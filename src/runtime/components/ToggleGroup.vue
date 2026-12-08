@@ -83,6 +83,7 @@ import { ToggleGroup as ToggleGroupRoot, Toggle, createToggleGroupController } f
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { fieldGroupInjectionKey, useFieldGroup } from '../composables/useFieldGroup'
+import { useFieldControl } from '@ui-sdk/vue/field'
 import { useFormField } from '../composables/useFormField'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -105,8 +106,10 @@ const overrides = useComponentOverrides((ui: ToggleGroup['AppConfig']['ui']) => 
 
 const rootProps = useForwardProps(props, ['multiple', 'deselectable', 'orientation', 'loop', 'debug'])
 
-const { id: _id, size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, labelId, ariaAttrs, emitFormChange, emitFormInput } = useFormField<ToggleGroupProps<T>>(_props, { bind: false })
-const groupId = _id.value ?? useId()
+const { size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, emitFormChange, emitFormInput } = useFormField<ToggleGroupProps<T>>(_props)
+const groupId = _props.id ?? useId()
+// UI SDK's ToggleGroup doesn't join a Field: the field labels, describes and invalidates the group through its control attributes
+const fieldControl = useFieldControl()
 
 const { size: fieldGroupSize } = useFieldGroup<ToggleGroupProps<T>>(_props)
 
@@ -168,8 +171,7 @@ defineExpose({
 
 <template>
   <ToggleGroupRoot
-    :id="groupId"
-    v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : labelId), ...rootProps, ...$attrs, ...ariaAttrs }"
+    v-bind="{ ...rootProps, ...$attrs, ...(fieldControl ? omit(fieldControl.props({ id: groupId }), ['data-slot']) : { id: groupId }) }"
     :value="props.modelValue"
     :default-value="props.defaultValue"
     :disabled="disabled"

@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Hammasini tanlash',
       trigger: 'Variantlarni koʻrsatish'
     },
+    input: {
+      clear: 'Tozalash'
+    },
     numberInput: {
       decrement: 'Kamaytirish',
       increment: 'Oshirish',

@@ -99,7 +99,7 @@ const appConfig = useThemeConfig() as DateInput['AppConfig']
 const overrides = useComponentOverrides((ui: DateInput['AppConfig']['ui']) => ui.dateInput)
 
 const rootProps = useForwardProps(reactiveOmit(props, 'id', 'name', 'range', 'modelValue', 'defaultValue', 'color', 'variant', 'size', 'highlight', 'disabled', 'autofocus', 'autofocusDelay', 'icon', 'avatar', 'leading', 'leadingIcon', 'trailing', 'trailingIcon', 'loading', 'loadingIcon', 'separatorIcon', 'class', 'ui'), emits)
-const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<DateInputProps<R>>(_props)
+const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<DateInputProps<R>>(_props)
 
 const { orientation, size: fieldGroupSize } = useFieldGroup<DateInputProps<R>>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
@@ -212,10 +212,10 @@ defineExpose({
   </DefineSegmentsTemplate>
 
   <DateField.Root
-    :id="id"
+    :id="props.id"
     v-slot="{ segments }"
     data-slot="date-input"
-    v-bind="{ ...rootProps, ...$attrs, ...ariaAttrs }"
+    v-bind="{ ...rootProps, ...$attrs }"
     :model-value="(props.modelValue as DateValue)"
     :default-value="(props.defaultValue as DateValue)"
     :name="name"

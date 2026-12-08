@@ -30,6 +30,10 @@ slots:
 :u-button{color="neutral" variant="outline" icon="i-lucide-chevron-down"}
 ::
 
+::note
+The first and the last item get the outer corners. What renders next to an item without being one is skipped: the hidden native input of a form control, and a popup or a tooltip that renders in place next to its trigger.
+::
+
 ### Size
 
 Use the `size` prop to change the size of all the buttons.

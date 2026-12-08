@@ -815,9 +815,9 @@ describe('tv theme sources', () => {
   })
 
   it('takes an extended theme source', () => {
-    const ui = tv(textareaTheme)({ variant: 'soft', autoresize: true })
+    const ui = tv(textareaTheme)({ variant: 'soft', autoResize: true })
 
-    expect(ui.base()).toContain('resize-none')
+    expect(ui.root()).toContain('resize-none')
     expectTypeOf(ui.leadingIcon).toBeFunction()
     expectTypeOf(textareaTheme.defaultVariants.variant).toEqualTypeOf<'outline' | 'soft' | 'subtle' | 'ghost' | 'none'>()
   })

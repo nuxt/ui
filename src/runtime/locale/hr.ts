@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Odaberi sve',
       trigger: 'Prikaži opcije'
     },
+    input: {
+      clear: 'Očisti'
+    },
     numberInput: {
       decrement: 'Smanji',
       increment: 'Povećaj',

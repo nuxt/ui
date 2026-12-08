@@ -71,11 +71,12 @@ export interface CheckboxSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Checkbox as CheckboxRoot, CheckboxIndicator, createCheckboxController } from '@ui-sdk/vue/checkbox'
-import { Field, FieldLabel, FieldDescription } from '@ui-sdk/vue/field'
+import { Field, FieldLabel, FieldDescription, useFieldControl } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
+import { Primitive } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 
@@ -87,12 +88,16 @@ const emits = defineEmits<CheckboxEmits>()
 
 const props = useComponentProps<CheckboxProps>('checkbox', _props, theme)
 
+// Inside a UField and without a label or a description of its own, the UField labels and describes it
+const inField = !!useFieldControl()
+const ownField = computed(() => !inField || !!(props.label || slots.label || props.description || slots.description))
+
 const appConfig = useThemeConfig() as Checkbox['AppConfig']
 const overrides = useComponentOverrides((ui: Checkbox['AppConfig']['ui']) => ui.checkbox)
 
 const rootProps = useForwardProps(props, ['defaultChecked', 'readOnly', 'required', 'value', 'form', 'parent', 'debug'])
 
-const { id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<CheckboxProps>(_props)
+const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled } = useFormField<CheckboxProps>(_props)
 
 // The caller's controller or our own, exposed to change the checkbox from a template ref
 const controller = props.controller ?? createCheckboxController()
@@ -142,12 +147,13 @@ defineExpose({
 </script>
 
 <template>
-  <Field
-    :disabled="disabled"
-    v-bind="getFormControlAttrs($attrs, 'root')"
+  <component
+    :is="ownField ? Field : Primitive"
+    data-slot="checkbox-field"
+    v-bind="{ ...(ownField ? { disabled } : { as: props.as }), ...getFormControlAttrs($attrs, 'root') }"
     :class="ui.field({ class: [props.ui?.field, props.class] })"
   >
-    <template v-if="props.as" #render="{ props: part, children }">
+    <template v-if="ownField && props.as" #render="{ props: part, children }">
       <component :is="props.as" v-bind="part">
         <component :is="children" />
       </component>
@@ -155,8 +161,8 @@ defineExpose({
 
     <div data-slot="checkbox-container" :class="ui.container({ class: props.ui?.container })">
       <CheckboxRoot
-        :id="id"
-        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base'), ...ariaAttrs }"
+        :id="props.id"
+        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base') }"
         :checked="props.modelValue"
         :name="name"
         :disabled="disabled"
@@ -184,5 +190,5 @@ defineExpose({
         </slot>
       </FieldDescription>
     </div>
-  </Field>
+  </component>
 </template>

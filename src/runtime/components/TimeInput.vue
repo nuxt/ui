@@ -110,7 +110,7 @@ const overrides = useComponentOverrides((ui: TimeInput['AppConfig']['ui']) => ui
 
 const rootProps = useForwardProps(reactiveOmit(props, 'id', 'name', 'range', 'modelValue', 'defaultValue', 'color', 'variant', 'size', 'highlight', 'disabled', 'autofocus', 'autofocusDelay', 'icon', 'avatar', 'leading', 'leadingIcon', 'trailing', 'trailingIcon', 'loading', 'loadingIcon', 'separatorIcon', 'class', 'ui'), emits)
 
-const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, id, color: formFieldColor, size: formFieldSize, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<TimeInputProps<R>>(_props)
+const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, color: formFieldColor, size: formFieldSize, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<TimeInputProps<R>>(_props)
 
 const { orientation, size: fieldGroupSize } = useFieldGroup<TimeInputProps<R>>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
@@ -223,10 +223,10 @@ defineExpose({
   </DefineSegmentsTemplate>
 
   <TimeField.Root
-    :id="id"
+    :id="props.id"
     v-slot="{ segments }"
     data-slot="time-input"
-    v-bind="{ ...rootProps, ...$attrs, ...ariaAttrs }"
+    v-bind="{ ...rootProps, ...$attrs }"
     :name="name"
     :disabled="disabled"
     :model-value="(props.modelValue as TimeValue)"

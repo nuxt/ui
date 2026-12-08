@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'ເລືອກທັງໝົດ',
       trigger: 'ສະແດງຕົວເລືອກ'
     },
+    input: {
+      clear: 'ລ້າງ'
+    },
     numberInput: {
       decrement: 'ຫຼຸດລົງ',
       increment: 'ເພີ່ມຂຶ້ນ',

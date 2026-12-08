@@ -121,7 +121,7 @@ const overrides = useComponentOverrides((ui: NumberInput['AppConfig']['ui']) => 
 
 const rootProps = useForwardProps(props, ['min', 'max', 'step', 'largeStep', 'smallStep', 'format', 'wheel', 'readOnly', 'required', 'form', 'debug'])
 
-const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, id, color: formFieldColor, size: formFieldSize, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<NumberInputProps<T, Mod>>(_props)
+const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, color: formFieldColor, size: formFieldSize, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<NumberInputProps<T, Mod>>(_props)
 
 const { orientation, size: fieldGroupSize } = useFieldGroup<NumberInputProps<T, Mod>>(_props)
 
@@ -264,10 +264,10 @@ defineExpose({
       <ReuseStep name="decrement" />
 
       <NumberInputControl
-        :id="id"
+        :id="props.id"
         ref="inputRef"
         :aria-roledescription="t('numberInput.roledescription')"
-        v-bind="{ ...$attrs, ...ariaAttrs }"
+        v-bind="{ ...$attrs }"
         :placeholder="props.placeholder"
         :class="ui.control({ class: props.ui?.control })"
         @blur="onBlur"

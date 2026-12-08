@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Интихоби ҳама',
       trigger: 'Нишон додани имконот'
     },
+    input: {
+      clear: 'Тоза кардан'
+    },
     numberInput: {
       decrement: 'Кам кардан',
       increment: 'Зиёд кардан',

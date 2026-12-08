@@ -5,16 +5,8 @@ const value = ref('Click to clear')
 <template>
   <UInput
     v-model="value"
-    placeholder="Type something..."
-  >
-    <template v-if="value?.length" #trailing>
-      <UButton
-        color="neutral"
-        variant="ghost"
-        icon="i-lucide-circle-x"
-        aria-label="Clear input"
-        @click="value = ''"
-      />
-    </template>
-  </UInput>
+    placeholder="Search..."
+    trailing-icon="i-lucide-search"
+    clear
+  />
 </template>

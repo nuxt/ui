@@ -125,7 +125,7 @@ const checkboxOverrides = useComponentOverrides((ui: Checkbox['AppConfig']['ui']
 
 const rootProps = useForwardProps(props, ['readOnly', 'required', 'form', 'debug'])
 
-const { emitFormChange, emitFormInput, color: formFieldColor, highlight: formFieldHighlight, name, size: formFieldSize, labelId, disabled: formFieldDisabled, ariaAttrs } = useFormField<CheckboxGroupProps<T>>(_props, { bind: false })
+const { emitFormChange, emitFormInput, color: formFieldColor, highlight: formFieldHighlight, name, size: formFieldSize, disabled: formFieldDisabled } = useFormField<CheckboxGroupProps<T>>(_props)
 
 const legendId = useId()
 
@@ -189,7 +189,7 @@ const selectAllOptions = computed<CheckboxGroupSelectAll | undefined>(() => {
 const selectAllClass = computed(() => [ui.value.item(), ui.value.selectAll(), props.ui?.item, props.ui?.selectAll, selectAllOptions.value?.class])
 
 // The group is named by its legend, or by the label of the `UField` around it
-const ariaLabelledby = computed(() => (props.legend || !!slots.legend) ? legendId : labelId.value)
+const ariaLabelledby = computed(() => (props.legend || !!slots.legend) ? legendId : undefined)
 
 function onValueChange(value: string[], details: ChangeDetails<CheckboxGroupValueChangeReason>) {
   emits('valueChange', value, details)
@@ -213,7 +213,7 @@ defineExpose({
 
 <template>
   <CheckboxGroupRoot
-    v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : ariaLabelledby), ...rootProps, ...$attrs, ...ariaAttrs }"
+    v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : ariaLabelledby), ...rootProps, ...$attrs }"
     :value="props.modelValue"
     :default-value="props.defaultValue"
     :all-values="selectAllOptions ? allValues : undefined"

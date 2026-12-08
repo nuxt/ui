@@ -302,7 +302,7 @@ const contentProps = toRef(() => {
   return props.arrow ? { ...content, sideOffset: (content.sideOffset ?? 0) + 7 } : content
 })
 
-const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, labelId, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props)
+const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
@@ -516,9 +516,7 @@ function onHighlight(value: any, details: ListHighlightDetails) {
 
 // `class` lands on the root. The other attributes land on the trigger, the control a label and an agent address.
 const triggerAttrs = computed(() => ({
-  ...(labelId.value && !attrs['aria-label'] && !attrs['aria-labelledby'] ? { 'aria-labelledby': labelId.value } : {}),
-  ...omitUnsafeAttrs(attrs),
-  ...ariaAttrs.value
+  ...omitUnsafeAttrs(attrs)
 }))
 
 // `SelectContent` is never inside another component: UI SDK's root looks for it among its children's elements,
@@ -647,7 +645,7 @@ defineExpose({
   >
     <div data-slot="select" :class="ui.root({ class: [props.ui?.root, props.class] })">
       <SelectTrigger
-        :id="id"
+        :id="props.id"
         ref="triggerRef"
         v-slot="{ state }"
         :class="ui.trigger({ class: props.ui?.trigger })"

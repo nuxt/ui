@@ -2347,12 +2347,12 @@ function onSubmit() {
             color="neutral"
             variant="none"
             required
-            autoresize
+            auto-resize
             placeholder="Write your reply..."
             :rows="4"
             :disabled="loading"
             class="w-full"
-            :ui="{ base: 'p-0 resize-none' }"
+            :ui="{ root: 'p-0 resize-none' }"
           />
 
           <div class="flex items-center justify-between">
@@ -3036,7 +3036,7 @@ function onFileClick() {
         <UTextarea
           v-model="profile.bio"
           :rows="5"
-          autoresize
+          auto-resize
           class="w-full"
         />
       </UFormField>

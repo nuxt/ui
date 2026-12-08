@@ -9,7 +9,7 @@ function onSubmit(event: Event) {
 
 <template>
   <form class="flex flex-col gap-4 w-64" @submit.prevent="onSubmit" @reset="submitted = ''">
-    <UField label="Fruit" description="Any fruit, listed or not." required>
+    <UField label="Fruit" description="Any fruit, listed or not.">
       <UAutocomplete name="fruit" required default-value="Apple" :items="fruits" class="w-full" />
     </UField>
 

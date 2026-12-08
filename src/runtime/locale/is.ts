@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Velja allt',
       trigger: 'Sýna valkosti'
     },
+    input: {
+      clear: 'Hreinsa'
+    },
     numberInput: {
       decrement: 'Minnka',
       increment: 'Auka',

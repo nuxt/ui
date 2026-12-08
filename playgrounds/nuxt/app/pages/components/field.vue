@@ -9,13 +9,16 @@ const attrs = reactive({
   orientation: ['vertical' as const]
 })
 
-const feedbacks = [
+// `required` goes on the control, the field marks its label from it
+const feedbacks: { required?: boolean, [key: string]: any }[] = [
   {},
   { required: true },
   { description: 'This is a description' },
   { error: 'This is an error' },
   { hint: 'This is a hint' },
-  { help: 'Help! I need somebody!' }
+  { help: 'Help! I need somebody!' },
+  { error: true },
+  { disabled: true }
 ]
 </script>
 
@@ -27,8 +30,8 @@ const feedbacks = [
 
   <Matrix v-slot="props" :attrs="attrs">
     <template v-for="(feedback, index) in feedbacks" :key="index">
-      <UField label="Email" name="email" v-bind="{ ...feedback, ...props }" class="data-[orientation=horizontal]:w-full">
-        <UInput placeholder="john@lennon.com" />
+      <UField label="Email" name="email" v-bind="{ ...feedback, required: undefined, ...props }" class="data-[orientation=horizontal]:w-full">
+        <UInput placeholder="john@lennon.com" :required="feedback.required" />
       </UField>
     </template>
   </Matrix>

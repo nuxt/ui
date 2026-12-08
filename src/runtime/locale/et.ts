@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Vali kõik',
       trigger: 'Kuva valikud'
     },
+    input: {
+      clear: 'Tühjenda'
+    },
     numberInput: {
       decrement: 'Vähenda',
       increment: 'Suurenda',

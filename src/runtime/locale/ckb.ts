@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
       selectAll: 'هەمووی دیاری بکە',
       trigger: 'پیشاندانی هەڵبژاردەکان'
     },
+    input: {
+      clear: 'سڕینەوە'
+    },
     numberInput: {
       decrement: 'کەمکردنەوە',
       increment: 'زیادکردن',

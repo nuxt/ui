@@ -24,7 +24,7 @@ function close() {
 
     <template #content>
       <div class="flex flex-col gap-3 p-4">
-        <UTextarea v-model="note" placeholder="Call the printer about the proofs." autoresize />
+        <UTextarea v-model="note" placeholder="Call the printer about the proofs." auto-resize />
 
         <div v-if="asking" role="alert" class="flex items-center justify-between gap-2 text-sm">
           Discard your note?

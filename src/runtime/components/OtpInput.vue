@@ -84,7 +84,7 @@ const overrides = useComponentOverrides((ui: OtpInput['AppConfig']['ui']) => ui.
 
 const rootProps = useForwardProps(props, ['disabled', 'id', 'mask', 'name', 'otp', 'required', 'type'], emits)
 
-const { emitFormInput, emitFormFocus, emitFormChange, emitFormBlur, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<OtpInputProps>(_props)
+const { emitFormInput, emitFormFocus, emitFormChange, emitFormBlur, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<OtpInputProps>(_props)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -176,8 +176,8 @@ defineExpose({
 
 <template>
   <PinInputRoot
-    v-bind="({ ...rootProps, ...ariaAttrs } as any)"
-    :id="id"
+    v-bind="({ ...rootProps } as any)"
+    :id="props.id"
     :name="name"
     :placeholder="props.placeholder"
     :model-value="(props.modelValue as PinInputValue<T>)"

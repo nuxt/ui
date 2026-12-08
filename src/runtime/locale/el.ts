@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Επιλογή όλων',
       trigger: 'Εμφάνιση επιλογών'
     },
+    input: {
+      clear: 'Εκκαθάριση'
+    },
     numberInput: {
       decrement: 'Μείωση',
       increment: 'Αύξηση',

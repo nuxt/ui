@@ -136,10 +136,10 @@ describe('Toggle', () => {
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('binds the Field label to the button', async () => {
+    test('names the button with the Field label', async () => {
       const { wrapper, button } = await createForm()
 
-      expect(wrapper.find('label').attributes('for')).toBe(button.attributes('id'))
+      expect(button.attributes('aria-labelledby')).toContain(wrapper.find('label').attributes('id'))
     })
   })
 })

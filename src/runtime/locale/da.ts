@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Vælg alle',
       trigger: 'Vis muligheder'
     },
+    input: {
+      clear: 'Ryd'
+    },
     numberInput: {
       decrement: 'Reducer',
       increment: 'Øg',

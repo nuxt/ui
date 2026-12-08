@@ -86,13 +86,22 @@ const partOwned: Record<string, string> = {
   Tree: 'the root is UI SDK\'s Tree part, `data-slot="tree"`',
   Pagination: 'the root is UI SDK\'s Pagination part, `data-slot="pagination"`',
   ToggleGroup: 'the root is UI SDK\'s ToggleGroup part, `data-slot="toggle-group"`',
-  NumberInput: 'the root is UI SDK\'s NumberInput part, `data-slot="number-input"`, attributes land on the input'
+  NumberInput: 'the root is UI SDK\'s NumberInput part, `data-slot="number-input"`, attributes land on the input',
+  Field: 'the root is UI SDK\'s Field part, `data-slot="field"`',
+  Input: 'the root is UI SDK\'s InputGroup part, `data-slot="input-group"`, attributes land on the input',
+  Textarea: 'the root is UI SDK\'s InputGroup part, `data-slot="input-group"`, attributes land on the textarea'
 }
 
 // Components whose root is UI SDK's Field part, which names it `field`.
 const fieldRoot: Record<string, string> = {
   Checkbox: 'the checkbox and its label in a Field',
   Switch: 'the switch and its label in a Field'
+}
+
+// Components whose root is UI SDK's InputGroup part, which names it `input-group`.
+const inputGroupRoot: Record<string, string> = {
+  Input: 'the input in its group',
+  Textarea: 'the textarea in its group'
 }
 
 // Components whose root is a `UButton`, so a UI SDK part names it `button`.
@@ -118,7 +127,7 @@ describe('data-slot', () => {
 
   // Left to itself, the outermost element is named after the component:
   // `data-slot="card"`, the hook a stylesheet targets it by.
-  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot) && !(name in fieldRoot)))('%s names its root after the component', async (name, component) => {
+  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot) && !(name in fieldRoot) && !(name in inputGroupRoot)))('%s names its root after the component', async (name, component) => {
     const wrapper = await mountSuspended(component, options[name])
 
     expect(wrapper.html().match(/<[a-z][^>]*>/i)?.[0]).toContain(`data-slot="${namespaces[name]}"`)

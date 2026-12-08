@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Összes kijelölése',
       trigger: 'Lehetőségek megjelenítése'
     },
+    input: {
+      clear: 'Törlés'
+    },
     numberInput: {
       decrement: 'Csökkentés',
       increment: 'Növelés',

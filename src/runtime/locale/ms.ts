@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Pilih semua',
       trigger: 'Tunjukkan pilihan'
     },
+    input: {
+      clear: 'Kosongkan'
+    },
     numberInput: {
       decrement: 'Kurangkan',
       increment: 'Naikkan',

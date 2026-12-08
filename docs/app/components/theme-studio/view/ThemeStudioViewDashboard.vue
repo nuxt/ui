@@ -726,11 +726,11 @@ const pageTitles: Record<Page, string> = {
                 v-model="reply"
                 color="neutral"
                 variant="none"
-                autoresize
+                auto-resize
                 placeholder="Write your reply..."
                 :rows="4"
                 class="w-full"
-                :ui="{ base: 'p-0 resize-none' }"
+                :ui="{ root: 'p-0 resize-none' }"
               />
 
               <div class="flex items-center justify-between">
@@ -1006,10 +1006,9 @@ const pageTitles: Record<Page, string> = {
                   :name="field.name"
                   :label="field.label"
                   :description="field.description"
-                  required
                   class="flex max-sm:flex-col justify-between items-start gap-4"
                 >
-                  <UInput v-model="profile[field.name]" autocomplete="off" />
+                  <UInput v-model="profile[field.name]" autocomplete="off" required />
                 </UField>
               </template>
               <USeparator />
@@ -1020,7 +1019,7 @@ const pageTitles: Record<Page, string> = {
                 class="flex max-sm:flex-col justify-between items-start gap-4"
                 :ui="{ container: 'w-full' }"
               >
-                <UTextarea v-model="profile.bio" :rows="4" autoresize class="w-full" />
+                <UTextarea v-model="profile.bio" :rows="4" auto-resize class="w-full" />
               </UField>
             </UPageCard>
           </template>

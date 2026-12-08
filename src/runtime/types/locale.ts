@@ -173,6 +173,9 @@ export type Messages = {
     selectAll: string
     trigger: string
   }
+  input: {
+    clear: string
+  }
   numberInput: {
     decrement: string
     increment: string

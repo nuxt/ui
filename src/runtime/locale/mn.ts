@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Бүгдийг сонгох',
       trigger: 'Сонголтуудыг харуулах'
     },
+    input: {
+      clear: 'Цэвэрлэх'
+    },
     numberInput: {
       decrement: 'Хасах',
       increment: 'Нэмэх',

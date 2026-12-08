@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: '全选',
       trigger: '显示选项'
     },
+    input: {
+      clear: '清除'
+    },
     numberInput: {
       decrement: '减少',
       increment: '增加',

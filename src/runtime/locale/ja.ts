@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'すべて選択',
       trigger: 'オプションを表示'
     },
+    input: {
+      clear: 'クリア'
+    },
     numberInput: {
       decrement: '減らす',
       increment: '増やす',

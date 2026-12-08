@@ -174,6 +174,9 @@ export default defineLocale<Messages>({
       selectAll: 'Markera alla',
       trigger: 'Visa alternativ'
     },
+    input: {
+      clear: 'Rensa'
+    },
     numberInput: {
       decrement: 'Minska',
       increment: 'Öka',
