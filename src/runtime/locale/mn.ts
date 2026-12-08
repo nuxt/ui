@@ -16,23 +16,39 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Хаах'
     },
+    breadcrumb: {
+      label: 'навигацийн зам'
+    },
     calendar: {
+      label: 'Үйл явдлын огноо',
+      monthPicker: 'Сар сонгогч',
       nextMonth: 'Дараа сар',
       nextYear: 'Дараа жил',
       prevMonth: 'Өмнөх сар',
-      prevYear: 'Өмнөх жил'
+      prevYear: 'Өмнөх жил',
+      yearPicker: 'Он сонгогч'
     },
     carousel: {
       dots: 'Харуулах слайдыг сонгоно уу',
-      goto: '{slide}-р хуудсанд шилжих',
+      goto: '{slide}-р слайд руу шилжих',
       next: 'Дараах',
-      prev: 'Өмнөх'
+      prev: 'Өмнөх',
+      roledescription: 'карусель',
+      slide: 'слайд'
+    },
+    chatAttachment: {
+      uploading: 'Байршуулж байна',
+      error: 'Байршуулж чадсангүй'
     },
     chatMessages: {
       autoScroll: 'Доош гүйлгэх'
     },
     chatPrompt: {
-      placeholder: 'Энд мессежээ бичнэ үү…'
+      placeholder: 'Энд мессежээ бичнэ үү…',
+      queue: 'Дараалалд буй мессежүүд',
+      sendNow: 'Одоо илгээх',
+      edit: 'Засах',
+      remove: 'Устгах'
     },
     chatPromptSubmit: {
       label: 'Мессеж илгээх',
@@ -56,7 +72,8 @@ export default defineLocale<Messages>({
       close: 'Хаах',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
-      placeholder: 'Комманд бичих эсвэл хайлт хийх…'
+      placeholder: 'Команд бичих эсвэл хайлт хийх…',
+      results: 'Үр дүн'
     },
     contentSearch: {
       links: 'Холбоосууд',
@@ -90,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Хаах'
     },
+    editorEmojiMenu: {
+      label: 'Эможи'
+    },
+    editorMentionMenu: {
+      label: 'Дурдалтууд'
+    },
+    editorSuggestionMenu: {
+      label: 'Санал болголт'
+    },
     error: {
       clear: 'Нүүр хуудас руу буцах'
     },
@@ -100,14 +126,38 @@ export default defineLocale<Messages>({
       close: 'Цэсийг хаах',
       open: 'Цэсийг нээх'
     },
+    inputDate: {
+      day: 'өдөр',
+      dayPeriod: 'AM/PM',
+      empty: 'Хоосон',
+      era: 'эрин',
+      hour: 'цаг',
+      minute: 'минут',
+      month: 'сар',
+      second: 'секунд',
+      timeZoneName: 'цагийн бүс',
+      year: 'жил'
+    },
     inputMenu: {
       create: '"{label}" үүсгэх',
       noData: 'Мэдээлэл байхгүй',
-      noMatch: 'Тохирох мэдээлэл олдсонгүй'
+      noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      trigger: 'Сонголтуудыг харуулах'
     },
     inputNumber: {
       decrement: 'Хасах',
-      increment: 'Нэмэх'
+      increment: 'Нэмэх',
+      roledescription: 'тоон талбар'
+    },
+    inputRating: {
+      rate: '{value}/{length} гэж үнэлэх'
+    },
+    inputTime: {
+      dayPeriod: 'AM/PM',
+      hour: 'цаг',
+      minute: 'минут',
+      second: 'секунд',
+      timeZoneName: 'цагийн бүс'
     },
     listbox: {
       noData: 'Мэдээлэл байхгүй',
@@ -119,24 +169,30 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Эхний хуудас',
+      label: 'хуудаслалт',
       last: 'Сүүлийн хуудас',
       next: 'Дараах хуудас',
       page: 'Хуудас {page}',
       prev: 'Өмнөх хуудас'
+    },
+    pinInput: {
+      input: 'PIN код, {length} тэмдэгтийн {index}-р тэмдэгт'
     },
     pricingTable: {
       caption: 'Үнийн төлөвлөгөөний харьцуулалт'
     },
     prose: {
       codeCollapse: {
-        closeText: 'Хураах',
-        name: 'код',
-        openText: 'Дэлгэх'
+        closeText: 'хураах',
+        label: '{name} {text}',
+        name: 'Кодыг',
+        openText: 'дэлгэх'
       },
       collapsible: {
-        closeText: 'Нуух',
-        name: 'шинж чанарууд',
-        openText: 'Харуулах'
+        closeText: 'нуух',
+        label: '{name} {text}',
+        name: 'Шинж чанаруудыг',
+        openText: 'харуулах'
       },
       pre: {
         copy: 'Кодыг санах ойд хуулах'
@@ -156,14 +212,31 @@ export default defineLocale<Messages>({
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
       search: 'Хайх…'
     },
+    skeleton: {
+      label: 'ачаалж байна'
+    },
     slideover: {
       close: 'Хаах'
+    },
+    slider: {
+      max: 'Хамгийн их',
+      min: 'Хамгийн бага',
+      thumb: 'Гулсуур',
+      value: '{total} утгын {index}-р утга'
+    },
+    stepper: {
+      announcement: '{total} алхмын {step}-р алхам',
+      label: 'явц'
     },
     table: {
       noData: 'Мэдээлэл байхгүй'
     },
     toast: {
       close: 'Хаах'
+    },
+    toaster: {
+      label: 'Мэдэгдэл',
+      viewport: 'Мэдэгдлүүд ({hotkey})'
     }
   }
 })

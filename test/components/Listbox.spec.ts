@@ -96,14 +96,55 @@ describe('Listbox', () => {
         modelValue: items[0]
       },
       attrs: {
-        ariaLabel: 'Countries'
+        'aria-label': 'Countries',
+        'aria-describedby': 'countries-hint'
       }
     })
-    expect(await axe(wrapper.element, {
-      rules: {
-        'aria-input-field-name': { enabled: false }
-      }
-    })).toHaveNoViolations()
+
+    const listbox = wrapper.find('[role="listbox"]')
+    expect(listbox.attributes('aria-label')).toBe('Countries')
+    expect(listbox.attributes('aria-describedby')).toBe('countries-hint')
+    expect(wrapper.attributes('aria-label')).toBeUndefined()
+    expect(wrapper.attributes('aria-describedby')).toBeUndefined()
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('removes the listbox when the filter has no results and restores it when cleared', async () => {
+    const wrapper = mount(Listbox, {
+      attachTo: document.body,
+      props: { ...props, filter: true, ui: { content: 'custom-content' } }
+    })
+
+    try {
+      const input = wrapper.get('input')
+      input.element.focus()
+      expect(wrapper.get('[role="listbox"]').findAll('[role="option"]')).toHaveLength(items.length)
+
+      await input.setValue('zzz')
+      expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data')
+      expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+      expect(wrapper.get('[data-slot="content"]').classes()).toContain('custom-content')
+      expect(document.activeElement).toBe(input.element)
+
+      await input.setValue('')
+      expect(wrapper.get('[role="listbox"]').findAll('[role="option"]')).toHaveLength(items.length)
+      expect(wrapper.find('[data-slot="empty"]').exists()).toBe(false)
+      expect(document.activeElement).toBe(input.element)
+
+      await input.trigger('keydown', { key: 'End' })
+      await wrapper.vm.$nextTick()
+      const lastOption = wrapper.get('[role="option"]:last-child')
+      expect(input.attributes('aria-activedescendant')).toBe(lastOption.attributes('id'))
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('shows loading outside the listbox and before the empty state', () => {
+    const wrapper = mount(Listbox, { props: { items: [], loading: true } })
+    expect(wrapper.find('[data-slot="loading"]').exists()).toBe(true)
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="empty"]').exists()).toBe(false)
   })
 
   describe('emits', () => {
@@ -120,6 +161,14 @@ describe('Listbox', () => {
       const input = wrapper.findComponent({ name: 'ListboxRoot' })
       await input.setValue(items[0])
       expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
+    })
+
+    test('change event on uncontrolled deselect', async () => {
+      const wrapper = mount(Listbox, { props: { items, valueKey: 'value', defaultValue: 'FR' } })
+      await wrapper.findAll('[role="option"]')[0]!.trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[undefined]])
+      expect(wrapper.emitted('change')).toHaveLength(1)
     })
   })
 
@@ -173,6 +222,25 @@ describe('Listbox', () => {
       input.setValue([item2])
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
+    })
+
+    test('is labelled by the form field label', async () => {
+      const { wrapper } = await createForm(['change'])
+
+      const label = wrapper.find('label')
+      expect(label.attributes('id')).toBeTruthy()
+      expect(wrapper.find('[role="listbox"]').attributes('aria-labelledby')).toBe(label.attributes('id'))
+    })
+
+    test('is described by the form field error', async () => {
+      const { input, wrapper } = await createForm(['change'])
+
+      input.setValue([item1])
+      await flushPromises()
+
+      const listbox = wrapper.find('[role="listbox"]')
+      expect(listbox.attributes('aria-invalid')).toBe('true')
+      expect(wrapper.find(`[id="${listbox.attributes('aria-describedby')}"]`).text()).toBe('Error message')
     })
 
     test('should have the correct types', () => {

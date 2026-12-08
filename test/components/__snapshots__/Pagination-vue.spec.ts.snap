@@ -34,7 +34,7 @@ exports[`Pagination > renders with as correctly 1`] = `
 `;
 
 exports[`Pagination > renders with class correctly 1`] = `
-"<nav data-slot="root" class="relative">
+"<nav aria-label="pagination" data-slot="root" class="relative">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -67,7 +67,7 @@ exports[`Pagination > renders with class correctly 1`] = `
 `;
 
 exports[`Pagination > renders with defaultPage correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -100,7 +100,7 @@ exports[`Pagination > renders with defaultPage correctly 1`] = `
 `;
 
 exports[`Pagination > renders with disabled correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -133,7 +133,7 @@ exports[`Pagination > renders with disabled correctly 1`] = `
 `;
 
 exports[`Pagination > renders with ellipsis slot correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -166,7 +166,7 @@ exports[`Pagination > renders with ellipsis slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with ellipsisIcon correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -177,7 +177,7 @@ exports[`Pagination > renders with ellipsisIcon correctly 1`] = `
       <!--v-if--><span data-slot="label" class="truncate min-w-5 text-center">1</span>
       <!--v-if-->
     </button>
-    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
+    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="item" data-type="page" aria-label="Page 4" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5" value="4">
@@ -190,7 +190,7 @@ exports[`Pagination > renders with ellipsisIcon correctly 1`] = `
       <!--v-if--><span data-slot="label" class="truncate min-w-5 text-center">6</span>
       <!--v-if-->
     </button>
-    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
+    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="item" data-type="page" aria-label="Page 10" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5" value="10">
@@ -208,7 +208,7 @@ exports[`Pagination > renders with ellipsisIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with first slot correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1">First slot<button type="button" disabled="" data-slot="prev" aria-label="Previous page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -238,7 +238,7 @@ exports[`Pagination > renders with first slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with firstIcon correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -271,7 +271,7 @@ exports[`Pagination > renders with firstIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with item slot correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -289,7 +289,7 @@ exports[`Pagination > renders with item slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with itemsPerPage correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -322,7 +322,7 @@ exports[`Pagination > renders with itemsPerPage correctly 1`] = `
 `;
 
 exports[`Pagination > renders with last slot correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -352,7 +352,7 @@ exports[`Pagination > renders with last slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with lastIcon correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -385,7 +385,7 @@ exports[`Pagination > renders with lastIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral active variant ghost correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -418,7 +418,7 @@ exports[`Pagination > renders with neutral active variant ghost correctly 1`] = 
 `;
 
 exports[`Pagination > renders with neutral active variant link correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -451,7 +451,7 @@ exports[`Pagination > renders with neutral active variant link correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral active variant outline correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -484,7 +484,7 @@ exports[`Pagination > renders with neutral active variant outline correctly 1`] 
 `;
 
 exports[`Pagination > renders with neutral active variant soft correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -517,7 +517,7 @@ exports[`Pagination > renders with neutral active variant soft correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral active variant solid correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -550,7 +550,7 @@ exports[`Pagination > renders with neutral active variant solid correctly 1`] = 
 `;
 
 exports[`Pagination > renders with neutral active variant subtle correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -583,7 +583,7 @@ exports[`Pagination > renders with neutral active variant subtle correctly 1`] =
 `;
 
 exports[`Pagination > renders with neutral variant ghost correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-default hover:bg-elevated active:bg-elevated outline-inverted/25 focus-visible:outline-3 hover:disabled:bg-transparent dark:hover:disabled:bg-transparent hover:aria-disabled:bg-transparent dark:hover:aria-disabled:bg-transparent p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -616,7 +616,7 @@ exports[`Pagination > renders with neutral variant ghost correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant link correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-muted hover:text-default active:text-default disabled:text-muted aria-disabled:text-muted outline-inverted/25 focus-visible:outline-3 p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -649,7 +649,7 @@ exports[`Pagination > renders with neutral variant link correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant outline correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -682,7 +682,7 @@ exports[`Pagination > renders with neutral variant outline correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant soft correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -715,7 +715,7 @@ exports[`Pagination > renders with neutral variant soft correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant solid correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-inverted bg-inverted hover:bg-inverted/90 active:bg-inverted/90 disabled:bg-inverted aria-disabled:bg-inverted outline-inverted/25 focus-visible:outline-3 p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -748,7 +748,7 @@ exports[`Pagination > renders with neutral variant solid correctly 1`] = `
 `;
 
 exports[`Pagination > renders with neutral variant subtle correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -781,7 +781,7 @@ exports[`Pagination > renders with neutral variant subtle correctly 1`] = `
 `;
 
 exports[`Pagination > renders with next slot correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -811,7 +811,7 @@ exports[`Pagination > renders with next slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with nextIcon correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -844,7 +844,7 @@ exports[`Pagination > renders with nextIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with page correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -877,7 +877,7 @@ exports[`Pagination > renders with page correctly 1`] = `
 `;
 
 exports[`Pagination > renders with prev slot correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -907,7 +907,7 @@ exports[`Pagination > renders with prev slot correctly 1`] = `
 `;
 
 exports[`Pagination > renders with prevIcon correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -940,7 +940,7 @@ exports[`Pagination > renders with prevIcon correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary active variant ghost correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -973,7 +973,7 @@ exports[`Pagination > renders with primary active variant ghost correctly 1`] = 
 `;
 
 exports[`Pagination > renders with primary active variant link correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1006,7 +1006,7 @@ exports[`Pagination > renders with primary active variant link correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary active variant outline correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1039,7 +1039,7 @@ exports[`Pagination > renders with primary active variant outline correctly 1`] 
 `;
 
 exports[`Pagination > renders with primary active variant soft correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1072,7 +1072,7 @@ exports[`Pagination > renders with primary active variant soft correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary active variant solid correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1105,7 +1105,7 @@ exports[`Pagination > renders with primary active variant solid correctly 1`] = 
 `;
 
 exports[`Pagination > renders with primary active variant subtle correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1138,7 +1138,7 @@ exports[`Pagination > renders with primary active variant subtle correctly 1`] =
 `;
 
 exports[`Pagination > renders with primary variant ghost correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-primary hover:bg-primary/10 active:bg-primary/10 outline-primary/25 focus-visible:outline-3 disabled:bg-transparent aria-disabled:bg-transparent dark:disabled:bg-transparent dark:aria-disabled:bg-transparent p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1171,7 +1171,7 @@ exports[`Pagination > renders with primary variant ghost correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant link correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-primary hover:text-primary/75 active:text-primary/75 disabled:text-primary aria-disabled:text-primary outline-primary/25 focus-visible:outline-3 p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1204,7 +1204,7 @@ exports[`Pagination > renders with primary variant link correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant outline correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-primary/50 text-primary hover:bg-primary/10 active:bg-primary/10 disabled:bg-transparent aria-disabled:bg-transparent dark:disabled:bg-transparent dark:aria-disabled:bg-transparent outline-primary/25 focus-visible:outline-3 focus-visible:ring-primary p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1237,7 +1237,7 @@ exports[`Pagination > renders with primary variant outline correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant soft correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-primary bg-primary/10 hover:bg-primary/15 active:bg-primary/15 outline-primary/25 focus-visible:outline-3 disabled:bg-primary/10 aria-disabled:bg-primary/10 p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1270,7 +1270,7 @@ exports[`Pagination > renders with primary variant soft correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant solid correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3 p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1303,7 +1303,7 @@ exports[`Pagination > renders with primary variant solid correctly 1`] = `
 `;
 
 exports[`Pagination > renders with primary variant subtle correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-primary ring ring-inset ring-primary/25 bg-primary/10 hover:bg-primary/15 active:bg-primary/15 disabled:bg-primary/10 aria-disabled:bg-primary/10 outline-primary/25 focus-visible:outline-3 focus-visible:ring-primary p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1336,7 +1336,7 @@ exports[`Pagination > renders with primary variant subtle correctly 1`] = `
 `;
 
 exports[`Pagination > renders with showEdges correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1365,7 +1365,7 @@ exports[`Pagination > renders with showEdges correctly 1`] = `
       <!--v-if--><span data-slot="label" class="truncate min-w-5 text-center">7</span>
       <!--v-if-->
     </button>
-    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
+    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="item" data-type="page" aria-label="Page 10" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5" value="10">
@@ -1383,7 +1383,7 @@ exports[`Pagination > renders with showEdges correctly 1`] = `
 `;
 
 exports[`Pagination > renders with siblingCount correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1394,7 +1394,7 @@ exports[`Pagination > renders with siblingCount correctly 1`] = `
       <!--v-if--><span data-slot="label" class="truncate min-w-5 text-center">1</span>
       <!--v-if-->
     </button>
-    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
+    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="item" data-type="page" aria-label="Page 4" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5" value="4">
@@ -1407,7 +1407,7 @@ exports[`Pagination > renders with siblingCount correctly 1`] = `
       <!--v-if--><span data-slot="label" class="truncate min-w-5 text-center">6</span>
       <!--v-if-->
     </button>
-    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
+    <div data-slot="ellipsis" data-type="ellipsis" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 pointer-events-none" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
     </div><button type="button" data-slot="item" data-type="page" aria-label="Page 10" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5" value="10">
@@ -1425,7 +1425,7 @@ exports[`Pagination > renders with siblingCount correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size lg correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-2 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-2"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1458,7 +1458,7 @@ exports[`Pagination > renders with size lg correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size md correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1491,7 +1491,7 @@ exports[`Pagination > renders with size md correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size sm correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-xs gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-4"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1524,7 +1524,7 @@ exports[`Pagination > renders with size sm correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size xl correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-base gap-2 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-2"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-6"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1557,7 +1557,7 @@ exports[`Pagination > renders with size xl correctly 1`] = `
 `;
 
 exports[`Pagination > renders with size xs correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-xs gap-1 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-4"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1590,7 +1590,7 @@ exports[`Pagination > renders with size xs correctly 1`] = `
 `;
 
 exports[`Pagination > renders with total correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1"><button type="button" disabled="" data-slot="first" aria-label="First page" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1623,7 +1623,7 @@ exports[`Pagination > renders with total correctly 1`] = `
 `;
 
 exports[`Pagination > renders with ui correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-3"><button type="button" disabled="" data-slot="first" aria-label="First page" class="font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted p-1.5 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="leadingIcon" class="shrink-0 size-5"></svg>
       <!--v-if-->
       <!--v-if-->
@@ -1656,7 +1656,7 @@ exports[`Pagination > renders with ui correctly 1`] = `
 `;
 
 exports[`Pagination > renders without showControls correctly 1`] = `
-"<nav data-slot="root">
+"<nav aria-label="pagination" data-slot="root">
   <div data-slot="list" class="flex items-center gap-1">
     <!--v-if-->
     <!--v-if--><button type="button" data-slot="item" data-type="page" aria-label="Page 1" aria-current="page" data-selected="true" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3 p-1.5" value="1">

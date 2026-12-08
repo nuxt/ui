@@ -9,8 +9,9 @@ type CustomizeFn = Exclude<IconProps['customize'], boolean | null | undefined>
 import { computed } from 'vue'
 import { Icon as IconifyIcon, iconLoaded } from '@iconify/vue'
 import { useAppConfig } from '#imports'
+import { isUnsafeComponent } from '../../utils'
 
-const props = defineProps<IconProps>()
+const props = withDefaults(defineProps<IconProps>(), { customize: undefined })
 
 const appConfig = useAppConfig()
 
@@ -19,7 +20,7 @@ function resolveCustomizeFn(
   globalCustomize: CustomizeFn | undefined
 ): CustomizeFn | undefined {
   if (customize === false) return undefined
-  if (customize === true || customize === null) return globalCustomize
+  if (customize === true || customize == null) return globalCustomize
   return customize
 }
 
@@ -50,5 +51,5 @@ const ssr = computed(() => iconLoaded(icon.value))
     :customise="customize"
     :ssr="ssr"
   />
-  <component :is="name" v-else />
+  <component :is="name" v-else-if="!isUnsafeComponent(name)" />
 </template>

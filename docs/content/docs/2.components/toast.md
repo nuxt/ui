@@ -282,11 +282,11 @@ name: 'toast-example'
 
 ### Disable pausing on interaction :badge{label="Soon" class="align-text-top"}
 
-By default, the toast timeout pauses while the viewport is hovered or focused, or while the window is blurred. Set `toaster.pauseOnInteraction` to `false` on the [App](/docs/components/app#props) component to keep the timeout running during these interactions.
+By default, the toast timeout pauses while the viewport is hovered or focused, or while the window is blurred. Set `toaster.disableHoverPause` or `toaster.disableWindowBlurPause` to `true` on the [App](/docs/components/app#props) component to keep the timeout running during pointer hover or when the window is blurred. Keyboard focus always pauses the timeout.
 
 ```vue [app.vue]
 <template>
-  <UApp :toaster="{ pauseOnInteraction: false }">
+  <UApp :toaster="{ disableHoverPause: true, disableWindowBlurPause: true }">
     <NuxtPage />
   </UApp>
 </template>
@@ -326,7 +326,7 @@ Set the `toaster.expand` prop to `false` on the [App](/docs/components/app#props
 
 ```vue [app.vue]
 <script setup lang="ts">
-const toaster = { expand: true }
+const toaster = { expand: false }
 </script>
 
 <template>
@@ -337,7 +337,7 @@ const toaster = { expand: true }
 ```
 
 ::tip
-You can hover over the toasts to expand them. This also pauses their timers by default; set `toaster.pauseOnInteraction` to `false` to keep them running.
+You can hover over the toasts to expand them. This also pauses their timers by default; set `toaster.disableHoverPause` to `true` to keep them running.
 ::
 
 ::component-example
@@ -370,6 +370,17 @@ Pass an `onUpdateOpen` field to execute a callback when the toast is closed (eit
 ---
 collapse: true
 name: 'toast-callback-example'
+---
+::
+
+### With promise :badge{label="4.13+" class="align-text-top"}
+
+Use `toast.promise` to display a loading toast that updates when the promise resolves or rejects.
+
+::component-example
+---
+collapse: true
+name: 'toast-promise-example'
 ---
 ::
 

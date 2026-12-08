@@ -1,4 +1,3 @@
-import { nextTick } from 'vue'
 import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -157,11 +156,12 @@ describe('NavigationMenu', () => {
       }
     })
 
-    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
-    wrapper.find('[data-slot="linkTrailing"]').element.dispatchEvent(event)
-    await nextTick()
+    let event: Event | undefined
+    wrapper.element.addEventListener('click', (e: Event) => event = e)
 
-    expect(event.defaultPrevented).toBe(true)
+    await wrapper.find('[data-slot="linkTrailing"]').trigger('click')
+
+    expect(event?.defaultPrevented).toBe(true)
     expect(wrapper.find('[data-slot="link"]').attributes('data-state')).toBe('open')
   })
 

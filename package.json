@@ -1,8 +1,8 @@
 {
   "name": "@nuxt/ui",
   "description": "A UI Library for Modern Web Apps, powered by Vue & Tailwind CSS.",
-  "version": "4.11.3",
-  "packageManager": "pnpm@12.9.1",
+  "version": "4.13.1",
+  "packageManager": "pnpm@12.23.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nuxt/ui.git"
@@ -26,6 +26,10 @@
     "./vite": {
       "types": "./dist/vite.d.mts",
       "import": "./dist/vite.mjs"
+    },
+    "./eslint": {
+      "types": "./dist/eslint.d.mts",
+      "import": "./dist/eslint.mjs"
     },
     "./vue-plugin": {
       "types": "./vue-plugin.d.ts"
@@ -67,6 +71,9 @@
       ],
       "vite": [
         "./dist/vite.d.mts"
+      ],
+      "eslint": [
+        "./dist/eslint.d.mts"
       ],
       "vue-plugin": [
         "./vue-plugin.d.ts"
@@ -112,7 +119,7 @@
   ],
   "scripts": {
     "build": "nuxt-module-build build",
-    "prepack": "pnpm build",
+    "prepack": "nuxt-module-build prepare && pnpm build",
     "cli": "node ./cli/index.mjs",
     "dev": "nuxt dev playgrounds/nuxt --uiDev",
     "dev:build": "nuxt build playgrounds/nuxt",
@@ -131,9 +138,8 @@
     "test": "vitest",
     "test:vue": "vitest --project vue",
     "test:nuxt": "vitest --project nuxt",
-    "bench": "vitest bench --project vue",
-    "size": "node test/bundle/size.mjs",
-    "release": "release-it"
+    "bench": "vitest bench --project 'vue (bench)'",
+    "size": "node test/bundle/size.mjs"
   },
   "dependencies": {
     "@floating-ui/dom": "catalog:",
@@ -148,6 +154,7 @@
     "@standard-schema/spec": "catalog:",
     "@tailwindcss/postcss": "catalog:",
     "@tailwindcss/vite": "catalog:",
+    "@tanstack/table-core": "catalog:",
     "@tanstack/vue-table": "catalog:",
     "@tanstack/vue-virtual": "catalog:",
     "@tiptap/core": "catalog:",
@@ -174,6 +181,7 @@
     "colortranslator": "catalog:",
     "consola": "catalog:",
     "defu": "catalog:",
+    "embla-carousel": "catalog:",
     "embla-carousel-auto-height": "catalog:",
     "embla-carousel-auto-scroll": "catalog:",
     "embla-carousel-autoplay": "catalog:",
@@ -205,20 +213,18 @@
   "devDependencies": {
     "@codspeed/vitest-plugin": "catalog:",
     "@nuxt/eslint-config": "catalog:",
+    "@nuxt/image": "catalog:",
     "@nuxt/module-builder": "catalog:",
     "@nuxt/test-utils": "catalog:",
-    "@release-it/conventional-changelog": "catalog:",
-    "@tanstack/table-core": "catalog:",
+    "@tanstack/charts": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vue/test-utils": "catalog:",
     "ai": "catalog:",
-    "embla-carousel": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-better-tailwindcss": "catalog:",
     "happy-dom": "catalog:",
     "jiti": "catalog:",
     "nuxt": "catalog:",
-    "release-it": "catalog:",
     "unbuild": "catalog:",
     "vitest": "catalog:",
     "vitest-axe": "catalog:",
@@ -231,6 +237,7 @@
     "@internationalized/date": "^3",
     "@internationalized/number": "^3",
     "@nuxt/content": "^3",
+    "@tanstack/charts": "^1",
     "@tiptap/core": "^3",
     "@tiptap/extension-bubble-menu": "^3",
     "@tiptap/extension-code": "^3",
@@ -249,11 +256,13 @@
     "@tiptap/suggestion": "^3",
     "@tiptap/vue-3": "^3",
     "ai": "^6 || ^7",
+    "eslint-plugin-better-tailwindcss": "^4.10",
     "joi": "^18",
     "superstruct": "^2",
     "tailwindcss": "^4",
     "typescript": "^5.6.3 || ^6 || ^7",
     "valibot": "^1",
+    "vue": "^3.5.0",
     "vue-router": "^4.5.0 || ^5",
     "yup": "^1.7.0",
     "zod": "^3.24.0 || ^4"
@@ -271,7 +280,13 @@
     "@nuxt/content": {
       "optional": true
     },
+    "@tanstack/charts": {
+      "optional": true
+    },
     "ai": {
+      "optional": true
+    },
+    "eslint-plugin-better-tailwindcss": {
       "optional": true
     },
     "joi": {

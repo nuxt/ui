@@ -4,7 +4,7 @@ import type { VNode } from 'vue'
 import type { ToasterProps } from './Toaster.vue'
 import type { Locale, Messages } from '../types/locale'
 
-export interface AppProps<T extends Messages = Messages> extends Omit<ConfigProviderProps, 'useId' | 'locale' | 'teleportTo'> {
+export interface AppProps<T extends Messages = Messages> extends Omit<ConfigProviderProps, 'useId' | 'locale' | 'teleportTo' | 'translations'> {
   tooltip?: TooltipProviderProps
   toaster?: ToasterProps | null
   locale?: Locale<T>
@@ -21,11 +21,11 @@ export default {
 </script>
 
 <script setup lang="ts" generic="T extends Messages">
-import { toRef, useId, provide } from 'vue'
+import { computed, toRef, useId, inject, provide } from 'vue'
 import { ConfigProvider, TooltipProvider, useForwardProps } from 'reka-ui'
-import { reactivePick } from '@vueuse/core'
 import { localeContextInjectionKey } from '../composables/useLocale'
 import { portalTargetInjectionKey } from '../composables/usePortal'
+import { buildTranslator } from '../utils/locale'
 import UToaster from './Toaster.vue'
 import UOverlayProvider from './OverlayProvider.vue'
 import en from '../locale/en'
@@ -35,19 +35,27 @@ const props = withDefaults(defineProps<AppProps<T>>(), {
 })
 defineSlots<AppSlots>()
 
-const configProviderProps = useForwardProps(reactivePick(props, 'scrollBody', 'nonce'))
+const configProviderProps = useForwardProps(computed(() => ({ scrollBody: props.scrollBody, nonce: props.nonce })))
 const tooltipProps = toRef(() => props.tooltip)
 const toasterProps = toRef(() => props.toaster)
 
-const locale = toRef(() => props.dir ? { ...(props.locale || en), dir: props.dir } : props.locale)
+const parentLocale = inject(localeContextInjectionKey, undefined)
+const locale = toRef(() => {
+  const value = props.locale || parentLocale?.value
+  return props.dir ? { ...(value || en), dir: props.dir } : value
+})
 provide(localeContextInjectionKey, locale)
+
+// Reka UI's own text that no component prop can set.
+const t = buildTranslator(computed(() => locale.value || en))
+const translations = computed(() => ({ dateFieldEmpty: t('inputDate.empty') }))
 
 const portal = toRef(() => props.portal)
 provide(portalTargetInjectionKey, portal)
 </script>
 
 <template>
-  <ConfigProvider :use-id="() => (useId() as string)" :dir="props.dir || locale?.dir" :locale="locale?.code" v-bind="configProviderProps">
+  <ConfigProvider :use-id="() => (useId() as string)" :dir="props.dir || locale?.dir" :locale="locale?.code" :translations="translations" v-bind="configProviderProps">
     <TooltipProvider v-bind="tooltipProps">
       <UToaster v-if="toaster !== null" v-bind="toasterProps">
         <slot />

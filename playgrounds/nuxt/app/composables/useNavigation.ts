@@ -13,6 +13,8 @@ const components = [
   'calendar',
   'card',
   'carousel',
+  'chart',
+  'chat-attachment',
   'chat-message',
   'chat-prompt',
   'chat-reasoning',
@@ -91,6 +93,8 @@ const components = [
   'theme',
   'timeline',
   'toast',
+  'toggle',
+  'toggle-group',
   'tooltip',
   'tree',
   'user'

@@ -7,12 +7,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type Toaster = ComponentConfig<typeof theme, AppConfig, 'toaster'>
 
-export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager' | 'pauseOnInteraction'> {
-  /**
-   * Whether to pause the toast duration while the viewport is hovered, focused, or the window is blurred.
-   * @defaultValue true
-   */
-  pauseOnInteraction?: boolean
+export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager'> {
   /**
    * The position on the screen to display the toasts.
    * @defaultValue 'bottom-right'
@@ -54,10 +49,10 @@ export default {
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent, toRef, provide, onMounted, onBeforeUnmount } from 'vue'
 import { ToastProvider, ToastViewport, ToastPortal } from 'reka-ui'
-import { reactivePick } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
+import { useLocale } from '../composables/useLocale'
 import { useToast, toastMaxInjectionKey } from '../composables/useToast'
 import { usePortal } from '../composables/usePortal'
 import { omit } from '../utils'
@@ -96,11 +91,12 @@ onBeforeUnmount(() => {
 })
 
 const { toasts, remove } = useToast()
+const { t } = useLocale()
 const appConfig = useAppConfig() as Toaster['AppConfig']
 
 provide(toastMaxInjectionKey, toRef(() => props.max))
 
-const providerProps = useForwardProps(reactivePick(props, 'duration', 'label', 'swipeThreshold', 'disableSwipe', 'pauseOnInteraction'))
+const providerProps = useForwardProps(props, ['duration', 'swipeThreshold', 'disableSwipe', 'disableHoverPause', 'disableWindowBlurPause'])
 const portalProps = usePortal(toRef(() => props.portal))
 
 const swipeDirection = computed(() => {
@@ -134,7 +130,19 @@ function onUpdateOpen(value: boolean, id: string | number) {
 }
 
 const hovered = ref(false)
-const expanded = computed(() => props.expand || hovered.value)
+const focused = ref(false)
+const expanded = computed(() => props.expand || hovered.value || focused.value)
+
+// Only keyboard focus expands, a click on a toast is already covered by the hover.
+function onFocusin(event: FocusEvent) {
+  focused.value = (event.target as HTMLElement).matches(':focus-visible')
+}
+
+function onFocusout(event: FocusEvent) {
+  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
+    focused.value = false
+  }
+}
 
 const refs = ref<{ height: number }[]>([])
 
@@ -147,7 +155,7 @@ function getOffset(index: number) {
 </script>
 
 <template>
-  <ToastProvider :swipe-direction="swipeDirection" v-bind="providerProps">
+  <ToastProvider :swipe-direction="swipeDirection" :label="props.label ?? t('toaster.label')" v-bind="providerProps">
     <slot />
 
     <UToast
@@ -155,7 +163,7 @@ function getOffset(index: number) {
       :key="toast.id"
       ref="refs"
       :progress="props.progress"
-      v-bind="omit(toast, ['id', 'close', '_duplicate', '_updated', 'onClick'])"
+      v-bind="omit(toast, ['id', 'close', '_duplicate', '_updated', '_animatedAt', 'onClick'])"
       :close="(toast.close as boolean)"
       :data-collapsed="!expanded"
       :data-front="!expanded && index === toasts.length - 1"
@@ -176,6 +184,7 @@ function getOffset(index: number) {
 
     <ToastPortal v-bind="portalProps">
       <ToastViewport
+        :label="t('toaster.viewport')"
         :data-expanded="expanded"
         data-slot="viewport"
         :class="ui.viewport({ class: [props.ui?.viewport, props.class] })"
@@ -188,6 +197,8 @@ function getOffset(index: number) {
         }"
         @mouseenter="hovered = true"
         @mouseleave="hovered = false"
+        @focusin="onFocusin"
+        @focusout="onFocusout"
       />
     </ToastPortal>
   </ToastProvider>

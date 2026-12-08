@@ -16,23 +16,39 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Κλείσιμο'
     },
+    breadcrumb: {
+      label: 'διαδρομή πλοήγησης'
+    },
     calendar: {
+      label: 'Ημερομηνία συμβάντος',
+      monthPicker: 'Επιλογέας μήνα',
       nextMonth: 'Επόμενος μήνας',
       nextYear: 'Επόμενο έτος',
       prevMonth: 'Προηγούμενος μήνας',
-      prevYear: 'Προηγούμενο έτος'
+      prevYear: 'Προηγούμενο έτος',
+      yearPicker: 'Επιλογέας έτους'
     },
     carousel: {
       dots: 'Επιλέξτε διαφάνεια για εμφάνιση',
       goto: 'Μετάβαση στη διαφάνεια {slide}',
       next: 'Επόμενο',
-      prev: 'Προηγούμενο'
+      prev: 'Προηγούμενο',
+      roledescription: 'καρουζέλ',
+      slide: 'διαφάνεια'
+    },
+    chatAttachment: {
+      uploading: 'Μεταφόρτωση',
+      error: 'Η μεταφόρτωση απέτυχε'
     },
     chatMessages: {
       autoScroll: 'Κύλιση προς τα κάτω'
     },
     chatPrompt: {
-      placeholder: 'Εδώ γράψτε το μήνυμά σας…'
+      placeholder: 'Εδώ γράψτε το μήνυμά σας…',
+      queue: 'Μηνύματα σε αναμονή',
+      sendNow: 'Αποστολή τώρα',
+      edit: 'Επεξεργασία',
+      remove: 'Αφαίρεση'
     },
     chatPromptSubmit: {
       label: 'Αποστολή',
@@ -56,7 +72,8 @@ export default defineLocale<Messages>({
       close: 'Κλείσιμο',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
-      placeholder: 'Πληκτρολογήστε μια εντολή ή αναζητήστε…'
+      placeholder: 'Πληκτρολογήστε μια εντολή ή αναζητήστε…',
+      results: 'Αποτελέσματα'
     },
     contentSearch: {
       links: 'Σύνδεσμοι',
@@ -90,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Κλείσιμο'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Αναφορές'
+    },
+    editorSuggestionMenu: {
+      label: 'Προτάσεις'
+    },
     error: {
       clear: 'Επιστροφή στην αρχική'
     },
@@ -100,14 +126,38 @@ export default defineLocale<Messages>({
       close: 'Κλείσιμο μενού',
       open: 'Άνοιγμα μενού'
     },
+    inputDate: {
+      day: 'ημέρα',
+      dayPeriod: 'πμ/μμ',
+      empty: 'Κενό',
+      era: 'περίοδος',
+      hour: 'ώρα',
+      minute: 'λεπτό',
+      month: 'μήνας',
+      second: 'δευτερόλεπτο',
+      timeZoneName: 'ζώνη ώρας',
+      year: 'έτος'
+    },
     inputMenu: {
       create: 'Δημιουργία "{label}"',
       noData: 'Δεν υπάρχουν δεδομένα',
-      noMatch: 'Δεν βρέθηκαν δεδομένα'
+      noMatch: 'Δεν βρέθηκαν δεδομένα',
+      trigger: 'Εμφάνιση επιλογών'
     },
     inputNumber: {
       decrement: 'Μείωση',
-      increment: 'Αύξηση'
+      increment: 'Αύξηση',
+      roledescription: 'αριθμητικό πεδίο'
+    },
+    inputRating: {
+      rate: 'Βαθμολόγηση {value} από {length}'
+    },
+    inputTime: {
+      dayPeriod: 'πμ/μμ',
+      hour: 'ώρα',
+      minute: 'λεπτό',
+      second: 'δευτερόλεπτο',
+      timeZoneName: 'ζώνη ώρας'
     },
     listbox: {
       noData: 'Δεν υπάρχουν δεδομένα',
@@ -119,10 +169,14 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Πρώτη σελίδα',
+      label: 'σελιδοποίηση',
       last: 'Τελευταία σελίδα',
       next: 'Επόμενη σελίδα',
       page: 'Σελίδα {page}',
       prev: 'Προηγούμενη σελίδα'
+    },
+    pinInput: {
+      input: 'κωδικός PIN, χαρακτήρας {index} από {length}'
     },
     pricingTable: {
       caption: 'Σύγκριση προγραμμάτων τιμολόγησης'
@@ -130,12 +184,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Σύμπτυξη',
-        name: 'κώδικας',
+        label: '{text} {name}',
+        name: 'κώδικα',
         openText: 'Επέκταση'
       },
       collapsible: {
         closeText: 'Απόκρυψη',
-        name: 'ιδιότητες',
+        label: '{text} {name}',
+        name: 'ιδιοτήτων',
         openText: 'Εμφάνιση'
       },
       pre: {
@@ -156,14 +212,31 @@ export default defineLocale<Messages>({
       noMatch: 'Δεν βρέθηκαν δεδομένα',
       search: 'Αναζήτηση…'
     },
+    skeleton: {
+      label: 'φόρτωση'
+    },
     slideover: {
       close: 'Κλείσιμο'
+    },
+    slider: {
+      max: 'Μέγιστο',
+      min: 'Ελάχιστο',
+      thumb: 'Ρυθμιστικό',
+      value: 'Τιμή {index} από {total}'
+    },
+    stepper: {
+      announcement: 'Βήμα {step} από {total}',
+      label: 'πρόοδος'
     },
     table: {
       noData: 'Δεν υπάρχουν δεδομένα'
     },
     toast: {
       close: 'Κλείσιμο'
+    },
+    toaster: {
+      label: 'Ειδοποίηση',
+      viewport: 'Ειδοποιήσεις ({hotkey})'
     }
   }
 })

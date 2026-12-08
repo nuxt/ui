@@ -16,23 +16,39 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Zavřít'
     },
+    breadcrumb: {
+      label: 'drobečková navigace'
+    },
     calendar: {
+      label: 'Datum události',
+      monthPicker: 'Výběr měsíce',
       nextMonth: 'Další měsíc',
       nextYear: 'Další rok',
       prevMonth: 'Předchozí měsíc',
-      prevYear: 'Předchozí rok'
+      prevYear: 'Předchozí rok',
+      yearPicker: 'Výběr roku'
     },
     carousel: {
       dots: 'Vyberte snímek k zobrazení',
-      goto: 'Přejít na {slide}',
+      goto: 'Přejít na snímek {slide}',
       next: 'Další',
-      prev: 'Předchozí'
+      prev: 'Předchozí',
+      roledescription: 'karusel',
+      slide: 'snímek'
+    },
+    chatAttachment: {
+      uploading: 'Nahrávání',
+      error: 'Nahrání se nezdařilo'
     },
     chatMessages: {
       autoScroll: 'Posunout dolů'
     },
     chatPrompt: {
-      placeholder: 'Zde napište svůj text…'
+      placeholder: 'Zde napište svůj text…',
+      queue: 'Zprávy ve frontě',
+      sendNow: 'Odeslat nyní',
+      edit: 'Upravit',
+      remove: 'Odebrat'
     },
     chatPromptSubmit: {
       label: 'Odeslat',
@@ -56,7 +72,8 @@ export default defineLocale<Messages>({
       close: 'Zavřít',
       noData: 'Žádná data',
       noMatch: 'Žádná shoda',
-      placeholder: 'Zadejte příkaz nebo hledejte…'
+      placeholder: 'Zadejte příkaz nebo hledejte…',
+      results: 'Výsledky'
     },
     contentSearch: {
       links: 'Odkazy',
@@ -90,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Zavřít'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Zmínky'
+    },
+    editorSuggestionMenu: {
+      label: 'Návrhy'
+    },
     error: {
       clear: 'Zpět na úvod'
     },
@@ -100,14 +126,38 @@ export default defineLocale<Messages>({
       close: 'Zavřít menu',
       open: 'Otevřít menu'
     },
+    inputDate: {
+      day: 'den',
+      dayPeriod: 'AM/PM',
+      empty: 'Prázdné',
+      era: 'letopočet',
+      hour: 'hodina',
+      minute: 'minuta',
+      month: 'měsíc',
+      second: 'sekunda',
+      timeZoneName: 'časové pásmo',
+      year: 'rok'
+    },
     inputMenu: {
       create: 'Vytvořit "{label}"',
       noData: 'Žádná data',
-      noMatch: 'Žádná shoda'
+      noMatch: 'Žádná shoda',
+      trigger: 'Zobrazit možnosti'
     },
     inputNumber: {
       decrement: 'Snížit',
-      increment: 'Zvýšit'
+      increment: 'Zvýšit',
+      roledescription: 'číselné pole'
+    },
+    inputRating: {
+      rate: 'Ohodnotit {value} z {length}'
+    },
+    inputTime: {
+      dayPeriod: 'AM/PM',
+      hour: 'hodina',
+      minute: 'minuta',
+      second: 'sekunda',
+      timeZoneName: 'časové pásmo'
     },
     listbox: {
       noData: 'Žádná data',
@@ -119,10 +169,14 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'První stránka',
+      label: 'stránkování',
       last: 'Poslední stránka',
       next: 'Další stránka',
       page: 'Stránka {page}',
       prev: 'Předchozí stránka'
+    },
+    pinInput: {
+      input: 'PIN kód, znak {index} z {length}'
     },
     pricingTable: {
       caption: 'Porovnání cenových plánů'
@@ -130,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Sbalit',
+        label: '{text} {name}',
         name: 'kód',
         openText: 'Rozbalit'
       },
       collapsible: {
         closeText: 'Skrýt',
+        label: '{text} {name}',
         name: 'vlastnosti',
         openText: 'Zobrazit'
       },
@@ -156,14 +212,31 @@ export default defineLocale<Messages>({
       noMatch: 'Žádná shoda',
       search: 'Hledat…'
     },
+    skeleton: {
+      label: 'načítání'
+    },
     slideover: {
       close: 'Zavřít'
+    },
+    slider: {
+      max: 'Maximum',
+      min: 'Minimum',
+      thumb: 'Posuvník',
+      value: 'Hodnota {index} z {total}'
+    },
+    stepper: {
+      announcement: 'Krok {step} z {total}',
+      label: 'průběh'
     },
     table: {
       noData: 'Žádná data'
     },
     toast: {
       close: 'Zavřít'
+    },
+    toaster: {
+      label: 'Oznámení',
+      viewport: 'Oznámení ({hotkey})'
     }
   }
 })

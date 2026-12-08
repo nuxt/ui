@@ -22,7 +22,7 @@ const initialMessages: UIMessage[] = [{
   parts: [{ type: 'text', text: 'Nuxt UI is a Vue component library built on Reka UI, Tailwind CSS, and Tailwind Variants. It provides 125+ accessible components for building modern web apps.' }]
 }]
 
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   messages: initialMessages
 })
 
@@ -83,23 +83,17 @@ const ui = {
           :messages="messages"
           :status="status"
           compact
+          :user="{ ui: { text: 'text-sm/6' } }"
           class="px-0"
         >
-          <template #content="{ message }">
-            <template v-for="(part, index) in message.parts" :key="`${message.id}-${part.type}-${index}`">
-              <template v-if="isTextUIPart(part)">
-                <Markdown
-                  v-if="message.role === 'assistant'"
-                  :value="part.text"
-                  :streaming="isPartStreaming(part)"
-                  :plugins="plugins"
-                  class="*:first:mt-0 *:last:mb-0"
-                />
-                <p v-else-if="message.role === 'user'" class="whitespace-pre-wrap text-sm/6">
-                  {{ part.text }}
-                </p>
-              </template>
-            </template>
+          <template #part="{ part, message, streaming }">
+            <Markdown
+              v-if="isTextUIPart(part) && message.role === 'assistant'"
+              :value="part.text"
+              :streaming="isPartStreaming(part, streaming)"
+              :plugins="plugins"
+              class="*:first:mt-0 *:last:mb-0"
+            />
           </template>
         </UChatMessages>
       </UTheme>
@@ -107,7 +101,7 @@ const ui = {
       <template #footer>
         <UChatPrompt
           v-model="input"
-          :error="error"
+          :status="status"
           :autofocus="false"
           variant="subtle"
           size="sm"

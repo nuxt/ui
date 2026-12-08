@@ -16,23 +16,39 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Fermer'
     },
+    breadcrumb: {
+      label: 'fil d\'Ariane'
+    },
     calendar: {
+      label: 'Date de l\'événement',
+      monthPicker: 'Sélecteur de mois',
       nextMonth: 'Mois suivant',
       nextYear: 'Année suivante',
       prevMonth: 'Mois précédent',
-      prevYear: 'Année précédente'
+      prevYear: 'Année précédente',
+      yearPicker: 'Sélecteur d\'année'
     },
     carousel: {
       dots: 'Choisir la diapositive à afficher',
-      goto: 'Aller à {slide}',
+      goto: 'Aller à la diapositive {slide}',
       next: 'Suivant',
-      prev: 'Précédent'
+      prev: 'Précédent',
+      roledescription: 'carrousel',
+      slide: 'diapositive'
+    },
+    chatAttachment: {
+      uploading: 'Envoi en cours',
+      error: 'Échec de l\'envoi'
     },
     chatMessages: {
       autoScroll: 'Défiler vers le bas'
     },
     chatPrompt: {
-      placeholder: 'Écrivez votre message ici…'
+      placeholder: 'Écrivez votre message ici…',
+      queue: 'Messages en attente',
+      sendNow: 'Envoyer maintenant',
+      edit: 'Modifier',
+      remove: 'Retirer'
     },
     chatPromptSubmit: {
       label: 'Envoyer',
@@ -56,7 +72,8 @@ export default defineLocale<Messages>({
       close: 'Fermer',
       noData: 'Aucune donnée',
       noMatch: 'Aucune donnée correspondante',
-      placeholder: 'Tapez une commande ou recherchez…'
+      placeholder: 'Tapez une commande ou recherchez…',
+      results: 'Résultats'
     },
     contentSearch: {
       links: 'Liens',
@@ -90,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Fermer'
     },
+    editorEmojiMenu: {
+      label: 'Émojis'
+    },
+    editorMentionMenu: {
+      label: 'Mentions'
+    },
+    editorSuggestionMenu: {
+      label: 'Suggestions'
+    },
     error: {
       clear: 'Retour à l\'accueil'
     },
@@ -100,14 +126,38 @@ export default defineLocale<Messages>({
       close: 'Fermer le menu',
       open: 'Ouvrir le menu'
     },
+    inputDate: {
+      day: 'jour',
+      dayPeriod: 'AM/PM',
+      empty: 'Vide',
+      era: 'ère',
+      hour: 'heure',
+      minute: 'minute',
+      month: 'mois',
+      second: 'seconde',
+      timeZoneName: 'fuseau horaire',
+      year: 'année'
+    },
     inputMenu: {
       create: 'Créer "{label}"',
       noData: 'Aucune donnée',
-      noMatch: 'Aucune donnée correspondante'
+      noMatch: 'Aucune donnée correspondante',
+      trigger: 'Afficher les options'
     },
     inputNumber: {
       decrement: 'Diminuer',
-      increment: 'Augmenter'
+      increment: 'Augmenter',
+      roledescription: 'champ numérique'
+    },
+    inputRating: {
+      rate: 'Noter {value} sur {length}'
+    },
+    inputTime: {
+      dayPeriod: 'AM/PM',
+      hour: 'heure',
+      minute: 'minute',
+      second: 'seconde',
+      timeZoneName: 'fuseau horaire'
     },
     listbox: {
       noData: 'Aucune donnée',
@@ -119,10 +169,14 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Première page',
+      label: 'pagination',
       last: 'Dernière page',
       next: 'Page suivante',
       page: 'Page {page}',
       prev: 'Page précédente'
+    },
+    pinInput: {
+      input: 'code PIN, caractère {index} sur {length}'
     },
     pricingTable: {
       caption: 'Comparaison des plans de prix'
@@ -130,12 +184,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Réduire',
-        name: 'code',
+        label: '{text} {name}',
+        name: 'le code',
         openText: 'Développer'
       },
       collapsible: {
         closeText: 'Masquer',
-        name: 'propriétés',
+        label: '{text} {name}',
+        name: 'les propriétés',
         openText: 'Afficher'
       },
       pre: {
@@ -156,14 +212,31 @@ export default defineLocale<Messages>({
       noMatch: 'Aucune donnée correspondante',
       search: 'Rechercher…'
     },
+    skeleton: {
+      label: 'chargement'
+    },
     slideover: {
       close: 'Fermer'
+    },
+    slider: {
+      max: 'Maximum',
+      min: 'Minimum',
+      thumb: 'Curseur',
+      value: 'Valeur {index} sur {total}'
+    },
+    stepper: {
+      announcement: 'Étape {step} sur {total}',
+      label: 'progression'
     },
     table: {
       noData: 'Aucune donnée'
     },
     toast: {
       close: 'Fermer'
+    },
+    toaster: {
+      label: 'Notification',
+      viewport: 'Notifications ({hotkey})'
     }
   }
 })

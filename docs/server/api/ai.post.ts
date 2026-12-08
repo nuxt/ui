@@ -4,6 +4,7 @@ import { ToolLoopAgent, createAgentUIStreamResponse, tool, dynamicTool, jsonSche
 import type { AnthropicLanguageModelOptions } from '@ai-sdk/anthropic'
 import type { GatewayProviderOptions } from '@ai-sdk/gateway'
 import { z } from 'zod'
+import { checkBotId } from 'botid/server'
 import { tools as mcpToolDefinitions } from '#nuxt-mcp-toolkit/tools.mjs'
 import * as theme from '../../.nuxt/ui'
 import { themeIcons } from '../../app/utils/theme/icons'
@@ -474,6 +475,11 @@ function safePagePath(path: unknown) {
 }
 
 export default defineEventHandler(async (event) => {
+  const { isBot } = await checkBotId()
+  if (isBot) {
+    throw createError({ statusCode: 403, message: 'Forbidden' })
+  }
+
   const { messages, framework } = await readBody(event)
 
   if (!messages || !Array.isArray(messages)) {

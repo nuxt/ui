@@ -106,7 +106,6 @@ export interface PaginationSlots {
 import { computed } from 'vue'
 import { PaginationRoot, PaginationList, PaginationListItem, PaginationFirst, PaginationPrev, PaginationEllipsis, PaginationNext, PaginationLast } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
-import { reactivePick } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -132,7 +131,7 @@ const props = useComponentProps('pagination', _props)
 const { dir, t } = useLocale()
 const appConfig = useAppConfig() as Pagination['AppConfig']
 
-const rootProps = useForwardProps(reactivePick(props, 'as', 'defaultPage', 'disabled', 'itemsPerPage', 'page', 'showEdges', 'siblingCount', 'total'), emits)
+const rootProps = useForwardProps(props, ['as', 'defaultPage', 'disabled', 'itemsPerPage', 'page', 'showEdges', 'siblingCount', 'total'], emits)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const firstIcon = computed(() => props.firstIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronDoubleRight : appConfig.ui.icons.chevronDoubleLeft))
@@ -148,7 +147,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.pagination || {}
 </script>
 
 <template>
-  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" data-slot="root" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" :aria-label="(props.as ?? 'nav') === 'nav' && !$attrs['aria-labelledby'] ? t('pagination.label') : undefined" data-slot="root" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <PaginationList v-slot="{ items }" data-slot="list" :class="ui.list({ class: props.ui?.list })">
       <PaginationFirst v-if="props.showControls || !!slots.first" as-child :aria-label="t('pagination.first')" data-slot="first" :class="ui.first({ class: props.ui?.first })">
         <slot name="first">

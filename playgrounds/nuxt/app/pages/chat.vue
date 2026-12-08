@@ -1,15 +1,28 @@
 <script setup lang="ts">
 import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName, lastAssistantMessageIsCompleteWithApprovalResponses } from 'ai'
 import { useChat } from '@ai-sdk/vue'
-import { isPartStreaming, isToolStreaming, isToolApprovalPending } from '@nuxt/ui/utils/ai'
+import { isPartStreaming, isToolStreaming, isToolApprovalPending, toFileUIParts } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
 
 const toast = useToast()
 
 const input = ref('')
+const files = ref<File[]>([])
 
-const { messages, status, error, sendMessage, regenerate, stop, addToolApprovalResponse } = useChat({
+const {
+  messages,
+  status,
+  sendMessage,
+  regenerate,
+  stop,
+  addToolApprovalResponse,
+  experimental_queuedMessages,
+  experimental_removeQueuedMessage,
+  experimental_sendQueuedMessageNow
+} = useChat({
+  // Messages sent while a response is in progress wait in `experimental_queuedMessages`
+  experimental_queue: true,
   sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
   onError(error) {
     let message = error.message
@@ -28,17 +41,38 @@ const { messages, status, error, sendMessage, regenerate, stop, addToolApprovalR
   }
 })
 
+// Reading the files is async, each message waits for the one before it to keep the order
+let reading = Promise.resolve()
+// Clearing the chat drops the messages whose files are still read
+let generation = 0
+
 function onSubmit() {
-  if (!input.value.trim()) return
-
-  sendMessage({ text: input.value })
-
+  const text = input.value
+  const submitted = files.value
+  const current = generation
   input.value = ''
+  files.value = []
+
+  reading = reading.then(async () => {
+    if (current !== generation) return
+
+    const parts = await toFileUIParts(submitted)
+    if (current !== generation) return
+
+    // An empty text part is rejected by some providers, send the files alone
+    sendMessage(text.trim() ? { text, files: parts } : { files: parts })
+  }).catch((error) => {
+    toast.add({ description: (error as Error).message, icon: 'i-lucide-alert-circle', color: 'error' })
+  })
 }
 
 function clearMessages() {
   if (status.value === 'streaming' || status.value === 'submitted') {
     stop()
+  }
+  generation++
+  for (const message of experimental_queuedMessages.value) {
+    experimental_removeQueuedMessage(message.id)
   }
   messages.value = []
 }
@@ -108,95 +142,117 @@ function generateMessages() {
       should-auto-scroll
       :messages="messages"
       :status="status"
-      :spacing-offset="72"
       :assistant="{ actions: [{ label: 'Edit', icon: 'i-lucide-pencil', onClick: () => console.log('edit') }] }"
+      :ui="{ footer: 'pt-4' }"
       :user="{ actions: [{ label: 'Edit', icon: 'i-lucide-pencil', onClick: () => console.log('edit') }], icon: 'i-lucide-user' }"
     >
-      <template #content="{ message }">
-        <template v-for="(part, index) in message.parts" :key="`${message.id}-${part.type}-${index}`">
-          <UChatReasoning
-            v-if="isReasoningUIPart(part)"
-            :text="part.text"
-            :streaming="isPartStreaming(part)"
-            chevron="leading"
-          >
-            <Markdown
-              :value="part.text"
-              :streaming="isPartStreaming(part)"
-              :plugins="[shiki()]"
-              class="*:first:mt-0 *:last:mb-0"
-            />
-          </UChatReasoning>
+      <template #files="{ parts }">
+        <UChatAttachment
+          v-for="(part, index) in parts"
+          :key="index"
+          :name="part.filename"
+          :type="part.mediaType"
+          :url="part.url"
+        />
+      </template>
 
-          <template v-else-if="isTextUIPart(part)">
-            <Markdown
-              v-if="message.role === 'assistant'"
-              :value="part.text"
-              :streaming="isPartStreaming(part)"
-              :plugins="[shiki()]"
-              class="*:first:mt-0 *:last:mb-0"
-            />
-            <p v-else-if="message.role === 'user'" class="whitespace-pre-wrap">
-              {{ part.text }}
-            </p>
-          </template>
+      <template #part="{ part, message, streaming }">
+        <UChatReasoning
+          v-if="isReasoningUIPart(part)"
+          :text="part.text"
+          :streaming="isPartStreaming(part, streaming)"
+          chevron="leading"
+        >
+          <Markdown
+            :value="part.text"
+            :streaming="isPartStreaming(part, streaming)"
+            :plugins="[shiki()]"
+            class="*:first:mt-0 *:last:mb-0"
+          />
+        </UChatReasoning>
 
-          <UChatTool
-            v-else-if="isToolUIPart(part) && getToolName(part) === 'web_search'"
-            :text="isToolStreaming(part) ? 'Searching the web...' : 'Searched the web'"
-            :suffix="(part.input as { query?: string })?.query"
-            :streaming="isToolStreaming(part)"
-            chevron="leading"
-          >
-            <div v-if="part.output && (part.output as any[]).length" class="p-1 border border-default rounded-md max-h-40 overflow-y-auto">
-              <a
-                v-for="source in (part.output as any[])"
-                :key="source.url"
-                :href="source.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center gap-2 px-2 py-1 text-sm text-muted hover:text-default hover:bg-elevated/50 transition-colors min-w-0 rounded-md"
+        <Markdown
+          v-else-if="isTextUIPart(part) && message.role === 'assistant'"
+          :value="part.text"
+          :streaming="isPartStreaming(part, streaming)"
+          :plugins="[shiki()]"
+          class="*:first:mt-0 *:last:mb-0"
+        />
+
+        <UChatTool
+          v-else-if="isToolUIPart(part) && getToolName(part) === 'web_search'"
+          :text="isToolStreaming(part, streaming) ? 'Searching the web...' : part.state === 'output-available' ? 'Searched the web' : part.state === 'output-error' ? 'Failed to search the web' : 'Stopped searching the web'"
+          :suffix="(part.input as { query?: string })?.query"
+          :streaming="isToolStreaming(part, streaming)"
+          :error="part.state === 'output-error'"
+          chevron="leading"
+        >
+          <div v-if="part.output && (part.output as any[]).length" class="p-1 border border-default rounded-md max-h-40 overflow-y-auto">
+            <a
+              v-for="source in (part.output as any[])"
+              :key="source.url"
+              :href="source.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 px-2 py-1 text-sm text-muted hover:text-default hover:bg-elevated/50 transition-colors min-w-0 rounded-md"
+            >
+              <img
+                :src="getFaviconUrl(source.url)"
+                :alt="getDomain(source.url)"
+                class="size-4 shrink-0 rounded-sm"
+                loading="lazy"
+                @error="($event.target as HTMLImageElement).style.display = 'none'"
               >
-                <img
-                  :src="getFaviconUrl(source.url)"
-                  :alt="getDomain(source.url)"
-                  class="size-4 shrink-0 rounded-sm"
-                  loading="lazy"
-                  @error="($event.target as HTMLImageElement).style.display = 'none'"
-                >
-                <span class="truncate">{{ source.title || source.url }}</span>
-                <span class="text-xs text-dimmed ms-auto shrink-0">{{ getDomain(source.url) }}</span>
-              </a>
-            </div>
-          </UChatTool>
+              <span class="truncate">{{ source.title || source.url }}</span>
+              <span class="text-xs text-dimmed ms-auto shrink-0">{{ getDomain(source.url) }}</span>
+            </a>
+          </div>
+        </UChatTool>
 
-          <UChatTool
-            v-else-if="isToolUIPart(part) && getToolName(part) === 'send_email'"
-            :text="getEmailToolText(part.state)"
-            :suffix="(part.input as { to?: string })?.to"
-            icon="i-lucide-mail"
-            chevron="leading"
-            variant="card"
-            :streaming="isToolStreaming(part)"
-            :actions="part.state === 'approval-requested' ? [
-              { label: 'Approve', color: 'neutral', onClick: () => addToolApprovalResponse({ id: part.approval!.id, approved: true }) },
-              { label: 'Deny', color: 'neutral', variant: 'soft', onClick: () => addToolApprovalResponse({ id: part.approval!.id, approved: false }) }
-            ] : undefined"
-          >
-            <pre class="text-xs whitespace-pre-wrap">{{ JSON.stringify(part.input, null, 2) }}</pre>
-          </UChatTool>
-        </template>
+        <UChatTool
+          v-else-if="isToolUIPart(part) && getToolName(part) === 'send_email'"
+          :text="getEmailToolText(part.state)"
+          :suffix="(part.input as { to?: string })?.to"
+          icon="i-lucide-mail"
+          chevron="leading"
+          variant="card"
+          :streaming="isToolStreaming(part, streaming)"
+          :error="part.state === 'output-error'"
+          :actions="part.state === 'approval-requested' ? [
+            { label: 'Approve', color: 'neutral', onClick: () => addToolApprovalResponse({ id: part.approval!.id, approved: true }) },
+            { label: 'Deny', color: 'neutral', variant: 'soft', onClick: () => addToolApprovalResponse({ id: part.approval!.id, approved: false }) }
+          ] : undefined"
+        >
+          <pre class="text-xs whitespace-pre-wrap">{{ JSON.stringify(part.input, null, 2) }}</pre>
+        </UChatTool>
+      </template>
+
+      <template #footer>
+        <UChatPrompt
+          v-model="input"
+          v-model:files="files"
+          :queue="experimental_queuedMessages"
+          accept="image/*,application/pdf"
+          :status="status"
+          variant="subtle"
+          @submit="onSubmit"
+          @send="message => experimental_sendQueuedMessageNow(message.id)"
+          @remove="message => experimental_removeQueuedMessage(message.id)"
+        >
+          <template #footer="{ open }">
+            <UButton
+              icon="i-lucide-paperclip"
+              color="neutral"
+              variant="ghost"
+              size="sm"
+              aria-label="Attach files"
+              @click="open"
+            />
+
+            <UChatPromptSubmit :status="status" @stop="stop()" @reload="regenerate()" />
+          </template>
+        </UChatPrompt>
       </template>
     </UChatMessages>
-
-    <UChatPrompt
-      v-model="input"
-      :error="error"
-      variant="subtle"
-      class="sticky bottom-0"
-      @submit="onSubmit"
-    >
-      <UChatPromptSubmit :status="status" @stop="stop()" @reload="regenerate()" />
-    </UChatPrompt>
   </div>
 </template>

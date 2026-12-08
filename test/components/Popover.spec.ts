@@ -1,8 +1,12 @@
-import { describe, it, expect } from 'vitest'
+import type { Component } from 'vue'
+import { h } from 'vue'
+import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Popover from '../../src/runtime/components/Popover.vue'
+import Checkbox from '../../src/runtime/components/Checkbox.vue'
+import Switch from '../../src/runtime/components/Switch.vue'
 
 const reference = { getBoundingClientRect: () => ({ x: 0, y: 0, top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0, toJSON: () => ({}) }) as DOMRect }
 
@@ -16,6 +20,7 @@ describe('Popover', () => {
     ['with class', { props: { ...props, class: 'shadow-xl' } }],
     ['with ui', { props: { ...props, ui: { content: 'shadow-xl' } } }],
     ['with reference', { props: { ...props, reference }, slots: { content: () => 'Content slot' } }],
+    ['with unmountOnHide', { props: { ...props, open: false, unmountOnHide: false }, slots: { content: () => 'Content slot' } }],
     // Slots
     ['with default slot', { props, slots: { default: () => 'Default slot' } }],
     ['with content slot', { props, slots: { content: () => 'Content slot' } }],
@@ -46,6 +51,49 @@ describe('Popover', () => {
     expect(wrapper.text()).toContain('Trigger')
     expect(wrapper.find('[data-slot="content"]').exists()).toBe(true)
     expect(wrapper.text()).toContain('Anchored content')
+  })
+
+  it.each([
+    [true, false],
+    [false, true]
+  ])('with unmountOnHide %s keeps the content mounted after closing: %s', async (unmountOnHide, kept) => {
+    const wrapper = await mountSuspended(Popover, {
+      props: { ...props, unmountOnHide },
+      slots: { content: () => 'Content slot' }
+    })
+
+    expect(wrapper.find('[data-slot="content"]').attributes('data-state')).toBe('open')
+
+    await wrapper.setProps({ open: false })
+
+    await vi.waitFor(() => {
+      const content = wrapper.find('[data-slot="content"]')
+      expect(content.exists()).toBe(kept)
+      if (kept) {
+        expect(content.attributes('data-state')).toBe('closed')
+        // `v-show` hides the popper wrapper around the content
+        expect((content.element.parentElement as HTMLElement).style.display).toBe('none')
+      }
+    })
+  })
+
+  it.each([
+    ['Checkbox', Checkbox],
+    ['Switch', Switch]
+  ])('opens in hover mode when entering the %s label', async (_, component) => {
+    const wrapper = await mountSuspended(Popover, {
+      props: { mode: 'hover', openDelay: 0, portal: false },
+      slots: {
+        default: () => h(component as Component, { label: 'Accept terms' }),
+        content: () => h('p', 'Help')
+      },
+      attachTo: document.body
+    })
+
+    wrapper.find('[data-slot="root"]').element.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="content"]').exists()).toBe(true))
+    wrapper.unmount()
   })
 
   it('passes accessibility tests', async () => {
