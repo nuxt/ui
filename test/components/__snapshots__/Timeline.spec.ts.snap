@@ -4,7 +4,7 @@ exports[`Timeline > renders with as correctly 1`] = `
 "<section data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -14,7 +14,7 @@ exports[`Timeline > renders with as correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -24,7 +24,7 @@ exports[`Timeline > renders with as correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -49,7 +49,7 @@ exports[`Timeline > renders with class correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)] gap-8">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -59,7 +59,7 @@ exports[`Timeline > renders with class correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -69,7 +69,7 @@ exports[`Timeline > renders with class correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -94,7 +94,7 @@ exports[`Timeline > renders with custom-wrapper slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -104,7 +104,7 @@ exports[`Timeline > renders with custom-wrapper slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -114,7 +114,7 @@ exports[`Timeline > renders with custom-wrapper slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">Custom wrapper slot</div>
   </div>
@@ -135,7 +135,7 @@ exports[`Timeline > renders with date slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Date slot</div>
@@ -145,7 +145,7 @@ exports[`Timeline > renders with date slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Date slot</div>
@@ -155,7 +155,7 @@ exports[`Timeline > renders with date slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -180,7 +180,7 @@ exports[`Timeline > renders with defaultValue correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="completed">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -190,7 +190,7 @@ exports[`Timeline > renders with defaultValue correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="active">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -200,7 +200,7 @@ exports[`Timeline > renders with defaultValue correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -225,7 +225,7 @@ exports[`Timeline > renders with description slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -235,7 +235,7 @@ exports[`Timeline > renders with description slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -245,7 +245,7 @@ exports[`Timeline > renders with description slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -270,7 +270,7 @@ exports[`Timeline > renders with indicator slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]">Indicator slot</span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -280,7 +280,7 @@ exports[`Timeline > renders with indicator slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]">Indicator slot</span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -290,7 +290,7 @@ exports[`Timeline > renders with indicator slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -315,7 +315,7 @@ exports[`Timeline > renders with items correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -325,7 +325,7 @@ exports[`Timeline > renders with items correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -335,7 +335,7 @@ exports[`Timeline > renders with items correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -360,7 +360,7 @@ exports[`Timeline > renders with modelValue correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="completed">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -370,7 +370,7 @@ exports[`Timeline > renders with modelValue correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="active">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -380,7 +380,7 @@ exports[`Timeline > renders with modelValue correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -405,7 +405,7 @@ exports[`Timeline > renders with neutral color correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-neutral)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-neutral)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -415,7 +415,7 @@ exports[`Timeline > renders with neutral color correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-neutral)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -425,7 +425,7 @@ exports[`Timeline > renders with neutral color correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-neutral)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -450,7 +450,7 @@ exports[`Timeline > renders with reverse and defaultValue correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -460,7 +460,7 @@ exports[`Timeline > renders with reverse and defaultValue correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="active">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -470,7 +470,7 @@ exports[`Timeline > renders with reverse and defaultValue correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="completed">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -495,7 +495,7 @@ exports[`Timeline > renders with reverse and modelValue correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -505,7 +505,7 @@ exports[`Timeline > renders with reverse and modelValue correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="active">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -515,7 +515,7 @@ exports[`Timeline > renders with reverse and modelValue correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="completed">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -540,7 +540,7 @@ exports[`Timeline > renders with reverse correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -550,7 +550,7 @@ exports[`Timeline > renders with reverse correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -560,7 +560,7 @@ exports[`Timeline > renders with reverse correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=active]:bg-accent group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -585,7 +585,7 @@ exports[`Timeline > renders with size 2xl horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(11)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-11 text-[1.375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -595,7 +595,7 @@ exports[`Timeline > renders with size 2xl horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-11 text-[1.375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -605,7 +605,7 @@ exports[`Timeline > renders with size 2xl horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-11 text-[1.375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -630,7 +630,7 @@ exports[`Timeline > renders with size 2xl vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(11)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-11 text-[1.375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -640,7 +640,7 @@ exports[`Timeline > renders with size 2xl vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-11 text-[1.375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -650,7 +650,7 @@ exports[`Timeline > renders with size 2xl vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-11 text-[1.375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -675,7 +675,7 @@ exports[`Timeline > renders with size 2xs horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(5)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-5 text-[0.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -685,7 +685,7 @@ exports[`Timeline > renders with size 2xs horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-5 text-[0.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -695,7 +695,7 @@ exports[`Timeline > renders with size 2xs horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-5 text-[0.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -720,7 +720,7 @@ exports[`Timeline > renders with size 2xs vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(5)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-5 text-[0.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -730,7 +730,7 @@ exports[`Timeline > renders with size 2xs vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-5 text-[0.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -740,7 +740,7 @@ exports[`Timeline > renders with size 2xs vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-5 text-[0.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -765,7 +765,7 @@ exports[`Timeline > renders with size 3xl horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(12)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-12 text-2xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -775,7 +775,7 @@ exports[`Timeline > renders with size 3xl horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-12 text-2xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -785,7 +785,7 @@ exports[`Timeline > renders with size 3xl horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-12 text-2xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -810,7 +810,7 @@ exports[`Timeline > renders with size 3xl vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(12)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-12 text-2xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -820,7 +820,7 @@ exports[`Timeline > renders with size 3xl vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-12 text-2xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -830,7 +830,7 @@ exports[`Timeline > renders with size 3xl vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-12 text-2xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -855,7 +855,7 @@ exports[`Timeline > renders with size 3xs horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(4)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-4 text-[0.5rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -865,7 +865,7 @@ exports[`Timeline > renders with size 3xs horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-4 text-[0.5rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -875,7 +875,7 @@ exports[`Timeline > renders with size 3xs horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-4 text-[0.5rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -900,7 +900,7 @@ exports[`Timeline > renders with size 3xs vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(4)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-4 text-[0.5rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -910,7 +910,7 @@ exports[`Timeline > renders with size 3xs vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-4 text-[0.5rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -920,7 +920,7 @@ exports[`Timeline > renders with size 3xs vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-4 text-[0.5rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -945,7 +945,7 @@ exports[`Timeline > renders with size 4xl horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(13)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-13 text-[1.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -955,7 +955,7 @@ exports[`Timeline > renders with size 4xl horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-13 text-[1.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -965,7 +965,7 @@ exports[`Timeline > renders with size 4xl horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-13 text-[1.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -990,7 +990,7 @@ exports[`Timeline > renders with size 4xl vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(13)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-13 text-[1.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1000,7 +1000,7 @@ exports[`Timeline > renders with size 4xl vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-13 text-[1.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1010,7 +1010,7 @@ exports[`Timeline > renders with size 4xl vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-13 text-[1.625rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1035,7 +1035,7 @@ exports[`Timeline > renders with size 4xs horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(3.5)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-3.5 text-[0.4375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1045,7 +1045,7 @@ exports[`Timeline > renders with size 4xs horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-3.5 text-[0.4375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1055,7 +1055,7 @@ exports[`Timeline > renders with size 4xs horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-3.5 text-[0.4375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1080,7 +1080,7 @@ exports[`Timeline > renders with size 4xs vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(3.5)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-3.5 text-[0.4375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1090,7 +1090,7 @@ exports[`Timeline > renders with size 4xs vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-3.5 text-[0.4375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1100,7 +1100,7 @@ exports[`Timeline > renders with size 4xs vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-3.5 text-[0.4375rem] group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1125,7 +1125,7 @@ exports[`Timeline > renders with size lg horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(9)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-9 text-lg group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1135,7 +1135,7 @@ exports[`Timeline > renders with size lg horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-9 text-lg group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1145,7 +1145,7 @@ exports[`Timeline > renders with size lg horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-9 text-lg group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1170,7 +1170,7 @@ exports[`Timeline > renders with size lg vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(9)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-9 text-lg group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1180,7 +1180,7 @@ exports[`Timeline > renders with size lg vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-9 text-lg group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1190,7 +1190,7 @@ exports[`Timeline > renders with size lg vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-9 text-lg group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1215,7 +1215,7 @@ exports[`Timeline > renders with size md horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1225,7 +1225,7 @@ exports[`Timeline > renders with size md horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1235,7 +1235,7 @@ exports[`Timeline > renders with size md horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1260,7 +1260,7 @@ exports[`Timeline > renders with size md vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1270,7 +1270,7 @@ exports[`Timeline > renders with size md vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1280,7 +1280,7 @@ exports[`Timeline > renders with size md vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1305,7 +1305,7 @@ exports[`Timeline > renders with size sm horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(7)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-7 text-sm group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1315,7 +1315,7 @@ exports[`Timeline > renders with size sm horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-7 text-sm group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1325,7 +1325,7 @@ exports[`Timeline > renders with size sm horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-7 text-sm group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1350,7 +1350,7 @@ exports[`Timeline > renders with size sm vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(7)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-7 text-sm group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1360,7 +1360,7 @@ exports[`Timeline > renders with size sm vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-7 text-sm group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1370,7 +1370,7 @@ exports[`Timeline > renders with size sm vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-7 text-sm group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1395,7 +1395,7 @@ exports[`Timeline > renders with size xl horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(10)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-10 text-xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1405,7 +1405,7 @@ exports[`Timeline > renders with size xl horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-10 text-xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1415,7 +1415,7 @@ exports[`Timeline > renders with size xl horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-10 text-xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1440,7 +1440,7 @@ exports[`Timeline > renders with size xl vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(10)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-10 text-xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1450,7 +1450,7 @@ exports[`Timeline > renders with size xl vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-10 text-xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1460,7 +1460,7 @@ exports[`Timeline > renders with size xl vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-10 text-xl group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1485,7 +1485,7 @@ exports[`Timeline > renders with size xs horizontal correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(6)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-6 text-xs group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1495,7 +1495,7 @@ exports[`Timeline > renders with size xs horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-6 text-xs group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1505,7 +1505,7 @@ exports[`Timeline > renders with size xs horizontal correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-6 text-xs group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1530,7 +1530,7 @@ exports[`Timeline > renders with size xs vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(6)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-6 text-xs group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1540,7 +1540,7 @@ exports[`Timeline > renders with size xs vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-6 text-xs group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1550,7 +1550,7 @@ exports[`Timeline > renders with size xs vertical correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-6 text-xs group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1575,7 +1575,7 @@ exports[`Timeline > renders with title slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1585,7 +1585,7 @@ exports[`Timeline > renders with title slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1595,7 +1595,7 @@ exports[`Timeline > renders with title slot correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1620,7 +1620,7 @@ exports[`Timeline > renders with ui correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1630,7 +1630,7 @@ exports[`Timeline > renders with ui correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1640,7 +1640,7 @@ exports[`Timeline > renders with ui correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1665,7 +1665,7 @@ exports[`Timeline > renders with valueKey correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="completed">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 15, 2025</div>
@@ -1675,7 +1675,7 @@ exports[`Timeline > renders with valueKey correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3" data-state="active">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 22, 2025</div>
@@ -1685,7 +1685,7 @@ exports[`Timeline > renders with valueKey correctly 1`] = `
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>
@@ -1710,19 +1710,19 @@ exports[`Timeline > renders with wrapper slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="timeline" class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]">
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:rocket shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">Wrapper slot</div>
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:palette shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">Wrapper slot</div>
   </div>
   <div data-slot="timeline-item" class="group relative flex flex-1 gap-3">
     <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-indicator" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent [--ui-accent:var(--ui-primary)]"><span class="iconify i-lucide:code shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
-      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-soft w-0.5 group-data-[state=completed]:bg-accent"></div>
+      <div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="timeline-separator" class="flex-1 rounded-full bg-border-strong w-0.5 group-data-[state=completed]:bg-accent"></div>
     </div>
     <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]">
       <div data-slot="timeline-date" class="text-faint text-xs/5">Mar 29, 2025</div>

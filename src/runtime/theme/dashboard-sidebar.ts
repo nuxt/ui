@@ -14,9 +14,9 @@ export default defineTheme({
   variants: {
     menu: {
       true: {
-        header: 'sm:px-6',
-        body: 'sm:px-6',
-        footer: 'sm:px-6'
+        header: 'px-(--ui-gutter)',
+        body: 'px-(--ui-gutter)',
+        footer: 'px-(--ui-gutter)'
       }
     },
     side: {
