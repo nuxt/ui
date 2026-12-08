@@ -16,9 +16,28 @@ concurrency:
   group: ${{ github.workflow }}
 
 jobs:
+  # a run rebuilds the proposal from the base branch, which would undo edits made while reviewing it
+  open:
+    if: github.repository == 'nuxt/ui'
+    runs-on: ubuntu-slim
+
+    permissions:
+      pull-requests: read
+
+    outputs:
+      count: ${{ steps.open.outputs.count }}
+
+    steps:
+      - name: Count open proposals
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "count=$(gh pr list --repo "$GITHUB_REPOSITORY" --head showcase/nuxt-fyi --state open --json number --jq length)" >> "$GITHUB_OUTPUT"
+
   # drop sites that are down or left Nuxt UI, propose new ones from nuxt.fyi, see docs/scripts/showcase.ts
   update:
-    if: github.repository == 'nuxt/ui'
+    needs: open
+    if: needs.open.outputs.count == '0'
     runs-on: ubuntu-latest
 
     permissions:

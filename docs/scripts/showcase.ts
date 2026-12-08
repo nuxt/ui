@@ -118,8 +118,10 @@ function unquote(value: string): string {
   return value
 }
 
+/** Plain when YAML reads it back as the same string, quoted otherwise (`2026`, `true`, `null`) */
 function yamlString(value: string): string {
-  return /^[\p{L}\p{N}][\p{L}\p{N} .,()!?'&/+-]*$/u.test(value) ? value : JSON.stringify(value)
+  const plain = /^\p{L}[\p{L}\p{N} .,()!?'&/+-]*$/u.test(value) && !/^(?:true|false|yes|no|on|off|null)$/i.test(value)
+  return plain ? value : JSON.stringify(value)
 }
 
 /** Same file name as `modules/showcase.ts` */
@@ -254,7 +256,7 @@ await mapInBatches(eligible, async (hit) => {
     return null
   }
   const result = await check(url.href)
-  return result.ok && result.nuxtUI ? { host, url: `${url.origin}${url.pathname}` } : null
+  return result.ok && result.nuxtUI ? { host, url: `${url.origin}${url.pathname}${url.search}` } : null
 }, (result, hit) => {
   if (result && !known.has(result.host)) {
     known.add(result.host)
