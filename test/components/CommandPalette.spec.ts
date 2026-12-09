@@ -171,22 +171,22 @@ describe('CommandPalette', () => {
   it('renders the empty state without a listbox when the search has no results', async () => {
     const wrapper = await mountSuspended(CommandPalette, { props: { ...props, ui: { content: 'custom-content' } } })
     const input = wrapper.get('input')
-    const content = wrapper.get('[data-slot="content"]')
+    const content = wrapper.get('[data-slot="command-palette-content"]')
 
     expect(content.attributes('role')).toBe('listbox')
-    expect(content.get('[data-slot="viewport"]').attributes('role')).toBe('presentation')
+    expect(content.get('[data-slot="command-palette-viewport"]').attributes('role')).toBe('presentation')
     expect(content.find('[role="option"]').exists()).toBe(true)
 
     await input.setValue('zzz')
-    await vi.waitFor(() => expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data'))
+    await vi.waitFor(() => expect(wrapper.get('[data-slot="command-palette-empty"]').text()).toBe('No matching data'))
     expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
-    const emptyContent = wrapper.get('[data-slot="content"]')
+    const emptyContent = wrapper.get('[data-slot="command-palette-content"]')
     expect(emptyContent.classes()).toContain('custom-content')
-    expect(emptyContent.find('[data-slot="empty"]').exists()).toBe(true)
+    expect(emptyContent.find('[data-slot="command-palette-empty"]').exists()).toBe(true)
 
     await input.setValue('')
-    await vi.waitFor(() => expect(wrapper.get('[data-slot="content"][role="listbox"]').find('[role="option"]').exists()).toBe(true))
-    expect(wrapper.find('[data-slot="empty"]').exists()).toBe(false)
+    await vi.waitFor(() => expect(wrapper.get('[data-slot="command-palette-content"][role="listbox"]').find('[role="option"]').exists()).toBe(true))
+    expect(wrapper.find('[data-slot="command-palette-empty"]').exists()).toBe(false)
   })
 
   it('does not filter any group when ignoreFilter is set', async () => {

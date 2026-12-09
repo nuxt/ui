@@ -222,13 +222,13 @@ describe('ChatPrompt', () => {
 
     async function mountQueue(props: Record<string, any> = {}) {
       const wrapper = await mountSuspended(ChatPrompt, { props: { modelValue: 'Draft', queue: [...queue], ...props } })
-      return { wrapper, item: wrapper.findAll('[data-slot="queueItem"]')[1]! }
+      return { wrapper, item: wrapper.findAll('[data-slot="chat-prompt-queueItem"]')[1]! }
     }
 
     it('lists the text of the messages', async () => {
       const { wrapper } = await mountQueue()
 
-      expect(wrapper.findAll('[data-slot="queueItemLabel"]').map(label => label.text())).toEqual(['First', 'Second'])
+      expect(wrapper.findAll('[data-slot="chat-prompt-queueItemLabel"]').map(label => label.text())).toEqual(['First', 'Second'])
     })
 
     it('emits a submit while streaming for the app to queue', async () => {
@@ -275,9 +275,9 @@ describe('ChatPrompt', () => {
         props: { files: [], queue: [{ id: '1', role: 'user', parts: [{ type: 'file', mediaType: 'image/png', filename: 'a.png', url: 'data:image/png;base64,' }] }] }
       })
 
-      expect(wrapper.find('[data-slot="queueItemLabel"]').text()).toBe('a.png')
+      expect(wrapper.find('[data-slot="chat-prompt-queueItemLabel"]').text()).toBe('a.png')
 
-      await wrapper.findAll('[data-slot="queueItem"] button').at(-2)!.trigger('click')
+      await wrapper.findAll('[data-slot="chat-prompt-queueItem"] button').at(-2)!.trigger('click')
       expect(wrapper.emitted('remove')).toBeUndefined()
     })
   })
