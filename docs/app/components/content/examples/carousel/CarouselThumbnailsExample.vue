@@ -11,12 +11,13 @@ const items = [
 
 <template>
   <UCarousel
+    aria-label="Photos"
     arrows
     dots
     :items="items"
     :ui="{
-      dots: 'static flex-nowrap justify-between gap-1 pt-4',
-      dot: 'size-11 rounded-lg bg-transparent data-[state=active]:bg-transparent opacity-25 hover:opacity-100 data-[state=active]:opacity-100 transition-opacity'
+      indicatorGroup: 'static flex-nowrap justify-between gap-1 pt-4',
+      indicator: 'size-11 rounded-lg bg-transparent data-selected:bg-transparent opacity-25 hover:opacity-100 data-selected:opacity-100 transition-opacity'
     }"
     class="w-full max-w-xs mx-auto"
   >
@@ -24,8 +25,8 @@ const items = [
       <img :src="item" width="320" height="320" class="rounded-lg" loading="lazy">
     </template>
 
-    <template #dot="{ index }">
-      <img :src="items[index]" width="44" height="44" class="rounded-lg" loading="lazy">
+    <template #indicator="{ page }">
+      <img :src="items[page - 1]" width="44" height="44" class="rounded-lg" loading="lazy">
     </template>
   </UCarousel>
 </template>

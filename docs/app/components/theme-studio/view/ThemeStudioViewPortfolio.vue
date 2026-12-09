@@ -310,10 +310,12 @@ onUnmounted(() => clearTimeout(appearTimeout))
         <UCarousel
           v-slot="{ item }"
           :items="testimonials"
-          :autoplay="{ delay: 4000 }"
+          aria-label="Testimonials"
+          default-playing
+          :interval="4000"
           loop
           dots
-          :ui="{ viewport: '-mx-4 sm:-mx-12 lg:-mx-16 bg-tint max-w-(--ui-container-width)' }"
+          :ui="{ viewport: '-mx-4 sm:-mx-12 lg:-mx-16 bg-tint max-w-(--ui-container-width)', item: 'ps-0' }"
         >
           <UPageCTA
             :description="item.quote"

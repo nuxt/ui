@@ -12,9 +12,10 @@ const items = [
 <template>
   <UCarousel
     v-slot="{ item }"
+    aria-label="Photos"
     orientation="vertical"
     :items="items"
-    :ui="{ container: 'h-84' }"
+    :ui="{ content: 'h-84' }"
     class="w-full max-w-xs mx-auto"
   >
     <img :src="item" width="320" height="320" class="rounded-lg" loading="lazy">

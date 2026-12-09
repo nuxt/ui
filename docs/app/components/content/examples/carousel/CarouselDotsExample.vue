@@ -10,7 +10,7 @@ const items = [
 </script>
 
 <template>
-  <UCarousel v-slot="{ item }" dots :items="items" class="w-full max-w-xs mx-auto">
+  <UCarousel v-slot="{ item }" aria-label="Photos" dots :items="items" class="w-full max-w-xs mx-auto">
     <img :src="item" width="320" height="320" class="rounded-lg" loading="lazy">
   </UCarousel>
 </template>

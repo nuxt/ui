@@ -1,27 +1,20 @@
 <script setup lang="ts">
-import theme from '#build/ui/navigation-menu'
+import theme from '#build/ui/carousel'
 
 const orientations = Object.keys(theme.variants.orientation)
 
 const orientation = ref('horizontal' as keyof typeof theme.variants.orientation)
 const loop = ref(false)
 const skipSnaps = ref(false)
-const autoplay = ref(false)
-const autoScroll = ref(false)
-const autoHeight = ref(false)
-const fade = ref(false)
-const wheelGestures = ref(false)
+const dragFree = ref(false)
+const playing = ref(false)
 const arrows = ref(false)
 const dots = ref(false)
 const bind = computed(() => ({
   loop: loop.value,
   skipSnaps: skipSnaps.value,
   orientation: orientation.value,
-  autoplay: autoplay.value,
-  autoScroll: autoScroll.value,
-  autoHeight: autoHeight.value,
-  fade: fade.value,
-  wheelGestures: wheelGestures.value,
+  dragFree: dragFree.value,
   arrows: arrows.value,
   dots: dots.value
 }))
@@ -61,44 +54,20 @@ const options = computed(() => [{
 }])
 
 const features = computed(() => [{
-  label: 'Autoplay',
+  label: 'Drag Free',
   type: 'checkbox' as const,
-  checked: autoplay.value,
+  checked: dragFree.value,
   onSelect: (e: Event) => {
     e.preventDefault()
-    autoplay.value = !autoplay.value
+    dragFree.value = !dragFree.value
   }
 }, {
-  label: 'Auto Scroll',
+  label: 'Playing',
   type: 'checkbox' as const,
-  checked: autoScroll.value,
+  checked: playing.value,
   onSelect: (e: Event) => {
     e.preventDefault()
-    autoScroll.value = !autoScroll.value
-  }
-}, {
-  label: 'Auto Height',
-  type: 'checkbox' as const,
-  checked: autoHeight.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    autoHeight.value = !autoHeight.value
-  }
-}, {
-  label: 'Fade',
-  type: 'checkbox' as const,
-  checked: fade.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    fade.value = !fade.value
-  }
-}, {
-  label: 'Wheel Gestures',
-  type: 'checkbox' as const,
-  checked: wheelGestures.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    wheelGestures.value = !wheelGestures.value
+    playing.value = !playing.value
   }
 }])
 
@@ -122,21 +91,21 @@ const items = Array.from({ length: 6 }).map((_, index) => ({
   </Navbar>
 
   <div class="space-y-11 min-h-0">
-    <template v-if="autoHeight">
-      <UCarousel v-slot="{ item }" v-bind="bind" :items="items" :ui="{ viewport: 'transition-[height] duration-200' }" class="w-full max-w-md mx-auto">
-        <img :src="item.src" class="rounded-lg">
-      </UCarousel>
-    </template>
-    <template v-else>
-      <UCarousel v-slot="{ item }" v-bind="bind" :items="items" class="w-[320px] mx-auto" :ui="{ container: 'h-84' }">
-        <img :src="item.src" class="rounded-lg">
-      </UCarousel>
+    <UCarousel
+      v-slot="{ item }"
+      v-model:playing="playing"
+      v-bind="bind"
+      :items="items"
+      class="w-[320px] mx-auto"
+      :ui="{ content: 'h-84' }"
+    >
+      <img :src="item.src" class="rounded-lg">
+    </UCarousel>
 
-      <template v-if="orientation === 'horizontal'">
-        <UCarousel v-slot="{ item }" v-bind="bind" :items="items" :ui="{ item: 'basis-1/3' }" class="w-full max-w-xs mx-auto">
-          <img :src="item.src" class="rounded-lg">
-        </UCarousel>
-      </template>
+    <template v-if="orientation === 'horizontal'">
+      <UCarousel v-slot="{ item }" v-bind="bind" :items="items" :ui="{ item: 'basis-1/3' }" class="w-full max-w-xs mx-auto">
+        <img :src="item.src" class="rounded-lg">
+      </UCarousel>
     </template>
   </div>
 </template>

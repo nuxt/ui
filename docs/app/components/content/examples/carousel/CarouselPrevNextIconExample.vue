@@ -17,6 +17,7 @@ const items = [
 <template>
   <UCarousel
     v-slot="{ item }"
+    aria-label="Photos"
     arrows
     :prev-icon="prevIcon"
     :next-icon="nextIcon"

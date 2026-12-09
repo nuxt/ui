@@ -70,6 +70,10 @@
       "types": "./dist/runtime/parts/button.d.ts",
       "import": "./dist/runtime/parts/button.js"
     },
+    "./carousel": {
+      "types": "./dist/runtime/parts/carousel.d.ts",
+      "import": "./dist/runtime/parts/carousel.js"
+    },
     "./collapsible": {
       "types": "./dist/runtime/parts/collapsible.d.ts",
       "import": "./dist/runtime/parts/collapsible.js"
@@ -237,6 +241,9 @@
       ],
       "button": [
         "./dist/runtime/parts/button.d.ts"
+      ],
+      "carousel": [
+        "./dist/runtime/parts/carousel.d.ts"
       ],
       "collapsible": [
         "./dist/runtime/parts/collapsible.d.ts"

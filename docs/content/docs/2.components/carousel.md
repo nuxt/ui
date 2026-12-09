@@ -8,8 +8,8 @@ keywords:
   - slideshow
 links:
   - label: Carousel
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/carousel
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/carousel
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Carousel.vue
@@ -17,7 +17,7 @@ links:
 
 ## Usage
 
-Use the Carousel component to display a list of items in a carousel.
+Use the Carousel component to display a list of items in a carousel. Give it an accessible name with `aria-label`.
 
 ::component-example
 ---
@@ -29,7 +29,7 @@ class: '!p-0'
 ::
 
 ::note
-Use your mouse to drag the carousel horizontally on desktop.
+Use your mouse to drag the carousel horizontally on desktop, or focus it and use the arrow keys.
 ::
 
 ### Items
@@ -73,7 +73,7 @@ class: 'p-8'
 ::
 
 ::caution
-You need to specify a `height` on the container in vertical orientation.
+You need to specify a `height` on the `content` in vertical orientation.
 ::
 
 ### Arrows
@@ -139,7 +139,7 @@ class: 'p-8 pb-12'
 ---
 ::
 
-The number of dots is based on the number of slides displayed in the view:
+The number of dots is based on the number of pages, so a dot past the last page hides itself:
 
 ::component-example
 ---
@@ -150,7 +150,7 @@ class: 'p-8 px-16 pb-12'
 
 ### Autoplay
 
-Use the `autoplay` prop as a boolean or an object to move to the next slide on an interval. It pauses while the mouse is over the carousel and stops when a slide gets keyboard focus.
+Use the `default-playing` prop to rotate to the next page every `interval` milliseconds. Defaults to `5000`. It pauses while the mouse is over the carousel, the tab is hidden or the carousel is out of view. It stops when keyboard focus moves in or the user changes the page, and doesn't start when the user prefers reduced motion.
 
 ::component-example
 ---
@@ -164,66 +164,16 @@ In this example, we're using the `loop` prop for an infinite carousel.
 ::
 
 ::tip
-Use `v-model:playing` to start or stop the rotation from your own controls.
-::
-
-### Auto Scroll
-
-Use the `auto-scroll` prop as a boolean or an object to scroll the carousel continuously. Its `speed` is in pixels per second.
-
-::component-example
----
-name: 'carousel-auto-scroll-example'
-class: 'p-8 px-16 pb-12'
----
-::
-
-::note
-In this example, we're using the `loop` prop for an infinite carousel.
-::
-
-### Auto Height
-
-Use the `auto-height` prop to give the viewport the height of the slides in view.
-
-::component-example
----
-name: 'carousel-auto-height-example'
-class: 'p-8 pt-16'
----
-::
-
-::note
-In this example, we add the `transition-[height]` class on the `viewport` to animate the height change.
-::
-
-### Fade
-
-Use the `fade` prop to stack the slides and cross-fade between them instead of sliding.
-
-::component-example
----
-name: 'carousel-fade-example'
-class: 'p-8 pb-12'
----
-::
-
-### Wheel Gestures
-
-Use the `wheel-gestures` prop to navigate the carousel with the mouse wheel.
-
-::note
-Use your mouse wheel to scroll the carousel.
-::
-
-::component-example
----
-name: 'carousel-wheel-gestures-example'
-class: 'p-8 px-16'
----
+Use `v-model:playing` to start or stop the rotation from your own controls. The root has the `--carousel-interval` variable and a `data-paused` attribute while it's paused, to time a progress bar in CSS.
 ::
 
 ## Examples
+
+### Control the page
+
+Use the `default-page` prop or the `v-model:page` directive to control the current page, from 1. The `page-change` event receives the new page and its `details`. Call `details.cancel()` to stay on the page, a swipe then springs back.
+
+:component-example{name="carousel-page-change-example"}
 
 ### With active slide
 
@@ -242,13 +192,55 @@ In this example, we add the `transition-opacity not-data-active:opacity-10` clas
 
 ### With thumbnails
 
-Use the `dot` slot to render a thumbnail in each dot. They keep the keyboard and screen reader support of the dots.
+Use the `indicator` slot to render a thumbnail in each dot. It receives the `page` of the dot, from 1, and whether it's `selected`. They keep the keyboard and screen reader support of the dots.
 
 ::component-example
 ---
 name: 'carousel-thumbnails-example'
 class: 'p-8 px-16'
 ---
+::
+
+### With a controller
+
+Every Carousel has a controller, exposed through a template ref, to page and rotate it from anywhere. `setPage()`, `next()` and `previous()` run `page-change` with the `imperative` reason, and return `false` when there is nowhere to go or the change is canceled.
+
+::component-example
+---
+collapse: true
+name: 'carousel-expose-example'
+---
+::
+
+::tip
+You can also pass your own `createCarouselController()` to the `controller` prop, to share it.
+::
+
+## Parts
+
+The Carousel renders its slides, arrows and dots from its props. To arrange the DOM yourself, import its parts from `@nuxt/ui/carousel`. Each one comes with the classes of the Carousel theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/carousel) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'carousel-parts-example'
+class: 'p-8 px-16'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Carousel`{lang="ts-type"} | A `div`, the region. Takes `orientation`, `ui` and `class`. Give it the accessible name. |
+| `CarouselViewport`{lang="ts-type"} | A `div`, the scrolling window. |
+| `CarouselContent`{lang="ts-type"} | A `div`, the row of slides. |
+| `CarouselItem`{lang="ts-type"} | A `div`, a slide. Its default slot gets `{ state }` with its `index`, `active` and `inView`. |
+| `CarouselPrevious`{lang="ts-type"}, `CarouselNext`{lang="ts-type"} | A [Button](/docs/components/button), with the arrow of its step. |
+| `CarouselIndicatorGroup`{lang="ts-type"} | A `div`, the list of dots. Give it the accessible name. |
+| `CarouselIndicator`{lang="ts-type"} | A `button`, with its `page`. Give it the accessible name. |
+| `CarouselPlayToggle`{lang="ts-type"} | A `button` that starts and stops the rotation, without a class. Its slots get `{ state }` with `playing`. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
 ::
 
 ## API
@@ -265,32 +257,26 @@ class: 'p-8 px-16'
 
 :component-emits
 
+The `page-change` event receives the new page and its `details`: the `reason`, the DOM `event` and a `cancel()` function.
+
+| Reason | When |
+| ---- | ---- |
+| `previous-press`{lang="ts-type"}, `next-press`{lang="ts-type"} | An arrow was pressed. |
+| `item-press`{lang="ts-type"} | A dot was pressed. |
+| `list-navigation`{lang="ts-type"} | An arrow, Home or End key was pressed in the viewport. |
+| `swipe`{lang="ts-type"} | A finger, a mouse or a pen dragged the slides. |
+| `scroll`{lang="ts-type"} | A wheel, a trackpad or the browser scrolled the slides. |
+| `timeout`{lang="ts-type"} | The rotation moved to the next page. |
+| `content-resize`{lang="ts-type"} | The current page went away when the slides resized. |
+| `imperative`{lang="ts-type"} | The controller. |
+
 ### Expose
 
-You can access the typed component instance using [`useTemplateRef`](https://vuejs.org/api/composition-api-helpers.html#usetemplateref).
-
-```vue
-<script setup lang="ts">
-const carousel = useTemplateRef('carousel')
-</script>
-
-<template>
-  <UCarousel ref="carousel" />
-</template>
-```
-
-This will give you access to the following:
+When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `snapCount`{lang="ts-type"} | `number`{lang="ts-type"} |
-| `canScrollPrev`{lang="ts-type"} | `boolean`{lang="ts-type"} |
-| `canScrollNext`{lang="ts-type"} | `boolean`{lang="ts-type"} |
-| `scrollPrev()`{lang="ts-type"} | `() => boolean`{lang="ts-type"} |
-| `scrollNext()`{lang="ts-type"} | `() => boolean`{lang="ts-type"} |
-| `scrollTo(index)`{lang="ts-type"} | `(index: number) => boolean`{lang="ts-type"} |
-| `play()`{lang="ts-type"} | `() => boolean`{lang="ts-type"} |
-| `stop()`{lang="ts-type"} | `() => boolean`{lang="ts-type"} |
+| `controller`{lang="ts-type"} | `CarouselController`{lang="ts-type"}, with `setPage(page)`, `next()`, `previous()`, `getPage()`, `getPageCount()`, `canNext()`, `canPrevious()`, `play()`, `pause()` and `isPlaying()` |
 
 ## Theme
 
