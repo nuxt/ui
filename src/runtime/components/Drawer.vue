@@ -248,6 +248,7 @@ const ui = computed(() => tv(theme, overrides.value)({
         <DrawerContent
           ref="contentRef"
           data-slot="drawer-content"
+          :dir="dir"
           :data-stacked="stack > 0 ? '' : undefined"
           :style="stackStyle"
           :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })"

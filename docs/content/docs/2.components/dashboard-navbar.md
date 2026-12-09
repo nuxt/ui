@@ -102,7 +102,7 @@ props:
 
 ### Toggle Side
 
-Use the `toggle-side` prop to change the side of the toggle button. Defaults to `end`.
+Use the `toggle-side` prop to change the side of the toggle button. Defaults to `start`.
 
 ::component-example
 ---

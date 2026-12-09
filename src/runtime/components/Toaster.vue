@@ -214,6 +214,7 @@ const positions = computed(() => {
         :label="t('toaster.viewport')"
         :data-expanded="expanded"
         data-slot="toaster-viewport"
+        :dir="dir"
         :class="ui.viewport({ class: [props.ui?.viewport, props.class] })"
         :style="{
           '--scale-factor': '0.05',
