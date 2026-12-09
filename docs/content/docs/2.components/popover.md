@@ -261,6 +261,18 @@ name: 'popover-open-example'
 In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcuts), you can toggle the Popover by pressing :kbd{value="O"}.
 ::
 
+### Open from a dropdown menu
+
+If a menu item opens a non-modal Popover from its `onSelect` callback, the DropdownMenu can restore focus to its own trigger after its exit animation. The Popover sees that focus move as an outside interaction and closes.
+
+Record which Popover to open in `onSelect`, then open it in the DropdownMenu content's `onCloseAutoFocus` handler. Prevent the default focus restoration only when opening the Popover, and give the Popover a focusable control, such as a filter input. Ordinary menu closes still use the default focus handling, and the Popover still closes when you press Escape or interact outside it.
+
+::component-example
+---
+name: 'popover-dropdown-menu-example'
+---
+::
+
 ### With command palette
 
 You can use a [CommandPalette](/docs/components/command-palette) component inside the Popover's content.
