@@ -867,7 +867,7 @@ defineExpose({
               data-slot="select-menu-viewport"
               :class="ui.viewport({ class: props.ui?.viewport })"
             >
-              <ComboboxEmpty data-slot="empty" :class="ui.empty({ class: props.ui?.empty })">
+              <ComboboxEmpty data-slot="select-menu-empty" :class="ui.empty({ class: props.ui?.empty })">
                 <slot name="empty" :search-term="searchTerm">
                   {{ searchTerm ? t('selectMenu.noMatch', { searchTerm }) : t('selectMenu.noData') }}
                 </slot>

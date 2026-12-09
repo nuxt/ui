@@ -390,7 +390,7 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
 
     <ListboxContent
       v-if="!props.loading && filteredItems.length"
-      data-slot="content"
+      data-slot="listbox-content"
       v-bind="{ ...pick($attrs, fieldAttrs), ...ariaAttrs }"
       :aria-required="props.required || undefined"
       :aria-label="($attrs['aria-label'] as string | undefined)"
@@ -414,13 +414,13 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
       </template>
     </ListboxContent>
 
-    <div v-else data-slot="content" :class="ui.content({ class: props.ui?.content })">
-      <div v-if="props.loading" data-slot="loading" :class="ui.loading({ class: props.ui?.loading })">
+    <div v-else data-slot="listbox-content" :class="ui.content({ class: props.ui?.content })">
+      <div v-if="props.loading" data-slot="listbox-loading" :class="ui.loading({ class: props.ui?.loading })">
         <slot name="loading">
-          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="loadingIcon" :class="ui.loadingIcon({ class: props.ui?.loadingIcon })" />
+          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="listbox-loadingIcon" :class="ui.loadingIcon({ class: props.ui?.loadingIcon })" />
         </slot>
       </div>
-      <div v-else data-slot="empty" :class="ui.empty({ class: props.ui?.empty })">
+      <div v-else data-slot="listbox-empty" :class="ui.empty({ class: props.ui?.empty })">
         <slot name="empty" :search-term="searchTerm">
           {{ searchTerm ? t('listbox.noMatch', { searchTerm }) : t('listbox.noData') }}
         </slot>
