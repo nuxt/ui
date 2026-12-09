@@ -107,7 +107,7 @@ name: 'scroll-area-shadow-example'
 ::
 
 ::tip
-Pass an object to the `shadow` prop to configure the fade size, e.g. `:shadow="{ size: 48 }"`.
+Pass an object to the `shadow` prop to configure the fade size, e.g. `:shadow="{ size: 48 }"`. The fade runs on the `animation` property, so an `animate-*` class on the root turns it off.
 ::
 
 ## Examples
