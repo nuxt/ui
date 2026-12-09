@@ -7,7 +7,6 @@ import { renderEach } from '../component-render'
 import { UCheckbox, UButton, UBadge, UDropdownMenu } from '#components'
 import Table from '../../src/runtime/components/Table.vue'
 import type { TableColumn, TableRow } from '../../src/runtime/components/Table.vue'
-import type { Column } from '@tanstack/vue-table'
 import type { Virtualizer } from '@tanstack/vue-virtual'
 import theme from '#build/ui/table'
 
@@ -242,7 +241,13 @@ describe('Table', () => {
     const wrapper = await mountSuspended(Table<typeof data[number]>, {
       props: { data, columns: groupedHeaderColumns },
       slots: {
-        colgroup: ({ columns }: { columns: Column<typeof data[number], unknown>[] }) => h('colgroup', columns.map(column => h('col', { 'data-column-id': column.id })))
+        colgroup: `
+          <template #colgroup="{ columns }">
+            <colgroup>
+              <col v-for="column in columns" :key="column.id" :data-column-id="column.id">
+            </colgroup>
+          </template>
+        `
       }
     })
 
