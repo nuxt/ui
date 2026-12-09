@@ -9,7 +9,7 @@ Vue component library built on [Reka UI](https://reka-ui.com/) + [Tailwind CSS](
 
 ## MCP Server
 
-For component API details (props, slots, events, full documentation, examples), use the [Nuxt UI MCP server](https://ui.nuxt.com/docs/getting-started/ai/mcp). If not already configured, add it:
+For component API details (props, slots, events, full documentation, examples), use the [Nuxt UI MCP server](https://ui.nuxt.com/docs/getting-started/ai/mcp). If it isn't configured, don't add it yourself. Tell the user how to add it and use the [docs](https://ui.nuxt.com/docs) in the meantime:
 
 **Cursor** — `.cursor/mcp.json`:
 
