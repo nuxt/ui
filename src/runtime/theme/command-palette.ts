@@ -113,11 +113,11 @@ export default defineTheme({
     },
     active: {
       true: {
-        item: 'text-strong before:bg-soft',
+        item: 'text-strong before:bg-strong',
         itemLeadingIcon: 'text-default'
       },
       false: {
-        item: 'text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-tint transition-colors before:transition-colors',
+        item: 'text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors',
         itemLeadingIcon: 'text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors'
       }
     },

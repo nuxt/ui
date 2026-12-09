@@ -30,7 +30,7 @@ Aliases: `primary` (sky), `secondary` (violet), `success` (emerald), `info` (blu
 | `--ui-bg-default` | Page, cards, `outline` variant | `white` | `neutral-950` |
 | `--ui-bg-tint` | Hovered rows and items, table heads | Unset: `bg-soft` at 50% | Same |
 | `--ui-bg-soft` | Highlighted items, `soft` neutral variant | `neutral-400` at 12% | `neutral-400` at 10% |
-| `--ui-bg-strong` | Hovered `soft` and `subtle` neutral variants | `neutral-400` at 19% | `neutral-400` at 14% |
+| `--ui-bg-strong` | Active menu items, hovered `soft` and `subtle` neutral variants | `neutral-400` at 19% | `neutral-400` at 14% |
 | `--ui-bg-backdrop` | Behind Modal, Slideover, Drawer | Unset: the color `bg-soft` paints on the page at 75%, `bg-default` at 75% once `--ui-bg-overlay` is set | `bg-default` at 75% |
 | `--ui-bg-overlay` | Menus, popovers, tooltips, modals, toasts | Unset: `bg-default` | `--ui-bg-default` with `neutral-400` mixed in at 10% |
 | `--ui-neutral-bg-hover` | Hovered `bg-neutral` | Unset: `--ui-neutral` at 90% | Same |
@@ -54,9 +54,9 @@ Unset by default, for every alias and added color. Set one only when the design 
 | Variable | Read by | Recipe |
 | --- | --- | --- |
 | `--ui-<color>-bg-hover` | Hovered `solid` | Color at 75%, 85% in dark |
-| `--ui-<color>-bg-tint` | Callouts, highlighted menu items | Color at 5% |
-| `--ui-<color>-bg-soft` | `soft`, `subtle` | Color at 10% |
-| `--ui-<color>-bg-strong` | Hovered `soft`, `subtle` | Color at 15% |
+| `--ui-<color>-bg-tint` | Callouts, highlighted calendar days | Color at 5% |
+| `--ui-<color>-bg-soft` | `soft`, `subtle`, highlighted DropdownMenu and ContextMenu items | Color at 10% |
+| `--ui-<color>-bg-strong` | Hovered `soft`, `subtle`, active DropdownMenu and ContextMenu items | Color at 15% |
 | `--ui-<color>-text-strong` | `text-<color>`, prose links | `text-default` |
 | `--ui-<color>-text-default` | `soft`, `subtle`, `outline`, `ghost` labels | The color |
 | `--ui-<color>-text-muted` | `link` Button, Avatar fallback | Text at 75% |
