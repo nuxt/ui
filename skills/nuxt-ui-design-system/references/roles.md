@@ -55,8 +55,8 @@ Unset by default, for every alias and added color. Set one only when the design 
 | --- | --- | --- |
 | `--ui-<color>-bg-hover` | Hovered `solid` | Color at 75%, 85% in dark |
 | `--ui-<color>-bg-tint` | Callouts, highlighted calendar days | Color at 5% |
-| `--ui-<color>-bg-soft` | `soft`, `subtle`, highlighted menu items | Color at 10% |
-| `--ui-<color>-bg-strong` | Hovered `soft`, `subtle`, active menu items | Color at 15% |
+| `--ui-<color>-bg-soft` | `soft`, `subtle`, highlighted DropdownMenu and ContextMenu items | Color at 10% |
+| `--ui-<color>-bg-strong` | Hovered `soft`, `subtle`, active DropdownMenu and ContextMenu items | Color at 15% |
 | `--ui-<color>-text-strong` | `text-<color>`, prose links | `text-default` |
 | `--ui-<color>-text-default` | `soft`, `subtle`, `outline`, `ghost` labels | The color |
 | `--ui-<color>-text-muted` | `link` Button, Avatar fallback | Text at 75% |
