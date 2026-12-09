@@ -21,6 +21,12 @@ const attrs = reactive({
     <UAvatar icon="i-lucide-image" v-bind="props" />
     <UAvatar alt="Benjamin Canac" v-bind="props" />
     <UAvatar :text="props?.size" v-bind="props" />
+    <UAvatar src="https://github.com/benjamincanac.png" alt="Benjamin Canac" :chip="{ text: '1' }" v-bind="props" />
+    <UAvatar src="/broken-image.png" alt="Benjamin Canac" v-bind="props" />
+
+    <UTooltip text="Benjamin Canac">
+      <UAvatar alt="Benjamin Canac" v-bind="props" />
+    </UTooltip>
 
     <UAvatarGroup v-bind="props" :max="2">
       <UChip inset text="1">
@@ -31,9 +37,9 @@ const attrs = reactive({
     </UAvatarGroup>
 
     <UAvatarGroup v-bind="props" :max="4">
-      <UAvatar src="https://github.com/benjamincanac.png" alt="Benjamin Canac" />
+      <UAvatar src="https://github.com/benjamincanac.png" alt="Benjamin Canac" chip />
       <UAvatar src="https://github.com/romhml.png" alt="Romain Hamel" />
-      <UAvatar src="https://github.com/noook.png" alt="Neil Richter" />
+      <UAvatar alt="Neil Richter" />
     </UAvatarGroup>
   </Matrix>
 </template>

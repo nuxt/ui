@@ -142,6 +142,7 @@ describe('Menu', () => {
     const slots = new Set(wrapper.findAll('[data-slot]').map(el => el.attributes('data-slot')))
 
     expect([...slots].sort()).toEqual([
+      'avatar-fallback',
       'avatar-image',
       'kbd',
       'menu-arrow',

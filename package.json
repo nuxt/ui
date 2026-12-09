@@ -66,6 +66,10 @@
       "types": "./dist/runtime/parts/autocomplete.d.ts",
       "import": "./dist/runtime/parts/autocomplete.js"
     },
+    "./avatar": {
+      "types": "./dist/runtime/parts/avatar.d.ts",
+      "import": "./dist/runtime/parts/avatar.js"
+    },
     "./button": {
       "types": "./dist/runtime/parts/button.d.ts",
       "import": "./dist/runtime/parts/button.js"
@@ -254,6 +258,9 @@
       ],
       "autocomplete": [
         "./dist/runtime/parts/autocomplete.d.ts"
+      ],
+      "avatar": [
+        "./dist/runtime/parts/avatar.d.ts"
       ],
       "button": [
         "./dist/runtime/parts/button.d.ts"

@@ -182,6 +182,7 @@ describe('Autocomplete', () => {
         'autocomplete-trailing-icon',
         'autocomplete-trigger',
         // Inside the avatar of an item, the chip of an item and the clear button, a `UButton`
+        'avatar-fallback',
         'avatar-image',
         'button-leading-icon',
         'chip-base'
