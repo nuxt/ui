@@ -165,7 +165,7 @@ describe('NavigationMenu', () => {
       }
     })
 
-    const nested = wrapper.findAll('[data-slot="childItem"] [data-slot="link"]').find(link => link.text().includes('Nested'))
+    const nested = wrapper.findAll('[data-slot="navigation-menu-childItem"] [data-slot="navigation-menu-link"]').find(link => link.text().includes('Nested'))
     await nested!.trigger('click')
 
     expect(nested!.attributes('data-state')).toBe('open')

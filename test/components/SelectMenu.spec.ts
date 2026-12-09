@@ -305,7 +305,7 @@ describe('SelectMenu', () => {
       })
 
       try {
-        const trigger = wrapper.get('[data-slot="base"]')
+        const trigger = wrapper.get('[data-slot="select-menu"]')
         const input = wrapper.get('input')
         const listbox = wrapper.get('[role="listbox"]')
         const listboxId = listbox.attributes('id')
@@ -313,16 +313,16 @@ describe('SelectMenu', () => {
         expect(listbox.findAll('[role="option"]')).toHaveLength(2)
 
         await input.setValue('zzz')
-        await vi.waitFor(() => expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data'))
+        await vi.waitFor(() => expect(wrapper.get('[data-slot="select-menu-empty"]').text()).toBe('No matching data'))
 
         expect(await axe(wrapper.element)).toHaveNoViolations()
-        expect(listbox.get('[role="option"][data-slot="empty"]').attributes('aria-disabled')).toBe('true')
+        expect(listbox.get('[role="option"][data-slot="select-menu-empty"]').attributes('aria-disabled')).toBe('true')
         expect(trigger.attributes('aria-controls')).toBe(listboxId)
         expect(input.attributes('aria-controls')).toBe(listboxId)
 
         await input.setValue('')
         await vi.waitFor(() => expect(listbox.findAll('[role="option"]')).toHaveLength(2))
-        expect(listbox.find('[data-slot="empty"]').exists()).toBe(false)
+        expect(listbox.find('[data-slot="select-menu-empty"]').exists()).toBe(false)
         expect(input.attributes('aria-controls')).toBe(listboxId)
       } finally {
         wrapper.unmount()
@@ -340,11 +340,11 @@ describe('SelectMenu', () => {
 
         const listbox = wrapper.get('[role="listbox"]')
         const listboxId = listbox.attributes('id')
-        const empty = listbox.get('[role="option"][data-slot="empty"]')
+        const empty = listbox.get('[role="option"][data-slot="select-menu-empty"]')
         expect(empty.text()).toBe('No data')
         expect(empty.attributes('aria-disabled')).toBe('true')
         expect(listboxId).toBeTruthy()
-        expect(wrapper.get('[data-slot="base"]').attributes('aria-controls')).toBe(listboxId)
+        expect(wrapper.get('[data-slot="select-menu"]').attributes('aria-controls')).toBe(listboxId)
         expect(wrapper.get('input').attributes('aria-controls')).toBe(listboxId)
       } finally {
         wrapper.unmount()
