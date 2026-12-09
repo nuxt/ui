@@ -171,3 +171,17 @@ describe('nuxtUI', () => {
     `)).toEqual([])
   })
 })
+
+it('preserves ignored utilities with a trailing important modifier', () => {
+  const config = nuxtUI({
+    entryPoint: 'test/fixtures/consumer/minimal/app/assets/css/main.css',
+    rules: { 'enforce-logical-properties': 'warn', 'no-conflicting-classes': 'off' }
+  })
+  const { messages, output } = new Linter().verifyAndFix(
+    'const classes = "left-1/2! md:hover:right-1/2! border-t! left-4!"',
+    config
+  )
+
+  expect(messages).toEqual([])
+  expect(output).toBe('const classes = "left-1/2! md:hover:right-1/2! border-t! inset-s-4!"')
+})

@@ -34,7 +34,6 @@ export const publicComposables: Record<string, string[]> = {
   useLocale: ['provideLocale'],
   useOverlay: ['useOverlay'],
   useResizable: ['useResizable'],
-  useScrollShadow: ['useScrollShadow'],
   useScrollspy: ['useScrollspy'],
   useToast: ['useToast'],
   useTour: ['useTour']

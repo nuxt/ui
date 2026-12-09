@@ -107,7 +107,7 @@ export default defineTheme({
     },
     active: {
       true: {
-        item: 'text-strong before:bg-soft',
+        item: 'text-strong before:bg-strong',
         itemIcon: 'text-default'
       },
       false: {

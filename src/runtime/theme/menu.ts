@@ -39,7 +39,7 @@ export default defineTheme({
     color: colorVariant({ item: '' }),
     active: {
       true: {
-        item: 'text-accent before:bg-accent-soft',
+        item: 'text-accent before:bg-accent-strong',
         itemIcon: 'text-accent-default'
       },
       false: {
