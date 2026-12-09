@@ -24,8 +24,8 @@ class: 'h-[252px]'
 ---
 ::
 
-::note{to="/docs/composables/use-scroll-shadow"}
-The body content uses the `useScrollShadow` composable to apply fade shadows when overflowing.
+::note{to="/docs/getting-started/theme/design-system#scroll-shadow"}
+The body uses the `scroll-shadow-y` utility to fade its edges when it overflows.
 ::
 
 ### Text

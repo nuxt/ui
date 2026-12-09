@@ -23,6 +23,11 @@ export default defineTheme({
       true: {
         root: 'overflow-visible'
       }
+    },
+    shadow: {
+      true: {
+        root: 'data-[orientation=vertical]:scroll-shadow-y data-[orientation=horizontal]:scroll-shadow-x'
+      }
     }
   }
 })

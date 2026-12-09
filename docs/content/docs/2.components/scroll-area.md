@@ -107,7 +107,7 @@ name: 'scroll-area-shadow-example'
 ::
 
 ::tip
-Pass an object to the `shadow` prop to configure the fade size, e.g. `:shadow="{ size: 48 }"`.
+Pass an object to the `shadow` prop to configure the fade size, e.g. `:shadow="{ size: 48 }"`. The fade runs on the `animation` property, so it can't share the root with an `animate-*` class.
 ::
 
 ## Examples
@@ -183,7 +183,7 @@ Because the container owns the scroll, the toolbar's find and "Top" buttons scro
 ::
 
 ::caution
-The `shadow` prop has no effect in this mode, since the root no longer owns the scroll. Apply your own fade to the scroll container instead.
+The `shadow` prop has no effect in this mode, since the root no longer owns the scroll. Add the [`scroll-shadow-y` or `scroll-shadow-x`](/docs/getting-started/theme/design-system#scroll-shadow) class to the scroll container instead.
 ::
 
 ### With programmatic scroll

@@ -57,7 +57,27 @@ exports[`ScrollArea > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`ScrollArea > renders with shadow correctly 1`] = `
-"<div data-slot="scroll-area" data-orientation="vertical" class="relative outline-focus focus-visible:outline-(length:--ui-focus-width) overflow-y-auto overflow-x-hidden">
+"<div data-slot="scroll-area" data-orientation="vertical" class="relative outline-focus focus-visible:outline-(length:--ui-focus-width) overflow-y-auto overflow-x-hidden data-[orientation=vertical]:scroll-shadow-y data-[orientation=horizontal]:scroll-shadow-x">
+  <div data-slot="scroll-area-viewport" class="relative flex flex-col">
+    <div data-slot="scroll-area-item" class=""></div>
+    <div data-slot="scroll-area-item" class=""></div>
+    <div data-slot="scroll-area-item" class=""></div>
+  </div>
+</div>"
+`;
+
+exports[`ScrollArea > renders with shadow horizontal correctly 1`] = `
+"<div data-slot="scroll-area" data-orientation="horizontal" class="relative outline-focus focus-visible:outline-(length:--ui-focus-width) overflow-x-auto overflow-y-hidden data-[orientation=vertical]:scroll-shadow-y data-[orientation=horizontal]:scroll-shadow-x">
+  <div data-slot="scroll-area-viewport" class="relative flex flex-row">
+    <div data-slot="scroll-area-item" class=""></div>
+    <div data-slot="scroll-area-item" class=""></div>
+    <div data-slot="scroll-area-item" class=""></div>
+  </div>
+</div>"
+`;
+
+exports[`ScrollArea > renders with shadow size correctly 1`] = `
+"<div data-slot="scroll-area" data-orientation="vertical" class="relative outline-focus focus-visible:outline-(length:--ui-focus-width) overflow-y-auto overflow-x-hidden data-[orientation=vertical]:scroll-shadow-y data-[orientation=horizontal]:scroll-shadow-x" style="--ui-scroll-shadow-size: 48px;">
   <div data-slot="scroll-area-viewport" class="relative flex flex-col">
     <div data-slot="scroll-area-item" class=""></div>
     <div data-slot="scroll-area-item" class=""></div>
