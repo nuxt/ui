@@ -32,6 +32,7 @@ const skip: Record<string, string> = {
   Popover: 'closed overlay, renders nothing by default',
   AlertDialog: 'closed overlay, renders nothing by default',
   Drawer: 'closed overlay, renders nothing by default',
+  HoverCard: 'closed overlay, renders nothing by default',
   Tooltip: 'closed overlay, requires TooltipProvider',
   ContextMenu: 'closed overlay, renders nothing by default',
   DropdownMenu: 'closed overlay, renders nothing by default',

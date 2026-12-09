@@ -202,6 +202,10 @@
       "types": "./dist/runtime/parts/date-picker.d.ts",
       "import": "./dist/runtime/parts/date-picker.js"
     },
+    "./hover-card": {
+      "types": "./dist/runtime/parts/hover-card.d.ts",
+      "import": "./dist/runtime/parts/hover-card.js"
+    },
     "./rating": {
       "types": "./dist/runtime/parts/rating.d.ts",
       "import": "./dist/runtime/parts/rating.js"
@@ -376,6 +380,9 @@
       ],
       "date-picker": [
         "./dist/runtime/parts/date-picker.d.ts"
+      ],
+      "hover-card": [
+        "./dist/runtime/parts/hover-card.d.ts"
       ],
       "rating": [
         "./dist/runtime/parts/rating.d.ts"

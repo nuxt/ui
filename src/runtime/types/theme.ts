@@ -141,6 +141,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   form?: Partial<ComponentTypes.FormProps<any, any, any>>
   field?: Partial<ComponentTypes.FieldProps>
   header?: Partial<ComponentTypes.HeaderProps>
+  hoverCard?: Partial<ComponentTypes.HoverCardProps>
   input?: Partial<ComponentTypes.InputProps>
   dateInput?: Partial<ComponentTypes.DateInputProps>
   datePicker?: Partial<ComponentTypes.DatePickerProps>

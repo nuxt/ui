@@ -17,6 +17,7 @@ export const publicComposables: Record<string, string[]> = {
   createDialogController: ['createDialogController'],
   createDrawerController: ['createDrawerController'],
   createFileInputController: ['createFileInputController'],
+  createHoverCardController: ['createHoverCardController'],
   createInputController: ['createInputController'],
   createListboxController: ['createListboxController'],
   createMenuController: ['createMenuController'],
