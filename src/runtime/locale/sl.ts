@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Nalaganje',
       pending: 'Nalaganje'
+    },
+    triggerMenu: {
+      loading: 'Nalaganje',
+      noMatch: 'Ni ujemanj',
+      pending: 'Nalaganje',
+      results: 'Rezultati: {count}'
     }
   }
 })

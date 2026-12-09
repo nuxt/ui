@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Laster inn',
       pending: 'Laster inn'
+    },
+    triggerMenu: {
+      loading: 'Laster inn',
+      noMatch: 'Ingen samsvarende data',
+      pending: 'Laster inn',
+      results: '{count} resultater'
     }
   }
 })

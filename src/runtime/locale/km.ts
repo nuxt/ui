@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'កំពុងផ្ទុក',
       pending: 'កំពុងផ្ទុក'
+    },
+    triggerMenu: {
+      loading: 'កំពុងផ្ទុក',
+      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
+      pending: 'កំពុងផ្ទុក',
+      results: 'លទ្ធផល {count}'
     }
   }
 })

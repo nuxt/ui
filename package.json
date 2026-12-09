@@ -233,6 +233,10 @@
     "./timeline": {
       "types": "./dist/runtime/parts/timeline.d.ts",
       "import": "./dist/runtime/parts/timeline.js"
+    },
+    "./trigger-menu": {
+      "types": "./dist/runtime/parts/trigger-menu.d.ts",
+      "import": "./dist/runtime/parts/trigger-menu.js"
     }
   },
   "typesVersions": {
@@ -404,6 +408,9 @@
       ],
       "timeline": [
         "./dist/runtime/parts/timeline.d.ts"
+      ],
+      "trigger-menu": [
+        "./dist/runtime/parts/trigger-menu.d.ts"
       ]
     }
   },

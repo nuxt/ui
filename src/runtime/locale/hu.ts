@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Betöltés',
       pending: 'Betöltés'
+    },
+    triggerMenu: {
+      loading: 'Betöltés',
+      noMatch: 'Nincs találat',
+      pending: 'Betöltés',
+      results: '{count} találat'
     }
   }
 })

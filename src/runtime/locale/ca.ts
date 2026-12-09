@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Carregant',
       pending: 'Carregant'
+    },
+    triggerMenu: {
+      loading: 'Carregant',
+      noMatch: 'No hi ha dades coincidents',
+      pending: 'Carregant',
+      results: '{count} resultats'
     }
   }
 })

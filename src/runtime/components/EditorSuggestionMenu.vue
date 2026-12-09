@@ -1,12 +1,8 @@
 <script lang="ts">
-import type { AppConfig } from '@nuxt/schema'
-import theme from '../theme/editor-suggestion-menu'
-import type { EditorMenuOptions } from '../composables/useEditorMenu'
+import type { Editor } from '@tiptap/vue-3'
 import type { IconProps } from './Icon.vue'
+import type { TriggerMenuProps, TriggerMenuItem, TriggerMenuItemObject } from './TriggerMenu.vue'
 import type { EditorItem, EditorCustomHandlers } from '../types/editor'
-import type { ComponentConfig } from '../types/tv'
-
-type EditorSuggestionMenu = ComponentConfig<typeof theme, AppConfig, 'editorSuggestionMenu'>
 
 type EditorSuggestionMenuLabelItem = {
   type: 'label'
@@ -24,6 +20,10 @@ type EditorSuggestionMenuSeparatorItem = {
 type EditorSuggestionMenuActionItem<H extends EditorCustomHandlers = EditorCustomHandlers> = {
   type?: never
   label: string
+  /** Identifies the item. Defaults to its label. */
+  value?: string
+  /** More words the query matches. */
+  keywords?: string[]
   description?: string
   /**
    * @IconifyIcon
@@ -39,115 +39,104 @@ export type EditorSuggestionMenuItem<H extends EditorCustomHandlers = EditorCust
     | EditorSuggestionMenuSeparatorItem
     | EditorSuggestionMenuActionItem<H>
 
-export interface EditorSuggestionMenuProps<T extends EditorSuggestionMenuItem = EditorSuggestionMenuItem> extends Partial<Pick<EditorMenuOptions<T>, 'editor' | 'char' | 'pluginKey' | 'filterFields' | 'limit' | 'options' | 'suggestion' | 'appendTo'>> {
+export interface EditorSuggestionMenuProps<T extends EditorSuggestionMenuItem = EditorSuggestionMenuItem> extends Pick<TriggerMenuProps, 'content' | 'size' | 'autoHighlight' | 'loop' | 'container' | 'class' | 'ui'> {
+  editor?: Editor
   /**
-   * @defaultValue 'md'
+   * The text that opens the menu.
+   * @defaultValue '/'
    */
-  size?: EditorSuggestionMenu['variants']['size']
+  char?: string
+  /**
+   * Where the trigger may start: `'start'` of the text, of a `'line'`, of a `'word'`, or `'anywhere'`, mid-word too.
+   * @defaultValue 'word'
+   */
+  boundary?: TriggerBoundary
+  /** The items, in groups when it's an array of arrays. A `label` item names its group. */
   items?: T[] | T[][]
-  class?: any
-  ui?: EditorSuggestionMenu['slots']
 }
 </script>
 
 <script setup lang="ts" generic="T extends EditorSuggestionMenuItem">
-import { computed, h, inject, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
+import { computed, inject, toRef } from 'vue'
+import type { TriggerBoundary, TriggerMenuSelectDetails } from '@ui-sdk/vue/trigger-menu'
 import { useEditorMenu } from '../composables/useEditorMenu'
+import { useForwardAssignedProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { createHandlers } from '../utils/editor'
-import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { tv } from '../utils/tv'
-import UIcon from './Icon.vue'
+import { isArrayOfArray } from '../utils'
+import UTriggerMenu from './TriggerMenu.vue'
 
-defineOptions({ inheritAttrs: false })
-
-const _props = withDefaults(defineProps<EditorSuggestionMenuProps<T>>(), {
-  pluginKey: 'suggestionMenu',
+const props = withDefaults(defineProps<EditorSuggestionMenuProps<T>>(), {
   char: '/'
 })
 
-const props = useComponentProps('editorSuggestionMenu', _props, theme)
-
 const { t } = useLocale()
-const overrides = useComponentOverrides((ui: EditorSuggestionMenu['AppConfig']['ui']) => ui.editorSuggestionMenu)
 
 const handlers = inject('editorHandlers', computed(() => createHandlers()))
 
-// eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, overrides.value)({
-  size: props.size
-}))
+const adapter = useEditorMenu(toRef(() => props.editor))
 
-let menu: ReturnType<typeof useEditorMenu> | null = null
+// Only the options set on the menu, so an absent `autoHighlight` or `loop` keeps UI SDK's default
+const rootProps = useForwardAssignedProps(computed(() => ({ content: props.content, size: props.size, autoHighlight: props.autoHighlight, loop: props.loop, container: props.container })))
 
-onMounted(async () => {
-  await nextTick()
+// A list of groups, each named by its `label` item: a `separator` item splits it
+function toEntries(items: EditorSuggestionMenuItem[][]): TriggerMenuItem[] {
+  return items.flatMap((group) => {
+    const entries: TriggerMenuItem[] = []
+    let current: { type: 'group', label?: string, items: TriggerMenuItemObject[], class?: any } | undefined
 
-  if (!props.editor || props.editor.isDestroyed) {
+    for (const item of group) {
+      if (item.type === 'label') {
+        current = { type: 'group', label: item.label, items: [], class: item.class }
+        entries.push(current)
+      } else if (item.type === 'separator') {
+        current = undefined
+        entries.push({ type: 'separator', class: item.class })
+      } else {
+        if (!current) {
+          current = { type: 'group', items: [] }
+          entries.push(current)
+        }
+        current.items.push({ ...item, value: item.value ?? item.label } as TriggerMenuItemObject)
+      }
+    }
+
+    return entries
+  })
+}
+
+const triggers = computed(() => [{
+  char: props.char,
+  boundary: props.boundary,
+  type: 'suggestion',
+  items: toEntries(props.items?.length ? (isArrayOfArray(props.items) ? props.items : [props.items]) as EditorSuggestionMenuItem[][] : [])
+}])
+
+// The menu runs the item's command in place of the trigger and the query
+function onSelect(_value: string, details: Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: any }) {
+  details.preventDefault()
+
+  const editor = props.editor
+  if (!editor) {
     return
   }
 
-  menu = useEditorMenu({
-    editor: props.editor,
-    char: props.char,
-    pluginKey: props.pluginKey,
-    items: toRef(() => props.items),
-    filterFields: props.filterFields,
-    limit: props.limit,
-    options: props.options,
-    suggestion: props.suggestion,
-    appendTo: props.appendTo,
-    label: toRef(() => t('editorSuggestionMenu.label')),
-    ui,
-    onSelect: (editor, range, item) => {
-      // Skip if it's a label (non-interactive)
-      if (item.type === 'label' || item.type === 'separator') return
+  editor.chain().focus().deleteRange({ from: details.match.start, to: details.match.end }).run()
 
-      // Delete the trigger character and query text
-      editor.chain().focus().deleteRange(range).run()
-
-      // Execute the actual command using handlers
-      const handler = handlers?.value?.[item.kind]
-      if (handler) {
-        handler.execute(editor, item).run()
-      }
-    },
-    renderItem: (item, styles) => {
-      // Render label (just text)
-      if (item.type === 'label') {
-        return [h('span', {}, item.label)]
-      }
-
-      // Render regular item
-      return [
-        item.icon
-          ? h(UIcon, { name: item.icon, class: styles.value.itemLeadingIcon() })
-          : null,
-        h('span', { class: styles.value.itemWrapper() }, [
-          h('span', { class: styles.value.itemLabel() }, item.label),
-          item.description
-            ? h('span', { class: styles.value.itemDescription() }, item.description)
-            : null
-        ])
-      ]
-    }
-  })
-
-  props.editor.registerPlugin(menu.plugin)
-})
-
-onBeforeUnmount(() => {
-  if (menu) {
-    menu.destroy()
-    menu = null
-  }
-
-  if (props.editor && !props.editor.isDestroyed) {
-    props.editor.unregisterPlugin(props.pluginKey)
-  }
-})
+  const handler = handlers?.value?.[details.item.kind as string]
+  handler?.execute(editor, details.item).run()
+}
 </script>
 
 <template>
-  <div />
+  <UTriggerMenu
+    v-if="adapter"
+    :editor="adapter"
+    :triggers="triggers"
+    v-bind="rootProps"
+    :aria-label="t('editorSuggestionMenu.label')"
+    :class="props.class"
+    :ui="props.ui"
+    @select="onSelect"
+  />
 </template>

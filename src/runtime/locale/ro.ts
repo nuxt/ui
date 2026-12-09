@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Se încarcă',
       pending: 'Se încarcă'
+    },
+    triggerMenu: {
+      loading: 'Se încarcă',
+      noMatch: 'Nu există date corespunzătoare',
+      pending: 'Se încarcă',
+      results: 'Rezultate: {count}'
     }
   }
 })

@@ -267,6 +267,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'جارٍ التحميل',
       pending: 'جارٍ التحميل'
+    },
+    triggerMenu: {
+      loading: 'جارٍ التحميل',
+      noMatch: 'لا توجد نتائج مطابقة',
+      pending: 'جارٍ التحميل',
+      results: '{count} نتيجة'
     }
   }
 })

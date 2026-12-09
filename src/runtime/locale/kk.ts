@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Жүктелуде',
       pending: 'Жүктелуде'
+    },
+    triggerMenu: {
+      loading: 'Жүктелуде',
+      noMatch: 'Сәйкес келетін деректер жоқ',
+      pending: 'Жүктелуде',
+      results: '{count} нәтиже'
     }
   }
 })

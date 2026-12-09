@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Įkeliama',
       pending: 'Įkeliama'
+    },
+    triggerMenu: {
+      loading: 'Įkeliama',
+      noMatch: 'Nėra atitinkančių duomenų',
+      pending: 'Įkeliama',
+      results: 'Rezultatai: {count}'
     }
   }
 })

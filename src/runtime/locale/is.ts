@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Hleður',
       pending: 'Hleður'
+    },
+    triggerMenu: {
+      loading: 'Hleður',
+      noMatch: 'Engin gögn fundust',
+      pending: 'Hleður',
+      results: 'Niðurstöður: {count}'
     }
   }
 })

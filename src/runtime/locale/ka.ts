@@ -268,6 +268,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Იტვირთება',
       pending: 'Იტვირთება'
+    },
+    triggerMenu: {
+      loading: 'Იტვირთება',
+      noMatch: 'შესატყვისი მონაცემები არ არის',
+      pending: 'Იტვირთება',
+      results: '{count} შედეგი'
     }
   }
 })

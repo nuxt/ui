@@ -196,9 +196,6 @@ const mentionItems: EditorMentionMenuItem[] = [
 
 const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.name.startsWith('regional_indicator_'))
 
-// Both menus portal out of the pane, which otherwise clips them.
-const appendToBody = import.meta.client ? () => document.body : undefined
-
 // CollaborationUsers without the Y.js room: initials tinted per user. The
 // template squares these off with a hardcoded `rounded-md` in its app.config,
 // which is exactly the kind of fixed radius the studio's control cannot move,
@@ -322,9 +319,9 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
 
         <UEditorSuggestionMenu :editor="editor" :items="suggestionItems" />
 
-        <UEditorMentionMenu :editor="editor" :items="mentionItems" :append-to="appendToBody" />
+        <UEditorMentionMenu :editor="editor" :items="mentionItems" />
 
-        <UEditorEmojiMenu :editor="editor" :items="emojiItems" :append-to="appendToBody" />
+        <UEditorEmojiMenu :editor="editor" :items="emojiItems" />
 
         <UEditorDragHandle v-slot="{ ui, onClick }" :editor="editor" @node-change="selectedNode = $event">
           <UButton

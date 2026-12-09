@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Laadimine',
       pending: 'Laadimine'
+    },
+    triggerMenu: {
+      loading: 'Laadimine',
+      noMatch: 'Pole vastavaid andmeid',
+      pending: 'Laadimine',
+      results: '{count} tulemust'
     }
   }
 })

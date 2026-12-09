@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: '読み込み中',
       pending: '読み込み中'
+    },
+    triggerMenu: {
+      loading: '読み込み中',
+      noMatch: '一致するデータがありません',
+      pending: '読み込み中',
+      results: '{count} 件の結果'
     }
   }
 })

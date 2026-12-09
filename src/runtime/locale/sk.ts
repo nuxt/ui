@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Načítava sa',
       pending: 'Načítava sa'
+    },
+    triggerMenu: {
+      loading: 'Načítava sa',
+      noMatch: 'Žiadna zhoda',
+      pending: 'Načítava sa',
+      results: 'Výsledky: {count}'
     }
   }
 })

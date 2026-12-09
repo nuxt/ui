@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Учитавање',
       pending: 'Учитавање'
+    },
+    triggerMenu: {
+      loading: 'Учитавање',
+      noMatch: 'Нема одговарајућих података',
+      pending: 'Учитавање',
+      results: 'Резултати: {count}'
     }
   }
 })

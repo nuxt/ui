@@ -271,6 +271,12 @@ export type Messages = {
     loading: string
     pending: string
   }
+  triggerMenu: {
+    loading: string
+    noMatch: string
+    pending: string
+    results: string
+  }
 }
 
 export type Direction = 'ltr' | 'rtl'

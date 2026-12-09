@@ -51,7 +51,8 @@ const options: Record<string, { props?: any, slots?: any }> = {
   ChatShimmer: { props: { text: 'Loading' } },
   EditorToolbar: { props: { editor: { registerPlugin: () => {} } } },
   Form: { props: { state: {} } },
-  Icon: { props: { name: 'i-lucide-check' } }
+  Icon: { props: { name: 'i-lucide-check' } },
+  TriggerMenu: { props: { triggers: [] } }
 }
 
 // `Icon` is imported through `#components` so each test environment resolves
@@ -108,7 +109,8 @@ const partOwned: Record<string, string> = {
   Timeline: 'the root is UI SDK\'s Timeline part, `data-slot="timeline"`',
   Resizable: 'the root is UI SDK\'s Resizable part, `data-slot="resizable"`',
   Toolbar: 'the root is UI SDK\'s Toolbar part, `data-slot="toolbar"`',
-  EditorToolbar: 'renders a UToolbar, `data-slot="toolbar"`'
+  EditorToolbar: 'renders a UToolbar, `data-slot="toolbar"`',
+  TriggerMenu: 'attributes land on the textarea, `class` on the root'
 }
 
 // Components whose root is UI SDK's Field part, which names it `field`.

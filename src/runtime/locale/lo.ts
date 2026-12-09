@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'ກຳລັງໂຫຼດ',
       pending: 'ກຳລັງໂຫຼດ'
+    },
+    triggerMenu: {
+      loading: 'ກຳລັງໂຫຼດ',
+      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
+      pending: 'ກຳລັງໂຫຼດ',
+      results: 'ຜົນໄດ້ຮັບ {count}'
     }
   }
 })

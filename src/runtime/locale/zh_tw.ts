@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: '載入中',
       pending: '載入中'
+    },
+    triggerMenu: {
+      loading: '載入中',
+      noMatch: '沒有相符的資料',
+      pending: '載入中',
+      results: '{count} 個結果'
     }
   }
 })

@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Lueden',
       pending: 'Lueden'
+    },
+    triggerMenu: {
+      loading: 'Lueden',
+      noMatch: 'Keng entspriechend Donnéeën',
+      pending: 'Lueden',
+      results: '{count} Resultater'
     }
   }
 })

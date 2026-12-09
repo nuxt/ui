@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Memuat',
       pending: 'Memuat'
+    },
+    triggerMenu: {
+      loading: 'Memuat',
+      noMatch: 'Tidak ada data yang cocok',
+      pending: 'Memuat',
+      results: '{count} hasil'
     }
   }
 })

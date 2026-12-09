@@ -267,6 +267,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'در حال بارگذاری',
       pending: 'در حال بارگذاری'
+    },
+    triggerMenu: {
+      loading: 'در حال بارگذاری',
+      noMatch: 'داده‌ای یافت نشد',
+      pending: 'در حال بارگذاری',
+      results: '{count} نتیجه'
     }
   }
 })

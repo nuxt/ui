@@ -267,6 +267,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'يۈكلىنىۋاتىدۇ',
       pending: 'يۈكلىنىۋاتىدۇ'
+    },
+    triggerMenu: {
+      loading: 'يۈكلىنىۋاتىدۇ',
+      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
+      pending: 'يۈكلىنىۋاتىدۇ',
+      results: '{count} نەتىجە'
     }
   }
 })

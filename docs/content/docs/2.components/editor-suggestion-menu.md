@@ -13,7 +13,7 @@ links:
 The EditorSuggestionMenu component displays a menu of formatting and action suggestions when typing a trigger character in the editor and executes the corresponding [handler](/docs/components/editor#handlers) when an item is selected.
 
 ::note
-It uses the `useEditorMenu` composable built on top of TipTap's [Suggestion](https://tiptap.dev/docs/editor/api/utilities/suggestion) utility to filter items as you type and support keyboard navigation (arrow keys, enter to select, escape to close).
+It renders a [TriggerMenu](/docs/components/trigger-menu) on the editor, through the `useEditorMenu` composable. It filters items as you type and supports keyboard navigation (arrow keys, enter to select, escape to close).
 ::
 
 ::caution
@@ -69,11 +69,9 @@ Use the `char` prop to change the trigger character. Defaults to `/`{lang="ts-ty
 </template>
 ```
 
-### Suggestion :badge{label="4.7+" class="align-text-top"}
+### Boundary
 
-Use the `suggestion` prop to customize TipTap's [Suggestion matching behavior](https://tiptap.dev/docs/editor/api/utilities/suggestion#settings).
-
-This is useful when the trigger character should open directly after other characters instead of requiring the default whitespace prefix.
+Use the `boundary` prop to choose where the trigger character may start. Defaults to `'word'`{lang="ts-type"}: the start of the text, after a space, a bracket or a quote. Set it to `'anywhere'`{lang="ts-type"} to open the menu right after other characters.
 
 ```vue
 <template>
@@ -82,17 +80,15 @@ This is useful when the trigger character should open directly after other chara
       :editor="editor"
       :items="items"
       char=":"
-      :suggestion="{
-        allowedPrefixes: null
-      }"
+      boundary="anywhere"
     />
   </UEditor>
 </template>
 ```
 
-### Options
+### Content
 
-Use the `options` prop to customize the positioning behavior using [Floating UI options](https://floating-ui.com/docs/computeposition#options).
+Use the `content` prop to control how the menu is positioned relative to the caret.
 
 ```vue
 <template>
@@ -100,9 +96,9 @@ Use the `options` prop to customize the positioning behavior using [Floating UI 
     <UEditorSuggestionMenu
       :editor="editor"
       :items="items"
-      :options="{
-        placement: 'bottom-start',
-        offset: 4
+      :content="{
+        side: 'top',
+        sideOffset: 4
       }"
     />
   </UEditor>
@@ -117,7 +113,7 @@ Use the `options` prop to customize the positioning behavior using [Floating UI 
 
 ## Theme
 
-:component-theme
+The menu is a [TriggerMenu](/docs/components/trigger-menu#theme), so its `ui` prop and `app.config.ui.triggerMenu` take the TriggerMenu theme keys.
 
 ## Changelog
 

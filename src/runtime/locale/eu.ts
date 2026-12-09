@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Kargatzen',
       pending: 'Kargatzen'
+    },
+    triggerMenu: {
+      loading: 'Kargatzen',
+      noMatch: 'Ez da datu bat ere aurkitu',
+      pending: 'Kargatzen',
+      results: '{count} emaitza'
     }
   }
 })

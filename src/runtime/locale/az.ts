@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Yüklənir',
       pending: 'Yüklənir'
+    },
+    triggerMenu: {
+      loading: 'Yüklənir',
+      noMatch: 'Uyğun məlumat tapılmadı',
+      pending: 'Yüklənir',
+      results: '{count} nəticə'
     }
   }
 })

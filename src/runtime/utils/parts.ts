@@ -351,7 +351,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
             const children = direct.size ? inline(given, ui.value) as VNode[] : given
 
             // UI SDK's root renders no element: the `root` slot is an element of ours around the content
-            return rootElement ? h(rootElement as Component, { 'data-slot': name, 'class': ui.value.root!({ class: resolved.class }) }, typeof rootElement === 'string' ? children : () => children) : children
+            return rootElement ? h(rootElement as Component, { 'data-slot': kebab(name), 'class': ui.value.root!({ class: resolved.class }) }, typeof rootElement === 'string' ? children : () => children) : children
           }
           const children: Record<string, unknown> = {}
           for (const slot in slots) {

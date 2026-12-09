@@ -5,20 +5,17 @@ const value = ref(`# Async Mention Menu
 
 Type @ to mention someone. Results are fetched from an API as you type.`)
 
-const searchTerm = ref('')
-const searchTermDebounced = refDebounced(searchTerm, 200)
+const query = ref('')
+const queryDebounced = refDebounced(query, 200)
 
 const { data: items } = useLazyFetch('https://dummyjson.com/users/search?limit=10', {
   key: 'editor-mention-users-search',
-  query: { q: searchTermDebounced },
+  query: { q: queryDebounced },
   transform: (data: { users: { id: number, firstName: string, lastName: string, image: string }[] }) => {
-    return data.users?.map(user => ({ id: user.id, label: `${user.firstName} ${user.lastName}`, avatar: { src: user.image, loading: 'lazy' as const } })) || []
+    return data.users?.map(user => ({ id: String(user.id), label: `${user.firstName} ${user.lastName}`, avatar: { src: user.image, loading: 'lazy' as const } })) || []
   },
   server: false
 })
-
-// SSR-safe function to append menus to body (avoids z-index issues in docs)
-const appendToBody = import.meta.client ? () => document.body : undefined
 </script>
 
 <template>
@@ -30,11 +27,10 @@ const appendToBody = import.meta.client ? () => document.body : undefined
     class="w-full min-h-21"
   >
     <UEditorMentionMenu
-      v-model:search-term="searchTerm"
       :editor="editor"
       :items="items"
-      :append-to="appendToBody"
-      ignore-filter
+      :filter="false"
+      @query-change="q => query = q"
     />
   </UEditor>
 </template>

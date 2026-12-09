@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Po ngarkohet',
       pending: 'Po ngarkohet'
+    },
+    triggerMenu: {
+      loading: 'Po ngarkohet',
+      noMatch: 'Nuk ka të dhëna që përputhen',
+      pending: 'Po ngarkohet',
+      results: '{count} rezultate'
     }
   }
 })

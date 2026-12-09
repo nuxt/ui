@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'กำลังโหลด',
       pending: 'กำลังโหลด'
+    },
+    triggerMenu: {
+      loading: 'กำลังโหลด',
+      noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
+      pending: 'กำลังโหลด',
+      results: '{count} ผลลัพธ์'
     }
   }
 })

@@ -525,7 +525,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
 
     <UEditorSuggestionMenu :editor="editor" :items="suggestionItems" />
 
-    <UEditorMentionMenu v-model:search-term="searchTerm" :editor="editor" :items="mentionItems" ignore-filter />
+    <UEditorMentionMenu :editor="editor" :items="mentionItems" :filter="false" @query-change="query => searchTerm = query" />
 
     <UEditorEmojiMenu :editor="editor" :items="emojiItems" />
 

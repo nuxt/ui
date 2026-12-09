@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Yuklanmoqda',
       pending: 'Yuklanmoqda'
+    },
+    triggerMenu: {
+      loading: 'Yuklanmoqda',
+      noMatch: 'Mos keluvchi natija topilmadi',
+      pending: 'Yuklanmoqda',
+      results: '{count} ta natija'
     }
   }
 })

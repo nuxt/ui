@@ -267,6 +267,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'بارکردن',
       pending: 'بارکردن'
+    },
+    triggerMenu: {
+      loading: 'بارکردن',
+      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
+      pending: 'بارکردن',
+      results: '{count} ئەنجام'
     }
   }
 })

@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Ladataan',
       pending: 'Ladataan'
+    },
+    triggerMenu: {
+      loading: 'Ladataan',
+      noMatch: 'Ei vastaavia tietoja',
+      pending: 'Ladataan',
+      results: '{count} tulosta'
     }
   }
 })

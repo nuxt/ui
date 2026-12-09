@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Բեռնում',
       pending: 'Բեռնում'
+    },
+    triggerMenu: {
+      loading: 'Բեռնում',
+      noMatch: 'Համընկնումներ չեն գտնվել',
+      pending: 'Բեռնում',
+      results: '{count} արդյունք'
     }
   }
 })

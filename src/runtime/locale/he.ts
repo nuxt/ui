@@ -267,6 +267,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'טוען',
       pending: 'טוען'
+    },
+    triggerMenu: {
+      loading: 'טוען',
+      noMatch: 'לא נמצאה התאמה',
+      pending: 'טוען',
+      results: '{count} תוצאות'
     }
   }
 })

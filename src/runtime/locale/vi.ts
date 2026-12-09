@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Đang tải',
       pending: 'Đang tải'
+    },
+    triggerMenu: {
+      loading: 'Đang tải',
+      noMatch: 'Không có kết quả phù hợp',
+      pending: 'Đang tải',
+      results: '{count} kết quả'
     }
   }
 })

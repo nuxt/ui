@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Ачаалж байна',
       pending: 'Ачаалж байна'
+    },
+    triggerMenu: {
+      loading: 'Ачаалж байна',
+      noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      pending: 'Ачаалж байна',
+      results: '{count} үр дүн'
     }
   }
 })

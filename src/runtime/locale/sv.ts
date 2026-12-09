@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Laddar',
       pending: 'Laddar'
+    },
+    triggerMenu: {
+      loading: 'Laddar',
+      noMatch: 'Inga matchande data',
+      pending: 'Laddar',
+      results: '{count} resultat'
     }
   }
 })

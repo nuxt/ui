@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Боргирӣ',
       pending: 'Боргирӣ'
+    },
+    triggerMenu: {
+      loading: 'Боргирӣ',
+      noMatch: 'Маълумоти мувофиқ ёфт нашуд',
+      pending: 'Боргирӣ',
+      results: '{count} натиҷа'
     }
   }
 })

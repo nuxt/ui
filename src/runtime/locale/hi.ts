@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'लोड हो रहा है',
       pending: 'लोड हो रहा है'
+    },
+    triggerMenu: {
+      loading: 'लोड हो रहा है',
+      noMatch: 'कोई मेल खाता डेटा नहीं',
+      pending: 'लोड हो रहा है',
+      results: '{count} परिणाम'
     }
   }
 })

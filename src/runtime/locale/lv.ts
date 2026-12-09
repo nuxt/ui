@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Ielādē',
       pending: 'Ielādē'
+    },
+    triggerMenu: {
+      loading: 'Ielādē',
+      noMatch: 'Nav atbilstošu datu',
+      pending: 'Ielādē',
+      results: 'Rezultāti: {count}'
     }
   }
 })

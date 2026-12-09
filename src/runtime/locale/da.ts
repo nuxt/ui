@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Indlæser',
       pending: 'Indlæser'
+    },
+    triggerMenu: {
+      loading: 'Indlæser',
+      noMatch: 'Ingen matchende data',
+      pending: 'Indlæser',
+      results: '{count} resultater'
     }
   }
 })

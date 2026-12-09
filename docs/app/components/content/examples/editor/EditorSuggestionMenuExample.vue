@@ -54,9 +54,6 @@ const items: EditorSuggestionMenuItem[][] = [[{
   label: 'Divider',
   icon: 'i-lucide-separator-horizontal'
 }]]
-
-// SSR-safe function to append menus to body (avoids z-index issues in docs)
-const appendToBody = import.meta.client ? () => document.body : undefined
 </script>
 
 <template>
@@ -67,6 +64,6 @@ const appendToBody = import.meta.client ? () => document.body : undefined
     placeholder="Type / for commands..."
     class="w-full min-h-21"
   >
-    <UEditorSuggestionMenu :editor="editor" :items="items" :append-to="appendToBody" />
+    <UEditorSuggestionMenu :editor="editor" :items="items" />
   </UEditor>
 </template>

@@ -267,6 +267,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'لوڈ ہو رہا ہے',
       pending: 'لوڈ ہو رہا ہے'
+    },
+    triggerMenu: {
+      loading: 'لوڈ ہو رہا ہے',
+      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
+      pending: 'لوڈ ہو رہا ہے',
+      results: '{count} نتائج'
     }
   }
 })

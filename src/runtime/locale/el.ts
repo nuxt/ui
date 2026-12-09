@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Φόρτωση',
       pending: 'Φόρτωση'
+    },
+    triggerMenu: {
+      loading: 'Φόρτωση',
+      noMatch: 'Δεν βρέθηκαν δεδομένα',
+      pending: 'Φόρτωση',
+      results: '{count} αποτελέσματα'
     }
   }
 })

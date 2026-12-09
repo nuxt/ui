@@ -266,6 +266,12 @@ export default defineLocale<Messages>({
       loadFailed: 'Couldn\'t load {label}.',
       loading: 'Завантаження',
       pending: 'Завантаження'
+    },
+    triggerMenu: {
+      loading: 'Завантаження',
+      noMatch: 'Збігів не знайдено',
+      pending: 'Завантаження',
+      results: 'Результатів: {count}'
     }
   }
 })
