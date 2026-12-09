@@ -230,6 +230,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   toaster?: Partial<ComponentTypes.ToasterProps>
   toggle?: Partial<ComponentTypes.ToggleProps>
   toggleGroup?: Partial<ComponentTypes.ToggleGroupProps>
+  toolbar?: Partial<ComponentTypes.ToolbarProps>
   tooltip?: Partial<ComponentTypes.TooltipProps>
   tree?: Partial<ComponentTypes.TreeProps>
   user?: Partial<ComponentTypes.UserProps>

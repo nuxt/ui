@@ -146,7 +146,7 @@ Keep the items in a composable so the page stays readable. The fixed toolbar hol
 import type { EditorToolbarItem } from '@nuxt/ui'
 
 export function useEditorToolbar() {
-  const toolbarItems: EditorToolbarItem[][] = [[{
+  const toolbarItems: EditorToolbarItem[] = [{
     kind: 'undo',
     icon: 'i-lucide-undo',
     tooltip: { text: 'Undo' }
@@ -154,15 +154,17 @@ export function useEditorToolbar() {
     kind: 'redo',
     icon: 'i-lucide-redo',
     tooltip: { text: 'Redo' }
-  }]]
+  }]
 
-  const bubbleToolbarItems: EditorToolbarItem[][] = [[{
+  const bubbleToolbarItems: EditorToolbarItem[] = [{
     label: 'Turn into',
     trailingIcon: 'i-lucide-chevron-down',
     activeColor: 'neutral',
     activeVariant: 'ghost',
-    content: {
-      align: 'start'
+    menu: {
+      content: {
+        align: 'start'
+      }
     },
     items: [{
       kind: 'paragraph',
@@ -200,7 +202,9 @@ export function useEditorToolbar() {
       label: 'Code Block',
       icon: 'i-lucide-square-code'
     }]
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'mark',
     mark: 'bold',
     icon: 'i-lucide-bold',
@@ -229,7 +233,7 @@ export function useEditorToolbar() {
     kind: 'link',
     icon: 'i-lucide-link',
     tooltip: { text: 'Link' }
-  }]]
+  }]
 
   return {
     toolbarItems,
@@ -911,7 +915,7 @@ import type { EditorCustomHandlers, EditorToolbarItem } from '@nuxt/ui'
 
 // The handlers type the custom `kind` of the items, like `imageUpload`
 export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers?: T) {
-  const toolbarItems: EditorToolbarItem<T>[][] = [[{
+  const toolbarItems: EditorToolbarItem<T>[] = [{
     kind: 'undo',
     icon: 'i-lucide-undo',
     tooltip: { text: 'Undo' }
@@ -919,20 +923,24 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     kind: 'redo',
     icon: 'i-lucide-redo',
     tooltip: { text: 'Redo' }
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'imageUpload',
     label: 'Add',
     icon: 'i-lucide-image',
     tooltip: { text: 'Add image' }
-  }]]
+  }]
 
-  const bubbleToolbarItems: EditorToolbarItem<T>[][] = [[{
+  const bubbleToolbarItems: EditorToolbarItem<T>[] = [{
     label: 'Turn into',
     trailingIcon: 'i-lucide-chevron-down',
     activeColor: 'neutral',
     activeVariant: 'ghost',
-    content: {
-      align: 'start'
+    menu: {
+      content: {
+        align: 'start'
+      }
     },
     items: [{
       kind: 'paragraph',
@@ -970,7 +978,9 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
       label: 'Code Block',
       icon: 'i-lucide-square-code'
     }]
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'mark',
     mark: 'bold',
     icon: 'i-lucide-bold',
@@ -999,7 +1009,7 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     kind: 'link',
     icon: 'i-lucide-link',
     tooltip: { text: 'Link' }
-  }]]
+  }]
 
   return {
     toolbarItems,
@@ -1812,7 +1822,7 @@ import type { EditorCustomHandlers, EditorToolbarItem } from '@nuxt/ui'
 
 // The handlers type the custom `kind` of the items, like `imageUpload`
 export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers?: T, options: { aiLoading?: Ref<boolean | undefined> } = {}) {
-  const toolbarItems: EditorToolbarItem<T>[][] = [[{
+  const toolbarItems: EditorToolbarItem<T>[] = [{
     kind: 'undo',
     icon: 'i-lucide-undo',
     tooltip: { text: 'Undo' }
@@ -1820,21 +1830,25 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     kind: 'redo',
     icon: 'i-lucide-redo',
     tooltip: { text: 'Redo' }
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'imageUpload',
     label: 'Add',
     icon: 'i-lucide-image',
     tooltip: { text: 'Add image' }
-  }]]
+  }]
 
-  const bubbleToolbarItems = computed(() => [[{
+  const bubbleToolbarItems = computed(() => [{
     icon: 'i-lucide-sparkles',
     label: 'Improve',
     activeColor: 'neutral',
     activeVariant: 'ghost',
     loading: options.aiLoading?.value,
-    content: {
-      align: 'start'
+    menu: {
+      content: {
+        align: 'start'
+      }
     },
     items: [{
       kind: 'aiFix',
@@ -1863,7 +1877,8 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     }, {
       label: 'Translate',
       icon: 'i-lucide-languages',
-      children: [{
+      type: 'submenu',
+      items: [{
         kind: 'aiTranslate',
         language: 'English',
         label: 'English'
@@ -1881,13 +1896,17 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
         label: 'German'
       }]
     }]
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     label: 'Turn into',
     trailingIcon: 'i-lucide-chevron-down',
     activeColor: 'neutral',
     activeVariant: 'ghost',
-    content: {
-      align: 'start'
+    menu: {
+      content: {
+        align: 'start'
+      }
     },
     items: [{
       kind: 'paragraph',
@@ -1925,7 +1944,9 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
       label: 'Code Block',
       icon: 'i-lucide-square-code'
     }]
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'mark',
     mark: 'bold',
     icon: 'i-lucide-bold',
@@ -1954,7 +1975,7 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     kind: 'link',
     icon: 'i-lucide-link',
     tooltip: { text: 'Link' }
-  }]] satisfies EditorToolbarItem<T>[][])
+  }] satisfies EditorToolbarItem<T>[])
 
   return {
     toolbarItems,

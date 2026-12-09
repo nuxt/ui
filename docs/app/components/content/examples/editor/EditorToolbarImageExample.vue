@@ -6,15 +6,17 @@ const value = ref(`Click on the image below to see the image-specific toolbar:
 
 ![Image Placeholder](/placeholder.jpeg)`)
 
-const items = (editor: Editor): EditorToolbarItem[][] => {
+const items = (editor: Editor): EditorToolbarItem[] => {
   const node = editor.state.doc.nodeAt(editor.state.selection.from)
 
-  return [[{
+  return [{
     icon: 'i-lucide-download',
     to: node?.attrs?.src,
     download: true,
     tooltip: { text: 'Download' }
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     icon: 'i-lucide-trash',
     tooltip: { text: 'Delete' },
     onClick: () => {
@@ -28,7 +30,7 @@ const items = (editor: Editor): EditorToolbarItem[][] => {
         editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).run()
       }
     }
-  }]]
+  }]
 }
 </script>
 

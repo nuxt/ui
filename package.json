@@ -162,6 +162,10 @@
       "types": "./dist/runtime/parts/toggle.d.ts",
       "import": "./dist/runtime/parts/toggle.js"
     },
+    "./toolbar": {
+      "types": "./dist/runtime/parts/toolbar.d.ts",
+      "import": "./dist/runtime/parts/toolbar.js"
+    },
     "./tooltip": {
       "types": "./dist/runtime/parts/tooltip.d.ts",
       "import": "./dist/runtime/parts/tooltip.js"
@@ -342,6 +346,9 @@
       ],
       "toggle": [
         "./dist/runtime/parts/toggle.d.ts"
+      ],
+      "toolbar": [
+        "./dist/runtime/parts/toolbar.d.ts"
       ],
       "tooltip": [
         "./dist/runtime/parts/tooltip.d.ts"

@@ -16,13 +16,15 @@ const customHandlers = {
   ...aiHandlers
 } satisfies EditorCustomHandlers
 
-const items = computed(() => [[{
+const items = computed(() => [{
   icon: 'i-lucide-sparkles',
   label: 'Improve',
   variant: 'soft',
   loading: aiLoading.value,
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'aiFix',
@@ -51,7 +53,8 @@ const items = computed(() => [[{
   }, {
     icon: 'i-lucide-languages',
     label: 'Translate',
-    children: [{
+    type: 'submenu',
+    items: [{
       kind: 'aiTranslate',
       language: 'English',
       label: 'English'
@@ -69,10 +72,14 @@ const items = computed(() => [[{
       label: 'German'
     }]
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   icon: 'i-lucide-heading',
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'heading',
@@ -90,7 +97,9 @@ const items = computed(() => [[{
     icon: 'i-lucide-heading-3',
     label: 'Heading 3'
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   kind: 'mark',
   mark: 'bold',
   icon: 'i-lucide-bold'
@@ -102,7 +111,7 @@ const items = computed(() => [[{
   kind: 'mark',
   mark: 'underline',
   icon: 'i-lucide-underline'
-}]] satisfies EditorToolbarItem<typeof customHandlers>[][])
+}] satisfies EditorToolbarItem<typeof customHandlers>[])
 </script>
 
 <template>

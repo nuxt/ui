@@ -20,15 +20,19 @@ const customHandlers = {
   }
 } satisfies EditorCustomHandlers
 
-const items = [[{
+const items = [{
   kind: 'imageUpload',
   icon: 'i-lucide-image',
   label: 'Add image',
   variant: 'soft'
-}], [{
+}, {
+  type: 'separator'
+}, {
   icon: 'i-lucide-heading',
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'heading',
@@ -51,7 +55,9 @@ const items = [[{
     icon: 'i-lucide-heading-4',
     label: 'Heading 4'
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   kind: 'mark',
   mark: 'bold',
   icon: 'i-lucide-bold'
@@ -71,7 +77,7 @@ const items = [[{
   kind: 'mark',
   mark: 'code',
   icon: 'i-lucide-code'
-}]] satisfies EditorToolbarItem<typeof customHandlers>[][]
+}] satisfies EditorToolbarItem<typeof customHandlers>[]
 </script>
 
 <template>

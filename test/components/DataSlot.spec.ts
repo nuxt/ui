@@ -105,7 +105,9 @@ const partOwned: Record<string, string> = {
   SegmentedControl: 'the root is UI SDK\'s SegmentedControl part, `data-slot="segmented-control"`',
   ColorPicker: 'the root is UI SDK\'s ColorPicker part, `data-slot="color-picker"`',
   Timeline: 'the root is UI SDK\'s Timeline part, `data-slot="timeline"`',
-  Resizable: 'the root is UI SDK\'s Resizable part, `data-slot="resizable"`'
+  Resizable: 'the root is UI SDK\'s Resizable part, `data-slot="resizable"`',
+  Toolbar: 'the root is UI SDK\'s Toolbar part, `data-slot="toolbar"`',
+  EditorToolbar: 'renders a UToolbar, `data-slot="toolbar"`'
 }
 
 // Components whose root is UI SDK's Field part, which names it `field`.
@@ -118,6 +120,11 @@ const fieldRoot: Record<string, string> = {
 const inputGroupRoot: Record<string, string> = {
   Input: 'the input in its group',
   Textarea: 'the textarea in its group'
+}
+
+// Components whose root is a `UToolbar`, which UI SDK's Toolbar part names `toolbar`.
+const toolbarRoot: Record<string, string> = {
+  EditorToolbar: 'renders a UToolbar'
 }
 
 // Components whose root is a `UButton`, so a UI SDK part names it `button`.
@@ -146,7 +153,7 @@ describe('data-slot', () => {
 
   // Left to itself, the outermost element is named after the component:
   // `data-slot="card"`, the hook a stylesheet targets it by.
-  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot) && !(name in fieldRoot) && !(name in inputGroupRoot)))('%s names its root after the component', async (name, component) => {
+  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot) && !(name in fieldRoot) && !(name in inputGroupRoot) && !(name in toolbarRoot)))('%s names its root after the component', async (name, component) => {
     const wrapper = await mountSuspended(component, options[name])
 
     expect(wrapper.html().match(openingTag)?.[0]).toContain(`data-slot="${namespaces[name]}"`)

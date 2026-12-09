@@ -85,7 +85,7 @@ const customHandlers = {
   ...aiHandlers
 } satisfies EditorCustomHandlers
 
-const toolbarItems = computed(() => [[{
+const toolbarItems = computed(() => [{
   kind: 'undo',
   icon: 'i-lucide-undo',
   tooltip: { text: 'Undo' }
@@ -93,14 +93,16 @@ const toolbarItems = computed(() => [[{
   kind: 'redo',
   icon: 'i-lucide-redo',
   tooltip: { text: 'Redo' }
-}], [{
+}, { type: 'separator' as const }, {
   icon: 'i-lucide-sparkles',
   label: 'Improve',
   activeColor: 'neutral',
   activeVariant: 'ghost',
   loading: aiLoading.value,
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'aiFix',
@@ -129,7 +131,8 @@ const toolbarItems = computed(() => [[{
   }, {
     icon: 'i-lucide-languages',
     label: 'Translate',
-    children: [{
+    type: 'submenu' as const,
+    items: [{
       kind: 'aiTranslate',
       language: 'English',
       label: 'English'
@@ -147,7 +150,7 @@ const toolbarItems = computed(() => [[{
       label: 'German'
     }]
   }]
-}], [{
+}, { type: 'separator' as const }, {
   kind: 'suggestion',
   icon: 'i-lucide-square-slash'
 }, {
@@ -156,7 +159,7 @@ const toolbarItems = computed(() => [[{
 }, {
   kind: 'emoji',
   icon: 'i-lucide-smile-plus'
-}], [{
+}, { type: 'separator' as const }, {
   icon: 'i-lucide-heading',
   tooltip: { text: 'Headings' },
   items: [{
@@ -208,7 +211,7 @@ const toolbarItems = computed(() => [[{
   kind: 'paragraph',
   icon: 'i-lucide-type',
   tooltip: { text: 'Paragraph' }
-}], [{
+}, { type: 'separator' as const }, {
   kind: 'mark',
   mark: 'bold',
   icon: 'i-lucide-bold',
@@ -233,18 +236,20 @@ const toolbarItems = computed(() => [[{
   mark: 'code',
   icon: 'i-lucide-code',
   tooltip: { text: 'Code' }
-}], [{
+}, { type: 'separator' as const }, {
   slot: 'link' as const,
   icon: 'i-lucide-link'
 }, {
   kind: 'imageUpload',
   icon: 'i-lucide-image',
   tooltip: { text: 'Image' }
-}], [{
+}, { type: 'separator' as const }, {
   icon: 'i-lucide-align-justify',
   tooltip: { text: 'Text Align' },
-  content: {
-    align: 'end'
+  menu: {
+    content: {
+      align: 'end'
+    }
   },
   items: [{
     kind: 'textAlign',
@@ -267,12 +272,12 @@ const toolbarItems = computed(() => [[{
     icon: 'i-lucide-align-justify',
     label: 'Align Justify'
   }]
-}]] satisfies EditorToolbarItem<typeof customHandlers>[][])
+}] satisfies EditorToolbarItem<typeof customHandlers>[])
 
-const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers>[][] => {
+const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers>[] => {
   const node = editor.state.doc.nodeAt(editor.state.selection.from)
 
-  return [[{
+  return [{
     icon: 'i-lucide-download',
     to: node?.attrs?.src,
     download: true,
@@ -291,7 +296,7 @@ const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers
         editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).insertContentAt(pos, { type: 'imageUpload' }).run()
       }
     }
-  }], [{
+  }, { type: 'separator' as const }, {
     icon: 'i-lucide-trash',
     tooltip: { text: 'Delete' },
     onClick: () => {
@@ -305,7 +310,7 @@ const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers
         editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).run()
       }
     }
-  }]]
+  }]
 }
 
 const selectedNode = ref<{ node: JSONContent, pos: number }>()

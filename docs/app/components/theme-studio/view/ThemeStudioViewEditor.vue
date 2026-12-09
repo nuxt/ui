@@ -125,7 +125,7 @@ const markItems = [{
   tooltip: { text: 'Code' }
 }]
 
-const toolbarItems = computed<EditorToolbarItem[][]>(() => [[{
+const toolbarItems = computed<EditorToolbarItem[]>(() => [{
   kind: 'undo',
   icon: studioIcons.undo,
   tooltip: { text: 'Undo' }
@@ -133,34 +133,43 @@ const toolbarItems = computed<EditorToolbarItem[][]>(() => [[{
   kind: 'redo',
   icon: studioIcons.redo,
   tooltip: { text: 'Redo' }
-}], [{
+}, {
+  type: 'separator'
+}, {
   icon: studioIcons.heading,
   tooltip: { text: 'Headings' },
-  content: { align: 'start' },
+  menu: { content: { align: 'start' } },
   items: headingItems
-}, ...blockItems.value.map(({ label, ...item }) => ({ ...item, tooltip: { text: label } }))], markItems])
+}, ...blockItems.value.map(({ label, ...item }) => ({ ...item, tooltip: { text: label } })), {
+  type: 'separator'
+}, ...markItems])
 
-const bubbleToolbarItems = computed<EditorToolbarItem[][]>(() => [[{
+const bubbleToolbarItems = computed<EditorToolbarItem[]>(() => [{
   label: 'Turn into',
   trailingIcon: appConfig.ui.icons.chevronDown,
   activeColor: 'neutral',
   activeVariant: 'ghost',
   tooltip: { text: 'Turn into' },
-  content: { align: 'start' },
+  menu: { content: { align: 'start' } },
   ui: { label: 'text-xs' },
   items: [{
-    type: 'label',
-    label: 'Turn into'
-  }, {
-    kind: 'paragraph',
-    label: 'Paragraph',
-    icon: studioIcons.text
-  }, ...headingItems, ...blockItems.value]
-}], markItems, [{
+    type: 'group',
+    label: 'Turn into',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: studioIcons.text
+    }, ...headingItems, ...blockItems.value]
+  }]
+}, {
+  type: 'separator'
+}, ...markItems, {
+  type: 'separator'
+}, {
   slot: 'link' as const,
   icon: studioIcons.link,
   tooltip: { text: 'Link' }
-}]])
+}])
 
 const suggestionItems = computed<EditorSuggestionMenuItem[][]>(() => [[{
   type: 'label',

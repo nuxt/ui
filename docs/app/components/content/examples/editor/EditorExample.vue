@@ -67,7 +67,7 @@ const customHandlers = {
   ...aiHandlers
 } satisfies EditorCustomHandlers
 
-const fixedToolbarItems = [[{
+const fixedToolbarItems = [{
   kind: 'undo',
   icon: 'i-lucide-undo',
   tooltip: { text: 'Undo' }
@@ -75,11 +75,15 @@ const fixedToolbarItems = [[{
   kind: 'redo',
   icon: 'i-lucide-redo',
   tooltip: { text: 'Redo' }
-}], [{
+}, {
+  type: 'separator'
+}, {
   icon: 'i-lucide-heading',
   tooltip: { text: 'Headings' },
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'heading',
@@ -105,8 +109,10 @@ const fixedToolbarItems = [[{
 }, {
   icon: 'i-lucide-list',
   tooltip: { text: 'Lists' },
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'bulletList',
@@ -125,7 +131,9 @@ const fixedToolbarItems = [[{
   kind: 'codeBlock',
   icon: 'i-lucide-square-code',
   tooltip: { text: 'Code Block' }
-}], [{
+}, {
+  type: 'separator'
+}, {
   kind: 'mark',
   mark: 'bold',
   icon: 'i-lucide-bold',
@@ -150,18 +158,24 @@ const fixedToolbarItems = [[{
   mark: 'code',
   icon: 'i-lucide-code',
   tooltip: { text: 'Code' }
-}], [{
+}, {
+  type: 'separator'
+}, {
   slot: 'link' as const,
   icon: 'i-lucide-link'
 }, {
   kind: 'imageUpload',
   icon: 'i-lucide-image',
   tooltip: { text: 'Image' }
-}], [{
+}, {
+  type: 'separator'
+}, {
   icon: 'i-lucide-align-justify',
   tooltip: { text: 'Text Align' },
-  content: {
-    align: 'end'
+  menu: {
+    content: {
+      align: 'end'
+    }
   },
   items: [{
     kind: 'textAlign',
@@ -184,16 +198,18 @@ const fixedToolbarItems = [[{
     icon: 'i-lucide-align-justify',
     label: 'Align Justify'
   }]
-}]] satisfies EditorToolbarItem<typeof customHandlers>[][]
+}] satisfies EditorToolbarItem<typeof customHandlers>[]
 
-const bubbleToolbarItems = computed(() => [[{
+const bubbleToolbarItems = computed(() => [{
   icon: 'i-lucide-sparkles',
   label: 'Improve',
   activeColor: 'neutral',
   activeVariant: 'ghost',
   loading: aiLoading.value,
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'aiFix',
@@ -222,7 +238,8 @@ const bubbleToolbarItems = computed(() => [[{
   }, {
     icon: 'i-lucide-languages',
     label: 'Translate',
-    children: [{
+    type: 'submenu',
+    items: [{
       kind: 'aiTranslate',
       language: 'English',
       label: 'English'
@@ -240,63 +257,70 @@ const bubbleToolbarItems = computed(() => [[{
       label: 'German'
     }]
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   label: 'Turn into',
   trailingIcon: 'i-lucide-chevron-down',
   activeColor: 'neutral',
   activeVariant: 'ghost',
   tooltip: { text: 'Turn into' },
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   ui: {
     label: 'text-xs'
   },
   items: [{
-    type: 'label',
-    label: 'Turn into'
-  }, {
-    kind: 'paragraph',
-    label: 'Paragraph',
-    icon: 'i-lucide-type'
-  }, {
-    kind: 'heading',
-    level: 1,
-    icon: 'i-lucide-heading-1',
-    label: 'Heading 1'
-  }, {
-    kind: 'heading',
-    level: 2,
-    icon: 'i-lucide-heading-2',
-    label: 'Heading 2'
-  }, {
-    kind: 'heading',
-    level: 3,
-    icon: 'i-lucide-heading-3',
-    label: 'Heading 3'
-  }, {
-    kind: 'heading',
-    level: 4,
-    icon: 'i-lucide-heading-4',
-    label: 'Heading 4'
-  }, {
-    kind: 'bulletList',
-    icon: 'i-lucide-list',
-    label: 'Bullet List'
-  }, {
-    kind: 'orderedList',
-    icon: 'i-lucide-list-ordered',
-    label: 'Ordered List'
-  }, {
-    kind: 'blockquote',
-    icon: 'i-lucide-text-quote',
-    label: 'Blockquote'
-  }, {
-    kind: 'codeBlock',
-    icon: 'i-lucide-square-code',
-    label: 'Code Block'
+    type: 'group',
+    label: 'Turn into',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: 'i-lucide-type'
+    }, {
+      kind: 'heading',
+      level: 1,
+      icon: 'i-lucide-heading-1',
+      label: 'Heading 1'
+    }, {
+      kind: 'heading',
+      level: 2,
+      icon: 'i-lucide-heading-2',
+      label: 'Heading 2'
+    }, {
+      kind: 'heading',
+      level: 3,
+      icon: 'i-lucide-heading-3',
+      label: 'Heading 3'
+    }, {
+      kind: 'heading',
+      level: 4,
+      icon: 'i-lucide-heading-4',
+      label: 'Heading 4'
+    }, {
+      kind: 'bulletList',
+      icon: 'i-lucide-list',
+      label: 'Bullet List'
+    }, {
+      kind: 'orderedList',
+      icon: 'i-lucide-list-ordered',
+      label: 'Ordered List'
+    }, {
+      kind: 'blockquote',
+      icon: 'i-lucide-text-quote',
+      label: 'Blockquote'
+    }, {
+      kind: 'codeBlock',
+      icon: 'i-lucide-square-code',
+      label: 'Code Block'
+    }]
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   kind: 'mark',
   mark: 'bold',
   icon: 'i-lucide-bold',
@@ -321,18 +345,24 @@ const bubbleToolbarItems = computed(() => [[{
   mark: 'code',
   icon: 'i-lucide-code',
   tooltip: { text: 'Code' }
-}], [{
+}, {
+  type: 'separator'
+}, {
   slot: 'link' as const,
   icon: 'i-lucide-link'
 }, {
   kind: 'imageUpload',
   icon: 'i-lucide-image',
   tooltip: { text: 'Image' }
-}], [{
+}, {
+  type: 'separator'
+}, {
   icon: 'i-lucide-align-justify',
   tooltip: { text: 'Text Align' },
-  content: {
-    align: 'end'
+  menu: {
+    content: {
+      align: 'end'
+    }
   },
   items: [{
     kind: 'textAlign',
@@ -355,12 +385,12 @@ const bubbleToolbarItems = computed(() => [[{
     icon: 'i-lucide-align-justify',
     label: 'Align Justify'
   }]
-}]] satisfies EditorToolbarItem<typeof customHandlers>[][])
+}] satisfies EditorToolbarItem<typeof customHandlers>[])
 
-const imageToolbarItems = (editor: Editor): EditorToolbarItem[][] => {
+const imageToolbarItems = (editor: Editor): EditorToolbarItem[] => {
   const node = editor.state.doc.nodeAt(editor.state.selection.from)
 
-  return [[{
+  return [{
     icon: 'i-lucide-download',
     to: node?.attrs?.src,
     download: true,
@@ -379,7 +409,9 @@ const imageToolbarItems = (editor: Editor): EditorToolbarItem[][] => {
         editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).insertContentAt(pos, { type: 'imageUpload' }).run()
       }
     }
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     icon: 'i-lucide-trash',
     tooltip: { text: 'Delete' },
     onClick: () => {
@@ -393,7 +425,7 @@ const imageToolbarItems = (editor: Editor): EditorToolbarItem[][] => {
         editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).run()
       }
     }
-  }]]
+  }]
 }
 
 const selectedNode = ref<{ node: JSONContent, pos: number }>()
