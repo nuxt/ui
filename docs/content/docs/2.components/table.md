@@ -458,10 +458,6 @@ class: '!p-0'
 
 Use the `#colgroup` slot to set individual column widths, including columns under a shared header. To keep widths independent of cell content, apply `w-full table-fixed` to the table through `ui.base`.
 
-::note
-When you hide, reorder, or [pin columns](#with-column-pinning), render the `<col>` elements in the order the visible columns appear. For resizing, bind each `<col>` width to `column.getSize()`. When pinning columns, match their rendered widths to their TanStack sizes so sticky offsets line up.
-::
-
 ::component-example
 ---
 prettier: true
@@ -470,6 +466,18 @@ name: 'table-colgroup-example'
 class: '!p-0'
 ---
 ::
+
+The slot exposes the visible leaf columns as `columns`, in the same order as the rendered table. Use them to keep the `<col>` elements aligned when you hide, reorder, or [pin columns](#with-column-pinning). Bind each width to `column.getSize()` to use TanStack's column sizes. For pinned columns, the rendered widths must match those sizes for sticky offsets to line up.
+
+```vue
+<UTable :data="data" :columns="columns" :ui="{ base: 'w-full table-fixed' }">
+  <template #colgroup="{ columns }">
+    <colgroup>
+      <col v-for="column in columns" :key="column.id" :style="{ width: column.getSize() + 'px' }">
+    </colgroup>
+  </template>
+</UTable>
+```
 
 ### With column span
 

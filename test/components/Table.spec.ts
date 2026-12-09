@@ -7,6 +7,7 @@ import { renderEach } from '../component-render'
 import { UCheckbox, UButton, UBadge, UDropdownMenu } from '#components'
 import Table from '../../src/runtime/components/Table.vue'
 import type { TableColumn, TableRow } from '../../src/runtime/components/Table.vue'
+import type { Column } from '@tanstack/vue-table'
 import type { Virtualizer } from '@tanstack/vue-virtual'
 import theme from '#build/ui/table'
 
@@ -235,6 +236,27 @@ describe('Table', () => {
     const table = wrapper.get('table').element
     expect(Array.from(table.children, child => child.localName).slice(0, 3)).toEqual(['caption', 'colgroup', 'thead'])
     expect(wrapper.get('colgroup > col').classes()).toContain('w-24')
+  })
+
+  it('exposes visible leaf columns in render order through the colgroup slot', async () => {
+    const wrapper = await mountSuspended(Table<typeof data[number]>, {
+      props: { data, columns: groupedHeaderColumns },
+      slots: {
+        colgroup: ({ columns }: { columns: Column<typeof data[number], unknown>[] }) => h('colgroup', columns.map(column => h('col', { 'data-column-id': column.id })))
+      }
+    })
+
+    const columnIds = () => wrapper.findAll('col').map(col => col.attributes('data-column-id'))
+    expect(columnIds()).toEqual(['id', 'email', 'status', 'amount'])
+
+    await wrapper.setProps({
+      columnPinning: { left: ['amount', 'email'], right: ['id'] },
+      columnVisibility: { email: false }
+    })
+    expect(columnIds()).toEqual(['amount', 'status', 'id'])
+
+    await wrapper.setProps({ columnVisibility: {} })
+    expect(columnIds()).toEqual(['amount', 'email', 'status', 'id'])
   })
 
   it('merges grouped headers with different depths', async () => {

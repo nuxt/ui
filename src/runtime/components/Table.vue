@@ -223,7 +223,7 @@ export type TableSlots<T extends TableData = TableData> = {
   'empty'?: (props?: {}) => VNode[]
   'loading'?: (props?: {}) => VNode[]
   'caption'?: (props?: {}) => VNode[]
-  'colgroup'?: (props?: {}) => VNode[]
+  'colgroup'?: (props: { columns: Column<T, unknown>[] }) => VNode[]
   'body-top'?: (props?: {}) => VNode[]
   'body-bottom'?: (props?: {}) => VNode[]
 } & DynamicHeaderFooterSlots<T> & DynamicCellSlots<T>
@@ -434,6 +434,12 @@ const tableApi = useVueTable({
     }
   }
 })
+
+const visibleColumns = computed(() => [
+  ...tableApi.getLeftVisibleLeafColumns(),
+  ...tableApi.getCenterVisibleLeafColumns(),
+  ...tableApi.getRightVisibleLeafColumns()
+])
 
 // TanStack fills the rows above a shallow column with placeholders and puts its header in the bottom row.
 // Keep only the top placeholder of each chain (header groups are numbered by column depth) and render the real header there with a `rowspan`.
@@ -737,7 +743,7 @@ defineExpose({
         </slot>
       </caption>
 
-      <slot name="colgroup" />
+      <slot name="colgroup" :columns="visibleColumns" />
 
       <thead data-slot="thead" :class="ui.thead({ class: [props.ui?.thead] })">
         <tr v-for="headerGroup in headerGroups" :key="headerGroup.id" data-slot="tr" :class="ui.tr({ class: [props.ui?.tr] })">
