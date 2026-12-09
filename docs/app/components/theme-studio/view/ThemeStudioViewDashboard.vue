@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
 import { addDays, addMonths, addYears, formatDate, formatDateRange } from '@nuxt/ui/calendar'
-import type { DropdownMenuItem, NavigationMenuItem, TableColumn } from '@nuxt/ui'
+import type { MenuItem, NavigationMenuItem, TableColumn } from '@nuxt/ui'
 import type { RowSelectionState } from '@tanstack/vue-table'
 
 const UAvatar = resolveComponent('UAvatar')
 const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
 const UCheckbox = resolveComponent('UCheckbox')
-const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UMenu = resolveComponent('UMenu')
 
 const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
@@ -24,12 +24,11 @@ const teams = [
 ]
 const selectedTeam = ref(teams[0]!)
 
-const teamItems = computed<DropdownMenuItem[][]>(() => [
-  teams.map(team => ({ ...team, onSelect: () => { selectedTeam.value = team } })),
-  [
-    { label: 'Create team', icon: appConfig.ui.icons.plus },
-    { label: 'Manage teams', icon: studioIcons.settings }
-  ]
+const teamItems = computed<MenuItem[]>(() => [
+  ...teams.map(team => ({ ...team, onSelect: () => { selectedTeam.value = team } })),
+  { type: 'separator' },
+  { label: 'Create team', icon: appConfig.ui.icons.plus },
+  { label: 'Manage teams', icon: studioIcons.settings }
 ])
 
 const links = computed<NavigationMenuItem[][]>(() => [[{
@@ -89,19 +88,23 @@ const user = {
   avatar: { src: 'https://github.com/benjamincanac.png', alt: 'Benjamin Canac' }
 }
 
-const userItems = computed<DropdownMenuItem[][]>(() => [[
-  { type: 'label', label: user.name },
-  { label: 'Profile', icon: studioIcons.user },
-  { label: 'Billing', icon: studioIcons.creditCard },
-  { label: 'Settings', icon: studioIcons.settings }
-], [
-  { label: 'Log out', icon: studioIcons.logout }
-]])
+const userItems = computed<MenuItem[]>(() => [{
+  type: 'group',
+  label: user.name,
+  items: [
+    { label: 'Profile', icon: studioIcons.user },
+    { label: 'Billing', icon: studioIcons.creditCard },
+    { label: 'Settings', icon: studioIcons.settings }
+  ]
+},
+{ type: 'separator' },
+{ label: 'Log out', icon: studioIcons.logout }
+])
 
-const newItems = computed<DropdownMenuItem[][]>(() => [[
+const newItems = computed<MenuItem[]>(() => [
   { label: 'New mail', icon: studioIcons.send },
   { label: 'New customer', icon: studioIcons.userPlus }
-]])
+])
 
 // lowercase like the template, capitalized back through the select's `ui`
 const periodItems = ['daily', 'weekly', 'monthly']
@@ -291,12 +294,12 @@ watch(filteredMails, () => {
   }
 })
 
-const mailDropdownItems = computed<DropdownMenuItem[][]>(() => [[
+const mailMenuItems = computed<MenuItem[]>(() => [
   { label: 'Mark as unread', icon: appConfig.ui.icons.success },
-  { label: 'Mark as important', icon: appConfig.ui.icons.warning }
-], [
+  { label: 'Mark as important', icon: appConfig.ui.icons.warning },
+  { type: 'separator' },
   { label: 'Star thread', icon: appConfig.ui.icons.star }
-]])
+])
 
 const reply = ref('')
 
@@ -342,9 +345,8 @@ const customerStatusItems = [
   { label: 'Bounced', value: 'bounced' }
 ]
 
-const customerRowItems = computed<DropdownMenuItem[]>(() => [
-  { type: 'label', label: 'Actions' },
-  { label: 'Copy customer ID', icon: appConfig.ui.icons.copy },
+const customerRowItems = computed<MenuItem[]>(() => [
+  { type: 'group', label: 'Actions', items: [{ label: 'Copy customer ID', icon: appConfig.ui.icons.copy }] },
   { type: 'separator' },
   { label: 'View customer details', icon: studioIcons.list },
   { type: 'separator' },
@@ -408,7 +410,7 @@ const customerColumns: TableColumn<Customer>[] = [{
   id: 'actions',
   cell: () => {
     return h('div', { class: 'text-right' }, h(
-      UDropdownMenu,
+      UMenu,
       { content: { align: 'end' }, items: customerRowItems.value },
       () => h(UButton, { icon: appConfig.ui.icons.ellipsis, color: 'neutral', variant: 'ghost', class: 'ml-auto' })
     ))
@@ -478,16 +480,14 @@ const notificationSections = [{
 // the template's Display menu, over real column visibility
 const customerColumnVisibility = ref<Record<string, boolean>>({})
 
-const customerDisplayItems = computed<DropdownMenuItem[]>(() =>
+const customerDisplayItems = computed<MenuItem[]>(() =>
   (['email', 'location', 'status'] as const).map(column => ({
-    label: column,
     type: 'checkbox' as const,
+    value: column,
+    label: column,
     checked: customerColumnVisibility.value[column] !== false,
-    onUpdateChecked(checked: boolean) {
+    onCheckedChange(checked: boolean) {
       customerColumnVisibility.value = { ...customerColumnVisibility.value, [column]: checked }
-    },
-    onSelect(event: Event) {
-      event.preventDefault()
     }
   }))
 )
@@ -528,10 +528,10 @@ const pageTitles: Record<Page, string> = {
       :ui="{ root: 'flex min-h-0', footer: 'border-t border-default' }"
     >
       <template #header="{ collapsed }">
-        <UDropdownMenu
+        <UMenu
           :items="teamItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: collapsed ? 'w-40' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+          :ui="{ content: collapsed ? 'w-40' : 'w-(--anchor-width)' }"
         >
           <UButton
             v-bind="{
@@ -543,11 +543,11 @@ const pageTitles: Record<Page, string> = {
             variant="ghost"
             block
             :square="collapsed"
-            class="data-[state=open]:bg-soft"
+            class="data-open:bg-soft"
             :class="[!collapsed && 'py-2']"
             :ui="{ trailingIcon: 'text-faint' }"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
 
       <template #default="{ collapsed }">
@@ -571,10 +571,10 @@ const pageTitles: Record<Page, string> = {
       </template>
 
       <template #footer="{ collapsed }">
-        <UDropdownMenu
+        <UMenu
           :items="userItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+          :ui="{ content: collapsed ? 'w-48' : 'w-(--anchor-width)' }"
         >
           <UButton
             v-bind="{
@@ -586,10 +586,10 @@ const pageTitles: Record<Page, string> = {
             variant="ghost"
             block
             :square="collapsed"
-            class="data-[state=open]:bg-soft"
+            class="data-open:bg-soft"
             :ui="{ trailingIcon: 'text-faint' }"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </UDashboardSidebar>
 
@@ -674,9 +674,9 @@ const pageTitles: Record<Page, string> = {
               <UButton :icon="studioIcons.reply" color="neutral" variant="ghost" aria-label="Reply" />
             </UTooltip>
 
-            <UDropdownMenu :items="mailDropdownItems">
+            <UMenu :items="mailMenuItems">
               <UButton :icon="appConfig.ui.icons.ellipsis" color="neutral" variant="ghost" aria-label="More actions" />
-            </UDropdownMenu>
+            </UMenu>
           </template>
         </UDashboardNavbar>
 
@@ -767,9 +767,9 @@ const pageTitles: Record<Page, string> = {
               label="New customer"
               :icon="appConfig.ui.icons.plus"
             />
-            <UDropdownMenu v-else :items="newItems">
+            <UMenu v-else :items="newItems">
               <UButton :icon="appConfig.ui.icons.plus" class="rounded-full" aria-label="New" />
-            </UDropdownMenu>
+            </UMenu>
           </template>
         </UDashboardNavbar>
 
@@ -942,14 +942,14 @@ const pageTitles: Record<Page, string> = {
                 class="min-w-28"
               />
 
-              <UDropdownMenu :items="customerDisplayItems" :content="{ align: 'end' }" :ui="{ itemLabel: 'capitalize' }">
+              <UMenu :items="customerDisplayItems" :content="{ align: 'end' }" :ui="{ itemLabel: 'capitalize' }">
                 <UButton
                   label="Display"
                   color="neutral"
                   variant="outline"
                   :trailing-icon="studioIcons.options"
                 />
-              </UDropdownMenu>
+              </UMenu>
             </div>
           </div>
 

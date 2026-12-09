@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'इस पृष्ठ पर'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'खोजें…',
-      noMatch: 'कोई मेल खाता डेटा नहीं'
-    },
     dashboardSearch: {
       theme: 'थीम'
     },

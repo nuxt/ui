@@ -5,7 +5,7 @@ const appConfig = useAppConfig()
 
 const items = computed(() => {
   return [
-    { label: `v${config.version}`, active: true, color: 'primary' as const, checked: true, type: 'checkbox' as const },
+    { type: 'checkbox' as const, value: 'current', label: `v${config.version}`, color: 'primary' as const, checked: true },
     {
       label: 'v4.x',
       to: 'https://ui4.nuxt.com',
@@ -32,11 +32,9 @@ const items = computed(() => {
 </script>
 
 <template>
-  <UDropdownMenu
+  <UMenu
     v-slot="{ open }"
-    :modal="false"
     :items="items"
-    :content="{ align: 'start' }"
     :ui="{ content: 'min-w-fit' }"
     size="xs"
   >
@@ -51,5 +49,5 @@ const items = computed(() => {
         trailingIcon: ['transition-transform duration-200', open ? 'rotate-180' : undefined].filter(Boolean).join(' ')
       }"
     />
-  </UDropdownMenu>
+  </UMenu>
 </template>

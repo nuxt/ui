@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Ezen az oldalon'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Keresés…',
-      noMatch: 'Nincs találat'
-    },
     dashboardSearch: {
       theme: 'Téma'
     },

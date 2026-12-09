@@ -120,6 +120,8 @@ export default defineNuxtConfig({
     '/docs/components/content-toc': { redirect: { to: '/docs/components/page-toc', statusCode: 301 }, prerender: false },
     '/docs/components/content-surround': { redirect: { to: '/docs/components/page-surround', statusCode: 301 }, prerender: false },
     '/docs/components/splitter': { redirect: { to: '/docs/components/resizable', statusCode: 301 }, prerender: false },
+    '/docs/components/dropdown-menu': { redirect: { to: '/docs/components/menu', statusCode: 301 }, prerender: false },
+    '/docs/components/context-menu': { redirect: { to: '/docs/components/menu', statusCode: 301 }, prerender: false },
     // the Figma guide lives with the kit now; the docs entry is a link, not a page
     '/figma': { redirect: { to: 'https://go.nuxt.com/figma-ui', statusCode: 301 }, prerender: false },
     '/docs/getting-started/figma': { redirect: { to: 'https://go.nuxt.com/figma-ui', statusCode: 301 }, prerender: false },
@@ -169,7 +171,7 @@ export default defineNuxtConfig({
     '/navigation/vertical-navigation': { redirect: { to: '/docs/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/navigation/horizontal-navigation': { redirect: { to: '/docs/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/overlays/notification': { redirect: { to: '/docs/components/toast', statusCode: 301 }, prerender: false },
-    '/elements/dropdown': { redirect: { to: '/docs/components/dropdown-menu', statusCode: 301 }, prerender: false },
+    '/elements/dropdown': { redirect: { to: '/docs/components/menu', statusCode: 301 }, prerender: false },
     '/elements/button-group': { redirect: { to: '/docs/components/field-group', statusCode: 301 }, prerender: false },
     '/layout/divider': { redirect: { to: '/docs/components/separator', statusCode: 301 }, prerender: false },
     // v2 redirects - category-based URLs
@@ -190,7 +192,7 @@ export default defineNuxtConfig({
     '/pro/guide/**': { redirect: { to: '/getting-started/installation/pro/nuxt', statusCode: 301 }, prerender: false },
     '/pro/prose/**': { redirect: { to: '/getting-started/typography#vue-components', statusCode: 301 }, prerender: false },
     '/components/range': { redirect: { to: '/components/slider', statusCode: 301 }, prerender: false },
-    '/components/dropdown': { redirect: { to: '/components/dropdown-menu', statusCode: 301 }, prerender: false },
+    '/components/dropdown': { redirect: { to: '/docs/components/menu', statusCode: 301 }, prerender: false },
     '/components/notification': { redirect: { to: '/components/toast', statusCode: 301 }, prerender: false },
     '/components/vertical-navigation': { redirect: { to: '/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/components/horizontal-navigation': { redirect: { to: '/components/navigation-menu', statusCode: 301 }, prerender: false },

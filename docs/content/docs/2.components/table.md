@@ -338,7 +338,7 @@ props:
 
 ### With row actions
 
-You can add a new column that renders a [DropdownMenu](/docs/components/dropdown-menu) component inside the `cell` to render row actions.
+You can add a new column that renders a [Menu](/docs/components/menu) component inside the `cell` to render row actions.
 
 ::component-example
 ---
@@ -381,7 +381,7 @@ The expanded and selected states are keyed by row id, which is the row index by 
 ::
 
 ::tip
-You could also add this action to the [`DropdownMenu`](/docs/components/dropdown-menu) component inside the `actions` column.
+You could also add this action to the [`Menu`](/docs/components/menu) component inside the `actions` column.
 ::
 
 ### With grouped rows
@@ -485,7 +485,7 @@ Clickable rows get `tabindex="0"` to be reachable with the keyboard. In a long t
 
 ### With row context menu event
 
-You can add a `@contextmenu` listener to make rows right clickable and wrap the Table in a [ContextMenu](/docs/components/context-menu) component to display row actions for example.
+You can add a `@contextmenu` listener to make rows right clickable and put the Table in the `#context` slot of a [Menu](/docs/components/menu) component to display row actions for example.
 
 ::note
 The handler function receives the `Event` and `TableRow` instance as the first and second arguments respectively.
@@ -665,7 +665,7 @@ You can use the `column-sizing` prop to control the sizes of the columns (can be
 
 ### With column visibility
 
-You can use a [DropdownMenu](/docs/components/dropdown-menu) component to toggle the visibility of the columns using the TanStack Table [Column Visibility APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/column-visibility).
+You can use a [Menu](/docs/components/menu) component to toggle the visibility of the columns using the TanStack Table [Column Visibility APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/column-visibility).
 
 ::component-example
 ---

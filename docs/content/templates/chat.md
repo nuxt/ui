@@ -677,7 +677,7 @@ export default defineEventHandler(async () => {
 
 ### Building the chats history dropdown
 
-The component uses [`UDropdownMenu`](/docs/components/dropdown-menu) with a [`UButton`](/docs/components/button) as trigger. Use [`useFetch`](https://nuxt.com/docs/api/composables/use-fetch) with a `key` to fetch and cache the chat list:
+The component uses [`UMenu`](/docs/components/menu) with a [`UButton`](/docs/components/button) as trigger. Use [`useFetch`](https://nuxt.com/docs/api/composables/use-fetch) with a `key` to fetch and cache the chat list:
 
 ::code-tree-intersection
 ```vue [app/components/ChatsHistory.vue]
@@ -705,7 +705,7 @@ const items = computed(() => [
 </script>
 
 <template>
-  <UDropdownMenu :items="items" class="m-2">
+  <UMenu :items="items" class="m-2">
     <UButton
       icon="i-lucide-messages-square"
       variant="ghost"
@@ -713,7 +713,7 @@ const items = computed(() => [
       color="neutral"
       class="w-fit"
     />
-  </UDropdownMenu>
+  </UMenu>
 </template>
 ```
 ::

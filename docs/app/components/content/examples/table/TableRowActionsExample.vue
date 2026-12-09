@@ -5,7 +5,7 @@ import { useClipboard } from '@vueuse/core'
 
 const UButton = resolveComponent('UButton')
 const UBadge = resolveComponent('UBadge')
-const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UMenu = resolveComponent('UMenu')
 
 const toast = useToast()
 const { copy } = useClipboard()
@@ -105,7 +105,7 @@ const columns: TableColumn<Payment>[] = [{
     }
   },
   cell: ({ row }) => {
-    return h(UDropdownMenu, {
+    return h(UMenu, {
       'content': {
         align: 'end'
       },
@@ -122,19 +122,20 @@ const columns: TableColumn<Payment>[] = [{
 
 function getRowItems(row: TableRow<Payment>) {
   return [{
-    type: 'label',
-    label: 'Actions'
-  }, {
-    label: 'Copy payment ID',
-    onSelect() {
-      copy(row.original.id)
+    type: 'group',
+    label: 'Actions',
+    items: [{
+      label: 'Copy payment ID',
+      onSelect() {
+        copy(row.original.id)
 
-      toast.add({
-        title: 'Payment ID copied to clipboard!',
-        color: 'success',
-        icon: 'i-lucide-circle-check'
-      })
-    }
+        toast.add({
+          title: 'Payment ID copied to clipboard!',
+          color: 'success',
+          icon: 'i-lucide-circle-check'
+        })
+      }
+    }]
   }, {
     type: 'separator'
   }, {

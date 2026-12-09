@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Σε αυτή τη σελίδα'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Αναζήτηση…',
-      noMatch: 'Δεν βρέθηκαν δεδομένα'
-    },
     dashboardSearch: {
       theme: 'Θέμα'
     },

@@ -105,10 +105,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'در این صفحه'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'جستجو…',
-      noMatch: 'داده‌ای یافت نشد'
-    },
     dashboardSearch: {
       theme: 'تم'
     },

@@ -246,14 +246,14 @@ The [`UDashboardNavbar`](/docs/components/dashboard-navbar) component displays t
 
 ### Adding the team and user menus
 
-The header of the sidebar holds a team switcher built with a [`UDropdownMenu`](/docs/components/dropdown-menu):
+The header of the sidebar holds a team switcher built with a [`UMenu`](/docs/components/menu):
 
 ::code-tree-intersection
 :::code-collapse
 
 ```vue [app/components/TeamsMenu.vue]
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 
 defineProps<{
   collapsed?: boolean
@@ -280,27 +280,29 @@ const teams = ref([{
 }])
 const selectedTeam = ref(teams.value[0])
 
-const items = computed<DropdownMenuItem[][]>(() => {
-  return [teams.value.map(team => ({
+const items = computed<MenuItem[]>(() => {
+  return [...teams.value.map(team => ({
     ...team,
     onSelect() {
       selectedTeam.value = team
     }
-  })), [{
+  })), {
+    type: 'separator'
+  }, {
     label: 'Create team',
     icon: 'i-lucide-circle-plus'
   }, {
     label: 'Manage teams',
     icon: 'i-lucide-cog'
-  }]]
+  }]
 })
 </script>
 
 <template>
-  <UDropdownMenu
+  <UMenu
     :items="items"
     :content="{ align: 'center', collisionPadding: 12 }"
-    :ui="{ content: collapsed ? 'w-40' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+    :ui="{ content: collapsed ? 'w-40' : 'w-(--anchor-width)' }"
   >
     <UButton
       v-bind="{
@@ -312,13 +314,13 @@ const items = computed<DropdownMenuItem[][]>(() => {
       variant="ghost"
       block
       :square="collapsed"
-      class="data-[state=open]:bg-elevated"
+      class="data-open:bg-elevated"
       :class="[!collapsed && 'py-2']"
       :ui="{
         trailingIcon: 'text-dimmed'
       }"
     />
-  </UDropdownMenu>
+  </UMenu>
 </template>
 ```
 
@@ -332,7 +334,7 @@ And the footer holds a user menu with a color mode switch:
 
 ```vue [app/components/UserMenu.vue]
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 
 defineProps<{
   collapsed?: boolean
@@ -348,44 +350,46 @@ const user = ref({
   }
 })
 
-const items = computed<DropdownMenuItem[][]>(() => ([[{
-  type: 'label',
-  label: user.value.name
+const items = computed<MenuItem[]>(() => [{
+  type: 'group',
+  label: user.value.name,
+  items: [{
+    label: 'Profile',
+    icon: 'i-lucide-user'
+  }, {
+    label: 'Billing',
+    icon: 'i-lucide-credit-card'
+  }, {
+    label: 'Settings',
+    icon: 'i-lucide-settings',
+    to: '/settings'
+  }]
 }, {
-  label: 'Profile',
-  icon: 'i-lucide-user'
+  type: 'separator'
 }, {
-  label: 'Billing',
-  icon: 'i-lucide-credit-card'
-}, {
-  label: 'Settings',
-  icon: 'i-lucide-settings',
-  to: '/settings'
-}], [{
+  type: 'submenu',
   label: 'Appearance',
   icon: 'i-lucide-sun-moon',
-  children: [{
-    label: 'Light',
-    icon: 'i-lucide-sun',
-    type: 'checkbox',
-    checked: colorMode.value === 'light',
-    onSelect(e: Event) {
-      e.preventDefault()
-
-      colorMode.preference = 'light'
-    }
-  }, {
-    label: 'Dark',
-    icon: 'i-lucide-moon',
-    type: 'checkbox',
-    checked: colorMode.value === 'dark',
-    onSelect(e: Event) {
-      e.preventDefault()
-
-      colorMode.preference = 'dark'
+  items: [{
+    type: 'radio-group',
+    name: 'appearance',
+    value: colorMode.value,
+    items: [{
+      value: 'light',
+      label: 'Light',
+      icon: 'i-lucide-sun'
+    }, {
+      value: 'dark',
+      label: 'Dark',
+      icon: 'i-lucide-moon'
+    }],
+    onValueChange(value) {
+      colorMode.preference = value
     }
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   label: 'Documentation',
   icon: 'i-lucide-book-open',
   to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
@@ -395,17 +399,19 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   icon: 'i-simple-icons-github',
   to: 'https://github.com/nuxt-ui-templates/dashboard',
   target: '_blank'
-}], [{
+}, {
+  type: 'separator'
+}, {
   label: 'Log out',
   icon: 'i-lucide-log-out'
-}]]))
+}])
 </script>
 
 <template>
-  <UDropdownMenu
+  <UMenu
     :items="items"
     :content="{ align: 'center', collisionPadding: 12 }"
-    :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+    :ui="{ content: collapsed ? 'w-48' : 'w-(--anchor-width)' }"
   >
     <UButton
       v-bind="{
@@ -417,19 +423,19 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
       variant="ghost"
       block
       :square="collapsed"
-      class="data-[state=open]:bg-elevated"
+      class="data-open:bg-elevated"
       :ui="{
         trailingIcon: 'text-dimmed'
       }"
     />
-  </UDropdownMenu>
+  </UMenu>
 </template>
 ```
 
 :::
 ::
 
-Both menus receive the `collapsed` state to only show an avatar when the sidebar is collapsed. Otherwise the `w-(--reka-dropdown-menu-trigger-width)` class makes the menu as wide as the button. Calling `e.preventDefault()` in `onSelect` keeps the menu open when you switch the color mode.
+Both menus receive the `collapsed` state to only show an avatar when the sidebar is collapsed. Otherwise the `w-(--anchor-width)` class makes the menu as wide as the button. The color modes are a radio group in a submenu: picking one keeps the menu open.
 
 ### Adding the search
 
@@ -1214,10 +1220,10 @@ Add the components to the home page. The [`UDashboardToolbar`](/docs/components/
 ```vue [app/pages/index.vue] {1-4,6-14,16-21,26,31-35,38-40,42-45,47-50}
 <script setup lang="ts">
 import { sub } from 'date-fns'
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
 
-const items = [[{
+const items = [{
   label: 'New mail',
   icon: 'i-lucide-send',
   to: '/inbox'
@@ -1225,7 +1231,7 @@ const items = [[{
   label: 'New customer',
   icon: 'i-lucide-user-plus',
   to: '/customers'
-}]] satisfies DropdownMenuItem[][]
+}] satisfies MenuItem[]
 
 const range = shallowRef<Range>({
   start: sub(new Date(), { days: 14 }),
@@ -1243,9 +1249,9 @@ const period = ref<Period>('daily')
         </template>
 
         <template #right>
-          <UDropdownMenu :items="items">
+          <UMenu :items="items">
             <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
-          </UDropdownMenu>
+          </UMenu>
         </template>
       </UDashboardNavbar>
 
@@ -1574,7 +1580,7 @@ import type { User } from '~/types'
 const UAvatar = resolveComponent('UAvatar')
 const UButton = resolveComponent('UButton')
 const UBadge = resolveComponent('UBadge')
-const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UMenu = resolveComponent('UMenu')
 const UCheckbox = resolveComponent('UCheckbox')
 
 const toast = useToast()
@@ -1594,19 +1600,21 @@ const { data, status } = await useFetch<User[]>('/api/customers', {
 function getRowItems(row: Row<User>) {
   return [
     {
-      type: 'label',
-      label: 'Actions'
-    },
-    {
-      label: 'Copy customer ID',
-      icon: 'i-lucide-copy',
-      onSelect() {
-        navigator.clipboard.writeText(row.original.id.toString())
-        toast.add({
-          title: 'Copied to clipboard',
-          description: 'Customer ID copied to clipboard'
-        })
-      }
+      type: 'group',
+      label: 'Actions',
+      items: [
+        {
+          label: 'Copy customer ID',
+          icon: 'i-lucide-copy',
+          onSelect() {
+            navigator.clipboard.writeText(row.original.id.toString())
+            toast.add({
+              title: 'Copied to clipboard',
+              description: 'Customer ID copied to clipboard'
+            })
+          }
+        }
+      ]
     },
     {
       type: 'separator'
@@ -1722,7 +1730,7 @@ const columns: TableColumn<User>[] = [
         'div',
         { class: 'text-right' },
         h(
-          UDropdownMenu,
+          UMenu,
           {
             content: {
               align: 'end'
@@ -1824,20 +1832,18 @@ const pagination = ref({
             placeholder="Filter status"
             class="min-w-28"
           />
-          <UDropdownMenu
+          <UMenu
             :items="
               table?.tableApi
                 ?.getAllColumns()
                 .filter((column: any) => column.getCanHide())
                 .map((column: any) => ({
-                  label: upperFirst(column.id),
                   type: 'checkbox' as const,
+                  value: column.id,
+                  label: upperFirst(column.id),
                   checked: column.getIsVisible(),
-                  onUpdateChecked(checked: boolean) {
-                    table?.tableApi?.getColumn(column.id)?.toggleVisibility(!!checked)
-                  },
-                  onSelect(e?: Event) {
-                    e?.preventDefault()
+                  onCheckedChange(checked: boolean) {
+                    table?.tableApi?.getColumn(column.id)?.toggleVisibility(checked)
                   }
                 }))
             "
@@ -1849,7 +1855,7 @@ const pagination = ref({
               variant="outline"
               trailing-icon="i-lucide-settings-2"
             />
-          </UDropdownMenu>
+          </UMenu>
         </div>
       </div>
 
@@ -1925,7 +1931,7 @@ The email input is bound to a computed that reads and writes the filter value of
 
 **The column visibility**
 
-The `Display` dropdown menu lists the columns that can be hidden as checkboxes. Calling `e.preventDefault()` keeps it open while you toggle them.
+The `Display` dropdown menu lists the columns that can be hidden as checkboxes. A checkbox item keeps the menu open while you toggle them.
 
 **The pagination**
 
@@ -2229,19 +2235,21 @@ defineProps<{
 
 const emits = defineEmits(['close'])
 
-const dropdownItems = [[{
+const menuItems = [{
   label: 'Mark as unread',
   icon: 'i-lucide-check-circle'
 }, {
   label: 'Mark as important',
   icon: 'i-lucide-triangle-alert'
-}], [{
+}, {
+  type: 'separator' as const
+}, {
   label: 'Star thread',
   icon: 'i-lucide-star'
 }, {
   label: 'Mute thread',
   icon: 'i-lucide-circle-pause'
-}]]
+}]
 
 const toast = useToast()
 
@@ -2292,13 +2300,13 @@ function onSubmit() {
           <UButton icon="i-lucide-reply" color="neutral" variant="ghost" />
         </UTooltip>
 
-        <UDropdownMenu :items="dropdownItems">
+        <UMenu :items="menuItems">
           <UButton
             icon="i-lucide-ellipsis-vertical"
             color="neutral"
             variant="ghost"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </UDashboardNavbar>
 
@@ -2739,12 +2747,12 @@ Then add the bell button to the navbar of the home page. The `kbds` prop of [`UT
 ```vue [app/pages/index.vue] {6,34-45}
 <script setup lang="ts">
 import { sub } from 'date-fns'
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
 
 const { isNotificationsSlideoverOpen } = useDashboard()
 
-const items = [[{
+const items = [{
   label: 'New mail',
   icon: 'i-lucide-send',
   to: '/inbox'
@@ -2752,7 +2760,7 @@ const items = [[{
   label: 'New customer',
   icon: 'i-lucide-user-plus',
   to: '/customers'
-}]] satisfies DropdownMenuItem[][]
+}] satisfies MenuItem[]
 
 const range = shallowRef<Range>({
   start: sub(new Date(), { days: 14 }),
@@ -2783,9 +2791,9 @@ const period = ref<Period>('daily')
             </UButton>
           </UTooltip>
 
-          <UDropdownMenu :items="items">
+          <UMenu :items="items">
             <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
-          </UDropdownMenu>
+          </UMenu>
         </template>
       </UDashboardNavbar>
 
@@ -3132,7 +3140,7 @@ Each member is displayed with a [`USelect`](/docs/components/select) for their r
 
 ```vue [app/components/settings/MembersList.vue]
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import type { Member } from '~/types'
 
 defineProps<{
@@ -3146,7 +3154,7 @@ const items = [{
   label: 'Remove member',
   color: 'error' as const,
   onSelect: () => console.log('Remove member')
-}] satisfies DropdownMenuItem[]
+}] satisfies MenuItem[]
 </script>
 
 <template>
@@ -3180,13 +3188,13 @@ const items = [{
           :ui="{ value: 'capitalize', item: 'capitalize' }"
         />
 
-        <UDropdownMenu :items="items" :content="{ align: 'end' }">
+        <UMenu :items="items" :content="{ align: 'end' }">
           <UButton
             icon="i-lucide-ellipsis-vertical"
             color="neutral"
             variant="ghost"
           />
-        </UDropdownMenu>
+        </UMenu>
       </div>
     </li>
   </ul>

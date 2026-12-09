@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Pada halaman ini'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Cari…',
-      noMatch: 'Tidak ada data yang cocok'
-    },
     dashboardSearch: {
       theme: 'Tema'
     },

@@ -1432,7 +1432,7 @@ You can also use the `#item`, `#item-leading`, `#item-label`, `#item-trailing` a
 
 ### With trailing slot
 
-Use the `#item-trailing` slot or the `slot` property (`#{{ item.slot }}-trailing`) to add a [DropdownMenu](/docs/components/dropdown-menu) that appears on hover, similar to Notion or Linear.
+Use the `#item-trailing` slot or the `slot` property (`#{{ item.slot }}-trailing`) to add a [Menu](/docs/components/menu) that appears on hover, similar to Notion or Linear.
 
 ::component-example
 ---

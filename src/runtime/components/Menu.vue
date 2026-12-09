@@ -142,6 +142,8 @@ export type MenuSubmenu<TMeta extends object = {}> = MenuRow & {
   debug?: boolean
   /** The content of the submenu: its position against its row. */
   content?: MenuContentProps
+  /** The classes of the row, and of the `content` of its submenu. */
+  ui?: MenuRow['ui'] & Partial<Pick<Menu['slots'], 'content'>>
   onOpenChange?: (open: boolean, details: ChangeDetails<MenuOpenChangeReason>) => void
   onOpenChangeComplete?: (open: boolean) => void
 } & TMeta

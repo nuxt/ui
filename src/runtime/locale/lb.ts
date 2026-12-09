@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Op dëser Säit'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Sichen…',
-      noMatch: 'Keng entspriechend Donnéeën'
-    },
     dashboardSearch: {
       theme: 'Thema'
     },

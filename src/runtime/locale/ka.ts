@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'ამ გვერდზე'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ძიება…',
-      noMatch: 'შესატყვისი მონაცემები არ არის'
-    },
     dashboardSearch: {
       theme: 'თემა'
     },

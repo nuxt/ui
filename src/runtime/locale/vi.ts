@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Trong trang này'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Tìm kiếm…',
-      noMatch: 'Không có kết quả phù hợp'
-    },
     dashboardSearch: {
       theme: 'Chủ đề'
     },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { upperFirst } from 'scule'
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import { mapEditorItems } from '@nuxt/ui/utils/editor'
 import type { Editor, JSONContent } from '@tiptap/vue-3'
 
@@ -10,38 +10,43 @@ Click the menu to see block actions. Try duplicating or deleting a block.`)
 
 const selectedNode = ref<{ node: JSONContent, pos: number }>()
 
-const items = (editor: Editor): DropdownMenuItem[][] => {
+const items = (editor: Editor): MenuItem[] => {
   if (!selectedNode.value?.node?.type) {
     return []
   }
 
-  return mapEditorItems(editor, [[
+  return mapEditorItems(editor, [
     {
-      type: 'label',
-      label: upperFirst(selectedNode.value.node.type)
-    },
-    {
-      label: 'Turn into',
-      icon: 'i-lucide-repeat-2',
-      children: [
-        { kind: 'paragraph', label: 'Paragraph', icon: 'i-lucide-type' },
-        { kind: 'heading', level: 1, label: 'Heading 1', icon: 'i-lucide-heading-1' },
-        { kind: 'heading', level: 2, label: 'Heading 2', icon: 'i-lucide-heading-2' },
-        { kind: 'heading', level: 3, label: 'Heading 3', icon: 'i-lucide-heading-3' },
-        { kind: 'heading', level: 4, label: 'Heading 4', icon: 'i-lucide-heading-4' },
-        { kind: 'bulletList', label: 'Bullet List', icon: 'i-lucide-list' },
-        { kind: 'orderedList', label: 'Ordered List', icon: 'i-lucide-list-ordered' },
-        { kind: 'blockquote', label: 'Blockquote', icon: 'i-lucide-text-quote' },
-        { kind: 'codeBlock', label: 'Code Block', icon: 'i-lucide-square-code' }
+      type: 'group',
+      label: upperFirst(selectedNode.value.node.type),
+      items: [
+        {
+          type: 'submenu',
+          label: 'Turn into',
+          icon: 'i-lucide-repeat-2',
+          items: [
+            { kind: 'paragraph', label: 'Paragraph', icon: 'i-lucide-type' },
+            { kind: 'heading', level: 1, label: 'Heading 1', icon: 'i-lucide-heading-1' },
+            { kind: 'heading', level: 2, label: 'Heading 2', icon: 'i-lucide-heading-2' },
+            { kind: 'heading', level: 3, label: 'Heading 3', icon: 'i-lucide-heading-3' },
+            { kind: 'heading', level: 4, label: 'Heading 4', icon: 'i-lucide-heading-4' },
+            { kind: 'bulletList', label: 'Bullet List', icon: 'i-lucide-list' },
+            { kind: 'orderedList', label: 'Ordered List', icon: 'i-lucide-list-ordered' },
+            { kind: 'blockquote', label: 'Blockquote', icon: 'i-lucide-text-quote' },
+            { kind: 'codeBlock', label: 'Code Block', icon: 'i-lucide-square-code' }
+          ]
+        },
+        {
+          kind: 'clearFormatting',
+          pos: selectedNode.value?.pos,
+          label: 'Reset formatting',
+          icon: 'i-lucide-rotate-ccw'
+        }
       ]
     },
     {
-      kind: 'clearFormatting',
-      pos: selectedNode.value?.pos,
-      label: 'Reset formatting',
-      icon: 'i-lucide-rotate-ccw'
-    }
-  ], [
+      type: 'separator'
+    },
     {
       kind: 'duplicate',
       pos: selectedNode.value?.pos,
@@ -60,8 +65,10 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
           await navigator.clipboard.writeText(node.textContent)
         }
       }
-    }
-  ], [
+    },
+    {
+      type: 'separator'
+    },
     {
       kind: 'moveUp',
       pos: selectedNode.value?.pos,
@@ -73,15 +80,17 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
       pos: selectedNode.value?.pos,
       label: 'Move down',
       icon: 'i-lucide-arrow-down'
-    }
-  ], [
+    },
+    {
+      type: 'separator'
+    },
     {
       kind: 'delete',
       pos: selectedNode.value?.pos,
       label: 'Delete',
       icon: 'i-lucide-trash'
     }
-  ]]) as DropdownMenuItem[][]
+  ]) as MenuItem[]
 }
 </script>
 
@@ -93,12 +102,11 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
     class="w-full min-h-19"
   >
     <UEditorDragHandle v-slot="{ ui }" :editor="editor" @node-change="selectedNode = $event">
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="items(editor)"
         :content="{ side: 'left' }"
-        :ui="{ content: 'w-48', label: 'text-xs' }"
+        :ui="{ content: 'w-48', groupLabel: 'text-xs' }"
         @update:open="editor.chain().setMeta('lockDragHandle', $event).run()"
       >
         <UButton
@@ -110,7 +118,7 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>

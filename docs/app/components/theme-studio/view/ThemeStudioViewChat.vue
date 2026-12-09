@@ -6,7 +6,7 @@ import { isPartStreaming } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
 import security from '@comark/vue/plugins/security'
-import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
+import type { MenuItem, NavigationMenuItem } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki(), security({ blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form'] })]
@@ -61,13 +61,13 @@ const menuItems = computed<NavigationMenuItem[]>(() => [
 ])
 
 // The per-chat menu, on the sidebar rows and behind the navbar title.
-const chatActions = computed<DropdownMenuItem[]>(() => [
+const chatActions = computed<MenuItem[]>(() => [
   { label: 'Rename', icon: studioIcons.pencil },
   { label: 'Delete', icon: studioIcons.trash, color: 'error' }
 ])
 
-const userItems = computed<DropdownMenuItem[][]>(() => [
-  [{ label: 'Benjamin Canac', type: 'label' }, { label: 'Settings', icon: studioIcons.settings }, { label: 'Log out', icon: studioIcons.logout }]
+const userItems = computed<MenuItem[]>(() => [
+  { type: 'group', label: 'Benjamin Canac', items: [{ label: 'Settings', icon: studioIcons.settings }, { label: 'Log out', icon: studioIcons.logout }] }
 ])
 
 const historyItems: NavigationMenuItem[] = [
@@ -157,32 +157,32 @@ const ui = {
           orientation="vertical"
           :ui="{
             link: 'overflow-hidden pr-7.5',
-            linkTrailing: 'translate-x-full group-hover:translate-x-0 group-has-data-[state=open]:translate-x-0 transition-transform ms-0 absolute inset-e-px'
+            linkTrailing: 'translate-x-full group-hover:translate-x-0 group-has-data-open:translate-x-0 transition-transform ms-0 absolute inset-e-px'
           }"
         >
           <template #item-trailing="{ item }">
-            <UDropdownMenu v-if="item.type !== 'label'" :items="chatActions" :content="{ align: 'end' }">
+            <UMenu v-if="item.type !== 'label'" :items="chatActions" :content="{ align: 'end' }">
               <UButton
                 as="div"
                 :icon="appConfig.ui.icons.ellipsis"
                 color="neutral"
                 variant="link"
                 size="sm"
-                class="rounded-[5px] hover:bg-strong/50 focus-visible:bg-strong/50 data-[state=open]:bg-strong/50"
+                class="rounded-[5px] hover:bg-strong/50 focus-visible:bg-strong/50 data-open:bg-strong/50"
                 aria-label="Chat actions"
                 tabindex="-1"
                 @click.stop.prevent
               />
-            </UDropdownMenu>
+            </UMenu>
           </template>
         </UNavigationMenu>
       </template>
 
       <template #footer="{ collapsed }">
-        <UDropdownMenu
+        <UMenu
           :items="userItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+          :ui="{ content: collapsed ? 'w-48' : 'w-(--anchor-width)' }"
         >
           <UButton
             :label="collapsed ? undefined : 'Benjamin Canac'"
@@ -192,10 +192,10 @@ const ui = {
             variant="ghost"
             block
             :square="collapsed"
-            class="data-[state=open]:bg-soft"
+            class="data-open:bg-soft"
             :ui="{ trailingIcon: 'ms-auto text-faint' }"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </UDashboardSidebar>
 
@@ -212,16 +212,16 @@ const ui = {
             </template>
 
             <template #title>
-              <UDropdownMenu :items="chatActions" :content="{ align: 'start' }">
+              <UMenu :items="chatActions">
                 <UButton
                   label="Building a dashboard with Nuxt UI"
                   :trailing-icon="appConfig.ui.icons.chevronDown"
                   color="neutral"
                   variant="ghost"
-                  class="max-w-3xs data-[state=open]:bg-soft"
-                  :ui="{ trailingIcon: 'text-faint shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+                  class="max-w-3xs data-open:bg-soft"
+                  :ui="{ trailingIcon: 'text-faint shrink-0 group-data-open:rotate-180 transition-transform duration-200' }"
                 />
-              </UDropdownMenu>
+              </UMenu>
             </template>
 
             <template #right>

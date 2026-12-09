@@ -110,7 +110,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   pageSurround?: Partial<ComponentTypes.PageSurroundProps>
   pageToc?: Partial<ComponentTypes.PageTocProps>
-  contextMenu?: Partial<ComponentTypes.ContextMenuProps>
   dashboardGroup?: Partial<ComponentTypes.DashboardGroupProps>
   dashboardNavbar?: Partial<ComponentTypes.DashboardNavbarProps>
   dashboardPanel?: Partial<ComponentTypes.DashboardPanelProps>
@@ -122,7 +121,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   dashboardSidebarToggle?: Partial<ComponentTypes.DashboardSidebarToggleProps>
   dashboardToolbar?: Partial<ComponentTypes.DashboardToolbarProps>
   drawer?: Partial<ComponentTypes.DrawerProps>
-  dropdownMenu?: Partial<ComponentTypes.DropdownMenuProps>
   editor?: Partial<ComponentTypes.EditorProps>
   editorDragHandle?: Partial<ComponentTypes.EditorDragHandleProps>
   editorToolbar?: Partial<ComponentTypes.EditorToolbarProps>

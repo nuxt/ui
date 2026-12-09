@@ -105,10 +105,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'لەم پەڕەیەدا'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'گەڕان…',
-      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
-    },
     dashboardSearch: {
       theme: 'ڕووکار'
     },

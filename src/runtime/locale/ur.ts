@@ -105,10 +105,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'اس صفحے پر'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'تلاش کریں…',
-      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
-    },
     dashboardSearch: {
       theme: 'تھیم'
     },

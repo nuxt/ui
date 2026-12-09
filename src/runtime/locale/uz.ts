@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Ushbu sahifada'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Qidirish…',
-      noMatch: 'Mos keluvchi natija topilmadi'
-    },
     dashboardSearch: {
       theme: 'Mavzu'
     },

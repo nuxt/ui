@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: '本页内容'
     },
-    dropdownMenu: {
-      filterPlaceholder: '搜索…',
-      noMatch: '没有匹配的数据'
-    },
     dashboardSearch: {
       theme: '主题'
     },

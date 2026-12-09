@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Bu səhifədə'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Axtar…',
-      noMatch: 'Uyğun məlumat tapılmadı'
-    },
     dashboardSearch: {
       theme: 'Tema'
     },

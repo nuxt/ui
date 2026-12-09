@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Pe această pagină'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Caută…',
-      noMatch: 'Nu există date corespunzătoare'
-    },
     dashboardSearch: {
       theme: 'Temă'
     },

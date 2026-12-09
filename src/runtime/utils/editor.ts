@@ -431,39 +431,29 @@ export function mapEditorItems(
   }
 
   return items.filter(Boolean).map((item) => {
-    // Pass through items with type (label, separator, etc)
+    // Groups and submenus keep their shape, their `items` are mapped
+    if (item.type === 'group' || item.type === 'submenu') {
+      return { ...item, items: mapEditorItems(editor, (item.items || []) as any, customHandlers) as any[] }
+    }
+
+    // Pass through the other items with a type (separator, checkbox, etc)
     if ('type' in item) {
       return item
     }
 
-    const { kind, children, ...rest } = item
+    const { kind, ...rest } = item
 
-    // Recursively process children if present
-    const processedChildren = children?.length
-      ? mapEditorItems(editor, children as any, customHandlers) as any[]
-      : undefined
-
-    // Handle action items with handlers
-    if (kind) {
-      const handler = handlers[kind]
-      if (!handler) {
-        return {
-          ...rest,
-          children: processedChildren
-        }
-      }
-
-      return {
-        ...rest,
-        children: processedChildren,
-        disabled: handler.isDisabled?.(editor, item) || !handler.canExecute(editor, item),
-        active: handler.isActive(editor, item),
-        onSelect: () => handler.execute(editor, item).run()
-      }
+    const handler = kind ? handlers[kind] : undefined
+    if (!handler) {
+      return rest
     }
 
-    // Pass through items without kind but with children
-    return { ...rest, children: processedChildren }
+    return {
+      ...rest,
+      disabled: handler.isDisabled?.(editor, item) || !handler.canExecute(editor, item),
+      active: handler.isActive(editor, item),
+      onSelect: () => handler.execute(editor, item).run()
+    }
   })
 }
 

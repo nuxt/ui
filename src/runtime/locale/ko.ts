@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: '이 페이지에서'
     },
-    dropdownMenu: {
-      filterPlaceholder: '검색…',
-      noMatch: '일치하는 데이터가 없습니다.'
-    },
     dashboardSearch: {
       theme: '테마'
     },

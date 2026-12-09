@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'এই পৃষ্ঠায়'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'অনুসন্ধান করুন…',
-      noMatch: 'কোনো মিল পাওয়া যায়নি'
-    },
     dashboardSearch: {
       theme: 'থিম'
     },

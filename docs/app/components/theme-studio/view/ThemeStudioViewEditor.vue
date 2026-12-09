@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DropdownMenuItem, EditorEmojiMenuItem, EditorMentionMenuItem, EditorSuggestionMenuItem, EditorToolbarItem } from '@nuxt/ui'
+import type { MenuItem, EditorEmojiMenuItem, EditorMentionMenuItem, EditorSuggestionMenuItem, EditorToolbarItem } from '@nuxt/ui'
 import type { Editor, JSONContent } from '@tiptap/vue-3'
 import { Emoji, gitHubEmojis } from '@tiptap/extension-emoji'
 import { upperFirst } from 'scule'
@@ -208,21 +208,25 @@ const collaborators = [
 
 const selectedNode = ref<{ node: JSONContent, pos: number }>()
 
-function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
+function dragHandleItems(editor: Editor): MenuItem[] {
   if (!selectedNode.value?.node?.type) {
     return []
   }
 
   const pos = selectedNode.value.pos
 
-  return mapEditorItems(editor, [[{
-    type: 'label',
-    label: upperFirst(selectedNode.value.node.type)
+  return mapEditorItems(editor, [{
+    type: 'group',
+    label: upperFirst(selectedNode.value.node.type),
+    items: [{
+      type: 'submenu',
+      label: 'Turn into',
+      icon: 'i-lucide-repeat-2',
+      items: [{ kind: 'paragraph', label: 'Paragraph', icon: studioIcons.text }, ...headingItems, ...blockItems.value]
+    }]
   }, {
-    label: 'Turn into',
-    icon: 'i-lucide-repeat-2',
-    children: [{ kind: 'paragraph', label: 'Paragraph', icon: studioIcons.text }, ...headingItems, ...blockItems.value]
-  }], [{
+    type: 'separator'
+  }, {
     kind: 'duplicate',
     pos,
     label: 'Duplicate',
@@ -237,12 +241,14 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
     pos,
     label: 'Move down',
     icon: appConfig.ui.icons.arrowDown
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'delete',
     pos,
     label: 'Delete',
     icon: studioIcons.trash
-  }]]) as DropdownMenuItem[][]
+  }]) as MenuItem[]
 }
 </script>
 
@@ -338,12 +344,11 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
             }"
           />
 
-          <UDropdownMenu
+          <UMenu
             v-slot="{ open }"
-            :modal="false"
             :items="dragHandleItems(editor)"
             :content="{ side: 'left' }"
-            :ui="{ content: 'w-48', label: 'text-xs' }"
+            :ui="{ content: 'w-48', groupLabel: 'text-xs' }"
             @update:open="editor.chain().setMeta('lockDragHandle', $event).run()"
           >
             <UButton
@@ -356,7 +361,7 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
               :class="ui.handle()"
               aria-label="Block actions"
             />
-          </UDropdownMenu>
+          </UMenu>
         </UEditorDragHandle>
       </UEditor>
 

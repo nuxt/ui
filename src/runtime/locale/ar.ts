@@ -105,10 +105,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'في هذه الصفحة'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'بحث…',
-      noMatch: 'لا توجد نتائج مطابقة'
-    },
     dashboardSearch: {
       theme: 'السمة'
     },

@@ -5,7 +5,7 @@ description: 'A utility to extract keyboard shortcuts from menu items.'
 
 ## Usage
 
-Use the auto-imported `extractShortcuts` utility to define keyboard shortcuts from menu items. It extracts shortcuts from components like [DropdownMenu](/docs/components/dropdown-menu), [ContextMenu](/docs/components/context-menu) or [Command](/docs/components/command) where items have `kbds` defined.
+Use the auto-imported `extractShortcuts` utility to define keyboard shortcuts from menu items. It extracts shortcuts from the items of components like [Command](/docs/components/command), where items have `kbds` defined.
 
 ```vue
 <script setup lang="ts">
@@ -31,6 +31,10 @@ defineShortcuts(extractShortcuts(items))
 
 ::tip{to="/docs/composables/define-shortcuts"}
 Learn more about keyboard shortcuts in the **defineShortcuts** composable documentation.
+::
+
+::note{to="/docs/components/menu#shortcuts"}
+The [Menu](/docs/components/menu) registers the `shortcut` of its items itself, so its items don't need this utility.
 ::
 
 ## API
@@ -88,9 +92,7 @@ The utility recursively traverses `children` and `items` properties to extract s
 
 ```vue
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
-
-const items: DropdownMenuItem[][] = [[{
+const items = [[{
   label: 'Edit',
   icon: 'i-lucide-pencil',
   kbds: ['E'],
@@ -133,12 +135,6 @@ const items: DropdownMenuItem[][] = [[{
 
 defineShortcuts(extractShortcuts(items))
 </script>
-
-<template>
-  <UDropdownMenu :items="items">
-    <UButton label="Actions" />
-  </UDropdownMenu>
-</template>
 ```
 
 ### With key sequences

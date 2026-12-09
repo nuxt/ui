@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'На цій сторінці'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Пошук…',
-      noMatch: 'Збігів не знайдено'
-    },
     dashboardSearch: {
       theme: 'Тема'
     },

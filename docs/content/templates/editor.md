@@ -508,7 +508,7 @@ Clicking the drag handle can also open a menu of actions on the block. The `mapE
 :::code-collapse
 
 ```ts [app/composables/useEditorDragHandle.ts]
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import type { Editor, JSONContent } from '@tiptap/vue-3'
 import { mapEditorItems } from '@nuxt/ui/utils/editor'
 
@@ -516,17 +516,18 @@ export function useEditorDragHandle() {
   // The block the drag handle is next to
   const selectedNode = ref<{ node: JSONContent | null, pos: number }>()
 
-  function getItems(editor: Editor): DropdownMenuItem[][] {
+  function getItems(editor: Editor): MenuItem[] {
     const pos = selectedNode.value?.pos
     if (pos === undefined) {
       return []
     }
 
     // Turns the `kind` of each item into an `onSelect` that runs its handler
-    return mapEditorItems(editor, [[{
+    return mapEditorItems(editor, [{
+      type: 'submenu',
       label: 'Turn into',
       icon: 'i-lucide-repeat-2',
-      children: [
+      items: [
         { kind: 'paragraph', label: 'Paragraph', icon: 'i-lucide-type' },
         { kind: 'heading', level: 1, label: 'Heading 1', icon: 'i-lucide-heading-1' },
         { kind: 'heading', level: 2, label: 'Heading 2', icon: 'i-lucide-heading-2' },
@@ -541,7 +542,9 @@ export function useEditorDragHandle() {
       pos,
       label: 'Reset formatting',
       icon: 'i-lucide-rotate-ccw'
-    }], [{
+    }, {
+      type: 'separator'
+    }, {
       kind: 'duplicate',
       pos,
       label: 'Duplicate',
@@ -556,13 +559,15 @@ export function useEditorDragHandle() {
       pos,
       label: 'Move down',
       icon: 'i-lucide-arrow-down'
-    }], [{
+    }, {
+      type: 'separator'
+    }, {
       kind: 'delete',
       pos,
       label: 'Delete',
       icon: 'i-lucide-trash',
       color: 'error'
-    }]]) as DropdownMenuItem[][]
+    }]) as MenuItem[]
   }
 
   function onNodeChange(event: { node: JSONContent | null, pos: number }) {
@@ -586,7 +591,7 @@ Add the suggestion menu and the drag handle to the editor:
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/index.vue] {5-6,18,22,42,44-53,55-58,60-79}
+```vue [app/pages/index.vue] {5-6,18,22,42,44-53,55-58,60-78}
 <script setup lang="ts">
 const { toolbarItems, bubbleToolbarItems } = useEditorToolbar()
 const { items: mentionItems } = useEditorMentions()
@@ -646,9 +651,8 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="getDragHandleItems(editor)"
         :content="{ side: 'left' }"
         :ui="{ content: 'w-48' }"
@@ -664,7 +668,7 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>
@@ -1178,9 +1182,8 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="getDragHandleItems(editor)"
         :content="{ side: 'left' }"
         :ui="{ content: 'w-48' }"
@@ -1196,7 +1199,7 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>
@@ -2157,9 +2160,8 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="getDragHandleItems(editor)"
         :content="{ side: 'left' }"
         :ui="{ content: 'w-48' }"
@@ -2175,7 +2177,7 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>
@@ -2640,9 +2642,8 @@ watch(() => synced.value && editorRef.value?.editor, (editor) => {
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="getDragHandleItems(editor)"
         :content="{ side: 'left' }"
         :ui="{ content: 'w-48' }"
@@ -2658,7 +2659,7 @@ watch(() => synced.value && editorRef.value?.editor, (editor) => {
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>

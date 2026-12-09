@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Sellel lehel'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Otsi…',
-      noMatch: 'Pole vastavaid andmeid'
-    },
     dashboardSearch: {
       theme: 'Teema'
     },

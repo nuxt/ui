@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Orri honetan'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Bilatu…',
-      noMatch: 'Ez da datu bat ere aurkitu'
-    },
     dashboardSearch: {
       theme: 'Gaia'
     },

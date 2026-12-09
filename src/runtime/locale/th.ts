@@ -99,10 +99,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'ในหน้านี้'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ค้นหา…',
-      noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
-    },
     dashboardSearch: {
       theme: 'ธีม'
     },

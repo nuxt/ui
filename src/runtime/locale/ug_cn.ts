@@ -105,10 +105,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'مەزمۇن'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ئىزدەش…',
-      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
-    },
     dashboardSearch: {
       theme: 'تېما'
     },

@@ -105,10 +105,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'בדף זה'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'חפש…',
-      noMatch: 'לא נמצאה התאמה'
-    },
     dashboardSearch: {
       theme: 'ערכת נושא'
     },

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 
 const open = ref(false)
 
-const items: DropdownMenuItem[] = [{
+const items: MenuItem[] = [{
   label: 'Rename…',
   icon: 'i-lucide-pencil',
   onSelect: () => {
@@ -16,9 +16,9 @@ const items: DropdownMenuItem[] = [{
 </script>
 
 <template>
-  <UDropdownMenu :items="items">
+  <UMenu :items="items">
     <UButton icon="i-lucide-ellipsis" color="neutral" variant="subtle" aria-label="File actions" />
-  </UDropdownMenu>
+  </UMenu>
 
   <UDialog v-model:open="open" title="Rename file" description="Names must be unique in a folder." :ui="{ footer: 'justify-end' }">
     <template #body>

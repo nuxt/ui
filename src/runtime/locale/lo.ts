@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'ໃນໜ້ານີ້'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ຄົ້ນຫາ…',
-      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
-    },
     dashboardSearch: {
       theme: 'ທີມ'
     },

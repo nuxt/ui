@@ -20,54 +20,54 @@ const bind = computed(() => ({
 }))
 
 const options = computed(() => [{
+  type: 'checkbox' as const,
+  value: 'loop',
   label: 'Loop',
-  type: 'checkbox' as const,
   checked: loop.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    loop.value = !loop.value
+  onCheckedChange: (checked: boolean) => {
+    loop.value = checked
   }
 }, {
+  type: 'checkbox' as const,
+  value: 'skip-snaps',
   label: 'Skip Snaps',
-  type: 'checkbox' as const,
   checked: skipSnaps.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    skipSnaps.value = !skipSnaps.value
+  onCheckedChange: (checked: boolean) => {
+    skipSnaps.value = checked
   }
 }, {
+  type: 'checkbox' as const,
+  value: 'arrows',
   label: 'Arrows',
-  type: 'checkbox' as const,
   checked: arrows.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    arrows.value = !arrows.value
+  onCheckedChange: (checked: boolean) => {
+    arrows.value = checked
   }
 }, {
-  label: 'Dots',
   type: 'checkbox' as const,
+  value: 'dots',
+  label: 'Dots',
   checked: dots.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    dots.value = !dots.value
+  onCheckedChange: (checked: boolean) => {
+    dots.value = checked
   }
 }])
 
 const features = computed(() => [{
-  label: 'Drag Free',
   type: 'checkbox' as const,
+  value: 'drag-free',
+  label: 'Drag Free',
   checked: dragFree.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    dragFree.value = !dragFree.value
+  onCheckedChange: (checked: boolean) => {
+    dragFree.value = checked
   }
 }, {
-  label: 'Playing',
   type: 'checkbox' as const,
+  value: 'playing',
+  label: 'Playing',
   checked: playing.value,
-  onSelect: (e: Event) => {
-    e.preventDefault()
-    playing.value = !playing.value
+  onCheckedChange: (checked: boolean) => {
+    playing.value = checked
   }
 }])
 
@@ -81,12 +81,12 @@ const items = Array.from({ length: 6 }).map((_, index) => ({
 
 <template>
   <Navbar>
-    <UDropdownMenu :items="options" :content="{ align: 'end' }" :modal="false">
+    <UMenu :items="options" :content="{ align: 'end' }">
       <UButton :label="`Options (${options.filter(option => option.checked).length})`" color="neutral" variant="outline" trailing-icon="i-lucide-chevron-down" />
-    </UDropdownMenu>
-    <UDropdownMenu :items="features" :content="{ align: 'end' }" :modal="false">
+    </UMenu>
+    <UMenu :items="features" :content="{ align: 'end' }">
       <UButton :label="`Features (${features.filter(feature => feature.checked).length})`" color="neutral" variant="outline" trailing-icon="i-lucide-chevron-down" />
-    </UDropdownMenu>
+    </UMenu>
     <USelect v-model="orientation" :items="orientations" placeholder="Orientation" />
   </Navbar>
 

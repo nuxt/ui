@@ -80,7 +80,7 @@ export interface ModuleOptions {
    * - `string[]`: detect them and always include these, for components resolved from a dynamic name
    * - `false`: generate the theme CSS of every component
    * @defaultValue true
-   * @example ['Dialog', 'DropdownMenu']
+   * @example ['Dialog', 'Menu']
    * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#componentdetection
    */
   componentDetection?: boolean | string[]

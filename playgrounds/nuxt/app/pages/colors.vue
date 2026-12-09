@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DropdownMenuItem, ContextMenuItem, TreeItem, NavigationMenuItem } from '@nuxt/ui'
+import type { MenuItem, TreeItem, NavigationMenuItem } from '@nuxt/ui'
 
 import badgeTheme from '#build/ui/badge'
 import buttonTheme from '#build/ui/button'
@@ -31,8 +31,7 @@ import selectTheme from '#build/ui/select'
 import inputNumberTheme from '#build/ui/number-input'
 import pinInputTheme from '#build/ui/otp-input'
 import fileUploadTheme from '#build/ui/file-input'
-import dropdownMenuTheme from '#build/ui/dropdown-menu'
-import contextMenuTheme from '#build/ui/context-menu'
+import menuTheme from '#build/ui/menu'
 import chatPromptTheme from '#build/ui/chat-prompt'
 import inputDateTheme from '#build/ui/date-input'
 import inputTimeTheme from '#build/ui/time-input'
@@ -186,18 +185,9 @@ const avatarGroupColors = Object.keys(avatarGroupTheme.variants.color)
 const tableLoadingColors = Object.keys(tableTheme.variants.loadingColor)
 const progressAnimations = Object.keys(progressTheme.variants.animation)
 
-// DropdownMenu / ContextMenu — items carry a color each
-const dropdownMenuColors = Object.keys(dropdownMenuTheme.variants.color)
-const dropdownMenuItems = computed(() => [
-  ...dropdownMenuColors.map(color => ({ label: color, color: color as any })),
-  { label: 'active', active: true }
-] satisfies DropdownMenuItem[])
-
-const contextMenuColors = Object.keys(contextMenuTheme.variants.color)
-const contextMenuItems = computed(() => [
-  ...contextMenuColors.map(color => ({ label: color, color: color as any })),
-  { label: 'active', active: true }
-] satisfies ContextMenuItem[])
+// Menu: items carry a color each
+const menuColors = Object.keys(menuTheme.variants.color)
+const menuItems = computed(() => menuColors.map(color => ({ label: color, color: color as any })) satisfies MenuItem[])
 
 // Prose themes aren't generated in the Vue playground, and every component takes the same colors
 const calloutColors = buttonColors
@@ -978,26 +968,20 @@ const codeColors = buttonColors
       </div>
     </section>
 
-    <!-- DropdownMenu: items carry a color each -->
+    <!-- Menu: items carry a color each -->
     <section class="space-y-3">
       <h2 class="text-lg font-semibold text-strong">
-        DropdownMenu
+        Menu
       </h2>
-      <UDropdownMenu :items="dropdownMenuItems">
+      <UMenu :items="menuItems">
         <UButton label="Open" color="neutral" variant="outline" icon="i-lucide-menu" />
-      </UDropdownMenu>
-    </section>
 
-    <!-- ContextMenu: items carry a color each -->
-    <section class="space-y-3">
-      <h2 class="text-lg font-semibold text-strong">
-        ContextMenu
-      </h2>
-      <UContextMenu :items="contextMenuItems">
-        <div class="flex items-center justify-center rounded-md border border-dashed border-strong text-sm aspect-video w-72">
-          Right click here
-        </div>
-      </UContextMenu>
+        <template #context>
+          <div tabindex="0" class="flex items-center justify-center rounded-md border border-dashed border-strong text-sm aspect-video w-72">
+            Right click here
+          </div>
+        </template>
+      </UMenu>
     </section>
 
     <!-- Prose (ProseCallout, ProseCode, ProseCard) -->

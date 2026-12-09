@@ -7,7 +7,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { aggregationFn_sum, cellSelectionFeature, filterFn_includesString, sortFn_text, cellSpanningFeature, columnGroupingFeature, columnOrderingFeature, createGroupedRowModel, rowAggregationFeature, stockFeatures } from '@tanstack/vue-table'
 import { upperFirst } from 'scule'
 import { renderEach } from '../component-render'
-import { UCheckbox, UButton, UBadge, UDropdownMenu } from '#components'
+import { UCheckbox, UButton, UBadge, UMenu } from '#components'
 import Table from '../../src/runtime/components/Table.vue'
 import type { TableColumn, TableRow } from '../../src/runtime/components/Table.vue'
 import type { Virtualizer } from '@tanstack/vue-virtual'
@@ -146,12 +146,13 @@ describe('Table', () => {
     },
     cell: ({ row }) => {
       const items = [{
-        type: 'label',
-        label: 'Actions'
-      }, {
-        label: 'Copy payment ID'
-      }, {
-        label: row.getIsExpanded() ? 'Collapse' : 'Expand'
+        type: 'group',
+        label: 'Actions',
+        items: [{
+          label: 'Copy payment ID'
+        }, {
+          label: row.getIsExpanded() ? 'Collapse' : 'Expand'
+        }]
       }, {
         type: 'separator'
       }, {
@@ -160,7 +161,7 @@ describe('Table', () => {
         label: 'View payment details'
       }]
 
-      return h<any>(UDropdownMenu, {
+      return h<any>(UMenu, {
         content: {
           align: 'end'
         },

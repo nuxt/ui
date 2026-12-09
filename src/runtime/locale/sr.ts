@@ -99,10 +99,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'На овој страници'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Претражи…',
-      noMatch: 'Нема одговарајућих података'
-    },
     dashboardSearch: {
       theme: 'Тема'
     },

@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Мундариҷа'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Ҷустуҷӯ…',
-      noMatch: 'Маълумоти мувофиқ ёфт нашуд'
-    },
     dashboardSearch: {
       theme: 'Мавзӯъ'
     },

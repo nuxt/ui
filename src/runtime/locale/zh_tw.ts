@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: '本頁內容'
     },
-    dropdownMenu: {
-      filterPlaceholder: '搜尋…',
-      noMatch: '沒有相符的資料'
-    },
     dashboardSearch: {
       theme: '主題'
     },

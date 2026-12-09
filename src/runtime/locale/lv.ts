@@ -99,10 +99,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Šajā lapā'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Meklēt…',
-      noMatch: 'Nav atbilstošu datu'
-    },
     dashboardSearch: {
       theme: 'Tēma'
     },

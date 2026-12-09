@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { upperFirst } from 'scule'
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuCheckboxItem, MenuItem } from '@nuxt/ui'
 import { CHART_ALIASES, CHART_COLORS, CHART_DEFAULTS, CHART_SERIES } from '../../../utils/theme/engine/extras'
 
 /**
@@ -15,47 +15,43 @@ const swatch = (name: string) => CHART_COLORS[name]?.[colorMode.value === 'dark'
 
 const value = (series: typeof CHART_SERIES[number]) => charts.value[series] ?? CHART_DEFAULTS[series]
 
-/** Picking a color keeps the menu open, so several series can be changed in a row. */
-const keep = (apply: () => void) => (event: Event) => {
-  event.preventDefault()
-  apply()
-}
-
 const palettes = Object.keys(CHART_COLORS).filter(name => !CHART_ALIASES.includes(name))
 
-const items = computed<DropdownMenuItem[]>(() => CHART_SERIES.map((series) => {
-  const option = (name: string): DropdownMenuItem => ({
+/** What the rows carry for the slots, on top of the menu's own fields. */
+type Row = { current?: string, dot?: string, dirty?: boolean }
+
+const items = computed<MenuItem<Row>[]>(() => CHART_SERIES.map((series) => {
+  // a checkbox item keeps the menu open, so several series can be changed in a row
+  const option = (name: string): MenuCheckboxItem<Row> => ({
+    type: 'checkbox',
+    value: name,
     label: upperFirst(name),
     slot: 'color',
     dot: swatch(name),
-    type: 'checkbox',
     checked: value(series) === name,
-    onSelect: keep(() => setCharts({ ...charts.value, [series]: name }))
+    onCheckedChange: () => setCharts({ ...charts.value, [series]: name })
   })
   return {
+    type: 'submenu',
     label: `Series ${series}`,
     slot: 'series',
-    value: upperFirst(value(series)),
+    current: upperFirst(value(series)),
     dot: swatch(value(series)),
     dirty: charts.value[series] !== undefined,
     // the menu's width reaches every submenu, this hands them their own size back
-    content: { class: 'w-auto max-h-80' },
-    children: [CHART_ALIASES.map(option), palettes.map(option)]
+    ui: { content: 'w-auto max-h-80' },
+    items: [...CHART_ALIASES.map(option), { type: 'separator' }, ...palettes.map(option)]
   }
 }))
 
 function asRow(item: unknown) {
-  return item as { label: string, value?: string, dot?: string, dirty?: boolean }
+  return item as { label: string } & Row
 }
 </script>
 
 <template>
   <ThemeStudioSection label="Charts" section-key="charts">
-    <UDropdownMenu
-      :items="items"
-      :content="{ side: 'bottom', align: 'start' }"
-      :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width)' }"
-    >
+    <UMenu :items="items" :ui="{ content: 'w-(--anchor-width)' }">
       <UButton
         size="sm"
         color="neutral"
@@ -64,7 +60,7 @@ function asRow(item: unknown) {
         :trailing-icon="appConfig.ui.icons.chevronDown"
         aria-label="Chart series colors"
         class="group"
-        :ui="{ trailingIcon: 'text-faint transition-transform duration-200 group-data-[state=open]:rotate-180' }"
+        :ui="{ trailingIcon: 'text-faint transition-transform duration-200 group-data-open:rotate-180' }"
       >
         <!-- the default slot replaces the label span; `ps-1` lines the first dot up
              with the chips above, which sit in a `mx-1` leading slot -->
@@ -81,7 +77,7 @@ function asRow(item: unknown) {
       <template #series-trailing="{ item }">
         <span class="flex items-center gap-1.5 min-w-0" :class="asRow(item).dirty ? 'text-primary' : 'text-muted'">
           <span class="size-2 shrink-0 rounded-full" :style="{ backgroundColor: asRow(item).dot }" />
-          <span class="truncate">{{ asRow(item).value }}</span>
+          <span class="truncate">{{ asRow(item).current }}</span>
         </span>
 
         <UIcon :name="appConfig.ui.icons.chevronRight" class="size-(--ui-control-icon-size) shrink-0 text-faint" />
@@ -93,6 +89,6 @@ function asRow(item: unknown) {
           <span class="size-2 rounded-full" :style="{ backgroundColor: asRow(item).dot }" />
         </span>
       </template>
-    </UDropdownMenu>
+    </UMenu>
   </ThemeStudioSection>
 </template>

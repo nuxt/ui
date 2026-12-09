@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Šiame puslapyje'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Ieškoti…',
-      noMatch: 'Nėra atitinkančių duomenų'
-    },
     dashboardSearch: {
       theme: 'Tema'
     },

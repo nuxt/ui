@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 
-const items: DropdownMenuItem[] = [
+const items: MenuItem[] = [
   {
     label: 'Team',
     icon: 'i-lucide-users'
   },
   {
+    type: 'submenu',
     label: 'Invite users',
     icon: 'i-lucide-user-plus',
-    children: [
+    items: [
       {
         label: 'Invite by email',
         icon: 'i-lucide-send-horizontal'
@@ -31,12 +32,12 @@ const items: DropdownMenuItem[] = [
   <UFieldGroup>
     <UButton color="neutral" variant="subtle" label="Settings" />
 
-    <UDropdownMenu :items="items">
+    <UMenu :items="items">
       <UButton
         color="neutral"
         variant="outline"
         icon="i-lucide-chevron-down"
       />
-    </UDropdownMenu>
+    </UMenu>
   </UFieldGroup>
 </template>

@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Á þessari síðu'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Leita…',
-      noMatch: 'Engin gögn fundust'
-    },
     dashboardSearch: {
       theme: 'Þema'
     },

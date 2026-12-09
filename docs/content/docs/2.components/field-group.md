@@ -98,9 +98,9 @@ You can use a [Tooltip](/docs/components/tooltip) within a field group.
 
 :component-example{name="field-group-tooltip-example"}
 
-### With dropdown menu
+### With menu
 
-You can use a [DropdownMenu](/docs/components/dropdown-menu) within a field group.
+You can use a [Menu](/docs/components/menu) within a field group.
 
 :component-example{name="field-group-dropdown-example"}
 

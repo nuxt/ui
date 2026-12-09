@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'このページ内'
     },
-    dropdownMenu: {
-      filterPlaceholder: '検索…',
-      noMatch: '一致するデータがありません'
-    },
     dashboardSearch: {
       theme: 'テーマ'
     },

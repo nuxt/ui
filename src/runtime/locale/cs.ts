@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Na této stránce'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Hledat…',
-      noMatch: 'Žádná shoda'
-    },
     dashboardSearch: {
       theme: 'Barevný režim'
     },

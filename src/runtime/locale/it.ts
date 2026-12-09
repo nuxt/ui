@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'In questa pagina'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Cerca…',
-      noMatch: 'Nessun dato corrispondente'
-    },
     dashboardSearch: {
       theme: 'Tema'
     },

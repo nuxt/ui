@@ -320,9 +320,6 @@ const themeClassMatchers = [
  * reported rather than guessed: their value is written by hand.
  */
 const SLOT_CALL = /\bui(?:\.value)?\.(\w+)\(/g
-// Our own `*Content` components label their root themselves, with the parent's
-// namespace: `UContextMenuContent` renders `context-menu-content`.
-const FORWARDED = new Set(['UContextMenuContent', 'UDropdownMenuContent'])
 
 const dataSlotNamespace = {
   meta: {
@@ -459,7 +456,7 @@ const dataSlotNamespace = {
               context.report({ node: element.startTag, messageId: 'ambiguous', data: { slots: slots.join(' / ') } })
               continue
             }
-            if (!slot || FORWARDED.has(element.rawName) || parts.has(element.rawName)) {
+            if (!slot || parts.has(element.rawName)) {
               continue
             }
 

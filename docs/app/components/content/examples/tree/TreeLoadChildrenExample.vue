@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { TreeItem } from '@nuxt/ui'
 
-const items = ref<TreeItem[]>([
+const items = shallowRef<TreeItem[]>([
   { value: 'users', label: 'users', icon: 'i-lucide-table', children: [] },
   { value: 'posts', label: 'posts', icon: 'i-lucide-table', children: [] },
   { value: 'archive', label: 'archive', icon: 'i-lucide-archive', children: [] }

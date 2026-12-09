@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Այս էջում'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Որոնում…',
-      noMatch: 'Համընկնումներ չեն գտնվել'
-    },
     dashboardSearch: {
       theme: 'Թեմա'
     },

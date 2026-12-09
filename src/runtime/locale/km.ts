@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'នៅលើទំព័រនេះ'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ស្វែងរក…',
-      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
-    },
     dashboardSearch: {
       theme: 'រូបរាង'
     },

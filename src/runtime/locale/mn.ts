@@ -104,10 +104,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Энэ хуудсанд'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Хайх…',
-      noMatch: 'Тохирох мэдээлэл олдсонгүй'
-    },
     dashboardSearch: {
       theme: 'Загвар'
     },

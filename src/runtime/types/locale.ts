@@ -95,10 +95,6 @@ export type Messages = {
   pageToc: {
     title: string
   }
-  dropdownMenu: {
-    filterPlaceholder: string
-    noMatch: string
-  }
   dashboardSearch: {
     description?: string
     theme: string
