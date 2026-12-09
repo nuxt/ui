@@ -72,7 +72,7 @@ const ui = {
 
     <USidebar
       v-model:open="open"
-      side="right"
+      side="end"
       title="AI Chat"
       close
       :style="{ '--sidebar-width': '20rem' }"

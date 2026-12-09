@@ -14,7 +14,7 @@ declare module 'nuxt/schema' {
 export default defineAppConfig({
   colors: { ...DEFAULT_COLORS },
   toaster: {
-    position: 'bottom-right' as const,
+    position: 'bottom-end' as const,
     duration: 5000,
     max: 5,
     expand: false

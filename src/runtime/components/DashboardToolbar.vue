@@ -18,8 +18,8 @@ export interface DashboardToolbarProps {
 
 export interface DashboardToolbarSlots {
   default?(props?: {}): VNode[]
-  left?(props?: {}): VNode[]
-  right?(props?: {}): VNode[]
+  start?(props?: {}): VNode[]
+  end?(props?: {}): VNode[]
 }
 </script>
 
@@ -44,12 +44,12 @@ const ui = computed(() => tv(theme, overrides.value)())
 <template>
   <Primitive :as="props.as" data-slot="dashboard-toolbar" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot>
-      <div data-slot="dashboard-toolbar-left" :class="ui.left({ class: [props.ui?.left] })">
-        <slot name="left" />
+      <div data-slot="dashboard-toolbar-start" :class="ui.start({ class: [props.ui?.start] })">
+        <slot name="start" />
       </div>
 
-      <div data-slot="dashboard-toolbar-right" :class="ui.right({ class: [props.ui?.right] })">
-        <slot name="right" />
+      <div data-slot="dashboard-toolbar-end" :class="ui.end({ class: [props.ui?.end] })">
+        <slot name="end" />
       </div>
     </slot>
   </Primitive>

@@ -57,7 +57,7 @@ const ui = {
           <UChatMessages
             :messages="messages"
             :status="status"
-            :user="{ side: 'left', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
+            :user="{ side: 'start', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
             :assistant="{ icon: 'i-lucide-bot' }"
           >
             <template #part="{ part, message, streaming }">

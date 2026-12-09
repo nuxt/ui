@@ -375,70 +375,14 @@ exports[`Drawer > renders with side bottom without inset correctly 1`] = `
 <!--teleport end-->"
 `;
 
-exports[`Drawer > renders with side left correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-state="open" data-swipe-direction="left" style="pointer-events: auto; user-select: none; --drawer-swipe-progress: 0; --drawer-swipe-strength: 1;" data-slot="drawer-overlay" class="fixed inset-0 bg-backdrop data-[state=open]:animate-[fade-in_300ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_300ms_var(--ease-out)]"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-drawers: 0; --drawer-snap-point-offset: 0px;" tabindex="-1" data-slot="drawer-content" class="group/drawer fixed bg-overlay ring ring-default flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-swiping:duration-0 data-swiping:cursor-grabbing [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-stacked:brightness-95 data-stacked:overflow-hidden after:pointer-events-none after:absolute inset-y-0 left-0 origin-right max-w-[calc(100%-2rem)] flex-row-reverse rtl:flex-row [--stack-shift:calc(var(--drawer-own-width,0px)-var(--drawer-stack-width,0px))] translate-x-[calc(var(--drawer-swipe-movement-x,0px)+var(--stack)*1rem-var(--stack-shift))] data-stacked:[clip-path:inset(-1rem_-1rem_-1rem_max(0px,var(--stack-shift)))] after:inset-y-0 after:right-full after:w-(--bleed) data-[state=open]:animate-[slide-in-from-left_300ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_300ms_var(--ease-out)] m-4 max-h-[calc(100%-2rem)] rounded-lg overflow-hidden [--bleed:0px] [--initial-transform:calc(100%+1.5rem)] [clip-path:inset(calc(max(0px,-1*var(--snap-clip))-1px)_-1px_calc(max(0px,var(--snap-clip))-1px)_-1px_round_calc(var(--radius-lg)+1px))] after:content-none after:top-[max(0px,-1*var(--snap-clip))] after:bottom-[max(0px,var(--snap-clip))] after:h-auto after:rounded-[inherit] after:bg-transparent after:[box-shadow:inherit]" id="reka-drawer-content-v-0-0-0" role="dialog" aria-describedby="reka-drawer-description-v-0-0-2" aria-labelledby="reka-drawer-title-v-0-0-1" data-state="open" data-swipe-direction="left">
-  <!--v-if-->
-  <!--v-if-->
-  <div data-slot="drawer-container" class="w-full flex-1 min-h-0 flex flex-col gap-4 p-(--ui-gutter) overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100">
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 -mt-[calc(var(--ui-gutter)-(var(--ui-header-height)-1lh-1px)/2)]">
-      <div data-slot="drawer-wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-drawer-title-v-0-0-1" data-slot="drawer-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-        <p id="reka-drawer-description-v-0-0-2" data-slot="drawer-description" class="mt-1 text-muted text-sm">Description</p>
-      </div>
-      <!--v-if-->
-    </div>
-    <!--v-if-->
-    <!--v-if-->
-  </div>
-</div>
-
-
-
-<!--teleport end-->"
-`;
-
-exports[`Drawer > renders with side left without inset correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-state="open" data-swipe-direction="left" style="pointer-events: auto; user-select: none; --drawer-swipe-progress: 0; --drawer-swipe-strength: 1;" data-slot="drawer-overlay" class="fixed inset-0 bg-backdrop data-[state=open]:animate-[fade-in_300ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_300ms_var(--ease-out)]"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-drawers: 0; --drawer-snap-point-offset: 0px;" tabindex="-1" data-slot="drawer-content" class="group/drawer fixed bg-overlay ring ring-default flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-swiping:duration-0 data-swiping:cursor-grabbing [--bleed:3rem] [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-stacked:brightness-95 data-stacked:overflow-hidden after:pointer-events-none after:absolute after:bg-inherit inset-y-0 left-0 origin-right rounded-r-lg max-w-[calc(100%-2rem)] flex-row-reverse rtl:flex-row [--stack-shift:calc(var(--drawer-own-width,0px)-var(--drawer-stack-width,0px))] translate-x-[calc(var(--drawer-swipe-movement-x,0px)+var(--stack)*1rem-var(--stack-shift))] data-stacked:[clip-path:inset(-1rem_-1rem_-1rem_max(0px,var(--stack-shift)))] after:inset-y-0 after:right-full after:w-(--bleed) data-[state=open]:animate-[slide-in-from-left_300ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_300ms_var(--ease-out)]" id="reka-drawer-content-v-0-0-0" role="dialog" aria-describedby="reka-drawer-description-v-0-0-2" aria-labelledby="reka-drawer-title-v-0-0-1" data-state="open" data-swipe-direction="left">
-  <!--v-if-->
-  <!--v-if-->
-  <div data-slot="drawer-container" class="w-full flex-1 min-h-0 flex flex-col gap-4 p-(--ui-gutter) overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100">
-    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 -mt-[calc(var(--ui-gutter)-(var(--ui-header-height)-1lh-1px)/2)]">
-      <div data-slot="drawer-wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-drawer-title-v-0-0-1" data-slot="drawer-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
-        <p id="reka-drawer-description-v-0-0-2" data-slot="drawer-description" class="mt-1 text-muted text-sm">Description</p>
-      </div>
-      <!--v-if-->
-    </div>
-    <!--v-if-->
-    <!--v-if-->
-  </div>
-</div>
-
-
-
-<!--teleport end-->"
-`;
-
-exports[`Drawer > renders with side right correctly 1`] = `
+exports[`Drawer > renders with side end correctly 1`] = `
 "<!--v-if-->
 <!--teleport start-->
 
 
 
 <div data-state="open" data-swipe-direction="right" style="pointer-events: auto; user-select: none; --drawer-swipe-progress: 0; --drawer-swipe-strength: 1;" data-slot="drawer-overlay" class="fixed inset-0 bg-backdrop data-[state=open]:animate-[fade-in_300ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_300ms_var(--ease-out)]"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-drawers: 0; --drawer-snap-point-offset: 0px;" tabindex="-1" data-slot="drawer-content" class="group/drawer fixed bg-overlay ring ring-default flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-swiping:duration-0 data-swiping:cursor-grabbing [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-stacked:brightness-95 data-stacked:overflow-hidden after:pointer-events-none after:absolute inset-y-0 right-0 origin-left max-w-[calc(100%-2rem)] flex-row rtl:flex-row-reverse [--stack-shift:calc(var(--drawer-own-width,0px)-var(--drawer-stack-width,0px))] translate-x-[calc(var(--drawer-swipe-movement-x,0px)-var(--stack)*1rem+var(--stack-shift))] data-stacked:[clip-path:inset(-1rem_max(0px,var(--stack-shift))_-1rem_-1rem)] after:inset-y-0 after:left-full after:w-(--bleed) data-[state=open]:animate-[slide-in-from-right_300ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_300ms_var(--ease-out)] m-4 max-h-[calc(100%-2rem)] rounded-lg overflow-hidden [--bleed:0px] [--initial-transform:calc(100%+1.5rem)] [clip-path:inset(calc(max(0px,-1*var(--snap-clip))-1px)_-1px_calc(max(0px,var(--snap-clip))-1px)_-1px_round_calc(var(--radius-lg)+1px))] after:content-none after:top-[max(0px,-1*var(--snap-clip))] after:bottom-[max(0px,var(--snap-clip))] after:h-auto after:rounded-[inherit] after:bg-transparent after:[box-shadow:inherit]" id="reka-drawer-content-v-0-0-0" role="dialog" aria-describedby="reka-drawer-description-v-0-0-2" aria-labelledby="reka-drawer-title-v-0-0-1" data-state="open" data-swipe-direction="right">
+<div data-dismissable-layer="" style="pointer-events: auto; --nested-drawers: 0; --drawer-snap-point-offset: 0px;" tabindex="-1" data-slot="drawer-content" class="group/drawer fixed bg-overlay ring ring-default flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-swiping:duration-0 data-swiping:cursor-grabbing [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-stacked:brightness-95 data-stacked:overflow-hidden after:pointer-events-none after:absolute inset-y-0 inset-e-0 origin-left rtl:origin-right max-w-[calc(100%-2rem)] flex-row [--stack-shift:calc(var(--drawer-own-width,0px)-var(--drawer-stack-width,0px))] translate-x-[calc(var(--drawer-swipe-movement-x,0px)-var(--stack)*1rem+var(--stack-shift))] rtl:translate-x-[calc(var(--drawer-swipe-movement-x,0px)+var(--stack)*1rem-var(--stack-shift))] data-stacked:[clip-path:inset(-1rem_max(0px,var(--stack-shift))_-1rem_-1rem)] rtl:data-stacked:[clip-path:inset(-1rem_-1rem_-1rem_max(0px,var(--stack-shift)))] after:inset-y-0 after:inset-s-full after:w-(--bleed) data-[state=open]:animate-[slide-in-from-right_300ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_300ms_var(--ease-out)] rtl:data-[state=open]:animate-[slide-in-from-left_300ms_var(--ease-out)] rtl:data-[state=closed]:animate-[slide-out-to-left_300ms_var(--ease-out)] m-4 max-h-[calc(100%-2rem)] rounded-lg overflow-hidden [--bleed:0px] [--initial-transform:calc(100%+1.5rem)] [clip-path:inset(calc(max(0px,-1*var(--snap-clip))-1px)_-1px_calc(max(0px,var(--snap-clip))-1px)_-1px_round_calc(var(--radius-lg)+1px))] after:content-none after:top-[max(0px,-1*var(--snap-clip))] after:bottom-[max(0px,var(--snap-clip))] after:h-auto after:rounded-[inherit] after:bg-transparent after:[box-shadow:inherit]" id="reka-drawer-content-v-0-0-0" role="dialog" aria-describedby="reka-drawer-description-v-0-0-2" aria-labelledby="reka-drawer-title-v-0-0-1" data-state="open" data-swipe-direction="right">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="drawer-container" class="w-full flex-1 min-h-0 flex flex-col gap-4 p-(--ui-gutter) overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100">
@@ -459,14 +403,70 @@ exports[`Drawer > renders with side right correctly 1`] = `
 <!--teleport end-->"
 `;
 
-exports[`Drawer > renders with side right without inset correctly 1`] = `
+exports[`Drawer > renders with side end without inset correctly 1`] = `
 "<!--v-if-->
 <!--teleport start-->
 
 
 
 <div data-state="open" data-swipe-direction="right" style="pointer-events: auto; user-select: none; --drawer-swipe-progress: 0; --drawer-swipe-strength: 1;" data-slot="drawer-overlay" class="fixed inset-0 bg-backdrop data-[state=open]:animate-[fade-in_300ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_300ms_var(--ease-out)]"></div>
-<div data-dismissable-layer="" style="pointer-events: auto; --nested-drawers: 0; --drawer-snap-point-offset: 0px;" tabindex="-1" data-slot="drawer-content" class="group/drawer fixed bg-overlay ring ring-default flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-swiping:duration-0 data-swiping:cursor-grabbing [--bleed:3rem] [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-stacked:brightness-95 data-stacked:overflow-hidden after:pointer-events-none after:absolute after:bg-inherit inset-y-0 right-0 origin-left rounded-l-lg max-w-[calc(100%-2rem)] flex-row rtl:flex-row-reverse [--stack-shift:calc(var(--drawer-own-width,0px)-var(--drawer-stack-width,0px))] translate-x-[calc(var(--drawer-swipe-movement-x,0px)-var(--stack)*1rem+var(--stack-shift))] data-stacked:[clip-path:inset(-1rem_max(0px,var(--stack-shift))_-1rem_-1rem)] after:inset-y-0 after:left-full after:w-(--bleed) data-[state=open]:animate-[slide-in-from-right_300ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_300ms_var(--ease-out)]" id="reka-drawer-content-v-0-0-0" role="dialog" aria-describedby="reka-drawer-description-v-0-0-2" aria-labelledby="reka-drawer-title-v-0-0-1" data-state="open" data-swipe-direction="right">
+<div data-dismissable-layer="" style="pointer-events: auto; --nested-drawers: 0; --drawer-snap-point-offset: 0px;" tabindex="-1" data-slot="drawer-content" class="group/drawer fixed bg-overlay ring ring-default flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-swiping:duration-0 data-swiping:cursor-grabbing [--bleed:3rem] [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-stacked:brightness-95 data-stacked:overflow-hidden after:pointer-events-none after:absolute after:bg-inherit inset-y-0 inset-e-0 origin-left rtl:origin-right rounded-s-lg max-w-[calc(100%-2rem)] flex-row [--stack-shift:calc(var(--drawer-own-width,0px)-var(--drawer-stack-width,0px))] translate-x-[calc(var(--drawer-swipe-movement-x,0px)-var(--stack)*1rem+var(--stack-shift))] rtl:translate-x-[calc(var(--drawer-swipe-movement-x,0px)+var(--stack)*1rem-var(--stack-shift))] data-stacked:[clip-path:inset(-1rem_max(0px,var(--stack-shift))_-1rem_-1rem)] rtl:data-stacked:[clip-path:inset(-1rem_-1rem_-1rem_max(0px,var(--stack-shift)))] after:inset-y-0 after:inset-s-full after:w-(--bleed) data-[state=open]:animate-[slide-in-from-right_300ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_300ms_var(--ease-out)] rtl:data-[state=open]:animate-[slide-in-from-left_300ms_var(--ease-out)] rtl:data-[state=closed]:animate-[slide-out-to-left_300ms_var(--ease-out)]" id="reka-drawer-content-v-0-0-0" role="dialog" aria-describedby="reka-drawer-description-v-0-0-2" aria-labelledby="reka-drawer-title-v-0-0-1" data-state="open" data-swipe-direction="right">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="drawer-container" class="w-full flex-1 min-h-0 flex flex-col gap-4 p-(--ui-gutter) overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100">
+    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 -mt-[calc(var(--ui-gutter)-(var(--ui-header-height)-1lh-1px)/2)]">
+      <div data-slot="drawer-wrapper" class="min-w-0 flex-1">
+        <h2 id="reka-drawer-title-v-0-0-1" data-slot="drawer-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
+        <p id="reka-drawer-description-v-0-0-2" data-slot="drawer-description" class="mt-1 text-muted text-sm">Description</p>
+      </div>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+</div>
+
+
+
+<!--teleport end-->"
+`;
+
+exports[`Drawer > renders with side start correctly 1`] = `
+"<!--v-if-->
+<!--teleport start-->
+
+
+
+<div data-state="open" data-swipe-direction="left" style="pointer-events: auto; user-select: none; --drawer-swipe-progress: 0; --drawer-swipe-strength: 1;" data-slot="drawer-overlay" class="fixed inset-0 bg-backdrop data-[state=open]:animate-[fade-in_300ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_300ms_var(--ease-out)]"></div>
+<div data-dismissable-layer="" style="pointer-events: auto; --nested-drawers: 0; --drawer-snap-point-offset: 0px;" tabindex="-1" data-slot="drawer-content" class="group/drawer fixed bg-overlay ring ring-default flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-swiping:duration-0 data-swiping:cursor-grabbing [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-stacked:brightness-95 data-stacked:overflow-hidden after:pointer-events-none after:absolute inset-y-0 inset-s-0 origin-right rtl:origin-left max-w-[calc(100%-2rem)] flex-row-reverse [--stack-shift:calc(var(--drawer-own-width,0px)-var(--drawer-stack-width,0px))] translate-x-[calc(var(--drawer-swipe-movement-x,0px)+var(--stack)*1rem-var(--stack-shift))] rtl:translate-x-[calc(var(--drawer-swipe-movement-x,0px)-var(--stack)*1rem+var(--stack-shift))] data-stacked:[clip-path:inset(-1rem_-1rem_-1rem_max(0px,var(--stack-shift)))] rtl:data-stacked:[clip-path:inset(-1rem_max(0px,var(--stack-shift))_-1rem_-1rem)] after:inset-y-0 after:inset-e-full after:w-(--bleed) data-[state=open]:animate-[slide-in-from-left_300ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_300ms_var(--ease-out)] rtl:data-[state=open]:animate-[slide-in-from-right_300ms_var(--ease-out)] rtl:data-[state=closed]:animate-[slide-out-to-right_300ms_var(--ease-out)] m-4 max-h-[calc(100%-2rem)] rounded-lg overflow-hidden [--bleed:0px] [--initial-transform:calc(100%+1.5rem)] [clip-path:inset(calc(max(0px,-1*var(--snap-clip))-1px)_-1px_calc(max(0px,var(--snap-clip))-1px)_-1px_round_calc(var(--radius-lg)+1px))] after:content-none after:top-[max(0px,-1*var(--snap-clip))] after:bottom-[max(0px,var(--snap-clip))] after:h-auto after:rounded-[inherit] after:bg-transparent after:[box-shadow:inherit]" id="reka-drawer-content-v-0-0-0" role="dialog" aria-describedby="reka-drawer-description-v-0-0-2" aria-labelledby="reka-drawer-title-v-0-0-1" data-state="open" data-swipe-direction="left">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="drawer-container" class="w-full flex-1 min-h-0 flex flex-col gap-4 p-(--ui-gutter) overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100">
+    <div data-slot="drawer-header" class="group/header flex items-center gap-1.5 -mt-[calc(var(--ui-gutter)-(var(--ui-header-height)-1lh-1px)/2)]">
+      <div data-slot="drawer-wrapper" class="min-w-0 flex-1">
+        <h2 id="reka-drawer-title-v-0-0-1" data-slot="drawer-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</h2>
+        <p id="reka-drawer-description-v-0-0-2" data-slot="drawer-description" class="mt-1 text-muted text-sm">Description</p>
+      </div>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+</div>
+
+
+
+<!--teleport end-->"
+`;
+
+exports[`Drawer > renders with side start without inset correctly 1`] = `
+"<!--v-if-->
+<!--teleport start-->
+
+
+
+<div data-state="open" data-swipe-direction="left" style="pointer-events: auto; user-select: none; --drawer-swipe-progress: 0; --drawer-swipe-strength: 1;" data-slot="drawer-overlay" class="fixed inset-0 bg-backdrop data-[state=open]:animate-[fade-in_300ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_300ms_var(--ease-out)]"></div>
+<div data-dismissable-layer="" style="pointer-events: auto; --nested-drawers: 0; --drawer-snap-point-offset: 0px;" tabindex="-1" data-slot="drawer-content" class="group/drawer fixed bg-overlay ring ring-default flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-swiping:duration-0 data-swiping:cursor-grabbing [--bleed:3rem] [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-stacked:brightness-95 data-stacked:overflow-hidden after:pointer-events-none after:absolute after:bg-inherit inset-y-0 inset-s-0 origin-right rtl:origin-left rounded-e-lg max-w-[calc(100%-2rem)] flex-row-reverse [--stack-shift:calc(var(--drawer-own-width,0px)-var(--drawer-stack-width,0px))] translate-x-[calc(var(--drawer-swipe-movement-x,0px)+var(--stack)*1rem-var(--stack-shift))] rtl:translate-x-[calc(var(--drawer-swipe-movement-x,0px)-var(--stack)*1rem+var(--stack-shift))] data-stacked:[clip-path:inset(-1rem_-1rem_-1rem_max(0px,var(--stack-shift)))] rtl:data-stacked:[clip-path:inset(-1rem_max(0px,var(--stack-shift))_-1rem_-1rem)] after:inset-y-0 after:inset-e-full after:w-(--bleed) data-[state=open]:animate-[slide-in-from-left_300ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_300ms_var(--ease-out)] rtl:data-[state=open]:animate-[slide-in-from-right_300ms_var(--ease-out)] rtl:data-[state=closed]:animate-[slide-out-to-right_300ms_var(--ease-out)]" id="reka-drawer-content-v-0-0-0" role="dialog" aria-describedby="reka-drawer-description-v-0-0-2" aria-labelledby="reka-drawer-title-v-0-0-1" data-state="open" data-swipe-direction="left">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="drawer-container" class="w-full flex-1 min-h-0 flex flex-col gap-4 p-(--ui-gutter) overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100">

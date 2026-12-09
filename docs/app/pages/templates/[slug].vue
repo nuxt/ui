@@ -60,7 +60,7 @@ const items = computed(() => Object.entries(tree.value).map(([key, value]) => ({
 
 <template>
   <UMain v-if="page">
-    <UPage :ui="{ center: 'lg:col-span-5 px-4 sm:px-6 lg:pl-8 lg:pr-0', right: 'lg:col-span-5' }" class="lg:gap-8">
+    <UPage :ui="{ center: 'lg:col-span-5 px-4 sm:px-6 lg:pl-8 lg:pr-0', end: 'lg:col-span-5' }" class="lg:gap-8">
       <UPageHeader :title="page.title" :description="page.description" :ui="{ title: 'relative flex items-center' }">
         <template #headline>
           <UButton
@@ -80,7 +80,7 @@ const items = computed(() => Object.entries(tree.value).map(([key, value]) => ({
         <ContentRenderer v-if="page.body" :value="page" />
       </UPageBody>
 
-      <template #right>
+      <template #end>
         <div>
           <UContentToc
             :links="page.body.toc?.links"

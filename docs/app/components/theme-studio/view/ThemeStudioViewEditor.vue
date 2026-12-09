@@ -257,16 +257,16 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
         <UHeader
           :toggle="false"
           class="rounded-t-[inherit]"
-          :ui="{ container: 'sm:px-14!', right: 'justify-end-safe overflow-x-auto py-2' }"
+          :ui="{ container: 'sm:px-14!', end: 'justify-end-safe overflow-x-auto py-2' }"
         >
-          <template #left>
+          <template #start>
             <div class="flex items-center gap-1.5">
               <UIcon :name="studioIcons.editor" class="size-6 text-primary shrink-0" />
               <span class="text-xl font-heading font-(--ui-font-weight-heading,--theme(--font-weight-bold)) text-strong">Editor</span>
             </div>
           </template>
 
-          <template #right>
+          <template #end>
             <UAvatarGroup size="sm">
               <UTooltip v-for="user in collaborators" :key="user.alt" :text="user.alt">
                 <UAvatar

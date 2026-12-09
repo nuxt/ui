@@ -134,7 +134,7 @@ const content = ref({ type: 'doc', content: [] })
   <UDashboardPanel>
     <template #header>
       <UDashboardNavbar title="Editor">
-        <template #right>
+        <template #end>
           <UButton label="Save" icon="i-lucide-save" />
         </template>
       </UDashboardNavbar>

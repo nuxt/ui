@@ -36,7 +36,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
       <UNavigationMenu :items="items" />
 
-      <template #right>
+      <template #end>
         <UColorModeButton />
         <UButton label="Sign in" color="neutral" variant="ghost" />
         <UButton label="Get started" />
@@ -52,10 +52,10 @@ const items = computed<NavigationMenuItem[]>(() => [{
     </UMain>
 
     <UFooter>
-      <template #left>
+      <template #start>
         <p class="text-muted text-sm">Copyright © {{ new Date().getFullYear() }}</p>
       </template>
-      <template #right>
+      <template #end>
         <UButton icon="i-simple-icons-github" color="neutral" variant="ghost" to="https://github.com" target="_blank" />
       </template>
     </UFooter>

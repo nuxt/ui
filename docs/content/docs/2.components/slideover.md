@@ -166,7 +166,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.close
 
 ### Side
 
-Use the `side` prop to set the side of the screen where the Slideover will slide in from. Defaults to `right`.
+Use the `side` prop to set the side of the screen where the Slideover will slide in from. Defaults to `end`.
 
 ::component-code
 ---
@@ -174,7 +174,7 @@ prettier: true
 ignore:
   - title
 props:
-  side: 'left'
+  side: 'start'
   title: 'Slideover with side'
 slots:
   default: |
@@ -202,7 +202,7 @@ prettier: true
 ignore:
   - title
 props:
-  side: 'right'
+  side: 'end'
   inset: true
   title: 'Slideover with inset'
 slots:

@@ -37,7 +37,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   collapsible?: Sidebar['variants']['collapsible']
   /**
    * The side to render the sidebar on.
-   * @defaultValue 'left'
+   * @defaultValue 'start'
    */
   side?: Sidebar['variants']['side']
   /**
@@ -121,7 +121,7 @@ const _props = withDefaults(defineProps<SidebarProps<T>>(), {
   as: 'aside',
   variant: 'sidebar',
   collapsible: 'offcanvas',
-  side: 'left',
+  side: 'start',
   close: false,
   transition: true,
   rail: false,

@@ -14,9 +14,9 @@ The Page component helps you create layouts with optional left and right columns
 ```vue {2,6}
 <template>
   <UPage>
-    <template #left />
+    <template #start />
 
-    <template #right />
+    <template #end />
   </UPage>
 </template>
 ```
@@ -33,7 +33,7 @@ While these examples use [Nuxt Content](https://content.nuxt.com), the component
 
 ### Within a layout
 
-Use the Page component in a layout with the `left` slot to display a navigation:
+Use the Page component in a layout with the `start` slot to display a navigation:
 
 ```vue [layouts/docs.vue] {9-13}
 <script setup lang="ts">
@@ -44,7 +44,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 <template>
   <UPage>
-    <template #left>
+    <template #start>
       <UPageAside>
         <UContentNavigation :navigation="navigation" />
       </UPageAside>
@@ -61,7 +61,7 @@ In this example, we use the `ContentNavigation` component to display the navigat
 
 ### Within a page
 
-Use the Page component in a page with the `right` slot to display a table of contents:
+Use the Page component in a page with the `end` slot to display a table of contents:
 
 ```vue [pages/\[...slug\\].vue]{29-31}
 <script setup lang="ts">
@@ -92,7 +92,7 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
       <UContentSurround :surround="surround" />
     </UPageBody>
 
-    <template #right>
+    <template #end>
       <UContentToc :links="page.body.toc.links" />
     </template>
   </UPage>

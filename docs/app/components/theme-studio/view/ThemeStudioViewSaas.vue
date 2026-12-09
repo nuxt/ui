@@ -244,7 +244,7 @@ onMounted(() => {
   <!-- A mini landing page: the pane is the scroll container, so the header sticks to it. -->
   <div class="h-full overflow-y-auto bg-default">
     <UHeader :toggle="false" class="rounded-t-[inherit]">
-      <template #left>
+      <template #start>
         <div class="flex items-center gap-1.5">
           <UIcon :name="studioIcons.saas" class="size-6 text-primary shrink-0" />
           <span class="text-xl font-heading font-(--ui-font-weight-heading,--theme(--font-weight-bold)) text-strong">SaaS</span>
@@ -253,7 +253,7 @@ onMounted(() => {
 
       <UNavigationMenu :items="navItems" variant="link" />
 
-      <template #right>
+      <template #end>
         <!-- Static: the studio toolbar owns color mode. -->
         <UButton color="neutral" variant="ghost" aria-label="Color mode">
           <template #leading="{ ui }">
@@ -504,7 +504,7 @@ onMounted(() => {
       <template #top>
         <UContainer>
           <UFooterColumns :columns="footerColumns">
-            <template #right>
+            <template #end>
               <UFormField name="email" label="Subscribe to our newsletter" size="lg">
                 <UInput v-model="email" type="email" placeholder="Enter your email" class="w-full">
                   <template #trailing>
@@ -517,13 +517,13 @@ onMounted(() => {
         </UContainer>
       </template>
 
-      <template #left>
+      <template #start>
         <p class="text-muted text-sm">
           Built with Nuxt UI • © 2026
         </p>
       </template>
 
-      <template #right>
+      <template #end>
         <UButton icon="i-simple-icons-github" aria-label="GitHub" color="neutral" variant="ghost" />
         <UButton icon="i-simple-icons-x" aria-label="X" color="neutral" variant="ghost" />
       </template>

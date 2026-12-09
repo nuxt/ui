@@ -19,7 +19,7 @@ const items: NavigationMenuItem[] = [{
 
 <template>
   <div class="flex flex-col flex-1">
-    <UHeader toggle-side="left" :ui="{ container: 'px-4!' }">
+    <UHeader toggle-side="start" :ui="{ container: 'px-4!' }">
       <template #toggle>
         <UButton
           icon="i-lucide-panel-left"

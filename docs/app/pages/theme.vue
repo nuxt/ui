@@ -113,13 +113,13 @@ const shareOpen = ref(false)
        the slider sizes the views, not the chrome around them -->
   <main class="max-w-(--studio-width) mx-auto w-full [--studio-width:max(var(--container-8xl),var(--ui-container-width))]">
     <UHeader :menu="{ modal: false }" class="[--ui-container-width:var(--studio-width)]" :ui="{ root: () => 'h-(--ui-header-height) border-b border-transparent' }">
-      <template #left>
+      <template #start>
         <HeaderLogo />
       </template>
 
       <ThemeStudioViewSwitcher />
 
-      <template #right>
+      <template #end>
         <!-- below `lg`, where the footer bar that carries it is hidden -->
         <UColorModeTabs
           aria-label="Color mode"
@@ -154,7 +154,7 @@ const shareOpen = ref(false)
         <HeaderToggleButton
           :open="open"
           variant="soft"
-          :class="ui.toggle({ toggleSide: 'right' })"
+          :class="ui.toggle({ toggleSide: 'end' })"
           @click="toggle"
         />
       </template>
@@ -203,8 +203,8 @@ const shareOpen = ref(false)
 
     <!-- the centre takes every pixel the two clusters leave and shrinks
          (min-w-0), so the toolbar inside it scrolls instead of widening the bar -->
-    <UFooter class="hidden lg:block [--ui-container-width:var(--studio-width)] border border-default rounded-xl bg-default mx-2 mt-2" :ui="{ container: 'py-3! px-6!', left: 'mt-0 gap-0 lg:flex-none', center: 'flex-1 min-w-0 justify-start', right: 'mt-0 lg:flex-none' }">
-      <template #left>
+    <UFooter class="hidden lg:block [--ui-container-width:var(--studio-width)] border border-default rounded-xl bg-default mx-2 mt-2" :ui="{ container: 'py-3! px-6!', start: 'mt-0 gap-0 lg:flex-none', center: 'flex-1 min-w-0 justify-start', end: 'mt-0 lg:flex-none' }">
+      <template #start>
         <div class="flex items-center gap-0.5 p-0.5 rounded-lg ring ring-default bg-tint">
           <UTooltip text="Undo" :kbds="['meta', 'Z']">
             <UButton
@@ -241,7 +241,7 @@ const shareOpen = ref(false)
 
       <ThemeStudioToolbar />
 
-      <template #right>
+      <template #end>
         <UTooltip text="Switch color mode" :kbds="['d']">
           <UColorModeTabs
             :ui="{ list: 'bg-tint ring ring-default' }"

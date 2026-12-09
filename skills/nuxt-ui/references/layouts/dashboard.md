@@ -96,7 +96,7 @@ definePageMeta({ layout: 'dashboard' })
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
-        <template #right>
+        <template #end>
           <UButton icon="i-lucide-plus" label="New" />
         </template>
       </UDashboardNavbar>
@@ -135,7 +135,7 @@ Resizable, collapsible sidebar. Must be inside `DashboardGroup`.
 |---|---|---|
 | `resizable` | `false` | Drag to resize |
 | `collapsible` | `false` | Collapse when dragged to edge |
-| `side` | `'left'` | `'left'` or `'right'` |
+| `side` | `'start'` | `'start'` or `'end'` |
 | `mode` | `'slideover'` | Mobile: `'modal'`, `'slideover'`, `'drawer'` |
 
 All slots receive `{ collapsed, collapse }` — `collapsed` is the boolean state, `collapse(value)` toggles it programmatically. Use `v-model:collapsed` and `v-model:open` (mobile) for state control.
@@ -146,7 +146,7 @@ Content panel with `#header`, `#body` (scrollable), `#footer`, and `#default` (r
 
 ### DashboardNavbar / DashboardToolbar
 
-Navbar: `#leading`, `#left`, `#default`, `#right` slots + `title` prop. Use `UDashboardSidebarCollapse` in `#leading` to collapse the sidebar on desktop. The navbar already renders a mobile toggle, customized with its `toggle` prop.
+Navbar: `#leading`, `#start`, `#default`, `#end` slots + `title` prop. Use `UDashboardSidebarCollapse` in `#leading` to collapse the sidebar on desktop. The navbar already renders a mobile toggle, customized with its `toggle` prop.
 Toolbar: same slots, sits below navbar for filters/actions.
 
 ### UNavigationMenu in sidebar
@@ -188,10 +188,10 @@ definePageMeta({ layout: 'dashboard' })
   <template #header>
     <UDashboardNavbar title="Users" />
     <UDashboardToolbar>
-      <template #left>
+      <template #start>
         <UInput icon="i-lucide-search" placeholder="Search..." />
       </template>
-      <template #right>
+      <template #end>
         <USelect :items="['All', 'Active', 'Inactive']" />
       </template>
     </UDashboardToolbar>
@@ -227,7 +227,7 @@ definePageMeta({ layout: 'dashboard' })
 
   <slot />
 
-  <UDashboardSidebar side="right" resizable>
+  <UDashboardSidebar side="end" resizable>
     <!-- Right sidebar -->
   </UDashboardSidebar>
 </UDashboardGroup>

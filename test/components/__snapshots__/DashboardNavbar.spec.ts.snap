@@ -4,7 +4,7 @@ exports[`DashboardNavbar > renders with as correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <section data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -12,7 +12,7 @@ exports[`DashboardNavbar > renders with as correctly 1`] = `
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </section>
@@ -23,7 +23,7 @@ exports[`DashboardNavbar > renders with as object correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <section data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -31,7 +31,7 @@ exports[`DashboardNavbar > renders with as object correctly 1`] = `
       <h2 data-slot="dashboard-navbar-title" class="flex items-center gap-1.5 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Dashboard</h2>
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </section>
@@ -42,7 +42,7 @@ exports[`DashboardNavbar > renders with class correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default gap-1.5 px-8">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -50,7 +50,7 @@ exports[`DashboardNavbar > renders with class correctly 1`] = `
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -61,7 +61,7 @@ exports[`DashboardNavbar > renders with default slot correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -69,7 +69,26 @@ exports[`DashboardNavbar > renders with default slot correctly 1`] = `
       <!--v-if-->
     </div>
     <div data-slot="dashboard-navbar-center" class="hidden lg:flex">Default slot</div>
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
+      <!--v-if-->
+    </div>
+  </div>
+</div>"
+`;
+
+exports[`DashboardNavbar > renders with end slot correctly 1`] = `
+"<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
+  <!---->
+  <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">End slot
       <!--v-if-->
     </div>
   </div>
@@ -80,14 +99,14 @@ exports[`DashboardNavbar > renders with icon correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button><span class="iconify i-lucide:house shrink-0 size-5 self-center me-1.5" aria-hidden="true" data-slot="dashboard-navbar-icon"></span>
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -98,49 +117,30 @@ exports[`DashboardNavbar > renders with leading slot correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>Leading slot
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
 </div>"
 `;
 
-exports[`DashboardNavbar > renders with left slot correctly 1`] = `
+exports[`DashboardNavbar > renders with start slot correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
-      </button>Left slot</div>
+      </button>Start slot</div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
-      <!--v-if-->
-    </div>
-  </div>
-</div>"
-`;
-
-exports[`DashboardNavbar > renders with right slot correctly 1`] = `
-"<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
-  <!---->
-  <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
-        <!--v-if-->
-        <!--v-if-->
-      </button>
-      <!--v-if-->
-      <!--v-if-->
-    </div>
-    <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">Right slot
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -151,7 +151,7 @@ exports[`DashboardNavbar > renders with title correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -159,7 +159,7 @@ exports[`DashboardNavbar > renders with title correctly 1`] = `
       <h1 data-slot="dashboard-navbar-title" class="flex items-center gap-1.5 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Dashboard</h1>
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -170,7 +170,7 @@ exports[`DashboardNavbar > renders with title slot correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -178,7 +178,7 @@ exports[`DashboardNavbar > renders with title slot correctly 1`] = `
       <h1 data-slot="dashboard-navbar-title" class="flex items-center gap-1.5 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Title slot</h1>
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -189,7 +189,7 @@ exports[`DashboardNavbar > renders with toggle correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -197,7 +197,7 @@ exports[`DashboardNavbar > renders with toggle correctly 1`] = `
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -208,12 +208,12 @@ exports[`DashboardNavbar > renders with toggle slot correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0">Toggle slot
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0">Toggle slot
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -224,13 +224,13 @@ exports[`DashboardNavbar > renders with toggleSide correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0">
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0">
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -242,7 +242,7 @@ exports[`DashboardNavbar > renders with trailing slot correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -250,7 +250,7 @@ exports[`DashboardNavbar > renders with trailing slot correctly 1`] = `
       <!--v-if-->Trailing slot
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -261,7 +261,7 @@ exports[`DashboardNavbar > renders with ui correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center min-w-0 gap-3"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
+    <div data-slot="dashboard-navbar-start" class="flex items-center min-w-0 gap-3"><button type="button" data-slot="dashboard-navbar-toggle" aria-label="Open sidebar" aria-expanded="false" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
@@ -269,7 +269,7 @@ exports[`DashboardNavbar > renders with ui correctly 1`] = `
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>
@@ -280,13 +280,13 @@ exports[`DashboardNavbar > renders without toggle correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <div data-slot="dashboard-navbar" class="h-(--ui-header-height) shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5">
-    <div data-slot="dashboard-navbar-left" class="flex items-center gap-1.5 min-w-0">
+    <div data-slot="dashboard-navbar-start" class="flex items-center gap-1.5 min-w-0">
       <!--v-if-->
       <!--v-if-->
       <!--v-if-->
     </div>
     <!--v-if-->
-    <div data-slot="dashboard-navbar-right" class="flex items-center shrink-0 gap-1.5">
+    <div data-slot="dashboard-navbar-end" class="flex items-center shrink-0 gap-1.5">
       <!--v-if-->
     </div>
   </div>

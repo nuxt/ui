@@ -116,7 +116,7 @@ function generateMessages() {
 
 <template>
   <UDashboardNavbar class="absolute top-0 inset-x-0 z-5 border-b-0 lg:pointer-events-none">
-    <template #right>
+    <template #end>
       <UButton
         v-if="!messages.length"
         icon="i-lucide-messages-square"

@@ -11,7 +11,7 @@ links:
 
 The Footer component renders a `<footer>` element.
 
-Use the `left`, `default` and `right` slots to customize the footer.
+Use the `start`, `default` and `end` slots to customize the footer.
 
 ::component-example
 ---
@@ -70,7 +70,7 @@ const items: NavigationMenuItem[] = [{
     <USeparator icon="i-simple-icons-nuxtdotjs" type="dashed" class="h-px" />
 
     <UFooter>
-      <template #left>
+      <template #start>
         <p class="text-muted text-sm">
           Copyright © {{ new Date().getFullYear() }}
         </p>
@@ -78,7 +78,7 @@ const items: NavigationMenuItem[] = [{
 
       <UNavigationMenu :items="items" variant="link" />
 
-      <template #right>
+      <template #end>
         <UButton
           icon="i-simple-icons-discord"
           color="neutral"
