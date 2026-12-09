@@ -35,7 +35,7 @@ Aliases: `primary` (sky), `secondary` (violet), `success` (emerald), `info` (blu
 | `--ui-bg-overlay` | Menus, popovers, tooltips, modals, toasts | Unset: `bg-default` | `--ui-bg-default` with `neutral-400` mixed in at 10% |
 | `--ui-neutral-bg-hover` | Hovered `bg-neutral` | Unset: `--ui-neutral` at 90% | Same |
 
-`--ui-bg-soft` and `--ui-bg-strong` are translucent, `color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent)`, so they sit one step above the page, a floating layer or a filled field. On the page `bg-soft` paints `neutral-100` in light mode and half a step above the `neutral-950` page in dark mode. A shade makes them opaque. `bg-opaque-soft` and `bg-opaque-accent-soft` paint the fill over the page color, for something drawn over other content.
+`--ui-bg-soft` and `--ui-bg-strong` are translucent, `color-mix(in oklab, var(--ui-color-neutral-400) <n>%, transparent)` at 12% and 19% in light mode, 10% and 14% in dark mode, so they sit one step above the page, a floating layer or a filled field. On the page `bg-soft` paints `neutral-100` in light mode and half a step above the `neutral-950` page in dark mode. A shade makes them opaque. `bg-opaque-soft` and `bg-opaque-accent-soft` paint the fill over the page color, for something drawn over other content.
 
 ## Border
 
@@ -77,7 +77,7 @@ The percentages are `--ui-accent-<role>-mix` on `:root` and `.dark` (`bg-tint`, 
 | `--ui-radius` | `rounded-xs` … `rounded-3xl` as `0.5`, `1`, `1.5`, `2`, `3`, `4`, `6` times it | `0.25rem` |
 | `--ui-focus-width` | Focus outline width | `3px` |
 | `--ui-disabled-opacity` | Disabled components | `75%` |
-| `--ui-control-text-step` | Added to field text size, ChatPrompt and DashboardSearch set their own | `0px` |
+| `--ui-control-text-step` | Added to field text size, ChatPrompt sets its own | `0px` |
 | `--ui-control-<px\|py\|gap\|icon-size>-<size>`, `--ui-control-text-<size>`, `--ui-control-text-<size>--line-height`, `--ui-control-box-<size>` | Sizes of Button, the fields, Select, FileUpload, Tabs, Tree and the menu items | See Control sizes |
 | `--ui-container-width` | Container max width | `80rem` |
 | `--ui-gutter` | Container side padding, Card/Modal/Slideover padding | `--spacing(4)`, `--spacing(6)` from `sm` |
