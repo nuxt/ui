@@ -191,7 +191,7 @@ const shareOpen = ref(false)
       <!-- [contain:paint]: Chromium won't clip nested composited layers by
              an ancestor's overflow alone -->
       <div class="flex-1 min-h-0 overflow-hidden *:contain-[paint]">
-        <Playground v-if="view === 'grid'" />
+        <Playground v-if="view === 'grid'" class="bg-tint" />
         <LazyThemeStudioViewDashboard v-else-if="view === 'dashboard'" />
         <LazyThemeStudioViewChat v-else-if="view === 'chat'" />
         <LazyThemeStudioViewSaas v-else-if="view === 'saas'" />
