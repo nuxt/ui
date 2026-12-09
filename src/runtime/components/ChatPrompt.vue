@@ -432,10 +432,10 @@ defineExpose({
           <span data-slot="chat-prompt-queueCount" :class="ui.queueCount({ class: props.ui?.queueCount })">{{ queue.length }}</span>
         </button>
 
-        <ul v-show="queueOpen" :id="queueId" data-slot="queueList" :class="ui.queueList({ class: props.ui?.queueList })">
-          <li v-for="(item, index) in queue" :key="getQueueKey(item)" data-slot="queueItem" :class="ui.queueItem({ class: props.ui?.queueItem })">
-            <span data-slot="queueItemLeading" :class="ui.queueItemLeading({ class: props.ui?.queueItemLeading })" />
-            <span :id="getQueueKey(item)" data-slot="queueItemLabel" :class="ui.queueItemLabel({ class: props.ui?.queueItemLabel })">
+        <ul v-show="queueOpen" :id="queueId" data-slot="chat-prompt-queueList" :class="ui.queueList({ class: props.ui?.queueList })">
+          <li v-for="(item, index) in queue" :key="getQueueKey(item)" data-slot="chat-prompt-queueItem" :class="ui.queueItem({ class: props.ui?.queueItem })">
+            <span data-slot="chat-prompt-queueItemLeading" :class="ui.queueItemLeading({ class: props.ui?.queueItemLeading })" />
+            <span :id="getQueueKey(item)" data-slot="chat-prompt-queueItemLabel" :class="ui.queueItemLabel({ class: props.ui?.queueItemLabel })">
               {{ getQueuedLabel(item) }}
             </span>
 
