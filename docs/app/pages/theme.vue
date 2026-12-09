@@ -64,10 +64,8 @@ onMounted(() => {
   if (linked || (route.query.view ?? 'grid') !== view.value) sync(view.value)
 })
 
-// The studio's preview is a card floating on a recessed canvas, which is the
-// one background the semantic tokens can't express: `--ui-bg-*` only ever
-// elevates, so there is no "behind the surface" step (v5's elevation ladder).
-// Unhead drops the class on navigate, so the canvas stays on this page.
+// Keeps the docs' wider container off this page, so the studio's container
+// width applies. Unhead drops the class on navigate.
 useHead({
   bodyAttrs: { class: 'theme-studio' }
 })
@@ -187,11 +185,11 @@ const shareOpen = ref(false)
       </template>
     </UHeader>
 
-    <div class="flex flex-col bg-default rounded-xl overflow-hidden shadow-sm ring ring-default h-[calc(100dvh-var(--ui-header-height)-0.5rem)] lg:h-[calc(100dvh-var(--ui-header-height)-var(--ui-header-height)-0.5rem)] mx-2">
+    <div class="flex flex-col bg-default rounded-xl overflow-hidden shadow-sm border border-default h-[calc(100dvh-var(--ui-header-height)-0.5rem)] lg:h-[calc(100dvh-var(--ui-header-height)-var(--ui-header-height)-0.5rem)] mx-2">
       <!-- [contain:paint]: Chromium won't clip nested composited layers by
              an ancestor's overflow alone -->
       <div class="flex-1 min-h-0 overflow-hidden *:contain-[paint]">
-        <Playground v-if="view === 'grid'" />
+        <Playground v-if="view === 'grid'" class="bg-tint" />
         <LazyThemeStudioViewDashboard v-else-if="view === 'dashboard'" />
         <LazyThemeStudioViewChat v-else-if="view === 'chat'" />
         <LazyThemeStudioViewSaas v-else-if="view === 'saas'" />
@@ -205,7 +203,7 @@ const shareOpen = ref(false)
 
     <!-- the centre takes every pixel the two clusters leave and shrinks
          (min-w-0), so the toolbar inside it scrolls instead of widening the bar -->
-    <UFooter class="hidden lg:block [--ui-container-width:var(--studio-width)] ring ring-default rounded-xl bg-default mx-2 mt-2" :ui="{ container: 'py-3! px-6!', left: 'mt-0 gap-0 lg:flex-none', center: 'flex-1 min-w-0 justify-start', right: 'mt-0 lg:flex-none' }">
+    <UFooter class="hidden lg:block [--ui-container-width:var(--studio-width)] border border-default rounded-xl bg-default mx-2 mt-2" :ui="{ container: 'py-3! px-6!', left: 'mt-0 gap-0 lg:flex-none', center: 'flex-1 min-w-0 justify-start', right: 'mt-0 lg:flex-none' }">
       <template #left>
         <div class="flex items-center gap-0.5 p-0.5 rounded-lg ring ring-default bg-tint">
           <UTooltip text="Undo" :kbds="['meta', 'Z']">
