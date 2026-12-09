@@ -35,7 +35,6 @@ export default defineLocale<Messages>({
       pending: 'در حال بارگذاری'
     },
     calendar: {
-      label: 'تاریخ رویداد',
       monthPicker: 'انتخابگر ماه',
       nextMonth: 'ماه آینده',
       nextYear: 'سال آینده',
@@ -148,17 +147,10 @@ export default defineLocale<Messages>({
       close: 'بستن منو',
       open: 'باز کردن منو'
     },
-    dateInput: {
-      day: 'روز',
-      dayPeriod: 'ق.ظ/ب.ظ',
-      empty: 'خالی',
-      era: 'دوره',
-      hour: 'ساعت',
-      minute: 'دقیقه',
-      month: 'ماه',
-      second: 'ثانیه',
-      timeZoneName: 'منطقه زمانی',
-      year: 'سال'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'پاک کردن',
@@ -183,13 +175,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'امتیاز {value} از {length}'
-    },
-    timeInput: {
-      dayPeriod: 'ق.ظ/ب.ظ',
-      hour: 'ساعت',
-      minute: 'دقیقه',
-      second: 'ثانیه',
-      timeZoneName: 'منطقه زمانی'
     },
     menu: {
       pending: 'در حال بارگذاری'

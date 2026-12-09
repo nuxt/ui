@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Wird geladen'
     },
     calendar: {
-      label: 'Ereignisdatum',
       monthPicker: 'Monatsauswahl',
       nextMonth: 'Nächster Monat',
       nextYear: 'Nächstes Jahr',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Menü schließen',
       open: 'Menü öffnen'
     },
-    dateInput: {
-      day: 'Tag',
-      dayPeriod: 'AM/PM',
-      empty: 'Leer',
-      era: 'Epoche',
-      hour: 'Stunde',
-      minute: 'Minute',
-      month: 'Monat',
-      second: 'Sekunde',
-      timeZoneName: 'Zeitzone',
-      year: 'Jahr'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Leeren',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Mit {value} von {length} bewerten'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'Stunde',
-      minute: 'Minute',
-      second: 'Sekunde',
-      timeZoneName: 'Zeitzone'
     },
     menu: {
       pending: 'Wird geladen'

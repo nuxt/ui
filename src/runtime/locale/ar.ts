@@ -35,7 +35,6 @@ export default defineLocale<Messages>({
       pending: 'جارٍ التحميل'
     },
     calendar: {
-      label: 'تاريخ الحدث',
       monthPicker: 'منتقي الشهر',
       nextMonth: 'الشهر المقبل',
       nextYear: 'السنة المقبلة',
@@ -148,17 +147,10 @@ export default defineLocale<Messages>({
       close: 'إغلاق القائمة',
       open: 'فتح القائمة'
     },
-    dateInput: {
-      day: 'اليوم',
-      dayPeriod: 'ص/م',
-      empty: 'فارغ',
-      era: 'العصر',
-      hour: 'الساعة',
-      minute: 'الدقيقة',
-      month: 'الشهر',
-      second: 'الثانية',
-      timeZoneName: 'المنطقة الزمنية',
-      year: 'السنة'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'مسح',
@@ -183,13 +175,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'تقييم {value} من {length}'
-    },
-    timeInput: {
-      dayPeriod: 'ص/م',
-      hour: 'الساعة',
-      minute: 'الدقيقة',
-      second: 'الثانية',
-      timeZoneName: 'المنطقة الزمنية'
     },
     menu: {
       pending: 'جارٍ التحميل'

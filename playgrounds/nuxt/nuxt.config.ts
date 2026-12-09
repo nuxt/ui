@@ -26,7 +26,10 @@ export default defineNuxtConfig({
   experimental: {
     // `@nuxt/content` still imports Nitro helpers from `#imports`, which compat v5
     // no longer provides. Remove once nuxt/content#3889 is released.
-    nitroAutoImports: true
+    nitroAutoImports: true,
+    // Typed routes make `to` a union of 3 members per route, and the Link props pair `to` with `href`.
+    // From 106 routes on, TypeScript refuses that union (TS2590).
+    typedPages: false
   },
 
   compatibilityDate: '2024-07-09',
@@ -37,7 +40,6 @@ export default defineNuxtConfig({
         '@ai-sdk/vue',
         '@comark/vue',
         '@comark/vue/plugins/shiki',
-        '@internationalized/date',
         '@tanstack/charts',
         '@tanstack/charts/crosshair',
         '@tanstack/charts/mark/decorative',

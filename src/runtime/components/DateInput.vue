@@ -1,26 +1,16 @@
 <script lang="ts">
-import type { ComponentPublicInstance, VNode } from 'vue'
-import type { DateFieldRootProps, DateFieldRootEmits, DateRangeFieldRootProps, DateRangeFieldRootEmits, DateValue, SegmentPart } from 'reka-ui'
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { UseComponentIconsProps } from '../composables/useComponentIcons'
-import type { IconProps } from './Icon.vue'
-import type { ComponentConfig } from '../types/tv'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { DateInputOptions, DateInputState, DateInputValueChangeReason } from '@ui-sdk/vue/date-input'
 import theme from '../theme/date-input'
+import type { UseComponentIconsProps } from '../composables/useComponentIcons'
+import type { ComponentConfig } from '../types/tv'
 
 type DateInput = ComponentConfig<typeof theme, AppConfig, 'dateInput'>
 
-type _DateFieldRootProps = Omit<DateFieldRootProps, 'as' | 'asChild' | 'modelValue' | 'defaultValue' | 'dir'>
-type _RangeDateFieldRootProps = Omit<DateRangeFieldRootProps, 'as' | 'asChild' | 'modelValue' | 'defaultValue' | 'dir'>
-
-type InputDateDefaultValue<R extends boolean = false> = R extends true ? DateRangeFieldRootProps['defaultValue'] : DateFieldRootProps['defaultValue']
-type InputDateModelValue<R extends boolean = false> = (R extends true ? DateRangeFieldRootProps['modelValue'] : DateFieldRootProps['modelValue']) | undefined
-
-export interface DateInputProps<R extends boolean = false> extends UseComponentIconsProps, _DateFieldRootProps, _RangeDateFieldRootProps {
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
+export interface DateInputProps extends Omit<DateInputOptions, 'value' | 'defaultValue' | 'onValueChange'>, UseComponentIconsProps {
+  id?: string
   /**
    * @defaultValue 'primary'
    */
@@ -37,22 +27,17 @@ export interface DateInputProps<R extends boolean = false> extends UseComponentI
   highlight?: boolean
   autofocus?: boolean
   autofocusDelay?: number
-  /**
-   * The icon to use as a range separator.
-   * @defaultValue appConfig.ui.icons.minus
-   * @IconifyIcon
-   */
-  separatorIcon?: IconProps['name']
-  /** Whether or not a range of dates can be selected */
-  range?: R & boolean
-  defaultValue?: InputDateDefaultValue<R>
-  modelValue?: InputDateModelValue<R>
+  /** The value at first, when uncontrolled. A form reset returns to it. */
+  defaultValue?: string | null
+  /** The value: an ISO date like `'2026-11-02'`, with a time granularity a date and time like `'2026-11-02T14:30'`, or `null` while empty or partly typed. Can be bound with `v-model`. */
+  modelValue?: string | null
   class?: any
   ui?: DateInput['slots']
 }
 
-export interface DateInputEmits<R extends boolean = false> extends Omit<DateFieldRootEmits & DateRangeFieldRootEmits, 'update:modelValue'> {
-  'update:modelValue': [value: InputDateModelValue<R>]
+export interface DateInputEmits {
+  'update:modelValue': [value: string | null]
+  'valueChange': [value: string | null, details: ChangeDetails<DateInputValueChangeReason>]
   'change': [event: Event]
   'blur': [event: FocusEvent]
   'focus': [event: FocusEvent]
@@ -60,18 +45,16 @@ export interface DateInputEmits<R extends boolean = false> extends Omit<DateFiel
 
 export interface DateInputSlots {
   leading?(props: { ui: DateInput['ui'] }): VNode[]
-  default?(props: { ui: DateInput['ui'] }): VNode[]
+  default?(props: { ui: DateInput['ui'], state: DateInputState }): VNode[]
   trailing?(props: { ui: DateInput['ui'] }): VNode[]
-  separator?(props: { ui: DateInput['ui'] }): VNode[]
 }
 </script>
 
-<script setup lang="ts" generic="R extends boolean">
-import { computed, onMounted, onScopeDispose, ref } from 'vue'
+<script setup lang="ts">
+import { computed, onMounted, onScopeDispose } from 'vue'
+import { DateInput as DateInputRoot, DateInputSegment, createDateInputController } from '@ui-sdk/vue/date-input'
 import { useForwardProps } from '../composables/useForwardProps'
-import { DateFieldRoot, DateFieldInput, DateRangeFieldRoot, DateRangeFieldInput } from 'reka-ui'
-import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
@@ -81,33 +64,27 @@ import { getAvatarSize } from '../utils/size'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 
-const SingleDateField = { Root: DateFieldRoot, Input: DateFieldInput }
-const RangeDateField = { Root: DateRangeFieldRoot, Input: DateRangeFieldInput }
-
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<DateInputProps<R>>(), {
+const _props = withDefaults(defineProps<DateInputProps>(), {
   autofocusDelay: 0
 })
-const emits = defineEmits<DateInputEmits<R>>()
+const emits = defineEmits<DateInputEmits>()
 const slots = defineSlots<DateInputSlots>()
 
-const props = useComponentProps<DateInputProps<R>>('dateInput', _props, theme)
+const props = useComponentProps<DateInputProps>('dateInput', _props, theme)
 
-const { t } = useLocale()
-const appConfig = useThemeConfig() as DateInput['AppConfig']
+const { code } = useLocale()
 const overrides = useComponentOverrides((ui: DateInput['AppConfig']['ui']) => ui.dateInput)
 
-const rootProps = useForwardProps(reactiveOmit(props, 'id', 'name', 'range', 'modelValue', 'defaultValue', 'color', 'variant', 'size', 'highlight', 'disabled', 'autofocus', 'autofocusDelay', 'icon', 'avatar', 'leading', 'leadingIcon', 'trailing', 'trailingIcon', 'loading', 'loadingIcon', 'separatorIcon', 'class', 'ui'), emits)
-const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<DateInputProps<R>>(_props)
+const rootProps = useForwardProps(props, ['granularity', 'hourCycle', 'min', 'max', 'unavailable', 'readOnly', 'required', 'form', 'debug'])
+const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<DateInputProps>(_props)
 
-const { orientation, size: fieldGroupSize } = useFieldGroup<DateInputProps<R>>(_props)
+const { orientation, size: fieldGroupSize } = useFieldGroup<DateInputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
 
-const [DefineSegmentsTemplate, ReuseSegmentsTemplate] = createReusableTemplate<{
-  segments?: { part: SegmentPart, value: string }[]
-  type?: 'start' | 'end'
-}>()
+// The caller's controller or our own, exposed to set or focus the input from a template ref
+const controller = props.controller ?? createDateInputController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -132,27 +109,21 @@ const ui = computed(() => tv(theme, overrides.value)({
   fieldGroup: orientation.value
 }))
 
-const inputsRef = ref<ComponentPublicInstance[]>([])
+function onValueChange(value: string | null, details: ChangeDetails<DateInputValueChangeReason>) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
+    return
+  }
 
-function setInputRef(index: number, el: Element | ComponentPublicInstance | null) {
-  // @ts-expect-error - ComponentPublicInstance type mismatch in Nuxt module augmentation
-  inputsRef.value[index] = el
-}
+  emits('update:modelValue', value)
 
-// Literal segments are hidden from assistive technologies.
-function segmentLabel(part: SegmentPart) {
-  return part !== 'literal' ? t(`dateInput.${part}`) : undefined
-}
-
-function onUpdate(value: any) {
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
-
+  emits('change', new Event('change', { target: { value } }))
   emitFormChange()
   emitFormInput()
 }
 
+// Focus moves between the segments inside the box, so only entering or leaving it counts
 function onFocusOut(event: FocusEvent) {
   if (event.relatedTarget && (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)) {
     return
@@ -171,72 +142,48 @@ function onFocusIn(event: FocusEvent) {
   emitFormFocus()
 }
 
-function autoFocus() {
-  if (props.autofocus) {
-    inputsRef.value[0]?.$el?.focus()
-  }
-}
-
 let autofocusTimeoutId: ReturnType<typeof setTimeout> | undefined
 
 onMounted(() => {
   autofocusTimeoutId = setTimeout(() => {
-    autoFocus()
+    if (props.autofocus) {
+      controller.focus()
+    }
   }, props.autofocusDelay)
 })
 
 onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
-const DateField = computed(() => props.range ? RangeDateField : SingleDateField)
-
 defineExpose({
-  inputsRef
+  /** The controller of the input: `getValue()`, `setValue(value)`, `clear()` and `focus(segment?)`. */
+  controller
 })
 </script>
 
 <template>
-  <DefineSegmentsTemplate v-slot="{ segments, type }">
-    <DateField.Input
-      v-for="(segment, index) in segments"
-      :key="`${segment.part}-${index}`"
-      :ref="el => setInputRef(index, el)"
-      :type="type"
-      :part="segment.part"
-      data-slot="date-input-segment"
-      :class="ui.segment({ class: props.ui?.segment })"
-      :data-segment="segment.part"
-      :aria-label="segmentLabel(segment.part)"
-    >
-      {{ segment.value.trim() }}
-    </DateField.Input>
-  </DefineSegmentsTemplate>
-
-  <DateField.Root
+  <DateInputRoot
     :id="props.id"
-    v-slot="{ segments }"
-    data-slot="date-input"
+    v-slot="{ state }"
     v-bind="{ ...rootProps, ...$attrs }"
-    :model-value="(props.modelValue as DateValue)"
-    :default-value="(props.defaultValue as DateValue)"
+    :value="props.modelValue"
+    :default-value="props.defaultValue"
+    :locale="props.locale ?? code"
     :name="name"
     :disabled="disabled"
+    :controller="controller"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @update:model-value="onUpdate"
+    @value-change="onValueChange"
     @focusout="onFocusOut"
     @focusin="onFocusIn"
   >
-    <template v-if="Array.isArray(segments)">
-      <ReuseSegmentsTemplate :segments="segments" />
-    </template>
-    <template v-else>
-      <ReuseSegmentsTemplate :segments="segments.start" type="start" />
-      <slot name="separator" :ui="ui">
-        <UIcon :name="props.separatorIcon || appConfig.ui.icons.minus" data-slot="date-input-separator-icon" :class="ui.separatorIcon({ class: props.ui?.separatorIcon })" />
-      </slot>
-      <ReuseSegmentsTemplate :segments="segments.end" type="end" />
-    </template>
+    <DateInputSegment
+      v-for="segment in state.segments"
+      :key="segment.key"
+      :segment="segment"
+      :class="ui.segment({ class: props.ui?.segment })"
+    />
 
-    <slot :ui="ui" />
+    <slot :ui="ui" :state="state" />
 
     <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="date-input-leading" :class="ui.leading({ class: props.ui?.leading })">
       <slot name="leading" :ui="ui">
@@ -250,5 +197,5 @@ defineExpose({
         <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="date-input-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
       </slot>
     </span>
-  </DateField.Root>
+  </DateInputRoot>
 </template>

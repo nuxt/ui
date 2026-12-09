@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { CalendarDate } from '@internationalized/date'
 import theme from '#build/ui/date-input'
 
 const colors = Object.keys(theme.variants.color)
@@ -12,11 +11,8 @@ const attrs = reactive({
   size: [theme.defaultVariants.size]
 })
 
-const value = shallowRef(new CalendarDate(2022, 1, 10))
-const range = shallowRef({
-  start: new CalendarDate(2022, 1, 10),
-  end: new CalendarDate(2022, 1, 20)
-})
+const value = ref<string | null>('2022-01-10')
+const dateTime = ref<string | null>('2022-01-10T14:30')
 </script>
 
 <template>
@@ -28,9 +24,10 @@ const range = shallowRef({
 
   <Matrix v-slot="props" :attrs="attrs">
     <UDateInput v-model="value" autofocus v-bind="props" />
-    <UDateInput :default-value="new CalendarDate(2022, 1, 10)" v-bind="props" />
-    <UDateInput v-model="range" range v-bind="props" />
-    <UDateInput :default-value="{ start: new CalendarDate(2022, 1, 10), end: new CalendarDate(2022, 1, 20) }" range v-bind="props" />
+    <UDateInput default-value="2022-01-10" v-bind="props" />
+    <UDateInput v-model="dateTime" granularity="minute" v-bind="props" />
+    <UDateInput default-value="2022-01-10" max="2021-12-31" v-bind="props" />
+    <UDateInput default-value="2022-01-10" locale="de-DE" v-bind="props" />
     <UDateInput highlight v-bind="props" />
     <UDateInput disabled v-bind="props" />
     <UDateInput required v-bind="props" />

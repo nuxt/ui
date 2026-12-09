@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Time } from '@internationalized/date'
 import theme from '#build/ui/time-input'
 
 const colors = Object.keys(theme.variants.color)
@@ -12,11 +11,7 @@ const attrs = reactive({
   variant: [theme.defaultVariants.variant]
 })
 
-const value = shallowRef(new Time(12, 30))
-const range = shallowRef({
-  start: new Time(8, 0),
-  end: new Time(16, 30)
-})
+const value = ref<string | null>('12:30')
 </script>
 
 <template>
@@ -28,9 +23,9 @@ const range = shallowRef({
 
   <Matrix v-slot="props" :attrs="attrs">
     <UTimeInput v-model="value" autofocus v-bind="props" />
-    <UTimeInput :default-value="new Time(12, 30)" v-bind="props" />
-    <UTimeInput v-model="range" range v-bind="props" />
-    <UTimeInput :default-value="{ start: new Time(8, 0), end: new Time(16, 30) }" range v-bind="props" />
+    <UTimeInput default-value="12:30" v-bind="props" />
+    <UTimeInput default-value="12:30:15" granularity="second" v-bind="props" />
+    <UTimeInput default-value="12:30" max="12:00" v-bind="props" />
     <UTimeInput highlight v-bind="props" />
     <UTimeInput disabled v-bind="props" />
     <UTimeInput required v-bind="props" />

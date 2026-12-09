@@ -35,7 +35,6 @@ export default defineLocale<Messages>({
       pending: 'טוען'
     },
     calendar: {
-      label: 'תאריך האירוע',
       monthPicker: 'בורר חודש',
       nextMonth: 'החודש הבא',
       nextYear: 'השנה הבאה',
@@ -148,17 +147,10 @@ export default defineLocale<Messages>({
       close: 'סגור תפריט',
       open: 'פתח תפריט'
     },
-    dateInput: {
-      day: 'יום',
-      dayPeriod: 'לפנה״צ/אחה״צ',
-      empty: 'ריק',
-      era: 'תקופה',
-      hour: 'שעה',
-      minute: 'דקה',
-      month: 'חודש',
-      second: 'שנייה',
-      timeZoneName: 'אזור זמן',
-      year: 'שנה'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'ניקוי',
@@ -183,13 +175,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'דירוג {value} מתוך {length}'
-    },
-    timeInput: {
-      dayPeriod: 'לפנה״צ/אחה״צ',
-      hour: 'שעה',
-      minute: 'דקה',
-      second: 'שנייה',
-      timeZoneName: 'אזור זמן'
     },
     menu: {
       pending: 'טוען'

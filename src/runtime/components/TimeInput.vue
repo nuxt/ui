@@ -1,31 +1,16 @@
 <script lang="ts">
-import type { ComponentPublicInstance, VNode } from 'vue'
-import type { TimeFieldRootEmits, TimeFieldRootProps, TimeRangeFieldRootEmits, TimeRangeFieldRootProps, TimeValue, SegmentPart } from 'reka-ui'
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { TimeInputOptions, TimeInputState, TimeInputValueChangeReason } from '@ui-sdk/vue/time-input'
 import theme from '../theme/time-input'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
-import type { IconProps } from './Icon.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type TimeInput = ComponentConfig<typeof theme, AppConfig, 'timeInput'>
 
-type InputTimeDefaultValue<R extends boolean = false> = R extends true
-  ? TimeRangeFieldRootProps['defaultValue']
-  : TimeFieldRootProps['defaultValue']
-
-type InputTimeModelValue<R extends boolean = false> = (R extends true
-  ? TimeRangeFieldRootProps['modelValue']
-  : TimeFieldRootProps['modelValue']) | undefined
-
-type _TimeFieldRootProps = Omit<TimeFieldRootProps, 'as' | 'asChild' | 'modelValue' | 'defaultValue' | 'dir'>
-type _TimeRangeFieldRootProps = Omit<TimeRangeFieldRootProps, 'as' | 'asChild' | 'modelValue' | 'defaultValue' | 'dir'>
-
-export interface TimeInputProps<R extends boolean = false> extends UseComponentIconsProps, _TimeFieldRootProps, _TimeRangeFieldRootProps {
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
+export interface TimeInputProps extends Omit<TimeInputOptions, 'value' | 'defaultValue' | 'onValueChange'>, UseComponentIconsProps {
+  id?: string
   /**
    * @defaultValue 'primary'
    */
@@ -42,27 +27,17 @@ export interface TimeInputProps<R extends boolean = false> extends UseComponentI
   highlight?: boolean
   autofocus?: boolean
   autofocusDelay?: number
-  /**
-   * The icon to use as a range separator.
-   * @defaultValue appConfig.ui.icons.minus
-   * @IconifyIcon
-   */
-  separatorIcon?: IconProps['name']
-  /**
-   * Enable time range selection.
-   * @defaultValue false
-   */
-  range?: R & boolean
-  /** The value of the input when initially rendered. Use when you do not need to control the state of the input. */
-  defaultValue?: InputTimeDefaultValue<R>
-  /** The controlled value of the input. Can be bind as `v-model`. */
-  modelValue?: InputTimeModelValue<R>
+  /** The value at first, when uncontrolled. A form reset returns to it. */
+  defaultValue?: string | null
+  /** The value: a time of day like `'14:30'`, with seconds `'14:30:15'`, or `null` while empty or partly typed. Can be bound with `v-model`. */
+  modelValue?: string | null
   class?: any
   ui?: TimeInput['slots']
 }
 
-export interface TimeInputEmits<R extends boolean = false> extends Omit<TimeFieldRootEmits & TimeRangeFieldRootEmits, 'update:modelValue'> {
-  'update:modelValue': [value: InputTimeModelValue<R>]
+export interface TimeInputEmits {
+  'update:modelValue': [value: string | null]
+  'valueChange': [value: string | null, details: ChangeDetails<TimeInputValueChangeReason>]
   'change': [event: Event]
   'blur': [event: FocusEvent]
   'focus': [event: FocusEvent]
@@ -70,18 +45,16 @@ export interface TimeInputEmits<R extends boolean = false> extends Omit<TimeFiel
 
 export interface TimeInputSlots {
   leading?(props: { ui: TimeInput['ui'] }): VNode[]
-  default?(props: { ui: TimeInput['ui'] }): VNode[]
+  default?(props: { ui: TimeInput['ui'], state: TimeInputState }): VNode[]
   trailing?(props: { ui: TimeInput['ui'] }): VNode[]
-  separator?(props: { ui: TimeInput['ui'] }): VNode[]
 }
 </script>
 
-<script setup lang="ts" generic="R extends boolean">
-import { computed, onMounted, onScopeDispose, ref } from 'vue'
+<script setup lang="ts">
+import { computed, onMounted, onScopeDispose } from 'vue'
+import { TimeInput as TimeInputRoot, TimeInputSegment, createTimeInputController } from '@ui-sdk/vue/time-input'
 import { useForwardProps } from '../composables/useForwardProps'
-import { TimeFieldRoot, TimeFieldInput, TimeRangeFieldRoot, TimeRangeFieldInput } from 'reka-ui'
-import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
@@ -91,29 +64,27 @@ import { getAvatarSize } from '../utils/size'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 
-const SingleTimeField = { Root: TimeFieldRoot, Input: TimeFieldInput }
-const RangeTimeField = { Root: TimeRangeFieldRoot, Input: TimeRangeFieldInput }
-
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<TimeInputProps<R>>(), {
+const _props = withDefaults(defineProps<TimeInputProps>(), {
   autofocusDelay: 0
 })
-const emits = defineEmits<TimeInputEmits<R>>()
+const emits = defineEmits<TimeInputEmits>()
 const slots = defineSlots<TimeInputSlots>()
 
-const props = useComponentProps<TimeInputProps<R>>('timeInput', _props, theme)
+const props = useComponentProps<TimeInputProps>('timeInput', _props, theme)
 
-const { t } = useLocale()
-const appConfig = useThemeConfig() as TimeInput['AppConfig']
+const { code } = useLocale()
 const overrides = useComponentOverrides((ui: TimeInput['AppConfig']['ui']) => ui.timeInput)
 
-const rootProps = useForwardProps(reactiveOmit(props, 'id', 'name', 'range', 'modelValue', 'defaultValue', 'color', 'variant', 'size', 'highlight', 'disabled', 'autofocus', 'autofocusDelay', 'icon', 'avatar', 'leading', 'leadingIcon', 'trailing', 'trailingIcon', 'loading', 'loadingIcon', 'separatorIcon', 'class', 'ui'), emits)
+const rootProps = useForwardProps(props, ['granularity', 'hourCycle', 'min', 'max', 'readOnly', 'required', 'form', 'debug'])
+const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<TimeInputProps>(_props)
 
-const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, color: formFieldColor, size: formFieldSize, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<TimeInputProps<R>>(_props)
-
-const { orientation, size: fieldGroupSize } = useFieldGroup<TimeInputProps<R>>(_props)
+const { orientation, size: fieldGroupSize } = useFieldGroup<TimeInputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
+
+// The caller's controller or our own, exposed to set or focus the input from a template ref
+const controller = props.controller ?? createTimeInputController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -131,41 +102,28 @@ const ui = computed(() => tv(theme, overrides.value)({
   color: color.value,
   variant: props.variant,
   size: size.value,
-  loading: props.loading,
   highlight: highlight.value,
+  loading: props.loading,
   leading: isLeading.value || !!props.avatar || !!slots.leading,
   trailing: isTrailing.value || !!slots.trailing,
   fieldGroup: orientation.value
 }))
 
-const [DefineSegmentsTemplate, ReuseSegmentsTemplate] = createReusableTemplate<{
-  segments?: { part: SegmentPart, value: string }[]
-  type?: 'start' | 'end'
-}>()
+function onValueChange(value: string | null, details: ChangeDetails<TimeInputValueChangeReason>) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
+    return
+  }
 
-const inputsRef = ref<ComponentPublicInstance[]>([])
+  emits('update:modelValue', value)
 
-const TimeField = computed(() => props.range ? RangeTimeField : SingleTimeField)
-
-function setInputRef(index: number, el: Element | ComponentPublicInstance | null) {
-  // @ts-expect-error - ComponentPublicInstance type mismatch in Nuxt module augmentation
-  inputsRef.value[index] = el
-}
-
-// Literal segments are hidden from assistive technologies.
-function segmentLabel(part: SegmentPart) {
-  return part !== 'literal' ? t(`timeInput.${part}`) : undefined
-}
-
-function onUpdate(value: any) {
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
-
+  emits('change', new Event('change', { target: { value } }))
   emitFormChange()
   emitFormInput()
 }
 
+// Focus moves between the segments inside the box, so only entering or leaving it counts
 function onFocusOut(event: FocusEvent) {
   if (event.relatedTarget && (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)) {
     return
@@ -184,70 +142,48 @@ function onFocusIn(event: FocusEvent) {
   emitFormFocus()
 }
 
-function autoFocus() {
-  if (props.autofocus) {
-    inputsRef.value[0]?.$el?.focus()
-  }
-}
-
 let autofocusTimeoutId: ReturnType<typeof setTimeout> | undefined
 
 onMounted(() => {
   autofocusTimeoutId = setTimeout(() => {
-    autoFocus()
+    if (props.autofocus) {
+      controller.focus()
+    }
   }, props.autofocusDelay)
 })
 
 onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
 defineExpose({
-  inputsRef
+  /** The controller of the input: `getValue()`, `setValue(value)`, `clear()` and `focus(segment?)`. */
+  controller
 })
 </script>
 
 <template>
-  <DefineSegmentsTemplate v-slot="{ segments, type }">
-    <TimeField.Input
-      v-for="(segment, index) in segments"
-      :key="`${segment.part}-${index}`"
-      :ref="el => setInputRef(index, el)"
-      :type="type"
-      :part="segment.part"
-      data-slot="time-input-segment"
-      :class="ui.segment({ class: props.ui?.segment })"
-      :data-segment="segment.part"
-      :aria-label="segmentLabel(segment.part)"
-    >
-      {{ segment.value.trim() }}
-    </TimeField.Input>
-  </DefineSegmentsTemplate>
-
-  <TimeField.Root
+  <TimeInputRoot
     :id="props.id"
-    v-slot="{ segments }"
-    data-slot="time-input"
+    v-slot="{ state }"
     v-bind="{ ...rootProps, ...$attrs }"
+    :value="props.modelValue"
+    :default-value="props.defaultValue"
+    :locale="props.locale ?? code"
     :name="name"
     :disabled="disabled"
-    :model-value="(props.modelValue as TimeValue)"
-    :default-value="(props.defaultValue as TimeValue)"
+    :controller="controller"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @update:model-value="onUpdate"
+    @value-change="onValueChange"
     @focusout="onFocusOut"
     @focusin="onFocusIn"
   >
-    <template v-if="Array.isArray(segments)">
-      <ReuseSegmentsTemplate :segments="segments" />
-    </template>
-    <template v-else>
-      <ReuseSegmentsTemplate :segments="segments.start" type="start" />
-      <slot name="separator" :ui="ui">
-        <UIcon :name="props.separatorIcon || appConfig.ui.icons.minus" data-slot="time-input-separator-icon" :class="ui.separatorIcon({ class: props.ui?.separatorIcon })" />
-      </slot>
-      <ReuseSegmentsTemplate :segments="segments.end" type="end" />
-    </template>
+    <TimeInputSegment
+      v-for="segment in state.segments"
+      :key="segment.key"
+      :segment="segment"
+      :class="ui.segment({ class: props.ui?.segment })"
+    />
 
-    <slot :ui="ui" />
+    <slot :ui="ui" :state="state" />
 
     <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="time-input-leading" :class="ui.leading({ class: props.ui?.leading })">
       <slot name="leading" :ui="ui">
@@ -261,5 +197,5 @@ defineExpose({
         <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="time-input-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
       </slot>
     </span>
-  </TimeField.Root>
+  </TimeInputRoot>
 </template>

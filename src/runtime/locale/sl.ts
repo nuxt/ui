@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Nalaganje'
     },
     calendar: {
-      label: 'Datum dogodka',
       monthPicker: 'Izbira meseca',
       nextMonth: 'Naslednji mesec',
       nextYear: 'Naslednje leto',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Zapri meni',
       open: 'Odpri meni'
     },
-    dateInput: {
-      day: 'dan',
-      dayPeriod: 'AM/PM',
-      empty: 'Prazno',
-      era: 'doba',
-      hour: 'ura',
-      minute: 'minuta',
-      month: 'mesec',
-      second: 'sekunda',
-      timeZoneName: 'časovni pas',
-      year: 'leto'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Počisti',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Oceni z {value} od {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'ura',
-      minute: 'minuta',
-      second: 'sekunda',
-      timeZoneName: 'časovni pas'
     },
     menu: {
       pending: 'Nalaganje'

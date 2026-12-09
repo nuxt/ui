@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { CalendarDate } from '@internationalized/date'
-
 // Pinned rather than today(): the tile renders on the server too, and a live
 // date risks a hydration mismatch across timezones. The dashboard view pins
 // its dates the same way.
-const modelValue = shallowRef(new CalendarDate(2026, 7, 6))
+const modelValue = ref<string | null>('2026-07-06')
 </script>
 
 <template>

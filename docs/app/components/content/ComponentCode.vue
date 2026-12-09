@@ -3,7 +3,6 @@
 import json5 from 'json5'
 import { upperFirst, camelCase, kebabCase } from 'scule'
 import { hash } from 'ohash'
-import { CalendarDate, Time } from '@internationalized/date'
 import * as theme from '#build/ui'
 import { get, set } from '#ui/utils'
 
@@ -18,51 +17,7 @@ interface Cast {
   imports: CastImport[]
 }
 
-type CastDateValue = [number, number, number]
-type CastTimeValue = [number, number, number]
-type CastTimeRangeValue = { start: CastTimeValue, end: CastTimeValue }
-
-const castMap: Record<string, Cast> = {
-  'DateValue': {
-    get: (args: CastDateValue) => new CalendarDate(...args),
-    template: (value: CalendarDate) => {
-      return value ? `new CalendarDate(${value.year}, ${value.month}, ${value.day})` : 'null'
-    },
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
-  },
-  'DateValue[]': {
-    get: (args: CastDateValue[]) => args.map(date => new CalendarDate(...date)),
-    template: (value: CalendarDate[]) => {
-      return value ? `[${value.map(date => `new CalendarDate(${date.year}, ${date.month}, ${date.day})`).join(', ')}]` : '[]'
-    },
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
-  },
-  'DateRange': {
-    get: (args: { start: CastDateValue, end: CastDateValue }) => ({ start: new CalendarDate(...args.start), end: new CalendarDate(...args.end) }),
-    template: (value: { start: CalendarDate, end: CalendarDate }) => {
-      if (!value.start || !value.end) {
-        return `{ start: null, end: null }`
-      }
-
-      return `{ start: new CalendarDate(${value.start.year}, ${value.start.month}, ${value.start.day}), end: new CalendarDate(${value.end.year}, ${value.end.month}, ${value.end.day}) }`
-    },
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
-  },
-  'TimeValue': {
-    get: (args: CastTimeValue) => new Time(...args),
-    template: (value: Time) => {
-      return value ? `new Time(${value.hour}, ${value.minute}, ${value.second})` : 'null'
-    },
-    imports: [{ name: 'Time', from: '@internationalized/date' }]
-  },
-  'TimeRangeValue': {
-    get: (args: CastTimeRangeValue) => ({ start: new Time(...args.start), end: new Time(...args.end) }),
-    template: (value: { start: Time, end: Time }) => {
-      return value ? `{ start: new Time(${value.start.hour}, ${value.start.minute}, ${value.start.second}), end: new Time(${value.end.hour}, ${value.end.minute}, ${value.end.second}) }` : 'null'
-    },
-    imports: [{ name: 'Time', from: '@internationalized/date' }]
-  }
-}
+const castMap: Record<string, Cast> = {}
 
 const props = defineProps<{
   prose?: boolean

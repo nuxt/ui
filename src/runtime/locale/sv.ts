@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Laddar'
     },
     calendar: {
-      label: 'Händelsedatum',
       monthPicker: 'Månadsväljare',
       nextMonth: 'Nästa månad',
       nextYear: 'Nästa år',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Stäng menyn',
       open: 'Öppna menyn'
     },
-    dateInput: {
-      day: 'dag',
-      dayPeriod: 'fm/em',
-      empty: 'Tom',
-      era: 'era',
-      hour: 'timme',
-      minute: 'minut',
-      month: 'månad',
-      second: 'sekund',
-      timeZoneName: 'tidszon',
-      year: 'år'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Rensa',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Betygsätt {value} av {length}'
-    },
-    timeInput: {
-      dayPeriod: 'fm/em',
-      hour: 'timme',
-      minute: 'minut',
-      second: 'sekund',
-      timeZoneName: 'tidszon'
     },
     menu: {
       pending: 'Laddar'

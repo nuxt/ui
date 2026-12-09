@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: '로딩 중'
     },
     calendar: {
-      label: '이벤트 날짜',
       monthPicker: '월 선택',
       nextMonth: '다음 달',
       nextYear: '다음 해',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: '메뉴 닫기',
       open: '메뉴 열기'
     },
-    dateInput: {
-      day: '일',
-      dayPeriod: '오전/오후',
-      empty: '비어 있음',
-      era: '연호',
-      hour: '시',
-      minute: '분',
-      month: '월',
-      second: '초',
-      timeZoneName: '시간대',
-      year: '연도'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: '지우기',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length}점 중 {value}점으로 평가'
-    },
-    timeInput: {
-      dayPeriod: '오전/오후',
-      hour: '시',
-      minute: '분',
-      second: '초',
-      timeZoneName: '시간대'
     },
     menu: {
       pending: '로딩 중'

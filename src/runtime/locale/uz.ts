@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Yuklanmoqda'
     },
     calendar: {
-      label: 'Tadbir sanasi',
       monthPicker: 'Oy tanlash',
       nextMonth: 'Keyingi oy',
       nextYear: 'Keyingi yil',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Menyuni yopish',
       open: 'Menyuni ochish'
     },
-    dateInput: {
-      day: 'kun',
-      dayPeriod: 'AM/PM',
-      empty: 'Boʻsh',
-      era: 'era',
-      hour: 'soat',
-      minute: 'daqiqa',
-      month: 'oy',
-      second: 'soniya',
-      timeZoneName: 'vaqt mintaqasi',
-      year: 'yil'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Tozalash',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length} balldan {value} baho qoʻyish'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'soat',
-      minute: 'daqiqa',
-      second: 'soniya',
-      timeZoneName: 'vaqt mintaqasi'
     },
     menu: {
       pending: 'Yuklanmoqda'

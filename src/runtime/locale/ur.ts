@@ -35,7 +35,6 @@ export default defineLocale<Messages>({
       pending: 'لوڈ ہو رہا ہے'
     },
     calendar: {
-      label: 'تقریب کی تاریخ',
       monthPicker: 'مہینے کا انتخاب',
       nextMonth: 'اگلا مہینہ',
       nextYear: 'اگلا سال',
@@ -148,17 +147,10 @@ export default defineLocale<Messages>({
       close: 'مینو بند کریں',
       open: 'مینو کھولیں'
     },
-    dateInput: {
-      day: 'دن',
-      dayPeriod: 'AM/PM',
-      empty: 'خالی',
-      era: 'دور',
-      hour: 'گھنٹہ',
-      minute: 'منٹ',
-      month: 'مہینہ',
-      second: 'سیکنڈ',
-      timeZoneName: 'ٹائم زون',
-      year: 'سال'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'صاف کریں',
@@ -183,13 +175,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length} میں سے {value} کی درجہ بندی کریں'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'گھنٹہ',
-      minute: 'منٹ',
-      second: 'سیکنڈ',
-      timeZoneName: 'ٹائم زون'
     },
     menu: {
       pending: 'لوڈ ہو رہا ہے'

@@ -26,7 +26,6 @@ catalog:
   "@iconify-json/simple-icons": ^1.2.104
   "@iconify-json/vscode-icons": ^1.2.101
   "@iconify/vue": ^5.0.5
-  "@internationalized/date": ^3.12.4
   "@internationalized/number": ^3.6.9
   "@nuxt/content": ^3.17.0
   "@nuxt/eslint-config": ^1.17.0

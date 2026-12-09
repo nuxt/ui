@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Se încarcă'
     },
     calendar: {
-      label: 'Data evenimentului',
       monthPicker: 'Selector de lună',
       nextMonth: 'Luna următoare',
       nextYear: 'Anul următor',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Închide meniul',
       open: 'Deschide meniul'
     },
-    dateInput: {
-      day: 'zi',
-      dayPeriod: 'AM/PM',
-      empty: 'Gol',
-      era: 'eră',
-      hour: 'oră',
-      minute: 'minut',
-      month: 'lună',
-      second: 'secundă',
-      timeZoneName: 'fus orar',
-      year: 'an'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Șterge',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Evaluează cu {value} din {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'oră',
-      minute: 'minut',
-      second: 'secundă',
-      timeZoneName: 'fus orar'
     },
     menu: {
       pending: 'Se încarcă'

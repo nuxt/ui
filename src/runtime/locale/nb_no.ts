@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Laster inn'
     },
     calendar: {
-      label: 'Hendelsesdato',
       monthPicker: 'Månedsvelger',
       nextMonth: 'Neste måned',
       nextYear: 'Neste år',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Lukk meny',
       open: 'Åpne meny'
     },
-    dateInput: {
-      day: 'dag',
-      dayPeriod: 'AM/PM',
-      empty: 'Tom',
-      era: 'tidsalder',
-      hour: 'time',
-      minute: 'minutt',
-      month: 'måned',
-      second: 'sekund',
-      timeZoneName: 'tidssone',
-      year: 'år'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Tøm',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Gi {value} av {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'time',
-      minute: 'minutt',
-      second: 'sekund',
-      timeZoneName: 'tidssone'
     },
     menu: {
       pending: 'Laster inn'

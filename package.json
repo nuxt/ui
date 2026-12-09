@@ -173,6 +173,22 @@
     "./locale": {
       "types": "./dist/runtime/locale/index.d.ts",
       "import": "./dist/runtime/locale/index.js"
+    },
+    "./calendar": {
+      "types": "./dist/runtime/parts/calendar.d.ts",
+      "import": "./dist/runtime/parts/calendar.js"
+    },
+    "./date-input": {
+      "types": "./dist/runtime/parts/date-input.d.ts",
+      "import": "./dist/runtime/parts/date-input.js"
+    },
+    "./date-picker": {
+      "types": "./dist/runtime/parts/date-picker.d.ts",
+      "import": "./dist/runtime/parts/date-picker.js"
+    },
+    "./time-input": {
+      "types": "./dist/runtime/parts/time-input.d.ts",
+      "import": "./dist/runtime/parts/time-input.js"
     }
   },
   "typesVersions": {
@@ -299,6 +315,18 @@
       ],
       "locale": [
         "./dist/runtime/locale/index.d.ts"
+      ],
+      "calendar": [
+        "./dist/runtime/parts/calendar.d.ts"
+      ],
+      "date-input": [
+        "./dist/runtime/parts/date-input.d.ts"
+      ],
+      "date-picker": [
+        "./dist/runtime/parts/date-picker.d.ts"
+      ],
+      "time-input": [
+        "./dist/runtime/parts/time-input.d.ts"
       ]
     }
   },
@@ -344,7 +372,6 @@
   "dependencies": {
     "@floating-ui/dom": "catalog:",
     "@iconify/vue": "catalog:",
-    "@internationalized/date": "catalog:",
     "@internationalized/number": "catalog:",
     "@nuxt/fonts": "catalog:",
     "@nuxt/icon": "catalog:",
@@ -421,7 +448,6 @@
   },
   "peerDependencies": {
     "@inertiajs/vue3": "^2.0.7 || ^3",
-    "@internationalized/date": "^3",
     "@internationalized/number": "^3",
     "@nuxt/content": "^3",
     "@tanstack/charts": "^1",
@@ -456,9 +482,6 @@
   },
   "peerDependenciesMeta": {
     "@inertiajs/vue3": {
-      "optional": true
-    },
-    "@internationalized/date": {
       "optional": true
     },
     "@internationalized/number": {

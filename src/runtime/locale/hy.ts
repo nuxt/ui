@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Բեռնում'
     },
     calendar: {
-      label: 'Իրադարձության ամսաթիվ',
       monthPicker: 'Ամսի ընտրիչ',
       nextMonth: 'Հաջորդ ամիս',
       nextYear: 'Հաջորդ տարի',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Փակել ընտրացանկը',
       open: 'Բացել ընտրացանկը'
     },
-    dateInput: {
-      day: 'օր',
-      dayPeriod: 'AM/PM',
-      empty: 'Դատարկ',
-      era: 'դարաշրջան',
-      hour: 'ժամ',
-      minute: 'րոպե',
-      month: 'ամիս',
-      second: 'վայրկյան',
-      timeZoneName: 'ժամային գոտի',
-      year: 'տարի'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Մաքրել',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Գնահատել {value}՝ {length}-ից'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'ժամ',
-      minute: 'րոպե',
-      second: 'վայրկյան',
-      timeZoneName: 'ժամային գոտի'
     },
     menu: {
       pending: 'Բեռնում'

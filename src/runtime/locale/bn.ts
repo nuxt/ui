@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'লোড হচ্ছে'
     },
     calendar: {
-      label: 'ইভেন্টের তারিখ',
       monthPicker: 'মাস নির্বাচক',
       nextMonth: 'পরবর্তী মাস',
       nextYear: 'পরবর্তী বছর',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'মেনু বন্ধ করুন',
       open: 'মেনু খুলুন'
     },
-    dateInput: {
-      day: 'দিন',
-      dayPeriod: 'AM/PM',
-      empty: 'খালি',
-      era: 'যুগ',
-      hour: 'ঘণ্টা',
-      minute: 'মিনিট',
-      month: 'মাস',
-      second: 'সেকেন্ড',
-      timeZoneName: 'সময় অঞ্চল',
-      year: 'বছর'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'মুছুন',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length}-এর মধ্যে {value} রেটিং দিন'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'ঘণ্টা',
-      minute: 'মিনিট',
-      second: 'সেকেন্ড',
-      timeZoneName: 'সময় অঞ্চল'
     },
     menu: {
       pending: 'লোড হচ্ছে'

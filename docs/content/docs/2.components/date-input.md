@@ -1,15 +1,16 @@
 ---
 title: DateInput
-description: 'An input component for date selection.'
+description: 'An input to type a date one part at a time, in the order of the locale.'
 category: form
 keywords:
+  - date field
   - date picker
   - datepicker
   - calendar input
 links:
-  - label: DateField
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/date-field
+  - label: DateInput
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/date-input
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/DateInput.vue
@@ -17,18 +18,16 @@ links:
 
 ## Usage
 
-Use the `v-model` directive to control the selected date.
+Use the `v-model` directive to control the date. It is an ISO string like `'2022-02-03'`, and `null` until every part holds something, so you only see whole dates.
 
 ::component-code
 ---
-cast:
-  modelValue: DateValue
 ignore:
   - modelValue
 external:
   - modelValue
 props:
-  modelValue: [2022, 2, 3]
+  modelValue: '2022-02-03'
 ---
 ::
 
@@ -36,50 +35,55 @@ Use the `default-value` prop to set the initial value when you do not need to co
 
 ::component-code
 ---
-cast:
-  defaultValue: DateValue
 ignore:
   - defaultValue
-external:
-  - defaultValue
 props:
-  defaultValue: [2022, 2, 6]
+  defaultValue: '2022-02-06'
 ---
 ::
 
-::framework-only
-#nuxt
-:::note{to="/docs/getting-started/integrations/i18n/nuxt#locale"}
-This component uses the `@internationalized/date` package for locale-aware formatting. The date format is determined by the locale set with `provideLocale`.
-:::
+Each part is a small input. Type digits and it moves on to the next one, or press :kbd{value="ArrowUp"} and :kbd{value="ArrowDown"} to step it. A whole date can be pasted in any part.
 
-#vue
-:::note{to="/docs/getting-started/integrations/i18n/vue#locale"}
-This component uses the `@internationalized/date` package for locale-aware formatting. The date format is determined by the locale set with `provideLocale`.
-:::
-::
+### Locale
 
-### Range
-
-Use the `range` prop to select a range of dates.
+The order of the parts, their separators and the clock follow the locale set with [`provideLocale`](/docs/getting-started/integrations/i18n/nuxt#locale). Use the `locale` prop to show another one.
 
 ::component-code
 ---
-prettier: true
-cast:
-  modelValue: DateRange
 ignore:
-  - range
-  - modelValue.start
-  - modelValue.end
-external:
-  - modelValue
+  - defaultValue
 props:
-  range: true
-  modelValue:
-    start: [2022, 2, 3]
-    end: [2022, 2, 20]
+  defaultValue: '2022-02-06'
+  locale: 'de-DE'
 ---
+::
+
+::note
+Dates are always Gregorian, with the digits 0 to 9, so the value means the same date everywhere.
+::
+
+### Granularity
+
+Use the `granularity` prop to add the time, down to the `hour`, the `minute` or the `second`. The value becomes a local date and time like `'2022-02-06T14:30'`. Use the `hour-cycle` prop to force a 12 or 24 hour clock.
+
+::component-code
+---
+ignore:
+  - defaultValue
+items:
+  granularity:
+    - day
+    - hour
+    - minute
+    - second
+props:
+  granularity: minute
+  defaultValue: '2022-02-06T14:30'
+---
+::
+
+::tip{to="/docs/components/time-input"}
+Use the TimeInput component for a time alone.
 ::
 
 ### Color
@@ -131,32 +135,6 @@ props:
 Use the `leading` and `trailing` props to set the icon position or the `leading-icon` and `trailing-icon` props to set a different icon for each position.
 ::
 
-### Separator Icon
-
-Use the `separator-icon` prop to change the [Icon](/docs/components/icon) of the range separator. Defaults to `i-lucide-minus`.
-
-::component-code
----
-ignore:
-  - range
-props:
-  range: true
-  separatorIcon: 'i-lucide-arrow-right'
----
-::
-
-::framework-only
-#nuxt
-:::tip{to="/docs/getting-started/integrations/icons/nuxt#theme"}
-You can customize this icon globally in your `app.config.ts` under `ui.icons.minus` key.
-:::
-
-#vue
-:::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.minus` key.
-:::
-::
-
 ### Avatar
 
 Use the `avatar` prop to show an [Avatar](/docs/components/avatar) inside the DateInput.
@@ -186,21 +164,25 @@ props:
 ---
 ::
 
-## Examples
+### Read-only
 
-### With unavailable dates
+Use the `read-only` prop to let the date take focus and submit without being changed.
 
-Use the `is-date-unavailable` prop with a function to mark specific dates as unavailable.
-
-::component-example
+::component-code
 ---
-name: 'date-input-unavailable-dates-example'
+ignore:
+  - defaultValue
+props:
+  readOnly: true
+  defaultValue: '2022-02-06'
 ---
 ::
 
+## Examples
+
 ### With min/max dates
 
-Use the `min-value` and `max-value` props to limit the dates.
+Use the `min` and `max` props to limit the dates. A date outside of them is invalid: the input sets `data-invalid` and its form won't submit.
 
 ::component-example
 ---
@@ -208,25 +190,49 @@ name: 'date-input-min-max-dates-example'
 ---
 ::
 
+### With unavailable dates
+
+Use the `unavailable` prop to mark dates that can't be chosen. It takes the same matchers as the [Calendar](/docs/components/calendar#with-unavailable-dates): ISO dates, `{ from, to }`, `{ weekday: [0, 6] }`, a function or a list of these.
+
+::component-example
+---
+name: 'date-input-unavailable-dates-example'
+---
+::
+
+### With a controller
+
+Every DateInput has a controller, exposed through a template ref. `setValue()` sets the date, `clear()` empties every part and `focus()` focuses a part by its unit, like `'year'`.
+
+::component-example
+---
+name: 'date-input-controller-example'
+---
+::
+
+::tip
+You can also pass your own `createDateInputController()` to the `controller` prop, to share it.
+::
+
 ### As a date picker
 
-Use a [Calendar](/docs/components/calendar) and a [Popover](/docs/components/popover) component to create a date picker.
+Use the [DatePicker](/docs/components/date-picker) component to pick the date from a calendar too, or a range of dates.
+
+## Parts
+
+To arrange the DOM yourself, import the parts from `@nuxt/ui/date-input`. Each one comes with the classes of the DateInput theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/date-input) of the same name.
 
 ::component-example
 ---
-name: 'date-input-date-picker-example'
+name: 'date-input-parts-example'
 ---
 ::
 
-### As a date range picker
-
-Use a [Calendar](/docs/components/calendar) and a [Popover](/docs/components/popover) component to create a date range picker.
-
-::component-example
----
-name: 'date-input-date-range-picker-example'
----
-::
+| Part | Renders |
+| ---- | ---- |
+| `DateInput`{lang="ts-type"} | The box, a `div` with the hidden input the value submits with. Takes the variants of the theme, `ui` and `class`. Its default slot gets the `state` and its `segments`. |
+| `DateInputSegment`{lang="ts-type"} | A part of the date, from its `segment`: an `input` you type in, or a `span` for the text between them. |
+| `DateInputLeading`{lang="ts-type"}, `DateInputTrailing`{lang="ts-type"} | A `span` at the start or the end of the box. |
 
 ## API
 
@@ -241,6 +247,16 @@ name: 'date-input-date-range-picker-example'
 ### Emits
 
 :component-emits
+
+The `value-change` event runs before `update:modelValue`. It receives the new value and its `details`: the `reason`, like `input-change`, `step-key`, `paste`, `reset` or `imperative`, the DOM `event` and a `cancel()` function that keeps the date as it was.
+
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `DateInputController`{lang="ts-type"}, with `getValue()`, `setValue(value)`, `clear()` and `focus(segment?)` |
 
 ## Theme
 

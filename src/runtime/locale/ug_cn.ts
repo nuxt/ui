@@ -35,7 +35,6 @@ export default defineLocale<Messages>({
       pending: 'يۈكلىنىۋاتىدۇ'
     },
     calendar: {
-      label: 'پائالىيەت چېسلاسى',
       monthPicker: 'ئاي تاللىغۇچ',
       nextMonth: 'كېلەر ئاي',
       nextYear: 'كېلەر يىل',
@@ -148,17 +147,10 @@ export default defineLocale<Messages>({
       close: 'تاقاش',
       open: 'ئېچىش'
     },
-    dateInput: {
-      day: 'كۈن',
-      dayPeriod: 'AM/PM',
-      empty: 'بوش',
-      era: 'دەۋر',
-      hour: 'سائەت',
-      minute: 'مىنۇت',
-      month: 'ئاي',
-      second: 'سېكۇنت',
-      timeZoneName: 'ۋاقىت رايونى',
-      year: 'يىل'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'تازىلاش',
@@ -183,13 +175,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{value} نومۇر بېرىش، جەمئىي {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'سائەت',
-      minute: 'مىنۇت',
-      second: 'سېكۇنت',
-      timeZoneName: 'ۋاقىت رايونى'
     },
     menu: {
       pending: 'يۈكلىنىۋاتىدۇ'

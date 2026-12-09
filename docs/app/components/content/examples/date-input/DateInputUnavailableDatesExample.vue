@@ -1,17 +1,9 @@
 <script setup lang="ts">
-import type { DateValue } from '@internationalized/date'
-import { CalendarDate } from '@internationalized/date'
-
-const modelValue = shallowRef({
-  start: new CalendarDate(2022, 1, 1),
-  end: new CalendarDate(2022, 1, 9)
-})
-
-const isDateUnavailable = (date: DateValue) => {
-  return date.day >= 10 && date.day <= 16
-}
+const modelValue = ref('2022-01-10')
 </script>
 
 <template>
-  <UDateInput v-model="modelValue" :is-date-unavailable="isDateUnavailable" range />
+  <UField label="Delivery date" description="We deliver Monday to Friday.">
+    <UDateInput v-model="modelValue" :unavailable="{ weekday: [0, 6] }" />
+  </UField>
 </template>

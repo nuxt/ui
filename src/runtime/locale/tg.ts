@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Боргирӣ'
     },
     calendar: {
-      label: 'Санаи чорабинӣ',
       monthPicker: 'Интихоби моҳ',
       nextMonth: 'Моҳи оянда',
       nextYear: 'Соли оянда',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Пӯшидан',
       open: 'Кушодан'
     },
-    dateInput: {
-      day: 'рӯз',
-      dayPeriod: 'AM/PM',
-      empty: 'Холӣ',
-      era: 'давра',
-      hour: 'соат',
-      minute: 'дақиқа',
-      month: 'моҳ',
-      second: 'сония',
-      timeZoneName: 'минтақаи вақт',
-      year: 'сол'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Тоза кардан',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{value} аз {length} баҳо додан'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'соат',
-      minute: 'дақиқа',
-      second: 'сония',
-      timeZoneName: 'минтақаи вақт'
     },
     menu: {
       pending: 'Боргирӣ'

@@ -35,7 +35,6 @@ export default defineLocale<Messages>({
       pending: 'بارکردن'
     },
     calendar: {
-      label: 'بەرواری ڕووداو',
       monthPicker: 'هەڵبژاردنی مانگ',
       nextMonth: 'مانگی داهاتوو',
       nextYear: 'ساڵی داهاتوو',
@@ -148,17 +147,10 @@ export default defineLocale<Messages>({
       close: 'داخستنی پێڕست',
       open: 'کردنەوەی پێڕست'
     },
-    dateInput: {
-      day: 'ڕۆژ',
-      dayPeriod: 'AM/PM',
-      empty: 'بەتاڵ',
-      era: 'سەردەم',
-      hour: 'کاتژمێر',
-      minute: 'خولەک',
-      month: 'مانگ',
-      second: 'چرکە',
-      timeZoneName: 'ناوچەی کات',
-      year: 'ساڵ'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'سڕینەوە',
@@ -183,13 +175,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'هەڵسەنگاندن بە {value} لە {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'کاتژمێر',
-      minute: 'خولەک',
-      second: 'چرکە',
-      timeZoneName: 'ناوچەی کات'
     },
     menu: {
       pending: 'بارکردن'

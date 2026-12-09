@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Betöltés'
     },
     calendar: {
-      label: 'Esemény dátuma',
       monthPicker: 'Hónapválasztó',
       nextMonth: 'Következő hónap',
       nextYear: 'Következő év',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Menü bezárása',
       open: 'Menü megnyitása'
     },
-    dateInput: {
-      day: 'nap',
-      dayPeriod: 'AM/PM',
-      empty: 'Üres',
-      era: 'korszak',
-      hour: 'óra',
-      minute: 'perc',
-      month: 'hónap',
-      second: 'másodperc',
-      timeZoneName: 'időzóna',
-      year: 'év'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Törlés',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Értékelés: {value} / {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'óra',
-      minute: 'perc',
-      second: 'másodperc',
-      timeZoneName: 'időzóna'
     },
     menu: {
       pending: 'Betöltés'

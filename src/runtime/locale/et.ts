@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Laadimine'
     },
     calendar: {
-      label: 'Sündmuse kuupäev',
       monthPicker: 'Kuu valik',
       nextMonth: 'Järgmine kuu',
       nextYear: 'Järgmine aasta',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Sulge menüü',
       open: 'Ava menüü'
     },
-    dateInput: {
-      day: 'päev',
-      dayPeriod: 'AM/PM',
-      empty: 'Tühi',
-      era: 'ajastu',
-      hour: 'tund',
-      minute: 'minut',
-      month: 'kuu',
-      second: 'sekund',
-      timeZoneName: 'ajavöönd',
-      year: 'aasta'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Tühjenda',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Hinnang {value} {length}-st'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'tund',
-      minute: 'minut',
-      second: 'sekund',
-      timeZoneName: 'ajavöönd'
     },
     menu: {
       pending: 'Laadimine'

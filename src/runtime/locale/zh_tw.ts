@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: '載入中'
     },
     calendar: {
-      label: '事件日期',
       monthPicker: '月份選擇器',
       nextMonth: '下個月',
       nextYear: '下一年',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: '關閉選單',
       open: '開啟選單'
     },
-    dateInput: {
-      day: '日',
-      dayPeriod: '上午/下午',
-      empty: '空白',
-      era: '紀元',
-      hour: '小時',
-      minute: '分鐘',
-      month: '月',
-      second: '秒',
-      timeZoneName: '時區',
-      year: '年'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: '清除',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '評分 {value} 分，滿分 {length} 分'
-    },
-    timeInput: {
-      dayPeriod: '上午/下午',
-      hour: '小時',
-      minute: '分鐘',
-      second: '秒',
-      timeZoneName: '時區'
     },
     menu: {
       pending: '載入中'

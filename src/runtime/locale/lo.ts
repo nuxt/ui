@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'ກຳລັງໂຫຼດ'
     },
     calendar: {
-      label: 'ວັນທີຂອງເຫດການ',
       monthPicker: 'ຕົວເລືອກເດືອນ',
       nextMonth: 'ເດືອນໜ້າ',
       nextYear: 'ປີໜ້າ',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'ປິດເມນູ',
       open: 'ເປີດເມນູ'
     },
-    dateInput: {
-      day: 'ວັນ',
-      dayPeriod: 'AM/PM',
-      empty: 'ຫວ່າງເປົ່າ',
-      era: 'ສະໄໝ',
-      hour: 'ຊົ່ວໂມງ',
-      minute: 'ນາທີ',
-      month: 'ເດືອນ',
-      second: 'ວິນາທີ',
-      timeZoneName: 'ເຂດເວລາ',
-      year: 'ປີ'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'ລ້າງ',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'ໃຫ້ຄະແນນ {value} ຈາກ {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'ຊົ່ວໂມງ',
-      minute: 'ນາທີ',
-      second: 'ວິນາທີ',
-      timeZoneName: 'ເຂດເວລາ'
     },
     menu: {
       pending: 'ກຳລັງໂຫຼດ'

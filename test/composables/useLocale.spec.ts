@@ -152,14 +152,12 @@ describe('useLocale', () => {
     expect(wrapper.findComponent(UBreadcrumb).attributes('aria-label')).toBe('fil d\'Ariane')
   })
 
-  it.each([
-    ['date', 'Date de l\'événement'],
-    ['month', 'Sélecteur de mois'],
-    ['year', 'Sélecteur d\'année']
-  ] as const)('labels the %s Calendar in the App locale', async (type, label) => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UCalendar, { type }))
+  it('labels Calendar in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UCalendar))
 
-    expect(wrapper.get('[data-slot="calendar"]').attributes('aria-label')).toMatch(new RegExp(`^${label}, `))
+    expect(wrapper.get('[data-slot="calendar-previous"]').attributes('aria-label')).toBe('Mois précédent')
+    expect(wrapper.get('[data-slot="calendar-next"]').attributes('aria-label')).toBe('Mois suivant')
+    expect(wrapper.get('[data-slot="calendar-weekday"]').attributes('aria-label')).toBe('lundi')
   })
 
   it('describes Carousel and its slides in the App locale', async () => {
@@ -178,7 +176,7 @@ describe('useLocale', () => {
   it('labels DateInput segments in the App locale', async () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UDateInput))
 
-    expect(['day', 'month', 'year'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['jour', 'mois', 'année'])
+    expect(wrapper.findAll('[data-slot="date-input-segment"][aria-label]').map(segment => segment.attributes('aria-label'))).toEqual(['jour', 'mois', 'année'])
   })
 
   it('labels the Combobox trigger in the App locale', async () => {
@@ -202,7 +200,7 @@ describe('useLocale', () => {
   it('labels TimeInput segments in the App locale', async () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UTimeInput, { granularity: 'second' }))
 
-    expect(['hour', 'minute', 'second'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['heure', 'minute', 'seconde'])
+    expect(wrapper.findAll('[data-slot="time-input-segment"][aria-label]').map(segment => segment.attributes('aria-label'))).toEqual(['heure', 'minute', 'seconde'])
   })
 
   it('labels the PasswordInput toggle in the App locale', async () => {

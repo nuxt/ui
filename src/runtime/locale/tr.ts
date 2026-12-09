@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Yükleniyor'
     },
     calendar: {
-      label: 'Etkinlik tarihi',
       monthPicker: 'Ay seçici',
       nextMonth: 'Sonraki ay',
       nextYear: 'Sonraki yıl',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Menüyü kapat',
       open: 'Menüyü aç'
     },
-    dateInput: {
-      day: 'gün',
-      dayPeriod: 'ÖÖ/ÖS',
-      empty: 'Boş',
-      era: 'çağ',
-      hour: 'saat',
-      minute: 'dakika',
-      month: 'ay',
-      second: 'saniye',
-      timeZoneName: 'saat dilimi',
-      year: 'yıl'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Temizle',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length} üzerinden {value} puan ver'
-    },
-    timeInput: {
-      dayPeriod: 'ÖÖ/ÖS',
-      hour: 'saat',
-      minute: 'dakika',
-      second: 'saniye',
-      timeZoneName: 'saat dilimi'
     },
     menu: {
       pending: 'Yükleniyor'

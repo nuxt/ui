@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Учитавање'
     },
     calendar: {
-      label: 'Датум догађаја',
       monthPicker: 'Избор месеца',
       nextMonth: 'Следећи месец',
       nextYear: 'Следећа година',
@@ -142,17 +141,10 @@ export default defineLocale<Messages>({
       close: 'Затвори мени',
       open: 'Отвори мени'
     },
-    dateInput: {
-      day: 'дан',
-      dayPeriod: 'пре подне/по подне',
-      empty: 'Празно',
-      era: 'ера',
-      hour: 'сат',
-      minute: 'минут',
-      month: 'месец',
-      second: 'секунд',
-      timeZoneName: 'временска зона',
-      year: 'година'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Обриши',
@@ -177,13 +169,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Оцени {value} од {length}'
-    },
-    timeInput: {
-      dayPeriod: 'пре подне/по подне',
-      hour: 'сат',
-      minute: 'минут',
-      second: 'секунд',
-      timeZoneName: 'временска зона'
     },
     menu: {
       pending: 'Учитавање'

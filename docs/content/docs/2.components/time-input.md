@@ -1,18 +1,16 @@
 ---
 title: TimeInput
-description: 'An input for selecting a time.'
+description: 'An input to type a time one part at a time, on the clock of the locale.'
 category: form
 keywords:
   - time picker
+  - time field
   - clock
   - hour
 links:
-  - label: TimeField
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/time-field
-  - label: TimeRangeField
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/time-range-field
+  - label: TimeInput
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/time-input
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/TimeInput.vue
@@ -20,18 +18,16 @@ links:
 
 ## Usage
 
-Use the `v-model` directive to control the selected time.
+Use the `v-model` directive to control the time. It is a string like `'14:30'`, and `null` until every part holds something.
 
 ::component-code
 ---
-cast:
-  modelValue: TimeValue
 ignore:
   - modelValue
 external:
   - modelValue
 props:
-  modelValue: [12, 30, 0]
+  modelValue: '12:30'
 ---
 ::
 
@@ -39,68 +35,59 @@ Use the `default-value` prop to set the initial value when you do not need to co
 
 ::component-code
 ---
-cast:
-  defaultValue: TimeValue
 ignore:
   - defaultValue
-external:
-  - defaultValue
 props:
-  defaultValue: [9, 45, 0]
+  defaultValue: '09:45'
 ---
 ::
 
-::framework-only
-#nuxt
-:::note{to="/docs/getting-started/integrations/i18n/nuxt#locale"}
-This component uses the `@internationalized/date` package for locale-aware formatting. The time format is determined by the locale set with `provideLocale`.
-:::
+Each part is a small input. Type digits and it moves on to the next one, press :kbd{value="ArrowUp"} and :kbd{value="ArrowDown"} to step it, or type an A or a P to switch between AM and PM.
 
-#vue
-:::note{to="/docs/getting-started/integrations/i18n/vue#locale"}
-This component uses the `@internationalized/date` package for locale-aware formatting. The time format is determined by the locale set with `provideLocale`.
-:::
-::
+### Locale
 
-### Range
-
-Use the `range` prop to enable time range selection with start and end times.
+The clock and the separators follow the locale set with [`provideLocale`](/docs/getting-started/integrations/i18n/nuxt#locale). Use the `locale` prop to show another one.
 
 ::component-code
 ---
-prettier: true
-cast:
-  modelValue: TimeRangeValue
 ignore:
-  - range
-  - modelValue.start
-  - modelValue.end
-external:
-  - modelValue
+  - defaultValue
 props:
-  range: true
-  modelValue:
-    start: [9, 0, 0]
-    end: [17, 30, 0]
+  defaultValue: '16:30'
+  locale: 'de-DE'
 ---
 ::
 
 ### Hour Cycle
 
-Use the `hour-cycle` prop to change the hour cycle of the TimeInput. Defaults to `12`.
+Use the `hour-cycle` prop to force a `12` or a `24` hour clock. Defaults to the clock of the locale.
 
 ::component-code
 ---
-cast:
-  defaultValue: TimeValue
 ignore:
-  - hourCycle
-  - defaultValue
-external:
   - defaultValue
 props:
   hourCycle: 24
-  defaultValue: [16, 30, 0]
+  defaultValue: '16:30'
+---
+::
+
+### Granularity
+
+Use the `granularity` prop to show the time down to the `hour`, the `minute` or the `second`. Defaults to `minute`. With `second`, the value is like `'14:30:15'`.
+
+::component-code
+---
+ignore:
+  - defaultValue
+items:
+  granularity:
+    - hour
+    - minute
+    - second
+props:
+  granularity: second
+  defaultValue: '16:30:15'
 ---
 ::
 
@@ -157,32 +144,6 @@ props:
 Use the `leading` and `trailing` props to set the icon position or the `leading-icon` and `trailing-icon` props to set a different icon for each position.
 ::
 
-### Separator Icon
-
-Use the `separator-icon` prop to change the [Icon](/docs/components/icon) of the range separator. Defaults to `i-lucide-minus`.
-
-::component-code
----
-ignore:
-  - range
-props:
-  range: true
-  separatorIcon: 'i-lucide-arrow-right'
----
-::
-
-::framework-only
-#nuxt
-:::tip{to="/docs/getting-started/integrations/icons/nuxt#theme"}
-You can customize this icon globally in your `app.config.ts` under `ui.icons.minus` key.
-:::
-
-#vue
-:::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `icons.minus` key.
-:::
-::
-
 ### Avatar
 
 Use the `avatar` prop to show an [Avatar](/docs/components/avatar) inside the TimeInput.
@@ -212,6 +173,20 @@ props:
 ---
 ::
 
+### Read-only
+
+Use the `read-only` prop to let the time take focus and submit without being changed.
+
+::component-code
+---
+ignore:
+  - defaultValue
+props:
+  readOnly: true
+  defaultValue: '09:45'
+---
+::
+
 ## Examples
 
 ### Within a Field
@@ -223,6 +198,18 @@ You can use the TimeInput within a [Field](/docs/components/field) component to 
 name: 'time-input-field-example'
 ---
 ::
+
+### With min/max times
+
+Use the `min` and `max` props to limit the time, like `min="09:00"` and `max="17:30"`. A time outside of them is invalid: the input sets `data-invalid` and its form won't submit.
+
+### With a controller
+
+Every TimeInput has a controller, exposed through a template ref, with `getValue()`, `setValue(value)`, `clear()` and `focus(segment?)`. You can also pass your own `createTimeInputController()` to the `controller` prop.
+
+## Parts
+
+To arrange the DOM yourself, import `TimeInput`, `TimeInputSegment`, `TimeInputLeading` and `TimeInputTrailing` from `@nuxt/ui/time-input`. They work like the [parts of the DateInput](/docs/components/date-input#parts), with the classes of the TimeInput theme.
 
 ## API
 
@@ -237,6 +224,16 @@ name: 'time-input-field-example'
 ### Emits
 
 :component-emits
+
+The `value-change` event runs before `update:modelValue`. It receives the new value and its `details`: the `reason`, like `input-change`, `step-key`, `paste`, `reset` or `imperative`, the DOM `event` and a `cancel()` function that keeps the time as it was.
+
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `TimeInputController`{lang="ts-type"}, with `getValue()`, `setValue(value)`, `clear()` and `focus(segment?)` |
 
 ## Theme
 

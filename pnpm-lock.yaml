@@ -216,9 +216,6 @@ catalogs:
     '@iconify/vue':
       specifier: ^5.0.5
       version: 5.0.5
-    '@internationalized/date':
-      specifier: ^3.12.4
-      version: 3.12.4
     '@internationalized/number':
       specifier: ^3.6.9
       version: 3.6.9
@@ -578,9 +575,6 @@ importers:
       '@inertiajs/vue3':
         specifier: ^2.0.7 || ^3
         version: 3.1.1(axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))
-      '@internationalized/date':
-        specifier: 'catalog:'
-        version: 3.12.4
       '@internationalized/number':
         specifier: 'catalog:'
         version: 3.6.9
@@ -1072,9 +1066,6 @@ importers:
       '@iconify-json/vscode-icons':
         specifier: 'catalog:'
         version: 1.2.101
-      '@internationalized/date':
-        specifier: 'catalog:'
-        version: 3.12.4
       '@nuxt/content':
         specifier: 'catalog:'
         version: 3.17.0(@nuxt/schema@4.7.1)(@oxc-project/types@0.160.0)(@valibot/to-json-schema@1.7.1(valibot@1.5.0(typescript@6.0.3)))(better-sqlite3@12.11.1)(confbox@0.3.2)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.154.0)(rolldown@1.3.4)(rollup@4.68.8)(supports-color@10.2.2)(valibot@1.5.0(typescript@6.0.3))(vite@8.4.0(@types/node@25.9.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))

@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Φόρτωση'
     },
     calendar: {
-      label: 'Ημερομηνία συμβάντος',
       monthPicker: 'Επιλογέας μήνα',
       nextMonth: 'Επόμενος μήνας',
       nextYear: 'Επόμενο έτος',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Κλείσιμο μενού',
       open: 'Άνοιγμα μενού'
     },
-    dateInput: {
-      day: 'ημέρα',
-      dayPeriod: 'πμ/μμ',
-      empty: 'Κενό',
-      era: 'περίοδος',
-      hour: 'ώρα',
-      minute: 'λεπτό',
-      month: 'μήνας',
-      second: 'δευτερόλεπτο',
-      timeZoneName: 'ζώνη ώρας',
-      year: 'έτος'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Εκκαθάριση',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Βαθμολόγηση {value} από {length}'
-    },
-    timeInput: {
-      dayPeriod: 'πμ/μμ',
-      hour: 'ώρα',
-      minute: 'λεπτό',
-      second: 'δευτερόλεπτο',
-      timeZoneName: 'ζώνη ώρας'
     },
     menu: {
       pending: 'Φόρτωση'

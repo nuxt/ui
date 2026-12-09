@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Ielādē'
     },
     calendar: {
-      label: 'Notikuma datums',
       monthPicker: 'Mēneša atlasītājs',
       nextMonth: 'Nākamais mēnesis',
       nextYear: 'Nākamais gads',
@@ -142,17 +141,10 @@ export default defineLocale<Messages>({
       close: 'Aizvērt izvēlni',
       open: 'Atvērt izvēlni'
     },
-    dateInput: {
-      day: 'diena',
-      dayPeriod: 'AM/PM',
-      empty: 'Tukšs',
-      era: 'ēra',
-      hour: 'stunda',
-      minute: 'minūte',
-      month: 'mēnesis',
-      second: 'sekunde',
-      timeZoneName: 'laika josla',
-      year: 'gads'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Notīrīt',
@@ -177,13 +169,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Novērtēt ar {value} no {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'stunda',
-      minute: 'minūte',
-      second: 'sekunde',
-      timeZoneName: 'laika josla'
     },
     menu: {
       pending: 'Ielādē'

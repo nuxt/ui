@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Laden'
     },
     calendar: {
-      label: 'Evenementdatum',
       monthPicker: 'Maandkiezer',
       nextMonth: 'Volgende maand',
       nextYear: 'Volgend jaar',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Menu sluiten',
       open: 'Menu openen'
     },
-    dateInput: {
-      day: 'dag',
-      dayPeriod: 'AM/PM',
-      empty: 'Leeg',
-      era: 'tijdperk',
-      hour: 'uur',
-      minute: 'minuut',
-      month: 'maand',
-      second: 'seconde',
-      timeZoneName: 'tijdzone',
-      year: 'jaar'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Wissen',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Beoordeel met {value} van {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'uur',
-      minute: 'minuut',
-      second: 'seconde',
-      timeZoneName: 'tijdzone'
     },
     menu: {
       pending: 'Laden'

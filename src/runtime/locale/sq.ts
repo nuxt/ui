@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Po ngarkohet'
     },
     calendar: {
-      label: 'Data e ngjarjes',
       monthPicker: 'Zgjedhësi i muajit',
       nextMonth: 'Muaji tjetër',
       nextYear: 'Viti tjetër',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Mbyll menunë',
       open: 'Hap menunë'
     },
-    dateInput: {
-      day: 'ditë',
-      dayPeriod: 'AM/PM',
-      empty: 'Bosh',
-      era: 'epokë',
-      hour: 'orë',
-      minute: 'minutë',
-      month: 'muaj',
-      second: 'sekondë',
-      timeZoneName: 'zona kohore',
-      year: 'vit'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Pastro',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Vlerëso me {value} nga {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'orë',
-      minute: 'minutë',
-      second: 'sekondë',
-      timeZoneName: 'zona kohore'
     },
     menu: {
       pending: 'Po ngarkohet'

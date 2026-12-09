@@ -47,6 +47,7 @@ const components = [
   'form',
   'header',
   'date-input',
+  'date-picker',
   'combobox',
   'number-input',
   'rating',

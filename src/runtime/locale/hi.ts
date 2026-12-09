@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'लोड हो रहा है'
     },
     calendar: {
-      label: 'इवेंट की तारीख',
       monthPicker: 'महीना चयनकर्ता',
       nextMonth: 'अगला महीना',
       nextYear: 'अगला वर्ष',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'मेनू बंद करें',
       open: 'मेनू खोलें'
     },
-    dateInput: {
-      day: 'दिन',
-      dayPeriod: 'AM/PM',
-      empty: 'खाली',
-      era: 'युग',
-      hour: 'घंटा',
-      minute: 'मिनट',
-      month: 'महीना',
-      second: 'सेकंड',
-      timeZoneName: 'समय क्षेत्र',
-      year: 'वर्ष'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'साफ़ करें',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length} में से {value} रेटिंग दें'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'घंटा',
-      minute: 'मिनट',
-      second: 'सेकंड',
-      timeZoneName: 'समय क्षेत्र'
     },
     menu: {
       pending: 'लोड हो रहा है'

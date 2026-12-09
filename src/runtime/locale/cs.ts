@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Načítání'
     },
     calendar: {
-      label: 'Datum události',
       monthPicker: 'Výběr měsíce',
       nextMonth: 'Další měsíc',
       nextYear: 'Další rok',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Zavřít menu',
       open: 'Otevřít menu'
     },
-    dateInput: {
-      day: 'den',
-      dayPeriod: 'AM/PM',
-      empty: 'Prázdné',
-      era: 'letopočet',
-      hour: 'hodina',
-      minute: 'minuta',
-      month: 'měsíc',
-      second: 'sekunda',
-      timeZoneName: 'časové pásmo',
-      year: 'rok'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Vymazat',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Ohodnotit {value} z {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'hodina',
-      minute: 'minuta',
-      second: 'sekunda',
-      timeZoneName: 'časové pásmo'
     },
     menu: {
       pending: 'Načítání'

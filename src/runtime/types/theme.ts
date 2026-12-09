@@ -143,6 +143,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   header?: Partial<ComponentTypes.HeaderProps>
   input?: Partial<ComponentTypes.InputProps>
   dateInput?: Partial<ComponentTypes.DateInputProps>
+  datePicker?: Partial<ComponentTypes.DatePickerProps>
   combobox?: Partial<ComponentTypes.ComboboxProps>
   numberInput?: Partial<ComponentTypes.NumberInputProps>
   rating?: Partial<ComponentTypes.RatingProps>

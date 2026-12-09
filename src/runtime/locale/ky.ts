@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Жүктөлүүдө'
     },
     calendar: {
-      label: 'Иш-чаранын күнү',
       monthPicker: 'Айды тандоо',
       nextMonth: 'Кийинки ай',
       nextYear: 'Кийинки жыл',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Менюну жабуу',
       open: 'Менюну ачуу'
     },
-    dateInput: {
-      day: 'күн',
-      dayPeriod: 'AM/PM',
-      empty: 'Бош',
-      era: 'заман',
-      hour: 'саат',
-      minute: 'мүнөт',
-      month: 'ай',
-      second: 'секунд',
-      timeZoneName: 'убакыт алкагы',
-      year: 'жыл'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Тазалоо',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length} ичинен {value} деп баалоо'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'саат',
-      minute: 'мүнөт',
-      second: 'секунд',
-      timeZoneName: 'убакыт алкагы'
     },
     menu: {
       pending: 'Жүктөлүүдө'

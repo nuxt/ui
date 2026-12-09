@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Indlæser'
     },
     calendar: {
-      label: 'Begivenhedsdato',
       monthPicker: 'Månedsvælger',
       nextMonth: 'Næste måned',
       nextYear: 'Næste år',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Luk menu',
       open: 'Åbn menu'
     },
-    dateInput: {
-      day: 'dag',
-      dayPeriod: 'AM/PM',
-      empty: 'Tom',
-      era: 'æra',
-      hour: 'time',
-      minute: 'minut',
-      month: 'måned',
-      second: 'sekund',
-      timeZoneName: 'tidszone',
-      year: 'år'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Ryd',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Bedøm {value} ud af {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'time',
-      minute: 'minut',
-      second: 'sekund',
-      timeZoneName: 'tidszone'
     },
     menu: {
       pending: 'Indlæser'

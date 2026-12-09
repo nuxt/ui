@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Đang tải'
     },
     calendar: {
-      label: 'Ngày sự kiện',
       monthPicker: 'Bộ chọn tháng',
       nextMonth: 'Tháng sau',
       nextYear: 'Năm sau',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Đóng menu',
       open: 'Mở menu'
     },
-    dateInput: {
-      day: 'ngày',
-      dayPeriod: 'SA/CH',
-      empty: 'Trống',
-      era: 'kỷ nguyên',
-      hour: 'giờ',
-      minute: 'phút',
-      month: 'tháng',
-      second: 'giây',
-      timeZoneName: 'múi giờ',
-      year: 'năm'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Xóa',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Đánh giá {value} trên {length}'
-    },
-    timeInput: {
-      dayPeriod: 'SA/CH',
-      hour: 'giờ',
-      minute: 'phút',
-      second: 'giây',
-      timeZoneName: 'múi giờ'
     },
     menu: {
       pending: 'Đang tải'

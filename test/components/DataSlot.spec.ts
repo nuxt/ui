@@ -94,7 +94,11 @@ const partOwned: Record<string, string> = {
   FileInput: 'the root is UI SDK\'s FileInput part, `data-slot="file-input"`, attributes land on the trigger',
   Field: 'the root is UI SDK\'s Field part, `data-slot="field"`',
   Input: 'the root is UI SDK\'s InputGroup part, `data-slot="input-group"`, attributes land on the input',
-  Textarea: 'the root is UI SDK\'s InputGroup part, `data-slot="input-group"`, attributes land on the textarea'
+  Textarea: 'the root is UI SDK\'s InputGroup part, `data-slot="input-group"`, attributes land on the textarea',
+  Calendar: 'the root is UI SDK\'s Calendar part, `data-slot="calendar"`',
+  DateInput: 'the root is UI SDK\'s DateInput part, `data-slot="date-input"`',
+  DatePicker: 'the root is UI SDK\'s DatePicker part, `data-slot="date-picker"`, attributes land on the start input',
+  TimeInput: 'the root is UI SDK\'s TimeInput part, `data-slot="time-input"`'
 }
 
 // Components whose root is UI SDK's Field part, which names it `field`.

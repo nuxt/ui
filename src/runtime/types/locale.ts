@@ -28,7 +28,6 @@ export type Messages = {
     pending: string
   }
   calendar: {
-    label: string
     monthPicker: string
     nextMonth: string
     nextYear: string
@@ -146,17 +145,10 @@ export type Messages = {
     open: string
     title?: string
   }
-  dateInput: {
-    day: string
-    dayPeriod: string
-    empty: string
-    era: string
-    hour: string
-    minute: string
-    month: string
-    second: string
-    timeZoneName: string
-    year: string
+  datePicker: {
+    clear: string
+    trigger: string
+    triggerRange: string
   }
   combobox: {
     clear: string
@@ -181,13 +173,6 @@ export type Messages = {
   }
   rating: {
     rate: string
-  }
-  timeInput: {
-    dayPeriod: string
-    hour: string
-    minute: string
-    second: string
-    timeZoneName: string
   }
   menu: {
     pending: string

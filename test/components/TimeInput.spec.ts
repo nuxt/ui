@@ -7,12 +7,11 @@ import TimeInput from '../../src/runtime/components/TimeInput.vue'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
 import theme from '#build/ui/time-input'
-import { Time } from '@internationalized/date'
 
 describe('TimeInput', () => {
   const sizes = Object.keys(theme.variants.size) as any
   const variants = Object.keys(theme.variants.variant) as any
-  const date = new Date('2025-01-01')
+  const date = new Date('2025-01-01T12:00:00')
 
   vi.setSystemTime(date)
 
@@ -26,62 +25,77 @@ describe('TimeInput', () => {
 
   renderEach(TimeInput, [
     // Props
-    ['with modelValue', { props: { modelValue: new Time(12, 30) } }],
-    ['with default value', { props: { defaultValue: new Time(12, 30) } }],
-    ['with placeholder', { props: { placeholder: new Time(12, 30) } }],
-    ['with range', { props: { range: true } }],
-    ['with range and modelValue', { props: { range: true, modelValue: { start: new Time(12, 30), end: new Time(14, 30) } } }],
-    ['with range and defaultValue', { props: { range: true, defaultValue: { start: new Time(12, 30), end: new Time(14, 30) } } }],
-    ['with disabled', { props: { disabled: true, modelValue: new Time(12, 30) } }],
-    ['with required', { props: { required: true, modelValue: new Time(12, 30) } }],
-    ['with readonly', { props: { readonly: true, modelValue: new Time(12, 30) } }],
-    ['with hour cycle 24', { props: { hourCycle: 24 as const } }],
-    ['with hour cycle 12', { props: { hourCycle: 12 as const } }],
-    ['with granularity', { props: { granularity: 'minute' } }],
-    ['with hide time zone', { props: { hideTimeZone: true } }],
-    ['with max value', { props: { maxValue: new Time(12, 30) } }],
-    ['with min value', { props: { minValue: new Time(12, 30) } }],
+    ['with modelValue', { props: { modelValue: '12:30' } }],
+    ['with default value', { props: { defaultValue: '12:30' } }],
+    ['with granularity second', { props: { granularity: 'second', defaultValue: '12:30:15' } }],
+    ['with granularity hour', { props: { granularity: 'hour', defaultValue: '12:00' } }],
+    ['with hour cycle 24', { props: { hourCycle: 24, defaultValue: '14:30' } }],
+    ['with hour cycle 12', { props: { hourCycle: 12, defaultValue: '14:30' } }],
+    ['with locale', { props: { locale: 'de-DE', defaultValue: '14:30' } }],
+    ['with disabled', { props: { disabled: true } }],
+    ['with readOnly', { props: { readOnly: true } }],
+    ['with required', { props: { required: true } }],
+    ['with name', { props: { name: 'date' } }],
+    ['with min', { props: { min: '13:00', defaultValue: '12:30' } }],
+    ['with max', { props: { max: '12:00', defaultValue: '12:30' } }],
     ['with icon', { props: { icon: 'i-lucide-clock' } }],
     ['with leadingIcon', { props: { leadingIcon: 'i-lucide-arrow-left' } }],
     ['with trailingIcon', { props: { trailingIcon: 'i-lucide-arrow-right' } }],
-    ['with separatorIcon', { props: { range: true, separatorIcon: 'i-lucide-arrow-right' } }],
+    ['with avatar', { props: { avatar: { src: 'https://github.com/benjamincanac.png' } } }],
+    ['with loading', { props: { loading: true } }],
     ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant, defaultValue: new Time(12, 30) } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true, defaultValue: new Time(12, 30) } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral', defaultValue: new Time(12, 30) } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true, defaultValue: new Time(12, 30) } }]),
+    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant, defaultValue: '12:30' } }]),
+    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true, defaultValue: '12:30' } }]),
+    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral', defaultValue: '12:30' } }]),
+    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true, defaultValue: '12:30' } }]),
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
-    ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'max-w-sm' } }],
-    ['with ui', { props: { ui: { root: 'rounded-full' } } }],
+    ['with ui', { props: { ui: { segment: 'rounded-none' } } }],
     // Slots
     ['with leading slot', { slots: { leading: () => 'Leading slot' } }],
     ['with default slot', { slots: { default: () => 'Default slot' } }],
-    ['with trailing slot', { slots: { trailing: () => 'Trailing slot' } }],
-    ['with separator slot', { slots: { separator: () => '=' } }]
+    ['with trailing slot', { slots: { trailing: () => 'Trailing slot' } }]
   ])
 
-  describe('emits', () => {
-    test('update:modelValue event', async () => {
-      const wrapper = await mountSuspended(TimeInput)
-      const time = new Time(12, 30)
+  test('renders a spinbutton for each unit, with the clock of the locale', async () => {
+    const en = await mountSuspended(TimeInput, { props: { defaultValue: '14:30' } })
+    expect(en.findAll('[role="spinbutton"]').map(segment => segment.attributes('data-type'))).toEqual(['hour', 'minute', 'dayPeriod'])
 
-      await wrapper.setValue(time)
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[time]] })
+    const de = await mountSuspended(TimeInput, { props: { locale: 'de-DE', defaultValue: '14:30' } })
+    expect(de.findAll('[role="spinbutton"]').map(segment => segment.attributes('data-type'))).toEqual(['hour', 'minute'])
+  })
+
+  test('submits the time with a hidden input', async () => {
+    const wrapper = await mountSuspended(TimeInput, { props: { name: 'time', defaultValue: '14:30' } })
+
+    expect(wrapper.find('input[type="hidden"]').attributes()).toMatchObject({ name: 'time', value: '14:30' })
+  })
+
+  describe('emits', () => {
+    test('update:modelValue and valueChange when a segment steps', async () => {
+      const wrapper = await mountSuspended(TimeInput, { props: { defaultValue: '14:30' } })
+
+      await wrapper.find('[data-type="minute"]').trigger('keydown', { key: 'ArrowUp' })
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['14:31']])
+      expect(wrapper.emitted('valueChange')![0]).toMatchObject(['14:31', { reason: 'step-key' }])
+      expect(wrapper.emitted('change')).toHaveLength(1)
     })
 
-    test('update:modelValue event range', async () => {
-      const wrapper = await mountSuspended(TimeInput, { props: { range: true } })
-      const time = { start: new Time(12, 30), end: new Time(14, 30) }
+    test('a canceled valueChange keeps the value', async () => {
+      const wrapper = await mountSuspended(TimeInput, {
+        props: { defaultValue: '14:30', onValueChange: (_: string | null, details: any) => details.cancel() }
+      })
 
-      await wrapper.setValue(time)
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[time]] })
+      await wrapper.find('[data-type="minute"]').trigger('keydown', { key: 'ArrowUp' })
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect((wrapper.find('[data-type="minute"]').element as HTMLInputElement).value).toBe('30')
     })
 
     test('focus and blur events when focus enters and leaves the field, not between segments', async () => {
       const wrapper = await mountSuspended(TimeInput)
-      const segments = wrapper.findAll('[data-segment]').filter(segment => segment.attributes('data-segment') !== 'literal')
-      const [first, second] = segments
+      const [first, second] = wrapper.findAll('[role="spinbutton"]')
 
       // Vue skips native events stamped at the exact time their listener was attached
       vi.setSystemTime(new Date(date.getTime() + 1000))
@@ -93,6 +107,32 @@ describe('TimeInput', () => {
 
       expect(wrapper.emitted()).toMatchObject({ focus: [[{ type: 'focusin' }]], blur: [[{ type: 'focusout' }]] })
     })
+  })
+
+  test('a controller sets, clears and focuses the time', async () => {
+    const wrapper = await mountSuspended(TimeInput, { attachTo: document.body })
+    const { controller } = wrapper.vm as any
+
+    controller.setValue('09:05')
+    await flushPromises()
+    expect(wrapper.emitted('update:modelValue')).toEqual([['09:05']])
+    expect(wrapper.findAll('[role="spinbutton"]').map(segment => (segment.element as HTMLInputElement).value)).toEqual(['09', '05', 'AM'])
+
+    controller.focus('minute')
+    expect(document.activeElement).toBe(wrapper.find('[data-type="minute"]').element)
+
+    controller.clear()
+    await flushPromises()
+    expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual([null])
+
+    wrapper.unmount()
+  })
+
+  test('a time out of range is invalid', async () => {
+    const wrapper = await mountSuspended(TimeInput, { props: { max: '12:00', defaultValue: '12:30' } })
+
+    expect(wrapper.find('[data-slot="time-input"]').attributes()).toHaveProperty('data-invalid')
+    expect(wrapper.find('[data-type="hour"]').attributes('aria-invalid')).toBe('true')
   })
 
   describe('form integration', async () => {
@@ -115,8 +155,8 @@ describe('TimeInput', () => {
         `
       })
 
-      const input = wrapper.findComponent({ name: 'TimeFieldRoot' })
-      const segments = wrapper.findAll('[data-segment]').filter(segment => segment.attributes('data-segment') !== 'literal')
+      const input = wrapper.findComponent(TimeInput)
+      const segments = wrapper.findAll('[role="spinbutton"]')
 
       // Vue skips native events stamped at the exact time their listener was attached
       vi.setSystemTime(new Date(date.getTime() + 1000))
@@ -132,10 +172,22 @@ describe('TimeInput', () => {
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.vm.$emit('update:modelValue', new Time(12, 30))
+      ;(input.vm as any).controller.setValue('12:30')
       last.element.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }))
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
+    })
+
+    test('validate on change works', async () => {
+      const { wrapper, input } = await createForm(['change'])
+
+      ;(input.vm as any).controller.setValue('12:30')
+      await flushPromises()
+      expect(wrapper.text()).not.toContain('Error message')
+
+      ;(input.vm as any).controller.clear()
+      await flushPromises()
+      expect(wrapper.text()).toContain('Error message')
     })
 
     test('validate on blur ignores focus moving between segments', async () => {
@@ -150,9 +202,8 @@ describe('TimeInput', () => {
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(TimeInput, {
-      props: {
-        modelValue: new Time(12, 30)
-      }
+      props: { modelValue: '12:30' },
+      attrs: { 'aria-label': 'Time' }
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()

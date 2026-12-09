@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Ladataan'
     },
     calendar: {
-      label: 'Tapahtuman päivämäärä',
       monthPicker: 'Kuukausivalitsin',
       nextMonth: 'Seuraava kuukausi',
       nextYear: 'Seuraava vuosi',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Sulje valikko',
       open: 'Avaa valikko'
     },
-    dateInput: {
-      day: 'päivä',
-      dayPeriod: 'AM/PM',
-      empty: 'Tyhjä',
-      era: 'aikakausi',
-      hour: 'tunti',
-      minute: 'minuutti',
-      month: 'kuukausi',
-      second: 'sekunti',
-      timeZoneName: 'aikavyöhyke',
-      year: 'vuosi'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Tyhjennä',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Anna arvosana {value}/{length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'tunti',
-      minute: 'minuutti',
-      second: 'sekunti',
-      timeZoneName: 'aikavyöhyke'
     },
     menu: {
       pending: 'Ladataan'

@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: '読み込み中'
     },
     calendar: {
-      label: 'イベントの日付',
       monthPicker: '月の選択',
       nextMonth: '翌月',
       nextYear: '翌年',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'メニューを閉じる',
       open: 'メニューを開く'
     },
-    dateInput: {
-      day: '日',
-      dayPeriod: '午前/午後',
-      empty: '未入力',
-      era: '時代',
-      hour: '時',
-      minute: '分',
-      month: '月',
-      second: '秒',
-      timeZoneName: 'タイムゾーン',
-      year: '年'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'クリア',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length}段階中{value}で評価'
-    },
-    timeInput: {
-      dayPeriod: '午前/午後',
-      hour: '時',
-      minute: '分',
-      second: '秒',
-      timeZoneName: 'タイムゾーン'
     },
     menu: {
       pending: '読み込み中'

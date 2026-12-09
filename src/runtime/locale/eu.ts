@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Kargatzen'
     },
     calendar: {
-      label: 'Gertaeraren data',
       monthPicker: 'Hilabete-hautatzailea',
       nextMonth: 'Hurrengo hilabetea',
       nextYear: 'Hurrengo urtea',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Menua itxi',
       open: 'Menua zabaldu'
     },
-    dateInput: {
-      day: 'eguna',
-      dayPeriod: 'AM/PM',
-      empty: 'Hutsik',
-      era: 'aroa',
-      hour: 'ordua',
-      minute: 'minutua',
-      month: 'hilabetea',
-      second: 'segundoa',
-      timeZoneName: 'ordu-zona',
-      year: 'urtea'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Garbitu',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Baloratu {length}(e)tik {value}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'ordua',
-      minute: 'minutua',
-      second: 'segundoa',
-      timeZoneName: 'ordu-zona'
     },
     menu: {
       pending: 'Kargatzen'

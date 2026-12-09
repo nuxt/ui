@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Hleður'
     },
     calendar: {
-      label: 'Dagsetning viðburðar',
       monthPicker: 'Mánaðaval',
       nextMonth: 'Næsti mánuður',
       nextYear: 'Næsta ár',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Loka valmynd',
       open: 'Opna valmynd'
     },
-    dateInput: {
-      day: 'dagur',
-      dayPeriod: 'AM/PM',
-      empty: 'Tómt',
-      era: 'tímabil',
-      hour: 'klukkustund',
-      minute: 'mínúta',
-      month: 'mánuður',
-      second: 'sekúnda',
-      timeZoneName: 'tímabelti',
-      year: 'ár'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Hreinsa',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Gefa einkunnina {value} af {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'klukkustund',
-      minute: 'mínúta',
-      second: 'sekúnda',
-      timeZoneName: 'tímabelti'
     },
     menu: {
       pending: 'Hleður'

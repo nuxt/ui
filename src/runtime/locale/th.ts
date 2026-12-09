@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'กำลังโหลด'
     },
     calendar: {
-      label: 'วันที่ของกิจกรรม',
       monthPicker: 'ตัวเลือกเดือน',
       nextMonth: 'เดือนถัดไป',
       nextYear: 'ปีถัดไป',
@@ -142,17 +141,10 @@ export default defineLocale<Messages>({
       close: 'ปิดเมนู',
       open: 'เปิดเมนู'
     },
-    dateInput: {
-      day: 'วัน',
-      dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
-      empty: 'ว่าง',
-      era: 'สมัย',
-      hour: 'ชั่วโมง',
-      minute: 'นาที',
-      month: 'เดือน',
-      second: 'วินาที',
-      timeZoneName: 'เขตเวลา',
-      year: 'ปี'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'ล้าง',
@@ -177,13 +169,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'ให้คะแนน {value} จาก {length}'
-    },
-    timeInput: {
-      dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
-      hour: 'ชั่วโมง',
-      minute: 'นาที',
-      second: 'วินาที',
-      timeZoneName: 'เขตเวลา'
     },
     menu: {
       pending: 'กำลังโหลด'

@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Загрузка'
     },
     calendar: {
-      label: 'Дата падзеі',
       monthPicker: 'Выбар месяца',
       nextMonth: 'Наступны месяц',
       nextYear: 'Наступны год',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Закрыць меню',
       open: 'Адкрыць меню'
     },
-    dateInput: {
-      day: 'дзень',
-      dayPeriod: 'AM/PM',
-      empty: 'Пуста',
-      era: 'эра',
-      hour: 'гадзіна',
-      minute: 'хвіліна',
-      month: 'месяц',
-      second: 'секунда',
-      timeZoneName: 'часавы пояс',
-      year: 'год'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Ачысціць',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Ацаніць на {value} з {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'гадзіна',
-      minute: 'хвіліна',
-      second: 'секунда',
-      timeZoneName: 'часавы пояс'
     },
     menu: {
       pending: 'Загрузка'

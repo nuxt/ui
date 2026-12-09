@@ -1,29 +1,22 @@
 <script setup lang="ts">
-import { CalendarDate } from '@internationalized/date'
+const modelValue = ref('2022-01-10')
 
-const modelValue = shallowRef(new CalendarDate(2022, 1, 10))
+function getColorByDate(date: string) {
+  const day = new Date(`${date}T00:00:00Z`).getUTCDay()
 
-function getColorByDate(date: Date) {
-  const isWeekend = date.getUTCDay() % 6 == 0
-  const isDayMeeting = date.getUTCDay() % 3 == 0
-
-  if (isWeekend) {
+  if (day % 6 === 0) {
     return undefined
   }
 
-  if (isDayMeeting) {
-    return 'error'
-  }
-
-  return 'success'
+  return day % 3 === 0 ? 'error' : 'success'
 }
 </script>
 
 <template>
   <UCalendar v-model="modelValue">
-    <template #day="{ day }">
-      <UChip :show="!!getColorByDate(day.toDate('UTC'))" :color="getColorByDate(day.toDate('UTC'))" size="2xs">
-        {{ day.day }}
+    <template #day="{ date, label }">
+      <UChip :show="!!getColorByDate(date)" :color="getColorByDate(date)" size="2xs">
+        {{ label }}
       </UChip>
     </template>
   </UCalendar>

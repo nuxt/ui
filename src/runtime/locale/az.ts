@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Yüklənir'
     },
     calendar: {
-      label: 'Tədbir tarixi',
       monthPicker: 'Ay seçimi',
       nextMonth: 'Növbəti ay',
       nextYear: 'Növbəti il',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Menyunu bağla',
       open: 'Menyunu aç'
     },
-    dateInput: {
-      day: 'gün',
-      dayPeriod: 'AM/PM',
-      empty: 'Boş',
-      era: 'era',
-      hour: 'saat',
-      minute: 'dəqiqə',
-      month: 'ay',
-      second: 'saniyə',
-      timeZoneName: 'saat qurşağı',
-      year: 'il'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Təmizlə',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length} üzərindən {value} qiymət ver'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'saat',
-      minute: 'dəqiqə',
-      second: 'saniyə',
-      timeZoneName: 'saat qurşağı'
     },
     menu: {
       pending: 'Yüklənir'

@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Memuatkan'
     },
     calendar: {
-      label: 'Tarikh acara',
       monthPicker: 'Pemilih bulan',
       nextMonth: 'Bulan seterusnya',
       nextYear: 'Tahun seterusnya',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Tutup menu',
       open: 'Buka menu'
     },
-    dateInput: {
-      day: 'hari',
-      dayPeriod: 'AM/PM',
-      empty: 'Kosong',
-      era: 'era',
-      hour: 'jam',
-      minute: 'minit',
-      month: 'bulan',
-      second: 'saat',
-      timeZoneName: 'zon waktu',
-      year: 'tahun'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Kosongkan',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Beri nilai {value} daripada {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'jam',
-      minute: 'minit',
-      second: 'saat',
-      timeZoneName: 'zon waktu'
     },
     menu: {
       pending: 'Memuatkan'

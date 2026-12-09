@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Жүктелуде'
     },
     calendar: {
-      label: 'Оқиға күні',
       monthPicker: 'Айды таңдау',
       nextMonth: 'Келесі ай',
       nextYear: 'Келесі жыл',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Жабу',
       open: 'Ашу'
     },
-    dateInput: {
-      day: 'күн',
-      dayPeriod: 'AM/PM',
-      empty: 'Бос',
-      era: 'дәуір',
-      hour: 'сағат',
-      minute: 'минут',
-      month: 'ай',
-      second: 'секунд',
-      timeZoneName: 'уақыт белдеуі',
-      year: 'жыл'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Тазалау',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{length} ішінен {value} деп бағалау'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'сағат',
-      minute: 'минут',
-      second: 'секунд',
-      timeZoneName: 'уақыт белдеуі'
     },
     menu: {
       pending: 'Жүктелуде'

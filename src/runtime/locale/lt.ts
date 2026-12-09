@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Įkeliama'
     },
     calendar: {
-      label: 'Įvykio data',
       monthPicker: 'Mėnesio parinkiklis',
       nextMonth: 'Kitas mėnuo',
       nextYear: 'Kiti metai',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Uždaryti meniu',
       open: 'Atidaryti meniu'
     },
-    dateInput: {
-      day: 'diena',
-      dayPeriod: 'AM/PM',
-      empty: 'Tuščia',
-      era: 'era',
-      hour: 'valanda',
-      minute: 'minutė',
-      month: 'mėnuo',
-      second: 'sekundė',
-      timeZoneName: 'laiko juosta',
-      year: 'metai'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Išvalyti',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'Įvertinti {value} iš {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'valanda',
-      minute: 'minutė',
-      second: 'sekundė',
-      timeZoneName: 'laiko juosta'
     },
     menu: {
       pending: 'Įkeliama'

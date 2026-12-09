@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Ачаалж байна'
     },
     calendar: {
-      label: 'Үйл явдлын огноо',
       monthPicker: 'Сар сонгогч',
       nextMonth: 'Дараа сар',
       nextYear: 'Дараа жил',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Цэсийг хаах',
       open: 'Цэсийг нээх'
     },
-    dateInput: {
-      day: 'өдөр',
-      dayPeriod: 'AM/PM',
-      empty: 'Хоосон',
-      era: 'эрин',
-      hour: 'цаг',
-      minute: 'минут',
-      month: 'сар',
-      second: 'секунд',
-      timeZoneName: 'цагийн бүс',
-      year: 'жил'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Цэвэрлэх',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{value}/{length} гэж үнэлэх'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'цаг',
-      minute: 'минут',
-      second: 'секунд',
-      timeZoneName: 'цагийн бүс'
     },
     menu: {
       pending: 'Ачаалж байна'

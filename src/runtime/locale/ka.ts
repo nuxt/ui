@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Იტვირთება'
     },
     calendar: {
-      label: 'მოვლენის თარიღი',
       monthPicker: 'თვის ამრჩევი',
       nextMonth: 'შემდეგი თვე',
       nextYear: 'შემდეგი წელი',
@@ -149,17 +148,10 @@ export default defineLocale<Messages>({
       close: 'მენიუს დახურვა',
       open: 'მენიუს გახსნა'
     },
-    dateInput: {
-      day: 'დღე',
-      dayPeriod: 'AM/PM',
-      empty: 'ცარიელი',
-      era: 'ეპოქა',
-      hour: 'საათი',
-      minute: 'წუთი',
-      month: 'თვე',
-      second: 'წამი',
-      timeZoneName: 'სასაათო სარტყელი',
-      year: 'წელი'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'გასუფთავება',
@@ -184,13 +176,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'შეფასება {value} {length}-დან'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'საათი',
-      minute: 'წუთი',
-      second: 'წამი',
-      timeZoneName: 'სასაათო სარტყელი'
     },
     menu: {
       pending: 'Იტვირთება'

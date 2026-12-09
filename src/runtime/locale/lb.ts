@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'Lueden'
     },
     calendar: {
-      label: 'Datum vum Evenement',
       monthPicker: 'Mountauswiel',
       nextMonth: 'Nächste Mount',
       nextYear: 'Nächst Joer',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'Menü zoumaachen',
       open: 'Menü opmaachen'
     },
-    dateInput: {
-      day: 'Dag',
-      dayPeriod: 'AM/PM',
-      empty: 'Eidel',
-      era: 'Epoch',
-      hour: 'Stonn',
-      minute: 'Minutt',
-      month: 'Mount',
-      second: 'Sekonn',
-      timeZoneName: 'Zäitzon',
-      year: 'Joer'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'Läschen',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: '{value} vu {length} bewäerten'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'Stonn',
-      minute: 'Minutt',
-      second: 'Sekonn',
-      timeZoneName: 'Zäitzon'
     },
     menu: {
       pending: 'Lueden'

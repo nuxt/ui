@@ -34,7 +34,6 @@ export default defineLocale<Messages>({
       pending: 'កំពុងផ្ទុក'
     },
     calendar: {
-      label: 'កាលបរិច្ឆេទព្រឹត្តិការណ៍',
       monthPicker: 'ឧបករណ៍ជ្រើសរើសខែ',
       nextMonth: 'ខែបន្ទាប់',
       nextYear: 'ឆ្នាំបន្ទាប់',
@@ -147,17 +146,10 @@ export default defineLocale<Messages>({
       close: 'បិទម៉ឺនុយ',
       open: 'បើកម៉ឺនុយ'
     },
-    dateInput: {
-      day: 'ថ្ងៃ',
-      dayPeriod: 'AM/PM',
-      empty: 'ទទេ',
-      era: 'សករាជ',
-      hour: 'ម៉ោង',
-      minute: 'នាទី',
-      month: 'ខែ',
-      second: 'វិនាទី',
-      timeZoneName: 'ល្វែងម៉ោង',
-      year: 'ឆ្នាំ'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
     combobox: {
       clear: 'សម្អាត',
@@ -182,13 +174,6 @@ export default defineLocale<Messages>({
     },
     rating: {
       rate: 'វាយតម្លៃ {value} ក្នុងចំណោម {length}'
-    },
-    timeInput: {
-      dayPeriod: 'AM/PM',
-      hour: 'ម៉ោង',
-      minute: 'នាទី',
-      second: 'វិនាទី',
-      timeZoneName: 'ល្វែងម៉ោង'
     },
     menu: {
       pending: 'កំពុងផ្ទុក'
