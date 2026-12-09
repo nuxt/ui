@@ -24,7 +24,7 @@ const targets = [
       <p class="text-xl font-semibold text-strong">
         {{ target.amount }}
       </p>
-      <UProgress :model-value="target.value" />
+      <UProgress :value="target.value" :aria-label="target.label" />
     </div>
   </div>
 </template>

@@ -4,9 +4,8 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'gap-2',
-    base: 'flex overflow-hidden rounded-full bg-border-strong',
-    segment: 'duration-200 ease-out motion-reduce:transition-none',
-    indicator: 'size-full',
+    track: 'flex overflow-hidden rounded-full bg-border-strong',
+    meter: 'duration-200 ease-out motion-reduce:transition-none',
     status: 'flex text-faint duration-200 ease-out motion-reduce:transition-none',
     list: 'flex flex-col gap-1',
     item: 'flex items-center gap-1.5 min-w-0',
@@ -16,7 +15,7 @@ export default defineTheme({
     itemTrailing: 'ms-auto shrink-0 text-faint'
   },
   variants: {
-    color: colorVariant({ indicator: 'bg-accent', itemLeadingIcon: 'text-accent', itemLeadingDot: 'bg-accent' }),
+    color: colorVariant({ meter: 'bg-accent', itemLeadingIcon: 'text-accent', itemLeadingDot: 'bg-accent' }),
     size: {
       xs: {
         root: '[--ui-control-thickness:var(--ui-control-thickness-xs)]',
@@ -57,14 +56,14 @@ export default defineTheme({
     orientation: {
       horizontal: {
         root: 'w-full flex flex-col',
-        base: 'w-full h-(--ui-control-thickness) flex-row',
-        segment: 'h-full transition-[width]',
+        track: 'w-full h-(--ui-control-thickness) flex-row',
+        meter: 'h-full w-(--meter-value) transition-[width]',
         status: 'flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]'
       },
       vertical: {
         root: 'h-full flex flex-row',
-        base: 'h-full w-(--ui-control-thickness) flex-col',
-        segment: 'w-full transition-[height]',
+        track: 'h-full w-(--ui-control-thickness) flex-col',
+        meter: 'w-full h-(--meter-value) transition-[height]',
         status: 'flex-col justify-end h-(--percent) min-h-fit transition-[height]'
       }
     }

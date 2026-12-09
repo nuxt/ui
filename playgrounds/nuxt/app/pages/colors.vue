@@ -595,14 +595,14 @@ const codeColors = buttonColors
             progress
           </div>
           <div v-for="color in progressColors" :key="`progress-${color}`" class="flex justify-center w-32">
-            <UProgress :model-value="65" :color="(color as any)" />
+            <UProgress :value="65" :color="(color as any)" aria-label="Progress" />
           </div>
           <template v-for="animation in progressAnimations" :key="animation">
             <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
               {{ animation }}
             </div>
             <div v-for="color in progressColors" :key="`${animation}-${color}`" class="flex justify-center w-32">
-              <UProgress :model-value="null" :animation="(animation as any)" :color="(color as any)" />
+              <UProgress :animation="(animation as any)" :color="(color as any)" aria-label="Loading" />
             </div>
           </template>
         </div>

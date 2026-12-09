@@ -2,6 +2,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { MeterOptions } from '@ui-sdk/vue/meter'
 import theme from '../theme/progress-group'
 import type { IconProps } from './Icon.vue'
 import type { DynamicSlots } from '../types/utils'
@@ -9,7 +10,11 @@ import type { ComponentConfig } from '../types/tv'
 
 type ProgressGroup = ComponentConfig<typeof theme, AppConfig, 'progressGroup'>
 
-export interface ProgressGroupItem {
+/**
+ * A segment of the bar, with the fields Nuxt UI renders. Each one is UI SDK's `Meter`:
+ * a reading of `value` out of the group's `max`.
+ */
+interface ProgressGroupItemBase {
   label?: string
   /**
    * @IconifyIcon
@@ -24,11 +29,16 @@ export interface ProgressGroupItem {
   color?: ProgressGroup['variants']['color'] | (string & {})
   slot?: string
   class?: any
-  ui?: Partial<Pick<ProgressGroup['slots'], 'segment' | 'indicator' | 'item' | 'itemLeadingIcon' | 'itemLeadingDot' | 'itemLabel' | 'itemTrailing'>>
-  [key: string]: any
+  ui?: Partial<Pick<ProgressGroup['slots'], 'meter' | 'item' | 'itemLeadingIcon' | 'itemLeadingDot' | 'itemLabel' | 'itemTrailing'>>
 }
 
-export interface ProgressGroupProps<T extends ProgressGroupItem = ProgressGroupItem> {
+/**
+ * An item with the custom fields `TMeta` adds, like `ProgressGroupItem<{ unit: string }>`.
+ * They reach the slots typed.
+ */
+export type ProgressGroupItem<TMeta extends object = {}> = ProgressGroupItemBase & TMeta
+
+export interface ProgressGroupProps<T extends ProgressGroupItem = ProgressGroupItem> extends Pick<MeterOptions, 'format' | 'locale'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -74,9 +84,10 @@ export type ProgressGroupSlots<T extends ProgressGroupItem = ProgressGroupItem> 
 
 <script setup lang="ts" generic="T extends ProgressGroupItem">
 import { computed } from 'vue'
-import { ProgressRoot, ProgressIndicator } from 'reka-ui'
+import { Meter } from '@ui-sdk/vue/meter'
 import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import { resolveColor } from '../utils'
 import UIcon from './Icon.vue'
@@ -89,6 +100,7 @@ const slots = defineSlots<ProgressGroupSlots<T>>()
 
 const props = useComponentProps<ProgressGroupProps<T>>('progressGroup', _props, theme)
 
+const { code } = useLocale()
 const overrides = useComponentOverrides((ui: ProgressGroup['AppConfig']['ui']) => ui.progressGroup)
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -98,20 +110,13 @@ const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation
 }))
 
-// `ProgressRoot` logs an error and falls back to 100 for a `max` that isn't a positive
-// number, so resolve it here to keep the segment widths and the console quiet.
-// eslint-disable-next-line vue/no-dupe-keys
-const max = computed(() => {
-  const value = Number(props.max)
+// Each segment's share of the bar, the way UI SDK places the reading of its meter between 0 and `max`
+const percents = computed(() => (props.items ?? []).map((item) => {
+  const value = Number(item.value) || 0
+  const max = props.max ?? 100
 
-  return Number.isFinite(value) && value > 0 ? value : 100
-})
-
-// `ProgressRoot` turns a value below `0` or above `max` into `null`, which reads as
-// indeterminate, so clamp before handing it over.
-const values = computed(() => (props.items ?? []).map(item => Math.min(Math.max(Number(item.value) || 0, 0), max.value)))
-
-const percents = computed(() => values.value.map(value => (value / max.value) * 100))
+  return max > 0 ? Math.min(Math.max(value, 0), max) / max * 100 : (value >= max ? 100 : 0)
+}))
 
 const percent = computed(() => Math.min(100, Math.round(percents.value.reduce((total, value) => total + value, 0))))
 
@@ -132,20 +137,6 @@ const customColors = computed(() => itemColors.value.map(color => color && !them
 const hasList = computed(() => !!props.items?.length
   && (props.items.some(item => item.label || item.icon || item.slot)
     || !!slots.item || !!slots['item-leading'] || !!slots['item-label'] || !!slots['item-trailing']))
-
-function segmentStyle(index: number) {
-  const value = `${percents.value[index] ?? 0}%`
-
-  return props.orientation === 'vertical' ? { height: value } : { width: value }
-}
-
-// `ProgressRoot` derives `aria-label` from `getValueLabel`, whose default is the segment's
-// percentage, so only override it to name a segment after its item.
-const valueLabels = computed(() => (props.items ?? []).map((item) => {
-  const label = item.label
-
-  return label ? () => label : undefined
-}))
 </script>
 
 <template>
@@ -156,19 +147,19 @@ const valueLabels = computed(() => (props.items ?? []).map((item) => {
       </slot>
     </div>
 
-    <div data-slot="progress-group-base" :class="ui.base({ class: props.ui?.base })">
-      <ProgressRoot
+    <div data-slot="progress-group-track" :class="ui.track({ class: props.ui?.track })">
+      <!-- A meter alone, no track or indicator: its size along the bar is its share, from `--meter-value` -->
+      <Meter
         v-for="(item, index) in props.items"
         :key="index"
-        :model-value="values[index]"
-        :max="max"
-        :get-value-label="valueLabels[index]"
-        data-slot="progress-group-segment"
-        :class="ui.segment({ class: [props.ui?.segment, item.ui?.segment] })"
-        :style="segmentStyle(index)"
-      >
-        <ProgressIndicator data-slot="progress-group-indicator" :class="ui.indicator({ color: itemColors[index], class: [props.ui?.indicator, item.ui?.indicator] })" :style="customColors[index] ? { backgroundColor: customColors[index] } : undefined" />
-      </ProgressRoot>
+        :value="Number(item.value) || 0"
+        :max="props.max"
+        :format="props.format"
+        :locale="props.locale ?? code"
+        :aria-label="item.label"
+        :class="ui.meter({ color: itemColors[index], class: [props.ui?.meter, item.ui?.meter] })"
+        :style="customColors[index] ? { backgroundColor: customColors[index] } : undefined"
+      />
     </div>
 
     <ul v-if="hasList" data-slot="progress-group-list" :class="ui.list({ class: props.ui?.list })">

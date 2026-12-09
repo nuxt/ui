@@ -16,10 +16,10 @@ const appConfig = useAppConfig()
       variant="outline"
       label="Open"
       block
-      :ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+      :ui="{ trailingIcon: 'group-data-open:rotate-180 transition-transform duration-200' }"
     />
 
-    <template #content>
+    <template #panel>
       <Placeholder class="h-48 w-full" />
     </template>
   </UCollapsible>

@@ -6,6 +6,7 @@ export const publicComposables: Record<string, string[]> = {
   createAutocompleteController: ['createAutocompleteController'],
   createCheckboxController: ['createCheckboxController'],
   createCheckboxGroupController: ['createCheckboxGroupController'],
+  createCollapsibleController: ['createCollapsibleController'],
   createComboboxController: ['createComboboxController'],
   createCommandController: ['createCommandController'],
   createDialogController: ['createDialogController'],

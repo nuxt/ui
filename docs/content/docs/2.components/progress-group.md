@@ -9,6 +9,9 @@ keywords:
   - stacked bar
   - breakdown
 links:
+  - label: Meter
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/meter
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/ProgressGroup.vue
@@ -62,7 +65,7 @@ Use the `items` prop as an array of objects with the following properties:
 - [`color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "neutral" | (string & {})`{lang="ts-type"}](#with-custom-colors)
 - `slot?: string`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
-- `ui?: { segment?: ClassNameValue, indicator?: ClassNameValue, item?: ClassNameValue, itemLeadingIcon?: ClassNameValue, itemLeadingDot?: ClassNameValue, itemLabel?: ClassNameValue, itemTrailing?: ClassNameValue }`{lang="ts-type"}
+- `ui?: { meter?: ClassNameValue, item?: ClassNameValue, itemLeadingIcon?: ClassNameValue, itemLeadingDot?: ClassNameValue, itemLabel?: ClassNameValue, itemTrailing?: ClassNameValue }`{lang="ts-type"}
 
 ::component-code
 ---
@@ -122,6 +125,41 @@ props:
 
 ::note
 Values are clamped between `0` and `max`, and segments that add up to more than `max` share the track proportionally.
+::
+
+### Format
+
+Each segment is a UI SDK [Meter](https://ui-sdk.dev/docs/vue/components/meter) named by its `label`, so screen readers announce every reading on its own, like "Compute, 42%". Use the `format` prop to change how they read, with `Intl.NumberFormat` options or a function of the value.
+
+::component-code
+---
+collapse: true
+ignore:
+  - items
+  - class
+  - format
+external:
+  - items
+externalTypes:
+  - ProgressGroupItem[]
+props:
+  max: 512
+  format:
+    style: 'unit'
+    unit: 'gigabyte'
+  items:
+    - label: 'Used'
+      value: 128
+      color: 'primary'
+    - label: 'Reserved'
+      value: 64
+      color: 'neutral'
+  class: 'w-96'
+---
+::
+
+::note
+The readings are formatted in the locale of your app, or in the one of the `locale` prop.
 ::
 
 ### Status

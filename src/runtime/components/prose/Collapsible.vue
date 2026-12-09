@@ -62,7 +62,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <UCollapsible :unmount-on-hide="false" :class="props.class" :ui="transformUI(ui, props.ui)">
+  <UCollapsible keep-mounted :class="props.class" :ui="transformUI(ui, props.ui)">
     <template #default="{ open }">
       <button :class="ui.trigger({ class: props.ui?.trigger })">
         <UIcon :name="props.icon || appConfig.ui.icons.chevronDown" :class="ui.triggerIcon({ class: props.ui?.triggerIcon })" />
@@ -73,7 +73,7 @@ const ui = computed(() => tv(theme, overrides.value)())
       </button>
     </template>
 
-    <template #content>
+    <template #panel>
       <slot />
     </template>
   </UCollapsible>

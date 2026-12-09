@@ -60,8 +60,8 @@ const text = computed(() => {
 
     <UProgress
       :color="color"
-      :indicator="text"
-      :model-value="score"
+      :value="score"
+      aria-label="Password strength"
       :max="4"
       size="sm"
     />

@@ -75,7 +75,8 @@ onScopeDispose(() => {
       <div class="ms-auto flex items-center gap-2">
         <UProgress
           v-if="'progress' in file && file.progress < 100"
-          :model-value="file.progress"
+          :value="file.progress"
+          :aria-label="`Uploading ${file.name}`"
           size="xs"
           class="w-20"
         />

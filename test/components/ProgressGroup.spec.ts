@@ -29,13 +29,14 @@ describe('ProgressGroup', () => {
     ['with values above max', { props: { items: [{ label: 'System', value: 96 }, { label: 'Apps', value: 64 }], max: 128, status: true } }],
     ['with value out of bounds', { props: { items: [{ label: 'System', value: -8 }, { label: 'Apps', value: 512 }], max: 128 } }],
     ['without labels', { props: { items: [{ value: 24 }, { value: 8 }], max: 128 } }],
+    ['with format', { props: { ...props, format: { style: 'unit', unit: 'gigabyte' } } }],
     ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, status: true } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { ...props, orientation, status: true } }]),
     ['with color', { props: { items: [{ label: 'System', value: 24 }, { label: 'Apps', value: 8 }], max: 128, color: 'neutral' } }],
     ['with custom color', { props: { items: [{ label: 'System', value: 24, color: '#8b5cf6' }, { label: 'Apps', value: 8 }], max: 128, color: 'var(--color-green-400)' } }],
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: 'w-48' } }],
-    ['with ui', { props: { ...props, ui: { base: 'bg-default' } } }],
+    ['with ui', { props: { ...props, ui: { track: 'bg-default' } } }],
     ['with item ui', { props: { items: [{ label: 'System', value: 24, ui: { itemLabel: 'font-bold' } }], max: 128 } }],
     ['with item class', { props: { items: [{ label: 'System', value: 24, class: 'font-bold' }], max: 128 } }],
     ['with item slot', { props: { items: [{ label: 'System', value: 24, slot: 'custom' }], max: 128 }, slots: { custom: () => 'Custom slot' } }],
@@ -54,12 +55,33 @@ describe('ProgressGroup', () => {
         max: 128
       }
     })
-    const indicators = wrapper.findAll('[data-slot="progress-group-indicator"]')
+    const meters = wrapper.findAll('[data-slot="meter"]')
 
-    expect(indicators[0]!.classes()).toContain('[--ui-accent:var(--ui-tertiary)]')
-    expect(indicators[0]!.attributes('style')).toContain('background-color: var(--ui-tertiary, tertiary)')
-    expect(indicators[1]!.attributes('style')).toContain('background-color: var(--ui-red, red)')
-    expect(indicators[2]!.attributes('style')).toContain('background-color: #8b5cf6')
+    expect(meters[0]!.classes()).toContain('[--ui-accent:var(--ui-tertiary)]')
+    expect(meters[0]!.attributes('style')).toContain('background-color: var(--ui-tertiary, tertiary)')
+    expect(meters[1]!.attributes('style')).toContain('background-color: var(--ui-red, red)')
+    expect(meters[2]!.attributes('style')).toContain('background-color: #8b5cf6')
+  })
+
+  it('renders each segment as a meter named after its item', async () => {
+    const wrapper = await mountSuspended(ProgressGroup, { props })
+    const meter = wrapper.find('[data-slot="meter"]')
+
+    expect(meter.attributes('role')).toBe('meter')
+    expect(meter.attributes('aria-label')).toBe('System')
+    expect(meter.attributes('aria-valuenow')).toBe('24')
+    expect(meter.attributes('aria-valuemax')).toBe('128')
+    expect(meter.attributes('aria-valuetext')).toBe('19%')
+    expect(meter.attributes('style')).toContain('--meter-value: 18.75%')
+  })
+
+  it('clamps each segment to the range', async () => {
+    const wrapper = await mountSuspended(ProgressGroup, { props: { items: [{ label: 'System', value: -8 }, { label: 'Apps', value: 512 }], max: 128, status: true } })
+    const meters = wrapper.findAll('[data-slot="meter"]')
+
+    expect(meters[0]!.attributes('aria-valuenow')).toBe('0')
+    expect(meters[1]!.attributes('aria-valuenow')).toBe('128')
+    expect(wrapper.find('[data-slot="progress-group-status"]').text()).toBe('100%')
   })
 
   it('passes accessibility tests', async () => {

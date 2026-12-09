@@ -901,7 +901,7 @@ describe('tv added colors', () => {
   it('keeps the classes a color group puts next to the scope', () => {
     const ui = tvt(progressGroupTheme)({ color: 'brand-dark' }) as Record<string, () => string>
 
-    expect(ui.indicator!()).toContain('[--ui-accent:var(--ui-brand-dark)] bg-accent')
+    expect(ui.meter!()).toContain('[--ui-accent:var(--ui-brand-dark)] bg-accent')
   })
 
   it('scopes the highlight and spotlight colors the same way', () => {

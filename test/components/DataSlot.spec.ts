@@ -72,6 +72,8 @@ const entries = [...Object.entries(modules).map(([path, component]) => [path.spl
 // Components on UI SDK parts, which own their `data-slot`: the caller's attributes go to a part, not the root.
 const partOwned: Record<string, string> = {
   Accordion: 'the root is UI SDK\'s Accordion part, `data-slot="accordion"`',
+  Collapsible: 'the root is UI SDK\'s Collapsible part, `data-slot="collapsible"`',
+  Progress: 'the root is UI SDK\'s Progress part, `data-slot="progress"`',
   Checkbox: 'the root is UI SDK\'s Field part, `data-slot="field"`, attributes land on the checkbox',
   CheckboxGroup: 'the root is UI SDK\'s CheckboxGroup part, `data-slot="checkbox-group"`',
   RadioGroup: 'the root is UI SDK\'s RadioGroup part, `data-slot="radio-group"`',

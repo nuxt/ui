@@ -70,6 +70,10 @@
       "types": "./dist/runtime/parts/button.d.ts",
       "import": "./dist/runtime/parts/button.js"
     },
+    "./collapsible": {
+      "types": "./dist/runtime/parts/collapsible.d.ts",
+      "import": "./dist/runtime/parts/collapsible.js"
+    },
     "./combobox": {
       "types": "./dist/runtime/parts/combobox.d.ts",
       "import": "./dist/runtime/parts/combobox.js"
@@ -113,6 +117,10 @@
     "./popover": {
       "types": "./dist/runtime/parts/popover.d.ts",
       "import": "./dist/runtime/parts/popover.js"
+    },
+    "./progress": {
+      "types": "./dist/runtime/parts/progress.d.ts",
+      "import": "./dist/runtime/parts/progress.js"
     },
     "./select": {
       "types": "./dist/runtime/parts/select.d.ts",
@@ -202,6 +210,9 @@
       "button": [
         "./dist/runtime/parts/button.d.ts"
       ],
+      "collapsible": [
+        "./dist/runtime/parts/collapsible.d.ts"
+      ],
       "combobox": [
         "./dist/runtime/parts/combobox.d.ts"
       ],
@@ -234,6 +245,9 @@
       ],
       "popover": [
         "./dist/runtime/parts/popover.d.ts"
+      ],
+      "progress": [
+        "./dist/runtime/parts/progress.d.ts"
       ],
       "select": [
         "./dist/runtime/parts/select.d.ts"

@@ -77,9 +77,9 @@ onMounted(() => {
 
   <UProgress
     v-if="status === 'pending' || status === 'idle'"
-    indeterminate
     size="xs"
+    aria-label="Loading"
     class="absolute top-0 inset-x-0 z-1"
-    :ui="{ base: 'bg-default' }"
+    :ui="{ track: 'bg-default' }"
   />
 </template>
