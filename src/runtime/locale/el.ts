@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Φόρτωση'
     },
     authForm: {
-      hidePassword: 'Απόκρυψη κωδικού',
-      showPassword: 'Εμφάνιση κωδικού',
       submit: 'Συνέχεια'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Σελίδα {page}',
       prev: 'Προηγούμενη σελίδα'
     },
-    otpInput: {
-      input: 'κωδικός PIN, χαρακτήρας {index} από {length}'
+    passwordInput: {
+      show: 'Εμφάνιση κωδικού'
     },
     pricingTable: {
       caption: 'Σύγκριση προγραμμάτων τιμολόγησης'

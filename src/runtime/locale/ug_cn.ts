@@ -15,8 +15,6 @@ export default defineLocale<Messages>({
       pending: 'يۈكلىنىۋاتىدۇ'
     },
     authForm: {
-      hidePassword: 'پارولنى يوشۇرۇش',
-      showPassword: 'پارولنى كۆرسىتىش',
       submit: 'دەۋام قىلىش'
     },
     autocomplete: {
@@ -211,8 +209,8 @@ export default defineLocale<Messages>({
       page: '{page}-بەت',
       prev: 'ئالدىنقى بەت'
     },
-    otpInput: {
-      input: 'PIN كودى، {index}-ھەرپ، جەمئىي {length}'
+    passwordInput: {
+      show: 'پارولنى كۆرسىتىش'
     },
     pricingTable: {
       caption: 'باھا جەدۋىلى'

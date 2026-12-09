@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Yükleniyor'
     },
     authForm: {
-      hidePassword: 'Şifreyi gizle',
-      showPassword: 'Şifreyi göster',
       submit: 'Devam et'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Sayfa {page}',
       prev: 'Önceki sayfa'
     },
-    otpInput: {
-      input: 'PIN kodu, {index}. karakter (toplam {length})'
+    passwordInput: {
+      show: 'Şifreyi göster'
     },
     pricingTable: {
       caption: 'Fiyat planlarını karşılaştır'

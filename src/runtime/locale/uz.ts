@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Yuklanmoqda'
     },
     authForm: {
-      hidePassword: 'Parolni yashirish',
-      showPassword: 'Parolni koʻrsatish',
       submit: 'Davom etish'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: '{page}-sahifa',
       prev: 'Oldingi sahifa'
     },
-    otpInput: {
-      input: 'PIN-kod, {index}-belgi, jami {length}'
+    passwordInput: {
+      show: 'Parolni koʻrsatish'
     },
     pricingTable: {
       caption: 'Tarif rejalarini taqqoslash'

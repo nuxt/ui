@@ -89,6 +89,9 @@ const partOwned: Record<string, string> = {
   Pagination: 'the root is UI SDK\'s Pagination part, `data-slot="pagination"`',
   ToggleGroup: 'the root is UI SDK\'s ToggleGroup part, `data-slot="toggle-group"`',
   NumberInput: 'the root is UI SDK\'s NumberInput part, `data-slot="number-input"`, attributes land on the input',
+  OtpInput: 'the root is UI SDK\'s OTPInput part, `data-slot="otp-input"`, attributes land on the input',
+  PasswordInput: 'the root is UI SDK\'s PasswordInput part, `data-slot="password-input"`, attributes land on the input',
+  FileInput: 'the root is UI SDK\'s FileInput part, `data-slot="file-input"`, attributes land on the trigger',
   Field: 'the root is UI SDK\'s Field part, `data-slot="field"`',
   Input: 'the root is UI SDK\'s InputGroup part, `data-slot="input-group"`, attributes land on the input',
   Textarea: 'the root is UI SDK\'s InputGroup part, `data-slot="input-group"`, attributes land on the textarea'
@@ -115,6 +118,9 @@ const buttonRoot: Record<string, string> = {
   Toggle: 'renders a UButton'
 }
 
+// The first opening tag, read past a `>` inside a quoted attribute, like `has-[>:disabled]` in a class
+const openingTag = /<[a-z](?:[^>"]|"[^"]*")*>/i
+
 describe('data-slot', () => {
   it.each(entries.filter(([name]) => !(name in partOwned) && !(name in buttonRoot)))('%s forwards a caller data-slot to its root', async (name, component) => {
     const wrapper = await mountSuspended(component, {
@@ -124,7 +130,7 @@ describe('data-slot', () => {
 
     const html = wrapper.html()
     expect(html.match(/data-slot="probe"/g), `${name}: caller data-slot must land exactly once`).toHaveLength(1)
-    expect(html.match(/<[a-z][^>]*>/i)?.[0], `${name}: caller data-slot must land on the outermost element`).toContain('data-slot="probe"')
+    expect(html.match(openingTag)?.[0], `${name}: caller data-slot must land on the outermost element`).toContain('data-slot="probe"')
   })
 
   // Left to itself, the outermost element is named after the component:
@@ -132,6 +138,6 @@ describe('data-slot', () => {
   it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot) && !(name in fieldRoot) && !(name in inputGroupRoot)))('%s names its root after the component', async (name, component) => {
     const wrapper = await mountSuspended(component, options[name])
 
-    expect(wrapper.html().match(/<[a-z][^>]*>/i)?.[0]).toContain(`data-slot="${namespaces[name]}"`)
+    expect(wrapper.html().match(openingTag)?.[0]).toContain(`data-slot="${namespaces[name]}"`)
   })
 })

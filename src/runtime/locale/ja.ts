@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: '読み込み中'
     },
     authForm: {
-      hidePassword: 'パスワードを隠す',
-      showPassword: 'パスワードを表示',
       submit: '続ける'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: '{page}ページ',
       prev: '前のページ'
     },
-    otpInput: {
-      input: 'PINコード、{length}文字中{index}文字目'
+    passwordInput: {
+      show: 'パスワードを表示'
     },
     pricingTable: {
       caption: '価格プランの比較'

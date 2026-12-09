@@ -1,32 +1,21 @@
 <script lang="ts">
-import type { VNode, MaybeRef } from 'vue'
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { UseFileDialogReturn } from '@vueuse/core'
+import type { CommitDetails } from '@ui-sdk/core'
+import type { FileInputOptions, FileInputState, FileInputValueChangeDetails, FileInputValueChangeReason, FileRejection } from '@ui-sdk/vue/file-input'
 import theme from '../theme/file-input'
 import type { ButtonProps } from './Button.vue'
-import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
-import type { InputHTMLAttributes } from '../types/html'
 import type { ComponentConfig } from '../types/tv'
 
 type FileInput = ComponentConfig<typeof theme, AppConfig, 'fileInput'>
 
-export interface FileInputItem {
-  name: string
-  size?: number
-  type?: string
-  avatar?: AvatarProps
-}
+export type { FileRejection, FileInputValueChangeDetails }
 
-export interface FileInputProps<M extends boolean = false, T extends FileInputItem = File> extends /** @vue-ignore */ Pick<InputHTMLAttributes, 'form' | 'formaction' | 'formenctype' | 'formmethod' | 'formnovalidate' | 'formtarget'> {
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
+export interface FileInputProps extends Omit<FileInputOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onReject'> {
+  /** The id of the button that opens the picker. */
   id?: string
-  name?: string
   /**
    * The icon to display. Set to `false` to hide the icon.
    * @defaultValue appConfig.ui.icons.upload
@@ -63,30 +52,16 @@ export interface FileInputProps<M extends boolean = false, T extends FileInputIt
   /** Highlight the ring color like a focus state. */
   highlight?: boolean
   /**
-   * Specifies the allowed file types for the input. Provide a comma-separated list of MIME types or file extensions (e.g., "image/png,application/pdf,.jpg").
-   * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept
-   * @defaultValue '*'
-   */
-  accept?: string
-  modelValue?: FileUploadFiles<T, M>
-  multiple?: M & boolean
-  /**
-   * Reset the file input when the dialog is opened.
-   * @defaultValue false
-   */
-  reset?: boolean
-  /**
-   * Create a zone that allows the user to drop files onto it.
+   * Take the files dropped on the box and pasted while focus is inside it.
    * @defaultValue true
    */
   dropzone?: boolean
   /**
-   * Make the dropzone interactive when the user is clicking on it.
+   * Open the picker on a click anywhere in the box.
+   * Without it, open it from a button of your own with `open` in the slots.
    * @defaultValue true
    */
   interactive?: boolean
-  required?: boolean
-  disabled?: boolean
   /**
    * The icon to display for the file.
    * @defaultValue appConfig.ui.icons.file
@@ -94,8 +69,7 @@ export interface FileInputProps<M extends boolean = false, T extends FileInputIt
    */
   fileIcon?: IconProps['name']
   /**
-   * Preview the file (currently only `<img>` is rendered)
-   * When set false, only `fileIcon` is displayed
+   * Preview the image files. Without it, only `fileIcon` is displayed.
    * @defaultValue true
    */
   fileImage?: boolean
@@ -116,50 +90,62 @@ export interface FileInputProps<M extends boolean = false, T extends FileInputIt
    * @defaultValue true
    */
   preview?: boolean
+  /** The files at first, when uncontrolled. A form reset returns to them. */
+  defaultValue?: File[]
+  /** The files. Can be bound with `v-model`. */
+  modelValue?: File[]
   class?: any
   ui?: FileInput['slots']
 }
 
 export interface FileInputEmits {
-  change: [event: Event]
-  reject: [files: File[]]
+  'update:modelValue': [value: File[]]
+  'valueChange': [value: File[], details: FileInputValueChangeDetails]
+  'reject': [rejected: FileRejection[], details: CommitDetails<FileInputValueChangeReason>]
 }
 
-type FileUploadFiles<T, M> = (M extends true ? T[] : T) | null
+type FilesSlotProps = {
+  files: File[]
+  open: () => boolean
+  removeFile: (file?: File) => void
+}
 
-export interface FileInputSlots<M extends boolean = false, T extends FileInputItem = File> {
+type FileSlotProps = {
+  file: File
+  index: number
+}
+
+export interface FileInputSlots {
   'default'?(props: {
-    open: UseFileDialogReturn['open']
-    removeFile: (index?: number) => void
+    open: () => boolean
+    removeFile: (file?: File) => void
+    state: FileInputState
     ui: FileInput['ui']
   }): VNode[]
   'leading'?(props: { ui: FileInput['ui'] }): VNode[]
   'label'?(props?: {}): VNode[]
   'description'?(props?: {}): VNode[]
-  'actions'?(props: { files: FileUploadFiles<T | File, M> | undefined, open: UseFileDialogReturn['open'], removeFile: (index?: number) => void }): VNode[]
-  'files'?(props: { files: FileUploadFiles<T | File, M>, removeFile: (index?: number) => void }): VNode[]
-  'files-top'?(props: { files: FileUploadFiles<T | File, M>, open: UseFileDialogReturn['open'], removeFile: (index?: number) => void }): VNode[]
-  'files-bottom'?(props: { files: FileUploadFiles<T | File, M>, open: UseFileDialogReturn['open'], removeFile: (index?: number) => void }): VNode[]
-  'file'?(props: { file: T | File, index: number, removeFile: (index?: number) => void }): VNode[]
-  'file-leading'?(props: { file: T | File, index: number, ui: FileInput['ui'] }): VNode[]
-  'file-name'?(props: { file: T | File, index: number }): VNode[]
-  'file-size'?(props: { file: T | File, index: number }): VNode[]
-  'file-trailing'?(props: { file: T | File, index: number, ui: FileInput['ui'], removeFile: (index?: number) => void }): VNode[]
+  'actions'?(props: FilesSlotProps): VNode[]
+  'files'?(props: Omit<FilesSlotProps, 'open'>): VNode[]
+  'files-top'?(props: FilesSlotProps): VNode[]
+  'files-bottom'?(props: FilesSlotProps): VNode[]
+  'file'?(props: FileSlotProps & { removeFile: (file?: File) => void }): VNode[]
+  'file-leading'?(props: FileSlotProps & { ui: FileInput['ui'] }): VNode[]
+  'file-name'?(props: FileSlotProps): VNode[]
+  'file-size'?(props: FileSlotProps): VNode[]
+  'file-trailing'?(props: FileSlotProps & { ui: FileInput['ui'], removeFile: (file?: File) => void }): VNode[]
 }
 </script>
 
-<script setup lang="ts" generic="M extends boolean = false, T extends FileInputItem = File">
-import { computed, toRef, toRefs, watch } from 'vue'
-import { VisuallyHidden } from 'reka-ui'
-import { useFieldControl } from '@ui-sdk/vue/field'
-import { Primitive } from '../utils/primitive'
+<script setup lang="ts">
+import { computed, onScopeDispose, ref, toRef, useTemplateRef, watch } from 'vue'
+import { FileInput as FileInputRoot, FileInputDropzone, FileInputItem as FileInputItemPart, FileInputItemRemove, FileInputList, FileInputTrigger, createFileInputController, formatFileSize } from '@ui-sdk/vue/file-input'
 import { createReusableTemplate } from '@vueuse/core'
-import { useLocale } from '../composables/useLocale'
+import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
-import { useFileUpload } from '../composables/useFileUpload'
+import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
-import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
 import UAvatar from './Avatar.vue'
 import UButton from './Button.vue'
@@ -167,10 +153,7 @@ import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<FileInputProps<M, T>>(), {
-  accept: '*',
-  multiple: false as never,
-  reset: false,
+const _props = withDefaults(defineProps<FileInputProps>(), {
   dropzone: true,
   interactive: true,
   fileDelete: true,
@@ -180,35 +163,30 @@ const _props = withDefaults(defineProps<FileInputProps<M, T>>(), {
   fileImage: true
 })
 const emits = defineEmits<FileInputEmits>()
-const slots = defineSlots<FileInputSlots<M, T>>()
+const slots = defineSlots<FileInputSlots>()
 
-// eslint-disable-next-line vue/no-dupe-keys
-const modelValue = defineModel<FileUploadFiles<T | File, M>>()
+const props = useComponentProps<FileInputProps>('fileInput', _props, theme)
 
-const props = useComponentProps<FileInputProps<M, T>>('fileInput', _props, theme)
-
-// UI SDK's Field labels and describes the button that opens the dialog, the control a user reaches
-const fieldControl = useFieldControl()
-const fieldAttrs = computed(() => fieldControl ? omit(fieldControl.props({}), ['data-slot']) : {})
-
+const { t, code } = useLocale()
 const appConfig = useThemeConfig() as FileInput['AppConfig']
 const overrides = useComponentOverrides((ui: FileInput['AppConfig']['ui']) => ui.fileInput)
 
-const { t } = useLocale()
+const rootProps = useForwardProps(props, ['accept', 'multiple', 'directory', 'capture', 'maxFiles', 'maxSize', 'minSize', 'validate', 'form', 'required', 'announcement', 'debug'])
 
 const [DefineFilesTemplate, ReuseFilesTemplate] = createReusableTemplate()
 
-const { accept, multiple, reset } = toRefs(_props)
-
-const { isDragging, open, inputRef, dropzoneRef } = useFileUpload({
-  accept,
-  reset,
-  multiple: multiple as MaybeRef<boolean>,
-  dropzone: toRef(() => props.dropzone) as MaybeRef<boolean>,
-  onUpdate,
-  onReject
-})
 const { emitFormInput, emitFormChange, name, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<FileInputProps>(_props)
+
+// The caller's controller or our own, exposed to open the picker and add or remove files from a template ref
+const controller = props.controller ?? createFileInputController()
+
+// The files UI SDK holds, for the slots and the previews: `modelValue` when controlled, the last change otherwise
+const files = ref<File[]>(props.modelValue ?? props.defaultValue ?? [])
+watch(() => props.modelValue, (value) => {
+  if (value) {
+    files.value = value
+  }
+})
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -216,7 +194,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
 const size = computed(() => formFieldSize.value ?? props.size)
-// eslint-disable-next-line vue/no-dupe-keys
+
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 // eslint-disable-next-line vue/no-dupe-keys
 const variant = computed(() => props.multiple ? 'area' : props.variant)
@@ -248,102 +226,96 @@ const ui = computed(() => tv(theme, overrides.value)({
   disabled: disabled.value
 }))
 
-function getFileAvatar(file: FileInputItem): AvatarProps | undefined {
-  return props.fileImage ? file.avatar : undefined
+const hasFiles = computed(() => props.preview && files.value.length > 0)
+
+// One object URL per image file, revoked once the file leaves the value
+const previews = new Map<File, string>()
+
+function getFilePreview(file: File): string | undefined {
+  if (!props.fileImage || !file.type.startsWith('image/')) {
+    return undefined
+  }
+
+  let url = previews.get(file)
+  if (!url) {
+    url = URL.createObjectURL(file)
+    previews.set(file, url)
+  }
+
+  return url
 }
 
-function getFilePreview(file: FileInputItem): string | undefined {
-  if (!props.fileImage) return undefined
-  if (file.avatar?.src) return file.avatar.src
-  if (!(file instanceof File)) return undefined
+watch(files, (value) => {
+  for (const [file, url] of previews) {
+    if (!value.includes(file)) {
+      URL.revokeObjectURL(url)
+      previews.delete(file)
+    }
+  }
+})
 
-  return URL.createObjectURL(file)
+onScopeDispose(() => {
+  for (const url of previews.values()) {
+    URL.revokeObjectURL(url)
+  }
+  previews.clear()
+})
+
+function open() {
+  return controller.open()
 }
 
-function setModelValue(value: T | File | (T | File)[] | null) {
-  modelValue.value = value as FileUploadFiles<T | File, M>
+function removeFile(file?: File) {
+  if (file) {
+    controller.removeFile(file)
+  } else {
+    controller.clear()
+  }
+
+  controller.focus()
 }
 
-function onUpdate(files: (T | File)[], reset = false) {
-  // `useDropZone` is registered on mount regardless of state, so a disabled
-  // control would still accept dropped files without this guard.
-  if (disabled.value) {
+function onValueChange(value: File[], details: FileInputValueChangeDetails) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
     return
   }
 
-  if (props.multiple) {
-    const existingFiles = reset ? [] : (modelValue.value as (T | File)[]) || []
-    setModelValue([...existingFiles, ...files])
-  } else {
-    setModelValue(files[0] ?? null)
-  }
-
-  // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value: modelValue.value } })
-  emits('change', event)
+  files.value = value
+  emits('update:modelValue', value)
   emitFormChange()
   emitFormInput()
 }
 
-function onReject(files: File[]) {
-  if (disabled.value) {
-    return
-  }
-
-  emits('reject', files)
+function onReject(rejected: FileRejection[], details: CommitDetails<FileInputValueChangeReason>) {
+  emits('reject', rejected, details)
 }
 
-function removeFile(index?: number) {
-  if (!modelValue.value) {
-    return
-  }
-
-  if (!props.multiple || index === undefined) {
-    onUpdate([], true)
-
-    dropzoneRef.value?.focus()
-    return
-  }
-
-  const files = [...modelValue.value as (T | File)[]]
-  files.splice(index, 1)
-
-  onUpdate(files, true)
-
-  dropzoneRef.value?.focus()
-}
-
-watch(modelValue, (newValue) => {
-  const hasModelReset = props.multiple ? !(newValue as (T | File)[])?.length : !newValue
-
-  if (hasModelReset && inputRef.value?.$el) {
-    inputRef.value.$el.value = ''
-  }
-})
+const rootRef = useTemplateRef<{ $el: HTMLElement }>('rootRef')
 
 defineExpose({
-  inputRef: toRef(() => inputRef.value?.$el as HTMLInputElement),
-  dropzoneRef
+  inputRef: toRef(() => rootRef.value?.$el?.querySelector<HTMLInputElement>(':scope > input[type="file"]') ?? undefined),
+  /** The controller of the file input: `getValue()`, `setValue(files)`, `addFiles(files)`, `removeFile(file)`, `clear()`, `open()` and `focus()`. */
+  controller
 })
 </script>
 
 <template>
   <DefineFilesTemplate>
-    <template v-if="props.preview && modelValue && (Array.isArray(modelValue) ? modelValue.length : true)">
-      <slot name="files-top" :files="modelValue" :open="open" :remove-file="removeFile" />
+    <template v-if="hasFiles">
+      <slot name="files-top" :files="files" :open="open" :remove-file="removeFile" />
 
-      <div data-slot="file-input-files" :class="ui.files({ class: props.ui?.files })">
-        <slot name="files" :files="modelValue" :remove-file="removeFile">
-          <div v-for="(file, index) in Array.isArray(modelValue) ? modelValue : [modelValue]" :key="file.name" data-slot="file-input-file" :class="ui.file({ class: props.ui?.file })">
-            <slot name="file" :file="file" :index="index" :remove-file="removeFile">
-              <slot name="file-leading" :file="file" :index="index" :ui="ui">
+      <slot name="files" :files="files" :remove-file="removeFile">
+        <FileInputList :class="ui.list({ class: props.ui?.list })">
+          <FileInputItemPart v-slot="{ state: item }" :class="ui.item({ class: props.ui?.item })">
+            <slot name="file" :file="item.file" :index="item.index" :remove-file="removeFile">
+              <slot name="file-leading" :file="item.file" :index="item.index" :ui="ui">
                 <UAvatar
                   :as="{ img: 'img' }"
-                  :alt="file.name"
+                  :alt="item.file.name"
                   :icon="props.fileIcon || appConfig.ui.icons.file"
                   :size="size"
-                  v-bind="getFileAvatar(file)"
-                  :src="getFilePreview(file)"
+                  :src="getFilePreview(item.file)"
                   data-slot="file-input-file-leading-avatar"
                   :class="ui.fileLeadingAvatar({ class: props.ui?.fileLeadingAvatar })"
                 />
@@ -351,69 +323,73 @@ defineExpose({
 
               <div data-slot="file-input-file-wrapper" :class="ui.fileWrapper({ class: props.ui?.fileWrapper })">
                 <span data-slot="file-input-file-name" :class="ui.fileName({ class: props.ui?.fileName })">
-                  <slot name="file-name" :file="file" :index="index">
-                    {{ file.name }}
+                  <slot name="file-name" :file="item.file" :index="item.index">
+                    {{ item.file.name }}
                   </slot>
                 </span>
 
                 <span data-slot="file-input-file-size" :class="ui.fileSize({ class: props.ui?.fileSize })">
-                  <slot name="file-size" :file="file" :index="index">
-                    {{ formatFileSize(file.size) }}
+                  <slot name="file-size" :file="item.file" :index="item.index">
+                    {{ formatFileSize(item.file.size, code) }}
                   </slot>
                 </span>
               </div>
 
-              <slot name="file-trailing" :file="file" :index="index" :ui="ui" :remove-file="removeFile">
-                <UButton
-                  v-if="props.fileDelete"
-                  color="neutral"
-                  v-bind="{
-                    ...(layout === 'grid' ? {
-                      variant: 'solid',
-                      size: 'xs'
-                    } : {
-                      variant: 'ghost',
-                      size: 'xs'
-                    }),
-                    ...typeof props.fileDelete === 'object' ? props.fileDelete : undefined
-                  }"
-                  :aria-label="t('fileInput.removeFile', { filename: file.name })"
-                  :trailing-icon="props.fileDeleteIcon || appConfig.ui.icons.close"
-                  data-slot="file-input-file-trailing-button"
-                  :class="ui.fileTrailingButton({ class: props.ui?.fileTrailingButton })"
-                  @click.stop.prevent="removeFile(index)"
-                />
+              <slot name="file-trailing" :file="item.file" :index="item.index" :ui="ui" :remove-file="removeFile">
+                <FileInputItemRemove v-if="props.fileDelete">
+                  <template #render="{ props: part }">
+                    <UButton
+                      color="neutral"
+                      v-bind="{
+                        ...(layout === 'grid' ? {
+                          variant: 'solid',
+                          size: 'xs'
+                        } : {
+                          variant: 'ghost',
+                          size: 'xs'
+                        }),
+                        ...(typeof props.fileDelete === 'object' ? omit(props.fileDelete, ['class']) : {}),
+                        ...part
+                      }"
+                      :aria-label="t('fileInput.removeFile', { filename: item.file.name })"
+                      :icon="props.fileDeleteIcon || appConfig.ui.icons.close"
+                      data-slot="file-input-item-remove"
+                      :class="ui.itemRemove({ class: [props.ui?.itemRemove, typeof props.fileDelete === 'object' && props.fileDelete.class] })"
+                    />
+                  </template>
+                </FileInputItemRemove>
               </slot>
             </slot>
-          </div>
-        </slot>
-      </div>
+          </FileInputItemPart>
+        </FileInputList>
+      </slot>
 
-      <slot name="files-bottom" :files="modelValue" :open="open" :remove-file="removeFile" />
+      <slot name="files-bottom" :files="files" :open="open" :remove-file="removeFile" />
     </template>
   </DefineFilesTemplate>
 
-  <Primitive :as="props.as" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'file-input'" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <slot :open="open" :remove-file="removeFile" :ui="ui">
-      <component
-        :is="variant === 'button' ? 'button' : 'div'"
-        ref="dropzoneRef"
-        :type="variant === 'button' ? 'button' : undefined"
-        :role="variant === 'button' ? undefined : 'button'"
-        :disabled="variant === 'button' ? disabled : undefined"
-        :aria-disabled="variant === 'button' ? undefined : (disabled || undefined)"
-        :data-dragging="isDragging"
-        v-bind="fieldAttrs"
-        data-slot="file-input-base"
-        :class="ui.base({ class: props.ui?.base })"
-        :tabindex="props.interactive && !disabled ? 0 : -1"
-        @click="props.interactive && !disabled && open()"
-        @keydown.space.prevent
-        @keyup.enter.space="props.interactive && !disabled && open()"
-      >
+  <FileInputRoot
+    ref="rootRef"
+    v-slot="{ state }"
+    v-bind="rootProps"
+    :value="props.modelValue"
+    :default-value="props.defaultValue"
+    :name="name"
+    :disabled="disabled"
+    :controller="controller"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    @value-change="onValueChange"
+    @reject="onReject"
+  >
+    <slot :open="open" :remove-file="removeFile" :state="state" :ui="ui">
+      <component :is="props.dropzone ? FileInputDropzone : 'div'" data-slot="file-input-dropzone" :class="ui.dropzone({ class: props.ui?.dropzone })">
+        <FileInputTrigger v-if="props.interactive" :id="props.id" v-bind="$attrs" :class="ui.trigger({ class: props.ui?.trigger })">
+          <span v-if="props.label" class="sr-only">{{ props.label }}</span>
+        </FileInputTrigger>
+
         <ReuseFilesTemplate v-if="position === 'inside'" />
 
-        <div v-if="position === 'inside' ? (!props.preview || (multiple ? !(modelValue as (T | File)[])?.length : !modelValue)) : true" data-slot="file-input-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
+        <div v-if="position === 'inside' ? !hasFiles : true" data-slot="file-input-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
           <slot name="leading" :ui="ui">
             <template v-if="props.icon !== false">
               <UIcon v-if="variant === 'button'" :name="props.icon ?? appConfig.ui.icons.upload" data-slot="file-input-icon" :class="ui.icon({ class: props.ui?.icon })" />
@@ -434,7 +410,7 @@ defineExpose({
             </div>
 
             <div v-if="!!slots.actions" data-slot="file-input-actions" :class="ui.actions({ class: props.ui?.actions })">
-              <slot name="actions" :files="modelValue" :open="open" :remove-file="removeFile" />
+              <slot name="actions" :files="files" :open="open" :remove-file="removeFile" />
             </div>
           </template>
         </div>
@@ -442,19 +418,5 @@ defineExpose({
 
       <ReuseFilesTemplate v-if="position === 'outside'" />
     </slot>
-
-    <VisuallyHidden
-      :id="props.id"
-      ref="inputRef"
-      as="input"
-      type="file"
-      feature="fully-hidden"
-      :name="name"
-      :accept="accept"
-      :multiple="(multiple as boolean)"
-      :required="props.required"
-      :disabled="disabled"
-      v-bind="{ ...$attrs, 'data-slot': undefined }"
-    />
-  </Primitive>
+  </FileInputRoot>
 </template>

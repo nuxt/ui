@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Ачаалж байна'
     },
     authForm: {
-      hidePassword: 'Нууц үгийг нуух',
-      showPassword: 'Нууц үгийг харуулах',
       submit: 'Үргэлжлүүлэх'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Хуудас {page}',
       prev: 'Өмнөх хуудас'
     },
-    otpInput: {
-      input: 'PIN код, {length} тэмдэгтийн {index}-р тэмдэгт'
+    passwordInput: {
+      show: 'Нууц үгийг харуулах'
     },
     pricingTable: {
       caption: 'Үнийн төлөвлөгөөний харьцуулалт'

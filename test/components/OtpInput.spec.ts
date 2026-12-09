@@ -1,9 +1,11 @@
+import { reactive } from 'vue'
 import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
-import { flushPromises, mount } from '@vue/test-utils'
+import { flushPromises } from '@vue/test-utils'
 import OtpInput from '../../src/runtime/components/OtpInput.vue'
+import { createOTPInputController } from '../../src/runtime/composables/createOTPInputController'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
 import theme from '#build/ui/otp-input'
@@ -14,92 +16,128 @@ describe('OtpInput', () => {
 
   renderEach(OtpInput, [
     // Props
-    ['with modelValue', { props: { modelValue: ['1'] } }],
-    ['with defaultValue', { props: { defaultValue: ['1'] } }],
-    ['with id', { props: { id: 'pin-input-id' } }],
-    ['with name', { props: { name: 'pin-input-name' } }],
-    ['with type', { props: { type: 'number' } }],
-    ['with placeholder', { props: { placeholder: '*' } }],
-    ['with length', { props: { length: 6 } }],
-    ['with separator', { props: { length: 6, separator: 3 } }],
-    ['with separator positions', { props: { length: 7, separator: [3, 4] } }],
+    ['with modelValue', { props: { modelValue: '1' } }],
+    ['with defaultValue', { props: { defaultValue: '1' } }],
+    ['with id', { props: { id: 'otp-input-id' } }],
+    ['with name', { props: { name: 'otp-input-name' } }],
+    ['with pattern', { props: { pattern: 'alphanumeric' } }],
+    ['with placeholder', { props: { placeholder: '○' } }],
+    ['with maxLength', { props: { maxLength: 4 } }],
+    ['with separator', { props: { separator: 3 } }],
+    ['with separator positions', { props: { maxLength: 7, separator: [3, 4] } }],
     ['with disabled', { props: { disabled: true } }],
+    ['with readOnly', { props: { readOnly: true, defaultValue: '123456' } }],
     ['with required', { props: { required: true } }],
-    ['with mask', { props: { mask: true } }],
-    ['with otp', { props: { otp: true } }],
+    ['with mask', { props: { mask: true, defaultValue: '123' } }],
+    ['with autoComplete', { props: { autoComplete: 'off' } }],
     ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
     ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant } }]),
     ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true } }]),
     ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral' } }]),
     ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true } }]),
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
-    ['with as', { props: { as: 'span' } }],
     ['with class', { props: { class: 'absolute' } }],
-    ['with ui', { props: { ui: { base: 'rounded-full' } } }],
+    ['with ui', { props: { ui: { root: 'gap-3', group: 'gap-0', slot: 'rounded-full', separator: 'text-muted' } } }],
     // Slots
-    ['with separator slot', { props: { lenght: 6, separator: 3 }, slots: { separator: () => '=' } }]
+    ['with separator slot', { props: { separator: 3 }, slots: { separator: () => '=' } }]
   ])
+
+  const input = (wrapper: { find: (selector: string) => any }) => wrapper.find('[data-slot="otp-input-control"]')
+  const slots = (wrapper: { findAll: (selector: string) => any[] }) => wrapper.findAll('[data-slot="otp-input-slot"]').map(slot => slot.text())
+
+  it('renders the parts of UI SDK', async () => {
+    const wrapper = await mountSuspended(OtpInput, { props: { id: 'code', name: 'code', separator: 3 }, attrs: { 'aria-label': 'Code' } })
+
+    expect(wrapper.findAll('[data-slot="otp-input"] > [data-slot="otp-input-group"]')).toHaveLength(2)
+    expect(wrapper.findAll('[data-slot="otp-input-slot"]')).toHaveLength(6)
+    expect(wrapper.find('[data-slot="otp-input-separator"]').text()).toBe('•')
+    expect(input(wrapper).attributes()).toMatchObject({ 'id': 'code', 'name': 'code', 'aria-label': 'Code', 'autocomplete': 'one-time-code', 'inputmode': 'numeric', 'maxlength': '6' })
+  })
+
+  it('shows the code in the slots, the placeholder in the empty ones', async () => {
+    const wrapper = await mountSuspended(OtpInput, { props: { maxLength: 4, defaultValue: '12', placeholder: '○' } })
+    expect(slots(wrapper)).toEqual(['1', '2', '○', '○'])
+
+    await wrapper.setProps({ mask: true })
+    expect(slots(wrapper)).toEqual(['•', '•', '○', '○'])
+  })
+
+  it('keeps only the characters the pattern accepts', async () => {
+    const wrapper = await mountSuspended(OtpInput)
+
+    await input(wrapper).setValue('1')
+    await input(wrapper).setValue('1a')
+    await input(wrapper).setValue('12')
+    expect(wrapper.emitted('update:modelValue')).toEqual([['1'], ['12']])
+    expect(slots(wrapper).slice(0, 3)).toEqual(['1', '2', ''])
+  })
+
+  it('keeps its code when the change is canceled', async () => {
+    const wrapper = await mountSuspended(OtpInput, { props: { defaultValue: '12', onValueChange: (_: string, details: { cancel: () => void }) => details.cancel() } })
+
+    await input(wrapper).setValue('123')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect((input(wrapper).element as HTMLInputElement).value).toBe('12')
+  })
+
+  it('is filled from a controller', async () => {
+    const controller = createOTPInputController()
+    const wrapper = await mountSuspended(OtpInput, { props: { controller } })
+
+    controller.setValue('123456')
+    await flushPromises()
+    expect(controller.getValue()).toBe('123456')
+    expect(wrapper.emitted('update:modelValue')).toEqual([['123456']])
+    expect(wrapper.emitted('valueCommit')![0]![1]).toMatchObject({ reason: 'imperative' })
+    expect(wrapper.vm.controller).toBe(controller)
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(OtpInput, {
+      props: {
+        maxLength: 4,
+        placeholder: '○',
+        required: true
+      },
+      attrs: { 'aria-label': 'Verification code' }
+    })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
 
   describe('emits', () => {
     test('update:modelValue event', async () => {
-      const wrapper = mount(OtpInput)
-      const input = wrapper.findComponent({ name: 'PinInputRoot' })
-      await input.vm.$emit('update:modelValue', ['1', '2', '3'])
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[['1', '2', '3']]] })
+      const wrapper = await mountSuspended(OtpInput)
+      await input(wrapper).setValue('123')
+      expect(wrapper.emitted('update:modelValue')).toEqual([['123']])
+      expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ reason: 'input-change' })
+      expect(wrapper.emitted('change')).toBeUndefined()
     })
 
-    test('change event', async () => {
-      const wrapper = mount(OtpInput)
-      const input = wrapper.findComponent({ name: 'PinInputRoot' })
-      await input.vm.$emit('complete', ['1', '2', '3', '4', '5'])
-      await flushPromises()
+    test('change event once every slot is filled', async () => {
+      const wrapper = await mountSuspended(OtpInput, { props: { maxLength: 4 } })
+      await input(wrapper).setValue('1234')
+      expect(wrapper.emitted('valueCommit')![0]![0]).toBe('1234')
       expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
     })
 
-    test('blur event when focus leaves the group, not between pins', async () => {
-      const wrapper = mount(OtpInput)
-      const pins = wrapper.findAll('input[aria-label^="pin input"]')
-
-      pins[0]!.element.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: pins[1]!.element }))
-      await flushPromises()
-      expect(wrapper.emitted('blur')).toBeUndefined()
-
-      pins[1]!.element.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }))
-      await flushPromises()
-      expect(wrapper.emitted('blur')).toHaveLength(1)
-    })
-
-    test('blur event', async () => {
-      const wrapper = mount(OtpInput)
-      const lastPin = wrapper.find('input[aria-label="pin input 5 of 5"]')
-      lastPin.element.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }))
-      await flushPromises()
-
-      expect(wrapper.emitted()).toMatchObject({ blur: [[{ type: 'focusout' }]] })
-    })
-
-    test('focus event when focus enters the group, not between pins', async () => {
-      const wrapper = mount(OtpInput)
-      const pins = wrapper.findAll('input[aria-label^="pin input"]')
-
-      pins[0]!.element.dispatchEvent(new FocusEvent('focusin', { bubbles: true, relatedTarget: null }))
-      await flushPromises()
-      expect(wrapper.emitted()).toMatchObject({ focus: [[{ type: 'focusin' }]] })
-
-      pins[1]!.element.dispatchEvent(new FocusEvent('focusin', { bubbles: true, relatedTarget: pins[0]!.element }))
-      await flushPromises()
-      expect(wrapper.emitted('focus')).toHaveLength(1)
+    test('focus and blur events', async () => {
+      const wrapper = await mountSuspended(OtpInput)
+      await input(wrapper).trigger('focusin')
+      await input(wrapper).trigger('focusout')
+      expect(wrapper.emitted()).toMatchObject({ focus: [[{ type: 'focusin' }]], blur: [[{ type: 'focusout' }]] })
     })
   })
 
   describe('form integration', async () => {
     async function createForm(validateOn?: FormInputEvents[]) {
       const wrapper = await renderForm({
+        state: reactive({ value: '' }),
         props: {
           validateOn,
           validateOnInputDelay: 0,
           async validate(state: any) {
-            if (state.value?.length !== 5)
+            if (state.value !== '123456')
               return [{ name: 'value', message: 'Error message' }]
             return []
           }
@@ -110,36 +148,38 @@ describe('OtpInput', () => {
         </UField>
         `
       })
-      const input = wrapper.findComponent({ name: 'PinInputRoot' })
       return {
         wrapper,
-        input
+        input: wrapper.find('#input')
       }
     }
 
     test('validate on change works', async () => {
       const { input, wrapper } = await createForm(['change'])
 
-      await input.vm.$emit('complete', ['1', '2', '3', '4'])
+      await input.setValue('1234')
+      await flushPromises()
+      expect(wrapper.text()).not.toContain('Error message')
+
+      await input.setValue('111111')
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.vm.$emit('update:modelValue', ['1', '2', '3', '4', '5'])
+      await input.setValue('123456')
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })
 
     test('validate on blur works', async () => {
       const { input, wrapper } = await createForm(['blur'])
-      const lastPin = wrapper.find('input[aria-label="pin input 5 of 5"]')
 
-      await input.vm.$emit('update:modelValue', ['1', '2', '3', '4'])
-      lastPin.element.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }))
+      await input.setValue('1234')
+      await input.trigger('focusout')
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.vm.$emit('update:modelValue', ['1', '2', '3', '4', '5'])
-      lastPin.element.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }))
+      await input.setValue('123456')
+      await input.trigger('focusout')
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })
@@ -147,26 +187,13 @@ describe('OtpInput', () => {
     test('validate on input works', async () => {
       const { input, wrapper } = await createForm(['input'])
 
-      await input.vm.$emit('update:modelValue', ['1', '2', '3', '4'])
+      await input.setValue('1234')
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.vm.$emit('update:modelValue', ['1', '2', '3', '4', '5'])
+      await input.setValue('123456')
       await flushPromises()
       expect(wrapper.html()).not.toContain('Error message')
     })
-  })
-
-  it('passes accessibility tests', async () => {
-    const wrapper = await mountSuspended(OtpInput, {
-      props: {
-        length: 4,
-        placeholder: '*',
-        required: true,
-        otp: true
-      }
-    })
-
-    expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 })

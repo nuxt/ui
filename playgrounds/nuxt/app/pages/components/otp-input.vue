@@ -11,8 +11,8 @@ const attrs = reactive({
   variant: [theme.defaultVariants.variant]
 })
 
-const onComplete = (e: string[]) => {
-  console.log(e)
+const onValueCommit = (value: string) => {
+  console.log(value)
 }
 </script>
 
@@ -24,10 +24,10 @@ const onComplete = (e: string[]) => {
   </Navbar>
 
   <Matrix v-slot="props" :attrs="attrs">
-    <UOtpInput placeholder="○" autofocus v-bind="props" @complete="onComplete" />
-    <UOtpInput placeholder="○" highlight v-bind="props" />
-    <UOtpInput placeholder="○" disabled v-bind="props" />
-    <UOtpInput placeholder="○" required v-bind="props" />
-    <UOtpInput placeholder="○" :length="6" :separator="3" v-bind="props" />
+    <UOtpInput placeholder="○" autofocus aria-label="Code" v-bind="props" @value-commit="onValueCommit" />
+    <UOtpInput placeholder="○" highlight aria-label="Code" v-bind="props" />
+    <UOtpInput placeholder="○" disabled aria-label="Code" v-bind="props" />
+    <UOtpInput placeholder="○" mask default-value="123" aria-label="Code" v-bind="props" />
+    <UOtpInput placeholder="○" pattern="digits" :separator="3" aria-label="Code" v-bind="props" />
   </Matrix>
 </template>

@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Kargatzen'
     },
     authForm: {
-      hidePassword: 'Pasahitza ezkutatu',
-      showPassword: 'Pasahitza erakutsi',
       submit: 'Jarraitu'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: '{page}. orria',
       prev: 'Aurreko orria'
     },
-    otpInput: {
-      input: 'PIN kodea, {length}(e)tik {index}. karakterea'
+    passwordInput: {
+      show: 'Pasahitza erakutsi'
     },
     pricingTable: {
       caption: 'Prezio-planen alderaketa'

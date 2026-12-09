@@ -15,7 +15,7 @@ import UNumberInput from '../../src/runtime/components/NumberInput.vue'
 import URating from '../../src/runtime/components/Rating.vue'
 import UTimeInput from '../../src/runtime/components/TimeInput.vue'
 import UPagination from '../../src/runtime/components/Pagination.vue'
-import UOtpInput from '../../src/runtime/components/OtpInput.vue'
+import UPasswordInput from '../../src/runtime/components/PasswordInput.vue'
 import USkeleton from '../../src/runtime/components/Skeleton.vue'
 import USlider from '../../src/runtime/components/Slider.vue'
 import UStepper from '../../src/runtime/components/Stepper.vue'
@@ -205,14 +205,10 @@ describe('useLocale', () => {
     expect(['hour', 'minute', 'second'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['heure', 'minute', 'seconde'])
   })
 
-  it('labels OtpInput inputs in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(UOtpInput, { length: 3 }))
+  it('labels the PasswordInput toggle in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(UPasswordInput))
 
-    expect(wrapper.findAll('input[data-slot="otp-input-base"]').map(input => input.attributes('aria-label'))).toEqual([
-      'code PIN, caractère 1 sur 3',
-      'code PIN, caractère 2 sur 3',
-      'code PIN, caractère 3 sur 3'
-    ])
+    expect(wrapper.get('[data-slot="password-input-toggle"]').attributes('aria-label')).toBe('Afficher le mot de passe')
   })
 
   it('labels Skeleton in the App locale', async () => {

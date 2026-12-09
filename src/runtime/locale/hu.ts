@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Betöltés'
     },
     authForm: {
-      hidePassword: 'Jelszó elrejtése',
-      showPassword: 'Jelszó megjelenítése',
       submit: 'Folytatás'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: '{page}. oldal',
       prev: 'Előző oldal'
     },
-    otpInput: {
-      input: 'PIN-kód, {index}. karakter (összesen {length})'
+    passwordInput: {
+      show: 'Jelszó megjelenítése'
     },
     pricingTable: {
       caption: 'Árlista összehasonlítása'

@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: '載入中'
     },
     authForm: {
-      hidePassword: '隱藏密碼',
-      showPassword: '顯示密碼',
       submit: '繼續'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: '第 {page} 頁',
       prev: '上一頁'
     },
-    otpInput: {
-      input: 'PIN 碼，第 {index} 位，共 {length} 位'
+    passwordInput: {
+      show: '顯示密碼'
     },
     pricingTable: {
       caption: '價格方案比較'

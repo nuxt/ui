@@ -609,7 +609,7 @@ describe('Theme', () => {
 
     expect(wrapper.html()).toContain('cursor-not-allowed')
     expect(wrapper.find('input[type="file"]').attributes('disabled')).toBeDefined()
-    expect(wrapper.find('[data-slot="file-input-base"]').attributes('tabindex')).toBe('-1')
+    expect(wrapper.find('[data-slot="file-input-trigger"]').attributes('disabled')).toBeDefined()
   })
 
   // `<UForm disabled>` is the closer context and must keep winning over an

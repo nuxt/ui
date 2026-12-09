@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Cargando'
     },
     authForm: {
-      hidePassword: 'Ocultar contraseña',
-      showPassword: 'Mostrar contraseña',
       submit: 'Continuar'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Página {page}',
       prev: 'Página anterior'
     },
-    otpInput: {
-      input: 'código PIN, carácter {index} de {length}'
+    passwordInput: {
+      show: 'Mostrar contraseña'
     },
     pricingTable: {
       caption: 'Comparación de planes de precios'

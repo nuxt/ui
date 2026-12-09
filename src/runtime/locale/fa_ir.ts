@@ -15,8 +15,6 @@ export default defineLocale<Messages>({
       pending: 'در حال بارگذاری'
     },
     authForm: {
-      hidePassword: 'پنهان کردن رمز عبور',
-      showPassword: 'نمایش رمز عبور',
       submit: 'ادامه'
     },
     autocomplete: {
@@ -211,8 +209,8 @@ export default defineLocale<Messages>({
       page: 'صفحه‌ی {page}',
       prev: 'صفحه‌ی قبلی'
     },
-    otpInput: {
-      input: 'کد PIN، نویسه {index} از {length}'
+    passwordInput: {
+      show: 'نمایش رمز عبور'
     },
     pricingTable: {
       caption: 'مقایسه طرح قیمت'

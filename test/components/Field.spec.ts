@@ -17,6 +17,7 @@ import {
   USwitch,
   USlider,
   UOtpInput,
+  UPasswordInput,
   UField,
   UFileInput
 } from '#components'
@@ -31,7 +32,7 @@ vi.mock('vue', async () => {
   }
 })
 
-const inputComponents = [UInput, URadioGroup, UTextarea, UCheckbox, USelect, UCombobox, UNumberInput, USwitch, USlider, UOtpInput, UFileInput]
+const inputComponents = [UInput, URadioGroup, UTextarea, UCheckbox, USelect, UCombobox, UNumberInput, USwitch, USlider, UOtpInput, UPasswordInput, UFileInput]
 
 async function renderFormField(options: {
   props: Partial<FieldProps>

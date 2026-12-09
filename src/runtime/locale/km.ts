@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'កំពុងផ្ទុក'
     },
     authForm: {
-      hidePassword: 'លាក់ពាក្យសម្ងាត់',
-      showPassword: 'បង្ហាញពាក្យសម្ងាត់',
       submit: 'បន្ត'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'ទំព័រ {page}',
       prev: 'ទំព័រមុន'
     },
-    otpInput: {
-      input: 'លេខកូដ PIN តួអក្សរទី {index} នៃ {length}'
+    passwordInput: {
+      show: 'បង្ហាញពាក្យសម្ងាត់'
     },
     pricingTable: {
       caption: 'ការប្រៀបធៀបគម្រោងតម្លៃ'

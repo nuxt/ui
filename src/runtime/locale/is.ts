@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Hleður'
     },
     authForm: {
-      hidePassword: 'Fela lykilorð',
-      showPassword: 'Sýna lykilorð',
       submit: 'Áfram'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Síða {page}',
       prev: 'Fyrri síða'
     },
-    otpInput: {
-      input: 'PIN-númer, stafur {index} af {length}'
+    passwordInput: {
+      show: 'Sýna lykilorð'
     },
     pricingTable: {
       caption: 'Samanburður verðflokka'

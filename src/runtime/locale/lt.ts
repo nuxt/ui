@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Įkeliama'
     },
     authForm: {
-      hidePassword: 'Slėpti slaptažodį',
-      showPassword: 'Rodyti slaptažodį',
       submit: 'Tęsti'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Puslapis {page}',
       prev: 'Ankstesnis puslapis'
     },
-    otpInput: {
-      input: 'PIN kodas, simbolis {index} iš {length}'
+    passwordInput: {
+      show: 'Rodyti slaptažodį'
     },
     pricingTable: {
       caption: 'Kainų planų palyginimas'

@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Indlæser'
     },
     authForm: {
-      hidePassword: 'Skjul adgangskode',
-      showPassword: 'Vis adgangskode',
       submit: 'Fortsæt'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Side {page}',
       prev: 'Forrige side'
     },
-    otpInput: {
-      input: 'pinkode, tegn {index} af {length}'
+    passwordInput: {
+      show: 'Vis adgangskode'
     },
     pricingTable: {
       caption: 'Sammenligning af prisplaner'

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, test } from 'vitest'
+import { describe, it, expect, vi, test, expectTypeOf } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -6,15 +6,10 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { h } from 'vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
 import FileInput from '../../src/runtime/components/FileInput.vue'
-import type { FileInputItem } from '../../src/runtime/components/FileInput.vue'
+import type { FileInputEmits, FileInputSlots } from '../../src/runtime/components/FileInput.vue'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
-import { expectEmitPayloadType, expectSlotProps } from '../utils/types'
 import theme from '#build/ui/file-input'
-
-interface CustomFileUploadItem extends FileInputItem {
-  id: string
-}
 
 // Mock URL.createObjectURL to return deterministic blob URLs
 URL.createObjectURL = vi.fn((file: File | Blob) => {
@@ -23,6 +18,7 @@ URL.createObjectURL = vi.fn((file: File | Blob) => {
   }
   return 'blob:mock-url-blob'
 })
+URL.revokeObjectURL = vi.fn()
 
 async function setFilesOnInput(input: any, files: File[]) {
   // Create a DataTransfer and add files
@@ -39,45 +35,12 @@ async function setFilesOnInput(input: any, files: File[]) {
 }
 
 describe('FileInput', () => {
-  it('preserves row state when file items are copied and reordered', async () => {
-    const first = { name: 'first.png', progress: 0 }
-    const second = { name: 'second.png', progress: 0 }
-    const wrapper = mount(FileInput, {
-      props: { modelValue: [first, second], multiple: true },
-      slots: { file: () => h('input', { 'data-test': 'file-state' }) }
-    })
-
-    const inputs = wrapper.findAll<HTMLInputElement>('[data-test="file-state"]')
-    await inputs[0]!.setValue('first file')
-    await inputs[1]!.setValue('second file')
-
-    await wrapper.setProps({ modelValue: [{ ...second, progress: 50 }, { ...first, progress: 50 }] })
-
-    const updatedInputs = wrapper.findAll<HTMLInputElement>('[data-test="file-state"]')
-    expect(updatedInputs.map(input => input.element.value)).toEqual(['second file', 'first file'])
-    expect(updatedInputs[0]!.element).toBe(inputs[1]!.element)
-    expect(updatedInputs[1]!.element).toBe(inputs[0]!.element)
-  })
-
-  test('preserves native file types by default', () => {
-    expectEmitPayloadType('update:modelValue', () => FileInput({})).toEqualTypeOf<[File | null | undefined]>()
-    expectEmitPayloadType('update:modelValue', () => FileInput({ multiple: true })).toEqualTypeOf<[File[] | null | undefined]>()
-    expectSlotProps('file', () => FileInput({})).toEqualTypeOf<{
+  test('types the value as files', () => {
+    expectTypeOf<FileInputEmits['update:modelValue']>().toEqualTypeOf<[value: File[]]>()
+    expectTypeOf<Parameters<NonNullable<FileInputSlots['file']>>[0]>().branded.toEqualTypeOf<{
       file: File
       index: number
-      removeFile: (index?: number) => void
-    }>()
-  })
-
-  test('infers custom item types alongside native files', () => {
-    const item: CustomFileUploadItem = { name: 'existing.png', id: 'file-1' }
-
-    expectEmitPayloadType('update:modelValue', () => FileInput({ modelValue: item })).toEqualTypeOf<[CustomFileUploadItem | File | null | undefined]>()
-    expectEmitPayloadType('update:modelValue', () => FileInput({ modelValue: [item], multiple: true })).toEqualTypeOf<[(CustomFileUploadItem | File)[] | null | undefined]>()
-    expectSlotProps('file', () => FileInput({ modelValue: item })).toEqualTypeOf<{
-      file: CustomFileUploadItem | File
-      index: number
-      removeFile: (index?: number) => void
+      removeFile: (file?: File) => void
     }>()
   })
 
@@ -86,7 +49,7 @@ describe('FileInput', () => {
   const layouts = Object.keys(theme.variants.layout) as any
   const positions = Object.keys(theme.variants.position) as any
 
-  const modelValue = [new File([], 'file.txt', { type: 'text/plain' })]
+  const modelValue = [new File([], 'file.png', { type: 'image/png' })]
 
   const props = { modelValue }
 
@@ -122,10 +85,11 @@ describe('FileInput', () => {
     ['with fileIcon', { props: { ...props, fileIcon: 'i-lucide-house' } }],
     ['with fileDelete', { props: { ...props, fileDelete: { color: 'primary' } } }],
     ['with fileDeleteIcon', { props: { ...props, fileDeleteIcon: 'i-lucide-trash' } }],
+    ['without fileImage', { props: { ...props, fileImage: false } }],
+    ['without fileDelete', { props: { ...props, fileDelete: false } }],
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
-    ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'w-full gap-4' } }],
-    ['with ui', { props: { ui: { base: 'rounded-xl' } } }],
+    ['with ui', { props: { ui: { dropzone: 'rounded-xl' } } }],
     // Slots
     ['with default slot', { props, slots: { default: () => 'Default slot' } }],
     ['with leading slot', { props, slots: { leading: () => 'Leading slot' } }],
@@ -192,78 +156,92 @@ describe('FileInput', () => {
     expect(input.attributes('multiple')).toBe('')
   })
 
-  it('renders a custom file item', async () => {
-    const item: FileInputItem = {
-      name: 'avatar.png',
-      avatar: {
-        src: 'https://example.com/avatar.png',
-        alt: 'User avatar'
-      }
-    }
-    const wrapper = await mountSuspended(FileInput, {
-      props: { modelValue: item }
-    })
+  it('previews image files only, and revokes a preview once its file is removed', async () => {
+    const image = new File(['a'], 'photo.png', { type: 'image/png' })
+    const text = new File(['b'], 'notes.txt', { type: 'text/plain' })
+    const wrapper = await mountSuspended(FileInput, { props: { modelValue: [image, text], multiple: true, layout: 'list' } })
 
-    expect(wrapper.get('[data-slot="file-input-file-name"]').text()).toBe(item.name)
-    expect(wrapper.get('[data-slot="file-input-file-leading-avatar"] img').attributes()).toMatchObject({
-      src: item.avatar?.src,
-      alt: item.avatar?.alt
-    })
+    const avatars = wrapper.findAll('[data-slot="file-input-file-leading-avatar"]')
+    expect(avatars[0]!.find('img').attributes('src')).toBe('blob:mock-url-photo.png')
+    expect(avatars[1]!.find('img').exists()).toBe(false)
+
+    await wrapper.setProps({ modelValue: [text] })
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:mock-url-photo.png')
   })
 
-  it('uses the file name as preview alt text', async () => {
-    const wrapper = await mountSuspended(FileInput, {
-      props: {
-        modelValue: {
-          name: 'avatar.png',
-          avatar: { src: 'https://example.com/avatar.png' }
-        }
-      }
-    })
-
-    expect(wrapper.get('[data-slot="file-input-file-leading-avatar"] img').attributes('alt')).toBe('avatar.png')
-  })
-
-  it('hides custom item previews when fileImage is false', async () => {
-    const wrapper = await mountSuspended(FileInput, {
-      props: {
-        modelValue: {
-          name: 'avatar.png',
-          avatar: {
-            src: 'https://example.com/avatar.png',
-            icon: 'i-lucide-user',
-            text: 'UA'
-          }
-        },
-        fileImage: false,
-        fileIcon: 'i-lucide-file-text'
-      }
-    })
+  it('hides previews when fileImage is false', async () => {
+    const wrapper = await mountSuspended(FileInput, { props: { modelValue, fileImage: false, fileIcon: 'i-lucide-file-text' } })
 
     const fileAvatar = wrapper.findAllComponents(Avatar).find(component => component.attributes('data-slot') === 'file-input-file-leading-avatar')
 
     expect(wrapper.find('[data-slot="file-input-file-leading-avatar"] img').exists()).toBe(false)
     expect(fileAvatar?.props('icon')).toBe('i-lucide-file-text')
-    expect(wrapper.text()).not.toContain('UA')
   })
 
-  it('preserves custom file items when adding files', async () => {
-    const item: CustomFileUploadItem = {
-      id: 'file-1',
-      name: 'existing.png',
-      avatar: { src: 'https://example.com/existing.png' }
-    }
+  it('names the trigger with the label and the remove buttons with their file', async () => {
+    const wrapper = await mountSuspended(FileInput, { props: { modelValue, label: 'Drop your image here' } })
+
+    expect(wrapper.get('[data-slot="file-input-trigger"]').text()).toBe('Drop your image here')
+    expect(wrapper.get('[data-slot="file-input-item-remove"]').attributes('aria-label')).toBe('Remove file.png')
+  })
+
+  it('renders no trigger without interactive', async () => {
+    const wrapper = await mountSuspended(FileInput, { props: { interactive: false } })
+
+    expect(wrapper.find('[data-slot="file-input-trigger"]').exists()).toBe(false)
+  })
+
+  it('opens the picker and removes files from the slots', async () => {
+    const first = new File(['a'], 'first.txt', { type: 'text/plain' })
+    const second = new File(['b'], 'second.txt', { type: 'text/plain' })
     const wrapper = mount(FileInput, {
-      props: {
-        modelValue: [item],
-        multiple: true
-      }
+      props: { defaultValue: [first, second], multiple: true, layout: 'list', interactive: false },
+      slots: {
+        'actions': ({ open }: { open: () => boolean }) => h('button', { 'data-test': 'open', 'onClick': () => open() }),
+        'files-bottom': ({ removeFile }: { removeFile: (file?: File) => void }) => [
+          h('button', { 'data-test': 'remove-first', 'onClick': () => removeFile(first) }),
+          h('button', { 'data-test': 'clear', 'onClick': () => removeFile() })
+        ]
+      },
+      attachTo: document.body
     })
-    const file = new File(['foo'], 'new.txt', { type: 'text/plain' })
+    const click = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(() => {})
 
-    await setFilesOnInput(wrapper.find('input'), [file])
+    await wrapper.get('[data-test="open"]').trigger('click')
+    expect(click).toHaveBeenCalled()
 
-    expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([item, file])
+    await wrapper.get('[data-test="remove-first"]').trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([second])
+
+    await wrapper.get('[data-test="clear"]').trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([])
+
+    click.mockRestore()
+    wrapper.unmount()
+  })
+
+  it('exposes the controller', async () => {
+    const file = new File(['a'], 'file.txt', { type: 'text/plain' })
+    const wrapper = await mountSuspended(FileInput, { props: { multiple: true } })
+    const { controller } = wrapper.vm as unknown as { controller: { addFiles: (files: File[]) => boolean, getValue: () => readonly File[] } }
+
+    controller.addFiles([file])
+    await flushPromises()
+
+    expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([file])
+    expect(wrapper.findAll('[data-slot="file-input-item"]')).toHaveLength(1)
+  })
+
+  it('keeps the value when a change is canceled', async () => {
+    const file = new File(['a'], 'file.txt', { type: 'text/plain' })
+    const wrapper = mount(FileInput, {
+      props: { onValueChange: (_value: File[], details: { cancel: () => void }) => details.cancel() }
+    })
+
+    await setFilesOnInput(wrapper.find('input[type="file"]'), [file])
+
+    expect(wrapper.emitted('valueChange')).toHaveLength(1)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
 
   describe('dropzone', () => {
@@ -272,7 +250,7 @@ describe('FileInput', () => {
     async function drag(wrapper: Awaited<ReturnType<typeof mountSuspended>>, types: string[]) {
       const data = new DataTransfer()
       data.items.add(file)
-      const base = wrapper.find('[data-slot="file-input-base"]').element
+      const base = wrapper.find('[data-slot="file-input-dropzone"]').element
 
       for (const type of types) {
         const event = new Event(type, { bubbles: true, cancelable: true })
@@ -302,52 +280,48 @@ describe('FileInput', () => {
 
     it('clears the drag state when dropzone is disabled mid-drag', async () => {
       const wrapper = await mountSuspended(FileInput, { props: { dropzone: true } })
-      const base = wrapper.find('[data-slot="file-input-base"]')
+      const dropzone = () => wrapper.find('[data-slot="file-input-dropzone"]')
 
       await drag(wrapper, ['dragenter'])
-      expect(base.attributes('data-dragging')).toBe('true')
+      expect(dropzone().attributes('data-dragging')).toBe('')
 
       await wrapper.setProps({ dropzone: false })
-      expect(base.attributes('data-dragging')).toBe('false')
+      expect(dropzone().attributes('data-dragging')).toBeUndefined()
 
       await wrapper.setProps({ dropzone: true })
       await drag(wrapper, ['dragenter', 'dragleave'])
-      expect(base.attributes('data-dragging')).toBe('false')
+      expect(dropzone().attributes('data-dragging')).toBeUndefined()
     })
   })
 
   describe('emits', () => {
     test('update:modelValue event', async () => {
-      const wrapper = mount(FileInput)
-      const input = wrapper.find('input')
+      const wrapper = mount(FileInput, { props: { multiple: true } })
       const file1 = new File(['foo'], 'file1.txt', { type: 'text/plain' })
       const file2 = new File(['bar'], 'file2.txt', { type: 'text/plain' })
-      await setFilesOnInput(input, [file1, file2])
-      expect(wrapper.emitted('update:modelValue')).toBeTruthy()
+      await setFilesOnInput(wrapper.find('input[type="file"]'), [file1, file2])
+      expect(wrapper.emitted('update:modelValue')).toEqual([[[file1, file2]]])
     })
 
-    test('update:modelValue emits null when removing a single file', async () => {
+    test('update:modelValue emits no files when removing a single file', async () => {
       const wrapper = mount(FileInput, { props })
-      await wrapper.find('button').trigger('click')
-      expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toBeNull()
+      await wrapper.find('[data-slot="file-input-item-remove"]').trigger('click')
+      expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([])
     })
 
-    test('change event', async () => {
+    test('valueChange event', async () => {
       const wrapper = mount(FileInput)
-      const input = wrapper.find('input')
-      const file1 = new File(['foo'], 'file1.txt', { type: 'text/plain' })
-      const file2 = new File(['bar'], 'file2.txt', { type: 'text/plain' })
-      await setFilesOnInput(input, [file1, file2])
-      expect(wrapper.emitted('change')).toBeTruthy()
+      const file = new File(['foo'], 'file.txt', { type: 'text/plain' })
+      await setFilesOnInput(wrapper.find('input[type="file"]'), [file])
+      expect(wrapper.emitted('valueChange')?.[0]?.[0]).toEqual([file])
+      expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'picker', added: [file] })
     })
 
     test('reject event', async () => {
       const wrapper = mount(FileInput, { props: { accept: 'image/*' }, attachTo: document.body })
       const file = new File(['foo'], 'file.pdf', { type: 'application/pdf' })
-      const dataTransfer = { items: [{ kind: 'file', type: file.type }], files: [file] }
-      await wrapper.find('[data-slot="file-input-base"]').trigger('drop', { dataTransfer })
-      expect(wrapper.emitted('reject')?.[0]).toEqual([[file]])
-      expect(wrapper.emitted('update:modelValue')).toBeFalsy()
+      await setFilesOnInput(wrapper.find('input[type="file"]'), [file])
+      expect(wrapper.emitted('reject')?.[0]?.[0]).toEqual([{ file, reasons: ['file-type'] }])
       wrapper.unmount()
     })
   })
@@ -359,12 +333,11 @@ describe('FileInput', () => {
           validateOn,
           validateOnInputDelay: 0,
           async validate(state: any) {
-            const files = Array.isArray(state.value) ? state.value : state.value ? [state.value] : []
-            if (!files.length || files.some((f: any) => f.name !== 'valid')) {
+            const files: File[] = state.value ?? []
+            if (!files.length || files.some(file => file.name !== 'valid')) {
               return [{ name: 'value', message: 'Error message' }]
             }
 
-            console.log('valid')
             return []
           }
         },
@@ -374,7 +347,7 @@ describe('FileInput', () => {
         </UField>
         `
       })
-      const input = wrapper.find('#input')
+      const input = wrapper.find('input[type="file"]')
       return {
         wrapper,
         input

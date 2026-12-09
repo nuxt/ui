@@ -71,6 +71,7 @@ const components = [
   'page-section',
   'pagination',
   'otp-input',
+  'password-input',
   'popover',
   'pricing-plan',
   'pricing-table',

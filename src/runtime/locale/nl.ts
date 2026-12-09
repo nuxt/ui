@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Laden'
     },
     authForm: {
-      hidePassword: 'Wachtwoord verbergen',
-      showPassword: 'Wachtwoord tonen',
       submit: 'Doorgaan'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Pagina {page}',
       prev: 'Vorige pagina'
     },
-    otpInput: {
-      input: 'pincode, teken {index} van {length}'
+    passwordInput: {
+      show: 'Wachtwoord tonen'
     },
     pricingTable: {
       caption: 'Prijsplanvergelijking'

@@ -106,7 +106,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
         <div class="flex flex-col gap-4">
           <div class="flex items-center gap-4">
             <UInput v-model="input" placeholder="Bare input" />
-            <UOtpInput :length="3" />
+            <UOtpInput :max-length="3" aria-label="Code" />
             <UCheckbox v-model="checkbox" label="Bare checkbox" />
             <USwitch label="Bare switch" />
           </div>

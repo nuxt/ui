@@ -15,8 +15,6 @@ export default defineLocale<Messages>({
       pending: 'بارکردن'
     },
     authForm: {
-      hidePassword: 'شاردنەوەی تێپەڕەوشە',
-      showPassword: 'پیشاندانی تێپەڕەوشە',
       submit: 'بەردەوام بە'
     },
     autocomplete: {
@@ -211,8 +209,8 @@ export default defineLocale<Messages>({
       page: 'پەڕە {page}',
       prev: 'پەڕەی پێشوو'
     },
-    otpInput: {
-      input: 'کۆدی PIN، پیتی {index} لە {length}'
+    passwordInput: {
+      show: 'پیشاندانی تێپەڕەوشە'
     },
     pricingTable: {
       caption: 'بەراورکردنی پلانی نرخدانان'

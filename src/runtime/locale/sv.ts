@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Laddar'
     },
     authForm: {
-      hidePassword: 'Dölj lösenord',
-      showPassword: 'Visa lösenord',
       submit: 'Fortsätt'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Sida {page}',
       prev: 'Föregående sida'
     },
-    otpInput: {
-      input: 'PIN-kod, tecken {index} av {length}'
+    passwordInput: {
+      show: 'Visa lösenord'
     },
     pricingTable: {
       caption: 'Jämförelse av prisplaner'

@@ -1,63 +1,23 @@
 <script setup lang="ts">
-import type { FileInputItem } from '@nuxt/ui'
+const files = ref<File[]>([])
+const progress = reactive(new Map<File, number>())
 
-interface UploadFileItem extends FileInputItem {
-  progress: number
-  preview: string
-}
+function onUpdateFiles(value: File[]) {
+  files.value = value
 
-const uploadingAvatar = {
-  icon: 'i-lucide-loader-circle',
-  ui: { icon: 'animate-spin' }
-}
-const files = ref<UploadFileItem[]>([{
-  name: 'nuxt.png',
-  size: 1000,
-  type: 'image/png',
-  progress: 0,
-  preview: 'https://github.com/nuxt.png',
-  avatar: uploadingAvatar
-}])
-const objectUrls = new Set<string>()
-
-function onUpdateFiles(value: (File | UploadFileItem)[] | null | undefined) {
-  files.value = (value || []).map((file) => {
-    if (!(file instanceof File)) return file
-
-    const preview = URL.createObjectURL(file)
-    objectUrls.add(preview)
-
-    return {
-      name: file.name,
-      size: file.size,
-      type: file.type,
-      progress: 0,
-      preview,
-      avatar: uploadingAvatar
-    }
-  })
-
-  for (const url of objectUrls) {
-    if (files.value.some(file => file.preview === url)) continue
-    URL.revokeObjectURL(url)
-    objectUrls.delete(url)
+  for (const file of progress.keys()) {
+    if (!value.includes(file)) progress.delete(file)
+  }
+  for (const file of value) {
+    if (!progress.has(file)) progress.set(file, 0)
   }
 }
 
 useIntervalFn(() => {
-  for (const file of files.value) {
-    if (file.progress === 100) continue
-
-    file.progress = Math.min(file.progress + 2, 100)
-    if (file.progress === 100) {
-      file.avatar = { src: file.preview, alt: file.name }
-    }
+  for (const [file, value] of progress) {
+    if (value < 100) progress.set(file, Math.min(value + 2, 100))
   }
 }, 100)
-
-onScopeDispose(() => {
-  for (const url of objectUrls) URL.revokeObjectURL(url)
-})
 </script>
 
 <template>
@@ -71,26 +31,22 @@ onScopeDispose(() => {
     class="w-96 min-h-48"
     @update:model-value="onUpdateFiles"
   >
-    <template #file-trailing="{ file, index, removeFile }">
+    <template #file-trailing="{ file, removeFile }">
       <div class="ms-auto flex items-center gap-2">
         <UProgress
-          v-if="'progress' in file && file.progress < 100"
-          :value="file.progress"
+          v-if="(progress.get(file) ?? 0) < 100"
+          :value="progress.get(file) ?? 0"
           :aria-label="`Uploading ${file.name}`"
           size="xs"
           class="w-20"
         />
-        <UIcon
-          v-else-if="'progress' in file && file.progress === 100"
-          name="i-lucide-circle-check"
-          class="size-5 text-success"
-        />
+        <UIcon v-else name="i-lucide-circle-check" class="size-5 text-success" />
         <UButton
           color="neutral"
           variant="link"
           icon="i-lucide-x"
           :aria-label="`Remove ${file.name}`"
-          @click.stop.prevent="removeFile(index)"
+          @click="removeFile(file)"
         />
       </div>
     </template>

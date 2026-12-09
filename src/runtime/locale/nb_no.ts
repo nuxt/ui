@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Laster inn'
     },
     authForm: {
-      hidePassword: 'Skjul passord',
-      showPassword: 'Vis passord',
       submit: 'Fortsett'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Side {page}',
       prev: 'Forrige side'
     },
-    otpInput: {
-      input: 'PIN-kode, tegn {index} av {length}'
+    passwordInput: {
+      show: 'Vis passord'
     },
     pricingTable: {
       caption: 'Sammenligning av prisplaner'

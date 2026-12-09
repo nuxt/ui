@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Se încarcă'
     },
     authForm: {
-      hidePassword: 'Ascunde parola',
-      showPassword: 'Arată parola',
       submit: 'Continuă'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Pagina {page}',
       prev: 'Pagina anterioară'
     },
-    otpInput: {
-      input: 'cod PIN, caracterul {index} din {length}'
+    passwordInput: {
+      show: 'Arată parola'
     },
     pricingTable: {
       caption: 'Comparare prețuri'

@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Lueden'
     },
     authForm: {
-      hidePassword: 'Passwuert verstoppen',
-      showPassword: 'Passwuert uweisen',
       submit: 'Fortschécken'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Säit {page}',
       prev: 'Vireg Säit'
     },
-    otpInput: {
-      input: 'PIN-Code, Zeechen {index} vu {length}'
+    passwordInput: {
+      show: 'Passwuert uweisen'
     },
     pricingTable: {
       caption: 'Vergläich vun de Präispläng'

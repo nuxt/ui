@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Laadimine'
     },
     authForm: {
-      hidePassword: 'Peida parool',
-      showPassword: 'Näita parooli',
       submit: 'Jätka'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Lehekülg {page}',
       prev: 'Eelmine lehekülg'
     },
-    otpInput: {
-      input: 'PIN-kood, märk {index} {length}-st'
+    passwordInput: {
+      show: 'Näita parooli'
     },
     pricingTable: {
       caption: 'Hinnaplaanide võrdlus'

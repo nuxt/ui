@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Memuat'
     },
     authForm: {
-      hidePassword: 'Sembunyikan kata sandi',
-      showPassword: 'Tampilkan kata sandi',
       submit: 'Lanjutkan'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Halaman {page}',
       prev: 'Halaman sebelumnya'
     },
-    otpInput: {
-      input: 'kode PIN, karakter {index} dari {length}'
+    passwordInput: {
+      show: 'Tampilkan kata sandi'
     },
     pricingTable: {
       caption: 'Perbandingan Harga'

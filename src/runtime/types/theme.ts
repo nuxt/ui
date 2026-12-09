@@ -172,6 +172,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pagination?: Partial<ComponentTypes.PaginationProps>
   otpInput?: Partial<ComponentTypes.OtpInputProps>
+  passwordInput?: Partial<ComponentTypes.PasswordInputProps>
   popover?: Partial<ComponentTypes.PopoverProps>
   pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
   pricingPlans?: Partial<ComponentTypes.PricingPlansProps>

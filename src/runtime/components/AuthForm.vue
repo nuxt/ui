@@ -11,6 +11,7 @@ import type { InputProps } from './Input.vue'
 import type { CheckboxProps } from './Checkbox.vue'
 import type { SelectProps } from './Select.vue'
 import type { OtpInputProps } from './OtpInput.vue'
+import type { PasswordInputProps } from './PasswordInput.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { FormData, FormSchema, FormSubmitEvent, InferInput } from '../types/form'
@@ -30,25 +31,24 @@ export type AuthFormSelectField = Omit<FieldProps, 'name'> & SelectProps & {
   type: 'select'
 }
 
-export type AuthFormOtpField = Omit<FieldProps, 'name'> & Omit<OtpInputProps, 'type' | 'otp'> & {
+export type AuthFormOtpField = Omit<FieldProps, 'name'> & OtpInputProps & {
   name: string
   type: 'otp'
-  /**
-   * @deprecated Bind props directly in the field object.
-   * The optional props for the `otp` type.
-   * `{ otp: true }`{lang="ts-type"}
-   */
-  otp?: boolean | OtpInputProps
 }
 
-export type AuthFormInputFieldType = Required<InputProps>['type']
+export type AuthFormPasswordField = Omit<FieldProps, 'name'> & PasswordInputProps & {
+  name: string
+  type: 'password'
+}
+
+export type AuthFormInputFieldType = Exclude<Required<InputProps>['type'], 'password'>
 
 export type AuthFormInputField<T extends AuthFormInputFieldType & NonUnion<T> = 'text'> = Omit<FieldProps, 'name'> & Omit<InputProps, 'type'> & {
   name: string
   type: T
 }
 
-export type AuthFormField = AuthFormCheckboxField | AuthFormSelectField | AuthFormOtpField | AuthFormInputField<AuthFormInputFieldType>
+export type AuthFormField = AuthFormCheckboxField | AuthFormSelectField | AuthFormOtpField | AuthFormPasswordField | AuthFormInputField<AuthFormInputFieldType>
 
 export interface AuthFormProps<T extends FormSchema = FormSchema<object>, F extends AuthFormField = AuthFormField> extends /** @vue-ignore */ FormHTMLAttributes {
   /**
@@ -114,9 +114,9 @@ export type AuthFormSlots<T extends object = object, F extends AuthFormField = A
 </script>
 
 <script setup lang="ts" generic="T extends FormSchema, F extends AuthFormField">
-import { reactive, shallowReactive, computed, useTemplateRef } from 'vue'
+import { reactive, computed, useTemplateRef } from 'vue'
 import { Primitive } from '../utils/primitive'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { omit, pick, resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -129,6 +129,7 @@ import UCheckbox from './Checkbox.vue'
 import USelect from './Select.vue'
 import UInput from './Input.vue'
 import UOtpInput from './OtpInput.vue'
+import UPasswordInput from './PasswordInput.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -156,7 +157,6 @@ const slots = defineSlots<AuthFormSlots<typeof state, F>>()
 const props = useComponentProps<AuthFormProps<T, F>>('authForm', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useThemeConfig() as AuthForm['AppConfig']
 const overrides = useComponentOverrides((ui: AuthForm['AppConfig']['ui']) => ui.authForm)
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -166,15 +166,6 @@ const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 const ui = computed(() => tv(theme, overrides.value)())
 
 const formRef = useTemplateRef('formRef')
-const passwordVisibility = reactive<Record<string, boolean>>(
-  (_props.fields as TypedAuthFormField[] || []).reduce<Record<string, boolean>>((acc, field) => {
-    if (field.type === 'password' && field.name) {
-      acc[field.name as string] = false
-    }
-    return acc
-  }, {})
-)
-const passwordRefs = shallowReactive<Record<string, { inputRef?: HTMLInputElement | null } | null>>({})
 
 function pickFieldProps(field: F) {
   const fields = ['name', 'errorPattern', 'help', 'error', 'hint', 'size', 'eagerValidation', 'validateOnInputDelay'] as (keyof F)[]
@@ -191,7 +182,7 @@ function omitFieldProps(field: F) {
   const fields = ['errorPattern', 'help', 'error', 'hint', 'size', 'eagerValidation', 'validateOnInputDelay'] as (keyof F)[]
 
   // Prevent binding `type` on other fields than Input
-  if (field.type === 'checkbox' || field.type === 'select' || field.type === 'otp') {
+  if (field.type === 'checkbox' || field.type === 'select' || field.type === 'otp' || field.type === 'password') {
     // Prevent binding `label` and `description` on Checkbox's Field
     if (field.type === 'checkbox') {
       return omit(field, [...fields, 'type'])
@@ -296,30 +287,15 @@ defineExpose({
               v-model="state[field.name]"
               data-slot="auth-form-otp"
               :class="ui.otp({ class: props.ui?.otp })"
-              v-bind="(Object.assign({}, omitFieldProps(field), typeof (field as AuthFormOtpField).otp === 'object' ? (field as AuthFormOtpField).otp : {}) as any)"
-              otp
+              v-bind="(omitFieldProps(field) as AuthFormOtpField)"
             />
-            <UInput
+            <UPasswordInput
               v-else-if="field.type === 'password'"
-              :ref="(el: any) => { passwordRefs[field.name] = el }"
               v-model="state[field.name]"
               data-slot="auth-form-password"
               :class="ui.password({ class: props.ui?.password })"
-              v-bind="(omitFieldProps(field) as AuthFormInputField<'password'>)"
-              :type="passwordVisibility[field.name] ? 'text' : 'password'"
-            >
-              <template #trailing>
-                <UButton
-                  color="neutral"
-                  variant="ghost"
-                  :icon="passwordVisibility[field.name] ? appConfig.ui.icons.eyeOff : appConfig.ui.icons.eye"
-                  :aria-label="passwordVisibility[field.name] ? t('authForm.hidePassword') : t('authForm.showPassword')"
-                  :aria-pressed="!!passwordVisibility[field.name]"
-                  :aria-controls="passwordRefs[field.name]?.inputRef?.id"
-                  @click="passwordVisibility[field.name] = !passwordVisibility[field.name]"
-                />
-              </template>
-            </UInput>
+              v-bind="(omitFieldProps(field) as AuthFormPasswordField)"
+            />
             <UInput
               v-else
               v-model="state[field.name]"

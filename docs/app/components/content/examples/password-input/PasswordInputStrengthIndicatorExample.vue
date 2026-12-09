@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const show = ref(false)
 const password = ref('')
 
 function checkStrength(str: string) {
@@ -35,27 +34,15 @@ const text = computed(() => {
 <template>
   <div class="space-y-2">
     <UField label="Password">
-      <UInput
+      <UPasswordInput
         v-model="password"
         placeholder="Password"
+        auto-complete="new-password"
         :color="color"
-        :type="show ? 'text' : 'password'"
         :aria-invalid="score < 4"
         aria-describedby="password-strength"
         class="w-full"
-      >
-        <template #trailing>
-          <UButton
-            color="neutral"
-            variant="ghost"
-            :icon="show ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-            :aria-label="show ? 'Hide password' : 'Show password'"
-            :aria-pressed="show"
-            aria-controls="password"
-            @click="show = !show"
-          />
-        </template>
-      </UInput>
+      />
     </UField>
 
     <UProgress

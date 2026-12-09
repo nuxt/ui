@@ -8,8 +8,6 @@ export type Messages = {
     pending: string
   }
   authForm: {
-    hidePassword: string
-    showPassword: string
     submit: string
   }
   autocomplete: {
@@ -209,8 +207,8 @@ export type Messages = {
     page: string
     prev: string
   }
-  otpInput: {
-    input: string
+  passwordInput: {
+    show: string
   }
   pricingTable: {
     caption: string

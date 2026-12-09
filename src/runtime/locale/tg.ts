@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Боргирӣ'
     },
     authForm: {
-      hidePassword: 'Пинҳон кардани парол',
-      showPassword: 'Намоиши парол',
       submit: 'Идома додан'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Саҳифаи {page}',
       prev: 'Саҳифаи қаблӣ'
     },
-    otpInput: {
-      input: 'рамзи PIN, аломати {index} аз {length}'
+    passwordInput: {
+      show: 'Намоиши парол'
     },
     pricingTable: {
       caption: 'Ҷадвали нархҳо'

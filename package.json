@@ -94,6 +94,10 @@
       "types": "./dist/runtime/parts/field.d.ts",
       "import": "./dist/runtime/parts/field.js"
     },
+    "./file-input": {
+      "types": "./dist/runtime/parts/file-input.d.ts",
+      "import": "./dist/runtime/parts/file-input.js"
+    },
     "./input": {
       "types": "./dist/runtime/parts/input.d.ts",
       "import": "./dist/runtime/parts/input.js"
@@ -110,9 +114,17 @@
       "types": "./dist/runtime/parts/number-input.d.ts",
       "import": "./dist/runtime/parts/number-input.js"
     },
+    "./otp-input": {
+      "types": "./dist/runtime/parts/otp-input.d.ts",
+      "import": "./dist/runtime/parts/otp-input.js"
+    },
     "./pagination": {
       "types": "./dist/runtime/parts/pagination.d.ts",
       "import": "./dist/runtime/parts/pagination.js"
+    },
+    "./password-input": {
+      "types": "./dist/runtime/parts/password-input.d.ts",
+      "import": "./dist/runtime/parts/password-input.js"
     },
     "./popover": {
       "types": "./dist/runtime/parts/popover.d.ts",
@@ -228,6 +240,9 @@
       "field": [
         "./dist/runtime/parts/field.d.ts"
       ],
+      "file-input": [
+        "./dist/runtime/parts/file-input.d.ts"
+      ],
       "input": [
         "./dist/runtime/parts/input.d.ts"
       ],
@@ -240,8 +255,14 @@
       "number-input": [
         "./dist/runtime/parts/number-input.d.ts"
       ],
+      "otp-input": [
+        "./dist/runtime/parts/otp-input.d.ts"
+      ],
       "pagination": [
         "./dist/runtime/parts/pagination.d.ts"
+      ],
+      "password-input": [
+        "./dist/runtime/parts/password-input.d.ts"
       ],
       "popover": [
         "./dist/runtime/parts/popover.d.ts"

@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Ladataan'
     },
     authForm: {
-      hidePassword: 'Piilota salasana',
-      showPassword: 'Näytä salasana',
       submit: 'Jatka'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Sivu {page}',
       prev: 'Edellinen sivu'
     },
-    otpInput: {
-      input: 'PIN-koodi, merkki {index}/{length}'
+    passwordInput: {
+      show: 'Näytä salasana'
     },
     pricingTable: {
       caption: 'Hinnoittelupakettien vertailu'

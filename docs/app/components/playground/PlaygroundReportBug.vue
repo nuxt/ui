@@ -18,7 +18,7 @@ const title = ref('')
 const severity = ref('medium')
 const component = ref('dashboard')
 const steps = ref('')
-const file = ref<File | null>(null)
+const files = ref<File[]>([])
 </script>
 
 <template>
@@ -52,9 +52,9 @@ const file = ref<File | null>(null)
     </div>
 
     <div class="flex items-center justify-between border-t border-default px-4 py-3">
-      <UFileInput v-slot="{ open }" v-model="file" class="min-w-0">
+      <UFileInput v-slot="{ open }" v-model="files" class="min-w-0">
         <UButton
-          :label="file?.name ?? 'Attach file'"
+          :label="files[0]?.name ?? 'Attach file'"
           :icon="studioIcons.paperclip"
           color="neutral"
           variant="soft"

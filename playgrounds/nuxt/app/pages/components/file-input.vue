@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useObjectUrl } from '@vueuse/core'
 import * as z from 'zod'
 import type { FormSubmitEvent } from '@nuxt/ui'
 import theme from '#build/ui/file-input'
@@ -32,9 +33,11 @@ const formatBytes = (bytes: number, decimals = 2) => {
 
 const schema = z.object({
   avatar: z
-    .instanceof(File, {
+    .array(z.instanceof(File))
+    .length(1, {
       message: 'Please select an image file.'
     })
+    .transform(files => files[0]!)
     .refine(file => file.size <= MAX_FILE_SIZE, {
       message: `The image is too large. Please choose an image smaller than ${formatBytes(MAX_FILE_SIZE)}.`
     })
@@ -67,16 +70,14 @@ const schema = z.object({
 
 type Schema = z.output<typeof schema>
 
-const state = reactive<Partial<Schema>>({
-  avatar: undefined
+const state = reactive<{ avatar: File[] }>({
+  avatar: []
 })
 
-const value = ref<File | null>(null)
+const value = ref<File[]>([])
 const valueMultiple = ref<File[]>([])
 
-function createObjectUrl(file: File): string {
-  return URL.createObjectURL(file)
-}
+const preview = useObjectUrl(() => state.avatar[0])
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   console.log(event.data)
@@ -96,13 +97,13 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       <UField name="avatar" label="Avatar" description="JPG, GIF or PNG. 1MB Max." v-bind="props">
         <UFileInput v-slot="{ open, removeFile }" v-model="state.avatar" accept="image/*">
           <div class="flex flex-wrap items-center gap-3">
-            <UAvatar size="lg" :src="state.avatar ? createObjectUrl(state.avatar) : undefined" icon="i-lucide-image" />
+            <UAvatar size="lg" :src="preview" icon="i-lucide-image" />
 
-            <UButton :label="state.avatar ? 'Change image' : 'Upload image'" color="neutral" @click="open()" />
+            <UButton :label="state.avatar.length ? 'Change image' : 'Upload image'" color="neutral" @click="open()" />
           </div>
 
-          <p v-if="state.avatar" class="text-xs text-muted mt-1.5">
-            {{ state.avatar.name }}
+          <p v-if="state.avatar[0]" class="text-xs text-muted mt-1.5">
+            {{ state.avatar[0].name }}
 
             <UButton
               label="Remove"
@@ -179,7 +180,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
           variant="outline"
           class="self-start"
           :size="props?.size"
-          @click="removeFile(0)"
+          @click="removeFile()"
         />
       </template>
     </UFileInput>

@@ -1,22 +1,15 @@
-<!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { ComponentPublicInstance, VNode } from 'vue'
-import type { PinInputRootEmits, PinInputRootProps } from 'reka-ui'
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails, CommitDetails } from '@ui-sdk/core'
+import type { OTPInputOptions, OTPInputValueChangeReason } from '@ui-sdk/vue/otp-input'
 import theme from '../theme/otp-input'
 import type { ComponentConfig } from '../types/tv'
 
 type OtpInput = ComponentConfig<typeof theme, AppConfig, 'otpInput'>
 
-type PinInputType = 'text' | 'number'
-type PinInputValue<Type extends PinInputType> = [Type] extends ['number'] ? number[] : string[]
-
-export interface OtpInputProps<T extends PinInputType = 'text'> extends Pick<PinInputRootProps<T>, 'defaultValue' | 'disabled' | 'id' | 'mask' | 'modelValue' | 'name' | 'otp' | 'placeholder' | 'required' | 'type'> {
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
+export interface OtpInputProps extends Omit<OTPInputOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit'> {
+  id?: string
   /**
    * @defaultValue 'primary'
    */
@@ -29,29 +22,36 @@ export interface OtpInputProps<T extends PinInputType = 'text'> extends Pick<Pin
    * @defaultValue 'md'
    */
   size?: OtpInput['variants']['size']
-  /**
-   * The number of input fields.
-   * @defaultValue 5
-   */
-  length?: number | string
+  /** Highlight the ring color like a focus state. */
+  highlight?: boolean
+  /** The character an empty slot shows. */
+  placeholder?: string
+  /** Show a dot in place of each character, like a password. */
+  mask?: boolean
   autofocus?: boolean
   autofocusDelay?: number
-  highlight?: boolean
   /**
-   * Group inputs by inserting a separator between them.
-   * Pass a number to insert one after every Nth input, or an array of positions to insert after specific inputs.
-   * @example 3 // after every 3rd input → [X][X][X] • [X][X][X]
-   * @example [3, 4] // after the 3rd and 4th inputs → [X][X][X] • [X] • [X][X][X]
+   * Group the slots by inserting a separator between them.
+   * Pass a number to insert one after every Nth slot, or an array of positions to insert after specific slots.
+   * @example 3 // after every 3rd slot → [X][X][X] • [X][X][X]
+   * @example [3, 4] // after the 3rd and 4th slots → [X][X][X] • [X] • [X]
    */
   separator?: number | number[]
+  /** The code at first, when uncontrolled. A form reset returns to it. */
+  defaultValue?: string
+  /** The code. Can be bound with `v-model`. */
+  modelValue?: string
   class?: any
   ui?: OtpInput['slots']
 }
 
-export type OtpInputEmits<T extends PinInputType = 'text'> = PinInputRootEmits<T> & {
-  change: [event: Event]
-  blur: [event: Event]
-  focus: [event: Event]
+export interface OtpInputEmits {
+  'update:modelValue': [value: string]
+  'valueChange': [value: string, details: ChangeDetails<OTPInputValueChangeReason>]
+  'valueCommit': [value: string, details: CommitDetails<OTPInputValueChangeReason>]
+  'change': [event: Event]
+  'blur': [event: FocusEvent]
+  'focus': [event: FocusEvent]
 }
 
 export interface OtpInputSlots {
@@ -59,32 +59,33 @@ export interface OtpInputSlots {
 }
 </script>
 
-<script setup lang="ts" generic="T extends PinInputType">
-import { ref, computed, onMounted, onScopeDispose } from 'vue'
-import { PinInputInput, PinInputRoot } from 'reka-ui'
+<script setup lang="ts">
+import { computed, onMounted, onScopeDispose, useTemplateRef, toRef } from 'vue'
+import { OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot, createOTPInputController } from '@ui-sdk/vue/otp-input'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
-import { useLocale } from '../composables/useLocale'
-import { looseToNumber } from '../utils'
 import { tv } from '../utils/tv'
 
-const _props = withDefaults(defineProps<OtpInputProps<T>>(), {
-  type: 'text' as never,
-  length: 5,
+defineOptions({ inheritAttrs: false })
+
+const _props = withDefaults(defineProps<OtpInputProps>(), {
+  maxLength: 6,
   autofocusDelay: 0
 })
-const emits = defineEmits<OtpInputEmits<T>>()
+const emits = defineEmits<OtpInputEmits>()
 defineSlots<OtpInputSlots>()
 
-const props = useComponentProps<OtpInputProps<T>>('otpInput', _props, theme)
+const props = useComponentProps<OtpInputProps>('otpInput', _props, theme)
 
-const { t } = useLocale()
 const overrides = useComponentOverrides((ui: OtpInput['AppConfig']['ui']) => ui.otpInput)
 
-const rootProps = useForwardProps(props, ['disabled', 'id', 'mask', 'name', 'otp', 'required', 'type'], emits)
+const rootProps = useForwardProps(props, ['maxLength', 'pattern', 'inputMode', 'textAlign', 'autoComplete', 'readOnly', 'required', 'form', 'debug'])
 
 const { emitFormInput, emitFormFocus, emitFormChange, emitFormBlur, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<OtpInputProps>(_props)
+
+// The caller's controller or our own, exposed to fill, clear and focus the code from a template ref
+const controller = props.controller ?? createOTPInputController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -103,60 +104,64 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlight: highlight.value
 }))
 
-const inputsRef = ref<ComponentPublicInstance[]>([])
+// The slots, in groups split after each position the separator asks for
+const groups = computed(() => {
+  const length = props.maxLength ?? 6
+  const cuts = new Set<number>()
 
-function setInputRef(index: number, el: Element | ComponentPublicInstance | null) {
-  // @ts-expect-error - ComponentPublicInstance type mismatch in Nuxt module augmentation
-  inputsRef.value[index] = el
+  if (Array.isArray(props.separator)) {
+    props.separator.forEach(position => cuts.add(position))
+  } else if (Number.isInteger(props.separator) && props.separator! > 0) {
+    for (let position = props.separator!; position < length; position += props.separator!) {
+      cuts.add(position)
+    }
+  }
+
+  const groups: number[][] = [[]]
+  for (let index = 0; index < length; index++) {
+    if (index > 0 && cuts.has(index)) {
+      groups.push([])
+    }
+    groups.at(-1)!.push(index)
+  }
+  return groups
+})
+
+function onValueChange(value: string, details: ChangeDetails<OTPInputValueChangeReason>) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
+    return
+  }
+
+  emits('update:modelValue', value)
+  emitFormInput()
 }
 
-function onComplete(value: string[] | number[]) {
+// The code is committed once every slot is filled
+function onValueCommit(value: string, details: CommitDetails<OTPInputValueChangeReason>) {
+  emits('valueCommit', value, details)
+
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
+  emits('change', new Event('change', { target: { value } }))
   emitFormChange()
 }
 
-function onFocusOut(event: FocusEvent) {
-  if (event.relatedTarget && (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)) {
-    return
-  }
-
-  emits('blur', event)
-  emitFormBlur()
-}
-
-function onFocusIn(event: FocusEvent) {
-  if (event.relatedTarget && (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)) {
-    return
-  }
-
+function onFocus(event: FocusEvent) {
   emits('focus', event)
   emitFormFocus()
 }
 
-function autoFocus() {
-  if (props.autofocus) {
-    inputsRef.value[0]?.$el?.focus()
-  }
+function onBlur(event: FocusEvent) {
+  emits('blur', event)
+  emitFormBlur()
 }
 
-function shouldInsertSeparator(index: number) {
-  if (props.separator === undefined) {
-    return false
-  }
+const rootRef = useTemplateRef<{ $el: HTMLElement }>('rootRef')
 
-  const position = index + 1
-  if (position >= looseToNumber(props.length)) {
-    return false
+function autoFocus() {
+  if (props.autofocus) {
+    controller.focus()
   }
-
-  if (Array.isArray(props.separator)) {
-    return props.separator.includes(position)
-  }
-
-  const separator = looseToNumber(props.separator)
-  return Number.isInteger(separator) && separator > 0 && position % separator === 0
 }
 
 let autofocusTimeoutId: ReturnType<typeof setTimeout> | undefined
@@ -170,43 +175,47 @@ onMounted(() => {
 onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
 defineExpose({
-  inputsRef
+  /** The one native input that holds the code. */
+  inputRef: toRef(() => rootRef.value?.$el?.querySelector<HTMLInputElement>(':scope > input') ?? undefined),
+  /** The controller of the input: `getValue()`, `setValue(value)`, `clear()` and `focus()`. */
+  controller
 })
 </script>
 
 <template>
-  <PinInputRoot
-    v-bind="({ ...rootProps } as any)"
+  <OTPInput
+    v-bind="{ ...rootProps, ...$attrs }"
     :id="props.id"
+    ref="rootRef"
+    :value="props.modelValue"
+    :default-value="props.defaultValue"
     :name="name"
-    :placeholder="props.placeholder"
-    :model-value="(props.modelValue as PinInputValue<T>)"
-    :default-value="(props.defaultValue as PinInputValue<T>)"
-    data-slot="otp-input"
+    :disabled="disabled"
+    :controller="controller"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @update:model-value="emitFormInput()"
-    @complete="onComplete"
-    @focusout="onFocusOut"
-    @focusin="onFocusIn"
+    @value-change="onValueChange"
+    @value-commit="onValueCommit"
+    @focusin="onFocus"
+    @focusout="onBlur"
   >
-    <template v-for="(ids, index) in looseToNumber(props.length)" :key="ids">
-      <PinInputInput
-        :ref="el => setInputRef(index as number, el)"
-        :index="(index as number)"
-        :aria-label="t('otpInput.input', { index: (index as number) + 1, length: looseToNumber(props.length) })"
-        data-slot="otp-input-base"
-        :class="ui.base({ class: props.ui?.base })"
-        :disabled="disabled"
-      />
-      <span
-        v-if="shouldInsertSeparator(index as number)"
-        data-slot="otp-input-separator"
-        role="presentation"
-        aria-hidden="true"
-        :class="ui.separator({ class: props.ui?.separator })"
-      >
-        <slot name="separator" :index="(index as number)">•</slot>
-      </span>
+    <template v-for="(group, index) in groups" :key="group[0]">
+      <OTPInputSeparator v-if="index > 0" :class="ui.separator({ class: props.ui?.separator })">
+        <slot name="separator" :index="group[0]! - 1">
+          •
+        </slot>
+      </OTPInputSeparator>
+
+      <OTPInputGroup :class="ui.group({ class: props.ui?.group })">
+        <OTPInputSlot
+          v-for="slot in group"
+          :key="slot"
+          v-slot="{ state }"
+          :index="slot"
+          :class="ui.slot({ class: props.ui?.slot })"
+        >
+          {{ state.char !== null ? (props.mask ? '•' : state.char) : (state.hasFakeCaret ? '' : props.placeholder) }}
+        </OTPInputSlot>
+      </OTPInputGroup>
     </template>
-  </PinInputRoot>
+  </OTPInput>
 </template>

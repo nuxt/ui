@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Იტვირთება'
     },
     authForm: {
-      hidePassword: 'პაროლის დამალვა',
-      showPassword: 'პაროლის ჩვენება',
       submit: 'გაგრძელება'
     },
     autocomplete: {
@@ -212,8 +210,8 @@ export default defineLocale<Messages>({
       page: 'გვერდი {page}',
       prev: 'წინა გვერდი'
     },
-    otpInput: {
-      input: 'PIN კოდი, სიმბოლო {index} {length}-დან'
+    passwordInput: {
+      show: 'პაროლის ჩვენება'
     },
     pricingTable: {
       caption: 'ფასის გეგმების შედარება'

@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Жүктелуде'
     },
     authForm: {
-      hidePassword: 'Құпия сөзді жасыру',
-      showPassword: 'Құпия сөзді көрсету',
       submit: 'Жалғастыру'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: '{page}-бет',
       prev: 'Алдыңғы бет'
     },
-    otpInput: {
-      input: 'PIN код, {length} ішінен {index}-таңба'
+    passwordInput: {
+      show: 'Құпия сөзді көрсету'
     },
     pricingTable: {
       caption: 'Баға кестесі'

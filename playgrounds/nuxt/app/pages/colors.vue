@@ -861,7 +861,7 @@ const codeColors = buttonColors
               <UNumberInput v-else-if="field.name === 'NumberInput'" :default-value="50" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
               <UOtpInput
                 v-else-if="field.name === 'OtpInput'"
-                :length="3"
+                :max-length="3"
                 placeholder="○"
                 :color="(color as any)"
                 :variant="row === 'highlight' ? undefined : (row as any)"

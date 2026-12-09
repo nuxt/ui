@@ -15,8 +15,6 @@ export default defineLocale<Messages>({
       pending: 'لوڈ ہو رہا ہے'
     },
     authForm: {
-      hidePassword: 'پاس ورڈ چھپائیں',
-      showPassword: 'پاس ورڈ دکھائیں',
       submit: 'جاری رکھیں'
     },
     autocomplete: {
@@ -211,8 +209,8 @@ export default defineLocale<Messages>({
       page: 'صفحہ {page}',
       prev: 'پچھلا صفحہ'
     },
-    otpInput: {
-      input: 'PIN کوڈ، {length} میں سے حرف {index}'
+    passwordInput: {
+      show: 'پاس ورڈ دکھائیں'
     },
     pricingTable: {
       caption: 'قیمت کے پلانز کا موازنہ'

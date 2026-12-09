@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Učitavanje'
     },
     authForm: {
-      hidePassword: 'Sakrij lozinku',
-      showPassword: 'Prikaži lozinku',
       submit: 'Nastavi'
     },
     autocomplete: {
@@ -205,8 +203,8 @@ export default defineLocale<Messages>({
       page: 'Stranica {page}',
       prev: 'Prethodna stranica'
     },
-    otpInput: {
-      input: 'PIN polje {index} od {length}'
+    passwordInput: {
+      show: 'Prikaži lozinku'
     },
     pricingTable: {
       caption: 'Poređenje cenovnih planova'

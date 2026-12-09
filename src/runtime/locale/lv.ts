@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Ielādē'
     },
     authForm: {
-      hidePassword: 'Paslēpt paroli',
-      showPassword: 'Rādīt paroli',
       submit: 'Turpināt'
     },
     autocomplete: {
@@ -205,8 +203,8 @@ export default defineLocale<Messages>({
       page: 'Lapa {page}',
       prev: 'Iepriekšējā lapa'
     },
-    otpInput: {
-      input: 'PIN kods, rakstzīme {index} no {length}'
+    passwordInput: {
+      show: 'Rādīt paroli'
     },
     pricingTable: {
       caption: 'Cenu plānu salīdzinājums'

@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Բեռնում'
     },
     authForm: {
-      hidePassword: 'Թաքցնել գաղտնաբառը',
-      showPassword: 'Ցույց տալ գաղտնաբառը',
       submit: 'Շարունակել'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Էջ {page}',
       prev: 'Նախորդ էջ'
     },
-    otpInput: {
-      input: 'PIN կոդ, նիշ {index}՝ {length}-ից'
+    passwordInput: {
+      show: 'Ցույց տալ գաղտնաբառը'
     },
     pricingTable: {
       caption: 'Սակագնային պլանների համեմատություն'

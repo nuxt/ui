@@ -15,8 +15,6 @@ export default defineLocale<Messages>({
       pending: 'جارٍ التحميل'
     },
     authForm: {
-      hidePassword: 'إخفاء كلمة المرور',
-      showPassword: 'إظهار كلمة المرور',
       submit: 'متابعة'
     },
     autocomplete: {
@@ -211,8 +209,8 @@ export default defineLocale<Messages>({
       page: 'الصفحة {page}',
       prev: 'الصفحة السابقة'
     },
-    otpInput: {
-      input: 'رمز PIN، الخانة {index} من {length}'
+    passwordInput: {
+      show: 'إظهار كلمة المرور'
     },
     pricingTable: {
       caption: 'مقارنة الخطط السعرية'

@@ -18,9 +18,11 @@ const formatBytes = (bytes: number, decimals = 2) => {
 
 const schema = z.object({
   image: z
-    .instanceof(File, {
+    .array(z.instanceof(File))
+    .length(1, {
       message: 'Please select an image file.'
     })
+    .transform(files => files[0]!)
     .refine(file => file.size <= MAX_FILE_SIZE, {
       message: `The image is too large. Please choose an image smaller than ${formatBytes(MAX_FILE_SIZE)}.`
     })
@@ -53,8 +55,8 @@ const schema = z.object({
 
 type Schema = z.output<typeof schema>
 
-const state = reactive<Partial<Schema>>({
-  image: undefined
+const state = reactive<{ image: File[] }>({
+  image: []
 })
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {

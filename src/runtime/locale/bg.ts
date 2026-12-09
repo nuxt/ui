@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Зареждане'
     },
     authForm: {
-      hidePassword: 'Скрий паролата',
-      showPassword: 'Покажи паролата',
       submit: 'Продължи'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Страница {page}',
       prev: 'Предишна страница'
     },
-    otpInput: {
-      input: 'ПИН код, символ {index} от {length}'
+    passwordInput: {
+      show: 'Покажи паролата'
     },
     pricingTable: {
       caption: 'Ценова таблица'

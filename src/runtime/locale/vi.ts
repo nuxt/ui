@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Đang tải'
     },
     authForm: {
-      hidePassword: 'Ẩn mật khẩu',
-      showPassword: 'Hiển thị mật khẩu',
       submit: 'Tiếp tục'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Trang {page}',
       prev: 'Trang trước'
     },
-    otpInput: {
-      input: 'mã PIN, ký tự {index} trên {length}'
+    passwordInput: {
+      show: 'Hiển thị mật khẩu'
     },
     pricingTable: {
       caption: 'So sánh các gói giá'

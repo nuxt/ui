@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Načítava sa'
     },
     authForm: {
-      hidePassword: 'Skryť heslo',
-      showPassword: 'Zobraziť heslo',
       submit: 'Pokračovať'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Stránka {page}',
       prev: 'Predchádzajúca stránka'
     },
-    otpInput: {
-      input: 'PIN kód, znak {index} z {length}'
+    passwordInput: {
+      show: 'Zobraziť heslo'
     },
     pricingTable: {
       caption: 'Porovnanie cien'

@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'Po ngarkohet'
     },
     authForm: {
-      hidePassword: 'Fshih fjalëkalimin',
-      showPassword: 'Shfaq fjalëkalimin',
       submit: 'Vazhdo'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'Faqja {page}',
       prev: 'Faqja e mëparshme'
     },
-    otpInput: {
-      input: 'kodi PIN, karakteri {index} nga {length}'
+    passwordInput: {
+      show: 'Shfaq fjalëkalimin'
     },
     pricingTable: {
       caption: 'Krahasimi i planeve të çmimeve'

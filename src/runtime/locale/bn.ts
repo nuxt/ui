@@ -14,8 +14,6 @@ export default defineLocale<Messages>({
       pending: 'লোড হচ্ছে'
     },
     authForm: {
-      hidePassword: 'পাসওয়ার্ড লুকান',
-      showPassword: 'পাসওয়ার্ড দেখান',
       submit: 'চালিয়ে যান'
     },
     autocomplete: {
@@ -210,8 +208,8 @@ export default defineLocale<Messages>({
       page: 'পৃষ্ঠা {page}',
       prev: 'পূর্ববর্তী পৃষ্ঠা'
     },
-    otpInput: {
-      input: 'পিন কোড, {length}-এর মধ্যে অক্ষর {index}'
+    passwordInput: {
+      show: 'পাসওয়ার্ড দেখান'
     },
     pricingTable: {
       caption: 'প্রাইসিং প্ল্যানের তুলনা'

@@ -51,8 +51,8 @@ const schema = z.object({
   }),
   slider: z.number().min(1, 'Must be greater than 0').max(20, 'Must be less than 20'),
   rating: z.number().min(1, 'Please select a rating'),
-  pin: z.string().regex(/^\d$/, 'Must be a digit').array().length(5, 'All 5 digits are required'),
-  file: z.file({ message: 'Please upload a file' }).min(1, 'File is required').max(1024 * 1024, 'File must be less than 1MB').mime('image/png', 'Only PNG images are allowed')
+  pin: z.string().regex(/^\d{5}$/, 'All 5 digits are required'),
+  file: z.array(z.file().min(1, 'File is required').max(1024 * 1024, 'File must be less than 1MB').mime('image/png', 'Only PNG images are allowed')).length(1, 'Please upload a file')
 })
 
 type Schema = z.input<typeof schema>
@@ -62,7 +62,8 @@ const state = reactive<Partial<Schema>>({
   checkbox: false,
   slider: 0,
   rating: 0,
-  pin: []
+  pin: '',
+  file: []
 })
 
 const form = useTemplateRef('form')
@@ -91,8 +92,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <UNumberInput v-model="state.numberInput" placeholder="Enter a number" class="w-full" />
       </UField>
 
-      <UField name="pin" label="OtpInput" :error-pattern="/(pin)\..*/">
-        <UOtpInput v-model="state.pin" placeholder="○" />
+      <UField name="pin" label="OtpInput">
+        <UOtpInput v-model="state.pin" :max-length="5" pattern="digits" placeholder="○" />
       </UField>
 
       <UField name="dateInput" label="DateInput">

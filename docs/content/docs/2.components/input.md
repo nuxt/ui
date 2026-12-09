@@ -327,25 +327,8 @@ name: 'input-copy-button-example'
 ---
 ::
 
-### With password toggle
-
-You can put a [Button](/docs/components/button) inside the `#trailing` slot to toggle the password visibility.
-
-::component-example
----
-name: 'input-password-toggle-example'
----
-::
-
-### With password strength indicator
-
-You can use the [Progress](/docs/components/progress) component to display the password strength indicator.
-
-::component-example
----
-collapse: true
-name: 'input-password-strength-indicator-example'
----
+::tip{to="/docs/components/password-input"}
+For a password, use the [PasswordInput](/docs/components/password-input) component. It has a button to show the password, hides it again when the form is submitted, and tells password managers which password it is.
 ::
 
 ### With character limit

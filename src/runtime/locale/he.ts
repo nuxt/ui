@@ -15,8 +15,6 @@ export default defineLocale<Messages>({
       pending: 'טוען'
     },
     authForm: {
-      hidePassword: 'הסתר סיסמה',
-      showPassword: 'הצג סיסמה',
       submit: 'המשך'
     },
     autocomplete: {
@@ -211,8 +209,8 @@ export default defineLocale<Messages>({
       page: 'עמוד {page}',
       prev: 'העמוד הקודם'
     },
-    otpInput: {
-      input: 'קוד PIN, תו {index} מתוך {length}'
+    passwordInput: {
+      show: 'הצג סיסמה'
     },
     pricingTable: {
       caption: 'השוואת תוכניות מחיר'
