@@ -280,7 +280,7 @@ name: 'toast-example'
 :toaster-duration-example
 ::
 
-### Disable pausing on interaction :badge{label="Soon" class="align-text-top"}
+### Disable pausing on interaction
 
 By default, the toast timeout pauses while the viewport is hovered or focused, or while the window is blurred. Set `toaster.disableHoverPause` or `toaster.disableWindowBlurPause` to `true` on the [App](/docs/components/app#props) component to keep the timeout running during pointer hover or when the window is blurred. Focusing or pressing a toast still pauses the timeout.
 
