@@ -2,7 +2,7 @@
 
 exports[`Avatar > renders with alt correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
 
-exports[`Avatar > renders with alt starting a word with an emoji correctly 1`] = `"<span data-slot="root" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-elevated size-8 text-base"><span data-slot="fallback" class="font-medium truncate text-muted">B👋</span></span>"`;
+exports[`Avatar > renders with alt starting a word with an emoji correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">B👋</span></span>"`;
 
 exports[`Avatar > renders with as (object) correctly 1`] = `
 "<section data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base">
