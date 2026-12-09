@@ -302,7 +302,7 @@ After an `error`, the queue waits until the user sends a new message or reloads 
 With [tool approval](/docs/components/chat-tool#with-approval-flow), a response waiting for the user's answer is `ready` too. Skip `sendNext` while the last message has a part in the `approval-requested` state, a new message would leave the approval unanswered.
 ::
 
-### With the AI SDK queue :badge{label="Soon" class="align-text-top"}
+### With the AI SDK queue
 
 Instead of keeping the queue yourself, enable the experimental `experimental_queue` option of `useChat`, added in AI SDK 7.0.170, so the chat holds the messages sent during a response and sends them one at a time. Pass them to the `queue` prop: the prompt emits `submit` as usual, `send` when one is picked to be sent now and `remove` when one is removed or put back in the prompt.
 
