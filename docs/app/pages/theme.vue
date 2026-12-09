@@ -64,10 +64,8 @@ onMounted(() => {
   if (linked || (route.query.view ?? 'grid') !== view.value) sync(view.value)
 })
 
-// The studio's preview is a card floating on a recessed canvas, which is the
-// one background the semantic tokens can't express: `--ui-bg-*` only ever
-// elevates, so there is no "behind the surface" step (v5's elevation ladder).
-// Unhead drops the class on navigate, so the canvas stays on this page.
+// Keeps the docs' wider container off this page, so the studio's container
+// width applies. Unhead drops the class on navigate.
 useHead({
   bodyAttrs: { class: 'theme-studio' }
 })
