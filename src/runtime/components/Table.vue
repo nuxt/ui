@@ -743,7 +743,7 @@ defineExpose({
         </slot>
       </caption>
 
-      <slot name="colgroup" :columns="visibleColumns" />
+      <slot v-if="!!slots.colgroup" name="colgroup" :columns="visibleColumns" />
 
       <thead data-slot="thead" :class="ui.thead({ class: [props.ui?.thead] })">
         <tr v-for="headerGroup in headerGroups" :key="headerGroup.id" data-slot="tr" :class="ui.tr({ class: [props.ui?.tr] })">
