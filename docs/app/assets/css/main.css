@@ -23,15 +23,11 @@
   }
 }
 
-/* The studio's canvas sits recessed behind the preview card. Mixed off
+/* The studio's canvas sits recessed behind the preview card in light mode. Mixed off
    --ui-bg-default so editing that token moves the canvas too; the weights land the
-   stock theme on neutral-50 in light mode, about a step below the page in dark mode. */
+   stock theme on neutral-50. */
 body.theme-studio {
   background-color: color-mix(in oklab, var(--ui-bg-default) 98%, var(--ui-color-neutral-950));
-}
-
-.dark body.theme-studio {
-  background-color: color-mix(in oklab, var(--ui-bg-default) 70%, black);
 }
 
 html[data-framework="nuxt"] .vue-only,
