@@ -172,7 +172,7 @@ function onSubmit() {
     autoresize
     :autofocus="false"
     placeholder="Paste a doc, an email, or a question to get started"
-    :ui="{ root: 'rounded-none p-2.5 backdrop-filter-none', body: 'p-1.5', base: 'p-0' }"
+    :ui="{ root: 'rounded-none p-2.5 before:backdrop-blur-none', body: 'p-1.5', base: 'p-0' }"
     @submit="onSubmit"
   >
     <template #footer>
