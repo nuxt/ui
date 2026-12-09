@@ -212,6 +212,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
     th?: Partial<ComponentTypes.ProseThProps>
   }
   radioGroup?: Partial<ComponentTypes.RadioGroupProps>
+  resizable?: Partial<ComponentTypes.ResizableProps>
   scrollArea?: Partial<ComponentTypes.ScrollAreaProps>
   segmentedControl?: Partial<ComponentTypes.SegmentedControlProps>
   select?: Partial<ComponentTypes.SelectProps>
@@ -219,7 +220,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   sidebar?: Partial<ComponentTypes.SidebarProps>
   skeleton?: Partial<ComponentTypes.SkeletonProps>
   slider?: Partial<ComponentTypes.SliderProps>
-  splitter?: Partial<ComponentTypes.SplitterProps>
   stepper?: Partial<ComponentTypes.StepperProps>
   switch?: Partial<ComponentTypes.SwitchProps>
   table?: Partial<ComponentTypes.TableProps>

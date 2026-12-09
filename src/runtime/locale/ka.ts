@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'შეფასება {value} {length}-დან'
     },
+    resizable: {
+      resize: 'ზომის შეცვლა'
+    },
     menu: {
       pending: 'Იტვირთება'
     },

@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'ให้คะแนน {value} จาก {length}'
     },
+    resizable: {
+      resize: 'ปรับขนาด'
+    },
     menu: {
       pending: 'กำลังโหลด'
     },

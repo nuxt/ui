@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Hinnang {value} {length}-st'
     },
+    resizable: {
+      resize: 'Muuda suurust'
+    },
     menu: {
       pending: 'Laadimine'
     },

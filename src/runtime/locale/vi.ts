@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Đánh giá {value} trên {length}'
     },
+    resizable: {
+      resize: 'Đổi kích thước'
+    },
     menu: {
       pending: 'Đang tải'
     },

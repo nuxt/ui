@@ -174,6 +174,9 @@ export type Messages = {
   rating: {
     rate: string
   }
+  resizable: {
+    resize: string
+  }
   menu: {
     pending: string
   }

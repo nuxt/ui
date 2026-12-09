@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Оцінити на {value} з {length}'
     },
+    resizable: {
+      resize: 'Змінити розмір'
+    },
     menu: {
       pending: 'Завантаження'
     },

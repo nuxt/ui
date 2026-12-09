@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Értékelés: {value} / {length}'
     },
+    resizable: {
+      resize: 'Átméretezés'
+    },
     menu: {
       pending: 'Betöltés'
     },

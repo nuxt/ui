@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: '{length}段階中{value}で評価'
     },
+    resizable: {
+      resize: 'サイズを変更'
+    },
     menu: {
       pending: '読み込み中'
     },

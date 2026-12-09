@@ -176,6 +176,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: '{value} نومۇر بېرىش، جەمئىي {length}'
     },
+    resizable: {
+      resize: 'چوڭلۇقىنى ئۆزگەرتىش'
+    },
     menu: {
       pending: 'يۈكلىنىۋاتىدۇ'
     },

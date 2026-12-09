@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: '{length}점 중 {value}점으로 평가'
     },
+    resizable: {
+      resize: '크기 조정'
+    },
     menu: {
       pending: '로딩 중'
     },

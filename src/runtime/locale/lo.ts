@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'ໃຫ້ຄະແນນ {value} ຈາກ {length}'
     },
+    resizable: {
+      resize: 'ປັບຂະໜາດ'
+    },
     menu: {
       pending: 'ກຳລັງໂຫຼດ'
     },

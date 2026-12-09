@@ -176,6 +176,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: '{length} میں سے {value} کی درجہ بندی کریں'
     },
+    resizable: {
+      resize: 'سائز تبدیل کریں'
+    },
     menu: {
       pending: 'لوڈ ہو رہا ہے'
     },

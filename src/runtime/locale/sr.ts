@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Оцени {value} од {length}'
     },
+    resizable: {
+      resize: 'Промени величину'
+    },
     menu: {
       pending: 'Учитавање'
     },

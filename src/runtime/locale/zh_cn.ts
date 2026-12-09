@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: '评分 {value} 分，满分 {length} 分'
     },
+    resizable: {
+      resize: '调整大小'
+    },
     menu: {
       pending: '加载中'
     },

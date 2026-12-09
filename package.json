@@ -202,6 +202,10 @@
       "types": "./dist/runtime/parts/rating.d.ts",
       "import": "./dist/runtime/parts/rating.js"
     },
+    "./resizable": {
+      "types": "./dist/runtime/parts/resizable.d.ts",
+      "import": "./dist/runtime/parts/resizable.js"
+    },
     "./segmented-control": {
       "types": "./dist/runtime/parts/segmented-control.d.ts",
       "import": "./dist/runtime/parts/segmented-control.js"
@@ -368,6 +372,9 @@
       ],
       "rating": [
         "./dist/runtime/parts/rating.d.ts"
+      ],
+      "resizable": [
+        "./dist/runtime/parts/resizable.d.ts"
       ],
       "segmented-control": [
         "./dist/runtime/parts/segmented-control.d.ts"

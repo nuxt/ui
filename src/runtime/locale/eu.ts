@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Baloratu {length}(e)tik {value}'
     },
+    resizable: {
+      resize: 'Aldatu tamaina'
+    },
     menu: {
       pending: 'Kargatzen'
     },

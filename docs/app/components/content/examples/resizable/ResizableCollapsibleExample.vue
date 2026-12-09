@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import type { SplitterItem } from '@nuxt/ui'
+import type { ResizableItem } from '@nuxt/ui'
 
-const items: SplitterItem[] = [
-  { slot: 'sidebar', sizeUnit: 'px', minSize: 150, defaultSize: 250, collapsible: true, collapsedSize: 48, class: 'bg-tint border border-default rounded-xl' },
+const items: ResizableItem[] = [
+  { slot: 'sidebar', minSize: '150px', defaultSize: '250px', collapsible: true, collapsedSize: '48px', class: 'bg-tint border border-default rounded-xl', handle: { 'aria-label': 'Resize sidebar' } },
   { slot: 'main', class: 'bg-tint border border-default rounded-xl items-center justify-center text-muted font-medium' }
 ]
 </script>
 
 <template>
   <div class="w-full h-96">
-    <USplitter id="splitter-collapsible-example" :items="items">
+    <UResizable :items="items">
       <template #sidebar="{ collapsed, collapse, expand }">
         <div class="flex-1 flex items-center justify-center p-2">
           <UButton
@@ -26,6 +26,6 @@ const items: SplitterItem[] = [
       <template #main>
         Main
       </template>
-    </USplitter>
+    </UResizable>
   </div>
 </template>

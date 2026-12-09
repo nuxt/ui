@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Gefa einkunnina {value} af {length}'
     },
+    resizable: {
+      resize: 'Breyta stærð'
+    },
     menu: {
       pending: 'Hleður'
     },

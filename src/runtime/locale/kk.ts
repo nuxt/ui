@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: '{length} ішінен {value} деп бағалау'
     },
+    resizable: {
+      resize: 'Өлшемін өзгерту'
+    },
     menu: {
       pending: 'Жүктелуде'
     },

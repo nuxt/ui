@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Gi {value} av {length}'
     },
+    resizable: {
+      resize: 'Endre størrelse'
+    },
     menu: {
       pending: 'Laster inn'
     },

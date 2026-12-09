@@ -176,6 +176,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'דירוג {value} מתוך {length}'
     },
+    resizable: {
+      resize: 'שינוי גודל'
+    },
     menu: {
       pending: 'טוען'
     },

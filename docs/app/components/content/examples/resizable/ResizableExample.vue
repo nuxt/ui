@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { SplitterItem } from '@nuxt/ui'
+import type { ResizableItem } from '@nuxt/ui'
 
 const card = 'bg-tint border border-default rounded-xl items-center justify-center text-muted font-medium'
 
-const items: SplitterItem[] = [
+const items: ResizableItem[] = [
   { slot: 'left', minSize: 15, defaultSize: 25, class: card },
   { slot: 'main', minSize: 30, defaultSize: 50, class: card },
   { slot: 'right', minSize: 15, defaultSize: 25, class: card }
@@ -12,7 +12,7 @@ const items: SplitterItem[] = [
 
 <template>
   <div class="w-full h-96">
-    <USplitter id="splitter-example" :items="items">
+    <UResizable :items="items">
       <template #left>
         Left
       </template>
@@ -24,6 +24,6 @@ const items: SplitterItem[] = [
       <template #right>
         Right
       </template>
-    </USplitter>
+    </UResizable>
   </div>
 </template>

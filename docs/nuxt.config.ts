@@ -119,6 +119,7 @@ export default defineNuxtConfig({
     '/docs/components/form-field': { redirect: { to: '/docs/components/field', statusCode: 301 }, prerender: false },
     '/docs/components/content-toc': { redirect: { to: '/docs/components/page-toc', statusCode: 301 }, prerender: false },
     '/docs/components/content-surround': { redirect: { to: '/docs/components/page-surround', statusCode: 301 }, prerender: false },
+    '/docs/components/splitter': { redirect: { to: '/docs/components/resizable', statusCode: 301 }, prerender: false },
     // the Figma guide lives with the kit now; the docs entry is a link, not a page
     '/figma': { redirect: { to: 'https://go.nuxt.com/figma-ui', statusCode: 301 }, prerender: false },
     '/docs/getting-started/figma': { redirect: { to: 'https://go.nuxt.com/figma-ui', statusCode: 301 }, prerender: false },

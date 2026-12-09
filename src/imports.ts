@@ -27,6 +27,7 @@ export const publicComposables: Record<string, string[]> = {
   createPopoverController: ['createPopoverController'],
   createRadioGroupController: ['createRadioGroupController'],
   createRatingController: ['createRatingController'],
+  createResizableController: ['createResizableController'],
   createSegmentedControlController: ['createSegmentedControlController'],
   createSelectController: ['createSelectController'],
   createSliderController: ['createSliderController'],

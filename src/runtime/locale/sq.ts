@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Vlerëso me {value} nga {length}'
     },
+    resizable: {
+      resize: 'Ndrysho madhësinë'
+    },
     menu: {
       pending: 'Po ngarkohet'
     },

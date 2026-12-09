@@ -176,6 +176,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'هەڵسەنگاندن بە {value} لە {length}'
     },
+    resizable: {
+      resize: 'گۆڕینی قەبارە'
+    },
     menu: {
       pending: 'بارکردن'
     },

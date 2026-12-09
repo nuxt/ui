@@ -170,6 +170,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Novērtēt ar {value} no {length}'
     },
+    resizable: {
+      resize: 'Mainīt izmēru'
+    },
     menu: {
       pending: 'Ielādē'
     },

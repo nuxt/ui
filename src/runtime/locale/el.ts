@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Βαθμολόγηση {value} από {length}'
     },
+    resizable: {
+      resize: 'Αλλαγή μεγέθους'
+    },
     menu: {
       pending: 'Φόρτωση'
     },

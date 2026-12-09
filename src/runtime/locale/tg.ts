@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: '{value} аз {length} баҳо додан'
     },
+    resizable: {
+      resize: 'Тағйири андоза'
+    },
     menu: {
       pending: 'Боргирӣ'
     },

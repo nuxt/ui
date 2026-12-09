@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Įvertinti {value} iš {length}'
     },
+    resizable: {
+      resize: 'Keisti dydį'
+    },
     menu: {
       pending: 'Įkeliama'
     },

@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Valorar {value} de {length}'
     },
+    resizable: {
+      resize: 'Canvia la mida'
+    },
     menu: {
       pending: 'Carregant'
     },

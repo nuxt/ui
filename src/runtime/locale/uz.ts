@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: '{length} balldan {value} baho qoʻyish'
     },
+    resizable: {
+      resize: 'Oʻlchamini oʻzgartirish'
+    },
     menu: {
       pending: 'Yuklanmoqda'
     },

@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Bedøm {value} ud af {length}'
     },
+    resizable: {
+      resize: 'Tilpas størrelse'
+    },
     menu: {
       pending: 'Indlæser'
     },

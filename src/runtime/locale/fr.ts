@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Noter {value} sur {length}'
     },
+    resizable: {
+      resize: 'Redimensionner'
+    },
     menu: {
       pending: 'Chargement'
     },

@@ -175,6 +175,9 @@ export default defineLocale<Messages>({
     rating: {
       rate: 'Anna arvosana {value}/{length}'
     },
+    resizable: {
+      resize: 'Muuta kokoa'
+    },
     menu: {
       pending: 'Ladataan'
     },
