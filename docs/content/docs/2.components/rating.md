@@ -7,8 +7,8 @@ keywords:
   - stars
 links:
   - label: Rating
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/rating
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/rating
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Rating.vue
@@ -16,7 +16,7 @@ links:
 
 ## Usage
 
-Use the `v-model` directive to control the rating value of the Rating component.
+Use the `v-model` directive to control the rating value of the Rating component. The value is `null` before anyone rates.
 
 ::component-code
 ---
@@ -38,6 +38,12 @@ props:
 ---
 ::
 
+::tip
+Each star holds a `radio`, named `Rate 3 out of 5` by default. Use the `get-value-label` prop to name them yourself, and `aria-label` to name the Rating as a whole.
+::
+
+While a pointer moves over the stars, they preview the score under it.
+
 ### Step
 
 Use the `step` prop to control the granularity of each star. Set it to `0.5` to allow half-star ratings.
@@ -52,45 +58,45 @@ props:
 ---
 ::
 
-### Length
+### Max
 
-Use the `length` prop to set the number of stars. Defaults to `5`.
+Use the `max` prop to set the number of stars. Defaults to `5`.
 
 ::component-code
 ---
 ignore:
   - defaultValue
 props:
-  length: 10
+  max: 10
   step: 0.5
   defaultValue: 7.5
 ---
 ::
 
-### Clearable
+### Deselectable
 
-Use the `clearable` prop to allow users to clear the rating by clicking on the currently selected value. Defaults to `false`.
+Use the `deselectable` prop to let users clear the score by pressing the checked star again, or Space on it. The value becomes `null`.
 
 ::component-code
 ---
 ignore:
   - defaultValue
 props:
-  clearable: true
+  deselectable: true
   defaultValue: 3
 ---
 ::
 
-### Hoverable
+### Loop
 
-Use the `hoverable` prop to control whether the rating previews the value when hovering over the stars. Defaults to `false`.
+Use the `loop` prop to let the arrow keys wrap from the last star to the first.
 
 ::component-code
 ---
 ignore:
   - defaultValue
 props:
-  hoverable: true
+  loop: true
   defaultValue: 3
 ---
 ::
@@ -199,18 +205,90 @@ props:
 ---
 ::
 
-### Readonly
+### Read-only
 
-Use the `readonly` prop to display a rating without allowing user interaction. Unlike `disabled`, it maintains normal appearance (full opacity, default cursor). Use when you want to display a rating that cannot be changed but should look normal.
+Use the `read-only` prop to show a score that can't change, like an average. Any score shows, like 4.2, which fills a fifth of the last star. Unlike `disabled`, it keeps its normal look. The Rating becomes one image for screen readers, named by `get-value-label`.
 
 ::component-code
 ---
 ignore:
   - defaultValue
 props:
-  readonly: true
-  defaultValue: 4.5
+  readOnly: true
+  defaultValue: 4.2
 ---
+::
+
+## Examples
+
+### Within a Field
+
+You can use the Rating within a [Field](/docs/components/field) component to display a label, help text, required indicator, etc.
+
+::component-example
+---
+name: 'rating-field-example'
+---
+::
+
+### With custom stars
+
+Use the `#item` slot to render each star yourself. It is rendered twice per star with `{ index, filled }`: once for the empty layer, and once for the layer clipped to the score.
+
+::component-example
+---
+name: 'rating-item-slot-example'
+---
+::
+
+### Control the value
+
+Use the `v-model` directive or the `model-value` prop to control the value. The `value-change` event receives the new value and its `details`, with the `reason` of the change. Call `details.cancel()` to keep the current value.
+
+:component-example{name="rating-value-change-example"}
+
+### In a form
+
+Use the `name` prop to submit the score with a form. With `required`, the form won't submit until there's a score. A form reset restores the default value.
+
+:component-example{name="rating-form-example"}
+
+### With a controller
+
+Every Rating has a controller, exposed through a template ref, to change or focus it from other controls. `setValue()` sets the score, or clears it with `null`, `getValue()` reads it and `focus()` focuses the checked star.
+
+::component-example
+---
+collapse: true
+name: 'rating-controller-example'
+---
+::
+
+::tip
+You can also pass your own `createRatingController()` to the `controller` prop, to share it.
+::
+
+## Parts
+
+The Rating renders one icon per star from its props. To arrange the DOM yourself, for example to style each star from its own state, import its parts from `@nuxt/ui/rating`. Each one comes with the classes of the Rating theme, and the root and items take the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/rating) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'rating-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Rating`{lang="ts-type"} | A `div` with the `radiogroup` role. Takes the variants of the theme, `ui` and `class`. It renders its default slot once per star. |
+| `RatingItem`{lang="ts-type"} | A star, with the radios that pick its scores. Its slot gets the `index`, `fill`, `checked` and `highlighted` of the star. |
+| `RatingIndicator`{lang="ts-type"} | A `span` clipped to `--rating-fill`, for the part of the star the score covers. |
+| `RatingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon) for the filled star, inside the indicator. |
+| `RatingEmptyIcon`{lang="ts-type"} | An [Icon](/docs/components/icon) for the star behind. |
+
+::note
+The module also exports `unstyled`, UI SDK's parts without a class.
 ::
 
 ## API
@@ -226,6 +304,24 @@ props:
 ### Emits
 
 :component-emits
+
+The `value-change` event receives the value and its `details`: the `reason`, the DOM `event` and a `cancel()` function.
+
+| Reason | When |
+| ---- | ---- |
+| `item-press`{lang="ts-type"} | A star was pressed, or Space on it. |
+| `list-navigation`{lang="ts-type"} | An arrow key. |
+| `reset`{lang="ts-type"} | A form reset. |
+| `restore`{lang="ts-type"} | The browser restored the value, like after going back. |
+| `imperative`{lang="ts-type"} | The controller. |
+
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `RatingController`{lang="ts-type"}, with `getValue()`, `setValue(value)` and `focus()` |
 
 ## Theme
 

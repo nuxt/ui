@@ -90,7 +90,6 @@ catalog:
   capture-website: ^5.1.0
   citty: ^0.2.2
   cn: ^0.4.0
-  colortranslator: ^5.0.0
   consola: ^3.4.2
   defu: ^6.1.7
   eslint: ^10.16.0

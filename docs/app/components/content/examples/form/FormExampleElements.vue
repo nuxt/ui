@@ -50,7 +50,7 @@ const schema = z.object({
     message: 'Please select a time'
   }),
   slider: z.number().min(1, 'Must be greater than 0').max(20, 'Must be less than 20'),
-  rating: z.number().min(1, 'Please select a rating'),
+  rating: z.number().min(1, 'Please select a rating').nullable().refine(value => value !== null, 'Please select a rating'),
   pin: z.string().regex(/^\d{5}$/, 'All 5 digits are required'),
   file: z.array(z.file().min(1, 'File is required').max(1024 * 1024, 'File must be less than 1MB').mime('image/png', 'Only PNG images are allowed')).length(1, 'Please upload a file')
 })
@@ -61,7 +61,7 @@ const state = reactive<Partial<Schema>>({
   switch: false,
   checkbox: false,
   slider: 0,
-  rating: 0,
+  rating: null,
   pin: '',
   file: []
 })

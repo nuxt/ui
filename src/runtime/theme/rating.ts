@@ -4,8 +4,8 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: '',
-    item: 'relative inline-block cursor-pointer select-none rounded-sm has-focus-visible:outline-(length:--ui-focus-width) transition outline-accent-focus',
-    indicator: 'absolute inset-0 overflow-hidden outline-none text-transparent w-(--reka-rating-item-step-width) opacity-(--reka-rating-item-step-opacity) z-(--reka-rating-item-step-z-index) data-[state=active]:text-accent',
+    item: 'inline-block cursor-pointer select-none rounded-sm has-focus-visible:outline-(length:--ui-focus-width) transition outline-accent-focus not-data-disabled:not-data-readonly:hover:scale-110 data-readonly:cursor-default data-disabled:cursor-not-allowed',
+    indicator: 'absolute inset-y-0 inset-s-0 overflow-hidden text-accent w-[calc(var(--rating-fill)*100%)] pointer-events-none',
     icon: 'block',
     emptyIcon: 'block size-full text-muted pointer-events-none'
   },
@@ -41,30 +41,15 @@ export default defineTheme({
       }
     },
     color: colorVariant({ root: '' }),
-    readonly: {
-      true: {
-        root: 'cursor-default',
-        item: 'cursor-default'
-      },
-      false: {}
-    },
     disabled: {
       true: {
-        root: 'opacity-(--ui-disabled-opacity) cursor-not-allowed',
-        item: 'cursor-not-allowed pointer-events-none'
-      },
-      false: {}
+        root: 'opacity-(--ui-disabled-opacity) cursor-not-allowed'
+      }
     }
   },
-  compoundVariants: [{
-    readonly: false,
-    disabled: false,
-    class: {
-      item: 'hover:scale-110'
-    }
-  }],
   defaultVariants: {
     color: 'primary',
-    size: 'md'
+    size: 'md',
+    orientation: 'horizontal'
   }
 })

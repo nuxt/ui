@@ -194,9 +194,9 @@ describe('useLocale', () => {
   })
 
   it('labels Rating values in the App locale', async () => {
-    const wrapper = await mountInApp({ locale: fr }, () => h(URating, { length: 3 }))
+    const wrapper = await mountInApp({ locale: fr }, () => h(URating, { max: 3 }))
 
-    expect(wrapper.findAll('[data-slot="rating-indicator"]').map(indicator => indicator.attributes('aria-label'))).toEqual(['Noter 1 sur 3', 'Noter 2 sur 3', 'Noter 3 sur 3'])
+    expect(wrapper.findAll('[data-slot="rating-radio"]').map(radio => radio.attributes('aria-label'))).toEqual(['Noter 1 sur 3', 'Noter 2 sur 3', 'Noter 3 sur 3'])
   })
 
   it('labels TimeInput segments in the App locale', async () => {

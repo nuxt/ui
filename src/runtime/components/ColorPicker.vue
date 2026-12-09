@@ -1,65 +1,18 @@
-<!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { MaybeRefOrGetter } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ColorPickerOptions, ColorPickerValueChangeDetails, ColorPickerValueCommitDetails } from '@ui-sdk/vue/color-picker'
 import theme from '../theme/color-picker'
-import type { HSLObject } from 'colortranslator'
 import type { ComponentConfig } from '../types/tv'
 
 type ColorPicker = ComponentConfig<typeof theme, AppConfig, 'colorPicker'>
 
-type HSVColor = {
-  h: number
-  s: number
-  v: number
-}
-
-function HSLtoHSV(hsl: HSLObject): HSVColor {
-  const x = hsl.S * (hsl.L < 50 ? hsl.L : 100 - hsl.L)
-  const v = hsl.L + (x / 100)
-
-  return {
-    h: hsl.H,
-    s: hsl.L === 0 ? hsl.S : 2 * x / v,
-    v
-  }
-}
-
-function HSVtoHSL(hsv: HSVColor): HSLObject {
-  const x = (200 - hsv.s) * hsv.v / 100
-
-  return {
-    H: hsv.h,
-    S: x === 0 || x === 200 ? 0 : Math.round(hsv.s * hsv.v / (x <= 100 ? x : 200 - x)),
-    L: x / 2
-  }
-}
-
-export type ColorPickerProps = {
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
-  /**
-   * Throttle time in ms for the color picker
-   * @defaultValue 50
-   */
-  throttle?: number
-  /**
-   * Disable the color picker
-   */
-  disabled?: boolean
-  /**
-   * The default value of the color picker
-   * @defaultValue '#FFFFFF'
-   */
+export interface ColorPickerProps extends Omit<ColorPickerOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit'> {
+  /** The value at first, when uncontrolled, as a CSS color. A form reset returns to it. Black when not set. */
   defaultValue?: string
-  /**
-   * Format of the color
-   * @defaultValue 'hex'
-   */
-  format?: 'hex' | 'rgb' | 'hsl' | 'cmyk' | 'lab'
+  /** The value, as a CSS color like `#0ea5e9` or `oklch(0.62 0.19 259)`. Can be bound with `v-model`. */
+  modelValue?: string
+  /** Show a slider for the alpha channel next to the hue slider. */
+  alpha?: boolean
   /**
    * @defaultValue 'md'
    */
@@ -68,249 +21,97 @@ export type ColorPickerProps = {
   ui?: ColorPicker['slots']
 }
 
+export interface ColorPickerEmits {
+  'update:modelValue': [value: string]
+  'valueChange': [value: string, details: ColorPickerValueChangeDetails]
+  'valueCommit': [value: string, details: ColorPickerValueCommitDetails]
+  'change': [event: Event]
+}
 </script>
 
 <script setup lang="ts">
-import { ref, nextTick, computed, toValue } from 'vue'
-import { Primitive } from '../utils/primitive'
-import { useEventListener, useElementBounding, watchThrottled, watchPausable } from '@vueuse/core'
-import { isClient } from '@vueuse/shared'
-import { ColorTranslator } from 'colortranslator'
+import { computed } from 'vue'
+import { ColorPicker as ColorPickerRoot, ColorPickerArea, ColorPickerAreaCanvas, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerSliderThumb, createColorPickerController } from '@ui-sdk/vue/color-picker'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
+import { useFormField } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 
-const _props = withDefaults(defineProps<ColorPickerProps>(), {
-  format: 'hex',
-  throttle: 50,
-  defaultValue: '#FFFFFF'
-})
+defineOptions({ inheritAttrs: false })
 
-const props = useComponentProps('colorPicker', _props, theme)
+const _props = defineProps<ColorPickerProps>()
+const emits = defineEmits<ColorPickerEmits>()
 
-const modelValue = defineModel<string>(undefined)
+const props = useComponentProps<ColorPickerProps>('colorPicker', _props, theme)
 
 const overrides = useComponentOverrides((ui: ColorPicker['AppConfig']['ui']) => ui.colorPicker)
 
+const rootProps = useForwardProps(props, ['defaultValue', 'space', 'format', 'gamut', 'readOnly', 'required', 'form', 'debug'])
+
+const { emitFormChange, emitFormInput, size: formFieldSize, name, disabled: formFieldDisabled } = useFormField<ColorPickerProps>(_props)
+
+// The caller's controller or our own, exposed to set the color from a template ref
+const controller = props.controller ?? createColorPickerController()
+
+// eslint-disable-next-line vue/no-dupe-keys
+const size = computed(() => formFieldSize.value ?? props.size)
+
+const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
-  size: props.size
+  size: size.value
 }))
 
-const pickedColor = computed<HSVColor>({
-  get() {
-    try {
-      const color = new ColorTranslator(modelValue.value || props.defaultValue)
+// No gradient draws the area of these spaces, so a canvas paints it
+const canvas = computed(() => props.space === 'oklch' || props.space === 'srgb')
 
-      return HSLtoHSV(color.HSLObject)
-    } catch (_) {
-      return { h: 0, s: 0, v: 100 }
-    }
-  },
-  set(value) {
-    const color = new ColorTranslator(HSVtoHSL(value), {
-      labUnit: 'percent',
-      cmykUnit: 'percent',
-      cmykFunction: 'cmyk'
-    })
-
-    switch (props.format) {
-      case 'rgb':
-        modelValue.value = color.RGB
-        break
-      case 'hsl':
-        modelValue.value = color.HSL
-        break
-      case 'cmyk':
-        modelValue.value = color.CMYK
-        break
-      case 'lab':
-        modelValue.value = color.CIELab
-        break
-      case 'hex':
-      default:
-        modelValue.value = color.HEX
-    }
+function onValueChange(value: string, details: ColorPickerValueChangeDetails) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
+    return
   }
+
+  emits('update:modelValue', value)
+  emitFormInput()
+}
+
+function onValueCommit(value: string, details: ColorPickerValueCommitDetails) {
+  emits('valueCommit', value, details)
+
+  // @ts-expect-error - 'target' does not exist in type 'EventInit'
+  emits('change', new Event('change', { target: { value } }))
+  emitFormChange()
+}
+
+defineExpose({
+  /** The controller of the picker: `getValue()`, `setValue(value)` and `focus()`. */
+  controller
 })
-
-function useColorDraggable(targetElement: MaybeRefOrGetter<HTMLElement | null>,
-  containerElement: MaybeRefOrGetter<HTMLElement | null>,
-  axis: 'x' | 'y' | 'both' = 'both',
-  initialPosition = { x: 0, y: 0 },
-  disabled?: MaybeRefOrGetter<boolean | undefined>
-) {
-  const position = ref<{ x: number, y: number }>(initialPosition)
-  const pressedDelta = ref<{ x: number, y: number }>()
-  const targetRect = useElementBounding(targetElement)
-  const containerRect = useElementBounding(containerElement)
-
-  function start(event: PointerEvent) {
-    if (toValue(disabled)) return event.preventDefault()
-
-    const container = toValue(containerElement)
-
-    pressedDelta.value = {
-      x: event.clientX - (container ? event.clientX - containerRect.left.value + container.scrollLeft : targetRect.left.value),
-      y: event.clientY - (container ? event.clientY - containerRect.top.value + container.scrollTop : targetRect.top.value)
-    }
-
-    move(event)
-  }
-
-  function move(event: PointerEvent) {
-    if (!pressedDelta.value) return
-
-    const container = toValue(containerElement)
-    let { x, y } = position.value
-
-    if (container && (axis === 'x' || axis === 'both')) {
-      x = Math.min(Math.max(0, (event.clientX - pressedDelta.value.x) / container.scrollWidth * 100), 100)
-    }
-
-    if (container && (axis === 'y' || axis === 'both')) {
-      y = Math.min(Math.max(0, (event.clientY - pressedDelta.value.y) / container.scrollHeight * 100), 100)
-    }
-
-    position.value = { x, y }
-  }
-
-  function end() {
-    if (!pressedDelta.value) {
-      return
-    }
-
-    pressedDelta.value = undefined
-  }
-
-  if (isClient) {
-    useEventListener(containerElement, 'pointerdown', start)
-    useEventListener(window, 'pointermove', move)
-    useEventListener(window, 'pointerup', end)
-  }
-
-  return {
-    position
-  }
-}
-
-function normalizeHue(hue: number, dir: 'left' | 'right' = 'left'): number {
-  if (dir === 'right') {
-    return (hue * 100) / 360
-  }
-
-  return (hue / 100) * 360
-}
-
-function normalizeBrightness(brightness: number): number {
-  return 100 - brightness
-}
-
-const selectorRef = ref<HTMLDivElement | null>(null)
-const selectorThumbRef = ref<HTMLDivElement | null>(null)
-const trackRef = ref<HTMLDivElement | null>(null)
-const trackThumbRef = ref<HTMLDivElement | null>(null)
-
-// eslint-disable-next-line vue/no-dupe-keys
-const disabled = computed(() => props.disabled)
-
-const { position: selectorThumbPosition } = useColorDraggable(selectorThumbRef, selectorRef, 'both', {
-  x: pickedColor.value.s,
-  y: normalizeBrightness(pickedColor.value.v)
-}, disabled)
-
-const { position: trackThumbPosition } = useColorDraggable(trackThumbRef, trackRef, 'y', {
-  x: 0,
-  y: normalizeHue(pickedColor.value.h, 'right')
-}, disabled)
-
-const { pause: pauseWatchColor, resume: resumeWatchColor } = watchPausable(pickedColor, (hsb) => {
-  selectorThumbPosition.value = {
-    x: hsb.s,
-    y: normalizeBrightness(hsb.v)
-  }
-  trackThumbPosition.value = {
-    x: 0,
-    y: normalizeHue(hsb.h, 'right')
-  }
-})
-
-watchThrottled([selectorThumbPosition, trackThumbPosition], () => {
-  pauseWatchColor()
-
-  pickedColor.value = {
-    h: normalizeHue(trackThumbPosition.value.y),
-    s: selectorThumbPosition.value.x,
-    v: normalizeBrightness(selectorThumbPosition.value.y)
-  }
-
-  nextTick(resumeWatchColor)
-}, { throttle: () => props.throttle })
-
-const trackThumbColor = computed(() => new ColorTranslator(HSVtoHSL({
-  h: normalizeHue(trackThumbPosition.value.y),
-  s: 100,
-  v: 100
-})).HEX)
-
-const selectorStyle = computed(() => ({
-  backgroundColor: trackThumbColor.value
-}))
-
-const selectorThumbStyle = computed(() => ({
-  backgroundColor: new ColorTranslator(modelValue.value || props.defaultValue).HEX,
-  left: `${selectorThumbPosition.value.x}%`,
-  top: `${selectorThumbPosition.value.y}%`
-}))
-
-const trackThumbStyle = computed(() => ({
-  backgroundColor: trackThumbColor.value,
-  top: `${trackThumbPosition.value.y}%`
-}))
 </script>
 
 <template>
-  <Primitive :as="props.as" data-slot="color-picker" :class="ui.root({ class: [props.ui?.root, props.class] })" :data-disabled="disabled ? true : undefined">
-    <div data-slot="color-picker-picker" :class="ui.picker({ class: props.ui?.picker })">
-      <div
-        ref="selectorRef"
-        data-slot="color-picker-selector"
-        :class="ui.selector({ class: props.ui?.selector })"
-        :style="selectorStyle"
-      >
-        <div data-slot="color-picker-selector-background" :class="ui.selectorBackground({ class: props.ui?.selectorBackground })" data-color-picker-background>
-          <div
-            ref="selectorThumbRef"
-            data-slot="color-picker-selector-thumb"
-            :class="ui.selectorThumb({ class: props.ui?.selectorThumb })"
-            :style="selectorThumbStyle"
-            :data-disabled="disabled ? true : undefined"
-          />
-        </div>
-      </div>
-      <div
-        ref="trackRef"
-        data-slot="color-picker-track"
-        :class="ui.track({ class: props.ui?.track })"
-        data-color-picker-track
-      >
-        <div
-          ref="trackThumbRef"
-          data-slot="color-picker-track-thumb"
-          :class="ui.trackThumb({ class: props.ui?.trackThumb })"
-          :style="trackThumbStyle"
-          :data-disabled="disabled ? true : undefined"
-        />
-      </div>
-    </div>
-  </Primitive>
+  <ColorPickerRoot
+    v-bind="{ ...rootProps, ...$attrs }"
+    :value="props.modelValue"
+    :name="name"
+    :disabled="disabled"
+    :controller="controller"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    @value-change="onValueChange"
+    @value-commit="onValueCommit"
+  >
+    <ColorPickerArea :class="ui.area({ class: props.ui?.area })">
+      <ColorPickerAreaCanvas v-if="canvas" :class="ui.areaCanvas({ class: props.ui?.areaCanvas })" />
+      <ColorPickerAreaThumb :class="ui.areaThumb({ class: props.ui?.areaThumb })" />
+    </ColorPickerArea>
+
+    <ColorPickerSlider orientation="vertical" :class="ui.slider({ class: props.ui?.slider })">
+      <ColorPickerSliderThumb :class="ui.sliderThumb({ class: props.ui?.sliderThumb })" />
+    </ColorPickerSlider>
+
+    <ColorPickerSlider v-if="props.alpha" channel="alpha" orientation="vertical" :class="ui.slider({ class: props.ui?.slider })">
+      <ColorPickerSliderThumb :class="ui.sliderThumb({ class: props.ui?.sliderThumb })" />
+    </ColorPickerSlider>
+  </ColorPickerRoot>
 </template>
-
-<style scoped>
-[data-color-picker-background] {
-  background-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, #fff 0%, rgba(255, 255, 255, 0) 100%);
-}
-
-[data-color-picker-track] {
-  background-image: linear-gradient(0deg, red 0, #f0f 17%, #00f 33%, #0ff 50%, #0f0 67%, #ff0 83%, red);
-}
-</style>

@@ -25,9 +25,10 @@ const value = ref(3)
   <Matrix v-slot="props" :attrs="attrs" container-class="gap-8">
     <URating v-model="value" :orientation="orientation" v-bind="props" />
     <URating :step="0.5" :model-value="2.5" :orientation="orientation" v-bind="props" />
-    <URating :length="10" :model-value="7" :orientation="orientation" v-bind="props" />
-    <URating readonly :model-value="4" :orientation="orientation" v-bind="props" />
+    <URating :max="10" :model-value="7" :orientation="orientation" v-bind="props" />
+    <URating read-only :model-value="4.2" :orientation="orientation" v-bind="props" />
     <URating disabled :model-value="3" :orientation="orientation" v-bind="props" />
+    <URating deselectable :default-value="2" :orientation="orientation" v-bind="props" />
     <URating icon="i-lucide-heart" :model-value="4" :orientation="orientation" v-bind="props" />
   </Matrix>
 </template>

@@ -182,6 +182,10 @@
       "types": "./dist/runtime/parts/calendar.d.ts",
       "import": "./dist/runtime/parts/calendar.js"
     },
+    "./color-picker": {
+      "types": "./dist/runtime/parts/color-picker.d.ts",
+      "import": "./dist/runtime/parts/color-picker.js"
+    },
     "./date-input": {
       "types": "./dist/runtime/parts/date-input.d.ts",
       "import": "./dist/runtime/parts/date-input.js"
@@ -189,6 +193,18 @@
     "./date-picker": {
       "types": "./dist/runtime/parts/date-picker.d.ts",
       "import": "./dist/runtime/parts/date-picker.js"
+    },
+    "./rating": {
+      "types": "./dist/runtime/parts/rating.d.ts",
+      "import": "./dist/runtime/parts/rating.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/runtime/parts/segmented-control.d.ts",
+      "import": "./dist/runtime/parts/segmented-control.js"
+    },
+    "./slider": {
+      "types": "./dist/runtime/parts/slider.d.ts",
+      "import": "./dist/runtime/parts/slider.js"
     },
     "./time-input": {
       "types": "./dist/runtime/parts/time-input.d.ts",
@@ -326,11 +342,23 @@
       "calendar": [
         "./dist/runtime/parts/calendar.d.ts"
       ],
+      "color-picker": [
+        "./dist/runtime/parts/color-picker.d.ts"
+      ],
       "date-input": [
         "./dist/runtime/parts/date-input.d.ts"
       ],
       "date-picker": [
         "./dist/runtime/parts/date-picker.d.ts"
+      ],
+      "rating": [
+        "./dist/runtime/parts/rating.d.ts"
+      ],
+      "segmented-control": [
+        "./dist/runtime/parts/segmented-control.d.ts"
+      ],
+      "slider": [
+        "./dist/runtime/parts/slider.d.ts"
       ],
       "time-input": [
         "./dist/runtime/parts/time-input.d.ts"
@@ -395,7 +423,6 @@
     "@vueuse/core": "catalog:",
     "@vueuse/shared": "catalog:",
     "cn": "catalog:",
-    "colortranslator": "catalog:",
     "consola": "catalog:",
     "defu": "catalog:",
     "hookable": "catalog:",

@@ -30,7 +30,7 @@ const value = ref(50)
   >
     <USlider v-model="value" :orientation="orientation" v-bind="props" />
     <USlider :default-value="50" :orientation="orientation" v-bind="props" />
-    <USlider inverted :orientation="orientation" v-bind="props" />
+    <USlider read-only :default-value="30" :orientation="orientation" v-bind="props" />
     <USlider disabled :orientation="orientation" v-bind="props" />
     <USlider
       :min="4"
@@ -44,5 +44,6 @@ const value = ref(50)
     <USlider :model-value="[0, 20]" :orientation="orientation" v-bind="props" />
     <USlider :model-value="[0, 20, 80]" :orientation="orientation" v-bind="props" />
     <USlider :model-value="[0, 80]" :min-steps-between-thumbs="20" :orientation="orientation" v-bind="props" />
+    <USlider :default-value="40" thumb-alignment="edge" :orientation="orientation" v-bind="props" />
   </Matrix>
 </template>

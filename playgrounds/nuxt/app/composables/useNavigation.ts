@@ -80,6 +80,7 @@ const components = [
   'progress-group',
   'radio-group',
   'scroll-area',
+  'segmented-control',
   'select',
   'separator',
   'shortcuts',

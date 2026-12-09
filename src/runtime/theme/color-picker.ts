@@ -1,36 +1,42 @@
 import { defineTheme } from '../utils/theme'
 
+// UI SDK positions the thumbs inline, at the start of their point: each one is centered on it here.
+// The area and the sliders are drawn by the gradients UI SDK writes in `--color-area-background`
+// and `--color-slider-background`, or by the area's canvas where no gradient can
 export default defineTheme({
   slots: {
-    root: 'data-disabled:opacity-(--ui-disabled-opacity)',
-    picker: 'flex gap-4',
-    selector: 'rounded-md touch-none',
-    selectorBackground: 'size-full relative rounded-md',
-    selectorThumb: '-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed',
-    track: 'w-2 relative rounded-md touch-none',
-    trackThumb: 'absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed'
+    root: 'flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)',
+    area: 'shrink-0 rounded-md bg-(image:--color-area-background)',
+    areaCanvas: 'rounded-md',
+    areaThumb: 'size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)',
+    // The alpha channel is drawn over a checkerboard, so its transparent end shows as such
+    slider: 'shrink-0 rounded-md bg-(image:--color-slider-background) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px]',
+    sliderThumb: 'size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2',
+    swatch: 'shrink-0 size-8 rounded-md bg-(--color-picker-color) ring ring-inset ring-default',
+    swatches: 'flex flex-wrap gap-1.5',
+    swatchItem: 'size-6 rounded-md bg-(--color-picker-color) ring ring-inset ring-default cursor-pointer data-selected:outline-2 data-selected:outline-offset-2 data-selected:outline-default data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)'
   },
   variants: {
     size: {
       xs: {
-        selector: 'size-38',
-        track: 'h-38'
+        area: 'size-38',
+        slider: 'data-[orientation=vertical]:h-38'
       },
       sm: {
-        selector: 'size-40',
-        track: 'h-40'
+        area: 'size-40',
+        slider: 'data-[orientation=vertical]:h-40'
       },
       md: {
-        selector: 'size-42',
-        track: 'h-42'
+        area: 'size-42',
+        slider: 'data-[orientation=vertical]:h-42'
       },
       lg: {
-        selector: 'size-44',
-        track: 'h-44'
+        area: 'size-44',
+        slider: 'data-[orientation=vertical]:h-44'
       },
       xl: {
-        selector: 'size-46',
-        track: 'h-46'
+        area: 'size-46',
+        slider: 'data-[orientation=vertical]:h-46'
       }
     }
   },

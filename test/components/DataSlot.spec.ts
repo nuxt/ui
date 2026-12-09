@@ -99,7 +99,11 @@ const partOwned: Record<string, string> = {
   Calendar: 'the root is UI SDK\'s Calendar part, `data-slot="calendar"`',
   DateInput: 'the root is UI SDK\'s DateInput part, `data-slot="date-input"`',
   DatePicker: 'the root is UI SDK\'s DatePicker part, `data-slot="date-picker"`, attributes land on the start input',
-  TimeInput: 'the root is UI SDK\'s TimeInput part, `data-slot="time-input"`'
+  TimeInput: 'the root is UI SDK\'s TimeInput part, `data-slot="time-input"`',
+  Slider: 'the root is UI SDK\'s Slider part, `data-slot="slider"`',
+  Rating: 'the root is UI SDK\'s Rating part, `data-slot="rating"`',
+  SegmentedControl: 'the root is UI SDK\'s SegmentedControl part, `data-slot="segmented-control"`',
+  ColorPicker: 'the root is UI SDK\'s ColorPicker part, `data-slot="color-picker"`'
 }
 
 // Components whose root is UI SDK's Field part, which names it `field`.
