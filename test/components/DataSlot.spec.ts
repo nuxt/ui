@@ -103,7 +103,8 @@ const partOwned: Record<string, string> = {
   Slider: 'the root is UI SDK\'s Slider part, `data-slot="slider"`',
   Rating: 'the root is UI SDK\'s Rating part, `data-slot="rating"`',
   SegmentedControl: 'the root is UI SDK\'s SegmentedControl part, `data-slot="segmented-control"`',
-  ColorPicker: 'the root is UI SDK\'s ColorPicker part, `data-slot="color-picker"`'
+  ColorPicker: 'the root is UI SDK\'s ColorPicker part, `data-slot="color-picker"`',
+  Timeline: 'the root is UI SDK\'s Timeline part, `data-slot="timeline"`'
 }
 
 // Components whose root is UI SDK's Field part, which names it `field`.

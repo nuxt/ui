@@ -117,7 +117,7 @@ const stepperItems = [{ title: 'Address' }, { title: 'Shipping' }, { title: 'Pay
 
 // Timeline
 const timelineColors = Object.keys(timelineTheme.variants.color)
-const timelineItems = [{ title: 'Kickoff', date: 'Mar 15' }, { title: 'Design', date: 'Mar 22' }]
+const timelineItems = [{ title: 'Kickoff', time: 'Mar 15', status: 'complete' as const }, { title: 'Design', time: 'Mar 22', status: 'current' as const }]
 
 // Tabs
 const tabsColors = Object.keys(tabsTheme.variants.color)
@@ -644,7 +644,7 @@ const codeColors = buttonColors
             timeline
           </div>
           <div v-for="color in timelineColors" :key="`timeline-${color}`" class="flex justify-center w-40">
-            <UTimeline :items="timelineItems" :default-value="1" :color="(color as any)" />
+            <UTimeline :items="timelineItems" :color="(color as any)" />
           </div>
         </div>
       </div>

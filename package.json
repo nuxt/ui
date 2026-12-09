@@ -206,6 +206,10 @@
       "types": "./dist/runtime/parts/segmented-control.d.ts",
       "import": "./dist/runtime/parts/segmented-control.js"
     },
+    "./separator": {
+      "types": "./dist/runtime/parts/separator.d.ts",
+      "import": "./dist/runtime/parts/separator.js"
+    },
     "./slider": {
       "types": "./dist/runtime/parts/slider.d.ts",
       "import": "./dist/runtime/parts/slider.js"
@@ -213,6 +217,10 @@
     "./time-input": {
       "types": "./dist/runtime/parts/time-input.d.ts",
       "import": "./dist/runtime/parts/time-input.js"
+    },
+    "./timeline": {
+      "types": "./dist/runtime/parts/timeline.d.ts",
+      "import": "./dist/runtime/parts/timeline.js"
     }
   },
   "typesVersions": {
@@ -364,11 +372,17 @@
       "segmented-control": [
         "./dist/runtime/parts/segmented-control.d.ts"
       ],
+      "separator": [
+        "./dist/runtime/parts/separator.d.ts"
+      ],
       "slider": [
         "./dist/runtime/parts/slider.d.ts"
       ],
       "time-input": [
         "./dist/runtime/parts/time-input.d.ts"
+      ],
+      "timeline": [
+        "./dist/runtime/parts/timeline.d.ts"
       ]
     }
   },

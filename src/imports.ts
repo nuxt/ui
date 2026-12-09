@@ -33,6 +33,7 @@ export const publicComposables: Record<string, string[]> = {
   createSwitchController: ['createSwitchController'],
   createTabsController: ['createTabsController'],
   createTimeInputController: ['createTimeInputController'],
+  createTimelineController: ['createTimelineController'],
   createToggleController: ['createToggleController'],
   createToggleGroupController: ['createToggleGroupController'],
   createTooltipController: ['createTooltipController'],

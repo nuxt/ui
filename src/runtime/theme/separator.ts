@@ -76,6 +76,8 @@ export default defineTheme({
   defaultVariants: {
     color: 'neutral',
     size: 'xs',
-    type: 'solid'
+    type: 'solid',
+    orientation: 'horizontal',
+    position: 'center'
   }
 })
