@@ -22,11 +22,12 @@ export interface ProseImgProps {
 
 <script setup lang="ts">
 import { ref, computed, nextTick, useAttrs, useId } from 'vue'
-import { DialogRoot, DialogPortal, DialogTrigger } from 'reka-ui'
+import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogClose } from '@ui-sdk/vue/dialog'
 import { useEventListener, createReusableTemplate } from '@vueuse/core'
 import { useRuntimeConfig } from '#imports'
 import ImageComponent, { useImage } from '#build/ui-image-component'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { useLocale } from '../../composables/useLocale'
 import { resolveBaseURL } from '../../utils'
 import { tv } from '../../utils/tv'
 
@@ -40,8 +41,14 @@ const props = useComponentProps('prose.img', _props, theme)
 
 const overrides = useComponentOverrides((ui: ProseImg['AppConfig']['ui']) => ui.prose?.img)
 
-const [DefineImageTemplate, ReuseImageTemplate] = createReusableTemplate()
-const [DefineZoomedImageTemplate, ReuseZoomedImageTemplate] = createReusableTemplate()
+const { t } = useLocale()
+
+// The image, with the props of the trigger it renders when it zooms
+const [DefineImageTemplate, ReuseImageTemplate] = createReusableTemplate<{ trigger?: Record<string, unknown> }>({
+  props: {
+    trigger: { type: Object, required: false }
+  }
+})
 
 const open = ref(false)
 
@@ -103,59 +110,51 @@ async function setOpen(value: boolean) {
   }).finished.then(reset, reset)
 }
 
+// The zoomed image sits beside the page, which keeps scrolling: a scroll closes it
 if (props.zoom) {
   useEventListener(window, 'scroll', () => {
     setOpen(false)
   }, { passive: true })
-
-  useEventListener(window, 'keydown', (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && open.value) {
-      setOpen(false)
-    }
-  })
 }
 </script>
 
 <template>
-  <DefineImageTemplate>
+  <DefineImageTemplate v-slot="{ trigger }">
     <component
       :is="ImageComponent"
       :src="refinedSrc"
       :alt="props.alt"
       :width="props.width"
       :height="props.height"
-      v-bind="$attrs"
+      v-bind="{ ...$attrs, ...trigger }"
       :style="open ? undefined : transitionStyle"
       :class="ui.base({ class: [props.ui?.base, props.class] })"
     />
   </DefineImageTemplate>
 
-  <DefineZoomedImageTemplate>
-    <component
-      :is="ImageComponent"
-      :src="refinedSrc"
-      :alt="props.alt"
-      v-bind="$attrs"
-      :style="transitionStyle"
-      :class="ui.zoomedImage({ class: [props.ui?.zoomedImage] })"
-    />
-  </DefineZoomedImageTemplate>
-
-  <DialogRoot v-if="props.zoom" v-slot="{ close }" :open="open" :modal="false" @update:open="setOpen">
-    <DialogTrigger as-child>
-      <ReuseImageTemplate />
+  <Dialog v-if="props.zoom" :open="open" :modal="false" @update:open="setOpen">
+    <DialogTrigger>
+      <template #render="{ props: partProps }">
+        <ReuseImageTemplate :trigger="partProps" />
+      </template>
     </DialogTrigger>
 
-    <DialogPortal>
-      <template v-if="open">
-        <div :class="ui.overlay({ class: [props.ui?.overlay] })" />
+    <DialogBackdrop :class="ui.backdrop({ class: props.ui?.backdrop })" />
 
-        <div :class="ui.content({ class: [props.ui?.content] })" @click="close">
-          <ReuseZoomedImageTemplate />
-        </div>
-      </template>
-    </DialogPortal>
-  </DialogRoot>
+    <!-- The image can't take focus, so focus stays where the press left it once the zoom closes -->
+    <DialogContent final-focus="none" :class="ui.content({ class: props.ui?.content })">
+      <DialogClose :aria-label="t('dialog.close')" :class="ui.close({ class: props.ui?.close })">
+        <component
+          :is="ImageComponent"
+          :src="refinedSrc"
+          :alt="props.alt"
+          v-bind="$attrs"
+          :style="transitionStyle"
+          :class="ui.zoomedImage({ class: props.ui?.zoomedImage })"
+        />
+      </DialogClose>
+    </DialogContent>
+  </Dialog>
 
   <ReuseImageTemplate v-else />
 </template>
