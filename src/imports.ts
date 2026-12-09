@@ -10,7 +10,6 @@ export const publicComposables: Record<string, string[]> = {
   useKbd: ['useKbd'],
   useOverlay: ['useOverlay'],
   useResizable: ['useResizable'],
-  useScrollShadow: ['useScrollShadow'],
   useScrollspy: ['useScrollspy'],
   useToast: ['useToast'],
   useTour: ['useTour']

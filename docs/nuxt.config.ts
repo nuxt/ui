@@ -111,6 +111,8 @@ export default defineNuxtConfig({
     '/docs/getting-started/integrations': { redirect: '/docs/getting-started/integrations/icons', prerender: false },
     '/docs/getting-started/ai': { redirect: '/docs/getting-started/ai/mcp', prerender: false },
     '/docs/composables': { redirect: '/docs/composables/define-shortcuts', prerender: false },
+    '/docs/composables/use-scroll-shadow': { redirect: { to: '/docs/getting-started/theme/design-system#scroll-shadow', statusCode: 301 }, prerender: false },
+    '/raw/docs/composables/use-scroll-shadow.md': { redirect: { to: '/raw/docs/getting-started/theme/design-system.md', statusCode: 301 }, prerender: false },
     '/releases': { redirect: { to: '/docs/releases', statusCode: 301 }, prerender: false },
     // v4 redirects - default shadow pages
     '/docs/getting-started/installation': { redirect: '/docs/getting-started/installation/nuxt', prerender: false },

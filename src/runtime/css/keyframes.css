@@ -156,6 +156,39 @@
   }
 }
 
+/* `scroll-shadow-y` and `scroll-shadow-x`: each fade grows from 0 to 1 over the first or last `--ui-scroll-shadow-size` of the scroll, so an edge that is reached stays sharp. The keyframes hold numbers, not the size: a `var()` in a keyframe makes Firefox flip the value halfway instead of interpolating it. */
+@property --ui-scroll-shadow-start {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --ui-scroll-shadow-end {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes scroll-shadow-start {
+  from {
+    --ui-scroll-shadow-start: 0;
+  }
+
+  to {
+    --ui-scroll-shadow-start: 1;
+  }
+}
+
+@keyframes scroll-shadow-end {
+  from {
+    --ui-scroll-shadow-end: 1;
+  }
+
+  to {
+    --ui-scroll-shadow-end: 0;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
