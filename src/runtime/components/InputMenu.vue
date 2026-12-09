@@ -854,8 +854,8 @@ defineExpose({
         <Component.Content data-slot="input-menu-content" :class="ui.content({ class: props.ui?.content })" v-bind="contentProps" @focus-outside.prevent>
           <slot name="content-top" />
 
-          <div ref="viewportRef" role="presentation" data-slot="viewport" :class="ui.viewport({ class: props.ui?.viewport })">
-            <Component.Empty data-slot="empty" :class="ui.empty({ class: props.ui?.empty })">
+          <div ref="viewportRef" role="presentation" data-slot="input-menu-viewport" :class="ui.viewport({ class: props.ui?.viewport })">
+            <Component.Empty data-slot="input-menu-empty" :class="ui.empty({ class: props.ui?.empty })">
               <slot name="empty" :search-term="searchTerm">
                 {{ searchTerm ? t('inputMenu.noMatch', { searchTerm }) : t('inputMenu.noData') }}
               </slot>
