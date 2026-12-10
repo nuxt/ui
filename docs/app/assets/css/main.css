@@ -30,15 +30,20 @@
 @plugin "@nuxt/ui/colors" {
   name: terminal;
   primary: green;
-  neutral: zinc;
+  neutral: slate;
 }
 
 @layer base {
   [data-theme='forest'] {
     --ui-radius: 0.75rem;
+    --ui-bg-default: oklch(98% 0.012 150);
     --font-sans: 'Nunito', sans-serif;
 
     font-family: var(--font-sans);
+
+    @variant dark {
+      --ui-bg-default: oklch(19% 0.025 155);
+    }
   }
 
   [data-theme='paper'] {
@@ -50,7 +55,7 @@
     font-family: var(--font-sans);
 
     @variant dark {
-      --ui-bg-default: var(--ui-color-neutral-950);
+      --ui-bg-default: oklch(20% 0.015 65);
     }
   }
 
