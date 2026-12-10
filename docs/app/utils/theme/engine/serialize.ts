@@ -3,10 +3,17 @@
  * `main.css` + `app.config.ts` pair for a doc, `main.ts` with Vue, plus
  * `generateViteConfig` for a Vue icon set. `explicit` writes the headline
  * settings (`primary`, `neutral`, the body font) even at their defaults, for
- * a pane that shows the theme rather than a diff to paste.
+ * a pane that shows the theme rather than a diff to paste. `name` writes the
+ * CSS as a theme for `data-theme="<name>"`, to add after the page's own.
  */
 export interface SerializeOptions {
   explicit?: boolean
+  name?: string
+}
+
+/** A theme name the colors plugin takes: lowercase words joined by dashes, and not a color mode. */
+export function isThemeName(name: string): boolean {
+  return /^[a-z][a-z\d]*(?:-[a-z\d]+)*$/.test(name) && name !== 'light' && name !== 'dark'
 }
 import type { ThemeDoc } from './types'
 import {
@@ -27,11 +34,18 @@ import { themeIcons } from '../icons'
 /* ======================================================== emit (export) == */
 
 /** Generate the minimal `main.css`, the doc only holds overrides, so everything present is emitted. */
-export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explicit = false }: SerializeOptions = {}): string {
-  const lines = [
-    '@import "tailwindcss";',
-    '@import "@nuxt/ui";'
-  ]
+export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explicit = false, name }: SerializeOptions = {}): string {
+  // A theme is added to a page that already has its own colors, so it holds
+  // every setting the page could have changed: a color, the radius or a font
+  // left out would show the page's.
+  const theme = name ? `[data-theme='${name}']` : undefined
+  if (theme) {
+    explicit = true
+  }
+
+  const lines = theme
+    ? [`/* The ${name} theme, for any element with data-theme="${name}". Paste it after @import "@nuxt/ui" and your own @plugin "@nuxt/ui/colors" block. */`]
+    : ['@import "tailwindcss";', '@import "@nuxt/ui";']
 
   // Semantic token shades behind the style choices.
   const style = styleTokens(doc.style || {})
@@ -66,9 +80,24 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   const colorEntries = Object.entries(doc.colors || {}).filter(([key, value]) => value !== DEFAULT_COLORS[key as keyof typeof DEFAULT_COLORS])
   const changed = Object.fromEntries(colorEntries)
   const colorAliases = Object.fromEntries(Object.entries({ ...DEFAULT_COLORS, ...changed })
-    .filter(([key]) => key in changed || key in aliasShades || (explicit && (key === 'primary' || key === 'neutral')))
+    .filter(([key]) => theme || key in changed || key in aliasShades || (explicit && (key === 'primary' || key === 'neutral')))
     .map(([key, value]) => [key, aliasShades[key] ? `${value} ${aliasShades[key]}` : value]))
-  if (Object.keys(colorAliases).length) {
+
+  // Before the plugin that reads them: Tailwind CSS collects `@theme` first
+  // anyway, but a reader goes top to bottom
+  const colorLines: string[] = []
+  for (const [name, palette] of Object.entries(doc.palettes || {})) {
+    for (const [shade, color] of Object.entries(palette.shades)) {
+      colorLines.push(`  --color-${name}-${shade}: ${color};`)
+    }
+  }
+  if (theme && colorLines.length) {
+    lines.push('', '@theme static {', ...colorLines, '}')
+  }
+
+  if (theme) {
+    lines.push('', '@plugin "@nuxt/ui/colors" {', `  name: ${name};`, ...Object.entries(colorAliases).map(([key, value]) => `  ${key}: ${value};`), '}')
+  } else if (Object.keys(colorAliases).length) {
     lines.push('', '@plugin "@nuxt/ui/colors" {', ...Object.entries(colorAliases).map(([key, value]) => `  ${key}: ${value};`), '}')
   }
 
@@ -95,24 +124,20 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   if (explicit || (doc.font?.sans && doc.font.sans !== THEME_DEFAULTS.font)) {
     themeLines.push(`  --font-sans: '${doc.font?.sans ?? THEME_DEFAULTS.font}', sans-serif;`)
   }
+  // In a theme the heading falls back to the theme's body font, not the page's heading
   if (doc.font?.heading) themeLines.push(`  --font-heading: '${doc.font.heading}', var(--font-sans);`)
+  else if (theme) themeLines.push('  --font-heading: var(--font-sans);')
   if (doc.font?.mono) themeLines.push(`  --font-mono: '${doc.font.mono}', monospace;`)
-  if (themeLines.length) {
+  if (themeLines.length && !theme) {
     lines.push('', '@theme {', ...themeLines, '}')
   }
 
-  const colorLines: string[] = []
-  for (const [name, palette] of Object.entries(doc.palettes || {})) {
-    for (const [shade, color] of Object.entries(palette.shades)) {
-      colorLines.push(`  --color-${name}-${shade}: ${color};`)
-    }
-  }
-
-  if (colorLines.length) {
+  if (colorLines.length && !theme) {
     lines.push('', '@theme static {', ...colorLines, '}')
   }
 
-  if (doc.fontSize !== undefined && doc.fontSize !== THEME_DEFAULTS.fontSize) {
+  // `rem` reads the root, so the text size can only change for the whole page
+  if (!theme && doc.fontSize !== undefined && doc.fontSize !== THEME_DEFAULTS.fontSize) {
     lines.push('', '@layer base {', '  html {', `    font-size: ${doc.fontSize}px;`, '  }', '}')
   }
 
@@ -127,25 +152,33 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   if (doc.font?.italic) bodyLines.push('  font-style: italic;')
   if (doc.font?.letterSpacing !== undefined) bodyLines.push(`  letter-spacing: ${doc.font.letterSpacing}em;`)
   if (doc.font?.lineHeight !== undefined) bodyLines.push(`  line-height: ${doc.font.lineHeight};`)
+  if (theme) {
+    // The element takes its fonts again, like `body` does. `@layer base`, so
+    // a utility like `font-mono` on it still wins.
+    bodyLines.unshift('  font-family: var(--font-sans);')
+  }
   if (bodyLines.length) {
-    lines.push('', '@layer base {', '  body {', ...bodyLines.map(line => `  ${line}`), '  }', '}')
+    lines.push('', '@layer base {', `  ${theme ?? 'body'} {`, ...bodyLines.map(line => `  ${line}`), '  }', '}')
   }
 
-  const rootLines: string[] = []
+  const rootLines: string[] = theme ? [...themeLines] : []
   if (doc.font?.weights?.body !== undefined) rootLines.push(`  --ui-font-weight-body: ${doc.font.weights.body};`)
   if (doc.font?.weights?.heading !== undefined) rootLines.push(`  --ui-font-weight-heading: ${doc.font.weights.heading};`)
-  if (doc.radius !== undefined && doc.radius !== THEME_DEFAULTS.radius) rootLines.push(`  --ui-radius: ${doc.radius}rem;`)
+  if (doc.radius !== undefined && (theme || doc.radius !== THEME_DEFAULTS.radius)) rootLines.push(`  --ui-radius: ${doc.radius}rem;`)
+  else if (theme) rootLines.push(`  --ui-radius: ${THEME_DEFAULTS.radius}rem;`)
   rootLines.push(...Object.entries(extras.root).map(([key, value]) => `  ${key}: ${value};`))
   const smLines = Object.entries(extras.sm).map(([key, value]) => `    ${key}: ${value};`)
   if (smLines.length) {
     rootLines.push(...(rootLines.length ? [''] : []), '  @variant sm {', ...smLines, '  }')
   }
-  if (rootLines.length) {
+  // The theme's light rule takes these too: same selector, one block
+  if (rootLines.length && !theme) {
     lines.push('', ':root {', ...rootLines, '}')
   }
 
   // `:root, .light` matches `<html class="dark">` too and lands after the
   // library's `.dark` block, so a light-only override would win in dark mode.
+  // A theme's `[data-theme]` rule outranks the library's dark one the same way.
   // Restate the library's dark value so the `.dark` block wins it back, or
   // `initial` for a token the library leaves unset, like a color's text.
   for (const [key, value] of Object.entries(light)) {
@@ -156,12 +189,16 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
     }
   }
 
-  if (Object.keys(light).length) {
+  if (theme) {
+    const lightLines = Object.entries(light).map(([key, val]) => `  ${key}: ${val};`)
+    lines.push('', `${theme} {`, ...rootLines, ...(rootLines.length && lightLines.length ? [''] : []), ...lightLines, '}')
+  } else if (Object.keys(light).length) {
     lines.push('', ':root, .light {', ...Object.entries(light).map(([key, val]) => `  ${key}: ${val};`), '}')
   }
 
+  // A theme follows the nearest `.dark` or `.light` above it, as the page does
   if (Object.keys(dark).length) {
-    lines.push('', '.dark {', ...Object.entries(dark).map(([key, val]) => `  ${key}: ${val};`), '}')
+    lines.push('', `${theme ? `${theme}:where(.dark, .dark *:not(.light))` : '.dark'} {`, ...Object.entries(dark).map(([key, val]) => `  ${key}: ${val};`), '}')
   }
 
   return lines.join('\n')

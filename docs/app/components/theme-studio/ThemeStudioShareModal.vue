@@ -2,6 +2,7 @@
 import { useClipboard } from '@vueuse/core'
 import { encodeThemeDoc } from '../../utils/theme/link'
 import { parseCode } from '../../utils/markdown'
+import { isThemeName } from '../../utils/theme/engine/serialize'
 import type { MarkdownDoc } from '../../utils/markdown'
 
 /**
@@ -20,6 +21,21 @@ const { track } = useAnalytics()
 // One clipboard per action, or copying a file would light up the link button.
 const { copy: copyToClipboard, copied: linkCopied } = useClipboard()
 const { copy: copyFileToClipboard, copied: fileCopied } = useClipboard()
+
+// A named theme goes next to the page's own colors, on any element with
+// `data-theme`, instead of replacing them
+const asTheme = ref(false)
+const themeName = ref('')
+const validName = computed(() => isThemeName(themeName.value))
+const themeDescription = computed(() => asTheme.value
+  ? `For any element with data-theme="${themeName.value}", next to your app's colors. Icons and component classes still apply to the whole app.`
+  : 'Replaces your app\'s colors.')
+
+watch(asTheme, (on) => {
+  if (on && !themeName.value) {
+    themeName.value = activePreset.value && !dirty.value ? activePreset.value : 'custom'
+  }
+})
 
 const css = ref('')
 const config = ref('')
@@ -81,7 +97,11 @@ function downloadFile() {
 // framework too: only one half of the export is framework-agnostic. The last
 // change wins: a run for a framework that has moved on is dropped.
 let version = 0
-watch([open, framework], async ([isOpen]) => {
+watch([open, framework, asTheme, themeName], async ([isOpen]) => {
+  if (isOpen && asTheme.value && !validName.value) {
+    return
+  }
+
   const current = ++version
   css.value = ''
   config.value = ''
@@ -92,7 +112,7 @@ watch([open, framework], async ([isOpen]) => {
     return
   }
 
-  const [nextCss, nextConfig, nextVite] = await Promise.all([exportCSS(), exportConfig(), exportViteConfig()])
+  const [nextCss, nextConfig, nextVite] = await Promise.all([exportCSS(asTheme.value ? { name: themeName.value } : undefined), exportConfig(), exportViteConfig()])
   const [cssDoc, configDoc, viteDoc] = await Promise.all([parseCode(nextCss, 'css'), parseCode(nextConfig, 'ts'), nextVite ? parseCode(nextVite, 'ts') : undefined])
   if (current !== version) return
 
@@ -147,6 +167,26 @@ watch(open, async (isOpen) => {
       </div>
 
       <div class="flex flex-col gap-3 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <USwitch
+            v-model="asTheme"
+            label="Export as a theme"
+            :description="themeDescription"
+            :ui="{ root: 'flex-1 min-w-0' }"
+          />
+
+          <UInput
+            v-if="asTheme"
+            v-model.trim="themeName"
+            placeholder="forest"
+            aria-label="Theme name"
+            :color="validName ? 'primary' : 'error'"
+            :highlight="!validName"
+            class="w-40"
+            :ui="{ base: 'font-mono text-xs' }"
+          />
+        </div>
+
         <div class="flex items-center gap-2">
           <UButton
             v-for="entry in panes"
