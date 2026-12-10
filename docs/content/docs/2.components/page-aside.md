@@ -16,12 +16,12 @@ The PageAside component is a sticky `<aside>` element that is only displayed sta
 The PageAside component uses the `--ui-header-height` CSS variable to position itself correctly below the `Header`.
 ::
 
-Use it inside the `left` or `right` slot of the [Page](/docs/components/page) component:
+Use it inside the `start` or `end` slot of the [Page](/docs/components/page) component:
 
 ```vue {4}
 <template>
   <UPage>
-    <template #left>
+    <template #start>
       <UPageAside />
     </template>
   </UPage>
@@ -47,7 +47,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 <template>
   <UPage>
-    <template #left>
+    <template #start>
       <UPageAside>
         <UContentNavigation :navigation="navigation" />
       </UPageAside>

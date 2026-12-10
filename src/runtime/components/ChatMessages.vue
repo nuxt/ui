@@ -54,12 +54,12 @@ export interface ChatMessagesProps<T extends UIMessage[] = UIMessage[]> {
   autoScrollIcon?: IconProps['name']
   /**
    * The `user` messages props.
-   * `{ side: 'right', variant: 'soft' }`{lang="ts-type"}
+   * `{ side: 'end', variant: 'soft' }`{lang="ts-type"}
    */
   user?: Pick<PropsBase<T>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'ui' | 'color'>
   /**
    * The `assistant` messages props.
-   * `{ side: 'left', variant: 'naked' }`{lang="ts-type"}
+   * `{ side: 'start', variant: 'naked' }`{lang="ts-type"}
    */
   assistant?: Pick<PropsBase<T>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'ui' | 'color'>
   /**
@@ -144,8 +144,8 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as ChatMessages['AppConfig']
 const overrides = useComponentOverrides((ui: ChatMessages['AppConfig']['ui']) => ui.chatMessages)
 
-const userProps = toRef(() => defu(props.user, { side: 'right' as const, variant: 'soft' as const }))
-const assistantProps = toRef(() => defu(props.assistant, { side: 'left' as const, variant: 'naked' as const }))
+const userProps = toRef(() => defu(props.user, { side: 'end' as const, variant: 'soft' as const }))
+const assistantProps = toRef(() => defu(props.assistant, { side: 'start' as const, variant: 'naked' as const }))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({

@@ -30,7 +30,7 @@ export interface ChatMessageProps<TMetadata = unknown, TDataParts extends UIData
    */
   color?: ChatMessage['variants']['color']
   /**
-   * @defaultValue 'left'
+   * @defaultValue 'start'
    */
   side?: ChatMessage['variants']['side']
   /**

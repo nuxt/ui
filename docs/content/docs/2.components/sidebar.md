@@ -88,7 +88,7 @@ You can access the `state` in the slot props to customize the content of the sid
 
 ### Side
 
-Use the `side` prop to change the side of the sidebar. Defaults to `left`.
+Use the `side` prop to change the side of the sidebar. Defaults to `start`.
 
 ::component-example
 ---
@@ -100,9 +100,9 @@ options:
   - name: 'side'
     label: 'side'
     items:
-      - left
-      - right
-    default: 'right'
+      - start
+      - end
+    default: 'end'
 class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 ---
 ::
@@ -247,7 +247,7 @@ props:
   closeIcon: i-lucide-panel-right-close
   rail: true
   collapsible: icon
-  side: right
+  side: end
   title: Navigation
   ui:
     container: h-full
@@ -394,7 +394,7 @@ The `--ui-header-height` variable defaults to `4rem` and is used by the Header. 
 
 ### With AI chat
 
-Use the sidebar on the right side with [ChatMessages](/docs/components/chat-messages) and [ChatPrompt](/docs/components/chat-prompt) to create an AI chat panel.
+Use the sidebar on the `end` side with [ChatMessages](/docs/components/chat-messages) and [ChatPrompt](/docs/components/chat-prompt) to create an AI chat panel.
 
 ::component-example
 ---

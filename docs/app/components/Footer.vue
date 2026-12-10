@@ -19,7 +19,7 @@ const { frameworks } = useFrameworks()
   </USeparator>
 
   <UFooter>
-    <template #left>
+    <template #start>
       <NuxtLink to="https://github.com/nuxt/ui" target="_blank" class="text-sm text-muted">
         Published under <span class="text-strong">MIT License</span>
       </NuxtLink>
@@ -27,7 +27,7 @@ const { frameworks } = useFrameworks()
 
     <UNavigationMenu :items="links" variant="link" color="neutral" :ui="{ list: 'flex-wrap justify-center' }" />
 
-    <template #right>
+    <template #end>
       <UButton
         aria-label="Nuxt Website"
         icon="i-simple-icons-nuxtdotjs"

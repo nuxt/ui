@@ -67,10 +67,10 @@ const filteredRows = computed(() => {
       <UDashboardNavbar title="Users" />
 
       <UDashboardToolbar>
-        <template #left>
+        <template #start>
           <UInput v-model="search" icon="i-lucide-search" placeholder="Search users..." />
         </template>
-        <template #right>
+        <template #end>
           <USelect v-model="roleFilter" :items="['All', 'Admin', 'Editor', 'Viewer']" />
         </template>
       </UDashboardToolbar>

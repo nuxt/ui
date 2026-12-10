@@ -157,7 +157,7 @@ Use the `side` prop to set the side of the screen where the Drawer will slide in
 ---
 prettier: true
 props:
-  side: 'right'
+  side: 'end'
 slots:
   default: |
 
@@ -182,7 +182,7 @@ Use the `inset` prop to control whether the Drawer floats away from the edges. D
 ---
 prettier: true
 props:
-  side: 'right'
+  side: 'end'
   inset: false
 slots:
   default: |

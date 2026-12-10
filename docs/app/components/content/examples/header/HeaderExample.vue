@@ -30,7 +30,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
     <UNavigationMenu :items="items" />
 
-    <template #right>
+    <template #end>
       <UColorModeButton />
 
       <UTooltip text="Open on GitHub" :kbds="['meta', 'G']">

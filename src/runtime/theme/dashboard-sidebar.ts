@@ -20,18 +20,18 @@ export default defineTheme({
       }
     },
     side: {
-      left: {
+      start: {
         root: 'border-e border-default'
       },
-      right: {
+      end: {
         root: ''
       }
     },
     toggleSide: {
-      left: {
+      start: {
         toggle: ''
       },
-      right: {
+      end: {
         toggle: 'ms-auto'
       }
     }

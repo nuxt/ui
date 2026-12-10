@@ -4,9 +4,9 @@ exports[`Footer > renders with as correctly 1`] = `
 "<section data-slot="footer" class="">
   <!--v-if-->
   <div data-slot="footer-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) py-8 lg:py-4 lg:flex lg:items-center lg:justify-between lg:gap-x-3">
-    <div data-slot="footer-right" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
+    <div data-slot="footer-end" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
     <div data-slot="footer-center" class="mt-3 lg:mt-0 lg:order-2 flex items-center justify-center"></div>
-    <div data-slot="footer-left" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
+    <div data-slot="footer-start" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
   </div>
   <!--v-if-->
 </section>"
@@ -16,9 +16,9 @@ exports[`Footer > renders with bottom slot correctly 1`] = `
 "<footer data-slot="footer" class="">
   <!--v-if-->
   <div data-slot="footer-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) py-8 lg:py-4 lg:flex lg:items-center lg:justify-between lg:gap-x-3">
-    <div data-slot="footer-right" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
+    <div data-slot="footer-end" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
     <div data-slot="footer-center" class="mt-3 lg:mt-0 lg:order-2 flex items-center justify-center"></div>
-    <div data-slot="footer-left" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
+    <div data-slot="footer-start" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
   </div>
   <div data-slot="footer-bottom" class="py-8 lg:py-12">Bottom slot</div>
 </footer>"
@@ -28,9 +28,9 @@ exports[`Footer > renders with class correctly 1`] = `
 "<footer data-slot="footer" class="relative">
   <!--v-if-->
   <div data-slot="footer-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) py-8 lg:py-4 lg:flex lg:items-center lg:justify-between lg:gap-x-3">
-    <div data-slot="footer-right" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
+    <div data-slot="footer-end" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
     <div data-slot="footer-center" class="mt-3 lg:mt-0 lg:order-2 flex items-center justify-center"></div>
-    <div data-slot="footer-left" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
+    <div data-slot="footer-start" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
   </div>
   <!--v-if-->
 </footer>"
@@ -40,33 +40,33 @@ exports[`Footer > renders with default slot correctly 1`] = `
 "<footer data-slot="footer" class="">
   <!--v-if-->
   <div data-slot="footer-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) py-8 lg:py-4 lg:flex lg:items-center lg:justify-between lg:gap-x-3">
-    <div data-slot="footer-right" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
+    <div data-slot="footer-end" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
     <div data-slot="footer-center" class="mt-3 lg:mt-0 lg:order-2 flex items-center justify-center">Default slot</div>
-    <div data-slot="footer-left" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
+    <div data-slot="footer-start" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
   </div>
   <!--v-if-->
 </footer>"
 `;
 
-exports[`Footer > renders with left slot correctly 1`] = `
+exports[`Footer > renders with end slot correctly 1`] = `
 "<footer data-slot="footer" class="">
   <!--v-if-->
   <div data-slot="footer-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) py-8 lg:py-4 lg:flex lg:items-center lg:justify-between lg:gap-x-3">
-    <div data-slot="footer-right" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
+    <div data-slot="footer-end" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3">End slot</div>
     <div data-slot="footer-center" class="mt-3 lg:mt-0 lg:order-2 flex items-center justify-center"></div>
-    <div data-slot="footer-left" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1">Left slot</div>
+    <div data-slot="footer-start" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
   </div>
   <!--v-if-->
 </footer>"
 `;
 
-exports[`Footer > renders with right slot correctly 1`] = `
+exports[`Footer > renders with start slot correctly 1`] = `
 "<footer data-slot="footer" class="">
   <!--v-if-->
   <div data-slot="footer-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) py-8 lg:py-4 lg:flex lg:items-center lg:justify-between lg:gap-x-3">
-    <div data-slot="footer-right" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3">Right slot</div>
+    <div data-slot="footer-end" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
     <div data-slot="footer-center" class="mt-3 lg:mt-0 lg:order-2 flex items-center justify-center"></div>
-    <div data-slot="footer-left" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
+    <div data-slot="footer-start" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1">Start slot</div>
   </div>
   <!--v-if-->
 </footer>"
@@ -76,9 +76,9 @@ exports[`Footer > renders with top slot correctly 1`] = `
 "<footer data-slot="footer" class="">
   <div data-slot="footer-top" class="py-8 lg:py-12">Top slot</div>
   <div data-slot="footer-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) py-8 lg:py-4 lg:flex lg:items-center lg:justify-between lg:gap-x-3">
-    <div data-slot="footer-right" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
+    <div data-slot="footer-end" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
     <div data-slot="footer-center" class="mt-3 lg:mt-0 lg:order-2 flex items-center justify-center"></div>
-    <div data-slot="footer-left" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
+    <div data-slot="footer-start" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
   </div>
   <!--v-if-->
 </footer>"
@@ -88,9 +88,9 @@ exports[`Footer > renders with ui correctly 1`] = `
 "<footer data-slot="footer" class="">
   <!--v-if-->
   <div data-slot="footer-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) py-8 lg:py-4 lg:flex lg:items-center lg:justify-between lg:gap-x-1.5">
-    <div data-slot="footer-right" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
+    <div data-slot="footer-end" class="lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3"></div>
     <div data-slot="footer-center" class="mt-3 lg:mt-0 lg:order-2 flex items-center justify-center"></div>
-    <div data-slot="footer-left" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
+    <div data-slot="footer-start" class="flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1"></div>
   </div>
   <!--v-if-->
 </footer>"

@@ -1,6 +1,6 @@
 <template>
   <UDashboardNavbar
     title="Dashboard"
-    toggle-side="right"
+    toggle-side="end"
   />
 </template>

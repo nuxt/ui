@@ -11,9 +11,9 @@ describe('Footer', () => {
     ['with class', { props: { class: 'relative' } }],
     ['with ui', { props: { ui: { container: 'lg:gap-x-1.5' } } }],
     // Slots
-    ['with left slot', { slots: { left: () => 'Left slot' } }],
+    ['with start slot', { slots: { start: () => 'Start slot' } }],
     ['with default slot', { slots: { default: () => 'Default slot' } }],
-    ['with right slot', { slots: { right: () => 'Right slot' } }],
+    ['with end slot', { slots: { end: () => 'End slot' } }],
     ['with top slot', { slots: { top: () => 'Top slot' } }],
     ['with bottom slot', { slots: { bottom: () => 'Bottom slot' } }]
   ])
@@ -22,8 +22,8 @@ describe('Footer', () => {
     const wrapper = await mountSuspended(Footer, {
       slots: {
         default: () => 'Default slot',
-        left: () => 'Left slot',
-        right: () => 'Right slot',
+        start: () => 'Start slot',
+        end: () => 'End slot',
         top: () => 'Top slot',
         bottom: () => 'Bottom slot'
       }

@@ -160,7 +160,7 @@ The `collapsed-size` prop is set to `0` by default but the sidebar has a `min-w-
 
 ### Side
 
-Use the `side` prop to change the side of the sidebar. Defaults to `left`.
+Use the `side` prop to change the side of the sidebar. Defaults to `start`.
 
 ::component-code
 ---
@@ -174,7 +174,7 @@ hide:
   - maxSize
   - class
 props:
-  side: 'right'
+  side: 'end'
   resizable: true
   collapsible: true
   minSize: 22
@@ -247,7 +247,7 @@ props:
 
 ### Toggle Side
 
-Use the `toggle-side` prop to change the side of the toggle button. Defaults to `left`.
+Use the `toggle-side` prop to change the side of the toggle button. Defaults to `start`.
 
 ::component-example
 ---

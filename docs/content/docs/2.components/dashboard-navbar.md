@@ -30,7 +30,7 @@ definePageMeta({
 </template>
 ```
 
-Use the `left`, `default` and `right` slots to customize the navbar.
+Use the `start`, `default` and `end` slots to customize the navbar.
 
 ::component-example
 ---
@@ -43,7 +43,7 @@ props:
 ::
 
 ::note
-In this example, we use the [Tabs](/docs/components/tabs) component in the right slot to display some tabs.
+In this example, we use the [Tabs](/docs/components/tabs) component in the `end` slot to display some tabs.
 ::
 
 ### Title
@@ -102,7 +102,7 @@ props:
 
 ### Toggle Side
 
-Use the `toggle-side` prop to change the side of the toggle button. Defaults to `right`.
+Use the `toggle-side` prop to change the side of the toggle button. Defaults to `start`.
 
 ::component-example
 ---

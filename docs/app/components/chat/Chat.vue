@@ -300,7 +300,7 @@ function clearMessages() {
 <template>
   <USidebar
     v-model:open="panelOpen"
-    side="right"
+    side="end"
     title="Ask"
     rail
     breakpoint="xl"
