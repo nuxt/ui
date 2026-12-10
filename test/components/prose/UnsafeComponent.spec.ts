@@ -72,6 +72,12 @@ describe('unsafe components from markdown', () => {
     expect(wrapper.html()).toContain('data-late="yes"')
   })
 
+  it('keeps attributes other than `items` on Tabs', async () => {
+    const wrapper = await mountSuspended(ProseTabs, { attrs: { variant: 'pill', items: [{ label: 'a', component: payload() }] }, slots: { default: () => h(ProseTabsItem, { label: 'b' }, () => 'c') } })
+    expect(wrapper.find('[data-slot="list"]').classes()).toContain('rounded-lg')
+    expect(wrapper.text()).toContain('c')
+  })
+
   it('falls back to the default element', async () => {
     const wrapper = await mountSuspended(Button, { props: { as: payload() } })
     expect(wrapper.element.tagName).toBe('BUTTON')
