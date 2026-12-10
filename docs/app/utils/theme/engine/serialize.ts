@@ -30,8 +30,18 @@ import {
 import { buildExtras, EXTRAS_TABLES } from './extras'
 import json5 from 'json5'
 import { themeIcons } from '../icons'
+import { presets } from './presets'
 
 /* ======================================================== emit (export) == */
+
+/** A palette one of the presets ships, with the preset's own shades. */
+function isPresetPalette(key: string, shades: Record<string, string>): boolean {
+  return presets.some(({ doc }) => {
+    const own: Record<string, string> | undefined = doc.palettes?.[key]?.shades
+    return !!own && Object.keys(own).length === Object.keys(shades).length
+      && Object.entries(own).every(([shade, value]) => shades[shade] === value)
+  })
+}
 
 /** Generate the minimal `main.css`, the doc only holds overrides, so everything present is emitted. */
 export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explicit = false, name }: SerializeOptions = {}): string {
@@ -48,14 +58,25 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
     : ['@import "tailwindcss";', '@import "@nuxt/ui";']
 
   // Palettes are global. A preset's own ones have unique names and fixed
-  // shades, so two themes can share them as they are. A color picked by hand
-  // is `custom-primary` in every theme, so in a theme it takes the theme's
-  // name instead (`forest-primary`), unless the doc already has that palette.
-  const palette = (value: string) => {
-    if (!theme || !value.startsWith('custom-') || !doc.palettes?.[value]) return value
-    const named = `${name}-${value.slice('custom-'.length)}`
-    return doc.palettes[named] ? `${name}-${value}` : named
+  // shades, so two themes share them as they are. Any other palette, a color
+  // picked by hand (`custom-primary`) or one a link brought in, could hold
+  // other shades under a name the page uses, so it takes the theme's name:
+  // `forest-primary`, or `forest-<palette>`, one name each.
+  const renames = new Map<string, string>()
+  if (theme) {
+    const owned = Object.entries(doc.palettes || {})
+    const kept = new Set(owned.filter(([key, { shades }]) => isPresetPalette(key, shades)).map(([key]) => key))
+    const taken = new Set(kept)
+    for (const [key] of owned) {
+      if (kept.has(key)) continue
+      const base = `${name}-${key.replace(/^custom-/, '')}`
+      let next = base
+      for (let i = 2; taken.has(next); i++) next = `${base}-${i}`
+      taken.add(next)
+      renames.set(key, next)
+    }
   }
+  const palette = (value: string) => renames.get(value) ?? value
   // Token values that read a renamed palette read the new name
   const renamed = Object.keys(doc.palettes || {}).filter(key => palette(key) !== key)
   const repoint = (tokens: Record<string, string>) => {
