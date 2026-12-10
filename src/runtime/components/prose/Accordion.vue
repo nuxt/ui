@@ -22,7 +22,7 @@ export interface ProseAccordionSlots {
 import { computed, ref, onBeforeUpdate } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { transformUI } from '../../utils'
+import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import UAccordion from '../Accordion.vue'
 
@@ -72,12 +72,12 @@ onBeforeUpdate(() => rerenderCount.value++)
 
 <template>
   <UAccordion
-    v-bind="$attrs"
     :type="props.type"
     :items="items"
     :unmount-on-hide="false"
     :class="props.class"
     :ui="transformUI(ui(), props.ui)"
+    v-bind="omit($attrs, ['items'])"
   >
     <template #content="{ item }">
       <component :is="item.component" />
