@@ -170,18 +170,25 @@ watch(open, async (isOpen) => {
       </div>
 
       <div class="flex flex-col gap-3 p-4 sm:p-6">
-        <div class="flex flex-wrap items-center gap-2">
+        <!-- Its own row, like the share link's title: what to export is a
+             choice above the files, not one more tab beside them -->
+        <div class="flex items-center gap-2">
+          <UIcon :name="studioIcons.export" class="size-4 shrink-0 text-faint" />
+          <span class="text-sm font-semibold text-strong">Export as</span>
+
           <UTabs
             v-model="mode"
             :items="modes"
             :content="false"
             color="neutral"
-            size="sm"
+            size="xs"
             class="w-32"
-            :ui="{ trigger: 'px-1 w-full' }"
-            aria-label="Export for"
+            :ui="{ trigger: 'basis-0 px-1' }"
+            aria-label="Export as"
           />
+        </div>
 
+        <div class="flex flex-wrap items-center gap-2">
           <!-- A theme is one file of its own, so its name stands where the
                app's file tabs are -->
           <UFieldGroup v-if="asTheme">
