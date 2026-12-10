@@ -44,8 +44,13 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   }
 
   const lines = theme
-    ? [`/* The ${name} theme, for any element with data-theme="${name}". Paste it after @import "@nuxt/ui" and your own @plugin "@nuxt/ui/colors" block. */`]
+    ? ['/*', `  @import "./${name}.css"; in your main.css,`, `  then add data-theme="${name}" to any element.`, '*/']
     : ['@import "tailwindcss";', '@import "@nuxt/ui";']
+
+  // Palettes are global, so a theme's own ones take its name: two themes made
+  // from the same preset, or from colors picked by hand (`custom-primary`),
+  // would otherwise overwrite each other's shades
+  const palette = (value: string) => theme && doc.palettes?.[value] && value !== name && !value.startsWith(`${name}-`) ? `${name}-${value}` : value
 
   // Semantic token shades behind the style choices.
   const style = styleTokens(doc.style || {})
@@ -81,14 +86,14 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   const changed = Object.fromEntries(colorEntries)
   const colorAliases = Object.fromEntries(Object.entries({ ...DEFAULT_COLORS, ...changed })
     .filter(([key]) => theme || key in changed || key in aliasShades || (explicit && (key === 'primary' || key === 'neutral')))
-    .map(([key, value]) => [key, aliasShades[key] ? `${value} ${aliasShades[key]}` : value]))
+    .map(([key, value]) => [key, aliasShades[key] ? `${palette(value)} ${aliasShades[key]}` : palette(value)]))
 
   // Before the plugin that reads them: Tailwind CSS collects `@theme` first
   // anyway, but a reader goes top to bottom
   const colorLines: string[] = []
-  for (const [name, palette] of Object.entries(doc.palettes || {})) {
-    for (const [shade, color] of Object.entries(palette.shades)) {
-      colorLines.push(`  --color-${name}-${shade}: ${color};`)
+  for (const [key, { shades }] of Object.entries(doc.palettes || {})) {
+    for (const [shade, color] of Object.entries(shades)) {
+      colorLines.push(`  --color-${palette(key)}-${shade}: ${color};`)
     }
   }
   if (theme && colorLines.length) {

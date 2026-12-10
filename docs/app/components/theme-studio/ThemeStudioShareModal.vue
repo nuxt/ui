@@ -28,8 +28,8 @@ const asTheme = ref(false)
 const themeName = ref('')
 const validName = computed(() => isThemeName(themeName.value))
 const themeDescription = computed(() => asTheme.value
-  ? `For any element with data-theme="${themeName.value}", next to your app's colors. Icons and component classes still apply to the whole app.`
-  : 'Replaces your app\'s colors.')
+  ? `Its own file, for any element with data-theme="${themeName.value}". Icons and component classes stay app-wide, so they're left out.`
+  : 'Replaces your app\'s theme.')
 
 watch(asTheme, (on) => {
   if (on && !themeName.value) {
@@ -65,11 +65,18 @@ type PaneKey = 'css' | 'config' | 'vite'
 const docs = shallowRef<Partial<Record<PaneKey, MarkdownDoc>>>({})
 
 // the Vite config only carries a Vue icon set, so it only shows when that changes
-const panes = computed(() => [
-  { key: 'css' as const, filename: 'main.css', code: css.value },
-  { key: 'config' as const, filename: configLabel.value, code: config.value },
-  ...vite.value ? [{ key: 'vite' as const, filename: 'vite.config.ts', code: vite.value }] : []
-])
+// A theme is one file of its own: icons and component classes can't be scoped
+const panes = computed(() => {
+  if (asTheme.value) {
+    return [{ key: 'css' as const, filename: `${themeName.value}.css`, code: css.value }]
+  }
+
+  return [
+    { key: 'css' as const, filename: 'main.css', code: css.value },
+    { key: 'config' as const, filename: configLabel.value, code: config.value },
+    ...vite.value ? [{ key: 'vite' as const, filename: 'vite.config.ts', code: vite.value }] : []
+  ]
+})
 
 const exportType: Record<PaneKey, string> = { css: 'CSS', config: 'Config', vite: 'Vite' }
 
