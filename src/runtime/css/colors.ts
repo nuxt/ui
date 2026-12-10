@@ -248,10 +248,12 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
         }
         light[`--ui-${alias}`] = shadeValue(alias, lightShade)
         dark[`--ui-${alias}`] = shadeValue(alias, darkShade)
-      } else if (added) {
-        // The shades the built-in colors default to in `base.css`
-        light[`--ui-${alias}`] = shadeValue(alias, '500')
-        dark[`--ui-${alias}`] = shadeValue(alias, '400')
+      } else if (added || themeSelector) {
+        // The shades the built-in colors default to in `base.css`. A theme states
+        // them too, or it would keep the shades the page picked for its palette.
+        const neutral = alias === 'neutral'
+        light[`--ui-${alias}`] = shadeValue(alias, neutral ? '900' : '500')
+        dark[`--ui-${alias}`] = shadeValue(alias, neutral ? '50' : '400')
       }
       if (added && !themeSelector) {
         // The engine builds these scope classes from the color name, so Tailwind never

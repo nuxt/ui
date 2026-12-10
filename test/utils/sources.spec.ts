@@ -224,6 +224,15 @@ describe('colors plugin', () => {
       expect(aliasRule(css, ':where([data-theme]:not([data-theme="light"], [data-theme="dark"]))', 'color:')).toContain('color: var(--ui-text-default);')
     })
 
+    it('states the default shades of a color it names, not the page\'s', async () => {
+      const css = await build({}, undefined, '@plugin "@nuxt/ui/colors" { primary: indigo 700 300; neutral: zinc 800 100; }\n@plugin "@nuxt/ui/colors" { name: forest; primary: emerald; neutral: olive; }')
+
+      expect(aliasRule(css, forest, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-500);')
+      expect(aliasRule(css, forest, '--ui-neutral:')).toContain('--ui-neutral: var(--ui-color-neutral-900);')
+      expect(aliasRule(css, forestDark, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-400);')
+      expect(aliasRule(css, forestDark, '--ui-neutral:')).toContain('--ui-neutral: var(--ui-color-neutral-50);')
+    })
+
     it('drops the neutral roles of a color it moves off a gray, and keeps them on one', async () => {
       const css = await build({}, undefined, theme('primary: stone; secondary: amber;'))
 
