@@ -2,37 +2,37 @@
 
 exports[`DashboardToolbar > renders with as correctly 1`] = `
 "<section data-slot="dashboard-toolbar" class="shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5 overflow-x-auto min-h-12.25">
-  <div data-slot="dashboard-toolbar-left" class="flex items-center gap-1.5"></div>
-  <div data-slot="dashboard-toolbar-right" class="flex items-center gap-1.5"></div>
+  <div data-slot="dashboard-toolbar-start" class="flex items-center gap-1.5"></div>
+  <div data-slot="dashboard-toolbar-end" class="flex items-center gap-1.5"></div>
 </section>"
 `;
 
 exports[`DashboardToolbar > renders with class correctly 1`] = `
 "<div data-slot="dashboard-toolbar" class="shrink-0 flex items-center justify-between border-b border-default gap-1.5 overflow-x-auto min-h-12.25 px-8">
-  <div data-slot="dashboard-toolbar-left" class="flex items-center gap-1.5"></div>
-  <div data-slot="dashboard-toolbar-right" class="flex items-center gap-1.5"></div>
+  <div data-slot="dashboard-toolbar-start" class="flex items-center gap-1.5"></div>
+  <div data-slot="dashboard-toolbar-end" class="flex items-center gap-1.5"></div>
 </div>"
 `;
 
 exports[`DashboardToolbar > renders with default slot correctly 1`] = `"<div data-slot="dashboard-toolbar" class="shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5 overflow-x-auto min-h-12.25">Default slot</div>"`;
 
-exports[`DashboardToolbar > renders with left slot correctly 1`] = `
+exports[`DashboardToolbar > renders with end slot correctly 1`] = `
 "<div data-slot="dashboard-toolbar" class="shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5 overflow-x-auto min-h-12.25">
-  <div data-slot="dashboard-toolbar-left" class="flex items-center gap-1.5">Left slot</div>
-  <div data-slot="dashboard-toolbar-right" class="flex items-center gap-1.5"></div>
+  <div data-slot="dashboard-toolbar-start" class="flex items-center gap-1.5"></div>
+  <div data-slot="dashboard-toolbar-end" class="flex items-center gap-1.5">End slot</div>
 </div>"
 `;
 
-exports[`DashboardToolbar > renders with right slot correctly 1`] = `
+exports[`DashboardToolbar > renders with start slot correctly 1`] = `
 "<div data-slot="dashboard-toolbar" class="shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5 overflow-x-auto min-h-12.25">
-  <div data-slot="dashboard-toolbar-left" class="flex items-center gap-1.5"></div>
-  <div data-slot="dashboard-toolbar-right" class="flex items-center gap-1.5">Right slot</div>
+  <div data-slot="dashboard-toolbar-start" class="flex items-center gap-1.5">Start slot</div>
+  <div data-slot="dashboard-toolbar-end" class="flex items-center gap-1.5"></div>
 </div>"
 `;
 
 exports[`DashboardToolbar > renders with ui correctly 1`] = `
 "<div data-slot="dashboard-toolbar" class="shrink-0 flex items-center justify-between border-b border-default px-(--ui-gutter) gap-1.5 overflow-x-auto min-h-12.25">
-  <div data-slot="dashboard-toolbar-left" class="flex gap-1.5 items-center">Left slot</div>
-  <div data-slot="dashboard-toolbar-right" class="flex items-center gap-1.5"></div>
+  <div data-slot="dashboard-toolbar-start" class="flex gap-1.5 items-center">Start slot</div>
+  <div data-slot="dashboard-toolbar-end" class="flex items-center gap-1.5"></div>
 </div>"
 `;

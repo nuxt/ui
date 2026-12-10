@@ -9,11 +9,11 @@ describe('DashboardToolbar', () => {
     // Props
     ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'px-8' } }],
-    ['with ui', { props: { ui: { left: 'items-center' } }, slots: { left: (): string => 'Left slot' } }],
+    ['with ui', { props: { ui: { start: 'items-center' } }, slots: { start: (): string => 'Start slot' } }],
     // Slots
     ['with default slot', { slots: { default: (): string => 'Default slot' } }],
-    ['with left slot', { slots: { left: (): string => 'Left slot' } }],
-    ['with right slot', { slots: { right: (): string => 'Right slot' } }]
+    ['with start slot', { slots: { start: (): string => 'Start slot' } }],
+    ['with end slot', { slots: { end: (): string => 'End slot' } }]
   ])
 
   it('passes accessibility tests', async () => {

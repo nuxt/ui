@@ -20,7 +20,7 @@ parts:
   - type: 'text'
     id: '1'
     text: 'Hello! Tell me more about building AI chatbots with Nuxt UI.'
-side: 'right'
+side: 'end'
 variant: 'soft'
 role: 'user'
 id: '1'
@@ -63,7 +63,7 @@ The `parts` prop is the recommended format for the AI SDK. Each part has a `type
 
 ### Side
 
-Use the `side` prop to display the message on the left or right.
+Use the `side` prop to display the message at the start or the end.
 
 ::component-code
 ---
@@ -73,7 +73,7 @@ ignore:
   - role
   - id
 props:
-  side: 'right'
+  side: 'end'
   parts:
     - type: 'text'
       id: '1'
@@ -84,7 +84,7 @@ props:
 ::
 
 ::note
-When using the [`ChatMessages`](/docs/components/chat-messages) component, the `side` prop is set to `left` for `assistant` messages and `right` for `user` messages.
+When using the [`ChatMessages`](/docs/components/chat-messages) component, the `side` prop is set to `start` for `assistant` messages and `end` for `user` messages.
 ::
 
 ### Variant
@@ -152,7 +152,7 @@ ignore:
 props:
   icon: i-lucide-user
   variant: 'soft'
-  side: 'right'
+  side: 'end'
   parts:
     - type: 'text'
       id: '1'
@@ -181,7 +181,7 @@ props:
     src: 'https://github.com/benjamincanac.png'
     loading: lazy
   variant: 'soft'
-  side: 'right'
+  side: 'end'
   parts:
     - type: 'text'
       id: '1'

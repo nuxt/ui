@@ -25,7 +25,7 @@ const items: NavigationMenuItem[] = [{
     class="flex flex-1"
     :class="[
       variant === 'inset' && 'bg-neutral-50 dark:bg-neutral-950',
-      side === 'right' && 'flex-row-reverse'
+      side === 'end' && 'flex-row-reverse'
     ]"
   >
     <USidebar
@@ -54,11 +54,11 @@ const items: NavigationMenuItem[] = [{
         class="h-(--ui-header-height) shrink-0 flex items-center px-4"
         :class="[
           variant !== 'floating' && 'border-b border-default',
-          side === 'right' && 'justify-end'
+          side === 'end' && 'justify-end'
         ]"
       >
         <UButton
-          :icon="side === 'left' ? 'i-lucide-panel-left' : 'i-lucide-panel-right'"
+          :icon="side === 'start' ? 'i-lucide-panel-left' : 'i-lucide-panel-right'"
           color="neutral"
           variant="ghost"
           aria-label="Toggle sidebar"

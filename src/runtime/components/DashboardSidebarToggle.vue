@@ -18,9 +18,9 @@ export interface DashboardSidebarToggleProps extends Omit<ButtonProps, LinkProps
   variant?: ButtonProps['variant']
   /**
    * The side of the sidebar to toggle.
-   * @defaultValue 'left'
+   * @defaultValue 'start'
    */
-  side?: 'left' | 'right'
+  side?: 'start' | 'end'
   ui?: DashboardSidebarToggle['slots']
 }
 </script>
@@ -40,7 +40,7 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<DashboardSidebarToggleProps>(), {
   color: 'neutral',
   variant: 'ghost',
-  side: 'left'
+  side: 'start'
 })
 
 const props = useComponentProps('dashboardSidebarToggle', _props, theme)

@@ -31,7 +31,7 @@ export interface DrawerProps extends Pick<DrawerRootProps, 'modal' | 'open' | 'd
    * The side of the screen the drawer slides in from and is swiped back to.
    * @defaultValue 'bottom'
    */
-  side?: 'top' | 'right' | 'bottom' | 'left'
+  side?: 'top' | 'end' | 'bottom' | 'start'
   /**
    * Whether to inset the drawer from the edges.
    * @defaultValue true
@@ -120,12 +120,21 @@ const slots = defineSlots<DrawerSlots>()
 
 const props = useComponentProps('drawer', _props, theme)
 
-const { t } = useLocale()
+const { t, dir } = useLocale()
 const appConfig = useThemeConfig() as Drawer['AppConfig']
 const overrides = useComponentOverrides((ui: Drawer['AppConfig']['ui']) => ui.drawer)
 
-const SWIPE_DIRECTION = { top: 'up', bottom: 'down', left: 'left', right: 'right' } as const
-const swipeDirection = computed(() => SWIPE_DIRECTION[props.side])
+const swipeDirection = computed(() => {
+  switch (props.side) {
+    case 'top':
+      return 'up'
+    case 'start':
+      return dir.value === 'rtl' ? 'right' : 'left'
+    case 'end':
+      return dir.value === 'rtl' ? 'left' : 'right'
+  }
+  return 'down'
+})
 
 // reka-ui's `--nested-drawers` only counts one level and clears once the nested drawer
 // has left, so the stack is counted here and flips as soon as a nested drawer closes.
@@ -239,6 +248,7 @@ const ui = computed(() => tv(theme, overrides.value)({
         <DrawerContent
           ref="contentRef"
           data-slot="drawer-content"
+          :dir="dir"
           :data-stacked="stack > 0 ? '' : undefined"
           :style="stackStyle"
           :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })"

@@ -26,11 +26,11 @@ function toggleChat() {
   <UHeader
     :ui="{
       container: [route.path.startsWith('/templates/') ? 'max-w-none' : ''],
-      right: 'gap-0.5'
+      end: 'gap-0.5'
     }"
     class="flex flex-col"
   >
-    <template #left>
+    <template #start>
       <HeaderLogo />
 
       <VersionMenu v-if="route.path.startsWith('/docs/')" />
@@ -38,7 +38,7 @@ function toggleChat() {
 
     <UNavigationMenu :items="desktopLinks" variant="link" content-orientation="vertical" />
 
-    <template #right>
+    <template #end>
       <!-- below `lg` the GitHub button is gone and Ask moves up beside search -->
       <UTooltip text="Search" :kbds="['meta', 'K']" class="max-lg:order-first" ignore-non-keyboard-focus>
         <UContentSearchButton />
@@ -95,7 +95,7 @@ function toggleChat() {
     <template #toggle="{ open, toggle, ui }">
       <HeaderToggleButton
         :open="open"
-        :class="ui.toggle({ toggleSide: 'right' })"
+        :class="ui.toggle({ toggleSide: 'end' })"
         @click="toggle"
       />
     </template>

@@ -155,7 +155,7 @@ const links = computed<PageLink[]>(() => [{
       <UContentSurround :surround="surround" />
     </UPageBody>
 
-    <template #right>
+    <template #end>
       <UContentToc :links="page.body.toc.links">
         <template #bottom>
           <USeparator type="dashed" />

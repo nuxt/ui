@@ -35,8 +35,8 @@ export default defineTheme({
     },
     color: colorVariant({ root: '' }),
     side: {
-      left: {},
-      right: {
+      start: {},
+      end: {
         container: 'justify-end ms-auto max-w-[75%]',
         header: 'justify-end',
         actions: 'inset-e-0'
@@ -85,14 +85,14 @@ export default defineTheme({
     }
   }, {
     variant: 'naked',
-    side: 'left',
+    side: 'start',
     class: {
       body: 'w-full',
       content: 'w-full'
     }
   }],
   defaultVariants: {
-    side: 'left',
+    side: 'start',
     variant: 'naked',
     color: 'neutral'
   }

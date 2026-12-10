@@ -15,7 +15,7 @@ The Header component renders a `<header>` element.
 Its height is defined through a `--ui-header-height` CSS variable.
 ::
 
-Use the `left`, `default` and `right` slots to customize the header and the `body` or `content` slots to customize the header menu.
+Use the `start`, `default` and `end` slots to customize the header and the `body` or `content` slots to customize the header menu.
 
 ::component-example
 ---
@@ -88,7 +88,7 @@ props:
 ---
 ::
 
-You can also use the `left` slot to override the link entirely.
+You can also use the `start` slot to override the link entirely.
 
 ::component-code
 ---
@@ -100,14 +100,14 @@ class: '!px-0 !pt-0'
 props:
   class: 'w-full'
 slots:
-  left: |
+  start: |
 
     <NuxtLink to="/docs">
       <Logo class="h-6 w-auto" />
     </NuxtLink>
 ---
 
-#left
+#start
 ::nuxt-link{to="/docs"}
 :logo{class="h-6 w-auto"}
 ::
@@ -165,7 +165,7 @@ props:
 
 ### Toggle Side
 
-Use the `toggle-side` prop to change the side of the toggle button. Defaults to `right`.
+Use the `toggle-side` prop to change the side of the toggle button. Defaults to `end`.
 
 ::component-example
 ---
@@ -237,7 +237,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
       <UNavigationMenu :items="items" />
 
-      <template #right>
+      <template #end>
         <UColorModeButton />
 
         <UButton

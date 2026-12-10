@@ -53,7 +53,7 @@ const columns = [{
     <template #top>
       <UContainer>
         <UFooterColumns :columns="columns">
-          <template #right>
+          <template #end>
             <UFormField name="email" label="Subscribe to our newsletter" size="lg">
               <UInput type="email" class="w-full">
                 <template #trailing>
@@ -66,7 +66,7 @@ const columns = [{
       </UContainer>
     </template>
 
-    <template #left>
+    <template #start>
       <p class="text-muted text-sm">
         Copyright © {{ new Date().getFullYear() }}
       </p>
@@ -74,7 +74,7 @@ const columns = [{
 
     <UNavigationMenu :items="items" variant="link" />
 
-    <template #right>
+    <template #end>
       <UButton
         icon="i-simple-icons-discord"
         color="neutral"

@@ -7,28 +7,28 @@ export default defineTheme({
   },
   variants: {
     position: {
-      'top-left': {
-        viewport: 'left-4 top-4',
+      'top-start': {
+        viewport: 'inset-s-4 top-4',
         base: 'top-0 starting:transform-[translateY(-100%)]'
       },
       'top-center': {
         viewport: 'left-1/2 transform -translate-x-1/2 top-4',
         base: 'top-0 starting:transform-[translateY(-100%)]'
       },
-      'top-right': {
-        viewport: 'right-4 top-4',
+      'top-end': {
+        viewport: 'inset-e-4 top-4',
         base: 'top-0 starting:transform-[translateY(-100%)]'
       },
-      'bottom-left': {
-        viewport: 'left-4 bottom-4',
+      'bottom-start': {
+        viewport: 'inset-s-4 bottom-4',
         base: 'bottom-0 starting:transform-[translateY(100%)]'
       },
       'bottom-center': {
         viewport: 'left-1/2 transform -translate-x-1/2 bottom-4',
         base: 'bottom-0 starting:transform-[translateY(100%)]'
       },
-      'bottom-right': {
-        viewport: 'right-4 bottom-4',
+      'bottom-end': {
+        viewport: 'inset-e-4 bottom-4',
         base: 'bottom-0 starting:transform-[translateY(100%)]'
       }
     },
@@ -40,6 +40,6 @@ export default defineTheme({
     }
   },
   defaultVariants: {
-    position: 'bottom-right'
+    position: 'bottom-end'
   }
 })

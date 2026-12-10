@@ -40,7 +40,7 @@ const columns: FooterColumn[] = [{
 
 <template>
   <UFooterColumns :columns="columns">
-    <template #right>
+    <template #end>
       <UFormField name="email" label="Subscribe to our newsletter" size="lg">
         <UInput type="email" class="w-full">
           <template #trailing>

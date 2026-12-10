@@ -38,9 +38,9 @@ export interface HeaderProps<T extends HeaderMode = HeaderMode> {
   toggle?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
    * The side to render the toggle button on.
-   * @defaultValue 'right'
+   * @defaultValue 'end'
    */
-  toggleSide?: 'left' | 'right'
+  toggleSide?: 'start' | 'end'
   /**
    * Automatically close when route changes.
    * @defaultValue true
@@ -52,9 +52,9 @@ export interface HeaderProps<T extends HeaderMode = HeaderMode> {
 
 export interface HeaderSlots {
   title?(props?: {}): VNode[]
-  left?(props?: {}): VNode[]
+  start?(props?: {}): VNode[]
   default?(props?: {}): VNode[]
-  right?(props?: {}): VNode[]
+  end?(props?: {}): VNode[]
   toggle?(props: { open: boolean, toggle: () => void, ui: Header['ui'] }): VNode[]
   top?(props?: {}): VNode[]
   bottom?(props?: {}): VNode[]
@@ -86,7 +86,7 @@ const _props = withDefaults(defineProps<HeaderProps<T>>(), {
   mode: 'modal' as never,
   autoClose: true,
   toggle: true,
-  toggleSide: 'right',
+  toggleSide: 'end',
   to: '/',
   title: 'Nuxt UI'
 })
@@ -155,10 +155,10 @@ function toggleOpen() {
   </DefineToggleTemplate>
 
   <DefineLeftTemplate>
-    <div data-slot="header-left" :class="ui.left({ class: props.ui?.left })">
-      <ReuseToggleTemplate v-if="props.toggleSide === 'left'" />
+    <div data-slot="header-start" :class="ui.start({ class: props.ui?.start })">
+      <ReuseToggleTemplate v-if="props.toggleSide === 'start'" />
 
-      <slot name="left">
+      <slot name="start">
         <ULink :to="props.to" :aria-label="ariaLabel" data-slot="header-title" :class="ui.title({ class: props.ui?.title })">
           <slot name="title">
             {{ props.title }}
@@ -169,10 +169,10 @@ function toggleOpen() {
   </DefineLeftTemplate>
 
   <DefineRightTemplate>
-    <div data-slot="header-right" :class="ui.right({ class: props.ui?.right })">
-      <slot name="right" />
+    <div data-slot="header-end" :class="ui.end({ class: props.ui?.end })">
+      <slot name="end" />
 
-      <ReuseToggleTemplate v-if="props.toggleSide === 'right'" />
+      <ReuseToggleTemplate v-if="props.toggleSide === 'end'" />
     </div>
   </DefineRightTemplate>
 

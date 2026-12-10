@@ -32,7 +32,7 @@ definePageMeta({
 </template>
 ```
 
-Use the `left`, `default` and `right` slots to customize the toolbar.
+Use the `start`, `default` and `end` slots to customize the toolbar.
 
 ::component-example
 ---

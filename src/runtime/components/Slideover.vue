@@ -28,7 +28,7 @@ export interface SlideoverProps extends DialogRootProps {
   transition?: boolean
   /**
    * The side of the slideover.
-   * @defaultValue 'right'
+   * @defaultValue 'end'
    */
   side?: Slideover['variants']['side']
   /**
@@ -102,14 +102,14 @@ const _props = withDefaults(defineProps<SlideoverProps>(), {
   transition: true,
   modal: true,
   dismissible: true,
-  side: 'right'
+  side: 'end'
 })
 const emits = defineEmits<SlideoverEmits>()
 const slots = defineSlots<SlideoverSlots>()
 
 const props = useComponentProps('slideover', _props, theme)
 
-const { t } = useLocale()
+const { t, dir } = useLocale()
 const appConfig = useThemeConfig() as Slideover['AppConfig']
 const overrides = useComponentOverrides((ui: Slideover['AppConfig']['ui']) => ui.slideover)
 
@@ -159,6 +159,7 @@ const ui = computed(() => tv(theme, overrides.value)({
         <DialogContent
           :data-side="props.side"
           data-slot="slideover-content"
+          :dir="dir"
           :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })"
           v-bind="contentProps"
           @enter="emits('enter')"

@@ -193,11 +193,11 @@ const previewOptions = {
   <UApp>
     <div class="h-dvh flex flex-col">
       <UHeader title="Nuxt UI Playground" :ui="{ container: 'max-w-none' }">
-        <template #left>
+        <template #start>
           <Logo class="w-auto h-6 shrink-0 text-strong" />
         </template>
 
-        <template #right>
+        <template #end>
           <UTooltip :text="copied ? 'Copied!' : 'Share'" :disabled="!hasChanged">
             <UButton
               color="neutral"

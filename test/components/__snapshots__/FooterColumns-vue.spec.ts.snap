@@ -298,9 +298,9 @@ exports[`FooterColumns > renders with default slot correctly 1`] = `
 </nav>"
 `;
 
-exports[`FooterColumns > renders with left slot correctly 1`] = `
+exports[`FooterColumns > renders with end slot correctly 1`] = `
 "<nav data-slot="footer-columns" class="xl:grid xl:grid-cols-3 xl:gap-8">
-  <div data-slot="footer-columns-left" class="mb-10 xl:mb-0">Left slot</div>
+  <!--v-if-->
   <div data-slot="footer-columns-center" class="flex flex-col lg:grid grid-flow-col auto-cols-fr gap-8 xl:col-span-2">
     <div>
       <h3 data-slot="footer-columns-label" class="text-sm font-semibold">Community</h3>
@@ -352,7 +352,7 @@ exports[`FooterColumns > renders with left slot correctly 1`] = `
       </ul>
     </div>
   </div>
-  <!--v-if-->
+  <div data-slot="footer-columns-end" class="mt-10 xl:mt-0">End slot</div>
 </nav>"
 `;
 
@@ -544,9 +544,9 @@ exports[`FooterColumns > renders with link-trailing slot correctly 1`] = `
 </nav>"
 `;
 
-exports[`FooterColumns > renders with right slot correctly 1`] = `
+exports[`FooterColumns > renders with start slot correctly 1`] = `
 "<nav data-slot="footer-columns" class="xl:grid xl:grid-cols-3 xl:gap-8">
-  <!--v-if-->
+  <div data-slot="footer-columns-start" class="mb-10 xl:mb-0">Start slot</div>
   <div data-slot="footer-columns-center" class="flex flex-col lg:grid grid-flow-col auto-cols-fr gap-8 xl:col-span-2">
     <div>
       <h3 data-slot="footer-columns-label" class="text-sm font-semibold">Community</h3>
@@ -598,7 +598,7 @@ exports[`FooterColumns > renders with right slot correctly 1`] = `
       </ul>
     </div>
   </div>
-  <div data-slot="footer-columns-right" class="mt-10 xl:mt-0">Right slot</div>
+  <!--v-if-->
 </nav>"
 `;
 

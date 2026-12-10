@@ -50,7 +50,7 @@ defineShortcuts({
   <UMain>
     <UContainer>
       <UPage>
-        <template #left>
+        <template #start>
           <UPageAside>
             <template v-if="isSearchActive" #top>
               <UInput ref="input" v-model="searchTerm" variant="soft" placeholder="Filter..." class="group">

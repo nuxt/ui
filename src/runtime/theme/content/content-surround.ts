@@ -11,10 +11,10 @@ export default defineTheme({
   },
   variants: {
     direction: {
-      left: {
+      start: {
         linkLeadingIcon: 'group-active:-translate-x-0.5 rtl:group-active:translate-x-0.5'
       },
-      right: {
+      end: {
         link: 'text-end',
         linkLeadingIcon: 'group-active:translate-x-0.5 rtl:group-active:-translate-x-0.5'
       }

@@ -254,7 +254,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 <template>
   <UPage>
-    <template #left>
+    <template #start>
       <UPageAside>
         <UContentNavigation :navigation="navigation" highlight />
       </UPageAside>

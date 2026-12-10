@@ -120,7 +120,7 @@ const links: PageAnchor[] = [{
 
 <template>
   <UPage>
-    <template #left>
+    <template #start>
       <UPageAside>
         <UPageAnchors :links="links" />
 

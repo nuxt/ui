@@ -8,7 +8,7 @@ const sides = Object.keys(theme.variants.side)
 
 const open = ref(false)
 const inset = ref(false)
-const side = ref<any>('right')
+const side = ref<any>('end')
 const count = ref(0)
 const overlay = useOverlay()
 

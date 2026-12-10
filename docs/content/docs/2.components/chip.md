@@ -85,7 +85,7 @@ Use the `position` prop to change the position of the Chip.
 ---
 prettier: true
 props:
-  position: 'bottom-left'
+  position: 'bottom-start'
 slots:
   default: |
 

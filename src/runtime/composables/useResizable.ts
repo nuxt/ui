@@ -12,9 +12,9 @@ export type UseResizableProps = {
   id?: string
   /**
    * The side to render the panel on.
-   * @defaultValue 'left'
+   * @defaultValue 'start'
    */
-  side?: 'left' | 'right'
+  side?: 'start' | 'end'
   /**
    * The minimum size of the panel.
    * @defaultValue 0
@@ -85,7 +85,7 @@ export type UseResizableReturn = {
 export function useResizable(key: string, options: Ref<UseResizableProps> | UseResizableProps = {}, { collapsed = ref(false) }: { collapsed?: Ref<boolean> } = {}): UseResizableReturn {
   const el = ref<HTMLElement | null>(null)
   const opts = computed(() => ({
-    side: 'left',
+    side: 'start',
     minSize: 0,
     maxSize: 100,
     defaultSize: 0,
@@ -167,9 +167,9 @@ export function useResizable(key: string, options: Ref<UseResizableProps> | UseR
     // In RTL mode, we need to invert the delta calculation
     let delta: number
     if (isRtl) {
-      delta = opts.value.side === 'left' ? initialPos - clientX : clientX - initialPos
+      delta = opts.value.side === 'start' ? initialPos - clientX : clientX - initialPos
     } else {
-      delta = opts.value.side === 'left' ? clientX - initialPos : initialPos - clientX
+      delta = opts.value.side === 'start' ? clientX - initialPos : initialPos - clientX
     }
 
     const newSize = initialSize + delta

@@ -20,7 +20,7 @@ const items: TabsItem[] = [{
       <UBadge label="4" variant="subtle" />
     </template>
 
-    <template #right>
+    <template #end>
       <UTabs
         :items="items"
         default-value="all"

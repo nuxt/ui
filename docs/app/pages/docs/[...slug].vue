@@ -143,7 +143,7 @@ const links = computed(() => [{
     v-if="page"
     :ui="open ? {
       center: 'lg:col-span-10',
-      right: 'lg:hidden'
+      end: 'lg:hidden'
     } : undefined"
   >
     <UPageHeader :description="page.description">
@@ -188,7 +188,7 @@ const links = computed(() => [{
       <UContentSurround :surround="(surround as any)" />
     </UPageBody>
 
-    <template v-if="page?.body?.toc?.links?.length" #right>
+    <template v-if="page?.body?.toc?.links?.length" #end>
       <UContentToc :links="page.body.toc.links" class="z-2" highlight highlight-variant="circuit">
         <template #bottom>
           <USeparator v-if="page.body?.toc?.links?.length" type="dashed" />

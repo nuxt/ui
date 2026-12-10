@@ -25,13 +25,13 @@ export default defineTheme({
       top: {
         content: ''
       },
-      right: {
+      end: {
         content: 'sm:max-w-md'
       },
       bottom: {
         content: ''
       },
-      left: {
+      start: {
         content: 'sm:max-w-md'
       }
     },
@@ -59,16 +59,16 @@ export default defineTheme({
       content: 'max-h-full inset-x-0 top-0'
     }
   }, {
-    side: 'right',
+    side: 'end',
     inset: true,
     class: {
-      content: 'w-[calc(100%-2rem)] inset-y-4 right-4'
+      content: 'w-[calc(100%-2rem)] inset-y-4 inset-e-4'
     }
   }, {
-    side: 'right',
+    side: 'end',
     inset: false,
     class: {
-      content: 'w-full inset-y-0 right-0'
+      content: 'w-full inset-y-0 inset-e-0'
     }
   }, {
     side: 'bottom',
@@ -83,16 +83,16 @@ export default defineTheme({
       content: 'max-h-full inset-x-0 bottom-0'
     }
   }, {
-    side: 'left',
+    side: 'start',
     inset: true,
     class: {
-      content: 'w-[calc(100%-2rem)] inset-y-4 left-4'
+      content: 'w-[calc(100%-2rem)] inset-y-4 inset-s-4'
     }
   }, {
-    side: 'left',
+    side: 'start',
     inset: false,
     class: {
-      content: 'w-full inset-y-0 left-0'
+      content: 'w-full inset-y-0 inset-s-0'
     }
   }, {
     transition: true,
@@ -102,9 +102,9 @@ export default defineTheme({
     }
   }, {
     transition: true,
-    side: 'right',
+    side: 'end',
     class: {
-      content: 'data-[state=open]:animate-[slide-in-from-right_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_200ms_var(--ease-out)]'
+      content: 'data-[state=open]:animate-[slide-in-from-right_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_200ms_var(--ease-out)] rtl:data-[state=open]:animate-[slide-in-from-left_200ms_var(--ease-out)] rtl:data-[state=closed]:animate-[slide-out-to-left_200ms_var(--ease-out)]'
     }
   }, {
     transition: true,
@@ -114,9 +114,9 @@ export default defineTheme({
     }
   }, {
     transition: true,
-    side: 'left',
+    side: 'start',
     class: {
-      content: 'data-[state=open]:animate-[slide-in-from-left_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_200ms_var(--ease-out)]'
+      content: 'data-[state=open]:animate-[slide-in-from-left_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_200ms_var(--ease-out)] rtl:data-[state=open]:animate-[slide-in-from-right_200ms_var(--ease-out)] rtl:data-[state=closed]:animate-[slide-out-to-right_200ms_var(--ease-out)]'
     }
   }]
 })

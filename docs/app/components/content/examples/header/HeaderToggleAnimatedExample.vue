@@ -36,7 +36,7 @@ const line = 'origin-center transform-fill transition-[translate,rotate,opacity]
 
     <UNavigationMenu :items="items" />
 
-    <template #right>
+    <template #end>
       <UColorModeButton />
 
       <UTooltip text="Open on GitHub" :kbds="['meta', 'G']">
@@ -57,7 +57,7 @@ const line = 'origin-center transform-fill transition-[translate,rotate,opacity]
         variant="ghost"
         color="neutral"
         square
-        :class="ui.toggle({ toggleSide: 'right' })"
+        :class="ui.toggle({ toggleSide: 'end' })"
         @click="toggle"
       >
         <svg
