@@ -26,6 +26,8 @@ import { transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import UAccordion from '../Accordion.vue'
 
+defineOptions({ inheritAttrs: false })
+
 const _props = withDefaults(defineProps<ProseAccordionProps>(), {
   type: 'multiple'
 })
@@ -69,7 +71,14 @@ onBeforeUpdate(() => rerenderCount.value++)
 </script>
 
 <template>
-  <UAccordion :type="props.type" :items="items" :unmount-on-hide="false" :class="props.class" :ui="transformUI(ui(), props.ui)">
+  <UAccordion
+    v-bind="$attrs"
+    :type="props.type"
+    :items="items"
+    :unmount-on-hide="false"
+    :class="props.class"
+    :ui="transformUI(ui(), props.ui)"
+  >
     <template #content="{ item }">
       <component :is="item.component" />
     </template>

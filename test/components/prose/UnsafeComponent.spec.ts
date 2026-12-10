@@ -14,6 +14,11 @@ import A from '../../../src/runtime/components/prose/A.vue'
 import Badge from '../../../src/runtime/components/prose/Badge.vue'
 import Callout from '../../../src/runtime/components/prose/Callout.vue'
 import CodeGroup from '../../../src/runtime/components/prose/CodeGroup.vue'
+import CodeTree from '../../../src/runtime/components/prose/CodeTree.vue'
+import ProseAccordion from '../../../src/runtime/components/prose/Accordion.vue'
+import ProseAccordionItem from '../../../src/runtime/components/prose/AccordionItem.vue'
+import ProseTabs from '../../../src/runtime/components/prose/Tabs.vue'
+import ProseTabsItem from '../../../src/runtime/components/prose/TabsItem.vue'
 import Field from '../../../src/runtime/components/prose/Field.vue'
 import Icon from '../../../src/runtime/components/prose/Icon.vue'
 
@@ -36,7 +41,11 @@ describe('unsafe components from markdown', () => {
     ['Field forged VNode `as`', Field, { props: { as: vnode() } }],
     ['Icon forged VNode `name`', Icon, { props: { name: vnode() } }],
     ['Icon element-like `template`', Icon, { props: { name: { template: { nodeType: 1, innerHTML: '<b>{{ 7 * 191 }}</b>' } } } }],
-    ['Popover `content.as`', Popover, { props: { open: true, portal: false, content: { as: payload() } }, slots: { content: () => 'Content' } }]
+    ['Popover `content.as`', Popover, { props: { open: true, portal: false, content: { as: payload() } }, slots: { content: () => 'Content' } }],
+    ['CodeTree `items` component', CodeTree, { props: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: payload() }] } }],
+    ['CodeTree `items` forged VNode', CodeTree, { props: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: vnode() }] } }],
+    ['Accordion `items` fallthrough', ProseAccordion, { attrs: { items: [{ label: 'a', component: payload() }] }, slots: { default: () => h(ProseAccordionItem, { label: 'b' }, () => 'c') } }],
+    ['Tabs `items` fallthrough', ProseTabs, { attrs: { items: [{ label: 'a', component: payload() }] }, slots: { default: () => h(ProseTabsItem, { label: 'b' }, () => 'c') } }]
   ])('does not render a template from %s', async (_, component: any, options) => {
     const wrapper = await mountSuspended(component, options)
     expect(wrapper.html()).not.toContain('1337')
@@ -47,7 +56,9 @@ describe('unsafe components from markdown', () => {
     ['Badge `as` fallthrough', Badge, { attrs: { as: 'iframe' } }],
     ['Select `as` fallthrough', Select, { props: { items: ['a'] }, attrs: { as: 'script' } }],
     ['Field `as` with attributes', Field, { props: { as: 'img src=x onerror=alert(1)' } }],
-    ['Badge `as` fallthrough with attributes', Badge, { attrs: { as: 'img src=x onerror=alert(1)' } }]
+    ['Badge `as` fallthrough with attributes', Badge, { attrs: { as: 'img src=x onerror=alert(1)' } }],
+    ['CodeTree `items` component string', CodeTree, { props: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: 'img src=x onerror=alert(1)' }] } }],
+    ['Tabs `items` fallthrough component string', ProseTabs, { attrs: { items: [{ label: 'a', component: 'img src=x onerror=alert(1)' }] }, slots: { default: () => h(ProseTabsItem, { label: 'b' }, () => 'c') } }]
   ])('does not render a script or iframe from %s', async (_, component: any, options) => {
     const wrapper = await mountSuspended(component, options)
     expect(wrapper.html()).not.toMatch(/<(script|iframe)|onerror/)
