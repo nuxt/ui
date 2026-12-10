@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const themes = [
-  { name: 'forest', primary: 'emerald', neutral: 'olive' },
-  { name: 'paper', primary: 'orange', neutral: 'stone' },
-  { name: 'terminal', primary: 'green', neutral: 'slate' }
+  { name: 'forest', colors: 'emerald / olive' },
+  { name: 'paper', colors: 'orange / stone' },
+  { name: 'terminal', colors: 'black / white' }
 ]
 
 const tabs = [{ label: 'Overview' }, { label: 'Activity' }]
@@ -23,7 +23,7 @@ const notifications = ref(themes.map(() => true))
           {{ theme.name }}
         </h3>
 
-        <UBadge :label="`${theme.primary} / ${theme.neutral}`" variant="soft" size="sm" />
+        <UBadge :label="theme.colors" variant="soft" size="sm" />
       </div>
 
       <p class="text-sm">

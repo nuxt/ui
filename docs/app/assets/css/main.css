@@ -29,8 +29,8 @@
 
 @plugin "@nuxt/ui/colors" {
   name: terminal;
-  primary: green;
-  neutral: slate;
+  primary: neutral black white;
+  neutral: neutral;
 }
 
 @layer base {
@@ -61,9 +61,14 @@
 
   [data-theme='terminal'] {
     --ui-radius: 0;
+    --ui-bg-default: white;
     --font-sans: 'Geist Mono', monospace;
 
     font-family: var(--font-sans);
+
+    @variant dark {
+      --ui-bg-default: black;
+    }
   }
 }
 
