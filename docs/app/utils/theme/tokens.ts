@@ -5,7 +5,7 @@ const withoutAliases = (tokens: Record<string, string>) => Object.fromEntries(Ob
 
 // The semantic token defaults the docs render on, the library's own
 // (src/runtime/css/base.css) minus the --ui-<alias> tokens the colors plugin
-// generates. Restated whole into the .light/.dark blocks whenever a mode
+// generates. Restated whole into the :root/.dark blocks whenever a mode
 // carries an override, so they are the engine's LIBRARY_TOKEN_DEFAULTS, the
 // table the export diffs against, and the page can't diverge from the export.
 export const cssVariableDefaults = {
