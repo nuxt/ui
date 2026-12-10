@@ -211,21 +211,33 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   const indent = (block: string[]) => block.map(line => line ? `  ${line}` : line)
   const darkLines = declarations(dark)
 
-  // Everything goes in `@layer base`, so a utility still wins, and so does a
-  // theme on `<html>` over the app's own variables. A theme is one rule whose
-  // dark shades follow the app's `dark` variant.
-  const rules = theme
-    ? [[`${theme} {`, ...join([bodyLines, rootLines, declarations(light), darkLines.length ? ['  @variant dark {', ...indent(darkLines), '  }'] : []]), '}']]
-    : [
-        htmlLines.length ? ['html {', ...htmlLines, '}'] : [],
-        bodyLines.length ? ['body {', ...bodyLines, '}'] : [],
-        rootLines.length || Object.keys(light).length ? [':root {', ...join([rootLines, declarations(light)]), '}'] : [],
-        darkLines.length ? ['.dark {', ...darkLines, '}'] : []
-      ]
-
-  const body = join(rules)
-  if (body.length) {
-    lines.push('', '@layer base {', ...indent(body), '}')
+  if (theme) {
+    // The element's own styles ride `@layer base`, so a utility on it still
+    // wins. The variables stay unlayered like the page's, so an override like
+    // a gray alias's role beats the roles the plugin writes. Their dark
+    // shades follow the app's `dark` variant.
+    lines.push('', '@layer base {', `  ${theme} {`, ...indent(bodyLines), '  }', '}')
+    const variables = join([rootLines, declarations(light), darkLines.length ? ['  @variant dark {', ...indent(darkLines), '  }'] : []])
+    if (variables.length) {
+      lines.push('', `${theme} {`, ...variables, '}')
+    }
+  } else {
+    // The element rules ride `@layer base` so utilities keep winning. The
+    // variables stay unlayered, after the plugin's own rules, so an override
+    // like a gray alias's role still beats the roles the plugin writes.
+    const elements = join([
+      htmlLines.length ? ['html {', ...htmlLines, '}'] : [],
+      bodyLines.length ? ['body {', ...bodyLines, '}'] : []
+    ])
+    if (elements.length) {
+      lines.push('', '@layer base {', ...indent(elements), '}')
+    }
+    if (rootLines.length || Object.keys(light).length) {
+      lines.push('', ':root {', ...join([rootLines, declarations(light)]), '}')
+    }
+    if (darkLines.length) {
+      lines.push('', '.dark {', ...darkLines, '}')
+    }
   }
 
   return lines.join('\n')
