@@ -49,8 +49,20 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
 
   // Palettes are global, so a theme's own ones take its name: two themes made
   // from the same preset, or from colors picked by hand (`custom-primary`),
-  // would otherwise overwrite each other's shades
-  const palette = (value: string) => theme && doc.palettes?.[value] && value !== name && !value.startsWith(`${name}-`) ? `${name}-${value}` : value
+  // would otherwise overwrite each other's shades. One already named after the
+  // theme keeps its name, unless that would merge it with another.
+  const palette = (value: string) => {
+    if (!theme || !doc.palettes?.[value] || value === name) return value
+    const named = value.startsWith(`${name}-`) && !doc.palettes[value.slice(name!.length + 1)]
+    return named ? value : `${name}-${value}`
+  }
+  // Token values that read a renamed palette read the new name
+  const renamed = Object.keys(doc.palettes || {}).filter(key => palette(key) !== key)
+  const repoint = (tokens: Record<string, string>) => {
+    if (!renamed.length) return tokens
+    const re = new RegExp(`--color-(${renamed.map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})-(\\d+)\\b`, 'g')
+    return Object.fromEntries(Object.entries(tokens).map(([key, value]) => [key, String(value).replace(re, (_, key: string, shade: string) => `--color-${palette(key)}-${shade}`)]))
+  }
 
   // Semantic token shades behind the style choices.
   const style = styleTokens(doc.style || {})
@@ -60,8 +72,8 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   // Style expansion, chart series and explicit token overrides merge, explicit
   // last like the page's own style tags, and so a round-tripped doc collapses
   // instead of printing every variable twice.
-  const light: Record<string, string> = withOverlayBorders({ ...style.light, ...extras.light, ...doc.tokens?.light })
-  const dark: Record<string, string> = withOverlayBorders({ ...style.dark, ...extras.dark, ...doc.tokens?.dark })
+  const light: Record<string, string> = repoint(withOverlayBorders({ ...style.light, ...extras.light, ...doc.tokens?.light }))
+  const dark: Record<string, string> = repoint(withOverlayBorders({ ...style.dark, ...extras.dark, ...doc.tokens?.dark }))
 
   // An alias pinned to other shades of its own palette goes on its plugin line,
   // `primary: neutral 900 200`, instead of a variable
