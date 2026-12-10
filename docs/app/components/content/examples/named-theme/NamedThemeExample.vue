@@ -1,35 +1,53 @@
 <script setup lang="ts">
 const themes = [
-  { name: 'forest', title: 'Forest', description: 'Rounded, on green and olive.' },
-  { name: 'paper', title: 'Paper', description: 'A serif on a cream page.' },
-  { name: 'terminal', title: 'Terminal', description: 'Monospace and square.' }
+  { name: 'forest', primary: 'emerald', neutral: 'olive' },
+  { name: 'paper', primary: 'orange', neutral: 'stone' },
+  { name: 'terminal', primary: 'green', neutral: 'slate' }
 ]
+
+const tabs = [{ label: 'Overview' }, { label: 'Activity' }]
+
+const notifications = ref(themes.map(() => true))
 </script>
 
 <template>
   <div class="grid gap-4 sm:grid-cols-3">
-    <UCard
-      v-for="theme in themes"
+    <section
+      v-for="(theme, index) in themes"
       :key="theme.name"
       :data-theme="theme.name"
-      :title="theme.title"
-      :description="theme.description"
+      class="flex flex-col gap-4 rounded-xl border border-default bg-default p-4 text-default"
     >
-      <div class="flex flex-col gap-4">
-        <UInput placeholder="you@example.com" icon="i-lucide-mail" />
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-lg font-semibold text-strong capitalize">
+          {{ theme.name }}
+        </h3>
 
-        <USwitch label="Email me updates" default-value />
-
-        <div class="flex flex-wrap items-center gap-2">
-          <UButton label="Join" />
-          <UButton label="Later" color="neutral" variant="soft" />
-          <UBadge label="New" variant="subtle" />
-        </div>
-
-        <div v-if="theme.name === 'paper'" data-theme="terminal" class="p-3 rounded-md bg-tint text-sm">
-          $ npm i @nuxt/ui
-        </div>
+        <UBadge :label="`${theme.primary} / ${theme.neutral}`" variant="soft" size="sm" />
       </div>
-    </UCard>
+
+      <p class="text-sm">
+        The quick brown fox. <span class="text-muted">Muted text</span> and <span class="text-primary">primary text</span>.
+      </p>
+
+      <UTabs :items="tabs" :content="false" size="xs" />
+
+      <div class="flex flex-wrap gap-2">
+        <UButton label="Primary" size="sm" />
+        <UButton label="Outline" variant="outline" size="sm" />
+        <UButton label="Soft" color="neutral" variant="soft" size="sm" />
+      </div>
+
+      <UInput placeholder="Search..." icon="i-lucide-search" size="sm" class="w-full" />
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <USwitch v-model="notifications[index]" label="Notifications" size="sm" />
+        <UCheckbox label="Remember me" size="sm" />
+      </div>
+
+      <USlider :default-value="60" size="sm" />
+
+      <UAlert title="Themes follow the color mode." icon="i-lucide-info" color="primary" variant="subtle" />
+    </section>
   </div>
 </template>
