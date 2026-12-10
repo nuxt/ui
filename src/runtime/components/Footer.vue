@@ -17,9 +17,9 @@ export interface FooterProps {
 }
 
 export interface FooterSlots {
-  left?(props?: {}): VNode[]
+  start?(props?: {}): VNode[]
   default?(props?: {}): VNode[]
-  right?(props?: {}): VNode[]
+  end?(props?: {}): VNode[]
   top?(props?: {}): VNode[]
   bottom?(props?: {}): VNode[]
 }
@@ -52,16 +52,16 @@ const ui = computed(() => tv(theme, overrides.value)())
     </div>
 
     <UContainer data-slot="footer-container" :class="ui.container({ class: props.ui?.container })">
-      <div data-slot="footer-right" :class="ui.right({ class: props.ui?.right })">
-        <slot name="right" />
+      <div data-slot="footer-end" :class="ui.end({ class: props.ui?.end })">
+        <slot name="end" />
       </div>
 
       <div data-slot="footer-center" :class="ui.center({ class: props.ui?.center })">
         <slot />
       </div>
 
-      <div data-slot="footer-left" :class="ui.left({ class: props.ui?.left })">
-        <slot name="left" />
+      <div data-slot="footer-start" :class="ui.start({ class: props.ui?.start })">
+        <slot name="start" />
       </div>
     </UContainer>
 

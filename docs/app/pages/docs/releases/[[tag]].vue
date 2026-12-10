@@ -119,7 +119,7 @@ if (import.meta.server) {
       </template>
     </UPageBody>
 
-    <template v-if="notes?.meta?.toc?.links?.length" #right>
+    <template v-if="notes?.meta?.toc?.links?.length" #end>
       <UContentToc :links="notes.meta.toc.links" class="z-2" highlight highlight-variant="circuit" />
     </template>
   </UPage>

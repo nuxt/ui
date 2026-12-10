@@ -5,9 +5,9 @@ export default defineTheme({
   slots: {
     root: 'relative z-50 w-full transition-colors bg-accent text-accent-contrast',
     container: 'flex items-center justify-between gap-3 h-12',
-    left: 'hidden lg:flex-1 lg:flex lg:items-center',
+    start: 'hidden lg:flex-1 lg:flex lg:items-center',
     center: 'flex items-center gap-1.5 min-w-0',
-    right: 'lg:flex-1 flex items-center justify-end',
+    end: 'lg:flex-1 flex items-center justify-end',
     icon: 'size-4 shrink-0 text-accent-contrast pointer-events-none',
     title: 'text-sm text-accent-contrast font-medium truncate',
     actions: 'flex gap-1.5 shrink-0 isolate',

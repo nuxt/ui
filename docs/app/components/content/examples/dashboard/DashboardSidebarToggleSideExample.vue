@@ -18,7 +18,7 @@ const items: NavigationMenuItem[] = [{
   <UDashboardGroup>
     <UDashboardSidebar
       open
-      toggle-side="right"
+      toggle-side="end"
     >
       <template #header>
         <Logo class="h-5 w-auto" />

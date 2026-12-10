@@ -30,9 +30,9 @@ export interface DashboardNavbarProps {
   toggle?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
    * The side to render the toggle button on.
-   * @defaultValue 'left'
+   * @defaultValue 'start'
    */
-  toggleSide?: 'left' | 'right'
+  toggleSide?: 'start' | 'end'
   class?: any
   ui?: DashboardNavbar['slots']
 }
@@ -43,9 +43,9 @@ export interface DashboardNavbarSlots {
   title?(props?: {}): VNode[]
   leading?(props: DashboardNavbarSlotsProps & { ui: DashboardNavbar['ui'] }): VNode[]
   trailing?(props: DashboardNavbarSlotsProps & { ui: DashboardNavbar['ui'] }): VNode[]
-  left?(props: DashboardNavbarSlotsProps): VNode[]
+  start?(props: DashboardNavbarSlotsProps): VNode[]
   default?(props: DashboardNavbarSlotsProps): VNode[]
-  right?(props: DashboardNavbarSlotsProps): VNode[]
+  end?(props: DashboardNavbarSlotsProps): VNode[]
   toggle?(props: DashboardNavbarSlotsProps & { ui: DashboardNavbar['ui'] }): VNode[]
 }
 </script>
@@ -65,7 +65,7 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<DashboardNavbarProps>(), {
   toggle: true,
-  toggleSide: 'left'
+  toggleSide: 'start'
 })
 const slots = defineSlots<DashboardNavbarSlots>()
 
@@ -97,10 +97,10 @@ const ui = computed(() => tv(theme, overrides.value)())
   </DefineToggleTemplate>
 
   <Primitive :as="as.root" data-slot="dashboard-navbar" v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div data-slot="dashboard-navbar-left" :class="ui.left({ class: props.ui?.left })">
-      <ReuseToggleTemplate v-if="props.toggleSide === 'left'" />
+    <div data-slot="dashboard-navbar-start" :class="ui.start({ class: props.ui?.start })">
+      <ReuseToggleTemplate v-if="props.toggleSide === 'start'" />
 
-      <slot name="left" v-bind="dashboardContext">
+      <slot name="start" v-bind="dashboardContext">
         <slot name="leading" v-bind="{ ...dashboardContext, ui }">
           <UIcon v-if="props.icon" :name="props.icon" data-slot="dashboard-navbar-icon" :class="ui.icon({ class: props.ui?.icon })" />
         </slot>
@@ -119,10 +119,10 @@ const ui = computed(() => tv(theme, overrides.value)())
       <slot v-bind="dashboardContext" />
     </div>
 
-    <div data-slot="dashboard-navbar-right" :class="ui.right({ class: props.ui?.right })">
-      <slot name="right" v-bind="dashboardContext" />
+    <div data-slot="dashboard-navbar-end" :class="ui.end({ class: props.ui?.end })">
+      <slot name="end" v-bind="dashboardContext" />
 
-      <ReuseToggleTemplate v-if="props.toggleSide === 'right'" />
+      <ReuseToggleTemplate v-if="props.toggleSide === 'end'" />
     </div>
   </Primitive>
 </template>

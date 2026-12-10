@@ -18,11 +18,11 @@ UApp
 ├── UMain
 │   └── NuxtLayout (docs)
 │       └── UPage
-│           ├── #left → UPageAside → UContentNavigation
+│           ├── #start → UPageAside → UContentNavigation
 │           └── NuxtPage
 │               ├── UPageHeader
 │               ├── UPageBody → ContentRenderer + UContentSurround
-│               └── #right → UContentToc
+│               └── #end → UContentToc
 └── UFooter
 ```
 
@@ -54,7 +54,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
       <UNavigationMenu :items="items" />
 
-      <template #right>
+      <template #end>
         <UContentSearchButton />
         <UColorModeButton />
       </template>
@@ -84,7 +84,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 <template>
   <UPage>
-    <template #left>
+    <template #start>
       <UPageAside>
         <UContentNavigation :navigation="navigation" />
       </UPageAside>
@@ -124,7 +124,7 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
       <UContentSurround :surround="surround" />
     </UPageBody>
 
-    <template #right>
+    <template #end>
       <UContentToc :links="page.body.toc.links" />
     </template>
   </UPage>
@@ -143,7 +143,7 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 
 ## Key components
 
-- `UPage` — multi-column grid with `#left`, `#default`, `#right` slots
+- `UPage` — multi-column grid with `#start`, `#default`, `#end` slots
 - `UPageAside` — sticky sidebar wrapper (visible from `lg` breakpoint)
 - `UContentNavigation` — sidebar navigation tree from Nuxt Content
 - `UContentToc` — table of contents from page headings

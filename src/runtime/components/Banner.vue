@@ -172,7 +172,7 @@ function onClose() {
     </ULink>
 
     <UContainer data-slot="banner-container" :class="ui.container({ class: props.ui?.container })">
-      <div data-slot="banner-left" :class="ui.left({ class: props.ui?.left })" />
+      <div data-slot="banner-start" :class="ui.start({ class: props.ui?.start })" />
 
       <div data-slot="banner-center" :class="ui.center({ class: props.ui?.center })">
         <slot name="leading" :ui="ui">
@@ -192,7 +192,7 @@ function onClose() {
         </div>
       </div>
 
-      <div data-slot="banner-right" :class="ui.right({ class: props.ui?.right })">
+      <div data-slot="banner-end" :class="ui.end({ class: props.ui?.end })">
         <slot name="close" :ui="ui">
           <UButton
             v-if="props.close"

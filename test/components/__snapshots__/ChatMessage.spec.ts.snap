@@ -314,7 +314,7 @@ exports[`ChatMessage > renders with role assistant correctly 1`] = `
 </article>"
 `;
 
-exports[`ChatMessage > renders with side right correctly 1`] = `
+exports[`ChatMessage > renders with side end correctly 1`] = `
 "<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
   <!--v-if-->
   <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">

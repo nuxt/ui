@@ -28,7 +28,7 @@ describe('DashboardSidebar', () => {
     [
     // Props
       ['with id', { props: { id: 'test' } }],
-      ['with side right', { props: { side: 'right' as const } }],
+      ['with side end', { props: { side: 'end' as const } }],
       ['with minSize', { props: { minSize: 10 } }],
       ['with maxSize', { props: { maxSize: 100 } }],
       ['with defaultSize', { props: { defaultSize: 50 } }],
@@ -40,7 +40,7 @@ describe('DashboardSidebar', () => {
       ['with mode drawer', { props: { open: true, mode: 'drawer' as const, menu: { portal: false } } }],
       ['without toggle', { props: { toggle: false, menu: { portal: false } } }],
       ['with toggle', { props: { toggle: { color: 'primary' as const, variant: 'solid' as const }, menu: { portal: false } } }],
-      ['with toggleSide', { props: { open: true, toggleSide: 'right' as const, menu: { portal: false } } }],
+      ['with toggleSide', { props: { open: true, toggleSide: 'end' as const, menu: { portal: false } } }],
       ['with class', { props: { class: 'border-none' } }],
       ['with ui', { props: { ui: { body: 'py-4' } } }],
       // Slots

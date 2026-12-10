@@ -190,7 +190,7 @@ export default defineAppConfig({
   <!-- The pane is the scroll container, so the header and asides stick to it. -->
   <div class="h-full overflow-y-auto bg-default">
     <UHeader :toggle="false" class="rounded-t-[inherit]" :ui="{ center: 'flex-1' }">
-      <template #left>
+      <template #start>
         <div class="flex items-center gap-1.5">
           <UIcon :name="studioIcons.bookOpen" class="size-6 text-primary shrink-0" />
           <span class="text-xl font-heading font-(--ui-font-weight-heading,--theme(--font-weight-bold)) text-strong">Docs</span>
@@ -214,7 +214,7 @@ export default defineAppConfig({
         </template>
       </UButton>
 
-      <template #right>
+      <template #end>
         <!-- Static: the studio toolbar owns color mode. -->
         <UButton color="neutral" variant="ghost" aria-label="Color mode">
           <template #leading="{ ui }">
@@ -228,7 +228,7 @@ export default defineAppConfig({
 
     <UContainer>
       <UPage>
-        <template #left>
+        <template #start>
           <UPageAside>
             <UContentNavigation highlight :navigation="navLinks" />
           </UPageAside>
@@ -249,7 +249,7 @@ export default defineAppConfig({
             <UContentSurround :surround="surround" />
           </UPageBody>
 
-          <template #right>
+          <template #end>
             <div class="hidden lg:flex flex-col gap-6 self-start sticky top-(--ui-header-height) py-8">
               <div>
                 <p class="text-sm font-semibold text-strong mb-1.5">
@@ -290,13 +290,13 @@ export default defineAppConfig({
     </UContainer>
 
     <UFooter class="border-t border-default">
-      <template #left>
+      <template #start>
         <p class="text-sm text-muted">
           Built with Nuxt UI • © 2026
         </p>
       </template>
 
-      <template #right>
+      <template #end>
         <UButton icon="i-simple-icons-discord" aria-label="Discord" color="neutral" variant="ghost" />
         <UButton icon="i-simple-icons-x" aria-label="X" color="neutral" variant="ghost" />
         <UButton icon="i-simple-icons-github" aria-label="GitHub" color="neutral" variant="ghost" />

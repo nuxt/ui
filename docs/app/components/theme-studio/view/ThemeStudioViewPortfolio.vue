@@ -370,12 +370,12 @@ onUnmounted(() => clearTimeout(appearTimeout))
         </UTabs>
       </UPageSection>
 
-      <UFooter class="z-10 bg-default" :ui="{ left: 'text-muted text-xs' }">
-        <template #left>
+      <UFooter class="z-10 bg-default" :ui="{ start: 'text-muted text-xs' }">
+        <template #start>
           Built with Nuxt UI • © 2026
         </template>
 
-        <template #right>
+        <template #end>
           <UButton
             v-for="(link, index) of socialLinks"
             :key="index"

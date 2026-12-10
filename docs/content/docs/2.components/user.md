@@ -90,17 +90,17 @@ items:
     - error
     - neutral
   chip.position:
-    - top-left
-    - top-right
-    - bottom-left
-    - bottom-right
+    - top-start
+    - top-end
+    - bottom-start
+    - bottom-end
 props:
   name: 'John Doe'
   description: 'Software Engineer'
   avatar.src: 'https://i.pravatar.cc/150?u=john-doe'
   chip:
     color: 'primary'
-    position: top-right
+    position: top-end
 ---
 ::
 

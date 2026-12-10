@@ -18,7 +18,7 @@ const items: NavigationMenuItem[] = [{
 
 <template>
   <UFooter>
-    <template #left>
+    <template #start>
       <p class="text-muted text-sm">
         Copyright © {{ new Date().getFullYear() }}
       </p>
@@ -26,7 +26,7 @@ const items: NavigationMenuItem[] = [{
 
     <UNavigationMenu :items="items" variant="link" />
 
-    <template #right>
+    <template #end>
       <UButton
         icon="i-simple-icons-discord"
         color="neutral"

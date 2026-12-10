@@ -30,8 +30,8 @@ defineShortcuts({
   <UDashboardNavbar
     :title="title"
     :ui="{
-      left: 'shrink-0',
-      right: 'shrink overflow-x-auto py-2'
+      start: 'shrink-0',
+      end: 'shrink overflow-x-auto py-2'
     }"
     class="absolute top-0 inset-x-0 z-5 bg-default"
   >
@@ -76,7 +76,7 @@ defineShortcuts({
       </slot>
     </template>
 
-    <template #right>
+    <template #end>
       <slot />
     </template>
   </UDashboardNavbar>

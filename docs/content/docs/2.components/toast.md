@@ -233,7 +233,7 @@ Change the `toaster.position` prop on the [App](/docs/components/app#props) comp
 
 ```vue [app.vue]
 <script setup lang="ts">
-const toaster = { position: 'bottom-right' }
+const toaster = { position: 'bottom-end' }
 </script>
 
 <template>

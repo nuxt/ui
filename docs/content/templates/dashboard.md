@@ -1237,12 +1237,12 @@ const period = ref<Period>('daily')
 <template>
   <UDashboardPanel id="home">
     <template #header>
-      <UDashboardNavbar title="Home" :ui="{ right: 'gap-3' }">
+      <UDashboardNavbar title="Home" :ui="{ end: 'gap-3' }">
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
 
-        <template #right>
+        <template #end>
           <UDropdownMenu :items="items">
             <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
           </UDropdownMenu>
@@ -1250,7 +1250,7 @@ const period = ref<Period>('daily')
       </UDashboardNavbar>
 
       <UDashboardToolbar>
-        <template #left>
+        <template #start>
           <HomeDateRangePicker v-model="range" class="-ms-1" />
 
           <HomePeriodSelect v-model="period" :range="range" />
@@ -1780,7 +1780,7 @@ const pagination = ref({
           <UDashboardSidebarCollapse />
         </template>
 
-        <template #right>
+        <template #end>
           <CustomersAddModal />
         </template>
       </UDashboardNavbar>
@@ -2279,7 +2279,7 @@ function onSubmit() {
         />
       </template>
 
-      <template #right>
+      <template #end>
         <UTooltip text="Archive">
           <UButton
             icon="i-lucide-inbox"
@@ -2463,7 +2463,7 @@ const isMobile = breakpoints.smaller('lg')
         <UBadge :label="filteredMails.length" variant="subtle" />
       </template>
 
-      <template #right>
+      <template #end>
         <UTabs
           v-model="selectedTab"
           :items="tabItems"
@@ -2760,12 +2760,12 @@ const period = ref<Period>('daily')
 <template>
   <UDashboardPanel id="home">
     <template #header>
-      <UDashboardNavbar title="Home" :ui="{ right: 'gap-3' }">
+      <UDashboardNavbar title="Home" :ui="{ end: 'gap-3' }">
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
 
-        <template #right>
+        <template #end>
           <UTooltip text="Notifications" :kbds="['n']">
             <UButton
               color="neutral"
@@ -2786,7 +2786,7 @@ const period = ref<Period>('daily')
       </UDashboardNavbar>
 
       <UDashboardToolbar>
-        <template #left>
+        <template #start>
           <HomeDateRangePicker v-model="range" class="-ms-1" />
 
           <HomePeriodSelect v-model="period" :range="range" />

@@ -3,9 +3,9 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'xl:grid xl:grid-cols-3 xl:gap-8',
-    left: 'mb-10 xl:mb-0',
+    start: 'mb-10 xl:mb-0',
     center: 'flex flex-col lg:grid grid-flow-col auto-cols-fr gap-8 xl:col-span-2',
-    right: 'mt-10 xl:mt-0',
+    end: 'mt-10 xl:mt-0',
     label: 'text-sm font-semibold',
     list: 'mt-6 space-y-4',
     item: 'relative',

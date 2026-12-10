@@ -10,7 +10,7 @@ type Toaster = ComponentConfig<typeof theme, AppConfig, 'toaster'>
 export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager'> {
   /**
    * The position on the screen to display the toasts.
-   * @defaultValue 'bottom-right'
+   * @defaultValue 'bottom-end'
    */
   position?: Toaster['variants']['position']
   /**
@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
 })
 
 const { toasts, remove } = useToast()
-const { t } = useLocale()
+const { t, dir } = useLocale()
 const overrides = useComponentOverrides((ui: Toaster['AppConfig']['ui']) => ui.toaster)
 
 provide(toastMaxInjectionKey, toRef(() => props.max))
@@ -102,16 +102,13 @@ const swipeDirection = computed(() => {
   switch (props.position) {
     case 'top-center':
       return 'up'
-    case 'top-right':
-    case 'bottom-right':
-      return 'right'
     case 'bottom-center':
       return 'down'
-    case 'top-left':
-    case 'bottom-left':
-      return 'left'
+    case 'top-start':
+    case 'bottom-start':
+      return dir.value === 'rtl' ? 'right' : 'left'
   }
-  return 'right'
+  return dir.value === 'rtl' ? 'left' : 'right'
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -217,6 +214,7 @@ const positions = computed(() => {
         :label="t('toaster.viewport')"
         :data-expanded="expanded"
         data-slot="toaster-viewport"
+        :dir="dir"
         :class="ui.viewport({ class: [props.ui?.viewport, props.class] })"
         :style="{
           '--scale-factor': '0.05',

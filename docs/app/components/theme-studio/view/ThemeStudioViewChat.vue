@@ -224,7 +224,7 @@ const ui = {
               </UDropdownMenu>
             </template>
 
-            <template #right>
+            <template #end>
               <UTooltip text="Share chat">
                 <UButton :icon="studioIcons.share" color="neutral" variant="ghost" square aria-label="Share chat" />
               </UTooltip>

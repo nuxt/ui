@@ -22,10 +22,10 @@ export default defineTheme({
       '4xl': { base: 'h-3.25 min-w-3.25 text-[0.8125rem]' }
     },
     position: {
-      'top-right': { base: 'top-0 right-0' },
-      'bottom-right': { base: 'bottom-0 right-0' },
-      'top-left': { base: 'top-0 left-0' },
-      'bottom-left': { base: 'bottom-0 left-0' }
+      'top-end': { base: 'top-0 inset-e-0' },
+      'bottom-end': { base: 'bottom-0 inset-e-0' },
+      'top-start': { base: 'top-0 inset-s-0' },
+      'bottom-start': { base: 'bottom-0 inset-s-0' }
     },
     inset: {
       false: ''
@@ -35,25 +35,25 @@ export default defineTheme({
     }
   },
   compoundVariants: [{
-    position: 'top-right',
+    position: 'top-end',
     inset: false,
-    class: { base: '-translate-y-1/2 translate-x-1/2 transform' }
+    class: { base: '-translate-y-1/2 translate-x-1/2 rtl:-translate-x-1/2' }
   }, {
-    position: 'bottom-right',
+    position: 'bottom-end',
     inset: false,
-    class: { base: 'translate-1/2 transform' }
+    class: { base: 'translate-1/2 rtl:-translate-x-1/2' }
   }, {
-    position: 'top-left',
+    position: 'top-start',
     inset: false,
-    class: { base: '-translate-1/2 transform' }
+    class: { base: '-translate-1/2 rtl:translate-x-1/2' }
   }, {
-    position: 'bottom-left',
+    position: 'bottom-start',
     inset: false,
-    class: { base: 'translate-y-1/2 -translate-x-1/2 transform' }
+    class: { base: 'translate-y-1/2 -translate-x-1/2 rtl:translate-x-1/2' }
   }],
   defaultVariants: {
     size: 'md',
     color: 'primary',
-    position: 'top-right'
+    position: 'top-end'
   }
 })

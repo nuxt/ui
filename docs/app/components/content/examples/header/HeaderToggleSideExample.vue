@@ -27,14 +27,14 @@ const items = computed<NavigationMenuItem[]>(() => [{
 </script>
 
 <template>
-  <UHeader toggle-side="left">
+  <UHeader toggle-side="start">
     <template #title>
       <Logo class="h-6 w-auto" />
     </template>
 
     <UNavigationMenu :items="items" />
 
-    <template #right>
+    <template #end>
       <UColorModeButton />
 
       <UTooltip text="Open on GitHub" :kbds="['meta', 'G']">

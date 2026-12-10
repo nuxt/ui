@@ -120,7 +120,7 @@ describe('useResizable', () => {
 
   describe('mouse drag', () => {
     it('starts dragging, resizes as a percentage, then stops on mouseup', () => {
-      const r = useResizable('drag', { persistent: false, unit: '%', side: 'left', minSize: 0, maxSize: 100 })
+      const r = useResizable('drag', { persistent: false, unit: '%', side: 'start', minSize: 0, maxSize: 100 })
       r.el.value = mockEl(100, 200)
 
       r.onMouseDown(mouseEvent(0))
@@ -135,7 +135,7 @@ describe('useResizable', () => {
     })
 
     it('clamps the size to maxSize', () => {
-      const r = useResizable('clamp', { persistent: false, unit: '%', side: 'left', minSize: 10, maxSize: 60 })
+      const r = useResizable('clamp', { persistent: false, unit: '%', side: 'start', minSize: 10, maxSize: 60 })
       r.el.value = mockEl(100, 200)
 
       r.onMouseDown(mouseEvent(0))

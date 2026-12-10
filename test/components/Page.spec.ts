@@ -9,20 +9,20 @@ describe('Page', () => {
     // Props
     ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'lg:gap-4' } }],
-    ['with ui', { props: { ui: { right: 'order-last lg:order-first' } } }],
+    ['with ui', { props: { ui: { end: 'order-last lg:order-first' } } }],
     // Slots
     ['with default slot', { slots: { default: () => 'Default slot' as any } }],
-    ['with left slot', { slots: { left: () => 'Left slot' as any } }],
-    ['with right slot', { slots: { right: () => 'Right slot' as any } }],
-    ['with all slots', { slots: { left: () => 'Left slot' as any, right: () => 'Right slot' as any, default: () => 'Default slot' as any } }]
+    ['with start slot', { slots: { start: () => 'Start slot' as any } }],
+    ['with end slot', { slots: { end: () => 'End slot' as any } }],
+    ['with all slots', { slots: { start: () => 'Start slot' as any, end: () => 'End slot' as any, default: () => 'Default slot' as any } }]
   ])
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Page, {
       slots: {
         default: () => 'Default slot',
-        left: () => 'Left slot',
-        right: () => 'Right slot'
+        start: () => 'Start slot',
+        end: () => 'End slot'
       }
     })
 
