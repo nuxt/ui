@@ -60,7 +60,7 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   const renamed = Object.keys(doc.palettes || {}).filter(key => palette(key) !== key)
   const repoint = (tokens: Record<string, string>) => {
     if (!renamed.length) return tokens
-    const re = new RegExp(`--color-(${renamed.map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})-(\\d+)\\b`, 'g')
+    const re = new RegExp(`--color-(${renamed.map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})-(\\d+)(?![\\w-])`, 'g')
     return Object.fromEntries(Object.entries(tokens).map(([key, value]) => [key, String(value).replace(re, (_, key: string, shade: string) => `--color-${palette(key)}-${shade}`)]))
   }
 
