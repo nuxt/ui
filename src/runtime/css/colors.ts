@@ -19,7 +19,7 @@ const reserved = ['inherit', 'current', 'transparent', 'highlight', 'layer']
 // An element that sets a theme, the color mode's own `light` and `dark` left out. `base.css`
 // resolves the aliases and the surface tokens again on it, in light then dark mode.
 const themed = '[data-theme]:not([data-theme="light"], [data-theme="dark"])'
-const themedDark = '.dark [data-theme]:not(.light, [data-theme="light"], [data-theme="dark"])'
+const themedDark = '.dark [data-theme]:not([data-theme="light"], [data-theme="dark"])'
 
 let tokenNames: Set<string> | undefined
 
@@ -336,12 +336,12 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
   // The root block's rules also reach a theme that leaves a color as it is, at zero
   // specificity so a theme's own rule wins whatever the order
   if (Object.keys(roles).length) {
-    addBase({ [themeSelector ?? `:root, :host, .light, .dark, :where(${themed})`]: roles })
+    addBase({ [themeSelector ?? `:root, :host, .dark, :where(${themed})`]: roles })
   }
   // After the palettes, dark mode last so it wins on a dark root
   if (Object.keys(light).length) {
-    addBase({ [themeSelector ?? `:root, :host, .light, :where(${themed})`]: light })
-    addBase({ [themeSelector ? `${themeSelector}:where(.dark, .dark *:not(.light))` : `.dark, :where(${themedDark})`]: dark })
+    addBase({ [themeSelector ?? `:root, :host, :where(${themed})`]: light })
+    addBase({ [themeSelector ? `${themeSelector}:where(.dark, .dark *)` : `.dark, :where(${themedDark})`]: dark })
   }
 }, (options) => {
   // A theme adds no color

@@ -142,9 +142,7 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   }
 
   // `rem` reads the root, so the text size can only change for the whole page
-  if (!theme && doc.fontSize !== undefined && doc.fontSize !== THEME_DEFAULTS.fontSize) {
-    lines.push('', '@layer base {', '  html {', `    font-size: ${doc.fontSize}px;`, '  }', '}')
-  }
+  const htmlLines = !theme && doc.fontSize !== undefined && doc.fontSize !== THEME_DEFAULTS.fontSize ? [`  font-size: ${doc.fontSize}px;`] : []
 
   // Case, tracking and leading are inherited properties with no Nuxt UI
   // variable. These element rules ride `@layer base`: unlayered CSS outranks
@@ -167,9 +165,6 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   else if (theme) bodyLines.push('  letter-spacing: normal;')
   if (doc.font?.lineHeight !== undefined) bodyLines.push(`  line-height: ${doc.font.lineHeight};`)
   else if (theme) bodyLines.push('  line-height: 1.5;')
-  if (bodyLines.length && !theme) {
-    lines.push('', '@layer base {', '  body {', ...bodyLines.map(line => `  ${line}`), '  }', '}')
-  }
 
   const rootLines: string[] = theme ? [...themeLines] : []
   // `initial` drops a weight the page set, so the library's own steps apply
@@ -184,19 +179,11 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   if (smLines.length) {
     rootLines.push(...(rootLines.length ? [''] : []), '  @variant sm {', ...smLines, '  }')
   }
-  // The variables go in `@layer base` like the rest, so a `data-theme` on
-  // `<html>` or a `.light` element still beats them, and so does a utility
-  const variableRules: string[][] = []
-  // A theme's own rule takes these too: same selector, one block
-  if (rootLines.length && !theme) {
-    variableRules.push([':root {', ...rootLines, '}'])
-  }
-
-  // `:root, .light` matches `<html class="dark">` too and lands after the
-  // library's `.dark` block, so a light-only override would win in dark mode.
-  // A theme's `[data-theme]` rule outranks the library's dark one the same way.
-  // Restate the library's dark value so the `.dark` block wins it back, or
-  // `initial` for a token the library leaves unset, like a color's text.
+  // `:root` matches `<html class="dark">` too and lands after the library's
+  // dark rule, so a light-only override would win in dark mode. A theme's
+  // `[data-theme]` rule outranks the library's dark one the same way. Restate
+  // the library's dark value so the dark rule wins it back, or `initial` for a
+  // token the library leaves unset, like a color's text.
   for (const [key, value] of Object.entries(light)) {
     if (key in dark) continue
     const fallback = LIBRARY_TOKEN_DEFAULTS.dark[key] ?? (TOKEN_SHADE_TARGETS.some(target => target.token === key && target.follows) ? 'initial' : undefined)
@@ -205,31 +192,26 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
     }
   }
 
-  if (theme) {
-    // One rule in `@layer base`, so a utility on the element still wins. Dark
-    // mode follows the app's `dark` variant, unless the element is `.light`.
-    const blocks = [
-      bodyLines,
-      rootLines,
-      Object.entries(light).map(([key, val]) => `  ${key}: ${val};`),
-      Object.keys(dark).length ? ['  @variant dark {', '    &:not(.light) {', ...Object.entries(dark).map(([key, val]) => `      ${key}: ${val};`), '    }', '  }'] : []
-    ].filter(block => block.length)
-    const body = blocks.flatMap((block, i) => i ? ['', ...block] : block)
-    lines.push('', '@layer base {', `  ${theme} {`, ...body.map(line => line ? `  ${line}` : line), '  }', '}')
-    return lines.join('\n')
-  }
+  const declarations = (tokens: Record<string, string>) => Object.entries(tokens).map(([key, val]) => `  ${key}: ${val};`)
+  const join = (blocks: string[][]) => blocks.filter(block => block.length).flatMap((block, i) => i ? ['', ...block] : block)
+  const indent = (block: string[]) => block.map(line => line ? `  ${line}` : line)
+  const darkLines = declarations(dark)
 
-  if (Object.keys(light).length) {
-    variableRules.push([':root, .light {', ...Object.entries(light).map(([key, val]) => `  ${key}: ${val};`), '}'])
-  }
+  // Everything goes in `@layer base`, so a utility still wins, and so does a
+  // theme on `<html>` over the app's own variables. A theme is one rule whose
+  // dark shades follow the app's `dark` variant.
+  const rules = theme
+    ? [[`${theme} {`, ...join([bodyLines, rootLines, declarations(light), darkLines.length ? ['  @variant dark {', ...indent(darkLines), '  }'] : []]), '}']]
+    : [
+        htmlLines.length ? ['html {', ...htmlLines, '}'] : [],
+        bodyLines.length ? ['body {', ...bodyLines, '}'] : [],
+        rootLines.length || Object.keys(light).length ? [':root {', ...join([rootLines, declarations(light)]), '}'] : [],
+        darkLines.length ? ['.dark {', ...darkLines, '}'] : []
+      ]
 
-  if (Object.keys(dark).length) {
-    variableRules.push(['.dark {', ...Object.entries(dark).map(([key, val]) => `  ${key}: ${val};`), '}'])
-  }
-
-  if (variableRules.length) {
-    const body = variableRules.flatMap((rule, i) => i ? ['', ...rule] : rule)
-    lines.push('', '@layer base {', ...body.map(line => line ? `  ${line}` : line), '}')
+  const body = join(rules)
+  if (body.length) {
+    lines.push('', '@layer base {', ...indent(body), '}')
   }
 
   return lines.join('\n')

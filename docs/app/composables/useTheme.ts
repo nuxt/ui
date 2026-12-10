@@ -226,7 +226,7 @@ export function useTheme() {
     const parts: string[] = []
     if (Object.keys(data.light || {}).length) {
       const full = withOverlayBorders({ ...cssVariableDefaults.light, ...data.light })
-      parts.push(`.light { ${Object.entries(full).map(([k, v]) => `${k}: ${v};`).join(' ')} }`)
+      parts.push(`:root { ${Object.entries(full).map(([k, v]) => `${k}: ${v};`).join(' ')} }`)
     }
     if (Object.keys(data.dark || {}).length) {
       const full = withOverlayBorders({ ...cssVariableDefaults.dark, ...data.dark })
