@@ -152,23 +152,31 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   // `<body class="tracking-tight">` could not override the tracking. In base
   // they still beat preflight (same layer, later source order) while
   // utilities keep winning.
+  // A theme states the defaults too, or it would inherit the page's
   const bodyLines: string[] = []
-  if (doc.font?.uppercase) bodyLines.push('  text-transform: uppercase;')
-  if (doc.font?.italic) bodyLines.push('  font-style: italic;')
-  if (doc.font?.letterSpacing !== undefined) bodyLines.push(`  letter-spacing: ${doc.font.letterSpacing}em;`)
-  if (doc.font?.lineHeight !== undefined) bodyLines.push(`  line-height: ${doc.font.lineHeight};`)
   if (theme) {
     // The element takes its fonts again, like `body` does. `@layer base`, so
     // a utility like `font-mono` on it still wins.
-    bodyLines.unshift('  font-family: var(--font-sans);')
+    bodyLines.push('  font-family: var(--font-sans);', '  font-weight: var(--ui-font-weight-body, normal);')
   }
-  if (bodyLines.length) {
-    lines.push('', '@layer base {', `  ${theme ?? 'body'} {`, ...bodyLines.map(line => `  ${line}`), '  }', '}')
+  if (doc.font?.uppercase) bodyLines.push('  text-transform: uppercase;')
+  else if (theme) bodyLines.push('  text-transform: none;')
+  if (doc.font?.italic) bodyLines.push('  font-style: italic;')
+  else if (theme) bodyLines.push('  font-style: normal;')
+  if (doc.font?.letterSpacing !== undefined) bodyLines.push(`  letter-spacing: ${doc.font.letterSpacing}em;`)
+  else if (theme) bodyLines.push('  letter-spacing: normal;')
+  if (doc.font?.lineHeight !== undefined) bodyLines.push(`  line-height: ${doc.font.lineHeight};`)
+  else if (theme) bodyLines.push('  line-height: 1.5;')
+  if (bodyLines.length && !theme) {
+    lines.push('', '@layer base {', '  body {', ...bodyLines.map(line => `  ${line}`), '  }', '}')
   }
 
   const rootLines: string[] = theme ? [...themeLines] : []
+  // `initial` drops a weight the page set, so the library's own steps apply
   if (doc.font?.weights?.body !== undefined) rootLines.push(`  --ui-font-weight-body: ${doc.font.weights.body};`)
+  else if (theme) rootLines.push('  --ui-font-weight-body: initial;')
   if (doc.font?.weights?.heading !== undefined) rootLines.push(`  --ui-font-weight-heading: ${doc.font.weights.heading};`)
+  else if (theme) rootLines.push('  --ui-font-weight-heading: initial;')
   if (doc.radius !== undefined && (theme || doc.radius !== THEME_DEFAULTS.radius)) rootLines.push(`  --ui-radius: ${doc.radius}rem;`)
   else if (theme) rootLines.push(`  --ui-radius: ${THEME_DEFAULTS.radius}rem;`)
   rootLines.push(...Object.entries(extras.root).map(([key, value]) => `  ${key}: ${value};`))
@@ -176,9 +184,12 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   if (smLines.length) {
     rootLines.push(...(rootLines.length ? [''] : []), '  @variant sm {', ...smLines, '  }')
   }
-  // The theme's light rule takes these too: same selector, one block
+  // The variables go in `@layer base` like the rest, so a `data-theme` on
+  // `<html>` or a `.light` element still beats them, and so does a utility
+  const variableRules: string[][] = []
+  // A theme's own rule takes these too: same selector, one block
   if (rootLines.length && !theme) {
-    lines.push('', ':root {', ...rootLines, '}')
+    variableRules.push([':root {', ...rootLines, '}'])
   }
 
   // `:root, .light` matches `<html class="dark">` too and lands after the
@@ -195,15 +206,30 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   }
 
   if (theme) {
-    const lightLines = Object.entries(light).map(([key, val]) => `  ${key}: ${val};`)
-    lines.push('', `${theme} {`, ...rootLines, ...(rootLines.length && lightLines.length ? [''] : []), ...lightLines, '}')
-  } else if (Object.keys(light).length) {
-    lines.push('', ':root, .light {', ...Object.entries(light).map(([key, val]) => `  ${key}: ${val};`), '}')
+    // One rule in `@layer base`, so a utility on the element still wins. Dark
+    // mode follows the app's `dark` variant, unless the element is `.light`.
+    const blocks = [
+      bodyLines,
+      rootLines,
+      Object.entries(light).map(([key, val]) => `  ${key}: ${val};`),
+      Object.keys(dark).length ? ['  @variant dark {', '    &:not(.light) {', ...Object.entries(dark).map(([key, val]) => `      ${key}: ${val};`), '    }', '  }'] : []
+    ].filter(block => block.length)
+    const body = blocks.flatMap((block, i) => i ? ['', ...block] : block)
+    lines.push('', '@layer base {', `  ${theme} {`, ...body.map(line => line ? `  ${line}` : line), '  }', '}')
+    return lines.join('\n')
   }
 
-  // A theme follows the nearest `.dark` or `.light` above it, as the page does
+  if (Object.keys(light).length) {
+    variableRules.push([':root, .light {', ...Object.entries(light).map(([key, val]) => `  ${key}: ${val};`), '}'])
+  }
+
   if (Object.keys(dark).length) {
-    lines.push('', `${theme ? `${theme}:where(.dark, .dark *:not(.light))` : '.dark'} {`, ...Object.entries(dark).map(([key, val]) => `  ${key}: ${val};`), '}')
+    variableRules.push(['.dark {', ...Object.entries(dark).map(([key, val]) => `  ${key}: ${val};`), '}'])
+  }
+
+  if (variableRules.length) {
+    const body = variableRules.flatMap((rule, i) => i ? ['', ...rule] : rule)
+    lines.push('', '@layer base {', ...body.map(line => line ? `  ${line}` : line), '}')
   }
 
   return lines.join('\n')

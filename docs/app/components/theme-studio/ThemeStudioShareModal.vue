@@ -105,17 +105,14 @@ function downloadFile() {
 // change wins: a run for a framework that has moved on is dropped.
 let version = 0
 watch([open, framework, asTheme, themeName], async ([isOpen]) => {
-  if (isOpen && asTheme.value && !validName.value) {
-    return
-  }
-
   const current = ++version
   css.value = ''
   config.value = ''
   vite.value = ''
   docs.value = {}
 
-  if (!isOpen) {
+  // nothing to copy until the name is one
+  if (!isOpen || (asTheme.value && !validName.value)) {
     return
   }
 
