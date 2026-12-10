@@ -38,6 +38,8 @@ import { transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import UTabs from '../Tabs.vue'
 
+defineOptions({ inheritAttrs: false })
+
 const _props = withDefaults(defineProps<ProseTabsProps>(), {
   defaultValue: '0'
 })
@@ -113,6 +115,7 @@ onBeforeUpdate(() => rerenderCount.value++)
 
 <template>
   <UTabs
+    v-bind="$attrs"
     v-model="model"
     color="primary"
     variant="link"

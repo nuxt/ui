@@ -279,6 +279,21 @@ export function isUnsafeComponent(value: unknown): boolean {
     || (Array.isArray(component.mixins) && component.mixins.some(isUnsafeComponent))
 }
 
+/**
+ * Whether a value passed as a component through data (like `items[].component`) was built by the app:
+ * a function, a component with a `render`, `ssrRender` or `setup` function, or a VNode of one.
+ * Bindings in untrusted markdown only carry JSON, which never holds a function or a symbol.
+ */
+export function isAppComponent(value: unknown): boolean {
+  if (typeof value === 'function') return true
+  if (!value || typeof value !== 'object') return false
+
+  const component = value as Record<string, any>
+  if (component.__v_isVNode) return typeof component.type === 'symbol' || isAppComponent(component.type)
+
+  return typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function'
+}
+
 // Elements that run or load code from their content or attributes (`srcdoc`, `data`, …)
 const UNSAFE_TAGS = new Set(['script', 'style', 'iframe', 'frame', 'frameset', 'object', 'embed', 'applet', 'base', 'link', 'meta', 'noscript'])
 
