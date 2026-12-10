@@ -28,7 +28,7 @@ export default (options: Required<ModuleOptions>) => ({
       outline: 'text-highlighted bg-default ring ring-inset ring-accented',
       soft: 'text-highlighted bg-elevated/50 hover:bg-elevated focus:bg-elevated disabled:bg-elevated/50',
       subtle: 'text-highlighted bg-elevated ring ring-inset ring-accented',
-      ghost: 'text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent',
+      ghost: 'text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent',
       none: 'text-highlighted bg-transparent focus:outline-none'
     },
     color: {
