@@ -14,6 +14,54 @@
   --font-sans: 'Public Sans', sans-serif;
 }
 
+/* The named themes the theme docs render */
+@plugin "@nuxt/ui/colors" {
+  name: forest;
+  primary: emerald;
+  neutral: olive;
+}
+
+@plugin "@nuxt/ui/colors" {
+  name: paper;
+  primary: orange;
+  neutral: stone;
+}
+
+@plugin "@nuxt/ui/colors" {
+  name: terminal;
+  primary: green;
+  neutral: zinc;
+}
+
+@layer base {
+  [data-theme='forest'] {
+    --ui-radius: 0.75rem;
+    --font-sans: 'Nunito', sans-serif;
+
+    font-family: var(--font-sans);
+  }
+
+  [data-theme='paper'] {
+    --ui-radius: 0.125rem;
+    --ui-bg-default: oklch(98.5% 0.012 85);
+    --font-sans: 'Source Serif 4', serif;
+    --font-heading: 'Fraunces', serif;
+
+    font-family: var(--font-sans);
+
+    @variant dark {
+      --ui-bg-default: var(--ui-color-neutral-950);
+    }
+  }
+
+  [data-theme='terminal'] {
+    --ui-radius: 0;
+    --font-sans: 'Geist Mono', monospace;
+
+    font-family: var(--font-sans);
+  }
+}
+
 /* The docs run wider than the library's 80rem. In `base`, so the studio's
    unlayered `:root` Container wins on every page, and off /theme, where the
    slider rests on the library's value. */
