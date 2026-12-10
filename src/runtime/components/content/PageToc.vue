@@ -1,6 +1,7 @@
 <script lang="ts">
-import type { CollapsibleRootProps, CollapsibleRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { CollapsibleOptions, CollapsibleOpenChangeReason } from '@ui-sdk/vue/collapsible'
 import type { TocLink } from '@nuxt/content'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../../theme/content/page-toc'
@@ -14,7 +15,7 @@ export type PageTocLink = TocLink & {
   ui?: Partial<Pick<PageToc['slots'], 'item' | 'itemWithChildren' | 'link' | 'linkText'>>
 }
 
-export interface PageTocProps<T extends PageTocLink = PageTocLink> extends Pick<CollapsibleRootProps, 'defaultOpen' | 'open'> {
+export interface PageTocProps<T extends PageTocLink = PageTocLink> extends Pick<CollapsibleOptions, 'defaultOpen' | 'open'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'nav'
@@ -54,8 +55,11 @@ export interface PageTocProps<T extends PageTocLink = PageTocLink> extends Pick<
   ui?: PageToc['slots']
 }
 
-export type PageTocEmits = CollapsibleRootEmits & {
-  move: [id: string]
+export interface PageTocEmits {
+  'update:open': [open: boolean]
+  /** Runs when the list wants to open or close on small screens, before `update:open`. `details.reason` says why, and `details.cancel()` stops it. */
+  'openChange': [open: boolean, details: ChangeDetails<CollapsibleOpenChangeReason>]
+  'move': [id: string]
 }
 
 type SlotProps<T> = (props: { link: T }) => VNode[]
@@ -73,7 +77,7 @@ export interface PageTocSlots<T extends PageTocLink = PageTocLink> {
 
 <script setup lang="ts" generic="T extends PageTocLink">
 import { computed, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
-import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
+import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from '@ui-sdk/vue/collapsible'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRouter, useNuxtApp } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
@@ -81,6 +85,7 @@ import { useForwardProps } from '../../composables/useForwardProps'
 import { useScrollspy } from '../../composables/useScrollspy'
 import { useLocale } from '../../composables/useLocale'
 import { usePrefix } from '../../composables/usePrefix'
+import { Primitive } from '../../utils/primitive'
 import { tv } from '../../utils/tv'
 import UIcon from '../Icon.vue'
 
@@ -94,7 +99,8 @@ const slots = defineSlots<PageTocSlots<T>>()
 
 const props = useComponentProps<PageTocProps<T>>('pageToc', _props, theme)
 
-const rootProps = useForwardProps(props, ['as', 'open', 'defaultOpen'], emits)
+// Only what was set, so an `open` left out keeps the panel uncontrolled
+const collapsibleProps = useForwardProps(props, ['open', 'defaultOpen'])
 
 const { t } = useLocale()
 const router = useRouter()
@@ -301,26 +307,32 @@ onUnmounted(() => {
     </slot>
   </DefineContentTemplate>
 
-  <CollapsibleRoot v-slot="{ open }" data-slot="page-toc" v-bind="{ ...rootProps, ...$attrs }" :default-open="props.defaultOpen" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div data-slot="page-toc-container" :class="ui.container({ class: props.ui?.container })">
+  <Primitive :as="props.as" data-slot="page-toc" v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
+    <Collapsible
+      v-slot="{ state }"
+      v-bind="collapsibleProps"
+      :class="ui.collapsible({ class: props.ui?.collapsible })"
+      @update:open="emits('update:open', $event)"
+      @open-change="(open: boolean, details: ChangeDetails<CollapsibleOpenChangeReason>) => emits('openChange', open, details)"
+    >
       <div v-if="!!slots.top" data-slot="page-toc-top" :class="ui.top({ class: props.ui?.top })">
         <slot name="top" :links="props.links" />
       </div>
 
       <template v-if="props.links?.length">
-        <CollapsibleTrigger data-slot="page-toc-trigger" :class="ui.trigger({ class: [props.ui?.trigger, prefix('lg:hidden')] })">
-          <ReuseTriggerTemplate :open="open" />
+        <CollapsibleTrigger :class="ui.trigger({ class: [props.ui?.trigger, prefix('lg:hidden')] })">
+          <ReuseTriggerTemplate :open="state.open" />
         </CollapsibleTrigger>
 
-        <CollapsibleContent data-slot="page-toc-content" :class="ui.content({ class: [props.ui?.content, prefix('lg:hidden')] })">
+        <CollapsiblePanel :class="ui.panel({ class: [props.ui?.panel, prefix('lg:hidden')] })">
           <ReuseContentTemplate />
-        </CollapsibleContent>
+        </CollapsiblePanel>
 
         <p data-slot="page-toc-trigger" :class="ui.trigger({ class: [props.ui?.trigger, prefix('hidden lg:flex')] })">
-          <ReuseTriggerTemplate :open="open" />
+          <ReuseTriggerTemplate :open="state.open" />
         </p>
 
-        <div ref="contentRef" data-slot="page-toc-content" :class="ui.content({ class: [props.ui?.content, prefix('hidden lg:flex')] })" :style="listStyle">
+        <div ref="contentRef" data-slot="page-toc-panel" :class="ui.panel({ class: [props.ui?.panel, prefix('hidden lg:flex')] })" :style="listStyle">
           <ReuseContentTemplate />
         </div>
       </template>
@@ -328,6 +340,6 @@ onUnmounted(() => {
       <div v-if="!!slots.bottom" data-slot="page-toc-bottom" :class="ui.bottom({ class: props.ui?.bottom, body: !!slots.top || !!props.links?.length })">
         <slot name="bottom" :links="props.links" />
       </div>
-    </div>
-  </CollapsibleRoot>
+    </Collapsible>
+  </Primitive>
 </template>

@@ -1,5 +1,7 @@
-import { describe } from 'vitest'
-import { mockNuxtImport } from '@nuxt/test-utils/runtime'
+import { describe, it, expect } from 'vitest'
+import { axe } from 'vitest-axe'
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
 import PageToc from '../../../src/runtime/components/content/PageToc.vue'
 import { renderEach } from '../../component-render'
 import theme from '#build/ui/content/page-toc'
@@ -71,4 +73,54 @@ describe('PageToc', () => {
     ['with top slot', { props, slots: { top: () => 'Top slot' } }],
     ['with bottom slot', { props, slots: { bottom: () => 'Bottom slot' } }]
   ])
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(PageToc, { props: { ...props, defaultOpen: true } })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('opens and closes the list on a press', async () => {
+    const wrapper = await mountSuspended(PageToc, { props })
+    const trigger = wrapper.find('[data-slot="collapsible-trigger"]')
+
+    expect(wrapper.find('[data-slot="collapsible-panel"]').exists()).toBe(false)
+
+    await trigger.trigger('click')
+    await flushPromises()
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.find('[data-slot="collapsible-panel"]').findAll('a[data-slot="page-toc-link"]')).toHaveLength(7)
+
+    await trigger.trigger('click')
+    await flushPromises()
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+  })
+
+  it('reports a change with its reason, then `update:open`', async () => {
+    const wrapper = await mountSuspended(PageToc, { props })
+
+    await wrapper.find('[data-slot="collapsible-trigger"]').trigger('click')
+    await flushPromises()
+
+    const [open, details] = wrapper.emitted('openChange')![0] as [boolean, { reason: string }]
+    expect(open).toBe(true)
+    expect(details.reason).toBe('trigger-press')
+    expect(wrapper.emitted('update:open')).toEqual([[true]])
+  })
+
+  it('follows a controlled `open`', async () => {
+    const wrapper = await mountSuspended(PageToc, { props: { ...props, open: true } })
+
+    expect(wrapper.find('[data-slot="collapsible-panel"]').exists()).toBe(true)
+
+    await wrapper.setProps({ open: false })
+    await flushPromises()
+    expect(wrapper.find('[data-slot="collapsible-trigger"]').attributes('aria-expanded')).toBe('false')
+  })
+
+  it('gives the trigger slots the open state', async () => {
+    const wrapper = await mountSuspended(PageToc, { props: { ...props, defaultOpen: true }, slots: { default: ({ open }: { open: boolean }) => open ? 'Open' : 'Closed' } })
+
+    expect(wrapper.find('[data-slot="collapsible-trigger"]').text()).toBe('Open')
+  })
 })
