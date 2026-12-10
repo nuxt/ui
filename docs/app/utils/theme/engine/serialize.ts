@@ -60,7 +60,7 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   const renamed = Object.keys(doc.palettes || {}).filter(key => palette(key) !== key)
   const repoint = (tokens: Record<string, string>) => {
     if (!renamed.length) return tokens
-    const re = new RegExp(`--color-(${renamed.map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})-(\\d+)(?![\\w-])`, 'g')
+    const re = new RegExp(`(?<![\\w-])--color-(${renamed.map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})-(\\d+)(?![\\w-])`, 'g')
     return Object.fromEntries(Object.entries(tokens).map(([key, value]) => [key, String(value).replace(re, (_, key: string, shade: string) => `--color-${palette(key)}-${shade}`)]))
   }
 
@@ -145,6 +145,8 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   if (doc.font?.heading) themeLines.push(`  --font-heading: '${doc.font.heading}', var(--font-sans);`)
   else if (theme) themeLines.push('  --font-heading: var(--font-sans);')
   if (doc.font?.mono) themeLines.push(`  --font-mono: '${doc.font.mono}', monospace;`)
+  // Tailwind CSS's stack, so the theme's code doesn't take the page's mono font
+  else if (theme) themeLines.push(`  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;`)
   if (themeLines.length && !theme) {
     lines.push('', '@theme {', ...themeLines, '}')
   }
