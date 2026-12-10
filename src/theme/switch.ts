@@ -5,7 +5,7 @@ export default (options: Required<ModuleOptions>) => ({
     root: 'relative flex items-start',
     base: ['group/switch inline-flex items-center shrink-0 rounded-full border-2 border-transparent focus-visible:outline-3 data-[state=unchecked]:bg-accented', options.theme.transitions && 'transition-[background] duration-200 ease-out'],
     container: 'flex items-center',
-    thumb: 'group pointer-events-none rounded-full bg-default shadow-lg ring-0 transition-[margin,width] duration-200 ease-out motion-reduce:transition-none flex items-center justify-center',
+    thumb: 'group relative pointer-events-none rounded-full bg-default shadow-lg ring-0 transition-[margin,width] duration-200 ease-out motion-reduce:transition-none flex items-center justify-center',
     icon: ['absolute shrink-0 group-data-[state=unchecked]:text-dimmed opacity-0 size-10/12', options.theme.transitions && 'transition-[color,opacity] duration-200 ease-out'],
     wrapper: 'ms-2',
     label: 'block font-medium text-default',
