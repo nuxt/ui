@@ -23,13 +23,12 @@ const { copy: copyToClipboard, copied: linkCopied } = useClipboard()
 const { copy: copyFileToClipboard, copied: fileCopied } = useClipboard()
 
 // A named theme goes next to the page's own colors, on any element with
-// `data-theme`, instead of replacing them
-const asTheme = ref(false)
+// `data-theme`, instead of replacing them. Its file says so in its header.
+const modes = [{ label: 'App', value: 'app' }, { label: 'Theme', value: 'theme' }]
+const mode = ref<'app' | 'theme'>('app')
+const asTheme = computed(() => mode.value === 'theme')
 const themeName = ref('')
 const validName = computed(() => isThemeName(themeName.value))
-const themeDescription = computed(() => asTheme.value
-  ? `Its own file, for any element with data-theme="${themeName.value}". Icons and component classes stay app-wide, so they're left out.`
-  : 'Replaces your app\'s theme.')
 
 watch(asTheme, (on) => {
   if (on && !themeName.value) {
@@ -171,41 +170,50 @@ watch(open, async (isOpen) => {
       </div>
 
       <div class="flex flex-col gap-3 p-4 sm:p-6">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <USwitch
-            v-model="asTheme"
-            label="Export as a theme"
-            :description="themeDescription"
-            :ui="{ root: 'flex-1 min-w-0' }"
-          />
-
-          <UInput
-            v-if="asTheme"
-            v-model.trim="themeName"
-            placeholder="forest"
-            aria-label="Theme name"
-            :color="validName ? 'primary' : 'error'"
-            :highlight="!validName"
-            class="w-40"
-            :ui="{ base: 'font-mono text-xs' }"
-          />
-        </div>
-
-        <div class="flex items-center gap-2">
-          <UButton
-            v-for="entry in panes"
-            :key="entry.key"
+        <div class="flex flex-wrap items-center gap-2">
+          <UTabs
+            v-model="mode"
+            :items="modes"
+            :content="false"
             color="neutral"
-            variant="ghost"
-            :active="tab === entry.key"
-            active-variant="soft"
-            :label="entry.filename"
-            @click="tab = entry.key"
-          >
-            <template #leading>
-              <ProseCodeIcon :filename="entry.filename" class="size-(--ui-control-icon-size) shrink-0" />
-            </template>
-          </UButton>
+            size="sm"
+            class="w-32"
+            :ui="{ trigger: 'px-1 w-full' }"
+            aria-label="Export for"
+          />
+
+          <!-- A theme is one file of its own, so its name stands where the
+               app's file tabs are -->
+          <UFieldGroup v-if="asTheme">
+            <UBadge color="neutral" variant="outline" size="lg" label="data-theme=" class="font-mono text-xs" />
+
+            <UInput
+              v-model.trim="themeName"
+              placeholder="forest"
+              aria-label="Theme name"
+              :color="validName ? 'neutral' : 'error'"
+              :highlight="!validName"
+              class="w-36"
+              :ui="{ base: 'font-mono text-xs' }"
+            />
+          </UFieldGroup>
+
+          <template v-else>
+            <UButton
+              v-for="entry in panes"
+              :key="entry.key"
+              color="neutral"
+              variant="ghost"
+              :active="tab === entry.key"
+              active-variant="soft"
+              :label="entry.filename"
+              @click="tab = entry.key"
+            >
+              <template #leading>
+                <ProseCodeIcon :filename="entry.filename" class="size-(--ui-control-icon-size) shrink-0" />
+              </template>
+            </UButton>
+          </template>
 
           <div class="ms-auto flex items-center gap-2">
             <UButton
