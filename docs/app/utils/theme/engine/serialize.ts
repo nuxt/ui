@@ -47,14 +47,14 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
     ? ['/*', `  @import "./${name}.css"; in your main.css,`, `  then add data-theme="${name}" to any element.`, '*/']
     : ['@import "tailwindcss";', '@import "@nuxt/ui";']
 
-  // Palettes are global, so a theme's own ones take its name: two themes made
-  // from the same preset, or from colors picked by hand (`custom-primary`),
-  // would otherwise overwrite each other's shades. One already named after the
-  // theme keeps its name, unless that would merge it with another.
+  // Palettes are global. A preset's own ones have unique names and fixed
+  // shades, so two themes can share them as they are. A color picked by hand
+  // is `custom-primary` in every theme, so in a theme it takes the theme's
+  // name instead (`forest-primary`), unless the doc already has that palette.
   const palette = (value: string) => {
-    if (!theme || !doc.palettes?.[value] || value === name) return value
-    const named = value.startsWith(`${name}-`) && !doc.palettes[value.slice(name!.length + 1)]
-    return named ? value : `${name}-${value}`
+    if (!theme || !value.startsWith('custom-') || !doc.palettes?.[value]) return value
+    const named = `${name}-${value.slice('custom-'.length)}`
+    return doc.palettes[named] ? `${name}-${value}` : named
   }
   // Token values that read a renamed palette read the new name
   const renamed = Object.keys(doc.palettes || {}).filter(key => palette(key) !== key)
