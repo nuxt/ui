@@ -84,6 +84,9 @@ describe('package sources', () => {
 })
 
 describe('colors plugin', () => {
+  // The root block's alias rules, which also reach a themed element at zero specificity
+  const light = ':root, :host, .light, :where([data-theme]:not([data-theme="light"], [data-theme="dark"]))'
+  const dark = '.dark, :where(.dark [data-theme]:not(.light, [data-theme="light"], [data-theme="dark"]))'
   const escape = (selector: string) => selector.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')
   // The rule with that selector that sets the alias shades, not Tailwind's own `:root` tokens
   const rule = (css: string, selector: string) => [...css.matchAll(new RegExp(`${escape(selector)} \\{([^}]*)\\}`, 'g'))]
@@ -134,8 +137,8 @@ describe('colors plugin', () => {
     const css = await build({}, undefined, '@plugin "@nuxt/ui/colors" { primary: neutral 900 200; secondary: "indigo" 600 600; }')
 
     expect(rule(css, ':root, :host')).toContain(`--ui-color-secondary-500: ${colors.indigo[500]};`)
-    expect(aliasRule(css, ':root, :host, .light', '--ui-primary: var(--ui-color-primary-900);')).toContain('--ui-secondary: var(--ui-color-secondary-600);')
-    expect(aliasRule(css, '.dark', '--ui-primary: var(--ui-color-primary-200);')).toContain('--ui-secondary: var(--ui-color-secondary-600);')
+    expect(aliasRule(css, light, '--ui-primary: var(--ui-color-primary-900);')).toContain('--ui-secondary: var(--ui-color-secondary-600);')
+    expect(aliasRule(css, dark, '--ui-primary: var(--ui-color-primary-200);')).toContain('--ui-secondary: var(--ui-color-secondary-600);')
   })
 
   it('takes `black` and `white` as shades, and shades without a palette', async () => {
@@ -143,15 +146,15 @@ describe('colors plugin', () => {
 
     expect(rule(css, ':root, :host')).toContain(`--ui-color-primary-500: ${colors.neutral[500]};`)
     expect(rule(css, ':root, :host')).not.toContain('--ui-color-neutral-')
-    expect(aliasRule(css, ':root, :host, .light', '--ui-primary: black;')).toContain('--ui-neutral: white;')
-    expect(aliasRule(css, '.dark', '--ui-primary: var(--ui-color-primary-200);')).toContain('--ui-neutral: black;')
+    expect(aliasRule(css, light, '--ui-primary: black;')).toContain('--ui-neutral: white;')
+    expect(aliasRule(css, dark, '--ui-primary: var(--ui-color-primary-200);')).toContain('--ui-neutral: black;')
   })
 
   it('points `neutral` at the shades you pick too', async () => {
     const css = await build({}, undefined, '@plugin "@nuxt/ui/colors" { neutral: zinc 800 100; }')
 
-    expect(aliasRule(css, ':root, :host, .light', '--ui-neutral: var(--ui-color-neutral-800);')).not.toBe('')
-    expect(aliasRule(css, '.dark', '--ui-neutral: var(--ui-color-neutral-100);')).not.toBe('')
+    expect(aliasRule(css, light, '--ui-neutral: var(--ui-color-neutral-800);')).not.toBe('')
+    expect(aliasRule(css, dark, '--ui-neutral: var(--ui-color-neutral-100);')).not.toBe('')
   })
 
   it('resolves the palette with a Tailwind prefix', async () => {
@@ -178,7 +181,7 @@ describe('colors plugin', () => {
 
   it('gives an alias on a gray palette neutral\'s surface roles', async () => {
     const gray = await build({}, undefined, '@plugin "@nuxt/ui/colors" { primary: neutral 900 50; }')
-    expect(gray).toContain(':root, :host, .light, .dark {')
+    expect(gray).toContain(':root, :host, .light, .dark, :where([data-theme]:not([data-theme="light"], [data-theme="dark"])) {')
     expect(gray).toContain('--ui-primary-bg-soft: var(--ui-bg-soft);')
     // its strong text is `text-strong`, like neutral's
     expect(gray).toContain('--ui-primary-text-strong: var(--ui-text-strong);')
@@ -196,6 +199,62 @@ describe('colors plugin', () => {
     expect(colored).not.toContain('--ui-primary-bg-soft:')
   })
 
+  describe('a named theme', () => {
+    const theme = (options: string) => `@plugin "@nuxt/ui/colors" { primary: indigo; secondary: zinc; tertiary: rose; }\n@plugin "@nuxt/ui/colors" { name: forest; ${options} }`
+    const forest = '[data-theme="forest"]'
+    const forestDark = '[data-theme="forest"]:where(.dark, .dark *:not(.light))'
+
+    it('writes its palettes and shades to its element, after the page\'s', async () => {
+      const css = await build({}, undefined, theme('primary: emerald 600 300; neutral: olive;'))
+
+      expect(rule(css, ':root, :host')).toContain(`--ui-color-primary-500: ${colors.indigo[500]};`)
+      expect(rule(css, forest)).toContain(`--ui-color-primary-500: ${colors.emerald[500]};`)
+      expect(rule(css, forest)).toContain(`--ui-color-neutral-500: ${colors.olive[500]};`)
+      expect(aliasRule(css, forest, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-600);')
+      expect(aliasRule(css, forestDark, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-300);')
+      expect(css.indexOf(`${forest} {`)).toBeGreaterThan(css.indexOf(':root, :host {\n    --ui-color-primary-50'))
+    })
+
+    it('resolves the aliases and the surface tokens again on any themed element, at zero specificity', async () => {
+      const css = await build({}, undefined, theme('primary: emerald;'))
+
+      expect(aliasRule(css, ':where(:root, :host, .light, [data-theme]:not([data-theme="light"], [data-theme="dark"]))', '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-500);')
+      expect(aliasRule(css, ':where(:root, :host, .light, [data-theme]:not([data-theme="light"], [data-theme="dark"]))', '--ui-text-default:')).toContain('--ui-bg-soft:')
+      expect(aliasRule(css, ':where(.dark, .dark [data-theme]:not(.light, [data-theme="light"], [data-theme="dark"]))', '--ui-text-default:')).toContain('--ui-bg-default: var(--ui-color-neutral-950);')
+      expect(aliasRule(css, ':where([data-theme]:not([data-theme="light"], [data-theme="dark"]))', 'color:')).toContain('color: var(--ui-text-default);')
+    })
+
+    it('drops the neutral roles of a color it moves off a gray, and keeps them on one', async () => {
+      const css = await build({}, undefined, theme('primary: stone; secondary: amber;'))
+
+      // its one rule, `@supports` blocks included
+      const start = css.indexOf(`${forest} {`)
+      const own = css.slice(start, css.indexOf('\n  }\n', start))
+      expect(own).toContain('--ui-secondary-bg-soft: initial;')
+      expect(own).toContain('--ui-primary-bg-soft: var(--ui-bg-soft);')
+    })
+
+    it('repoints a color the page adds, and adds none', async () => {
+      const css = await build({}, undefined, theme('tertiary: teal;'))
+
+      expect(rule(css, forest)).toContain(`--ui-color-tertiary-500: ${colors.teal[500]};`)
+      // the page's scope class, written once
+      expect(css.match(/\.\\\[--ui-accent\\:var\\\(--ui-tertiary\\\)\\\] \{/g)).toHaveLength(1)
+      await expect(build({}, undefined, theme('quaternary: teal;'))).rejects.toThrow('`quaternary` isn\'t a color of the page, and the `forest` theme can\'t add one')
+    })
+
+    it('rejects a name that isn\'t one, and the color mode\'s', async () => {
+      await expect(build({}, undefined, theme('').replace('forest', 'Forest'))).rejects.toThrow('`name: Forest` can\'t name a theme')
+      await expect(build({}, undefined, theme('').replace('forest', 'dark'))).rejects.toThrow('`light` and `dark` are the color mode')
+    })
+
+    it('keeps its selector with a Tailwind prefix', async () => {
+      const css = await build({ tailwindPrefix: 'tw' }, undefined, theme('primary: emerald;'))
+
+      expect(rule(css, forest)).toContain(`--ui-color-primary-500: ${colors.emerald[500]};`)
+    })
+  })
+
   describe('an added color', () => {
     const plugin = (options: string, css = '') => `@plugin "@nuxt/ui/colors" { ${options} }\n${css}`
 
@@ -204,10 +263,10 @@ describe('colors plugin', () => {
 
       expect(rule(css, ':root, :host')).toContain(`--ui-color-tertiary-500: ${colors.indigo[500]};`)
       expect(rule(css, ':root, :host')).toContain('--ui-color-quaternary-700: #404040;')
-      expect(aliasRule(css, ':root, :host, .light', '--ui-tertiary:')).toContain('--ui-tertiary: var(--ui-color-tertiary-500);')
-      expect(aliasRule(css, '.dark', '--ui-tertiary:')).toContain('--ui-tertiary: var(--ui-color-tertiary-400);')
-      expect(aliasRule(css, ':root, :host, .light', '--ui-quaternary:')).toContain('--ui-quaternary: var(--ui-color-quaternary-700);')
-      expect(aliasRule(css, '.dark', '--ui-quaternary:')).toContain('--ui-quaternary: var(--ui-color-quaternary-300);')
+      expect(aliasRule(css, light, '--ui-tertiary:')).toContain('--ui-tertiary: var(--ui-color-tertiary-500);')
+      expect(aliasRule(css, dark, '--ui-tertiary:')).toContain('--ui-tertiary: var(--ui-color-tertiary-400);')
+      expect(aliasRule(css, light, '--ui-quaternary:')).toContain('--ui-quaternary: var(--ui-color-quaternary-700);')
+      expect(aliasRule(css, dark, '--ui-quaternary:')).toContain('--ui-quaternary: var(--ui-color-quaternary-300);')
     })
 
     it('writes the scopes the engine puts on components, which no stylesheet lists', async () => {

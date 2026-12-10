@@ -21,6 +21,12 @@
     background-color: var(--ui-bg-default);
   }
 
+  /* A themed part of the page takes its text color again, like `body`. Its font
+     and background stay yours to set. */
+  :where([data-theme]:not([data-theme="light"], [data-theme="dark"])) {
+    color: var(--ui-text-default);
+  }
+
   /* Both variables are unset, so the inherited weight and font apply. Zero
      specificity lets an app's own `body` or `h1` rule win. */
   :where(body) {
@@ -132,8 +138,10 @@
 @layer base {
   /* Each alias is a shade of its palette, lighter in dark mode. `neutral` takes
      the ends of its palette, which makes it the neutral solid. Zero specificity,
-     like the palettes, so the shades the plugin picks win. */
-  :where(:root, :host, .light) {
+     like the palettes, so the shades the plugin picks win. A `[data-theme]` element
+     resolves them again from its own palettes, in the mode of the page or of its own
+     `.light` or `.dark` class. `light` and `dark` are left to the color mode. */
+  :where(:root, :host, .light, [data-theme]:not([data-theme="light"], [data-theme="dark"])) {
     --ui-primary: var(--ui-color-primary-500);
     --ui-secondary: var(--ui-color-secondary-500);
     --ui-success: var(--ui-color-success-500);
@@ -143,7 +151,7 @@
     --ui-neutral: var(--ui-color-neutral-900);
   }
 
-  :where(.dark) {
+  :where(.dark, .dark [data-theme]:not(.light, [data-theme="light"], [data-theme="dark"])) {
     --ui-primary: var(--ui-color-primary-400);
     --ui-secondary: var(--ui-color-secondary-400);
     --ui-success: var(--ui-color-success-400);
@@ -225,7 +233,8 @@
     }
   }
 
-  :where(:root, :host, .light) {
+  /* Resolved again on a `[data-theme]` element like the aliases */
+  :where(:root, :host, .light, [data-theme]:not([data-theme="light"], [data-theme="dark"])) {
     --ui-text-faint: var(--ui-color-neutral-400);
     --ui-text-muted: var(--ui-color-neutral-500);
     --ui-text-default: var(--ui-color-neutral-700);
@@ -268,7 +277,7 @@
     --ui-chart-6: var(--color-cyan-500, oklch(71.5% 0.143 215.221));
   }
 
-  :where(.dark) {
+  :where(.dark, .dark [data-theme]:not(.light, [data-theme="light"], [data-theme="dark"])) {
     --ui-text-faint: var(--ui-color-neutral-500);
     --ui-text-muted: var(--ui-color-neutral-400);
     --ui-text-default: var(--ui-color-neutral-200);
@@ -301,7 +310,7 @@
 @layer base {
   /* Once `--ui-bg-overlay` is set, the overlay backdrop becomes `bg-default` at 75%
      so the lifted layers keep their edge. Mixing `--ui-bg-overlay` at 0% leaves it invalid until then. */
-  :where(:root, :host, .light, .dark) {
+  :where(:root, :host, .light, .dark, [data-theme]) {
     --ui-bg-backdrop: color-mix(in oklab, var(--ui-bg-overlay) 0%, color-mix(in oklab, var(--ui-bg-default) 75%, transparent));
   }
 }

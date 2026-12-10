@@ -59,6 +59,23 @@ describe('colors declaration in the Vite build', () => {
     expect(readFileSync(dts(), 'utf8')).not.toContain('"tertiary"')
   })
 
+  it('leaves out a named theme\'s block, which adds no color', async () => {
+    const plugin = setup('@plugin "@nuxt/ui/colors" { tertiary: indigo; }\n@plugin "@nuxt/ui/colors" { name: forest; primary: emerald; tertiary: teal; }')
+
+    await plugin.transform('', main())
+    const types = readFileSync(dts(), 'utf8')
+    expect(types).toContain('"tertiary": true')
+    expect(types).not.toContain('"name"')
+    expect(types).not.toContain('"forest"')
+  })
+
+  it('writes no file for a named theme alone', async () => {
+    const plugin = setup('@plugin "@nuxt/ui/colors" { name: forest; primary: emerald; }')
+
+    await plugin.transform('', main())
+    expect(existsSync(dts())).toBe(false)
+  })
+
   it('writes nothing with `dts: false`', async () => {
     const plugin = setup('@plugin "@nuxt/ui/colors" { tertiary: indigo; }', { dts: false })
 
