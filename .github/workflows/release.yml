@@ -106,8 +106,6 @@ jobs:
       - uses: danielroe/uppt/release@2c9a289359311b9661cc99886a71121209b89d17 # v0.6.14
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          # uppt publishes a maintenance line to `4x`, but `4.13.x` is still the newest stable release
-          npm-tag: ${{ github.event.pull_request.base.ref == '4.13.x' && 'latest' || '' }}
 
   # the chained dispatch lands here on the vX.Y.Z tag, build the tarball
   pack:
