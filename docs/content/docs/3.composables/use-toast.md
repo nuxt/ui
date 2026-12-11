@@ -108,7 +108,7 @@ Adds a new toast notification.
         How screen readers announce the toast: `assertive` interrupts, `polite` waits for a pause.
         ::
 
-        ::field{name="position" type="'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'"}
+        ::field{name="position" type="'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'"}
         Where the toast shows. Defaults to the `position` given to `useToast`, then to the one of `UToaster`.
         ::
       ::

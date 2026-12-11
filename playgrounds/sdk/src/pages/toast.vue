@@ -3,7 +3,7 @@ import type { Toast, ToastPosition } from '@nuxt/ui/composables'
 import Example from '../components/Example.vue'
 import { toaster } from '../toaster'
 
-const positions: ToastPosition[] = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right']
+const positions: ToastPosition[] = ['top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end']
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'] as const
 
 const toast = useToast()

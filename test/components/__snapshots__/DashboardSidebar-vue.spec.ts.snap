@@ -279,7 +279,7 @@ exports[`DashboardSidebar > renders with resize-handle slot correctly 1`] = `
 </div>"
 `;
 
-exports[`DashboardSidebar > renders with side right correctly 1`] = `
+exports[`DashboardSidebar > renders with side end correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
   <!---->

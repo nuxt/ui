@@ -53,11 +53,11 @@ export default defineTheme({
       }
     },
     side: {
-      left: {
+      start: {
         container: 'inset-s-0 border-e border-default',
         rail: 'inset-e-0 translate-x-1/2 rtl:-translate-x-1/2'
       },
-      right: {
+      end: {
         container: 'inset-e-0 border-s border-default',
         rail: '-inset-s-px -translate-x-1/2 rtl:translate-x-1/2'
       }
@@ -123,37 +123,37 @@ export default defineTheme({
       root: '2xl:block'
     }
   }, {
-    side: 'left',
+    side: 'start',
     collapsible: ['offcanvas', 'icon'],
     class: {
       rail: 'cursor-w-resize rtl:cursor-e-resize data-[state=collapsed]:cursor-e-resize data-[state=collapsed]:rtl:cursor-w-resize'
     }
   }, {
-    side: 'right',
+    side: 'end',
     collapsible: ['offcanvas', 'icon'],
     class: {
       rail: 'cursor-e-resize rtl:cursor-w-resize data-[state=collapsed]:cursor-w-resize data-[state=collapsed]:rtl:cursor-e-resize'
     }
   }, {
-    side: 'left',
+    side: 'start',
     collapsible: 'none',
     class: {
       root: 'border-e border-default'
     }
   }, {
-    side: 'right',
+    side: 'end',
     collapsible: 'none',
     class: {
       root: 'border-s border-default'
     }
   }, {
-    side: 'left',
+    side: 'start',
     collapsible: 'offcanvas',
     class: {
       container: 'data-[state=collapsed]:-inset-s-(--sidebar-width)'
     }
   }, {
-    side: 'right',
+    side: 'end',
     collapsible: 'offcanvas',
     class: {
       container: 'data-[state=collapsed]:-inset-e-(--sidebar-width)'
@@ -179,13 +179,13 @@ export default defineTheme({
     }
   }, {
     variant: 'floating',
-    side: 'left',
+    side: 'start',
     class: {
       rail: 'inset-e-4'
     }
   }, {
     variant: 'floating',
-    side: 'right',
+    side: 'end',
     class: {
       rail: 'inset-s-[calc(--spacing(4)-1px)]'
     }

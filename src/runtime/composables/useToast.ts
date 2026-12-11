@@ -3,7 +3,7 @@ import { shallowReactive, shallowRef } from 'vue'
 import { createToaster, toast as sharedToaster } from '@ui-sdk/vue/toast'
 import type { ToastProps } from '../components/Toast.vue'
 
-export type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
+export type ToastPosition = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'
 
 export interface Toast extends ToastProps {
   'id': string | number

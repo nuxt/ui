@@ -14,7 +14,7 @@ Patterns for headers, sidebars, breadcrumbs, and tab navigation.
 
   <UNavigationMenu :items="items" />
 
-  <template #right>
+  <template #end>
     <UColorModeButton />
     <UButton label="Sign in" color="neutral" variant="ghost" />
   </template>

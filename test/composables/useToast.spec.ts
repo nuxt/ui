@@ -46,11 +46,11 @@ describe('useToast', () => {
       const top = useToast({ position: 'top-center' })
 
       const own = top.add({ title: 'Top' })
-      const overridden = top.add({ title: 'Left', position: 'bottom-left' })
+      const overridden = top.add({ title: 'Start', position: 'bottom-start' })
       const shared = toast.add({ title: 'Default' })
 
       expect(toasters.get('top-center')?.toasts().some(item => item.id === own.id)).toBe(true)
-      expect(toasters.get('bottom-left')?.toasts().some(item => item.id === overridden.id)).toBe(true)
+      expect(toasters.get('bottom-start')?.toasts().some(item => item.id === overridden.id)).toBe(true)
       expect(find(shared.id)).toBeTruthy()
 
       top.remove(own.id)

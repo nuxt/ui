@@ -37,9 +37,9 @@ export interface FooterColumnsProps<T extends FooterColumnLink = FooterColumnLin
 type SlotProps<T> = (props: { link: T, active: boolean, ui: FooterColumns['ui'] }) => VNode[]
 
 export interface FooterColumnsSlots<T extends FooterColumnLink = FooterColumnLink> {
-  'left'?(props?: {}): VNode[]
+  'start'?(props?: {}): VNode[]
   'default'?(props?: {}): VNode[]
-  'right'?(props?: {}): VNode[]
+  'end'?(props?: {}): VNode[]
   'column-label'?: (props: { column: FooterColumn<T> }) => VNode[]
   'link'?: SlotProps<T>
   'link-leading'?: SlotProps<T>
@@ -76,8 +76,8 @@ const ui = computed(() => tv(theme, overrides.value)())
 
 <template>
   <Primitive :as="as.root" data-slot="footer-columns" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div v-if="!!slots.left" data-slot="footer-columns-left" :class="ui.left({ class: props.ui?.left })">
-      <slot name="left" />
+    <div v-if="!!slots.start" data-slot="footer-columns-start" :class="ui.start({ class: props.ui?.start })">
+      <slot name="start" />
     </div>
 
     <div v-if="!!slots.default || props.columns?.length" data-slot="footer-columns-center" :class="ui.center({ class: props.ui?.center })">
@@ -116,8 +116,8 @@ const ui = computed(() => tv(theme, overrides.value)())
       </slot>
     </div>
 
-    <div v-if="!!slots.right" data-slot="footer-columns-right" :class="ui.right({ class: props.ui?.right })">
-      <slot name="right" />
+    <div v-if="!!slots.end" data-slot="footer-columns-end" :class="ui.end({ class: props.ui?.end })">
+      <slot name="end" />
     </div>
   </Primitive>
 </template>

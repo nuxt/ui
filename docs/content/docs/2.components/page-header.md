@@ -155,7 +155,7 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
       <UPageSurround :surround="surround" />
     </UPageBody>
 
-    <template #right>
+    <template #end>
       <UPageToc :links="page.body.toc.links" />
     </template>
   </UPage>

@@ -37,8 +37,8 @@ describe('Drawer parts', () => {
   it.each([
     ['the defaults', {}],
     ['a side', { side: 'end' }],
-    ['no inset', { side: 'left', inset: false }],
-    ['a size', { side: 'right', size: 'xl' }],
+    ['no inset', { side: 'start', inset: false }],
+    ['a size', { side: 'end', size: 'xl' }],
     ['snap points', { snapPoints: [0.5, 1] }]
   ])('gives each part the classes UDrawer gives it, with %s', async (_name, variants) => {
     const parts = await mountSuspended(Composed, { props: { root: { open: true, ...variants } } })

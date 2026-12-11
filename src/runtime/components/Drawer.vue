@@ -13,7 +13,7 @@ import type { PartTag } from '../utils/parts'
 
 type Drawer = ComponentConfig<typeof theme, AppConfig, 'drawer'>
 
-export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controller' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt' | 'onSnapPointChange'> {
+export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controller' | 'side' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt' | 'onSnapPointChange'> {
   /**
    * The element each part should render as, like `{ title: 'h3' }`.
    * @defaultValue { title: 'h2', description: 'p' }
@@ -27,6 +27,11 @@ export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controlle
   trigger?: Omit<DrawerTriggerProps, 'controller'>
   /** The content of the drawer: where focus goes when it opens and closes, `keepMounted` and its own `container`. */
   content?: DrawerContentProps
+  /**
+   * The side of the screen the drawer slides in from. `start` and `end` follow the writing direction.
+   * @defaultValue 'bottom'
+   */
+  side?: 'top' | 'end' | 'bottom' | 'start'
   /**
    * Render a backdrop behind the drawer. Defaults to `true` for a `modal` drawer, and to `false` with `modal` set to `'trap-focus'` or `false`, where the page stays clickable.
    */

@@ -23,7 +23,7 @@ describe('Drawer', () => {
     ['with as', { props: { ...props, title: 'Title', as: { title: 'h3' } } }],
     ...sides.map(side => [`with side ${side}`, { props: { ...props, side, title: 'Title' } }]),
     ...sides.map(side => [`with side ${side} without inset`, { props: { ...props, side, inset: false, title: 'Title' } }]),
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, side: 'right', size, title: 'Title' } }]),
+    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, side: 'end', size, title: 'Title' } }]),
     ['with handle', { props: { ...props, handle: true, title: 'Title' } }],
     ['with handle and snap points', { props: { ...props, handle: true, snapPoints: [0.4, 1], title: 'Title' } }],
     ['without backdrop', { props: { ...props, backdrop: false, title: 'Title', description: 'Description' } }],

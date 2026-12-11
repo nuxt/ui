@@ -18,9 +18,9 @@ export interface DashboardSidebarCollapseProps extends Omit<ButtonProps, LinkPro
   variant?: ButtonProps['variant']
   /**
    * The side of the sidebar to collapse.
-   * @defaultValue 'left'
+   * @defaultValue 'start'
    */
-  side?: 'left' | 'right'
+  side?: 'start' | 'end'
   ui?: DashboardSidebarCollapse['slots']
 }
 </script>
@@ -38,7 +38,7 @@ import UButton from './Button.vue'
 const _props = withDefaults(defineProps<DashboardSidebarCollapseProps>(), {
   color: 'neutral',
   variant: 'ghost',
-  side: 'left'
+  side: 'start'
 })
 
 const props = useComponentProps('dashboardSidebarCollapse', _props, theme)

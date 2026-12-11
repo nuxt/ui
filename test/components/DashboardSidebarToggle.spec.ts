@@ -25,7 +25,7 @@ describe('DashboardSidebarToggle', () => {
     // Props
       ['with color', { props: { color: 'primary' as const } }],
       ['with variant', { props: { variant: 'solid' as const } }],
-      ['with side', { props: { side: 'right' as const } }],
+      ['with side', { props: { side: 'end' as const } }],
       ['with class', { props: { class: 'p-3' } }]
     ],
     async (_, options) => {

@@ -611,7 +611,7 @@ const pageTitles: Record<Page, string> = {
             <UBadge :label="String(filteredMails.length)" variant="subtle" />
           </template>
 
-          <template #right>
+          <template #end>
             <UTabs
               v-model="selectedMailTab"
               :items="mailTabItems"
@@ -665,7 +665,7 @@ const pageTitles: Record<Page, string> = {
             />
           </template>
 
-          <template #right>
+          <template #end>
             <UTooltip text="Archive">
               <UButton :icon="studioIcons.inbox" color="neutral" variant="ghost" aria-label="Archive" />
             </UTooltip>
@@ -748,12 +748,12 @@ const pageTitles: Record<Page, string> = {
 
     <UDashboardPanel v-else class="min-h-0">
       <template #header>
-        <UDashboardNavbar :title="pageTitles[page]" :ui="{ right: 'gap-3' }">
+        <UDashboardNavbar :title="pageTitles[page]" :ui="{ end: 'gap-3' }">
           <template #leading>
             <UDashboardSidebarCollapse />
           </template>
 
-          <template #right>
+          <template #end>
             <UTooltip text="Notifications" :kbds="['n']">
               <UButton color="neutral" variant="ghost" square aria-label="Notifications">
                 <UChip color="error" inset>
@@ -774,7 +774,7 @@ const pageTitles: Record<Page, string> = {
         </UDashboardNavbar>
 
         <UDashboardToolbar v-if="page === 'home'">
-          <template #left>
+          <template #start>
             <UPopover :content="{ align: 'start' }">
               <UButton
                 color="neutral"

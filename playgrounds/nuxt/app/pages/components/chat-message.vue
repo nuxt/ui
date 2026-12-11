@@ -28,7 +28,7 @@ const actions = [
     <UChatMessage
       id="1"
       role="user"
-      side="right"
+      side="end"
       :parts="[{ type: 'text', text: 'Can you help me set up Nuxt UI in my project?' }]"
       :avatar="{ src: 'https://github.com/benjamincanac.png' }"
       :compact="compact"
@@ -46,7 +46,7 @@ const actions = [
     <UChatMessage
       id="3"
       role="user"
-      side="right"
+      side="end"
       :parts="[{ type: 'text', text: 'Done! What about theming?' }]"
       :avatar="{ src: 'https://github.com/benjamincanac.png' }"
       :compact="compact"

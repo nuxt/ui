@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAppConfig } from '#imports'
 
-const positions = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right']
+const positions = ['top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end']
 
 const { toasts, add, update, remove } = useToast()
 const appConfig = useAppConfig()

@@ -82,7 +82,7 @@ if (!page.value) {
       <UPageSurround :surround="(surround as any)" />
     </UPageBody>
 
-    <template v-if="page?.body?.toc?.links?.length" #right>
+    <template v-if="page?.body?.toc?.links?.length" #end>
       <UPageToc :links="page.body.toc.links" />
     </template>
   </UPage>

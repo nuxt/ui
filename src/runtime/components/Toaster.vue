@@ -9,8 +9,8 @@ type Toaster = ComponentConfig<typeof theme, AppConfig, 'toaster'>
 
 export interface ToasterProps {
   /**
-   * Where toasts without a `position` of their own show. `left` and `right` follow the writing direction.
-   * @defaultValue 'bottom-right'
+   * Where toasts without a `position` of their own show. `start` and `end` follow the writing direction.
+   * @defaultValue 'bottom-end'
    */
   position?: ToastPosition
   /**
@@ -62,7 +62,7 @@ import { tv } from '../utils/tv'
 import UToast from './Toast.vue'
 
 const _props = withDefaults(defineProps<ToasterProps>(), {
-  position: 'bottom-right',
+  position: 'bottom-end',
   expand: false,
   max: 3
 })
@@ -85,7 +85,7 @@ const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
   const position = key === 'default' ? props.position : key
   // UI SDK splits the position in a side and an alignment that follows the writing direction
   const side = position.startsWith('top') ? 'top' as const : 'bottom' as const
-  const align = position.endsWith('left') ? 'start' as const : position.endsWith('center') ? 'center' as const : 'end' as const
+  const align = position.endsWith('start') ? 'start' as const : position.endsWith('center') ? 'center' as const : 'end' as const
   return { key, toaster, side, align, styles: tv(theme, overrides.value)({ side }) }
 }))
 </script>

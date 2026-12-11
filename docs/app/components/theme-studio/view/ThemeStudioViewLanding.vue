@@ -127,7 +127,7 @@ const vReveal = {
     <!-- Header. `center: 'flex'` because the pane is narrower than `lg`, where
          UHeader would otherwise hide its center slot. -->
     <UHeader :toggle="false" class="rounded-t-[inherit]" :ui="{ center: 'flex' }">
-      <template #left>
+      <template #start>
         <div class="flex items-center gap-1.5">
           <UIcon :name="studioIcons.activity" class="size-6 text-primary shrink-0" />
           <span class="text-xl font-heading font-(--ui-font-weight-heading,--theme(--font-weight-bold)) text-strong">Landing</span>
@@ -136,7 +136,7 @@ const vReveal = {
 
       <UNavigationMenu :items="navItems" variant="link" />
 
-      <template #right>
+      <template #end>
         <UButton label="Sign in" color="neutral" variant="ghost" class="hidden sm:inline-flex" />
         <UButton label="Get started" color="neutral" />
       </template>
@@ -341,14 +341,14 @@ const vReveal = {
     </UPageCTA>
 
     <!-- Footer -->
-    <UFooter :ui="{ container: 'border-t border-default', right: 'gap-x-0 flex-wrap justify-end' }">
-      <template #left>
+    <UFooter :ui="{ container: 'border-t border-default', end: 'gap-x-0 flex-wrap justify-end' }">
+      <template #start>
         <p class="text-sm text-faint">
           Built with Nuxt UI • © 2026
         </p>
       </template>
 
-      <template #right>
+      <template #end>
         <UButton
           v-for="link in footerLinks"
           :key="link"

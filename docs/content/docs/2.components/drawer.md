@@ -186,16 +186,14 @@ prettier: true
 ignore:
   - title
 props:
-  side: 'right'
-  title: 'Drawer from the right'
+  side: 'end'
+  title: 'Drawer from the end'
 items:
   side:
     - top
-    - right
-    - bottom
-    - left
-    - start
     - end
+    - bottom
+    - start
 slots:
   default: |
 
@@ -223,7 +221,7 @@ ignore:
   - title
   - side
 props:
-  side: 'right'
+  side: 'end'
   inset: false
   title: 'Drawer against the edge'
 slots:
@@ -244,7 +242,7 @@ slots:
 
 ### Size
 
-Use the `size` prop to set how wide a Drawer from the `left` or the `right` grows. Defaults to `md`.
+Use the `size` prop to set how wide a Drawer from the `start` or the `end` grows. Defaults to `md`.
 
 ::component-code
 ---
@@ -253,7 +251,7 @@ ignore:
   - title
   - side
 props:
-  side: 'right'
+  side: 'end'
   size: 'xl'
   title: 'Drawer with size'
 slots:

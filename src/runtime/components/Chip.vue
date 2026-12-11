@@ -24,7 +24,7 @@ export interface ChipProps {
   size?: Chip['variants']['size']
   /**
    * The position of the chip.
-   * @defaultValue 'top-right'
+   * @defaultValue 'top-end'
    */
   position?: Chip['variants']['position']
   /** When `true`, keep the chip inside the component for rounded elements. */

@@ -115,7 +115,7 @@ Here's the detail of the different statuses from the AI SDK `useChat` composable
 
 Use the `user` prop to change the [ChatMessage](/docs/components/chat-message) props for `user` messages. Defaults to:
 
-- `side: 'right'`{lang="ts-type"}
+- `side: 'end'`{lang="ts-type"}
 - `variant: 'soft'`{lang="ts-type"}
 
 ::component-code
@@ -138,12 +138,12 @@ items:
     - soft
     - naked
   user.side:
-    - left
-    - right
+    - start
+    - end
 class: 'overflow-y-auto'
 props:
   user:
-    side: left
+    side: start
     variant: solid
     avatar:
       src: https://github.com/benjamincanac.png
@@ -177,7 +177,7 @@ props:
 
 Use the `assistant` prop to change the [ChatMessage](/docs/components/chat-message) props for `assistant` messages. Defaults to:
 
-- `side: 'left'`{lang="ts-type"}
+- `side: 'start'`{lang="ts-type"}
 - `variant: 'naked'`{lang="ts-type"}
 
 ::component-code
@@ -200,12 +200,12 @@ items:
     - soft
     - naked
   assistant.side:
-    - left
-    - right
+    - start
+    - end
 class: 'overflow-y-auto'
 props:
   assistant:
-    side: left
+    side: start
     variant: outline
     avatar:
       icon: i-lucide-bot

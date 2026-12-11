@@ -17,9 +17,9 @@ export interface PageProps {
 }
 
 export interface PageSlots {
-  left?(props?: {}): VNode[]
+  start?(props?: {}): VNode[]
   default?(props?: {}): VNode[]
-  right?(props?: {}): VNode[]
+  end?(props?: {}): VNode[]
 }
 </script>
 
@@ -36,33 +36,33 @@ const props = useComponentProps('page', _props, theme)
 
 const overrides = useComponentOverrides((ui: Page['AppConfig']['ui']) => ui.page)
 
-const hasLeft = shallowRef(!!slots.left)
-const hasRight = shallowRef(!!slots.right)
+const hasStart = shallowRef(!!slots.start)
+const hasEnd = shallowRef(!!slots.end)
 
 onBeforeUpdate(() => {
-  hasLeft.value = !!slots.left
-  hasRight.value = !!slots.right
+  hasStart.value = !!slots.start
+  hasEnd.value = !!slots.end
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
-  left: hasLeft.value,
-  right: hasRight.value
+  start: hasStart.value,
+  end: hasEnd.value
 }))
 </script>
 
 <template>
   <Primitive :as="props.as" data-slot="page" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <Slot v-if="!!slots.left" data-slot="page-left" :class="ui.left({ class: props.ui?.left })">
-      <slot name="left" />
+    <Slot v-if="!!slots.start" data-slot="page-start" :class="ui.start({ class: props.ui?.start })">
+      <slot name="start" />
     </Slot>
 
     <div data-slot="page-center" :class="ui.center({ class: props.ui?.center })">
       <slot />
     </div>
 
-    <Slot v-if="!!slots.right" data-slot="page-right" :class="ui.right({ class: props.ui?.right })">
-      <slot name="right" />
+    <Slot v-if="!!slots.end" data-slot="page-end" :class="ui.end({ class: props.ui?.end })">
+      <slot name="end" />
     </Slot>
   </Primitive>
 </template>

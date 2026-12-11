@@ -3,7 +3,7 @@
 exports[`ProgressGroup > renders with as correctly 1`] = `
 "<section data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -22,7 +22,7 @@ exports[`ProgressGroup > renders with as correctly 1`] = `
 exports[`ProgressGroup > renders with class correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] flex flex-col w-48">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -41,7 +41,7 @@ exports[`ProgressGroup > renders with class correctly 1`] = `
 exports[`ProgressGroup > renders with color correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -56,7 +56,7 @@ exports[`ProgressGroup > renders with color correctly 1`] = `
 exports[`ProgressGroup > renders with custom color correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none h-full w-(--meter-value) transition-[width]" style="background-color: #8b5cf6; --meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none h-full w-(--meter-value) transition-[width]" style="background-color: var(--color-green-400); --meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -71,7 +71,7 @@ exports[`ProgressGroup > renders with custom color correctly 1`] = `
 exports[`ProgressGroup > renders with format correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="24 GB"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="8 GB"></div>
@@ -90,7 +90,7 @@ exports[`ProgressGroup > renders with format correctly 1`] = `
 exports[`ProgressGroup > renders with invalid max correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 100%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="100%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 100%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="100%"></div>
@@ -109,7 +109,7 @@ exports[`ProgressGroup > renders with invalid max correctly 1`] = `
 exports[`ProgressGroup > renders with item class correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
   </div>
@@ -122,7 +122,7 @@ exports[`ProgressGroup > renders with item class correctly 1`] = `
 exports[`ProgressGroup > renders with item slot correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
   </div>
@@ -135,7 +135,7 @@ exports[`ProgressGroup > renders with item slot correctly 1`] = `
 exports[`ProgressGroup > renders with item slot correctly 2`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -154,7 +154,7 @@ exports[`ProgressGroup > renders with item slot correctly 2`] = `
 exports[`ProgressGroup > renders with item ui correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
   </div>
@@ -167,7 +167,7 @@ exports[`ProgressGroup > renders with item ui correctly 1`] = `
 exports[`ProgressGroup > renders with item-label slot correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -186,7 +186,7 @@ exports[`ProgressGroup > renders with item-label slot correctly 1`] = `
 exports[`ProgressGroup > renders with item-leading slot correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -205,7 +205,7 @@ exports[`ProgressGroup > renders with item-leading slot correctly 1`] = `
 exports[`ProgressGroup > renders with item-trailing slot correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -224,7 +224,7 @@ exports[`ProgressGroup > renders with item-trailing slot correctly 1`] = `
 exports[`ProgressGroup > renders with items correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 24%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24" aria-valuetext="24%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 8%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" aria-valuetext="8%"></div>
@@ -243,7 +243,7 @@ exports[`ProgressGroup > renders with items correctly 1`] = `
 exports[`ProgressGroup > renders with max correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -262,7 +262,7 @@ exports[`ProgressGroup > renders with max correctly 1`] = `
 exports[`ProgressGroup > renders with orientation horizontal correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -281,7 +281,7 @@ exports[`ProgressGroup > renders with orientation horizontal correctly 1`] = `
 exports[`ProgressGroup > renders with orientation vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] h-full flex flex-row">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-col justify-end h-(--percent) min-h-fit transition-[height]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong h-full w-(--ui-control-thickness) flex-col">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong h-full w-(--ui-control-thickness) flex-col">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent w-full h-(--meter-value) transition-[height]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent w-full h-(--meter-value) transition-[height]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -300,7 +300,7 @@ exports[`ProgressGroup > renders with orientation vertical correctly 1`] = `
 exports[`ProgressGroup > renders with size lg correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-lg)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -319,7 +319,7 @@ exports[`ProgressGroup > renders with size lg correctly 1`] = `
 exports[`ProgressGroup > renders with size md correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -338,7 +338,7 @@ exports[`ProgressGroup > renders with size md correctly 1`] = `
 exports[`ProgressGroup > renders with size sm correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-sm)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -357,7 +357,7 @@ exports[`ProgressGroup > renders with size sm correctly 1`] = `
 exports[`ProgressGroup > renders with size xl correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-xl)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-base flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -376,7 +376,7 @@ exports[`ProgressGroup > renders with size xl correctly 1`] = `
 exports[`ProgressGroup > renders with size xs correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-xs)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-xs flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -395,7 +395,7 @@ exports[`ProgressGroup > renders with size xs correctly 1`] = `
 exports[`ProgressGroup > renders with status correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -414,7 +414,7 @@ exports[`ProgressGroup > renders with status correctly 1`] = `
 exports[`ProgressGroup > renders with status slot correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">Status slot</div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -433,7 +433,7 @@ exports[`ProgressGroup > renders with status slot correctly 1`] = `
 exports[`ProgressGroup > renders with ui correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full w-full h-(--ui-control-thickness) flex-row bg-default">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs w-full h-(--ui-control-thickness) flex-row bg-default">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
@@ -452,7 +452,7 @@ exports[`ProgressGroup > renders with ui correctly 1`] = `
 exports[`ProgressGroup > renders with value out of bounds correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 0%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="0" aria-valuetext="0%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 100%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="128" aria-valuetext="100%"></div>
@@ -467,7 +467,7 @@ exports[`ProgressGroup > renders with value out of bounds correctly 1`] = `
 exports[`ProgressGroup > renders with values above max correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <div data-slot="progress-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 100%;">100% </div>
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="96" aria-valuetext="75%"></div>
     <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 50%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="64" aria-valuetext="50%"></div>
@@ -482,7 +482,7 @@ exports[`ProgressGroup > renders with values above max correctly 1`] = `
 exports[`ProgressGroup > renders without items correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
   </div>
   <!--v-if-->
@@ -492,7 +492,7 @@ exports[`ProgressGroup > renders without items correctly 1`] = `
 exports[`ProgressGroup > renders without labels correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="progress-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
   <!--v-if-->
-  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-full bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+  <div data-slot="progress-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
     <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
     <div class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
     <div class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>

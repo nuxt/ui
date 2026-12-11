@@ -41,7 +41,7 @@ function onSubmit() {
   <div class="flex flex-1" :class="[variant === 'inset' && 'bg-neutral-50 dark:bg-neutral-950']">
     <USidebar
       v-model:open="openLeft"
-      side="left"
+      side="start"
       :variant="variant"
       collapsible="icon"
       close
@@ -88,7 +88,7 @@ function onSubmit() {
 
     <USidebar
       v-model:open="openRight"
-      side="right"
+      side="end"
       :variant="variant"
       title="AI Chat"
       close

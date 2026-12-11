@@ -63,9 +63,9 @@ describe('FooterColumns', () => {
     ['with class', { props: { ...props, class: 'px-10' } }],
     ['with ui', { props: { ...props, ui: { list: 'lg:gap-1.5' } } }],
     // Slots
-    ['with left slot', { props, slots: { left: () => 'Left slot' } }],
+    ['with start slot', { props, slots: { start: () => 'Start slot' } }],
     ['with default slot', { slots: { default: () => 'Default slot' } }],
-    ['with right slot', { props, slots: { right: () => 'Right slot' } }],
+    ['with end slot', { props, slots: { end: () => 'End slot' } }],
     ['with column-label slot', { props, slots: { 'column-label': () => 'Column label slot' } }],
     ['with link slot', { props, slots: { link: () => 'Link slot' } }],
     ['with link-leading slot', { props, slots: { 'link-leading': () => 'Link leading slot' } }],

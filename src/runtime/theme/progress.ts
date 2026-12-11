@@ -6,9 +6,9 @@ export default defineTheme({
     root: 'gap-2',
     label: 'text-default font-medium',
     value: 'flex text-faint duration-200 ease-out motion-reduce:transition-none',
-    track: 'relative overflow-hidden rounded-full bg-border-strong',
+    track: 'relative overflow-hidden rounded-xs bg-border-strong',
     // UI SDK sets the width of the indicator inline, from the value, and none while indeterminate
-    indicator: 'rounded-full duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent',
+    indicator: 'rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent',
     steps: 'grid items-end text-accent',
     step: 'truncate text-end row-start-1 col-start-1 transition-opacity ease-out'
   },

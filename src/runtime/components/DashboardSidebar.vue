@@ -32,9 +32,9 @@ export interface DashboardSidebarProps<T extends DashboardSidebarMode = Dashboar
   toggle?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
    * The side to render the toggle button on.
-   * @defaultValue 'left'
+   * @defaultValue 'start'
    */
-  toggleSide?: 'left' | 'right'
+  toggleSide?: 'start' | 'end'
   /**
    * Automatically close when route changes.
    * @defaultValue true
@@ -72,11 +72,11 @@ import UDashboardSidebarToggle from './DashboardSidebarToggle.vue'
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<DashboardSidebarProps<T>>(), {
-  side: 'left',
+  side: 'start',
   mode: 'drawer' as never,
   autoClose: true,
   toggle: true,
-  toggleSide: 'left',
+  toggleSide: 'start',
   minSize: 10,
   maxSize: 20,
   defaultSize: 15,
@@ -174,7 +174,7 @@ function toggleOpen() {
     </slot>
   </DefineResizeHandleTemplate>
 
-  <ReuseResizeHandleTemplate v-if="props.side === 'right'" />
+  <ReuseResizeHandleTemplate v-if="props.side === 'end'" />
 
   <div
     :id="id"
@@ -199,7 +199,7 @@ function toggleOpen() {
     </div>
   </div>
 
-  <ReuseResizeHandleTemplate v-if="props.side === 'left'" />
+  <ReuseResizeHandleTemplate v-if="props.side === 'start'" />
 
   <Menu
     v-if="renderMenu"
@@ -215,11 +215,11 @@ function toggleOpen() {
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
         <div v-if="!!slots.header || hasMenuHeader" data-slot="dashboard-sidebar-header" :class="ui.header({ class: props.ui?.header, menu: true })">
-          <ReuseToggleTemplate v-if="hasMenuHeader && props.toggleSide === 'left'" />
+          <ReuseToggleTemplate v-if="hasMenuHeader && props.toggleSide === 'start'" />
 
           <slot name="header" :collapsed="false" :collapse="() => {}" />
 
-          <ReuseToggleTemplate v-if="hasMenuHeader && props.toggleSide === 'right'" />
+          <ReuseToggleTemplate v-if="hasMenuHeader && props.toggleSide === 'end'" />
         </div>
 
         <div data-slot="dashboard-sidebar-body" :class="ui.body({ class: props.ui?.body, menu: true })">

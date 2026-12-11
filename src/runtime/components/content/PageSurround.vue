@@ -75,11 +75,11 @@ const appConfig = useThemeConfig() as PageSurround['AppConfig']
 const overrides = useComponentOverrides((ui: PageSurround['AppConfig']['ui']) => ui.pageSurround)
 const prefix = usePrefix()
 
-const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link?: PageSurroundLink, icon: IconProps['name'], direction: 'left' | 'right' }>({
+const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link?: PageSurroundLink, icon: IconProps['name'], direction: 'start' | 'end' }>({
   props: {
     link: Object,
     icon: String,
-    direction: String as PropType<'left' | 'right'>
+    direction: String as PropType<'start' | 'end'>
   }
 })
 
@@ -119,7 +119,7 @@ const nextIcon = computed(() => props.nextIcon || (dir.value === 'rtl' ? appConf
   </DefineLinkTemplate>
 
   <Primitive v-if="props.surround" :as="props.as" data-slot="page-surround" v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <ReuseLinkTemplate :link="props.surround[0]" :icon="prevIcon" direction="left" />
-    <ReuseLinkTemplate :link="props.surround[1]" :icon="nextIcon" direction="right" />
+    <ReuseLinkTemplate :link="props.surround[0]" :icon="prevIcon" direction="start" />
+    <ReuseLinkTemplate :link="props.surround[1]" :icon="nextIcon" direction="end" />
   </Primitive>
 </template>

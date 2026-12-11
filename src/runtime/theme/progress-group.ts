@@ -4,7 +4,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'gap-2',
-    track: 'flex overflow-hidden rounded-full bg-border-strong',
+    track: 'flex overflow-hidden rounded-xs bg-border-strong',
     meter: 'duration-200 ease-out motion-reduce:transition-none',
     status: 'flex text-faint duration-200 ease-out motion-reduce:transition-none',
     list: 'flex flex-col gap-1',

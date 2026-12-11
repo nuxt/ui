@@ -8,7 +8,7 @@ const emit = defineEmits(['close'])
 
 <template>
   <UDrawer
-    side="right"
+    side="end"
     :inset="false"
     close
     title="Programmatic drawer"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const positions = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right']
+const positions = ['top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end']
 const appConfig = useAppConfig()
 </script>
 

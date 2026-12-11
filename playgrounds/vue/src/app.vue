@@ -8,7 +8,7 @@ const appConfig = useAppConfig()
 
 appConfig.dir = ref('ltr')
 appConfig.toaster = reactive({
-  position: 'bottom-right' as const,
+  position: 'bottom-end' as const,
   expand: true,
   duration: 5000
 })

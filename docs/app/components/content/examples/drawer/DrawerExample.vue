@@ -37,7 +37,7 @@ function onConfirm() {
     v-model:open="open"
     title="Pick a delivery time"
     description="We'll prepare your order as soon as possible."
-    side="right"
+    side="end"
     close
     :ui="{ footer: 'justify-end' }"
   >

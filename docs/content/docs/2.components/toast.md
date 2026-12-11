@@ -246,13 +246,13 @@ Set the `duration` prop on `UToaster` to change how long every toast shows, in m
 
 ### Change global position
 
-Set the `position` prop on `UToaster` to change the position of the toasts. `left` and `right` follow the writing direction.
+Set the `position` prop on `UToaster` to change the position of the toasts. `start` and `end` follow the writing direction.
 
 ```vue [app.vue]
 <template>
   <NuxtPage />
 
-  <UToaster position="bottom-right" />
+  <UToaster position="bottom-end" />
 </template>
 ```
 
@@ -277,7 +277,7 @@ const toast = useToast({ position: 'top-center' })
 
 function save() {
   toast.add({ title: 'Saved' })
-  toast.add({ title: 'Synced', position: 'bottom-left' })
+  toast.add({ title: 'Synced', position: 'bottom-start' })
 }
 </script>
 ```

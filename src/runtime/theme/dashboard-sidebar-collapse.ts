@@ -6,8 +6,8 @@ export default defineTheme({
   },
   variants: {
     side: {
-      left: '',
-      right: ''
+      start: '',
+      end: ''
     }
   }
 })
