@@ -91,7 +91,6 @@ export interface ChatAttachmentEmits {
 
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
-import { VisuallyHidden } from 'reka-ui'
 import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -191,8 +190,8 @@ const ui = computed(() => tv(theme, overrides.value)({
       />
     </div>
 
-    <VisuallyHidden aria-live="polite">
+    <span aria-live="polite" class="sr-only">
       {{ props.status === 'idle' ? '' : t(`chatAttachment.${props.status}`) }}
-    </VisuallyHidden>
+    </span>
   </Primitive>
 </template>

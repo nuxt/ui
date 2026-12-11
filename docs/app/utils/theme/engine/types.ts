@@ -142,7 +142,7 @@ export interface StyleOptions {
 
 /** The whole input family shares input's variant vocabulary (they extend it via defu). */
 const FIELD_VARIANTS = ['outline', 'soft', 'subtle', 'ghost', 'none']
-const FIELD_COMPONENTS = ['input', 'select', 'textarea', 'combobox', 'autocomplete', 'numberInput', 'inputTags', 'dateInput', 'timeInput', 'otpInput', 'passwordInput']
+const FIELD_COMPONENTS = ['input', 'select', 'textarea', 'combobox', 'autocomplete', 'numberInput', 'dateInput', 'timeInput', 'otpInput', 'passwordInput']
 
 /** Which components support which default variant values. */
 export const VARIANT_SUPPORT: Record<string, string[]> = {

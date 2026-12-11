@@ -72,6 +72,8 @@ const entries = [...Object.entries(modules).map(([path, component]) => [path.spl
 // Components on UI SDK parts, which own their `data-slot`: the caller's attributes go to a part, not the root.
 const partOwned: Record<string, string> = {
   Accordion: 'the root is UI SDK\'s Accordion part, `data-slot="accordion"`',
+  ChatReasoning: 'the root is UI SDK\'s Collapsible part, `data-slot="collapsible"`',
+  ChatTool: 'the root is UI SDK\'s Collapsible part, `data-slot="collapsible"`',
   Collapsible: 'the root is UI SDK\'s Collapsible part, `data-slot="collapsible"`',
   Progress: 'the root is UI SDK\'s Progress part, `data-slot="progress"`',
   Checkbox: 'the root is UI SDK\'s Field part, `data-slot="field"`, attributes land on the checkbox',
@@ -129,6 +131,12 @@ const toolbarRoot: Record<string, string> = {
   EditorToolbar: 'renders a UToolbar'
 }
 
+// Components whose root is UI SDK's Collapsible part, which names it `collapsible`.
+const collapsibleRoot: Record<string, string> = {
+  ChatReasoning: 'the trigger and the panel in a Collapsible',
+  ChatTool: 'the trigger and the panel in a Collapsible'
+}
+
 // Components whose root is a `UButton`, so a UI SDK part names it `button`.
 const buttonRoot: Record<string, string> = {
   ChatPromptSubmit: 'renders a UButton',
@@ -155,7 +163,7 @@ describe('data-slot', () => {
 
   // Left to itself, the outermost element is named after the component:
   // `data-slot="card"`, the hook a stylesheet targets it by.
-  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot) && !(name in fieldRoot) && !(name in inputGroupRoot) && !(name in toolbarRoot)))('%s names its root after the component', async (name, component) => {
+  it.each(entries.filter(([name]) => name in namespaces && !(name in buttonRoot) && !(name in fieldRoot) && !(name in inputGroupRoot) && !(name in toolbarRoot) && !(name in collapsibleRoot)))('%s names its root after the component', async (name, component) => {
     const wrapper = await mountSuspended(component, options[name])
 
     expect(wrapper.html().match(openingTag)?.[0]).toContain(`data-slot="${namespaces[name]}"`)

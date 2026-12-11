@@ -109,6 +109,7 @@ export default defineNuxtConfig({
     '/docs/components/modal': { redirect: { to: '/docs/components/dialog', statusCode: 301 }, prerender: false },
     '/docs/components/slideover': { redirect: { to: '/docs/components/drawer', statusCode: 301 }, prerender: false },
     '/docs/components/input-menu': { redirect: { to: '/docs/components/combobox', statusCode: 301 }, prerender: false },
+    '/docs/components/input-tags': { redirect: { to: '/docs/components/combobox', statusCode: 301 }, prerender: false },
     '/docs/components/command-palette': { redirect: { to: '/docs/components/command', statusCode: 301 }, prerender: false },
     '/docs/components/content-navigation': { redirect: { to: '/docs/components/navigation-accordion', statusCode: 301 }, prerender: false },
     '/docs/components/input-number': { redirect: { to: '/docs/components/number-input', statusCode: 301 }, prerender: false },

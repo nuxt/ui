@@ -60,7 +60,6 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UInputRating` | Rating input |
 | `UInputDate` | Date picker with calendar |
 | `UInputTime` | Time picker (12/24h) |
-| `UInputTags` | Tag/chip input |
 | `UListbox` | Selectable list with search and virtualization |
 | `ULocaleSelect` | Select to switch between locales |
 | `UPinInput` | Verification code input |

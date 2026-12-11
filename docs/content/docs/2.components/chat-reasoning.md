@@ -4,8 +4,8 @@ description: Display a collapsible AI reasoning or thinking process.
 category: chat
 links:
   - label: Collapsible
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/collapsible
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/collapsible
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/ChatReasoning.vue
@@ -159,6 +159,14 @@ You can customize this icon globally in your `app.config.ts` under `ui.icons.che
 :::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
 You can customize this icon globally in your `vite.config.ts` under `icons.chevronDown` key.
 :::
+::
+
+### Keep Mounted
+
+A closed ChatReasoning keeps its content in the page as `hidden="until-found"`, so the browser's find in page matches its text and opens it. Set `:hidden-until-found="false"` to unmount it when closed, or use the `keep-mounted` prop to keep it hidden with `display: none`.
+
+::note{to="https://ui-sdk.dev/docs/vue/components/collapsible"}
+The ChatReasoning is built on UI SDK's Collapsible. `@open-change` gives the reason of each change, and `details.cancel()` stops it.
 ::
 
 ## Examples

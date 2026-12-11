@@ -1,8 +1,26 @@
-import { useFilter as useRekaFilter } from 'reka-ui'
 import { get } from '../utils'
 
 export function useFilter() {
-  const { contains, startsWith } = useRekaFilter({ sensitivity: 'base' })
+  const collator = new Intl.Collator('en', { usage: 'search', sensitivity: 'base' })
+
+  function startsWith(value: string, searchTerm: string): boolean {
+    if (!searchTerm) return true
+    value = value.normalize('NFC')
+    searchTerm = searchTerm.normalize('NFC')
+    return collator.compare(value.slice(0, searchTerm.length), searchTerm) === 0
+  }
+
+  function contains(value: string, searchTerm: string): boolean {
+    if (!searchTerm) return true
+    value = value.normalize('NFC')
+    searchTerm = searchTerm.normalize('NFC')
+    if (searchTerm.length > value.length) return false
+    if (value.includes(searchTerm)) return true
+    for (let i = 0; i + searchTerm.length <= value.length; i++) {
+      if (collator.compare(searchTerm, value.slice(i, i + searchTerm.length)) === 0) return true
+    }
+    return false
+  }
 
   /**
    * Score a string match against a search term.

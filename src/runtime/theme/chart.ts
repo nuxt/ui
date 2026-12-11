@@ -2,9 +2,8 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    // The tooltip can sit under the pointer, and its popper wrapper would take the hover away from the chart.
     root: [
-      'relative w-full text-xs text-muted **:data-reka-popper-content-wrapper:pointer-events-none',
+      'relative w-full text-xs text-muted',
       // The surface of the TanStack Charts tooltip, shown when a `definition` brings its own.
       '[--ts-chart-tooltip-background:var(--ui-bg-overlay,var(--ui-bg-default))] [--ts-chart-tooltip-color:var(--ui-text-strong)] [--ts-chart-tooltip-border:1px_solid_var(--ui-overlay-border-default,var(--ui-border-default))] [--ts-chart-tooltip-border-radius:var(--radius-sm)] [--ts-chart-tooltip-shadow:var(--shadow-sm)] [--ts-chart-tooltip-padding:--spacing(1.5)_--spacing(2.5)] [--ts-chart-tooltip-font:inherit]'
     ],

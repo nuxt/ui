@@ -28,7 +28,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     </UField>
 
     <UField label="Tags" name="tags" :error-pattern="/^tags\..+/">
-      <UInputTags v-model="state.tags" />
+      <UCombobox v-model="state.tags" multiple allow-custom-value placeholder="Add a tag..." />
     </UField>
 
     <UButton type="submit">

@@ -42,7 +42,7 @@ const schema = z.object({
   listboxMultiple: z.string().array().refine(values => values.includes('option-2'), {
     message: 'Option 2 must be included'
   }),
-  inputTags: z.array(z.string(), { message: 'Please add at least one tag' }).min(1, 'Please add at least one tag'),
+  tags: z.array(z.string(), { message: 'Please add at least one tag' }).min(1, 'Please add at least one tag'),
   dateInput: z.any().refine(value => !!value, {
     message: 'Please select a date'
   }),
@@ -104,16 +104,22 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <UTimeInput v-model="state.timeInput" class="w-full" />
       </UField>
 
-      <UField name="inputTags" label="InputTags">
-        <UInputTags v-model="state.inputTags" placeholder="Add a tag..." class="w-full" />
-      </UField>
-
       <UField name="combobox" label="Combobox">
         <UCombobox v-model="state.combobox" :items="items" placeholder="Search an option..." class="w-full" />
       </UField>
 
       <UField name="comboboxMultiple" label="Combobox (Multiple)">
         <UCombobox v-model="state.comboboxMultiple" multiple :items="items" placeholder="Search options..." class="w-full" />
+      </UField>
+
+      <UField name="tags" label="Combobox (Tags)">
+        <UCombobox
+          v-model="state.tags"
+          multiple
+          allow-custom-value
+          placeholder="Add a tag..."
+          class="w-full"
+        />
       </UField>
 
       <UField label="Textarea" name="textarea">

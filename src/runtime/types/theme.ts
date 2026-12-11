@@ -142,7 +142,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   combobox?: Partial<ComponentTypes.ComboboxProps>
   numberInput?: Partial<ComponentTypes.NumberInputProps>
   rating?: Partial<ComponentTypes.RatingProps>
-  inputTags?: Partial<ComponentTypes.InputTagsProps>
   timeInput?: Partial<ComponentTypes.TimeInputProps>
   kbd?: Partial<ComponentTypes.KbdProps>
   listbox?: Partial<ComponentTypes.ListboxProps>

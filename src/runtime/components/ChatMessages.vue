@@ -96,7 +96,7 @@ export type ChatMessagesSlots<T extends UIMessage[] = UIMessage[]> = {
 
 <script setup lang="ts" generic="T extends UIMessage[] = UIMessage[]">
 import { ref, computed, watch, nextTick, toRef, readonly, onMounted, onBeforeUnmount } from 'vue'
-import { Presence } from 'reka-ui'
+import { animateIn, animateOut } from '@ui-sdk/core'
 import { defu } from 'defu'
 import { createReusableTemplate, useElementSize, useEventListener, useMutationObserver, watchThrottled } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
@@ -281,6 +281,35 @@ function checkScrollPosition() {
   lastScrollTop.value = parent.value.scrollTop
 }
 
+// The auto scroll button stays mounted while it fades out, through `data-starting-style` and `data-ending-style` like UI SDK's parts
+const viewportMounted = ref(false)
+let viewportEl: HTMLElement | null = null
+let stopViewportMotion: (() => void) | undefined
+
+function setViewportEl(el: Element | ComponentPublicInstance | null) {
+  viewportEl = el as HTMLElement | null
+}
+
+watch(showAutoScroll, (show) => {
+  stopViewportMotion?.()
+  stopViewportMotion = undefined
+
+  if (show) {
+    viewportMounted.value = true
+    nextTick(() => {
+      if (viewportEl) stopViewportMotion = animateIn(viewportEl)
+    })
+  } else if (viewportEl) {
+    stopViewportMotion = animateOut(viewportEl, () => {
+      viewportMounted.value = false
+    })
+  } else {
+    viewportMounted.value = false
+  }
+})
+
+onBeforeUnmount(() => stopViewportMotion?.())
+
 function onAutoScrollClick() {
   userScrolledUp.value = false
   scrollToBottom()
@@ -417,23 +446,21 @@ defineExpose({
     :style="{ '--last-message-height': `${lastMessageHeight}px` }"
   >
     <DefineViewportTemplate>
-      <Presence :present="showAutoScroll">
-        <div :data-state="showAutoScroll ? 'open' : 'closed'" data-slot="chat-messages-viewport" :class="ui.viewport({ class: props.ui?.viewport })">
-          <slot name="viewport" :ui="ui" :on-click="onAutoScrollClick">
-            <UButton
-              v-if="props.autoScroll"
-              :icon="props.autoScrollIcon || appConfig.ui.icons.arrowDown"
-              color="neutral"
-              variant="outline"
-              :aria-label="t('chatMessages.autoScroll')"
-              v-bind="(typeof props.autoScroll === 'object' ? props.autoScroll : {})"
-              data-slot="chat-messages-auto-scroll"
-              :class="ui.autoScroll({ class: props.ui?.autoScroll })"
-              @click="onAutoScrollClick"
-            />
-          </slot>
-        </div>
-      </Presence>
+      <div v-if="viewportMounted" :ref="setViewportEl" data-slot="chat-messages-viewport" :class="ui.viewport({ class: props.ui?.viewport })">
+        <slot name="viewport" :ui="ui" :on-click="onAutoScrollClick">
+          <UButton
+            v-if="props.autoScroll"
+            :icon="props.autoScrollIcon || appConfig.ui.icons.arrowDown"
+            color="neutral"
+            variant="outline"
+            :aria-label="t('chatMessages.autoScroll')"
+            v-bind="(typeof props.autoScroll === 'object' ? props.autoScroll : {})"
+            data-slot="chat-messages-auto-scroll"
+            :class="ui.autoScroll({ class: props.ui?.autoScroll })"
+            @click="onAutoScrollClick"
+          />
+        </slot>
+      </div>
     </DefineViewportTemplate>
 
     <slot :register-message-ref="registerMessageRef">

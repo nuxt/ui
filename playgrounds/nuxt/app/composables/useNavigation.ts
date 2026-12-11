@@ -49,7 +49,6 @@ const components = [
   'combobox',
   'number-input',
   'rating',
-  'input-tags',
   'time-input',
   'input',
   'kbd',

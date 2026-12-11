@@ -95,6 +95,30 @@ describe('ChatMessages', () => {
     wrapper.unmount()
   })
 
+  it('removes the auto scroll button once its exit has played', async () => {
+    const Parent = defineComponent({
+      setup() {
+        return () => h('div', { style: 'overflow-y: auto' }, [h(ChatMessages, { ...props, shouldScrollToBottom: false })])
+      }
+    })
+
+    const wrapper = await mountSuspended(Parent, { attachTo: document.body })
+    let scrollHeight = 1000
+    Object.defineProperties(wrapper.element, {
+      scrollHeight: { get: () => scrollHeight },
+      clientHeight: { value: 100 }
+    })
+    wrapper.element.dispatchEvent(new Event('scroll'))
+    await nextTick()
+    expect(wrapper.find('[data-slot="chat-messages-viewport"]').exists()).toBe(true)
+
+    scrollHeight = 100
+    wrapper.element.dispatchEvent(new Event('scroll'))
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="chat-messages-viewport"]').exists()).toBe(false))
+
+    wrapper.unmount()
+  })
+
   it('scrolls the scroll parent in `scrollToMessage`', async () => {
     const chatRef = ref<{ scrollToMessage: (id: string, smooth?: boolean) => void } | null>(null)
     const Parent = defineComponent({

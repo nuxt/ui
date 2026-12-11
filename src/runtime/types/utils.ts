@@ -1,5 +1,4 @@
 import type { VNode } from 'vue'
-import type { AcceptableValue as _AcceptableValue } from 'reka-ui'
 
 export type DeepPartial<T> = {
   [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P] | undefined
@@ -32,7 +31,7 @@ export type GetObjectField<MaybeObject, Key extends string> = MaybeObject extend
 
 // NOTE: `Boolean` could potentially cause casting issues, but have been safe so far.
 // https://vuejs.org/guide/components/props.html#boolean-casting
-export type AcceptableValue = Exclude<_AcceptableValue, Record<string, any>> | boolean
+export type AcceptableValue = string | number | bigint | boolean | null
 export type ArrayOrNested<T> = T[] | T[][]
 export type NestedItem<T> = T extends Array<infer I> ? NestedItem<I> : T
 type AllKeys<T> = T extends any ? keyof T : never

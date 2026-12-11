@@ -49,7 +49,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 | Numeric value with +/- controls | `UInputNumber` | Min/max/step constraints |
 | Date selection | `UInputDate` | Calendar dropdown, supports ranges |
 | Time selection | `UInputTime` | Hour/minute picker, 12/24 hour |
-| Tags / multi-value free text | `UInputTags` | Chip-style input with max limit |
+| Tags / multi-value free text | `UCombobox` | `multiple` + `allow-custom-value` |
 | Verification code | `UPinInput` | Fixed-length code entry |
 | Boolean toggle | `USwitch` | On/off, enable/disable |
 | Boolean checkbox | `UCheckbox` | Single option with label |
