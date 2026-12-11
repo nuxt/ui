@@ -212,7 +212,6 @@ function onUpdate(value: any) {
     v-bind="rootProps"
     :model-value="(props.modelValue as Exclude<RadioGroupItem, boolean> | Exclude<RadioGroupItem, boolean>[])"
     :default-value="(props.defaultValue as Exclude<RadioGroupItem, boolean> | Exclude<RadioGroupItem, boolean>[])"
-    :orientation="props.orientation"
     :name="name"
     :disabled="disabled"
     data-slot="root"
