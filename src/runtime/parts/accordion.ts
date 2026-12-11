@@ -30,7 +30,8 @@ const parts: Parts = styledParts('accordion', theme, {
   leadingIcon: UIcon,
   trailingIcon: UIcon
 }, {
-  as: { primitive: accordion, parts: ['root', 'item', 'header', 'panel'] }
+  as: { primitive: accordion, parts: ['root', 'item', 'header', 'panel'] },
+  primitives: [accordion]
 })
 
 /**
@@ -47,6 +48,9 @@ export const AccordionLabel: Parts['label'] = parts.label
 export const AccordionBody: Parts['body'] = parts.body
 export const AccordionLeadingIcon: Parts['leadingIcon'] = parts.leadingIcon
 export const AccordionTrailingIcon: Parts['trailingIcon'] = parts.trailingIcon
+
+/** Gives the parts below the calling component the classes of the Accordion theme, for a component of your own around them. */
+export const useAccordionParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

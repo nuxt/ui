@@ -86,6 +86,7 @@ import { fieldGroupInjectionKey, useFieldGroup } from '../composables/useFieldGr
 import { useFormField } from '../composables/useFormField'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
+import { useToggleGroupParts } from '../parts/toggle'
 import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -125,6 +126,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation,
   fieldGroup: props.attached ? props.orientation : undefined
 }))
+
+// The parts take the classes of their theme slot from here
+useToggleGroupParts(ui, () => props.ui)
 
 // The theme rounds attached items itself, so a wrapping FieldGroup must not reach the item buttons
 provide(fieldGroupInjectionKey, computed(() => ({
@@ -172,7 +176,7 @@ defineExpose({
     :default-value="props.defaultValue"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
   >
     <template v-if="props.as" #render="{ props: part, children }">
@@ -186,7 +190,7 @@ defineExpose({
       :key="item.value"
       :value="item.value"
       :disabled="item.disabled"
-      :class="ui.toggle({ class: [props.ui?.toggle, item.class] })"
+      :class="item.class"
     >
       <template #render="{ props: part, state }">
         <UButton v-bind="mergeProps(getButtonProps(item), part)" :active="state.pressed">

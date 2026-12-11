@@ -88,6 +88,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
+import { useCarouselParts } from '../parts/carousel'
 import UButton from './Button.vue'
 
 const _props = withDefaults(defineProps<CarouselProps<T>>(), {
@@ -121,6 +122,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation
 }))
 
+// The parts take the classes of their theme slot from here
+useCarouselParts(ui, () => props.ui, ['previous', 'next'])
+
 function isCarouselItem(item: CarouselItem): item is Exclude<CarouselItem, CarouselValue> {
   return typeof item === 'object' && item !== null
 }
@@ -136,8 +140,7 @@ defineExpose({
     v-bind="rootProps"
     :controller="controller"
     :aria-roledescription="t('carousel.roledescription')"
-    data-slot="carousel"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
   >
     <template v-if="props.as" #render="{ props: part, children }">
       <component :is="props.as" v-bind="part">
@@ -146,16 +149,15 @@ defineExpose({
     </template>
 
     <template #default="{ state }">
-      <CarouselViewport data-slot="carousel-viewport" :class="ui.viewport({ class: props.ui?.viewport })">
-        <CarouselContent data-slot="carousel-content" :class="ui.content({ class: props.ui?.content })">
+      <CarouselViewport>
+        <CarouselContent>
           <CarouselSlide
             v-for="(item, index) in props.items"
             :key="index"
             v-slot="{ state: slide }"
             :aria-roledescription="t('carousel.slide')"
             :aria-label="t('carousel.slideLabel', { slide: index + 1, total: props.items!.length })"
-            data-slot="carousel-item"
-            :class="ui.item({ class: [props.ui?.item, isCarouselItem(item) && item.ui?.item, isCarouselItem(item) && item.class] })"
+            :class="[isCarouselItem(item) && item.ui?.item, isCarouselItem(item) && item.class]"
           >
             <slot :item="item" :index="index" :active="slide.active" :in-view="slide.inView" />
           </CarouselSlide>
@@ -178,7 +180,7 @@ defineExpose({
           </component>
         </div>
 
-        <CarouselIndicatorGroup v-if="props.dots" :aria-label="t('carousel.dots')" data-slot="carousel-indicator-group" :class="ui.indicatorGroup({ class: props.ui?.indicatorGroup })">
+        <CarouselIndicatorGroup v-if="props.dots" :aria-label="t('carousel.dots')">
           <!-- One per slide: those past the page count hide themselves, so the server renders them all -->
           <CarouselIndicator
             v-for="page in props.items?.length ?? 0"
@@ -186,8 +188,6 @@ defineExpose({
             v-slot="{ state: indicator }"
             :page="page"
             :aria-label="t('carousel.slideLabel', { slide: page, total: state.pageCount ?? props.items!.length })"
-            data-slot="carousel-indicator"
-            :class="ui.indicator({ class: props.ui?.indicator })"
           >
             <slot name="indicator" :page="page" :selected="indicator.selected" />
           </CarouselIndicator>

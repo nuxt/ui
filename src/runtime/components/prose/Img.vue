@@ -22,6 +22,7 @@ export interface ProseImgProps {
 
 <script setup lang="ts">
 import { ref, computed, nextTick, useAttrs, useId } from 'vue'
+import { dialog } from '@ui-sdk/core/dialog'
 import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogClose } from '@ui-sdk/vue/dialog'
 import { useEventListener, createReusableTemplate } from '@vueuse/core'
 import { useRuntimeConfig } from '#imports'
@@ -30,6 +31,7 @@ import { useComponentProps, useComponentOverrides } from '../../composables/useC
 import { useLocale } from '../../composables/useLocale'
 import { resolveBaseURL } from '../../utils'
 import { tv } from '../../utils/tv'
+import { usePartClasses } from '../../utils/parts'
 
 defineOptions({ inheritAttrs: false })
 
@@ -58,6 +60,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   open: open.value,
   width: !!props.width
 }))
+
+// The parts of the zoom dialog take the classes of their theme slot from here, not from a dialog around the image
+usePartClasses([dialog], () => ui.value, () => props.ui, { only: ['backdrop', 'content', 'close'] })
 
 const attrs = useAttrs()
 const image = useImage?.()
@@ -139,11 +144,11 @@ if (props.zoom) {
       </template>
     </DialogTrigger>
 
-    <DialogBackdrop :class="ui.backdrop({ class: props.ui?.backdrop })" />
+    <DialogBackdrop />
 
     <!-- The image can't take focus, so focus stays where the press left it once the zoom closes -->
-    <DialogContent final-focus="none" :class="ui.content({ class: props.ui?.content })">
-      <DialogClose :aria-label="t('dialog.close')" :class="ui.close({ class: props.ui?.close })">
+    <DialogContent final-focus="none">
+      <DialogClose :aria-label="t('dialog.close')">
         <component
           :is="ImageComponent"
           :src="refinedSrc"

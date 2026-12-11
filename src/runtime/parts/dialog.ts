@@ -54,7 +54,8 @@ const parts: Parts = styledParts('dialog', theme, {
     // The close of every overlay: a ghost button with the close icon, named for screen readers unless it has content
     trigger: [UButton],
     close: [UButton, closeDefaults]
-  }
+  },
+  primitives: [dialog]
 })
 
 /**
@@ -75,6 +76,9 @@ export const DialogWrapper: Parts['wrapper'] = parts.wrapper
 export const DialogActions: Parts['actions'] = parts.actions
 export const DialogBody: Parts['body'] = parts.body
 export const DialogFooter: Parts['footer'] = parts.footer
+
+/** Gives the parts below the calling component the classes of the Dialog theme, for a component of your own around them. */
+export const useDialogParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

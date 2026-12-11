@@ -49,7 +49,8 @@ const parts: Parts = styledParts('popover', theme, {
   buttons: {
     trigger: [UButton],
     close: [UButton, closeDefaults]
-  }
+  },
+  primitives: [popover]
 })
 
 /**
@@ -68,6 +69,9 @@ export const PopoverClose: Parts['close'] = parts.close
 export const PopoverShortcut: Parts['shortcut'] = parts.shortcut
 export const PopoverHeader: Parts['header'] = parts.header
 export const PopoverWrapper: Parts['wrapper'] = parts.wrapper
+
+/** Gives the parts below the calling component the classes of the Popover theme, for a component of your own around them. */
+export const usePopoverParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

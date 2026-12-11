@@ -211,6 +211,7 @@ import { omitUnsafeAttrs } from '../utils'
 import { isFieldClick } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
+import { useTriggerMenuParts } from '../parts/trigger-menu'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UChip from './Chip.vue'
@@ -263,6 +264,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   trailing: isTrailing.value || !!slots.trailing,
   fieldGroup: orientation.value
 }))
+
+// The parts take the classes of their theme slot from here
+useTriggerMenuParts(ui, () => props.ui)
 
 type Item = TriggerMenuItemObject
 type Entry = Item | (Omit<TriggerMenuGroup, 'items'> & { items: Item[] }) | TriggerMenuSeparator
@@ -430,11 +434,11 @@ it holds is a reusable template. -->
       :label="item.label"
       :keywords="item.keywords"
       :disabled="item.disabled"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
+      :class="[item.ui?.item, item.class]"
     >
       <slot name="item" v-bind="itemOf(item, index)">
         <slot name="item-leading" v-bind="itemOf(item, index)">
-          <TriggerMenuItemIcon v-if="item.icon" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })">
+          <TriggerMenuItemIcon v-if="item.icon" :class="item.ui?.itemIcon">
             <UIcon :name="item.icon" />
           </TriggerMenuItemIcon>
           <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="trigger-menu-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -474,16 +478,16 @@ it holds is a reusable template. -->
     <FieldGroupReset>
       <slot name="content-top" />
 
-      <TriggerMenuEmpty v-if="!!slots.empty" v-slot="{ state }" :class="ui.empty({ class: props.ui?.empty })">
+      <TriggerMenuEmpty v-if="!!slots.empty" v-slot="{ state }">
         <slot name="empty" :query="state.query" :loading="state.loading" />
       </TriggerMenuEmpty>
 
-      <TriggerMenuList ref="listRef" v-slot="{ state }" v-bind="listAttrs" :class="ui.list({ class: props.ui?.list })">
+      <TriggerMenuList ref="listRef" v-slot="{ state }" v-bind="listAttrs">
         <template v-for="(entry, index) in visible(state.items)" :key="index">
-          <TriggerMenuSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+          <TriggerMenuSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-          <TriggerMenuGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
-            <TriggerMenuGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+          <TriggerMenuGroupPart v-else-if="entry.type === 'group'" :class="[entry.ui?.group, entry.class]">
+            <TriggerMenuGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
               {{ entry.label }}
             </TriggerMenuGroupLabel>
 
@@ -520,7 +524,6 @@ it holds is a reusable template. -->
             :rows="props.rows"
             :placeholder="props.placeholder"
             :style="bounds"
-            :class="ui.input({ class: props.ui?.input })"
             v-bind="{ ...field, ...inputAttrs }"
             @input="onInput"
             @change="onChange"
@@ -545,25 +548,25 @@ it holds is a reusable template. -->
         </slot>
       </span>
 
-      <TriggerMenuHint :class="ui.hint({ class: props.ui?.hint })" />
+      <TriggerMenuHint />
 
-      <TriggerMenuStatus v-slot="{ state }" :class="ui.status({ class: props.ui?.status })">
+      <TriggerMenuStatus v-slot="{ state }">
         {{ statusText(state) }}
       </TriggerMenuStatus>
 
-      <TriggerMenuContent :class="ui.content({ class: props.ui?.content })" v-bind="contentProps">
+      <TriggerMenuContent v-bind="contentProps">
         <ReuseContentTemplate />
       </TriggerMenuContent>
     </div>
 
     <template v-else>
-      <TriggerMenuHint :class="ui.hint({ class: props.ui?.hint })" />
+      <TriggerMenuHint />
 
-      <TriggerMenuStatus v-slot="{ state }" :class="ui.status({ class: props.ui?.status })">
+      <TriggerMenuStatus v-slot="{ state }">
         {{ statusText(state) }}
       </TriggerMenuStatus>
 
-      <TriggerMenuContent v-bind="contentProps" :class="ui.content({ class: [props.ui?.content, props.class] })">
+      <TriggerMenuContent v-bind="contentProps" :class="props.class">
         <ReuseContentTemplate />
       </TriggerMenuContent>
     </template>

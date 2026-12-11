@@ -96,6 +96,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
+import { useResizableParts } from '../parts/resizable'
 
 const _props = withDefaults(defineProps<ResizableProps<T>>(), {
   orientation: 'horizontal'
@@ -121,6 +122,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation
 }))
 
+// The parts take the classes of their theme slot from here
+useResizableParts(ui, () => props.ui)
+
 defineExpose({
   /** The controller of the group: `getLayout()`, `setLayout(layout)`, `collapse(panel)`, `expand(panel)`, `resize(panel, size)` and `isCollapsed(panel)`, by panel id or index. */
   controller
@@ -131,8 +135,7 @@ defineExpose({
   <ResizableRoot
     v-bind="rootProps"
     :controller="controller"
-    data-slot="resizable"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @layout-change="(layout: number[], details: ResizableLayoutChangeDetails) => emits('layoutChange', layout, details)"
     @layout-commit="(layout: number[], details: ResizableLayoutCommitDetails) => emits('layoutCommit', layout, details)"
     @update:layout="emits('update:layout', $event)"
@@ -147,8 +150,7 @@ defineExpose({
         :max-size="item.maxSize"
         :collapsible="item.collapsible"
         :collapsed-size="item.collapsedSize"
-        data-slot="resizable-panel"
-        :class="ui.panel({ class: [props.ui?.panel, item.ui?.panel, item.class] })"
+        :class="[item.ui?.panel, item.class]"
       >
         <slot
           :name="((item.slot || `panel-${index}`) as keyof ResizableSlots<T>)"
@@ -166,8 +168,7 @@ defineExpose({
         v-if="index < props.items!.length - 1"
         :aria-label="t('resizable.resize')"
         v-bind="item.handle"
-        data-slot="resizable-handle"
-        :class="ui.handle({ class: [props.ui?.handle, item.ui?.handle] })"
+        :class="item.ui?.handle"
       >
         <slot name="resize-handle" :index="index" :ui="ui" />
       </ResizableHandle>

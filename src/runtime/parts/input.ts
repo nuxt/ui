@@ -1,3 +1,4 @@
+import { input, inputGroup } from '@ui-sdk/core/input'
 import { InputGroup as Group, Input as Root, InputClear as Clear } from '@ui-sdk/vue/input'
 import theme from '../theme/input'
 import UButton from '../components/Button.vue'
@@ -37,7 +38,8 @@ const parts: Parts = styledParts('input', theme, {
   attributes: ['type'],
   buttons: {
     clear: [UButton, clearDefaults]
-  }
+  },
+  primitives: [input, inputGroup]
 })
 
 /**
@@ -53,6 +55,9 @@ export const Input: Parts['input'] = parts.input
 export const InputClear: Parts['clear'] = parts.clear
 export const InputLeading: Parts['leading'] = parts.leading
 export const InputTrailing: Parts['trailing'] = parts.trailing
+
+/** Gives the parts below the calling component the classes of the Input theme, for a component of your own around them. */
+export const useInputParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

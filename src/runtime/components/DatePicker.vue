@@ -143,6 +143,7 @@ import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
+import { useDatePickerParts } from '../parts/date-picker'
 import UAvatar from './Avatar.vue'
 import UButton from './Button.vue'
 import UCalendar, { calendarPickerKey } from './Calendar.vue'
@@ -209,6 +210,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   mode: props.mode,
   fieldGroup: orientation.value
 }))
+
+// The parts take the classes of their theme slot from here
+useDatePickerParts(ui, () => props.ui, ['clear', 'trigger', 'preset'])
 
 const triggerProps = computed(() => typeof props.trigger === 'object' ? props.trigger : {})
 const clearProps = computed(() => typeof props.clear === 'object' ? props.clear : {})
@@ -334,7 +338,7 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @month-change="onMonthChange"
     @open-change="onOpenChange"
@@ -346,12 +350,11 @@ defineExpose({
       ref="inputRef"
       :placeholder="placeholder"
       v-bind="$attrs"
-      :class="ui.input({ class: props.ui?.input })"
     />
 
     <template v-if="range">
       <UIcon :name="props.separatorIcon || appConfig.ui.icons.minus" data-slot="date-picker-separator-icon" :class="ui.separatorIcon({ class: props.ui?.separatorIcon })" />
-      <DatePickerInput end :placeholder="placeholder" :class="ui.input({ class: props.ui?.input })" />
+      <DatePickerInput end :placeholder="placeholder" />
     </template>
 
     <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="date-picker-leading" :class="ui.leading({ class: props.ui?.leading })">
@@ -395,7 +398,7 @@ defineExpose({
       </DatePickerTrigger>
     </span>
 
-    <DatePickerContent v-bind="contentProps" :aria-label="t(range ? 'datePicker.triggerRange' : 'datePicker.trigger')" :class="ui.content({ class: props.ui?.content })">
+    <DatePickerContent v-bind="contentProps" :aria-label="t(range ? 'datePicker.triggerRange' : 'datePicker.trigger')">
       <div v-if="props.presets?.length" data-slot="date-picker-presets" :class="ui.presets({ class: props.ui?.presets })">
         <DatePickerPresetPart v-for="preset in props.presets" :key="preset.label" :value="preset.value">
           <template #render="{ props: part, state: presetState }">

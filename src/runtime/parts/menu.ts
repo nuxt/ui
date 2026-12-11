@@ -1,3 +1,4 @@
+import { menu } from '@ui-sdk/core/menu'
 import { Menu as Root, MenuTrigger as Trigger, MenuContextTrigger as ContextTrigger, MenuContent as Content, MenuItem as Item, MenuItemIcon as ItemIcon, MenuCheckboxItem as CheckboxItem, MenuRadioGroup as RadioGroup, MenuRadioItem as RadioItem, MenuItemIndicator as ItemIndicator, MenuShortcut as Shortcut, MenuGroup as Group, MenuGroupLabel as GroupLabel, MenuSeparator as Separator, MenuSub as Sub, MenuSubTrigger as SubTrigger, MenuSubContent as SubContent, MenuArrow as Arrow } from '@ui-sdk/vue/menu'
 import theme from '../theme/menu'
 import UAvatar from '../components/Avatar.vue'
@@ -68,7 +69,9 @@ const parts: Parts = styledParts('menu', theme, {
   itemTrailingIcon: UIcon
 }, {
   direct: ['content'],
-  buttons: { trigger: [UButton] }
+  buttons: { trigger: [UButton] },
+  primitives: [[menu, { 'checkbox-item': 'item', 'radio-item': 'item' }]],
+  wrapped: ['subTrigger']
 })
 
 /**
@@ -105,6 +108,9 @@ export const MenuItemLabelExternalIcon: Parts['itemLabelExternalIcon'] = parts.i
 export const MenuItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const MenuItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
 export const MenuItemTrailingIcon: Parts['itemTrailingIcon'] = parts.itemTrailingIcon
+
+/** Gives the parts below the calling component the classes of the Menu theme, for a component of your own around them. */
+export const useMenuParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

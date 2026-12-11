@@ -1,3 +1,4 @@
+import { combobox } from '@ui-sdk/core/combobox'
 import { Combobox as Root, ComboboxInput as Input, ComboboxTrigger as Trigger, ComboboxClear as Clear, ComboboxChips as Chips, ComboboxChip as Chip, ComboboxChipRemove as ChipRemove, ComboboxChipsOverflow as ChipsOverflow, ComboboxContent as Content, ComboboxEmpty as Empty, ComboboxStatus as Status, ComboboxList as List, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxSeparator as Separator, ComboboxItem as Item, ComboboxItemIcon as ItemIcon, ComboboxItemText as ItemText, ComboboxItemIndicator as ItemIndicator, ComboboxSelectAll as SelectAll, ComboboxCreate as Create, ComboboxArrow as Arrow } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import UAvatar from '../components/Avatar.vue'
@@ -108,7 +109,8 @@ const parts: Parts = styledParts('combobox', theme, {
 }, {
   variants: fieldVariants,
   direct: ['content'],
-  buttons: { clear: [UButton, clearDefaults] }
+  buttons: { clear: [UButton, clearDefaults] },
+  primitives: [combobox]
 })
 
 /**
@@ -158,6 +160,9 @@ export const ComboboxItemDescription: Parts['itemDescription'] = parts.itemDescr
 export const ComboboxItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
 export const ComboboxSelectAllIcon: Parts['selectAllIcon'] = parts.selectAllIcon
 export const ComboboxCreateIcon: Parts['createIcon'] = parts.createIcon
+
+/** Gives the parts below the calling component the classes of the Combobox theme, for a component of your own around them. */
+export const useComboboxParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

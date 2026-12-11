@@ -53,6 +53,7 @@ import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit, pick } from '../utils'
 import { tv } from '../utils/tv'
+import { useSliderParts } from '../parts/slider'
 
 defineOptions({ inheritAttrs: false })
 
@@ -91,6 +92,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   color: color.value,
   orientation: props.orientation
 }))
+
+// The parts take the classes of their theme slot from here
+useSliderParts(ui, () => props.ui)
 
 // The name of a single thumb goes to its input. A range is a group named by these,
 // and each thumb gets a name of its own so they can be told apart.
@@ -150,13 +154,13 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @value-commit="onValueCommit"
   >
-    <SliderControl :class="ui.control({ class: props.ui?.control })">
-      <SliderTrack :class="ui.track({ class: props.ui?.track })">
-        <SliderIndicator :class="ui.indicator({ class: props.ui?.indicator })" />
+    <SliderControl>
+      <SliderTrack>
+        <SliderIndicator />
 
         <SliderThumb
           v-for="index in count(state.value)"
@@ -164,7 +168,6 @@ defineExpose({
           :index="index - 1"
           v-bind="count(state.value) === 1 ? pick($attrs, thumbAttrs) : {}"
           :aria-label="thumbLabel(index - 1, count(state.value))"
-          :class="ui.thumb({ class: props.ui?.thumb })"
         >
           <template v-if="!!slots.thumb" #default="{ state: thumb }">
             <slot name="thumb" :index="thumb.index" :thumb-value="thumb.thumbValue" :percent="thumb.percent" :dragging="thumb.dragging" />

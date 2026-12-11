@@ -264,6 +264,7 @@ import { getAvatarSize, getItemSize } from '../utils/size'
 import { pickLinkProps } from '../utils/link'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useMenuParts } from '../parts/menu'
 import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
 import UAvatar from './Avatar.vue'
@@ -305,6 +306,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: props.size,
   arrow: props.arrow
 }))
+
+// The parts take the classes of their theme slot from here
+useMenuParts(ui, () => props.ui, ['content', 'shortcut'])
 
 // A string is its own value and label, and an action without a `value` reports its label:
 // every row is an object from here on, in the template, in the slots and for UI SDK, which reads the shortcuts from it
@@ -406,10 +410,10 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
   <DefineItemTemplate v-slot="{ item, index, active = false, checked, pending = false, error }">
     <slot :name="slotName(item)" v-bind="{ item, index, active, checked, pending, error }" :ui="ui">
       <slot :name="slotName(item, 'leading')" v-bind="{ item, index, active, checked, pending, error }" :ui="ui">
-        <MenuItemIcon v-if="pending || item.loading" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon], color: colorOf(item), loading: true })">
+        <MenuItemIcon v-if="pending || item.loading" :class="item.ui?.itemIcon" :color="colorOf(item)" :loading="true">
           <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" />
         </MenuItemIcon>
-        <MenuItemIcon v-else-if="item.icon" :mirror="item.mirror" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon], color: colorOf(item), active })">
+        <MenuItemIcon v-else-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon" :color="colorOf(item)" :active="active">
           <UIcon :name="item.icon" />
         </MenuItemIcon>
         <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="menu-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar], active })" />
@@ -439,7 +443,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
           </MenuShortcut>
         </slot>
 
-        <MenuItemIndicator v-if="checked !== undefined" :class="ui.itemIndicator({ class: [props.ui?.itemIndicator, item.ui?.itemIndicator], color: colorOf(item) })">
+        <MenuItemIndicator v-if="checked !== undefined" :class="item.ui?.itemIndicator" :color="colorOf(item)">
           <UIcon :name="props.checkedIcon || appConfig.ui.icons.check" />
         </MenuItemIndicator>
       </span>
@@ -448,10 +452,10 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
 
   <DefineEntriesTemplate v-slot="{ items: level }">
     <template v-for="(entry, index) in level" :key="index">
-      <MenuSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+      <MenuSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-      <MenuGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
-        <MenuGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+      <MenuGroupPart v-else-if="entry.type === 'group'" :class="[entry.ui?.group, entry.class]">
+        <MenuGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
           {{ entry.label }}
         </MenuGroupLabel>
 
@@ -463,10 +467,10 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
         :name="entry.name"
         :value="entry.value"
         :default-value="entry.defaultValue"
-        :class="ui.radioGroup({ class: [props.ui?.radioGroup, entry.ui?.radioGroup, entry.class] })"
+        :class="[entry.ui?.radioGroup, entry.class]"
         @value-change="(value, details) => entry.onValueChange?.(value, details)"
       >
-        <MenuGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+        <MenuGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
           {{ entry.label }}
         </MenuGroupLabel>
 
@@ -479,7 +483,9 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
           :label="radio.label"
           :disabled="radio.disabled"
           :close-on-select="radio.closeOnSelect"
-          :class="ui.item({ class: [props.ui?.item, radio.ui?.item, radio.class], color: colorOf(radio), active: false })"
+          :class="[radio.ui?.item, radio.class]"
+          :color="colorOf(radio)"
+          :active="false"
         >
           <ReuseItemTemplate :item="radio" :index="radioIndex" :checked="state.checked" />
         </MenuRadioItemPart>
@@ -495,14 +501,16 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
         :checked="entry.checked"
         :default-checked="entry.defaultChecked"
         :close-on-select="entry.closeOnSelect"
-        :class="ui.item({ class: [props.ui?.item, entry.ui?.item, entry.class], color: colorOf(entry), active: false })"
+        :class="[entry.ui?.item, entry.class]"
+        :color="colorOf(entry)"
+        :active="false"
         @checked-change="(checked, details) => entry.onCheckedChange?.(checked, details)"
       >
         <ReuseItemTemplate :item="entry" :index="index" :checked="state.checked" />
       </MenuCheckboxItemPart>
 
       <MenuSub v-else-if="entry.type === 'submenu'" v-bind="subProps(entry)">
-        <MenuSubTrigger v-bind="rowAttrs(entry)" :disabled="entry.disabled" :class="ui.item({ class: [props.ui?.item, entry.ui?.item, entry.class], color: colorOf(entry), active: false })">
+        <MenuSubTrigger v-bind="rowAttrs(entry)" :disabled="entry.disabled" unstyled :class="ui.item({ class: [props.ui?.item, entry.ui?.item, entry.class], color: colorOf(entry), active: false })">
           <ReuseItemTemplate :item="entry" :index="index" />
         </MenuSubTrigger>
 
@@ -519,6 +527,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
 
       <ULink v-else-if="entry.to || entry.href" v-slot="{ active, ...linkProps }" v-bind="pickLinkProps(entry)" custom>
         <MenuItemPart
+          unstyled
           :value="entry.value"
           :label="entry.label"
           :disabled="entry.disabled"
@@ -546,7 +555,9 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
         :shortcut="entry.shortcut"
         :close-on-select="entry.closeOnSelect"
         :on-select="(event: Event) => onSelect(entry, event)"
-        :class="ui.item({ class: [props.ui?.item, entry.ui?.item, entry.class], color: colorOf(entry), active: false })"
+        :class="[entry.ui?.item, entry.class]"
+        :color="colorOf(entry)"
+        :active="false"
       >
         <ReuseItemTemplate :item="entry" :index="index" :pending="state.pending" :error="state.error" />
       </MenuItemPart>
@@ -589,7 +600,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
 
     <MenuContentOf v-slot="{ state }" data-slot="menu-content" v-bind="!slots.default && !slots.context ? { ...$attrs, ...contentProps } : contentProps" :class="ui.content({ class: [!slots.default && !slots.context && props.class, props.ui?.content] })">
       <FieldGroupReset>
-        <MenuArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+        <MenuArrow v-if="!!props.arrow" />
 
         <slot name="content-top" :sub="false" :payload="state.payload" />
 

@@ -1,3 +1,4 @@
+import { passwordInput } from '@ui-sdk/core/password-input'
 import { PasswordInput as Root, PasswordInputControl as Control, PasswordInputToggle as Toggle } from '@ui-sdk/vue/password-input'
 import theme from '../theme/password-input'
 import UButton from '../components/Button.vue'
@@ -36,7 +37,8 @@ const parts: Parts = styledParts('passwordInput', theme, {
   variants: fieldVariants,
   buttons: {
     toggle: [UButton, toggleDefaults]
-  }
+  },
+  primitives: [passwordInput]
 })
 
 /**
@@ -52,6 +54,9 @@ export const PasswordInputControl: Parts['control'] = parts.control
 export const PasswordInputToggle: Parts['toggle'] = parts.toggle
 export const PasswordInputLeading: Parts['leading'] = parts.leading
 export const PasswordInputTrailing: Parts['trailing'] = parts.trailing
+
+/** Gives the parts below the calling component the classes of the PasswordInput theme, for a component of your own around them. */
+export const usePasswordInputParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

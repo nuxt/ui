@@ -7,14 +7,14 @@ export default defineTheme({
     root: 'relative',
     fieldset: 'flex gap-x-2',
     legend: 'mb-1 block font-medium text-default',
-    item: 'relative flex items-start',
+    item: 'relative flex items-start data-disabled:opacity-(--ui-disabled-opacity)',
     container: 'relative flex items-center',
-    radio: 'rounded-full ring ring-inset ring-strong overflow-hidden focus-visible:outline-none',
+    radio: 'rounded-full ring ring-inset ring-strong overflow-hidden focus-visible:outline-none data-disabled:cursor-not-allowed',
     indicator: 'flex items-center justify-center size-full text-accent-contrast after:bg-current after:rounded-full bg-accent',
     wrapper: 'w-full',
-    label: 'block font-medium text-default',
+    label: 'block font-medium text-default data-disabled:cursor-not-allowed',
     icon: 'shrink-0',
-    description: 'text-muted'
+    description: 'text-muted data-disabled:cursor-not-allowed'
   },
   variants: {
     color: colorVariant({ root: '' }),
@@ -25,11 +25,11 @@ export default defineTheme({
       },
       card: {
         fieldset: 'flex-wrap',
-        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:border-accent-strong has-data-checked:bg-accent-soft ${focusCard}`,
+        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:border-accent-strong has-data-checked:bg-accent-soft ${focusCard}`,
         label: coverCard
       },
       table: {
-        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default has-data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:bg-accent-soft has-data-checked:border-accent-strong has-data-checked:z-2 ${focusCard}`,
+        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:bg-accent-soft has-data-checked:border-accent-strong has-data-checked:z-2 ${focusCard}`,
         label: coverCard
       }
     },
@@ -110,14 +110,6 @@ export default defineTheme({
       },
       false: ''
     },
-    disabled: {
-      true: {
-        item: 'opacity-(--ui-disabled-opacity)',
-        radio: 'cursor-not-allowed',
-        label: 'cursor-not-allowed',
-        description: 'cursor-not-allowed'
-      }
-    },
     required: {
       true: {
         legend: `after:content-['*'] after:ms-0.5 after:text-error`
@@ -166,13 +158,6 @@ export default defineTheme({
       indicator: 'hidden',
       class: {
         item: focusCard
-      }
-    },
-    {
-      variant: ['card', 'table'],
-      disabled: true,
-      class: {
-        item: 'cursor-not-allowed'
       }
     },
     {

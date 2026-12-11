@@ -48,6 +48,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useHoverCardParts } from '../parts/hover-card'
 import ULink from './Link.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -80,6 +81,9 @@ const controller = (props.controller ?? createHoverCardController()) as HoverCar
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
+// The parts take the classes of their theme slot from here
+useHoverCardParts(ui, () => props.ui, ['content'])
+
 defineExpose({
   /** The controller of the card: `open({ payload, anchor })`, `close()`, `toggle()`, `isOpen()`, `getPayload()` and `focus()`. */
   controller
@@ -100,7 +104,7 @@ defineExpose({
       <HoverCardContentOf v-slot="{ state }" data-slot="hover-card-content" v-bind="{ ...contentProps, ...(slots.default ? {} : $attrs) }" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <slot name="content" :state="state" />
 
-        <HoverCardArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+        <HoverCardArrow v-if="!!props.arrow" />
       </HoverCardContentOf>
     </FieldGroupReset>
   </HoverCardRoot>

@@ -20,7 +20,8 @@ const parts: Parts = styledParts('avatar', theme, {
 }, {
   icon: UIcon
 }, {
-  as: { primitive: avatar, parts: ['root'] }
+  as: { primitive: avatar, parts: ['root'] },
+  primitives: [avatar]
 })
 
 /**
@@ -34,6 +35,9 @@ export const Avatar: Parts['root'] = parts.root
 export const AvatarImage: Parts['image'] = parts.image
 export const AvatarFallback: Parts['fallback'] = parts.fallback
 export const AvatarIcon: Parts['icon'] = parts.icon
+
+/** Gives the parts below the calling component the classes of the Avatar theme, for a component of your own around them. */
+export const useAvatarParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

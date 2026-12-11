@@ -41,7 +41,8 @@ const parts: Parts = styledParts('timeline', theme, {
   as: { primitive: timeline, parts: ['root', 'title'] },
   buttons: {
     marker: [UAvatar, markerDefaults]
-  }
+  },
+  primitives: [timeline]
 })
 
 /**
@@ -60,6 +61,9 @@ export const TimelineTitle: Parts['title'] = parts.title
 export const TimelineDescription: Parts['description'] = parts.description
 export const TimelineContainer: Parts['container'] = parts.container
 export const TimelineWrapper: Parts['wrapper'] = parts.wrapper
+
+/** Gives the parts below the calling component the classes of the Timeline theme, for a component of your own around them. */
+export const useTimelineParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

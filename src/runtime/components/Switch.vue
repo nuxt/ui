@@ -71,6 +71,9 @@ import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
 import { Primitive } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { usePartClasses } from '../utils/parts'
+import { field } from '@ui-sdk/core/field'
+import { switchPrimitive } from '@ui-sdk/core/switch'
 import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -109,9 +112,11 @@ const ui = computed(() => tv(theme, overrides.value)({
   color: color.value,
   variant: props.variant,
   highlight: highlight.value,
-  required: props.required,
-  disabled: disabled.value
+  required: props.required
 }))
+
+// The parts take the classes of their theme slot from here
+usePartClasses([switchPrimitive, [field, { root: false }]], () => ui.value, () => props.ui)
 
 function onCheckedChange(value: boolean, details: ChangeDetails<SwitchCheckedChangeReason>) {
   emits('checkedChange', value, details)
@@ -137,7 +142,7 @@ defineExpose({
   <component
     :is="ownField ? Field : Primitive"
     data-slot="switch-field"
-    v-bind="{ ...(ownField ? { disabled } : { as: props.as }), ...getFormControlAttrs($attrs, 'root') }"
+    v-bind="{ ...(ownField ? { disabled } : { 'as': props.as, 'data-disabled': disabled ? '' : undefined }), ...getFormControlAttrs($attrs, 'root') }"
     :class="ui.field({ class: [props.ui?.field, props.class] })"
   >
     <template v-if="ownField && props.as" #render="{ props: part, children }">
@@ -154,10 +159,9 @@ defineExpose({
         :name="name"
         :disabled="disabled"
         :controller="controller"
-        :class="ui.root({ class: props.ui?.root })"
         @checked-change="onCheckedChange"
       >
-        <SwitchThumb :class="ui.thumb({ class: props.ui?.thumb })">
+        <SwitchThumb>
           <UIcon v-if="props.checkedIcon" :name="props.checkedIcon" data-slot="switch-icon" :class="ui.icon({ class: props.ui?.icon, checked: true })" />
           <UIcon v-if="props.uncheckedIcon" :name="props.uncheckedIcon" data-slot="switch-icon" :class="ui.icon({ class: props.ui?.icon, unchecked: true })" />
         </SwitchThumb>
@@ -165,12 +169,12 @@ defineExpose({
     </div>
 
     <div v-if="(props.label || !!slots.label) || (props.description || !!slots.description)" data-slot="switch-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-      <FieldLabel v-if="props.label || !!slots.label" :class="ui.label({ class: props.ui?.label })">
+      <FieldLabel v-if="props.label || !!slots.label">
         <slot name="label" :label="props.label">
           {{ props.label }}
         </slot>
       </FieldLabel>
-      <FieldDescription v-if="props.description || !!slots.description" :class="ui.description({ class: props.ui?.description })">
+      <FieldDescription v-if="props.description || !!slots.description">
         <slot name="description" :description="props.description">
           {{ props.description }}
         </slot>

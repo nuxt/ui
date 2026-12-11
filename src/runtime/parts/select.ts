@@ -1,3 +1,4 @@
+import { select } from '@ui-sdk/core/select'
 import { Select as Root, SelectTrigger as Trigger, SelectValue as Value, SelectValueIcon as ValueIcon, SelectClear as Clear, SelectContent as Content, SelectInput as Input, SelectEmpty as Empty, SelectList as List, SelectStatus as Status, SelectSelectAll as SelectAll, SelectGroup as Group, SelectGroupLabel as GroupLabel, SelectSeparator as Separator, SelectItem as Item, SelectItemIcon as ItemIcon, SelectItemText as ItemText, SelectItemIndicator as ItemIndicator, SelectArrow as Arrow } from '@ui-sdk/vue/select'
 import theme from '../theme/select'
 import UAvatar from '../components/Avatar.vue'
@@ -94,7 +95,8 @@ const parts: Parts = styledParts('select', theme, {
 }, {
   variants: fieldVariants,
   direct: ['content'],
-  buttons: { clear: [UButton, clearDefaults] }
+  buttons: { clear: [UButton, clearDefaults] },
+  primitives: [select]
 })
 
 /**
@@ -137,6 +139,9 @@ export const SelectItemLeadingChip: Parts['itemLeadingChip'] = parts.itemLeading
 export const SelectItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const SelectItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const SelectItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+
+/** Gives the parts below the calling component the classes of the Select theme, for a component of your own around them. */
+export const useSelectParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

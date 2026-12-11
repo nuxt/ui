@@ -100,6 +100,7 @@ import { useLocale } from '../composables/useLocale'
 import { isFieldClick } from '../utils/field'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useNumberInputParts } from '../parts/number-input'
 import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -151,6 +152,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   leading: !!slots.leading,
   trailing: !!slots.trailing
 }))
+
+// The parts take the classes of their theme slot from here
+useNumberInputParts(ui, () => props.ui, ['increment', 'decrement'])
 
 // eslint-disable-next-line vue/no-dupe-keys
 const incrementIcon = computed(() => props.incrementIcon || (props.orientation === 'horizontal' ? appConfig.ui.icons.plus : appConfig.ui.icons.chevronUp))
@@ -252,11 +256,11 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @value-commit="onValueCommit"
   >
-    <NumberInputGroup :class="ui.group({ class: props.ui?.group })" @click="onGroupClick">
+    <NumberInputGroup @click="onGroupClick">
       <ReuseStep name="decrement" />
 
       <NumberInputControl
@@ -265,7 +269,6 @@ defineExpose({
         :aria-roledescription="t('numberInput.roledescription')"
         v-bind="{ ...$attrs }"
         :placeholder="props.placeholder"
-        :class="ui.control({ class: props.ui?.control })"
         @blur="onBlur"
         @focus="emitFormFocus"
       />

@@ -59,6 +59,6 @@ describe('Tree parts', () => {
   })
 
   it('throws outside a Tree', async () => {
-    await expect(mountSuspended(defineComponent({ setup: () => () => h(TreeItemLabel) }))).rejects.toThrow('<TreeItemLabel> must be used inside <Tree>.')
+    await expect(mountSuspended(defineComponent({ setup: () => () => h(TreeItemLabel) }))).rejects.toThrow('<TreeLabel> must be used inside <Tree>.')
   })
 })

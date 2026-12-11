@@ -1,3 +1,4 @@
+import { listbox } from '@ui-sdk/core/listbox'
 import { Listbox as Root, ListboxGroup as Group, ListboxGroupLabel as GroupLabel, ListboxSeparator as Separator, ListboxItem as Item, ListboxItemIcon as ItemIcon, ListboxItemIndicator as ItemIndicator } from '@ui-sdk/vue/listbox'
 import theme from '../theme/listbox'
 import UAvatar from '../components/Avatar.vue'
@@ -38,7 +39,8 @@ const parts: Parts = styledParts('listbox', theme, {
   itemDescription: 'span',
   itemTrailing: 'span'
 }, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [listbox]
 })
 
 /**
@@ -61,6 +63,9 @@ export const ListboxItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const ListboxItemLabel: Parts['itemLabel'] = parts.itemLabel
 export const ListboxItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const ListboxItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+
+/** Gives the parts below the calling component the classes of the Listbox theme, for a component of your own around them. */
+export const useListboxParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

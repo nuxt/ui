@@ -3,75 +3,75 @@
 exports[`Collapsible > renders with as correctly 1`] = `
 "<section data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </section>"
 `;
 
 exports[`Collapsible > renders with as panel correctly 1`] = `
 "<div data-slot="collapsible" data-open="">
   <!--v-if-->
-  <section data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></section>
+  <section class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></section>
 </div>"
 `;
 
 exports[`Collapsible > renders with class correctly 1`] = `
-"<div data-slot="collapsible" class="flex flex-col gap-2 w-48" data-open="">
+"<div class="flex flex-col gap-2 w-48" data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;
 
 exports[`Collapsible > renders with default slot correctly 1`] = `
 "<div data-slot="collapsible" data-open=""><button data-slot="collapsible-trigger" id="ui-sdk-v-0-trigger" type="button" aria-expanded="true" aria-controls="ui-sdk-v-0-panel" data-open="">Default slot</button>
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;
 
 exports[`Collapsible > renders with defaultOpen correctly 1`] = `
 "<div data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;
 
 exports[`Collapsible > renders with disabled correctly 1`] = `
 "<div data-slot="collapsible" data-open="" data-disabled="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" data-open="" data-disabled="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" data-disabled="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;
 
 exports[`Collapsible > renders with hiddenUntilFound correctly 1`] = `
 "<div data-slot="collapsible" data-closed="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" hidden="until-found" data-closed="" style="--collapsible-panel-height: 0px; --collapsible-panel-width: 0px;">Panel slot</div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" hidden="until-found" data-closed="" style="--collapsible-panel-height: 0px; --collapsible-panel-width: 0px;">Panel slot</div>
 </div>"
 `;
 
 exports[`Collapsible > renders with keepMounted correctly 1`] = `
 "<div data-slot="collapsible" data-closed="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" hidden="" data-closed="" style="--collapsible-panel-height: 0px; --collapsible-panel-width: 0px;">Panel slot</div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" hidden="" data-closed="" style="--collapsible-panel-height: 0px; --collapsible-panel-width: 0px;">Panel slot</div>
 </div>"
 `;
 
 exports[`Collapsible > renders with open correctly 1`] = `
 "<div data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;
 
 exports[`Collapsible > renders with panel slot correctly 1`] = `
 "<div data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;">Panel slot</div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;">Panel slot</div>
 </div>"
 `;
 
 exports[`Collapsible > renders with ui correctly 1`] = `
 "<div data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-panel" class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none bg-soft" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none bg-soft" data-slot="collapsible-panel" id="ui-sdk-v-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;

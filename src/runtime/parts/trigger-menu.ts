@@ -1,3 +1,4 @@
+import { triggerMenu } from '@ui-sdk/core/trigger-menu'
 import { TriggerMenu as Root, TriggerMenuInput as Input, TriggerMenuContent as Content, TriggerMenuEmpty as Empty, TriggerMenuStatus as Status, TriggerMenuHint as Hint, TriggerMenuList as List, TriggerMenuGroup as Group, TriggerMenuGroupLabel as GroupLabel, TriggerMenuSeparator as Separator, TriggerMenuItem as Item, TriggerMenuItemIcon as ItemIcon } from '@ui-sdk/vue/trigger-menu'
 import theme from '../theme/trigger-menu'
 import UAvatar from '../components/Avatar.vue'
@@ -62,7 +63,8 @@ const parts: Parts = styledParts('triggerMenu', theme, {
   itemTrailing: 'span'
 }, {
   variants: fieldVariants,
-  direct: ['content']
+  direct: ['content'],
+  primitives: [triggerMenu]
 })
 
 /**
@@ -95,6 +97,9 @@ export const TriggerMenuItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const TriggerMenuItemLabel: Parts['itemLabel'] = parts.itemLabel
 export const TriggerMenuItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const TriggerMenuItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+
+/** Gives the parts below the calling component the classes of the TriggerMenu theme, for a component of your own around them. */
+export const useTriggerMenuParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

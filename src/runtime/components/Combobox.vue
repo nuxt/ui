@@ -315,6 +315,7 @@ import { isFieldClick } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useComboboxParts } from '../parts/combobox'
 import UIcon from './Icon.vue'
 import UButton from './Button.vue'
 import UAvatar from './Avatar.vue'
@@ -381,6 +382,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   chipsOverflow: !!props.chipsOverflow,
   inputInContent: inContent.value
 }))
+
+// The parts take the classes of their theme slot from here
+useComboboxParts(ui, () => props.ui, ['clear'])
 
 // eslint-disable-next-line vue/no-dupe-keys
 const clear = computed<ComboboxClearProps>(() => typeof props.clear === 'object' ? props.clear : {})
@@ -700,11 +704,11 @@ group is reset inside it. -->
       :disabled="item.disabled"
       :index="row"
       :style="row !== undefined && virtualRows ? { position: 'absolute', insetInline: 0, top: `${row * virtualRows.row}px`, height: `${virtualRows.row}px` } : undefined"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
+      :class="[item.ui?.item, item.class]"
     >
       <slot name="item" v-bind="itemOf(item, index, state)">
         <slot name="item-leading" v-bind="itemOf(item, index, state)">
-          <ComboboxItemIcon v-if="item.icon" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })">
+          <ComboboxItemIcon v-if="item.icon" :class="item.ui?.itemIcon">
             <UIcon :name="item.icon" />
           </ComboboxItemIcon>
           <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="combobox-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -720,7 +724,7 @@ group is reset inside it. -->
         </slot>
 
         <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-          <ComboboxItemText v-slot="{ state: text }" :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })">
+          <ComboboxItemText v-slot="{ state: text }" :class="item.ui?.itemText">
             <slot name="item-label" :item="item" :index="index" :selected="state.selected" :segments="text.segments">
               {{ item.label }}
             </slot>
@@ -736,7 +740,7 @@ group is reset inside it. -->
         <span data-slot="combobox-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
           <slot name="item-trailing" v-bind="itemOf(item, index, state)" />
 
-          <ComboboxItemIndicator :class="ui.itemIndicator({ class: [props.ui?.itemIndicator, item.ui?.itemIndicator] })">
+          <ComboboxItemIndicator :class="item.ui?.itemIndicator">
             <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" />
           </ComboboxItemIndicator>
         </span>
@@ -745,7 +749,7 @@ group is reset inside it. -->
   </DefineItemTemplate>
 
   <DefineSelectAllTemplate v-slot="{ group }">
-    <ComboboxSelectAll v-slot="{ state }" :class="ui.selectAll({ class: props.ui?.selectAll })">
+    <ComboboxSelectAll v-slot="{ state }">
       <slot name="select-all" :checked="state.checked" :indeterminate="state.indeterminate" :group="group">
         <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: props.ui?.itemWrapper })">
           {{ t('combobox.selectAll') }}
@@ -759,7 +763,7 @@ group is reset inside it. -->
   </DefineSelectAllTemplate>
 
   <DefineCreateTemplate>
-    <ComboboxCreate v-slot="{ state }" :min-length="create.minLength" :on-create="props.onCreate" :class="ui.create({ class: [props.ui?.create, create.class] })">
+    <ComboboxCreate v-slot="{ state }" :min-length="create.minLength" :on-create="props.onCreate" :class="create.class">
       <slot name="create" :query="state.query" :pending="state.pending" :error="state.error">
         <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: props.ui?.itemWrapper })">
           {{ t('combobox.create', { label: state.query }) }}
@@ -817,7 +821,6 @@ group is reset inside it. -->
           v-if="inContent"
           :id="props.id"
           ref="triggerRef"
-          :class="ui.trigger({ class: props.ui?.trigger })"
           v-bind="controlAttrs"
         >
           <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" :item="valueItemOf(selection.value)" />
@@ -834,22 +837,22 @@ group is reset inside it. -->
         </ComboboxTrigger>
 
         <template v-else>
-          <ComboboxChips v-if="chips" :class="ui.chips({ class: props.ui?.chips, leading: hasLeading(selection.value) })">
-            <ComboboxChip v-for="(chip, index) in chipsOf(selection)" :key="keyOf(chip.value)" :value="chip.value" :class="ui.chip({ class: [props.ui?.chip, chip.item.ui?.chip] })">
+          <ComboboxChips v-if="chips" :leading="hasLeading(selection.value)">
+            <ComboboxChip v-for="(chip, index) in chipsOf(selection)" :key="keyOf(chip.value)" :value="chip.value" :class="chip.item.ui?.chip">
               <span data-slot="combobox-chip-text" :class="ui.chipText({ class: [props.ui?.chipText, chip.item.ui?.chipText] })">
                 <slot name="chip-text" :item="(chip.item as any)" :index="index" :label="chip.label">
                   {{ chip.label }}
                 </slot>
               </span>
 
-              <ComboboxChipRemove :aria-label="t('combobox.remove', { label: chip.label })" :class="ui.chipRemove({ class: [props.ui?.chipRemove, chip.item.ui?.chipRemove] })">
+              <ComboboxChipRemove :aria-label="t('combobox.remove', { label: chip.label })" :class="chip.item.ui?.chipRemove">
                 <slot name="chip-remove" :item="(chip.item as any)" :index="index" :label="chip.label" :ui="ui">
                   <UIcon :name="props.removeIcon || appConfig.ui.icons.close" data-slot="combobox-chip-remove-icon" :class="ui.chipRemoveIcon({ class: [props.ui?.chipRemoveIcon, chip.item.ui?.chipRemoveIcon] })" />
                 </slot>
               </ComboboxChipRemove>
             </ComboboxChip>
 
-            <ComboboxChipsOverflow v-if="!!props.chipsOverflow" v-slot="{ state }" :class="ui.chipsOverflow({ class: props.ui?.chipsOverflow })">
+            <ComboboxChipsOverflow v-if="!!props.chipsOverflow" v-slot="{ state }">
               <slot name="chips-overflow" :count="state.count" :labels="state.labels">
                 +{{ state.count }}
               </slot>
@@ -858,7 +861,7 @@ group is reset inside it. -->
             <ComboboxInput
               :id="props.id"
               :placeholder="props.placeholder"
-              :class="ui.input({ class: props.ui?.input, leading: hasLeading(selection.value) })"
+              :leading="hasLeading(selection.value)"
               v-bind="controlAttrs"
               @focus="onFocus"
               @blur="onBlur"
@@ -870,7 +873,7 @@ group is reset inside it. -->
             v-else
             :id="props.id"
             :placeholder="props.placeholder"
-            :class="ui.input({ class: props.ui?.input, leading: hasLeading(selection.value) })"
+            :leading="hasLeading(selection.value)"
             v-bind="controlAttrs"
             @focus="onFocus"
             @blur="onBlur"
@@ -897,14 +900,14 @@ group is reset inside it. -->
           </template>
         </ComboboxClear>
 
-        <ComboboxTrigger v-if="!inContent && (isTrailing || !!slots.trailing)" ref="triggerRef" :aria-label="t('combobox.trigger')" :class="ui.trigger({ class: props.ui?.trigger })">
+        <ComboboxTrigger v-if="!inContent && (isTrailing || !!slots.trailing)" ref="triggerRef" :aria-label="t('combobox.trigger')">
           <slot name="trailing" v-bind="boxOf(selection)">
             <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="combobox-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
           </slot>
         </ComboboxTrigger>
       </ComboboxValue>
 
-      <ComboboxContent :class="ui.content({ class: props.ui?.content })" v-bind="contentProps">
+      <ComboboxContent v-bind="contentProps">
         <FieldGroupReset>
           <slot name="content-top" />
 
@@ -913,18 +916,20 @@ group is reset inside it. -->
               autofocus
               :placeholder="input.placeholder ?? t('combobox.filterPlaceholder')"
               :aria-label="input.label ?? input.placeholder ?? t('combobox.filterPlaceholder')"
-              :class="ui.input({ class: props.ui?.input, leading: false, trailing: false, multiple: false })"
+              :leading="false"
+              :trailing="false"
+              :multiple="false"
             />
             <UIcon v-if="input.icon" :name="input.icon" data-slot="combobox-input-icon" :class="ui.inputIcon({ class: props.ui?.inputIcon })" />
           </div>
 
-          <ComboboxEmpty v-slot="{ state }" :class="ui.empty({ class: props.ui?.empty })">
+          <ComboboxEmpty v-slot="{ state }">
             <slot name="empty" :query="state.query" :loading="state.loading">
               {{ state.loading ? t('combobox.loading') : state.query ? t('combobox.noMatch', { searchTerm: state.query }) : t('combobox.noData') }}
             </slot>
           </ComboboxEmpty>
 
-          <ComboboxList ref="listRef" v-slot="{ state }" :class="ui.list({ class: props.ui?.list })" @scroll="onScroll">
+          <ComboboxList ref="listRef" v-slot="{ state }" @scroll="onScroll">
             <ReuseCreateTemplate v-if="!!props.create && create.position === 'top'" />
             <ReuseSelectAllTemplate v-if="!!props.selectAll && !!props.multiple" />
 
@@ -933,10 +938,10 @@ group is reset inside it. -->
             </div>
 
             <template v-for="(entry, index) in visible(state.items)" v-else :key="index">
-              <ComboboxSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+              <ComboboxSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-              <ComboboxGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
-                <ComboboxGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+              <ComboboxGroupPart v-else-if="entry.type === 'group'" :class="[entry.ui?.group, entry.class]">
+                <ComboboxGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
                   {{ entry.label }}
                 </ComboboxGroupLabel>
 
@@ -951,13 +956,13 @@ group is reset inside it. -->
             <ReuseCreateTemplate v-if="!!props.create && create.position !== 'top'" />
           </ComboboxList>
 
-          <ComboboxStatus v-if="!!slots.status" v-slot="{ state }" :class="ui.status({ class: props.ui?.status })">
+          <ComboboxStatus v-if="!!slots.status" v-slot="{ state }">
             <slot name="status" :status="state.status" :loading="state.loading" :count="state.count" />
           </ComboboxStatus>
 
           <slot name="content-bottom" />
 
-          <ComboboxArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+          <ComboboxArrow v-if="!!props.arrow" />
         </FieldGroupReset>
       </ComboboxContent>
     </div>

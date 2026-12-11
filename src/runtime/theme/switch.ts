@@ -4,14 +4,14 @@ import { focusCard, coverCard } from './checkbox'
 
 export default defineTheme({
   slots: {
-    field: 'relative flex items-start',
-    root: 'group/switch inline-flex items-center shrink-0 rounded-xl border-2 border-transparent data-unchecked:bg-border-strong transition-[background] duration-200 ease-out data-checked:bg-accent',
+    field: 'relative flex items-start data-disabled:opacity-(--ui-disabled-opacity)',
+    root: 'group/switch inline-flex items-center shrink-0 rounded-xl border-2 border-transparent data-unchecked:bg-border-strong transition-[background] duration-200 ease-out data-checked:bg-accent data-disabled:cursor-not-allowed',
     container: 'flex items-center',
     thumb: 'group relative pointer-events-none rounded-lg bg-default shadow-lg ring-0 transition-[margin,width] duration-200 ease-out motion-reduce:transition-none flex items-center justify-center',
     icon: 'absolute shrink-0 group-data-unchecked:text-faint opacity-0 size-10/12 transition-[color,opacity] duration-200 ease-out group-data-checked:text-accent',
     wrapper: 'ms-2',
-    label: 'block font-medium text-default',
-    description: 'text-muted'
+    label: 'block font-medium text-default data-disabled:cursor-not-allowed',
+    description: 'text-muted data-disabled:cursor-not-allowed'
   },
   variants: {
     color: colorVariant({ field: '' }),
@@ -20,7 +20,7 @@ export default defineTheme({
         root: 'outline-accent-focus focus-visible:outline-(length:--ui-focus-width)'
       },
       card: {
-        field: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:border-accent-strong has-data-checked:bg-accent-soft`,
+        field: `data-disabled:cursor-not-allowed px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:border-accent-strong has-data-checked:bg-accent-soft`,
         root: 'focus-visible:outline-none',
         label: coverCard
       }
@@ -83,14 +83,6 @@ export default defineTheme({
       true: {
         label: `after:content-['*'] after:ms-0.5 after:text-error`
       }
-    },
-    disabled: {
-      true: {
-        field: 'opacity-(--ui-disabled-opacity)',
-        root: 'cursor-not-allowed',
-        label: 'cursor-not-allowed',
-        description: 'cursor-not-allowed'
-      }
     }
   },
   compoundVariants: [
@@ -99,13 +91,6 @@ export default defineTheme({
       highlight: false,
       class: {
         field: 'hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:border-strong'
-      }
-    },
-    {
-      variant: 'card',
-      disabled: true,
-      class: {
-        field: 'cursor-not-allowed'
       }
     }
   ],

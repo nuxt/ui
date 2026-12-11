@@ -61,6 +61,7 @@ import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
+import { useDateInputParts } from '../parts/date-input'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 
@@ -108,6 +109,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   trailing: isTrailing.value || !!slots.trailing,
   fieldGroup: orientation.value
 }))
+
+// The parts take the classes of their theme slot from here
+useDateInputParts(ui, () => props.ui)
 
 function onValueChange(value: string | null, details: ChangeDetails<DateInputValueChangeReason>) {
   emits('valueChange', value, details)
@@ -171,7 +175,7 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @focusout="onFocusOut"
     @focusin="onFocusIn"
@@ -180,7 +184,6 @@ defineExpose({
       v-for="segment in state.segments"
       :key="segment.key"
       :segment="segment"
-      :class="ui.segment({ class: props.ui?.segment })"
     />
 
     <slot :ui="ui" :state="state" />

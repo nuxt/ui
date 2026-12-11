@@ -67,6 +67,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
+import { useProgressParts } from '../parts/progress'
 
 const _props = withDefaults(defineProps<ProgressProps>(), {
   orientation: 'horizontal'
@@ -107,6 +108,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   inverted: props.inverted
 }))
 
+// The parts take the classes of their theme slot from here
+useProgressParts(ui, () => props.ui)
+
 // `tv` skips a color it doesn't know, so a value outside the theme palette adds no class
 // and is applied inline instead.
 // The colors the theme knows, with the ones the app config and each `<UTheme>` add
@@ -121,23 +125,22 @@ const customColor = computed(() => props.color && !themeColors.value.includes(pr
     :max="max"
     :locale="props.locale ?? code"
     :data-orientation="props.orientation"
-    data-slot="progress"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
   >
-    <ProgressLabel v-if="props.label || !!slots.label" v-slot="{ state }: { state: ProgressState }" data-slot="progress-label" :class="ui.label({ class: props.ui?.label })">
+    <ProgressLabel v-if="props.label || !!slots.label" v-slot="{ state }: { state: ProgressState }">
       <slot name="label" v-bind="state">
         {{ props.label }}
       </slot>
     </ProgressLabel>
 
-    <ProgressValue v-if="!isIndeterminate && (props.status || !!slots.value)" v-slot="{ state }: { state: ProgressValueState }" data-slot="progress-value" :class="ui.value({ class: props.ui?.value })">
+    <ProgressValue v-if="!isIndeterminate && (props.status || !!slots.value)" v-slot="{ state }: { state: ProgressValueState }">
       <slot name="value" v-bind="state">
         {{ state.text }}
       </slot>
     </ProgressValue>
 
-    <ProgressTrack data-slot="progress-track" :class="ui.track({ class: props.ui?.track })" style="transform: translateZ(0)">
-      <ProgressIndicator data-slot="progress-indicator" :class="ui.indicator({ class: props.ui?.indicator })" :style="customColor ? { backgroundColor: customColor } : undefined" />
+    <ProgressTrack style="transform: translateZ(0)">
+      <ProgressIndicator :style="customColor ? { backgroundColor: customColor } : undefined" />
     </ProgressTrack>
 
     <div v-if="steps" data-slot="progress-steps" :class="ui.steps({ class: props.ui?.steps })" :style="customColor ? { color: customColor } : undefined">

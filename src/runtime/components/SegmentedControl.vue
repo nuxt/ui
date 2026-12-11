@@ -82,6 +82,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { tv } from '../utils/tv'
+import { useSegmentedControlParts } from '../parts/segmented-control'
 import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -118,6 +119,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   square: props.square
 }))
 
+// The parts take the classes of their theme slot from here
+useSegmentedControlParts(ui, () => props.ui)
+
 const normalizedItems = computed(() => (props.items ?? []).map((item, index) => {
   if (typeof item === 'string') {
     return { value: item, label: item } as NormalizedItem<T>
@@ -152,10 +156,10 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
   >
-    <SegmentedControlIndicator v-bind="props.indicator" :class="ui.indicator({ class: props.ui?.indicator })" />
+    <SegmentedControlIndicator v-bind="props.indicator" />
 
     <Item
       v-for="(item, index) in normalizedItems"
@@ -164,7 +168,7 @@ defineExpose({
       :value="item.value"
       :disabled="item.disabled"
       :aria-label="item['aria-label']"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
+      :class="[item.ui?.item, item.class]"
     >
       <slot name="leading" :item="item" :index="index" :checked="state.checked" :ui="ui">
         <UIcon v-if="item.icon" :name="item.icon" data-slot="segmented-control-icon" :class="ui.icon({ class: [props.ui?.icon, item.ui?.icon] })" />

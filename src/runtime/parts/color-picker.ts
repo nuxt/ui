@@ -1,3 +1,4 @@
+import { colorPicker } from '@ui-sdk/core/color-picker'
 import { ColorPicker as Root, ColorPickerArea as Area, ColorPickerAreaCanvas as AreaCanvas, ColorPickerAreaThumb as AreaThumb, ColorPickerSlider as Slider, ColorPickerSliderThumb as SliderThumb, ColorPickerSwatch as Swatch, ColorPickerSwatches as Swatches, ColorPickerSwatchItem as SwatchItem, ColorPickerInput as Input, ColorPickerChannelInput as ChannelInput, ColorPickerEyeDropper as EyeDropper } from '@ui-sdk/vue/color-picker'
 import theme from '../theme/color-picker'
 import { fieldVariants, styledParts } from '../utils/parts'
@@ -32,7 +33,8 @@ const parts: Parts = styledParts('colorPicker', theme, {
   channelInput: ChannelInput,
   eyeDropper: EyeDropper
 }, {}, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [colorPicker]
 })
 
 /**
@@ -53,6 +55,9 @@ export const ColorPickerSwatchItem: Parts['swatchItem'] = parts.swatchItem
 export const ColorPickerInput: Parts['input'] = parts.input
 export const ColorPickerChannelInput: Parts['channelInput'] = parts.channelInput
 export const ColorPickerEyeDropper: Parts['eyeDropper'] = parts.eyeDropper
+
+/** Gives the parts below the calling component the classes of the ColorPicker theme, for a component of your own around them. */
+export const useColorPickerParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

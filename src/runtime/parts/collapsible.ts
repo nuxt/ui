@@ -15,7 +15,8 @@ const parts: Parts = styledParts('collapsible', theme, {
   trigger: Trigger,
   panel: Panel
 }, {}, {
-  as: { primitive: collapsible, parts: ['root', 'panel'] }
+  as: { primitive: collapsible, parts: ['root', 'panel'] },
+  primitives: [collapsible]
 })
 
 /**
@@ -26,6 +27,9 @@ const parts: Parts = styledParts('collapsible', theme, {
 export const Collapsible: Parts['root'] = parts.root
 export const CollapsibleTrigger: Parts['trigger'] = parts.trigger
 export const CollapsiblePanel: Parts['panel'] = parts.panel
+
+/** Gives the parts below the calling component the classes of the Collapsible theme, for a component of your own around them. */
+export const useCollapsibleParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

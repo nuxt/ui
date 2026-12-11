@@ -155,6 +155,7 @@ import { looseToNumber, omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useListboxParts } from '../parts/listbox'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UChip from './Chip.vue'
@@ -194,6 +195,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: size.value,
   highlight: highlight.value
 }))
+
+// The parts take the classes of their theme slot from here
+useListboxParts(ui, () => props.ui)
 
 type Item = ListboxItemObject<any>
 type Entry = Item | (Omit<ListboxGroup<any>, 'items'> & { items: Item[] }) | ListboxSeparator
@@ -338,11 +342,11 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
       :disabled="item.disabled"
       :index="row"
       :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
+      :class="[item.ui?.item, item.class]"
     >
       <slot name="item" :item="item" :index="index" :selected="state.selected" :ui="ui">
         <slot name="item-leading" :item="item" :index="index" :selected="state.selected" :ui="ui">
-          <ListboxItemIcon v-if="item.icon" :mirror="item.mirror" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })">
+          <ListboxItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
             <UIcon :name="item.icon" />
           </ListboxItemIcon>
           <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="listbox-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -374,7 +378,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
         <span data-slot="listbox-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
           <slot name="item-trailing" :item="item" :index="index" :selected="state.selected" :ui="ui" />
 
-          <ListboxItemIndicator :class="ui.itemIndicator({ class: [props.ui?.itemIndicator, item.ui?.itemIndicator] })">
+          <ListboxItemIndicator :class="item.ui?.itemIndicator">
             <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" />
           </ListboxItemIndicator>
         </span>
@@ -389,7 +393,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
     :items="entries"
     :name="name"
     :disabled="disabled"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @highlight="onHighlight"
     @scroll="onScroll"
@@ -400,10 +404,10 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
     </div>
 
     <template v-for="(entry, index) in entries" v-else :key="index">
-      <ListboxSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+      <ListboxSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-      <ListboxGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
-        <ListboxGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+      <ListboxGroupPart v-else-if="entry.type === 'group'" :class="[entry.ui?.group, entry.class]">
+        <ListboxGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
           {{ entry.label }}
         </ListboxGroupLabel>
 

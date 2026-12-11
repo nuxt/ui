@@ -1,3 +1,4 @@
+import { button } from '@ui-sdk/core/button'
 import { Button as Root } from '@ui-sdk/vue/button'
 import theme from '../theme/button'
 import UAvatar from '../components/Avatar.vue'
@@ -26,7 +27,8 @@ const parts: Parts = styledParts('button', theme, {
   variants: (props, resolved) => {
     const { size, orientation } = useFieldGroup<any>(props)
     return () => ({ size: size.value ?? resolved.size, fieldGroup: orientation.value })
-  }
+  },
+  primitives: [button]
 })
 
 /**
@@ -40,6 +42,9 @@ export const ButtonLabel: Parts['label'] = parts.label
 export const ButtonLeadingIcon: Parts['leadingIcon'] = parts.leadingIcon
 export const ButtonLeadingAvatar: Parts['leadingAvatar'] = parts.leadingAvatar
 export const ButtonTrailingIcon: Parts['trailingIcon'] = parts.trailingIcon
+
+/** Gives the parts below the calling component the classes of the Button theme, for a component of your own around them. */
+export const useButtonParts: Parts['use'] = parts.use
 
 /** UI SDK's part as it is, without a class, for full control. */
 export const unstyled: {

@@ -87,6 +87,8 @@ import { useLocale } from '../../composables/useLocale'
 import { usePrefix } from '../../composables/usePrefix'
 import { Primitive } from '../../utils/primitive'
 import { tv } from '../../utils/tv'
+import { collapsible } from '@ui-sdk/core/collapsible'
+import { usePartClasses } from '../../utils/parts'
 import UIcon from '../Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -127,6 +129,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlightVariant: props.highlightVariant,
   highlightColor: props.highlightColor || props.color
 }))
+
+// The parts take the classes of their theme slot from here
+usePartClasses([[collapsible, { root: 'collapsible' }]], () => ui.value, () => props.ui)
 
 function scrollToHeading(id: string) {
   const encodedId = encodeURIComponent(id)
@@ -311,7 +316,6 @@ onUnmounted(() => {
     <Collapsible
       v-slot="{ state }"
       v-bind="collapsibleProps"
-      :class="ui.collapsible({ class: props.ui?.collapsible })"
       @update:open="emits('update:open', $event)"
       @open-change="(open: boolean, details: ChangeDetails<CollapsibleOpenChangeReason>) => emits('openChange', open, details)"
     >
@@ -320,11 +324,11 @@ onUnmounted(() => {
       </div>
 
       <template v-if="props.links?.length">
-        <CollapsibleTrigger :class="ui.trigger({ class: [props.ui?.trigger, prefix('lg:hidden')] })">
+        <CollapsibleTrigger :class="prefix('lg:hidden')">
           <ReuseTriggerTemplate :open="state.open" />
         </CollapsibleTrigger>
 
-        <CollapsiblePanel :class="ui.panel({ class: [props.ui?.panel, prefix('lg:hidden')] })">
+        <CollapsiblePanel :class="prefix('lg:hidden')">
           <ReuseContentTemplate />
         </CollapsiblePanel>
 

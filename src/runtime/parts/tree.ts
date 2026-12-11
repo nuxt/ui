@@ -1,3 +1,4 @@
+import { tree } from '@ui-sdk/core/tree'
 import { Tree as Root, TreeItems as Items, TreeItem as Item, TreeItemLabel as Label, TreeItemIndicator as Indicator, TreeItemCheckbox as Checkbox, TreeGroup as Group } from '@ui-sdk/vue/tree'
 import theme from '../theme/tree'
 import UIcon from '../components/Icon.vue'
@@ -31,6 +32,8 @@ const parts: Parts = styledParts('tree', theme, {
   itemText: 'span',
   itemTrailing: 'span',
   itemTrailingIcon: UIcon
+}, {
+  primitives: [tree]
 })
 
 /**
@@ -49,6 +52,9 @@ export const TreeItemIcon: Parts['itemIcon'] = parts.itemIcon
 export const TreeItemText: Parts['itemText'] = parts.itemText
 export const TreeItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
 export const TreeItemTrailingIcon: Parts['itemTrailingIcon'] = parts.itemTrailingIcon
+
+/** Gives the parts below the calling component the classes of the Tree theme, for a component of your own around them. */
+export const useTreeParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. `Items` renders the items of the root, unstyled. */
 export const unstyled: {

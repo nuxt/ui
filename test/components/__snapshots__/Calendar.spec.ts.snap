@@ -23,13 +23,13 @@ exports[`Calendar > renders with class correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -112,13 +112,13 @@ exports[`Calendar > renders with color neutral correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -201,13 +201,13 @@ exports[`Calendar > renders with day slot correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -290,13 +290,13 @@ exports[`Calendar > renders with default value correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -379,13 +379,13 @@ exports[`Calendar > renders with disabled correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -468,13 +468,13 @@ exports[`Calendar > renders with fixedWeeks correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -567,13 +567,13 @@ exports[`Calendar > renders with heading slot correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -656,13 +656,13 @@ exports[`Calendar > renders with min and max correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -745,13 +745,13 @@ exports[`Calendar > renders with mode multiple correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -834,13 +834,13 @@ exports[`Calendar > renders with mode range and defaultValue correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -923,13 +923,13 @@ exports[`Calendar > renders with mode range and modelValue correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1012,13 +1012,13 @@ exports[`Calendar > renders with mode range correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1101,13 +1101,13 @@ exports[`Calendar > renders with modelValue correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1190,13 +1190,13 @@ exports[`Calendar > renders with month correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1279,13 +1279,13 @@ exports[`Calendar > renders with monthFormat correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1355,7 +1355,7 @@ exports[`Calendar > renders with monthSelect and yearSelect correctly 1`] = `
       <!--v-if-->
     </button>
     <h2 class="flex-1 min-w-0 truncate text-center font-medium text-sm sr-only" data-slot="calendar-heading" id="ui-sdk-v-0-0-0-heading" aria-live="polite">January 2025</h2>
-    <div data-slot="calendar-selects" class="flex-1 flex items-center justify-center gap-1"><select aria-label="Month picker" class="field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors text-sm" data-slot="calendar-month-select">
+    <div data-slot="calendar-selects" class="flex-1 flex items-center justify-center gap-1"><select class="field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors text-sm" aria-label="Month picker" data-slot="calendar-month-select">
         <option selected="" value="1">January</option>
         <option value="2">February</option>
         <option value="3">March</option>
@@ -1368,7 +1368,7 @@ exports[`Calendar > renders with monthSelect and yearSelect correctly 1`] = `
         <option value="10">October</option>
         <option value="11">November</option>
         <option value="12">December</option>
-      </select><select aria-label="Year picker" class="field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors text-sm" data-slot="calendar-year-select">
+      </select><select class="field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors text-sm" aria-label="Year picker" data-slot="calendar-year-select">
         <option value="2015">2015</option>
         <option value="2016">2016</option>
         <option value="2017">2017</option>
@@ -1403,13 +1403,13 @@ exports[`Calendar > renders with monthSelect and yearSelect correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1479,7 +1479,7 @@ exports[`Calendar > renders with monthSelect correctly 1`] = `
       <!--v-if-->
     </button>
     <h2 class="flex-1 min-w-0 truncate text-center font-medium text-sm sr-only" data-slot="calendar-heading" id="ui-sdk-v-0-0-0-heading" aria-live="polite">January 2025</h2>
-    <div data-slot="calendar-selects" class="flex-1 flex items-center justify-center gap-1"><select aria-label="Month picker" class="field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors text-sm" data-slot="calendar-month-select">
+    <div data-slot="calendar-selects" class="flex-1 flex items-center justify-center gap-1"><select class="field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors text-sm" aria-label="Month picker" data-slot="calendar-month-select">
         <option selected="" value="1">January</option>
         <option value="2">February</option>
         <option value="3">March</option>
@@ -1507,13 +1507,13 @@ exports[`Calendar > renders with monthSelect correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1596,13 +1596,13 @@ exports[`Calendar > renders with months correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1662,13 +1662,13 @@ exports[`Calendar > renders with months correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1751,13 +1751,13 @@ exports[`Calendar > renders with nextMonth correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1840,13 +1840,13 @@ exports[`Calendar > renders with nextYear correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -1929,13 +1929,13 @@ exports[`Calendar > renders with prevMonth correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2018,13 +2018,13 @@ exports[`Calendar > renders with prevYear correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2107,13 +2107,13 @@ exports[`Calendar > renders with readOnly correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2196,13 +2196,13 @@ exports[`Calendar > renders with size lg correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2285,13 +2285,13 @@ exports[`Calendar > renders with size md correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2374,13 +2374,13 @@ exports[`Calendar > renders with size sm correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2463,13 +2463,13 @@ exports[`Calendar > renders with size xl correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-sm" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-sm" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-sm" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-sm" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-sm" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-sm" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-sm" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-sm" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-sm" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-sm" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-sm" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-sm" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-sm" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-sm" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2552,13 +2552,13 @@ exports[`Calendar > renders with size xs correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-[0.625rem]" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-[0.625rem]" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-[0.625rem]" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-[0.625rem]" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-[0.625rem]" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-[0.625rem]" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-[0.625rem]" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-[0.625rem]" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-[0.625rem]" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-[0.625rem]" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-[0.625rem]" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-[0.625rem]" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-[0.625rem]" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-[0.625rem]" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2641,13 +2641,13 @@ exports[`Calendar > renders with ui correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2730,13 +2730,13 @@ exports[`Calendar > renders with unavailable correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2819,13 +2819,13 @@ exports[`Calendar > renders with variant outline correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2908,13 +2908,13 @@ exports[`Calendar > renders with variant soft correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -2997,13 +2997,13 @@ exports[`Calendar > renders with variant solid correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -3086,13 +3086,13 @@ exports[`Calendar > renders with variant subtle correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -3175,13 +3175,13 @@ exports[`Calendar > renders with weekNumbers correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <td></td>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -3264,13 +3264,13 @@ exports[`Calendar > renders with weekStartsOn correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
         </tr>
       </thead>
       <tbody>
@@ -3353,13 +3353,13 @@ exports[`Calendar > renders with weekday slot correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sunday</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Monday</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tuesday</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wednesday</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thursday</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Friday</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Saturday</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sunday</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Monday</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tuesday</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wednesday</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thursday</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Friday</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Saturday</th>
         </tr>
       </thead>
       <tbody>
@@ -3442,13 +3442,13 @@ exports[`Calendar > renders with weekdayFormat correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">S</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">M</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">T</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">W</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">T</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">F</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">S</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">S</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">M</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">T</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">W</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">T</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">F</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">S</th>
         </tr>
       </thead>
       <tbody>
@@ -3527,13 +3527,13 @@ exports[`Calendar > renders without monthControls correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -3616,13 +3616,13 @@ exports[`Calendar > renders without showOutsideDays correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>
@@ -3701,13 +3701,13 @@ exports[`Calendar > renders without yearControls correctly 1`] = `
       <thead>
         <tr role="row" data-slot="calendar-weekdays" class="">
           <!--v-if-->
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
-          <th scope="col" class="p-0 pb-1 font-normal text-accent text-xs" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Sunday">Sun</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Monday">Mon</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Tuesday">Tue</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Wednesday">Wed</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Thursday">Thu</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Friday">Fri</th>
+          <th class="p-0 pb-1 font-normal text-accent text-xs" scope="col" data-slot="calendar-weekday" role="columnheader" aria-label="Saturday">Sat</th>
         </tr>
       </thead>
       <tbody>

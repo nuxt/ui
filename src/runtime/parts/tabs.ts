@@ -31,7 +31,8 @@ const parts: Parts = styledParts('tabs', theme, {
   leadingAvatar: UAvatar,
   trailingBadge: UBadge
 }, {
-  as: { primitive: tabs, parts: ['root', 'list', 'panel'] }
+  as: { primitive: tabs, parts: ['root', 'list', 'panel'] },
+  primitives: [tabs]
 })
 
 /**
@@ -48,6 +49,9 @@ export const TabsPanel: Parts['panel'] = parts.panel
 export const TabsLabel: Parts['label'] = parts.label
 export const TabsLeadingAvatar: Parts['leadingAvatar'] = parts.leadingAvatar
 export const TabsTrailingBadge: Parts['trailingBadge'] = parts.trailingBadge
+
+/** Gives the parts below the calling component the classes of the Tabs theme, for a component of your own around them. */
+export const useTabsParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

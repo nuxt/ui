@@ -62,6 +62,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
+import { useRatingParts } from '../parts/rating'
 import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -100,6 +101,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   disabled: disabled.value
 }))
 
+// The parts take the classes of their theme slot from here
+useRatingParts(ui, () => props.ui)
+
 const starIcon = computed(() => props.icon ?? appConfig.ui.icons.star)
 
 function getValueLabel(value: number, max: number) {
@@ -135,10 +139,10 @@ defineExpose({
     :disabled="disabled"
     :get-value-label="getValueLabel"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
   >
-    <RatingItem v-slot="{ state }" :class="ui.item({ class: props.ui?.item })">
+    <RatingItem v-slot="{ state }">
       <slot name="item" :index="state.index" :filled="false">
         <UIcon :name="props.emptyIcon ?? starIcon" data-slot="rating-empty-icon" :class="ui.emptyIcon({ class: props.ui?.emptyIcon })" />
       </slot>

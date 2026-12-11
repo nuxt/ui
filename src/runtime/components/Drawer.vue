@@ -108,6 +108,7 @@ import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useDrawerParts } from '../parts/drawer'
 import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -158,6 +159,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: props.size
 }))
 
+// The parts take the classes of their theme slot from here
+useDrawerParts(ui, () => props.ui, ['content', 'close'])
+
 defineExpose({
   /** The controller of the drawer: `open({ payload })`, `close({ returnValue })`, `toggle()`, `isOpen()`, `getPayload()`, `focus()`, `getSnapPoint()` and `setSnapPoint()`. */
   controller
@@ -174,23 +178,23 @@ defineExpose({
       </template>
     </DrawerTrigger>
 
-    <DrawerBackdrop v-if="props.backdrop ?? (props.modal ?? true) === true" :class="ui.backdrop({ class: props.ui?.backdrop })" />
+    <DrawerBackdrop v-if="props.backdrop ?? (props.modal ?? true) === true" />
 
     <FieldGroupReset>
       <DrawerContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="drawer-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <template v-if="props.handle">
-          <DrawerHandle v-if="(props.snapPoints?.length ?? 0) > 1" :aria-label="t('drawer.resize')" :class="ui.handle({ class: props.ui?.handle })" />
+          <DrawerHandle v-if="(props.snapPoints?.length ?? 0) > 1" :aria-label="t('drawer.resize')" />
           <div v-else data-slot="drawer-handle" aria-hidden="true" :class="ui.handle({ class: props.ui?.handle })" />
         </template>
 
         <template v-if="!!slots.content">
-          <DrawerTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title, content: true })" data-slot="drawer-title">
+          <DrawerTitle v-if="hasTitle()" :content="true">
             <slot name="title" :state="state">
               {{ props.title }}
             </slot>
           </DrawerTitle>
 
-          <DrawerDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description, content: true })" data-slot="drawer-description">
+          <DrawerDescription v-if="hasDescription()" :content="true">
             <slot name="description" :state="state">
               {{ props.description }}
             </slot>
@@ -203,13 +207,13 @@ defineExpose({
           <div v-if="!!slots.header || hasTitle() || hasDescription() || !!slots.actions || hasClose()" data-slot="drawer-header" :class="ui.header({ class: props.ui?.header, title: !!slots.header || hasTitle() || hasDescription() || !!slots.actions })">
             <slot name="header" :close="close" :state="state">
               <div v-if="hasTitle() || hasDescription()" data-slot="drawer-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-                <DrawerTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title })" data-slot="drawer-title">
+                <DrawerTitle v-if="hasTitle()">
                   <slot name="title" :state="state">
                     {{ props.title }}
                   </slot>
                 </DrawerTitle>
 
-                <DrawerDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description })" data-slot="drawer-description">
+                <DrawerDescription v-if="hasDescription()">
                   <slot name="description" :state="state">
                     {{ props.description }}
                   </slot>

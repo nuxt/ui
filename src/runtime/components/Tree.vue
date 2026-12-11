@@ -162,6 +162,7 @@ import { useLocale } from '../composables/useLocale'
 import { pickLinkProps } from '../utils/link'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
+import { useTreeParts } from '../parts/tree'
 import ULink from './Link.vue'
 import ULinkBase from './LinkBase.vue'
 import UIcon from './Icon.vue'
@@ -294,6 +295,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   virtualize: !!virtual.value
 }))
 
+// The parts take the classes of their theme slot from here
+useTreeParts(ui, () => props.ui)
+
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
 const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ item: any, index: number, state: TreeItemState }>({
   props: {
@@ -320,7 +324,7 @@ defineExpose({
 <template>
   <DefineRowTemplate v-slot="{ item, index, state }">
     <slot :name="slotName(item)" :item="item" :index="index" v-bind="state" :ui="ui">
-      <TreeItemCheckbox v-if="props.checkable" :class="ui.checkbox({ class: [props.ui?.checkbox, item.ui?.checkbox] })">
+      <TreeItemCheckbox v-if="props.checkable" :class="item.ui?.checkbox">
         <UIcon v-if="state.checked" :name="state.checked === 'indeterminate' ? (props.indeterminateIcon || appConfig.ui.icons.minus) : (props.checkedIcon || appConfig.ui.icons.check)" />
       </TreeItemCheckbox>
 
@@ -338,7 +342,7 @@ defineExpose({
 
       <span v-if="state.branch || item.trailingIcon || !!slots[slotName(item, 'trailing')]" data-slot="tree-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
         <slot :name="slotName(item, 'trailing')" :item="item" :index="index" v-bind="state" :ui="ui">
-          <TreeItemIndicator v-if="state.branch" :class="ui.indicator({ class: [props.ui?.indicator, item.ui?.indicator], loading: state.loading })">
+          <TreeItemIndicator v-if="state.branch" :loading="state.loading" :class="item.ui?.indicator">
             <UIcon :name="state.loading ? (props.loadingIcon || appConfig.ui.icons.loading) : state.failed ? appConfig.ui.icons.reload : (item.trailingIcon || props.trailingIcon || appConfig.ui.icons.chevronDown)" />
           </TreeItemIndicator>
           <UIcon v-else-if="item.trailingIcon" :name="item.trailingIcon" data-slot="tree-item-trailing-icon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })" />
@@ -355,11 +359,11 @@ defineExpose({
       :disabled="item.disabled"
       :branch="item.children !== undefined"
       :style="top !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${top}px`, height: `${virtual.row}px` } : undefined"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item] })"
+      :class="item.ui?.item"
       @focusin="virtual && (focused = item.value)"
     >
       <ULink v-if="item.to || item.href" v-slot="linkProps" v-bind="pickLinkProps(item)" custom>
-        <TreeItemLabel :class="ui.label({ class: [props.ui?.label, item.ui?.label, item.class] })">
+        <TreeItemLabel :class="[item.ui?.label, item.class]">
           <template #render="{ props: partProps, children }">
             <ULinkBase v-bind="mergeProps(partProps, linkProps)" :disabled="item.disabled">
               <component :is="children" />
@@ -370,11 +374,11 @@ defineExpose({
         </TreeItemLabel>
       </ULink>
 
-      <TreeItemLabel v-else :class="ui.label({ class: [props.ui?.label, item.ui?.label, item.class] })">
+      <TreeItemLabel v-else :class="[item.ui?.label, item.class]">
         <ReuseRowTemplate :item="item" :index="index" :state="stateProps(state)" />
       </TreeItemLabel>
 
-      <TreeGroup v-if="nested && item.children" :class="ui.group({ class: [props.ui?.group, item.ui?.group] })">
+      <TreeGroup v-if="nested && item.children" :class="item.ui?.group">
         <ReuseItemTemplate v-for="(child, childIndex) in (item.children as T[])" :key="child.value" :item="child" :index="childIndex" />
       </TreeGroup>
     </TreeItemPart>
@@ -388,7 +392,7 @@ defineExpose({
     :controller="treeController"
     :pending-announcement="props.pendingAnnouncement ?? t('tree.pending')"
     :announcement="announce"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @update:model-value="emits('update:modelValue', $event as TreeModelValue<M>)"
     @value-change="(value, details) => emits('valueChange', value as TreeModelValue<M>, details)"
     @update:expanded="onExpanded"

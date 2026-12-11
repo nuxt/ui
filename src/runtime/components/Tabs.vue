@@ -120,6 +120,7 @@ import { pickLinkProps, LinkSlot } from '../utils/link'
 import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getBadgeSize } from '../utils/size'
+import { useTabsParts } from '../parts/tabs'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UBadge from './Badge.vue'
@@ -159,6 +160,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   square: props.square
 }))
 
+// The parts take the classes of their theme slot from here
+useTabsParts(ui, () => props.ui)
+
 defineExpose({
   /** The controller of the tabs: `select(value)`, `setValue(value)`, `getValue()` and `focus()`. */
   controller
@@ -170,13 +174,13 @@ defineExpose({
     v-bind="{ ...omit($attrs, ['aria-label', 'aria-labelledby']), ...rootProps }"
     :value="props.modelValue"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     data-slot="tabs"
     @update:value="emits('update:modelValue', $event)"
     @value-change="(value: string | null, details: ChangeDetails<TabsValueChangeReason>) => emits('valueChange', value, details)"
   >
-    <TabsList :aria-label="($attrs['aria-label'] as string)" :aria-labelledby="($attrs['aria-labelledby'] as string)" :class="ui.list({ class: props.ui?.list })" data-slot="tabs-list">
-      <TabsIndicator v-bind="props.indicator" :class="ui.indicator({ class: props.ui?.indicator })" />
+    <TabsList :aria-label="($attrs['aria-label'] as string)" :aria-labelledby="($attrs['aria-labelledby'] as string)">
+      <TabsIndicator v-bind="props.indicator" />
 
       <slot name="list-leading" />
 
@@ -188,7 +192,7 @@ defineExpose({
         v-bind="item.to || item.href ? omit(pickLinkProps(item), ['as', 'type', 'disabled', 'onClick']) : {}"
         custom
       >
-        <TabsTab :value="item.value ?? String(index)" :disabled="item.disabled" :class="ui.tab({ class: [props.ui?.tab, item.ui?.tab] })">
+        <TabsTab :value="item.value ?? String(index)" :disabled="item.disabled" :class="item.ui?.tab">
           <template v-if="href" #render="{ props: partProps, children }">
             <a v-bind="partProps" :href="href" :rel="rel" :target="target" @click="!isExternal && navigate?.($event)">
               <component :is="children" />
@@ -197,7 +201,7 @@ defineExpose({
 
           <template #default="{ state }">
             <slot name="leading" :item="item" :index="index" :selected="state.selected" :ui="ui">
-              <TabsTabIcon v-if="item.icon" :mirror="item.mirror" :class="ui.tabIcon({ class: [props.ui?.tabIcon, item.ui?.tabIcon] })">
+              <TabsTabIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.tabIcon">
                 <template #render="{ props: partProps }">
                   <UIcon :name="item.icon" v-bind="partProps" />
                 </template>
@@ -235,8 +239,7 @@ defineExpose({
         :value="item.value ?? String(index)"
         :keep-mounted="item.keepMounted ?? props.keepMounted"
         :hidden-until-found="item.hiddenUntilFound"
-        :class="ui.panel({ class: [props.ui?.panel, item.ui?.panel, item.class] })"
-        data-slot="tabs-panel"
+        :class="[item.ui?.panel, item.class]"
       >
         <slot :name="((item.slot || 'panel') as keyof TabsSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :selected="state.selected" :ui="ui">
           {{ item.content }}

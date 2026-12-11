@@ -1,4 +1,5 @@
 import { Field as Root, FieldLabel as Label, FieldDescription as Description, FieldError as ErrorPart, FieldControl as Control, FieldSet as SetPart, FieldLegend as Legend, FieldGroup as Group } from '@ui-sdk/vue/field'
+import { field, fieldSet, fieldGroup } from '@ui-sdk/core/field'
 import theme from '../theme/field'
 import { styledParts } from '../utils/parts'
 import type { StyledParts } from '../utils/parts'
@@ -17,6 +18,8 @@ const fieldParts: FieldParts = styledParts('field', theme, {
   description: Description,
   error: ErrorPart,
   control: Control
+}, {}, {
+  primitives: [field]
 })
 
 /**
@@ -32,16 +35,24 @@ export const FieldDescription: FieldParts['description'] = fieldParts.descriptio
 export const FieldError: FieldParts['error'] = fieldParts.error
 export const FieldControl: FieldParts['control'] = fieldParts.control
 
+/** Gives the parts of a Field below the calling component the classes of the Field theme, for a component of your own around them. */
+export const useFieldParts: FieldParts['use'] = fieldParts.use
+
 type FieldSetParts = StyledParts<typeof theme, 'field', {
   root: [typeof SetPart, 'set']
   legend: typeof Legend
+  description: typeof Description
   group: typeof Group
 }, {}>
 
 const fieldSetParts: FieldSetParts = styledParts('field', theme, {
   root: [SetPart, 'set'],
   legend: Legend,
+  // A description inside a set is the set's part
+  description: Description,
   group: Group
+}, {}, {
+  primitives: [fieldSet, fieldGroup]
 })
 
 /**
@@ -52,6 +63,9 @@ const fieldSetParts: FieldSetParts = styledParts('field', theme, {
 export const FieldSet: FieldSetParts['root'] = fieldSetParts.root
 export const FieldLegend: FieldSetParts['legend'] = fieldSetParts.legend
 export const FieldGroup: FieldSetParts['group'] = fieldSetParts.group
+
+/** Gives the parts of a FieldSet below the calling component the classes of the Field theme, for a component of your own around them. */
+export const useFieldSetParts: FieldSetParts['use'] = fieldSetParts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

@@ -1,3 +1,4 @@
+import { toastRegion } from '@ui-sdk/core/toast'
 import { Toast as Root, ToastTitle as Title, ToastDescription as Description, ToastAction as Action, ToastClose as Close, ToastRegion as Region } from '@ui-sdk/vue/toast'
 import theme from '../theme/toast'
 import toasterTheme from '../theme/toaster'
@@ -62,7 +63,10 @@ const parts: Parts = styledParts('toast', theme, {
   buttons: {
     action: [UButton, actionDefaults],
     close: [UButton, closeDefaults]
-  }
+  },
+  // The toast's own element also takes the Toaster's classes, so it binds them itself
+  primitives: [toastRegion],
+  bound: ['root']
 })
 
 /**
@@ -80,6 +84,9 @@ export const ToastWrapper: Parts['wrapper'] = parts.wrapper
 export const ToastIcon: Parts['icon'] = parts.icon
 export const ToastAvatar: Parts['avatar'] = parts.avatar
 export const ToastActions: Parts['actions'] = parts.actions
+
+/** Gives the parts below the calling component the classes of the Toast theme, for a component of your own around them. */
+export const useToastParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

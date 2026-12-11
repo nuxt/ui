@@ -88,6 +88,7 @@ import { Toast as ToastRoot, ToastTitle, ToastDescription, ToastAction, ToastClo
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
+import { useToastParts } from '../parts/toast'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UButton from './Button.vue'
@@ -124,6 +125,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation,
   title: !!props.title || !!slots.title
 }))
+
+// The parts take the classes of their theme slot from here, the root also takes the Toaster's
+useToastParts(ui, () => props.ui, ['close'])
 </script>
 
 <template>
@@ -134,7 +138,7 @@ const ui = computed(() => tv(theme, overrides.value)({
     </slot>
 
     <div data-slot="toast-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-      <ToastTitle v-if="props.title || !!slots.title" :class="ui.title({ class: props.ui?.title })">
+      <ToastTitle v-if="props.title || !!slots.title">
         <slot name="title">
           <component :is="props.title()" v-if="typeof props.title === 'function'" />
           <component :is="props.title" v-else-if="typeof props.title === 'object'" />
@@ -143,7 +147,7 @@ const ui = computed(() => tv(theme, overrides.value)({
           </template>
         </slot>
       </ToastTitle>
-      <ToastDescription v-if="props.description || !!slots.description" :class="ui.description({ class: props.ui?.description })">
+      <ToastDescription v-if="props.description || !!slots.description">
         <slot name="description">
           <component :is="props.description()" v-if="typeof props.description === 'function'" />
           <component :is="props.description" v-else-if="typeof props.description === 'object'" />

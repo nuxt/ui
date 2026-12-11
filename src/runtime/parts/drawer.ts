@@ -59,7 +59,8 @@ const parts: Parts = styledParts('drawer', theme, {
   buttons: {
     trigger: [UButton],
     close: [UButton, closeDefaults]
-  }
+  },
+  primitives: [drawer]
 })
 
 /**
@@ -84,6 +85,9 @@ export const DrawerWrapper: Parts['wrapper'] = parts.wrapper
 export const DrawerActions: Parts['actions'] = parts.actions
 export const DrawerBody: Parts['body'] = parts.body
 export const DrawerFooter: Parts['footer'] = parts.footer
+
+/** Gives the parts below the calling component the classes of the Drawer theme, for a component of your own around them. */
+export const useDrawerParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

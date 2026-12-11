@@ -225,6 +225,7 @@ import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useAutocompleteParts } from '../parts/autocomplete'
 import UIcon from './Icon.vue'
 import UButton from './Button.vue'
 import UAvatar from './Avatar.vue'
@@ -286,6 +287,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   trailing: isTrailing.value || !!slots.trailing,
   fieldGroup: orientation.value
 }))
+
+// The parts take the classes of their theme slot from here
+useAutocompleteParts(ui, () => props.ui, ['clear'])
 
 // eslint-disable-next-line vue/no-dupe-keys
 const clear = computed<AutocompleteClearProps>(() => typeof props.clear === 'object' ? props.clear : {})
@@ -504,7 +508,7 @@ and renders a bare content of its own when it doesn't find it. So the field grou
   <DefineItemContentTemplate v-slot="{ item, index }">
     <slot name="item" v-bind="itemOf(item, index)">
       <slot name="item-leading" v-bind="itemOf(item, index)">
-        <AutocompleteItemIcon v-if="item.icon" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })">
+        <AutocompleteItemIcon v-if="item.icon" :class="item.ui?.itemIcon">
           <UIcon :name="item.icon" />
         </AutocompleteItemIcon>
         <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="autocomplete-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -520,7 +524,7 @@ and renders a bare content of its own when it doesn't find it. So the field grou
       </slot>
 
       <span data-slot="autocomplete-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-        <AutocompleteItemText v-slot="{ state: matched }" :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })">
+        <AutocompleteItemText v-slot="{ state: matched }" :class="item.ui?.itemText">
           <slot name="item-label" :item="item" :index="index" :segments="matched.segments">
             {{ item.label }}
           </slot>
@@ -542,6 +546,7 @@ and renders a bare content of its own when it doesn't find it. So the field grou
   <DefineItemTemplate v-slot="{ item, index, row }">
     <ULink v-if="item.to || item.href" v-slot="linkProps" v-bind="pickLinkProps(item)" custom>
       <AutocompleteItemPart
+        unstyled
         :value="item.value"
         :label="item.label"
         :keywords="item.keywords"
@@ -569,7 +574,7 @@ and renders a bare content of its own when it doesn't find it. So the field grou
       :disabled="item.disabled"
       :index="row"
       :style="rowStyle(row)"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
+      :class="[item.ui?.item, item.class]"
     >
       <ReuseItemContentTemplate :item="item" :index="index" />
     </AutocompleteItemPart>
@@ -596,7 +601,6 @@ and renders a bare content of its own when it doesn't find it. So the field grou
       <AutocompleteInput
         :id="props.id"
         :placeholder="props.placeholder"
-        :class="ui.input({ class: props.ui?.input })"
         v-bind="inputAttrs"
         @focus="onFocus"
         @blur="onBlur"
@@ -627,32 +631,32 @@ and renders a bare content of its own when it doesn't find it. So the field grou
         </template>
       </AutocompleteClear>
 
-      <AutocompleteTrigger v-if="isTrailing || !!slots.trailing" ref="triggerRef" :aria-label="t('autocomplete.trigger')" :class="ui.trigger({ class: props.ui?.trigger })">
+      <AutocompleteTrigger v-if="isTrailing || !!slots.trailing" ref="triggerRef" :aria-label="t('autocomplete.trigger')">
         <slot name="trailing" v-bind="box">
           <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="autocomplete-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
         </slot>
       </AutocompleteTrigger>
 
-      <AutocompleteContent :class="ui.content({ class: props.ui?.content })" v-bind="contentProps">
+      <AutocompleteContent v-bind="contentProps">
         <FieldGroupReset>
           <slot name="content-top" />
 
-          <AutocompleteEmpty v-slot="{ state }" :class="ui.empty({ class: props.ui?.empty })">
+          <AutocompleteEmpty v-slot="{ state }">
             <slot name="empty" :query="state.query" :loading="state.loading">
               {{ state.loading ? t('autocomplete.loading') : state.query ? t('autocomplete.noMatch', { searchTerm: state.query }) : t('autocomplete.noData') }}
             </slot>
           </AutocompleteEmpty>
 
-          <AutocompleteList ref="listRef" v-slot="{ state }" :class="ui.list({ class: props.ui?.list })" @scroll="onScroll">
+          <AutocompleteList ref="listRef" v-slot="{ state }" @scroll="onScroll">
             <div v-if="virtualRows" :style="{ position: 'relative', height: `${flatten(state.items).length * virtualRows.row}px` }">
               <ReuseItemTemplate v-for="{ item, index } in windowed(state.items)" :key="item.value" :item="item" :index="index" :row="index" />
             </div>
 
             <template v-for="(entry, index) in visible(state.items)" v-else :key="index">
-              <AutocompleteSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+              <AutocompleteSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-              <AutocompleteGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
-                <AutocompleteGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+              <AutocompleteGroupPart v-else-if="entry.type === 'group'" :class="[entry.ui?.group, entry.class]">
+                <AutocompleteGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
                   {{ entry.label }}
                 </AutocompleteGroupLabel>
 
@@ -663,13 +667,13 @@ and renders a bare content of its own when it doesn't find it. So the field grou
             </template>
           </AutocompleteList>
 
-          <AutocompleteStatus v-if="!!slots.status" v-slot="{ state }" :class="ui.status({ class: props.ui?.status })">
+          <AutocompleteStatus v-if="!!slots.status" v-slot="{ state }">
             <slot name="status" :status="state.status" :loading="state.loading" :count="state.count" />
           </AutocompleteStatus>
 
           <slot name="content-bottom" />
 
-          <AutocompleteArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+          <AutocompleteArrow v-if="!!props.arrow" />
         </FieldGroupReset>
       </AutocompleteContent>
     </div>

@@ -95,6 +95,7 @@ import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
+import { usePasswordInputParts } from '../parts/password-input'
 import UIcon from './Icon.vue'
 import UButton from './Button.vue'
 
@@ -143,6 +144,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   trailing: !!props.toggle || !!slots.trailing,
   fieldGroup: orientation.value
 }))
+
+// The parts take the classes of their theme slot from here
+usePasswordInputParts(ui, () => props.ui, ['toggle'])
 
 function onValueChange(value: string, details: ChangeDetails<InputValueChangeReason>) {
   emits('valueChange', value, details)
@@ -212,7 +216,7 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @visible-change="onVisibleChange"
   >
@@ -221,7 +225,6 @@ defineExpose({
       ref="inputRef"
       :placeholder="props.placeholder"
       v-bind="$attrs"
-      :class="ui.control({ class: props.ui?.control })"
       @change="onChange"
       @blur="onBlur"
       @focus="onFocus"

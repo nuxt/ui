@@ -89,6 +89,8 @@ import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
+import { meter } from '@ui-sdk/core/meter'
+import { usePartClasses } from '../utils/parts'
 import { resolveColor } from '../utils'
 import UIcon from './Icon.vue'
 
@@ -109,6 +111,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   color: props.color as ProgressGroup['variants']['color'],
   orientation: props.orientation
 }))
+
+// The parts take the classes of their theme slot from here
+usePartClasses([[meter, { root: 'meter' }]], () => ui.value, () => props.ui, { variants: ['color'] })
 
 // Each segment's share of the bar, the way UI SDK places the reading of its meter between 0 and `max`
 const percents = computed(() => (props.items ?? []).map((item) => {
@@ -157,7 +162,8 @@ const hasList = computed(() => !!props.items?.length
         :format="props.format"
         :locale="props.locale ?? code"
         :aria-label="item.label"
-        :class="ui.meter({ color: itemColors[index], class: [props.ui?.meter, item.ui?.meter] })"
+        :color="itemColors[index]"
+        :class="item.ui?.meter"
         :style="customColors[index] ? { backgroundColor: customColors[index] } : undefined"
       />
     </div>

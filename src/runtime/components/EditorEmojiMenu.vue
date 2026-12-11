@@ -71,8 +71,8 @@ const triggers = computed(() => [{
     :class="props.class"
     :ui="props.ui"
   >
-    <template #item-leading="{ item, ui }">
-      <TriggerMenuItemIcon :class="ui.itemIcon({ class: props.ui?.itemIcon })">
+    <template #item-leading="{ item }">
+      <TriggerMenuItemIcon>
         {{ item.emoji }}
       </TriggerMenuItemIcon>
     </template>

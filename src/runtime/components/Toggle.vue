@@ -51,6 +51,8 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { tv } from '../utils/tv'
+import { toggle } from '@ui-sdk/core/toggle'
+import { usePartClasses } from '../utils/parts'
 import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -87,6 +89,9 @@ const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 const ui = computed(() => tv(theme, overrides.value)())
 
+// The parts take the classes of their theme slot from here
+usePartClasses([toggle], () => ui.value)
+
 function onPressedChange(value: boolean, details: ChangeDetails<TogglePressedChangeReason>) {
   emits('pressedChange', value, details)
   if (details.canceled) {
@@ -113,8 +118,7 @@ defineExpose({
     :pressed="props.modelValue"
     :disabled="disabled"
     :controller="controller"
-    data-slot="toggle"
-    :class="ui.root({ class: props.class })"
+    :class="props.class"
     @pressed-change="onPressedChange"
   >
     <template #render="{ props: part, state }">

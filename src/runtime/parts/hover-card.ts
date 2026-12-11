@@ -1,3 +1,4 @@
+import { hoverCard } from '@ui-sdk/core/hover-card'
 import { HoverCard as Root, HoverCardTrigger as Trigger, HoverCardContent as Content, HoverCardArrow as Arrow } from '@ui-sdk/vue/hover-card'
 import theme from '../theme/hover-card'
 import { styledParts } from '../utils/parts'
@@ -15,6 +16,8 @@ const parts: Parts = styledParts('hoverCard', theme, {
   trigger: Trigger,
   content: Content,
   arrow: Arrow
+}, {}, {
+  primitives: [hoverCard]
 })
 
 /**
@@ -26,6 +29,9 @@ export const HoverCard: Parts['root'] = parts.root
 export const HoverCardTrigger: Parts['trigger'] = parts.trigger
 export const HoverCardContent: Parts['content'] = parts.content
 export const HoverCardArrow: Parts['arrow'] = parts.arrow
+
+/** Gives the parts below the calling component the classes of the HoverCard theme, for a component of your own around them. */
+export const useHoverCardParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

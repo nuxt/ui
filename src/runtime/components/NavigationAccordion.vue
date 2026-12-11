@@ -99,7 +99,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useLocale } from '../composables/useLocale'
 import { useSidebar } from '../composables/useSidebar'
 import { pickLinkProps } from '../utils/link'
-import { usePartsAs } from '../utils/parts'
+import { usePartsAs, usePartClasses } from '../utils/parts'
 import { tv } from '../utils/tv'
 import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
@@ -146,6 +146,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlight: props.highlight,
   highlightColor: props.highlightColor || props.color
 }))
+
+// The parts keep the classes bound below, which change per item and level, and take none from an Accordion around
+usePartClasses([accordion], () => ({}))
 
 const [DefineLabelTemplate, ReuseLabelTemplate] = createReusableTemplate<{ item: NavigationMenuLinkItem, index: number, active: boolean, open: boolean, chevron?: boolean }>({
   props: { item: Object, index: Number, active: Boolean, open: Boolean, chevron: Boolean }

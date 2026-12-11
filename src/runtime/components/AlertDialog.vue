@@ -99,6 +99,7 @@ import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useAlertDialogParts } from '../parts/alert-dialog'
 import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -173,6 +174,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   inline: props.content?.inline
 }))
 
+// The parts take the classes of their theme slot from here
+useAlertDialogParts(ui, () => props.ui, ['content'])
+
 defineExpose({
   /** The controller of the alert dialog: `open({ payload })`, `close({ returnValue })`, `toggle()`, `isOpen()`, `getPayload()` and `focus()`. */
   controller
@@ -189,18 +193,18 @@ defineExpose({
       </template>
     </AlertDialogTrigger>
 
-    <AlertDialogBackdrop v-if="props.backdrop" :class="ui.backdrop({ class: props.ui?.backdrop })" />
+    <AlertDialogBackdrop v-if="props.backdrop" />
 
     <FieldGroupReset>
       <AlertDialogContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="alert-dialog-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <template v-if="!!slots.content">
-          <AlertDialogTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title, content: true })" data-slot="alert-dialog-title">
+          <AlertDialogTitle v-if="hasTitle()" :content="true">
             <slot name="title" :state="alertState(state)">
               {{ props.title }}
             </slot>
           </AlertDialogTitle>
 
-          <AlertDialogDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description, content: true })" data-slot="alert-dialog-description">
+          <AlertDialogDescription v-if="hasDescription()" :content="true">
             <slot name="description" :state="alertState(state)">
               {{ props.description }}
             </slot>
@@ -213,13 +217,13 @@ defineExpose({
           <div v-if="!!slots.header || hasTitle() || hasDescription() || !!slots.actions" data-slot="alert-dialog-header" :class="ui.header({ class: props.ui?.header })">
             <slot name="header" :close="close" :state="alertState(state)">
               <div v-if="hasTitle() || hasDescription()" data-slot="alert-dialog-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-                <AlertDialogTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title })" data-slot="alert-dialog-title">
+                <AlertDialogTitle v-if="hasTitle()">
                   <slot name="title" :state="alertState(state)">
                     {{ props.title }}
                   </slot>
                 </AlertDialogTitle>
 
-                <AlertDialogDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description })" data-slot="alert-dialog-description">
+                <AlertDialogDescription v-if="hasDescription()">
                   <slot name="description" :state="alertState(state)">
                     {{ props.description }}
                   </slot>

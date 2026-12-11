@@ -1,3 +1,4 @@
+import { datePicker } from '@ui-sdk/core/date-picker'
 import { DatePicker as Root, DatePickerInput as Input, DatePickerTrigger as Trigger, DatePickerClear as Clear, DatePickerContent as Content, DatePickerPreset as Preset, DatePickerHint as Hint } from '@ui-sdk/vue/date-picker'
 import theme from '../theme/date-picker'
 import UButton from '../components/Button.vue'
@@ -64,7 +65,8 @@ const parts: Parts = styledParts('datePicker', theme, {
     trigger: [UButton, iconButtonDefaults('trigger')],
     clear: [UButton, iconButtonDefaults('clear')],
     preset: [UButton, presetDefaults]
-  }
+  },
+  primitives: [datePicker]
 })
 
 /**
@@ -85,6 +87,9 @@ export const DatePickerHint: Parts['hint'] = parts.hint
 export const DatePickerLeading: Parts['leading'] = parts.leading
 export const DatePickerTrailing: Parts['trailing'] = parts.trailing
 export const DatePickerPresets: Parts['presets'] = parts.presets
+
+/** Gives the parts below the calling component the classes of the DatePicker theme, for a component of your own around them. */
+export const useDatePickerParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

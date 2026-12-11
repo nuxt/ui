@@ -16,7 +16,7 @@ exports[`ColorPicker > renders with alpha correctly 1`] = `
 `;
 
 exports[`ColorPicker > renders with ariaLabel correctly 1`] = `
-"<div aria-label="Brand color" class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(0 0% 0%);">
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" aria-label="Brand color" data-slot="color-picker" role="group" style="--color-picker-color: hsl(0 0% 0%);">
   <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(0 100% 50%));">
     <!--v-if-->
     <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Saturation 0%, Brightness 0%" data-area-thumb="" aria-label="Saturation and brightness" style="position: absolute; inset-inline-start: 0%; top: 100%; --area-x: 0; --area-y: 0;"></div>

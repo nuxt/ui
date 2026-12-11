@@ -1,3 +1,4 @@
+import { pagination } from '@ui-sdk/core/pagination'
 import { Pagination as Root, PaginationList as List, PaginationItem as Item, PaginationLink as Link, PaginationFirst as First, PaginationPrevious as Previous, PaginationNext as Next, PaginationLast as Last, PaginationEllipsis as Ellipsis } from '@ui-sdk/vue/pagination'
 import theme from '../theme/pagination'
 import UButton from '../components/Button.vue'
@@ -76,7 +77,8 @@ const parts: Parts = styledParts('pagination', theme, {
     previous: [UButton, stepDefaults('previous')],
     next: [UButton, stepDefaults('next')],
     last: [UButton, stepDefaults('last')]
-  }
+  },
+  primitives: [pagination]
 })
 
 /**
@@ -95,6 +97,9 @@ export const PaginationPrevious: Parts['previous'] = parts.previous
 export const PaginationNext: Parts['next'] = parts.next
 export const PaginationLast: Parts['last'] = parts.last
 export const PaginationEllipsis: Parts['ellipsis'] = parts.ellipsis
+
+/** Gives the parts below the calling component the classes of the Pagination theme, for a component of your own around them. */
+export const usePaginationParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

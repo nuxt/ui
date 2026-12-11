@@ -1,3 +1,4 @@
+import { timeInput } from '@ui-sdk/core/time-input'
 import { TimeInput as Root, TimeInputSegment as Segment } from '@ui-sdk/vue/time-input'
 import theme from '../theme/time-input'
 import { fieldVariants, styledParts } from '../utils/parts'
@@ -18,7 +19,8 @@ const parts: Parts = styledParts('timeInput', theme, {
   leading: 'span',
   trailing: 'span'
 }, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [timeInput]
 })
 
 /**
@@ -32,6 +34,9 @@ export const TimeInput: Parts['root'] = parts.root
 export const TimeInputSegment: Parts['segment'] = parts.segment
 export const TimeInputLeading: Parts['leading'] = parts.leading
 export const TimeInputTrailing: Parts['trailing'] = parts.trailing
+
+/** Gives the parts below the calling component the classes of the TimeInput theme, for a component of your own around them. */
+export const useTimeInputParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

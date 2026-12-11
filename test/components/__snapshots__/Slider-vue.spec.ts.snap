@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Slider > renders with ariaLabel and multiple thumbs correctly 1`] = `
-"<div aria-label="Aria label" class="relative [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] [--ui-control-box:var(--ui-control-box-md)] w-full" data-slot="slider" role="group" data-orientation="horizontal">
+"<div class="relative [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] [--ui-control-box:var(--ui-control-box-md)] w-full" aria-label="Aria label" data-slot="slider" role="group" data-orientation="horizontal">
   <div class="relative flex items-center select-none touch-none w-full h-(--ui-control-box)" data-slot="slider-control" data-orientation="horizontal" style="touch-action: none;">
     <div class="relative bg-border-strong rounded-xs grow h-(--ui-control-thickness)" data-slot="slider-track" data-orientation="horizontal" style="position: relative;">
       <div class="rounded-xs bg-accent" data-slot="slider-indicator" data-orientation="horizontal" style="position: absolute; inset-inline-start: 0%; width: 10%; top: 0px; bottom: 0px; --slider-indicator-start: 0%; --slider-indicator-size: 10%;"></div>

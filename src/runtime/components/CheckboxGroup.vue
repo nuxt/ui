@@ -105,6 +105,9 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
+import { usePartClasses } from '../utils/parts'
+import { field } from '@ui-sdk/core/field'
+import { checkbox, checkboxGroup } from '@ui-sdk/core/checkbox'
 import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -147,26 +150,34 @@ const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation,
   color: color.value,
   variant: props.variant,
-  highlight: highlight.value,
-  disabled: disabled.value
+  highlight: highlight.value
 }))
 
-// The `checkbox` theme of the items, once for the enabled ones and once for the disabled ones
-const checkboxUi = computed(() => {
-  const styles = tv(checkboxTheme, checkboxOverrides.value)
-  const variants = {
-    size: size.value,
-    color: color.value,
-    // `table` is the group's own, each item styles like a `list` checkbox there
-    variant: props.variant === 'table' ? 'list' as const : props.variant,
-    indicator: props.indicator,
-    highlight: highlight.value
-  }
+// The `checkbox` theme of the items
+const checkboxUi = computed(() => tv(checkboxTheme, checkboxOverrides.value)({
+  size: size.value,
+  color: color.value,
+  // `table` is the group's own, each item styles like a `list` checkbox there
+  variant: props.variant === 'table' ? 'list' as const : props.variant,
+  indicator: props.indicator,
+  highlight: highlight.value
+}))
+
+// The parts of each item take the `checkbox` theme's classes with the group's slot on top
+const itemUi = computed(() => {
+  const group = ui.value
+  const item = checkboxUi.value
   return {
-    enabled: styles({ ...variants, disabled: disabled.value }),
-    disabled: styles({ ...variants, disabled: true })
+    item: (options?: { class?: any }) => item.field({ class: [group.item(), options?.class] }),
+    checkbox: (options?: { class?: any }) => item.root({ class: [group.checkbox(), options?.class] }),
+    indicator: (options?: { class?: any }) => item.indicator({ class: [group.indicator(), options?.class] }),
+    label: (options?: { class?: any }) => item.label({ class: [group.label(), options?.class] }),
+    description: (options?: { class?: any }) => item.description({ class: [group.description(), options?.class] })
   }
 })
+
+// The parts take the classes of their slot from here, each item's own `ui` on top
+usePartClasses([[checkboxGroup, { 'group': false, 'group-input': false }], [checkbox, { root: 'checkbox', input: false }], [field, { root: 'item', error: false, control: false }]], () => itemUi.value, () => props.ui)
 
 const normalizedItems = computed(() => (props.items ?? []).map((item, index) => {
   if (typeof item === 'string') {
@@ -239,21 +250,22 @@ defineExpose({
       <Field
         v-if="selectAllOptions"
         :disabled="disabled"
-        :class="checkboxUi.enabled.field({ class: selectAllClass })"
+        unstyled
+        :class="checkboxUi.field({ class: selectAllClass })"
       >
-        <div data-slot="checkbox-group-container" :class="checkboxUi.enabled.container({ class: [ui.container(), props.ui?.container] })">
-          <Checkbox parent :class="checkboxUi.enabled.root({ class: [ui.checkbox(), props.ui?.checkbox] })">
-            <CheckboxIndicator v-if="props.indicator !== 'hidden'" v-slot="{ state }" :class="checkboxUi.enabled.indicator({ class: [ui.indicator(), props.ui?.indicator] })">
-              <UIcon :name="state.indeterminate ? appConfig.ui.icons.minus : (props.icon || appConfig.ui.icons.check)" data-slot="checkbox-group-icon" :class="checkboxUi.enabled.icon({ class: [ui.icon(), props.ui?.icon] })" />
+        <div data-slot="checkbox-group-container" :class="checkboxUi.container({ class: [ui.container(), props.ui?.container] })">
+          <Checkbox parent>
+            <CheckboxIndicator v-if="props.indicator !== 'hidden'" v-slot="{ state }">
+              <UIcon :name="state.indeterminate ? appConfig.ui.icons.minus : (props.icon || appConfig.ui.icons.check)" data-slot="checkbox-group-icon" :class="checkboxUi.icon({ class: [ui.icon(), props.ui?.icon] })" />
             </CheckboxIndicator>
           </Checkbox>
         </div>
 
-        <div data-slot="checkbox-group-wrapper" :class="checkboxUi.enabled.wrapper({ class: [ui.wrapper(), props.ui?.wrapper] })">
-          <FieldLabel :class="checkboxUi.enabled.label({ class: [ui.label(), props.ui?.label] })">
+        <div data-slot="checkbox-group-wrapper" :class="checkboxUi.wrapper({ class: [ui.wrapper(), props.ui?.wrapper] })">
+          <FieldLabel>
             {{ selectAllOptions.label ?? t('checkboxGroup.selectAll') }}
           </FieldLabel>
-          <FieldDescription v-if="selectAllOptions.description" :class="checkboxUi.enabled.description({ class: [ui.description(), props.ui?.description] })">
+          <FieldDescription v-if="selectAllOptions.description">
             {{ selectAllOptions.description }}
           </FieldDescription>
         </div>
@@ -263,24 +275,24 @@ defineExpose({
         v-for="item in normalizedItems"
         :key="item.value"
         :disabled="item.disabled || disabled"
-        :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].field({ class: [ui.item({ disabled: item.disabled || disabled }), props.ui?.item, item.ui?.item, item.class] })"
+        :class="[item.ui?.item, item.class]"
       >
-        <div data-slot="checkbox-group-container" :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].container({ class: [ui.container(), props.ui?.container, item.ui?.container] })">
-          <Checkbox :value="item.value" :disabled="item.disabled || disabled" :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].root({ class: [ui.checkbox(), props.ui?.checkbox, item.ui?.checkbox] })">
-            <CheckboxIndicator v-if="props.indicator !== 'hidden'" :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].indicator({ class: [ui.indicator(), props.ui?.indicator, item.ui?.indicator] })">
-              <UIcon :name="item.icon || props.icon || appConfig.ui.icons.check" data-slot="checkbox-group-icon" :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].icon({ class: [ui.icon(), props.ui?.icon, item.ui?.icon] })" />
+        <div data-slot="checkbox-group-container" :class="checkboxUi.container({ class: [ui.container(), props.ui?.container, item.ui?.container] })">
+          <Checkbox :value="item.value" :disabled="item.disabled || disabled" :class="item.ui?.checkbox">
+            <CheckboxIndicator v-if="props.indicator !== 'hidden'" :class="item.ui?.indicator">
+              <UIcon :name="item.icon || props.icon || appConfig.ui.icons.check" data-slot="checkbox-group-icon" :class="checkboxUi.icon({ class: [ui.icon(), props.ui?.icon, item.ui?.icon] })" />
             </CheckboxIndicator>
           </Checkbox>
         </div>
 
-        <div v-if="(props.indicator === 'hidden' && (item.icon || props.icon)) || item.label || !!slots.label || item.description || !!slots.description" data-slot="checkbox-group-wrapper" :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].wrapper({ class: [ui.wrapper(), props.ui?.wrapper, item.ui?.wrapper] })">
-          <UIcon v-if="props.indicator === 'hidden' && (item.icon || props.icon)" :name="(item.icon || props.icon)!" data-slot="checkbox-group-icon" :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].icon({ class: [ui.icon(), props.ui?.icon, item.ui?.icon] })" />
-          <FieldLabel v-if="item.label || !!slots.label" :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].label({ class: [ui.label(), props.ui?.label, item.ui?.label] })">
+        <div v-if="(props.indicator === 'hidden' && (item.icon || props.icon)) || item.label || !!slots.label || item.description || !!slots.description" data-slot="checkbox-group-wrapper" :class="checkboxUi.wrapper({ class: [ui.wrapper(), props.ui?.wrapper, item.ui?.wrapper] })">
+          <UIcon v-if="props.indicator === 'hidden' && (item.icon || props.icon)" :name="(item.icon || props.icon)!" data-slot="checkbox-group-icon" :class="checkboxUi.icon({ class: [ui.icon(), props.ui?.icon, item.ui?.icon] })" />
+          <FieldLabel v-if="item.label || !!slots.label" :class="item.ui?.label">
             <slot name="label" :item="item">
               {{ item.label }}
             </slot>
           </FieldLabel>
-          <FieldDescription v-if="item.description || !!slots.description" :class="checkboxUi[item.disabled ? 'disabled' : 'enabled'].description({ class: [ui.description(), props.ui?.description, item.ui?.description] })">
+          <FieldDescription v-if="item.description || !!slots.description" :class="item.ui?.description">
             <slot name="description" :item="item">
               {{ item.description }}
             </slot>

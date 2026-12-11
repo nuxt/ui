@@ -12,14 +12,14 @@ export const coverCard = 'before:absolute before:inset-0'
 
 export default defineTheme({
   slots: {
-    field: 'relative flex items-start',
+    field: 'relative flex items-start data-disabled:opacity-(--ui-disabled-opacity)',
     container: 'relative flex items-center',
-    root: 'rounded-sm ring ring-inset ring-strong overflow-hidden focus-visible:outline-none',
+    root: 'rounded-sm ring ring-inset ring-strong overflow-hidden focus-visible:outline-none data-disabled:cursor-not-allowed',
     indicator: 'flex items-center justify-center size-full text-accent-contrast bg-accent',
     icon: 'shrink-0',
     wrapper: 'w-full',
-    label: 'block font-medium text-default',
-    description: 'text-muted'
+    label: 'block font-medium text-default data-disabled:cursor-not-allowed',
+    description: 'text-muted data-disabled:cursor-not-allowed'
   },
   variants: {
     color: colorVariant({ field: '' }),
@@ -28,7 +28,7 @@ export default defineTheme({
         field: ''
       },
       card: {
-        field: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:border-accent-strong has-data-checked:bg-accent-soft`,
+        field: `data-disabled:cursor-not-allowed px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:border-accent-strong has-data-checked:bg-accent-soft`,
         label: coverCard
       }
     },
@@ -89,14 +89,6 @@ export default defineTheme({
         label: `after:content-['*'] after:ms-0.5 after:text-error`
       }
     },
-    disabled: {
-      true: {
-        field: 'opacity-(--ui-disabled-opacity)',
-        root: 'cursor-not-allowed',
-        label: 'cursor-not-allowed',
-        description: 'cursor-not-allowed'
-      }
-    },
     highlight: {
       true: {
         root: 'ring-accent'
@@ -131,13 +123,6 @@ export default defineTheme({
       indicator: 'hidden',
       class: {
         field: focusCard
-      }
-    },
-    {
-      variant: 'card',
-      disabled: true,
-      class: {
-        field: 'cursor-not-allowed'
       }
     },
     {

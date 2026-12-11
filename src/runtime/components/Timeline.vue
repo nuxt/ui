@@ -84,6 +84,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
+import { useTimelineParts } from '../parts/timeline'
 import UAvatar from './Avatar.vue'
 
 const _props = withDefaults(defineProps<TimelineProps<T>>(), {
@@ -109,6 +110,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   color: props.color
 }))
 
+// The parts take the classes of their theme slot from here
+useTimelineParts(ui, () => props.ui)
+
 function slotName(item: T, name: 'marker' | 'wrapper' | 'time' | 'title' | 'description') {
   return (item.slot ? `${item.slot}-${name}` : name) as keyof TimelineSlots<T>
 }
@@ -120,16 +124,16 @@ defineExpose({
 </script>
 
 <template>
-  <TimelineRoot data-slot="timeline" v-bind="rootProps" :controller="controller" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <TimelineRoot v-bind="rootProps" :controller="controller" :class="props.class">
     <Item
       v-for="(item, index) in props.items"
       :key="item.value ?? index"
       :value="item.value"
       :status="item.status"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
+      :class="[item.ui?.item, item.class]"
     >
       <div data-slot="timeline-container" :class="ui.container({ class: [props.ui?.container, item.ui?.container] })">
-        <TimelineMarker :class="ui.marker({ class: [props.ui?.marker, item.ui?.marker] })">
+        <TimelineMarker :class="item.ui?.marker">
           <template #render="{ props: partProps }">
             <UAvatar
               :size="props.size"
@@ -142,22 +146,22 @@ defineExpose({
           </template>
         </TimelineMarker>
 
-        <TimelineConnector v-if="index < props.items.length - 1" :class="ui.connector({ class: [props.ui?.connector, item.ui?.connector] })" />
+        <TimelineConnector v-if="index < props.items.length - 1" :class="item.ui?.connector" />
       </div>
 
       <div data-slot="timeline-wrapper" :class="ui.wrapper({ class: [props.ui?.wrapper, item.ui?.wrapper] })">
         <slot :name="slotName(item, 'wrapper')" :item="(item as Extract<T, { slot: string; }>)" :index="index">
-          <TimelineTime v-if="item.time || !!slots[slotName(item, 'time')]" :datetime="item.datetime" :class="ui.time({ class: [props.ui?.time, item.ui?.time] })">
+          <TimelineTime v-if="item.time || !!slots[slotName(item, 'time')]" :datetime="item.datetime" :class="item.ui?.time">
             <slot :name="slotName(item, 'time')" :item="(item as Extract<T, { slot: string; }>)" :index="index">
               {{ item.time }}
             </slot>
           </TimelineTime>
-          <TimelineTitle v-if="item.title || !!slots[slotName(item, 'title')]" data-slot="timeline-title" :class="ui.title({ class: [props.ui?.title, item.ui?.title] })">
+          <TimelineTitle v-if="item.title || !!slots[slotName(item, 'title')]" :class="item.ui?.title">
             <slot :name="slotName(item, 'title')" :item="(item as Extract<T, { slot: string; }>)" :index="index">
               {{ item.title }}
             </slot>
           </TimelineTitle>
-          <TimelineDescription v-if="item.description || !!slots[slotName(item, 'description')]" :class="ui.description({ class: [props.ui?.description, item.ui?.description] })">
+          <TimelineDescription v-if="item.description || !!slots[slotName(item, 'description')]" :class="item.ui?.description">
             <slot :name="slotName(item, 'description')" :item="(item as Extract<T, { slot: string; }>)" :index="index">
               {{ item.description }}
             </slot>

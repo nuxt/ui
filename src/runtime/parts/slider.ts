@@ -1,3 +1,4 @@
+import { slider } from '@ui-sdk/core/slider'
 import { Slider as Root, SliderControl as Control, SliderTrack as Track, SliderIndicator as Indicator, SliderThumb as Thumb, SliderValue as Value } from '@ui-sdk/vue/slider'
 import theme from '../theme/slider'
 import { fieldVariants, styledParts } from '../utils/parts'
@@ -20,7 +21,8 @@ const parts: Parts = styledParts('slider', theme, {
   thumb: Thumb,
   value: Value
 }, {}, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [slider]
 })
 
 /**
@@ -36,6 +38,9 @@ export const SliderTrack: Parts['track'] = parts.track
 export const SliderIndicator: Parts['indicator'] = parts.indicator
 export const SliderThumb: Parts['thumb'] = parts.thumb
 export const SliderValue: Parts['value'] = parts.value
+
+/** Gives the parts below the calling component the classes of the Slider theme, for a component of your own around them. */
+export const useSliderParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

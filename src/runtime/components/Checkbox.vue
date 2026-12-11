@@ -78,6 +78,9 @@ import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
 import { Primitive } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { usePartClasses } from '../utils/parts'
+import { field } from '@ui-sdk/core/field'
+import { checkbox } from '@ui-sdk/core/checkbox'
 import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -122,9 +125,11 @@ const ui = computed(() => tv(theme, overrides.value)({
   variant: props.variant,
   indicator: props.indicator,
   highlight: highlight.value,
-  required: props.required,
-  disabled: disabled.value
+  required: props.required
 }))
+
+// The parts take the classes of their theme slot from here
+usePartClasses([checkbox, [field, { root: false }]], () => ui.value, () => props.ui)
 
 function onCheckedChange(value: CheckedState, details: ChangeDetails<CheckboxCheckedChangeReason>) {
   emits('checkedChange', value, details)
@@ -150,7 +155,7 @@ defineExpose({
   <component
     :is="ownField ? Field : Primitive"
     data-slot="checkbox-field"
-    v-bind="{ ...(ownField ? { disabled } : { as: props.as }), ...getFormControlAttrs($attrs, 'root') }"
+    v-bind="{ ...(ownField ? { disabled } : { 'as': props.as, 'data-disabled': disabled ? '' : undefined }), ...getFormControlAttrs($attrs, 'root') }"
     :class="ui.field({ class: [props.ui?.field, props.class] })"
   >
     <template v-if="ownField && props.as" #render="{ props: part, children }">
@@ -167,10 +172,9 @@ defineExpose({
         :name="name"
         :disabled="disabled"
         :controller="controller"
-        :class="ui.root({ class: props.ui?.root })"
         @checked-change="onCheckedChange"
       >
-        <CheckboxIndicator v-if="props.indicator !== 'hidden'" v-slot="{ state }" :class="ui.indicator({ class: props.ui?.indicator })">
+        <CheckboxIndicator v-if="props.indicator !== 'hidden'" v-slot="{ state }">
           <UIcon v-if="state.indeterminate" :name="props.indeterminateIcon || appConfig.ui.icons.minus" data-slot="checkbox-icon" :class="ui.icon({ class: props.ui?.icon })" />
           <UIcon v-else :name="props.icon || appConfig.ui.icons.check" data-slot="checkbox-icon" :class="ui.icon({ class: props.ui?.icon })" />
         </CheckboxIndicator>
@@ -179,12 +183,12 @@ defineExpose({
 
     <div v-if="labelIcon || (props.label || !!slots.label) || (props.description || !!slots.description)" data-slot="checkbox-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
       <UIcon v-if="labelIcon" :name="labelIcon" data-slot="checkbox-icon" :class="ui.icon({ class: props.ui?.icon })" />
-      <FieldLabel v-if="props.label || !!slots.label" :class="ui.label({ class: props.ui?.label })">
+      <FieldLabel v-if="props.label || !!slots.label">
         <slot name="label" :label="props.label">
           {{ props.label }}
         </slot>
       </FieldLabel>
-      <FieldDescription v-if="props.description || !!slots.description" :class="ui.description({ class: props.ui?.description })">
+      <FieldDescription v-if="props.description || !!slots.description">
         <slot name="description" :description="props.description">
           {{ props.description }}
         </slot>

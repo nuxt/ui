@@ -32,6 +32,8 @@ import { Tabs, TabsList, TabsIndicator, TabsTab, TabsPanel } from '@ui-sdk/vue/t
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
 import { omit, omitUnsafeAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+import { tabs } from '@ui-sdk/core/tabs'
+import { usePartClasses } from '../../utils/parts'
 import UCodeIcon from './CodeIcon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -49,6 +51,9 @@ const overrides = useComponentOverrides((ui: ProseCodeGroup['AppConfig']['ui']) 
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
+
+// The parts take the classes of their theme slot from here
+usePartClasses([tabs], () => ui.value, () => props.ui)
 
 const rerenderCount = ref(1)
 
@@ -114,21 +119,21 @@ onBeforeUpdate(() => rerenderCount.value++)
 <template>
   <Tabs
     :value="value"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     v-bind="omit(omitUnsafeAttrs($attrs), ['aria-label', 'aria-labelledby'])"
     @update:value="model = $event ?? undefined"
   >
-    <TabsList :aria-label="($attrs['aria-label'] as string)" :aria-labelledby="($attrs['aria-labelledby'] as string)" :class="ui.list({ class: props.ui?.list })">
-      <TabsIndicator :class="ui.indicator({ class: props.ui?.indicator })" />
+    <TabsList :aria-label="($attrs['aria-label'] as string)" :aria-labelledby="($attrs['aria-labelledby'] as string)">
+      <TabsIndicator />
 
-      <TabsTab v-for="(item, index) of items" :key="index" :value="String(index)" :class="ui.tab({ class: props.ui?.tab })">
+      <TabsTab v-for="(item, index) of items" :key="index" :value="String(index)">
         <UCodeIcon :icon="item.icon" :filename="item.label" :class="ui.tabIcon({ class: props.ui?.tabIcon })" />
 
         <span :class="ui.label({ class: props.ui?.label })">{{ item.label }}</span>
       </TabsTab>
     </TabsList>
 
-    <TabsPanel v-for="(item, index) of items" :key="index" :value="String(index)" keep-mounted :class="ui.panel({ class: props.ui?.panel })">
+    <TabsPanel v-for="(item, index) of items" :key="index" :value="String(index)" keep-mounted>
       <component :is="item.component" hide-header />
     </TabsPanel>
   </Tabs>

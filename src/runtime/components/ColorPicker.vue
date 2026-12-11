@@ -36,6 +36,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { tv } from '../utils/tv'
+import { useColorPickerParts } from '../parts/color-picker'
 
 defineOptions({ inheritAttrs: false })
 
@@ -62,6 +63,9 @@ const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 const ui = computed(() => tv(theme, overrides.value)({
   size: size.value
 }))
+
+// The parts take the classes of their theme slot from here
+useColorPickerParts(ui, () => props.ui)
 
 // No gradient draws the area of these spaces, so a canvas paints it
 const canvas = computed(() => props.space === 'oklch' || props.space === 'srgb')
@@ -97,21 +101,21 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @value-commit="onValueCommit"
   >
-    <ColorPickerArea :class="ui.area({ class: props.ui?.area })">
-      <ColorPickerAreaCanvas v-if="canvas" :class="ui.areaCanvas({ class: props.ui?.areaCanvas })" />
-      <ColorPickerAreaThumb :class="ui.areaThumb({ class: props.ui?.areaThumb })" />
+    <ColorPickerArea>
+      <ColorPickerAreaCanvas v-if="canvas" />
+      <ColorPickerAreaThumb />
     </ColorPickerArea>
 
-    <ColorPickerSlider orientation="vertical" :class="ui.slider({ class: props.ui?.slider })">
-      <ColorPickerSliderThumb :class="ui.sliderThumb({ class: props.ui?.sliderThumb })" />
+    <ColorPickerSlider orientation="vertical">
+      <ColorPickerSliderThumb />
     </ColorPickerSlider>
 
-    <ColorPickerSlider v-if="props.alpha" channel="alpha" orientation="vertical" :class="ui.slider({ class: props.ui?.slider })">
-      <ColorPickerSliderThumb :class="ui.sliderThumb({ class: props.ui?.sliderThumb })" />
+    <ColorPickerSlider v-if="props.alpha" channel="alpha" orientation="vertical">
+      <ColorPickerSliderThumb />
     </ColorPickerSlider>
   </ColorPickerRoot>
 </template>

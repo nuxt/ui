@@ -1,3 +1,4 @@
+import { autocomplete } from '@ui-sdk/core/autocomplete'
 import { Autocomplete as Root, AutocompleteInput as Input, AutocompleteTrigger as Trigger, AutocompleteClear as Clear, AutocompleteContent as Content, AutocompleteEmpty as Empty, AutocompleteStatus as Status, AutocompleteList as List, AutocompleteGroup as Group, AutocompleteGroupLabel as GroupLabel, AutocompleteSeparator as Separator, AutocompleteItem as Item, AutocompleteItemIcon as ItemIcon, AutocompleteItemText as ItemText, AutocompleteArrow as Arrow } from '@ui-sdk/vue/autocomplete'
 import theme from '../theme/autocomplete'
 import UAvatar from '../components/Avatar.vue'
@@ -78,7 +79,8 @@ const parts: Parts = styledParts('autocomplete', theme, {
 }, {
   variants: fieldVariants,
   direct: ['content'],
-  buttons: { clear: [UButton, clearDefaults] }
+  buttons: { clear: [UButton, clearDefaults] },
+  primitives: [autocomplete]
 })
 
 /**
@@ -113,6 +115,9 @@ export const AutocompleteItemLeadingChip: Parts['itemLeadingChip'] = parts.itemL
 export const AutocompleteItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const AutocompleteItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const AutocompleteItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+
+/** Gives the parts below the calling component the classes of the Autocomplete theme, for a component of your own around them. */
+export const useAutocompleteParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

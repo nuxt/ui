@@ -1,3 +1,4 @@
+import { fileInput } from '@ui-sdk/core/file-input'
 import { FileInput as Root, FileInputTrigger as Trigger, FileInputDropzone as Dropzone, FileInputList as List, FileInputItem as Item, FileInputItemRemove as ItemRemove } from '@ui-sdk/vue/file-input'
 import theme from '../theme/file-input'
 import UButton from '../components/Button.vue'
@@ -34,7 +35,8 @@ const parts: Parts = styledParts('fileInput', theme, {
   variants: fieldVariants,
   buttons: {
     itemRemove: [UButton, itemRemoveDefaults]
-  }
+  },
+  primitives: [fileInput]
 })
 
 /**
@@ -52,6 +54,9 @@ export const FileInputDropzone: Parts['dropzone'] = parts.dropzone
 export const FileInputList: Parts['list'] = parts.list
 export const FileInputItem: Parts['item'] = parts.item
 export const FileInputItemRemove: Parts['itemRemove'] = parts.itemRemove
+
+/** Gives the parts below the calling component the classes of the FileInput theme, for a component of your own around them. */
+export const useFileInputParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

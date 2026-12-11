@@ -74,7 +74,8 @@ const parts: Parts = styledParts('alertDialog', theme, {
     trigger: [UButton],
     cancel: [UButton, cancelDefaults],
     confirm: [UButton, confirmDefaults]
-  }
+  },
+  primitives: [alertDialog]
 })
 
 /**
@@ -98,6 +99,9 @@ export const AlertDialogWrapper: Parts['wrapper'] = parts.wrapper
 export const AlertDialogActions: Parts['actions'] = parts.actions
 export const AlertDialogBody: Parts['body'] = parts.body
 export const AlertDialogFooter: Parts['footer'] = parts.footer
+
+/** Gives the parts below the calling component the classes of the AlertDialog theme, for a component of your own around them. */
+export const useAlertDialogParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

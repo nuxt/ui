@@ -86,6 +86,7 @@ import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { usePopoverParts } from '../parts/popover'
 import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -136,6 +137,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   content: !!slots.content
 }))
 
+// The parts take the classes of their theme slot from here
+usePopoverParts(ui, () => props.ui, ['content', 'close'])
+
 defineExpose({
   /** The controller of the popover: `open({ payload, anchor })`, `close({ returnValue })`, `toggle()`, `isOpen()`, `getPayload()` and `focus()`. */
   controller
@@ -156,13 +160,13 @@ defineExpose({
       <PopoverContentOf v-slot="{ state }" data-slot="popover-content" v-bind="{ ...contentProps, ...(slots.default ? {} : $attrs) }" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <div v-if="hasTitle() || hasDescription() || hasClose()" data-slot="popover-header" :class="ui.header({ class: props.ui?.header })">
           <div v-if="hasTitle() || hasDescription()" data-slot="popover-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-            <PopoverTitle v-if="hasTitle()" data-slot="popover-title" :class="ui.title({ class: props.ui?.title })">
+            <PopoverTitle v-if="hasTitle()">
               <slot name="title" :state="state">
                 {{ props.title }}
               </slot>
             </PopoverTitle>
 
-            <PopoverDescription v-if="hasDescription()" data-slot="popover-description" :class="ui.description({ class: props.ui?.description })">
+            <PopoverDescription v-if="hasDescription()">
               <slot name="description" :state="state">
                 {{ props.description }}
               </slot>
@@ -191,7 +195,7 @@ defineExpose({
 
         <slot name="content" :close="close" :state="state" />
 
-        <PopoverArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+        <PopoverArrow v-if="!!props.arrow" />
       </PopoverContentOf>
     </FieldGroupReset>
   </PopoverRoot>

@@ -272,6 +272,7 @@ import { looseToNumber, omit, omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useSelectParts } from '../parts/select'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UChip from './Chip.vue'
@@ -338,6 +339,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   fieldGroup: orientation.value,
   multiple: props.multiple
 }))
+
+// The parts take the classes of their theme slot from here
+useSelectParts(ui, () => props.ui, ['clear'])
 
 // A prop that is `true` or an object of options, as the options
 function optionsOf<O extends object>(prop: boolean | O | undefined): O {
@@ -565,11 +569,11 @@ defineExpose({
       :disabled="item.disabled"
       :index="row"
       :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
+      :class="[item.ui?.item, item.class]"
     >
       <slot name="item" :item="item" :index="index" :selected="state.selected" :ui="ui">
         <slot name="item-leading" :item="item" :index="index" :selected="state.selected" :ui="ui">
-          <SelectItemIcon v-if="item.icon" :mirror="item.mirror" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })">
+          <SelectItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
             <UIcon :name="item.icon" />
           </SelectItemIcon>
           <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="select-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -585,7 +589,7 @@ defineExpose({
         </slot>
 
         <span data-slot="select-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-          <SelectItemText v-if="!!slots['item-label']" v-slot="{ state: text }" :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })">
+          <SelectItemText v-if="!!slots['item-label']" v-slot="{ state: text }" :class="item.ui?.itemText">
             <slot
               name="item-label"
               :item="item"
@@ -595,7 +599,7 @@ defineExpose({
               :matched="text.matched"
             />
           </SelectItemText>
-          <SelectItemText v-else :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })" />
+          <SelectItemText v-else :class="item.ui?.itemText" />
 
           <span v-if="item.description || !!slots['item-description']" data-slot="select-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
             <slot name="item-description" :item="item" :index="index" :selected="state.selected">
@@ -607,7 +611,7 @@ defineExpose({
         <span data-slot="select-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
           <slot name="item-trailing" :item="item" :index="index" :selected="state.selected" :ui="ui" />
 
-          <SelectItemIndicator :class="ui.itemIndicator({ class: [props.ui?.itemIndicator, item.ui?.itemIndicator] })">
+          <SelectItemIndicator :class="item.ui?.itemIndicator">
             <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" />
           </SelectItemIndicator>
         </span>
@@ -616,7 +620,7 @@ defineExpose({
   </DefineItemTemplate>
 
   <DefineSelectAllTemplate v-slot="{ options }">
-    <SelectSelectAll v-slot="{ state }" :class="ui.selectAll({ class: [props.ui?.selectAll, options.class] })">
+    <SelectSelectAll v-slot="{ state }" :class="options.class">
       <slot name="select-all" :checked="state.checked" :indeterminate="state.indeterminate" :ui="ui">
         {{ options.label ?? t('select.selectAll') }}
       </slot>
@@ -648,7 +652,6 @@ defineExpose({
         :id="props.id"
         ref="triggerRef"
         v-slot="{ state }"
-        :class="ui.trigger({ class: props.ui?.trigger })"
         v-bind="triggerAttrs"
       >
         <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="select-leading" :class="ui.leading({ class: props.ui?.leading })">
@@ -658,13 +661,12 @@ defineExpose({
           </slot>
         </span>
 
-        <SelectValueIcon v-if="props.valueIcon" :class="ui.valueIcon({ class: props.ui?.valueIcon })" />
+        <SelectValueIcon v-if="props.valueIcon" />
 
         <SelectValue
           v-slot="{ state: selection }"
           :max-labels="props.maxLabels"
           :get-more-label="props.getMoreLabel ?? (count => t('select.more', { count }))"
-          :class="ui.value({ class: props.ui?.value })"
         >
           <slot
             :model-value="value"
@@ -700,7 +702,7 @@ defineExpose({
         </template>
       </SelectClear>
 
-      <SelectContent :class="ui.content({ class: props.ui?.content })" v-bind="contentProps">
+      <SelectContent v-bind="contentProps">
         <FieldGroupReset>
           <slot name="content-top" />
 
@@ -709,21 +711,20 @@ defineExpose({
               :placeholder="input.placeholder ?? t('select.filterPlaceholder')"
               :aria-label="input.label ?? input.placeholder ?? t('select.filterPlaceholder')"
               autocomplete="off"
-              :class="ui.input({ class: props.ui?.input })"
             />
             <UIcon v-if="input.icon" :name="input.icon" data-slot="select-input-icon" :class="ui.inputIcon({ class: props.ui?.inputIcon })" />
           </div>
 
-          <SelectEmpty v-slot="{ state }" :class="ui.empty({ class: props.ui?.empty })">
+          <SelectEmpty v-slot="{ state }">
             <slot name="empty" :query="state.query" :loading="state.loading">
               {{ state.query ? t('select.noMatch', { searchTerm: state.query }) : t('select.noData') }}
             </slot>
           </SelectEmpty>
 
-          <SelectList ref="listRef" v-slot="{ state }" :class="ui.list({ class: props.ui?.list })" @scroll="onScroll" @focusin="onFocusin">
+          <SelectList ref="listRef" v-slot="{ state }" @scroll="onScroll" @focusin="onFocusin">
             <template v-if="props.multiple && !!props.selectAll && !virtual">
               <ReuseSelectAllTemplate :options="optionsOf(props.selectAll)" />
-              <SelectSeparatorPart :class="ui.separator({ class: props.ui?.separator })" />
+              <SelectSeparatorPart />
             </template>
 
             <div v-if="virtual" :style="{ position: 'relative', height: `${flatten(state.items as Entry[]).length * virtual.row}px` }">
@@ -731,10 +732,10 @@ defineExpose({
             </div>
 
             <template v-for="(entry, index) in (state.items as Entry[])" v-else :key="index">
-              <SelectSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+              <SelectSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-              <SelectGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
-                <SelectGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+              <SelectGroupPart v-else-if="entry.type === 'group'" :class="[entry.ui?.group, entry.class]">
+                <SelectGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
                   {{ entry.label }}
                 </SelectGroupLabel>
 
@@ -747,13 +748,13 @@ defineExpose({
             </template>
           </SelectList>
 
-          <SelectStatus v-if="!!slots.status" v-slot="{ state }" :class="ui.status({ class: props.ui?.status })">
+          <SelectStatus v-if="!!slots.status" v-slot="{ state }">
             <slot name="status" :status="state.status" :loading="state.loading" :count="state.count" />
           </SelectStatus>
 
           <slot name="content-bottom" />
 
-          <SelectArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+          <SelectArrow v-if="!!props.arrow" />
         </FieldGroupReset>
       </SelectContent>
     </div>

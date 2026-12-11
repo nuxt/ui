@@ -51,6 +51,8 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../
 import { useLocale } from '../../composables/useLocale'
 import { isAppComponent, omit } from '../../utils'
 import { tv } from '../../utils/tv'
+import { tree } from '@ui-sdk/core/tree'
+import { usePartClasses } from '../../utils/parts'
 import UCodeIcon from './CodeIcon.vue'
 import UIcon from '../Icon.vue'
 
@@ -70,6 +72,9 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: T
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
+
+// The parts take the classes of their theme slot from here
+usePartClasses([[tree, { root: 'tree' }]], () => ui.value, () => props.ui)
 
 const rerenderCount = ref(1)
 
@@ -175,8 +180,8 @@ onBeforeUpdate(() => rerenderCount.value++)
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
   <DefineItemTemplate v-slot="{ item }">
-    <TreeItemPart :value="item.value" :class="ui.item({ class: props.ui?.item })">
-      <TreeItemLabel v-slot="{ state }: { state: TreeItemState }" :class="ui.label({ class: props.ui?.label })">
+    <TreeItemPart :value="item.value">
+      <TreeItemLabel v-slot="{ state }: { state: TreeItemState }">
         <UIcon
           v-if="item.children"
           :name="state.expanded ? appConfig.ui.icons.folderOpen : appConfig.ui.icons.folder"
@@ -193,13 +198,13 @@ onBeforeUpdate(() => rerenderCount.value++)
         </span>
 
         <span v-if="item.children" :class="ui.itemTrailing({ class: props.ui?.itemTrailing })">
-          <TreeItemIndicator :class="ui.indicator({ class: props.ui?.indicator })">
+          <TreeItemIndicator>
             <UIcon :name="appConfig.ui.icons.chevronDown" />
           </TreeItemIndicator>
         </span>
       </TreeItemLabel>
 
-      <TreeGroup v-if="item.children" :class="ui.group({ class: props.ui?.group })">
+      <TreeGroup v-if="item.children">
         <ReuseItemTemplate v-for="child in item.children" :key="child.value" :item="child" />
       </TreeGroup>
     </TreeItemPart>
@@ -213,7 +218,6 @@ onBeforeUpdate(() => rerenderCount.value++)
       :announcement="announce"
       :aria-label="($attrs['aria-label'] as string)"
       :aria-labelledby="($attrs['aria-labelledby'] as string)"
-      :class="ui.tree({ class: props.ui?.tree })"
       @update:model-value="onValue($event as string | null)"
       @update:expanded="expandedOverride = $event"
     >

@@ -1,3 +1,4 @@
+import { toggle, toggleGroup } from '@ui-sdk/core/toggle'
 import { ToggleGroup as Root, Toggle as ToggleRoot, ToggleIcon as Icon } from '@ui-sdk/vue/toggle'
 import theme from '../theme/toggle-group'
 import UButton from '../components/Button.vue'
@@ -28,7 +29,8 @@ const parts: Parts = styledParts('toggleGroup', theme, {
 }, {}, {
   buttons: {
     toggle: [UButton, toggleDefaults]
-  }
+  },
+  primitives: [[toggleGroup, { group: 'root' }], [toggle, { root: 'toggle' }]]
 })
 
 /**
@@ -41,6 +43,9 @@ const parts: Parts = styledParts('toggleGroup', theme, {
 export const ToggleGroup: Parts['root'] = parts.root
 export const Toggle: Parts['toggle'] = parts.toggle
 export const ToggleIcon: Parts['icon'] = parts.icon
+
+/** Gives the parts below the calling component the classes of the ToggleGroup theme, for a component of your own around them. */
+export const useToggleGroupParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

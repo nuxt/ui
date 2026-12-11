@@ -83,6 +83,7 @@ import { useFormField } from '../composables/useFormField'
 import { isEmpty, looseToNumber } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
+import { useTextareaParts } from '../parts/textarea'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 
@@ -127,6 +128,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   leading: isLeading.value || !!props.avatar || !!slots.leading,
   trailing: isTrailing.value || !!slots.trailing
 }))
+
+// The parts take the classes of their theme slot from here
+useTextareaParts(ui, () => props.ui)
 
 // UI SDK sizes the textarea to its text: `rows` and `maxrows` bound it, as UI SDK asks, in lines of its own text
 const bounds = computed(() => props.autoResize
@@ -229,7 +233,7 @@ defineExpose({
 </script>
 
 <template>
-  <InputGroup :debug="props.debug" :class="ui.group({ class: [props.ui?.group, props.class] })">
+  <InputGroup :debug="props.debug" :class="props.class">
     <template v-if="props.as" #render="{ props: group, children }">
       <component :is="props.as" v-bind="group">
         <component :is="children" />
@@ -252,7 +256,6 @@ defineExpose({
         :debug="props.debug"
         :style="bounds"
         v-bind="{ ...$attrs, ...textareaAttrs }"
-        :class="ui.root({ class: props.ui?.root })"
         @value-change="onValueChange"
         @change="onChange"
         @blur="onBlur"

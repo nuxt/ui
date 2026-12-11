@@ -100,6 +100,7 @@ import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useDialogParts } from '../parts/dialog'
 import UButton from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -149,6 +150,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   inline: props.content?.inline
 }))
 
+// The parts take the classes of their theme slot from here
+useDialogParts(ui, () => props.ui, ['content', 'close'])
+
 defineExpose({
   /** The controller of the dialog: `open({ payload })`, `close({ returnValue })`, `toggle()`, `isOpen()`, `getPayload()` and `focus()`. */
   controller
@@ -165,18 +169,18 @@ defineExpose({
       </template>
     </DialogTrigger>
 
-    <DialogBackdrop v-if="props.backdrop ?? (props.modal ?? true) === true" :class="ui.backdrop({ class: props.ui?.backdrop })" />
+    <DialogBackdrop v-if="props.backdrop ?? (props.modal ?? true) === true" />
 
     <FieldGroupReset>
       <DialogContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="dialog-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <template v-if="!!slots.content">
-          <DialogTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title, content: true })" data-slot="dialog-title">
+          <DialogTitle v-if="hasTitle()" :content="true">
             <slot name="title" :state="state">
               {{ props.title }}
             </slot>
           </DialogTitle>
 
-          <DialogDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description, content: true })" data-slot="dialog-description">
+          <DialogDescription v-if="hasDescription()" :content="true">
             <slot name="description" :state="state">
               {{ props.description }}
             </slot>
@@ -189,13 +193,13 @@ defineExpose({
           <div v-if="!!slots.header || hasTitle() || hasDescription() || !!slots.actions || hasClose()" data-slot="dialog-header" :class="ui.header({ class: props.ui?.header, title: !!slots.header || hasTitle() || hasDescription() || !!slots.actions })">
             <slot name="header" :close="close" :state="state">
               <div v-if="hasTitle() || hasDescription()" data-slot="dialog-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-                <DialogTitle v-if="hasTitle()" :class="ui.title({ class: props.ui?.title })" data-slot="dialog-title">
+                <DialogTitle v-if="hasTitle()">
                   <slot name="title" :state="state">
                     {{ props.title }}
                   </slot>
                 </DialogTitle>
 
-                <DialogDescription v-if="hasDescription()" :class="ui.description({ class: props.ui?.description })" data-slot="dialog-description">
+                <DialogDescription v-if="hasDescription()">
                   <slot name="description" :state="state">
                     {{ props.description }}
                   </slot>

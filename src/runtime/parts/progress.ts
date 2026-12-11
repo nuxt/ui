@@ -25,7 +25,8 @@ const parts: Parts = styledParts('progress', theme, {
   steps: 'div',
   step: 'div'
 }, {
-  as: { primitive: progress, parts: ['root'] }
+  as: { primitive: progress, parts: ['root'] },
+  primitives: [progress]
 })
 
 /**
@@ -41,6 +42,9 @@ export const ProgressTrack: Parts['track'] = parts.track
 export const ProgressIndicator: Parts['indicator'] = parts.indicator
 export const ProgressSteps: Parts['steps'] = parts.steps
 export const ProgressStep: Parts['step'] = parts.step
+
+/** Gives the parts below the calling component the classes of the Progress theme, for a component of your own around them. */
+export const useProgressParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

@@ -147,6 +147,7 @@ import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
+import { useFileInputParts } from '../parts/file-input'
 import UAvatar from './Avatar.vue'
 import UButton from './Button.vue'
 import UIcon from './Icon.vue'
@@ -225,6 +226,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlight: highlight.value,
   disabled: disabled.value
 }))
+
+// The parts take the classes of their theme slot from here
+useFileInputParts(ui, () => props.ui, ['dropzone', 'itemRemove'])
 
 const hasFiles = computed(() => props.preview && files.value.length > 0)
 
@@ -306,8 +310,8 @@ defineExpose({
       <slot name="files-top" :files="files" :open="open" :remove-file="removeFile" />
 
       <slot name="files" :files="files" :remove-file="removeFile">
-        <FileInputList :class="ui.list({ class: props.ui?.list })">
-          <FileInputItemPart v-slot="{ state: item }" :class="ui.item({ class: props.ui?.item })">
+        <FileInputList>
+          <FileInputItemPart v-slot="{ state: item }">
             <slot name="file" :file="item.file" :index="item.index" :remove-file="removeFile">
               <slot name="file-leading" :file="item.file" :index="item.index" :ui="ui">
                 <UAvatar
@@ -377,13 +381,13 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @reject="onReject"
   >
     <slot :open="open" :remove-file="removeFile" :state="state" :ui="ui">
       <component :is="props.dropzone ? FileInputDropzone : 'div'" data-slot="file-input-dropzone" :class="ui.dropzone({ class: props.ui?.dropzone })">
-        <FileInputTrigger v-if="props.interactive" :id="props.id" v-bind="$attrs" :class="ui.trigger({ class: props.ui?.trigger })">
+        <FileInputTrigger v-if="props.interactive" :id="props.id" v-bind="$attrs">
           <span v-if="props.label" class="sr-only">{{ props.label }}</span>
         </FileInputTrigger>
 

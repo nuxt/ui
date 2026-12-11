@@ -1,3 +1,4 @@
+import { otpInput } from '@ui-sdk/core/otp-input'
 import { OTPInput as Root, OTPInputGroup as Group, OTPInputSlot as Slot, OTPInputSeparator as Separator } from '@ui-sdk/vue/otp-input'
 import theme from '../theme/otp-input'
 import { fieldVariants, styledParts } from '../utils/parts'
@@ -16,7 +17,8 @@ const parts: Parts = styledParts('otpInput', theme, {
   slot: Slot,
   separator: Separator
 }, {}, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [otpInput]
 })
 
 /**
@@ -31,6 +33,9 @@ export const OTPInput: Parts['root'] = parts.root
 export const OTPInputGroup: Parts['group'] = parts.group
 export const OTPInputSlot: Parts['slot'] = parts.slot
 export const OTPInputSeparator: Parts['separator'] = parts.separator
+
+/** Gives the parts below the calling component the classes of the OtpInput theme, for a component of your own around them. */
+export const useOtpInputParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

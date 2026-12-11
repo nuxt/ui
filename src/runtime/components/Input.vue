@@ -99,6 +99,7 @@ import { useLocale } from '../composables/useLocale'
 import { isEmpty, looseToNumber, omit } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
+import { useInputParts } from '../parts/input'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UButton from './Button.vue'
@@ -152,6 +153,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   trailing: isTrailing.value || !!slots.trailing,
   fieldGroup: orientation.value
 }))
+
+// The parts take the classes of their theme slot from here
+useInputParts(ui, () => props.ui, ['clear'])
 
 // The clear button sits in the trailing, which is there while it shows. Read from our own text and props, not
 // the group's state: the group only finds its input once mounted, so its state is empty on the server and on the first render
@@ -252,7 +256,7 @@ defineExpose({
 </script>
 
 <template>
-  <InputGroup :debug="props.debug" :class="ui.group({ class: [props.ui?.group, props.class] })">
+  <InputGroup :debug="props.debug" :class="props.class">
     <template v-if="props.as" #render="{ props: group, children }">
       <component :is="props.as" v-bind="group">
         <component :is="children" />
@@ -272,7 +276,7 @@ defineExpose({
         :controller="controller"
         :debug="props.debug"
         v-bind="{ ...$attrs, ...inputAttrs }"
-        :class="ui.root({ class: props.ui?.root, trailing: hasTrailing() })"
+        :trailing="hasTrailing()"
         @value-change="onValueChange"
         @change="onChange"
         @blur="onBlur"

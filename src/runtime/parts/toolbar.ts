@@ -35,7 +35,8 @@ const parts: Parts = styledParts('toolbar', theme, {
   buttons: {
     button: [UButton, buttonDefaults],
     link: [UButton, buttonDefaults]
-  }
+  },
+  primitives: [toolbar]
 })
 
 /**
@@ -52,6 +53,9 @@ export const ToolbarLink: Parts['link'] = parts.link
 export const ToolbarInput: Parts['input'] = parts.input
 export const ToolbarGroup: Parts['group'] = parts.group
 export const ToolbarSeparator: Parts['separator'] = parts.separator
+
+/** Gives the parts below the calling component the classes of the Toolbar theme, for a component of your own around them. */
+export const useToolbarParts: Parts['use'] = parts.use
 
 export { createToolbarController } from '@ui-sdk/vue/toolbar'
 

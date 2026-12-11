@@ -226,6 +226,7 @@ import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
+import { useCommandParts } from '../parts/command'
 import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
 import UAvatar from './Avatar.vue'
@@ -263,6 +264,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: props.size,
   loading: props.loading
 }))
+
+// The parts take the classes of their theme slot from here
+useCommandParts(ui, () => props.ui, ['shortcut'])
 
 // A prop that is `true` or an object of options, as the options
 function optionsOf<O extends object>(prop: boolean | O | undefined): O {
@@ -465,10 +469,10 @@ defineExpose({
   <DefineItemTemplate v-slot="{ item, index, active = false, pending = false, error }">
     <slot :name="slotName(item)" v-bind="{ item, index, active, pending, error }" :ui="ui">
       <slot :name="slotName(item, 'leading')" v-bind="{ item, index, active, pending, error }" :ui="ui">
-        <CommandItemIcon v-if="pending || item.loading" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon], loading: true })">
+        <CommandItemIcon v-if="pending || item.loading" :class="item.ui?.itemIcon" :loading="true">
           <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" />
         </CommandItemIcon>
-        <CommandItemIcon v-else-if="item.icon" :mirror="item.mirror" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon], active, loading: false })">
+        <CommandItemIcon v-else-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon" :active="active" :loading="false">
           <UIcon :name="item.icon" />
         </CommandItemIcon>
         <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="command-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -484,10 +488,10 @@ defineExpose({
       </slot>
 
       <span data-slot="command-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-        <CommandItemText v-if="!!slots[slotName(item, 'label')]" v-slot="{ state: text }" :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })">
+        <CommandItemText v-if="!!slots[slotName(item, 'label')]" v-slot="{ state: text }" :class="item.ui?.itemText">
           <slot :name="slotName(item, 'label')" v-bind="{ item, index, active, pending, error }" :segments="text.segments" :matched="text.matched" />
         </CommandItemText>
-        <CommandItemText v-else :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })" />
+        <CommandItemText v-else :class="item.ui?.itemText" />
 
         <span v-if="item.description || !!slots[slotName(item, 'description')]" data-slot="command-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
           <slot :name="slotName(item, 'description')" v-bind="{ item, index, active, pending, error }">
@@ -510,6 +514,7 @@ defineExpose({
   <DefineRowTemplate v-slot="{ item, index, row }">
     <ULink v-if="item.to || item.href" v-slot="{ active, ...linkProps }" v-bind="pickLinkProps(item)" custom>
       <CommandItemPart
+        unstyled
         :value="item.value"
         :label="item.label"
         :keywords="item.keywords"
@@ -543,7 +548,8 @@ defineExpose({
       :index="row"
       :on-select="(event: Event) => onSelect(item, event)"
       :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class], active: false })"
+      :class="[item.ui?.item, item.class]"
+      :active="false"
     >
       <ReuseItemTemplate :item="item" :index="index" :pending="state.pending" :error="state.error" />
     </CommandItemPart>
@@ -559,7 +565,7 @@ defineExpose({
     :announcement="announce"
     :pending-announcement="props.pendingAnnouncement ?? t('command.pending')"
     :on-action="onAction"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @query-change="onQueryChange"
     @pages-change="onPagesChange"
@@ -570,7 +576,6 @@ defineExpose({
         :placeholder="placeholderOf(command.page)"
         :aria-label="input.label ?? input.placeholder ?? t('command.filterPlaceholder')"
         autocomplete="off"
-        :class="ui.input({ class: props.ui?.input })"
       />
 
       <template v-if="command.page !== null && (!!props.back || !!slots.back)">
@@ -608,22 +613,22 @@ defineExpose({
       </template>
     </div>
 
-    <CommandEmpty v-slot="{ state }" :class="ui.empty({ class: props.ui?.empty })">
+    <CommandEmpty v-slot="{ state }">
       <slot name="empty" :query="state.query" :loading="state.loading">
         {{ state.query ? t('command.noMatch', { searchTerm: state.query }) : t('command.noData') }}
       </slot>
     </CommandEmpty>
 
-    <CommandList ref="listRef" v-slot="{ state }" :class="ui.list({ class: props.ui?.list })" @scroll="onScroll">
+    <CommandList ref="listRef" v-slot="{ state }" @scroll="onScroll">
       <div v-if="virtual" :style="{ position: 'relative', height: `${flatten(state.items as Entry[]).length * virtual.row}px` }">
         <ReuseRowTemplate v-for="{ item, index } in visibleRows(flatten(state.items as Entry[]))" :key="item.value" :item="item" :index="index" :row="index" />
       </div>
 
       <template v-for="(entry, index) in (state.items as Entry[])" v-else :key="entry.type === 'group' ? `group-${entry.label ?? index}` : entry.type === 'separator' ? `separator-${index}` : entry.value">
-        <CommandSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+        <CommandSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-        <CommandGroupPart v-else-if="entry.type === 'group'" :class="ui.group({ class: [props.ui?.group, entry.ui?.group, entry.class] })">
-          <CommandGroupLabel v-if="entry.label" :class="ui.groupLabel({ class: [props.ui?.groupLabel, entry.ui?.groupLabel] })">
+        <CommandGroupPart v-else-if="entry.type === 'group'" :class="[entry.ui?.group, entry.class]">
+          <CommandGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
             {{ entry.label }}
           </CommandGroupLabel>
 
@@ -634,7 +639,7 @@ defineExpose({
       </template>
     </CommandList>
 
-    <CommandStatus v-if="!!slots.status" v-slot="{ state }" :class="ui.status({ class: props.ui?.status })">
+    <CommandStatus v-if="!!slots.status" v-slot="{ state }">
       <slot name="status" :status="state.status" :loading="state.loading" :count="state.count" />
     </CommandStatus>
 

@@ -64,9 +64,13 @@ import { formLoadingInjectionKey } from '../composables/useFormField'
 import { isUnsafeAs, omit } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
+import { useButtonParts } from '../parts/button'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import ULink from './Link.vue'
+
+// The attributes land on the button, through UI SDK's part, and not on the link around it
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ButtonProps>()
 const slots = defineSlots<ButtonSlots>()
@@ -87,9 +91,9 @@ const tag = computed(() => props.as && !isUnsafeAs(props.as) ? props.as : 'butto
 
 const attrs = useAttrs()
 
-// The link's props, then the part's. UI SDK's part sets its own `data-slot`: the one a caller gives the button wins,
-// like the `alert-close` of an Alert
-function bindings(link: Record<string, any>, part: Record<string, any>) {
+// The link's props, then the part's, without the class the element binds first. UI SDK's part sets its own `data-slot`:
+// the one a caller gives the button wins, like the `alert-close` of an Alert
+function bindings(link: Record<string, any>, { class: _, ...part }: Record<string, any>) {
   const merged = mergeProps(omit(link, ['as', 'type', 'disabled']), part)
   if (attrs['data-slot']) {
     merged['data-slot'] = attrs['data-slot']
@@ -137,33 +141,36 @@ const ui = computed(() => tv(theme, overrides.value)({
   trailing: isTrailing.value || loadingSide() === 'trailing',
   fieldGroup: orientation.value
 }))
+
+// The part takes the classes of its slot from here. Inside a link, `active` and its variants reach it as attributes
+useButtonParts(ui, () => props.ui)
 </script>
 
 <template>
-  <ButtonRoot
-    :type="props.type"
-    :disabled="props.disabled || isLoading"
-    :focusable-when-disabled="props.focusableWhenDisabled || (isLoading && !props.disabled)"
-    :pending-announcement="props.pendingAnnouncement ?? t('button.pending')"
-    :debug="props.debug"
-    :on-click="props.onClick"
+  <component
+    :is="isLink ? ULink : LinkSlot"
+    v-slot="{ active, href, navigate, rel, target, isExternal, ...link }"
+    v-bind="isLink ? linkProps : { active: props.active }"
+    custom
   >
-    <template #render="{ props: part, state }">
-      <component
-        :is="isLink ? ULink : LinkSlot"
-        v-slot="{ active, href, navigate, rel, target, isExternal, ...link }"
-        v-bind="isLink ? linkProps : { active: props.active }"
-        custom
-      >
+    <ButtonRoot
+      v-bind="$attrs"
+      :type="props.type"
+      :disabled="props.disabled || isLoading"
+      :focusable-when-disabled="props.focusableWhenDisabled || (isLoading && !props.disabled)"
+      :pending-announcement="props.pendingAnnouncement ?? t('button.pending')"
+      :debug="props.debug"
+      :on-click="props.onClick"
+      :active="active"
+      :variant="active && props.activeVariant ? props.activeVariant : undefined"
+      :color="active && props.activeColor ? props.activeColor : undefined"
+      :class="[props.class, active ? props.activeClass : props.inactiveClass]"
+    >
+      <template #render="{ props: part, state }">
         <component
           :is="href ? 'a' : tag"
           data-slot="button"
-          :class="ui.root({
-            class: [props.ui?.root, props.class, active ? props.activeClass : props.inactiveClass],
-            active,
-            ...(active && props.activeVariant ? { variant: props.activeVariant } : {}),
-            ...(active && props.activeColor ? { color: props.activeColor } : {})
-          })"
+          :class="part.class"
           v-bind="bindings(link, part)"
           :href="href"
           :rel="rel"
@@ -187,7 +194,7 @@ const ui = computed(() => tv(theme, overrides.value)({
             <UIcon v-else-if="isTrailing && trailingIconName" :name="trailingIconName" data-slot="button-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, active, loading: false })" />
           </slot>
         </component>
-      </component>
-    </template>
-  </ButtonRoot>
+      </template>
+    </ButtonRoot>
+  </component>
 </template>

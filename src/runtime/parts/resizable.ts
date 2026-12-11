@@ -15,7 +15,8 @@ const parts: Parts = styledParts('resizable', theme, {
   panel: Panel,
   handle: Handle
 }, {}, {
-  as: { primitive: resizable, parts: ['root', 'panel'] }
+  as: { primitive: resizable, parts: ['root', 'panel'] },
+  primitives: [resizable]
 })
 
 /**
@@ -26,6 +27,9 @@ const parts: Parts = styledParts('resizable', theme, {
 export const Resizable: Parts['root'] = parts.root
 export const ResizablePanel: Parts['panel'] = parts.panel
 export const ResizableHandle: Parts['handle'] = parts.handle
+
+/** Gives the parts below the calling component the classes of the Resizable theme, for a component of your own around them. */
+export const useResizableParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

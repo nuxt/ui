@@ -62,6 +62,7 @@ import { Field as FieldRoot, FieldLabel, FieldDescription, FieldError } from '@u
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { formFieldInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
+import { useFieldParts } from '../parts/field'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
 
 const _props = withDefaults(defineProps<FieldProps>(), {
@@ -84,6 +85,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: props.size,
   orientation: props.orientation
 }))
+
+// The parts take the classes of their theme slot from here. The hint and the help are unstyled descriptions styled by their own slot
+useFieldParts(ui, () => props.ui)
 
 const formErrors = inject<Ref<FormError[]> | null>(formErrorsInjectionKey, null)
 
@@ -145,7 +149,7 @@ provide(formFieldInjectionKey, computed(() => ({
     :invalid="invalid"
     :debug="props.debug"
     :data-orientation="props.orientation"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
   >
     <template v-if="props.as" #render="{ props: part, children }">
       <component :is="props.as" v-bind="part">
@@ -156,12 +160,12 @@ provide(formFieldInjectionKey, computed(() => ({
     <template #default="{ state }">
       <div data-slot="field-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
         <div v-if="props.label || !!slots.label || props.hint || !!slots.hint" data-slot="field-label-wrapper" :class="ui.labelWrapper({ class: props.ui?.labelWrapper })">
-          <FieldLabel v-if="props.label || !!slots.label" :class="ui.label({ class: props.ui?.label })">
+          <FieldLabel v-if="props.label || !!slots.label">
             <slot name="label" :label="props.label" :state="state">
               {{ props.label }}
             </slot>
           </FieldLabel>
-          <FieldDescription v-if="props.hint || !!slots.hint">
+          <FieldDescription v-if="props.hint || !!slots.hint" unstyled>
             <template #render="{ props: part }">
               <span data-slot="field-hint" v-bind="part" :class="ui.hint({ class: props.ui?.hint })">
                 <slot name="hint" :hint="props.hint" :state="state">
@@ -172,7 +176,7 @@ provide(formFieldInjectionKey, computed(() => ({
           </FieldDescription>
         </div>
 
-        <FieldDescription v-if="props.description || !!slots.description" :class="ui.description({ class: props.ui?.description })">
+        <FieldDescription v-if="props.description || !!slots.description">
           <slot name="description" :description="props.description" :state="state">
             {{ props.description }}
           </slot>
@@ -182,13 +186,13 @@ provide(formFieldInjectionKey, computed(() => ({
       <div data-slot="field-container" :class="[(props.label || !!slots.label || props.description || !!slots.description) && ui.container({ class: props.ui?.container })]">
         <slot :error="error" :state="state" />
 
-        <FieldError v-slot="{ state: errorState }" :match="match" :class="ui.error({ class: props.ui?.error })">
+        <FieldError v-slot="{ state: errorState }" :match="match">
           <slot name="error" :error="error" :state="errorState">
             {{ message ?? errorState.message }}
           </slot>
         </FieldError>
 
-        <FieldDescription v-if="(props.help || !!slots.help) && !state.invalid">
+        <FieldDescription v-if="(props.help || !!slots.help) && !state.invalid" unstyled>
           <template #render="{ props: part }">
             <div data-slot="field-help" v-bind="part" :class="ui.help({ class: props.ui?.help })">
               <slot name="help" :help="props.help" :state="state">

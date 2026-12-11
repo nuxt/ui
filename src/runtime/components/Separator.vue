@@ -64,6 +64,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { isUnsafeAs } from '../utils'
 import { tv } from '../utils/tv'
+import { useSeparatorParts } from '../parts/separator'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 
@@ -98,6 +99,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   position: props.position,
   type: props.type
 }))
+
+// The parts take the classes of their theme slot from here
+useSeparatorParts(ui, () => props.ui)
 </script>
 
 <template>
@@ -111,9 +115,9 @@ const ui = computed(() => tv(theme, overrides.value)({
     </div>
   </DefineContainer>
 
-  <Root v-bind="rootProps">
+  <Root v-bind="rootProps" :class="props.class">
     <template #render="{ props: part }">
-      <component :is="tag" data-slot="separator" v-bind="{ ...attrs, ...part, 'data-slot': attrs['data-slot'] ?? 'separator' }" :class="ui.root({ class: [props.ui?.root, props.class] })">
+      <component :is="tag" data-slot="separator" v-bind="{ ...attrs, ...part, 'data-slot': attrs['data-slot'] ?? 'separator' }">
         <ReuseContainer v-if="hasContent && props.position === 'start'" />
 
         <div data-slot="separator-border" :class="ui.border({ class: props.ui?.border })" />

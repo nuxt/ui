@@ -1,3 +1,4 @@
+import { calendar } from '@ui-sdk/core/calendar'
 import { Calendar as Root, CalendarPrevious as Previous, CalendarNext as Next, CalendarHeading as Heading, CalendarMonthSelect as MonthSelect, CalendarYearSelect as YearSelect, CalendarGrid as Grid, CalendarWeekdays as Weekdays, CalendarWeekday as Weekday, CalendarWeeks as Weeks, CalendarDay as Day } from '@ui-sdk/vue/calendar'
 import theme from '../theme/calendar'
 import UButton from '../components/Button.vue'
@@ -66,7 +67,8 @@ const parts: Parts = styledParts('calendar', theme, {
   buttons: {
     previous: [UButton, stepDefaults('previous')],
     next: [UButton, stepDefaults('next')]
-  }
+  },
+  primitives: [calendar]
 })
 
 /**
@@ -93,6 +95,9 @@ export const CalendarHeader: Parts['header'] = parts.header
 export const CalendarSelects: Parts['selects'] = parts.selects
 export const CalendarBody: Parts['body'] = parts.body
 export const CalendarWeekNumber: Parts['weekNumber'] = parts.weekNumber
+
+/** Gives the parts below the calling component the classes of the Calendar theme, for a component of your own around them. */
+export const useCalendarParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

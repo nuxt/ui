@@ -99,6 +99,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useLocale } from '../composables/useLocale'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { usePaginationParts } from '../parts/pagination'
 import UButton from './Button.vue'
 import UIcon from './Icon.vue'
 
@@ -143,6 +144,9 @@ const [DefineStep, ReuseStep] = createReusableTemplate<{ name: Step }>({ props: 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
+// The parts take the classes of their theme slot from here
+usePaginationParts(ui, () => props.ui, ['ellipsis'])
+
 // The ellipsis is no button, it looks like the controls around it
 const buttonUi = computed(() => tv(buttonTheme, buttonOverrides.value)({
   color: props.color,
@@ -160,8 +164,8 @@ defineExpose({
 
 <template>
   <DefineStep v-slot="{ name }">
-    <PaginationItem v-if="props.showControls || !!slots[name]" data-slot="pagination-item" :class="ui.item({ class: props.ui?.item })">
-      <component :is="steps[name].part" :class="ui[name]({ class: props.ui?.[name] })">
+    <PaginationItem v-if="props.showControls || !!slots[name]">
+      <component :is="steps[name].part">
         <template #render="{ props: partProps, state }: { props: Record<string, any>, state: PaginationStepState }">
           <component :is="hasElement(slots[name]({ page: state.page, disabled: state.disabled })) ? Slot : partProps.href ? 'a' : 'button'" v-if="slots[name]" v-bind="partProps">
             <slot :name="name" :page="state.page" :disabled="state.disabled" />
@@ -183,15 +187,14 @@ defineExpose({
   <PaginationRoot
     v-bind="{ 'aria-label': $attrs['aria-labelledby'] ? undefined : t('pagination.label'), ...$attrs, ...rootProps }"
     :controller="controller"
-    data-slot="pagination"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
   >
-    <PaginationList v-slot="{ state }" data-slot="pagination-list" :class="ui.list({ class: props.ui?.list })">
+    <PaginationList v-slot="{ state }">
       <ReuseStep name="first" />
       <ReuseStep name="previous" />
 
-      <PaginationItem v-for="item in state.items" :key="item" data-slot="pagination-item" :class="ui.item({ class: props.ui?.item })">
-        <PaginationLink v-if="typeof item === 'number'" :page="item" data-slot="pagination-link" :class="ui.link({ class: props.ui?.link })">
+      <PaginationItem v-for="item in state.items" :key="item">
+        <PaginationLink v-if="typeof item === 'number'" :page="item">
           <template #render="{ props: partProps, state: link }: { props: Record<string, any>, state: PaginationLinkState }">
             <component :is="hasElement(slots.link({ page: link.page, current: link.current })) ? Slot : partProps.href ? 'a' : 'button'" v-if="slots.link" v-bind="partProps">
               <slot name="link" :page="link.page" :current="link.current" />

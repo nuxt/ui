@@ -1,3 +1,4 @@
+import { rating } from '@ui-sdk/core/rating'
 import { Rating as Root, RatingItem as Item } from '@ui-sdk/vue/rating'
 import theme from '../theme/rating'
 import UIcon from '../components/Icon.vue'
@@ -21,7 +22,8 @@ const parts: Parts = styledParts('rating', theme, {
   icon: UIcon,
   emptyIcon: UIcon
 }, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [rating]
 })
 
 /**
@@ -37,6 +39,9 @@ export const RatingItem: Parts['item'] = parts.item
 export const RatingIndicator: Parts['indicator'] = parts.indicator
 export const RatingIcon: Parts['icon'] = parts.icon
 export const RatingEmptyIcon: Parts['emptyIcon'] = parts.emptyIcon
+
+/** Gives the parts below the calling component the classes of the Rating theme, for a component of your own around them. */
+export const useRatingParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

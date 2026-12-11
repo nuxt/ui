@@ -1,3 +1,4 @@
+import { inputGroup, textarea } from '@ui-sdk/core/input'
 import { InputGroup as Group } from '@ui-sdk/vue/input'
 import { Textarea as Root } from '@ui-sdk/vue/textarea'
 import theme from '../theme/textarea'
@@ -19,7 +20,8 @@ const parts: Parts = styledParts('textarea', theme, {
   leading: 'span',
   trailing: 'span'
 }, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [inputGroup, textarea]
 })
 
 /**
@@ -33,6 +35,9 @@ export const TextareaGroup: Parts['root'] = parts.root
 export const Textarea: Parts['textarea'] = parts.textarea
 export const TextareaLeading: Parts['leading'] = parts.leading
 export const TextareaTrailing: Parts['trailing'] = parts.trailing
+
+/** Gives the parts below the calling component the classes of the Textarea theme, for a component of your own around them. */
+export const useTextareaParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

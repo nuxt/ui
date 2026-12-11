@@ -1,3 +1,4 @@
+import { segmentedControl } from '@ui-sdk/core/segmented-control'
 import { SegmentedControl as Root, SegmentedControlIndicator as Indicator, SegmentedControlItem as Item } from '@ui-sdk/vue/segmented-control'
 import theme from '../theme/segmented-control'
 import UIcon from '../components/Icon.vue'
@@ -21,7 +22,8 @@ const parts: Parts = styledParts('segmentedControl', theme, {
   icon: UIcon,
   label: 'span'
 }, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [segmentedControl]
 })
 
 /**
@@ -36,6 +38,9 @@ export const SegmentedControlIndicator: Parts['indicator'] = parts.indicator
 export const SegmentedControlItem: Parts['item'] = parts.item
 export const SegmentedControlIcon: Parts['icon'] = parts.icon
 export const SegmentedControlLabel: Parts['label'] = parts.label
+
+/** Gives the parts below the calling component the classes of the SegmentedControl theme, for a component of your own around them. */
+export const useSegmentedControlParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

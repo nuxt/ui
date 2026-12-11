@@ -43,6 +43,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useCollapsibleParts } from '../parts/collapsible'
 
 const _props = defineProps<CollapsibleProps>()
 const emits = defineEmits<CollapsibleEmits>()
@@ -65,6 +66,9 @@ const { root: CollapsibleRoot, panel: CollapsiblePanel } = usePartsAs(collapsibl
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
+// The parts take the classes of their theme slot from here
+useCollapsibleParts(ui, () => props.ui)
+
 defineExpose({
   /** The controller of the collapsible: `open()`, `close()`, `toggle()`, `setOpen()`, `isOpen()` and `focus()`. */
   controller
@@ -75,8 +79,7 @@ defineExpose({
   <CollapsibleRoot
     v-bind="rootProps"
     :controller="controller"
-    data-slot="collapsible"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
   >
     <CollapsibleTrigger v-if="!!slots.default">
       <template #render="{ props: triggerProps, state }">
@@ -86,7 +89,7 @@ defineExpose({
       </template>
     </CollapsibleTrigger>
 
-    <CollapsiblePanel v-slot="{ state }: { state: CollapsibleState }" v-bind="panelProps" data-slot="collapsible-panel" :class="ui.panel({ class: props.ui?.panel })">
+    <CollapsiblePanel v-slot="{ state }: { state: CollapsibleState }" v-bind="panelProps">
       <slot name="panel" v-bind="state" />
     </CollapsiblePanel>
   </CollapsibleRoot>

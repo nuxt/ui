@@ -93,6 +93,9 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { tv } from '../utils/tv'
+import { usePartClasses } from '../utils/parts'
+import { field } from '@ui-sdk/core/field'
+import { radioGroup } from '@ui-sdk/core/radio'
 import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -130,12 +133,14 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: size.value,
   color: color.value,
   highlight: highlight.value,
-  disabled: disabled.value,
   required: props.required,
   orientation: props.orientation,
   variant: props.variant,
   indicator: props.indicator
 }))
+
+// The parts take the classes of their theme slot from here, each item's own `ui` on top
+usePartClasses([[radioGroup, { group: false, root: 'radio', input: false }], [field, { root: 'item', error: false, control: false }]], () => ui.value, () => props.ui)
 
 const normalizedItems = computed(() => (props.items ?? []).map((item, index) => {
   if (typeof item === 'string') {
@@ -200,26 +205,26 @@ defineExpose({
         v-for="item in normalizedItems"
         :key="item.value"
         :disabled="item.disabled || disabled"
-        :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class], disabled: item.disabled || disabled })"
+        :class="[item.ui?.item, item.class]"
       >
         <div data-slot="radio-group-container" :class="ui.container({ class: [props.ui?.container, item.ui?.container] })">
           <Radio
             :value="item.value"
             :disabled="item.disabled || disabled"
-            :class="ui.radio({ class: [props.ui?.radio, item.ui?.radio], disabled: item.disabled || disabled })"
+            :class="item.ui?.radio"
           >
-            <RadioIndicator :class="ui.indicator({ class: [props.ui?.indicator, item.ui?.indicator] })" />
+            <RadioIndicator :class="item.ui?.indicator" />
           </Radio>
         </div>
 
         <div v-if="labelIcon(item) || (item.label || !!slots.label) || (item.description || !!slots.description)" data-slot="radio-group-wrapper" :class="ui.wrapper({ class: [props.ui?.wrapper, item.ui?.wrapper] })">
           <UIcon v-if="labelIcon(item)" :name="labelIcon(item)!" data-slot="radio-group-icon" :class="ui.icon({ class: [props.ui?.icon, item.ui?.icon] })" />
-          <FieldLabel v-if="item.label || !!slots.label" :class="ui.label({ class: [props.ui?.label, item.ui?.label], disabled: item.disabled || disabled })">
+          <FieldLabel v-if="item.label || !!slots.label" :class="item.ui?.label">
             <slot name="label" :item="item" :model-value="props.modelValue">
               {{ item.label }}
             </slot>
           </FieldLabel>
-          <FieldDescription v-if="item.description || !!slots.description" :class="ui.description({ class: [props.ui?.description, item.ui?.description], disabled: item.disabled || disabled })">
+          <FieldDescription v-if="item.description || !!slots.description" :class="item.ui?.description">
             <slot name="description" :item="item" :model-value="props.modelValue">
               {{ item.description }}
             </slot>

@@ -66,6 +66,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { tv } from '../utils/tv'
+import { useOtpInputParts } from '../parts/otp-input'
 
 defineOptions({ inheritAttrs: false })
 
@@ -103,6 +104,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: size.value,
   highlight: highlight.value
 }))
+
+// The parts take the classes of their theme slot from here
+useOtpInputParts(ui, () => props.ui)
 
 // The slots, in groups split after each position the separator asks for
 const groups = computed(() => {
@@ -192,26 +196,25 @@ defineExpose({
     :name="name"
     :disabled="disabled"
     :controller="controller"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :class="props.class"
     @value-change="onValueChange"
     @value-commit="onValueCommit"
     @focusin="onFocus"
     @focusout="onBlur"
   >
     <template v-for="(group, index) in groups" :key="group[0]">
-      <OTPInputSeparator v-if="index > 0" :class="ui.separator({ class: props.ui?.separator })">
+      <OTPInputSeparator v-if="index > 0">
         <slot name="separator" :index="group[0]! - 1">
           •
         </slot>
       </OTPInputSeparator>
 
-      <OTPInputGroup :class="ui.group({ class: props.ui?.group })">
+      <OTPInputGroup>
         <OTPInputSlot
           v-for="slot in group"
           :key="slot"
           v-slot="{ state }"
           :index="slot"
-          :class="ui.slot({ class: props.ui?.slot })"
         >
           {{ state.char !== null ? (props.mask ? '•' : state.char) : (state.hasFakeCaret ? '' : props.placeholder) }}
         </OTPInputSlot>

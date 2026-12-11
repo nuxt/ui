@@ -1,3 +1,4 @@
+import { carousel } from '@ui-sdk/core/carousel'
 import { Carousel as Root, CarouselViewport as Viewport, CarouselContent as Content, CarouselItem as Item, CarouselPrevious as Previous, CarouselNext as Next, CarouselIndicatorGroup as IndicatorGroup, CarouselIndicator as Indicator, CarouselPlayToggle as PlayToggle } from '@ui-sdk/vue/carousel'
 import theme from '../theme/carousel'
 import UButton from '../components/Button.vue'
@@ -50,7 +51,8 @@ const parts: Parts = styledParts('carousel', theme, {
   buttons: {
     previous: [UButton, stepDefaults('previous')],
     next: [UButton, stepDefaults('next')]
-  }
+  },
+  primitives: [carousel]
 })
 
 /**
@@ -69,6 +71,9 @@ export const CarouselNext: Parts['next'] = parts.next
 export const CarouselIndicatorGroup: Parts['indicatorGroup'] = parts.indicatorGroup
 export const CarouselIndicator: Parts['indicator'] = parts.indicator
 export const CarouselPlayToggle: Parts['playToggle'] = parts.playToggle
+
+/** Gives the parts below the calling component the classes of the Carousel theme, for a component of your own around them. */
+export const useCarouselParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

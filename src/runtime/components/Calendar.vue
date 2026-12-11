@@ -156,6 +156,9 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
+import { datePicker } from '@ui-sdk/core/date-picker'
+import { usePartClasses } from '../utils/parts'
+import { useCalendarParts } from '../parts/calendar'
 import UButton from './Button.vue'
 
 const _props = withDefaults(defineProps<CalendarProps<M>>(), {
@@ -232,6 +235,13 @@ const ui = computed(() => tv(theme, overrides.value)({
   variant: props.variant
 }))
 
+// The parts take the classes of their theme slot from here
+useCalendarParts(ui, () => props.ui, ['root'])
+// In a DatePicker, the parts belong to the picker's calendar
+if (picker) {
+  usePartClasses([datePicker], () => ui.value, () => props.ui, { bound: ['root'] })
+}
+
 defineExpose({
   /** The controller of the calendar: `getValue()`, `setValue(value)`, `getMonth()`, `setMonth(month)`, `previous()`, `next()` and `focus(date?)`. */
   controller
@@ -260,7 +270,7 @@ defineExpose({
         :class="ui.prevYear({ class: props.ui?.prevYear })"
         @click="stepYear(stateOf(scope).month, -1, $event)"
       />
-      <CalendarPrevious v-if="props.monthControls" :class="ui.previous({ class: [props.ui?.previous, props.prevMonth?.class] })">
+      <CalendarPrevious v-if="props.monthControls" :class="props.prevMonth?.class">
         <template #render="{ props: part }">
           <UButton
             :icon="prevMonthIcon"
@@ -272,18 +282,18 @@ defineExpose({
         </template>
       </CalendarPrevious>
 
-      <CalendarHeading v-slot="{ state: heading }" :class="ui.heading({ class: [props.ui?.heading, selects && 'sr-only'] })">
+      <CalendarHeading v-slot="{ state: heading }" :class="selects && 'sr-only'">
         <slot name="heading" :month="heading.month" :label="heading.label">
           {{ heading.label }}
         </slot>
       </CalendarHeading>
 
       <div v-if="selects" data-slot="calendar-selects" :class="ui.selects({ class: props.ui?.selects })">
-        <CalendarMonthSelect v-if="props.monthSelect" :aria-label="t('calendar.monthPicker')" :class="ui.monthSelect({ class: props.ui?.monthSelect })" />
-        <CalendarYearSelect v-if="props.yearSelect" :aria-label="t('calendar.yearPicker')" :class="ui.yearSelect({ class: props.ui?.yearSelect })" />
+        <CalendarMonthSelect v-if="props.monthSelect" :aria-label="t('calendar.monthPicker')" />
+        <CalendarYearSelect v-if="props.yearSelect" :aria-label="t('calendar.yearPicker')" />
       </div>
 
-      <CalendarNext v-if="props.monthControls" :class="ui.next({ class: [props.ui?.next, props.nextMonth?.class] })">
+      <CalendarNext v-if="props.monthControls" :class="props.nextMonth?.class">
         <template #render="{ props: part }">
           <UButton
             :icon="nextMonthIcon"
@@ -315,7 +325,6 @@ defineExpose({
         v-slot="{ state: grid }"
         :key="offset"
         :offset="offset - 1"
-        :class="ui.grid({ class: props.ui?.grid })"
       >
         <thead>
           <tr role="row" data-slot="calendar-weekdays" :class="ui.weekdays({ class: props.ui?.weekdays })">
@@ -325,7 +334,6 @@ defineExpose({
               v-slot="{ state: column }"
               :key="weekday"
               :index="index"
-              :class="ui.weekday({ class: props.ui?.weekday })"
             >
               <slot name="weekday" v-bind="{ weekday: column.weekday, label: column.label, name: column.name }">
                 {{ column.label }}
@@ -355,7 +363,6 @@ defineExpose({
                 v-else-if="slots.day"
                 v-slot="{ state: day }"
                 :value="cell.date"
-                :class="ui.day({ class: props.ui?.day })"
               >
                 <slot
                   name="day"
@@ -371,7 +378,7 @@ defineExpose({
                   :in-range="day.inRange"
                 />
               </CalendarDay>
-              <CalendarDay v-else :value="cell.date" :class="ui.day({ class: props.ui?.day })" />
+              <CalendarDay v-else :value="cell.date" />
             </template>
           </tr>
         </tbody>

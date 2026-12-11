@@ -1,3 +1,4 @@
+import { command } from '@ui-sdk/core/command'
 import { Command as Root, CommandInput as Input, CommandStatus as Status, CommandEmpty as Empty, CommandList as List, CommandPage as Page, CommandGroup as Group, CommandGroupLabel as GroupLabel, CommandItem as Item, CommandItemIcon as ItemIcon, CommandItemText as ItemText, CommandItems as Items, CommandShortcut as Shortcut, CommandSeparator as Separator } from '@ui-sdk/vue/command'
 import theme from '../theme/command'
 import UAvatar from '../components/Avatar.vue'
@@ -64,7 +65,8 @@ const parts: Parts = styledParts('command', theme, {
   itemTrailingIcon: UIcon,
   footer: 'div'
 }, {
-  direct: ['list']
+  direct: ['list'],
+  primitives: [command]
 })
 
 /**
@@ -98,6 +100,9 @@ export const CommandItemDescription: Parts['itemDescription'] = parts.itemDescri
 export const CommandItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
 export const CommandItemTrailingIcon: Parts['itemTrailingIcon'] = parts.itemTrailingIcon
 export const CommandFooter: Parts['footer'] = parts.footer
+
+/** Gives the parts below the calling component the classes of the Command theme, for a component of your own around them. */
+export const useCommandParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

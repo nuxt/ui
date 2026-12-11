@@ -58,6 +58,7 @@ import { useAvatarGroup } from '../composables/useAvatarGroup'
 import { resolveAs } from '../utils'
 import { Primitive } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useAvatarParts } from '../parts/avatar'
 import UIcon from './Icon.vue'
 import UChip from './Chip.vue'
 
@@ -88,6 +89,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: size.value ?? props.size,
   color: color.value ?? props.color
 }))
+
+// The parts take the classes of their theme slot from here
+useAvatarParts(ui, () => props.ui, ['root'])
 
 const rootClass = computed(() => ui.value.root({ class: [props.ui?.root, props.class] }))
 
@@ -149,15 +153,13 @@ function onLoadingStatusChange(status: AvatarLoadingStatus, details: ChangeDetai
       :width="sizePx"
       :height="sizePx"
       v-bind="attrsOf('image')"
-      data-slot="avatar-image"
-      :class="ui.image({ class: props.ui?.image })"
     >
       <template v-if="imageAs !== 'img'" #render="{ props: part }">
         <Primitive :as="imageAs" v-bind="part" />
       </template>
     </AvatarImage>
 
-    <AvatarFallback v-slot="{ state }" :delay="props.delay" data-slot="avatar-fallback" :class="ui.fallback({ class: props.ui?.fallback })">
+    <AvatarFallback v-slot="{ state }" :delay="props.delay">
       <slot :loading-status="state.loadingStatus">
         <UIcon v-if="props.icon" :name="props.icon" data-slot="avatar-icon" :class="ui.icon({ class: props.ui?.icon })" />
         <template v-else>

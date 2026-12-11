@@ -1,3 +1,4 @@
+import { tooltip } from '@ui-sdk/core/tooltip'
 import { Tooltip as Root, TooltipTrigger as Trigger, TooltipContent as Content, TooltipArrow as Arrow, TooltipShortcut as Shortcut } from '@ui-sdk/vue/tooltip'
 import theme from '../theme/tooltip'
 import { styledParts } from '../utils/parts'
@@ -23,6 +24,8 @@ const parts: Parts = styledParts('tooltip', theme, {
 }, {
   text: 'span',
   kbds: 'span'
+}, {
+  primitives: [tooltip]
 })
 
 /**
@@ -36,6 +39,9 @@ export const TooltipArrow: Parts['arrow'] = parts.arrow
 export const TooltipShortcut: Parts['shortcut'] = parts.shortcut
 export const TooltipText: Parts['text'] = parts.text
 export const TooltipKbds: Parts['kbds'] = parts.kbds
+
+/** Gives the parts below the calling component the classes of the Tooltip theme, for a component of your own around them. */
+export const useTooltipParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

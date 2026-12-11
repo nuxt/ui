@@ -146,6 +146,7 @@ import { omit } from '../utils'
 import { usePartsAs } from '../utils/parts'
 import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useToolbarParts } from '../parts/toolbar'
 import UButton from './Button.vue'
 import UMenu from './Menu.vue'
 import UTooltip from './Tooltip.vue'
@@ -175,6 +176,9 @@ const { root: ToolbarRoot } = usePartsAs(toolbar, () => props.as, { root: ['div'
 const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation
 }))
+
+// The parts take the classes of their theme slot from here
+useToolbarParts(ui, () => props.ui)
 
 // What a control passes to its button: the toolbar's defaults, then the item, without what the part or the menu takes
 const controlKeys = ['type', 'slot', 'tooltip', 'items', 'menu', 'value', 'pressed', 'defaultPressed', 'onPressedChange', 'disabled', 'focusableWhenDisabled', 'class'] as const
@@ -263,11 +267,11 @@ defineExpose({
     </component>
   </DefineControlTemplate>
 
-  <ToolbarRoot data-slot="toolbar" v-bind="{ ...rootProps, ...$attrs }" :controller="controller" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <ToolbarRoot v-bind="{ ...rootProps, ...$attrs }" :controller="controller" :class="props.class">
     <template v-for="(entry, index) in (props.items as unknown as Record<string, any>[] | undefined)" :key="index">
-      <ToolbarSeparatorPart v-if="entry.type === 'separator'" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
+      <ToolbarSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-      <ToolbarGroupPart v-else-if="entry.type === 'group'" :aria-label="entry.label" :disabled="entry.disabled" :class="ui.group({ class: [props.ui?.group, entry.class] })">
+      <ToolbarGroupPart v-else-if="entry.type === 'group'" :aria-label="entry.label" :disabled="entry.disabled" :class="entry.class">
         <ReuseControlTemplate v-for="(item, itemIndex) in (entry.items as Record<string, any>[])" :key="itemIndex" :item="item" :index="itemIndex" />
       </ToolbarGroupPart>
 

@@ -1,3 +1,4 @@
+import { dateInput } from '@ui-sdk/core/date-input'
 import { DateInput as Root, DateInputSegment as Segment } from '@ui-sdk/vue/date-input'
 import theme from '../theme/date-input'
 import { fieldVariants, styledParts } from '../utils/parts'
@@ -18,7 +19,8 @@ const parts: Parts = styledParts('dateInput', theme, {
   leading: 'span',
   trailing: 'span'
 }, {
-  variants: fieldVariants
+  variants: fieldVariants,
+  primitives: [dateInput]
 })
 
 /**
@@ -32,6 +34,9 @@ export const DateInput: Parts['root'] = parts.root
 export const DateInputSegment: Parts['segment'] = parts.segment
 export const DateInputLeading: Parts['leading'] = parts.leading
 export const DateInputTrailing: Parts['trailing'] = parts.trailing
+
+/** Gives the parts below the calling component the classes of the DateInput theme, for a component of your own around them. */
+export const useDateInputParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {

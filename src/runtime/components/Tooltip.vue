@@ -88,6 +88,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { useTooltipParts } from '../parts/tooltip'
 import UKbd from './Kbd.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -122,6 +123,9 @@ const kbdsShortcut = computed(() => {
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
+
+// The parts take the classes of their theme slot from here
+useTooltipParts(ui, () => props.ui)
 </script>
 
 <template>
@@ -154,7 +158,7 @@ const ui = computed(() => tv(theme, overrides.value)())
     </TooltipTrigger>
 
     <FieldGroupReset>
-      <TooltipContent v-slot="{ state }" v-bind="contentProps" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
+      <TooltipContent v-slot="{ state }" v-bind="contentProps" :class="!slots.default && props.class">
         <slot name="content" :ui="ui" :payload="state.payload">
           <span v-if="props.text" data-slot="tooltip-text" :class="ui.text({ class: props.ui?.text })">{{ props.text }}</span>
 
@@ -168,7 +172,7 @@ const ui = computed(() => tv(theme, overrides.value)())
           </span>
         </slot>
 
-        <TooltipArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+        <TooltipArrow v-if="!!props.arrow" />
       </TooltipContent>
     </FieldGroupReset>
   </TooltipRoot>

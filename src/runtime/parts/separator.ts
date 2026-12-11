@@ -25,7 +25,8 @@ const parts: Parts = styledParts('separator', theme, {
   icon: UIcon,
   avatar: UAvatar
 }, {
-  as: { primitive: separator, parts: ['root'] }
+  as: { primitive: separator, parts: ['root'] },
+  primitives: [separator]
 })
 
 /**
@@ -39,6 +40,9 @@ export const SeparatorContainer: Parts['container'] = parts.container
 export const SeparatorLabel: Parts['label'] = parts.label
 export const SeparatorIcon: Parts['icon'] = parts.icon
 export const SeparatorAvatar: Parts['avatar'] = parts.avatar
+
+/** Gives the parts below the calling component the classes of the Separator theme, for a component of your own around them. */
+export const useSeparatorParts: Parts['use'] = parts.use
 
 /** UI SDK's part as it is, without a class, for full control. */
 export const unstyled: {

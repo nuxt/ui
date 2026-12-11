@@ -1,3 +1,4 @@
+import { numberInput } from '@ui-sdk/core/number-input'
 import { NumberInput as Root, NumberInputGroup as Group, NumberInputControl as Control, NumberInputIncrement as Increment, NumberInputDecrement as Decrement, NumberInputScrubArea as ScrubArea, NumberInputScrubAreaCursor as ScrubAreaCursor } from '@ui-sdk/vue/number-input'
 import theme from '../theme/number-input'
 import UButton from '../components/Button.vue'
@@ -55,7 +56,8 @@ const parts: Parts = styledParts('numberInput', theme, {
   buttons: {
     increment: [UButton, stepDefaults('increment')],
     decrement: [UButton, stepDefaults('decrement')]
-  }
+  },
+  primitives: [numberInput]
 })
 
 /**
@@ -76,6 +78,9 @@ export const NumberInputScrubArea: Parts['scrubArea'] = parts.scrubArea
 export const NumberInputScrubAreaCursor: Parts['scrubAreaCursor'] = parts.scrubAreaCursor
 export const NumberInputLeading: Parts['leading'] = parts.leading
 export const NumberInputTrailing: Parts['trailing'] = parts.trailing
+
+/** Gives the parts below the calling component the classes of the NumberInput theme, for a component of your own around them. */
+export const useNumberInputParts: Parts['use'] = parts.use
 
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {
