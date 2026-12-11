@@ -49,7 +49,7 @@ import type { TreeItemData, TreeItemState, TreeAnnouncement } from '@ui-sdk/vue/
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { omit } from '../../utils'
+import { isAppComponent, omit } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UIcon from '../Icon.vue'
@@ -76,7 +76,7 @@ const rerenderCount = ref(1)
 const flatItems = computed<TreeItem[]>(() => {
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions
   rerenderCount.value
-  return props.items || slots.default?.()?.flatMap(transformSlot).filter(Boolean) || []
+  return props.items?.filter(item => isAppComponent(item.component)) || slots.default?.()?.flatMap(transformSlot).filter(Boolean) || []
 })
 
 // The files as a tree, folders first, each level in alphabetical order
