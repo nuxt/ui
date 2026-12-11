@@ -202,9 +202,10 @@ describe('colors plugin', () => {
   describe('a named theme', () => {
     const theme = (options: string) => `@plugin "@nuxt/ui/colors" { primary: indigo; secondary: zinc; tertiary: rose; }\n@plugin "@nuxt/ui/colors" { name: forest; ${options} }`
     const forest = '[data-theme="forest"]'
-    const forestLight = '[data-theme="forest"], [data-theme="forest"] :where(.light)'
-    const forestDark = '[data-theme="forest"]:where(.dark, .dark *), [data-theme="forest"] :where(.dark)'
-    const forestRoles = '[data-theme="forest"], [data-theme="forest"] :where(.light, .dark)'
+    const inside = (mode: string) => `[data-theme="forest"] :where(${mode}:not([data-theme]:not([data-theme="light"], [data-theme="dark"])))`
+    const forestLight = `[data-theme="forest"], ${inside('.light')}`
+    const forestDark = `[data-theme="forest"]:where(.dark, .dark *), ${inside('.dark')}`
+    const forestRoles = `[data-theme="forest"], ${inside('.light')}, ${inside('.dark')}`
 
     it('writes its palettes and shades to its element, after the page\'s', async () => {
       const css = await build({}, undefined, theme('primary: emerald 600 300; neutral: olive;'))

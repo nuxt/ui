@@ -337,14 +337,16 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
   // The root block's rules also reach a theme that leaves a color as it is, at zero
   // specificity so a theme's own rule wins whatever the order
   // A theme also restates them on a `.light` or `.dark` element inside it, which
-  // the root block's rules would otherwise reset to the page's shades and roles
+  // the root block's rules would otherwise reset to the page's shades and roles.
+  // Not on a theme nested in it, which keeps its own.
+  const inside = (mode: string) => `${themeSelector} :where(${mode}:not(${themed}))`
   if (Object.keys(roles).length) {
-    addBase({ [themeSelector ? `${themeSelector}, ${themeSelector} :where(.light, .dark)` : `:root, :host, .light, .dark, :where(${themed})`]: roles })
+    addBase({ [themeSelector ? `${themeSelector}, ${inside('.light')}, ${inside('.dark')}` : `:root, :host, .light, .dark, :where(${themed})`]: roles })
   }
   // After the palettes, dark mode last so it wins on a dark root
   if (Object.keys(light).length) {
-    addBase({ [themeSelector ? `${themeSelector}, ${themeSelector} :where(.light)` : `:root, :host, .light, :where(${themed})`]: light })
-    addBase({ [themeSelector ? `${themeSelector}:where(.dark, .dark *), ${themeSelector} :where(.dark)` : `.dark, :where(${themedDark})`]: dark })
+    addBase({ [themeSelector ? `${themeSelector}, ${inside('.light')}` : `:root, :host, .light, :where(${themed})`]: light })
+    addBase({ [themeSelector ? `${themeSelector}:where(.dark, .dark *), ${inside('.dark')}` : `.dark, :where(${themedDark})`]: dark })
   }
 }, (options) => {
   // A theme adds no color
