@@ -134,14 +134,14 @@ const breadcrumbItems = [{ label: 'Home', to: '/' }, { label: 'Colors' }]
 
 // NavigationMenu
 const navigationMenuColors = Object.keys(navigationMenuTheme.variants.color)
-const navigationMenuItems = [[{
+const navigationMenuItems = [{
   label: 'Introduction',
   icon: 'i-lucide-house',
   active: true
 }, {
   label: 'Installation',
   icon: 'i-lucide-cloud-download'
-}] satisfies NavigationMenuItem[]]
+}] satisfies NavigationMenuItem[]
 
 // Tree
 const treeColors = Object.keys(treeTheme.variants.color)

@@ -1,6 +1,16 @@
 import type { ContentNavigationItem } from '@nuxt/content'
+import type { NavigationAccordionItem, NavigationAccordionLinkItem } from '@nuxt/ui'
 import { findPageChildren, findPageBreadcrumb } from '@nuxt/content/utils'
 import { mapContentNavigation } from '@nuxt/ui/utils/content'
+
+// The categories of a docs section as the labeled groups of a `UNavigationAccordion`
+export function mapNavigationGroups(categories: ContentNavigationItem[]): NavigationAccordionItem[] {
+  return categories.map(category => ({
+    type: 'group' as const,
+    label: category.title,
+    items: mapContentNavigation(category.children ?? []) as NavigationAccordionLinkItem[]
+  }))
+}
 
 const categories = {
   components: [{

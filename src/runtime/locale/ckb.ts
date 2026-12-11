@@ -178,6 +178,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'بارکردن'
     },
+    navigationMenu: {
+      more: 'لاپەڕەی زیاتری {label}'
+    },
     listbox: {
       noData: 'هیچ داتایەک نییە'
     },

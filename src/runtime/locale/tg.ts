@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Боргирӣ'
     },
+    navigationMenu: {
+      more: 'Саҳифаҳои бештари {label}'
+    },
     listbox: {
       noData: 'Маълумот нест'
     },

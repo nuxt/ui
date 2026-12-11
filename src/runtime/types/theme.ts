@@ -105,7 +105,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
   command?: Partial<ComponentTypes.CommandProps>
   container?: Partial<ComponentTypes.ContainerProps>
-  contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
   contentSearch?: Partial<ComponentTypes.ContentSearchProps>
   contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   pageSurround?: Partial<ComponentTypes.PageSurroundProps>
@@ -151,6 +150,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   marquee?: Partial<ComponentTypes.MarqueeProps>
   menu?: Partial<ComponentTypes.MenuProps>
   dialog?: Partial<ComponentTypes.DialogProps>
+  navigationAccordion?: Partial<ComponentTypes.NavigationAccordionProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
   pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>

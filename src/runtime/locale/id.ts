@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Memuat'
     },
+    navigationMenu: {
+      more: 'Halaman {label} lainnya'
+    },
     listbox: {
       noData: 'Tidak ada data'
     },

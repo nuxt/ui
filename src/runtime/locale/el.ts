@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Φόρτωση'
     },
+    navigationMenu: {
+      more: 'Περισσότερες σελίδες: {label}'
+    },
     listbox: {
       noData: 'Δεν υπάρχουν δεδομένα'
     },

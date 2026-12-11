@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Загрузка'
     },
+    navigationMenu: {
+      more: 'Больш старонак {label}'
+    },
     listbox: {
       noData: 'Няма даных'
     },

@@ -178,6 +178,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'يۈكلىنىۋاتىدۇ'
     },
+    navigationMenu: {
+      more: '{label} نىڭ تېخىمۇ كۆپ بەتلىرى'
+    },
     listbox: {
       noData: 'سانلىق مەلۇمات يوق'
     },

@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: '読み込み中'
     },
+    navigationMenu: {
+      more: '{label} のその他のページ'
+    },
     listbox: {
       noData: 'データがありません'
     },

@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Betöltés'
     },
+    navigationMenu: {
+      more: 'További oldalak: {label}'
+    },
     listbox: {
       noData: 'Nincs adat'
     },

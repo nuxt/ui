@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Yuklanmoqda'
     },
+    navigationMenu: {
+      more: '{label}: boshqa sahifalar'
+    },
     listbox: {
       noData: 'Maʼlumot yoʻq'
     },

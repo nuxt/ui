@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Laddar'
     },
+    navigationMenu: {
+      more: 'Fler sidor under {label}'
+    },
     listbox: {
       noData: 'Inga data'
     },

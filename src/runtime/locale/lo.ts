@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'ກຳລັງໂຫຼດ'
     },
+    navigationMenu: {
+      more: 'ໜ້າ {label} ເພີ່ມເຕີມ'
+    },
     listbox: {
       noData: 'ບໍ່ມີຂໍ້ມູນ'
     },

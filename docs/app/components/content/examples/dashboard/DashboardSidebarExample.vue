@@ -15,7 +15,6 @@ const items: NavigationMenuItem[][] = [[{
 }, {
   label: 'Settings',
   icon: 'i-lucide-settings',
-  defaultOpen: true,
   children: [{
     label: 'General'
   }, {

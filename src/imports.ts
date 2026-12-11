@@ -21,6 +21,7 @@ export const publicComposables: Record<string, string[]> = {
   createInputController: ['createInputController'],
   createListboxController: ['createListboxController'],
   createMenuController: ['createMenuController'],
+  createNavigationMenuController: ['createNavigationMenuController'],
   createNumberInputController: ['createNumberInputController'],
   createOTPInputController: ['createOTPInputController'],
   createPaginationController: ['createPaginationController'],

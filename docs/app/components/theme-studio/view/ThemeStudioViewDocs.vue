@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
-import type { ContentNavigationLink, PageSurroundLink, PageLink } from '@nuxt/ui'
+import type { NavigationAccordionItem, PageSurroundLink, PageLink } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki()]
@@ -9,33 +9,31 @@ const plugins = [shiki()]
 const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
 
-// Left aside. UContentNavigation is prop-driven, not content-coupled: it reads
-// `title`, and `active` forces the state without a route, so the tree is a
-// static array. Paths are empty so nothing navigates out of the studio: the
-// type wants the key, and both the mapper and ULink drop a falsy one.
-const navLinks = computed<ContentNavigationLink[]>(() => [{
-  path: '',
-  title: 'Getting Started',
+// Left aside. `active` forces the state without a route, and the links have
+// no `to`, so nothing navigates out of the studio.
+const navLinks = computed<NavigationAccordionItem[]>(() => [{
+  label: 'Getting Started',
+  value: 'getting-started',
   children: [
-    { path: '', title: 'Introduction', icon: studioIcons.home },
-    { path: '', title: 'Installation', icon: studioIcons.download },
-    { path: '', title: 'Usage', icon: studioIcons.settings, active: true }
+    { label: 'Introduction', icon: studioIcons.home },
+    { label: 'Installation', icon: studioIcons.download },
+    { label: 'Usage', icon: studioIcons.settings, active: true }
   ]
 }, {
-  path: '',
-  title: 'Essentials',
+  label: 'Essentials',
+  value: 'essentials',
   children: [
-    { path: '', title: 'Markdown Syntax', icon: studioIcons.heading },
-    { path: '', title: 'Code Blocks', icon: studioIcons.code },
-    { path: '', title: 'Prose Components', icon: studioIcons.component },
-    { path: '', title: 'Images and Embeds', icon: studioIcons.image }
+    { label: 'Markdown Syntax', icon: studioIcons.heading },
+    { label: 'Code Blocks', icon: studioIcons.code },
+    { label: 'Prose Components', icon: studioIcons.component },
+    { label: 'Images and Embeds', icon: studioIcons.image }
   ]
 }, {
-  path: '',
-  title: 'AI',
+  label: 'AI',
+  value: 'ai',
   children: [
-    { path: '', title: 'MCP Server', icon: studioIcons.cpu },
-    { path: '', title: 'LLMs Integration', icon: appConfig.ui.icons.file }
+    { label: 'MCP Server', icon: studioIcons.cpu },
+    { label: 'LLMs Integration', icon: appConfig.ui.icons.file }
   ]
 }])
 
@@ -230,7 +228,7 @@ export default defineAppConfig({
       <UPage>
         <template #start>
           <UPageAside>
-            <UContentNavigation highlight :navigation="navLinks" />
+            <UNavigationAccordion highlight multiple :default-value="['getting-started', 'essentials', 'ai']" :items="navLinks" />
           </UPageAside>
         </template>
 

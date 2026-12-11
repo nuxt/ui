@@ -50,8 +50,6 @@ const links = computed<NavigationMenuItem[][]>(() => [[{
 }, {
   label: 'Settings',
   icon: studioIcons.settings,
-  defaultOpen: true,
-  type: 'trigger',
   active: page.value === 'settings',
   children: [{
     label: 'General',
@@ -419,7 +417,7 @@ const customerColumns: TableColumn<Customer>[] = [{
 
 // Settings, mirrors app/pages/settings.vue + settings/index.vue + settings/notifications.vue,
 // trimmed to two sections without zod/UForm validation.
-const settingsLinks = computed<NavigationMenuItem[][]>(() => [[{
+const settingsLinks = computed<NavigationMenuItem[]>(() => [{
   label: 'General',
   icon: studioIcons.user,
   active: settingsSection.value === 'general',
@@ -434,10 +432,14 @@ const settingsLinks = computed<NavigationMenuItem[][]>(() => [[{
   icon: studioIcons.shield,
   active: settingsSection.value === 'security',
   onSelect: () => { settingsSection.value = 'security' }
-}], [{
-  label: 'Documentation',
-  icon: studioIcons.bookOpen
-}]])
+}, {
+  type: 'group',
+  class: 'ms-auto',
+  items: [{
+    label: 'Documentation',
+    icon: studioIcons.bookOpen
+  }]
+}])
 
 const profile = reactive({
   name: 'Benjamin Canac',
@@ -558,7 +560,6 @@ const pageTitles: Record<Page, string> = {
           :items="links[0]"
           orientation="vertical"
           tooltip
-          popover
         />
 
         <UNavigationMenu
@@ -827,7 +828,7 @@ const pageTitles: Record<Page, string> = {
         </UDashboardToolbar>
 
         <UDashboardToolbar v-else-if="page === 'settings'">
-          <UNavigationMenu :items="settingsLinks" highlight class="-mx-1 flex-1" />
+          <UNavigationMenu :items="settingsLinks" highlight class="-mx-1 flex-1" :ui="{ list: 'flex-1' }" />
         </UDashboardToolbar>
       </template>
 

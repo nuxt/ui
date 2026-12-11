@@ -35,9 +35,10 @@ While these examples use [Nuxt Content](https://content.nuxt.com), the component
 
 Use the Page component in a layout with the `start` slot to display a navigation:
 
-```vue [layouts/docs.vue] {9-13}
+```vue [layouts/docs.vue] {10-14}
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
@@ -46,7 +47,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UContentNavigation :navigation="navigation" />
+        <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
       </UPageAside>
     </template>
 
@@ -56,7 +57,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 ```
 
 ::note
-In this example, we use the `ContentNavigation` component to display the navigation injected in `app.vue`.
+In this example, we use the `NavigationAccordion` component to display the navigation injected in `app.vue`.
 ::
 
 ### Within a page

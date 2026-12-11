@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Laadimine'
     },
+    navigationMenu: {
+      more: 'Rohkem lehti: {label}'
+    },
     listbox: {
       noData: 'Pole andmeid'
     },

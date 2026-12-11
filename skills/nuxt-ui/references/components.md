@@ -91,7 +91,8 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | Component | Purpose |
 |---|---|
 | `USidebar` | Standalone sidebar with header/body/footer |
-| `UNavigationMenu` | Primary nav — horizontal or vertical |
+| `UNavigationMenu` | Primary nav — horizontal or vertical, children open in a flyout |
+| `UNavigationAccordion` | Sidebar tree, children open inline (docs sidebars, Nuxt Content navigation) |
 | `UTabs` | Tab switcher within a page |
 | `UBreadcrumb` | Location hierarchy |
 | `UDropdownMenu` | Action menu on a trigger |
@@ -207,7 +208,6 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 
 | Component | Purpose |
 |---|---|
-| `UContentNavigation` | Sidebar navigation from content |
 | `UContentToc` | Table of contents |
 | `UContentSurround` | Prev/next navigation |
 | `UContentSearch` | Search command palette |

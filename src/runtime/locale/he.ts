@@ -178,6 +178,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'טוען'
     },
+    navigationMenu: {
+      more: 'עוד דפים של {label}'
+    },
     listbox: {
       noData: 'אין נתונים'
     },

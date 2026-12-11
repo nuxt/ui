@@ -176,6 +176,9 @@ export type Messages = {
   menu: {
     pending: string
   }
+  navigationMenu: {
+    more: string
+  }
   listbox: {
     noData: string
   }

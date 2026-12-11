@@ -172,6 +172,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Učitavanje'
     },
+    navigationMenu: {
+      more: 'Još stranica: {label}'
+    },
     listbox: {
       noData: 'Nema podataka'
     },

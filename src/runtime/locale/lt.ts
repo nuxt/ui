@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Įkeliama'
     },
+    navigationMenu: {
+      more: 'Daugiau puslapių: {label}'
+    },
     listbox: {
       noData: 'Nėra duomenų'
     },

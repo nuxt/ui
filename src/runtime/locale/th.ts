@@ -172,6 +172,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'กำลังโหลด'
     },
+    navigationMenu: {
+      more: 'หน้า {label} เพิ่มเติม'
+    },
     listbox: {
       noData: 'ไม่มีข้อมูล'
     },

@@ -55,7 +55,7 @@ function newChat() {
   input.value = ''
 }
 
-const menuItems = computed<NavigationMenuItem[]>(() => [
+const menuItems = computed<NavigationMenuItem<{ kbds?: string[] }>[]>(() => [
   { label: 'New chat', icon: appConfig.ui.icons.plus, kbds: ['meta', 'o'], onSelect: () => newChat() },
   { label: 'Search', icon: appConfig.ui.icons.search, kbds: ['meta', 'k'] }
 ])
@@ -71,16 +71,9 @@ const userItems = computed<MenuItem[]>(() => [
 ])
 
 const historyItems: NavigationMenuItem[] = [
-  { label: 'Today', type: 'label' },
-  { label: 'Building a dashboard with Nuxt UI', active: true },
-  { label: 'Theming buttons and badges' },
-  { label: 'Yesterday', type: 'label' },
-  { label: 'Form validation with UForm' },
-  { label: 'Sidebar layout questions' },
-  { label: 'Last week', type: 'label' },
-  { label: 'Migrating an app to v4' },
-  { label: 'Dark mode color tokens' },
-  { label: 'Table sorting and pagination' }
+  { type: 'group', label: 'Today', items: [{ label: 'Building a dashboard with Nuxt UI', active: true }, { label: 'Theming buttons and badges' }] },
+  { type: 'group', label: 'Yesterday', items: [{ label: 'Form validation with UForm' }, { label: 'Sidebar layout questions' }] },
+  { type: 'group', label: 'Last week', items: [{ label: 'Migrating an app to v4' }, { label: 'Dark mode color tokens' }, { label: 'Table sorting and pagination' }] }
 ]
 
 // The template's ModelSelect, over its own list (chat/shared/utils/models.ts).
@@ -160,8 +153,8 @@ const ui = {
             linkTrailing: 'translate-x-full group-hover:translate-x-0 group-has-data-open:translate-x-0 transition-transform ms-0 absolute inset-e-px'
           }"
         >
-          <template #item-trailing="{ item }">
-            <UMenu v-if="item.type !== 'label'" :items="chatActions" :content="{ align: 'end' }">
+          <template #item-trailing>
+            <UMenu :items="chatActions" :content="{ align: 'end' }">
               <UButton
                 as="div"
                 :icon="appConfig.ui.icons.ellipsis"

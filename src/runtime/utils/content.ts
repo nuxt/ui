@@ -16,6 +16,11 @@ export function mapContentNavigationItem(item: ContentNavigationItem, options?: 
     return link
   }, {} as Omit<ContentNavigationItem, 'title' | 'path'> & { label?: string, to?: string })
 
+  // A directory without a page of its own is not a link
+  if (item.page === false) {
+    delete link.to
+  }
+
   const shouldRecurse = typeof options?.deep === 'undefined' || currentDepth < options.deep
   if (shouldRecurse && Array.isArray(item.children)) {
     link.children = item.children.map(child =>

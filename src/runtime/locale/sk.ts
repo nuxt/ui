@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Načítava sa'
     },
+    navigationMenu: {
+      more: 'Ďalšie stránky v sekcii {label}'
+    },
     listbox: {
       noData: 'Žiadne dáta'
     },

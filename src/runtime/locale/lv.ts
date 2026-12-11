@@ -172,6 +172,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Ielādē'
     },
+    navigationMenu: {
+      more: 'Vairāk lapu: {label}'
+    },
     listbox: {
       noData: 'Nav datu'
     },

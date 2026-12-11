@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Ladataan'
     },
+    navigationMenu: {
+      more: 'Lisää sivuja: {label}'
+    },
     listbox: {
       noData: 'Ei tietoja'
     },

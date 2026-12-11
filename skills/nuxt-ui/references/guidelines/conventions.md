@@ -172,7 +172,7 @@ const items = [
 ]
 ```
 
-Components supporting nested arrays: `UDropdownMenu`, `UContextMenu`, `UNavigationMenu`.
+Components supporting nested arrays: `UDropdownMenu`, `UContextMenu`. `UNavigationMenu` and `UNavigationAccordion` use `{ type: 'group', label, items }` and `{ type: 'separator' }` entries instead.
 `UCommandPalette` uses a `groups` prop instead, with an `items` array on each group.
 
 ## Composables

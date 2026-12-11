@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Đang tải'
     },
+    navigationMenu: {
+      more: 'Thêm trang {label}'
+    },
     listbox: {
       noData: 'Không có dữ liệu'
     },

@@ -18,6 +18,6 @@ const { navigationByCategory } = useNavigation(navigation!)
       <FrameworkTabs />
     </div>
 
-    <UContentNavigation :navigation="navigationByCategory" highlight :ui="{ linkTrailingBadge: 'font-semibold uppercase' }" />
+    <UNavigationAccordion :items="mapNavigationGroups(navigationByCategory)" highlight :ui="{ linkTrailingBadge: 'font-semibold uppercase' }" />
   </template>
 </template>

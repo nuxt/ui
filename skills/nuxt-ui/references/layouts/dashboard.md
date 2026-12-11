@@ -151,7 +151,7 @@ Toolbar: same slots, sits below navbar for filters/actions.
 
 ### UNavigationMenu in sidebar
 
-Always pass `:collapsed="collapsed"` to `UNavigationMenu` inside a collapsible sidebar — it auto-hides labels and centers icons. Use `NavigationMenuItem[][]` (array of arrays) for separate groups (main nav + footer links).
+Always pass `:collapsed="collapsed"` to `UNavigationMenu` inside a collapsible sidebar — it auto-hides labels and centers icons. Use a separate `UNavigationMenu` for the footer links (main nav + footer links), and `{ type: 'separator' }` or `{ type: 'group', label, items }` entries to split one list. Children open in a flyout beside the sidebar.
 
 ## Multi-panel (list-detail)
 

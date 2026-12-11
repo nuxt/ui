@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: '加载中'
     },
+    navigationMenu: {
+      more: '更多{label}页面'
+    },
     listbox: {
       noData: '没有数据'
     },

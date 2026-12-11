@@ -29,7 +29,7 @@ const items: NavigationMenuItem[] = [
       root: 'justify-around border-t border-default py-2',
       item: 'py-0',
       link: 'flex-col gap-1 px-3',
-      linkLeadingIcon: 'size-5',
+      linkIcon: 'size-5',
       linkLabel: 'text-[10px]/3 font-normal'
     }"
     class="w-full"

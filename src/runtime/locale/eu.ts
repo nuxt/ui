@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Kargatzen'
     },
+    navigationMenu: {
+      more: '{label}: orri gehiago'
+    },
     listbox: {
       noData: 'Daturik gabe'
     },

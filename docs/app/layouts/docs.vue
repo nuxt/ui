@@ -60,10 +60,9 @@ defineShortcuts({
               </UInput>
             </template>
 
-            <UContentNavigation
+            <UNavigationAccordion
               :key="navigationKey"
-              :collapsible="false"
-              :navigation="filteredNavigation"
+              :items="mapNavigationGroups(filteredNavigation)"
               highlight
               :ui="{
                 linkTrailingBadge: 'font-semibold uppercase'

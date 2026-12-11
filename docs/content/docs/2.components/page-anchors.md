@@ -90,10 +90,11 @@ While these examples use [Nuxt Content](https://content.nuxt.com), the component
 
 Use the PageAnchors component inside the [PageAside](/docs/components/page-aside) component to display a list of links above the navigation.
 
-```vue [layouts/docs.vue]{35}
+```vue [layouts/docs.vue]{36}
 <script setup lang="ts">
 import type { PageAnchor } from '@nuxt/ui'
 import type { ContentNavigationItem } from '@nuxt/content'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<ContentNavigationItem[]>('navigation')
 
@@ -126,7 +127,7 @@ const links: PageAnchor[] = [{
 
         <USeparator type="dashed" />
 
-        <UContentNavigation :navigation="navigation" />
+        <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
       </UPageAside>
     </template>
 

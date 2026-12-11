@@ -178,6 +178,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'در حال بارگذاری'
     },
+    navigationMenu: {
+      more: 'صفحه‌های بیشتر {label}'
+    },
     listbox: {
       noData: 'داده‌ای موجود نیست'
     },

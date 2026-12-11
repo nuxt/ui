@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Բեռնում'
     },
+    navigationMenu: {
+      more: '{label}՝ ավելի շատ էջեր'
+    },
     listbox: {
       noData: 'Տվյալներ չկան'
     },

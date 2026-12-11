@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const surround = [{
-  title: 'ContentNavigation',
-  path: '/components/content/content-navigation',
+  title: 'NavigationAccordion',
+  path: '/components/navigation-accordion',
   description: 'A navigation component for displaying a list of links.'
 }, {
   title: 'PageToc',

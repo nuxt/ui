@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Hleður'
     },
+    navigationMenu: {
+      more: 'Fleiri síður: {label}'
+    },
     listbox: {
       noData: 'Engin gögn'
     },

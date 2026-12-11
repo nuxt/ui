@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: '로딩 중'
     },
+    navigationMenu: {
+      more: '{label} 페이지 더 보기'
+    },
     listbox: {
       noData: '데이터가 없습니다.'
     },

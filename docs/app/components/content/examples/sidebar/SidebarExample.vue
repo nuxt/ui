@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MenuItem, NavigationMenuItem } from '@nuxt/ui'
+import type { MenuItem, NavigationAccordionItem } from '@nuxt/ui'
 
 const open = ref(true)
 
@@ -41,35 +41,31 @@ const teamsItems = computed<MenuItem[]>(() => {
   }]
 })
 
-function getItems(state: 'collapsed' | 'expanded') {
-  return [{
-    label: 'Inbox',
-    icon: 'i-lucide-inbox',
-    badge: '4'
+const items: NavigationAccordionItem[] = [{
+  label: 'Inbox',
+  icon: 'i-lucide-inbox',
+  badge: '4'
+}, {
+  label: 'Issues',
+  icon: 'i-lucide-square-dot'
+}, {
+  label: 'Activity',
+  icon: 'i-lucide-square-activity'
+}, {
+  label: 'Settings',
+  icon: 'i-lucide-settings',
+  value: 'settings',
+  children: [{
+    label: 'General',
+    icon: 'i-lucide-house'
   }, {
-    label: 'Issues',
-    icon: 'i-lucide-square-dot'
+    label: 'Team',
+    icon: 'i-lucide-users'
   }, {
-    label: 'Activity',
-    icon: 'i-lucide-square-activity'
-  }, {
-    label: 'Settings',
-    icon: 'i-lucide-settings',
-    defaultOpen: true,
-    children: state === 'expanded'
-      ? [{
-          label: 'General',
-          icon: 'i-lucide-house'
-        }, {
-          label: 'Team',
-          icon: 'i-lucide-users'
-        }, {
-          label: 'Billing',
-          icon: 'i-lucide-credit-card'
-        }]
-      : []
-  }] satisfies NavigationMenuItem[]
-}
+    label: 'Billing',
+    icon: 'i-lucide-credit-card'
+  }]
+}]
 
 const user = ref({
   name: 'Benjamin Canac',
@@ -157,14 +153,8 @@ const userItems = computed<MenuItem[]>(() => [{
         </UMenu>
       </template>
 
-      <template #default="{ state }">
-        <UNavigationMenu
-          :key="state"
-          :items="getItems(state)"
-          orientation="vertical"
-          square
-          :ui="{ link: 'overflow-hidden' }"
-        />
+      <template #default>
+        <UNavigationAccordion :items="items" :default-value="['settings']" />
       </template>
 
       <template #footer>

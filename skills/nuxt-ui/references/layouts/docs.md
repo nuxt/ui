@@ -18,7 +18,7 @@ UApp
 ├── UMain
 │   └── NuxtLayout (docs)
 │       └── UPage
-│           ├── #start → UPageAside → UContentNavigation
+│           ├── #start → UPageAside → UNavigationAccordion
 │           └── NuxtPage
 │               ├── UPageHeader
 │               ├── UPageBody → ContentRenderer + UContentSurround
@@ -78,6 +78,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 ```vue [layouts/docs.vue]
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
@@ -86,7 +87,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UContentNavigation :navigation="navigation" />
+        <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
       </UPageAside>
     </template>
 
@@ -145,7 +146,7 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 
 - `UPage` — multi-column grid with `#start`, `#default`, `#end` slots
 - `UPageAside` — sticky sidebar wrapper (visible from `lg` breakpoint)
-- `UContentNavigation` — sidebar navigation tree from Nuxt Content
+- `UNavigationAccordion` — sidebar navigation tree, fed by `mapContentNavigation(navigation)` from Nuxt Content
 - `UContentToc` — table of contents from page headings
 - `UContentSurround` — prev/next links
 - `UContentSearch` / `UContentSearchButton` — search command palette

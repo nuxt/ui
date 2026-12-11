@@ -179,6 +179,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Იტვირთება'
     },
+    navigationMenu: {
+      more: '{label} — მეტი გვერდი'
+    },
     listbox: {
       noData: 'მონაცემები არ არის'
     },

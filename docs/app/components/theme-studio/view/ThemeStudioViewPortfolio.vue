@@ -144,7 +144,7 @@ onUnmounted(() => clearTimeout(appearTimeout))
         class="pointer-events-auto bg-soft/80 backdrop-blur-sm rounded-full px-2 sm:px-4 border border-default/50 shadow-lg shadow-neutral-950/5"
         :ui="{
           link: 'px-2 py-1',
-          linkLeadingIcon: 'hidden'
+          linkIcon: 'hidden'
         }"
       >
         <template #list-trailing>

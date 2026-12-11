@@ -103,12 +103,13 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onMounted, ref, toRef, watch } from 'vue'
+import { computed, onMounted, provide, ref, toRef, watch } from 'vue'
 import { Primitive } from '../utils/primitive'
 import { defu } from 'defu'
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { sidebarInjectionKey } from '../composables/useSidebar'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { tv } from '../utils/tv'
@@ -193,6 +194,15 @@ const appConfig = useThemeConfig() as Sidebar['AppConfig']
 const overrides = useComponentOverrides((ui: Sidebar['AppConfig']['ui']) => ui.sidebar)
 
 const state = computed<SidebarState>(() => open.value ? 'expanded' : 'collapsed')
+
+// What it holds, like a NavigationAccordion, follows the sidebar: icons only while it is collapsed to them
+provide(sidebarInjectionKey, {
+  state,
+  iconOnly: computed(() => !isMobile.value && state.value === 'collapsed' && props.collapsible === 'icon'),
+  setOpen: (value: boolean) => {
+    open.value = value
+  }
+})
 
 // Close button only works when collapsible is not 'none'
 const canClose = computed(() => (props.close && props.collapsible !== 'none') || isMobile.value)

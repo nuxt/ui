@@ -88,6 +88,7 @@ const partOwned: Record<string, string> = {
   Listbox: 'the root is UI SDK\'s Listbox part, `data-slot="listbox"`',
   Tree: 'the root is UI SDK\'s Tree part, `data-slot="tree"`',
   Pagination: 'the root is UI SDK\'s Pagination part, `data-slot="pagination"`',
+  NavigationMenu: 'the root is UI SDK\'s NavigationMenu part, `data-slot="navigation-menu"`',
   ToggleGroup: 'the root is UI SDK\'s ToggleGroup part, `data-slot="toggle-group"`',
   NumberInput: 'the root is UI SDK\'s NumberInput part, `data-slot="number-input"`, attributes land on the input',
   OtpInput: 'the root is UI SDK\'s OTPInput part, `data-slot="otp-input"`, attributes land on the input',

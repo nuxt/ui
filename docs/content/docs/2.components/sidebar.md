@@ -86,6 +86,10 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 You can access the `state` in the slot props to customize the content of the sidebar when it is collapsed.
 ::
 
+::tip{to="/docs/components/navigation-accordion#within-a-sidebar"}
+A [NavigationAccordion](/docs/components/navigation-accordion) inside the Sidebar follows the `icon` collapsed state on its own: icons with a tooltip, and a section press expands the Sidebar.
+::
+
 ### Side
 
 Use the `side` prop to change the side of the sidebar. Defaults to `start`.

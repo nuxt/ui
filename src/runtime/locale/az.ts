@@ -177,6 +177,9 @@ export default defineLocale<Messages>({
     menu: {
       pending: 'Yüklənir'
     },
+    navigationMenu: {
+      more: 'Daha çox {label} səhifəsi'
+    },
     listbox: {
       noData: 'Məlumat yoxdur'
     },
