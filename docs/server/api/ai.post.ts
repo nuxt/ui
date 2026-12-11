@@ -104,7 +104,7 @@ const applyTheme = tool({
         properties: {
           light: {
             type: 'object',
-            description: 'CSS variables for light mode. Keys: --ui-text-default, --ui-bg-default, --ui-bg-soft, --ui-border-default, --ui-primary, etc. Values: var(--ui-color-<name>-<shade>), white, black, or color-mix(in oklab, var(--ui-color-neutral-400) <N>%, transparent) for --ui-bg-soft, --ui-bg-strong, --ui-border-default and --ui-border-strong.',
+            description: 'CSS variables for light mode (.light). Keys: --ui-text-default, --ui-bg-default, --ui-bg-soft, --ui-border-default, --ui-primary, etc. Values: var(--ui-color-<name>-<shade>), white, black, or color-mix(in oklab, var(--ui-color-neutral-400) <N>%, transparent) for --ui-bg-soft, --ui-bg-strong, --ui-border-default and --ui-border-strong.',
             additionalProperties: { type: 'string' }
           },
           dark: {
@@ -261,11 +261,11 @@ CRITICAL RULES for \`cssVariables\`:
 - ALWAYS provide BOTH \`light\` and \`dark\` objects, but only include variables you are CHANGING from their defaults. Do NOT include variables that keep their default value.
 - Values MUST use \`var(--ui-color-<name>-<shade>)\` references (e.g. \`var(--ui-color-neutral-950)\`), \`white\`, or \`black\`, except \`--ui-bg-soft\`, \`--ui-bg-strong\`, \`--ui-border-default\` and \`--ui-border-strong\`, which take \`color-mix(in oklab, var(--ui-color-neutral-400) N%, transparent)\` where only N changes. NEVER use raw hex values.
 - The \`<name>\` in the variable reference MUST match the current neutral color (which the user may have changed). Use \`neutral\` as the name since it maps to whatever neutral palette is active.
-- In the exported main.css code, ONLY show overridden CSS variables (not defaults). Put light-mode overrides in \`:root { }\`, with \`--ui-radius\` and the layout variables, and dark-mode overrides in \`.dark { }\`. \`:root\` also matches a dark page, so a variable overridden in light mode only MUST also go in \`.dark { }\` with its dark default. A \`--ui-gutter\` of \`--spacing(4)\` or more goes in \`@variant sm { }\` inside that \`:root\`, small screens keep \`--spacing(4)\`.
+- In the exported main.css code, ONLY show overridden CSS variables (not defaults). Use \`:root, .light { }\` for light-mode overrides and \`.dark { }\` for dark-mode overrides. NEVER put CSS variable overrides in a plain \`:root { }\` block (that's only for \`--ui-radius\` and the layout variables). A \`--ui-gutter\` of \`--spacing(4)\` or more goes in \`@variant sm { }\` inside that \`:root\`, small screens keep \`--spacing(4)\`.
 
 Default values — only override the ones you want to change:
 
-Light defaults (\`:root\`):
+Light defaults (\`:root, .light\`):
 ${Object.entries(cssVariableDefaults.light).map(([k, v]) => `- \`${k}\`: \`${v}\``).join('\n')}
 
 Dark defaults (\`.dark\`):
@@ -365,7 +365,11 @@ CRITICAL rules for component \`ui\` overrides:
 }
 
 :root {
-  --ui-radius: 0.375rem; /* radius, the layout and light-mode CSS variable overrides go here */
+  --ui-radius: 0.375rem; /* radius and the layout go here */
+}
+
+:root, .light {
+  /* light-mode CSS variable overrides here (if any) */
 }
 
 .dark {

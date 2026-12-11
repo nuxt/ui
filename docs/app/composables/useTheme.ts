@@ -226,8 +226,7 @@ export function useTheme() {
     const parts: string[] = []
     if (Object.keys(data.light || {}).length) {
       const full = withOverlayBorders({ ...cssVariableDefaults.light, ...data.light })
-      // Not on a dark page: this tag is unlayered, so it would beat the library's dark values
-      parts.push(`:root:not(.dark) { ${Object.entries(full).map(([k, v]) => `${k}: ${v};`).join(' ')} }`)
+      parts.push(`.light { ${Object.entries(full).map(([k, v]) => `${k}: ${v};`).join(' ')} }`)
     }
     if (Object.keys(data.dark || {}).length) {
       const full = withOverlayBorders({ ...cssVariableDefaults.dark, ...data.dark })

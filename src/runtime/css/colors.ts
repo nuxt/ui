@@ -266,7 +266,8 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
         scopes[scopeSelector('spotlight-color', alias)] = { '--spotlight-color': `var(--ui-${alias})` }
       }
       if (!palette) {
-        if (added) {
+        // In a theme, shades alone keep the palette the page gave the color
+        if (added && !themeSelector) {
           throw new Error(`[@nuxt/ui] \`${alias}: ${value}\` needs a palette, like \`${alias}: indigo ${words.join(' ')}\`: an added color has no default one.`)
         }
         continue
@@ -335,13 +336,15 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
   }
   // The root block's rules also reach a theme that leaves a color as it is, at zero
   // specificity so a theme's own rule wins whatever the order
+  // A theme also restates them on a `.light` or `.dark` element inside it, which
+  // the root block's rules would otherwise reset to the page's shades and roles
   if (Object.keys(roles).length) {
-    addBase({ [themeSelector ?? `:root, :host, .light, .dark, :where(${themed})`]: roles })
+    addBase({ [themeSelector ? `${themeSelector}, ${themeSelector} :where(.light, .dark)` : `:root, :host, .light, .dark, :where(${themed})`]: roles })
   }
   // After the palettes, dark mode last so it wins on a dark root
   if (Object.keys(light).length) {
-    addBase({ [themeSelector ?? `:root, :host, .light, :where(${themed})`]: light })
-    addBase({ [themeSelector ? `${themeSelector}:where(.dark, .dark *)` : `.dark, :where(${themedDark})`]: dark })
+    addBase({ [themeSelector ? `${themeSelector}, ${themeSelector} :where(.light)` : `:root, :host, .light, :where(${themed})`]: light })
+    addBase({ [themeSelector ? `${themeSelector}:where(.dark, .dark *), ${themeSelector} :where(.dark)` : `.dark, :where(${themedDark})`]: dark })
   }
 }, (options) => {
   // A theme adds no color

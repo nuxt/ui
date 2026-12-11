@@ -69,7 +69,10 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
     const taken = new Set(kept)
     for (const [key] of owned) {
       if (kept.has(key)) continue
-      const base = `${name}-${key.replace(/^custom-/, '')}`
+      // `custom-primary` in a theme named `custom` would keep its name and
+      // overwrite the page's shades
+      const short = `${name}-${key.replace(/^custom-/, '')}`
+      const base = short === key ? `${name}-${key}` : short
       let next = base
       for (let i = 2; taken.has(next); i++) next = `${base}-${i}`
       taken.add(next)
@@ -153,8 +156,13 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
       doc.font?.heading,
       doc.font?.mono
     ].filter((name): name is string => !!name))]
-    for (const family of families) {
-      lines.push(`@import url("https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@300;400;500;600;700;800&display=swap");`)
+    const imports = families.map(family => `@import url("https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@300;400;500;600;700;800&display=swap");`)
+    // An `@import` after any other rule is dropped, so a theme file puts them
+    // right after its header comment, above its `@theme` and `@plugin`
+    if (theme && imports.length) {
+      lines.splice(4, 0, '', ...imports)
+    } else {
+      lines.push(...imports)
     }
   }
 

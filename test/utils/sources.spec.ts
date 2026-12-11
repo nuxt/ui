@@ -202,7 +202,9 @@ describe('colors plugin', () => {
   describe('a named theme', () => {
     const theme = (options: string) => `@plugin "@nuxt/ui/colors" { primary: indigo; secondary: zinc; tertiary: rose; }\n@plugin "@nuxt/ui/colors" { name: forest; ${options} }`
     const forest = '[data-theme="forest"]'
-    const forestDark = '[data-theme="forest"]:where(.dark, .dark *)'
+    const forestLight = '[data-theme="forest"], [data-theme="forest"] :where(.light)'
+    const forestDark = '[data-theme="forest"]:where(.dark, .dark *), [data-theme="forest"] :where(.dark)'
+    const forestRoles = '[data-theme="forest"], [data-theme="forest"] :where(.light, .dark)'
 
     it('writes its palettes and shades to its element, after the page\'s', async () => {
       const css = await build({}, undefined, theme('primary: emerald 600 300; neutral: olive;'))
@@ -210,7 +212,7 @@ describe('colors plugin', () => {
       expect(rule(css, ':root, :host')).toContain(`--ui-color-primary-500: ${colors.indigo[500]};`)
       expect(rule(css, forest)).toContain(`--ui-color-primary-500: ${colors.emerald[500]};`)
       expect(rule(css, forest)).toContain(`--ui-color-neutral-500: ${colors.olive[500]};`)
-      expect(aliasRule(css, forest, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-600);')
+      expect(aliasRule(css, forestLight, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-600);')
       expect(aliasRule(css, forestDark, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-300);')
       expect(css.indexOf(`${forest} {`)).toBeGreaterThan(css.indexOf(':root, :host {\n    --ui-color-primary-50'))
     })
@@ -227,8 +229,8 @@ describe('colors plugin', () => {
     it('states the default shades of a color it names, not the page\'s', async () => {
       const css = await build({}, undefined, '@plugin "@nuxt/ui/colors" { primary: indigo 700 300; neutral: zinc 800 100; }\n@plugin "@nuxt/ui/colors" { name: forest; primary: emerald; neutral: olive; }')
 
-      expect(aliasRule(css, forest, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-500);')
-      expect(aliasRule(css, forest, '--ui-neutral:')).toContain('--ui-neutral: var(--ui-color-neutral-900);')
+      expect(aliasRule(css, forestLight, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-500);')
+      expect(aliasRule(css, forestLight, '--ui-neutral:')).toContain('--ui-neutral: var(--ui-color-neutral-900);')
       expect(aliasRule(css, forestDark, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-400);')
       expect(aliasRule(css, forestDark, '--ui-neutral:')).toContain('--ui-neutral: var(--ui-color-neutral-50);')
     })
@@ -237,10 +239,28 @@ describe('colors plugin', () => {
       const css = await build({}, undefined, theme('primary: stone; secondary: amber;'))
 
       // its one rule, `@supports` blocks included
-      const start = css.indexOf(`${forest} {`)
+      const start = css.indexOf(`${forestRoles} {`)
       const own = css.slice(start, css.indexOf('\n  }\n', start))
       expect(own).toContain('--ui-secondary-bg-soft: initial;')
       expect(own).toContain('--ui-primary-bg-soft: var(--ui-bg-soft);')
+    })
+
+    it('keeps its shades and roles on a `.light` or `.dark` element inside it', async () => {
+      const css = await build({}, undefined, theme('primary: stone 700 300; secondary: amber;'))
+
+      expect(aliasRule(css, forestLight, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-700);')
+      expect(aliasRule(css, forestDark, '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-300);')
+      const start = css.indexOf(`${forestRoles} {`)
+      expect(css.slice(start, css.indexOf('\n  }\n', start))).toContain('--ui-secondary-bg-soft: initial;')
+      // after the page's own `.light` and `.dark` rules, at the same specificity
+      expect(css.indexOf(`${forestDark} {`)).toBeGreaterThan(css.indexOf(`${dark} {`))
+    })
+
+    it('takes shades alone for a color the page adds', async () => {
+      const css = await build({}, undefined, theme('tertiary: 700 300;'))
+
+      expect(aliasRule(css, forestLight, '--ui-tertiary:')).toContain('--ui-tertiary: var(--ui-color-tertiary-700);')
+      expect(aliasRule(css, forestDark, '--ui-tertiary:')).toContain('--ui-tertiary: var(--ui-color-tertiary-300);')
     })
 
     it('repoints a color the page adds, and adds none', async () => {
