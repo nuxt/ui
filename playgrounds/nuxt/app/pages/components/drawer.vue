@@ -5,7 +5,7 @@ import theme from '#build/ui/drawer'
 
 const LazyDrawerExample = defineAsyncComponent(() => import('../../components/DrawerExample.vue'))
 
-const sides = ['top', 'right', 'bottom', 'left', 'start', 'end'] as const
+const sides = ['top', 'end', 'bottom', 'start'] as const
 const sizes = Object.keys(theme.variants.size) as Array<keyof typeof theme.variants.size>
 
 const open = ref(false)
