@@ -1,0 +1,86 @@
+name: showcase
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Maximum number of sites to propose'
+        required: false
+        default: '20'
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  # a run rebuilds the proposal from the base branch, which would undo edits made while reviewing it
+  open:
+    if: github.repository == 'nuxt/ui'
+    runs-on: ubuntu-slim
+
+    permissions:
+      pull-requests: read
+
+    outputs:
+      count: ${{ steps.open.outputs.count }}
+
+    steps:
+      - name: Count open proposals
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "count=$(gh pr list --repo "$GITHUB_REPOSITORY" --head showcase/nuxt-fyi --state open --json number --jq length)" >> "$GITHUB_OUTPUT"
+
+  # drop sites that are down or left Nuxt UI, propose new ones from nuxt.fyi, see docs/scripts/showcase.ts
+  update:
+    needs: open
+    if: needs.open.outputs.count == '0'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # Ubuntu 24.04 blocks the user namespaces Chrome's sandbox needs for screenshots
+      - name: Allow Chrome sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Find sites
+        working-directory: docs
+        env:
+          MAX: ${{ inputs.max || '20' }}
+        run: node scripts/showcase.ts --max="$MAX" --body="$RUNNER_TEMP/showcase.md"
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: showcase/nuxt-fyi
+          delete-branch: true
+          add-paths: |
+            docs/content/showcase.yml
+            docs/scripts/showcase.json
+            docs/public/assets/showcase
+          commit-message: 'docs(showcase): update sites'
+          title: 'docs(showcase): update sites'
+          body-path: ${{ runner.temp }}/showcase.md
