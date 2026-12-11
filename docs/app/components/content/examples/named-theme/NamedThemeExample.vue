@@ -40,8 +40,8 @@ const notifications = ref(themes.map(() => true))
 
       <UInput placeholder="Search..." icon="i-lucide-search" size="sm" class="w-full" />
 
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <USwitch v-model="notifications[index]" label="Notifications" size="sm" />
+      <div class="flex items-center gap-4">
+        <USwitch v-model="notifications[index]" label="Alerts" size="sm" />
         <UCheckbox label="Remember me" size="sm" />
       </div>
 
