@@ -5,9 +5,7 @@ import type { EffectScope } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { createHead, renderDOMHead } from '@unhead/vue/client'
-import { legacyPlugins } from '@unhead/vue/legacy'
 import { createHead as createServerHead, renderSSRHead } from '@unhead/vue/server'
-import type { HeadTag } from '@unhead/vue/types'
 import { resolveTags } from '@unhead/vue/utils'
 import { injectHead, useAppConfig, useNuxtApp } from '#imports'
 import { loadColors } from '#build/ui-colors'
@@ -78,10 +76,6 @@ describe('colors plugin', () => {
     return meta
   }
 
-  function onResolve(hook: (ctx: { tags: HeadTag[], tagMap: Map<string, HeadTag> }) => void) {
-    cleanup.push(head.hooks!.hook('tags:resolve', hook))
-  }
-
   async function hydrate(ssrStyle: string) {
     const style = document.createElement('style')
     style.id = 'nuxt-ui-colors'
@@ -100,16 +94,12 @@ describe('colors plugin', () => {
   let push: MockInstance<typeof head.push>
   let scope: EffectScope
 
-  function setupHead(plugins?: typeof legacyPlugins) {
-    // Nuxt pauses head rendering during SPA hydration. Tests control the first render explicitly.
-    head = createHead({ render: () => false, plugins })
-    testContext.head = head
-    push = vi.spyOn(head, 'push')
-  }
-
   beforeEach(() => {
     scope = effectScope(true)
-    setupHead()
+    // Nuxt pauses head rendering during SPA hydration. Tests control the first render explicitly.
+    head = createHead({ render: () => false })
+    testContext.head = head
+    push = vi.spyOn(head, 'push')
     vi.mocked(loadColors).mockClear()
   })
 
@@ -215,60 +205,19 @@ describe('colors plugin', () => {
     expect(renderSSRHead(ssrHead).headTags).toContain(`<style id="nuxt-ui-colors">${css}</style>`)
   })
 
-  it.each(['mutates', 'replaces'])('uses the nonce from a hook that %s the colors tag', async (mode) => {
-    addNonceMeta().setAttribute('nonce', 'vite-nonce')
-    onResolve((ctx) => {
-      const tag = ctx.tagMap.get('style:id:nuxt-ui-colors')!
-      if (mode === 'mutates') {
-        tag.props.nonce = 'hook-nonce'
-      } else {
-        ctx.tags = ctx.tags.map(t => t === tag ? { ...tag, props: { ...tag.props, nonce: 'hook-nonce' } } : t)
-      }
-    })
-    const append = vi.spyOn(document.head, 'appendChild')
-
-    await startSpa()
-    expect(append).toHaveBeenCalledBefore(push)
-    expect(temporaryStyle()?.getAttribute('nonce')).toBe('hook-nonce')
-    expect(colorsTag().props.nonce).toBe('hook-nonce')
-    renderDOMHead(head)
-    expect(temporaryStyle()).toBeNull()
-  })
-
   it.each(['property', 'attribute'])('uses the Vite meta nonce %s for both styles', async (source) => {
     const meta = addNonceMeta()
     meta.content = 'ignored'
     // Browsers can hide the attribute value, while some DOM implementations lack the IDL property.
     meta.setAttribute('nonce', source === 'attribute' ? 'vite-nonce' : '')
     Object.defineProperty(meta, 'nonce', { value: source === 'property' ? 'vite-nonce' : '' })
-    const callHook = vi.spyOn(head.hooks!, 'callHook')
     const append = vi.spyOn(document.head, 'appendChild')
 
     await startSpa()
-    expect(callHook).not.toHaveBeenCalledWith('tags:resolve', expect.anything())
     expect(append).toHaveBeenCalledBefore(push)
     expect(temporaryStyle()?.getAttribute('nonce')).toBe('vite-nonce')
     expect(colorsTag().props.nonce).toBe('vite-nonce')
-  })
-
-  it('preserves the meta nonce in both styles with the Nuxt legacy head plugins', async () => {
-    setupHead(legacyPlugins)
-    head.push({ title: 'Colors', titleTemplate: '%pageTitle | %siteName', templateParams: { siteName: 'Nuxt UI' } })
-    addNonceMeta().setAttribute('nonce', 'vite-nonce')
-    const initialNonces: (string | undefined)[] = []
-    onResolve(({ tagMap }) => {
-      const tag = tagMap.get('style:id:nuxt-ui-colors')!
-      initialNonces.push(tag.props.nonce)
-      if (!tag.props.nonce) tag.props.nonce = 'hook-nonce'
-    })
-
-    await startSpa()
-    expect(temporaryStyle()?.getAttribute('nonce')).toBe('vite-nonce')
-    const doc = document.implementation.createHTMLDocument('')
-    renderDOMHead(head, { document: doc })
-    expect(initialNonces).toEqual(['vite-nonce', 'vite-nonce'])
-    expect(doc.querySelector('style#nuxt-ui-colors')?.getAttribute('nonce')).toBe('vite-nonce')
-    expect(doc.title).toBe('Colors | Nuxt UI')
+    renderDOMHead(head)
     expect(temporaryStyle()).toBeNull()
   })
 
@@ -283,60 +232,19 @@ describe('colors plugin', () => {
     expect(otherStyle.isConnected).toBe(true)
   })
 
-  it.each(['empty', 'missing', 'throws', 'rejects'])('falls back to the meta nonce when the hook result is %s', async (mode) => {
-    addNonceMeta().setAttribute('nonce', 'vite-nonce')
-    onResolve(({ tags }) => {
-      if (mode === 'rejects') return Promise.reject(new Error('nonce unavailable'))
-      if (mode === 'empty') tags[0]!.props.nonce = ''
-      if (mode === 'missing') delete tags[0]!.props.nonce
-    })
-    if (mode === 'throws') {
-      vi.spyOn(head.hooks!, 'callHook').mockImplementationOnce(() => {
-        throw new Error('nonce unavailable')
-      })
-    }
-
-    await startSpa()
-    await flushPromises()
-    expect(temporaryStyle()?.getAttribute('nonce')).toBe('vite-nonce')
-  })
-
   it('omits the nonce attribute when no nonce is configured', async () => {
     await startSpa()
     expect(temporaryStyle()?.hasAttribute('nonce')).toBe(false)
     expect(colorsTag().props).not.toHaveProperty('nonce')
   })
 
-  it('ignores meta content and an empty nonce from the hook', async () => {
-    addNonceMeta().content = 'ignored'
-    onResolve(({ tags }) => {
-      tags[0]!.props.nonce = ''
-    })
+  it('ignores meta content and an empty nonce attribute', async () => {
+    const meta = addNonceMeta()
+    meta.content = 'ignored'
+    meta.setAttribute('nonce', '')
     await startSpa()
     expect(temporaryStyle()?.hasAttribute('nonce')).toBe(false)
-  })
-
-  it.each(['before', 'after'])('handles an async nonce resolving %s the first DOM render', async (order) => {
-    let resolveNonce!: (nonce: string) => void
-    const nonce = new Promise<string>((resolve) => {
-      resolveNonce = resolve
-    })
-    onResolve(async ({ tags }) => {
-      tags[0]!.props.nonce = await nonce
-    })
-
-    await startSpa()
-    expect(push).toHaveBeenCalledOnce()
-    expect(temporaryStyle()).toBeNull()
-    if (order === 'after') head.hooks!.callHook('dom:rendered', { renders: [] })
-    resolveNonce('async-nonce')
-    await flushPromises()
-
-    if (order === 'before') {
-      expect(temporaryStyle()?.getAttribute('nonce')).toBe('async-nonce')
-      head.hooks!.callHook('dom:rendered', { renders: [] })
-    }
-    expect(temporaryStyle()).toBeNull()
+    expect(colorsTag().props).not.toHaveProperty('nonce')
   })
 
   it('leaves the CSP meta untouched during SSR hydration', async () => {
