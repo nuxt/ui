@@ -10,23 +10,23 @@ export default defineTheme({
     accordion: 'isolate min-w-0',
     item: 'min-w-0',
     header: 'flex items-center min-w-0',
-    trigger: entry,
-    link: entry,
+    trigger: `${entry} group-data-[collapsible=icon]/sidebar:px-(--ui-control-py)`,
+    link: `${entry} group-data-[collapsible=icon]/sidebar:px-(--ui-control-py)`,
     linkIcon: 'shrink-0 size-(--ui-control-icon-size)',
     linkLeadingAvatar: 'shrink-0',
     linkLeadingChip: '',
-    linkLabel: 'truncate',
+    linkLabel: 'truncate group-data-[collapsible=icon]/sidebar:sr-only',
     linkLabelExternalIcon: 'inline-block size-3 align-top text-faint',
-    linkTrailing: 'ms-auto inline-flex gap-1.5 items-center',
+    linkTrailing: 'ms-auto inline-flex gap-1.5 items-center group-data-[collapsible=icon]/sidebar:hidden',
     linkTrailingBadge: 'shrink-0',
     linkTrailingIcon: 'size-(--ui-control-icon-size) shrink-0 group-data-open:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
-    // The height is measured by UI SDK while the panel opens or closes, and `auto` once open
-    panel: 'h-(--accordion-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none',
+    // The height is measured by UI SDK while the panel opens or closes, and 'auto' once open
+    panel: 'h-(--accordion-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none group-data-[collapsible=icon]/sidebar:hidden',
     // Under the center of the parent's icon, its padding plus half the icon
     childList: 'isolate ms-4.5 border-s border-default',
     childItem: 'ps-1.5 -ms-px',
     group: 'min-w-0',
-    groupLabel: 'w-full flex items-center [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] px-(--ui-control-px) py-(--ui-control-py) font-semibold text-xs/4 text-strong',
+    groupLabel: 'w-full flex items-center [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] px-(--ui-control-px) py-(--ui-control-py) font-semibold text-xs/4 text-strong group-data-[collapsible=icon]/sidebar:sr-only',
     groupList: 'min-w-0',
     separator: 'my-1.5 h-px bg-border'
   },
@@ -37,10 +37,10 @@ export default defineTheme({
       pill: '',
       link: ''
     },
-    // A trigger beside the link of its item: only its chevron
+    // A trigger beside the link of its item: only its chevron, hidden with the labels
     split: {
       true: {
-        trigger: 'w-auto shrink-0 px-(--ui-control-py)'
+        trigger: 'w-auto shrink-0 px-(--ui-control-py) group-data-[collapsible=icon]/sidebar:hidden'
       }
     },
     active: {
@@ -62,17 +62,6 @@ export default defineTheme({
     },
     level: {
       true: ''
-    },
-    // In a sidebar collapsed to its icons: the icons, with their labels for screen readers and in a tooltip
-    collapsed: {
-      true: {
-        link: 'px-(--ui-control-py)',
-        trigger: 'px-(--ui-control-py)',
-        linkLabel: 'sr-only',
-        linkTrailing: 'hidden',
-        groupLabel: 'sr-only',
-        panel: 'hidden'
-      }
     }
   },
   compoundVariants: [{

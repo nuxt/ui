@@ -2,11 +2,13 @@ import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import { h } from 'vue'
+import { defineComponent, h, ref } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import { createNavigationMenuController } from '@ui-sdk/vue/navigation-menu'
 import { renderEach } from '../component-render'
 import NavigationMenu from '../../src/runtime/components/NavigationMenu.vue'
+import Sidebar from '../../src/runtime/components/Sidebar.vue'
+import Tooltip from '../../src/runtime/components/Tooltip.vue'
 import type { NavigationMenuItem } from '../../src/runtime/components/NavigationMenu.vue'
 import type { ComponentConfig } from '../../src/runtime/types/tv'
 import { expectSlotProps } from '../utils/types'
@@ -169,6 +171,38 @@ describe('NavigationMenu', () => {
       expect(nav.attributes('data-collapsed')).toBeDefined()
       // A collapsed item with a link and children is a trigger alone, its panel holds its label
       expect(wrapper.findAll('[data-slot="navigation-menu-item"]')[1]!.find('[data-slot="navigation-menu-link"]').exists()).toBe(false)
+    })
+  })
+
+  describe('in a collapsed sidebar', () => {
+    const InSidebar = defineComponent({
+      props: { open: Boolean },
+      setup(p) {
+        const open = ref(p.open)
+
+        return () => h(Sidebar, {
+          'collapsible': 'icon',
+          'breakpoint': 'sm',
+          'open': open.value,
+          'onUpdate:open': (value: boolean) => {
+            open.value = value
+          }
+        }, { default: () => h(NavigationMenu, { ...props, orientation: 'vertical' }) })
+      }
+    })
+
+    it('follows the sidebar\'s `data-collapsible` and gives each item a tooltip', async () => {
+      const wrapper = await mountSuspended(InSidebar)
+
+      expect(wrapper.find('[data-slot="sidebar"]').attributes('data-collapsible')).toBe('icon')
+      expect(wrapper.find('[data-slot="navigation-menu-link-label"]').classes()).toContain('group-data-[collapsible=icon]/sidebar:sr-only')
+      expect(wrapper.findAllComponents(Tooltip).length).toBeGreaterThan(0)
+    })
+
+    it('shows no tooltip once the sidebar is expanded', async () => {
+      const wrapper = await mountSuspended(InSidebar, { props: { open: true } })
+
+      expect(wrapper.findAllComponents(Tooltip)).toHaveLength(0)
     })
   })
 

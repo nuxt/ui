@@ -9,6 +9,7 @@ import { renderEach } from '../component-render'
 import { defineComponent, h, ref } from 'vue'
 import NavigationAccordion from '../../src/runtime/components/NavigationAccordion.vue'
 import Sidebar from '../../src/runtime/components/Sidebar.vue'
+import Tooltip from '../../src/runtime/components/Tooltip.vue'
 import type { NavigationAccordionItem } from '../../src/runtime/components/NavigationAccordion.vue'
 import type { ComponentConfig } from '../../src/runtime/types/tv'
 import { expectSlotProps } from '../utils/types'
@@ -217,25 +218,23 @@ describe('NavigationAccordion', () => {
       }
     })
 
-    it('shows icons only, with the labels kept for assistive tech', async () => {
+    it('follows the sidebar\'s `data-collapsible` and gives each item a tooltip', async () => {
       const wrapper = await mountSuspended(InSidebar)
-      const nav = wrapper.find('[data-slot="navigation-accordion"]')
 
-      expect(nav.attributes('data-collapsed')).toBe('true')
-      expect(wrapper.findAll('[data-slot="navigation-accordion-link-label"]').every(label => label.classes('sr-only'))).toBe(true)
-      expect(wrapper.find('[data-slot="accordion-header"] a').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="sidebar"]').attributes('data-collapsible')).toBe('icon')
+      expect(wrapper.find('[data-slot="navigation-accordion-link-label"]').classes()).toContain('group-data-[collapsible=icon]/sidebar:sr-only')
+      expect(wrapper.findAllComponents(Tooltip).length).toBeGreaterThan(0)
     })
 
     it('expands the sidebar and opens the section on press', async () => {
       const wrapper = await mountSuspended(InSidebar)
 
-      await triggers(wrapper)[1]!.trigger('click')
+      await triggers(wrapper)[0]!.trigger('click')
       await flushPromises()
 
       expect(wrapper.find('[data-slot="sidebar"]').attributes('data-state')).toBe('expanded')
-      expect(wrapper.find('[data-slot="navigation-accordion"]').attributes('data-collapsed')).toBeUndefined()
-      expect(triggers(wrapper)[1]!.attributes('aria-expanded')).toBe('true')
-      expect(wrapper.find('[data-slot="accordion-header"] a').attributes('href')).toBe('/components')
+      expect(triggers(wrapper)[0]!.attributes('aria-expanded')).toBe('true')
+      expect(wrapper.findAllComponents(Tooltip)).toHaveLength(0)
     })
   })
 

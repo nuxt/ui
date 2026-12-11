@@ -608,7 +608,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 ### Within a Sidebar
 
-Inside a [Sidebar](/docs/components/sidebar) with `collapsible="icon"`, the NavigationAccordion follows its collapsed state. It shows the icons alone, each with a [Tooltip](/docs/components/tooltip) of its label, and hides the open sections. Pressing a section with children expands the Sidebar and opens that section.
+Inside a [Sidebar](/docs/components/sidebar) with `collapsible="icon"`, the NavigationAccordion follows its collapsed state with no prop. Its theme reacts to the `data-collapsible` attribute of the Sidebar: it shows the icons alone and hides the labels, the chevrons and the open sections. Each item gets a [Tooltip](/docs/components/tooltip) of its label while the Sidebar is collapsed, and pressing a section without a link expands the Sidebar and opens that section.
 
 ::component-example
 ---

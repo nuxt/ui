@@ -190,6 +190,7 @@ import { createReusableTemplate } from '@vueuse/core'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { useSidebar } from '../composables/useSidebar'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
 import ULinkBase from './LinkBase.vue'
@@ -226,6 +227,10 @@ const root = useTemplateRef<{ $el: Element }>('root')
 
 const vertical = computed(() => props.orientation === 'vertical')
 const isCollapsed = computed(() => vertical.value && !!props.collapsed)
+// In a sidebar collapsed to its icons, the theme hides the labels from the sidebar's `data-collapsible`.
+// Its state only gives each item a tooltip, like shadcn/ui's sidebar
+const sidebar = useSidebar()
+const iconOnly = computed(() => vertical.value && !!sidebar?.iconOnly.value)
 // Panels follow their item in a vertical menu
 const panelOrientation = computed(() => vertical.value ? 'vertical' : props.contentOrientation)
 
@@ -281,9 +286,9 @@ function tooltipOf(item: NavigationMenuLinkItem): TooltipProps | undefined {
     return
   }
   if (item.tooltip) {
-    return { ...(isCollapsed.value ? tooltipProps.value : {}), text: item.label, ...(typeof item.tooltip === 'object' ? item.tooltip : {}) }
+    return { ...(isCollapsed.value || iconOnly.value ? tooltipProps.value : {}), text: item.label, ...(typeof item.tooltip === 'object' ? item.tooltip : {}) }
   }
-  if (isCollapsed.value && props.tooltip) {
+  if ((isCollapsed.value && props.tooltip) || iconOnly.value) {
     return { ...tooltipProps.value, text: item.label }
   }
 }
@@ -379,7 +384,7 @@ defineExpose({
           data-slot="navigation-menu-child-list"
           :class="ui.childList({ class: [props.ui?.childList, item.ui?.childList] })"
         >
-          <li v-if="isCollapsed && item.label" data-slot="navigation-menu-child-label" :class="ui.childLabel({ class: [props.ui?.childLabel, item.ui?.childLabel] })">
+          <li v-if="vertical && item.label" data-slot="navigation-menu-child-label" :class="ui.childLabel({ class: [props.ui?.childLabel, item.ui?.childLabel] })">
             {{ item.label }}
           </li>
 

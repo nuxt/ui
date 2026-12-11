@@ -128,9 +128,10 @@ const rootProps = useForwardProps(props, ['modelValue', 'value', 'multiple', 'co
 // The nested sections share the options of the accordion, not its value
 const nestedProps = useForwardProps(props, ['multiple', 'collapsible', 'disabled', 'keepMounted', 'hiddenUntilFound'])
 
-// In a sidebar collapsed to its icons, the accordion shows them alone, and a section expands the sidebar
+// In a sidebar collapsed to its icons, the theme hides the labels from the sidebar's `data-collapsible`.
+// Its state only gives each item a tooltip, and lets a section expand the sidebar
 const sidebar = useSidebar()
-const collapsed = computed(() => !!sidebar?.iconOnly.value)
+const iconOnly = computed(() => !!sidebar?.iconOnly.value)
 
 // The caller's controller or our own, so a template ref can open and close the top-level sections
 const controller = props.controller ?? createAccordionController()
@@ -143,8 +144,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   color: props.color,
   variant: props.variant,
   highlight: props.highlight,
-  highlightColor: props.highlightColor || props.color,
-  collapsed: collapsed.value
+  highlightColor: props.highlightColor || props.color
 }))
 
 const [DefineLabelTemplate, ReuseLabelTemplate] = createReusableTemplate<{ item: NavigationMenuLinkItem, index: number, active: boolean, open: boolean, chevron?: boolean }>({
@@ -210,8 +210,8 @@ function tooltipOf(item: NavigationMenuLinkItem): TooltipProps | undefined {
   if (item.disabled) {
     return
   }
-  // Collapsed, every item shows its label beside it, like shadcn/ui's sidebar
-  if (collapsed.value) {
+  // In a collapsed sidebar, every item shows its label beside it, like shadcn/ui's sidebar
+  if (iconOnly.value) {
     return { delay: 0, content: { side: 'inline-end' }, text: item.label, ...(typeof item.tooltip === 'object' ? item.tooltip : {}) }
   }
   if (item.tooltip) {
@@ -221,12 +221,12 @@ function tooltipOf(item: NavigationMenuLinkItem): TooltipProps | undefined {
 
 // Pressing a section of a collapsed sidebar expands the sidebar and opens the section, instead of toggling its hidden panel
 function expandSidebar(event: Event, value: string) {
-  if (!collapsed.value) {
+  if (!iconOnly.value) {
     return
   }
   event.stopImmediatePropagation()
   event.preventDefault()
-  // A section with a link renders a new trigger once expanded, so keep focus on it
+  // The trigger renders again without its tooltip once expanded, so keep focus on it
   const focused = event.currentTarget === document.activeElement
   sidebar?.setOpen(true)
   if (!controller.isOpen(value)) {
@@ -323,7 +323,7 @@ defineExpose({
         :class="sectionClass('item', item, level)"
       >
         <AccordionHeader :class="sectionClass('header', item, level)">
-          <template v-if="isLink(item) && !collapsed">
+          <template v-if="isLink(item)">
             <MaybeTooltip :tooltip="tooltipOf(item)">
               <ULinkBase v-bind="mergeProps(linkProps, { onClick: item.onSelect })" :aria-current="linkActive || item.active ? 'page' : undefined" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, itemUi(item)?.link, item.class], active: linkActive || !!item.active, disabled: !!item.disabled, level: level > 0 })">
                 <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :open="state.open" />
@@ -390,7 +390,7 @@ defineExpose({
     </AccordionRoot>
   </DefineListTemplate>
 
-  <nav data-slot="navigation-accordion" v-bind="$attrs" :data-collapsed="collapsed || undefined" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <nav data-slot="navigation-accordion" v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <ReuseListTemplate :items="(props.items as NavigationAccordionItem[])" :level="0" path="" />
   </nav>
 </template>

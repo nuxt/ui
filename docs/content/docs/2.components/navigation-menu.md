@@ -190,7 +190,7 @@ props:
 
 ### Collapsed
 
-Use the `collapsed` prop to only show the icons of a vertical menu, like in a collapsed sidebar. The label of an item moves into its panel, and the [`tooltip`](#with-tooltip-in-items) prop shows it on hover for an item without `children`.
+Use the `collapsed` prop to only show the icons of a vertical menu. Inside a Sidebar, the menu [follows its state](#within-a-sidebar) without it. The label of an item moves into its panel, and the [`tooltip`](#with-tooltip-in-items) prop shows it on hover for an item without `children`.
 
 ::note
 The `collapsed` prop only works when `orientation` is `vertical`.
@@ -243,6 +243,18 @@ props:
           icon: i-lucide-bell
 ---
 ::
+
+### Within a Sidebar
+
+Inside a [Sidebar](/docs/components/sidebar) with `collapsible="icon"`, a vertical NavigationMenu follows its collapsed state with no prop. Its theme reacts to the `data-collapsible` attribute of the Sidebar: it shows the icons alone, the label of an item heads its panel, and the chevron beside a link hides. Each item gets a [Tooltip](/docs/components/tooltip) of its label while the Sidebar is collapsed.
+
+```vue
+<template>
+  <USidebar collapsible="icon">
+    <UNavigationMenu :items="items" orientation="vertical" />
+  </USidebar>
+</template>
+```
 
 ### Groups
 

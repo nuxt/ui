@@ -65,9 +65,14 @@ export default defineTheme({
       vertical: {
         root: 'flex-col',
         item: 'flex items-center',
-        link: 'before:inset-y-px before:inset-x-0',
-        trigger: 'before:inset-y-px before:inset-x-0',
+        link: 'before:inset-y-px before:inset-x-0 group-data-[collapsible=icon]/sidebar:px-(--ui-control-py)',
+        trigger: 'before:inset-y-px before:inset-x-0 group-data-[collapsible=icon]/sidebar:px-(--ui-control-py)',
+        linkLabel: 'group-data-[collapsible=icon]/sidebar:sr-only',
+        linkTrailing: 'group-data-[collapsible=icon]/sidebar:hidden',
         linkTrailingIcon: '-rotate-90 rtl:rotate-90',
+        groupLabel: 'group-data-[collapsible=icon]/sidebar:sr-only',
+        // The label of an item heads its panel while the labels are hidden
+        childLabel: 'hidden group-data-[collapsible=icon]/sidebar:block',
         childLink: 'p-1.5 gap-1.5',
         childList: 'p-1 gap-0.5 min-w-48',
         indicator: 'hidden'
@@ -129,11 +134,19 @@ export default defineTheme({
         trigger: 'px-(--ui-control-py)',
         linkLabel: 'sr-only',
         linkTrailing: 'hidden',
-        groupLabel: 'sr-only'
+        groupLabel: 'sr-only',
+        childLabel: 'block'
       }
     }
   },
   compoundVariants: [{
+    // In a collapsed sidebar, a link keeps its icon and its chevron hides, like shadcn/ui's menu actions
+    orientation: 'vertical',
+    split: true,
+    class: {
+      trigger: 'group-data-[collapsible=icon]/sidebar:hidden'
+    }
+  }, {
     viewport: false,
     contentOrientation: 'horizontal',
     class: {

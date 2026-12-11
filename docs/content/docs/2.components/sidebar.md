@@ -87,7 +87,7 @@ You can access the `state` in the slot props to customize the content of the sid
 ::
 
 ::tip{to="/docs/components/navigation-accordion#within-a-sidebar"}
-A [NavigationAccordion](/docs/components/navigation-accordion) inside the Sidebar follows the `icon` collapsed state on its own: icons with a tooltip, and a section press expands the Sidebar.
+A [NavigationAccordion](/docs/components/navigation-accordion) or a vertical [NavigationMenu](/docs/components/navigation-menu#within-a-sidebar) inside the Sidebar follows the `icon` collapsed state on its own, from the `data-collapsible` attribute of the Sidebar: icons with a tooltip.
 ::
 
 ### Side
