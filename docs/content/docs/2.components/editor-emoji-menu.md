@@ -48,6 +48,8 @@ Use the `items` prop as an array of objects with the following properties:
 - `group?: string`{lang="ts-type"}
 - `fallbackImage?: string`{lang="ts-type"}
 
+The query matches the `name`, `shortcodes` and `tags` of an item, and the menu shows the first 42 matches.
+
 ::component-example
 ---
 elevated: true

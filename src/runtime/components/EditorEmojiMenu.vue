@@ -49,11 +49,13 @@ const adapter = useEditorMenu(toRef(() => props.editor))
 // Only the options set on the menu, so an absent `autoHighlight` or `loop` keeps UI SDK's default
 const rootProps = useForwardAssignedProps(computed(() => ({ content: props.content, size: props.size, autoHighlight: props.autoHighlight, loop: props.loop, container: props.container })))
 
-// Choosing an emoji puts the emoji itself in place of the trigger and the query
+// Choosing an emoji puts the emoji itself in place of the trigger and the query.
+// An emoji set holds about 1900 items, so the menu shows the first 42 matches
 const triggers = computed(() => [{
   char: props.char,
   boundary: props.boundary,
   type: 'emoji',
+  maxVisible: 42,
   items: (props.items ?? []).map(item => ({ value: item.name, label: item.name, keywords: [...item.shortcodes, ...item.tags], emoji: item.emoji || item.shortcodes[0] || item.name })),
   insert: (item: { emoji: string }) => item.emoji
 }])

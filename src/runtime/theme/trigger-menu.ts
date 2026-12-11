@@ -125,6 +125,12 @@ export default defineTheme({
     },
     highlight: {
       true: { root: 'ring ring-inset ring-accent' }
+    },
+    // UI SDK sizes it to its text, so the handle would fight it
+    autoResize: {
+      true: {
+        input: 'resize-none'
+      }
     }
   },
   defaultVariants: {

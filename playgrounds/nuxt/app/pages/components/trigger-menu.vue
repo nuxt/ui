@@ -86,6 +86,16 @@ const value = ref('Hello @')
     />
     <UTriggerMenu
       :triggers="triggers"
+      placeholder="Auto resize"
+      auto-resize
+      :rows="1"
+      :maxrows="4"
+      aria-label="Auto resize"
+      class="w-72"
+      v-bind="props"
+    />
+    <UTriggerMenu
+      :triggers="triggers"
       placeholder="Disabled"
       disabled
       aria-label="Disabled"

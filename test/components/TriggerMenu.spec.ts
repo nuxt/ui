@@ -41,6 +41,7 @@ describe('TriggerMenu', () => {
     ['with modelValue', { props: { ...props, modelValue: 'Hello' } }],
     ['with defaultValue', { props: { ...props, defaultValue: 'Hello' } }],
     ['with rows', { props: { ...props, rows: 5 } }],
+    ['with autoResize', { props: { ...props, autoResize: true, maxrows: 4 } }],
     ['with disabled', { props: { ...props, disabled: true } }],
     ['with readOnly', { props: { ...props, readOnly: true } }],
     ['with required', { props: { ...props, required: true } }],

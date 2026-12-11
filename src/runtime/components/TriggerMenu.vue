@@ -117,10 +117,14 @@ export interface TriggerMenuProps<T extends readonly TriggerMenuTrigger<any>[] =
   /** The placeholder text when the textarea is empty. */
   placeholder?: string
   /**
-   * The number of rows of the textarea.
+   * The number of rows, and the least it shrinks to with `autoResize`.
    * @defaultValue 3
    */
   rows?: number
+  /** The most rows it grows to with `autoResize`, past which it scrolls. */
+  maxrows?: number
+  /** Grows and shrinks the textarea with its text. */
+  autoResize?: boolean
   required?: boolean
   readOnly?: boolean
   disabled?: boolean
@@ -192,6 +196,7 @@ export interface TriggerMenuSlots<T extends readonly TriggerMenuTrigger<any>[] =
 <script setup lang="ts" generic="T extends readonly TriggerMenuTrigger<any>[]">
 import { computed, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
 import { TriggerMenu as TriggerMenuRoot, TriggerMenuInput, TriggerMenuContent, TriggerMenuEmpty, TriggerMenuStatus, TriggerMenuHint, TriggerMenuList, TriggerMenuGroup as TriggerMenuGroupPart, TriggerMenuGroupLabel, TriggerMenuSeparator as TriggerMenuSeparatorPart, TriggerMenuItem as TriggerMenuItemPart, TriggerMenuItemIcon, createTriggerMenuController } from '@ui-sdk/vue/trigger-menu'
+import { Textarea } from '@ui-sdk/vue/textarea'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
@@ -251,6 +256,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: size.value,
   loading: props.loading,
   highlight: highlight.value,
+  autoResize: props.autoResize,
   leading: hasLeading.value,
   trailing: isTrailing.value || !!slots.trailing,
   fieldGroup: orientation.value
@@ -358,6 +364,15 @@ function statusText(state: { open: boolean, loading: boolean, count: number }) {
 // `class` lands on the root, the box. The other attributes land on the textarea, which a label and an agent address.
 // With an editor of your own, `class` lands on the content and the other attributes on the list, like an `aria-label`.
 const listAttrs = computed(() => props.editor ? omitUnsafeAttrs(attrs) : {})
+// UI SDK's Textarea renders the TriggerMenuInput, one element, and sizes it to its text with `autoResize`.
+// `rows` and `maxrows` bound it, in lines of its own text, like a UTextarea's
+const bounds = computed(() => props.autoResize
+  ? {
+      minHeight: `calc(${props.rows} * 1lh + 2 * var(--ui-control-py))`,
+      maxHeight: props.maxrows ? `calc(${props.maxrows} * 1lh + 2 * var(--ui-control-py))` : undefined
+    }
+  : undefined)
+
 const inputAttrs = computed(() => ({
   ...omitUnsafeAttrs(attrs),
   ...Object.fromEntries(Object.entries({ id: props.id, name: name.value, disabled: disabled.value }).filter(([, value]) => value !== undefined))
@@ -495,19 +510,22 @@ it holds is a reusable template. -->
     @dismiss-attempt="emits('dismissAttempt', $event)"
   >
     <div v-if="!props.editor" ref="rootRef" data-slot="trigger-menu" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="onRootClick">
-      <TriggerMenuInput
-        :value="text"
-        :rows="props.rows"
-        :placeholder="props.placeholder"
-        :required="props.required"
-        :readonly="props.readOnly"
-        :class="ui.input({ class: props.ui?.input })"
-        v-bind="inputAttrs"
-        @input="onInput"
-        @change="onChange"
-        @focus="onFocus"
-        @blur="onBlur"
-      />
+      <Textarea :auto-resize="props.autoResize" :disabled="disabled" :read-only="props.readOnly" :required="props.required">
+        <template #render="{ props: field }">
+          <TriggerMenuInput
+            :value="text"
+            :rows="props.rows"
+            :placeholder="props.placeholder"
+            :style="bounds"
+            :class="ui.input({ class: props.ui?.input })"
+            v-bind="{ ...field, ...inputAttrs }"
+            @input="onInput"
+            @change="onChange"
+            @focus="onFocus"
+            @blur="onBlur"
+          />
+        </template>
+      </Textarea>
 
       <slot v-bind="box" />
 

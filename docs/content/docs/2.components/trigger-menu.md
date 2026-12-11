@@ -184,6 +184,45 @@ props:
 ---
 ::
 
+### Auto Resize
+
+Use the `auto-resize` prop to grow and shrink the TriggerMenu with its text. It never gets shorter than `rows`.
+
+::component-code
+---
+ignore:
+  - triggers
+  - defaultValue
+  - aria-label
+external:
+  - triggers
+props:
+  triggers: []
+  defaultValue: 'This is a long text that will resize the height of the TriggerMenu.'
+  autoResize: true
+  aria-label: 'Message'
+---
+::
+
+Use the `maxrows` prop to set the maximum number of rows. Past it, the TriggerMenu scrolls.
+
+::component-code
+---
+ignore:
+  - triggers
+  - defaultValue
+  - aria-label
+external:
+  - triggers
+props:
+  triggers: []
+  defaultValue: 'This is a long text that will resize the height of the TriggerMenu with a maximum of 4 rows.'
+  maxrows: 4
+  autoResize: true
+  aria-label: 'Message'
+---
+::
+
 ## Examples
 
 ### Load items as you type

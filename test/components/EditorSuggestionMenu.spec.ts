@@ -127,4 +127,12 @@ describe('EditorEmojiMenu', () => {
 
     expect(editor.getText()).toBe('❤️')
   })
+
+  it('shows 42 matches at most', async () => {
+    const editor = createEditor()
+    await mountMenu(EditorEmojiMenu, { editor, items: Array.from({ length: 60 }, (_, index) => ({ name: `face ${index}`, emoji: '😄', shortcodes: [`face_${index}`], tags: [] })) })
+
+    await open(editor, ':')
+    await vi.waitFor(() => expect(document.querySelectorAll('[data-slot="trigger-menu-item"]')).toHaveLength(42))
+  })
 })
