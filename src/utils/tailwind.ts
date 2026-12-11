@@ -103,9 +103,14 @@ const OPTION = /(?:^|;)\s*([\w-]+)\s*:/g
 export function getAddedColors(css: string): string[] {
   const names: string[] = []
   for (const [, block] of css.replace(COMMENT, '').matchAll(COLORS_PLUGIN)) {
-    for (const [, name] of block!.matchAll(OPTION)) {
-      if (!(colors as readonly string[]).includes(name!) && colorName.test(name!) && !names.includes(name!)) {
-        names.push(name!)
+    const options = [...block!.matchAll(OPTION)].map(([, name]) => name!)
+    // A theme's block repoints the page's colors and adds none
+    if (options.includes('name')) {
+      continue
+    }
+    for (const name of options) {
+      if (!(colors as readonly string[]).includes(name) && colorName.test(name) && !names.includes(name)) {
+        names.push(name)
       }
     }
   }

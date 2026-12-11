@@ -36,6 +36,12 @@ describe('nuxtUI', () => {
     expect(message(entryPoint, 'indigo')).toContain('or add one like `tertiary: indigo`')
   })
 
+  it('follows the page\'s colors, not a named theme\'s', () => {
+    const entryPoint = file('themes.css', '@import "tailwindcss";\n@plugin "@nuxt/ui/colors" {\n  primary: indigo;\n}\n@plugin "@nuxt/ui/colors" {\n  name: forest;\n  primary: teal;\n}')
+    expect(message(entryPoint, 'indigo')).toContain('`primary` points at `indigo`')
+    expect(message(entryPoint, 'teal')).toContain('or add one like `tertiary: teal`')
+  })
+
   it('takes the last import of a stylesheet imported twice', () => {
     file('shared.css', '@plugin "@nuxt/ui/colors" {\n  primary: indigo;\n}')
     file('a.css', '@import "./shared.css";\n@plugin "@nuxt/ui/colors" {\n  primary: rose;\n}')
