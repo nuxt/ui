@@ -7,7 +7,7 @@ import { THEME_STATE_KEYS, THEME_TAG_IDS, THEME_STORAGE_KEY, clamped, readStored
 import type { StoredTheme } from '../utils/theme/storage'
 import { mergeUi, styleComponents, withoutCompoundVariants, DEFAULT_COLORS, THEME_DEFAULTS, RETIRED_SHADE_TOKENS, RETIRED_SHADE_VALUE, OVERLAY_BORDER_TOKENS, OPACITY_RE, OVERLAY_OPACITY_RE, opacityRef } from '../utils/theme/engine/types'
 import { buildExtras, EXTRAS_TABLES, EXTRAS_VARIABLES } from '../utils/theme/engine/extras'
-import { SAFE_NAME, sanitizeCustomColors, sanitizeCSSVariables } from '../utils/theme/sanitize'
+import { SAFE_NAME, isComponentKey, sanitizeCustomColors, sanitizeCSSVariables } from '../utils/theme/sanitize'
 
 export default defineNuxtPlugin({
   enforce: 'post',
@@ -30,6 +30,8 @@ export default defineNuxtPlugin({
       let appliedUiKeys: string[] = []
 
       const distribute = (saved: StoredTheme, defer: (fn: () => void) => void) => {
+        // Same key gate as applyDoc: a theme stored before it could hold `tv`
+        const components = saved.components && Object.fromEntries(Object.entries(saved.components).filter(([key]) => isComponentKey(key)))
         // Both end up interpolated into <style> text, and storage is writable
         // by anything on the origin, so they get the same clamp the FOUC
         // script (num) and applyThemeSettings already apply.
@@ -51,7 +53,7 @@ export default defineNuxtPlugin({
         useState(THEME_STATE_KEYS.themePreset).value = saved.preset
         useState<Record<string, any>>('nuxt-ui-ai-theme').value = {
           ...(saved.colors ? { colors: { ...saved.colors } } : {}),
-          ...(saved.components ? { ui: withoutCompoundVariants(saved.components) } : {})
+          ...(components ? { ui: withoutCompoundVariants(components) } : {})
         }
 
         // Same distribution order the per-key restores used, which carries
@@ -87,7 +89,7 @@ export default defineNuxtPlugin({
         defer(() => {
           // same order as the live path: style bundle first, explicit wins;
           // keys a previous distribution touched but this one doesn't reset
-          const merged = mergeUi(styleUi, withoutCompoundVariants(saved.components) || {})
+          const merged = mergeUi(styleUi, withoutCompoundVariants(components) || {})
           for (const key of appliedUiKeys) {
             if (!(key in merged)) (appConfig.ui as any)[key] = undefined
           }

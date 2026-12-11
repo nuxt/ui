@@ -12,6 +12,15 @@ export const SAFE_NAME = /^[\w -]{1,50}$/
 // prototype instead of adding a key, so the palette vanishes from
 // Object.keys and its shades leak onto every lookup.
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+// Root keys of `app.config.ui` that configure the library, not a component.
+// `colors` is handled on its own, a partial `icons` map would blank icons
+// app-wide, and the library builds a merge engine for each distinct `tv`.
+const RESERVED_UI_KEYS = new Set(['colors', 'icons', 'tv', 'prefix', 'unstyled'])
+
+/** Whether an untrusted `ui` key may be written to `app.config.ui` as a component override. */
+export function isComponentKey(key: string): boolean {
+  return !RESERVED_UI_KEYS.has(key) && !UNSAFE_KEYS.has(key)
+}
 const SAFE_HEX = /^#[0-9a-f]{3,8}$/i
 // The engine's canonical shade format is `oklch(62.3% 0.214 259.815)`, but
 // every spelling parseColor reads has to pass too (a fractional lightness,

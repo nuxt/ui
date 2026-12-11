@@ -832,12 +832,15 @@ function createEngine(config?: TVMergeConfig, prefix?: string): Engine {
 /** The engine for a `tv()` called with plain overrides: the default merger, no prefix. */
 const defaultEngine = /* @__PURE__ */ createEngine()
 
-const engines = new Map<string, Engine>()
+const ENGINES_LIMIT = 8
+
+const engines = new Generations<Engine>(ENGINES_LIMIT)
 
 /**
  * The engine for the merge config (`app.config.ui.tv`) and Tailwind prefix of
  * the nearest theme. Keyed by content, since Nuxt clones the app config for
- * each request on the server, and built once per key.
+ * each request on the server, and built once per key. An app has one or two,
+ * the bound keeps a config that varies per request from piling up engines.
  * @internal
  */
 export function engineFor(config?: TVMergeConfig, prefix?: string): Engine {
@@ -850,7 +853,7 @@ export function engineFor(config?: TVMergeConfig, prefix?: string): Engine {
   }
   const key = `${prefix ?? ''}|${configKey}`
   let engine = engines.get(key)
-  if (!engine) {
+  if (engine === BAIL) {
     // A copy, so a config mutated in place (HMR) doesn't reach the merger an
     // engine built for its previous content
     engine = createEngine(config && snapshot(config), prefix)

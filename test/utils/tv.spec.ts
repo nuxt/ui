@@ -1017,4 +1017,14 @@ describe('tv merger config', () => {
     expect(engineFor(deep() as any)).not.toBe(engineFor(deep() as any))
     expect(tvt(theme, withConfig(deep()))().base({ class: 'px-4' })).toBe('py-1 px-4')
   })
+
+  it('shares an engine per config and drops old ones', () => {
+    const first = engineFor({ cacheSize: 1 } as any)
+    expect(engineFor({ cacheSize: 1 } as any)).toBe(first)
+
+    for (let i = 2; i < 100; i++) {
+      engineFor({ cacheSize: i } as any)
+    }
+    expect(engineFor({ cacheSize: 1 } as any)).not.toBe(first)
+  })
 })
