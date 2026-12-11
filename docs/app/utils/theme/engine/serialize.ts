@@ -214,8 +214,8 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   if (smLines.length) {
     rootLines.push(...(rootLines.length ? [''] : []), '  @variant sm {', ...smLines, '  }')
   }
-  // `:root` matches `<html class="dark">` too and lands after the library's
-  // dark rule, so a light-only override would win in dark mode. A theme's
+  // `:root, .light` matches `<html class="dark">` too and lands after the
+  // library's dark rule, so a light-only override would win in dark mode. A theme's
   // `[data-theme]` rule outranks the library's dark one the same way. Restate
   // the library's dark value so the dark rule wins it back, or `initial` for a
   // token the library leaves unset, like a color's text.
@@ -253,8 +253,12 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
     if (elements.length) {
       lines.push('', '@layer base {', ...indent(elements), '}')
     }
-    if (rootLines.length || Object.keys(light).length) {
-      lines.push('', ':root {', ...join([rootLines, declarations(light)]), '}')
+    if (rootLines.length) {
+      lines.push('', ':root {', ...rootLines, '}')
+    }
+    // `.light` too, so a light part of a dark page takes them back
+    if (Object.keys(light).length) {
+      lines.push('', ':root, .light {', ...declarations(light), '}')
     }
     if (darkLines.length) {
       lines.push('', '.dark {', ...darkLines, '}')

@@ -85,7 +85,7 @@ describe('package sources', () => {
 
 describe('colors plugin', () => {
   // The root block's alias rules, which also reach a themed element at zero specificity
-  const light = ':root, :host, :where([data-theme]:not([data-theme="light"], [data-theme="dark"]))'
+  const light = ':root, :host, .light, :where([data-theme]:not([data-theme="light"], [data-theme="dark"]))'
   const dark = '.dark, :where(.dark [data-theme]:not([data-theme="light"], [data-theme="dark"]))'
   const escape = (selector: string) => selector.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')
   // The rule with that selector that sets the alias shades, not Tailwind's own `:root` tokens
@@ -181,7 +181,7 @@ describe('colors plugin', () => {
 
   it('gives an alias on a gray palette neutral\'s surface roles', async () => {
     const gray = await build({}, undefined, '@plugin "@nuxt/ui/colors" { primary: neutral 900 50; }')
-    expect(gray).toContain(':root, :host, .dark, :where([data-theme]:not([data-theme="light"], [data-theme="dark"])) {')
+    expect(gray).toContain(':root, :host, .light, .dark, :where([data-theme]:not([data-theme="light"], [data-theme="dark"])) {')
     expect(gray).toContain('--ui-primary-bg-soft: var(--ui-bg-soft);')
     // its strong text is `text-strong`, like neutral's
     expect(gray).toContain('--ui-primary-text-strong: var(--ui-text-strong);')
@@ -218,8 +218,8 @@ describe('colors plugin', () => {
     it('resolves the aliases and the surface tokens again on any themed element, at zero specificity', async () => {
       const css = await build({}, undefined, theme('primary: emerald;'))
 
-      expect(aliasRule(css, ':where(:root, :host, [data-theme]:not([data-theme="light"], [data-theme="dark"]))', '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-500);')
-      expect(aliasRule(css, ':where(:root, :host, [data-theme]:not([data-theme="light"], [data-theme="dark"]))', '--ui-text-default:')).toContain('--ui-bg-soft:')
+      expect(aliasRule(css, ':where(:root, :host, .light, [data-theme]:not([data-theme="light"], [data-theme="dark"]))', '--ui-primary:')).toContain('--ui-primary: var(--ui-color-primary-500);')
+      expect(aliasRule(css, ':where(:root, :host, .light, [data-theme]:not([data-theme="light"], [data-theme="dark"]))', '--ui-text-default:')).toContain('--ui-bg-soft:')
       expect(aliasRule(css, ':where(.dark, .dark [data-theme]:not([data-theme="light"], [data-theme="dark"]))', '--ui-text-default:')).toContain('--ui-bg-default: var(--ui-color-neutral-950);')
       expect(aliasRule(css, ':where([data-theme]:not([data-theme="light"], [data-theme="dark"]))', 'color:')).toContain('color: var(--ui-text-default);')
     })

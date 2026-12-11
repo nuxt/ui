@@ -193,7 +193,8 @@ export interface ThemeExtras {
  * library. `spacing` spells a length in px as a `--spacing` step:
  * `--spacing(n)` in an export Tailwind compiles, a `calc()` in a style tag.
  *
- * The tint writes the `--ui-accent-*-mix` shares of base.css. The strong border
+ * The tint writes the `--ui-accent-*-mix` shares of base.css, on `.light` too
+ * since base.css restates them there. The strong border
  * takes 70% of its value in dark mode, like the library's 30% and 21%.
  *
  * The FOUC script inlines this function's source, so it reads nothing from
@@ -269,7 +270,7 @@ export function buildExtras(input: ExtrasInput, tables: ExtrasTables, spacing: (
     return entries.length ? `${selector} { ${entries.map(([key, value]) => `${key}: ${value};`).join(' ')} }` : ''
   }
   const smBlock = block(':root', sm)
-  const css = [block(':root', root), smBlock && `@media ${tables.smMedia} { ${smBlock} }`, block(':root', light), block('.dark', dark)].filter(Boolean).join(' ')
+  const css = [block(':root', root), smBlock && `@media ${tables.smMedia} { ${smBlock} }`, block(':root, .light', light), block('.dark', dark)].filter(Boolean).join(' ')
 
   return {
     layout: Object.keys(layout).length ? layout : undefined,

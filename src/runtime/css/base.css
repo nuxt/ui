@@ -140,8 +140,9 @@
      the ends of its palette, which makes it the neutral solid. Zero specificity,
      like the palettes, so the shades the plugin picks win. A `[data-theme]` element
      resolves them again from its own palettes, in the mode of the page or of its own
-     `.dark` class. `light` and `dark` are left to the color mode. */
-  :where(:root, :host, [data-theme]:not([data-theme="light"], [data-theme="dark"])) {
+     `.dark` class. A `.light` element switches the page's tokens back to light mode,
+     not a theme's. `light` and `dark` are left to the color mode. */
+  :where(:root, :host, .light, [data-theme]:not([data-theme="light"], [data-theme="dark"])) {
     --ui-primary: var(--ui-color-primary-500);
     --ui-secondary: var(--ui-color-secondary-500);
     --ui-success: var(--ui-color-success-500);
@@ -234,7 +235,7 @@
   }
 
   /* Resolved again on a `[data-theme]` element like the aliases */
-  :where(:root, :host, [data-theme]:not([data-theme="light"], [data-theme="dark"])) {
+  :where(:root, :host, .light, [data-theme]:not([data-theme="light"], [data-theme="dark"])) {
     --ui-text-faint: var(--ui-color-neutral-400);
     --ui-text-muted: var(--ui-color-neutral-500);
     --ui-text-default: var(--ui-color-neutral-700);
@@ -242,7 +243,7 @@
     --ui-text-contrast: white;
 
     --ui-bg-default: white;
-    /* Unset so `bg-overlay` falls back to `bg-default` */
+    /* Unset so `bg-overlay` falls back to `bg-default`, also in a `.light` part of a dark page */
     --ui-bg-overlay: initial;
     /* A mid shade of `neutral` at an opacity, so fills and borders sit one step
        above any surface they land on and keep the tint of the palette. */
@@ -310,7 +311,7 @@
 @layer base {
   /* Once `--ui-bg-overlay` is set, the overlay backdrop becomes `bg-default` at 75%
      so the lifted layers keep their edge. Mixing `--ui-bg-overlay` at 0% leaves it invalid until then. */
-  :where(:root, :host, .dark, [data-theme]) {
+  :where(:root, :host, .light, .dark, [data-theme]) {
     --ui-bg-backdrop: color-mix(in oklab, var(--ui-bg-overlay) 0%, color-mix(in oklab, var(--ui-bg-default) 75%, transparent));
   }
 }

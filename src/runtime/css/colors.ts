@@ -336,11 +336,11 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
   // The root block's rules also reach a theme that leaves a color as it is, at zero
   // specificity so a theme's own rule wins whatever the order
   if (Object.keys(roles).length) {
-    addBase({ [themeSelector ?? `:root, :host, .dark, :where(${themed})`]: roles })
+    addBase({ [themeSelector ?? `:root, :host, .light, .dark, :where(${themed})`]: roles })
   }
   // After the palettes, dark mode last so it wins on a dark root
   if (Object.keys(light).length) {
-    addBase({ [themeSelector ?? `:root, :host, :where(${themed})`]: light })
+    addBase({ [themeSelector ?? `:root, :host, .light, :where(${themed})`]: light })
     addBase({ [themeSelector ? `${themeSelector}:where(.dark, .dark *)` : `.dark, :where(${themedDark})`]: dark })
   }
 }, (options) => {
