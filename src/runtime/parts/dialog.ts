@@ -1,5 +1,5 @@
 import { dialog } from '@ui-sdk/core/dialog'
-import { Dialog as Root, DialogTrigger as Trigger, DialogBackdrop as Backdrop, DialogContent as Content, DialogTitle as Title, DialogDescription as Description, DialogClose as Close } from '@ui-sdk/vue/dialog'
+import { Dialog as Root, DialogTrigger as Trigger, DialogBackdrop as Backdrop, DialogViewport as Viewport, DialogContent as Content, DialogTitle as Title, DialogDescription as Description, DialogClose as Close } from '@ui-sdk/vue/dialog'
 import theme from '../theme/dialog'
 import UButton from '../components/Button.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
@@ -19,6 +19,7 @@ type Parts = StyledParts<typeof theme, 'dialog', {
   root: typeof Root
   trigger: typeof Trigger
   backdrop: typeof Backdrop
+  viewport: typeof Viewport
   content: typeof Content
   title: typeof Title
   description: typeof Description
@@ -38,6 +39,7 @@ const parts: Parts = styledParts('dialog', theme, {
   root: Root,
   trigger: Trigger,
   backdrop: Backdrop,
+  viewport: Viewport,
   content: Content,
   title: Title,
   description: Description,
@@ -67,6 +69,7 @@ const parts: Parts = styledParts('dialog', theme, {
 export const Dialog: Parts['root'] = parts.root
 export const DialogTrigger: Parts['trigger'] = parts.trigger
 export const DialogBackdrop: Parts['backdrop'] = parts.backdrop
+export const DialogViewport: Parts['viewport'] = parts.viewport
 export const DialogContent: Parts['content'] = parts.content
 export const DialogTitle: Parts['title'] = parts.title
 export const DialogDescription: Parts['description'] = parts.description
@@ -85,8 +88,9 @@ export const unstyled: {
   Root: typeof Root
   Trigger: typeof Trigger
   Backdrop: typeof Backdrop
+  Viewport: typeof Viewport
   Content: typeof Content
   Title: typeof Title
   Description: typeof Description
   Close: typeof Close
-} = { Root, Trigger, Backdrop, Content, Title, Description, Close }
+} = { Root, Trigger, Backdrop, Viewport, Content, Title, Description, Close }

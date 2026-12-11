@@ -69,6 +69,11 @@ export interface ToastProps {
    * @defaultValue 5000
    */
   duration?: number
+  /**
+   * Display a bar that runs out with the toast's timer. A toast that stays until it's closed shows none.
+   * @defaultValue true
+   */
+  progress?: boolean
   class?: any
   ui?: Toast['slots']
 }
@@ -84,7 +89,7 @@ export interface ToastSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Toast as ToastRoot, ToastTitle, ToastDescription, ToastAction, ToastClose } from '@ui-sdk/vue/toast'
+import { Toast as ToastRoot, ToastTitle, ToastDescription, ToastAction, ToastClose, ToastProgress } from '@ui-sdk/vue/toast'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -96,7 +101,8 @@ import UButton from './Button.vue'
 // Rendered by `UToaster` for each toast in UI SDK's queue: the root is UI SDK's `Toast` part, an `li`
 const _props = withDefaults(defineProps<ToastProps>(), {
   orientation: 'vertical',
-  close: true
+  close: true,
+  progress: true
 })
 const slots = defineSlots<ToastSlots>()
 
@@ -208,5 +214,7 @@ useToastParts(ui, () => props.ui, ['close'])
         </ToastClose>
       </slot>
     </div>
+
+    <ToastProgress v-if="props.progress" />
   </ToastRoot>
 </template>

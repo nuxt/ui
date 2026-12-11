@@ -162,6 +162,8 @@ Inbox
 Message
 ::
 
+A double click on a handle puts it back where the layout started, unless a panel beside it is `collapsible`, which it collapses instead.
+
 ### Step
 
 Use the `step` prop to set how far an arrow key moves a handle, `1` percent by default, and the `large-step` prop for Shift with an arrow key, `10` by default. Home and End move a handle as far as the panels allow.
@@ -381,6 +383,7 @@ The `layout-change` and `layout-commit` events receive the layout and its `detai
 | `drag`{lang="ts-type"} | A handle was dragged. |
 | `step-key`{lang="ts-type"} | An arrow key, Home or End moved a handle. |
 | `collapse`{lang="ts-type"} | Enter or a double click on a handle collapsed or restored the panel beside it. |
+| `handle-reset`{lang="ts-type"} | A double click on a handle with no collapsible panel beside it put it back where the layout started. |
 | `resize`{lang="ts-type"} | The group changed size, so panels with sizes in pixels or rem moved to stay within their bounds. |
 | `imperative`{lang="ts-type"} | The controller, a panel slot's methods, or the layout set from outside. |
 

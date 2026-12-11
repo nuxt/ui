@@ -124,6 +124,23 @@ describe('Resizable', () => {
     expect(wrapper.emitted('layoutCommit')).toHaveLength(1)
   })
 
+  it('puts a handle back where the layout started on double click', async () => {
+    const controller = createResizableController()
+    const wrapper = await mountSuspended(Resizable, { props: { items: [{ defaultSize: 30, slot: 'sidebar' }, { slot: 'main' }] as ResizableItem[], controller }, slots, attachTo: document.body })
+    await flushPromises()
+
+    controller.setLayout([50, 50])
+    await flushPromises()
+    await wrapper.find('[data-slot="resizable-handle"]').trigger('dblclick')
+    await flushPromises()
+
+    expect(controller.getLayout()).toEqual([30, 70])
+    const [layout, details] = wrapper.emitted('layoutChange')!.at(-1)!
+    expect(layout).toEqual([30, 70])
+    expect((details as any).reason).toBe('handle-reset')
+    wrapper.unmount()
+  })
+
   it('follows a controlled layout and keeps it when the change is canceled', async () => {
     const controller = createResizableController()
     const wrapper = await mountSuspended(Resizable, {

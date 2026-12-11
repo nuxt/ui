@@ -148,6 +148,21 @@ class: 'p-8 px-16 pb-12'
 ---
 ::
 
+### Auto Height
+
+Use the `auto-height` prop to give the viewport the height of the tallest slide on the current page. It animates between pages. Horizontal only.
+
+::component-example
+---
+name: 'carousel-auto-height-example'
+class: 'p-8 pb-12'
+---
+::
+
+::note{to="https://ui-sdk.dev/docs/vue/components/carousel#progress" target="_blank"}
+The height comes from UI SDK's `--carousel-page-height` variable on the root. Use it yourself with the parts.
+::
+
 ### Autoplay
 
 Use the `default-playing` prop to rotate to the next page every `interval` milliseconds. Defaults to `5000`. It pauses while the mouse is over the carousel, the tab is hidden or the carousel is out of view. It stops when keyboard focus moves in or the user changes the page, and doesn't start when the user prefers reduced motion.
@@ -230,7 +245,7 @@ class: 'p-8 px-16'
 
 | Part | Renders |
 | ---- | ---- |
-| `Carousel`{lang="ts-type"} | A `div`, the region. Takes `orientation`, `ui` and `class`. Give it the accessible name. |
+| `Carousel`{lang="ts-type"} | A `div`, the region. Takes `orientation`, `auto-height`, `ui` and `class`. Give it the accessible name. |
 | `CarouselViewport`{lang="ts-type"} | A `div`, the scrolling window. |
 | `CarouselContent`{lang="ts-type"} | A `div`, the row of slides. |
 | `CarouselItem`{lang="ts-type"} | A `div`, a slide. Its default slot gets `{ state }` with its `index`, `active` and `inView`. |

@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { FunctionalComponent, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { DialogOptions, DialogController, DialogTriggerProps, DialogContentProps, DialogContentState, DialogOpenChangeDetails, DialogPayloadChangeReason, DialogDismissAttemptDetails } from '@ui-sdk/vue/dialog'
@@ -40,6 +40,11 @@ export interface DialogProps<P = unknown> extends Omit<DialogOptions, 'controlle
    * @defaultValue false
    */
   fullscreen?: boolean
+  /**
+   * Scroll the whole dialog over the page, in UI SDK's `DialogViewport`, instead of its body. Has no effect with `fullscreen`.
+   * @defaultValue false
+   */
+  scrollable?: boolean
   /**
    * How wide the dialog grows.
    * @defaultValue 'md'
@@ -92,7 +97,7 @@ export interface DialogSlots<P = unknown> {
 <script setup lang="ts" generic="P = unknown">
 import { computed } from 'vue'
 import { dialog } from '@ui-sdk/core/dialog'
-import { Dialog as DialogRoot, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle as Title, DialogDescription as Description, DialogClose, createDialogController } from '@ui-sdk/vue/dialog'
+import { Dialog as DialogRoot, DialogTrigger, DialogBackdrop, DialogViewport, DialogContent, DialogTitle as Title, DialogDescription as Description, DialogClose, createDialogController } from '@ui-sdk/vue/dialog'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
@@ -122,6 +127,10 @@ const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'modal', 'dismi
 
 // The content typed by the controller's payload, which its state hands to the slots
 const DialogContentOf = DialogContent<P>
+
+// With `scrollable`, the content goes in a viewport that scrolls over the page. Without, it renders on its own.
+const hasViewport = () => !!props.scrollable && !props.fullscreen
+const Passthrough: FunctionalComponent = (_, { slots }) => slots.default?.()
 
 // The parts whose element `as` can change, ready-made for their own element
 const { title: DialogTitle, description: DialogDescription } = usePartsAs(dialog, () => props.as, { title: ['h2', Title], description: ['p', Description] })
@@ -172,74 +181,76 @@ defineExpose({
     <DialogBackdrop v-if="props.backdrop ?? (props.modal ?? true) === true" />
 
     <FieldGroupReset>
-      <DialogContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="dialog-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
-        <template v-if="!!slots.content">
-          <DialogTitle v-if="hasTitle()" :content="true">
-            <slot name="title" :state="state">
-              {{ props.title }}
-            </slot>
-          </DialogTitle>
+      <component :is="hasViewport() ? DialogViewport : Passthrough" v-bind="hasViewport() ? { keepMounted: props.content?.keepMounted } : {}">
+        <DialogContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="dialog-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
+          <template v-if="!!slots.content">
+            <DialogTitle v-if="hasTitle()" :content="true">
+              <slot name="title" :state="state">
+                {{ props.title }}
+              </slot>
+            </DialogTitle>
 
-          <DialogDescription v-if="hasDescription()" :content="true">
-            <slot name="description" :state="state">
-              {{ props.description }}
-            </slot>
-          </DialogDescription>
+            <DialogDescription v-if="hasDescription()" :content="true">
+              <slot name="description" :state="state">
+                {{ props.description }}
+              </slot>
+            </DialogDescription>
 
-          <slot name="content" :close="close" :state="state" />
-        </template>
+            <slot name="content" :close="close" :state="state" />
+          </template>
 
-        <template v-else>
-          <div v-if="!!slots.header || hasTitle() || hasDescription() || !!slots.actions || hasClose()" data-slot="dialog-header" :class="ui.header({ class: props.ui?.header, title: !!slots.header || hasTitle() || hasDescription() || !!slots.actions })">
-            <slot name="header" :close="close" :state="state">
-              <div v-if="hasTitle() || hasDescription()" data-slot="dialog-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-                <DialogTitle v-if="hasTitle()">
-                  <slot name="title" :state="state">
-                    {{ props.title }}
-                  </slot>
-                </DialogTitle>
+          <template v-else>
+            <div v-if="!!slots.header || hasTitle() || hasDescription() || !!slots.actions || hasClose()" data-slot="dialog-header" :class="ui.header({ class: props.ui?.header, title: !!slots.header || hasTitle() || hasDescription() || !!slots.actions })">
+              <slot name="header" :close="close" :state="state">
+                <div v-if="hasTitle() || hasDescription()" data-slot="dialog-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
+                  <DialogTitle v-if="hasTitle()">
+                    <slot name="title" :state="state">
+                      {{ props.title }}
+                    </slot>
+                  </DialogTitle>
 
-                <DialogDescription v-if="hasDescription()">
-                  <slot name="description" :state="state">
-                    {{ props.description }}
-                  </slot>
-                </DialogDescription>
-              </div>
+                  <DialogDescription v-if="hasDescription()">
+                    <slot name="description" :state="state">
+                      {{ props.description }}
+                    </slot>
+                  </DialogDescription>
+                </div>
 
-              <div v-if="!!slots.actions || hasClose()" data-slot="dialog-actions" :class="ui.actions({ class: props.ui?.actions })">
-                <slot name="actions" :state="state" />
+                <div v-if="!!slots.actions || hasClose()" data-slot="dialog-actions" :class="ui.actions({ class: props.ui?.actions })">
+                  <slot name="actions" :state="state" />
 
-                <DialogClose v-if="hasClose()">
-                  <template #render="{ props: closeProps }">
-                    <component :is="!slots.close || hasElement(slots.close({ ui })) ? Slot : 'button'" v-bind="closeProps">
-                      <slot name="close" :ui="ui">
-                        <UButton
-                          :icon="props.closeIcon || appConfig.ui.icons.close"
-                          color="neutral"
-                          variant="ghost"
-                          size="xs"
-                          :aria-label="t('dialog.close')"
-                          data-slot="dialog-close"
-                          v-bind="typeof props.close === 'object' ? props.close : {}"
-                          :class="ui.close({ class: props.ui?.close })"
-                        />
-                      </slot>
-                    </component>
-                  </template>
-                </DialogClose>
-              </div>
-            </slot>
-          </div>
+                  <DialogClose v-if="hasClose()">
+                    <template #render="{ props: closeProps }">
+                      <component :is="!slots.close || hasElement(slots.close({ ui })) ? Slot : 'button'" v-bind="closeProps">
+                        <slot name="close" :ui="ui">
+                          <UButton
+                            :icon="props.closeIcon || appConfig.ui.icons.close"
+                            color="neutral"
+                            variant="ghost"
+                            size="xs"
+                            :aria-label="t('dialog.close')"
+                            data-slot="dialog-close"
+                            v-bind="typeof props.close === 'object' ? props.close : {}"
+                            :class="ui.close({ class: props.ui?.close })"
+                          />
+                        </slot>
+                      </component>
+                    </template>
+                  </DialogClose>
+                </div>
+              </slot>
+            </div>
 
-          <div v-if="!!slots.body" data-slot="dialog-body" :class="ui.body({ class: props.ui?.body })">
-            <slot name="body" :close="close" :state="state" />
-          </div>
+            <div v-if="!!slots.body" data-slot="dialog-body" :class="ui.body({ class: props.ui?.body })">
+              <slot name="body" :close="close" :state="state" />
+            </div>
 
-          <div v-if="!!slots.footer" data-slot="dialog-footer" :class="ui.footer({ class: props.ui?.footer })">
-            <slot name="footer" :close="close" :state="state" />
-          </div>
-        </template>
-      </DialogContentOf>
+            <div v-if="!!slots.footer" data-slot="dialog-footer" :class="ui.footer({ class: props.ui?.footer })">
+              <slot name="footer" :close="close" :state="state" />
+            </div>
+          </template>
+        </DialogContentOf>
+      </component>
     </FieldGroupReset>
   </DialogRoot>
 </template>

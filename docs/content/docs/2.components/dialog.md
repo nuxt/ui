@@ -338,6 +338,38 @@ slots:
 :placeholder{class="h-48"}
 ::
 
+### Scrollable
+
+Use the `scrollable` prop to scroll the whole Dialog over the page instead of its body. It grows as tall as its content, and a press beside it closes it like a press on the backdrop.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+props:
+  scrollable: true
+  title: 'Dialog scrollable'
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+
+  body: |
+
+    <Placeholder class="h-screen" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+
+#body
+:placeholder{class="h-screen"}
+::
+
+::note{to="https://ui-sdk.dev/docs/vue/components/dialog" target="_blank"}
+The content goes in UI SDK's `DialogViewport`, which covers the screen and scrolls. `content.keepMounted` keeps it mounted too. It has no effect with `fullscreen`.
+::
+
 ### Fullscreen
 
 Use the `fullscreen` prop to make the Dialog fullscreen.
@@ -723,6 +755,7 @@ import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogHeader, Dia
 | `DialogTrigger`{lang="ts-type"}, `DialogClose`{lang="ts-type"} | A [Button](/docs/components/button), with its props. Without a label, `DialogClose` is the close button of the header. With a `#render` slot they bind to what you render. |
 | `DialogTitle`{lang="ts-type"}, `DialogDescription`{lang="ts-type"} | An `h2` and a `p`, or the element `as` names. |
 | `DialogBackdrop`{lang="ts-type"}, `DialogContent`{lang="ts-type"} | A `div`. |
+| `DialogViewport`{lang="ts-type"} | A `div` around `DialogContent` that covers the screen and scrolls it over the page. Optional. |
 | `DialogHeader`{lang="ts-type"}, `DialogWrapper`{lang="ts-type"}, `DialogActions`{lang="ts-type"}, `DialogBody`{lang="ts-type"}, `DialogFooter`{lang="ts-type"} | A `div`. |
 
 ::note

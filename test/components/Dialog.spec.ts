@@ -22,6 +22,7 @@ describe('Dialog', () => {
     ['with as', { props: { ...props, title: 'Title', as: { title: 'h3' } } }],
     ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, title: 'Title' } }]),
     ['with fullscreen', { props: { ...props, fullscreen: true, title: 'Title', description: 'Description' } }],
+    ['with scrollable', { props: { ...props, scrollable: true, title: 'Title', description: 'Description' } }],
     ['without backdrop', { props: { ...props, backdrop: false, title: 'Title', description: 'Description' } }],
     ['without transition', { props: { ...props, transition: false, title: 'Title', description: 'Description' } }],
     ['with modal trap-focus', { props: { ...props, modal: 'trap-focus' as const, title: 'Title', description: 'Description' } }],
@@ -181,6 +182,41 @@ describe('Dialog', () => {
       const wrapper = await mountSuspended(Dialog, { props: { open: true, backdrop: false } })
 
       expect(wrapper.find('[data-slot="dialog-backdrop"]').exists()).toBe(false)
+    })
+  })
+
+  describe('scrollable', () => {
+    it('puts the content in a viewport that scrolls over the page', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, scrollable: true, title: 'Title' } })
+
+      const viewport = wrapper.find('[data-slot="dialog-viewport"]')
+      expect(viewport.exists()).toBe(true)
+      expect(viewport.find('[data-slot="dialog-content"]').attributes()).toHaveProperty('data-viewport')
+      expect(viewport.classes()).toContain('data-[presentation=dialog]:overflow-y-auto')
+    })
+
+    it.each([
+      ['without scrollable', {}],
+      ['with fullscreen', { scrollable: true, fullscreen: true }]
+    ])('renders no viewport %s', async (_, extra) => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, title: 'Title', ...extra } })
+
+      expect(wrapper.find('[data-slot="dialog-viewport"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="dialog-content"]').attributes()).not.toHaveProperty('data-viewport')
+    })
+
+    it('keeps the viewport mounted with content.keepMounted', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: false, scrollable: true, content: { keepMounted: true }, title: 'Title' } })
+
+      const viewport = wrapper.find('[data-slot="dialog-viewport"]')
+      expect(viewport.exists()).toBe(true)
+      expect(viewport.attributes()).toHaveProperty('data-closed')
+    })
+
+    it('takes the ui.viewport classes', async () => {
+      const wrapper = await mountSuspended(Dialog, { props: { open: true, scrollable: true, ui: { viewport: 'bg-tint' } } })
+
+      expect(wrapper.find('[data-slot="dialog-viewport"]').classes()).toContain('bg-tint')
     })
   })
 

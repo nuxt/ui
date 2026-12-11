@@ -146,6 +146,12 @@
   initial-value: 0;
 }
 
+@keyframes toast-progress {
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes changelog-versions-progress {
   from {
     --ui-changelog-versions-progress: 0;

@@ -3,8 +3,10 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     backdrop: 'fixed inset-0 bg-backdrop',
+    // With `scrollable`, the viewport covers the screen and scrolls the dialog over the page. As a sheet, UI SDK places it.
+    viewport: 'data-[presentation=dialog]:fixed data-[presentation=dialog]:inset-0 data-[presentation=dialog]:flex data-[presentation=dialog]:overflow-y-auto data-[presentation=dialog]:overscroll-contain data-[presentation=dialog]:p-4 sm:data-[presentation=dialog]:py-8',
     // In the top layer, where `inset-0` is the screen. As a sheet, UI SDK places it at the bottom edge.
-    content: 'fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)]',
+    content: 'fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-viewport:data-[presentation=dialog]:relative data-viewport:data-[presentation=dialog]:shrink-0 data-viewport:data-[presentation=dialog]:max-h-none',
     // With a description, the title line sits where it would alone, so the close stays on it
     header: 'group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]',
     wrapper: 'min-w-0 flex-1',
@@ -40,6 +42,7 @@ export default defineTheme({
     inline: {
       true: {
         backdrop: 'absolute',
+        viewport: 'data-[presentation=dialog]:absolute',
         content: 'absolute'
       }
     },

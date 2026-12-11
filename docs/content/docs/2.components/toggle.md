@@ -169,6 +169,29 @@ name: 'toggle-controller-example'
 You can also pass your own `createToggleController()` to the `controller` prop, to share it.
 ::
 
+### Partly pressed
+
+Set the `v-model` value to `'mixed'` when the Toggle is only partly true, like Bold over a selection that's partly bold. It reads as `aria-pressed="mixed"`, renders `data-mixed` and keeps its unpressed look. A press makes it `true`.
+
+::component-code
+---
+ignore:
+  - modelValue
+  - label
+  - class
+external:
+  - modelValue
+props:
+  modelValue: 'mixed'
+  label: Bold
+  class: 'data-mixed:bg-soft'
+---
+::
+
+::note{to="https://ui-sdk.dev/docs/vue/components/toggle#mixed" target="_blank"}
+Learn more about the mixed state in the UI SDK documentation.
+::
+
 ### Style the pressed state
 
 The Toggle renders `data-pressed` when pressed, so you can style it with the `data-pressed` variant.

@@ -57,7 +57,7 @@ const parts: Parts = styledParts('carousel', theme, {
 
 /**
  * The parts of Carousel with the classes of its theme, to arrange its DOM yourself.
- * `Carousel` is UI SDK's region and takes the variants (`orientation`), `ui` and `class`. Name it with `aria-label`.
+ * `Carousel` is UI SDK's region and takes the variants (`orientation`, `autoHeight`), `ui` and `class`. Name it with `aria-label`.
  * Each part is UI SDK's, with the same props, slots and events.
  * `CarouselPrevious` and `CarouselNext` are a Button and take its props. With a `#render` slot they are bound to what you render.
  * `CarouselPlayToggle` has no class of the theme: give it content from `playing` in its slot state.

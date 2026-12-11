@@ -28,6 +28,12 @@ export default defineTheme({
         previous: 'inset-s-4 sm:-inset-s-12 top-1/2 -translate-y-1/2',
         next: 'inset-e-4 sm:-inset-e-12 top-1/2 -translate-y-1/2'
       }
+    },
+    // The viewport follows the tallest slide of the page, which UI SDK measures. Slides keep their own height with `items-start`.
+    autoHeight: {
+      true: {
+        viewport: 'h-(--carousel-page-height) transition-[height] duration-200 ease-out motion-reduce:transition-none'
+      }
     }
   },
   defaultVariants: {

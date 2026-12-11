@@ -187,7 +187,7 @@ exports[`Header > renders with mode modal correctly 1`] = `
 </header>
 <!--v-if-->
 <div class="fixed inset-0 bg-backdrop lg:hidden" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
-<div data-slot="dialog-content" class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] size-full max-w-none max-h-none lg:hidden" role="dialog" id="ui-sdk-v-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+<div data-slot="dialog-content" class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-viewport:data-[presentation=dialog]:relative data-viewport:data-[presentation=dialog]:shrink-0 data-viewport:data-[presentation=dialog]:max-h-none size-full max-w-none max-h-none lg:hidden" role="dialog" id="ui-sdk-v-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
   <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) sr-only" data-slot="dialog-title" id="ui-sdk-v-0-0-title">Open menu</h2>
   <!--v-if-->
   <div data-slot="header-header" class="px-(--ui-gutter) h-(--ui-header-height) shrink-0 flex items-center justify-between gap-3">

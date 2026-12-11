@@ -17,6 +17,7 @@ describe('Toggle', () => {
     ['with icon', { props }],
     ['with defaultPressed', { props: { ...props, defaultPressed: true } }],
     ['with modelValue', { props: { ...props, modelValue: true } }],
+    ['with modelValue mixed', { props: { ...props, modelValue: 'mixed' as const } }],
     ['with disabled', { props: { ...props, disabled: true } }],
     ['with focusableWhenDisabled', { props: { ...props, disabled: true, focusableWhenDisabled: true } }],
     ['with value', { props: { ...props, value: 'bold' } }],
@@ -65,6 +66,31 @@ describe('Toggle', () => {
     expect(button.attributes('aria-pressed')).toBe('false')
 
     await wrapper.setProps({ modelValue: true })
+    expect(button.attributes('aria-pressed')).toBe('true')
+  })
+
+  it('shows a mixed modelValue as partly pressed and presses it on click', async () => {
+    const wrapper = await mountSuspended(Toggle, { props: { ...props, modelValue: 'mixed' } })
+    const button = wrapper.find('button')
+
+    expect(button.attributes('aria-pressed')).toBe('mixed')
+    expect(button.attributes('data-mixed')).toBe('')
+    expect(button.attributes('data-pressed')).toBeUndefined()
+
+    await button.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toEqual([[true]])
+
+    await wrapper.setProps({ modelValue: true })
+    expect(button.attributes('aria-pressed')).toBe('true')
+    expect(button.attributes('data-mixed')).toBeUndefined()
+  })
+
+  it('starts partly pressed with defaultPressed mixed', async () => {
+    const wrapper = await mountSuspended(Toggle, { props: { ...props, defaultPressed: 'mixed' } })
+    const button = wrapper.find('button')
+
+    expect(button.attributes('aria-pressed')).toBe('mixed')
+    await button.trigger('click')
     expect(button.attributes('aria-pressed')).toBe('true')
   })
 

@@ -186,6 +186,27 @@ name: 'toast-duration-example'
 ---
 ::
 
+### Progress
+
+A toast that closes on its own shows a bar that runs out with its timer, and pauses with it. Pass a `progress` field set to `false` to hide it, or set the `progress` prop of `UToaster` to `false` to hide it on every toast.
+
+::component-example
+---
+options:
+  - name: 'progress'
+    label: 'progress'
+    default: false
+    items:
+      - true
+      - false
+name: 'toast-progress-example'
+---
+::
+
+::note{to="https://ui-sdk.dev/docs/vue/components/toast" target="_blank"}
+The bar is UI SDK's `ToastProgress` part. An update to the toast takes it back to its start.
+::
+
 ### Orientation
 
 Pass an `orientation` field to the `toast.add` method to change the orientation of the Toast.
@@ -409,6 +430,7 @@ import { ToastRegion, Toast, ToastIcon, ToastWrapper, ToastTitle, ToastDescripti
 | `ToastWrapper`{lang="ts-type"}, `ToastActions`{lang="ts-type"} | A `div` of the theme, for layout. |
 | `ToastIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `ToastAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `ToastProgress`{lang="ts-type"} | The bar that runs out with the timer. Renders nothing on a toast that stays. |
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

@@ -1,5 +1,5 @@
 import { toastRegion } from '@ui-sdk/core/toast'
-import { Toast as Root, ToastTitle as Title, ToastDescription as Description, ToastAction as Action, ToastClose as Close, ToastRegion as Region } from '@ui-sdk/vue/toast'
+import { Toast as Root, ToastTitle as Title, ToastDescription as Description, ToastAction as Action, ToastClose as Close, ToastProgress as Progress, ToastRegion as Region } from '@ui-sdk/vue/toast'
 import theme from '../theme/toast'
 import toasterTheme from '../theme/toaster'
 import UAvatar from '../components/Avatar.vue'
@@ -38,6 +38,7 @@ type Parts = StyledParts<typeof theme, 'toast', {
   description: typeof Description
   action: typeof Action
   close: typeof Close
+  progress: typeof Progress
 }, {
   wrapper: 'div'
   icon: typeof UIcon
@@ -53,7 +54,8 @@ const parts: Parts = styledParts('toast', theme, {
   title: Title,
   description: Description,
   action: Action,
-  close: Close
+  close: Close,
+  progress: Progress
 }, {
   wrapper: 'div',
   icon: UIcon,
@@ -80,6 +82,7 @@ export const ToastTitle: Parts['title'] = parts.title
 export const ToastDescription: Parts['description'] = parts.description
 export const ToastAction: Parts['action'] = parts.action
 export const ToastClose: Parts['close'] = parts.close
+export const ToastProgress: Parts['progress'] = parts.progress
 export const ToastWrapper: Parts['wrapper'] = parts.wrapper
 export const ToastIcon: Parts['icon'] = parts.icon
 export const ToastAvatar: Parts['avatar'] = parts.avatar
@@ -96,4 +99,5 @@ export const unstyled: {
   Description: typeof Description
   Action: typeof Action
   Close: typeof Close
-} = { Region, Root, Title, Description, Action, Close }
+  Progress: typeof Progress
+} = { Region, Root, Title, Description, Action, Close, Progress }

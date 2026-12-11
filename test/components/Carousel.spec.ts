@@ -53,6 +53,7 @@ describe('Carousel', () => {
     // Props
     ['with items', { props }],
     ['with orientation vertical', { props: { ...props, orientation: 'vertical' } }],
+    ['with autoHeight', { props: { ...props, autoHeight: true } }],
     ['with arrows', { props: { ...props, arrows: true } }],
     ['with prev', { props: { ...props, arrows: true, prev: { color: 'primary' } } }],
     ['with prevIcon', { props: { ...props, arrows: true, prevIcon: 'i-lucide-arrow-left' } }],
@@ -194,6 +195,15 @@ describe('Carousel', () => {
     expect(controller.pause()).toBe(true)
     await flushPromises()
     expect(wrapper.emitted('update:playing')?.[1]?.[0]).toBe(false)
+  })
+
+  it.each([
+    ['horizontal', true],
+    ['vertical', false]
+  ] as const)('follows the page height with autoHeight when %s', async (orientation, follows) => {
+    const wrapper = await mountSuspended(Carousel, { props: { ...props, autoHeight: true, orientation } })
+
+    expect(wrapper.find('[data-slot="carousel-viewport"]').classes().includes('h-(--carousel-page-height)')).toBe(follows)
   })
 
   it('passes accessibility tests', async () => {

@@ -62,6 +62,11 @@ export interface CarouselProps<T extends CarouselItem = CarouselItem> extends Om
    * @defaultValue 'horizontal'
    */
   orientation?: Carousel['variants']['orientation']
+  /**
+   * When `true`, the viewport takes the height of the tallest slide on the current page, from UI SDK's `--carousel-page-height`. Horizontal only.
+   * @defaultValue false
+   */
+  autoHeight?: boolean
   items?: T[]
   class?: any
   ui?: Carousel['slots']
@@ -119,7 +124,8 @@ const steps = computed(() => {
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
-  orientation: props.orientation
+  orientation: props.orientation,
+  autoHeight: !!props.autoHeight && props.orientation !== 'vertical'
 }))
 
 // The parts take the classes of their theme slot from here

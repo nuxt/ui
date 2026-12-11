@@ -39,7 +39,8 @@ describe('Toast', () => {
     ['with closeIcon', { props: { ...props, closeIcon: 'i-lucide-trash' } }],
     ['with color neutral', { props: { ...props, color: 'neutral' } }],
     ['with class', { props: { ...props, class: 'bg-tint' } }],
-    ['with ui', { props: { ...props, ui: { title: 'font-bold' } } }]
+    ['with ui', { props: { ...props, ui: { title: 'font-bold' } } }],
+    ['with progress', { props: { ...props, duration: 5000 } }]
   ], async (_, options) => {
     const wrapper = await mountSuspended(ToastWrapper, options)
     await flushPromises()
@@ -79,6 +80,34 @@ describe('Toast', () => {
     await close!.trigger('click')
     await flushPromises()
     await vi.waitFor(() => expect(useToast().toasts.value.find(item => item.id === 'toast' && !('leaving' in item && item.leaving))).toBeUndefined())
+  })
+
+  it('runs a progress bar out over the toast duration', async () => {
+    const wrapper = await mountSuspended(ToastWrapper, { props: { title: 'Toast', duration: 4000 } })
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-progress"]').exists()).toBe(true))
+    expect(wrapper.find('[data-slot="toast-progress"]').attributes('style')).toContain('--toast-duration: 4000ms')
+  })
+
+  it('shows no progress bar on a toast that stays', async () => {
+    const wrapper = await mountSuspended(ToastWrapper, { props: { title: 'Toast' } })
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast"]').exists()).toBe(true))
+    expect(wrapper.find('[data-slot="toast-progress"]').exists()).toBe(false)
+  })
+
+  it('hides the progress bar with progress false on the toast or the Toaster', async () => {
+    const wrapper = await mountSuspended(Toaster, { props: { progress: false } })
+    useToast().add({ id: 'quiet', title: 'Quiet', duration: 5000 })
+    useToast().add({ id: 'loud', title: 'Loud', duration: 5000, progress: true })
+
+    await vi.waitFor(() => expect(wrapper.findAll('[data-slot="toast"]')).toHaveLength(2))
+    const bars = wrapper.findAll('[data-slot="toast"]').map(toast => toast.find('[data-slot="toast-progress"]').exists())
+    expect(bars.sort()).toEqual([false, true])
+
+    const toast = await mountSuspended(ToastWrapper, { props: { title: 'Toast', duration: 5000, progress: false } })
+    await vi.waitFor(() => expect(toast.find('[data-slot="toast"]').exists()).toBe(true))
+    expect(toast.find('[data-slot="toast-progress"]').exists()).toBe(false)
   })
 
   it('passes accessibility tests', async () => {

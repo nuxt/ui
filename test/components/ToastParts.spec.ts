@@ -4,7 +4,7 @@ import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
 import { defineComponent, h, onMounted } from 'vue'
 import UToaster from '../../src/runtime/components/Toaster.vue'
 import { useToast } from '../../src/runtime/composables/useToast'
-import { ToastRegion, Toast, ToastWrapper, ToastTitle, ToastDescription, ToastIcon, ToastActions, ToastClose } from '../../src/runtime/parts/toast'
+import { ToastRegion, Toast, ToastWrapper, ToastTitle, ToastDescription, ToastIcon, ToastActions, ToastClose, ToastProgress } from '../../src/runtime/parts/toast'
 import { expectSameClasses } from '../utils/parts'
 
 // Every region renders UI SDK's shared queue, so one left mounted by a test slows down the next ones
@@ -33,7 +33,8 @@ describe('Toast parts', () => {
             h(ToastTitle, () => toast.title),
             h(ToastDescription, () => toast.description),
             h('time', 'now')
-          ])
+          ]),
+          h(ToastProgress)
         ])
       })
     }
@@ -64,6 +65,18 @@ describe('Toast parts', () => {
 
     expect(html).toContain('<time>now</time>')
     expectSameClasses({ find: selector => ({ exists: () => true, classes: () => classes[selector.slice(12, -2)]! }) }, toaster, slots)
+  })
+
+  it('gives the progress part the classes of the UToast bar', async () => {
+    const parts = await mountSuspended(Composed, { props: { toast: { duration: 5000 } } })
+    await vi.waitFor(() => expect(parts.find('[data-slot="toast-progress"]').exists()).toBe(true))
+    const classes = parts.find('[data-slot="toast-progress"]').classes().sort()
+    parts.unmount()
+
+    const toaster = await mountSuspended(Assembled, { props: { toast: { duration: 5000 } } })
+    await vi.waitFor(() => expect(toaster.find('[data-slot="toast-progress"]').exists()).toBe(true))
+
+    expect(toaster.find('[data-slot="toast-progress"]').classes().sort()).toEqual(classes)
   })
 
   it('closes the toast from its close part', async () => {

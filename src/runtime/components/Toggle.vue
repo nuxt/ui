@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { ToggleOptions, TogglePressedChangeReason } from '@ui-sdk/vue/toggle'
+import type { ToggleOptions, TogglePressedChangeReason, TogglePressedState } from '@ui-sdk/vue/toggle'
 import theme from '../theme/toggle'
 import type { ButtonProps, ButtonSlots } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -11,8 +11,8 @@ type Toggle = ComponentConfig<typeof theme, AppConfig, 'toggle'>
 
 export interface ToggleProps extends Omit<ToggleOptions, 'pressed' | 'onPressedChange'>, Omit<ButtonProps, Exclude<LinkPropsKeys, 'activeClass' | 'inactiveClass'> | 'type' | 'loadingAuto' | 'focusableWhenDisabled' | 'debug' | 'color' | 'variant' | 'activeColor' | 'activeVariant'> {
   id?: string
-  /** Whether it's pressed. Can be bound with `v-model`. */
-  modelValue?: boolean
+  /** Whether it's pressed. Can be bound with `v-model`. `'mixed'` shows it as partly pressed, like Bold over text that's only partly bold, and a press makes it `true`. */
+  modelValue?: TogglePressedState
   /**
    * @defaultValue 'neutral'
    */

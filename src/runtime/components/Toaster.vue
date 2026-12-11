@@ -29,6 +29,11 @@ export interface ToasterProps {
    */
   duration?: number
   /**
+   * Display a bar that runs out with the timer on toasts that don't set their own `progress`.
+   * @defaultValue true
+   */
+  progress?: boolean
+  /**
    * The key that moves focus into the toasts and back. `null` turns it off.
    * @defaultValue 'F6'
    */
@@ -64,7 +69,8 @@ import UToast from './Toast.vue'
 const _props = withDefaults(defineProps<ToasterProps>(), {
   position: 'bottom-end',
   expand: false,
-  max: 3
+  max: 3,
+  progress: true
 })
 defineSlots<ToasterSlots>()
 
@@ -112,6 +118,7 @@ const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
         v-bind="omit(toast.data as Record<string, any>, ['onClick'])"
         :title="toast.title"
         :description="toast.description"
+        :progress="(toast.data as { progress?: boolean } | undefined)?.progress ?? props.progress"
         :class="styles.base({ class: props.ui?.base })"
         @click="(toast.data as any)?.onClick?.({ ...(toast.data as object), id: toast.id, title: toast.title, description: toast.description })"
       />
