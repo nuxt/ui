@@ -78,7 +78,8 @@ describe('getAddedColors', () => {
     ['@plugin "@nuxt/ui/colors" {\n  /* tertiary: indigo; */\n  secondary: violet;\n}', []],
     ['@plugin "@nuxt/ui/colors" { Tertiary: indigo; }', []],
     ['@plugin "@nuxt/ui/colors";', []],
-    ['@plugin "./my-plugin" { tertiary: indigo; }', []]
+    ['@plugin "./my-plugin" { tertiary: indigo; }', []],
+    ['@plugin "@nuxt/ui/colors" { tertiary: indigo; }\n@plugin "@nuxt/ui/colors" { name: forest; tertiary: teal; }', ['tertiary']]
   ])('reads %j', (css, names) => {
     expect(getAddedColors(css)).toEqual(names)
   })

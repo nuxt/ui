@@ -9,11 +9,17 @@ const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
 /**
  * A palette name, optionally followed by the two shades the alias uses, for
  * light then dark mode. A name outside the built-in aliases adds a color.
+ * `name` writes the block to `[data-theme="<name>"]` instead of the root.
  */
-export type ColorsOptions = Partial<Record<Color, string>> & Record<string, string | undefined>
+export type ColorsOptions = Partial<Record<Color, string>> & { name?: string } & Record<string, string | undefined>
 
 // Names taken by CSS keywords Tailwind has utilities for, or by variables under `--ui-<name>`
 const reserved = ['inherit', 'current', 'transparent', 'highlight', 'layer']
+
+// An element that sets a theme, the color mode's own `light` and `dark` left out. `base.css`
+// resolves the aliases and the surface tokens again on it, in light then dark mode.
+const themed = '[data-theme]:not([data-theme="light"], [data-theme="dark"])'
+const themedDark = '.dark [data-theme]:not([data-theme="light"], [data-theme="dark"])'
 
 let tokenNames: Set<string> | undefined
 
@@ -196,7 +202,12 @@ function bridge(alias: string) {
  * with its scopes and utilities.
  */
 const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugin.withOptions<ColorsOptions>(options => ({ addBase, theme }) => {
-  const aliases: Record<string, string | undefined> = options ?? {}
+  const { name, ...aliases }: Record<string, string | undefined> = options ?? {}
+  if (name !== undefined && (!colorName.test(String(name)) || ['light', 'dark'].includes(String(name)))) {
+    throw new Error(`[@nuxt/ui] \`name: ${name}\` can't name a theme: use lowercase words joined by dashes, like \`forest\`. \`light\` and \`dark\` are the color mode.`)
+  }
+  // A theme sets the colors on its element, the root block on the page
+  const themeSelector = name ? `[data-theme="${name}"]` : undefined
 
   const declarations: Record<string, string> = {}
   const light: Record<string, string> = {}
@@ -207,7 +218,11 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
   for (const [alias, value] of Object.entries(aliases)) {
     try {
       const added = isAdded(alias)
-      if (added) {
+      // A theme repoints the colors the page has, the ones the root block adds included
+      if (added && themeSelector && theme(`colors.${alias}.DEFAULT`) !== `var(--ui-${alias})`) {
+        throw new Error(`[@nuxt/ui] \`${alias}\` isn't a color of the page, and the \`${name}\` theme can't add one. Add it in the block without a \`name\`, before this one.`)
+      }
+      if (added && !themeSelector) {
         if (!colorName.test(alias)) {
           throw new Error(`[@nuxt/ui] \`${alias}\` can't name a color: use lowercase words joined by dashes, like \`tertiary\` or \`brand-dark\`.`)
         }
@@ -233,12 +248,14 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
         }
         light[`--ui-${alias}`] = shadeValue(alias, lightShade)
         dark[`--ui-${alias}`] = shadeValue(alias, darkShade)
-      } else if (added) {
-        // The shades the built-in colors default to in `base.css`
-        light[`--ui-${alias}`] = shadeValue(alias, '500')
-        dark[`--ui-${alias}`] = shadeValue(alias, '400')
+      } else if (added || themeSelector) {
+        // The shades the built-in colors default to in `base.css`. A theme states
+        // them too, or it would keep the shades the page picked for its palette.
+        const neutral = alias === 'neutral'
+        light[`--ui-${alias}`] = shadeValue(alias, neutral ? '900' : '500')
+        dark[`--ui-${alias}`] = shadeValue(alias, neutral ? '50' : '400')
       }
-      if (added) {
+      if (added && !themeSelector) {
         // The engine builds these scope classes from the color name, so Tailwind never
         // finds them in a source and each rule sets its own variable
         scopes[scopeSelector('ui-accent', alias)] = {
@@ -249,7 +266,8 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
         scopes[scopeSelector('spotlight-color', alias)] = { '--spotlight-color': `var(--ui-${alias})` }
       }
       if (!palette) {
-        if (added) {
+        // In a theme, shades alone keep the palette the page gave the color
+        if (added && !themeSelector) {
           throw new Error(`[@nuxt/ui] \`${alias}: ${value}\` needs a palette, like \`${alias}: indigo ${words.join(' ')}\`: an added color has no default one.`)
         }
         continue
@@ -292,7 +310,7 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
   }
 
   if (Object.keys(declarations).length) {
-    addBase({ ':root, :host': declarations })
+    addBase({ [themeSelector ?? ':root, :host']: declarations })
   }
   if (Object.keys(scopes).length) {
     addBase(scopes)
@@ -304,22 +322,37 @@ const colorsPlugin: ReturnType<typeof plugin.withOptions<ColorsOptions>> = plugi
   const roles: Record<string, string> = {}
   for (const [alias, value] of Object.entries(aliases)) {
     const palette = paletteOf(value)
-    if (alias === 'neutral' || !palette || (!grays.includes(palette) && palette !== neutralPalette)) {
+    if (alias === 'neutral' || !palette) {
+      continue
+    }
+    const gray = grays.includes(palette) || palette === neutralPalette
+    // A theme that moves an alias off a gray drops the neutral roles the page gave it
+    if (!gray && !themeSelector) {
       continue
     }
     for (const [role, fallback] of getNeutralRoles()) {
-      roles[`--ui-${alias}-${role}`] = fallback.replace(/var\(--ui-neutral\)/g, `var(--ui-${alias})`)
+      roles[`--ui-${alias}-${role}`] = gray ? fallback.replace(/var\(--ui-neutral\)/g, `var(--ui-${alias})`) : 'initial'
     }
   }
+  // The root block's rules also reach a theme that leaves a color as it is, at zero
+  // specificity so a theme's own rule wins whatever the order
+  // A theme also restates them on a `.light` or `.dark` element inside it, which
+  // the root block's rules would otherwise reset to the page's shades and roles.
+  // Not on a theme nested in it, which keeps its own.
+  const inside = (mode: string) => `${themeSelector} :where(${mode}:not(${themed}))`
   if (Object.keys(roles).length) {
-    addBase({ ':root, :host, .light, .dark': roles })
+    addBase({ [themeSelector ? `${themeSelector}, ${inside('.light')}, ${inside('.dark')}` : `:root, :host, .light, .dark, :where(${themed})`]: roles })
   }
-  // After the palettes, `.dark` last so it wins on a dark root
+  // After the palettes, dark mode last so it wins on a dark root
   if (Object.keys(light).length) {
-    addBase({ ':root, :host, .light': light })
-    addBase({ '.dark': dark })
+    addBase({ [themeSelector ? `${themeSelector}, ${inside('.light')}` : `:root, :host, .light, :where(${themed})`]: light })
+    addBase({ [themeSelector ? `${themeSelector}:where(.dark, .dark *), ${inside('.dark')}` : `.dark, :where(${themedDark})`]: dark })
   }
 }, (options) => {
+  // A theme adds no color
+  if (options?.name !== undefined) {
+    return {}
+  }
   const added = Object.keys(options ?? {}).filter(alias => isAdded(alias) && colorName.test(alias) && !isTaken(alias))
   if (!added.length) {
     return {}
