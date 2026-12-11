@@ -1,4 +1,4 @@
-import { Menu as Root, MenuTrigger as Trigger, MenuContextTrigger as ContextTrigger, MenuContent as Content, MenuItem as Item, MenuItemIcon as ItemIcon, MenuCheckboxItem as CheckboxItem, MenuRadioGroup as RadioGroup, MenuRadioItem as RadioItem, MenuItemIndicator as ItemIndicator, MenuShortcut as Shortcut, MenuGroup as Group, MenuGroupLabel as GroupLabel, MenuSeparator as Separator, MenuSub as Sub, MenuSubTrigger as SubTrigger, MenuSubContent as SubContent } from '@ui-sdk/vue/menu'
+import { Menu as Root, MenuTrigger as Trigger, MenuContextTrigger as ContextTrigger, MenuContent as Content, MenuItem as Item, MenuItemIcon as ItemIcon, MenuCheckboxItem as CheckboxItem, MenuRadioGroup as RadioGroup, MenuRadioItem as RadioItem, MenuItemIndicator as ItemIndicator, MenuShortcut as Shortcut, MenuGroup as Group, MenuGroupLabel as GroupLabel, MenuSeparator as Separator, MenuSub as Sub, MenuSubTrigger as SubTrigger, MenuSubContent as SubContent, MenuArrow as Arrow } from '@ui-sdk/vue/menu'
 import theme from '../theme/menu'
 import UAvatar from '../components/Avatar.vue'
 import UButton from '../components/Button.vue'
@@ -24,9 +24,9 @@ type Parts = StyledParts<typeof theme, 'menu', {
   sub: typeof Sub
   subTrigger: [typeof SubTrigger, 'item']
   subContent: [typeof SubContent, 'content']
+  arrow: typeof Arrow
 }, {
   list: 'div'
-  arrow: 'div'
   itemLeadingAvatar: typeof UAvatar
   itemWrapper: 'span'
   itemLabel: 'span'
@@ -55,10 +55,10 @@ const parts: Parts = styledParts('menu', theme, {
   separator: Separator,
   sub: Sub,
   subTrigger: [SubTrigger, 'item'],
-  subContent: [SubContent, 'content']
+  subContent: [SubContent, 'content'],
+  arrow: Arrow
 }, {
   list: 'div',
-  arrow: 'div',
   itemLeadingAvatar: UAvatar,
   itemWrapper: 'span',
   itemLabel: 'span',
@@ -125,4 +125,5 @@ export const unstyled: {
   Sub: typeof Sub
   SubTrigger: typeof SubTrigger
   SubContent: typeof SubContent
-} = { Root, Trigger, ContextTrigger, Content, Item, ItemIcon, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, Shortcut, Group, GroupLabel, Separator, Sub, SubTrigger, SubContent }
+  Arrow: typeof Arrow
+} = { Root, Trigger, ContextTrigger, Content, Item, ItemIcon, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, Shortcut, Group, GroupLabel, Separator, Sub, SubTrigger, SubContent, Arrow }

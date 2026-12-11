@@ -309,6 +309,10 @@ props:
 ---
 ::
 
+::tip
+The field takes focus when the list opens, except on a tap so no on-screen keyboard appears. Set `initialFocus` in the `content` prop to choose where focus starts, like `'content'` to keep it on the list, and `finalFocus` to choose where it goes when the list closes.
+::
+
 Use the `filter` prop to change how the field narrows the list: `contains` (default), `startsWith`, a function of the item and the text, or `false` to keep every item when [a server already filtered them](#with-searched-items). Matching ignores case and accents.
 
 ::component-code

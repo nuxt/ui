@@ -81,12 +81,12 @@ export interface TooltipSlots {
 </script>
 
 <script setup lang="ts">
-import { Comment, Fragment, Text, computed, mergeProps, toRef } from 'vue'
+import { computed, mergeProps, toRef } from 'vue'
 import { defu } from 'defu'
 import { Tooltip as TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow, TooltipShortcut } from '@ui-sdk/vue/tooltip'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
-import { Slot } from '../utils/primitive'
+import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UKbd from './Kbd.vue'
 
@@ -120,12 +120,6 @@ const kbdsShortcut = computed(() => {
   return keys.length && keys.every(key => typeof key === 'string') ? keys.map(key => key === 'meta' ? 'mod' : key!.toLowerCase()).join('+') : undefined
 })
 
-// The trigger binds to the element the slot renders, a bare text gets a `span`
-function hasElement(open: boolean) {
-  const flat = (nodes: VNode[] | undefined): VNode[] => (nodes ?? []).flatMap(node => node.type === Fragment ? flat(node.children as VNode[]) : [node])
-  return flat(slots.default?.({ open })).some(node => node.type !== Comment && node.type !== Text)
-}
-
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 </script>
@@ -150,7 +144,7 @@ const ui = computed(() => tv(theme, overrides.value)())
   >
     <TooltipTrigger v-if="!!slots.default">
       <template #render="{ props: triggerProps, state: triggerState }">
-        <Slot v-if="hasElement(triggerState.open)" v-bind="mergeProps($attrs, triggerProps)" :class="props.class">
+        <Slot v-if="hasElement(slots.default({ open: triggerState.open }))" v-bind="mergeProps($attrs, triggerProps)" :class="props.class">
           <slot :open="triggerState.open" />
         </Slot>
         <span v-else v-bind="mergeProps($attrs, triggerProps)" :class="props.class">

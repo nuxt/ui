@@ -1,6 +1,6 @@
 // Adapted from Reka UI's `Primitive` and `Slot` (MIT, https://github.com/unovue/reka-ui)
 import type { Component, VNode } from 'vue'
-import { Comment, Fragment, cloneVNode, defineComponent, getCurrentInstance, h, mergeProps, toRaw } from 'vue'
+import { Comment, Fragment, Text, cloneVNode, createTextVNode, defineComponent, getCurrentInstance, h, isVNode, mergeProps, toRaw } from 'vue'
 
 const SELF_CLOSING_TAGS = ['area', 'img', 'input']
 const NATIVE_DISABLED_TAGS = ['button', 'input', 'select', 'textarea', 'fieldset', 'option', 'optgroup']
@@ -68,11 +68,22 @@ function ariaDisabledAttr(tag: unknown, props: Record<string, any>) {
   return disabled != null && disabled !== false && props['aria-disabled'] === undefined && props.ariaDisabled === undefined && isPlainTag(tag) && tag !== 'template' && !NATIVE_DISABLED_TAGS.includes(tag) ? 'true' : undefined
 }
 
-function flattenFragments(children: VNode[] | undefined): VNode[] {
+// A forwarded `<slot>` can hold raw strings in its fragment, they render as text
+function flattenFragments(children: unknown[] | undefined): VNode[] {
   if (!children) {
     return []
   }
-  return children.flatMap(child => child.type === Fragment ? flattenFragments(child.children as VNode[]) : [child])
+  return children.flatMap((child) => {
+    if (!isVNode(child)) {
+      return child == null || typeof child === 'boolean' ? [] : [createTextVNode(String(child))]
+    }
+    return child.type === Fragment ? flattenFragments(child.children as unknown[]) : [child]
+  })
+}
+
+// Whether slot content holds an element to bind to, rather than only text
+export function hasElement(nodes: unknown[] | undefined): boolean {
+  return flattenFragments(nodes).some(node => node.type !== Comment && node.type !== Text)
 }
 
 // Merges `attrs` into the first non-comment node of the default slot

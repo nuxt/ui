@@ -1,4 +1,4 @@
-import { createSSRApp, h } from 'vue'
+import { Fragment, createSSRApp, h } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -65,6 +65,15 @@ describe('HoverCard', () => {
       const trigger = wrapper.find('[data-slot="hover-card-trigger"]')
       expect(trigger.element.tagName).toBe('A')
       expect(trigger.attributes('href')).toBe('/people/hollis')
+      expect(trigger.text()).toBe('@hollis')
+    })
+
+    it('renders a link around text forwarded through a slot', async () => {
+      // A forwarded `<slot>` can hand over a fragment holding a raw string
+      const wrapper = await mountSuspended(HoverCard, { attrs: { to: '/people/hollis' }, slots: { default: () => [h(Fragment, null, ['@hollis'])] } })
+
+      const trigger = wrapper.find('[data-slot="hover-card-trigger"]')
+      expect(trigger.element.tagName).toBe('A')
       expect(trigger.text()).toBe('@hollis')
     })
 

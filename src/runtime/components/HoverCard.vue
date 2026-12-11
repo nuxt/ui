@@ -40,13 +40,13 @@ export interface HoverCardSlots<P = unknown> {
 </script>
 
 <script setup lang="ts" generic="P = unknown">
-import { Comment, Fragment, Text, computed, mergeProps, toRef } from 'vue'
+import { computed, mergeProps, toRef } from 'vue'
 import { defu } from 'defu'
 import { HoverCard as HoverCardRoot, HoverCardTrigger, HoverCardContent, HoverCardArrow, createHoverCardController } from '@ui-sdk/vue/hover-card'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
-import { Slot } from '../utils/primitive'
+import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import ULink from './Link.vue'
 
@@ -77,10 +77,6 @@ const HoverCardContentOf = HoverCardContent<P>
 const controller = (props.controller ?? createHoverCardController()) as HoverCardController<P>
 
 // The trigger binds to the element the slot renders, a bare text gets a `ULink`, which takes `to` from the attributes
-function hasElement(nodes: VNode[] | undefined): boolean {
-  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
-}
-
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 

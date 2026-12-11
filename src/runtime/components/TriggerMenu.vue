@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
+import type { ChangeDetails, DismissAttemptDetails, ListHighlightDetails } from '@ui-sdk/core'
 import type { ListFilter, TextEditorAdapter, TokenInsert, TriggerAfter, TriggerArgument, TriggerMatch, TriggerRule, TriggerMenuContentProps, TriggerMenuDismissReason, TriggerMenuOpenChangeReason, TriggerMenuOptions, TriggerMenuQueryChangeReason, TriggerMenuSelectDetails } from '@ui-sdk/vue/trigger-menu'
 import theme from '../theme/trigger-menu'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
@@ -98,7 +98,7 @@ type ItemOf<T extends readonly TriggerMenuTrigger<any>[]> = ToObject<EntryItem<I
  * UI SDK's root options, with their docs and defaults. The triggers are ours, for our item type,
  * the callbacks are emits, and the editor and the position have props of their own.
  */
-type TriggerMenuRootProps = Omit<TriggerMenuOptions, 'triggers' | 'editor' | 'onOpenChange' | 'onOpenChangeComplete' | 'onQueryChange' | 'onSelect' | 'onDismissAttempt' | 'pendingAnnouncement'>
+type TriggerMenuRootProps = Omit<TriggerMenuOptions, 'triggers' | 'editor' | 'onOpenChange' | 'onOpenChangeComplete' | 'onQueryChange' | 'onSelect' | 'onHighlight' | 'onDismissAttempt' | 'pendingAnnouncement'>
 
 export interface TriggerMenuProps<T extends readonly TriggerMenuTrigger<any>[] = TriggerMenuTrigger<any>[]> extends TriggerMenuRootProps, UseComponentIconsProps, /** @vue-ignore */ Omit<TextareaHTMLAttributes, 'name' | 'placeholder' | 'required' | 'autofocus' | 'disabled' | 'readonly' | 'rows' | 'onSelect'> {
   /** The texts that open the menu, like `@`, `/` or `#`, and what each one lists. */
@@ -163,6 +163,8 @@ export interface TriggerMenuEmits<I = TriggerMenuItemObject> {
   'queryChange': [query: string, details: ChangeDetails<TriggerMenuQueryChangeReason> & { trigger: string, argument?: string }]
   /** Runs when a suggestion, with every required argument, is chosen. The default insertion follows unless `details.preventDefault()`. */
   'select': [value: string, details: Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: I }]
+  /** Runs when the highlighted suggestion changes. `details.index` is its row. */
+  'highlight': [value: string | null, details: ListHighlightDetails]
   /** Runs when `dismissible` refused a dismissal made on purpose: Escape or an outside press. */
   'dismissAttempt': [details: DismissAttemptDetails<TriggerMenuDismissReason>]
   'change': [event: Event]
@@ -507,6 +509,7 @@ it holds is a reusable template. -->
     @open-change="onOpenChange"
     @open-change-complete="emits('openChangeComplete', $event)"
     @query-change="(query, details) => emits('queryChange', query, details)"
+    @highlight="(value, details) => emits('highlight', value as string | null, details)"
     @dismiss-attempt="emits('dismissAttempt', $event)"
   >
     <div v-if="!props.editor" ref="rootRef" data-slot="trigger-menu" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="onRootClick">

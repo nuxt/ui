@@ -91,13 +91,13 @@ export interface PaginationSlots {
 </script>
 
 <script setup lang="ts">
-import { Comment, Fragment, Text, computed } from 'vue'
+import { computed } from 'vue'
 import { createReusableTemplate } from '@vueuse/core'
 import { createPaginationController, Pagination as PaginationRoot, PaginationList, PaginationItem, PaginationLink, PaginationEllipsis, PaginationFirst, PaginationPrevious, PaginationNext, PaginationLast } from '@ui-sdk/vue/pagination'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import { Slot } from '../utils/primitive'
+import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 import UIcon from './Icon.vue'
@@ -138,10 +138,6 @@ const steps = computed<Record<Step, { part: Component, icon: string, label: stri
 }))
 
 // A slot that renders text only gets the part's own element around it
-function hasElement(nodes: VNode[] | undefined): boolean {
-  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
-}
-
 const [DefineStep, ReuseStep] = createReusableTemplate<{ name: Step }>({ props: { name: String as PropType<Step> } })
 
 // eslint-disable-next-line vue/no-dupe-keys

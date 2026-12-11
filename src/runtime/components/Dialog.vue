@@ -90,7 +90,7 @@ export interface DialogSlots<P = unknown> {
 </script>
 
 <script setup lang="ts" generic="P = unknown">
-import { Comment, Fragment, Text, computed } from 'vue'
+import { computed } from 'vue'
 import { dialog } from '@ui-sdk/core/dialog'
 import { Dialog as DialogRoot, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle as Title, DialogDescription as Description, DialogClose, createDialogController } from '@ui-sdk/vue/dialog'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
@@ -98,7 +98,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
-import { Slot } from '../utils/primitive'
+import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 
@@ -136,10 +136,6 @@ function close(returnValue?: unknown) {
 }
 
 // A part binds to the element its slot renders, a bare text gets the part's own button
-function hasElement(nodes: VNode[] | undefined): boolean {
-  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
-}
-
 // Functions and not computeds: slots aren't reactive in production, so they read them on each render
 const hasTitle = () => !!(props.title || slots.title)
 const hasDescription = () => !!(props.description || slots.description)

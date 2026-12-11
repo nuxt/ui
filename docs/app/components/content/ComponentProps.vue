@@ -52,7 +52,9 @@ const metaProps: ComputedRef<ComponentMeta['props']> = computed(() => {
 
   return meta.value.meta.props.filter((prop) => {
     return !props.ignore?.includes(prop.name)
-  }).map((prop) => {
+  }).map((metaProp) => {
+    // A copy, the meta is shared with the payload: changing it on the server would hand the client a different default
+    const prop = { ...metaProp }
     if (prop.default) {
       prop.default = prop.default.replace(' as never', '').replace(/^"(.*)"$/, '\'$1\'')
     } else {

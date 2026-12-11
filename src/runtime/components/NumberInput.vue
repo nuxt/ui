@@ -89,7 +89,7 @@ export interface NumberInputSlots {
 </script>
 
 <script setup lang="ts" generic="T extends NumberInputValue = NumberInputValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>">
-import { Comment, Fragment, Text, onMounted, onScopeDispose, computed, useTemplateRef, toRef } from 'vue'
+import { onMounted, onScopeDispose, computed, useTemplateRef, toRef } from 'vue'
 import { NumberInput as NumberInputRoot, NumberInputGroup, NumberInputControl, NumberInputDecrement, NumberInputIncrement, createNumberInputController } from '@ui-sdk/vue/number-input'
 import { createReusableTemplate } from '@vueuse/core'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -98,7 +98,7 @@ import { useFieldGroup } from '../composables/useFieldGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { isFieldClick } from '../utils/field'
-import { Slot } from '../utils/primitive'
+import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 
@@ -161,10 +161,6 @@ const steps = computed(() => ({
   increment: { part: NumberInputIncrement, icon: incrementIcon.value, label: t('numberInput.increment'), disabled: props.incrementDisabled, button: props.increment },
   decrement: { part: NumberInputDecrement, icon: decrementIcon.value, label: t('numberInput.decrement'), disabled: props.decrementDisabled, button: props.decrement }
 }))
-
-function hasElement(nodes: VNode[] | undefined): boolean {
-  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
-}
 
 type Step = 'increment' | 'decrement'
 

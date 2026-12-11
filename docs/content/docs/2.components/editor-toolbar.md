@@ -3,6 +3,9 @@ title: EditorToolbar
 description: A customizable toolbar for editor actions that can be displayed as fixed, bubble, or floating menu.
 category: editor
 links:
+  - label: Toolbar
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/toolbar
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/EditorToolbar.vue

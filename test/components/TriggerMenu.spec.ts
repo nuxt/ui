@@ -175,6 +175,12 @@ describe('TriggerMenu', () => {
       expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
     })
 
+    test('highlight', async () => {
+      const { wrapper } = await mountOpen()
+      await vi.waitFor(() => expect(wrapper.emitted('highlight')?.at(-1)?.[0]).toBe('benjamin'))
+      expect(wrapper.emitted('highlight')!.at(-1)![1]).toMatchObject({ index: 0 })
+    })
+
     test('canceled openChange keeps it closed', async () => {
       const controller = createTriggerMenuController()
       const wrapper = mount(TriggerMenu, { attachTo: document.body, props: { triggers, controller, onOpenChange: (_open: boolean, details: any) => details.cancel() } })

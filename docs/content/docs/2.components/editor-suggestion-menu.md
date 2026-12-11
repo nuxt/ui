@@ -3,6 +3,9 @@ title: EditorSuggestionMenu
 description: A command menu that displays formatting and action suggestions when typing the / character in the editor.
 category: editor
 links:
+  - label: TriggerMenu
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/trigger-menu
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/EditorSuggestionMenu.vue

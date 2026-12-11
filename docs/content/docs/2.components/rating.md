@@ -87,6 +87,20 @@ props:
 ---
 ::
 
+### Preview On Hover
+
+The stars preview the score under the pointer as it moves over them. Use the `preview-on-hover` prop to turn this off and keep showing the score. Touch has no preview, a tap picks the score at once.
+
+::component-code
+---
+ignore:
+  - defaultValue
+props:
+  previewOnHover: false
+  defaultValue: 3
+---
+::
+
 ### Loop
 
 Use the `loop` prop to let the arrow keys wrap from the last star to the first.

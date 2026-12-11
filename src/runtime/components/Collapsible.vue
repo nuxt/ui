@@ -35,13 +35,13 @@ export interface CollapsibleSlots {
 </script>
 
 <script setup lang="ts">
-import { Comment, Fragment, Text, computed } from 'vue'
+import { computed } from 'vue'
 import { collapsible } from '@ui-sdk/core/collapsible'
 import { Collapsible as Root, CollapsibleTrigger, CollapsiblePanel as Panel, createCollapsibleController } from '@ui-sdk/vue/collapsible'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { usePartsAs } from '../utils/parts'
-import { Slot } from '../utils/primitive'
+import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 
 const _props = defineProps<CollapsibleProps>()
@@ -62,10 +62,6 @@ const controller = props.controller ?? createCollapsibleController()
 const { root: CollapsibleRoot, panel: CollapsiblePanel } = usePartsAs(collapsible, () => props.as, { root: ['div', Root], panel: ['div', Panel] })
 
 // The trigger binds to the element its slot renders, a bare text gets the part's own button
-function hasElement(nodes: VNode[] | undefined): boolean {
-  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
-}
-
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 

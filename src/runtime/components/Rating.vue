@@ -78,7 +78,7 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as Rating['AppConfig']
 const overrides = useComponentOverrides((ui: Rating['AppConfig']['ui']) => ui.rating)
 
-const rootProps = useForwardProps(props, ['defaultValue', 'max', 'step', 'deselectable', 'readOnly', 'required', 'form', 'loop', 'debug'])
+const rootProps = useForwardProps(props, ['defaultValue', 'max', 'step', 'deselectable', 'previewOnHover', 'readOnly', 'required', 'form', 'loop', 'debug'])
 
 const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, disabled: formFieldDisabled } = useFormField<RatingProps>(_props)
 

@@ -251,8 +251,8 @@ export type MenuSlots<T extends readonly MenuItem<any>[] = MenuItem<any>[], P = 
 </script>
 
 <script setup lang="ts" generic="T extends readonly MenuItem<any>[], P = unknown">
-import { Comment, Fragment, Text, computed, mergeProps, toRef } from 'vue'
-import { Menu as MenuRoot, MenuTrigger, MenuContextTrigger, MenuContent, MenuItem as MenuItemPart, MenuItemIcon, MenuCheckboxItem as MenuCheckboxItemPart, MenuRadioGroup as MenuRadioGroupPart, MenuRadioItem as MenuRadioItemPart, MenuItemIndicator, MenuShortcut, MenuGroup as MenuGroupPart, MenuGroupLabel, MenuSeparator as MenuSeparatorPart, MenuSub, MenuSubTrigger, MenuSubContent } from '@ui-sdk/vue/menu'
+import { computed, mergeProps, toRef } from 'vue'
+import { Menu as MenuRoot, MenuTrigger, MenuContextTrigger, MenuContent, MenuItem as MenuItemPart, MenuItemIcon, MenuCheckboxItem as MenuCheckboxItemPart, MenuRadioGroup as MenuRadioGroupPart, MenuRadioItem as MenuRadioItemPart, MenuItemIndicator, MenuShortcut, MenuGroup as MenuGroupPart, MenuGroupLabel, MenuSeparator as MenuSeparatorPart, MenuSub, MenuSubTrigger, MenuSubContent, MenuArrow } from '@ui-sdk/vue/menu'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
@@ -262,7 +262,7 @@ import { useLocale } from '../composables/useLocale'
 import { pick } from '../utils'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { pickLinkProps } from '../utils/link'
-import { Slot } from '../utils/primitive'
+import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
@@ -354,10 +354,6 @@ function onOpenChange(open: boolean, details: ChangeDetails<MenuOpenChangeReason
 }
 
 // A part binds to the element its slot renders, a bare text gets the part's own element
-function hasElement(nodes: VNode[] | undefined): boolean {
-  return (nodes ?? []).some(node => node.type === Fragment ? hasElement(node.children as VNode[]) : node.type !== Comment && node.type !== Text)
-}
-
 // UI SDK's `mod+shift+n` as the keys `UKbd` draws. Its `mod` is our `meta`.
 function kbds(shortcut: string) {
   return shortcut.split('+').map(key => key === 'mod' ? 'meta' : key)
@@ -593,7 +589,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
 
     <MenuContentOf v-slot="{ state }" data-slot="menu-content" v-bind="!slots.default && !slots.context ? { ...$attrs, ...contentProps } : contentProps" :class="ui.content({ class: [!slots.default && !slots.context && props.class, props.ui?.content] })">
       <FieldGroupReset>
-        <div v-if="!!props.arrow" aria-hidden="true" data-slot="menu-arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+        <MenuArrow v-if="!!props.arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
 
         <slot name="content-top" :sub="false" :payload="state.payload" />
 
