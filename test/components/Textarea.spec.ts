@@ -125,6 +125,25 @@ describe('Textarea', () => {
       expect(details.reason).toBe('input-change')
     })
 
+    test('a form reset returns to defaultValue', async () => {
+      const wrapper = mount({
+        components: { UTextarea: Textarea },
+        data: () => ({ value: 'ada' }),
+        template: '<form><UTextarea v-model="value" default-value="ada" /></form>'
+      }, { attachTo: document.body })
+
+      await wrapper.find('textarea').setValue('bob')
+      expect(wrapper.vm.value).toBe('bob')
+
+      // UI SDK answers a reset once the browser has put the defaults back
+      ;(wrapper.element as HTMLFormElement).reset()
+      await new Promise(resolve => setTimeout(resolve))
+      await flushPromises()
+      expect(wrapper.vm.value).toBe('ada')
+      expect(wrapper.find('textarea').element.value).toBe('ada')
+      wrapper.unmount()
+    })
+
     test('submits on Enter with submitShortcut', async () => {
       const onSubmit = vi.fn()
       const wrapper = mount(Textarea, { props: { submitShortcut: 'enter', modelValue: 'bob', onSubmit } })

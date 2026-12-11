@@ -17,9 +17,7 @@ function hover(element: Element) {
   element.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }))
 }
 
-// Skipped in the Nuxt project until a UI SDK release has #1890 (`elementOf`): ULink has a fragment root there
-// (NuxtLink in `custom` mode), so on 0.1.0-beta.24 the trigger part binds to a text node and every test after it times out.
-describe.skipIf('__NUXT_VITEST_ENVIRONMENT__' in globalThis)('HoverCard', () => {
+describe('HoverCard', () => {
   const props = { open: true }
 
   renderEach(HoverCard, [

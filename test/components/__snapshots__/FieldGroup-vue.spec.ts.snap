@@ -26,7 +26,7 @@ exports[`FieldGroup > renders orientation vertical with select and select menu i
     <!--v-if-->
     <!---->
   </div>
-  <!----><textarea data-slot="select-form-input" id="ui-sdk-v-1-form-input" name="select" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>
+  <!----><textarea data-slot="select-form-input" id="ui-sdk-v-1-form-input" name="select" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>
   <!---->
   <!---->
   <div data-slot="select" class="group/select-root relative inline-flex rounded-md first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-b-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-t-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1 [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))]"><button id="ui-sdk-v-2-trigger" class="group group/select relative flex-1 min-w-0 inline-flex items-center rounded-[inherit] text-strong px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) transition-colors bg-default hover:bg-soft disabled:bg-default ring ring-inset ring-strong outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)]" data-slot="select-trigger" role="combobox" type="button" aria-haspopup="listbox" aria-expanded="false" data-placeholder="" data-closed="">
@@ -36,7 +36,7 @@ exports[`FieldGroup > renders orientation vertical with select and select menu i
     <!--v-if-->
     <!---->
   </div>
-  <!----><textarea data-slot="select-form-input" id="ui-sdk-v-2-form-input" name="select-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>
+  <!----><textarea data-slot="select-form-input" id="ui-sdk-v-2-form-input" name="select-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>
 </div>"
 `;
 
@@ -70,7 +70,7 @@ exports[`FieldGroup > renders with select and select menu in default slot correc
     <!--v-if-->
     <!---->
   </div>
-  <!----><textarea data-slot="select-form-input" id="ui-sdk-v-1-form-input" name="select" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>
+  <!----><textarea data-slot="select-form-input" id="ui-sdk-v-1-form-input" name="select" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>
   <!---->
   <!---->
   <div data-slot="select" class="group/select-root relative inline-flex rounded-md first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-e-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-s-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1 [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))]"><button id="ui-sdk-v-2-trigger" class="group group/select relative flex-1 min-w-0 inline-flex items-center rounded-[inherit] text-strong px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) transition-colors bg-default hover:bg-soft disabled:bg-default ring ring-inset ring-strong outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)]" data-slot="select-trigger" role="combobox" type="button" aria-haspopup="listbox" aria-expanded="false" data-placeholder="" data-closed="">
@@ -80,7 +80,7 @@ exports[`FieldGroup > renders with select and select menu in default slot correc
     <!--v-if-->
     <!---->
   </div>
-  <!----><textarea data-slot="select-form-input" id="ui-sdk-v-2-form-input" name="select-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>
+  <!----><textarea data-slot="select-form-input" id="ui-sdk-v-2-form-input" name="select-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>
 </div>"
 `;
 

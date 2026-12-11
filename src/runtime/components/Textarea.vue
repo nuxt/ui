@@ -240,6 +240,7 @@ defineExpose({
       <TextareaRoot
         ref="textareaRef"
         :value="text"
+        :default-value="toText(props.defaultValue)"
         :rows="props.rows"
         :placeholder="props.placeholder"
         :read-only="props.readOnly"

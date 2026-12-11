@@ -31,9 +31,7 @@ describe('Carousel', () => {
 
   // First in the file and unmounted after: `useLocale` is shared on the client, so a
   // mounted component from an earlier test would keep serving its `en` context.
-  // Skipped until UI SDK lets an author's `aria-roledescription` win over the part's English one
-  // (local branch `fix/author-roledescription` in vercel-labs/ui).
-  it.skip.each([
+  it.each([
     ['without dots', { arrows: true }],
     ['with dots', { arrows: true, dots: true }]
   ])('translates every label %s', async (_, extraProps) => {

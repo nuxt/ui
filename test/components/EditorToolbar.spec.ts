@@ -218,9 +218,7 @@ describe('EditorToolbar', () => {
       expect(buttons[3]!.attributes('aria-label')).toBeUndefined()
     })
 
-    // Skipped until a UI SDK release has #1890 (`elementOf`): a menu trigger that renders a UTooltip
-    // has a fragment root, and on 0.1.0-beta.24 the part binds to a text node.
-    it.skip('names menu triggers from their tooltip', async () => {
+    it('names menu triggers from their tooltip', async () => {
       const wrapper = await mountSuspended(EditorToolbar, {
         props: {
           editor: { registerPlugin: vi.fn() } as unknown as Editor,

@@ -24,7 +24,7 @@ exports[`Tooltip > renders with content slot correctly 1`] = `
 `;
 
 exports[`Tooltip > renders with default slot correctly 1`] = `
-"<span data-slot="tooltip-trigger" type="button" aria-describedby="ui-sdk-v-0-content">Default slot</span>
+"<span data-slot="tooltip-trigger" aria-describedby="ui-sdk-v-0-content">Default slot</span>
 <div class="flex items-center gap-1 bg-overlay text-strong shadow-sm rounded-sm ring ring-default h-6 px-2.5 py-1 text-xs select-none origin-(--transform-origin) pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 data-instant:transition-none motion-reduce:transition-none" data-slot="tooltip-content" role="tooltip" id="ui-sdk-v-0-content" data-open=""><span data-slot="tooltip-text" class="truncate">Tooltip</span>
   <!--v-if-->
   <!--v-if-->

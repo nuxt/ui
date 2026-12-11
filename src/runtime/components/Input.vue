@@ -153,8 +153,8 @@ const ui = computed(() => tv(theme, overrides.value)({
   fieldGroup: orientation.value
 }))
 
-// The clear button sits in the trailing, which is there while it shows. Read from our own text and
-// props, not the group's state: an input whose props read that state can't be emptied by typing
+// The clear button sits in the trailing, which is there while it shows. Read from our own text and props, not
+// the group's state: the group only finds its input once mounted, so its state is empty on the server and on the first render
 function hasTrailing() {
   return isTrailing.value || !!slots.trailing || (!!props.clear && text.value !== '' && !disabled.value && !props.readOnly)
 }
@@ -263,6 +263,7 @@ defineExpose({
       <InputRoot
         ref="inputRef"
         :value="text"
+        :default-value="toText(props.defaultValue)"
         :type="props.type"
         :placeholder="props.placeholder"
         :read-only="props.readOnly"

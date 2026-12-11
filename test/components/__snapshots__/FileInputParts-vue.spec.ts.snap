@@ -8,6 +8,6 @@ exports[`FileInput parts > renders the DOM the app arranges 1`] = `
         <!--v-if-->
         <!--v-if-->
       </button></div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;

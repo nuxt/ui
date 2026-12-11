@@ -121,6 +121,25 @@ describe('Input', () => {
       expect(details.reason).toBe('input-change')
     })
 
+    test('a form reset returns to defaultValue', async () => {
+      const wrapper = mount({
+        components: { UInput: Input },
+        data: () => ({ value: 'ada' }),
+        template: '<form><UInput v-model="value" default-value="ada" /></form>'
+      }, { attachTo: document.body })
+
+      await wrapper.find('input').setValue('bob')
+      expect(wrapper.vm.value).toBe('bob')
+
+      // UI SDK answers a reset once the browser has put the defaults back
+      ;(wrapper.element as HTMLFormElement).reset()
+      await new Promise(resolve => setTimeout(resolve))
+      await flushPromises()
+      expect(wrapper.vm.value).toBe('ada')
+      expect(wrapper.find('input').element.value).toBe('ada')
+      wrapper.unmount()
+    })
+
     test('keeps the text as typed with .number', async () => {
       const wrapper = mount(Input, { props: { modelModifiers: { number: true } } })
       const input = wrapper.find('input')

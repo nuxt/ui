@@ -73,8 +73,8 @@ catalog:
   "@tiptap/suggestion": ^3.33.0
   "@tiptap/vue-3": ^3.33.0
   "@types/sortablejs": ^1.15.9
-  "@ui-sdk/core": 0.1.0-beta.24
-  "@ui-sdk/vue": 0.1.0-beta.24
+  "@ui-sdk/core": 0.1.0-beta.25
+  "@ui-sdk/vue": 0.1.0-beta.25
   "@unhead/vue": ^3.5.4
   "@vercel/analytics": ^2.0.1
   "@vercel/speed-insights": ^2.1.1
@@ -181,5 +181,5 @@ minimumReleaseAgeExclude:
   - "@comark/vue@0.9.1"
   - comark@0.9.1
   - "@nuxtjs/mdc@0.23.3"
-  - "@ui-sdk/core@0.1.0-beta.24"
-  - "@ui-sdk/vue@0.1.0-beta.24"
+  - "@ui-sdk/core@0.1.0-beta.25"
+  - "@ui-sdk/vue@0.1.0-beta.25"

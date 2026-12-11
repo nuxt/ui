@@ -83,7 +83,6 @@ import { ToggleGroup as ToggleGroupRoot, Toggle, createToggleGroupController } f
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { fieldGroupInjectionKey, useFieldGroup } from '../composables/useFieldGroup'
-import { useFieldControl } from '@ui-sdk/vue/field'
 import { useFormField } from '../composables/useFormField'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -108,9 +107,6 @@ const rootProps = useForwardProps(props, ['multiple', 'deselectable', 'orientati
 
 const { size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, emitFormChange, emitFormInput } = useFormField<ToggleGroupProps<T>>(_props)
 const groupId = _props.id ?? useId()
-// UI SDK's ToggleGroup doesn't join a Field: the field labels, describes and invalidates the group through its control attributes
-const fieldControl = useFieldControl()
-
 const { size: fieldGroupSize } = useFieldGroup<ToggleGroupProps<T>>(_props)
 
 // The caller's controller or our own, exposed to press toggles from a template ref
@@ -171,7 +167,7 @@ defineExpose({
 
 <template>
   <ToggleGroupRoot
-    v-bind="{ ...rootProps, ...$attrs, ...(fieldControl ? omit(fieldControl.props({ id: groupId }), ['data-slot']) : { id: groupId }) }"
+    v-bind="{ ...rootProps, ...$attrs, id: groupId }"
     :value="props.modelValue"
     :default-value="props.defaultValue"
     :disabled="disabled"

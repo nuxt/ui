@@ -160,9 +160,7 @@ describe('useLocale', () => {
     expect(wrapper.get('[data-slot="calendar-weekday"]').attributes('aria-label')).toBe('lundi')
   })
 
-  // Skipped until UI SDK lets an author's `aria-roledescription` win over the part's English one
-  // (local branch `fix/author-roledescription` in vercel-labs/ui).
-  it.skip('describes Carousel and its slides in the App locale', async () => {
+  it('describes Carousel and its slides in the App locale', async () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UCarousel, { items: [1, 2] }, { default: ({ item }: { item: number }) => h('span', item) }))
 
     expect(wrapper.get('[data-slot="carousel"]').attributes('aria-roledescription')).toBe('carrousel')

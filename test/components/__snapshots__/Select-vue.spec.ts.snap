@@ -31,7 +31,7 @@ exports[`Select > renders with ariaLabel correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with arrow correctly 1`] = `
@@ -65,7 +65,7 @@ exports[`Select > renders with arrow correctly 1`] = `
     <div class="size-2.5 rotate-45 bg-overlay border-default data-[side=bottom]:top-0 data-[side=bottom]:-translate-y-1/2 data-[side=bottom]:border-s data-[side=bottom]:border-t data-[side=top]:bottom-0 data-[side=top]:translate-y-1/2 data-[side=top]:border-e data-[side=top]:border-b data-[side=left]:right-0 data-[side=left]:translate-x-1/2 data-[side=left]:border-e data-[side=left]:border-t data-[side=right]:left-0 data-[side=right]:-translate-x-1/2 data-[side=right]:border-s data-[side=right]:border-b" data-slot="select-arrow" aria-hidden="true" data-open=""></div>
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with avatar and leadingIcon correctly 1`] = `
@@ -75,7 +75,7 @@ exports[`Select > renders with avatar and leadingIcon correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with avatar and trailingIcon correctly 1`] = `
@@ -86,7 +86,7 @@ exports[`Select > renders with avatar and trailingIcon correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with avatar correctly 1`] = `
@@ -97,7 +97,7 @@ exports[`Select > renders with avatar correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with class correctly 1`] = `
@@ -131,7 +131,7 @@ exports[`Select > renders with class correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with clear and clearIcon correctly 1`] = `
@@ -167,7 +167,7 @@ exports[`Select > renders with clear and clearIcon correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with clear and no value correctly 1`] = `
@@ -201,7 +201,7 @@ exports[`Select > renders with clear and no value correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with clear correctly 1`] = `
@@ -237,7 +237,7 @@ exports[`Select > renders with clear correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with clear keepMounted and no value correctly 1`] = `
@@ -273,7 +273,7 @@ exports[`Select > renders with clear keepMounted and no value correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with content correctly 1`] = `
@@ -307,7 +307,7 @@ exports[`Select > renders with content correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with content-bottom slot correctly 1`] = `
@@ -341,7 +341,7 @@ exports[`Select > renders with content-bottom slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with content-top slot correctly 1`] = `
@@ -375,7 +375,7 @@ exports[`Select > renders with content-top slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with default slot correctly 1`] = `
@@ -409,7 +409,7 @@ exports[`Select > renders with default slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with defaultValue correctly 1`] = `
@@ -443,7 +443,7 @@ exports[`Select > renders with defaultValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with disabled correctly 1`] = `
@@ -477,7 +477,7 @@ exports[`Select > renders with disabled correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with disabled item correctly 1`] = `
@@ -500,7 +500,7 @@ exports[`Select > renders with disabled item correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with empty slot correctly 1`] = `
@@ -519,7 +519,7 @@ exports[`Select > renders with empty slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with emptyItems correctly 1`] = `
@@ -544,7 +544,7 @@ exports[`Select > renders with emptyItems correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with filter false correctly 1`] = `
@@ -580,7 +580,7 @@ exports[`Select > renders with filter false correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with groups and separators correctly 1`] = `
@@ -623,7 +623,7 @@ exports[`Select > renders with groups and separators correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with icon correctly 1`] = `
@@ -633,7 +633,7 @@ exports[`Select > renders with icon correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with id correctly 1`] = `
@@ -667,7 +667,7 @@ exports[`Select > renders with id correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with input correctly 1`] = `
@@ -703,7 +703,7 @@ exports[`Select > renders with input correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with input icon correctly 1`] = `
@@ -737,7 +737,7 @@ exports[`Select > renders with input icon correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with input placeholder correctly 1`] = `
@@ -773,7 +773,7 @@ exports[`Select > renders with input placeholder correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with item mirror correctly 1`] = `
@@ -795,7 +795,7 @@ exports[`Select > renders with item mirror correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with item slot correctly 1`] = `
@@ -819,7 +819,7 @@ exports[`Select > renders with item slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with item-description slot correctly 1`] = `
@@ -843,7 +843,7 @@ exports[`Select > renders with item-description slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with item-label slot correctly 1`] = `
@@ -877,7 +877,7 @@ exports[`Select > renders with item-label slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with item-leading slot correctly 1`] = `
@@ -911,7 +911,7 @@ exports[`Select > renders with item-leading slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with item-trailing slot correctly 1`] = `
@@ -945,7 +945,7 @@ exports[`Select > renders with item-trailing slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with itemToValue correctly 1`] = `
@@ -968,7 +968,7 @@ exports[`Select > renders with itemToValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="1"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="1"></textarea>"
 `;
 
 exports[`Select > renders with items correctly 1`] = `
@@ -1002,7 +1002,7 @@ exports[`Select > renders with items correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with items with avatar and chip correctly 1`] = `
@@ -1029,7 +1029,7 @@ exports[`Select > renders with items with avatar and chip correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with items with description correctly 1`] = `
@@ -1053,7 +1053,7 @@ exports[`Select > renders with items with description correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with leading and icon correctly 1`] = `
@@ -1063,7 +1063,7 @@ exports[`Select > renders with leading and icon correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with leading slot correctly 1`] = `
@@ -1096,7 +1096,7 @@ exports[`Select > renders with leading slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with leadingIcon correctly 1`] = `
@@ -1106,7 +1106,7 @@ exports[`Select > renders with leadingIcon correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with loading and avatar correctly 1`] = `
@@ -1116,7 +1116,7 @@ exports[`Select > renders with loading and avatar correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with loading correctly 1`] = `
@@ -1126,7 +1126,7 @@ exports[`Select > renders with loading correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with loading trailing correctly 1`] = `
@@ -1137,7 +1137,7 @@ exports[`Select > renders with loading trailing correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with loadingIcon correctly 1`] = `
@@ -1147,7 +1147,7 @@ exports[`Select > renders with loadingIcon correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with maxLabels and getMoreLabel correctly 1`] = `
@@ -1181,7 +1181,7 @@ exports[`Select > renders with maxLabels and getMoreLabel correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo,done"></textarea>
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo,done"></textarea>
 <input data-slot="select-value-input" type="hidden" value="backlog">
 <input data-slot="select-value-input" type="hidden" value="todo">
 <input data-slot="select-value-input" type="hidden" value="done">"
@@ -1218,7 +1218,7 @@ exports[`Select > renders with modelValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with multiple and modelValue correctly 1`] = `
@@ -1252,7 +1252,7 @@ exports[`Select > renders with multiple and modelValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
 <input data-slot="select-value-input" type="hidden" value="backlog">
 <input data-slot="select-value-input" type="hidden" value="todo">"
 `;
@@ -1288,7 +1288,7 @@ exports[`Select > renders with multiple correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with name and multiple correctly 1`] = `
@@ -1322,7 +1322,7 @@ exports[`Select > renders with name and multiple correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
 <input data-slot="select-value-input" type="hidden" name="name" value="backlog">
 <input data-slot="select-value-input" type="hidden" name="name" value="todo">"
 `;
@@ -1358,7 +1358,7 @@ exports[`Select > renders with name correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" name="name" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" name="name" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant ghost correctly 1`] = `
@@ -1369,7 +1369,7 @@ exports[`Select > renders with neutral variant ghost correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant ghost highlight correctly 1`] = `
@@ -1380,7 +1380,7 @@ exports[`Select > renders with neutral variant ghost highlight correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant none correctly 1`] = `
@@ -1391,7 +1391,7 @@ exports[`Select > renders with neutral variant none correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant none highlight correctly 1`] = `
@@ -1402,7 +1402,7 @@ exports[`Select > renders with neutral variant none highlight correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant outline correctly 1`] = `
@@ -1413,7 +1413,7 @@ exports[`Select > renders with neutral variant outline correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant outline highlight correctly 1`] = `
@@ -1424,7 +1424,7 @@ exports[`Select > renders with neutral variant outline highlight correctly 1`] =
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant soft correctly 1`] = `
@@ -1435,7 +1435,7 @@ exports[`Select > renders with neutral variant soft correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant soft highlight correctly 1`] = `
@@ -1446,7 +1446,7 @@ exports[`Select > renders with neutral variant soft highlight correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant subtle correctly 1`] = `
@@ -1457,7 +1457,7 @@ exports[`Select > renders with neutral variant subtle correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with neutral variant subtle highlight correctly 1`] = `
@@ -1468,7 +1468,7 @@ exports[`Select > renders with neutral variant subtle highlight correctly 1`] = 
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with placeholder correctly 1`] = `
@@ -1502,7 +1502,7 @@ exports[`Select > renders with placeholder correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant ghost correctly 1`] = `
@@ -1513,7 +1513,7 @@ exports[`Select > renders with primary variant ghost correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant ghost highlight correctly 1`] = `
@@ -1524,7 +1524,7 @@ exports[`Select > renders with primary variant ghost highlight correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant none correctly 1`] = `
@@ -1535,7 +1535,7 @@ exports[`Select > renders with primary variant none correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant none highlight correctly 1`] = `
@@ -1546,7 +1546,7 @@ exports[`Select > renders with primary variant none highlight correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant outline correctly 1`] = `
@@ -1557,7 +1557,7 @@ exports[`Select > renders with primary variant outline correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant outline highlight correctly 1`] = `
@@ -1568,7 +1568,7 @@ exports[`Select > renders with primary variant outline highlight correctly 1`] =
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant soft correctly 1`] = `
@@ -1579,7 +1579,7 @@ exports[`Select > renders with primary variant soft correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant soft highlight correctly 1`] = `
@@ -1590,7 +1590,7 @@ exports[`Select > renders with primary variant soft highlight correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant subtle correctly 1`] = `
@@ -1601,7 +1601,7 @@ exports[`Select > renders with primary variant subtle correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with primary variant subtle highlight correctly 1`] = `
@@ -1612,7 +1612,7 @@ exports[`Select > renders with primary variant subtle highlight correctly 1`] = 
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with query and no match correctly 1`] = `
@@ -1631,7 +1631,7 @@ exports[`Select > renders with query and no match correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with query correctly 1`] = `
@@ -1658,7 +1658,7 @@ exports[`Select > renders with query correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with readOnly correctly 1`] = `
@@ -1692,7 +1692,7 @@ exports[`Select > renders with readOnly correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with required correctly 1`] = `
@@ -1726,7 +1726,7 @@ exports[`Select > renders with required correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" required="" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with select-all slot correctly 1`] = `
@@ -1761,7 +1761,7 @@ exports[`Select > renders with select-all slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with selectAll correctly 1`] = `
@@ -1796,7 +1796,7 @@ exports[`Select > renders with selectAll correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
 <input data-slot="select-value-input" type="hidden" value="backlog">"
 `;
 
@@ -1829,7 +1829,7 @@ exports[`Select > renders with selectAll in a group correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with selectAll label correctly 1`] = `
@@ -1864,7 +1864,7 @@ exports[`Select > renders with selectAll label correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with selectedIcon correctly 1`] = `
@@ -1898,7 +1898,7 @@ exports[`Select > renders with selectedIcon correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with size lg correctly 1`] = `
@@ -1936,7 +1936,7 @@ exports[`Select > renders with size lg correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with size md correctly 1`] = `
@@ -1974,7 +1974,7 @@ exports[`Select > renders with size md correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with size sm correctly 1`] = `
@@ -2012,7 +2012,7 @@ exports[`Select > renders with size sm correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with size xl correctly 1`] = `
@@ -2050,7 +2050,7 @@ exports[`Select > renders with size xl correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with size xs correctly 1`] = `
@@ -2088,7 +2088,7 @@ exports[`Select > renders with size xs correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with status slot correctly 1`] = `
@@ -2122,7 +2122,7 @@ exports[`Select > renders with status slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with string items correctly 1`] = `
@@ -2149,7 +2149,7 @@ exports[`Select > renders with string items correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with trailing and icon correctly 1`] = `
@@ -2160,7 +2160,7 @@ exports[`Select > renders with trailing and icon correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with trailing slot correctly 1`] = `
@@ -2194,7 +2194,7 @@ exports[`Select > renders with trailing slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with trailingIcon correctly 1`] = `
@@ -2205,7 +2205,7 @@ exports[`Select > renders with trailingIcon correctly 1`] = `
   <!--v-if-->
   <!---->
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with ui correctly 1`] = `
@@ -2239,7 +2239,7 @@ exports[`Select > renders with ui correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Select > renders with valueIcon correctly 1`] = `
@@ -2272,7 +2272,7 @@ exports[`Select > renders with valueIcon correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Select > renders with virtualFocus correctly 1`] = `
@@ -2306,5 +2306,5 @@ exports[`Select > renders with virtualFocus correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="select-form-input" id="ui-sdk-v-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;

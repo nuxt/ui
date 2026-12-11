@@ -1032,9 +1032,7 @@ describe('Combobox', () => {
       expect(wrapper.find('label').attributes('for')).toBe(field.attributes('id'))
     })
 
-    // UI SDK's Field takes the combobox's hidden form textarea for its control: `textarea` in `controlSelector` keeps
-    // `[aria-hidden]` ones (`core/src/foundation/forms/control.ts:7`), and a trigger without the input isn't a control it finds
-    test.skip('with inputInContent, the trigger is named by the Field label', async () => {
+    test('with inputInContent, the trigger is named by the Field label', async () => {
       const wrapper = await renderForm({
         slotVars: {
           items: ['Option 1', 'Option 2']
@@ -1046,9 +1044,11 @@ describe('Combobox', () => {
         `
       })
 
+      // The label names the trigger with the value it shows, and a press on it focuses the trigger through UI SDK, without `for`
       const trigger = wrapper.find('[data-slot="combobox-trigger"]')
-      expect(wrapper.find('label').attributes('for')).toBe(trigger.attributes('id'))
-      expect(wrapper.find(`[id="${trigger.attributes('aria-labelledby')}"]`).text()).toBe('Label')
+      const label = wrapper.find('label')
+      expect(trigger.attributes('aria-labelledby')).toBe(`${label.attributes('id')} ${trigger.attributes('id')}`)
+      expect(label.text()).toBe('Label')
     })
   })
 

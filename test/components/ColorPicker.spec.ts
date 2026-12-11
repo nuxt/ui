@@ -77,6 +77,9 @@ describe('ColorPicker', () => {
 
       expect(wrapper.emitted('update:modelValue')).toHaveLength(1)
       expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'step-key' })
+      // A held key commits once, when it comes up
+      expect(wrapper.emitted('valueCommit')).toBeUndefined()
+      await thumb.trigger('keyup', { key: 'ArrowUp' })
       expect(wrapper.emitted('valueCommit')?.[0]?.[1]).toMatchObject({ reason: 'step-key' })
       expect(wrapper.emitted('change')).toMatchObject([[{ type: 'change' }]])
       wrapper.unmount()

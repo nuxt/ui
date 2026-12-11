@@ -300,13 +300,15 @@ function isApplied(key: string) {
     :ui="{ content: 'w-52 min-w-36 max-h-98', groupLabel: 'text-xs' }"
     @open-change="keepPanelsOpen"
   >
-    <UButton
-      :icon="triggerIcon"
-      color="neutral"
-      variant="ghost"
-      :ui="{ leadingIcon: 'text-primary' }"
-      :aria-label="view.name"
-    />
+    <UTooltip :text="view.name">
+      <UButton
+        :icon="triggerIcon"
+        color="neutral"
+        variant="ghost"
+        :ui="{ leadingIcon: 'text-primary' }"
+        :aria-label="view.name"
+      />
+    </UTooltip>
 
     <template #setting-trailing="{ item }">
       <span class="flex items-center gap-1.5 min-w-0" :class="asRow(item).dirty ? 'text-primary' : 'text-muted'">
