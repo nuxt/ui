@@ -44,10 +44,6 @@ function logLoadError(error: unknown): undefined {
   console.error('[@nuxt/ui] Failed to load the colors palette:', error)
 }
 
-function removeTemporaryColorsStyle() {
-  document.querySelector('[data-nuxt-ui-colors]')?.remove()
-}
-
 export default defineNuxtPlugin(async () => {
   const appConfig = useAppConfig()
   const nuxtApp = useNuxtApp()
@@ -90,11 +86,16 @@ export default defineNuxtPlugin(async () => {
   })
 
   // Head
+  const meta = import.meta.client && !nuxtApp.payload.serverRendered
+    ? document.querySelector<HTMLMetaElement>('meta[property="csp-nonce"]')
+    : undefined
+  const metaNonce = meta?.nonce || meta?.getAttribute('nonce') || undefined
   const headData: UseHeadInput = {
     style: [{
-      innerHTML: root,
+      textContent: root,
       tagPriority: 'critical',
-      id: 'nuxt-ui-colors'
+      id: 'nuxt-ui-colors',
+      ...(metaNonce && { nonce: metaNonce })
     }]
   }
 
@@ -104,12 +105,13 @@ export default defineNuxtPlugin(async () => {
 
     style.textContent = root.value
     style.setAttribute('data-nuxt-ui-colors', '')
+    if (metaNonce) style.setAttribute('nonce', metaNonce)
     document.head.appendChild(style)
 
     // `hookOnce` is only available on unhead v2's `Hookable`. In v3 `hooks` is a `HookableCore`
     // that exposes `hook` only, so self-unhook to keep the once semantics across both versions.
     const unhook = head.hooks?.hook('dom:rendered', () => {
-      removeTemporaryColorsStyle()
+      style.remove()
       unhook?.()
     })
   }

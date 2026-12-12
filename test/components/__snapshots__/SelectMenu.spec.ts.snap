@@ -1236,7 +1236,7 @@ exports[`SelectMenu > renders with name correctly 1`] = `
 `;
 
 exports[`SelectMenu > renders with neutral variant ghost correctly 1`] = `
-"<button type="button" tabindex="0" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" data-state="open" aria-disabled="false" dir="ltr" style="pointer-events: auto;" id="select-menu-v-0-0" data-slot="base" class="relative group rounded-md inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-inverted/25 focus-visible:outline-3 pe-9 md:text-sm" role="combobox">
+"<button type="button" tabindex="0" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" data-state="open" aria-disabled="false" dir="ltr" style="pointer-events: auto;" id="select-menu-v-0-0" data-slot="base" class="relative group rounded-md inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent outline-inverted/25 focus-visible:outline-3 pe-9 md:text-sm" role="combobox">
   <!--v-if--><span data-slot="placeholder" class="truncate text-dimmed">&nbsp;</span><span data-slot="trailing" class="absolute inset-y-0 end-0 flex items-center pe-2.5"><span class="iconify i-lucide:chevron-down shrink-0 text-dimmed size-5" aria-hidden="true" data-slot="trailingIcon"></span></span>
 </button>
 <!--teleport start-->
@@ -1284,7 +1284,7 @@ exports[`SelectMenu > renders with neutral variant ghost correctly 1`] = `
 `;
 
 exports[`SelectMenu > renders with neutral variant ghost highlight correctly 1`] = `
-"<button type="button" tabindex="0" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" data-state="open" aria-disabled="false" dir="ltr" style="pointer-events: auto;" id="select-menu-v-0-0" data-slot="base" class="relative group rounded-md inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-inverted/25 focus-visible:outline-3 ring ring-inset ring-inverted pe-9 md:text-sm" role="combobox">
+"<button type="button" tabindex="0" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" data-state="open" aria-disabled="false" dir="ltr" style="pointer-events: auto;" id="select-menu-v-0-0" data-slot="base" class="relative group rounded-md inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent outline-inverted/25 focus-visible:outline-3 ring ring-inset ring-inverted pe-9 md:text-sm" role="combobox">
   <!--v-if--><span data-slot="placeholder" class="truncate text-dimmed">&nbsp;</span><span data-slot="trailing" class="absolute inset-y-0 end-0 flex items-center pe-2.5"><span class="iconify i-lucide:chevron-down shrink-0 text-dimmed size-5" aria-hidden="true" data-slot="trailingIcon"></span></span>
 </button>
 <!--teleport start-->
@@ -1764,7 +1764,7 @@ exports[`SelectMenu > renders with placeholder correctly 1`] = `
 `;
 
 exports[`SelectMenu > renders with primary variant ghost correctly 1`] = `
-"<button type="button" tabindex="0" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" data-state="open" aria-disabled="false" dir="ltr" style="pointer-events: auto;" id="select-menu-v-0-0" data-slot="base" class="relative group rounded-md inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-primary/25 focus-visible:outline-3 pe-9 md:text-sm" role="combobox">
+"<button type="button" tabindex="0" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" data-state="open" aria-disabled="false" dir="ltr" style="pointer-events: auto;" id="select-menu-v-0-0" data-slot="base" class="relative group rounded-md inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent outline-primary/25 focus-visible:outline-3 pe-9 md:text-sm" role="combobox">
   <!--v-if--><span data-slot="placeholder" class="truncate text-dimmed">&nbsp;</span><span data-slot="trailing" class="absolute inset-y-0 end-0 flex items-center pe-2.5"><span class="iconify i-lucide:chevron-down shrink-0 text-dimmed size-5" aria-hidden="true" data-slot="trailingIcon"></span></span>
 </button>
 <!--teleport start-->
@@ -1812,7 +1812,7 @@ exports[`SelectMenu > renders with primary variant ghost correctly 1`] = `
 `;
 
 exports[`SelectMenu > renders with primary variant ghost highlight correctly 1`] = `
-"<button type="button" tabindex="0" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" data-state="open" aria-disabled="false" dir="ltr" style="pointer-events: auto;" id="select-menu-v-0-0" data-slot="base" class="relative group rounded-md inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-primary/25 focus-visible:outline-3 ring ring-inset ring-primary pe-9 md:text-sm" role="combobox">
+"<button type="button" tabindex="0" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-menu-listbox-v-0-0" data-state="open" aria-disabled="false" dir="ltr" style="pointer-events: auto;" id="select-menu-v-0-0" data-slot="base" class="relative group rounded-md inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent outline-primary/25 focus-visible:outline-3 ring ring-inset ring-primary pe-9 md:text-sm" role="combobox">
   <!--v-if--><span data-slot="placeholder" class="truncate text-dimmed">&nbsp;</span><span data-slot="trailing" class="absolute inset-y-0 end-0 flex items-center pe-2.5"><span class="iconify i-lucide:chevron-down shrink-0 text-dimmed size-5" aria-hidden="true" data-slot="trailingIcon"></span></span>
 </button>
 <!--teleport start-->
