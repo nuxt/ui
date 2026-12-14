@@ -270,7 +270,102 @@ app.use(ui, {
   it('reports CSS selectors on the old sides', () => {
     const { reports } = run(`[data-slot=left] { flex: 1 }
 [data-side="right"] .toast { right: 0 }
+[data-slot=header-left] { gap: 0 }
+[data-slot=header-start] { gap: 0 }
 `, 'main.css')
-    expect(reports.map(report => report.lineStart)).toEqual([1, 2])
+    expect(reports.map(report => report.lineStart)).toEqual([1, 2, 3])
+  })
+
+  it('reports Tailwind selectors on the old sides', () => {
+    const { reports } = run(`<template>
+  <USlideover :ui="{ content: 'data-[side=left]:ms-2' }" />
+  <div class="[&_[data-slot=left]]:flex" />
+  <div class="data-[side=start]:ms-2" />
+</template>
+`)
+    expect(reports.map(report => report.lineStart)).toEqual([2, 3])
+  })
+
+  it('keeps a file with nothing to migrate as it is', () => {
+    const code = `/// <reference types="vite/client" />
+const a = { ...b ?? c }
+`
+    expect(run(code, 'src/vite-env.d.ts')).toEqual({ code, changes: [], reports: [] })
+  })
+
+  it('maps lazy components', () => {
+    const { code } = run(`<template>
+  <LazyUSlideover side="left" />
+  <lazy-u-chip position="top-left" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <LazyUSlideover side="start" />
+  <lazy-u-chip position="top-start" />
+</template>
+`)
+  })
+
+  it('maps `v-bind` objects and reports the others', () => {
+    const { code, reports } = run(`<template>
+  <USlideover v-bind="{ side: 'left', title: 'Menu' }" />
+  <UDrawer v-bind="{ direction: 'right' }" />
+  <USlideover v-bind="options" />
+  <UButton v-bind="options" />
+</template>
+`)
+    expect(code).toContain(`<USlideover v-bind="{ side: 'start', title: 'Menu' }" />`)
+    expect(code).toContain(`<UDrawer v-bind="{ side: 'end' }" />`)
+    expect(reports.map(report => [report.lineStart, report.message])).toEqual([
+      [4, expect.stringContaining('`v-bind` on USlideover')]
+    ])
+  })
+
+  it('maps props passed from scripts', () => {
+    const { code, reports } = run(`import { LazyUSlideover, USlideover } from '#components'
+
+const overlay = useOverlay()
+const slideover = overlay.create(USlideover, { props: { side: 'left' } })
+const vnode = h(USlideover, { side: 'right' })
+const lazy = overlay.create(LazyUSlideover, { props: { side: 'left' } })
+const { size } = useResizable('panel', { side: 'left' })
+const { width } = useResizable('panel', { side: panelSide })
+`, 'composables/panel.ts')
+    expect(code).toBe(`import { LazyUSlideover, USlideover } from '#components'
+
+const overlay = useOverlay()
+const slideover = overlay.create(USlideover, { props: { side: 'start' } })
+const vnode = h(USlideover, { side: 'end' })
+const lazy = overlay.create(LazyUSlideover, { props: { side: 'start' } })
+const { size } = useResizable('panel', { side: 'start' })
+const { width } = useResizable('panel', { side: panelSide })
+`)
+    expect(reports.map(report => [report.lineStart, report.message])).toEqual([
+      [8, expect.stringContaining('`side` on `useResizable`')]
+    ])
+  })
+
+  it('reports physical classes on a renamed side', () => {
+    const { code, reports } = run(`export default defineAppConfig({
+  ui: {
+    chip: {
+      variants: {
+        position: {
+          'top-right': { base: 'top-0 right-4' },
+          'bottom-right': { base: 'bottom-0 inset-e-4' }
+        }
+      }
+    },
+    slideover: {
+      compoundVariants: [{ side: 'left', class: { content: 'md:ml-4' } }]
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`'top-end': { base: 'top-0 right-4' }`)
+    expect(reports.map(report => [report.lineStart, report.message])).toEqual([
+      [6, expect.stringContaining('`top-0 right-4`')],
+      [12, expect.stringContaining('`md:ml-4`')]
+    ])
   })
 })

@@ -14,6 +14,8 @@ export interface Migration {
   codemod?: CodemodPlugin
   /** Reports what the section's "Not a find and replace" note lists. */
   manual?: ManualMigrationPlugin
+  /** Printed once at the end when the codemod changed something, for what no file can show. */
+  note?: string
 }
 
 export interface MigrationOptions {

@@ -33,12 +33,13 @@ export function migrate(code: string, filename: string, options: Partial<Migrati
   const codemods = selected.flatMap(migration => migration.codemod ? [migration.codemod] : [])
   const result = codemods.length ? transform(code, filename, codemods, opts) : { code, stats: [] }
 
-  const manual = selected.flatMap(migration => migration.manual ? [migration.manual] : [])
-  const reports = manual.length ? findManualMigrations(result.code, filename, manual, opts) : []
+  // vue-metamorph reprints every script it parses: keep a file as it is when nothing changed
+  const changes = result.stats.filter(([, count]) => count > 0)
+  const output = changes.length ? result.code : code
 
-  return {
-    code: result.code,
-    changes: result.stats.filter(([, count]) => count > 0),
-    reports
-  }
+  // On the output, so a report only lists what the codemod left
+  const manual = selected.flatMap(migration => migration.manual ? [migration.manual] : [])
+  const reports = manual.length ? findManualMigrations(output, filename, manual, opts) : []
+
+  return { code: output, changes, reports }
 }

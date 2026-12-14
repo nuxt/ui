@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, stat, writeFile } from 'node:fs/promises'
 import { defineCommand, runMain } from 'citty'
 import { consola } from 'consola'
 import { relative, resolve } from 'pathe'
@@ -22,7 +22,7 @@ const main = defineCommand({
     },
     dry: {
       type: 'boolean',
-      description: 'Print what would change without writing files'
+      description: 'List the files it would change without writing them'
     },
     section: {
       type: 'string',
@@ -36,7 +36,10 @@ const main = defineCommand({
   },
   async run({ args }) {
     const cwd = process.cwd()
-    const patterns = [args.paths, ...args._.slice(1)].map(path => /[*{}]/.test(path) || /\.\w+$/.test(path) ? path : `${path.replace(/\/$/, '')}/**/*.{vue,js,ts,mjs,mts,cjs,cts,css,scss}`)
+    const patterns = await Promise.all([args.paths, ...args._.slice(1)].map(async (path) => {
+      const isDirectory = await stat(resolve(cwd, path)).then(stats => stats.isDirectory(), () => false)
+      return isDirectory ? `${path.replace(/\/$/, '')}/**/*.{vue,js,ts,mjs,mts,cjs,cts,css,scss}` : path
+    }))
     const files = await glob(patterns, { cwd, ignore: IGNORE, absolute: true })
     const sections = args.section?.split(',').map(section => section.trim()).filter(Boolean)
 
@@ -48,26 +51,40 @@ const main = defineCommand({
 
     let changed = 0
     let reported = 0
+    const failed: string[] = []
+    const applied = new Set<string>()
     for (const file of files) {
-      const code = await readFile(file, 'utf8')
-      const result = migrate(code, file, { prefix: args.prefix, sections })
       const name = relative(cwd, resolve(file))
+      try {
+        const code = await readFile(file, 'utf8')
+        const result = migrate(code, file, { prefix: args.prefix, sections })
 
-      if (result.code !== code) {
-        changed++
-        consola.success(`${name} ${result.changes.map(([section, count]) => `(${section}: ${count})`).join(' ')}`)
-        if (!args.dry) {
-          await writeFile(file, result.code)
+        if (result.code !== code) {
+          changed++
+          for (const [section] of result.changes) applied.add(section)
+          consola.success(`${name} ${result.changes.map(([section, count]) => `(${section}: ${count})`).join(' ')}`)
+          if (!args.dry) {
+            await writeFile(file, result.code)
+          }
         }
-      }
 
-      for (const report of result.reports) {
-        reported++
-        consola.warn(`${name}:${report.lineStart}:${report.columnStart} ${report.message}\n${report.snippet}\n${GUIDE_URL}#${report.pluginName}\n`)
+        for (const report of result.reports) {
+          reported++
+          consola.warn(`${name}:${report.lineStart}:${report.columnStart} ${report.message}\n${report.snippet}\n${GUIDE_URL}#${report.pluginName}\n`)
+        }
+      } catch (error) {
+        failed.push(name)
+        consola.error(`${name}: couldn't be parsed, skipped. ${(error as Error).message}`)
       }
     }
 
-    consola.info(`${files.length} files scanned, ${changed} ${args.dry ? 'would change' : 'changed'}, ${reported} to check by hand.`)
+    for (const migration of migrations) {
+      if (migration.note && applied.has(migration.section)) {
+        consola.warn(`${migration.note}\n${GUIDE_URL}#${migration.section}\n`)
+      }
+    }
+
+    consola.info(`${files.length} files scanned, ${changed} ${args.dry ? 'would change' : 'changed'}, ${reported} to check by hand${failed.length ? `, ${failed.length} skipped` : ''}.`)
   }
 })
 

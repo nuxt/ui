@@ -9,9 +9,10 @@ export type Node = any
 
 export type ValueMap = Record<string, string>
 
-/** The component a template element renders, without its prefix: `UHeader` and `u-header` give `Header`. */
+/** The component a template element renders, without its prefix: `UHeader`, `u-header` and `LazyUHeader` give `Header`. */
 export function componentName(element: AST.VElement, prefix: string): string | undefined {
-  const name = element.rawName
+  // Nuxt's lazy variants: `LazyUSlideover`, `lazy-u-slideover`
+  const name = element.rawName.replace(/^Lazy(?=[A-Z])|^lazy-/, '')
   if (name.startsWith(prefix) && /^[A-Z]/.test(name.slice(prefix.length))) {
     return name.slice(prefix.length)
   }
@@ -136,4 +137,27 @@ export function renameKeys(object: Node, map: ValueMap): number {
     count++
   }
   return count
+}
+
+const SKIP = new Set(['parent', 'loc', 'range', 'tokens', 'comments', 'leadingComments', 'trailingComments', 'extra', 'original'])
+
+/** Every string an expression holds, however deep: literals and the static parts of template literals. */
+export function stringsIn(node: Node, out: string[] = []): string[] {
+  if (!node || typeof node !== 'object') return out
+  if (Array.isArray(node)) {
+    for (const item of node) stringsIn(item, out)
+    return out
+  }
+  if (isString(node)) {
+    out.push(node.value)
+    return out
+  }
+  if (node.type === 'TemplateElement') {
+    out.push(node.value.cooked ?? node.value.raw)
+    return out
+  }
+  for (const key of Object.keys(node)) {
+    if (!SKIP.has(key)) stringsIn(node[key], out)
+  }
+  return out
 }
