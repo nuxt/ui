@@ -38,7 +38,6 @@ type Status = {
   error?: string
 }
 
-const ENDPOINT = '/__nuxt-ui/theme'
 const OPEN_KEY = 'nuxt-ui-theme-editor:open'
 const FONTS = ['sans', 'heading', 'mono'] as const
 
@@ -55,9 +54,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toggle { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--bg); border-radius: 999px; padding: 6px 10px; box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
 .toggle i { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }
 .panel { width: 280px; max-height: min(640px, calc(100vh - 24px)); overflow: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / .16); }
-.panel[hidden], .toggle[hidden] { display: none; }
+[hidden] { display: none !important; }
 header { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg); border-bottom: 1px solid var(--border); font-weight: 600; }
-header button { border: 0; background: none; font-size: 16px; line-height: 1; padding: 0 2px; color: var(--muted); }
+header span { display: flex; align-items: center; gap: 6px; }
+header button { border: 0; background: none; font-weight: 400; line-height: 1; padding: 0 2px; color: var(--muted); }
+header .close { font-size: 16px; }
 section { padding: 10px 12px; border-bottom: 1px solid var(--border); }
 h2 { margin: 0 0 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .row { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 8px; margin: 4px 0; }
@@ -76,165 +77,237 @@ footer { padding: 8px 12px; color: var(--muted); word-break: break-all; }
 code { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
 `
 
-const host = document.createElement('nuxt-ui-theme-editor')
-const shadow = host.attachShadow({ mode: 'open' })
-const root = document.createElement('div')
-root.className = 'root'
-root.innerHTML = `<style>${STYLE}</style>
-<button type="button" class="toggle" aria-expanded="false"><i></i>Theme</button>
-<div class="panel" role="dialog" aria-label="Theme editor" hidden>
-  <header>Nuxt UI theme <button type="button" class="close" aria-label="Close">×</button></header>
-  <div class="notes"></div>
-  <section><h2>Colors</h2><div class="colors"></div></section>
-  <section><h2>Radius</h2><div class="radius"><input type="range" min="0" max="1" step="0.0625" aria-label="Radius"><output></output></div></section>
-  <section><h2>Fonts</h2><div class="fonts"></div></section>
-  <footer></footer>
-</div>`
-shadow.appendChild(root)
-document.body.appendChild(host)
-
-const $ = <T extends Element>(selector: string) => root.querySelector(selector) as T
-const toggle = $<HTMLButtonElement>('.toggle')
-const panel = $<HTMLDivElement>('.panel')
-const notes = $<HTMLDivElement>('.notes')
-const colors = $<HTMLDivElement>('.colors')
-const radius = $<HTMLInputElement>('.radius input')
-const radiusOutput = $<HTMLOutputElement>('.radius output')
-const fonts = $<HTMLDivElement>('.fonts')
-const footer = $<HTMLElement>('footer')
-
-let status: Status | undefined
-// Variables set on the root while a slider moves, cleared once the new CSS is in
-const previews = new Set<string>()
-
 function escape(value: string) {
   return value.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`)
 }
 
-// The panel follows the page's color mode
-const syncMode = () => root.classList.toggle('dark', document.documentElement.classList.contains('dark'))
-new MutationObserver(syncMode).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-syncMode()
-
-function setOpen(open: boolean) {
-  panel.hidden = !open
-  toggle.hidden = open
-  toggle.setAttribute('aria-expanded', String(open))
-  sessionStorage.setItem(OPEN_KEY, open ? '1' : '')
-  if (open) {
-    load()
+/** Any answer that isn't a status, a proxy's error page for instance, shows as a reason. */
+function toStatus(data: unknown, response: Response): Status {
+  if (data && typeof data === 'object' && typeof (data as Status).ready === 'boolean') {
+    return data as Status
   }
+  return { ready: false, reason: `The dev server answered ${response.status} ${response.statusText}`.trim() + '.' }
 }
-toggle.addEventListener('click', () => setOpen(true))
-$<HTMLButtonElement>('.close').addEventListener('click', () => setOpen(false))
 
-function render() {
-  const current = status
-  if (!current) {
+/**
+ * Mounts the panel. The virtual module that loads it passes the endpoint, from its own URL
+ * so it reaches the dev server wherever the page comes from, and the dev server's token.
+ */
+export function start({ endpoint, token }: { endpoint: string, token: string }) {
+  if (document.querySelector('nuxt-ui-theme-editor')) {
     return
   }
-  if (!current.ready) {
-    notes.innerHTML = `<section><p class="note">${escape(current.reason)}</p></section>`
-    return
+
+  const host = document.createElement('nuxt-ui-theme-editor')
+  const shadow = host.attachShadow({ mode: 'open' })
+  const root = document.createElement('div')
+  root.className = 'root'
+  root.innerHTML = `<style>${STYLE}</style>
+<button type="button" class="toggle" aria-expanded="false"><i></i>Theme</button>
+<div class="panel" role="dialog" aria-label="Theme editor" hidden>
+  <header>Nuxt UI theme <span><button type="button" class="reset" title="Reset to the defaults">Reset</button><button type="button" class="close" aria-label="Close">×</button></span></header>
+  <div class="notes"></div>
+  <div class="controls" hidden>
+    <section><h2>Colors</h2><div class="colors"></div></section>
+    <section><h2>Radius</h2><div class="radius"><input type="range" min="0" max="1" step="0.0625" aria-label="Radius"><output></output></div></section>
+    <section><h2>Fonts</h2><div class="fonts"></div></section>
+    <footer></footer>
+  </div>
+</div>`
+  shadow.appendChild(root)
+  document.body.appendChild(host)
+
+  const $ = <T extends Element>(selector: string) => root.querySelector(selector) as T
+  const toggle = $<HTMLButtonElement>('.toggle')
+  const panel = $<HTMLDivElement>('.panel')
+  const reset = $<HTMLButtonElement>('.reset')
+  const notes = $<HTMLDivElement>('.notes')
+  const controls = $<HTMLDivElement>('.controls')
+  const colors = $<HTMLDivElement>('.colors')
+  const radius = $<HTMLInputElement>('.radius input')
+  const radiusOutput = $<HTMLOutputElement>('.radius output')
+  const fonts = $<HTMLDivElement>('.fonts')
+  const footer = $<HTMLElement>('footer')
+
+  let status: Status | undefined
+  // The aliases and palettes the color rows were built for
+  let built = ''
+  // Inputs changed since their last save, which an answer doesn't overwrite
+  const dirty = new Set<HTMLInputElement>()
+  // Variables set on the root while a slider moves, cleared once the new CSS is in
+  const previews = new Set<string>()
+  let previewTimer: ReturnType<typeof setTimeout> | undefined
+
+  // The panel follows the page's color mode
+  const syncMode = () => root.classList.toggle('dark', document.documentElement.classList.contains('dark'))
+  new MutationObserver(syncMode).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  syncMode()
+
+  function setOpen(open: boolean) {
+    panel.hidden = !open
+    toggle.hidden = open
+    toggle.setAttribute('aria-expanded', String(open))
+    sessionStorage.setItem(OPEN_KEY, open ? '1' : '')
+    if (open) {
+      request()
+    }
   }
-  const { doc, defaults, editable } = current
+  toggle.addEventListener('click', () => setOpen(true))
+  $<HTMLButtonElement>('.close').addEventListener('click', () => setOpen(false))
+  reset.addEventListener('click', () => post({ patch: { reset: true } }))
 
-  const items: string[] = []
-  if (current.error) {
-    items.push(escape(current.error))
+  function buildColors(current: Extract<Status, { ready: true }>) {
+    const key = JSON.stringify([current.aliases, current.palettes])
+    if (key === built) {
+      return
+    }
+    built = key
+    colors.innerHTML = current.aliases.map((alias) => {
+      const palettes = current.palettes.filter(palette => alias !== 'neutral' || palette.gray)
+      return `<label class="row"><span>${escape(alias)}</span><span class="select"><i></i><select data-alias="${escape(alias)}">${palettes.map(palette =>
+        `<option value="${escape(palette.name)}">${escape(palette.name)}${palette.name === current.defaults.colors[alias] ? ' (default)' : ''}</option>`
+      ).join('')}</select></span></label>`
+    }).join('')
+    fonts.innerHTML = FONTS.map(key =>
+      `<label class="row"><span>${key}</span><input type="text" data-font="${key}" placeholder="Default"></label>`
+    ).join('')
   }
-  if (!editable) {
-    items.push(`<code>${escape(current.file)}</code> was changed by hand. The editor shows what it reads but won't write over it.`)
+
+  // Builds the controls once, then only updates their values, so an answer never
+  // takes the focus from a control or a value from an input being edited
+  function render() {
+    const current = status
+    if (!current) {
+      return
+    }
+    if (!current.ready) {
+      notes.innerHTML = `<section><p class="note">${escape(current.reason)}</p></section>`
+      controls.hidden = true
+      reset.hidden = true
+      return
+    }
+    const { doc, defaults, editable } = current
+
+    const items: string[] = []
+    if (current.error) {
+      items.push(escape(current.error))
+    }
+    if (!editable) {
+      items.push(`<code>${escape(current.file)}</code> was changed by hand. The editor shows what it reads but won't write over it.`)
+    }
+    if (current.exists && !current.linked) {
+      items.push(`<code>${escape(current.main)}</code> doesn't import <code>${escape(current.file)}</code>, so changes don't show.<button type="button" class="link">Import it</button>`)
+    }
+    for (const conflict of current.conflicts) {
+      items.push(`<code>${escape(conflict.key)}</code> is also set in <code>${escape(conflict.at)}</code>.`)
+    }
+    notes.innerHTML = items.length ? `<section>${items.map(item => `<p class="note">${item}</p>`).join('')}</section>` : ''
+    notes.querySelector('.link')?.addEventListener('click', () => post({ link: true }))
+
+    buildColors(current)
+    for (const select of colors.querySelectorAll<HTMLSelectElement>('select[data-alias]')) {
+      const alias = select.dataset.alias!
+      select.value = doc.colors?.[alias] ?? defaults.colors[alias]!
+      select.disabled = !editable
+      const swatch = current.palettes.find(palette => palette.name === select.value)?.swatch
+      select.previousElementSibling!.setAttribute('style', `background:${swatch ?? 'transparent'}`)
+    }
+
+    radius.disabled = !editable
+    if (!dirty.has(radius)) {
+      const value = doc.radius ?? defaults.radius
+      radius.value = String(value)
+      radiusOutput.textContent = `${value}rem`
+    }
+
+    for (const input of fonts.querySelectorAll<HTMLInputElement>('input[data-font]')) {
+      input.disabled = !editable
+      if (!dirty.has(input)) {
+        input.value = doc.font?.[input.dataset.font as typeof FONTS[number]] ?? ''
+      }
+    }
+
+    reset.hidden = !current.exists
+    reset.disabled = !editable
+    footer.innerHTML = `${current.exists ? 'Saves to' : 'The first change creates'} <code>${escape(current.file)}</code>${current.framework === 'vue' ? '. Fonts load from your own CSS in Vue.' : '.'}`
+    controls.hidden = false
   }
-  if (current.exists && !current.linked) {
-    items.push(`<code>${escape(current.main)}</code> doesn't import <code>${escape(current.file)}</code>, so changes don't show.<button type="button" class="link">Import it</button>`)
+
+  async function request(init?: RequestInit) {
+    try {
+      const response = await fetch(endpoint, { ...init, headers: { 'content-type': 'application/json', 'x-nuxt-ui-theme-editor': token } })
+      status = toStatus(await response.json().catch(() => undefined), response)
+    } catch (error) {
+      status = { ready: false, reason: `The dev server didn't answer: ${(error as Error).message}` }
+    }
+    render()
   }
-  for (const conflict of current.conflicts) {
-    items.push(`<code>${escape(conflict.key)}</code> is also set in <code>${escape(conflict.at)}</code>.`)
+
+  function post(body: unknown) {
+    return request({ method: 'POST', body: JSON.stringify(body) })
   }
-  notes.innerHTML = items.length ? `<section>${items.map(item => `<p class="note">${item}</p>`).join('')}</section>` : ''
-  notes.querySelector('.link')?.addEventListener('click', () => post({ link: true }))
 
-  colors.innerHTML = current.aliases.map((alias) => {
-    const selected = doc.colors?.[alias] ?? defaults.colors[alias]!
-    const palettes = current.palettes.filter(palette => alias !== 'neutral' || palette.gray)
-    const swatch = palettes.find(palette => palette.name === selected)?.swatch ?? 'transparent'
-    return `<label class="row"><span>${alias}</span><span class="select"><i style="background:${swatch}"></i><select data-alias="${alias}"${editable ? '' : ' disabled'}>${palettes.map(palette =>
-      `<option value="${palette.name}"${palette.name === selected ? ' selected' : ''}>${palette.name}${palette.name === defaults.colors[alias] ? ' (default)' : ''}</option>`
-    ).join('')}</select></span></label>`
-  }).join('')
+  colors.addEventListener('change', (event) => {
+    const select = (event.target as HTMLElement).closest<HTMLSelectElement>('select[data-alias]')
+    if (select) {
+      post({ patch: { colors: { [select.dataset.alias!]: select.value } } })
+    }
+  })
 
-  const value = doc.radius ?? defaults.radius
-  radius.value = String(value)
-  radius.disabled = !editable
-  radiusOutput.textContent = `${value}rem`
+  radius.addEventListener('input', () => {
+    dirty.add(radius)
+    // A new preview: the last one's timer mustn't clear it
+    clearTimeout(previewTimer)
+    radiusOutput.textContent = `${radius.value}rem`
+    document.documentElement.style.setProperty('--ui-radius', `${radius.value}rem`)
+    previews.add('--ui-radius')
+  })
+  radius.addEventListener('change', async () => {
+    dirty.delete(radius)
+    const before = status?.ready ? status.doc.radius : undefined
+    await post({ patch: { radius: Number(radius.value) } })
+    if (dirty.has(radius)) {
+      return
+    }
+    const after = status?.ready ? status.doc.radius : undefined
+    // No new CSS is coming when the write failed or changed nothing, else it clears the preview
+    if (!status?.ready || status.error || before === after) {
+      clearPreviews()
+    } else {
+      previewTimer = setTimeout(clearPreviews, 10_000)
+    }
+  })
 
-  fonts.innerHTML = FONTS.map(key =>
-    `<label class="row"><span>${key}</span><input type="text" data-font="${key}" value="${escape(doc.font?.[key] ?? '')}" placeholder="Default"${editable ? '' : ' disabled'}></label>`
-  ).join('')
+  fonts.addEventListener('input', (event) => {
+    const input = (event.target as HTMLElement).closest<HTMLInputElement>('input[data-font]')
+    if (input) {
+      dirty.add(input)
+    }
+  })
+  fonts.addEventListener('change', (event) => {
+    const input = (event.target as HTMLElement).closest<HTMLInputElement>('input[data-font]')
+    if (input) {
+      dirty.delete(input)
+      post({ patch: { font: { [input.dataset.font!]: input.value || null } } })
+    }
+  })
 
-  footer.innerHTML = `${current.exists ? 'Saves to' : 'The first change creates'} <code>${escape(current.file)}</code>${current.framework === 'vue' ? '. Fonts load from your own CSS in Vue.' : '.'}`
-}
-
-async function request(init?: RequestInit) {
-  try {
-    const response = await fetch(ENDPOINT, { ...init, headers: { 'content-type': 'application/json' } })
-    status = await response.json() as Status
-  } catch (error) {
-    status = { ready: false, reason: `The dev server didn't answer: ${(error as Error).message}` }
+  function clearPreviews() {
+    // Still sliding: the preview stays until the next save
+    if (dirty.has(radius)) {
+      return
+    }
+    clearTimeout(previewTimer)
+    for (const variable of previews) {
+      document.documentElement.style.removeProperty(variable)
+    }
+    previews.clear()
   }
-  render()
-}
 
-function load() {
-  return request()
-}
+  const hot = (import.meta as ImportMeta & { hot?: { on: (event: string, callback: () => void) => void } }).hot
+  hot?.on('vite:afterUpdate', clearPreviews)
 
-function post(body: unknown) {
-  return request({ method: 'POST', body: JSON.stringify(body) })
-}
-
-colors.addEventListener('change', (event) => {
-  const select = (event.target as HTMLElement).closest<HTMLSelectElement>('select[data-alias]')
-  if (select) {
-    post({ patch: { colors: { [select.dataset.alias!]: select.value } } })
+  if (sessionStorage.getItem(OPEN_KEY)) {
+    setOpen(true)
   }
-})
-
-radius.addEventListener('input', () => {
-  radiusOutput.textContent = `${radius.value}rem`
-  document.documentElement.style.setProperty('--ui-radius', `${radius.value}rem`)
-  previews.add('--ui-radius')
-})
-radius.addEventListener('change', async () => {
-  const before = status?.ready ? status.doc.radius : undefined
-  await post({ patch: { radius: Number(radius.value) } })
-  const after = status?.ready ? status.doc.radius : undefined
-  // No new CSS is coming when the write failed or changed nothing, else it clears the preview
-  if (!status?.ready || status.error || before === after) {
-    clearPreviews()
-  } else {
-    setTimeout(clearPreviews, 10_000)
-  }
-})
-
-fonts.addEventListener('change', (event) => {
-  const input = (event.target as HTMLElement).closest<HTMLInputElement>('input[data-font]')
-  if (input) {
-    post({ patch: { font: { [input.dataset.font!]: input.value || null } } })
-  }
-})
-
-function clearPreviews() {
-  for (const variable of previews) {
-    document.documentElement.style.removeProperty(variable)
-  }
-  previews.clear()
-}
-
-const hot = (import.meta as ImportMeta & { hot?: { on: (event: string, callback: () => void) => void } }).hot
-hot?.on('vite:afterUpdate', clearPreviews)
-
-if (sessionStorage.getItem(OPEN_KEY)) {
-  setOpen(true)
 }

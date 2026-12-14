@@ -36,6 +36,8 @@ export const EDITOR_PALETTES = Object.entries(tailwindColors)
  * `rem`, a font family. `null` goes back to the default.
  */
 export interface ThemeEditorPatch {
+  /** Back to an empty document: the app's own CSS applies again. */
+  reset?: boolean
   colors?: Partial<Record<ColorAlias, string | null>>
   radius?: number | null
   font?: { sans?: string | null, heading?: string | null, mono?: string | null }
@@ -45,7 +47,7 @@ export interface ThemeEditorPatch {
  * Applies a patch to a document, or throws on a value the editor doesn't write.
  */
 export function applyPatch(doc: ThemeDoc, patch: ThemeEditorPatch): ThemeDoc {
-  const next: ThemeDoc = structuredClone(doc)
+  const next: ThemeDoc = patch.reset ? { version: 1 } : structuredClone(doc)
   for (const [alias, value] of Object.entries(patch.colors ?? {})) {
     if (!EDITOR_ALIASES.includes(alias as ColorAlias)) {
       throw new TypeError(`\`${alias}\` isn't a color the editor sets.`)
@@ -59,11 +61,8 @@ export function applyPatch(doc: ThemeDoc, patch: ThemeEditorPatch): ThemeDoc {
     if (!palette || (alias === 'neutral' && !palette.gray)) {
       throw new TypeError(`\`${alias}: ${value}\` isn't a palette the editor sets.`)
     }
-    if (value === DEFAULT_COLORS[alias as ColorAlias]) {
-      if (next.colors) Reflect.deleteProperty(next.colors, alias)
-    } else {
-      next.colors = { ...next.colors, [alias]: value }
-    }
+    // Kept at its default too: the app's own CSS may set another
+    next.colors = { ...next.colors, [alias]: value }
   }
   if (next.colors && !Object.keys(next.colors).length) {
     delete next.colors
@@ -111,7 +110,7 @@ export function generateThemeFile(doc: ThemeDoc): string {
   // The Vue export fetches its fonts with `@import url(...)`, which only works at
   // the top of a stylesheet, and `theme.css` comes after Tailwind CSS: the fonts are
   // left to `@nuxt/fonts` in Nuxt, and to the app in Vue
-  const css = generateCSS(doc, 'nuxt', { imports: false, keepFont: true }).replace(/^\n+/, '')
+  const css = generateCSS(doc, 'nuxt', { imports: false, keepDefaults: true }).replace(/^\n+/, '')
   return `${header}\n${css ? `\n${css}\n` : ''}`
 }
 
@@ -143,7 +142,12 @@ export function readThemeFile(css: string | undefined): ThemeFileState {
   } catch {
     return { doc: { version: 1 }, editable: false }
   }
-  return { doc, editable: generateThemeFile(doc) === css }
+  // A header edited into a document the serializer can't read is read-only too
+  try {
+    return { doc, editable: generateThemeFile(doc) === css }
+  } catch {
+    return { doc: { version: 1 }, editable: false }
+  }
 }
 
 export interface ThemeConflict {
@@ -186,7 +190,7 @@ export function findConflicts(main: string, root: string, seen = new Set<string>
       }
     }
   }
-  for (const match of source.matchAll(/(--ui-radius|--font-sans|--font-heading|--font-mono)\s*:/g)) {
+  for (const match of source.matchAll(/(?<![\w-])(--ui-radius|--font-sans|--font-heading|--font-mono)\s*:/g)) {
     conflicts.push({ key: VARIABLES[match[1]!]!, at: at(match.index!) })
   }
   for (const [, specifier] of source.matchAll(/@import\s+["'](\.{1,2}\/[^"']+\.css)["']/g)) {

@@ -18,10 +18,10 @@ export interface SerializeOptions {
   /** A palette a theme keeps under its own name, like a preset's, instead of taking the theme's. */
   keepPalette?: (key: string, shades: Record<string, string>) => boolean
   /**
-   * Write `--font-sans` whenever the doc sets one, the studio's default too: the
-   * library sets no font, so a file added to an app can't leave it out.
+   * Write every color, the radius and the body font the doc sets, even at the
+   * studio's defaults: a file added to an app overrides the app's own values.
    */
-  keepFont?: boolean
+  keepDefaults?: boolean
 }
 
 /** A theme name the colors plugin takes: lowercase words joined by dashes, and not a color mode. */
@@ -43,7 +43,7 @@ import { buildExtras, EXTRAS_TABLES } from './extras'
 /* ======================================================== emit (export) == */
 
 /** Generate the minimal `main.css`, the doc only holds overrides, so everything present is emitted. */
-export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explicit = false, name, imports = true, keepPalette, keepFont = false }: SerializeOptions = {}): string {
+export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explicit = false, name, imports = true, keepPalette, keepDefaults = false }: SerializeOptions = {}): string {
   // A theme is added to a page that already has its own colors, so it holds
   // every setting the page could have changed: a color, the radius or a font
   // left out would show the page's.
@@ -117,7 +117,7 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
 
   // Only the aliases that differ from the defaults, plus `primary` and `neutral`
   // when `explicit`, the two a theme is read by
-  const colorEntries = Object.entries(doc.colors || {}).filter(([key, value]) => value !== DEFAULT_COLORS[key as keyof typeof DEFAULT_COLORS])
+  const colorEntries = Object.entries(doc.colors || {}).filter(([key, value]) => keepDefaults || value !== DEFAULT_COLORS[key as keyof typeof DEFAULT_COLORS])
   const changed = Object.fromEntries(colorEntries)
   const colorAliases = Object.fromEntries(Object.entries({ ...DEFAULT_COLORS, ...changed })
     .filter(([key]) => theme || key in changed || key in aliasShades || (explicit && (key === 'primary' || key === 'neutral')))
@@ -166,7 +166,7 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   }
 
   const themeLines: string[] = []
-  if (explicit || (doc.font?.sans && (keepFont || doc.font.sans !== THEME_DEFAULTS.font))) {
+  if (explicit || (doc.font?.sans && (keepDefaults || doc.font.sans !== THEME_DEFAULTS.font))) {
     themeLines.push(`  --font-sans: '${doc.font?.sans ?? THEME_DEFAULTS.font}', sans-serif;`)
   }
   // In a theme the heading falls back to the theme's body font, not the page's heading
@@ -214,7 +214,7 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   else if (theme) rootLines.push('  --ui-font-weight-body: initial;')
   if (doc.font?.weights?.heading !== undefined) rootLines.push(`  --ui-font-weight-heading: ${doc.font.weights.heading};`)
   else if (theme) rootLines.push('  --ui-font-weight-heading: initial;')
-  if (doc.radius !== undefined && (theme || doc.radius !== THEME_DEFAULTS.radius)) rootLines.push(`  --ui-radius: ${doc.radius}rem;`)
+  if (doc.radius !== undefined && (theme || keepDefaults || doc.radius !== THEME_DEFAULTS.radius)) rootLines.push(`  --ui-radius: ${doc.radius}rem;`)
   else if (theme) rootLines.push(`  --ui-radius: ${THEME_DEFAULTS.radius}rem;`)
   rootLines.push(...Object.entries(extras.root).map(([key, value]) => `  ${key}: ${value};`))
   const smLines = Object.entries(extras.sm).map(([key, value]) => `    ${key}: ${value};`)

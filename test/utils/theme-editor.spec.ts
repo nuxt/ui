@@ -17,8 +17,12 @@ describe('theme editor', () => {
       expect(applyPatch(doc, { colors: { primary: null, neutral: null } }).colors).toBeUndefined()
     })
 
-    it('drops a color set back to its default', () => {
-      expect(applyPatch({ version: 1, colors: { primary: 'indigo' } }, { colors: { primary: 'sky' } }).colors).toBeUndefined()
+    it('keeps a color set to its default, which an app color may differ from', () => {
+      expect(applyPatch({ version: 1, colors: { primary: 'indigo' } }, { colors: { primary: 'sky' } }).colors).toEqual({ primary: 'sky' })
+    })
+
+    it('resets to an empty doc', () => {
+      expect(applyPatch({ version: 1, colors: { primary: 'indigo' }, radius: 0.5 }, { reset: true })).toEqual(empty)
     })
 
     it('rejects what it does not write', () => {
@@ -78,6 +82,17 @@ describe('theme editor', () => {
       expect(generateThemeFile({ version: 1, font: { sans: 'Public Sans' } })).toContain(`--font-sans: 'Public Sans', sans-serif;`)
     })
 
+    it('writes the default radius when set', () => {
+      const doc: ThemeDoc = { version: 1, radius: 0.25 }
+      expect(generateThemeFile(doc)).toContain('--ui-radius: 0.25rem;')
+      expect(readThemeFile(generateThemeFile(doc))).toEqual({ doc, editable: true })
+    })
+
+    it('is read-only when its header holds what it does not write', () => {
+      const css = generateThemeFile({ version: 1, colors: { primary: 'indigo' } }).replace('{"primary":"indigo"}', '{"primary":null}')
+      expect(readThemeFile(css).editable).toBe(false)
+    })
+
     it('is editable when absent', () => {
       expect(readThemeFile(undefined)).toEqual({ doc: empty, editable: true })
     })
@@ -105,6 +120,17 @@ describe('theme editor', () => {
       expect(importsNuxtUI('/* @import "@nuxt/ui"; */\n@import "tailwindcss";')).toBe(false)
     })
 
+    it('does not count an import inside a string or a comment as linked', () => {
+      expect(importsThemeFile('.a::before { content: "@import \\"./theme.css\\";"; }')).toBe(false)
+      expect(importsThemeFile('/*\n@import "./theme.css";\n*/')).toBe(false)
+    })
+
+    it('adds the import after a statement over several lines, not in a comment after it', () => {
+      const css = '@import "tailwindcss";\n@import "@nuxt/ui"\n  layer(framework); /* @nuxt/ui */\n'
+      expect(importsNuxtUI(css)).toBe(true)
+      expect(linkThemeFile(css)).toBe('@import "tailwindcss";\n@import "@nuxt/ui"\n  layer(framework);\n@import "./theme.css"; /* @nuxt/ui */\n')
+    })
+
     it('adds the import after @nuxt/ui, once', () => {
       const linked = linkThemeFile(main)
       expect(linked).toBe('@import "tailwindcss";\n@import "@nuxt/ui";\n@import "./theme.css";\n\n@theme {\n  --font-sans: Inter;\n}\n')
@@ -123,13 +149,13 @@ describe('theme editor', () => {
       const dir = mkdtempSync(join(tmpdir(), 'ui-theme-editor-'))
       mkdirSync(join(dir, 'css'))
       writeFileSync(join(dir, 'css/main.css'), `${main}\n@import "./colors.css";\n@import "./theme.css";\n`)
-      writeFileSync(join(dir, 'css/colors.css'), '/* primary: sky; */\n@plugin "@nuxt/ui/colors" {\n  primary: indigo;\n}\n\n@plugin "@nuxt/ui/colors" {\n  name: forest;\n  primary: green;\n}\n\n:root {\n  --ui-radius: 0.5rem;\n}\n')
+      writeFileSync(join(dir, 'css/colors.css'), '/* primary: sky; */\n@plugin "@nuxt/ui/colors" {\n  primary: indigo;\n}\n\n@plugin "@nuxt/ui/colors" {\n  name: forest;\n  primary: green;\n}\n\n:root {\n  --custom--ui-radius: 1rem;\n  --ui-radius: 0.5rem;\n}\n')
       writeFileSync(join(dir, 'css/theme.css'), generateThemeFile({ version: 1, radius: 1 }))
 
       expect(findConflicts(join(dir, 'css/main.css'), dir)).toEqual([
         { key: 'font.sans', at: 'css/main.css:5' },
         { key: 'primary', at: 'css/colors.css:3' },
-        { key: 'radius', at: 'css/colors.css:12' }
+        { key: 'radius', at: 'css/colors.css:13' }
       ])
     })
   })

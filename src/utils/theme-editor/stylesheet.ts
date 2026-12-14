@@ -7,9 +7,11 @@
 export const THEME_FILE = 'theme.css'
 
 export const COMMENT = /\/\*[\s\S]*?\*\//g
-// `@nuxt/ui`, or the split `@nuxt/ui/tailwind` and `@nuxt/ui/base`
-const UI_IMPORT = /^[ \t]*@import\s+["']@nuxt\/ui(?:\/tailwind|\/base)?["'][^;\n]*;[^\n]*$/gm
-const THEME_IMPORT = new RegExp(`@import\\s+["']\\./${THEME_FILE.replace('.', '\\.')}["']`)
+// The whole statement, its modifiers on another line too: `@nuxt/ui`, or the split
+// `@nuxt/ui/tailwind` and `@nuxt/ui/base`
+const UI_IMPORT = /^[ \t]*@import\s+["']@nuxt\/ui(?:\/tailwind|\/base)?["'][^;]*;/gm
+// At the start of a line, so the same text in a string doesn't count
+const THEME_IMPORT = new RegExp(`^[ \\t]*@import\\s+["']\\./${THEME_FILE.replace('.', '\\.')}["']`, 'm')
 
 // Comments blanked out, keeping their length so positions still match
 const blank = (css: string) => css.replace(COMMENT, match => match.replace(/[^\n]/g, ' '))
@@ -21,10 +23,10 @@ export function importsNuxtUI(css: string): boolean {
 
 /** Whether a stylesheet imports `./theme.css`. */
 export function importsThemeFile(css: string): boolean {
-  return THEME_IMPORT.test(css.replace(COMMENT, ''))
+  return THEME_IMPORT.test(blank(css))
 }
 
-/** The stylesheet with `@import "./theme.css";` on the line after its last Nuxt UI import. */
+/** The stylesheet with `@import "./theme.css";` right after its last Nuxt UI import statement. */
 export function linkThemeFile(css: string): string {
   if (importsThemeFile(css)) {
     return css
