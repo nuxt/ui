@@ -408,7 +408,9 @@ export function findPalettes(main: string, root: string): typeof EDITOR_PALETTES
   let all = false
   for (const { source } of readStylesheets(main, root)) {
     for (const block of themeBlocks(source)) {
-      for (const [, name, shade, value] of block.matchAll(/(?<![\w-])--color-(?:([a-z]+)-(\*|\d+)|\*)\s*:\s*([^;}]*)/g)) {
+      // `--color-\*` is `--color-*` escaped, and `--*: initial` removes the whole theme
+      const unescaped = block.replace(/\\\*/g, '*')
+      for (const [, name, shade, value] of unescaped.matchAll(/(?<![\w-])--(?:color-(?:([a-z]+)-(\*|\d+)|\*)|\*)\s*:\s*([^;}]*)/g)) {
         const initial = /^initial\b/.test(value!.trim())
         if (!name) {
           if (initial) {
@@ -425,7 +427,10 @@ export function findPalettes(main: string, root: string): typeof EDITOR_PALETTES
           }
         } else if (initial) {
           declared.get(name)?.delete(shade!)
-          missing.set(name, (missing.get(name) ?? new Set()).add(shade!))
+          // A shade the colors plugin doesn't read, `--color-sky-1000`, takes nothing away
+          if (SHADES.includes(shade!)) {
+            missing.set(name, (missing.get(name) ?? new Set()).add(shade!))
+          }
         } else {
           declared.set(name, (declared.get(name) ?? new Set()).add(shade!))
           missing.get(name)?.delete(shade!)

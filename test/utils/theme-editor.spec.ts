@@ -169,6 +169,7 @@ describe('theme editor', () => {
     it('does not count an import inside a string or a comment as linked', () => {
       expect(importsThemeFile('.a::before { content: "@import \\"./theme.css\\";"; }')).toBe(false)
       expect(importsThemeFile('/*\n@import "./theme.css";\n*/')).toBe(false)
+      expect(importsThemeFile('@import "@nuxt/ui";\n@media screen {\n  @import "./theme.css";\n}\n')).toBe(false)
       expect(importsThemeFile('@import "@nuxt/ui";\n.a::before {\n  content: "text\\\n@import \'./theme.css\';";\n}\n')).toBe(false)
       expect(importsThemeFile('@import "@nuxt/ui";\r\n.a { content: "text\\\r\n@import \'./theme.css\';"; }\r\n')).toBe(false)
       expect(importsThemeFile('@import "@nuxt/ui";\n@import \'./theme.css\';\n')).toBe(true)
@@ -239,6 +240,13 @@ describe('theme editor', () => {
       expect(names()).toContain('teal')
       writeFileSync(join(dir, 'colors.css'), '@import "./remove.css";\n@import "./restore.css";\n@import "./remove.css";\n')
       expect(names()).not.toContain('teal')
+
+      // The whole theme removed, or a palette removed with an escaped wildcard
+      writeFileSync(join(dir, 'colors.css'), '@theme {\n  --*: initial;\n  --spacing: 0.25rem;\n}\n')
+      expect(names()).toEqual(['neutral'])
+      writeFileSync(join(dir, 'colors.css'), '@theme {\n  --color-rose-\\*: initial;\n  --color-sky-1000: initial;\n}\n')
+      expect(names()).not.toContain('rose')
+      expect(names()).toContain('sky')
 
       // Outside `@theme` a variable doesn't touch the theme
       writeFileSync(join(dir, 'colors.css'), ':root {\n  --color-sky-500: initial;\n  --color-*: initial;\n}\n/* @theme { --color-rose-*: initial; } */\n')

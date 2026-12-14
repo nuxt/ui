@@ -43,7 +43,10 @@ const UI_PATH = /^@nuxt\/ui(?:\/tailwind|\/base)?$/
 
 /** The `@import` statements of a stylesheet, with the path each one imports. */
 function imports(css: string) {
-  return [...mask(css).matchAll(IMPORT)].map(match => ({
+  const masked = mask(css)
+  // Only at the top level: an `@import` inside a block doesn't apply
+  const depth = (index: number) => [...masked.slice(0, index)].reduce((level, char) => level + (char === '{' ? 1 : char === '}' ? -1 : 0), 0)
+  return [...masked.matchAll(IMPORT)].filter(match => depth(match.index!) <= 0).map(match => ({
     path: css.slice(match.index! + match[0].indexOf(match[2]!), match.index! + match[0].indexOf(match[2]!) + match[2]!.length),
     end: match.index! + match[0].length
   }))
