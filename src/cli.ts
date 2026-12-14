@@ -70,12 +70,12 @@ async function run(argv: string[]) {
       const result = migrate(code, file, { prefix: values.prefix, sections })
 
       if (result.code !== code) {
-        changed++
-        for (const [section] of result.changes) applied.add(section)
-        consola.success(`${name} ${result.changes.map(([section, count]) => `(${section}: ${count})`).join(' ')}`)
         if (!values.dry) {
           await writeFile(file, result.code)
         }
+        changed++
+        for (const [section] of result.changes) applied.add(section)
+        consola.success(`${name} ${result.changes.map(([section, count]) => `(${section}: ${count})`).join(' ')}`)
       }
 
       for (const report of result.reports) {

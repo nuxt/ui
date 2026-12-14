@@ -364,7 +364,7 @@ const { width } = useResizable('panel', { side: panelSide })
 `, 'app.config.ts')
     expect(code).toContain(`'top-end': { base: 'top-0 right-4' }`)
     expect(reports.map(report => [report.line, report.message])).toEqual([
-      [6, expect.stringContaining('`top-0 right-4`')],
+      [6, expect.stringContaining('`right-4`')],
       [12, expect.stringContaining('`md:ml-4`')]
     ])
   })
@@ -433,6 +433,64 @@ export default class Panel extends Vue {}
 </template>
 `)
     expect(code).toContain('<USlideover side="start" />')
+  })
+
+  it('follows a multi-word prefix in kebab-case tags', () => {
+    const { code } = run(`<template>
+  <nuxt-ui-slideover side="left" />
+  <NuxtUiSlideover side="right" />
+</template>
+`, 'app.vue', 'NuxtUi')
+    expect(code).toBe(`<template>
+  <nuxt-ui-slideover side="start" />
+  <NuxtUiSlideover side="end" />
+</template>
+`)
+  })
+
+  it('reports spreads and computed keys it can\'t read', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const panel = useResizable('panel', options)
+const other = useResizable('other', { ...options, side: 'left' })
+const plain = useResizable('plain')
+</script>
+
+<template>
+  <USlideover v-bind="{ ...options, side: 'left' }" />
+  <UHeader :ui="{ ...ui, left: 'flex' }" />
+  <UChatMessages :user="{ [key]: 'left' }" />
+</template>
+`, 'app.vue')
+    expect(code).toContain(`{ ...options, side: 'start' }`)
+    expect(code).toContain(`useResizable('other', { ...options, side: 'start' })`)
+    expect(code).toContain(`{ ...ui, start: 'flex' }`)
+    expect(reports.map(report => [report.line, report.message.split(':')[0]])).toEqual([
+      [2, '`useResizable` options'],
+      [3, '`useResizable` options'],
+      [8, 'Props of USlideover'],
+      [9, '`ui` on UHeader'],
+      [10, '`user` on UChatMessages']
+    ])
+  })
+
+  it('reports physical classes in renamed slots and dynamic theme values', () => {
+    const { code, reports } = run(`export default defineAppConfig({
+  ui: {
+    header: {
+      slots: { left: 'right-4 flex' }
+    },
+    slideover: {
+      defaultVariants: { side: panelSide },
+      compoundVariants: [{ side: sides, class: { content: 'w-64' } }]
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`slots: { start: 'right-4 flex' }`)
+    expect(reports.map(report => report.line)).toEqual([4, 7, 8])
+    expect(reports[0]!.message).toContain('`right-4`')
+    expect(reports[1]!.message).toContain('`defaultVariants.side`')
+    expect(reports[2]!.message).toContain('`compoundVariants` `side`')
   })
 
   it('refuses non-HTML templates', () => {

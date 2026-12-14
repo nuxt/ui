@@ -1,6 +1,6 @@
 import { camelCase, pascalCase } from 'scule'
 import type { Context, ElementNode, Node, ValueMap } from '../ast'
-import { attributeValue, componentName, configObjects, expressionOf, isObject, mapValue, nameRange, properties, property, propName, record, renameKeys, report, stringsIn, walk, walkElements } from '../ast'
+import { attributeValue, componentName, configObjects, expressionOf, isObject, mapValue, nameRange, opaqueMembers, properties, property, propName, record, renameKeys, report, stringsIn, walk, walkElements } from '../ast'
 import type { Migration } from '..'
 
 const SECTION = 'start-and-end-sides'
@@ -73,18 +73,43 @@ function isKnown(component: string) {
   return !!(PROPS[component] || NESTED[component] || RENAMED[component] || THEME_SLOTS.includes(component))
 }
 
+/** Reports the spreads and computed keys of an object: they can still hold an old side or slot. */
+function reportOpaque(ctx: Context, object: Node, message: string) {
+  for (const member of opaqueMembers(object)) report(ctx, SECTION, member.start, message)
+}
+
+/** Reports a physical class in a theme value on a side, which now follows the writing direction. */
+function checkPhysical(ctx: Context, component: string, node: Node) {
+  // Name the class itself, not the whole string: `right-4`, `lg:ml-2`
+  const physical = stringsIn(node).flatMap(value => value.split(/\s+/)).find(value => PHYSICAL.test(value))
+  if (physical !== undefined) {
+    report(ctx, SECTION, node.start, `\`${camelCase(component)}\` theme: \`${physical}\` is a physical class on a side that now follows the writing direction. Use logical ones like \`inset-e-4\` or \`ms-2\`.`)
+  }
+}
+
+/** Renames the `left` and `right` slots of an object to `start` and `end`, reports physical classes in them. */
+function renameSlots(ctx: Context, component: string, object: Node, label: string): number {
+  if (!isObject(object)) return 0
+  for (const [key, prop] of properties(object)) {
+    if (SIDE[key]) checkPhysical(ctx, component, prop.value)
+  }
+  reportOpaque(ctx, object, `${label}: the \`left\` and \`right\` slots are now \`start\` and \`end\`. Check what this member holds.`)
+  return renameKeys(ctx, object, SIDE)
+}
+
 /**
  * Maps the props of an object: a `v-bind` object, `h(USlideover, { side })`,
  * `overlay.create(USlideover, { props })` or a `<UTheme :props>` entry.
  */
 function mapProps(ctx: Context, component: string, object: Node, label: string) {
   record(ctx, SECTION, renameKeys(ctx, object, RENAMED[component] ?? {}))
+  reportOpaque(ctx, object, `Props of ${label}: values that name a side are now \`start\` and \`end\`. Check what this member holds.`)
   for (const [key, prop] of properties(object)) {
     const name = RENAMED[component]?.[key] ?? key
     if (PROPS[component]?.[name] || NESTED[component]?.[name]) {
       mapProp(ctx, component, name, prop.value, label)
     } else if (name === 'ui' && THEME_SLOTS.includes(component)) {
-      mapUi(ctx, prop.value, label)
+      mapUi(ctx, component, prop.value, label)
     }
   }
 }
@@ -97,6 +122,7 @@ function mapProp(ctx: Context, component: string, name: string, value: Node, lab
       report(ctx, SECTION, value.start, `\`${name}\` on ${label}: its ${Object.keys(nested).map(key => `\`${key}\``).join(' and ')} values are now ${list(Object.values(nested)[0]!)}. Check the object this expression holds.`)
       return
     }
+    reportOpaque(ctx, value, `\`${name}\` on ${label}: values that name a side are now ${list(Object.values(nested)[0]!)}. Check what this member holds.`)
     for (const [key, map] of Object.entries(nested)) {
       const inner = property(value, key)
       if (inner) mapLiteral(ctx, inner, map, `\`${name}.${key}\` on ${label}`)
@@ -116,9 +142,9 @@ function mapLiteral(ctx: Context, value: Node, map: ValueMap, label: string) {
   }
 }
 
-function mapUi(ctx: Context, value: Node, label: string) {
+function mapUi(ctx: Context, component: string, value: Node, label: string) {
   if (isObject(value)) {
-    record(ctx, SECTION, renameKeys(ctx, value, SIDE))
+    record(ctx, SECTION, renameSlots(ctx, component, value, `\`ui\` on ${label}`))
   } else {
     report(ctx, SECTION, value.start, `\`ui\` on ${label}: the \`left\` and \`right\` keys are now \`start\` and \`end\`. Check the object this expression holds.`)
   }
@@ -137,9 +163,11 @@ function compoundVariants(config: Node): Node[] {
 function mapTheme(ctx: Context, component: string, config: Node) {
   if (!isObject(config)) return
 
+  const label = `\`${camelCase(component)}\` theme`
+
   // `<UTheme :ui="{ header: { left: '...' } }">` sets slots directly
   if (!isThemeConfig(config)) {
-    if (THEME_SLOTS.includes(component)) record(ctx, SECTION, renameKeys(ctx, config, SIDE))
+    if (THEME_SLOTS.includes(component)) record(ctx, SECTION, renameSlots(ctx, component, config, label))
     return
   }
 
@@ -147,16 +175,10 @@ function mapTheme(ctx: Context, component: string, config: Node) {
   const renamed = { ...RENAMED[component], ...RENAMED_VARIANTS[component] }
   const variantName = (key: string) => renamed[key] ?? key
   const onSide = (map: ValueMap, value: string) => value in map || Object.values(map).includes(value)
-  const checkPhysical = (node: Node) => {
-    const physical = stringsIn(node).find(value => PHYSICAL.test(value))
-    if (physical !== undefined) {
-      report(ctx, SECTION, node.start, `\`${camelCase(component)}\` theme: \`${physical}\` is a physical class on a side that now follows the writing direction. Use logical ones like \`inset-e-4\` or \`ms-2\`.`)
-    }
-  }
 
   let count = 0
   if (THEME_SLOTS.includes(component)) {
-    count += renameKeys(ctx, property(config, 'slots'), SIDE)
+    count += renameSlots(ctx, component, property(config, 'slots'), label)
   }
 
   const variants = property(config, 'variants')
@@ -164,13 +186,13 @@ function mapTheme(ctx: Context, component: string, config: Node) {
   for (const [key, variant] of properties(variants)) {
     // Each variant value is an object of slots: `{ color: { primary: { left: '...' } } }`
     if (THEME_SLOTS.includes(component)) {
-      for (const [, entry] of properties(variant.value)) count += renameKeys(ctx, entry.value, SIDE)
+      for (const [, entry] of properties(variant.value)) count += renameSlots(ctx, component, entry.value, label)
     }
     const map = variantMaps[variantName(key)]
     if (!map) continue
     count += renameKeys(ctx, variant.value, map)
     for (const [value, entry] of properties(variant.value)) {
-      if (onSide(map, value)) checkPhysical(entry.value)
+      if (onSide(map, value)) checkPhysical(ctx, component, entry.value)
     }
   }
 
@@ -178,7 +200,7 @@ function mapTheme(ctx: Context, component: string, config: Node) {
   count += renameKeys(ctx, defaults, renamed)
   for (const [key, prop] of properties(defaults)) {
     const map = variantMaps[variantName(key)]
-    if (map) count += mapValue(ctx, prop.value, map).count
+    if (map) mapLiteral(ctx, prop.value, map, `\`defaultVariants.${key}\` in the ${label}`)
   }
 
   for (const compound of compoundVariants(config)) {
@@ -187,13 +209,15 @@ function mapTheme(ctx: Context, component: string, config: Node) {
     for (const [key, prop] of properties(compound)) {
       const map = variantMaps[variantName(key)]
       if (!map) continue
-      count += mapValue(ctx, prop.value, map).count
       sided ||= stringsIn(prop.value).some(value => onSide(map, value))
+      mapLiteral(ctx, prop.value, map, `\`compoundVariants\` \`${key}\` in the ${label}`)
     }
+    const classes = property(compound, 'class')
     if (THEME_SLOTS.includes(component)) {
-      count += renameKeys(ctx, property(compound, 'class'), SIDE)
+      // A sided compound checks all its classes below, once
+      count += sided ? renameKeys(ctx, classes, SIDE) : renameSlots(ctx, component, classes, label)
     }
-    if (sided) checkPhysical(property(compound, 'class'))
+    if (sided) checkPhysical(ctx, component, classes)
   }
 
   record(ctx, SECTION, count)
@@ -272,7 +296,7 @@ function migrateElement(ctx: Context, element: ElementNode) {
     if (PROPS[component]?.[name] || NESTED[component]?.[name]) {
       mapProp(ctx, component, name, expression, label)
     } else if (name === 'ui' && THEME_SLOTS.includes(component)) {
-      mapUi(ctx, expression, label)
+      mapUi(ctx, component, expression, label)
     } else if (component === 'Theme' && isObject(expression)) {
       if (name === 'props') {
         for (const [key, value] of byComponent(expression)) {
@@ -327,7 +351,7 @@ function migrateJSX(ctx: Context, element: Node) {
     if (PROPS[component]?.[name] || NESTED[component]?.[name]) {
       mapProp(ctx, component, name, value, label)
     } else if (name === 'ui' && THEME_SLOTS.includes(component)) {
-      mapUi(ctx, value, label)
+      mapUi(ctx, component, value, label)
     }
   }
 }
@@ -342,7 +366,13 @@ function migrateScript(ctx: Context, script: Node) {
     const name = callee.type === 'Identifier' ? callee.name : callee.property?.name
 
     if (name === 'useResizable') {
-      const side = isObject(second) && property(second, 'side')
+      if (!second) return
+      if (!isObject(second)) {
+        report(ctx, SECTION, second.start, '`useResizable` options: a `side` of `left` or `right` is now `start` or `end`. Check what this expression holds.')
+        return
+      }
+      reportOpaque(ctx, second, '`useResizable` options: a `side` of `left` or `right` is now `start` or `end`. Check what this member holds.')
+      const side = property(second, 'side')
       if (side) mapLiteral(ctx, side, SIDE, '`side` on `useResizable`')
       return
     }

@@ -1,6 +1,6 @@
 import { babelParse, MagicString, parse as parseSFC } from 'vue/compiler-sfc'
 import type { SFCTemplateBlock } from 'vue/compiler-sfc'
-import { camelCase, pascalCase } from 'scule'
+import { camelCase, kebabCase, pascalCase } from 'scule'
 
 // `vue/compiler-sfc` doesn't re-export the template AST types, they're read off the block
 export type RootNode = NonNullable<SFCTemplateBlock['ast']>
@@ -154,7 +154,8 @@ export function componentName(tag: string, prefix: string): string | undefined {
   if (name.startsWith(prefix) && /^[A-Z]/.test(name.slice(prefix.length))) {
     return name.slice(prefix.length)
   }
-  const kebab = `${prefix.toLowerCase()}-`
+  // `NuxtUi` is `nuxt-ui-` in kebab-case tags, as Vue resolves them
+  const kebab = `${kebabCase(prefix)}-`
   if (name.startsWith(kebab)) {
     return pascalCase(name.slice(kebab.length))
   }
@@ -213,6 +214,12 @@ export function properties(object: Node): [string, Node][] {
   return object.properties
     .map((property: Node) => [keyName(property), property])
     .filter(([key]: [string | undefined]) => key !== undefined)
+}
+
+/** The members of an object literal whose keys can't be read: spreads and computed keys. */
+export function opaqueMembers(object: Node): Node[] {
+  if (!isObject(object)) return []
+  return object.properties.filter((member: Node) => member.type === 'SpreadElement' || member.computed)
 }
 
 /** The value of a property of an object literal. */
