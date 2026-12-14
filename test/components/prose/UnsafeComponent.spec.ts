@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useAppConfig } from '#imports'
@@ -6,6 +6,8 @@ import Button from '../../../src/runtime/components/Button.vue'
 import Card from '../../../src/runtime/components/Card.vue'
 import ChatReasoning from '../../../src/runtime/components/ChatReasoning.vue'
 import ChatTool from '../../../src/runtime/components/ChatTool.vue'
+import ContextMenu from '../../../src/runtime/components/ContextMenu.vue'
+import DropdownMenu from '../../../src/runtime/components/DropdownMenu.vue'
 import Popover from '../../../src/runtime/components/Popover.vue'
 import Select from '../../../src/runtime/components/Select.vue'
 import SelectMenu from '../../../src/runtime/components/SelectMenu.vue'
@@ -76,6 +78,28 @@ describe('unsafe components from markdown', () => {
     const wrapper = await mountSuspended(ProseTabs, { attrs: { variant: 'pill', items: [{ label: 'a', component: payload() }] }, slots: { default: () => h(ProseTabsItem, { label: 'b' }, () => 'c') } })
     expect(wrapper.find('[data-slot="tabs-list"]').classes()).toContain('rounded-lg')
     expect(wrapper.text()).toContain('c')
+  })
+
+  // A submenu's `content` comes from the items, not through a prop the proxy
+  // checks. Reka UI renders a `div` for these too, so its fallback warning shows
+  // whether the value got past the menu.
+  it.each([
+    ['DropdownMenu', DropdownMenu, { open: true }, () => h('button', 'Open'), undefined],
+    ['ContextMenu', ContextMenu, {}, () => h('span', 'Right click'), 'span']
+  ])('drops an unsafe %s `items[].content.as`', async (name, component: any, props, trigger, target) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      // Reka warns once per string, so each menu gets its own
+      for (const as of [payload(), vnode(), 'iframe', `img src=x onerror=${name}`]) {
+        const wrapper = await mountSuspended(component, { props: { ...props, portal: false, items: [{ label: 'a', open: true, content: { as }, children: [{ label: 'b' }] }] }, slots: { default: trigger } })
+        if (target) await wrapper.find(target).trigger('click.right')
+        expect(wrapper.text()).toContain('b')
+        expect(wrapper.html()).not.toMatch(/1337|<(script|iframe)|onerror/)
+      }
+      expect(warn.mock.calls.filter(([message]) => String(message).startsWith('[Reka UI] Primitive'))).toEqual([])
+    } finally {
+      warn.mockRestore()
+    }
   })
 
   it('falls back to the default element', async () => {

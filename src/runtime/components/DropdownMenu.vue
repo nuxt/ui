@@ -154,7 +154,7 @@ import { FieldGroupReset } from '../composables/useFieldGroup'
 import { useFilter } from '../composables/useFilter'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
-import { omit, get, isArrayOfArray } from '../utils'
+import { omit, omitUnsafeAttrs, get, isArrayOfArray } from '../utils'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
@@ -314,7 +314,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   <DefineContentTemplate v-slot="level">
     <DropdownMenu.Portal v-bind="portalProps">
       <FieldGroupReset>
-        <component :is="level.path ? DropdownMenu.SubContent : DropdownMenu.Content" data-slot="dropdown-menu-content" :class="ui.content({ class: [level.contentClass, level.content?.class] })" v-bind="omit(level.content ?? {}, ['class'])" @open-auto-focus="onOpenAutoFocus($event, level.filter)">
+        <component :is="level.path ? DropdownMenu.SubContent : DropdownMenu.Content" data-slot="dropdown-menu-content" :class="ui.content({ class: [level.contentClass, level.content?.class] })" v-bind="omitUnsafeAttrs(omit(level.content ?? {}, ['class']))" @open-auto-focus="onOpenAutoFocus($event, level.filter)">
           <DropdownMenu.Filter v-if="!!level.filter" :model-value="getSearchTerm(level.path)" as-child @update:model-value="setSearchTerm(level.path, $event)">
             <UInput
               autofocus
