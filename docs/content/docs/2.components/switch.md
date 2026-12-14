@@ -213,6 +213,32 @@ name: 'switch-expose-example'
 You can also pass your own `createSwitchController()` to the `controller` prop, to share it.
 ::
 
+## Parts
+
+To arrange the DOM yourself, for example the label before the switch, import the parts of the Switch from `@nuxt/ui/switch`. Each one comes with the classes of the Switch theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/switch) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'switch-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `SwitchField`{lang="ts-type"} | UI SDK's `Field` around the switch, a `div`. Takes the variants of the theme, `ui` and `class`, and the size, color and highlight of a `Field` around it. |
+| `SwitchContainer`{lang="ts-type"} | A `div` around the switch. |
+| `Switch`{lang="ts-type"} | A `button` with the `switch` role, and a hidden native input for forms. |
+| `SwitchThumb`{lang="ts-type"} | A `span`, the thumb. |
+| `SwitchIcon`{lang="ts-type"} | An `Icon` in the thumb. Takes its `checked` or `unchecked` variant to show in that state. |
+| `SwitchWrapper`{lang="ts-type"} | A `div` around the label and the description. |
+| `SwitchLabel`{lang="ts-type"} | The field's `label`, which names the switch. |
+| `SwitchDescription`{lang="ts-type"} | The field's `p`, which describes the switch. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
+
 ## API
 
 ### Props

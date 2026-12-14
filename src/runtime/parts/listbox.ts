@@ -1,5 +1,5 @@
 import { listbox } from '@ui-sdk/core/listbox'
-import { Listbox as Root, ListboxGroup as Group, ListboxGroupLabel as GroupLabel, ListboxSeparator as Separator, ListboxItem as Item, ListboxItemIcon as ItemIcon, ListboxItemIndicator as ItemIndicator } from '@ui-sdk/vue/listbox'
+import { Listbox as Root, ListboxGroup as Group, ListboxGroupLabel as GroupLabel, ListboxSeparator as Separator, ListboxItem as Item, ListboxItemIcon as ItemIcon, ListboxItemIndicator as ItemIndicator, ListboxItems as Items } from '@ui-sdk/vue/listbox'
 import theme from '../theme/listbox'
 import UAvatar from '../components/Avatar.vue'
 import UChip from '../components/Chip.vue'
@@ -14,6 +14,7 @@ type Parts = StyledParts<typeof theme, 'listbox', {
   item: typeof Item
   itemIcon: typeof ItemIcon
   itemIndicator: typeof ItemIndicator
+  items: typeof Items
 }, {
   itemLeadingAvatar: typeof UAvatar
   itemLeadingChip: typeof UChip
@@ -30,7 +31,8 @@ const parts: Parts = styledParts('listbox', theme, {
   separator: Separator,
   item: Item,
   itemIcon: ItemIcon,
-  itemIndicator: ItemIndicator
+  itemIndicator: ItemIndicator,
+  items: Items
 }, {
   itemLeadingAvatar: UAvatar,
   itemLeadingChip: UChip,
@@ -63,6 +65,7 @@ export const ListboxItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const ListboxItemLabel: Parts['itemLabel'] = parts.itemLabel
 export const ListboxItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const ListboxItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+export const ListboxItems: Parts['items'] = parts.items
 
 /** Gives the parts below the calling component the classes of the Listbox theme, for a component of your own around them. */
 export const useListboxParts: Parts['use'] = parts.use
@@ -76,4 +79,5 @@ export const unstyled: {
   Item: typeof Item
   ItemIcon: typeof ItemIcon
   ItemIndicator: typeof ItemIndicator
-} = { Root, Group, GroupLabel, Separator, Item, ItemIcon, ItemIndicator }
+  Items: typeof Items
+} = { Root, Group, GroupLabel, Separator, Item, ItemIcon, ItemIndicator, Items }

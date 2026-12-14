@@ -282,6 +282,32 @@ name: 'checkbox-expose-example'
 You can also pass your own `createCheckboxController()` to the `controller` prop, to share it.
 ::
 
+## Parts
+
+To arrange the DOM yourself, for example the label before the checkbox, import the parts of the Checkbox from `@nuxt/ui/checkbox`. Each one comes with the classes of the Checkbox theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/checkbox) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'checkbox-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `CheckboxField`{lang="ts-type"} | UI SDK's `Field` around the checkbox, a `div`. Takes the variants of the theme, `ui` and `class`, and the size, color and highlight of a `Field` around it. |
+| `CheckboxContainer`{lang="ts-type"} | A `div` around the checkbox. |
+| `Checkbox`{lang="ts-type"} | A `button` with the `checkbox` role, and a hidden native input for forms. |
+| `CheckboxIndicator`{lang="ts-type"} | A `span`, shown while the checkbox is checked or mixed. |
+| `CheckboxIcon`{lang="ts-type"} | An `Icon`, in the indicator or above the label. |
+| `CheckboxWrapper`{lang="ts-type"} | A `div` around the label and the description. |
+| `CheckboxLabel`{lang="ts-type"} | The field's `label`, which names the checkbox. |
+| `CheckboxDescription`{lang="ts-type"} | The field's `p`, which describes the checkbox. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
+
 ## API
 
 ### Props

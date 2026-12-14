@@ -1060,6 +1060,7 @@ import { Menu, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, Me
 | `MenuItemWrapper`{lang="ts-type"}, `MenuItemLabel`{lang="ts-type"}, `MenuItemDescription`{lang="ts-type"}, `MenuItemTrailing`{lang="ts-type"} | A `span` of the theme, for layout. |
 | `MenuItemLabelExternalIcon`{lang="ts-type"}, `MenuItemTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `MenuItemLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `MenuItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

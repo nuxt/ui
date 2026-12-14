@@ -349,6 +349,7 @@ import { AlertDialog, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogConten
 | `AlertDialogTitle`{lang="ts-type"}, `AlertDialogDescription`{lang="ts-type"} | An `h2` and a `p`, or the element `as` names. |
 | `AlertDialogBackdrop`{lang="ts-type"}, `AlertDialogContent`{lang="ts-type"} | A `div`. |
 | `AlertDialogHeader`{lang="ts-type"}, `AlertDialogWrapper`{lang="ts-type"}, `AlertDialogActions`{lang="ts-type"}, `AlertDialogBody`{lang="ts-type"}, `AlertDialogFooter`{lang="ts-type"} | A `div`. |
+| `AlertDialogShortcut`{lang="ts-type"} | A `span` in an `AlertDialogTrigger` that shows the keys of its `shortcut`, like `⌘K`. It has no class. |
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

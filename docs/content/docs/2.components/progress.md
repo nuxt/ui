@@ -32,7 +32,7 @@ Name the bar with the [`label`](#label) prop, or with `aria-label` when it has n
 ::
 
 ::note
-Use the [`ProgressGroup`](/docs/components/progress-group) component to split a single bar into multiple segments that add up to a total.
+The Progress shows a task working toward completion. For a reading within a known range, like storage used, use the [`Meter`](/docs/components/meter) component. To split one track into several readings, use the [`MeterGroup`](/docs/components/meter-group) component.
 ::
 
 ### Label

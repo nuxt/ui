@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import theme from '#build/ui/progress-group'
-import type { ProgressGroupItem } from '@nuxt/ui'
+import theme from '#build/ui/meter-group'
+import type { MeterGroupItem } from '@nuxt/ui'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -14,19 +14,19 @@ const attrs = reactive({
 
 const orientation = ref('horizontal' as keyof typeof theme.variants.orientation)
 
-const items = ref<ProgressGroupItem[]>([
+const items = ref<MeterGroupItem[]>([
   { label: 'System', value: 24, color: 'neutral', icon: 'i-lucide-cog' },
   { label: 'Apps', value: 8, color: 'error', icon: 'i-lucide-app-window' },
   { label: 'Documents', value: 12, color: 'warning', icon: 'i-lucide-file' },
   { label: 'Multimedia', value: 42, color: 'success', icon: 'i-lucide-film' }
 ])
 
-const plain = ref<ProgressGroupItem[]>([
+const plain = ref<MeterGroupItem[]>([
   { label: 'Read', value: 42 },
   { label: 'Write', value: 18 }
 ])
 
-const custom = ref<ProgressGroupItem[]>([
+const custom = ref<MeterGroupItem[]>([
   { label: 'Read', value: 42, color: 'var(--color-violet-400)' },
   { label: 'Write', value: 18, color: '#22c55e' }
 ])
@@ -52,8 +52,8 @@ function shuffle() {
     :container-props="{ 'data-orientation': orientation }"
     container-class="gap-4 data-[orientation=horizontal]:w-64 data-[orientation=vertical]:h-64 data-[orientation=vertical]:flex-row"
   >
-    <UProgressGroup :items="items" :max="128" status :orientation="orientation" v-bind="props" />
-    <UProgressGroup :items="plain" :orientation="orientation" v-bind="props" />
-    <UProgressGroup :items="custom" :orientation="orientation" v-bind="props" />
+    <UMeterGroup :items="items" :max="128" status :orientation="orientation" v-bind="props" />
+    <UMeterGroup :items="plain" :orientation="orientation" v-bind="props" />
+    <UMeterGroup :items="custom" :orientation="orientation" v-bind="props" />
   </Matrix>
 </template>

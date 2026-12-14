@@ -641,6 +641,7 @@ import { Drawer, DrawerTrigger, DrawerBackdrop, DrawerContent, DrawerHandle, Dra
 | `DrawerBackdrop`{lang="ts-type"}, `DrawerContent`{lang="ts-type"} | A `div`. |
 | `DrawerHeader`{lang="ts-type"}, `DrawerWrapper`{lang="ts-type"}, `DrawerActions`{lang="ts-type"}, `DrawerBody`{lang="ts-type"}, `DrawerFooter`{lang="ts-type"} | A `div`. |
 | `DrawerOutlet`{lang="ts-type"} | An element that follows the Drawer as it moves, through its `keyframes`. It has no class. |
+| `DrawerShortcut`{lang="ts-type"} | A `span` in a `DrawerTrigger` that shows the keys of its `shortcut`, like `⌘K`. It has no class. |
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

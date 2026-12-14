@@ -1,5 +1,5 @@
 import { drawer } from '@ui-sdk/core/drawer'
-import { Drawer as Root, DrawerTrigger as Trigger, DrawerBackdrop as Backdrop, DrawerContent as Content, DrawerHandle as Handle, DrawerTitle as Title, DrawerDescription as Description, DrawerClose as Close, DrawerOutlet as Outlet } from '@ui-sdk/vue/drawer'
+import { Drawer as Root, DrawerTrigger as Trigger, DrawerBackdrop as Backdrop, DrawerContent as Content, DrawerHandle as Handle, DrawerTitle as Title, DrawerDescription as Description, DrawerClose as Close, DrawerOutlet as Outlet, DrawerShortcut as Shortcut } from '@ui-sdk/vue/drawer'
 import theme from '../theme/drawer'
 import UButton from '../components/Button.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
@@ -25,6 +25,7 @@ type Parts = StyledParts<typeof theme, 'drawer', {
   description: typeof Description
   close: typeof Close
   outlet: typeof Outlet
+  shortcut: typeof Shortcut
 }, {
   header: 'div'
   wrapper: 'div'
@@ -45,7 +46,8 @@ const parts: Parts = styledParts('drawer', theme, {
   title: Title,
   description: Description,
   close: Close,
-  outlet: Outlet
+  outlet: Outlet,
+  shortcut: Shortcut
 }, {
   header: 'div',
   wrapper: 'div',
@@ -85,6 +87,7 @@ export const DrawerWrapper: Parts['wrapper'] = parts.wrapper
 export const DrawerActions: Parts['actions'] = parts.actions
 export const DrawerBody: Parts['body'] = parts.body
 export const DrawerFooter: Parts['footer'] = parts.footer
+export const DrawerShortcut: Parts['shortcut'] = parts.shortcut
 
 /** Gives the parts below the calling component the classes of the Drawer theme, for a component of your own around them. */
 export const useDrawerParts: Parts['use'] = parts.use
@@ -100,4 +103,5 @@ export const unstyled: {
   Description: typeof Description
   Close: typeof Close
   Outlet: typeof Outlet
-} = { Root, Trigger, Backdrop, Content, Handle, Title, Description, Close, Outlet }
+  Shortcut: typeof Shortcut
+} = { Root, Trigger, Backdrop, Content, Handle, Title, Description, Close, Outlet, Shortcut }

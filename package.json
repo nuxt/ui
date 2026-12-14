@@ -150,6 +150,26 @@
       "types": "./dist/runtime/parts/progress.d.ts",
       "import": "./dist/runtime/parts/progress.js"
     },
+    "./switch": {
+      "types": "./dist/runtime/parts/switch.d.ts",
+      "import": "./dist/runtime/parts/switch.js"
+    },
+    "./radio-group": {
+      "types": "./dist/runtime/parts/radio-group.d.ts",
+      "import": "./dist/runtime/parts/radio-group.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/runtime/parts/checkbox-group.d.ts",
+      "import": "./dist/runtime/parts/checkbox-group.js"
+    },
+    "./checkbox": {
+      "types": "./dist/runtime/parts/checkbox.d.ts",
+      "import": "./dist/runtime/parts/checkbox.js"
+    },
+    "./meter": {
+      "types": "./dist/runtime/parts/meter.d.ts",
+      "import": "./dist/runtime/parts/meter.js"
+    },
     "./select": {
       "types": "./dist/runtime/parts/select.d.ts",
       "import": "./dist/runtime/parts/select.js"
@@ -353,6 +373,21 @@
       ],
       "progress": [
         "./dist/runtime/parts/progress.d.ts"
+      ],
+      "switch": [
+        "./dist/runtime/parts/switch.d.ts"
+      ],
+      "radio-group": [
+        "./dist/runtime/parts/radio-group.d.ts"
+      ],
+      "checkbox-group": [
+        "./dist/runtime/parts/checkbox-group.d.ts"
+      ],
+      "checkbox": [
+        "./dist/runtime/parts/checkbox.d.ts"
+      ],
+      "meter": [
+        "./dist/runtime/parts/meter.d.ts"
       ],
       "select": [
         "./dist/runtime/parts/select.d.ts"

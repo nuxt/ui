@@ -1,5 +1,5 @@
 import { triggerMenu } from '@ui-sdk/core/trigger-menu'
-import { TriggerMenu as Root, TriggerMenuInput as Input, TriggerMenuContent as Content, TriggerMenuEmpty as Empty, TriggerMenuStatus as Status, TriggerMenuHint as Hint, TriggerMenuList as List, TriggerMenuGroup as Group, TriggerMenuGroupLabel as GroupLabel, TriggerMenuSeparator as Separator, TriggerMenuItem as Item, TriggerMenuItemIcon as ItemIcon } from '@ui-sdk/vue/trigger-menu'
+import { TriggerMenu as Root, TriggerMenuInput as Input, TriggerMenuContent as Content, TriggerMenuEmpty as Empty, TriggerMenuStatus as Status, TriggerMenuHint as Hint, TriggerMenuList as List, TriggerMenuGroup as Group, TriggerMenuGroupLabel as GroupLabel, TriggerMenuSeparator as Separator, TriggerMenuItem as Item, TriggerMenuItemIcon as ItemIcon, TriggerMenuItems as Items } from '@ui-sdk/vue/trigger-menu'
 import theme from '../theme/trigger-menu'
 import UAvatar from '../components/Avatar.vue'
 import UChip from '../components/Chip.vue'
@@ -20,6 +20,7 @@ type Parts = StyledParts<typeof theme, 'triggerMenu', {
   separator: typeof Separator
   item: typeof Item
   itemIcon: typeof ItemIcon
+  items: typeof Items
 }, {
   root: 'div'
   leading: 'span'
@@ -47,7 +48,8 @@ const parts: Parts = styledParts('triggerMenu', theme, {
   groupLabel: GroupLabel,
   separator: Separator,
   item: Item,
-  itemIcon: ItemIcon
+  itemIcon: ItemIcon,
+  items: Items
 }, {
   root: 'div',
   leading: 'span',
@@ -97,6 +99,7 @@ export const TriggerMenuItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const TriggerMenuItemLabel: Parts['itemLabel'] = parts.itemLabel
 export const TriggerMenuItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const TriggerMenuItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+export const TriggerMenuItems: Parts['items'] = parts.items
 
 /** Gives the parts below the calling component the classes of the TriggerMenu theme, for a component of your own around them. */
 export const useTriggerMenuParts: Parts['use'] = parts.use
@@ -115,4 +118,5 @@ export const unstyled: {
   Separator: typeof Separator
   Item: typeof Item
   ItemIcon: typeof ItemIcon
-} = { Root, Input, Content, Empty, Status, Hint, List, Group, GroupLabel, Separator, Item, ItemIcon }
+  Items: typeof Items
+} = { Root, Input, Content, Empty, Status, Hint, List, Group, GroupLabel, Separator, Item, ItemIcon, Items }

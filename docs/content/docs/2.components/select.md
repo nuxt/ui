@@ -1326,6 +1326,9 @@ const value = ref('Backlog')
 | `SelectLeading`{lang="ts-type"}, `SelectTrailing`{lang="ts-type"}, `SelectInputGroup`{lang="ts-type"}, `SelectItemWrapper`{lang="ts-type"}, `SelectItemDescription`{lang="ts-type"}, `SelectItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
 | `SelectLeadingIcon`{lang="ts-type"}, `SelectTrailingIcon`{lang="ts-type"}, `SelectInputIcon`{lang="ts-type"}, `SelectSelectAllIndicator`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `SelectLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
+| `SelectLabel`{lang="ts-type"} | A `div` that names the trigger, outside a [Field](/docs/components/field). It has no class. |
+| `SelectScrollUpArrow`{lang="ts-type"}, `SelectScrollDownArrow`{lang="ts-type"} | A `div` around the items in `SelectList` that scrolls the list while the pointer rests on it, hidden at the end. It has no class. |
+| `SelectItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |
 
 Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Select` takes its size, its error color and its place in the group from them, as `USelect` does.
 

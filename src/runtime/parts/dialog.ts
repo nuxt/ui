@@ -1,5 +1,5 @@
 import { dialog } from '@ui-sdk/core/dialog'
-import { Dialog as Root, DialogTrigger as Trigger, DialogBackdrop as Backdrop, DialogViewport as Viewport, DialogContent as Content, DialogTitle as Title, DialogDescription as Description, DialogClose as Close } from '@ui-sdk/vue/dialog'
+import { Dialog as Root, DialogTrigger as Trigger, DialogBackdrop as Backdrop, DialogViewport as Viewport, DialogContent as Content, DialogTitle as Title, DialogDescription as Description, DialogClose as Close, DialogShortcut as Shortcut } from '@ui-sdk/vue/dialog'
 import theme from '../theme/dialog'
 import UButton from '../components/Button.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
@@ -24,6 +24,7 @@ type Parts = StyledParts<typeof theme, 'dialog', {
   title: typeof Title
   description: typeof Description
   close: typeof Close
+  shortcut: typeof Shortcut
 }, {
   header: 'div'
   wrapper: 'div'
@@ -43,7 +44,8 @@ const parts: Parts = styledParts('dialog', theme, {
   content: Content,
   title: Title,
   description: Description,
-  close: Close
+  close: Close,
+  shortcut: Shortcut
 }, {
   header: 'div',
   wrapper: 'div',
@@ -79,6 +81,7 @@ export const DialogWrapper: Parts['wrapper'] = parts.wrapper
 export const DialogActions: Parts['actions'] = parts.actions
 export const DialogBody: Parts['body'] = parts.body
 export const DialogFooter: Parts['footer'] = parts.footer
+export const DialogShortcut: Parts['shortcut'] = parts.shortcut
 
 /** Gives the parts below the calling component the classes of the Dialog theme, for a component of your own around them. */
 export const useDialogParts: Parts['use'] = parts.use
@@ -93,4 +96,5 @@ export const unstyled: {
   Title: typeof Title
   Description: typeof Description
   Close: typeof Close
-} = { Root, Trigger, Backdrop, Viewport, Content, Title, Description, Close }
+  Shortcut: typeof Shortcut
+} = { Root, Trigger, Backdrop, Viewport, Content, Title, Description, Close, Shortcut }

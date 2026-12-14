@@ -1,5 +1,5 @@
 import { combobox } from '@ui-sdk/core/combobox'
-import { Combobox as Root, ComboboxInput as Input, ComboboxTrigger as Trigger, ComboboxClear as Clear, ComboboxChips as Chips, ComboboxChip as Chip, ComboboxChipRemove as ChipRemove, ComboboxChipsOverflow as ChipsOverflow, ComboboxContent as Content, ComboboxEmpty as Empty, ComboboxStatus as Status, ComboboxList as List, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxSeparator as Separator, ComboboxItem as Item, ComboboxItemIcon as ItemIcon, ComboboxItemText as ItemText, ComboboxItemIndicator as ItemIndicator, ComboboxSelectAll as SelectAll, ComboboxCreate as Create, ComboboxArrow as Arrow } from '@ui-sdk/vue/combobox'
+import { Combobox as Root, ComboboxInput as Input, ComboboxTrigger as Trigger, ComboboxClear as Clear, ComboboxChips as Chips, ComboboxChip as Chip, ComboboxChipRemove as ChipRemove, ComboboxChipsOverflow as ChipsOverflow, ComboboxContent as Content, ComboboxEmpty as Empty, ComboboxStatus as Status, ComboboxList as List, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxSeparator as Separator, ComboboxItem as Item, ComboboxItemIcon as ItemIcon, ComboboxItemText as ItemText, ComboboxItemIndicator as ItemIndicator, ComboboxSelectAll as SelectAll, ComboboxCreate as Create, ComboboxArrow as Arrow, ComboboxLabel as Label, ComboboxValueIcon as ValueIcon, ComboboxItems as Items } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import UAvatar from '../components/Avatar.vue'
 import UButton from '../components/Button.vue'
@@ -41,6 +41,9 @@ type Parts = StyledParts<typeof theme, 'combobox', {
   selectAll: typeof SelectAll
   create: typeof Create
   arrow: typeof Arrow
+  label: typeof Label
+  valueIcon: typeof ValueIcon
+  items: typeof Items
 }, {
   root: 'div'
   leading: 'span'
@@ -86,7 +89,10 @@ const parts: Parts = styledParts('combobox', theme, {
   itemIndicator: ItemIndicator,
   selectAll: SelectAll,
   create: Create,
-  arrow: Arrow
+  arrow: Arrow,
+  label: Label,
+  valueIcon: ValueIcon,
+  items: Items
 }, {
   root: 'div',
   leading: 'span',
@@ -160,6 +166,9 @@ export const ComboboxItemDescription: Parts['itemDescription'] = parts.itemDescr
 export const ComboboxItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
 export const ComboboxSelectAllIcon: Parts['selectAllIcon'] = parts.selectAllIcon
 export const ComboboxCreateIcon: Parts['createIcon'] = parts.createIcon
+export const ComboboxLabel: Parts['label'] = parts.label
+export const ComboboxValueIcon: Parts['valueIcon'] = parts.valueIcon
+export const ComboboxItems: Parts['items'] = parts.items
 
 /** Gives the parts below the calling component the classes of the Combobox theme, for a component of your own around them. */
 export const useComboboxParts: Parts['use'] = parts.use
@@ -188,4 +197,7 @@ export const unstyled: {
   SelectAll: typeof SelectAll
   Create: typeof Create
   Arrow: typeof Arrow
-} = { Root, Input, Trigger, Clear, Chips, Chip, ChipRemove, ChipsOverflow, Content, Empty, Status, List, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, SelectAll, Create, Arrow }
+  Label: typeof Label
+  ValueIcon: typeof ValueIcon
+  Items: typeof Items
+} = { Root, Input, Trigger, Clear, Chips, Chip, ChipRemove, ChipsOverflow, Content, Empty, Status, List, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, SelectAll, Create, Arrow, Label, ValueIcon, Items }

@@ -1,5 +1,5 @@
 import { select } from '@ui-sdk/core/select'
-import { Select as Root, SelectTrigger as Trigger, SelectValue as Value, SelectValueIcon as ValueIcon, SelectClear as Clear, SelectContent as Content, SelectInput as Input, SelectEmpty as Empty, SelectList as List, SelectStatus as Status, SelectSelectAll as SelectAll, SelectGroup as Group, SelectGroupLabel as GroupLabel, SelectSeparator as Separator, SelectItem as Item, SelectItemIcon as ItemIcon, SelectItemText as ItemText, SelectItemIndicator as ItemIndicator, SelectArrow as Arrow } from '@ui-sdk/vue/select'
+import { Select as Root, SelectTrigger as Trigger, SelectValue as Value, SelectValueIcon as ValueIcon, SelectClear as Clear, SelectContent as Content, SelectInput as Input, SelectEmpty as Empty, SelectList as List, SelectStatus as Status, SelectSelectAll as SelectAll, SelectGroup as Group, SelectGroupLabel as GroupLabel, SelectSeparator as Separator, SelectItem as Item, SelectItemIcon as ItemIcon, SelectItemText as ItemText, SelectItemIndicator as ItemIndicator, SelectArrow as Arrow, SelectLabel as Label, SelectScrollUpArrow as ScrollUpArrow, SelectScrollDownArrow as ScrollDownArrow, SelectItems as Items } from '@ui-sdk/vue/select'
 import theme from '../theme/select'
 import UAvatar from '../components/Avatar.vue'
 import UButton from '../components/Button.vue'
@@ -38,6 +38,10 @@ type Parts = StyledParts<typeof theme, 'select', {
   itemText: typeof ItemText
   itemIndicator: typeof ItemIndicator
   arrow: typeof Arrow
+  label: typeof Label
+  scrollUpArrow: typeof ScrollUpArrow
+  scrollDownArrow: typeof ScrollDownArrow
+  items: typeof Items
 }, {
   root: 'div'
   leading: 'span'
@@ -76,7 +80,11 @@ const parts: Parts = styledParts('select', theme, {
   itemIcon: ItemIcon,
   itemText: ItemText,
   itemIndicator: ItemIndicator,
-  arrow: Arrow
+  arrow: Arrow,
+  label: Label,
+  scrollUpArrow: ScrollUpArrow,
+  scrollDownArrow: ScrollDownArrow,
+  items: Items
 }, {
   root: 'div',
   leading: 'span',
@@ -139,6 +147,10 @@ export const SelectItemLeadingChip: Parts['itemLeadingChip'] = parts.itemLeading
 export const SelectItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const SelectItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const SelectItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+export const SelectLabel: Parts['label'] = parts.label
+export const SelectScrollUpArrow: Parts['scrollUpArrow'] = parts.scrollUpArrow
+export const SelectScrollDownArrow: Parts['scrollDownArrow'] = parts.scrollDownArrow
+export const SelectItems: Parts['items'] = parts.items
 
 /** Gives the parts below the calling component the classes of the Select theme, for a component of your own around them. */
 export const useSelectParts: Parts['use'] = parts.use
@@ -164,4 +176,8 @@ export const unstyled: {
   ItemText: typeof ItemText
   ItemIndicator: typeof ItemIndicator
   Arrow: typeof Arrow
-} = { Root, Trigger, Value, ValueIcon, Clear, Content, Input, Empty, List, Status, SelectAll, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, Arrow }
+  Label: typeof Label
+  ScrollUpArrow: typeof ScrollUpArrow
+  ScrollDownArrow: typeof ScrollDownArrow
+  Items: typeof Items
+} = { Root, Trigger, Value, ValueIcon, Clear, Content, Input, Empty, List, Status, SelectAll, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, Arrow, Label, ScrollUpArrow, ScrollDownArrow, Items }

@@ -3,18 +3,18 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { MeterOptions } from '@ui-sdk/vue/meter'
-import theme from '../theme/progress-group'
+import theme from '../theme/meter-group'
 import type { IconProps } from './Icon.vue'
 import type { DynamicSlots } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
-type ProgressGroup = ComponentConfig<typeof theme, AppConfig, 'progressGroup'>
+type MeterGroup = ComponentConfig<typeof theme, AppConfig, 'meterGroup'>
 
 /**
  * A segment of the bar, with the fields Nuxt UI renders. Each one is UI SDK's `Meter`:
  * a reading of `value` out of the group's `max`.
  */
-interface ProgressGroupItemBase {
+interface MeterGroupItemBase {
   label?: string
   /**
    * @IconifyIcon
@@ -26,19 +26,19 @@ interface ProgressGroupItemBase {
    * Any theme color, or any CSS color value for palettes outside the theme.
    * @defaultValue 'primary'
    */
-  color?: ProgressGroup['variants']['color'] | (string & {})
+  color?: MeterGroup['variants']['color'] | (string & {})
   slot?: string
   class?: any
-  ui?: Partial<Pick<ProgressGroup['slots'], 'meter' | 'item' | 'itemLeadingIcon' | 'itemLeadingDot' | 'itemLabel' | 'itemTrailing'>>
+  ui?: Partial<Pick<MeterGroup['slots'], 'meter' | 'item' | 'itemLeadingIcon' | 'itemLeadingDot' | 'itemLabel' | 'itemTrailing'>>
 }
 
 /**
- * An item with the custom fields `TMeta` adds, like `ProgressGroupItem<{ unit: string }>`.
+ * An item with the custom fields `TMeta` adds, like `MeterGroupItem<{ unit: string }>`.
  * They reach the slots typed.
  */
-export type ProgressGroupItem<TMeta extends object = {}> = ProgressGroupItemBase & TMeta
+export type MeterGroupItem<TMeta extends object = {}> = MeterGroupItemBase & TMeta
 
-export interface ProgressGroupProps<T extends ProgressGroupItem = ProgressGroupItem> extends Pick<MeterOptions, 'format' | 'locale'> {
+export interface MeterGroupProps<T extends MeterGroupItem = MeterGroupItem> extends Pick<MeterOptions, 'format' | 'locale'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -50,29 +50,29 @@ export interface ProgressGroupProps<T extends ProgressGroupItem = ProgressGroupI
    * @defaultValue 100
    */
   max?: number
-  /** Display the summed progress value. */
+  /** Display the summed value. */
   status?: boolean
   /**
    * @defaultValue 'md'
    */
-  size?: ProgressGroup['variants']['size']
+  size?: MeterGroup['variants']['size']
   /**
    * Any theme color, or any CSS color value for palettes outside the theme.
    * @defaultValue 'primary'
    */
-  color?: ProgressGroup['variants']['color'] | (string & {})
+  color?: MeterGroup['variants']['color'] | (string & {})
   /**
-   * The orientation of the progress bar.
+   * The orientation of the bar.
    * @defaultValue 'horizontal'
    */
-  orientation?: ProgressGroup['variants']['orientation']
+  orientation?: MeterGroup['variants']['orientation']
   class?: any
-  ui?: ProgressGroup['slots']
+  ui?: MeterGroup['slots']
 }
 
-type SlotProps<T extends ProgressGroupItem> = (props: { item: T, index: number, percent: number }) => VNode[]
+type SlotProps<T extends MeterGroupItem> = (props: { item: T, index: number, percent: number }) => VNode[]
 
-export type ProgressGroupSlots<T extends ProgressGroupItem = ProgressGroupItem> = {
+export type MeterGroupSlots<T extends MeterGroupItem = MeterGroupItem> = {
   'status'?: (props: { percent: number }) => VNode[]
   'item'?: SlotProps<T>
   'item-leading'?: SlotProps<T>
@@ -82,7 +82,7 @@ export type ProgressGroupSlots<T extends ProgressGroupItem = ProgressGroupItem> 
 
 </script>
 
-<script setup lang="ts" generic="T extends ProgressGroupItem">
+<script setup lang="ts" generic="T extends MeterGroupItem">
 import { computed } from 'vue'
 import { Meter } from '@ui-sdk/vue/meter'
 import { Primitive } from '../utils/primitive'
@@ -94,21 +94,21 @@ import { usePartClasses } from '../utils/parts'
 import { resolveColor } from '../utils'
 import UIcon from './Icon.vue'
 
-const _props = withDefaults(defineProps<ProgressGroupProps<T>>(), {
+const _props = withDefaults(defineProps<MeterGroupProps<T>>(), {
   max: 100,
   orientation: 'horizontal'
 })
-const slots = defineSlots<ProgressGroupSlots<T>>()
+const slots = defineSlots<MeterGroupSlots<T>>()
 
-const props = useComponentProps<ProgressGroupProps<T>>('progressGroup', _props, theme)
+const props = useComponentProps<MeterGroupProps<T>>('meterGroup', _props, theme)
 
 const { code } = useLocale()
-const overrides = useComponentOverrides((ui: ProgressGroup['AppConfig']['ui']) => ui.progressGroup)
+const overrides = useComponentOverrides((ui: MeterGroup['AppConfig']['ui']) => ui.meterGroup)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   size: props.size,
-  color: props.color as ProgressGroup['variants']['color'],
+  color: props.color as MeterGroup['variants']['color'],
   orientation: props.orientation
 }))
 
@@ -135,7 +135,7 @@ const statusStyle = computed(() => ({ '--percent': `${percent.value}%` }))
 // The colors the theme knows, with the ones the app config and each `<UTheme>` add
 const themeColors = computed(() => Object.keys(Object.assign({ ...theme.variants?.color }, ...overrides.value.levels.map(level => level?.variants?.color))))
 
-const itemColors = computed(() => (props.items ?? []).map(item => (item.color || props.color) as ProgressGroup['variants']['color']))
+const itemColors = computed(() => (props.items ?? []).map(item => (item.color || props.color) as MeterGroup['variants']['color']))
 
 const customColors = computed(() => itemColors.value.map(color => color && !themeColors.value.includes(color) ? resolveColor(color) : undefined))
 
@@ -145,14 +145,14 @@ const hasList = computed(() => !!props.items?.length
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="progress-group" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div v-if="props.status || !!slots.status" data-slot="progress-group-status" :class="ui.status({ class: props.ui?.status })" :style="statusStyle">
+  <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="meter-group" :class="ui.root({ class: [props.ui?.root, props.class] })">
+    <div v-if="props.status || !!slots.status" data-slot="meter-group-status" :class="ui.status({ class: props.ui?.status })" :style="statusStyle">
       <slot name="status" :percent="percent">
         {{ percent }}%
       </slot>
     </div>
 
-    <div data-slot="progress-group-track" :class="ui.track({ class: props.ui?.track })">
+    <div data-slot="meter-group-track" :class="ui.track({ class: props.ui?.track })">
       <!-- A meter alone, no track or indicator: its size along the bar is its share, from `--meter-value` -->
       <Meter
         v-for="(item, index) in props.items"
@@ -168,22 +168,22 @@ const hasList = computed(() => !!props.items?.length
       />
     </div>
 
-    <ul v-if="hasList" data-slot="progress-group-list" :class="ui.list({ class: props.ui?.list })">
-      <li v-for="(item, index) in props.items" :key="index" data-slot="progress-group-item" :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })">
-        <slot :name="((item.slot || 'item') as keyof ProgressGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
-          <slot :name="((item.slot ? `${item.slot}-leading` : 'item-leading') as keyof ProgressGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
-            <UIcon v-if="item.icon" :name="item.icon" data-slot="progress-group-item-leading-icon" :class="ui.itemLeadingIcon({ color: itemColors[index], class: [props.ui?.itemLeadingIcon, item.ui?.itemLeadingIcon] })" :style="customColors[index] ? { color: customColors[index] } : undefined" />
-            <span v-else data-slot="progress-group-item-leading-dot" :class="ui.itemLeadingDot({ color: itemColors[index], class: [props.ui?.itemLeadingDot, item.ui?.itemLeadingDot] })" :style="customColors[index] ? { backgroundColor: customColors[index] } : undefined" />
+    <ul v-if="hasList" data-slot="meter-group-list" :class="ui.list({ class: props.ui?.list })">
+      <li v-for="(item, index) in props.items" :key="index" data-slot="meter-group-item" :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })">
+        <slot :name="((item.slot || 'item') as keyof MeterGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
+          <slot :name="((item.slot ? `${item.slot}-leading` : 'item-leading') as keyof MeterGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
+            <UIcon v-if="item.icon" :name="item.icon" data-slot="meter-group-item-leading-icon" :class="ui.itemLeadingIcon({ color: itemColors[index], class: [props.ui?.itemLeadingIcon, item.ui?.itemLeadingIcon] })" :style="customColors[index] ? { color: customColors[index] } : undefined" />
+            <span v-else data-slot="meter-group-item-leading-dot" :class="ui.itemLeadingDot({ color: itemColors[index], class: [props.ui?.itemLeadingDot, item.ui?.itemLeadingDot] })" :style="customColors[index] ? { backgroundColor: customColors[index] } : undefined" />
           </slot>
 
-          <span v-if="item.label || !!slots[(item.slot ? `${item.slot}-label` : 'item-label') as keyof ProgressGroupSlots<T>]" data-slot="progress-group-item-label" :class="ui.itemLabel({ class: [props.ui?.itemLabel, item.ui?.itemLabel] })">
-            <slot :name="((item.slot ? `${item.slot}-label` : 'item-label') as keyof ProgressGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
+          <span v-if="item.label || !!slots[(item.slot ? `${item.slot}-label` : 'item-label') as keyof MeterGroupSlots<T>]" data-slot="meter-group-item-label" :class="ui.itemLabel({ class: [props.ui?.itemLabel, item.ui?.itemLabel] })">
+            <slot :name="((item.slot ? `${item.slot}-label` : 'item-label') as keyof MeterGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
               {{ item.label }}
             </slot>
           </span>
 
-          <span data-slot="progress-group-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
-            <slot :name="((item.slot ? `${item.slot}-trailing` : 'item-trailing') as keyof ProgressGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
+          <span data-slot="meter-group-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
+            <slot :name="((item.slot ? `${item.slot}-trailing` : 'item-trailing') as keyof MeterGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
               {{ Math.round(percents[index] ?? 0) }}%
             </slot>
           </span>

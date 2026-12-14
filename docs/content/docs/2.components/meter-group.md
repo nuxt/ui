@@ -1,11 +1,11 @@
 ---
-title: ProgressGroup
-description: A progress bar split into multiple segments that add up to a total.
+title: MeterGroup
+description: A meter split into several readings that add up to a total.
 category: element
 keywords:
   - meter
   - meter group
-  - segmented progress
+  - progress group
   - stacked bar
   - breakdown
 links:
@@ -14,12 +14,12 @@ links:
     to: https://ui-sdk.dev/docs/vue/components/meter
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/ProgressGroup.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/MeterGroup.vue
 ---
 
 ## Usage
 
-Use the ProgressGroup component to display multiple values as segments of a single progress bar.
+Use the MeterGroup component to display several readings as segments of a single track, like the space each kind of file takes on a disk. Each segment is a meter, sized by its share of `max`.
 
 ::component-code
 ---
@@ -31,7 +31,7 @@ ignore:
 external:
   - items
 externalTypes:
-  - ProgressGroupItem[]
+  - MeterGroupItem[]
 props:
   max: 128
   items:
@@ -55,6 +55,10 @@ props:
 ---
 ::
 
+::note
+Each segment is UI SDK's [Meter](https://ui-sdk.dev/docs/vue/components/meter), named by its item's `label`. For a single reading with its own label and value, use the [`Meter`](/docs/components/meter) component.
+::
+
 ### Items
 
 Use the `items` prop as an array of objects with the following properties:
@@ -76,7 +80,7 @@ ignore:
 external:
   - items
 externalTypes:
-  - ProgressGroupItem[]
+  - MeterGroupItem[]
 props:
   items:
     - label: 'Compute'
@@ -109,7 +113,7 @@ ignore:
 external:
   - items
 externalTypes:
-  - ProgressGroupItem[]
+  - MeterGroupItem[]
 props:
   max: 512
   items:
@@ -141,7 +145,7 @@ ignore:
 external:
   - items
 externalTypes:
-  - ProgressGroupItem[]
+  - MeterGroupItem[]
 props:
   max: 512
   format:
@@ -175,7 +179,7 @@ ignore:
 external:
   - items
 externalTypes:
-  - ProgressGroupItem[]
+  - MeterGroupItem[]
 props:
   status: true
   max: 128
@@ -210,7 +214,7 @@ ignore:
 external:
   - items
 externalTypes:
-  - ProgressGroupItem[]
+  - MeterGroupItem[]
 props:
   color: neutral
   items:
@@ -228,7 +232,7 @@ Both this prop and each item's `color` accept any CSS color value, which is hand
 
 ### Size
 
-Use the `size` prop to change the size of the ProgressGroup.
+Use the `size` prop to change the size of the MeterGroup.
 
 ::component-code
 ---
@@ -239,7 +243,7 @@ ignore:
 external:
   - items
 externalTypes:
-  - ProgressGroupItem[]
+  - MeterGroupItem[]
 props:
   size: xl
   items:
@@ -255,7 +259,7 @@ props:
 
 ### Orientation
 
-Use the `orientation` prop to change the orientation of the ProgressGroup. Defaults to `horizontal`.
+Use the `orientation` prop to change the orientation of the MeterGroup. Defaults to `horizontal`.
 
 ::component-code
 ---
@@ -266,7 +270,7 @@ ignore:
 external:
   - items
 externalTypes:
-  - ProgressGroupItem[]
+  - MeterGroupItem[]
 props:
   orientation: vertical
   items:
@@ -289,7 +293,7 @@ Use the `#status` slot to replace the summed percentage with your own content.
 ::component-example
 ---
 collapse: true
-name: progress-group-status-example
+name: meter-group-status-example
 ---
 ::
 
@@ -300,7 +304,7 @@ Use the `#item-label` and `#item-trailing` slots to change what each entry displ
 ::component-example
 ---
 collapse: true
-name: progress-group-item-example
+name: meter-group-item-example
 ---
 ::
 
@@ -311,7 +315,7 @@ Give each item a CSS color to build a breakdown outside the theme palette.
 ::component-example
 ---
 collapse: true
-name: progress-group-custom-color-example
+name: meter-group-custom-color-example
 ---
 ::
 

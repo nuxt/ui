@@ -1,5 +1,5 @@
 import { autocomplete } from '@ui-sdk/core/autocomplete'
-import { Autocomplete as Root, AutocompleteInput as Input, AutocompleteTrigger as Trigger, AutocompleteClear as Clear, AutocompleteContent as Content, AutocompleteEmpty as Empty, AutocompleteStatus as Status, AutocompleteList as List, AutocompleteGroup as Group, AutocompleteGroupLabel as GroupLabel, AutocompleteSeparator as Separator, AutocompleteItem as Item, AutocompleteItemIcon as ItemIcon, AutocompleteItemText as ItemText, AutocompleteArrow as Arrow } from '@ui-sdk/vue/autocomplete'
+import { Autocomplete as Root, AutocompleteInput as Input, AutocompleteTrigger as Trigger, AutocompleteClear as Clear, AutocompleteContent as Content, AutocompleteEmpty as Empty, AutocompleteStatus as Status, AutocompleteList as List, AutocompleteGroup as Group, AutocompleteGroupLabel as GroupLabel, AutocompleteSeparator as Separator, AutocompleteItem as Item, AutocompleteItemIcon as ItemIcon, AutocompleteItemText as ItemText, AutocompleteArrow as Arrow, AutocompleteLabel as Label, AutocompleteItems as Items } from '@ui-sdk/vue/autocomplete'
 import theme from '../theme/autocomplete'
 import UAvatar from '../components/Avatar.vue'
 import UButton from '../components/Button.vue'
@@ -34,6 +34,8 @@ type Parts = StyledParts<typeof theme, 'autocomplete', {
   itemIcon: typeof ItemIcon
   itemText: typeof ItemText
   arrow: typeof Arrow
+  label: typeof Label
+  items: typeof Items
 }, {
   root: 'div'
   leading: 'span'
@@ -64,7 +66,9 @@ const parts: Parts = styledParts('autocomplete', theme, {
   item: Item,
   itemIcon: ItemIcon,
   itemText: ItemText,
-  arrow: Arrow
+  arrow: Arrow,
+  label: Label,
+  items: Items
 }, {
   root: 'div',
   leading: 'span',
@@ -115,6 +119,8 @@ export const AutocompleteItemLeadingChip: Parts['itemLeadingChip'] = parts.itemL
 export const AutocompleteItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const AutocompleteItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const AutocompleteItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
+export const AutocompleteLabel: Parts['label'] = parts.label
+export const AutocompleteItems: Parts['items'] = parts.items
 
 /** Gives the parts below the calling component the classes of the Autocomplete theme, for a component of your own around them. */
 export const useAutocompleteParts: Parts['use'] = parts.use
@@ -136,4 +142,6 @@ export const unstyled: {
   ItemIcon: typeof ItemIcon
   ItemText: typeof ItemText
   Arrow: typeof Arrow
-} = { Root, Input, Trigger, Clear, Content, Empty, Status, List, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, Arrow }
+  Label: typeof Label
+  Items: typeof Items
+} = { Root, Input, Trigger, Clear, Content, Empty, Status, List, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, Arrow, Label, Items }

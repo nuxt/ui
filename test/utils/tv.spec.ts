@@ -9,7 +9,7 @@ import textareaTheme from '../../src/runtime/theme/textarea'
 import navigationMenuTheme from '../../src/runtime/theme/navigation-menu'
 import stepsTheme from '../../src/runtime/theme/prose/steps'
 import pageCardTheme from '../../src/runtime/theme/page-card'
-import progressGroupTheme from '../../src/runtime/theme/progress-group'
+import meterGroupTheme from '../../src/runtime/theme/meter-group'
 
 // Cast to a permissive local signature: the strongly-typed `tv` is what
 // components rely on, whereas these tests exercise the engine at runtime with
@@ -899,7 +899,7 @@ describe('tv added colors', () => {
   })
 
   it('keeps the classes a color group puts next to the scope', () => {
-    const ui = tvt(progressGroupTheme)({ color: 'brand-dark' }) as Record<string, () => string>
+    const ui = tvt(meterGroupTheme)({ color: 'brand-dark' }) as Record<string, () => string>
 
     expect(ui.meter!()).toContain('[--ui-accent:var(--ui-brand-dark)] bg-accent')
   })

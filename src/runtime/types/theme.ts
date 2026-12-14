@@ -148,6 +148,8 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   main?: Partial<ComponentTypes.MainProps>
   marquee?: Partial<ComponentTypes.MarqueeProps>
   menu?: Partial<ComponentTypes.MenuProps>
+  meter?: Partial<ComponentTypes.MeterProps>
+  meterGroup?: Partial<ComponentTypes.MeterGroupProps>
   dialog?: Partial<ComponentTypes.DialogProps>
   navigationAccordion?: Partial<ComponentTypes.NavigationAccordionProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
@@ -174,7 +176,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
   pricingTable?: Partial<ComponentTypes.PricingTableProps>
   progress?: Partial<ComponentTypes.ProgressProps>
-  progressGroup?: Partial<ComponentTypes.ProgressGroupProps>
   /**
    * Prose components that expose overridable props, under a `prose` namespace
    * (mirrors `app.config.ui.prose` and `useComponentProps('prose.<tag>', …)`).

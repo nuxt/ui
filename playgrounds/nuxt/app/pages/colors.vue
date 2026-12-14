@@ -37,7 +37,7 @@ import inputDateTheme from '#build/ui/date-input'
 import inputTimeTheme from '#build/ui/time-input'
 import inputRatingTheme from '#build/ui/rating'
 import listboxTheme from '#build/ui/listbox'
-import progressGroupTheme from '#build/ui/progress-group'
+import meterGroupTheme from '#build/ui/meter-group'
 import avatarGroupTheme from '#build/ui/avatar-group'
 import tableTheme from '#build/ui/table'
 
@@ -179,8 +179,8 @@ const chatPromptVariants = Object.keys(chatPromptTheme.variants.variant)
 // Other color-aware components
 const inputRatingColors = Object.keys(inputRatingTheme.variants.color)
 const listboxColors = Object.keys(listboxTheme.variants.color)
-const progressGroupColors = Object.keys(progressGroupTheme.variants.color)
-const progressGroupItems = [{ label: 'Used', value: 40 }, { label: 'Reserved', value: 25 }]
+const meterGroupColors = Object.keys(meterGroupTheme.variants.color)
+const meterGroupItems = [{ label: 'Used', value: 40 }, { label: 'Reserved', value: 25 }]
 const avatarGroupColors = Object.keys(avatarGroupTheme.variants.color)
 const tableLoadingColors = Object.keys(tableTheme.variants.loadingColor)
 const progressAnimations = Object.keys(progressTheme.variants.animation)
@@ -912,7 +912,7 @@ const codeColors = buttonColors
     <!-- Other color-aware components -->
     <section class="space-y-3">
       <h2 class="text-lg font-semibold text-strong">
-        Rating, Listbox, ProgressGroup, AvatarGroup
+        Rating, Listbox, MeterGroup, AvatarGroup
       </h2>
       <div class="overflow-x-auto">
         <div class="grid gap-3 items-center w-max" :style="gridStyle(inputRatingColors.length)">
@@ -935,8 +935,8 @@ const codeColors = buttonColors
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             progress group
           </div>
-          <div v-for="color in progressGroupColors" :key="`progress-group-${color}`" class="flex justify-center w-36">
-            <UProgressGroup :items="progressGroupItems" :color="(color as any)" class="w-full" />
+          <div v-for="color in meterGroupColors" :key="`meter-group-${color}`" class="flex justify-center w-36">
+            <UMeterGroup :items="meterGroupItems" :color="(color as any)" class="w-full" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             avatar group

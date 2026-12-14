@@ -377,6 +377,35 @@ name: 'radio-group-expose-example'
 You can also pass your own `createRadioGroupController()` to the `controller` prop, to share it.
 ::
 
+## Parts
+
+To arrange the DOM yourself, for example a price at the end of each item, import the parts of the RadioGroup from `@nuxt/ui/radio-group`. Each one comes with the classes of the RadioGroup theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/radio) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'radio-group-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `RadioGroup`{lang="ts-type"} | A `div` with the `radiogroup` role. Takes the variants of the theme, `ui` and `class`, and the size, color and highlight of a `Field` around it. |
+| `RadioGroupFieldset`{lang="ts-type"} | A `fieldset` around the items. |
+| `RadioGroupLegend`{lang="ts-type"} | A `legend`. Name the group with its `id` in `aria-labelledby`, or use `aria-label`. |
+| `RadioGroupItem`{lang="ts-type"} | UI SDK's `Field` around a radio, a `div`. |
+| `RadioGroupContainer`{lang="ts-type"} | A `div` around the radio. |
+| `Radio`{lang="ts-type"} | A `button` with the `radio` role. Give each one its `value`. |
+| `RadioIndicator`{lang="ts-type"} | A `span`, the dot. |
+| `RadioGroupWrapper`{lang="ts-type"} | A `div` around the label and the description. |
+| `RadioGroupLabel`{lang="ts-type"} | The field's `label`, which names the radio. |
+| `RadioGroupDescription`{lang="ts-type"} | The field's `p`, which describes the radio. |
+| `RadioGroupIcon`{lang="ts-type"} | An `Icon`, above the label when the indicator is hidden. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
+
 ## API
 
 ### Props

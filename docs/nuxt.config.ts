@@ -122,6 +122,7 @@ export default defineNuxtConfig({
     '/docs/components/content-toc': { redirect: { to: '/docs/components/page-toc', statusCode: 301 }, prerender: false },
     '/docs/components/content-surround': { redirect: { to: '/docs/components/page-surround', statusCode: 301 }, prerender: false },
     '/docs/components/splitter': { redirect: { to: '/docs/components/resizable', statusCode: 301 }, prerender: false },
+    '/docs/components/progress-group': { redirect: { to: '/docs/components/meter-group', statusCode: 301 }, prerender: false },
     '/docs/components/dropdown-menu': { redirect: { to: '/docs/components/menu', statusCode: 301 }, prerender: false },
     '/docs/components/context-menu': { redirect: { to: '/docs/components/menu', statusCode: 301 }, prerender: false },
     // the Figma guide lives with the kit now; the docs entry is a link, not a page

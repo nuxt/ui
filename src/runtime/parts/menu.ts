@@ -1,5 +1,5 @@
 import { menu } from '@ui-sdk/core/menu'
-import { Menu as Root, MenuTrigger as Trigger, MenuContextTrigger as ContextTrigger, MenuContent as Content, MenuItem as Item, MenuItemIcon as ItemIcon, MenuCheckboxItem as CheckboxItem, MenuRadioGroup as RadioGroup, MenuRadioItem as RadioItem, MenuItemIndicator as ItemIndicator, MenuShortcut as Shortcut, MenuGroup as Group, MenuGroupLabel as GroupLabel, MenuSeparator as Separator, MenuSub as Sub, MenuSubTrigger as SubTrigger, MenuSubContent as SubContent, MenuArrow as Arrow } from '@ui-sdk/vue/menu'
+import { Menu as Root, MenuTrigger as Trigger, MenuContextTrigger as ContextTrigger, MenuContent as Content, MenuItem as Item, MenuItemIcon as ItemIcon, MenuCheckboxItem as CheckboxItem, MenuRadioGroup as RadioGroup, MenuRadioItem as RadioItem, MenuItemIndicator as ItemIndicator, MenuShortcut as Shortcut, MenuGroup as Group, MenuGroupLabel as GroupLabel, MenuSeparator as Separator, MenuSub as Sub, MenuSubTrigger as SubTrigger, MenuSubContent as SubContent, MenuArrow as Arrow, MenuItems as Items } from '@ui-sdk/vue/menu'
 import theme from '../theme/menu'
 import UAvatar from '../components/Avatar.vue'
 import UButton from '../components/Button.vue'
@@ -26,6 +26,7 @@ type Parts = StyledParts<typeof theme, 'menu', {
   subTrigger: [typeof SubTrigger, 'item']
   subContent: [typeof SubContent, 'content']
   arrow: typeof Arrow
+  items: typeof Items
 }, {
   list: 'div'
   itemLeadingAvatar: typeof UAvatar
@@ -57,7 +58,8 @@ const parts: Parts = styledParts('menu', theme, {
   sub: Sub,
   subTrigger: [SubTrigger, 'item'],
   subContent: [SubContent, 'content'],
-  arrow: Arrow
+  arrow: Arrow,
+  items: Items
 }, {
   list: 'div',
   itemLeadingAvatar: UAvatar,
@@ -108,6 +110,7 @@ export const MenuItemLabelExternalIcon: Parts['itemLabelExternalIcon'] = parts.i
 export const MenuItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const MenuItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
 export const MenuItemTrailingIcon: Parts['itemTrailingIcon'] = parts.itemTrailingIcon
+export const MenuItems: Parts['items'] = parts.items
 
 /** Gives the parts below the calling component the classes of the Menu theme, for a component of your own around them. */
 export const useMenuParts: Parts['use'] = parts.use
@@ -132,4 +135,5 @@ export const unstyled: {
   SubTrigger: typeof SubTrigger
   SubContent: typeof SubContent
   Arrow: typeof Arrow
-} = { Root, Trigger, ContextTrigger, Content, Item, ItemIcon, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, Shortcut, Group, GroupLabel, Separator, Sub, SubTrigger, SubContent, Arrow }
+  Items: typeof Items
+} = { Root, Trigger, ContextTrigger, Content, Item, ItemIcon, CheckboxItem, RadioGroup, RadioItem, ItemIndicator, Shortcut, Group, GroupLabel, Separator, Sub, SubTrigger, SubContent, Arrow, Items }

@@ -76,6 +76,7 @@ const partOwned: Record<string, string> = {
   ChatTool: 'the root is UI SDK\'s Collapsible part, `data-slot="collapsible"`',
   Collapsible: 'the root is UI SDK\'s Collapsible part, `data-slot="collapsible"`',
   Progress: 'the root is UI SDK\'s Progress part, `data-slot="progress"`',
+  Meter: 'the root is UI SDK\'s Meter part, `data-slot="meter"`',
   Checkbox: 'the root is UI SDK\'s Field part, `data-slot="field"`, attributes land on the checkbox',
   CheckboxGroup: 'the root is UI SDK\'s CheckboxGroup part, `data-slot="checkbox-group"`',
   RadioGroup: 'the root is UI SDK\'s RadioGroup part, `data-slot="radio-group"`',

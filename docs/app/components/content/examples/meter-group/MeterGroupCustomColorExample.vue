@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { ProgressGroupItem } from '@nuxt/ui'
+import type { MeterGroupItem } from '@nuxt/ui'
 
 const max = 128
 
-const items: ProgressGroupItem[] = [
+const items: MeterGroupItem[] = [
   { label: 'System prompt', value: 4.2, color: 'var(--color-neutral-400)' },
   { label: 'Tool definitions', value: 18.4, color: 'var(--color-violet-400)' },
   { label: 'Rules', value: 12.8, color: 'var(--color-green-400)' },
@@ -17,7 +17,7 @@ const used = items.reduce((total, item) => total + (item.value ?? 0), 0)
 </script>
 
 <template>
-  <UProgressGroup :items="items" :max="max" status class="w-96" :ui="{ status: 'w-full justify-between' }">
+  <UMeterGroup :items="items" :max="max" status class="w-96" :ui="{ status: 'w-full justify-between' }">
     <template #status="{ percent }">
       <p>{{ percent }}% Full</p>
       <p class="text-muted">
@@ -28,5 +28,5 @@ const used = items.reduce((total, item) => total + (item.value ?? 0), 0)
     <template #item-trailing="{ item }">
       {{ item.value }}K
     </template>
-  </UProgressGroup>
+  </UMeterGroup>
 </template>

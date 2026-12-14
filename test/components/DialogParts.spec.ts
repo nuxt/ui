@@ -3,7 +3,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import UDialog from '../../src/runtime/components/Dialog.vue'
-import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose, DialogHeader, DialogWrapper, DialogActions, DialogBody, DialogFooter } from '../../src/runtime/parts/dialog'
+import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose, DialogHeader, DialogWrapper, DialogActions, DialogBody, DialogFooter, DialogShortcut } from '../../src/runtime/parts/dialog'
 
 describe('Dialog parts', () => {
   // The actions sit above the title, and the description in the body: UDialog keeps both in its header
@@ -59,5 +59,14 @@ describe('Dialog parts', () => {
     await flushPromises()
 
     expect(wrapper.find('[data-slot="dialog-content"]').exists()).toBe(false)
+  })
+
+  it('shows the trigger\'s shortcut', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Dialog, () => h(DialogTrigger, { shortcut: 'shift+k' }, () => ['Open', h(DialogShortcut)]))
+    }))
+
+    expect(wrapper.find('[data-slot="dialog-trigger"]').attributes('aria-keyshortcuts')).toBe('Shift+K')
+    expect(wrapper.find('[data-slot="dialog-shortcut"]').exists()).toBe(true)
   })
 })

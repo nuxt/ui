@@ -1342,6 +1342,9 @@ const value = ref('Backlog')
 | `ComboboxLeading`{lang="ts-type"}, `ComboboxValue`{lang="ts-type"}, `ComboboxChipText`{lang="ts-type"}, `ComboboxInputGroup`{lang="ts-type"}, `ComboboxItemWrapper`{lang="ts-type"}, `ComboboxItemDescription`{lang="ts-type"}, `ComboboxItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
 | `ComboboxLeadingIcon`{lang="ts-type"}, `ComboboxTrailingIcon`{lang="ts-type"}, `ComboboxChipRemoveIcon`{lang="ts-type"}, `ComboboxInputIcon`{lang="ts-type"}, `ComboboxSelectAllIcon`{lang="ts-type"}, `ComboboxCreateIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `ComboboxLeadingAvatar`{lang="ts-type"}, `ComboboxLeadingChip`{lang="ts-type"}, `ComboboxItemLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
+| `ComboboxLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class. |
+| `ComboboxValueIcon`{lang="ts-type"} | The selected item's icon, copied from its `ComboboxItemIcon`. It has no class. |
+| `ComboboxItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |
 
 Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Combobox` takes its size, its error color and its place in the group from them, as `UCombobox` does.
 

@@ -4,7 +4,7 @@ import { flushPromises } from '@vue/test-utils'
 import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import USelect from '../../src/runtime/components/Select.vue'
-import { Select, SelectTrigger, SelectValue, SelectClear, SelectTrailing, SelectTrailingIcon, SelectContent, SelectList, SelectItem, SelectItemWrapper, SelectItemText, SelectItemIndicator } from '../../src/runtime/parts/select'
+import { Select, SelectTrigger, SelectValue, SelectClear, SelectTrailing, SelectTrailingIcon, SelectContent, SelectList, SelectItem, SelectItemWrapper, SelectItemText, SelectItemIndicator, SelectLabel, SelectItems } from '../../src/runtime/parts/select'
 import { expectSameClasses } from '../utils/parts'
 
 describe('Select parts', () => {
@@ -74,5 +74,21 @@ describe('Select parts', () => {
     await flushPromises()
 
     expect(wrapper.find('[data-slot="select-value"]').text()).toBe('Banana')
+  })
+
+  it('names the trigger with the label and renders a list of items', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Select, { defaultValue: 'Banana', defaultOpen: true }, () => [
+        h(SelectLabel, () => 'Fruit'),
+        h(SelectTrigger, () => h(SelectValue)),
+        h(SelectContent, () => h(SelectList, () => h(SelectItems, { items })))
+      ])
+    }), { attachTo: document.body })
+    await flushPromises()
+
+    const label = wrapper.find('[data-slot="select-label"]')
+    expect(wrapper.find('[data-slot="select-trigger"]').attributes('aria-labelledby')).toContain(label.attributes('id'))
+    expect(document.querySelectorAll('[data-slot="select-item"]')).toHaveLength(2)
+    wrapper.unmount()
   })
 })

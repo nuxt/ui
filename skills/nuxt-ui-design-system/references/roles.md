@@ -107,7 +107,7 @@ The heights are those of Button and the fields: the text line height plus twice 
 
 `badge`, `checkbox`, `radioGroup`, `stepper`. Retune the ones the app uses.
 
-The MCP `get-component-theme` tool lists the variables a component sets. Without it, read `node_modules/@nuxt/ui/dist/runtime/theme/<name>.js`. `--ui-control-size` (Calendar cells, Stepper indicators, the room around Timeline indicators) and `--ui-control-thickness` (Slider, Progress, ProgressGroup, Separator) are set per size the same way, on `root`: `calendar`, `stepper`, `timeline`, `slider`, `progress`, `progressGroup`, `separator`. The thickness of every size comes from `--ui-control-thickness-<size>` on `:root`, `1px`, `2px`, `4px`, `6px` and `8px` from `xs` to `xl`.
+The MCP `get-component-theme` tool lists the variables a component sets. Without it, read `node_modules/@nuxt/ui/dist/runtime/theme/<name>.js`. `--ui-control-size` (Calendar cells, Stepper indicators, the room around Timeline indicators) and `--ui-control-thickness` (Slider, Progress, MeterGroup, Separator) are set per size the same way, on `root`: `calendar`, `stepper`, `timeline`, `slider`, `progress`, `meterGroup`, `separator`. The thickness of every size comes from `--ui-control-thickness-<size>` on `:root`, `1px`, `2px`, `4px`, `6px` and `8px` from `xs` to `xl`.
 
 ## Names an added color can't take
 

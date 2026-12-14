@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProgressGroupItem } from '@nuxt/ui'
+import type { MeterGroupItem } from '@nuxt/ui'
 
-const items: ProgressGroupItem[] = [
+const items: MeterGroupItem[] = [
   { label: 'System', value: 24, color: 'neutral' },
   { label: 'Apps', value: 8, color: 'error' },
   { label: 'Documents', value: 12, color: 'warning' },
@@ -10,7 +10,7 @@ const items: ProgressGroupItem[] = [
 </script>
 
 <template>
-  <UProgressGroup :items="items" :max="128" class="w-96">
+  <UMeterGroup :items="items" :max="128" class="w-96">
     <template #item-label="{ item }">
       <span class="font-medium">{{ item.label }}</span>
     </template>
@@ -18,5 +18,5 @@ const items: ProgressGroupItem[] = [
     <template #item-trailing="{ item }">
       {{ item.value }}GB
     </template>
-  </UProgressGroup>
+  </UMeterGroup>
 </template>

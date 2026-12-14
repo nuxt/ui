@@ -791,6 +791,7 @@ const value = ref('Backlog')
 | `ListboxItem`{lang="ts-type"}, `ListboxItemIcon`{lang="ts-type"}, `ListboxItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`, its icon and its check. With a `#render` slot an item renders as your element, like a link. |
 | `ListboxItemWrapper`{lang="ts-type"}, `ListboxItemLabel`{lang="ts-type"}, `ListboxItemDescription`{lang="ts-type"}, `ListboxItemTrailing`{lang="ts-type"} | A `span` of the theme, for layout. |
 | `ListboxItemLeadingAvatar`{lang="ts-type"}, `ListboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
+| `ListboxItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |
 
 Inside a [Field](/docs/components/field), `Listbox` takes its size, its error color and its label from it, as `UListbox` does.
 

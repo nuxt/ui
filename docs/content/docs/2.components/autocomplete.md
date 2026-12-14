@@ -1037,6 +1037,8 @@ const value = ref('')
 | `AutocompleteLeading`{lang="ts-type"}, `AutocompleteItemWrapper`{lang="ts-type"}, `AutocompleteItemDescription`{lang="ts-type"}, `AutocompleteItemTrailing`{lang="ts-type"} | A `span` of the theme, for layout. |
 | `AutocompleteLeadingIcon`{lang="ts-type"}, `AutocompleteTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `AutocompleteLeadingAvatar`{lang="ts-type"}, `AutocompleteItemLeadingAvatar`{lang="ts-type"}, `AutocompleteItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
+| `AutocompleteLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class. |
+| `AutocompleteItems`{lang="ts-type"} | Renders the suggestions given to its `items` prop as the parts above. |
 
 Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Autocomplete` takes its size, its error color and its place in the group from them, as `UAutocomplete` does.
 

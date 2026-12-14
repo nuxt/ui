@@ -422,6 +422,29 @@ name: 'checkbox-group-expose-example'
 You can also pass your own `createCheckboxGroupController()` to the `controller` prop, to share it.
 ::
 
+## Parts
+
+To arrange the DOM yourself, for example cards with an icon above each label, import the parts of the CheckboxGroup from `@nuxt/ui/checkbox-group`. Each one comes with the classes of the CheckboxGroup theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/checkbox) of the same name.
+
+::component-example
+---
+collapse: true
+name: 'checkbox-group-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `CheckboxGroup`{lang="ts-type"} | A `div` with the `group` role. Takes the variants of the theme, `ui` and `class`, and the size, color and highlight of a `Field` around it. |
+| `CheckboxGroupFieldset`{lang="ts-type"} | A `fieldset` around the items. |
+| `CheckboxGroupLegend`{lang="ts-type"} | A `legend`. Name the group with its `id` in `aria-labelledby`, or use `aria-label`. |
+
+Each item is made of the parts of [`@nuxt/ui/checkbox`](/docs/components/checkbox#parts): a `Checkbox` with a `value` in a `CheckboxField`. Give each `CheckboxField` the variants of the items, like `variant` or `indicator`.
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
+
 ## API
 
 ### Props

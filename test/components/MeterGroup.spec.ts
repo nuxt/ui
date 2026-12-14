@@ -2,15 +2,15 @@ import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
-import type { ProgressGroupItem } from '../../src/runtime/components/ProgressGroup.vue'
-import ProgressGroup from '../../src/runtime/components/ProgressGroup.vue'
-import theme from '#build/ui/progress-group'
+import type { MeterGroupItem } from '../../src/runtime/components/MeterGroup.vue'
+import MeterGroup from '../../src/runtime/components/MeterGroup.vue'
+import theme from '#build/ui/meter-group'
 
-describe('ProgressGroup', () => {
+describe('MeterGroup', () => {
   const sizes = Object.keys(theme.variants.size) as any
   const orientations = Object.keys(theme.variants.orientation) as any
 
-  const items: ProgressGroupItem[] = [
+  const items: MeterGroupItem[] = [
     { label: 'System', value: 24, color: 'neutral', icon: 'i-lucide-cog' },
     { label: 'Apps', value: 8, color: 'error', icon: 'i-lucide-app-window' },
     { label: 'Documents', value: 12, color: 'warning' },
@@ -19,7 +19,7 @@ describe('ProgressGroup', () => {
 
   const props = { items, max: 128 }
 
-  renderEach(ProgressGroup, [
+  renderEach(MeterGroup, [
     // Props
     ['with items', { props: { items } }],
     ['without items', { props: {} }],
@@ -49,7 +49,7 @@ describe('ProgressGroup', () => {
   ])
 
   it('reads an added color\'s variable and falls back to a CSS color name', async () => {
-    const wrapper = await mountSuspended(ProgressGroup, {
+    const wrapper = await mountSuspended(MeterGroup, {
       props: {
         items: [{ label: 'System', value: 24, color: 'tertiary' }, { label: 'Apps', value: 8, color: 'red' }, { label: 'Other', value: 4, color: '#8b5cf6' }],
         max: 128
@@ -64,7 +64,7 @@ describe('ProgressGroup', () => {
   })
 
   it('renders each segment as a meter named after its item', async () => {
-    const wrapper = await mountSuspended(ProgressGroup, { props })
+    const wrapper = await mountSuspended(MeterGroup, { props })
     const meter = wrapper.find('[data-slot="meter"]')
 
     expect(meter.attributes('role')).toBe('meter')
@@ -76,16 +76,16 @@ describe('ProgressGroup', () => {
   })
 
   it('clamps each segment to the range', async () => {
-    const wrapper = await mountSuspended(ProgressGroup, { props: { items: [{ label: 'System', value: -8 }, { label: 'Apps', value: 512 }], max: 128, status: true } })
+    const wrapper = await mountSuspended(MeterGroup, { props: { items: [{ label: 'System', value: -8 }, { label: 'Apps', value: 512 }], max: 128, status: true } })
     const meters = wrapper.findAll('[data-slot="meter"]')
 
     expect(meters[0]!.attributes('aria-valuenow')).toBe('0')
     expect(meters[1]!.attributes('aria-valuenow')).toBe('128')
-    expect(wrapper.find('[data-slot="progress-group-status"]').text()).toBe('100%')
+    expect(wrapper.find('[data-slot="meter-group-status"]').text()).toBe('100%')
   })
 
   it('passes accessibility tests', async () => {
-    const wrapper = await mountSuspended(ProgressGroup, {
+    const wrapper = await mountSuspended(MeterGroup, {
       props: {
         items,
         max: 128,

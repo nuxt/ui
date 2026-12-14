@@ -30,8 +30,9 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UKbd` | Keyboard key display |
 | `USeparator` | Divider line with optional label |
 | `USkeleton` | Loading placeholder |
-| `UProgress` | Progress bar |
-| `UProgressGroup` | Segmented progress bar with a list of items |
+| `UProgress` | Progress of a task, determinate or indeterminate |
+| `UMeter` | A reading within a known range, like a quota |
+| `UMeterGroup` | Several readings on one track, with a list of items |
 | `UToaster` | Renders the toasts of `useToast`, add it once in the root component |
 | `UCalendar` | Date calendar (single, range, multiple) |
 | `UCollapsible` | Animated expand/collapse |

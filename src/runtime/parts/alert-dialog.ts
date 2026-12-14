@@ -2,7 +2,7 @@ import type { Component, PropType } from 'vue'
 import { defineComponent, h } from 'vue'
 import type { AlertDialogCloseProps } from '@ui-sdk/vue/alert-dialog'
 import { alertDialog } from '@ui-sdk/core/alert-dialog'
-import { AlertDialog as Root, AlertDialogTrigger as Trigger, AlertDialogBackdrop as Backdrop, AlertDialogContent as Content, AlertDialogTitle as Title, AlertDialogDescription as Description, AlertDialogClose as Close } from '@ui-sdk/vue/alert-dialog'
+import { AlertDialog as Root, AlertDialogTrigger as Trigger, AlertDialogBackdrop as Backdrop, AlertDialogContent as Content, AlertDialogTitle as Title, AlertDialogDescription as Description, AlertDialogClose as Close, AlertDialogShortcut as Shortcut } from '@ui-sdk/vue/alert-dialog'
 import theme from '../theme/alert-dialog'
 import UButton from '../components/Button.vue'
 import { useLocale } from '../composables/useLocale'
@@ -41,6 +41,7 @@ type Parts = StyledParts<typeof theme, 'alertDialog', {
   description: typeof Description
   cancel: [typeof Close, 'cancel']
   confirm: [typeof ConfirmClose, 'confirm']
+  shortcut: typeof Shortcut
 }, {
   header: 'div'
   wrapper: 'div'
@@ -61,7 +62,8 @@ const parts: Parts = styledParts('alertDialog', theme, {
   title: Title,
   description: Description,
   cancel: [Close, 'cancel'],
-  confirm: [ConfirmClose, 'confirm']
+  confirm: [ConfirmClose, 'confirm'],
+  shortcut: Shortcut
 }, {
   header: 'div',
   wrapper: 'div',
@@ -99,6 +101,7 @@ export const AlertDialogWrapper: Parts['wrapper'] = parts.wrapper
 export const AlertDialogActions: Parts['actions'] = parts.actions
 export const AlertDialogBody: Parts['body'] = parts.body
 export const AlertDialogFooter: Parts['footer'] = parts.footer
+export const AlertDialogShortcut: Parts['shortcut'] = parts.shortcut
 
 /** Gives the parts below the calling component the classes of the AlertDialog theme, for a component of your own around them. */
 export const useAlertDialogParts: Parts['use'] = parts.use
@@ -112,4 +115,5 @@ export const unstyled: {
   Title: typeof Title
   Description: typeof Description
   Close: typeof Close
-} = { Root, Trigger, Backdrop, Content, Title, Description, Close }
+  Shortcut: typeof Shortcut
+} = { Root, Trigger, Backdrop, Content, Title, Description, Close, Shortcut }

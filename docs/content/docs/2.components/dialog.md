@@ -757,6 +757,7 @@ import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogHeader, Dia
 | `DialogBackdrop`{lang="ts-type"}, `DialogContent`{lang="ts-type"} | A `div`. |
 | `DialogViewport`{lang="ts-type"} | A `div` around `DialogContent` that covers the screen and scrolls it over the page. Optional. |
 | `DialogHeader`{lang="ts-type"}, `DialogWrapper`{lang="ts-type"}, `DialogActions`{lang="ts-type"}, `DialogBody`{lang="ts-type"}, `DialogFooter`{lang="ts-type"} | A `div`. |
+| `DialogShortcut`{lang="ts-type"} | A `span` in a `DialogTrigger` that shows the keys of its `shortcut`, like `⌘K`. It has no class. |
 
 ::note
 The module also exports `unstyled`, the same parts without a class.
