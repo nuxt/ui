@@ -68,12 +68,6 @@ export interface ChatMessagesProps<T extends UIMessage[] = UIMessage[]> {
    * @defaultValue false
    */
   compact?: boolean
-  /**
-   * The spacing offset for the last message in px. Can be useful when the prompt is sticky for example.
-   * @deprecated Use the `footer` slot to render a sticky prompt, its height is measured automatically.
-   * @defaultValue 0
-   */
-  spacingOffset?: number
   class?: any
   ui?: ChatMessages['slots']
 }
@@ -109,8 +103,7 @@ import UButton from './Button.vue'
 const _props = withDefaults(defineProps<ChatMessagesProps<T>>(), {
   autoScroll: true,
   shouldAutoScroll: false,
-  shouldScrollToBottom: true,
-  spacingOffset: 0
+  shouldScrollToBottom: true
 })
 const slots = defineSlots<ChatMessagesSlots<T>>()
 
@@ -355,7 +348,7 @@ function updateLastMessageHeight() {
   }
 
   // Read the footer live, the prompt usually shrinks in the same render as the submit and the observed size lags a frame
-  let spacingOffset = (props.spacingOffset || 0) + (footerRef.value?.offsetHeight ?? 0)
+  let spacingOffset = footerRef.value?.offsetHeight ?? 0
   const elComputedStyle = window.getComputedStyle(el.value)
   const parentComputedStyle = window.getComputedStyle(parent.value)
 

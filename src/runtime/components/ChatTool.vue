@@ -11,7 +11,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type ChatTool = ComponentConfig<typeof theme, AppConfig, 'chatTool'>
 
-export interface ChatToolProps extends Pick<CollapsibleOptions, 'defaultOpen' | 'open' | 'disabled'>, CollapsiblePanelProps {
+export interface ChatToolProps extends Pick<CollapsibleOptions, 'defaultOpen' | 'open' | 'disabled' | 'controller' | 'debug'>, CollapsiblePanelProps {
   /**
    * Keep the closed panel in the page as `hidden="until-found"`, so the browser's find in page matches its text and opens it. Set `false` to unmount it.
    * @defaultValue true
@@ -142,14 +142,14 @@ const ui = computed(() => tv(theme, overrides.value)({
 // The parts keep the classes bound below and take none from a Collapsible around
 usePartClasses([collapsible], () => ({}))
 
-const rootProps = useForwardProps(props, ['open'])
+const rootProps = useForwardProps(props, ['open', 'debug'])
 const panelProps = useForwardProps(props, ['keepMounted', 'hiddenUntilFound'])
 
 // Read on every render, `slots` isn't reactive and a conditional default slot can appear later
 const hasContent = () => !!slots.default
 
-// Opens the panel when actions appear, through the collapsible so the change reaches `@open-change` like any other
-const controller = createCollapsibleController()
+// Opens the panel when actions appear, through the collapsible so the change reaches `@open-change` like any other, the caller's controller or our own
+const controller = props.controller ?? createCollapsibleController()
 const rootRef = useTemplateRef('rootRef')
 
 // Auto-open when actions appear (e.g. a pending tool approval) so the content is visible while the user decides.
@@ -169,6 +169,11 @@ const resolvedIcon = computed(() => {
   return props.icon
 })
 const chevronIconName = computed(() => props.chevronIcon || appConfig.ui.icons?.chevronDown)
+
+defineExpose({
+  /** The controller of the collapsible: `open()`, `close()`, `toggle()`, `setOpen()`, `isOpen()` and `focus()`. */
+  controller
+})
 </script>
 
 <template>

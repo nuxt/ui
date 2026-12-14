@@ -17,7 +17,6 @@ describe('ChatMessage', () => {
   renderEach(ChatMessage, [
     // Props
     ['with parts', { props }],
-    ['with content', { props: { ...props, content: 'Hello, how are you?' } }],
     ['with icon', { props: { ...props, icon: 'i-lucide-user' } }],
     ['with avatar', { props: { ...props, avatar: { src: 'https://github.com/benjamincanac.png' } } }],
     ['with role assistant', { props: { ...props, role: 'assistant' } }],
@@ -56,10 +55,10 @@ describe('ChatMessage', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
-  it('forwards id, role, parts, metadata and content to the content slot', async () => {
+  it('forwards id, role, parts and metadata to the content slot', async () => {
     const captured: Parameters<Exclude<ChatMessageSlots['content'], undefined>>[0][] = []
     await mountSuspended(ChatMessage, {
-      props: { ...props, metadata: { foo: 'bar' }, content: 'fallback' },
+      props: { ...props, metadata: { foo: 'bar' } },
       slots: {
         content: (slotProps) => {
           captured.push(slotProps)
@@ -73,8 +72,7 @@ describe('ChatMessage', () => {
       id: props.id,
       role: 'user',
       parts: props.parts,
-      metadata: { foo: 'bar' },
-      content: 'fallback'
+      metadata: { foo: 'bar' }
     })
   })
 

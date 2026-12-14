@@ -5,7 +5,7 @@ category: chat
 links:
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v4/src/runtime/components/ChatAttachment.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/ChatAttachment.vue
 navigation.badge: New
 ---
 
@@ -220,7 +220,7 @@ You can customize this icon globally in your `app.config.ts` under `ui.icons.fil
 
 #vue
 :::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `ui.icons.file` key.
+You can customize this icon globally in your `vite.config.ts` under `icons.file` key.
 :::
 ::
 

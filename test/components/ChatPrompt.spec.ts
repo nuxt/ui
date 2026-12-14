@@ -56,6 +56,22 @@ describe('ChatPrompt', () => {
     expect(wrapper.emitted('update:files')?.[0]).toEqual([[]])
   })
 
+  it('collapses the queue with `data-open` on its trigger', async () => {
+    const wrapper = await mountSuspended(ChatPrompt, {
+      props: { queue: [{ text: 'Next question' }] }
+    })
+
+    const trigger = wrapper.find('[data-slot="chat-prompt-queue-trigger"]')
+    expect(trigger.attributes('data-open')).toBe('')
+    expect(trigger.attributes('data-closed')).toBeUndefined()
+
+    await trigger.trigger('click')
+
+    expect(trigger.attributes('data-open')).toBeUndefined()
+    expect(trigger.attributes('data-closed')).toBe('')
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+  })
+
   it('queues from `UChatPromptSubmit` while streaming when the prompt has text', async () => {
     const onStop = vi.fn()
     const wrapper = await mountSuspended(ChatPrompt, {
@@ -447,37 +463,19 @@ describe('ChatPrompt', () => {
     expect(wrapper.emitted('submit')).toBeUndefined()
   })
 
-  it('does not emit submit on Enter immediately after compositionend', async () => {
+  it('does not emit submit on Shift+Enter', async () => {
     const wrapper = await mountSuspended(ChatPrompt, {
       props: { modelValue: 'Hello' }
     })
 
-    const textarea = wrapper.find('textarea')
-    await textarea.trigger('compositionend')
-    await textarea.trigger('keydown', { key: 'Enter' })
+    await wrapper.find('textarea').trigger('keydown', { key: 'Enter', shiftKey: true })
 
     expect(wrapper.emitted('submit')).toBeUndefined()
   })
 
-  it('re-enables submit after compositionend cooldown', async () => {
+  it('does not emit submit on Enter with submitShortcut mod+enter', async () => {
     const wrapper = await mountSuspended(ChatPrompt, {
-      props: { modelValue: 'Hello' }
-    })
-
-    vi.useFakeTimers()
-    const textarea = wrapper.find('textarea')
-    await textarea.trigger('compositionend')
-    vi.advanceTimersByTime(50)
-    await textarea.trigger('keydown', { key: 'Enter' })
-
-    expect(wrapper.emitted('submit')).toHaveLength(1)
-
-    vi.useRealTimers()
-  })
-
-  it('does not emit submit on Enter when submitOnEnter is false', async () => {
-    const wrapper = await mountSuspended(ChatPrompt, {
-      props: { modelValue: 'Hello', submitOnEnter: false }
+      props: { modelValue: 'Hello', submitShortcut: 'mod+enter' }
     })
 
     const textarea = wrapper.find('textarea')
@@ -486,24 +484,13 @@ describe('ChatPrompt', () => {
     expect(wrapper.emitted('submit')).toBeUndefined()
   })
 
-  it('emits submit on Ctrl+Enter when submitOnEnter is false', async () => {
+  it('emits submit on Ctrl+Enter with submitShortcut mod+enter', async () => {
     const wrapper = await mountSuspended(ChatPrompt, {
-      props: { modelValue: 'Hello', submitOnEnter: false }
+      props: { modelValue: 'Hello', submitShortcut: 'mod+enter' }
     })
 
     const textarea = wrapper.find('textarea')
     await textarea.trigger('keydown', { key: 'Enter', ctrlKey: true })
-
-    expect(wrapper.emitted('submit')).toHaveLength(1)
-  })
-
-  it('emits submit on Meta+Enter when submitOnEnter is false', async () => {
-    const wrapper = await mountSuspended(ChatPrompt, {
-      props: { modelValue: 'Hello', submitOnEnter: false }
-    })
-
-    const textarea = wrapper.find('textarea')
-    await textarea.trigger('keydown', { key: 'Enter', metaKey: true })
 
     expect(wrapper.emitted('submit')).toHaveLength(1)
   })

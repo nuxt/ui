@@ -40,7 +40,7 @@ describe('ChatAttachment', () => {
     })
 
     expect(wrapper.find('[data-slot="chat-attachment-name"]').text()).toBe('notes.txt')
-    expect(wrapper.find('[data-slot="chat-attachment-description"]').text()).toBe('TXT · 2KB')
+    expect(wrapper.find('[data-slot="chat-attachment-description"]').text()).toBe('TXT · 2 kB')
   })
 
   it('emits remove when the remove button is clicked', async () => {

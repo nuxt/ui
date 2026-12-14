@@ -112,12 +112,12 @@ props:
 ::framework-only
 #nuxt
 :::tip{to="/docs/getting-started/integrations/icons/nuxt#theme"}
-You can customize these icons globally in your `app.config.ts` under `ui.icons.eye` and `ui.icons.eyeOff` keys.
+You can customize these icons globally in your `app.config.ts` under `ui.icons.eye` and `icons.eyeOff` keys.
 :::
 
 #vue
 :::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize these icons globally in your `vite.config.ts` under `ui.icons.eye` and `ui.icons.eyeOff` keys.
+You can customize these icons globally in your `vite.config.ts` under `icons.eye` and `icons.eyeOff` keys.
 :::
 ::
 

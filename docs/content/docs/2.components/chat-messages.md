@@ -417,7 +417,7 @@ Use the `#footer` slot to keep a [ChatPrompt](/docs/components/chat-prompt) stuc
 ```
 
 ::note
-The `#footer` slot replaces the deprecated `spacing-offset` prop for a sticky prompt, which needed its height by hand. Render `UChatMessages` even when there are no messages yet, so the prompt in its footer stays visible.
+The `#footer` slot measures the prompt's height itself, so the last message keeps room for it. Render `UChatMessages` even when there are no messages yet, so the prompt in its footer stays visible.
 ::
 
 ::tip

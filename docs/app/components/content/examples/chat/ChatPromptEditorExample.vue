@@ -88,6 +88,7 @@ function onSubmit() {
           v-model="mode"
           :items="modes"
           :icon="modes.find(item => item.value === mode)?.icon"
+          aria-label="Mode"
           color="neutral"
           variant="ghost"
           size="sm"

@@ -92,9 +92,9 @@ export interface ChatAttachmentEmits {
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
 import { Primitive } from '../utils/primitive'
+import { formatFileSize } from '@ui-sdk/vue/file-input'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 import UButton from './Button.vue'
@@ -110,7 +110,7 @@ const emits = defineEmits<ChatAttachmentEmits>()
 
 const props = useComponentProps('chatAttachment', _props, theme)
 
-const { t } = useLocale()
+const { t, code } = useLocale()
 const appConfig = useThemeConfig() as ChatAttachment['AppConfig']
 const overrides = useComponentOverrides((ui: ChatAttachment['AppConfig']['ui']) => ui.chatAttachment)
 
@@ -138,7 +138,7 @@ const fileDescription = computed(() => {
 
   const extension = fileName.value?.includes('.') ? fileName.value.split('.').pop()?.toUpperCase() : undefined
 
-  return [extension, formatFileSize(props.file?.size)].filter(Boolean).join(' · ')
+  return [extension, props.file ? formatFileSize(props.file.size, code.value) : undefined].filter(Boolean).join(' · ')
 })
 
 const leadingIcon = computed(() => {

@@ -2,6 +2,8 @@ import { describe, it, expect, vi } from 'vitest'
 import { h } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
+import { createCollapsibleController } from '@ui-sdk/vue/collapsible'
 import ChatReasoning from '../../src/runtime/components/ChatReasoning.vue'
 import Collapsible from '../../src/runtime/components/Collapsible.vue'
 import { renderEach } from '../component-render'
@@ -122,6 +124,30 @@ describe('ChatReasoning', () => {
     })
 
     expect(wrapper.find('[data-slot="collapsible-panel"]').exists()).toBe(false)
+  })
+
+  it('opens and closes from a controller passed in', async () => {
+    const controller = createCollapsibleController()
+    const wrapper = await mountSuspended(ChatReasoning, { props: { ...props, controller } })
+
+    controller.open()
+    await flushPromises()
+    expect(controller.isOpen()).toBe(true)
+    expect(wrapper.find('[data-slot="collapsible-trigger"]').attributes('aria-expanded')).toBe('true')
+    expect((wrapper.emitted('openChange')![0] as [boolean, { reason: string }])[1].reason).toBe('imperative')
+
+    controller.close()
+    await flushPromises()
+    expect(controller.isOpen()).toBe(false)
+  })
+
+  it('exposes its controller', async () => {
+    const wrapper = await mountSuspended(ChatReasoning, { props })
+
+    ;(wrapper.vm as unknown as { controller: ReturnType<typeof createCollapsibleController> }).controller.toggle()
+    await flushPromises()
+
+    expect(wrapper.find('[data-slot="collapsible-trigger"]').attributes('aria-expanded')).toBe('true')
   })
 
   it('keeps the closed panel mounted with `keepMounted`', async () => {

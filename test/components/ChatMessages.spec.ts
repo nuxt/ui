@@ -276,7 +276,7 @@ describe('ChatMessages', () => {
 
     const Parent = defineComponent({
       setup() {
-        return () => h(ChatMessages, { messages: messages.value, status: 'streaming', spacingOffset: tick.value })
+        return () => h(ChatMessages, { messages: messages.value, status: 'streaming', class: `tick-${tick.value}` })
       }
     })
 
