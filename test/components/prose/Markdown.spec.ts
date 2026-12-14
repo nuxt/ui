@@ -60,6 +60,11 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
     expect(wrapper.findAll('[data-slot="accordion-item"]').map(item => item.attributes('data-state'))).toEqual(['closed', 'open'])
   })
 
+  it('keeps the items built from the slot over a string `items`', async () => {
+    const wrapper = await render(`::tabs{items="x"}\n:::tabs-item{label="b"}\nc\n:::\n::`)
+    expect(wrapper.text()).toContain('c')
+  })
+
   it('keeps string attributes', async () => {
     const wrapper = await render(`::tabs{variant="pill"}\n:::tabs-item{label="b"}\nc\n:::\n::`)
     expect(wrapper.find('[data-slot="tabs-list"]').classes()).toContain('rounded-lg')
@@ -69,7 +74,7 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
 describe.each(Object.entries(proseComponents))('%s', (_, component: any) => {
   it('drops object and array attributes', async () => {
     const wrapper = await mountSuspended(component, {
-      props: { src: '/b.svg', alt: 'b', name: 'b', label: 'b' },
+      props: { src: '/b.svg', alt: 'b', name: 'b', label: 'b', filename: 'b.ts' },
       attrs: { 'data-probe': { a: 1 }, 'avatar': { src: 'a.png' }, 'items': [{ label: 'a', component: 'img src=x onerror=alert(1)' }], 'data-kept': 'yes' },
       slots: { default: () => [h('p', { label: 'b' }, 'b')] }
     })
