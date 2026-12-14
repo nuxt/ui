@@ -38,7 +38,7 @@ export default defineTheme({
       '[&_pre]:text-sm/6 [&_pre]:border [&_pre]:border-default [&_pre]:bg-tint [&_pre]:rounded-md [&_pre]:px-4 [&_pre]:py-3 [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word [&_pre]:overflow-x-auto',
       '[&_pre_code]:p-0 [&_pre_code]:text-inherit [&_pre_code]:rounded-none [&_pre_code]:inline [&_pre_code]:border-0 [&_pre_code]:bg-transparent',
       // Inline code
-      '[&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm [&_code]:font-mono [&_code]:font-medium [&_code]:rounded-md [&_code]:inline-block [&_code]:border [&_code]:border-transparent [&_code]:text-strong [&_code]:bg-soft',
+      '[&_code]:px-1 [&_code]:py-px [&_code]:text-sm [&_code]:font-mono [&_code]:font-medium [&_code]:rounded-sm [&_code]:inline-block [&_code]:border [&_code]:border-transparent [&_code]:text-strong [&_code]:bg-soft',
       // Lists
       '[&_:is(ul,ol)]:ps-6',
       '[&_ul]:list-disc [&_ul]:marker:text-(--ui-border-strong)',
