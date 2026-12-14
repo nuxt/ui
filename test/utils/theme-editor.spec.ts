@@ -187,6 +187,14 @@ describe('theme editor', () => {
       expect(names()).toContain('sky')
       expect(names()).not.toContain('rose')
 
+      // A file imported again applies again
+      writeFileSync(join(dir, 'remove.css'), '@theme {\n  --color-teal-*: initial;\n}\n')
+      writeFileSync(join(dir, 'restore.css'), `@theme {\n${ramp('teal')}\n}\n`)
+      writeFileSync(join(dir, 'colors.css'), '@import "./remove.css";\n@import "./restore.css";\n')
+      expect(names()).toContain('teal')
+      writeFileSync(join(dir, 'colors.css'), '@import "./remove.css";\n@import "./restore.css";\n@import "./remove.css";\n')
+      expect(names()).not.toContain('teal')
+
       // Outside `@theme` a variable doesn't touch the theme
       writeFileSync(join(dir, 'colors.css'), ':root {\n  --color-sky-500: initial;\n  --color-*: initial;\n}\n/* @theme { --color-rose-*: initial; } */\n')
       expect(names()).toContain('sky')

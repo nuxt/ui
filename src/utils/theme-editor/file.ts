@@ -167,19 +167,22 @@ const VARIABLES: Record<string, string> = {
 }
 
 /** The app's stylesheet, then the ones it imports with a relative path, `theme.css` left out. */
-function readStylesheets(main: string, root: string, seen = new Set<string>()): Array<{ source: string, at: (index: number) => string }> {
-  if (seen.has(main) || basename(main) === THEME_FILE || !existsSync(main)) {
+function readStylesheets(main: string, root: string, importing = new Set<string>()): Array<{ source: string, at: (index: number) => string }> {
+  // A file imported twice applies twice, only an import cycle stops
+  if (importing.has(main) || basename(main) === THEME_FILE || !existsSync(main)) {
     return []
   }
-  seen.add(main)
+  importing.add(main)
   // Comments blanked out, keeping their lines so positions still match
   const source = readFileSync(main, 'utf8').replace(COMMENT, match => match.replace(/[^\n]/g, ' '))
   const at = (index: number) => `${relative(root, main)}:${source.slice(0, index).split('\n').length}`
   // In the order the CSS applies: `@import`s come first, then the rest of the file
-  return [
-    ...[...source.matchAll(/@import\s+["'](\.{1,2}\/[^"']+\.css)["']/g)].flatMap(([, specifier]) => readStylesheets(join(dirname(main), specifier!), root, seen)),
+  const stylesheets = [
+    ...[...source.matchAll(/@import\s+["'](\.{1,2}\/[^"']+\.css)["']/g)].flatMap(([, specifier]) => readStylesheets(join(dirname(main), specifier!), root, importing)),
     { source, at }
   ]
+  importing.delete(main)
+  return stylesheets
 }
 
 /**
@@ -209,7 +212,8 @@ export function findConflicts(main: string, root: string): ThemeConflict[] {
       }
     }
   }
-  return conflicts
+  // A file imported twice reports its lines once
+  return conflicts.filter((conflict, index) => conflicts.findIndex(other => other.key === conflict.key && other.at === conflict.at) === index)
 }
 
 /**

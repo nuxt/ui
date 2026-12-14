@@ -139,6 +139,10 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
   const radiusOutput = $<HTMLOutputElement>('.radius output')
   const fonts = $<HTMLDivElement>('.fonts')
   const footer = $<HTMLElement>('footer')
+  // Built once, so a change of palettes never takes an edit from them
+  fonts.innerHTML = FONTS.map(key =>
+    `<label class="row"><span>${key}</span><input type="text" data-font="${key}" placeholder="Default"></label>`
+  ).join('')
 
   let status: Status | undefined
   // The aliases and palettes the color rows were built for
@@ -181,15 +185,17 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
       return
     }
     built = key
+    // The app's palettes changed: the select in use keeps the focus
+    const focused = shadow.activeElement?.closest<HTMLSelectElement>('select[data-alias]')?.dataset.alias
     colors.innerHTML = current.aliases.map((alias) => {
       const palettes = current.palettes.filter(palette => alias !== 'neutral' || palette.gray)
       return `<label class="row"><span>${escape(alias)}</span><span class="select"><i></i><select data-alias="${escape(alias)}">${palettes.map(palette =>
         `<option value="${escape(palette.name)}">${escape(palette.name)}${palette.name === current.defaults.colors[alias] ? ' (default)' : ''}</option>`
       ).join('')}</select></span></label>`
     }).join('')
-    fonts.innerHTML = FONTS.map(key =>
-      `<label class="row"><span>${key}</span><input type="text" data-font="${key}" placeholder="Default"></label>`
-    ).join('')
+    if (focused) {
+      colors.querySelector<HTMLSelectElement>(`select[data-alias="${CSS.escape(focused)}"]`)?.focus()
+    }
   }
 
   // Builds the controls once, then only updates their values, so an answer never
