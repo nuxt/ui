@@ -20,7 +20,7 @@ export interface ProsePreProps {
   meta?: string
   /**
    * Display a button to copy the code to the clipboard.
-   * `{ size: 'sm', color: 'neutral', variant: 'outline' }`{lang="ts-type"}
+   * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue true
    */
   copy?: boolean | Pick<ButtonProps, CopyKeys>

@@ -22,7 +22,7 @@ export default defineTheme({
     copy: {
       true: {
         header: 'pe-10',
-        base: 'pe-10'
+        base: 'pe-10 **:[.line.highlight]:-me-10 **:[.line.highlight]:pe-10'
       }
     }
   }
