@@ -58,7 +58,7 @@ import { Button as ButtonRoot } from '@ui-sdk/vue/button'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useForwardProps } from '../composables/useForwardProps'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
 import { formLoadingInjectionKey } from '../composables/useFormField'
 import { isUnsafeAs, omit } from '../utils'
@@ -80,7 +80,7 @@ const props = useComponentProps('button', _props, theme)
 const { t } = useLocale()
 const appConfig = useThemeConfig() as Button['AppConfig']
 const overrides = useComponentOverrides((ui: Button['AppConfig']['ui']) => ui.button)
-const { orientation, size: buttonSize } = useFieldGroup<ButtonProps>(_props)
+const { orientation, size: buttonSize } = useButtonGroup<ButtonProps>(_props)
 
 // Without `to` or `href`, `LinkSlot` stands in for the Link and these are never read.
 // The element binds the part's props before `navigate`, so a disabled or pending button stops the router
@@ -139,7 +139,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   square: props.square || (!slots.default && !props.label),
   leading: isLeading.value || loadingSide() === 'leading',
   trailing: isTrailing.value || loadingSide() === 'trailing',
-  fieldGroup: orientation.value
+  buttonGroup: orientation.value
 }))
 
 // The part takes the classes of its slot from here. Inside a link, `active` and its variants reach it as attributes

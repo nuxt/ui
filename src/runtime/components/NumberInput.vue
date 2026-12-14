@@ -94,7 +94,7 @@ import { NumberInput as NumberInputRoot, NumberInputGroup, NumberInputControl, N
 import { createReusableTemplate } from '@vueuse/core'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { isFieldClick } from '../utils/field'
@@ -124,7 +124,7 @@ const rootProps = useForwardProps(props, ['min', 'max', 'step', 'largeStep', 'sm
 
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, color: formFieldColor, size: formFieldSize, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<NumberInputProps<T, Mod>>(_props)
 
-const { orientation, size: fieldGroupSize } = useFieldGroup<NumberInputProps<T, Mod>>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<NumberInputProps<T, Mod>>(_props)
 
 // The caller's controller or our own, exposed to step the value from a template ref
 const controller = props.controller ?? createNumberInputController()
@@ -134,7 +134,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
@@ -146,7 +146,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlight: highlight.value,
   disabled: disabled.value,
   orientation: props.orientation,
-  fieldGroup: orientation.value,
+  buttonGroup: orientation.value,
   increment: props.orientation === 'vertical' ? (!!props.increment || !!props.decrement) : !!props.increment,
   decrement: props.orientation === 'vertical' ? false : !!props.decrement,
   leading: !!slots.leading,

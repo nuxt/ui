@@ -94,7 +94,7 @@ import { alertDialog } from '@ui-sdk/core/alert-dialog'
 import { AlertDialog as AlertDialogRoot, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogContent, AlertDialogTitle as Title, AlertDialogDescription as Description, AlertDialogClose, createAlertDialogController } from '@ui-sdk/vue/alert-dialog'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
@@ -195,7 +195,7 @@ defineExpose({
 
     <AlertDialogBackdrop v-if="props.backdrop" />
 
-    <FieldGroupReset>
+    <ButtonGroupReset>
       <AlertDialogContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="alert-dialog-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <template v-if="!!slots.content">
           <AlertDialogTitle v-if="hasTitle()" :content="true">
@@ -279,6 +279,6 @@ defineExpose({
           </div>
         </template>
       </AlertDialogContentOf>
-    </FieldGroupReset>
+    </ButtonGroupReset>
   </AlertDialogRoot>
 </template>

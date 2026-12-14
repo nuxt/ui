@@ -1,5 +1,5 @@
 ---
-title: FieldGroup
+title: ButtonGroup
 description: Group multiple button-like elements together.
 category: element
 keywords:
@@ -10,12 +10,12 @@ keywords:
 links:
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/FieldGroup.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/ButtonGroup.vue
 ---
 
 ## Usage
 
-Wrap multiple [Button](/docs/components/button) within a FieldGroup to group them together.
+Wrap multiple [Button](/docs/components/button) within a ButtonGroup to group them together.
 
 ::component-code
 ---
@@ -76,7 +76,7 @@ slots:
 
 ### With input
 
-You can use components like [Input](/docs/components/input), [Combobox](/docs/components/combobox), [Select](/docs/components/select), etc. within a field group.
+You can use components like [Input](/docs/components/input), [Combobox](/docs/components/combobox), [Select](/docs/components/select), etc. within a button group.
 
 ::component-code
 ---
@@ -94,21 +94,21 @@ slots:
 
 ### With tooltip
 
-You can use a [Tooltip](/docs/components/tooltip) within a field group.
+You can use a [Tooltip](/docs/components/tooltip) within a button group.
 
-:component-example{name="field-group-tooltip-example"}
+:component-example{name="button-group-tooltip-example"}
 
 ### With menu
 
-You can use a [Menu](/docs/components/menu) within a field group.
+You can use a [Menu](/docs/components/menu) within a button group.
 
-:component-example{name="field-group-dropdown-example"}
+:component-example{name="button-group-dropdown-example"}
 
 ### With badge
 
-You can use a [Badge](/docs/components/badge) within a field group.
+You can use a [Badge](/docs/components/badge) within a button group.
 
-:component-example{name="field-group-badge-example"}
+:component-example{name="button-group-badge-example"}
 
 ## API
 

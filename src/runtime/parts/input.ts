@@ -46,7 +46,7 @@ const parts: Parts = styledParts('input', theme, {
  * The parts of Input with the classes of its theme, to arrange its DOM yourself.
  * `InputGroup` is UI SDK's group, the box, and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `trailing`, `loading`, `type`), `ui` and `class`. Like `UInput`, it takes
- * its size, its error color and its highlight from the Field and the FieldGroup around it.
+ * its size, its error color and its highlight from the Field and the ButtonGroup around it.
  * `Input` is UI SDK's native input, with the same props, slots and events. Its `type` is the attribute and the variant. `InputClear` is a Button
  * and takes its props: put it in an `InputTrailing`. With a `#render` slot it is bound to what you render.
  */

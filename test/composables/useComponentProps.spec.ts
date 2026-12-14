@@ -3,7 +3,7 @@ import { describe, expectTypeOf, it, expect, test, beforeAll, afterAll, vi } fro
 import { defineComponent, h, isReadonly, isRef, isShallow } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useAppConfig } from '#imports'
-import { UField, UFieldGroup, UAvatarGroup, UTheme, UButton, UAvatar, UInput } from '#components'
+import { UField, UButtonGroup, UAvatarGroup, UTheme, UButton, UAvatar, UInput } from '#components'
 import type * as ui from '#build/ui'
 import { useComponentProps, useComponentOverrides } from '../../src/runtime/composables/useComponentProps'
 import type { ThemeDefaults } from '../../src/runtime/types/theme'
@@ -221,11 +221,11 @@ describe('\'*\' default variants', () => {
   // reach a child as the group's own value and beat the child's key
   it('lets a child\'s own key win inside a group', async () => {
     const wrapper = await mountSuspended({
-      components: { UTheme, UField, UFieldGroup, UAvatarGroup, UInput, UButton, UAvatar },
+      components: { UTheme, UField, UButtonGroup, UAvatarGroup, UInput, UButton, UAvatar },
       template: `
         <UTheme :props="{ '*': { size: 'xs' }, input: { size: 'xl' }, button: { size: 'xl' }, avatar: { size: 'xl' } }">
           <UField label="Field"><UInput /></UField>
-          <UFieldGroup><UButton label="Button" /></UFieldGroup>
+          <UButtonGroup><UButton label="Button" /></UButtonGroup>
           <UAvatarGroup><UAvatar alt="Benjamin Canac" /></UAvatarGroup>
         </UTheme>
       `

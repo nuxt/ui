@@ -92,7 +92,7 @@ export interface InputSlots {
 import { ref, toRef, watch, computed, useTemplateRef, onMounted, onScopeDispose } from 'vue'
 import { Input as InputRoot, InputGroup, InputClear, createInputController } from '@ui-sdk/vue/input'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -122,7 +122,7 @@ const overrides = useComponentOverrides((ui: Input['AppConfig']['ui']) => ui.inp
 
 const { emitFormBlur, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled, emitFormFocus } = useFormField<InputProps<T>>(_props, { deferInputValidation: true })
 
-const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps<T>>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<InputProps<T>>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
 
 // The caller's controller or our own, exposed to set, clear and focus the input from a template ref
@@ -133,7 +133,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 // eslint-disable-next-line vue/no-dupe-keys
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
@@ -151,7 +151,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlight: highlight.value,
   leading: isLeading.value || !!props.avatar || !!slots.leading,
   trailing: isTrailing.value || !!slots.trailing,
-  fieldGroup: orientation.value
+  buttonGroup: orientation.value
 }))
 
 // The parts take the classes of their theme slot from here

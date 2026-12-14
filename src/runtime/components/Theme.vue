@@ -6,7 +6,7 @@ export interface ThemeProps {
   /**
    * Per-component prop defaults that flow through `useComponentProps` to
    * every descendant. Each key maps to a partial of that component's props.
-   * @example `{ button: { color: 'warning' }, tooltip: { delayDuration: 0 } }`
+   * @example `{ button: { color: 'warning' }, tooltip: { delay: 0 } }`
    */
   props?: ThemeDefaults
   /**

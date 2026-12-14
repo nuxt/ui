@@ -533,7 +533,7 @@ import { Button, ButtonLabel, ButtonLeadingIcon } from '@nuxt/ui/button'
 | `ButtonLeadingIcon`{lang="ts-type"}, `ButtonTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `ButtonLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
 
-Inside a [FieldGroup](/docs/components/field-group), `Button` takes its size and its place in the group from it, as `UButton` does.
+Inside a [ButtonGroup](/docs/components/button-group), `Button` takes its size and its place in the group from it, as `UButton` does.
 
 ::note
 `Button` is a button. It does not render a link: use `UButton` with `to` for that.

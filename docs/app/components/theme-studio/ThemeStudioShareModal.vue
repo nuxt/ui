@@ -191,7 +191,7 @@ watch(open, async (isOpen) => {
         <div class="flex flex-wrap items-center gap-2">
           <!-- A theme is one file of its own, so its name stands where the
                app's file tabs are -->
-          <UFieldGroup v-if="asTheme">
+          <UButtonGroup v-if="asTheme">
             <UBadge color="neutral" variant="outline" size="lg" label="data-theme=" class="font-mono text-xs" />
 
             <UInput
@@ -203,7 +203,7 @@ watch(open, async (isOpen) => {
               class="w-36"
               :ui="{ root: 'font-mono text-xs' }"
             />
-          </UFieldGroup>
+          </UButtonGroup>
 
           <template v-else>
             <UButton

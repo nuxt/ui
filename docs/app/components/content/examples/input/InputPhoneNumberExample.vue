@@ -35,7 +35,7 @@ watch(countryCode, () => {
 </script>
 
 <template>
-  <UFieldGroup>
+  <UButtonGroup>
     <USelect
       v-model="countryCode"
       :items="items"
@@ -77,5 +77,5 @@ watch(countryCode, () => {
         {{ dialCode }}
       </template>
     </UInput>
-  </UFieldGroup>
+  </UButtonGroup>
 </template>

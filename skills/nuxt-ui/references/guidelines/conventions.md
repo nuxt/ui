@@ -350,7 +350,7 @@ npm create nuxt@latest -- -t ui/shop       # Shop (Shopify storefront)
 
 ## Responsive patterns
 
-- Dashboard sidebar hides on mobile and opens in a drawer, or a dialog with `mode="modal"` on `UDashboardSidebar`
+- Dashboard sidebar hides on mobile and opens in a drawer, or a dialog with `mode="dialog"` on `UDashboardSidebar`
 - `UHeader` body slot is the mobile menu content (shown when hamburger is tapped)
 - Most components handle responsiveness automatically — avoid manual breakpoint classes unless needed
 - Use `UPageAside` for sidebars that should hide below `lg` breakpoint

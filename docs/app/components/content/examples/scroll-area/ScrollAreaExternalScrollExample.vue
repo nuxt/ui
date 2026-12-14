@@ -103,7 +103,7 @@ watch(matches, () => {
       class="z-10 flex items-center px-6 py-3 border-y border-default bg-tint backdrop-blur-sm"
       :class="isHorizontal ? 'sticky left-0' : 'sticky top-0'"
     >
-      <UFieldGroup>
+      <UButtonGroup>
         <UInput
           v-model="query"
           placeholder="Find a member..."
@@ -138,7 +138,7 @@ watch(matches, () => {
           :disabled="!matches.length"
           @click="step(1)"
         />
-      </UFieldGroup>
+      </UButtonGroup>
 
       <UButton
         :icon="isHorizontal ? 'i-lucide-arrow-left-to-line' : 'i-lucide-arrow-up-to-line'"

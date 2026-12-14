@@ -11,8 +11,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type DashboardSidebar = ComponentConfig<typeof theme, AppConfig, 'dashboardSidebar'>
 
-type DashboardSidebarMode = 'modal' | 'drawer'
-type DashboardSidebarMenu<T> = T extends 'modal' ? DialogProps : T extends 'drawer' ? DrawerProps : never
+type DashboardSidebarMode = 'dialog' | 'drawer'
+type DashboardSidebarMenu<T> = T extends 'dialog' ? DialogProps : T extends 'drawer' ? DrawerProps : never
 
 export interface DashboardSidebarProps<T extends DashboardSidebarMode = DashboardSidebarMode> extends Pick<UseResizableProps, 'id' | 'side' | 'minSize' | 'maxSize' | 'defaultSize' | 'resizable' | 'collapsible' | 'collapsedSize'> {
   /**
@@ -131,16 +131,16 @@ const ui = computed(() => tv(theme, overrides.value)({
   side: props.side
 }))
 
-const { modal: UDialog, drawer: UDrawer } = lazyOverlays
+const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 
-const Menu = computed(() => (props.mode === 'modal' ? UDialog : UDrawer) as Component)
+const Menu = computed(() => (props.mode === 'dialog' ? UDialog : UDrawer) as Component)
 
-const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : { side: props.side, inset: false, size: 'sm' }) as DashboardSidebarMenu<T>)
+const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'dialog' ? { fullscreen: true, transition: false } : { side: props.side, inset: false, size: 'sm' }) as DashboardSidebarMenu<T>)
 
 // A bottom or top sheet has no room for the header row
 const hasMenuHeader = computed(() => !['top', 'bottom'].includes((menuProps.value as DrawerProps).side ?? ''))
 
-const renderMenu = useLazyOverlay(() => open.value || !!props.menu?.content?.keepMounted, () => loadOverlay(props.mode === 'modal' ? 'modal' : 'drawer'))
+const renderMenu = useLazyOverlay(() => open.value || !!props.menu?.content?.keepMounted, () => loadOverlay(props.mode === 'dialog' ? 'dialog' : 'drawer'))
 
 function toggleOpen() {
   open.value = !open.value
@@ -208,7 +208,7 @@ function toggleOpen() {
     :description="locale.messages.dashboardSidebar?.description"
     v-bind="menuProps"
     :ui="{
-      backdrop: ui.overlay({ class: props.ui?.overlay }),
+      backdrop: ui.backdrop({ class: props.ui?.backdrop }),
       content: ui.content({ class: props.ui?.content })
     }"
   >

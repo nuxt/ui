@@ -125,7 +125,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   editorToolbar?: Partial<ComponentTypes.EditorToolbarProps>
   empty?: Partial<ComponentTypes.EmptyProps>
   error?: Partial<ComponentTypes.ErrorProps>
-  fieldGroup?: Partial<ComponentTypes.FieldGroupProps>
+  buttonGroup?: Partial<ComponentTypes.ButtonGroupProps>
   fileInput?: Partial<ComponentTypes.FileInputProps>
   footer?: Partial<ComponentTypes.FooterProps>
   footerColumns?: Partial<ComponentTypes.FooterColumnsProps>

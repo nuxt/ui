@@ -90,7 +90,7 @@ import { computed, onMounted, onScopeDispose, toRef, useTemplateRef } from 'vue'
 import { PasswordInput as PasswordInputRoot, PasswordInputControl, PasswordInputToggle, createPasswordInputController } from '@ui-sdk/vue/password-input'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
@@ -118,7 +118,7 @@ const rootProps = useForwardProps(props, ['visible', 'defaultVisible', 'autoComp
 
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<PasswordInputProps>(_props, { deferInputValidation: true })
 
-const { orientation, size: fieldGroupSize } = useFieldGroup<PasswordInputProps>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<PasswordInputProps>(_props)
 
 // The caller's controller or our own, exposed to set, show and focus the password from a template ref
 const controller = props.controller ?? createPasswordInputController()
@@ -128,7 +128,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
@@ -142,7 +142,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlight: highlight.value,
   leading: !!props.icon || !!slots.leading,
   trailing: !!props.toggle || !!slots.trailing,
-  fieldGroup: orientation.value
+  buttonGroup: orientation.value
 }))
 
 // The parts take the classes of their theme slot from here

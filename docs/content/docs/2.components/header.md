@@ -115,7 +115,7 @@ slots:
 
 ### Mode
 
-Use the `mode` prop to change the mode of the header menu. Defaults to `modal`.
+Use the `mode` prop to change the mode of the header menu. Defaults to `dialog`.
 
 Use the `body` slot to fill the menu body (under the header) or the `content` slot to fill the entire menu.
 
@@ -136,7 +136,7 @@ options:
     label: 'mode'
     default: 'drawer'
     items:
-      - modal
+      - dialog
       - drawer
 props:
   class: 'w-full'

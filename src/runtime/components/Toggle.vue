@@ -49,7 +49,7 @@ import { reactiveOmit } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { tv } from '../utils/tv'
 import { toggle } from '@ui-sdk/core/toggle'
 import { usePartClasses } from '../utils/parts'
@@ -81,9 +81,9 @@ const controller = props.controller ?? createToggleController()
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color ?? 'neutral')
 
-const { size: fieldGroupSize } = useFieldGroup<ToggleProps>(_props)
+const { size: buttonGroupSize } = useButtonGroup<ToggleProps>(_props)
 
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 

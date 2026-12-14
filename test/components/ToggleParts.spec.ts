@@ -33,7 +33,7 @@ describe('Toggle parts', () => {
 
   it('gives each part the classes UToggleGroup gives it', async () => {
     for (const root of [{}, { attached: true, variant: 'outline' }]) {
-      const parts = await mountSuspended(Composed, { props: { root: 'attached' in root ? { fieldGroup: 'horizontal' } : {} } })
+      const parts = await mountSuspended(Composed, { props: { root: 'attached' in root ? { buttonGroup: 'horizontal' } : {} } })
       const group = await mountSuspended(UToggleGroup, { props: { items, defaultValue: ['center'], ...root } as any })
 
       expect(classes(parts, '[data-slot="toggle-group"]')).toEqual(classes(group, '[data-slot="toggle-group"]'))

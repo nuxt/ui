@@ -103,7 +103,7 @@ import { drawer } from '@ui-sdk/core/drawer'
 import { Drawer as DrawerRoot, DrawerTrigger, DrawerBackdrop, DrawerContent, DrawerHandle, DrawerTitle as Title, DrawerDescription as Description, DrawerClose, createDrawerController } from '@ui-sdk/vue/drawer'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
@@ -180,7 +180,7 @@ defineExpose({
 
     <DrawerBackdrop v-if="props.backdrop ?? (props.modal ?? true) === true" />
 
-    <FieldGroupReset>
+    <ButtonGroupReset>
       <DrawerContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="drawer-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <template v-if="props.handle">
           <DrawerHandle v-if="(props.snapPoints?.length ?? 0) > 1" :aria-label="t('drawer.resize')" />
@@ -254,6 +254,6 @@ defineExpose({
           </div>
         </template>
       </DrawerContentOf>
-    </FieldGroupReset>
+    </ButtonGroupReset>
   </DrawerRoot>
 </template>

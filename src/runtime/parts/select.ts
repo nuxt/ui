@@ -111,7 +111,7 @@ const parts: Parts = styledParts('select', theme, {
  * The parts of Select with the classes of its theme, to arrange its DOM yourself.
  * `Select` renders the `div` around the trigger and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `trailing`, `loading`), `ui` and `class`. Like `USelect`, it takes its size,
- * its error color and its highlight from the Field and the FieldGroup around it.
+ * its error color and its highlight from the Field and the ButtonGroup around it.
  * Each part is UI SDK's, with the same props, slots and events. `SelectClear` is a Button and takes its props.
  * With a `#render` slot it is bound to what you render.
  */

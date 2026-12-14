@@ -155,7 +155,7 @@ export default defineNuxtConfig({
     '/blog': { redirect: { to: '/templates', statusCode: 301 }, prerender: false },
     '/blog/how-to-build-an-ai-chat': { redirect: { to: '/templates/chat', statusCode: 301 }, prerender: false },
     // v4 redirects - renamed components
-    '/docs/components/button-group': { redirect: { to: '/docs/components/field-group', statusCode: 301 }, prerender: false },
+    '/docs/components/field-group': { redirect: { to: '/docs/components/button-group', statusCode: 301 }, prerender: false },
     '/docs/components/page-accordion': { redirect: { to: '/docs/components/accordion', statusCode: 301 }, prerender: false },
     '/docs/components/page-marquee': { redirect: { to: '/docs/components/marquee', statusCode: 301 }, prerender: false },
     // v4 redirects - removed pro pages
@@ -177,7 +177,7 @@ export default defineNuxtConfig({
     '/navigation/horizontal-navigation': { redirect: { to: '/docs/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/overlays/notification': { redirect: { to: '/docs/components/toast', statusCode: 301 }, prerender: false },
     '/elements/dropdown': { redirect: { to: '/docs/components/menu', statusCode: 301 }, prerender: false },
-    '/elements/button-group': { redirect: { to: '/docs/components/field-group', statusCode: 301 }, prerender: false },
+    '/elements/button-group': { redirect: { to: '/docs/components/button-group', statusCode: 301 }, prerender: false },
     '/layout/divider': { redirect: { to: '/docs/components/separator', statusCode: 301 }, prerender: false },
     // v2 redirects - category-based URLs
     '/forms/**': { redirect: { to: '/docs/components/**', statusCode: 301 }, prerender: false },

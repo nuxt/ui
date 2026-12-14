@@ -58,7 +58,7 @@ const fieldSetParts: FieldSetParts = styledParts('field', theme, {
 /**
  * The parts of a group of fields with the classes of the Field theme. `FieldSet` is UI SDK's
  * `<fieldset>` and takes the `size` variant, `ui` and `class`. `FieldLegend` is its legend.
- * `FieldGroup` is UI SDK's, a column of fields, not `UFieldGroup`, which joins controls into one.
+ * `FieldGroup` is UI SDK's, a column of fields, not `UButtonGroup`, which joins controls into one.
  */
 export const FieldSet: FieldSetParts['root'] = fieldSetParts.root
 export const FieldLegend: FieldSetParts['legend'] = fieldSetParts.legend

@@ -74,17 +74,17 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 </UForm>
 ```
 
-### Inline fields with UFieldGroup
+### Inline fields with UButtonGroup
 
 ```vue
-<UFieldGroup>
+<UButtonGroup>
   <UField name="firstName" label="First name">
     <UInput v-model="state.firstName" />
   </UField>
   <UField name="lastName" label="Last name">
     <UInput v-model="state.lastName" />
   </UField>
-</UFieldGroup>
+</UButtonGroup>
 ```
 
 ### Grid layout

@@ -264,7 +264,7 @@ name: 'field-set-example'
 ::
 
 ::note
-The `FieldGroup` part stacks the fields of a set. It is not the [FieldGroup](/docs/components/field-group) component, which joins controls into one.
+The `FieldGroup` part stacks the fields of a set. It is not the [ButtonGroup](/docs/components/button-group) component, which joins controls into one.
 ::
 
 ## Parts

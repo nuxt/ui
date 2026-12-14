@@ -73,7 +73,7 @@ const parts: Parts = styledParts('datePicker', theme, {
  * The parts of DatePicker with the classes of its theme, to arrange its DOM yourself.
  * `DatePicker` is UI SDK's root, the box, and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `loading`, `mode`), `ui` and `class`. Like `UDatePicker`, it takes
- * its size, its error color and its highlight from the Field and the FieldGroup around it.
+ * its size, its error color and its highlight from the Field and the ButtonGroup around it.
  * `DatePickerTrigger`, `DatePickerClear` and `DatePickerPreset` are a Button and take its props.
  * In `DatePickerContent`, render a `UCalendar`, or the parts of `@nuxt/ui/calendar`, which read the picker's calendar.
  */

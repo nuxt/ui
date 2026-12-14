@@ -43,6 +43,6 @@ watchDebounced(query, (term) => {
     :search="search"
     :search-status="status"
     :transition="false"
-    :unmount-on-hide="!opened"
+    :content="{ keepMounted: opened }"
   />
 </template>

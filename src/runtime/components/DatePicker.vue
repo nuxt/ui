@@ -138,7 +138,7 @@ import { datePattern, formatDate, formatDateRange, todayDate } from '@ui-sdk/vue
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -174,7 +174,7 @@ const rootProps = useForwardProps(props, ['mode', 'month', 'defaultMonth', 'open
 const contentProps = toRef(() => defu(props.content, { side: 'bottom', align: 'start', sideOffset: 8, collisionPadding: 8 }) as DatePickerContentProps)
 
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<DatePickerProps<M>>(_props)
-const { orientation, size: fieldGroupSize } = useFieldGroup<DatePickerProps<M>>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<DatePickerProps<M>>(_props)
 const { isLeading, leadingIconName } = useComponentIcons(toRef(() => ({ icon: props.icon, avatar: props.avatar, loading: props.loading, loadingIcon: props.loadingIcon })))
 
 // The caller's controller or our own, exposed to drive the picker from a template ref
@@ -186,7 +186,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
@@ -208,7 +208,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   loading: props.loading,
   leading: isLeading.value || !!props.avatar || !!slots.leading,
   mode: props.mode,
-  fieldGroup: orientation.value
+  buttonGroup: orientation.value
 }))
 
 // The parts take the classes of their theme slot from here

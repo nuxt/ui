@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h } from 'vue'
 import UBadge from '../../src/runtime/components/Badge.vue'
-import UFieldGroup from '../../src/runtime/components/FieldGroup.vue'
+import UButtonGroup from '../../src/runtime/components/ButtonGroup.vue'
 import { Badge, BadgeLabel, BadgeLeadingIcon, BadgeTrailingIcon } from '../../src/runtime/parts/badge'
 
 describe('Badge parts', () => {
@@ -36,9 +36,9 @@ describe('Badge parts', () => {
     }
   })
 
-  it('takes its size from the FieldGroup around it', async () => {
+  it('takes its size from the ButtonGroup around it', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      setup: () => () => h(UFieldGroup, { size: 'xl' }, () => [h(Badge, () => h(BadgeLabel, () => 'Badge')), h(UBadge, { label: 'Badge' })])
+      setup: () => () => h(UButtonGroup, { size: 'xl' }, () => [h(Badge, () => h(BadgeLabel, () => 'Badge')), h(UBadge, { label: 'Badge' })])
     }))
 
     const [parts, badge] = wrapper.findAll('[data-slot="badge"]')

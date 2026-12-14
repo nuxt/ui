@@ -5,7 +5,7 @@ const domain = ref(domains[0])
 </script>
 
 <template>
-  <UFieldGroup>
+  <UButtonGroup>
     <UInput v-model="value" placeholder="nuxt">
       <template #leading>
         <p class="text-sm text-muted">
@@ -15,5 +15,5 @@ const domain = ref(domains[0])
     </UInput>
 
     <USelect v-model="domain" :items="domains" />
-  </UFieldGroup>
+  </UButtonGroup>
 </template>

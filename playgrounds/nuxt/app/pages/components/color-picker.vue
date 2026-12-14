@@ -19,12 +19,12 @@ function handleColorChange(event: Event) {
   <Navbar>
     <USelect v-model="attrs.size" :items="sizes" multiple />
 
-    <UFieldGroup>
+    <UButtonGroup>
       <UButton color="neutral" variant="outline" square>
         <span :style="{ backgroundColor: colorHex }" class="inline-flex size-(--ui-control-icon-size) rounded-sm" />
       </UButton>
       <UInput :model-value="colorHex" @change="handleColorChange" />
-    </UFieldGroup>
+    </UButtonGroup>
   </Navbar>
 
   <Matrix v-slot="props" :attrs="attrs" container-class="gap-8">

@@ -8,7 +8,7 @@ import { createComboboxController } from '@ui-sdk/vue/combobox'
 import { renderEach } from '../component-render'
 import Combobox from '../../src/runtime/components/Combobox.vue'
 import type { ComboboxItem } from '../../src/runtime/components/Combobox.vue'
-import { UFieldGroup, UButton } from '#components'
+import { UButtonGroup, UButton } from '#components'
 import theme from '#build/ui/combobox'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
@@ -262,10 +262,10 @@ describe('Combobox', () => {
   })
 
   // The box has the rounding, from its own position in the group: UI SDK's hidden form controls come after it
-  it('rounds its corners inside a FieldGroup', async () => {
+  it('rounds its corners inside a ButtonGroup', async () => {
     const wrapper = await mountSuspended({
-      components: { UFieldGroup, UButton, UCombobox: Combobox },
-      template: `<UFieldGroup><UButton label="Button" /><UCombobox multiple aria-label="Status" /></UFieldGroup>`
+      components: { UButtonGroup, UButton, UCombobox: Combobox },
+      template: `<UButtonGroup><UButton label="Button" /><UCombobox multiple aria-label="Status" /></UButtonGroup>`
     })
 
     expect(wrapper.get('div[data-slot="combobox"]').classes()).toContain('not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-s-none')

@@ -2,14 +2,14 @@ import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
-import FieldGroup from '../../src/runtime/components/FieldGroup.vue'
+import ButtonGroup from '../../src/runtime/components/ButtonGroup.vue'
 import buttonTheme from '#build/ui/button'
 import { UInput, UButton, USelect } from '#components'
 
-describe('FieldGroup', () => {
+describe('ButtonGroup', () => {
   const sizes = Object.keys(buttonTheme.variants.size) as any
 
-  renderEach(FieldGroup, [
+  renderEach(ButtonGroup, [
     // Props
     ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'absolute' } }],
@@ -62,7 +62,7 @@ describe('FieldGroup', () => {
   ])
 
   it('passes accessibility tests', async () => {
-    const wrapper = await mountSuspended(FieldGroup, {
+    const wrapper = await mountSuspended(ButtonGroup, {
       slots: {
         default: {
           template: `<UInput /> <UButton> Click me! </UButton>`

@@ -35,7 +35,7 @@ describe('DashboardSidebar', () => {
       ['with resizable', { props: { resizable: true } }],
       ['with collapsedSize', { props: { collapsed: true, collapsedSize: 10 } }],
       ['with collapsible', { props: { collapsible: true } }],
-      ['with mode modal', { props: { open: true, mode: 'modal' as const } }],
+      ['with mode dialog', { props: { open: true, mode: 'dialog' as const } }],
       ['with mode drawer from the bottom', { props: { open: true, mode: 'drawer' as const, menu: { side: 'bottom' as const } } }],
       ['with mode drawer', { props: { open: true, mode: 'drawer' as const } }],
       ['without toggle', { props: { toggle: false } }],

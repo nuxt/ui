@@ -8,7 +8,7 @@ import { createAutocompleteController } from '@ui-sdk/vue/autocomplete'
 import { renderEach } from '../component-render'
 import Autocomplete from '../../src/runtime/components/Autocomplete.vue'
 import type { AutocompleteItem } from '../../src/runtime/components/Autocomplete.vue'
-import { UFieldGroup, UButton } from '#components'
+import { UButtonGroup, UButton } from '#components'
 import theme from '#build/ui/autocomplete'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
@@ -215,10 +215,10 @@ describe('Autocomplete', () => {
     expect(wrapper.find('[data-slot="autocomplete-trailing-icon"]').exists()).toBe(false)
   })
 
-  it('rounds its corners inside a FieldGroup', async () => {
+  it('rounds its corners inside a ButtonGroup', async () => {
     const wrapper = await mountSuspended({
-      components: { UFieldGroup, UButton, UAutocomplete: Autocomplete },
-      template: `<UFieldGroup><UButton label="Button" /><UAutocomplete aria-label="Status" /></UFieldGroup>`
+      components: { UButtonGroup, UButton, UAutocomplete: Autocomplete },
+      template: `<UButtonGroup><UButton label="Button" /><UAutocomplete aria-label="Status" /></UButtonGroup>`
     })
 
     expect(wrapper.get('div[data-slot="autocomplete"]').classes().some(name => name.startsWith('nth-last-[1_of_') && name.endsWith(':rounded-s-none'))).toBe(true)

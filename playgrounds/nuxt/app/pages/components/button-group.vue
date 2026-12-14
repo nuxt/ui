@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import theme from '#build/ui/field-group'
+import theme from '#build/ui/button-group'
 
 const sizes = Object.keys(theme.variants.size)
 const orientations = Object.keys(theme.variants.orientation)
@@ -18,17 +18,17 @@ const orientation = ref('horizontal' as keyof typeof theme.variants.orientation)
   </Navbar>
 
   <Matrix v-slot="props" :attrs="attrs">
-    <UFieldGroup :orientation="orientation" v-bind="props">
+    <UButtonGroup :orientation="orientation" v-bind="props">
       <UButton color="neutral" variant="outline">
         Button
       </UButton>
-    </UFieldGroup>
+    </UButtonGroup>
 
-    <UFieldGroup :orientation="orientation" v-bind="props">
+    <UButtonGroup :orientation="orientation" v-bind="props">
       <UInput placeholder="Search..." />
-    </UFieldGroup>
+    </UButtonGroup>
 
-    <UFieldGroup :orientation="orientation" v-bind="props">
+    <UButtonGroup :orientation="orientation" v-bind="props">
       <UButton color="neutral" variant="outline">
         Button
       </UButton>
@@ -38,25 +38,25 @@ const orientation = ref('horizontal' as keyof typeof theme.variants.orientation)
       <UButton color="neutral" variant="outline">
         Button
       </UButton>
-    </UFieldGroup>
+    </UButtonGroup>
 
-    <UFieldGroup :orientation="orientation" v-bind="props">
+    <UButtonGroup :orientation="orientation" v-bind="props">
       <UButton color="neutral" variant="outline">
         Button
       </UButton>
       <UInput placeholder="Search..." />
-    </UFieldGroup>
+    </UButtonGroup>
 
-    <UFieldGroup :orientation="orientation" v-bind="props">
+    <UButtonGroup :orientation="orientation" v-bind="props">
       <UInput placeholder="Search..." />
       <UButton color="neutral" variant="outline">
         Button
       </UButton>
-    </UFieldGroup>
+    </UButtonGroup>
 
-    <UFieldGroup :orientation="orientation" v-bind="props">
+    <UButtonGroup :orientation="orientation" v-bind="props">
       <UBadge color="neutral" variant="outline" size="lg" label="https://" />
       <UInput color="neutral" variant="outline" placeholder="www.example.com" />
-    </UFieldGroup>
+    </UButtonGroup>
   </Matrix>
 </template>

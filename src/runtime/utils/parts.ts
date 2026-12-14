@@ -3,7 +3,7 @@ import { Fragment, computed, defineComponent, h, inject, isVNode, mergeProps, pr
 import { createParts, providePartAttributes } from '@ui-sdk/vue/primitive'
 import type { ComponentThemeConfig, TVTheme, TVThemeCheck } from '../types/tv'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { get, isUnsafeAs, resolveAs } from './index'
 import { tv } from './tv'
@@ -224,19 +224,19 @@ export type StyledParts<T extends Record<string, any>, N extends string, P, E, A
 }
 
 /**
- * The variants a form control takes from the Field and the FieldGroup around it, as the
+ * The variants a form control takes from the Field and the ButtonGroup around it, as the
  * assembled components do: the group's size, then the field's, then its own, the field's
  * error color and highlight, and the side of the group it sits on.
  */
 export function fieldVariants(props: Record<string, any>, resolved: Record<string, any>) {
   const { size: fieldSize, color, highlight } = useFormField<any>(props)
-  const { size: groupSize, orientation } = useFieldGroup<any>(props)
+  const { size: groupSize, orientation } = useButtonGroup<any>(props)
 
   return () => ({
     size: groupSize.value ?? fieldSize.value ?? resolved.size,
     color: color.value ?? resolved.color,
     highlight: highlight.value ?? resolved.highlight,
-    fieldGroup: orientation.value
+    buttonGroup: orientation.value
   })
 }
 
@@ -259,7 +259,7 @@ export type UseParts = (ui: ComputedRef<any>, own?: () => Record<string, any> | 
 export interface StyledPartsOptions<A extends string = string, B extends Record<string, ButtonSpec> = Record<string, ButtonSpec>, X extends string = string> {
   /**
    * The variants that come from around the root and not from its props, like the `size` a Field
-   * or a FieldGroup gives. Runs in the root's setup with its props, as given and resolved through
+   * or a ButtonGroup gives. Runs in the root's setup with its props, as given and resolved through
    * `<UTheme>`, and returns them: what is around wins over a `<UTheme>`, and a prop wins over both.
    */
   variants?: (props: Record<string, any>, resolved: Record<string, any>) => () => Record<string, unknown>

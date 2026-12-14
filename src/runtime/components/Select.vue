@@ -264,7 +264,7 @@ import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
+import { useButtonGroup, ButtonGroupReset } from '../composables/useButtonGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -304,7 +304,7 @@ const contentProps = toRef(() => {
 })
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
-const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<InputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
   leading: props.leading,
@@ -320,7 +320,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
@@ -336,7 +336,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlight: highlight.value,
   leading: isLeading.value || !!props.avatar || !!slots.leading,
   trailing: isTrailing.value || !!slots.trailing,
-  fieldGroup: orientation.value,
+  buttonGroup: orientation.value,
   multiple: props.multiple
 }))
 
@@ -524,7 +524,7 @@ const triggerAttrs = computed(() => ({
 }))
 
 // `SelectContent` is never inside another component: UI SDK's root looks for it among its children's elements,
-// and renders a bare content of its own when it doesn't find it. So the field group is reset inside it.
+// and renders a bare content of its own when it doesn't find it. So the button group is reset inside it.
 // Without content, UI SDK's `SelectItemText` renders the label and marks what the search matched: it only gets content with the `item-label` slot.
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
 const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number }>({
@@ -703,7 +703,7 @@ defineExpose({
       </SelectClear>
 
       <SelectContent v-bind="contentProps">
-        <FieldGroupReset>
+        <ButtonGroupReset>
           <slot name="content-top" />
 
           <div v-if="!!props.input" data-slot="select-input-group" :class="ui.inputGroup({ class: [props.ui?.inputGroup, input.class] })">
@@ -755,7 +755,7 @@ defineExpose({
           <slot name="content-bottom" />
 
           <SelectArrow v-if="!!props.arrow" />
-        </FieldGroupReset>
+        </ButtonGroupReset>
       </SelectContent>
     </div>
   </SelectRoot>

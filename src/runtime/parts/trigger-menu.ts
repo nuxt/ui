@@ -73,7 +73,7 @@ const parts: Parts = styledParts('triggerMenu', theme, {
  * The parts of TriggerMenu with the classes of its theme, to arrange its DOM yourself.
  * `TriggerMenu` renders the `div` around the textarea and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `trailing`, `loading`), `ui` and `class`. Like `UTriggerMenu`, it takes
- * its size, its error color and its highlight from the Field and the FieldGroup around it.
+ * its size, its error color and its highlight from the Field and the ButtonGroup around it.
  * Each part is UI SDK's, with the same props, slots and events. With a `#render` slot it is bound to what you render.
  */
 export const TriggerMenu: Parts['root'] = parts.root

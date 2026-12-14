@@ -1,12 +1,12 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import theme from '../theme/field-group'
+import theme from '../theme/button-group'
 import type { ComponentConfig } from '../types/tv'
 
-type FieldGroup = ComponentConfig<typeof theme, AppConfig, 'fieldGroup'>
+type ButtonGroup = ComponentConfig<typeof theme, AppConfig, 'buttonGroup'>
 
-export interface FieldGroupProps {
+export interface ButtonGroupProps {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -15,17 +15,17 @@ export interface FieldGroupProps {
   /**
    * @defaultValue 'md'
    */
-  size?: FieldGroup['variants']['size']
+  size?: ButtonGroup['variants']['size']
   /**
    * The orientation the buttons are laid out.
    * @defaultValue 'horizontal'
    */
-  orientation?: FieldGroup['variants']['orientation']
+  orientation?: ButtonGroup['variants']['orientation']
   class?: any
-  ui?: FieldGroup['slots']
+  ui?: ButtonGroup['slots']
 }
 
-export interface FieldGroupSlots {
+export interface ButtonGroupSlots {
   default?(props?: {}): VNode[]
 }
 </script>
@@ -34,34 +34,34 @@ export interface FieldGroupSlots {
 import { provide, computed } from 'vue'
 import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { fieldGroupInjectionKey } from '../composables/useFieldGroup'
+import { buttonGroupInjectionKey } from '../composables/useButtonGroup'
 import { tv } from '../utils/tv'
 
-const _props = withDefaults(defineProps<FieldGroupProps>(), {
+const _props = withDefaults(defineProps<ButtonGroupProps>(), {
   orientation: 'horizontal'
 })
-defineSlots<FieldGroupSlots>()
+defineSlots<ButtonGroupSlots>()
 
-const props = useComponentProps('fieldGroup', _props, theme)
+const props = useComponentProps('buttonGroup', _props, theme)
 
 // What the group passes down to its children: without `theme`, the proxy leaves
 // out the `'*'` and `app.config.ui.defaultVariants` defaults, which each child
 // applies itself, so a child's own `<UTheme :props>` key still beats them
-const providedProps = useComponentProps('fieldGroup', _props)
+const providedProps = useComponentProps('buttonGroup', _props)
 
-const overrides = useComponentOverrides((ui: FieldGroup['AppConfig']['ui']) => ui.fieldGroup)
+const overrides = useComponentOverrides((ui: ButtonGroup['AppConfig']['ui']) => ui.buttonGroup)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({ orientation: props.orientation }))
 
-provide(fieldGroupInjectionKey, computed(() => ({
+provide(buttonGroupInjectionKey, computed(() => ({
   orientation: props.orientation,
   size: providedProps.size
 })))
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="field-group" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="button-group" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot />
   </Primitive>
 </template>

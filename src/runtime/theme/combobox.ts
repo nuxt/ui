@@ -9,7 +9,7 @@ const button = 'flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-fie
 // `root` is ours, the box: the input or the chips, the leading, the clear button, the trigger and the content are inside it.
 // It follows the state of the input, so a button in the leading doesn't light it.
 // UI SDK renders a hidden `<textarea aria-hidden>` after the combobox, and with `multiple` an `<input type="hidden">` per
-// value, so the root is never the `:last-child` of a field group: the field group variant skips them to find the last control
+// value, so the root is never the `:last-child` of a button group: the button group variant skips them to find the last control
 export default defineTheme({
   slots: {
     root: 'group/combobox relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-(--ui-disabled-opacity) has-[>button:disabled]:cursor-not-allowed has-[>button:disabled]:opacity-(--ui-disabled-opacity) transition-colors',
@@ -69,7 +69,7 @@ export default defineTheme({
     createIcon: 'shrink-0 animate-spin'
   },
   variants: {
-    fieldGroup: {
+    buttonGroup: {
       horizontal: { root: 'first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-e-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-s-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1' },
       vertical: { root: 'first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-b-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-t-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1' }
     },

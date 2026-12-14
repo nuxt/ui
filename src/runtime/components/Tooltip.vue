@@ -85,7 +85,7 @@ import { computed, mergeProps, toRef } from 'vue'
 import { defu } from 'defu'
 import { Tooltip as TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow, TooltipShortcut } from '@ui-sdk/vue/tooltip'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import { useTooltipParts } from '../parts/tooltip'
@@ -157,7 +157,7 @@ useTooltipParts(ui, () => props.ui)
       </template>
     </TooltipTrigger>
 
-    <FieldGroupReset>
+    <ButtonGroupReset>
       <TooltipContent v-slot="{ state }" v-bind="contentProps" :class="!slots.default && props.class">
         <slot name="content" :ui="ui" :payload="state.payload">
           <span v-if="props.text" data-slot="tooltip-text" :class="ui.text({ class: props.ui?.text })">{{ props.text }}</span>
@@ -174,6 +174,6 @@ useTooltipParts(ui, () => props.ui)
 
         <TooltipArrow v-if="!!props.arrow" />
       </TooltipContent>
-    </FieldGroupReset>
+    </ButtonGroupReset>
   </TooltipRoot>
 </template>

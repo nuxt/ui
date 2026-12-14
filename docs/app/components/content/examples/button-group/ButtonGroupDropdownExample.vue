@@ -29,7 +29,7 @@ const items: MenuItem[] = [
 </script>
 
 <template>
-  <UFieldGroup>
+  <UButtonGroup>
     <UButton color="neutral" variant="subtle" label="Settings" />
 
     <UMenu :items="items">
@@ -39,5 +39,5 @@ const items: MenuItem[] = [
         icon="i-lucide-chevron-down"
       />
     </UMenu>
-  </UFieldGroup>
+  </UButtonGroup>
 </template>

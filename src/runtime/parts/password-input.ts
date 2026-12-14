@@ -45,7 +45,7 @@ const parts: Parts = styledParts('passwordInput', theme, {
  * The parts of PasswordInput with the classes of its theme, to arrange its DOM yourself.
  * `PasswordInput` is UI SDK's root, the box, and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `trailing`), `ui` and `class`. Like `UPasswordInput`, it takes its size,
- * its error color and its highlight from the Field and the FieldGroup around it.
+ * its error color and its highlight from the Field and the ButtonGroup around it.
  * `PasswordInputControl` is UI SDK's native input, with the same props and slots. `PasswordInputToggle`
  * is a Button and takes its props: put it in a `PasswordInputTrailing`. With a `#render` slot it is bound to what you render.
  */

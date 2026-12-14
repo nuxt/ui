@@ -1,7 +1,7 @@
 import theme from '../theme/badge'
 import UAvatar from '../components/Avatar.vue'
 import UIcon from '../components/Icon.vue'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { styledParts } from '../utils/parts'
 import type { StyledParts } from '../utils/parts'
 
@@ -21,8 +21,8 @@ const parts: Parts = styledParts('badge', theme, {}, {
   trailingIcon: UIcon
 }, {
   variants: (props, resolved) => {
-    const { size, orientation } = useFieldGroup<any>(props)
-    return () => ({ size: size.value ?? resolved.size, fieldGroup: orientation.value })
+    const { size, orientation } = useButtonGroup<any>(props)
+    return () => ({ size: size.value ?? resolved.size, buttonGroup: orientation.value })
   },
   as: { parts: ['root'] }
 })
@@ -30,7 +30,7 @@ const parts: Parts = styledParts('badge', theme, {}, {
 /**
  * The parts of Badge with the classes of its theme, to arrange its DOM yourself.
  * `Badge` takes the variants (`color`, `variant`, `size`, `square`), `ui`, `class` and `as`.
- * Like `UBadge`, it takes its size from the FieldGroup around it.
+ * Like `UBadge`, it takes its size from the ButtonGroup around it.
  */
 export const Badge: Parts['root'] = parts.root
 export const BadgeLabel: Parts['label'] = parts.label

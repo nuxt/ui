@@ -36,7 +36,7 @@ const timeline = useTemplateRef('timeline')
 
 <template>
   <div class="flex flex-col items-start gap-4">
-    <UFieldGroup>
+    <UButtonGroup>
       <UButton
         v-for="item in items"
         :key="item.value"
@@ -46,7 +46,7 @@ const timeline = useTemplateRef('timeline')
         size="sm"
         @click="timeline?.controller.focus(item.value)"
       />
-    </UFieldGroup>
+    </UButtonGroup>
 
     <UTimeline ref="timeline" :items="items" aria-label="Project" class="w-96" />
   </div>

@@ -198,7 +198,7 @@ props:
 
 ### Attached
 
-Use the `attached` prop to attach the items together, like in a [FieldGroup](/docs/components/field-group).
+Use the `attached` prop to attach the items together, like in a [ButtonGroup](/docs/components/button-group).
 
 ::component-code
 ---
@@ -429,7 +429,7 @@ name: 'toggle-group-parts-example'
 
 | Part | Renders |
 | ---- | ---- |
-| `ToggleGroup`{lang="ts-type"} | A `div` with the `group` role. Takes `orientation`, `field-group`, `ui` and `class`. Give it the accessible name. |
+| `ToggleGroup`{lang="ts-type"} | A `div` with the `group` role. Takes `orientation`, `button-group`, `ui` and `class`. Give it the accessible name. |
 | `Toggle`{lang="ts-type"} | A [Button](/docs/components/button), with its `value`. It goes inside a `ToggleGroup`, a [Toggle](/docs/components/toggle) works there too. |
 | `ToggleIcon`{lang="ts-type"} | A `span`, flipped in right-to-left text with `mirror`. |
 

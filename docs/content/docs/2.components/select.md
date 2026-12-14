@@ -1330,7 +1330,7 @@ const value = ref('Backlog')
 | `SelectScrollUpArrow`{lang="ts-type"}, `SelectScrollDownArrow`{lang="ts-type"} | A `div` around the items in `SelectList` that scrolls the list while the pointer rests on it, hidden at the end. It has no class. |
 | `SelectItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |
 
-Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Select` takes its size, its error color and its place in the group from them, as `USelect` does.
+Inside a [Field](/docs/components/field) or a [ButtonGroup](/docs/components/button-group), `Select` takes its size, its error color and its place in the group from them, as `USelect` does.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

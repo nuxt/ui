@@ -10,8 +10,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Header = ComponentConfig<typeof theme, AppConfig, 'header'>
 
-type HeaderMode = 'modal' | 'drawer'
-type HeaderMenu<T> = T extends 'modal' ? DialogProps : T extends 'drawer' ? DrawerProps : never
+type HeaderMode = 'dialog' | 'drawer'
+type HeaderMenu<T> = T extends 'dialog' ? DialogProps : T extends 'drawer' ? DrawerProps : never
 
 export interface HeaderProps<T extends HeaderMode = HeaderMode> {
   /**
@@ -23,7 +23,7 @@ export interface HeaderProps<T extends HeaderMode = HeaderMode> {
   to?: string
   /**
    * The mode of the header menu.
-   * @defaultValue 'modal'
+   * @defaultValue 'dialog'
    */
   mode?: T
   /**
@@ -82,7 +82,7 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<HeaderProps<T>>(), {
   as: 'header',
-  mode: 'modal' as never,
+  mode: 'dialog' as never,
   autoClose: true,
   toggle: true,
   toggleSide: 'end',
@@ -118,19 +118,19 @@ watch(() => route.fullPath, () => {
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-const { modal: UDialog, drawer: UDrawer } = lazyOverlays
+const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 
-const Menu = computed(() => (props.mode === 'modal' ? UDialog : UDrawer) as Component)
+const Menu = computed(() => (props.mode === 'dialog' ? UDialog : UDrawer) as Component)
 
 // The drawer comes from the end of the screen, against the edge
-const menuDefaults = { modal: { fullscreen: true, transition: false }, drawer: { side: 'end', inset: false, size: 'sm' } }
+const menuDefaults = { dialog: { fullscreen: true, transition: false }, drawer: { side: 'end', inset: false, size: 'sm' } }
 
 const menuProps = toRef(() => defu(props.menu, {}, menuDefaults[props.mode as HeaderMode]) as HeaderMenu<T>)
 
 // A bottom or top sheet has no room for the header row
 const hasMenuHeader = computed(() => !['top', 'bottom'].includes((menuProps.value as DrawerProps).side ?? ''))
 
-const renderMenu = useLazyOverlay(() => open.value || !!props.menu?.content?.keepMounted, () => loadOverlay(props.mode === 'modal' ? 'modal' : 'drawer'))
+const renderMenu = useLazyOverlay(() => open.value || !!props.menu?.content?.keepMounted, () => loadOverlay(props.mode === 'dialog' ? 'dialog' : 'drawer'))
 
 function toggleOpen() {
   open.value = !open.value
@@ -200,7 +200,7 @@ function toggleOpen() {
     :description="locale.messages.header?.description"
     v-bind="menuProps"
     :ui="{
-      backdrop: ui.overlay({ class: props.ui?.overlay }),
+      backdrop: ui.backdrop({ class: props.ui?.backdrop }),
       content: ui.content({ class: props.ui?.content })
     }"
   >

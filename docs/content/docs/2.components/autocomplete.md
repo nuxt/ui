@@ -1040,7 +1040,7 @@ const value = ref('')
 | `AutocompleteLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class. |
 | `AutocompleteItems`{lang="ts-type"} | Renders the suggestions given to its `items` prop as the parts above. |
 
-Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Autocomplete` takes its size, its error color and its place in the group from them, as `UAutocomplete` does.
+Inside a [Field](/docs/components/field) or a [ButtonGroup](/docs/components/button-group), `Autocomplete` takes its size, its error color and its place in the group from them, as `UAutocomplete` does.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

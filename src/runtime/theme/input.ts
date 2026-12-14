@@ -1,5 +1,5 @@
 import { colorVariant } from './color'
-import { fieldGroupVariantGroup } from './field-group'
+import { buttonGroupVariantGroup } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 // UI SDK's parts: `group` is the box (`InputGroup`) and has no padding, `root` is the
@@ -28,7 +28,7 @@ export default defineTheme({
     clear: ''
   },
   variants: {
-    ...fieldGroupVariantGroup,
+    ...buttonGroupVariantGroup,
     size: {
       xs: {
         group: '[--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] text-[calc(var(--ui-control-text-xs)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-xs--line-height)+var(--ui-control-text-step,0px))]',

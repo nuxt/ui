@@ -8,7 +8,7 @@ import { renderEach } from '../component-render'
 import TriggerMenu from '../../src/runtime/components/TriggerMenu.vue'
 import type { TriggerMenuTrigger } from '../../src/runtime/components/TriggerMenu.vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { UField, UFieldGroup, UForm } from '#components'
+import { UField, UButtonGroup, UForm } from '#components'
 import theme from '#build/ui/trigger-menu'
 import type { FormInputEvents } from '../../src/module'
 
@@ -246,8 +246,8 @@ describe('TriggerMenu', () => {
   })
 
   describe('field', () => {
-    it('rounds its corners inside a FieldGroup', async () => {
-      const wrapper = mount({ render: () => h(UFieldGroup, () => [h(TriggerMenu, { triggers })]) })
+    it('rounds its corners inside a ButtonGroup', async () => {
+      const wrapper = mount({ render: () => h(UButtonGroup, () => [h(TriggerMenu, { triggers })]) })
       await nextTick()
       expect(wrapper.find('[data-slot="trigger-menu"]').classes().join(' ')).toContain('rounded-none')
     })

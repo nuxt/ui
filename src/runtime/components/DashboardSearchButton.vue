@@ -58,7 +58,7 @@ import { computed, toRef } from 'vue'
 import { defu } from 'defu'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { useDashboard } from '../utils/dashboard'
@@ -80,16 +80,16 @@ const _props = withDefaults(defineProps<DashboardSearchButtonProps>(), {
 const slots = defineSlots<ButtonSlots>()
 
 const props = useComponentProps('dashboardSearchButton', _props, theme)
-const { size: fieldGroupSize } = useFieldGroup<DashboardSearchButtonProps>(_props)
-// The kbds follow the size the button renders at, a wrapping FieldGroup included
-const kbdSize = computed(() => getItemSize(fieldGroupSize.value ?? props.size))
+const { size: buttonGroupSize } = useButtonGroup<DashboardSearchButtonProps>(_props)
+// The kbds follow the size the button renders at, a wrapping ButtonGroup included
+const kbdSize = computed(() => getItemSize(buttonGroupSize.value ?? props.size))
 
 const [DefineButtonTemplate, ReuseButtonTemplate] = createReusableTemplate()
 
 const getProxySlots = () => omit(slots, ['trailing'])
 
 const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'label', 'variant', 'collapsed', 'tooltip', 'kbds', 'class', 'ui'))
-const tooltipProps = toRef(() => defu(typeof props.tooltip === 'boolean' ? {} : props.tooltip, { delayDuration: 0, content: { side: 'right' } }) as TooltipProps)
+const tooltipProps = toRef(() => defu(typeof props.tooltip === 'boolean' ? {} : props.tooltip, { delay: 0, content: { side: 'right' } }) as TooltipProps)
 
 const { t } = useLocale()
 const appConfig = useThemeConfig() as DashboardSearchButton['AppConfig']

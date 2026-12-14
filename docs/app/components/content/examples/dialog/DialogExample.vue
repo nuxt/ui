@@ -48,10 +48,10 @@ function onSubmit() {
 
     <template #body>
       <div class="flex flex-col gap-6">
-        <UFieldGroup class="w-full">
+        <UButtonGroup class="w-full">
           <UInput v-model="email" type="email" placeholder="jane@example.com" icon="i-lucide-mail" class="flex-1" />
           <USelect v-model="role" :items="roles" class="w-28" />
-        </UFieldGroup>
+        </UButtonGroup>
 
         <div class="flex flex-col gap-3">
           <p class="text-sm font-medium text-strong">

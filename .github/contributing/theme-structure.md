@@ -153,13 +153,13 @@ For a second color on the same element, use `highlightColorVariant` (sets `--ui-
 Import shared variants from other themes:
 
 ```ts
-import { fieldGroupVariant } from './field-group'
+import { buttonGroupVariant } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: { ... },
   variants: {
-    ...fieldGroupVariant,
+    ...buttonGroupVariant,
     // Additional variants
   }
 })
@@ -282,7 +282,7 @@ compoundVariants: [
 | Slot | Usage |
 |------|-------|
 | `root` | Outermost element, or the wrapper around `base` when there is one |
-| `base` | The element the component stands for: the box of a control (anything that can sit in a `FieldGroup`: Button, Badge, the `<input>` of Input, the trigger of Select) or the HTML element of a prose component (`<p>`, `<h1>`, `<pre>`). Wrapped in a `root` when it needs one, outermost otherwise. Not used on other components |
+| `base` | The element the component stands for: the box of a control (anything that can sit in a `ButtonGroup`: Button, Badge, the `<input>` of Input, the trigger of Select) or the HTML element of a prose component (`<p>`, `<h1>`, `<pre>`). Wrapped in a `root` when it needs one, outermost otherwise. Not used on other components |
 | `leading` / `trailing` | Icon/content containers |
 | `leadingIcon` / `trailingIcon` | Icon elements |
 | `label` | Text label |

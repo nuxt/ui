@@ -100,7 +100,7 @@ import { dialog } from '@ui-sdk/core/dialog'
 import { Dialog as DialogRoot, DialogTrigger, DialogBackdrop, DialogViewport, DialogContent, DialogTitle as Title, DialogDescription as Description, DialogClose, createDialogController } from '@ui-sdk/vue/dialog'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
@@ -180,7 +180,7 @@ defineExpose({
 
     <DialogBackdrop v-if="props.backdrop ?? (props.modal ?? true) === true" />
 
-    <FieldGroupReset>
+    <ButtonGroupReset>
       <component :is="hasViewport() ? DialogViewport : Passthrough" v-bind="hasViewport() ? { keepMounted: props.content?.keepMounted } : {}">
         <DialogContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="dialog-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
           <template v-if="!!slots.content">
@@ -251,6 +251,6 @@ defineExpose({
           </template>
         </DialogContentOf>
       </component>
-    </FieldGroupReset>
+    </ButtonGroupReset>
   </DialogRoot>
 </template>

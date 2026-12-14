@@ -154,10 +154,10 @@ const attrs = useAttrs()
 
 const loadCommand = () => import('../Command.vue')
 
-const UDialog = lazyOverlays.modal
+const UDialog = lazyOverlays.dialog
 const UCommand = defineAsyncComponent(loadCommand)
 
-const renderModal = useLazyOverlay(() => open.value || (attrs.open !== undefined && attrs.open !== false) || !!props.content?.keepMounted, () => Promise.all([loadOverlay('modal'), loadCommand()]))
+const renderModal = useLazyOverlay(() => open.value || (attrs.open !== undefined && attrs.open !== false) || !!props.content?.keepMounted, () => Promise.all([loadOverlay('dialog'), loadCommand()]))
 
 const commandRef = useTemplateRef('commandRef')
 

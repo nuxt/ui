@@ -18,7 +18,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 - Use `UAlertDialog` for destructive confirmations, with `:confirm="{ label: 'Delete', color: 'error', onClick }"`
 - Use `UDrawer side="end" :inset="false" size="sm" close` for detail views in dashboards (email preview, user profile)
 - Use `UDrawer` for mobile navigation or action sheets
-- `UDashboardSidebar` and `USidebar` open a drawer on mobile by default (`mode="drawer"`), `mode="modal"` opens a dialog
+- `UDashboardSidebar` and `USidebar` open a drawer on mobile by default (`mode="drawer"`), `mode="dialog"` opens a dialog
 - For programmatic overlays, use `useOverlay()` instead of `v-model:open`, or the `controller` of the overlay to open it from anywhere
 - Popups render in place, in the browser's top layer: no portal and no `z-index` to manage
 - Never put interactive content (buttons, links) inside `UTooltip`
@@ -74,7 +74,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 - Use `UCombobox` when the user types to filter, `UAutocomplete` when any text is a valid value
 - Items are flat: `{ type: 'group', label, items }` for groups and `{ type: 'separator' }` between them. They use `value` and `label`, map other field names first
 - Wrap all form inputs in `UField` for labels, descriptions, hints, and validation errors. Put `required` on the input, not the field
-- Group related inline inputs with `UFieldGroup`
+- Group related inline inputs with `UButtonGroup`
 
 ## Feedback
 

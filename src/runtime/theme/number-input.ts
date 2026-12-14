@@ -1,10 +1,10 @@
 import { colorVariant } from './color'
-import { fieldGroupVariantRoot } from './field-group'
+import { buttonGroupVariantRoot } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    // Ours around UI SDK's: it holds the hidden input the form submits, and takes the place of the box in a field group
+    // Ours around UI SDK's: it holds the hidden input the form submits, and takes the place of the box in a button group
     root: 'relative inline-flex rounded-md',
     // The box, with the sizes of the buttons in it
     group: 'flex-1 min-w-0 inline-flex items-center rounded-[inherit] cursor-text [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-icon-size:var(--ui-control-icon-size)] has-[>input:autofill]:bg-accent-soft has-[>input:disabled]:cursor-not-allowed has-[>input:disabled]:opacity-(--ui-disabled-opacity) transition-colors',
@@ -19,8 +19,8 @@ export default defineTheme({
     decrement: '[--ui-control-icon-size:var(--ui-field-icon-size)] rounded-sm'
   },
   variants: {
-    // The hidden input UI SDK renders is inside the root, so the root is the control of the field group
-    ...fieldGroupVariantRoot,
+    // The hidden input UI SDK renders is inside the root, so the root is the control of the button group
+    ...buttonGroupVariantRoot,
     color: colorVariant({ group: '' }),
     size: {
       xs: { root: '[--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] text-[calc(var(--ui-control-text-xs)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-xs--line-height)+var(--ui-control-text-step,0px))]' },

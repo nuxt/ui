@@ -3,12 +3,12 @@ import type Dialog from '../components/Dialog.vue'
 import type Drawer from '../components/Drawer.vue'
 
 const loaders = {
-  modal: () => import('../components/Dialog.vue'),
+  dialog: () => import('../components/Dialog.vue'),
   drawer: () => import('../components/Drawer.vue')
 }
 
-export const lazyOverlays: { modal: typeof Dialog, drawer: typeof Drawer } = {
-  modal: defineAsyncComponent(loaders.modal),
+export const lazyOverlays: { dialog: typeof Dialog, drawer: typeof Drawer } = {
+  dialog: defineAsyncComponent(loaders.dialog),
   drawer: defineAsyncComponent(loaders.drawer)
 }
 

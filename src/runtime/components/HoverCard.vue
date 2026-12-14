@@ -45,7 +45,7 @@ import { defu } from 'defu'
 import { HoverCard as HoverCardRoot, HoverCardTrigger, HoverCardContent, HoverCardArrow, createHoverCardController } from '@ui-sdk/vue/hover-card'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import { useHoverCardParts } from '../parts/hover-card'
@@ -100,12 +100,12 @@ defineExpose({
       </template>
     </HoverCardTrigger>
 
-    <FieldGroupReset>
+    <ButtonGroupReset>
       <HoverCardContentOf v-slot="{ state }" data-slot="hover-card-content" v-bind="{ ...contentProps, ...(slots.default ? {} : $attrs) }" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <slot name="content" :state="state" />
 
         <HoverCardArrow v-if="!!props.arrow" />
       </HoverCardContentOf>
-    </FieldGroupReset>
+    </ButtonGroupReset>
   </HoverCardRoot>
 </template>

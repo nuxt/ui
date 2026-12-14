@@ -37,7 +37,7 @@ const components = [
   'editor',
   'empty',
   'error',
-  'field-group',
+  'button-group',
   'file-input',
   'footer',
   'field',

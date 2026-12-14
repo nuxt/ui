@@ -55,7 +55,7 @@ import { computed, onMounted, onScopeDispose } from 'vue'
 import { DateInput as DateInputRoot, DateInputSegment, createDateInputController } from '@ui-sdk/vue/date-input'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -81,7 +81,7 @@ const overrides = useComponentOverrides((ui: DateInput['AppConfig']['ui']) => ui
 const rootProps = useForwardProps(props, ['granularity', 'hourCycle', 'min', 'max', 'unavailable', 'readOnly', 'required', 'form', 'debug'])
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<DateInputProps>(_props)
 
-const { orientation, size: fieldGroupSize } = useFieldGroup<DateInputProps>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<DateInputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
 
 // The caller's controller or our own, exposed to set or focus the input from a template ref
@@ -92,7 +92,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
@@ -107,7 +107,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   loading: props.loading,
   leading: isLeading.value || !!props.avatar || !!slots.leading,
   trailing: isTrailing.value || !!slots.trailing,
-  fieldGroup: orientation.value
+  buttonGroup: orientation.value
 }))
 
 // The parts take the classes of their theme slot from here

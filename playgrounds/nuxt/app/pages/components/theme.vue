@@ -118,7 +118,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
       </UTheme>
     </div>
 
-    <!-- Closer context wins: UField/FieldGroup beats :props; error beats both -->
+    <!-- Closer context wins: UField/ButtonGroup beats :props; error beats both -->
     <div class="flex flex-col gap-2">
       <p class="text-sm font-medium text-muted">
         Closer context wins: <code>&lt;UField size="xl"&gt;</code> beats <code>:props</code>; validation error forces <code>error</code> color

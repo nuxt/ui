@@ -1346,7 +1346,7 @@ const value = ref('Backlog')
 | `ComboboxValueIcon`{lang="ts-type"} | The selected item's icon, copied from its `ComboboxItemIcon`. It has no class. |
 | `ComboboxItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |
 
-Inside a [Field](/docs/components/field) or a [FieldGroup](/docs/components/field-group), `Combobox` takes its size, its error color and its place in the group from them, as `UCombobox` does.
+Inside a [Field](/docs/components/field) or a [ButtonGroup](/docs/components/button-group), `Combobox` takes its size, its error color and its place in the group from them, as `UCombobox` does.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

@@ -6,24 +6,24 @@ import { defineTheme } from '../utils/theme'
 const horizontal = 'nth-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:not-nth-last-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:rounded-e-none nth-last-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:not-nth-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:rounded-s-none not-nth-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:not-nth-last-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:rounded-none'
 const vertical = 'nth-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:not-nth-last-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:rounded-b-none nth-last-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:not-nth-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:rounded-t-none not-nth-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:not-nth-last-[1_of_:not([aria-hidden],[hidden],[data-slot$=-content],[data-slot$=-positioner],[data-slot$=-backdrop])]:rounded-none'
 
-export const fieldGroupVariant = {
-  fieldGroup: {
+export const buttonGroupVariant = {
+  buttonGroup: {
     horizontal: { base: `${horizontal} focus-visible:z-1` },
     vertical: { base: `${vertical} focus-visible:z-1` }
   }
 }
 
 // For a field whose `root` is a box around what takes the focus
-export const fieldGroupVariantRoot = {
-  fieldGroup: {
+export const buttonGroupVariantRoot = {
+  buttonGroup: {
     horizontal: { root: `${horizontal} has-focus-visible:z-1` },
     vertical: { root: `${vertical} has-focus-visible:z-1` }
   }
 }
 
 // For a field whose `group` is the box around its `root`, the native control
-export const fieldGroupVariantGroup = {
-  fieldGroup: {
+export const buttonGroupVariantGroup = {
+  buttonGroup: {
     horizontal: { group: `${horizontal} has-focus-visible:z-1` },
     vertical: { group: `${vertical} has-focus-visible:z-1` }
   }

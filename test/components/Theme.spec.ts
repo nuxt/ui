@@ -15,7 +15,7 @@ import FileInput from '../../src/runtime/components/FileInput.vue'
 import Tooltip from '../../src/runtime/components/Tooltip.vue'
 import Form from '../../src/runtime/components/Form.vue'
 import Field from '../../src/runtime/components/Field.vue'
-import FieldGroup from '../../src/runtime/components/FieldGroup.vue'
+import ButtonGroup from '../../src/runtime/components/ButtonGroup.vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
 import AvatarGroup from '../../src/runtime/components/AvatarGroup.vue'
 import type { ButtonProps } from '../../src/runtime/types'
@@ -690,19 +690,19 @@ describe('Theme', () => {
     expect(wrapper.html()).not.toContain('[--ui-accent:var(--ui-success)]')
   })
 
-  // `useFieldGroup` shares the same closer-context-wins fallback as
-  // `useFormField` (`_props.size ?? fieldGroup.size`). A child Button inside
-  // `<UFieldGroup>` must take its size from the wrapping group, not from
+  // `useButtonGroup` shares the same closer-context-wins fallback as
+  // `useFormField` (`_props.size ?? buttonGroup.size`). A child Button inside
+  // `<UButtonGroup>` must take its size from the wrapping group, not from
   // `<UTheme :props="{ button: { size } }">`. Regressed once when components
-  // were passing the proxy `props` to `useFieldGroup` instead of `_props`.
-  test('FieldGroup size wins over :props button size', async () => {
+  // were passing the proxy `props` to `useButtonGroup` instead of `_props`.
+  test('ButtonGroup size wins over :props button size', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FieldGroup, Button },
+      components: { Theme, ButtonGroup, Button },
       template: `
         <Theme :props="{ button: { size: 'xs' } }">
-          <FieldGroup size="xl">
+          <ButtonGroup size="xl">
             <Button label="Save" />
-          </FieldGroup>
+          </ButtonGroup>
         </Theme>
       `
     })

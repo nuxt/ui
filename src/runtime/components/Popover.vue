@@ -81,7 +81,7 @@ import { popover } from '@ui-sdk/core/popover'
 import { Popover as PopoverRoot, PopoverTrigger, PopoverContent, PopoverArrow, PopoverTitle as Title, PopoverDescription as Description, PopoverClose, createPopoverController } from '@ui-sdk/vue/popover'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
@@ -156,7 +156,7 @@ defineExpose({
       </template>
     </PopoverTrigger>
 
-    <FieldGroupReset>
+    <ButtonGroupReset>
       <PopoverContentOf v-slot="{ state }" data-slot="popover-content" v-bind="{ ...contentProps, ...(slots.default ? {} : $attrs) }" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
         <div v-if="hasTitle() || hasDescription() || hasClose()" data-slot="popover-header" :class="ui.header({ class: props.ui?.header })">
           <div v-if="hasTitle() || hasDescription()" data-slot="popover-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
@@ -197,6 +197,6 @@ defineExpose({
 
         <PopoverArrow v-if="!!props.arrow" />
       </PopoverContentOf>
-    </FieldGroupReset>
+    </ButtonGroupReset>
   </PopoverRoot>
 </template>

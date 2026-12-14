@@ -152,7 +152,7 @@ name: 'badge-parts-example'
 
 | Part | Renders |
 | ---- | ---- |
-| `Badge`{lang="ts-type"} | A `span`. Takes `color`, `variant`, `size`, `square`, `ui`, `class` and `as`. Like the Badge, it takes its size from a [FieldGroup](/docs/components/field-group) around it. |
+| `Badge`{lang="ts-type"} | A `span`. Takes `color`, `variant`, `size`, `square`, `ui`, `class` and `as`. Like the Badge, it takes its size from a [ButtonGroup](/docs/components/button-group) around it. |
 | `BadgeLabel`{lang="ts-type"} | A `span`. |
 | `BadgeLeadingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `BadgeLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |

@@ -188,7 +188,7 @@ name: 'theme-form-example'
 ::
 
 ::tip
-`<UField>`, `<UFieldGroup>` and `<UAvatarGroup>` keep precedence over `<UTheme :props>` for `size`, `color` and `highlight`. Validation errors also force the `error` color over any theme value.
+`<UField>`, `<UButtonGroup>` and `<UAvatarGroup>` keep precedence over `<UTheme :props>` for `size`, `color` and `highlight`. Validation errors also force the `error` color over any theme value.
 ::
 
 ### Prose components

@@ -12,8 +12,8 @@ import type { ComponentConfig } from '../types/tv'
 type Sidebar = ComponentConfig<typeof theme, AppConfig, 'sidebar'>
 
 type SidebarState = 'expanded' | 'collapsed'
-type SidebarMode = 'modal' | 'drawer'
-type SidebarMenu<T> = T extends 'modal' ? DialogProps : T extends 'drawer' ? DrawerProps : never
+type SidebarMode = 'dialog' | 'drawer'
+type SidebarMenu<T> = T extends 'dialog' ? DialogProps : T extends 'drawer' ? DrawerProps : never
 
 export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   /**
@@ -224,20 +224,20 @@ const ui = computed(() => tv(theme, overrides.value)({
   transition: props.transition
 }))
 
-const { modal: UDialog, drawer: UDrawer } = lazyOverlays
+const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 
-const Menu = computed(() => (props.mode === 'modal' ? UDialog : UDrawer) as Component)
+const Menu = computed(() => (props.mode === 'dialog' ? UDialog : UDrawer) as Component)
 
 const menuProps = toRef(() => defu(props.menu, {
   title: props.title,
   description: props.description,
   close: props.close,
   closeIcon: props.closeIcon
-}, props.mode === 'modal' ? { } : { side: props.side, inset: props.variant === 'inset', size: 'sm' }) as SidebarMenu<T>)
+}, props.mode === 'dialog' ? { } : { side: props.side, inset: props.variant === 'inset', size: 'sm' }) as SidebarMenu<T>)
 
 const renderMenu = useLazyOverlay(() => openMobile.value || !!props.menu?.content?.keepMounted, async () => {
   if (isMobile.value) {
-    await loadOverlay(props.mode === 'modal' ? 'modal' : 'drawer')
+    await loadOverlay(props.mode === 'dialog' ? 'dialog' : 'drawer')
   }
 })
 </script>

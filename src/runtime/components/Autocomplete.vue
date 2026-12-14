@@ -215,7 +215,7 @@ import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
+import { useButtonGroup, ButtonGroupReset } from '../composables/useButtonGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -251,7 +251,7 @@ const overrides = useComponentOverrides((ui: Autocomplete['AppConfig']['ui']) =>
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'filter', 'inlineComplete', 'autoHighlight', 'openOnFocus', 'submitOnSelect', 'loop', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'debug', 'container'])
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
-const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<InputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
   leading: props.leading,
@@ -267,7 +267,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
@@ -285,7 +285,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   highlight: highlight.value,
   leading: hasLeading.value,
   trailing: isTrailing.value || !!slots.trailing,
-  fieldGroup: orientation.value
+  buttonGroup: orientation.value
 }))
 
 // The parts take the classes of their theme slot from here
@@ -502,7 +502,7 @@ defineExpose({
 </script>
 
 <!-- `AutocompleteContent` is never inside another component: UI SDK's root looks for it among its children's elements,
-and renders a bare content of its own when it doesn't find it. So the field group is reset inside it. -->
+and renders a bare content of its own when it doesn't find it. So the button group is reset inside it. -->
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
   <DefineItemContentTemplate v-slot="{ item, index }">
@@ -638,7 +638,7 @@ and renders a bare content of its own when it doesn't find it. So the field grou
       </AutocompleteTrigger>
 
       <AutocompleteContent v-bind="contentProps">
-        <FieldGroupReset>
+        <ButtonGroupReset>
           <slot name="content-top" />
 
           <AutocompleteEmpty v-slot="{ state }">
@@ -674,7 +674,7 @@ and renders a bare content of its own when it doesn't find it. So the field grou
           <slot name="content-bottom" />
 
           <AutocompleteArrow v-if="!!props.arrow" />
-        </FieldGroupReset>
+        </ButtonGroupReset>
       </AutocompleteContent>
     </div>
   </AutocompleteRoot>

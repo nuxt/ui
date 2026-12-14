@@ -257,7 +257,7 @@ import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
 import { pick } from '../utils'
 import { getAvatarSize, getItemSize } from '../utils/size'
@@ -599,7 +599,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
     </MenuContextTrigger>
 
     <MenuContentOf v-slot="{ state }" data-slot="menu-content" v-bind="!slots.default && !slots.context ? { ...$attrs, ...contentProps } : contentProps" :class="ui.content({ class: [!slots.default && !slots.context && props.class, props.ui?.content] })">
-      <FieldGroupReset>
+      <ButtonGroupReset>
         <MenuArrow v-if="!!props.arrow" />
 
         <slot name="content-top" :sub="false" :payload="state.payload" />
@@ -609,7 +609,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
         </div>
 
         <slot name="content-bottom" :sub="false" :payload="state.payload" />
-      </FieldGroupReset>
+      </ButtonGroupReset>
     </MenuContentOf>
   </MenuRoot>
 </template>

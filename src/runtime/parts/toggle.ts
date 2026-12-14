@@ -35,7 +35,7 @@ const parts: Parts = styledParts('toggleGroup', theme, {
 
 /**
  * The parts of ToggleGroup with the classes of its theme, to arrange its DOM yourself.
- * `ToggleGroup` is UI SDK's group and takes the variants (`orientation`, `fieldGroup`), `ui` and `class`.
+ * `ToggleGroup` is UI SDK's group and takes the variants (`orientation`, `buttonGroup`), `ui` and `class`.
  * `Toggle` is UI SDK's toggle bound to a Button and takes its props. It goes inside a `ToggleGroup`:
  * on its own, `UToggle` is the same button. With a `#render` slot it is bound to what you render.
  * `ToggleIcon` is UI SDK's, with its own class.

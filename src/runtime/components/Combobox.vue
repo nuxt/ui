@@ -306,7 +306,7 @@ import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
+import { useButtonGroup, ButtonGroupReset } from '../composables/useButtonGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -341,7 +341,7 @@ const overrides = useComponentOverrides((ui: Combobox['AppConfig']['ui']) => ui.
 const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['modelValue', 'defaultValue', 'multiple', 'maxSelected', 'open', 'defaultOpen', 'query', 'filter', 'itemToValue', 'itemToLabel', 'isItemEqualToValue', 'autoHighlight', 'keepQuery', 'allowCustomValue', 'loop', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'debug', 'container'])
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
-const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<InputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
   leading: props.leading,
@@ -357,7 +357,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
@@ -377,7 +377,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   loading: props.loading,
   highlight: highlight.value,
   trailing: isTrailing.value || !!slots.trailing,
-  fieldGroup: orientation.value,
+  buttonGroup: orientation.value,
   multiple: chips.value,
   chipsOverflow: !!props.chipsOverflow,
   inputInContent: inContent.value
@@ -908,7 +908,7 @@ group is reset inside it. -->
       </ComboboxValue>
 
       <ComboboxContent v-bind="contentProps">
-        <FieldGroupReset>
+        <ButtonGroupReset>
           <slot name="content-top" />
 
           <div v-if="inContent" data-slot="combobox-input-group" :class="ui.inputGroup({ class: [props.ui?.inputGroup, input.class] })">
@@ -963,7 +963,7 @@ group is reset inside it. -->
           <slot name="content-bottom" />
 
           <ComboboxArrow v-if="!!props.arrow" />
-        </FieldGroupReset>
+        </ButtonGroupReset>
       </ComboboxContent>
     </div>
   </ComboboxRoot>

@@ -214,7 +214,7 @@ options:
     label: 'mode'
     default: 'drawer'
     items:
-      - modal
+      - dialog
       - drawer
 props:
   class: 'w-full'

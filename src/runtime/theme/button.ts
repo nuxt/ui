@@ -1,5 +1,5 @@
 import { colorVariant } from './color'
-import { fieldGroupVariant } from './field-group'
+import { buttonGroupVariant } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
@@ -12,9 +12,9 @@ export default defineTheme({
   },
   variants: {
     // The shared group variant targets `base`, Button's focusable element is its `root`
-    fieldGroup: {
-      horizontal: { root: fieldGroupVariant.fieldGroup.horizontal.base },
-      vertical: { root: fieldGroupVariant.fieldGroup.vertical.base }
+    buttonGroup: {
+      horizontal: { root: buttonGroupVariant.buttonGroup.horizontal.base },
+      vertical: { root: buttonGroupVariant.buttonGroup.vertical.base }
     },
     color: colorVariant({ root: '' }),
     variant: {

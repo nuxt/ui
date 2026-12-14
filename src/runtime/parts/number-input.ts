@@ -64,7 +64,7 @@ const parts: Parts = styledParts('numberInput', theme, {
  * The parts of NumberInput with the classes of its theme, to arrange its DOM yourself.
  * `NumberInput` is UI SDK's root and takes the variants (`color`, `variant`, `size`, `highlight`,
  * `orientation`, `increment`, `decrement`, `leading`, `trailing`), `ui` and `class`. Like `UNumberInput`,
- * it takes its size, its error color and its highlight from the Field and the FieldGroup around it.
+ * it takes its size, its error color and its highlight from the Field and the ButtonGroup around it.
  * Each part is UI SDK's, with the same props, slots and events. `NumberInputIncrement` and
  * `NumberInputDecrement` are a Button and take its props. With a `#render` slot they are bound to what you render.
  * `NumberInputScrubArea` and `NumberInputScrubAreaCursor` have no class of ours.

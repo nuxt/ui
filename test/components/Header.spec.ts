@@ -10,7 +10,7 @@ describe('Header', () => {
     // Props
     ['with title', { props: { title: 'Documentation' } }],
     ['with to', { props: { to: '/docs' } }],
-    ['with mode modal', { props: { open: true, mode: 'modal' } }],
+    ['with mode dialog', { props: { open: true, mode: 'dialog' } }],
     ['with mode drawer from the bottom', { props: { open: true, mode: 'drawer', menu: { side: 'bottom' } } }],
     ['with mode drawer', { props: { open: true, mode: 'drawer' } }],
     ['without toggle', { props: { toggle: false } }],

@@ -21,7 +21,7 @@ describe('Sidebar', () => {
     ['with title', { props: { title: 'Sidebar Title' } }],
     ['with description', { props: { title: 'Sidebar Title', description: 'Sidebar Description' } }],
     ['with close', { props: { title: 'Sidebar Title', close: true, collapsible: 'icon' as const } }],
-    ['with mode modal', { props: { mode: 'modal' as const } }],
+    ['with mode dialog', { props: { mode: 'dialog' as const } }],
     ['with mode drawer from the bottom', { props: { mode: 'drawer' as const, menu: { side: 'bottom' as const } } }],
     ['with mode drawer', { props: { mode: 'drawer' as const } }],
     ...collapsibles.filter((c: string) => c !== 'none').map((collapsible: string) => [`with collapsed ${collapsible}`, { props: { open: false, collapsible } }]),

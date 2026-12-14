@@ -56,7 +56,7 @@ export interface ToggleGroupProps<T extends ToggleGroupItem = ToggleGroupItem> e
    */
   activeVariant?: ButtonProps['variant']
   size?: ButtonProps['size']
-  /** Attach the items together, like in a FieldGroup. */
+  /** Attach the items together, like in a ButtonGroup. */
   attached?: boolean
   class?: any
   ui?: ToggleGroup['slots']
@@ -82,7 +82,7 @@ import { computed, mergeProps, provide, useId } from 'vue'
 import { ToggleGroup as ToggleGroupRoot, Toggle, createToggleGroupController } from '@ui-sdk/vue/toggle'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { fieldGroupInjectionKey, useFieldGroup } from '../composables/useFieldGroup'
+import { buttonGroupInjectionKey, useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -108,7 +108,7 @@ const rootProps = useForwardProps(props, ['multiple', 'deselectable', 'orientati
 
 const { size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, emitFormChange, emitFormInput } = useFormField<ToggleGroupProps<T>>(_props)
 const groupId = _props.id ?? useId()
-const { size: fieldGroupSize } = useFieldGroup<ToggleGroupProps<T>>(_props)
+const { size: buttonGroupSize } = useButtonGroup<ToggleGroupProps<T>>(_props)
 
 // The caller's controller or our own, exposed to press toggles from a template ref
 const controller = props.controller ?? createToggleGroupController()
@@ -117,21 +117,21 @@ const controller = props.controller ?? createToggleGroupController()
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color ?? 'neutral')
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation,
-  fieldGroup: props.attached ? props.orientation : undefined
+  buttonGroup: props.attached ? props.orientation : undefined
 }))
 
 // The parts take the classes of their theme slot from here
 useToggleGroupParts(ui, () => props.ui)
 
-// The theme rounds attached items itself, so a wrapping FieldGroup must not reach the item buttons
-provide(fieldGroupInjectionKey, computed(() => ({
+// The theme rounds attached items itself, so a wrapping ButtonGroup must not reach the item buttons
+provide(buttonGroupInjectionKey, computed(() => ({
   size: undefined,
   orientation: undefined
 })))

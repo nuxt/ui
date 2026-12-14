@@ -27,7 +27,7 @@ const parts: Parts = styledParts('timeInput', theme, {
  * The parts of TimeInput with the classes of its theme, to arrange its DOM yourself.
  * `TimeInput` is UI SDK's root, the box, and takes the variants (`color`, `variant`, `size`,
  * `highlight`, `leading`, `trailing`, `loading`), `ui` and `class`. Like `UTimeInput`, it takes
- * its size, its error color and its highlight from the Field and the FieldGroup around it.
+ * its size, its error color and its highlight from the Field and the ButtonGroup around it.
  * Its default slot gets the `state` with the `segments`: render a `TimeInputSegment` for each.
  */
 export const TimeInput: Parts['root'] = parts.root

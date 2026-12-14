@@ -1,5 +1,5 @@
 import { colorVariant } from './color'
-import { fieldGroupVariantRoot } from './field-group'
+import { buttonGroupVariantRoot } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 // `root` is the box, UI SDK's `div` around the segments. Each segment is a native
@@ -18,7 +18,7 @@ export default defineTheme({
     trailingIcon: 'shrink-0 text-faint'
   },
   variants: {
-    ...fieldGroupVariantRoot,
+    ...buttonGroupVariantRoot,
     // The segments sit closer than the content of another field. Every unit of a date or a
     // time has the same width, the year is wider
     size: {

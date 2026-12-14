@@ -36,7 +36,7 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UToaster` | Renders the toasts of `useToast`, add it once in the root component |
 | `UCalendar` | Date calendar (single, range, multiple) |
 | `UCollapsible` | Animated expand/collapse |
-| `UFieldGroup` | Group form inputs horizontally |
+| `UButtonGroup` | Group form inputs horizontally |
 | `UToggle` | Button pressed on or off |
 | `UToggleGroup` | Set of buttons pressed on or off |
 | `UToolbar` | Buttons, toggles, menus and fields with one tab stop |
@@ -203,7 +203,7 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `Tabs` `TabsItem` | Tabbed content (`sync` for localStorage, `hash` for scroll-on-change) |
 | `Accordion` `AccordionItem` | Collapsible accordion sections |
 | `Collapsible` | Single collapsible section |
-| `Field` `FieldGroup` | Form field display |
+| `Field` `ButtonGroup` | Form field display |
 | `CodeGroup` | Tabbed code blocks |
 | `CodeCollapse` | Collapsible code block |
 | `CodeIcon` | File-type icon in code headers |

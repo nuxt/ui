@@ -1,5 +1,5 @@
 import { colorVariant } from './color'
-import { fieldGroupVariantRoot } from './field-group'
+import { buttonGroupVariantRoot } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 // UI SDK's parts: `root` is the box (`PasswordInput`) and has no padding, `control` is
@@ -25,7 +25,7 @@ export default defineTheme({
     toggle: ''
   },
   variants: {
-    ...fieldGroupVariantRoot,
+    ...buttonGroupVariantRoot,
     size: {
       xs: {
         root: '[--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] text-[calc(var(--ui-control-text-xs)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-xs--line-height)+var(--ui-control-text-step,0px))]',

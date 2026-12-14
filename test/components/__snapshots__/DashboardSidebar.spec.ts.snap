@@ -165,6 +165,34 @@ exports[`DashboardSidebar > renders with minSize correctly 1`] = `
 </div>"
 `;
 
+exports[`DashboardSidebar > renders with mode dialog correctly 1`] = `
+"<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
+  <!---->
+  <!---->
+  <!--v-if-->
+  <div id="dashboard-sidebar-v-0-0-0" data-slot="dashboard-sidebar" data-collapsed="false" data-dragging="false" class="relative hidden lg:flex flex-col min-h-svh min-w-16 w-(--width) shrink-0 border-e border-default" style="--width: 15%;">
+    <!--v-if-->
+    <div data-slot="dashboard-sidebar-body" class="flex flex-col gap-4 flex-1 overflow-y-auto px-4 py-2"></div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <!--v-if-->
+  <div class="fixed inset-0 bg-backdrop lg:hidden" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+  <div data-slot="dialog-content" class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-viewport:data-[presentation=dialog]:relative data-viewport:data-[presentation=dialog]:shrink-0 data-viewport:data-[presentation=dialog]:max-h-none size-full max-w-none max-h-none lg:hidden" role="dialog" id="ui-sdk-v-0-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
+    <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) sr-only" data-slot="dialog-title" id="ui-sdk-v-0-0-0-0-title">Open sidebar</h2>
+    <!--v-if-->
+    <div data-slot="dashboard-sidebar-header" class="h-(--ui-header-height) shrink-0 flex items-center gap-1.5 px-(--ui-gutter)"><button data-slot="dashboard-sidebar-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden" aria-label="Close sidebar" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+      <!--v-if-->
+    </div>
+    <div data-slot="dashboard-sidebar-body" class="flex flex-col gap-4 flex-1 overflow-y-auto py-2 px-(--ui-gutter)"></div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
 exports[`DashboardSidebar > renders with mode drawer correctly 1`] = `
 "<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
   <!---->
@@ -218,34 +246,6 @@ exports[`DashboardSidebar > renders with mode drawer from the bottom correctly 1
       <div data-slot="dashboard-sidebar-body" class="flex flex-col gap-4 flex-1 overflow-y-auto py-2 px-(--ui-gutter)"></div>
       <!--v-if-->
     </div>
-  </div>
-</div>"
-`;
-
-exports[`DashboardSidebar > renders with mode modal correctly 1`] = `
-"<div data-slot="dashboard-group" class="fixed inset-0 flex overflow-hidden">
-  <!---->
-  <!---->
-  <!--v-if-->
-  <div id="dashboard-sidebar-v-0-0-0" data-slot="dashboard-sidebar" data-collapsed="false" data-dragging="false" class="relative hidden lg:flex flex-col min-h-svh min-w-16 w-(--width) shrink-0 border-e border-default" style="--width: 15%;">
-    <!--v-if-->
-    <div data-slot="dashboard-sidebar-body" class="flex flex-col gap-4 flex-1 overflow-y-auto px-4 py-2"></div>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-  <!--v-if-->
-  <div class="fixed inset-0 bg-backdrop lg:hidden" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
-  <div data-slot="dialog-content" class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-viewport:data-[presentation=dialog]:relative data-viewport:data-[presentation=dialog]:shrink-0 data-viewport:data-[presentation=dialog]:max-h-none size-full max-w-none max-h-none lg:hidden" role="dialog" id="ui-sdk-v-0-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;">
-    <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) sr-only" data-slot="dialog-title" id="ui-sdk-v-0-0-0-0-title">Open sidebar</h2>
-    <!--v-if-->
-    <div data-slot="dashboard-sidebar-header" class="h-(--ui-header-height) shrink-0 flex items-center gap-1.5 px-(--ui-gutter)"><button data-slot="dashboard-sidebar-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden" aria-label="Close sidebar" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-        <!--v-if-->
-        <!--v-if-->
-      </button>
-      <!--v-if-->
-    </div>
-    <div data-slot="dashboard-sidebar-body" class="flex flex-col gap-4 flex-1 overflow-y-auto py-2 px-(--ui-gutter)"></div>
-    <!--v-if-->
   </div>
 </div>"
 `;

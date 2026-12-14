@@ -203,7 +203,7 @@ import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
+import { useButtonGroup, ButtonGroupReset } from '../composables/useButtonGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -234,7 +234,7 @@ const overrides = useComponentOverrides((ui: TriggerMenu['AppConfig']['ui']) => 
 const rootProps = useForwardProps(props, ['open', 'autoHighlight', 'loop', 'shortcut', 'dismissible', 'debug', 'container'])
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<TriggerMenuProps<T>>(_props, { deferInputValidation: true })
-const { orientation, size: fieldGroupSize } = useFieldGroup<TriggerMenuProps<T>>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<TriggerMenuProps<T>>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -242,7 +242,7 @@ const color = computed(() => formFieldColor.value ?? props.color)
 // eslint-disable-next-line vue/no-dupe-keys
 const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 // eslint-disable-next-line vue/no-dupe-keys
-const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props.size)
+const size = computed(() => buttonGroupSize.value ?? formFieldSize.value ?? props.size)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
@@ -262,7 +262,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   autoResize: props.autoResize,
   leading: hasLeading.value,
   trailing: isTrailing.value || !!slots.trailing,
-  fieldGroup: orientation.value
+  buttonGroup: orientation.value
 }))
 
 // The parts take the classes of their theme slot from here
@@ -424,7 +424,7 @@ defineExpose({
 </script>
 
 <!-- `TriggerMenuContent` is never inside another component: UI SDK's root looks for it among its children's elements,
-and renders a bare content of its own when it doesn't find it. So the field group is reset inside it, and only what
+and renders a bare content of its own when it doesn't find it. So the button group is reset inside it, and only what
 it holds is a reusable template. -->
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
@@ -475,7 +475,7 @@ it holds is a reusable template. -->
   </DefineItemTemplate>
 
   <DefineContentTemplate>
-    <FieldGroupReset>
+    <ButtonGroupReset>
       <slot name="content-top" />
 
       <TriggerMenuEmpty v-if="!!slots.empty" v-slot="{ state }">
@@ -499,7 +499,7 @@ it holds is a reusable template. -->
       </TriggerMenuList>
 
       <slot name="content-bottom" />
-    </FieldGroupReset>
+    </ButtonGroupReset>
   </DefineContentTemplate>
 
   <TriggerMenuRoot
