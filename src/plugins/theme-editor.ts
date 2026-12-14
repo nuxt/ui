@@ -121,6 +121,7 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
       conflicts: file.findConflicts(main, root),
       aliases: file.EDITOR_ALIASES,
       defaults: { colors: file.DEFAULT_COLORS, radius: file.THEME_DEFAULTS.radius },
+      schema: file.EDITOR_SCHEMA,
       palettes
     }
   }

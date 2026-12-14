@@ -1,9 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'pathe'
 import tailwindColors from 'tailwindcss/colors'
-import type { ColorAlias, ThemeDoc } from './types'
-import { DEFAULT_COLORS } from './types'
+import type { ColorAlias, ShadeStop, ThemeDoc } from './types'
+import { DEFAULT_COLORS, SHADE_LADDER, THEME_DEFAULTS, TOKEN_OPACITY_TARGETS, TOKEN_SHADE_TARGETS } from './types'
 import { generateCSS } from './css'
+import { CHART_COLORS, CHART_DEFAULTS, DENSITIES, LAYOUT_FIELDS, TINT_LEVELS, normalizeExtras } from './extras'
 
 import { COMMENT, THEME_FILE, themeBlocks } from './stylesheet'
 
@@ -42,7 +43,79 @@ export interface ThemeEditorPatch {
   reset?: boolean
   colors?: Partial<Record<ColorAlias, string | null>>
   radius?: number | null
-  font?: { sans?: string | null, heading?: string | null, mono?: string | null }
+  font?: {
+    sans?: string | null
+    heading?: string | null
+    mono?: string | null
+    weights?: { body?: number | null, heading?: number | null }
+    letterSpacing?: number | null
+    lineHeight?: number | null
+    uppercase?: boolean | null
+    italic?: boolean | null
+  }
+  /** The root font size in px. */
+  fontSize?: number | null
+  /** `density`, `tint` by name, and the page and state sizes of `LAYOUT_FIELDS`. */
+  layout?: Record<string, string | number | null>
+  /** Chart series to an alias or a palette. */
+  charts?: Record<string, string | null>
+  /** A semantic token's shade per mode, tokens of `EDITOR_SCHEMA.shades`. */
+  shades?: Record<string, { light?: ShadeStop | null, dark?: ShadeStop | null }>
+  /** A fill or border's opacity per mode, in %. */
+  opacities?: Record<string, { light?: number | null, dark?: number | null }>
+}
+
+const TYPE_RANGES = {
+  fontSize: { min: 14, max: 18, step: 0.5, default: THEME_DEFAULTS.fontSize },
+  weight: { min: 300, max: 800, step: 100, defaults: { body: 400, heading: 600 } },
+  letterSpacing: { min: -0.05, max: 0.25, step: 0.005, default: 0 },
+  lineHeight: { min: 1, max: 2, step: 0.05, default: 1.5 }
+}
+
+/** The surface tokens the panel offers a shade for, its text and its page. */
+const PANEL_SHADES = TOKEN_SHADE_TARGETS.filter(target => target.group === 'background' || target.group === 'text')
+
+/**
+ * What the panel needs to draw its controls, sent with each status: the
+ * ranges the patch accepts, so the two can't disagree.
+ */
+export const EDITOR_SCHEMA = {
+  type: TYPE_RANGES,
+  layout: Object.fromEntries(Object.entries(LAYOUT_FIELDS).map(([key, field]) => [key, { label: field.label, min: field.min, max: field.max, step: field.step, default: field.default, unit: field.unit }])),
+  densities: DENSITIES,
+  tints: ['subtle', 'default', 'vivid'],
+  tintLevels: TINT_LEVELS,
+  charts: { defaults: CHART_DEFAULTS, options: Object.keys(CHART_COLORS) },
+  ladder: SHADE_LADDER,
+  shades: PANEL_SHADES.map(({ token, label, group, defaults }) => ({ token, label, group, defaults })),
+  opacities: TOKEN_OPACITY_TARGETS.map(({ token, label, group, defaults }) => ({ token, label, group, defaults }))
+}
+
+function inRange(key: string, value: unknown, { min, max, step }: { min: number, max: number, step: number }): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < min - 1e-9 || value > max + 1e-9) {
+    throw new TypeError(`\`${key}: ${value}\` isn't a value the editor sets, from ${min} to ${max}.`)
+  }
+  // On the step, without the float noise of the sum
+  return Number((Math.round((value - min) / step) * step + min).toFixed(4))
+}
+
+/** Sets or, with `null`, drops a key, and drops the object once it's empty. */
+function assign<T extends object>(target: T | undefined, key: string, value: unknown): T | undefined {
+  const next = { ...target } as Record<string, unknown>
+  if (value === null || value === undefined) {
+    Reflect.deleteProperty(next, key)
+  } else {
+    next[key] = value
+  }
+  return Object.keys(next).length ? next as T : undefined
+}
+
+function setDoc<K extends keyof ThemeDoc>(doc: ThemeDoc, key: K, value: ThemeDoc[K] | undefined) {
+  if (value === undefined) {
+    Reflect.deleteProperty(doc, key)
+  } else {
+    doc[key] = value
+  }
 }
 
 /**
@@ -80,7 +153,8 @@ export function applyPatch(doc: ThemeDoc, patch: ThemeEditorPatch, palettes = ED
     }
   }
 
-  for (const [key, value] of Object.entries(patch.font ?? {})) {
+  const { weights, letterSpacing, lineHeight, uppercase, italic, ...stacks } = patch.font ?? {}
+  for (const [key, value] of Object.entries(stacks)) {
     if (!['sans', 'heading', 'mono'].includes(key)) {
       throw new TypeError(`\`font.${key}\` isn't a font the editor sets.`)
     }
@@ -92,8 +166,112 @@ export function applyPatch(doc: ThemeDoc, patch: ThemeEditorPatch, palettes = ED
       throw new TypeError(`\`${value}\` isn't a font family the editor writes: letters, digits, spaces and dashes.`)
     }
   }
+  if (patch.font) {
+    let font = next.font
+    if (weights) {
+      let own = font?.weights
+      for (const [key, value] of Object.entries(weights)) {
+        if (key !== 'body' && key !== 'heading') {
+          throw new TypeError(`\`font.weights.${key}\` isn't a weight the editor sets.`)
+        }
+        own = assign(own, key, value === null || value === undefined ? null : inRange(`font.weights.${key}`, value, TYPE_RANGES.weight))
+      }
+      font = assign(font, 'weights', own)
+    }
+    if (letterSpacing !== undefined) {
+      font = assign(font, 'letterSpacing', letterSpacing === null ? null : inRange('font.letterSpacing', letterSpacing, TYPE_RANGES.letterSpacing))
+    }
+    if (lineHeight !== undefined) {
+      font = assign(font, 'lineHeight', lineHeight === null ? null : inRange('font.lineHeight', lineHeight, TYPE_RANGES.lineHeight))
+    }
+    for (const [key, value] of [['uppercase', uppercase], ['italic', italic]] as const) {
+      if (value !== undefined && value !== null && typeof value !== 'boolean') {
+        throw new TypeError(`\`font.${key}\` is true or false.`)
+      }
+      if (value !== undefined) {
+        font = assign(font, key, value || null)
+      }
+    }
+    next.font = font
+  }
   if (next.font && !Object.keys(next.font).length) {
     delete next.font
+  }
+
+  if ('fontSize' in patch) {
+    setDoc(next, 'fontSize', patch.fontSize === null || patch.fontSize === undefined ? undefined : inRange('fontSize', patch.fontSize, TYPE_RANGES.fontSize))
+  }
+
+  if (patch.layout) {
+    let layout: Record<string, unknown> | undefined = next.layout ? { ...next.layout } : undefined
+    for (const [key, value] of Object.entries(patch.layout)) {
+      if (key === 'density') {
+        if (value !== null && !DENSITIES.includes(value as typeof DENSITIES[number])) {
+          throw new TypeError(`\`density: ${value}\` isn't a density the editor sets.`)
+        }
+        layout = assign(layout, key, value === 'default' ? null : value)
+      } else if (key === 'tint') {
+        if (value !== null && value !== 'default' && value !== 'subtle' && value !== 'vivid') {
+          throw new TypeError(`\`tint: ${value}\` isn't a tint the editor sets.`)
+        }
+        layout = assign(layout, key, value === 'subtle' || value === 'vivid' ? { ...TINT_LEVELS[value] } : null)
+      } else if (key in LAYOUT_FIELDS) {
+        layout = assign(layout, key, value === null ? null : inRange(key, value, LAYOUT_FIELDS[key as keyof typeof LAYOUT_FIELDS]))
+      } else {
+        throw new TypeError(`\`layout.${key}\` isn't a size the editor sets.`)
+      }
+    }
+    // Checked again by the builder, which drops the library's own values
+    setDoc(next, 'layout', normalizeExtras({ layout }).layout)
+  }
+
+  if (patch.charts) {
+    let charts: Record<string, string> | undefined = next.charts ? { ...next.charts } : undefined
+    for (const [series, value] of Object.entries(patch.charts)) {
+      if (!(series in CHART_DEFAULTS) || (value !== null && !(value in CHART_COLORS))) {
+        throw new TypeError(`\`charts.${series}: ${value}\` isn't a chart color the editor sets.`)
+      }
+      charts = assign(charts, series, value)
+    }
+    setDoc(next, 'charts', normalizeExtras({ charts }).charts)
+  }
+
+  if (patch.shades || patch.opacities) {
+    let style = next.style ? { ...next.style } : undefined
+    let shades = style?.tokenShades
+    for (const [token, modes] of Object.entries(patch.shades ?? {})) {
+      const target = PANEL_SHADES.find(target => target.token === token)
+      if (!target) {
+        throw new TypeError(`\`${token}\` isn't a token the editor sets a shade of.`)
+      }
+      let own = shades?.[token]
+      for (const [mode, value] of Object.entries(modes ?? {})) {
+        if ((mode !== 'light' && mode !== 'dark') || (value !== null && !SHADE_LADDER.includes(value as ShadeStop))) {
+          throw new TypeError(`\`${token}.${mode}: ${value}\` isn't a shade the editor sets.`)
+        }
+        own = assign(own, mode, value === target.defaults[mode] ? null : value)
+      }
+      shades = assign(shades, token, own)
+    }
+    let opacities = style?.tokenOpacities
+    for (const [token, modes] of Object.entries(patch.opacities ?? {})) {
+      const target = TOKEN_OPACITY_TARGETS.find(target => target.token === token)
+      if (!target) {
+        throw new TypeError(`\`${token}\` isn't a token the editor sets an opacity of.`)
+      }
+      let own = opacities?.[token]
+      for (const [mode, value] of Object.entries(modes ?? {})) {
+        if (mode !== 'light' && mode !== 'dark') {
+          throw new TypeError(`\`${token}.${mode}\` isn't a color mode.`)
+        }
+        const percent = value === null ? null : inRange(`${token}.${mode}`, value, { min: 0, max: 100, step: 1 })
+        own = assign(own, mode, percent === target.defaults[mode] ? null : percent)
+      }
+      opacities = assign(opacities, token, own)
+    }
+    style = assign(style, 'tokenShades', shades)
+    style = assign(style, 'tokenOpacities', opacities)
+    setDoc(next, 'style', style)
   }
   return next
 }

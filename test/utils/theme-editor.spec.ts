@@ -22,6 +22,51 @@ describe('theme editor', () => {
       expect(applyPatch({ version: 1, colors: { primary: 'indigo' } }, { colors: { primary: 'sky' } }).colors).toEqual({ primary: 'sky' })
     })
 
+    it('sets the type, the layout, the charts and the surfaces', () => {
+      const doc = applyPatch(empty, {
+        fontSize: 15,
+        font: { weights: { heading: 700 }, letterSpacing: -0.01, lineHeight: 1.6, uppercase: true },
+        layout: { density: 'compact', tint: 'vivid', focusWidth: 2 },
+        charts: { 1: 'rose' },
+        shades: { '--ui-text-muted': { light: 600 } },
+        opacities: { '--ui-border-default': { dark: 30 } }
+      })
+      expect(doc).toMatchObject({
+        fontSize: 15,
+        font: { weights: { heading: 700 }, letterSpacing: -0.01, lineHeight: 1.6, uppercase: true },
+        layout: { density: 'compact', focusWidth: 2, tint: { 'bg-soft': 20 } },
+        charts: { 1: 'rose' },
+        style: { tokenShades: { '--ui-text-muted': { light: 600 } }, tokenOpacities: { '--ui-border-default': { dark: 30 } } }
+      })
+      const css = generateThemeFile(doc)
+      expect(css).toContain('--ui-font-weight-heading: 700;')
+      expect(css).toContain('--ui-focus-width: 2px;')
+      expect(css).toContain('--ui-chart-1:')
+      expect(css).toContain('--ui-text-muted:')
+      expect(readThemeFile(css)).toEqual({ doc, editable: true })
+
+      // Back to the library's values, nothing stays behind
+      expect(applyPatch(doc, {
+        fontSize: null,
+        font: { weights: { heading: null }, letterSpacing: null, lineHeight: null, uppercase: false },
+        layout: { density: 'default', tint: 'default', focusWidth: 3 },
+        charts: { 1: null },
+        shades: { '--ui-text-muted': { light: 500 } },
+        opacities: { '--ui-border-default': { dark: null } }
+      })).toEqual(empty)
+    })
+
+    it('rejects the other values of the new fields', () => {
+      expect(() => applyPatch(empty, { fontSize: 40 })).toThrow()
+      expect(() => applyPatch(empty, { font: { weights: { heading: 1000 } } })).toThrow()
+      expect(() => applyPatch(empty, { layout: { density: 'huge' } })).toThrow()
+      expect(() => applyPatch(empty, { layout: { margin: 4 } })).toThrow()
+      expect(() => applyPatch(empty, { charts: { 1: 'url(x)' } })).toThrow()
+      expect(() => applyPatch(empty, { shades: { '--ui-primary-x': { light: 500 } } })).toThrow()
+      expect(() => applyPatch(empty, { shades: { '--ui-text-muted': { light: 450 as any } } })).toThrow()
+      expect(() => applyPatch(empty, { opacities: { '--ui-bg-soft': { light: 120 } } })).toThrow()
+    })
+
     it('resets to an empty doc', () => {
       expect(applyPatch({ version: 1, colors: { primary: 'indigo' }, radius: 0.5 }, { reset: true })).toEqual(empty)
     })
