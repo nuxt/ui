@@ -58,6 +58,10 @@
       "types": "./dist/runtime/parts/accordion.d.ts",
       "import": "./dist/runtime/parts/accordion.js"
     },
+    "./alert": {
+      "types": "./dist/runtime/parts/alert.d.ts",
+      "import": "./dist/runtime/parts/alert.js"
+    },
     "./alert-dialog": {
       "types": "./dist/runtime/parts/alert-dialog.d.ts",
       "import": "./dist/runtime/parts/alert-dialog.js"
@@ -70,9 +74,21 @@
       "types": "./dist/runtime/parts/avatar.d.ts",
       "import": "./dist/runtime/parts/avatar.js"
     },
+    "./badge": {
+      "types": "./dist/runtime/parts/badge.d.ts",
+      "import": "./dist/runtime/parts/badge.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/runtime/parts/breadcrumb.d.ts",
+      "import": "./dist/runtime/parts/breadcrumb.js"
+    },
     "./button": {
       "types": "./dist/runtime/parts/button.d.ts",
       "import": "./dist/runtime/parts/button.js"
+    },
+    "./card": {
+      "types": "./dist/runtime/parts/card.d.ts",
+      "import": "./dist/runtime/parts/card.js"
     },
     "./carousel": {
       "types": "./dist/runtime/parts/carousel.d.ts",
@@ -97,6 +113,10 @@
     "./drawer": {
       "types": "./dist/runtime/parts/drawer.d.ts",
       "import": "./dist/runtime/parts/drawer.js"
+    },
+    "./empty": {
+      "types": "./dist/runtime/parts/empty.d.ts",
+      "import": "./dist/runtime/parts/empty.js"
     },
     "./field": {
       "types": "./dist/runtime/parts/field.d.ts",
@@ -173,6 +193,10 @@
     "./select": {
       "types": "./dist/runtime/parts/select.d.ts",
       "import": "./dist/runtime/parts/select.js"
+    },
+    "./table": {
+      "types": "./dist/runtime/parts/table.d.ts",
+      "import": "./dist/runtime/parts/table.js"
     },
     "./tabs": {
       "types": "./dist/runtime/parts/tabs.d.ts",
@@ -265,6 +289,10 @@
     "./trigger-menu": {
       "types": "./dist/runtime/parts/trigger-menu.d.ts",
       "import": "./dist/runtime/parts/trigger-menu.js"
+    },
+    "./user": {
+      "types": "./dist/runtime/parts/user.d.ts",
+      "import": "./dist/runtime/parts/user.js"
     }
   },
   "typesVersions": {
@@ -305,6 +333,9 @@
       "accordion": [
         "./dist/runtime/parts/accordion.d.ts"
       ],
+      "alert": [
+        "./dist/runtime/parts/alert.d.ts"
+      ],
       "alert-dialog": [
         "./dist/runtime/parts/alert-dialog.d.ts"
       ],
@@ -314,8 +345,17 @@
       "avatar": [
         "./dist/runtime/parts/avatar.d.ts"
       ],
+      "badge": [
+        "./dist/runtime/parts/badge.d.ts"
+      ],
+      "breadcrumb": [
+        "./dist/runtime/parts/breadcrumb.d.ts"
+      ],
       "button": [
         "./dist/runtime/parts/button.d.ts"
+      ],
+      "card": [
+        "./dist/runtime/parts/card.d.ts"
       ],
       "carousel": [
         "./dist/runtime/parts/carousel.d.ts"
@@ -334,6 +374,9 @@
       ],
       "drawer": [
         "./dist/runtime/parts/drawer.d.ts"
+      ],
+      "empty": [
+        "./dist/runtime/parts/empty.d.ts"
       ],
       "field": [
         "./dist/runtime/parts/field.d.ts"
@@ -391,6 +434,9 @@
       ],
       "select": [
         "./dist/runtime/parts/select.d.ts"
+      ],
+      "table": [
+        "./dist/runtime/parts/table.d.ts"
       ],
       "tabs": [
         "./dist/runtime/parts/tabs.d.ts"
@@ -460,6 +506,9 @@
       ],
       "trigger-menu": [
         "./dist/runtime/parts/trigger-menu.d.ts"
+      ],
+      "user": [
+        "./dist/runtime/parts/user.d.ts"
       ]
     }
   },

@@ -166,6 +166,29 @@ You will have access to the following slots:
 You can also use the `#item`, `#item-leading`, `#item-label` and `#item-trailing` slots to customize all items.
 ::
 
+## Parts
+
+The Breadcrumb renders its links from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/breadcrumb`. Each one comes with the classes of the Breadcrumb theme.
+
+::component-example
+---
+collapse: true
+name: 'breadcrumb-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Breadcrumb`{lang="ts-type"} | A `nav`. Takes `color`, `ui`, `class` and `as`. Give it an `aria-label`. |
+| `BreadcrumbList`{lang="ts-type"} | An `ol`. |
+| `BreadcrumbItem`{lang="ts-type"} | A `li`. |
+| `BreadcrumbLink`{lang="ts-type"} | A [Link](/docs/components/link) without its own classes, or a `span` without `to`. `to`, `active` and `disabled` pick its classes, and `active` sets `aria-current="page"`. |
+| `BreadcrumbLinkLeadingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `BreadcrumbLinkLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `BreadcrumbLinkLabel`{lang="ts-type"} | A `span`. |
+| `BreadcrumbSeparator`{lang="ts-type"} | A `li`. Give it `role="presentation"` and `aria-hidden="true"`. |
+| `BreadcrumbSeparatorIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+
 ## API
 
 ### Props

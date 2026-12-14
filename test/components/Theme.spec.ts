@@ -64,7 +64,7 @@ describe('Theme', () => {
       [
         'with theme applied to badge',
       {
-        props: { ui: { badge: { base: 'rounded-[1.234rem]' } } },
+        props: { ui: { badge: { root: 'rounded-[1.234rem]' } } },
         slots: { default: () => [h(Badge, { label: 'Badge' })] }
       } satisfies CaseOptions,
       ['rounded-[1.234rem]']
@@ -80,7 +80,7 @@ describe('Theme', () => {
       [
         'with theme applied to multiple component types',
       {
-        props: { ui: { button: { root: 'px-[1.234rem]' }, badge: { base: 'rounded-[1.234rem]' } } },
+        props: { ui: { button: { root: 'px-[1.234rem]' }, badge: { root: 'rounded-[1.234rem]' } } },
         slots: {
           default: () => [
             h(Button, { label: 'Button' }),
@@ -93,7 +93,7 @@ describe('Theme', () => {
       [
         'with theme not affecting unrelated component',
       {
-        props: { ui: { badge: { base: 'rounded-[1.234rem]' } } },
+        props: { ui: { badge: { root: 'rounded-[1.234rem]' } } },
         slots: { default: () => [h(Button, { label: 'Button' })] }
       } satisfies CaseOptions,
       []
@@ -246,7 +246,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button, Badge },
       template: `
-        <Theme :ui="{ button: { root: 'button-theme-class' }, badge: { base: 'badge-theme-class' } }">
+        <Theme :ui="{ button: { root: 'button-theme-class' }, badge: { root: 'badge-theme-class' } }">
           <Button label="Themed Button" />
           <Badge label="Themed Badge" />
         </Theme>

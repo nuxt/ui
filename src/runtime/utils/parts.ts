@@ -185,13 +185,22 @@ export type StyledPart<C, T extends Record<string, any>, N extends string, K = n
 }
 
 /**
+ * The root of the styled parts of a component UI SDK has no part for, like a card: an element of ours,
+ * with the variants of the theme, `ui` and `class`.
+ */
+export type StyledElementRoot<C, T extends Record<string, any>, N extends string, A = never> = new () => {
+  $props: (C extends string ? Omit<HTMLAttributes, keyof Variants<T, N> | 'class'> : Omit<PropsOf<C>, keyof Variants<T, N> | 'class'>) & Variants<T, N> & { ui?: ComponentThemeConfig<T, N>['slots'], class?: any } & AsProp<'root', A>
+  $slots: { default?: (props: { ui: ComponentThemeConfig<T, N>['ui'] }) => any }
+}
+
+/**
  * An element of our own in a theme, like the label of a tab: a tag, or a component such as `UAvatar`.
  * Like a part, it takes the variants of the theme that aren't props of its own.
  */
-export type StyledElement<C, T extends Record<string, any>, N extends string> = new () => {
+export type StyledElement<C, T extends Record<string, any>, N extends string, K = never, A = never> = new () => {
   $props: (C extends string
     ? Omit<HTMLAttributes, keyof Variants<T, N> | 'class'> & Variants<T, N>
-    : Omit<PropsOf<C>, 'class'> & Omit<Variants<T, N>, keyof PropsOf<C>>) & { class?: any }
+    : Omit<PropsOf<C>, 'class'> & Omit<Variants<T, N>, keyof PropsOf<C>>) & { class?: any } & AsProp<K, A>
   $slots: C extends string ? { default?: () => VNode[] } : SlotsOf<C>
 }
 
@@ -199,9 +208,10 @@ export type StyledElement<C, T extends Record<string, any>, N extends string> = 
  * What `styledParts` returns, by key. `root` is the root, whatever the theme's `root` slot is on.
  * A parts module writes it once and types each export with it: the build can't name the type
  * of a UI SDK part when it is inferred, and writes it out in full for every part.
+ * Without a UI SDK root in `P`, the root is `E['root']`, an element of ours.
  */
-export type StyledParts<T extends Record<string, any>, N extends string, P extends { root: unknown }, E, A = never, B = {}, X extends string = never> = {
-  root: StyledRoot<PartOf<P['root']>, T, N, A>
+export type StyledParts<T extends Record<string, any>, N extends string, P, E, A = never, B = {}, X extends string = never> = {
+  root: P extends { root: infer R } ? StyledRoot<PartOf<R>, T, N, A> : StyledElementRoot<E extends { root: infer C } ? C : 'div', T, N, A>
   /**
    * Gives the parts below the calling component the classes of `ui`, the slots of the theme, with `own`,
    * its `ui` prop, under a part's own class. The assembled component calls it in its setup.
@@ -210,7 +220,7 @@ export type StyledParts<T extends Record<string, any>, N extends string, P exten
 } & {
   [K in Exclude<keyof P, 'root'>]: StyledPart<PartOf<P[K]>, T, N, K, A, B, X>
 } & {
-  [K in Exclude<keyof E, 'root'>]: StyledElement<E[K], T, N>
+  [K in Exclude<keyof E, 'root'>]: StyledElement<E[K], T, N, K, A>
 }
 
 /**
@@ -262,9 +272,10 @@ export interface StyledPartsOptions<A extends string = string, B extends Record<
   /**
    * The primitive of the component and the parts that take `as`, to render as another element.
    * UI SDK sets a part's element when the part is created, so another element is a part built
-   * from the primitive, the way UI SDK's "Build Your Own" does.
+   * from the primitive, the way UI SDK's "Build Your Own" does. Without a UI SDK root, there is
+   * no primitive: the root and the elements are elements of ours and render the tag `as` gives.
    */
-  as?: { primitive: Primitive, parts: readonly A[] }
+  as?: { primitive?: Primitive, parts: readonly A[] }
   /**
    * The parts that are a button of ours, like the close of a dialog: the component, a `UButton`, and
    * its default props, resolved in the part's setup. The part binds itself to the button, which takes
@@ -304,12 +315,14 @@ const contexts = new Map<string, { key: InjectionKey<ComputedRef<ThemeSlots>>, v
  *
  * `elements` are the slots that aren't UI SDK parts, with the tag or the component they render.
  * When UI SDK's root renders no element, `elements.root` is the element the styled root renders
- * around its content.
+ * around its content. For a component UI SDK has no part for, like a card, `parts` is empty and
+ * `elements.root` is the root itself: every part is an element of ours, with the same props.
  *
  * @example
  * const parts = styledParts('tabs', theme, { root: Tabs, list: TabsList }, { label: 'span' })
+ * const parts = styledParts('card', theme, {}, { root: 'div', title: 'div' })
  */
-export function styledParts<T extends TVTheme, N extends string, const P extends { root: PartSpec } & Record<string, PartSpec>, const E extends Record<string, Component | string> = {}, const A extends string = never, const B extends Record<string, ButtonSpec> = {}, const X extends string = never>(
+export function styledParts<T extends TVTheme, N extends string, const P extends Record<string, PartSpec>, const E extends Record<string, Component | string> = {}, const A extends string = never, const B extends Record<string, ButtonSpec> = {}, const X extends string = never>(
   name: N,
   theme: T & TVThemeCheck<T>,
   parts: P,
@@ -327,26 +340,49 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
 
   // A variant with only `true` and `false` is a Boolean prop, so a bare attribute turns it on
   const variants = Object.entries((theme.variants ?? {}) as Record<string, Record<string, unknown>>)
-  const variantProps = Object.fromEntries(variants.map(([variant, values]) => [variant, { type: Object.keys(values).every(value => value === 'true' || value === 'false') ? Boolean : null, default: undefined }]))
+  const booleans = new Set(variants.filter(([, values]) => Object.keys(values).every(value => value === 'true' || value === 'false')).map(([variant]) => variant))
+  const variantProps = Object.fromEntries(variants.map(([variant]) => [variant, { type: booleans.has(variant) ? Boolean : null, default: undefined }]))
   const propsOf = (part: Component) => (part as { props?: object }).props ?? {}
 
   const specOf = (part: string): [Component, string] => Array.isArray(parts[part]) ? parts[part] as unknown as [Component, string] : [parts[part] as Component, part]
 
-  // The variants UI SDK's root takes as options too, like the `orientation` of Tabs
-  const [rootPart, rootSlot] = specOf('root')
-  const rootOptions = variants.map(([variant]) => variant).filter(variant => variant in propsOf(rootPart))
-  const hasRootSlot = rootSlot in (theme.slots ?? {})
+  // No UI SDK root: the root and every part are elements of ours
+  const plain = !parts.root
   const rootElement = elements?.root
+
+  // The variants UI SDK's root takes as options too, like the `orientation` of Tabs
+  const [rootPart, rootSlot] = plain ? [rootElement as Component, 'root'] : specOf('root')
+  const rootOptions = plain ? [] : variants.map(([variant]) => variant).filter(variant => variant in propsOf(rootPart))
+  const hasRootSlot = rootSlot in (theme.slots ?? {})
 
   // The part as the element `as` asks for. An element that runs or loads code keeps the default.
   const takesAs = (part: string) => !!options.as?.parts.includes(part as A)
-  const elementOf = (part: string, component: Component, as: unknown) => typeof as === 'string' && !isUnsafeAs(as) ? partAs(options.as!.primitive, part, as) : component
+  const elementOf = <C>(part: string, component: C, as: unknown): C | Component | string => typeof as === 'string' && !isUnsafeAs(as) ? (options.as?.primitive ? partAs(options.as.primitive, part, as) : as) : component
+
+  // The slots of the theme with a `ui` prop under each part's own class
+  function withOwn(themed: ThemeSlots, own: Record<string, unknown> | undefined): ThemeSlots {
+    if (!own) {
+      return themed
+    }
+    const slotsOf: ThemeSlots = {}
+    for (const slot in themed) {
+      slotsOf[slot] = slotProps => themed[slot]!({ ...slotProps, class: [own[slot], slotProps?.class] })
+    }
+    return slotsOf
+  }
 
   // UI SDK gives the parts their classes: a part is UI SDK's own, with nothing of ours around it
   const hooked = !!options.primitives?.length
   const partSlots = Object.keys(parts).map(part => specOf(part)[1])
   const variantNames = variants.map(([variant]) => variant)
-  const use: UseParts = (ui, own, bound) => usePartClasses(options.primitives ?? [], () => ui.value, own, { variants: variantNames, attributes: options.attributes, bound: bound ? [...bound, ...(options.bound ?? [])] : options.bound, only: partSlots })
+  const use: UseParts = (ui, own, bound) => {
+    // Elements of ours find the classes through the root's context, which a component of the app provides here
+    if (plain) {
+      provide(key, own ? computed(() => withOwn(ui.value, own())) : ui)
+      return
+    }
+    usePartClasses(options.primitives ?? [], () => ui.value, own, { variants: variantNames, attributes: options.attributes, bound: bound ? [...bound, ...(options.bound ?? [])] : options.bound, only: partSlots })
+  }
 
   // A part the theme has no slot for, like a trigger, also works on its own, bound to a controller
   const none = computed<ThemeSlots>(() => ({}))
@@ -368,7 +404,8 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
       const overrides: Record<string, unknown> = {}
       for (const attr in attrs) {
         if (own.includes(attr)) {
-          overrides[attr] = attrs[attr] === '' ? true : attrs[attr]
+          // A boolean variant set from a value, like a link's `to`, is on when the value is
+          overrides[attr] = attrs[attr] === '' ? true : booleans.has(attr) ? !!attrs[attr] : attrs[attr]
           if (options.attributes?.includes(attr as X)) {
             forwarded[attr] = attrs[attr]
           }
@@ -430,25 +467,20 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
         })
         provide(variantsKey, values)
 
-        const ui = computed(() => {
-          const themed = tv(theme, overrides.value)(values.value) as unknown as ThemeSlots
-          const own = resolved.ui as Record<string, unknown> | undefined
-
-          // Without a `ui`, the slots of the theme as they are
-          if (!own) {
-            return themed
-          }
-
-          // The root's `ui` for the slot, then what the part adds: its own `class`, or an item's
-          const slotsOf: ThemeSlots = {}
-          for (const slot in themed) {
-            slotsOf[slot] = slotProps => themed[slot]!({ ...slotProps, class: [own?.[slot], slotProps?.class] })
-          }
-          return slotsOf
-        })
+        // The root's `ui` for the slot, then what the part adds: its own `class`, or an item's
+        const ui = computed(() => withOwn(tv(theme, overrides.value)(values.value) as unknown as ThemeSlots, resolved.ui as Record<string, unknown> | undefined))
         provide(key, ui)
         if (hooked) {
           use(ui)
+        }
+
+        // An element of ours, like a card: a caller's `data-slot` wins, as on the assembled component
+        if (plain) {
+          return () => {
+            return h(elementOf('root', rootElement!, props.as) as Component, { 'data-slot': kebab(name), ...attrs, 'class': ui.value.root!({ class: resolved.class }) }, {
+              default: () => slots.default?.({ ui: ui.value })
+            })
+          }
         }
 
         return () => {
@@ -554,13 +586,14 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
       continue
     }
 
-    const split = splitVariants(elements[slot]!)
+    const split = splitVariants(elements[slot]!, takesAs(slot))
 
     const styled: FunctionalComponent = (_, { attrs, slots }) => {
       const ui = useSlots(slot)
       const { forwarded, overrides } = split(attrs)
+      const element = takesAs(slot) ? elementOf(slot, elements[slot]!, attrs.as) : elements[slot]!
 
-      return h(elements[slot] as Component, { 'data-slot': `${kebab(name)}-${kebab(slot)}`, ...forwarded, 'class': ui.value[slot]!({ ...overrides, class: attrs.class }) }, slots)
+      return h(element as Component, { 'data-slot': `${kebab(name)}-${kebab(slot)}`, ...forwarded, 'class': ui.value[slot]!({ ...overrides, class: attrs.class }) }, slots)
     }
     styled.displayName = `${pascal(name)}${pascal(slot)}`
     styled.inheritAttrs = false

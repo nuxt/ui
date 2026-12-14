@@ -918,6 +918,31 @@ class: '!p-0'
 ---
 ::
 
+## Parts
+
+The Table renders its rows and columns with TanStack Table. To build a static table, or one around your own TanStack table, import its parts from `@nuxt/ui/table`. Each one comes with the classes of the Table theme.
+
+::component-example
+---
+collapse: true
+name: 'table-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Table`{lang="ts-type"} | A `div`, the scrolling container. Takes `sticky`, `loading`, `loadingColor`, `loadingAnimation`, `externalScroll`, `ui` and `class`. |
+| `TableBase`{lang="ts-type"} | A `table`. |
+| `TableCaption`{lang="ts-type"} | A `caption`. |
+| `TableThead`{lang="ts-type"} | A `thead`. |
+| `TableTbody`{lang="ts-type"} | A `tbody`. |
+| `TableTfoot`{lang="ts-type"} | A `tfoot`. |
+| `TableTr`{lang="ts-type"} | A `tr`. |
+| `TableTh`{lang="ts-type"} | A `th`. Takes `pinned`. |
+| `TableTd`{lang="ts-type"} | A `td`. Takes `pinned`. |
+| `TableEmpty`{lang="ts-type"} | A `td`, for a row with no data. |
+| `TableLoading`{lang="ts-type"} | A `td`, for a row while loading. |
+
 ## API
 
 ### Props

@@ -74,7 +74,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 </script>
 
 <template>
-  <Primitive :as="props.as" data-slot="badge" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <Primitive :as="props.as" data-slot="badge" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot name="leading" :ui="ui">
       <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="badge-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
       <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="badge-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />

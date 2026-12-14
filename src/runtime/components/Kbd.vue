@@ -76,7 +76,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 </script>
 
 <template>
-  <Primitive :as="props.as" data-slot="kbd" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <Primitive :as="props.as" data-slot="kbd" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot>
       <template v-if="platformKey">
         <span :class="prefix('hidden in-[.ui-macos]:inline')">{{ platformKey.macos }}</span>

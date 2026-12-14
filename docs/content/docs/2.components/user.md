@@ -181,6 +181,25 @@ props:
 The `NuxtLink` component will inherit all other attributes you pass to the `User` component.
 ::
 
+## Parts
+
+The User renders its avatar, name and description from its props. To arrange the DOM yourself, import its parts from `@nuxt/ui/user`. Each one comes with the classes of the User theme.
+
+::component-example
+---
+collapse: true
+name: 'user-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `User`{lang="ts-type"} | A `div`. Takes `orientation`, `size`, `to`, `ui`, `class` and `as`. `to` only styles the parts for a link, render the link yourself. |
+| `UserAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `UserWrapper`{lang="ts-type"} | A `div` around the name and the description. |
+| `UserName`{lang="ts-type"} | A `p`. |
+| `UserDescription`{lang="ts-type"} | A `p`. |
+
 ## API
 
 ### Props

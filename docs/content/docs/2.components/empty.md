@@ -240,6 +240,28 @@ name: 'empty-slots-example'
 ---
 ::
 
+## Parts
+
+The Empty renders its avatar, title, description and actions from its props. To arrange the DOM yourself, import its parts from `@nuxt/ui/empty`. Each one comes with the classes of the Empty theme.
+
+::component-example
+---
+collapse: true
+name: 'empty-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Empty`{lang="ts-type"} | A `div`. Takes `variant`, `size`, `loading`, `ui`, `class` and `as`. |
+| `EmptyHeader`{lang="ts-type"} | A `div`. |
+| `EmptyAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `EmptyTitle`{lang="ts-type"} | An `h2`. Takes `as`. |
+| `EmptyDescription`{lang="ts-type"} | A `div`. |
+| `EmptyBody`{lang="ts-type"} | A `div`. |
+| `EmptyActions`{lang="ts-type"} | A `div`. |
+| `EmptyFooter`{lang="ts-type"} | A `div`. |
+
 ## API
 
 ### Props

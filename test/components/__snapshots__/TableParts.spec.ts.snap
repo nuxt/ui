@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Table parts > renders the DOM the app arranges 1`] = `
+"<div data-slot="table" class="relative overflow-auto outline-focus focus-visible:outline-(length:--ui-focus-width)">
+  <table data-slot="table-base" class="relative min-w-full overflow-clip">
+    <caption data-slot="table-caption" class="sr-only">Users</caption>
+    <thead data-slot="table-thead" class="relative [--ui-accent:var(--ui-primary)]">
+      <tr data-slot="table-tr" class="data-[selected=true]:bg-tint">
+        <th data-slot="table-th" class="relative px-4 py-3.5 text-sm text-strong text-start font-semibold has-[[role=checkbox]]:pe-0">Id</th>
+        <th data-slot="table-th" class="relative px-4 py-3.5 text-sm text-strong text-start font-semibold has-[[role=checkbox]]:pe-0">Name</th>
+      </tr>
+    </thead>
+    <tbody data-slot="table-tbody" class="isolate [&amp;>tr]:data-[selectable=true]:hover:bg-tint [&amp;>tr]:data-[selectable=true]:outline-focus [&amp;>tr]:data-[selectable=true]:focus-visible:outline-(length:--ui-focus-width) [&amp;>tr]:data-[selectable=true]:-outline-offset-(--ui-focus-width) divide-y divide-default">
+      <tr data-slot="table-tr" class="data-[selected=true]:bg-tint">
+        <td data-slot="table-td" class="p-4 text-sm text-muted whitespace-nowrap has-[[role=checkbox]]:pe-0 data-[selected=true]:bg-tint outline-focus focus-visible:outline-(length:--ui-focus-width) -outline-offset-(--ui-focus-width)">1</td>
+        <td data-slot="table-td" class="p-4 text-sm text-muted whitespace-nowrap has-[[role=checkbox]]:pe-0 data-[selected=true]:bg-tint outline-focus focus-visible:outline-(length:--ui-focus-width) -outline-offset-(--ui-focus-width)">Benjamin</td>
+      </tr>
+    </tbody>
+  </table>
+</div>"
+`;
