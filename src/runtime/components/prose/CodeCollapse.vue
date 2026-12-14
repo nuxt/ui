@@ -41,8 +41,11 @@ export interface ProseCodeCollapseSlots {
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UButton from '../Button.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCodeCollapseProps>()
 
@@ -63,7 +66,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <div :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <slot />
 
     <div :class="ui.footer({ class: props.ui?.footer })">

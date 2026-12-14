@@ -19,7 +19,6 @@ type TreeItem = {
 }
 
 export interface ProseCodeTreeProps {
-  items?: TreeItem[]
   /**
    * The selected path.
    * @example 'package.json'
@@ -53,7 +52,7 @@ import { computed, watch, onBeforeUpdate, onMounted, ref } from 'vue'
 import { TreeRoot, TreeItem } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { isAppComponent } from '../../utils'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UIcon from '../Icon.vue'
@@ -100,10 +99,9 @@ const rerenderCount = ref(1)
 const flatItems = computed<TreeItem[]>(() => {
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions
   rerenderCount.value
-  return props.items?.filter(item => isAppComponent(item.component)) || slots.default?.()?.flatMap(transformSlot).filter(Boolean) || []
+  return slots.default?.()?.flatMap(transformSlot).filter(Boolean) || []
 })
 
-// eslint-disable-next-line vue/no-dupe-keys
 const items = computed(() => buildTree(flatItems.value))
 
 function buildTree(items: { label: string }[]): TreeNode[] {
@@ -262,7 +260,7 @@ onBeforeUpdate(() => rerenderCount.value++)
     </li>
   </DefineTreeTemplate>
 
-  <div v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <div v-bind="omitObjectAttrs($attrs)" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <TreeRoot
       v-model="model"
       v-model:expanded="expanded"

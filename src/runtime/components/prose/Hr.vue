@@ -14,7 +14,10 @@ export interface ProseHrProps {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseHrProps>()
 
@@ -27,5 +30,5 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <hr :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <hr :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
 </template>

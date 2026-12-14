@@ -28,6 +28,7 @@ export interface ProseCalloutSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
 import UIcon from '../Icon.vue'
@@ -54,10 +55,10 @@ const target = computed(() => props.target || (!!props.to && typeof props.to ===
 </script>
 
 <template>
-  <div v-bind="!props.to ? $attrs : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!props.to ? omitObjectAttrs($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
     <ULink
       v-if="props.to"
-      v-bind="{ to: props.to, target, ...$attrs }"
+      v-bind="{ to: props.to, target, ...omitObjectAttrs($attrs) }"
       class="focus:outline-none"
       raw
     >

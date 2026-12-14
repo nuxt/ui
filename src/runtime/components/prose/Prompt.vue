@@ -37,7 +37,7 @@ import { computed } from 'vue'
 import { useClipboard } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { getSlotChildrenText } from '../../utils'
+import { getSlotChildrenText, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UIcon from '../Icon.vue'
 import UButton from '../Button.vue'
@@ -89,7 +89,7 @@ function openInClaude() {
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="$attrs">
+  <div :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <UIcon v-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
 
     <div :class="ui.content({ class: props.ui?.content })">

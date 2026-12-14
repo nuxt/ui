@@ -19,7 +19,10 @@ export interface ProseBlockquoteSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseBlockquoteProps>()
 
@@ -34,7 +37,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <blockquote :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <blockquote :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <slot />
   </blockquote>
 </template>
