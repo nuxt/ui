@@ -13,8 +13,8 @@ export default defineTheme({
     color: colorVariant({ icon: '' }),
     to: {
       true: {
-        base: 'border-dashed hover:border-accent outline-accent-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) has-[>a:focus-visible]:border-accent',
-        externalIcon: 'group-hover:text-accent'
+        base: 'border-dashed hover:border-(--ui-text-faint) outline-accent-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) has-[>a:focus-visible]:border-accent',
+        externalIcon: 'group-hover:text-muted'
       }
     }
   },
