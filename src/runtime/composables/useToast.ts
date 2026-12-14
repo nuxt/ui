@@ -1,5 +1,5 @@
 import type { Ref, InjectionKey } from 'vue'
-import { ref, nextTick, inject } from 'vue'
+import { ref, nextTick, inject, toRaw } from 'vue'
 import { useState, useAppConfig } from '#imports'
 import type { ToastProps, ToastEmits } from '../components/Toast.vue'
 import type { EmitsToProps } from '../types/utils'
@@ -34,8 +34,11 @@ export interface ToastPromiseOptions<T> {
   error?: ToastPromiseState | ((error: unknown) => ToastPromiseState)
 }
 
-// Matches the slide-in and pulse animation durations in the `toaster` theme.
+// Matches the slide-in, pulse and exit animation durations in the `toaster` theme.
 const ANIMATION_DURATION = 200
+
+// Track the closing toast itself so all instances share its timer even when an id is reused.
+const pendingRemovals = new WeakSet<Toast>()
 
 export function useToast() {
   const toasts = useState<Toast[]>('toasts', () => [])
@@ -71,7 +74,7 @@ export function useToast() {
     while (queue.length > 0) {
       await nextTick()
 
-      // `promise()` can drop a queued toast while this waits for the next tick.
+      // The queue may have been emptied while waiting for the next tick.
       const toast = queue.shift()
       if (!toast) {
         break
@@ -121,12 +124,11 @@ export function useToast() {
 
   function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>) {
     const index = toasts.value.findIndex((t: Toast) => t.id === id)
+    const changes = { ...toast, duration: toast.duration, open: true }
     if (index !== -1) {
       toasts.value[index] = {
         ...toasts.value[index] as Toast,
-        ...toast,
-        duration: toast.duration,
-        open: true,
+        ...changes,
         _updated: true
       }
 
@@ -140,27 +142,47 @@ export function useToast() {
         }
       })
     }
+
+    // A queued duplicate would otherwise overwrite the update on the next tick.
+    const queuedIndex = queue.findLastIndex(t => t.id === id)
+    if (queuedIndex !== -1) {
+      queue[queuedIndex] = { ...queue[queuedIndex]!, ...changes }
+    }
   }
 
   function remove(id: string | number) {
     const index = toasts.value.findIndex((t: Toast) => t.id === id)
-    if (index !== -1 && toasts.value[index]!._updated) {
+    const existing = toasts.value[index]
+    if (existing?._updated) {
       return
     }
 
-    if (index !== -1) {
-      toasts.value[index] = {
-        ...toasts.value[index] as Toast,
-        open: false
+    for (let i = queue.length - 1; i >= 0; i--) {
+      if (queue[i]!.id === id) {
+        queue.splice(i, 1)
       }
     }
 
+    if (!existing || pendingRemovals.has(toRaw(existing))) {
+      return
+    }
+
+    const removed = { ...existing, open: false }
+    pendingRemovals.add(removed)
+    toasts.value[index] = removed
+
     setTimeout(() => {
-      toasts.value = toasts.value.filter((t: Toast) => t.id !== id)
-    }, 200)
+      pendingRemovals.delete(removed)
+      // A duplicate can replace the closing toast without reopening it or starting a new exit timer.
+      const i = toasts.value.findIndex(t => toRaw(t) === removed || (t.id === id && !t.open && !pendingRemovals.has(toRaw(t))))
+      if (i !== -1) {
+        toasts.value = [...toasts.value.slice(0, i), ...toasts.value.slice(i + 1)]
+      }
+    }, ANIMATION_DURATION)
   }
 
   function clear() {
+    queue.length = 0
     toasts.value = []
   }
 

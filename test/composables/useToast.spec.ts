@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { defineComponent, h, provide, ref } from 'vue'
+import { defineComponent, h, nextTick, provide, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import Toaster from '../../src/runtime/components/Toaster.vue'
 import { useToast, toastMaxInjectionKey } from '../../src/runtime/composables/useToast'
 import type { Toast } from '../../src/runtime/composables/useToast'
 
@@ -223,6 +224,201 @@ describe('useToast', () => {
 
       expect(() => toast.remove('missing')).not.toThrow()
       expect(toast.toasts.value).toHaveLength(1)
+    })
+
+    it('keeps a reopened toast visible in the mounted Toaster after the exit delay', async () => {
+      const other = useToast()
+      const wrapper = await mountSuspended(Toaster, { props: { portal: false, duration: 2 ** 31 - 1 } })
+
+      try {
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+        toast.add({ id: 'save', title: 'Saving' })
+        await vi.waitFor(() => expect(wrapper.find('[data-slot="base"]').exists()).toBe(true), { timeout: 4000 })
+
+        other.remove('save')
+        await vi.advanceTimersByTimeAsync(50)
+        toast.add({ id: 'save', title: 'Saved' })
+        await vi.advanceTimersByTimeAsync(250)
+
+        const base = wrapper.get('[data-slot="base"]')
+        expect(base.attributes('data-state')).toBe('open')
+        expect(base.text()).toContain('Saved')
+      } finally {
+        wrapper.unmount()
+        vi.clearAllTimers()
+        vi.useRealTimers()
+      }
+    })
+  })
+
+  describe('pending removals', () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it.each(['add', 'update'])('keeps a toast reopened by %s from another instance', async (method) => {
+      const other = useToast()
+      toast.add({ id: 'save', title: 'Saving' })
+      await nextTick()
+
+      toast.remove('save')
+      if (method === 'add') {
+        other.add({ id: 'save', title: 'Saved' })
+      } else {
+        other.update('save', { title: 'Saved' })
+      }
+      await nextTick()
+
+      const current = toast.toasts.value
+      vi.advanceTimersByTime(200)
+      expect(toast.toasts.value).toMatchObject([{ id: 'save', title: 'Saved', open: true }])
+      expect(toast.toasts.value).toBe(current)
+    })
+
+    it('removes a toast that stays closed when merged during the exit delay', async () => {
+      toast.add({ id: 'x' })
+      await nextTick()
+
+      toast.remove('x')
+      vi.advanceTimersByTime(100)
+      toast.add({ id: 'x', open: false, title: 'X2' })
+      expect(toast.toasts.value).toMatchObject([{ id: 'x', title: 'X2', open: false }])
+
+      vi.advanceTimersByTime(100)
+      expect(toast.toasts.value).toHaveLength(0)
+    })
+
+    it('keeps a toast added with the same id after clearing', async () => {
+      toast.add({ id: 'save' })
+      await nextTick()
+
+      toast.remove('save')
+      toast.clear()
+      toast.add({ id: 'save', title: 'New' })
+      await nextTick()
+
+      vi.advanceTimersByTime(200)
+      expect(toast.toasts.value).toMatchObject([{ id: 'save', title: 'New', open: true }])
+    })
+
+    it('gives a reopened toast the full exit delay when closed again', async () => {
+      toast.add({ id: 'save' })
+      await nextTick()
+
+      toast.remove('save')
+      vi.advanceTimersByTime(100)
+      toast.add({ id: 'save' })
+      toast.remove('save')
+
+      vi.advanceTimersByTime(199)
+      expect(toast.toasts.value).toMatchObject([{ id: 'save', open: false }])
+      vi.advanceTimersByTime(1)
+      expect(toast.toasts.value).toHaveLength(0)
+    })
+
+    it('shares the original exit timer across repeated removals from different instances', async () => {
+      const other = useToast()
+      toast.add({ id: 'save' })
+      await nextTick()
+
+      toast.remove('save')
+      vi.advanceTimersByTime(100)
+      other.remove('save')
+
+      expect(vi.getTimerCount()).toBe(1)
+      vi.advanceTimersByTime(100)
+      expect(toast.toasts.value).toHaveLength(0)
+    })
+
+    it('removes a toast added with open set to false', async () => {
+      toast.add({ id: 'closed', open: false })
+      await nextTick()
+      expect(toast.toasts.value).toMatchObject([{ id: 'closed', open: false }])
+
+      toast.remove('closed')
+      vi.advanceTimersByTime(200)
+      expect(toast.toasts.value).toHaveLength(0)
+    })
+
+    it('does not schedule removal for an id added later', async () => {
+      toast.remove('missing')
+      toast.add({ id: 'missing' })
+      await nextTick()
+
+      expect(vi.getTimerCount()).toBe(0)
+      vi.advanceTimersByTime(200)
+      expect(toast.toasts.value).toMatchObject([{ id: 'missing', open: true }])
+    })
+
+    it('drops queued duplicates when removing a displayed toast', async () => {
+      toast.add({ id: 'a', title: 'First' })
+      toast.add({ id: 'a', title: 'Second' })
+      await nextTick()
+
+      toast.remove('a')
+      await nextTick()
+
+      expect(toast.toasts.value).toMatchObject([{ id: 'a', title: 'First', open: false }])
+      vi.advanceTimersByTime(200)
+      expect(toast.toasts.value).toHaveLength(0)
+    })
+  })
+
+  describe('queue', () => {
+    it('clears toasts before they are displayed', async () => {
+      toast.add({ id: 'a' })
+      toast.clear()
+      await nextTick()
+
+      expect(toast.toasts.value).toHaveLength(0)
+    })
+
+    it('shows a toast added in the same tick after clearing the queue', async () => {
+      toast.add({ id: 'a' })
+      toast.clear()
+      toast.add({ id: 'b' })
+      await nextTick()
+
+      expect(toast.toasts.value).toMatchObject([{ id: 'b' }])
+    })
+
+    it('removes all queued toasts with the given id', async () => {
+      toast.add({ id: 'a' })
+      toast.add({ id: 'a' })
+      toast.add({ id: 'b' })
+      toast.remove('a')
+      await nextTick()
+
+      expect(toast.toasts.value).toMatchObject([{ id: 'b' }])
+    })
+
+    it('preserves an update to a displayed toast when a queued duplicate is merged', async () => {
+      toast.add({ id: 'a', title: 'First' })
+      toast.add({ id: 'a', title: 'Second' })
+      await nextTick()
+      expect(toast.toasts.value).toMatchObject([{ id: 'a', title: 'First' }])
+
+      toast.update('a', { title: 'Saved' })
+      expect(toast.toasts.value[0]!.title).toBe('Saved')
+      await nextTick()
+
+      expect(toast.toasts.value).toMatchObject([{ id: 'a', title: 'Saved' }])
+    })
+
+    it('updates the last queued toast with the given id before display', async () => {
+      toast.add({ id: 'save', title: 'First' })
+      toast.add({ id: 'save', title: 'Saving', description: 'File', duration: 0, open: false })
+      toast.update('save', { title: 'Saved' })
+
+      await nextTick()
+      expect(toast.toasts.value).toMatchObject([{ id: 'save', title: 'First' }])
+      await nextTick()
+
+      expect(toast.toasts.value).toMatchObject([{ id: 'save', title: 'Saved', description: 'File', duration: undefined, open: true }])
     })
   })
 
