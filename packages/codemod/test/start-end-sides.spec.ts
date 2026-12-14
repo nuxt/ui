@@ -1,0 +1,276 @@
+import { describe, expect, it } from 'vitest'
+import { migrate } from '../src'
+
+const run = (code: string, filename = 'app.vue', prefix?: string) => migrate(code, filename, { sections: ['start-and-end-sides'], prefix })
+
+describe('start-and-end-sides', () => {
+  it('maps side and position props', () => {
+    const { code, reports } = run(`<template>
+  <USlideover side="left" />
+  <UChip position="bottom-left" inset />
+  <UHeader toggle-side="right" />
+  <UDashboardSidebar side="right" :toggleSide="'left'" />
+  <UToaster position="top-right" />
+  <USlideover side="top" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <USlideover side="start" />
+  <UChip position="bottom-start" inset />
+  <UHeader toggle-side="end" />
+  <UDashboardSidebar side="end" :toggleSide="'start'" />
+  <UToaster position="top-end" />
+  <USlideover side="top" />
+</template>
+`)
+    expect(reports).toEqual([])
+  })
+
+  it('renames the Drawer `direction` prop to `side`', () => {
+    const { code } = run(`<template>
+  <UDrawer direction="left" />
+  <UDrawer direction="top" />
+  <UDrawer :direction="isMobile ? 'bottom' : 'right'" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UDrawer side="start" />
+  <UDrawer side="top" />
+  <UDrawer :side="isMobile ? 'bottom' : 'end'" />
+</template>
+`)
+  })
+
+  it('maps sides in object props', () => {
+    const { code } = run(`<template>
+  <UApp :toaster="{ position: 'top-right', duration: 3000 }">
+    <UChatMessages :user="{ side: 'left' }" :assistant="{ side: 'right', variant: 'soft' }" />
+  </UApp>
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UApp :toaster="{ position: 'top-end', duration: 3000 }">
+    <UChatMessages :user="{ side: 'start' }" :assistant="{ side: 'end', variant: 'soft' }" />
+  </UApp>
+</template>
+`)
+  })
+
+  it('renames `left` and `right` slots and `ui` keys', () => {
+    const { code } = run(`<template>
+  <UHeader :ui="{ left: 'gap-2', right: 'gap-1' }">
+    <template #left>
+      <AppLogo />
+    </template>
+
+    <template v-slot:right>
+      <UColorModeButton />
+    </template>
+  </UHeader>
+
+  <UPage>
+    <template #left>
+      <USplitter>
+        <template #left />
+      </USplitter>
+    </template>
+  </UPage>
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UHeader :ui="{ start: 'gap-2', end: 'gap-1' }">
+    <template #start>
+      <AppLogo />
+    </template>
+
+    <template v-slot:end>
+      <UColorModeButton />
+    </template>
+  </UHeader>
+
+  <UPage>
+    <template #start>
+      <USplitter>
+        <template #left />
+      </USplitter>
+    </template>
+  </UPage>
+</template>
+`)
+  })
+
+  it('leaves Reka UI sides and other components alone', () => {
+    const input = `<template>
+  <UTooltip :content="{ side: 'right' }" />
+  <UPopover :content="{ side: 'left' }" />
+  <MySlideover side="left" />
+  <UButton class="text-left" />
+</template>
+`
+    expect(run(input).code).toBe(input)
+  })
+
+  it('follows the component prefix', () => {
+    const { code } = run(`<template>
+  <NuxtSlideover side="left" />
+  <nuxt-chip position="top-left" />
+  <USlideover side="left" />
+</template>
+`, 'app.vue', 'Nuxt')
+    expect(code).toBe(`<template>
+  <NuxtSlideover side="start" />
+  <nuxt-chip position="top-start" />
+  <USlideover side="left" />
+</template>
+`)
+  })
+
+  it('maps `<UTheme>` props and ui', () => {
+    const { code } = run(`<template>
+  <UTheme :props="{ slideover: { side: 'left' }, drawer: { direction: 'right' } }" :ui="{ header: { right: 'gap-4' } }">
+    <slot />
+  </UTheme>
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UTheme :props="{ slideover: { side: 'start' }, drawer: { side: 'end' } }" :ui="{ header: { end: 'gap-4' } }">
+    <slot />
+  </UTheme>
+</template>
+`)
+  })
+
+  it('reports values it can\'t read', () => {
+    const { code, reports } = run(`<template>
+  <USlideover :side="sidebarSide" />
+  <UHeader :ui="headerUi" />
+  <UApp :toaster="toaster" />
+</template>
+
+<style scoped>
+.panel[data-side=left] { inset-inline-start: 0 }
+</style>
+`)
+    expect(code).toContain(':side="sidebarSide"')
+    expect(reports.map(report => [report.lineStart, report.message])).toEqual([
+      [2, expect.stringContaining('`side` on USlideover')],
+      [3, expect.stringContaining('`ui` on UHeader')],
+      [4, expect.stringContaining('`toaster` on UApp')],
+      [8, expect.stringContaining('`.panel[data-side=left]`')]
+    ])
+  })
+
+  it('migrates app config', () => {
+    const { code } = run(`export default defineAppConfig({
+  ui: {
+    // Sidebar on the right
+    header: {
+      slots: {
+        left: 'gap-2',
+        right: "gap-1"
+      },
+      variants: {
+        toggleSide: {
+          left: { toggle: 'ms-0' }
+        }
+      }
+    },
+    drawer: {
+      defaultVariants: {
+        direction: 'right'
+      }
+    },
+    chip: {
+      variants: {
+        position: {
+          'top-right': { base: 'top-1' }
+        }
+      },
+      compoundVariants: [{ position: ['top-left', 'bottom-left'], class: 'ms-1' }]
+    },
+    page: {
+      compoundVariants: [{ left: true, right: false, class: { center: 'lg:col-span-8' } }]
+    },
+    contentSurround: {
+      variants: {
+        direction: {
+          left: { link: 'text-start' },
+          right: { link: 'text-end' }
+        }
+      }
+    },
+    button: {
+      slots: {
+        base: 'text-left'
+      }
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toBe(`export default defineAppConfig({
+  ui: {
+    // Sidebar on the right
+    header: {
+      slots: {
+        start: 'gap-2',
+        end: "gap-1"
+      },
+      variants: {
+        toggleSide: {
+          start: { toggle: 'ms-0' }
+        }
+      }
+    },
+    drawer: {
+      defaultVariants: {
+        side: 'end'
+      }
+    },
+    chip: {
+      variants: {
+        position: {
+          'top-end': { base: 'top-1' }
+        }
+      },
+      compoundVariants: [{ position: ['top-start', 'bottom-start'], class: 'ms-1' }]
+    },
+    page: {
+      compoundVariants: [{ start: true, end: false, class: { center: 'lg:col-span-8' } }]
+    },
+    contentSurround: {
+      variants: {
+        direction: {
+          start: { link: 'text-start' },
+          end: { link: 'text-end' }
+        }
+      }
+    },
+    button: {
+      slots: {
+        base: 'text-left'
+      }
+    }
+  }
+})
+`)
+  })
+
+  it('migrates the Vue plugin `ui` option', () => {
+    const { code } = run(`import ui from '@nuxt/ui/vue-plugin'
+
+app.use(ui, {
+  ui: {
+    slideover: { defaultVariants: { side: 'left' } }
+  }
+})
+`, 'main.ts')
+    expect(code).toContain(`slideover: { defaultVariants: { side: 'start' } }`)
+  })
+
+  it('reports CSS selectors on the old sides', () => {
+    const { reports } = run(`[data-slot=left] { flex: 1 }
+[data-side="right"] .toast { right: 0 }
+`, 'main.css')
+    expect(reports.map(report => report.lineStart)).toEqual([1, 2])
+  })
+})

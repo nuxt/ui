@@ -94,6 +94,16 @@ export default defineConfig({
             }
           }
         ]
+      },
+      {
+        extends: true,
+        test: {
+          name: 'codemod',
+          environment: 'node',
+          dir: './packages/codemod/test',
+          include: ['**/*.spec.ts'],
+          benchmark: { include: [] }
+        }
       }
     ]
   }

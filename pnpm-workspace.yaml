@@ -1,6 +1,7 @@
 packages:
   - ./
   - cli
+  - packages/*
   - docs
   - playgrounds/nuxt
   - playgrounds/vue
@@ -72,6 +73,7 @@ catalog:
   "@tiptap/starter-kit": ^3.33.0
   "@tiptap/suggestion": ^3.33.0
   "@tiptap/vue-3": ^3.33.0
+  "@types/node": ^25.9.0
   "@types/sortablejs": ^1.15.9
   "@unhead/vue": ^3.5.4
   "@vercel/analytics": ^2.0.1
@@ -138,6 +140,7 @@ catalog:
   vue: ^3.5.46
   vue-component-meta: ^3.3.14
   vue-component-type-helpers: ^3.3.14
+  vue-metamorph: ^4.1.0
   vue-router: ^5.5.3
   vue-tsc: ^3.3.11
   yup: ^1.7.1
