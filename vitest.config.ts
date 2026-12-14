@@ -47,7 +47,7 @@ export default defineConfig({
           name: 'vue',
           environment: 'happy-dom',
           dir: './test',
-          include: ['components/**.spec.ts', 'composables/**.spec.ts', 'utils/**/**.spec.ts', 'locale.spec.ts'],
+          include: ['components/**.spec.ts', 'composables/**.spec.ts', 'utils/**/**.spec.ts', 'locale.spec.ts', 'codemod/**.spec.ts'],
           benchmark: { include: ['bench/**/*.bench.ts'] },
           setupFiles: ['./test/utils/setup.ts']
         },
@@ -94,16 +94,6 @@ export default defineConfig({
             }
           }
         ]
-      },
-      {
-        extends: true,
-        test: {
-          name: 'codemod',
-          environment: 'node',
-          dir: './codemod/test',
-          include: ['**/*.spec.ts'],
-          benchmark: { include: [] }
-        }
       }
     ]
   }
