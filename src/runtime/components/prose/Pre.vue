@@ -37,7 +37,7 @@ import { computed, useTemplateRef } from 'vue'
 import { useClipboard } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { omitObjectAttrs } from '../../utils'
+import { omitObjectAttrs, pick } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UButton from '../Button.vue'
@@ -84,7 +84,7 @@ function copyCode() {
       variant="outline"
       size="sm"
       :aria-label="t('prose.pre.copy')"
-      v-bind="(typeof props.copy === 'object' ? props.copy : {})"
+      v-bind="(typeof props.copy === 'object' ? pick(props.copy, ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui']) : {})"
       :class="ui.copy({ class: props.ui?.copy })"
       @click="copyCode"
     />

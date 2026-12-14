@@ -55,6 +55,17 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
     })
   })
 
+  it.each([
+    ['A `to`', '[b](/docs){to="javascript:void(0)"}'],
+    ['Card `to`', '::card{title="b" to="javascript:void(0)"}\n::'],
+    ['Callout `to`', '::callout{to="javascript:void(0)"}\nb\n::'],
+    ['Pre `copy`', `::pre{:copy='{"to":"javascript:void(0)","innerHTML":"<b>1337</b>"}'}\nb\n::`]
+  ])('does not render a script link from %s', async (_, markdown) => {
+    const wrapper = await render(markdown)
+    expect(wrapper.html()).toContain('b')
+    expect(wrapper.html()).not.toMatch(/javascript:|1337/)
+  })
+
   it('keeps the open items of an accordion', async () => {
     const wrapper = await render(`::accordion\n---\ndefaultValue:\n  - '1'\n---\n:::accordion-item{label="a"}\nb\n:::\n:::accordion-item{label="c"}\nd\n:::\n::`)
     expect(wrapper.findAll('[data-slot="accordion-item"]').map(item => item.attributes('data-state'))).toEqual(['closed', 'open'])

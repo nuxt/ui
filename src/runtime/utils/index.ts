@@ -269,6 +269,16 @@ export function isUnsafeComponent(value: unknown): boolean {
     || (Array.isArray(component.mixins) && component.mixins.some(isUnsafeComponent))
 }
 
+/**
+ * Whether a link runs script when followed (`javascript:`, `vbscript:`, `data:`), once the
+ * whitespace and control characters browsers ignore in a URL are stripped.
+ * MDC only checks `href` and `src`, so a `to` bound from markdown reaches here unchecked.
+ */
+export function isUnsafeLink(value: unknown): boolean {
+  // eslint-disable-next-line no-control-regex
+  return typeof value === 'string' && /^(?:javascript|vbscript|data):/i.test(value.replace(/[\u0000-\u0020\u007F]/g, ''))
+}
+
 // Elements that run or load code from their content or attributes (`srcdoc`, `data`, …)
 const UNSAFE_TAGS = new Set(['script', 'style', 'iframe', 'frame', 'frameset', 'object', 'embed', 'applet', 'base', 'link', 'meta', 'noscript'])
 

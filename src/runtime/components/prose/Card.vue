@@ -31,7 +31,7 @@ export interface ProseCardSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { omitObjectAttrs } from '../../utils'
+import { isUnsafeLink, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
 import UIcon from '../Icon.vue'
@@ -47,24 +47,27 @@ const appConfig = useThemeConfig() as ProseCard['AppConfig']
 const overrides = useComponentOverrides((ui: ProseCard['AppConfig']['ui']) => ui.prose?.card)
 
 // eslint-disable-next-line vue/no-dupe-keys
+const to = computed(() => isUnsafeLink(props.to) ? undefined : props.to)
+
+// eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   color: props.color,
-  to: !!props.to,
+  to: !!to.value,
   title: !!props.title
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const target = computed(() => props.target || (!!props.to && typeof props.to === 'string' && props.to.startsWith('http') ? '_blank' : undefined))
+const target = computed(() => props.target || (!!to.value && typeof to.value === 'string' && to.value.startsWith('http') ? '_blank' : undefined))
 
 const ariaLabel = computed(() => (props.title || 'Card link').trim())
 </script>
 
 <template>
-  <div v-bind="!props.to ? omitObjectAttrs($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
     <ULink
-      v-if="props.to"
+      v-if="to"
       :aria-label="ariaLabel"
-      v-bind="{ to: props.to, target, ...omitObjectAttrs($attrs) }"
+      v-bind="{ to, target, ...omitObjectAttrs($attrs) }"
       class="focus:outline-none"
       raw
     >
@@ -72,7 +75,7 @@ const ariaLabel = computed(() => (props.title || 'Card link').trim())
     </ULink>
 
     <UIcon v-if="props.icon" :name="props.icon" :class="ui.icon({ class: props.ui?.icon })" />
-    <UIcon v-if="!!props.to && target === '_blank'" :name="appConfig.ui.icons.external" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
+    <UIcon v-if="!!to && target === '_blank'" :name="appConfig.ui.icons.external" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
 
     <p v-if="props.title || !!slots.title" :class="ui.title({ class: props.ui?.title })">
       <slot name="title" mdc-unwrap="p">
