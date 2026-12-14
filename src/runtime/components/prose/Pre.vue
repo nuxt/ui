@@ -38,6 +38,7 @@ import { computed, useTemplateRef } from 'vue'
 import { useClipboard } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UButton from '../Button.vue'
@@ -75,7 +76,7 @@ function copyCode() {
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="$attrs">
+  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="omitObjectAttrs($attrs)">
     <div v-if="props.filename && !props.hideHeader" :class="ui.header({ class: props.ui?.header })">
       <UCodeIcon :icon="props.icon" :filename="props.filename" :class="ui.icon({ class: props.ui?.icon })" />
 

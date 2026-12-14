@@ -31,7 +31,7 @@ export interface ProseCardSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { isUnsafeLink } from '../../utils'
+import { isUnsafeLink, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
 import UIcon from '../Icon.vue'
@@ -63,11 +63,11 @@ const ariaLabel = computed(() => (props.title || 'Card link').trim())
 </script>
 
 <template>
-  <div v-bind="!to ? $attrs : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
     <ULink
       v-if="to"
       :aria-label="ariaLabel"
-      v-bind="{ to, target, ...$attrs }"
+      v-bind="{ to, target, ...omitObjectAttrs($attrs) }"
       class="focus:outline-none"
       raw
     >

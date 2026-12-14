@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { VNode } from 'vue'
 import { kebabCase } from 'scule'
 
 const route = useRoute()
@@ -39,7 +40,7 @@ if (import.meta.server) {
   ])
 }
 
-const tree = ref<Record<string, Node>>({})
+const tree = ref<Record<string, VNode>>({})
 const activePath = ref()
 
 const scrolled = ref(false)
@@ -54,8 +55,6 @@ useNuxtApp().hooks.hookOnce('page:loading:end', () => {
 provide('tree', tree)
 provide('activePath', activePath)
 provide('scrolled', scrolled)
-
-const items = computed(() => Object.entries(tree.value).map(([key, value]) => ({ label: key, component: value })))
 </script>
 
 <template>
@@ -92,10 +91,11 @@ const items = computed(() => Object.entries(tree.value).map(([key, value]) => ({
               v-if="activePath"
               :model-value="activePath"
               class="lg:h-full my-0 rounded-none border-y-0 border-r-0 border-default"
-              :items="items"
               expand-all
               :ui="{ list: 'border-default', content: '[&>div>pre]:bg-tint/50 [&>div>pre]:border-default [&>div>pre]:rounded-none' }"
-            />
+            >
+              <component :is="component" v-for="(component, label) in tree" :key="label" />
+            </ProseCodeTree>
             <div v-else class="size-full border-l border-default flex items-center justify-center">
               <UIcon :name="appConfig.ui.icons.arrowDown" class="size-12 text-faint animate-bounce" />
             </div>

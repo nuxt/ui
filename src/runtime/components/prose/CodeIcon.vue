@@ -17,6 +17,9 @@ import { computed } from 'vue'
 import { defu } from 'defu'
 import UIcon from '../Icon.vue'
 import { useThemeConfig } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
+
+defineOptions({ inheritAttrs: false })
 
 const props = defineProps<ProseCodeIconProps>()
 
@@ -43,5 +46,5 @@ const icon = computed(() => {
 </script>
 
 <template>
-  <UIcon v-if="icon" :name="icon" />
+  <UIcon v-if="icon" :name="icon" v-bind="omitObjectAttrs($attrs)" />
 </template>

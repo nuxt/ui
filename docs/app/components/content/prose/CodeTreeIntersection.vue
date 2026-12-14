@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { VNode } from 'vue'
+
 const props = defineProps<{
   /**
    * Add files to the tree immediately on mount instead of waiting for intersection.
@@ -11,7 +13,7 @@ const slots = defineSlots()
 
 const target = useTemplateRef('target')
 
-const tree = inject<Ref<Record<string, Node>>>('tree', ref({}))
+const tree = inject<Ref<Record<string, VNode>>>('tree', ref({}))
 const activePath = inject<Ref<string>>('activePath', ref(''))
 const scrolled = inject<Ref<boolean>>('scrolled', ref(true))
 
