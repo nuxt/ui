@@ -206,16 +206,17 @@ if (await instance) { /* confirmed */ }
 
 ```ts
 defineShortcuts({
-  meta_k: () => openSearch(),
-  escape: () => close(),
-  meta_enter: {
+  'mod+k': () => openSearch(),
+  'escape': () => close(),
+  'g then d': () => navigateTo('/dashboard'),
+  'mod+enter': {
     handler: () => submit(),
-    whenever: [isFormValid]
+    when: () => isFormValid.value
   }
 })
 ```
 
-Keys: `meta` (Cmd/Ctrl), `ctrl`, `alt`, `shift`. Separator: `_`.
+Keys: `mod` (Cmd on Apple, Ctrl elsewhere), `ctrl`, `meta`, `alt`, `shift`, joined with `+`. A space separates several keys for one action, `then` joins the steps of a sequence. Plain keys wait while a text field has focus (`allowInInput: true` to run there), and page shortcuts pause while a modal is open.
 
 ### Shortcuts on items
 

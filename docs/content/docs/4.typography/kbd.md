@@ -14,12 +14,12 @@ links:
 Use the `kbd` component to display a [Kbd](/docs/components/kbd) in your content.
 
 ::code-preview{class="[&>div]:*:my-0"}
-:kbd{value="meta"} :kbd{value="K"}
+:kbd{value="mod"} :kbd{value="K"}
 
 #code
 
 ```mdc
-:kbd{value="meta"} :kbd{value="K"}
+:kbd{value="mod"} :kbd{value="K"}
 ```
 
 ::

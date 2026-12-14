@@ -64,7 +64,7 @@ const items = [
           <USeparator orientation="vertical" class="h-4" />
           <UButton color="neutral" variant="ghost" label="Actions" class="text-faint" size="xs">
             <template #trailing>
-              <UKbd size="sm" value="meta" />
+              <UKbd size="sm" value="mod" />
               <UKbd size="sm" value="k" />
             </template>
           </UButton>

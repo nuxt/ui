@@ -23,7 +23,7 @@ watch(chatOpen, (value) => {
 const { open: searchOpen } = useContentSearch()
 
 defineShortcuts({
-  meta_i: {
+  'mod+i': {
     handler: () => {
       if (searchOpen.value) {
         searchOpen.value = false
@@ -31,8 +31,7 @@ defineShortcuts({
       } else {
         chatOpen.value = !chatOpen.value
       }
-    },
-    usingInput: true
+    }
   }
 })
 

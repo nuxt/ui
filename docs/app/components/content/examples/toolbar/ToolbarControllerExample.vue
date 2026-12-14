@@ -18,7 +18,7 @@ const items: ToolbarItem[] = [{
 const toolbar = useTemplateRef('toolbar')
 
 defineShortcuts({
-  alt_f10: () => toolbar.value?.controller.focus()
+  'alt+f10': () => toolbar.value?.controller.focus()
 })
 </script>
 

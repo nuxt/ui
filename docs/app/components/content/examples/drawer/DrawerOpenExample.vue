@@ -10,7 +10,7 @@ const shortcuts = [{
   keys: ['O']
 }, {
   label: 'Search',
-  keys: ['meta', 'K']
+  keys: ['mod', 'K']
 }, {
   label: 'Close',
   keys: ['escape']

@@ -15,7 +15,7 @@ describe('Tooltip', () => {
     // Props
     ['with text', { props }],
     ['with arrow', { props: { ...props, arrow: true } }],
-    ['with kbds', { props: { ...props, kbds: ['meta', 'K'] } }],
+    ['with kbds', { props: { ...props, kbds: ['mod', 'K'] } }],
     ['with class', { props: { ...props, class: 'text-sm' } }],
     ['with ui', { props: { ...props, ui: { content: 'text-sm' } } }],
     // Slots
@@ -25,7 +25,7 @@ describe('Tooltip', () => {
 
   it('labels the trigger with the text and gives it the kbds as shortcut', async () => {
     const wrapper = await mountSuspended(Tooltip, {
-      props: { ...props, kbds: ['meta', 'K'] },
+      props: { ...props, kbds: ['mod', 'K'] },
       slots: { default: () => h('button', { type: 'button' }) }
     })
 
@@ -81,7 +81,7 @@ describe('Tooltip', () => {
       props: {
         ...props,
         arrow: true,
-        kbds: ['meta', 'K']
+        kbds: ['mod', 'K']
       },
       slots: { default: () => h('button', { type: 'button' }) }
     })

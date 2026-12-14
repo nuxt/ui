@@ -56,8 +56,8 @@ function newChat() {
 }
 
 const menuItems = computed<NavigationMenuItem<{ kbds?: string[] }>[]>(() => [
-  { label: 'New chat', icon: appConfig.ui.icons.plus, kbds: ['meta', 'o'], onSelect: () => newChat() },
-  { label: 'Search', icon: appConfig.ui.icons.search, kbds: ['meta', 'k'] }
+  { label: 'New chat', icon: appConfig.ui.icons.plus, kbds: ['mod', 'o'], onSelect: () => newChat() },
+  { label: 'Search', icon: appConfig.ui.icons.search, kbds: ['mod', 'k'] }
 ])
 
 // The per-chat menu, on the sidebar rows and behind the navbar title.

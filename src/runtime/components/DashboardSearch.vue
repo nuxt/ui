@@ -24,8 +24,8 @@ export interface DashboardSearchProps<T extends readonly CommandItem<any>[] = Co
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
-   * Keyboard shortcut to open the search (used by [`defineShortcuts`](https://ui.nuxt.com/docs/composables/define-shortcuts))
-   * @defaultValue 'meta_k'
+   * Keyboard shortcut to open the search, like `mod+k`, where `mod` is Command on Apple platforms and Control elsewhere (used by [`defineShortcuts`](https://ui.nuxt.com/docs/composables/define-shortcuts))
+   * @defaultValue 'mod+k'
    */
   shortcut?: string
   /**
@@ -55,7 +55,7 @@ import { omit, transformUI } from '../utils'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<DashboardSearchProps>(), {
-  shortcut: 'meta_k',
+  shortcut: 'mod+k',
   colorMode: true,
   close: true,
   fullscreen: false
@@ -123,12 +123,14 @@ function onAction(...args: Parameters<NonNullable<DashboardSearchProps['onAction
   return result
 }
 
-defineShortcuts({
+// A page shortcut, so it pauses while a modal is open, the search included: Escape closes it
+defineShortcuts(() => ({
   [props.shortcut]: {
-    usingInput: true,
-    handler: () => open.value = !open.value
+    allowInInput: true,
+    description: t('dashboardSearchButton.label'),
+    handler: () => open.value = true
   }
-})
+}))
 
 defineExpose({
   commandRef

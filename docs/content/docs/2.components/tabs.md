@@ -422,7 +422,7 @@ You can control the selected tab by a URL query parameter, using `route.query.ta
 
 ### With links
 
-Give the items a `to` or `href` property to render the tabs as links. They keep their tab role, and modified clicks such as :kbd{value="meta"} + click keep their browser behavior. Derive the selected value from the route, the navigation updates it.
+Give the items a `to` or `href` property to render the tabs as links. They keep their tab role, and modified clicks such as :kbd{value="mod"} + click keep their browser behavior. Derive the selected value from the route, the navigation updates it.
 
 :component-example{name="tabs-links-example"}
 

@@ -416,7 +416,7 @@ slots:
 ::
 
 ::note
-In `mod+i`, `mod` is :kbd{value="meta"} on Apple platforms and :kbd{value="ctrl"} elsewhere. The trigger gets `aria-keyshortcuts`.
+In `mod+i`, `mod` is :kbd{value="command"} on Apple platforms and Ctrl elsewhere. The trigger gets `aria-keyshortcuts`.
 ::
 
 ## Examples

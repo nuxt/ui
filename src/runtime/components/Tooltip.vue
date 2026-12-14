@@ -118,7 +118,7 @@ function onOpenChange(open: boolean, details: ChangeDetails<TooltipOpenChangeRea
 // The `kbds` as UI SDK's `shortcut`, which gives the trigger its `aria-keyshortcuts`. The kbds stay ours to display.
 const kbdsShortcut = computed(() => {
   const keys = (props.kbds ?? []).map(kbd => typeof kbd === 'object' ? kbd.value : kbd)
-  return keys.length && keys.every(key => typeof key === 'string') ? keys.map(key => key === 'meta' ? 'mod' : key!.toLowerCase()).join('+') : undefined
+  return keys.length && keys.every(key => typeof key === 'string') ? keys.map(key => key!.toLowerCase()).join('+') : undefined
 })
 
 // eslint-disable-next-line vue/no-dupe-keys

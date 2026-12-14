@@ -6,6 +6,8 @@ exports[`Kbd > renders with class correctly 1`] = `"<kbd data-slot="kbd" class="
 
 exports[`Kbd > renders with default slot correctly 1`] = `"<kbd data-slot="kbd" class="inline-flex items-center justify-center px-1 rounded-sm font-medium font-sans uppercase [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default h-5 min-w-5 text-[0.6875rem]">Default slot</kbd>"`;
 
+exports[`Kbd > renders with meta value correctly 1`] = `"<kbd data-slot="kbd" class="inline-flex items-center justify-center px-1 rounded-sm font-medium font-sans uppercase [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default h-5 min-w-5 text-[0.6875rem]"><span class="hidden in-[.ui-macos]:inline">⌘</span><span class="in-[.ui-macos]:hidden">Meta</span></kbd>"`;
+
 exports[`Kbd > renders with neutral variant outline correctly 1`] = `"<kbd data-slot="kbd" class="inline-flex items-center justify-center px-1 rounded-sm font-medium font-sans uppercase [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default h-5 min-w-5 text-[0.6875rem]">K</kbd>"`;
 
 exports[`Kbd > renders with neutral variant soft correctly 1`] = `"<kbd data-slot="kbd" class="inline-flex items-center justify-center px-1 rounded-sm font-medium font-sans uppercase [--ui-accent:var(--ui-neutral)] text-accent-default bg-accent-soft h-5 min-w-5 text-[0.6875rem]">K</kbd>"`;

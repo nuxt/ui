@@ -45,7 +45,7 @@ export interface ContentSearchButtonProps extends Omit<ButtonProps, LinkPropsKey
   /**
    * The keyboard keys to display in the button.
    * `{ variant: 'subtle' }`{lang="ts-type"}
-   * @defaultValue ['meta', 'k']
+   * @defaultValue ['mod', 'k']
    */
   kbds?: KbdProps['value'][] | KbdProps[]
   ui?: ContentSearchButton['slots'] & ButtonProps['ui']
@@ -75,7 +75,7 @@ const _props = withDefaults(defineProps<ContentSearchButtonProps>(), {
   color: 'neutral',
   collapsed: true,
   tooltip: false,
-  kbds: () => ['meta', 'k']
+  kbds: () => ['mod', 'k']
 })
 const slots = defineSlots<ButtonSlots>()
 

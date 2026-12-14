@@ -375,9 +375,9 @@ function onPagesChange(pages: string[], details: ChangeDetails<CommandPagesChang
   }
 }
 
-// UI SDK's `mod+shift+n` as the keys `UKbd` draws. Its `mod` is our `meta`.
+// UI SDK's `mod+shift+n` as the keys `UKbd` draws, which takes the same names.
 function kbds(shortcut: string) {
-  return shortcut.split('+').map(key => key === 'mod' ? 'meta' : key)
+  return shortcut.split('+')
 }
 
 // `aria-*` and `data-*` set on a command go to its row. A link gets them through `pickLinkProps`.

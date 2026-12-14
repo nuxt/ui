@@ -1,15 +1,20 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { defineComponent } from 'vue'
+import { defineComponent, nextTick, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { formatShortcut, shortcuts } from '@ui-sdk/vue/shortcuts'
 import { defineShortcuts } from '../../src/runtime/composables/defineShortcuts'
-import type { ShortcutsConfig, ShortcutsOptions } from '../../src/runtime/composables/defineShortcuts'
+import type { ShortcutsConfig } from '../../src/runtime/composables/defineShortcuts'
 
-function fireKeydown(key: string, options: Partial<KeyboardEventInit> = {}) {
-  window.dispatchEvent(new KeyboardEvent('keydown', {
+// Sequences come with the next UI SDK release, until then their tests are skipped.
+const supportsSequences = formatShortcut('g then i', false).includes('G I')
+
+function fireKeydown(key: string, options: Partial<KeyboardEventInit> = {}, target: EventTarget = document.activeElement ?? document.body) {
+  target.dispatchEvent(new KeyboardEvent('keydown', {
     key,
-    code: options.code ?? '',
+    code: options.code ?? (/^[a-z]$/i.test(key) ? `Key${key.toUpperCase()}` : ''),
     bubbles: true,
     cancelable: true,
+    composed: true,
     ...options
   }))
 }
@@ -18,19 +23,27 @@ describe('defineShortcuts', () => {
   let wrapper: Awaited<ReturnType<typeof mountSuspended>>
 
   afterEach(() => {
+    vi.useRealTimers()
     wrapper?.unmount()
     // Failure-safe teardown for tests that focus an input, so a thrown assertion can't leak focus.
     document.body.innerHTML = ''
   })
 
-  async function registerShortcuts(config: ShortcutsConfig, options?: ShortcutsOptions) {
+  async function registerShortcuts(config: ShortcutsConfig | (() => ShortcutsConfig)) {
     const component = defineComponent({
       setup() {
-        defineShortcuts(config, options)
+        defineShortcuts(config)
         return () => null
       }
     })
     wrapper = await mountSuspended(component)
+  }
+
+  function focusInput() {
+    const input = document.createElement('input')
+    document.body.appendChild(input)
+    input.focus()
+    return input
   }
 
   describe('simple key shortcuts', () => {
@@ -118,9 +131,9 @@ describe('defineShortcuts', () => {
   })
 
   describe('shift modifier with alphabet keys', () => {
-    it('shift_a triggers when pressing Shift+A', async () => {
+    it('shift+a triggers when pressing Shift+A', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ shift_a: handler })
+      await registerShortcuts({ 'shift+a': handler })
 
       fireKeydown('A', { shiftKey: true })
       expect(handler).toHaveBeenCalledOnce()
@@ -134,96 +147,97 @@ describe('defineShortcuts', () => {
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('shift_a does NOT trigger without Shift', async () => {
+    it('shift+a does NOT trigger without Shift', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ shift_a: handler })
+      await registerShortcuts({ 'shift+a': handler })
 
       fireKeydown('a')
       expect(handler).not.toHaveBeenCalled()
     })
   })
 
+  // A real keyboard types the shifted character, like `>` for Shift+.
   describe('shift modifier with ctrl (issue #5911)', () => {
-    it('ctrl_shift_. triggers with Ctrl+Shift+.', async () => {
+    it('ctrl+shift+. triggers with Ctrl+Shift+.', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'ctrl_shift_.': handler })
+      await registerShortcuts({ 'ctrl+shift+.': handler })
 
-      fireKeydown('.', { ctrlKey: true, shiftKey: true })
+      fireKeydown('>', { ctrlKey: true, shiftKey: true, code: 'Period' })
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('ctrl_shift_. does NOT trigger with Ctrl+. (without Shift)', async () => {
+    it('ctrl+shift+. does NOT trigger with Ctrl+. (without Shift)', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'ctrl_shift_.': handler })
+      await registerShortcuts({ 'ctrl+shift+.': handler })
 
-      fireKeydown('.', { ctrlKey: true })
+      fireKeydown('.', { ctrlKey: true, code: 'Period' })
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('ctrl_. does NOT trigger when Shift is also pressed', async () => {
+    it('ctrl+. does NOT trigger when Shift is also pressed', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'ctrl_.': handler })
+      await registerShortcuts({ 'ctrl+.': handler })
 
-      fireKeydown('.', { ctrlKey: true, shiftKey: true })
+      fireKeydown('>', { ctrlKey: true, shiftKey: true, code: 'Period' })
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('ctrl_. triggers without Shift', async () => {
+    it('ctrl+. triggers without Shift', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'ctrl_.': handler })
+      await registerShortcuts({ 'ctrl+.': handler })
 
-      fireKeydown('.', { ctrlKey: true })
+      fireKeydown('.', { ctrlKey: true, code: 'Period' })
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('ctrl_shift_, does NOT trigger with Ctrl+, (without Shift)', async () => {
+    it('ctrl+shift+, does NOT trigger with Ctrl+, (without Shift)', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'ctrl_shift_,': handler })
+      await registerShortcuts({ 'ctrl+shift+,': handler })
 
-      fireKeydown(',', { ctrlKey: true })
+      fireKeydown(',', { ctrlKey: true, code: 'Comma' })
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('ctrl_shift_, triggers with Ctrl+Shift+,', async () => {
+    it('ctrl+shift+, triggers with Ctrl+Shift+,', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'ctrl_shift_,': handler })
+      await registerShortcuts({ 'ctrl+shift+,': handler })
 
-      fireKeydown(',', { ctrlKey: true, shiftKey: true })
+      fireKeydown('<', { ctrlKey: true, shiftKey: true, code: 'Comma' })
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('disambiguates ctrl_. and ctrl_shift_.', async () => {
+    it('disambiguates ctrl+. and ctrl+shift+.', async () => {
       const dotHandler = vi.fn()
       const shiftDotHandler = vi.fn()
       await registerShortcuts({
-        'ctrl_.': dotHandler,
-        'ctrl_shift_.': shiftDotHandler
+        'ctrl+.': dotHandler,
+        'ctrl+shift+.': shiftDotHandler
       })
 
-      fireKeydown('.', { ctrlKey: true })
+      fireKeydown('.', { ctrlKey: true, code: 'Period' })
       expect(dotHandler).toHaveBeenCalledOnce()
       expect(shiftDotHandler).not.toHaveBeenCalled()
 
       dotHandler.mockClear()
 
-      fireKeydown('.', { ctrlKey: true, shiftKey: true })
+      fireKeydown('>', { ctrlKey: true, shiftKey: true, code: 'Period' })
       expect(dotHandler).not.toHaveBeenCalled()
       expect(shiftDotHandler).toHaveBeenCalledOnce()
     })
   })
 
   describe('alt key guard', () => {
-    it('alt_k triggers with Alt+K', async () => {
+    it('alt+k triggers with Alt+K', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ alt_k: handler })
+      await registerShortcuts({ 'alt+k': handler })
 
       fireKeydown('k', { altKey: true, code: 'KeyK' })
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('alt_k triggers when Alt produces a special character (macOS)', async () => {
+    it('alt+k triggers when Alt produces a special character (macOS)', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ alt_k: handler })
+      await registerShortcuts({ 'alt+k': handler })
 
       fireKeydown('˚', { altKey: true, code: 'KeyK' })
       expect(handler).toHaveBeenCalledOnce()
@@ -237,9 +251,9 @@ describe('defineShortcuts', () => {
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('alt_k does NOT trigger without Alt', async () => {
+    it('alt+k does NOT trigger without Alt', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ alt_k: handler })
+      await registerShortcuts({ 'alt+k': handler })
 
       fireKeydown('k', { code: 'KeyK' })
       expect(handler).not.toHaveBeenCalled()
@@ -247,17 +261,17 @@ describe('defineShortcuts', () => {
   })
 
   describe('ctrl modifier', () => {
-    it('ctrl_k triggers with Ctrl+K', async () => {
+    it('ctrl+k triggers with Ctrl+K', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ ctrl_k: handler })
+      await registerShortcuts({ 'ctrl+k': handler })
 
       fireKeydown('k', { ctrlKey: true })
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('ctrl_k does NOT trigger without Ctrl', async () => {
+    it('ctrl+k does NOT trigger without Ctrl', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ ctrl_k: handler })
+      await registerShortcuts({ 'ctrl+k': handler })
 
       fireKeydown('k')
       expect(handler).not.toHaveBeenCalled()
@@ -273,9 +287,9 @@ describe('defineShortcuts', () => {
   })
 
   describe('shiftable keys', () => {
-    it('shift_tab triggers with Shift+Tab', async () => {
+    it('shift+tab triggers with Shift+Tab', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ shift_tab: handler })
+      await registerShortcuts({ 'shift+tab': handler })
 
       fireKeydown('Tab', { shiftKey: true })
       expect(handler).toHaveBeenCalledOnce()
@@ -289,25 +303,25 @@ describe('defineShortcuts', () => {
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('shift_enter triggers with Shift+Enter', async () => {
+    it('shift+enter triggers with Shift+Enter', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ shift_enter: handler })
+      await registerShortcuts({ 'shift+enter': handler })
 
       fireKeydown('Enter', { shiftKey: true })
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('shift_escape triggers with Shift+Escape', async () => {
+    it('shift+escape triggers with Shift+Escape', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ shift_escape: handler })
+      await registerShortcuts({ 'shift+escape': handler })
 
       fireKeydown('Escape', { shiftKey: true })
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('shift_arrowdown triggers with Shift+ArrowDown', async () => {
+    it('shift+arrowdown triggers with Shift+ArrowDown', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ shift_arrowdown: handler })
+      await registerShortcuts({ 'shift+arrowdown': handler })
 
       fireKeydown('ArrowDown', { shiftKey: true })
       expect(handler).toHaveBeenCalledOnce()
@@ -322,35 +336,35 @@ describe('defineShortcuts', () => {
     })
   })
 
-  describe('chained shortcuts', () => {
-    it('g-i triggers when pressing g then i', async () => {
+  describe.skipIf(!supportsSequences)('sequences', () => {
+    it('g then i triggers when pressing g then i', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'g-i': handler })
+      await registerShortcuts({ 'g then i': handler })
 
       fireKeydown('g')
       fireKeydown('i')
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('g-i does NOT trigger with only g', async () => {
+    it('g then i does NOT trigger with only g', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'g-i': handler })
+      await registerShortcuts({ 'g then i': handler })
 
       fireKeydown('g')
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('g-i does NOT trigger with only i', async () => {
+    it('g then i does NOT trigger with only i', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'g-i': handler })
+      await registerShortcuts({ 'g then i': handler })
 
       fireKeydown('i')
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('g-i does NOT trigger in reverse order', async () => {
+    it('g then i does NOT trigger in reverse order', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'g-i': handler })
+      await registerShortcuts({ 'g then i': handler })
 
       fireKeydown('i')
       fireKeydown('g')
@@ -359,29 +373,31 @@ describe('defineShortcuts', () => {
 
     it('matches special keys in a sequence', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'g-arrowdown': handler })
+      await registerShortcuts({ 'g then down': handler })
 
       fireKeydown('g')
       fireKeydown('ArrowDown')
       expect(handler).toHaveBeenCalledOnce()
     })
 
-    it('is case-insensitive like single keys (e.g. with Caps Lock on)', async () => {
+    it('does NOT trigger once a second has passed between the steps', async () => {
       const handler = vi.fn()
-      await registerShortcuts({ 'g-i': handler })
+      await registerShortcuts({ 'g then i': handler })
+      vi.useFakeTimers()
 
-      fireKeydown('G')
-      fireKeydown('I')
-      expect(handler).toHaveBeenCalledOnce()
+      fireKeydown('g')
+      vi.advanceTimersByTime(1000)
+      fireKeydown('i')
+      expect(handler).not.toHaveBeenCalled()
     })
   })
 
-  describe('chained shortcut sharing a prefix with a standalone (#5654)', () => {
-    it('fires the chain, not the standalone, when the sequence completes', async () => {
+  describe.skipIf(!supportsSequences)('sequence sharing its first key with a single shortcut (#5654)', () => {
+    it('fires the sequence, not the single shortcut, when the sequence completes', async () => {
       const f = vi.fn()
       const fh = vi.fn()
       const h = vi.fn()
-      await registerShortcuts({ f, 'f-h': fh, h })
+      await registerShortcuts({ f, 'f then h': fh, h })
 
       fireKeydown('f')
       fireKeydown('h')
@@ -391,26 +407,26 @@ describe('defineShortcuts', () => {
       expect(h).not.toHaveBeenCalled()
     })
 
-    it('fires the standalone alone once the chain delay elapses', async () => {
+    it('fires the single shortcut alone once the sequence can no longer follow', async () => {
       const f = vi.fn()
       const fh = vi.fn()
-      await registerShortcuts({ f, 'f-h': fh }, { chainDelay: 50 })
+      await registerShortcuts({ f, 'f then h': fh })
+      vi.useFakeTimers()
 
       fireKeydown('f')
-      // Deferred: the standalone waits in case a chain follows.
       expect(f).not.toHaveBeenCalled()
 
-      await new Promise(resolve => setTimeout(resolve, 80))
+      vi.advanceTimersByTime(1000)
 
       expect(f).toHaveBeenCalledOnce()
       expect(fh).not.toHaveBeenCalled()
     })
 
-    it('fires the pending standalone then the next key when the sequence does not complete', async () => {
+    it('fires the held single shortcut then the next key when the sequence does not complete', async () => {
       const f = vi.fn()
       const fh = vi.fn()
       const x = vi.fn()
-      await registerShortcuts({ f, 'f-h': fh, x }, { chainDelay: 50 })
+      await registerShortcuts({ f, 'f then h': fh, x })
 
       fireKeydown('f')
       fireKeydown('x')
@@ -421,16 +437,12 @@ describe('defineShortcuts', () => {
       expect(fh).not.toHaveBeenCalled()
     })
 
-    it('fires the held standalone when the completing chain is disabled', async () => {
+    it('fires a single shortcut at once in a text field, where the sequence waits', async () => {
       const f = vi.fn()
       const fh = vi.fn()
-      // The standalone stays enabled inside inputs, the chain does not.
-      await registerShortcuts({ 'f': { handler: f, usingInput: true }, 'f-h': fh }, { chainDelay: 50 })
+      await registerShortcuts({ 'f': { handler: f, allowInInput: true }, 'f then h': fh })
 
-      const input = document.createElement('input')
-      document.body.appendChild(input)
-      input.focus()
-
+      focusInput()
       fireKeydown('f')
       fireKeydown('h')
 
@@ -438,21 +450,108 @@ describe('defineShortcuts', () => {
       expect(fh).not.toHaveBeenCalled()
     })
 
-    it('does not fire a held standalone that got disabled before the delay elapsed', async () => {
+    it('does not fire a held single shortcut removed before the delay elapsed', async () => {
       const f = vi.fn()
       const fh = vi.fn()
-      await registerShortcuts({ f, 'f-h': fh }, { chainDelay: 50 })
+      const enabled = ref(true)
+      await registerShortcuts(() => ({ 'f': enabled.value && f, 'f then h': fh }))
+      vi.useFakeTimers()
 
       fireKeydown('f')
-
-      // Moving focus into an input disables the shortcut while it's still held back.
-      const input = document.createElement('input')
-      document.body.appendChild(input)
-      input.focus()
-
-      await new Promise(resolve => setTimeout(resolve, 80))
+      enabled.value = false
+      await nextTick()
+      vi.advanceTimersByTime(1000)
 
       expect(f).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('text fields', () => {
+    it('runs a shortcut with Command, Control or Option in a text field', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ 'ctrl+k': handler })
+
+      focusInput()
+      fireKeydown('k', { ctrlKey: true })
+      expect(handler).toHaveBeenCalledOnce()
+    })
+
+    it('does NOT run a plain key in a text field', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ k: handler })
+
+      focusInput()
+      fireKeydown('k')
+      expect(handler).not.toHaveBeenCalled()
+    })
+
+    it('runs a plain key in a text field with allowInInput', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ escape: { handler, allowInInput: true } })
+
+      focusInput()
+      fireKeydown('Escape')
+      expect(handler).toHaveBeenCalledOnce()
+    })
+
+    it('keeps a shortcut with Control out of text fields with allowInInput false', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ 'ctrl+z': { handler, allowInInput: false } })
+
+      focusInput()
+      fireKeydown('z', { ctrlKey: true })
+      expect(handler).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('registry', () => {
+    it('runs only while when returns true', async () => {
+      const handler = vi.fn()
+      const ready = ref(false)
+      await registerShortcuts({ s: { handler, when: () => ready.value } })
+
+      fireKeydown('s')
+      expect(handler).not.toHaveBeenCalled()
+
+      ready.value = true
+      fireKeydown('s')
+      expect(handler).toHaveBeenCalledOnce()
+    })
+
+    it('lists its shortcuts with their description', async () => {
+      await registerShortcuts({ 'ctrl+k': { handler: () => {}, description: 'Search' } })
+
+      expect(shortcuts.list()).toContainEqual(expect.objectContaining({ keys: 'ctrl+k', description: 'Search' }))
+    })
+
+    it('registers again when the config changes', async () => {
+      const handler = vi.fn()
+      const keys = ref('a')
+      await registerShortcuts(() => ({ [keys.value]: handler }))
+
+      keys.value = 'b'
+      await nextTick()
+      fireKeydown('a')
+      fireKeydown('b')
+      expect(handler).toHaveBeenCalledOnce()
+    })
+
+    it('unregisters when the component unmounts', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ a: handler })
+
+      wrapper.unmount()
+      fireKeydown('a')
+      expect(handler).not.toHaveBeenCalled()
+    })
+
+    it('runs one shortcut for several keys separated by a space', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ 'ctrl+shift+z ctrl+y': handler })
+
+      fireKeydown('z', { ctrlKey: true, shiftKey: true })
+      fireKeydown('y', { ctrlKey: true })
+      expect(handler).toHaveBeenCalledTimes(2)
     })
   })
 

@@ -90,7 +90,7 @@ const items = [
     target: '_blank',
     tooltip: {
       text: 'Open on GitHub',
-      kbds: ['meta', 'G']
+      kbds: ['mod', 'G']
     }
   }, {
     label: 'Help',

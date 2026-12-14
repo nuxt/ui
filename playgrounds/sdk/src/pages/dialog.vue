@@ -74,7 +74,7 @@ async function remind(invoice: typeof invoices[number]) {
     <UDialog title="Opened with a shortcut" :trigger="{ shortcut: 'mod+j' }">
       <UButton label="shortcut" color="neutral" variant="outline">
         <template #trailing>
-          <UKbd value="meta" />
+          <UKbd value="mod" />
           <UKbd value="J" />
         </template>
       </UButton>

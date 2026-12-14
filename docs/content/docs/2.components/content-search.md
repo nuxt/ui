@@ -32,7 +32,7 @@ name: 'content-search-example'
 ::
 
 ::note
-You can open the Command by pressing :kbd{value="meta"} :kbd{value="K" class="ms-px"}, by using the [ContentSearchButton](/docs/components/content-search-button) component or by using the `useContentSearch` composable: `const { open } = useContentSearch()`{lang="ts"}.
+You can open the Command by pressing :kbd{value="mod"} :kbd{value="K" class="ms-px"}, by using the [ContentSearchButton](/docs/components/content-search-button) component or by using the `useContentSearch` composable: `const { open } = useContentSearch()`{lang="ts"}.
 ::
 
 ::tip
@@ -134,13 +134,13 @@ When using the `search` prop, you don't need to pass `files`. The component call
 
 ### Shortcut
 
-Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the ContentSearch component. Defaults to `meta_k` (:kbd{value="meta"} :kbd{value="K"}).
+Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the ContentSearch component. Defaults to `mod+k` (:kbd{value="mod"} :kbd{value="K"}), where `mod` is Command on Apple platforms and Control elsewhere.
 
 ```vue [app.vue]{5}
 <template>
   <ClientOnly>
     <LazyUContentSearch
-      shortcut="meta_k"
+      shortcut="mod+k"
     />
   </ClientOnly>
 </template>

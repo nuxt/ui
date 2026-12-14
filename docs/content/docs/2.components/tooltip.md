@@ -353,7 +353,7 @@ import { Tooltip, TooltipTrigger, TooltipContent, TooltipText, TooltipKbds } fro
       <TooltipText>Save the draft</TooltipText>
 
       <TooltipKbds>
-        <UKbd value="meta" size="sm" />
+        <UKbd value="mod" size="sm" />
         <UKbd value="S" size="sm" />
       </TooltipKbds>
     </TooltipContent>

@@ -34,7 +34,7 @@ const items = computed<ToolbarItem[]>(() => [{
   }, {
     type: 'toggle',
     icon: 'i-lucide-italic',
-    tooltip: { text: 'Italic', kbds: ['meta', 'i'] },
+    tooltip: { text: 'Italic', kbds: ['mod', 'i'] },
     pressed: italic.value,
     onPressedChange: (pressed: boolean) => italic.value = pressed
   }, {

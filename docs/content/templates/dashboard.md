@@ -436,7 +436,7 @@ Both menus receive the `collapsed` state to only show an avatar when the sidebar
 
 ### Adding the search
 
-The [`UDashboardSearch`](/docs/components/dashboard-search) component is a [`UCommand`](/docs/components/command) in a dialog. It opens with :kbd{value="meta"} :kbd{value="k" class="ms-px"} or with the [`UDashboardSearchButton`](/docs/components/dashboard-search-button) component.
+The [`UDashboardSearch`](/docs/components/dashboard-search) component is a [`UCommand`](/docs/components/command) in a dialog. It opens with :kbd{value="mod"} :kbd{value="k" class="ms-px"} or with the [`UDashboardSearchButton`](/docs/components/dashboard-search-button) component.
 
 Add the menus to the `header` and `footer` slots of the sidebar, and the search with the links of the sidebar as a group. The children of `Settings` become a page of the search:
 
@@ -2571,10 +2571,10 @@ const _useDashboard = () => {
   const isNotificationsDrawerOpen = ref(false)
 
   defineShortcuts({
-    'g-h': () => router.push('/'),
-    'g-i': () => router.push('/inbox'),
-    'g-c': () => router.push('/customers'),
-    'g-s': () => router.push('/settings'),
+    'g then h': () => router.push('/'),
+    'g then i': () => router.push('/inbox'),
+    'g then c': () => router.push('/customers'),
+    'g then s': () => router.push('/settings'),
     'n': () => isNotificationsDrawerOpen.value = !isNotificationsDrawerOpen.value
   })
 
@@ -2591,7 +2591,7 @@ export const useDashboard = createSharedComposable(_useDashboard)
 ```
 ::
 
-The `g-h` syntax defines a sequence: press :kbd{value="g"} then :kbd{value="h"} to go home. In the same way, :kbd{value="g"} followed by :kbd{value="i"}, :kbd{value="c"} or :kbd{value="s"} opens the inbox, the customers or the settings. The drawer closes when the route changes.
+The `g then h` syntax defines a sequence: press :kbd{value="g"} then :kbd{value="h"} to go home. In the same way, :kbd{value="g"} followed by :kbd{value="i"}, :kbd{value="c"} or :kbd{value="s"} opens the inbox, the customers or the settings. The drawer closes when the route changes.
 
 ### Displaying the notifications
 

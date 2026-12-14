@@ -118,7 +118,7 @@ function onLabel(value: string) {
 }
 
 defineShortcuts({
-  meta_k: () => open.value = !open.value
+  'mod+k': () => open.value = !open.value
 })
 </script>
 
@@ -182,7 +182,7 @@ defineShortcuts({
 
             <UButton color="neutral" variant="ghost" label="Actions" size="xs">
               <template #trailing>
-                <UKbd size="sm" value="meta" />
+                <UKbd size="sm" value="mod" />
                 <UKbd size="sm" value="k" />
               </template>
             </UButton>

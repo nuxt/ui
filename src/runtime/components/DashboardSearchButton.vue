@@ -45,7 +45,7 @@ export interface DashboardSearchButtonProps extends Omit<ButtonProps, LinkPropsK
   /**
    * The keyboard keys to display in the button.
    * `{ variant: 'subtle' }`{lang="ts-type"}
-   * @defaultValue ['meta', 'k']
+   * @defaultValue ['mod', 'k']
    */
   kbds?: KbdProps['value'][] | KbdProps[]
   ui?: DashboardSearchButton['slots'] & ButtonProps['ui']
@@ -75,7 +75,7 @@ const _props = withDefaults(defineProps<DashboardSearchButtonProps>(), {
   color: 'neutral',
   collapsed: false,
   tooltip: false,
-  kbds: () => ['meta', 'k']
+  kbds: () => ['mod', 'k']
 })
 const slots = defineSlots<ButtonSlots>()
 

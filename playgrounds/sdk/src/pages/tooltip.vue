@@ -6,16 +6,16 @@ const open = ref(false)
 
 <template>
   <Example title="Sides" description="With arrow and kbds, which give the trigger its aria-keyshortcuts.">
-    <UTooltip text="Top" :kbds="['meta', 'T']" :content="{ side: 'top' }" arrow>
+    <UTooltip text="Top" :kbds="['mod', 'T']" :content="{ side: 'top' }" arrow>
       <UButton label="Top" color="neutral" variant="outline" />
     </UTooltip>
-    <UTooltip text="Right" :kbds="['meta', 'R']" :content="{ side: 'right' }" arrow>
+    <UTooltip text="Right" :kbds="['mod', 'R']" :content="{ side: 'right' }" arrow>
       <UButton label="Right" color="neutral" variant="outline" />
     </UTooltip>
-    <UTooltip text="Bottom" :kbds="['meta', 'B']" arrow>
+    <UTooltip text="Bottom" :kbds="['mod', 'B']" arrow>
       <UButton label="Bottom" color="neutral" variant="outline" />
     </UTooltip>
-    <UTooltip text="Left" :kbds="['meta', 'L']" :content="{ side: 'left' }" arrow>
+    <UTooltip text="Left" :kbds="['mod', 'L']" :content="{ side: 'left' }" arrow>
       <UButton label="Left" color="neutral" variant="outline" />
     </UTooltip>
   </Example>

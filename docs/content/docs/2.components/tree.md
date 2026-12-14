@@ -216,7 +216,7 @@ props:
 ::
 
 ::tip
-With `multiple`, :kbd{value="meta"} + click toggles an item, :kbd{value="shift"} + click and :kbd{value="shift"} + :kbd{value="arrowdown"} extend a range, and :kbd{value="meta"} + :kbd{value="a"} selects the items that show.
+With `multiple`, :kbd{value="mod"} + click toggles an item, :kbd{value="shift"} + click and :kbd{value="shift"} + :kbd{value="arrowdown"} extend a range, and :kbd{value="mod"} + :kbd{value="a"} selects the items that show.
 ::
 
 ### Activation

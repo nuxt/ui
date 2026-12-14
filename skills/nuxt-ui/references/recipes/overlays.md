@@ -131,7 +131,7 @@ In a dashboard, use `UDashboardSearch`: it wraps `UCommand` in a dialog and open
 const isOpen = ref(false)
 
 defineShortcuts({
-  meta_k: () => { isOpen.value = true }
+  'mod+k': () => { isOpen.value = true }
 })
 
 const items = [{

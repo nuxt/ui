@@ -64,7 +64,7 @@ async function remove(name: string) {
     <UAlertDialog title="Clear your history?" description="Recent searches and visited pages are removed from this device." :trigger="{ shortcut: 'mod+shift+h' }">
       <UButton label="Open with shortcut" color="neutral" variant="outline">
         <template #trailing>
-          <UKbd value="meta" />
+          <UKbd value="mod" />
           <UKbd value="shift" />
           <UKbd value="h" />
         </template>

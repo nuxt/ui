@@ -182,7 +182,7 @@ class: '!p-0'
 ::
 
 ::warning
-A shortcut is live, so it overrides the browser's own: leave out keys like :kbd{value="meta"} :kbd{value="F"} or :kbd{value="meta"} :kbd{value="R"}.
+A shortcut is live, so it overrides the browser's own: leave out keys like :kbd{value="mod"} :kbd{value="F"} or :kbd{value="mod"} :kbd{value="R"}.
 ::
 
 ### Empty items
@@ -759,7 +759,7 @@ import { Command, CommandInputGroup, CommandInput, CommandInputIcon, CommandEmpt
 
           <CommandItemTrailing>
             <CommandShortcut>
-              <UKbd value="meta" />
+              <UKbd value="mod" />
               <UKbd value="alt" />
               <UKbd value="n" />
             </CommandShortcut>

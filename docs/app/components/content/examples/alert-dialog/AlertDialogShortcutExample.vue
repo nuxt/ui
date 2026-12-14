@@ -7,7 +7,7 @@
   >
     <UButton label="Clear history" color="neutral" variant="subtle">
       <template #trailing>
-        <UKbd value="meta" />
+        <UKbd value="mod" />
         <UKbd value="shift" />
         <UKbd value="h" />
       </template>

@@ -197,8 +197,8 @@ Ensure to pass an array to the `default-value` prop or the `v-model` directive.
 | ---- | ---- |
 | Press an item or <kbd value="space"></kbd> | Toggles the item. |
 | <kbd value="shift"></kbd> with a press, an arrow key or <kbd value="space"></kbd> | Selects the range from the last item chosen. |
-| <kbd value="meta"></kbd> <kbd value="shift"></kbd> with <kbd value="home"></kbd> or <kbd value="end"></kbd> | Extends the range to the first or the last item. |
-| <kbd value="meta"></kbd> <kbd value="A"></kbd> | Selects every enabled item, then clears the selection. |
+| <kbd value="mod"></kbd> <kbd value="shift"></kbd> with <kbd value="home"></kbd> or <kbd value="end"></kbd> | Extends the range to the first or the last item. |
+| <kbd value="mod"></kbd> <kbd value="A"></kbd> | Selects every enabled item, then clears the selection. |
 
 ### Activation
 
@@ -227,7 +227,7 @@ props:
 ---
 ::
 
-With `multiple`, the arrow keys move the focus without changing the selection. Set `activation` to `automatic` to make the list work like a native multiple select: a press or an arrow key replaces the selection, and <kbd value="meta"></kbd> adds to it.
+With `multiple`, the arrow keys move the focus without changing the selection. Set `activation` to `automatic` to make the list work like a native multiple select: a press or an arrow key replaces the selection, and <kbd value="mod"></kbd> adds to it.
 
 ::component-code
 ---

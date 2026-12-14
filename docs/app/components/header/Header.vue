@@ -40,7 +40,7 @@ function toggleChat() {
 
     <template #end>
       <!-- below `lg` the GitHub button is gone and Ask moves up beside search -->
-      <UTooltip text="Search" :kbds="['meta', 'K']" class="max-lg:order-first">
+      <UTooltip text="Search" :kbds="['mod', 'K']" class="max-lg:order-first">
         <UContentSearchButton />
       </UTooltip>
 
@@ -77,7 +77,7 @@ function toggleChat() {
         </template>
       </UButton>
 
-      <UTooltip text="Ask" :kbds="['meta', 'I']" class="hidden lg:flex" ignore-non-keyboard-focus>
+      <UTooltip text="Ask" :kbds="['mod', 'I']" class="hidden lg:flex" ignore-non-keyboard-focus>
         <UButton
           color="neutral"
           variant="outline"

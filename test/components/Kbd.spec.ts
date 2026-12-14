@@ -14,7 +14,8 @@ describe('Kbd', () => {
   renderEach(Kbd, [
     // Props
     ['with value', { props: { value: 'K' } }],
-    ['with platform-specific value', { props: { value: 'meta' } }],
+    ['with platform-specific value', { props: { value: 'mod' } }],
+    ['with meta value', { props: { value: 'meta' } }],
     ...sizes.map((size: string) => [`with size ${size}`, { props: { value: 'K', size } }]),
     ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { value: 'K', variant } }]),
     ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { value: 'K', variant, color: 'neutral' } }]),
@@ -36,14 +37,14 @@ describe('Kbd', () => {
 
   it('hydrates platform-specific keys without mismatch after another Kbd has mounted', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const mounted = await mountSuspended(Kbd, { props: { value: 'meta' } })
+    const mounted = await mountSuspended(Kbd, { props: { value: 'mod' } })
 
-    const html = await renderToString(createSSRApp(() => h(Kbd, { value: 'meta' })))
+    const html = await renderToString(createSSRApp(() => h(Kbd, { value: 'mod' })))
     const container = document.createElement('div')
     container.innerHTML = html
     expect(Array.from(container.querySelectorAll('kbd > span'), span => span.textContent)).toEqual(['⌘', 'Ctrl'])
 
-    const app = createSSRApp(() => h(Kbd, { value: 'meta' }))
+    const app = createSSRApp(() => h(Kbd, { value: 'mod' }))
     app.mount(container)
     await nextTick()
 

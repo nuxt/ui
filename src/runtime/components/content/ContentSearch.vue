@@ -65,8 +65,8 @@ export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchL
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
-   * Keyboard shortcut to open the search (used by [`defineShortcuts`](https://ui.nuxt.com/docs/composables/define-shortcuts))
-   * @defaultValue 'meta_k'
+   * Keyboard shortcut to open the search, like `mod+k`, where `mod` is Command on Apple platforms and Control elsewhere (used by [`defineShortcuts`](https://ui.nuxt.com/docs/composables/define-shortcuts))
+   * @defaultValue 'mod+k'
    */
   shortcut?: string
   /** Links group displayed as the first group in the command palette. */
@@ -121,7 +121,7 @@ import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 
 const _props = withDefaults(defineProps<ContentSearchProps<T>>(), {
-  shortcut: 'meta_k',
+  shortcut: 'mod+k',
   colorMode: true,
   close: true,
   fullscreen: false,
@@ -282,12 +282,14 @@ function onAction(...args: Parameters<NonNullable<ContentSearchProps['onAction']
   return result
 }
 
-defineShortcuts({
+// A page shortcut, so it pauses while a modal is open, the search included: Escape closes it
+defineShortcuts(() => ({
   [props.shortcut!]: {
-    usingInput: true,
-    handler: () => open.value = !open.value
+    allowInInput: true,
+    description: t('contentSearchButton.label'),
+    handler: () => open.value = true
   }
-})
+}))
 
 defineExpose({
   commandRef

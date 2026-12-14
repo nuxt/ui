@@ -505,7 +505,7 @@ class: '!p-0'
 
 ### With cell selection
 
-You can select cells like in a spreadsheet with the TanStack Table [Cell Selection APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/cell-selection) by registering `cellSelectionFeature` through the `features` prop. Click or drag to select a range, shift-click to extend it and :kbd{value="meta"} click to add another one. The arrow keys move the selection and extend it with :kbd{value="shift"}, :kbd{value="meta"} :kbd{value="A"} selects every cell and :kbd{value="escape"} collapses the selection.
+You can select cells like in a spreadsheet with the TanStack Table [Cell Selection APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/cell-selection) by registering `cellSelectionFeature` through the `features` prop. Click or drag to select a range, shift-click to extend it and :kbd{value="mod"} click to add another one. The arrow keys move the selection and extend it with :kbd{value="shift"}, :kbd{value="mod"} :kbd{value="A"} selects every cell and :kbd{value="escape"} collapses the selection.
 
 ::component-example
 ---

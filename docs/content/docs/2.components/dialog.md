@@ -463,7 +463,7 @@ slots:
 ::
 
 ::note
-In `mod+j`, `mod` is :kbd{value="meta"} on Apple platforms and :kbd{value="ctrl"} elsewhere. The trigger gets `aria-keyshortcuts`, and a `modal` Dialog pauses the shortcuts of the page while it is open.
+In `mod+j`, `mod` is :kbd{value="command"} on Apple platforms and Ctrl elsewhere. The trigger gets `aria-keyshortcuts`, and a `modal` Dialog pauses the shortcuts of the page while it is open.
 ::
 
 ### Content

@@ -99,9 +99,8 @@ onMounted(() => {
 })
 
 defineShortcuts({
-  meta_z: undo,
-  meta_shift_z: redo,
-  ctrl_y: redo
+  'mod+z': undo,
+  'mod+shift+z ctrl+y': redo
 })
 
 const shareOpen = ref(false)
@@ -126,7 +125,7 @@ const shareOpen = ref(false)
           class="lg:hidden"
         />
 
-        <UTooltip text="Ask" :kbds="['meta', 'I']" ignore-non-keyboard-focus>
+        <UTooltip text="Ask" :kbds="['mod', 'I']" ignore-non-keyboard-focus>
           <UButton
             color="neutral"
             variant="outline"
@@ -206,7 +205,7 @@ const shareOpen = ref(false)
     <UFooter class="hidden lg:block [--ui-container-width:var(--studio-width)] border border-default rounded-xl bg-default mx-2 mt-2" :ui="{ container: 'py-3! px-6!', start: 'mt-0 gap-0 lg:flex-none', center: 'flex-1 min-w-0 justify-start', end: 'mt-0 lg:flex-none' }">
       <template #start>
         <div class="flex items-center gap-0.5 p-0.5 rounded-lg ring ring-default bg-tint">
-          <UTooltip text="Undo" :kbds="['meta', 'Z']">
+          <UTooltip text="Undo" :kbds="['mod', 'Z']">
             <UButton
               :icon="studioIcons.undo"
               color="neutral"
@@ -218,7 +217,7 @@ const shareOpen = ref(false)
             />
           </UTooltip>
 
-          <UTooltip text="Redo" :kbds="['meta', 'shift', 'Z']">
+          <UTooltip text="Redo" :kbds="['mod', 'shift', 'Z']">
             <UButton
               :icon="studioIcons.redo"
               color="neutral"

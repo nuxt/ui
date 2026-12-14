@@ -37,11 +37,8 @@ watch(() => route.path, () => {
 const input = useTemplateRef('input')
 
 defineShortcuts({
-  '/': {
-    usingInput: false,
-    handler: () => {
-      input.value?.inputRef?.focus()
-    }
+  '/': () => {
+    input.value?.inputRef?.focus()
   }
 })
 </script>

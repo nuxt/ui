@@ -279,7 +279,7 @@ const codeColors = buttonColors
               {{ variant }}
             </div>
             <div v-for="color in kbdColors" :key="`${variant}-${color}`" class="flex justify-center">
-              <UKbd value="meta" :color="(color as any)" :variant="(variant as any)" />
+              <UKbd value="mod" :color="(color as any)" :variant="(variant as any)" />
             </div>
           </template>
         </div>

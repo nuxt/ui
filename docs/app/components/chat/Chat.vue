@@ -333,7 +333,7 @@ function clearMessages() {
     </template>
 
     <template #close>
-      <UTooltip text="Close" :kbds="['meta', 'i']">
+      <UTooltip text="Close" :kbds="['mod', 'i']">
         <UButton
           :icon="studioIcons.panelRightClose"
           color="neutral"

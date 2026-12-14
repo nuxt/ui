@@ -21,7 +21,7 @@ const email = ref('')
     <UField label="Search">
       <UInput placeholder="Search documentation…" :icon="appConfig.ui.icons.search" :ui="{ trailing: 'gap-px' }" class="w-full">
         <template #trailing>
-          <UKbd value="meta" />
+          <UKbd value="mod" />
           <UKbd value="K" />
         </template>
       </UInput>
