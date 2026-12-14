@@ -4,10 +4,11 @@ import type { AppConfig } from '@nuxt/schema'
 import theme from '../../theme/prose/pre'
 import type { IconProps } from '../Icon.vue'
 import type { ButtonProps } from '../Button.vue'
-import type { LinkPropsKeys } from '../Link.vue'
 import type { ComponentConfig } from '../../types/tv'
 
 type ProsePre = ComponentConfig<typeof theme, AppConfig, 'pre', 'ui.prose'>
+
+type CopyKeys = 'color' | 'variant' | 'size' | 'icon' | 'square' | 'class' | 'ui'
 
 export interface ProsePreProps {
   icon?: IconProps['name']
@@ -22,7 +23,7 @@ export interface ProsePreProps {
    * `{ size: 'sm', color: 'neutral', variant: 'outline' }`{lang="ts-type"}
    * @defaultValue true
    */
-  copy?: boolean | Omit<ButtonProps, LinkPropsKeys>
+  copy?: boolean | Pick<ButtonProps, CopyKeys>
   class?: any
   ui?: ProsePre['slots']
 }
@@ -62,7 +63,7 @@ const baseRef = useTemplateRef('baseRef')
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-const copyKeys = ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui']
+const copyKeys: string[] = ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui'] satisfies CopyKeys[]
 // Only the options set on `copy`, so an absent one keeps the button's default
 const copyProps = computed(() => typeof props.copy === 'object' ? Object.fromEntries(Object.entries(props.copy).filter(([key]) => copyKeys.includes(key))) : {})
 
