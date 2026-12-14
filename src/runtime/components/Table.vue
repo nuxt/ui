@@ -634,7 +634,7 @@ function onRowSelect(e: Event, row: TableRow<T>) {
   if (!props.onSelect || !row.getCanSelect()) {
     return
   }
-  if (isInteractive(e.target)) {
+  if (isInteractive(e) || isInPopup(e)) {
     return
   }
 
@@ -657,7 +657,7 @@ function onRowHover(e: Event, row: TableRow<T> | null) {
 }
 
 function onRowContextmenu(e: Event, row: TableRow<T>) {
-  if (!props.onContextmenu) {
+  if (!props.onContextmenu || isInPopup(e)) {
     return
   }
 
@@ -681,14 +681,27 @@ function getCellSpan(span: number) {
   return span > 1 ? span : undefined
 }
 
-function isInteractive(target: EventTarget | null) {
-  return target instanceof Element && !!target.closest('a, button, input, label, select, textarea, [contenteditable]:not([contenteditable="false"]), [role~="button"], [role~="checkbox"], [role~="radio"], [role~="switch"], [role~="slider"]')
+// The path is read up to the row or cell that listens, so a table rendered in a popover still selects its rows.
+// It is fixed when the event fires, so a control that re-renders on press, like a checkbox's indicator, still counts.
+function isWithin(e: Event, selector: string) {
+  const path = e.composedPath()
+  const end = path.indexOf(e.currentTarget!)
+  return path.slice(0, end === -1 ? undefined : end).some(el => el instanceof Element && el.matches(selector))
+}
+
+function isInteractive(e: Event) {
+  return isWithin(e, 'a, button, input, label, select, textarea, [contenteditable]:not([contenteditable="false"]), [role~="button"], [role~="checkbox"], [role~="radio"], [role~="switch"], [role~="slider"]')
+}
+
+// Popups render in place, so a click inside a menu or popover opened from a cell bubbles to its row.
+function isInPopup(e: Event) {
+  return isWithin(e, '[popover], dialog')
 }
 
 let isPointerFocus = false
 
 function onCellMousedown(e: MouseEvent, cell: Cell<TableFeatures, T, unknown>) {
-  if (e.button !== 0 || isInteractive(e.target)) {
+  if (e.button !== 0 || isInteractive(e)) {
     return
   }
   // Keep the drag from selecting text, then focus the cell ourselves. The pointer already set the selection,
@@ -709,7 +722,7 @@ const cellSelectionKeys: Record<string, CellSelectionDirection> = {
 }
 
 function onCellKeydown(e: KeyboardEvent) {
-  if (isInteractive(e.target)) {
+  if (isInteractive(e)) {
     return
   }
   // Focus stays where it is, so a virtualized table doesn't scroll to the first row.

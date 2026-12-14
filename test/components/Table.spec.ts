@@ -367,6 +367,74 @@ describe('Table', () => {
     expect(onSelect).not.toHaveBeenCalled()
   })
 
+  it('does not call select from a control whose content re-renders on click', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        ...props,
+        columns: [{
+          id: 'toggle',
+          header: 'Toggle',
+          // Like a checkbox's indicator, the clicked element leaves the DOM before the click reaches the row.
+          cell: () => h('button', { type: 'button', onClick: (e: MouseEvent) => (e.currentTarget as Element).replaceChildren() }, [h('span', 'Icon')])
+        }] as any,
+        onSelect
+      }
+    })
+
+    // Browsers fix the path when the event fires, happy-dom builds it when it is read.
+    const span = wrapper.find('tbody tr button span').element
+    const path: EventTarget[] = []
+    for (let node: Node | null = span; node; node = node.parentNode) {
+      path.push(node)
+    }
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+    Object.defineProperty(event, 'composedPath', { value: () => path })
+    span.dispatchEvent(event)
+    await flushPromises()
+
+    expect(span.isConnected).toBe(false)
+    expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it('does not call select or contextmenu from a popup in the row', async () => {
+    const onSelect = vi.fn()
+    const onContextmenu = vi.fn()
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        ...props,
+        columns: [{
+          id: 'actions',
+          header: 'Actions',
+          cell: () => h('div', { popover: 'manual' }, [h('div', { role: 'menuitem' }, 'Edit')])
+        }] as any,
+        onSelect,
+        onContextmenu
+      }
+    })
+
+    const item = wrapper.find('tbody tr [role="menuitem"]')
+    await item.trigger('click')
+    await item.trigger('contextmenu')
+    expect(onSelect).not.toHaveBeenCalled()
+    expect(onContextmenu).not.toHaveBeenCalled()
+
+    await wrapper.find('tbody tr td').trigger('click')
+    await wrapper.find('tbody tr td').trigger('contextmenu')
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onContextmenu).toHaveBeenCalledTimes(1)
+  })
+
+  it('calls select on the rows of a table inside a popup', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h('div', { popover: 'manual' }, [h(Table as any, { ...props, onSelect })])
+    }))
+
+    await wrapper.find('tbody tr td').trigger('click')
+    expect(onSelect).toHaveBeenCalledTimes(1)
+  })
+
   it('sets aria-sort on sortable th elements', async () => {
     const sortableColumns: TableColumn<typeof data[number]>[] = [
       { accessorKey: 'id', header: 'Id', enableSorting: true },

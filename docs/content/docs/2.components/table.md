@@ -352,6 +352,10 @@ class: '!p-0'
 ---
 ::
 
+::tip{to="/docs/components/menu#with-triggers-outside-the-menu"}
+On a long table, one Menu with a `controller` can serve every row: each row opens it with its own `payload`.
+::
+
 ### With expandable rows
 
 You can add a new column that renders a [Button](/docs/components/button) component inside the `cell` to toggle the expandable state of a row using the TanStack Table [Expanding APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/expanding).
