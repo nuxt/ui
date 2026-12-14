@@ -18,6 +18,12 @@ export default defineTheme({
       false: {
         copy: 'top-3 inset-e-3'
       }
+    },
+    copy: {
+      true: {
+        header: 'pe-10',
+        base: 'pe-10'
+      }
     }
   }
 })

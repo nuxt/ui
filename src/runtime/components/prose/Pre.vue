@@ -61,7 +61,10 @@ const overrides = useComponentOverrides((ui: ProsePre['AppConfig']['ui']) => ui.
 const baseRef = useTemplateRef('baseRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, overrides.value)())
+const ui = computed(() => tv(theme, overrides.value)({
+  filename: !!props.filename,
+  copy: !!props.copy
+}))
 
 const copyKeys: string[] = ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui'] satisfies CopyKeys[]
 // Only the options set on `copy`, so an absent one keeps the button's default
@@ -75,7 +78,7 @@ function copyCode() {
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="omitObjectAttrs($attrs)">
+  <div :class="ui.root({ class: props.ui?.root })" v-bind="omitObjectAttrs($attrs)">
     <div v-if="props.filename && !props.hideHeader" :class="ui.header({ class: props.ui?.header })">
       <UCodeIcon :icon="props.icon" :filename="props.filename" :class="ui.icon({ class: props.ui?.icon })" />
 
