@@ -15,6 +15,7 @@ import { generateI18nPlugin, getLocaleKeys } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
 import { findTailwindPrefix } from './utils/tailwind'
 import OptionalDepsPlugin from './plugins/optional-deps'
+import UISDKLayerPlugin from './plugins/ui-sdk-layer'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
@@ -269,7 +270,8 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.hook('vite:extend', async ({ config }) => {
       const plugin = await import('@tailwindcss/vite').then(r => r.default)
       config.plugins ||= []
-      config.plugins.push(plugin())
+      // Before Tailwind CSS, which inlines the imports the layer plugin looks for
+      config.plugins.push(createUnplugin(UISDKLayerPlugin).vite(), plugin())
     })
     if (nuxt.options.builder !== '@nuxt/vite-builder') {
       nuxt.options.postcss.plugins['@tailwindcss/postcss'] = {}
