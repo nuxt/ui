@@ -7,7 +7,7 @@ export default defineTheme({
     filename: 'text-default text-sm/6',
     icon: 'size-4 shrink-0',
     copy: 'absolute top-2.75 inset-e-2.75 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100 transition',
-    base: 'group font-mono text-sm/6 border border-default dark:border-strong bg-tint dark:bg-strong bg-clip-padding rounded-md px-4 py-3 whitespace-pre-wrap wrap-break-word overflow-x-auto outline-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:border-primary **:[.line]:block **:[.line.highlight]:-mx-4 **:[.line.highlight]:px-4 **:[.line.highlight]:bg-soft!'
+    base: 'group font-mono text-sm/6 border border-default dark:border-strong bg-tint dark:bg-soft bg-clip-padding rounded-md px-4 py-3 whitespace-pre-wrap wrap-break-word overflow-x-auto outline-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:border-primary **:[.line]:block **:[.line.highlight]:-mx-4 **:[.line.highlight]:px-4 **:[.line.highlight]:bg-soft!'
   },
   variants: {
     filename: {
