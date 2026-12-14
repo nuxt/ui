@@ -13,7 +13,7 @@ export default defineTheme({
       '[&_a]:text-primary [&_a]:border-b [&_a]:border-transparent [&_a]:hover:border-current [&_a]:focus-visible:border-transparent [&_a]:font-medium [&_a]:focus-visible:rounded-xs [&_a]:outline-focus [&_a]:focus-visible:outline-(length:--ui-focus-width) [&_a:has(>code)]:focus-visible:outline-0',
       '[&_a]:transition-colors',
       // Code inside links
-      '[&_a:has(>code)]:border-b-0 [&_a>code]:border-dashed [&_a>code]:outline-focus [&_a:focus-visible>code]:outline-(length:--ui-focus-width) [&_a:hover>code]:border-current [&_a:hover>code]:text-primary [&_a:focus-visible>code]:border-current [&_a:focus-visible>code]:text-primary',
+      '[&_a:has(>code)]:border-b-0 [&_a>code]:border-dashed [&_a>code]:border-default [&_a>code]:outline-focus [&_a:focus-visible>code]:outline-(length:--ui-focus-width) [&_a:hover>code]:border-current [&_a:hover>code]:text-primary [&_a:focus-visible>code]:border-current [&_a:focus-visible>code]:text-primary',
       '[&_a>code]:transition-colors',
       // Mentions
       '[&_.mention]:text-primary [&_.mention]:font-medium',
@@ -27,7 +27,7 @@ export default defineTheme({
       '[&_h5]:text-base',
       '[&_h6]:text-base',
       // Code inside headings
-      '[&_:is(h1,h2,h3,h4,h5,h6)>code]:border-dashed [&_:is(h1,h2,h3,h4,h5,h6)>code]:font-(--ui-font-weight-heading,--theme(--font-weight-bold))',
+      '[&_:is(h1,h2,h3,h4,h5,h6)>code]:border-dashed [&_:is(h1,h2,h3,h4,h5,h6)>code]:border-default [&_:is(h1,h2,h3,h4,h5,h6)>code]:font-(--ui-font-weight-heading,--theme(--font-weight-bold))',
       '[&_h2>code]:text-xl/6',
       '[&_h3>code]:text-lg/5',
       // Blockquote & HR
@@ -38,7 +38,7 @@ export default defineTheme({
       '[&_pre]:text-sm/6 [&_pre]:border [&_pre]:border-default [&_pre]:bg-tint [&_pre]:rounded-md [&_pre]:px-4 [&_pre]:py-3 [&_pre]:whitespace-pre-wrap [&_pre]:wrap-break-word [&_pre]:overflow-x-auto',
       '[&_pre_code]:p-0 [&_pre_code]:text-inherit [&_pre_code]:rounded-none [&_pre_code]:inline [&_pre_code]:border-0 [&_pre_code]:bg-transparent',
       // Inline code
-      '[&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm [&_code]:font-mono [&_code]:font-medium [&_code]:rounded-md [&_code]:inline-block [&_code]:border [&_code]:border-default [&_code]:text-strong [&_code]:bg-tint',
+      '[&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm [&_code]:font-mono [&_code]:font-medium [&_code]:rounded-md [&_code]:inline-block [&_code]:border [&_code]:border-transparent [&_code]:text-strong [&_code]:bg-soft',
       // Lists
       '[&_:is(ul,ol)]:ps-6',
       '[&_ul]:list-disc [&_ul]:marker:text-(--ui-border-strong)',
