@@ -88,17 +88,17 @@ const activeModel = computed(() => models.find(m => m.value === model.value))
 
 const ui = {
   prose: {
-    p: { base: 'my-2 leading-6' },
-    li: { base: 'my-0.5 leading-6' },
-    ul: { base: 'my-2' },
-    ol: { base: 'my-2' },
-    h1: { base: 'text-xl my-2' },
-    h2: { base: 'text-lg my-2' },
-    h3: { base: 'text-base my-2' },
-    h4: { base: 'text-sm my-2' },
+    p: { root: 'my-2 leading-6' },
+    li: { root: 'my-0.5 leading-6' },
+    ul: { root: 'my-2' },
+    ol: { root: 'my-2' },
+    h1: { root: 'text-xl my-2' },
+    h2: { root: 'text-lg my-2' },
+    h3: { root: 'text-base my-2' },
+    h4: { root: 'text-sm my-2' },
     pre: { root: 'my-2' },
     table: { root: 'my-2' },
-    hr: { base: 'my-2' }
+    hr: { root: 'my-2' }
   }
 }
 </script>

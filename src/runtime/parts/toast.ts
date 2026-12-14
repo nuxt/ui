@@ -24,10 +24,10 @@ const closeDefaults: ButtonDefaults = (slots, attrs) => {
 // The region, and the place of each toast in its stack, come from the Toaster theme
 type ToasterParts = StyledParts<typeof toasterTheme, 'toaster', {
   root: [typeof Region, 'region']
-  toast: [typeof Root, 'base']
+  toast: [typeof Root, 'toast']
 }, {}>
 
-const toaster: ToasterParts = styledParts('toaster', toasterTheme, { root: [Region, 'region'], toast: [Root, 'base'] })
+const toaster: ToasterParts = styledParts('toaster', toasterTheme, { root: [Region, 'region'], toast: [Root, 'toast'] })
 
 /** The region the toasts stack in, with the classes of the Toaster theme. It takes `side`, `ui` and `class`. */
 export const ToastRegion: ToasterParts['root'] = toaster.root

@@ -51,7 +51,7 @@ const generate = computed(() => props.id && (props.anchor ?? (typeof headings?.a
 </script>
 
 <template>
-  <h3 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
+  <h3 :id="props.id" :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <a v-if="props.id && generate" :href="`#${props.id}`" :class="ui.link({ class: props.ui?.link })">
       <span :class="ui.leading({ class: props.ui?.leading })">
         <UIcon :name="appConfig.ui.icons.hash" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />

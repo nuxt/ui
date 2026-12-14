@@ -166,7 +166,7 @@ function resolveLinkClass({ route, isActive, isExactActive }: any = {}) {
     return [props.class, active ? props.activeClass : props.inactiveClass]
   }
 
-  return ui.value({ active, disabled: props.disabled }).base({ class: [props.ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  return ui.value({ active, disabled: props.disabled }).root({ class: [props.ui?.root, props.class, active ? props.activeClass : props.inactiveClass] })
 }
 </script>
 

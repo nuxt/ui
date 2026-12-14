@@ -14,9 +14,8 @@ export default defineTheme({
     // The height is measured by UI SDK while the panel opens or closes, and `auto` once open. It only clips while it opens or closes, so the focus ring of the first link shows
     panel: 'relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y',
     list: 'min-w-0',
-    listWithChildren: 'ms-3',
+    childList: 'ms-3',
     item: 'min-w-0',
-    itemWithChildren: '',
     link: 'group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1',
     linkText: 'truncate',
     indicator: '',
@@ -62,8 +61,8 @@ export default defineTheme({
     highlightVariant: 'circuit',
     class: {
       list: 'ps-6.5',
-      item: '-ms-px',
-      itemWithChildren: 'ps-px',
+      // An item with children keeps its place, the line of its child list stays under the indicator
+      item: '-ms-px data-has-children:ms-0 data-has-children:ps-px',
       indicator: 'absolute ms-2.5 inset-s-0 top-0 rtl:-scale-x-100',
       indicatorLine: 'absolute inset-0 bg-border',
       indicatorActive: 'absolute w-full top-(--indicator-position) h-(--indicator-size) transition-[top,height] duration-200 ease-out motion-reduce:transition-none'

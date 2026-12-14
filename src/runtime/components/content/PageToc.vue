@@ -12,7 +12,7 @@ type PageToc = ComponentConfig<typeof theme, AppConfig, 'pageToc'>
 
 export type PageTocLink = TocLink & {
   class?: any
-  ui?: Partial<Pick<PageToc['slots'], 'item' | 'itemWithChildren' | 'link' | 'linkText'>>
+  ui?: Partial<Pick<PageToc['slots'], 'item' | 'link' | 'linkText'>>
 }
 
 export interface PageTocProps<T extends PageTocLink = PageTocLink> extends Pick<CollapsibleOptions, 'defaultOpen' | 'open'> {
@@ -272,8 +272,8 @@ onUnmounted(() => {
 <template>
   <!-- eslint-disable-next-line vue/no-template-shadow -->
   <DefineListTemplate v-slot="{ links, level }">
-    <ul :data-slot="level > 0 ? 'page-toc-list-with-children' : 'page-toc-list'" :class="level > 0 ? ui.listWithChildren({ class: props.ui?.listWithChildren }) : ui.list({ class: props.ui?.list })">
-      <li v-for="(link, index) in links" :key="index" :data-slot="link.children && link.children.length > 0 ? 'page-toc-item-with-children' : 'page-toc-item'" :class="link.children && link.children.length > 0 ? ui.itemWithChildren({ class: [props.ui?.itemWithChildren, link.ui?.itemWithChildren] }) : ui.item({ class: [props.ui?.item, link.ui?.item] })">
+    <ul :data-slot="level > 0 ? 'page-toc-child-list' : 'page-toc-list'" :class="level > 0 ? ui.childList({ class: props.ui?.childList }) : ui.list({ class: props.ui?.list })">
+      <li v-for="(link, index) in links" :key="index" data-slot="page-toc-item" :data-has-children="link.children?.length ? '' : undefined" :class="ui.item({ class: [props.ui?.item, link.ui?.item] })">
         <a :href="`#${link.id}`" data-slot="page-toc-link" :class="ui.link({ class: [props.ui?.link, link.ui?.link, link.class], active: activeHeadings.includes(link.id) })" @click.prevent="scrollToHeading(link.id)">
           <slot name="link" :link="link">
             <span data-slot="page-toc-link-text" :class="ui.linkText({ class: [props.ui?.linkText, link.ui?.linkText] })">

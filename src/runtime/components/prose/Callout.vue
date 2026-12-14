@@ -58,7 +58,7 @@ const target = computed(() => props.target || (!!to.value && typeof to.value ===
 </script>
 
 <template>
-  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <ULink
       v-if="to"
       v-bind="{ to, target, ...omitObjectAttrs($attrs) }"
@@ -68,8 +68,8 @@ const target = computed(() => props.target || (!!to.value && typeof to.value ===
       <span class="absolute inset-0" aria-hidden="true" />
     </ULink>
 
-    <UIcon v-if="props.icon" :name="props.icon" data-slot="icon" :class="ui.icon({ class: props.ui?.icon })" />
-    <UIcon v-if="!!to && target === '_blank'" :name="appConfig.ui.icons.external" data-slot="externalIcon" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
+    <UIcon v-if="props.icon" :name="props.icon" data-slot="prose-callout-icon" :class="ui.icon({ class: props.ui?.icon })" />
+    <UIcon v-if="!!to && target === '_blank'" :name="appConfig.ui.icons.external" data-slot="prose-callout-external-icon" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
 
     <slot mdc-unwrap="p" />
   </div>

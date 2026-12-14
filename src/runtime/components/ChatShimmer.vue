@@ -61,7 +61,7 @@ const spread = computed(() => props.text.length * props.spread)
       '--duration': `${props.duration}s`
     }"
     data-slot="chat-shimmer"
-    :class="ui.base({ class: [props.ui?.base, props.class] })"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
   >
     {{ props.text }}
   </Primitive>

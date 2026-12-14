@@ -19,8 +19,8 @@ exports[`PageToc > renders with as correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -58,8 +58,8 @@ exports[`PageToc > renders with bottom slot correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -97,8 +97,8 @@ exports[`PageToc > renders with class correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -151,8 +151,8 @@ exports[`PageToc > renders with default slot correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -184,24 +184,24 @@ exports[`PageToc > renders with highlight circuit variant correctly 1`] = `
         <!--v-if-->
       </div>
       <ul data-slot="page-toc-list" class="min-w-0 ps-6.5">
-        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class="ps-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
-            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
-            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
               <!--v-if-->
             </li>
-            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
               <!--v-if-->
             </li>
           </ul>
@@ -226,24 +226,24 @@ exports[`PageToc > renders with highlight circuit variant neutral color correctl
         <!--v-if-->
       </div>
       <ul data-slot="page-toc-list" class="min-w-0 ps-6.5">
-        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class="ps-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
-            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
-            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
               <!--v-if-->
             </li>
-            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
               <!--v-if-->
             </li>
           </ul>
@@ -277,8 +277,8 @@ exports[`PageToc > renders with highlight correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -319,8 +319,8 @@ exports[`PageToc > renders with highlight neutral color correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -361,8 +361,8 @@ exports[`PageToc > renders with highlight straight variant correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -403,8 +403,8 @@ exports[`PageToc > renders with highlight straight variant neutral color correct
         <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -442,8 +442,8 @@ exports[`PageToc > renders with leading slot correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -481,8 +481,8 @@ exports[`PageToc > renders with link slot correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
               <!--v-if-->
             </li>
@@ -520,8 +520,8 @@ exports[`PageToc > renders with links correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -559,8 +559,8 @@ exports[`PageToc > renders with neutral color correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -598,8 +598,8 @@ exports[`PageToc > renders with title correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -637,8 +637,8 @@ exports[`PageToc > renders with top slot correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -676,8 +676,8 @@ exports[`PageToc > renders with trailing slot correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -715,8 +715,8 @@ exports[`PageToc > renders with trailingIcon correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>
@@ -754,8 +754,8 @@ exports[`PageToc > renders with ui correctly 1`] = `
         <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
           <!--v-if-->
         </li>
-        <li data-slot="page-toc-item-with-children" class=""><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
-          <ul data-slot="page-toc-list-with-children" class="ms-3">
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
             <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
               <!--v-if-->
             </li>

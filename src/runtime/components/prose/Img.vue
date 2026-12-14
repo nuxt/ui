@@ -133,7 +133,7 @@ if (props.zoom) {
       :height="props.height"
       v-bind="{ ...omitObjectAttrs($attrs), ...trigger }"
       :style="open ? undefined : transitionStyle"
-      :class="ui.base({ class: [props.ui?.base, props.class] })"
+      :class="ui.root({ class: [props.ui?.root, props.class] })"
     />
   </DefineImageTemplate>
 

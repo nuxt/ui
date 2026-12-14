@@ -42,7 +42,7 @@ const ui = computed(() => tv(theme, overrides.value)())
     aria-live="polite"
     role="alert"
     data-slot="skeleton"
-    :class="ui.base({ class: [props.ui?.base, props.class] })"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
   >
     <slot />
   </Primitive>

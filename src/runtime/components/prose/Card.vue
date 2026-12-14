@@ -63,7 +63,7 @@ const ariaLabel = computed(() => (props.title || 'Card link').trim())
 </script>
 
 <template>
-  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <ULink
       v-if="to"
       :aria-label="ariaLabel"

@@ -119,7 +119,7 @@ const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
         :title="toast.title"
         :description="toast.description"
         :progress="(toast.data as { progress?: boolean } | undefined)?.progress ?? props.progress"
-        :class="styles.base({ class: props.ui?.base })"
+        :class="styles.toast({ class: props.ui?.toast })"
         @click="(toast.data as any)?.onClick?.({ ...(toast.data as object), id: toast.id, title: toast.title, description: toast.description })"
       />
     </template>

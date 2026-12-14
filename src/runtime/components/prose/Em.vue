@@ -37,5 +37,5 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <em :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)"><slot /></em>
+  <em :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)"><slot /></em>
 </template>
