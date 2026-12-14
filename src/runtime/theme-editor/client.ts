@@ -81,6 +81,17 @@ function escape(value: string) {
   return value.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`)
 }
 
+/** Whether the theme sets a conflict's key: `radius`, `font.sans` or a color alias. */
+function isSet(doc: ThemeDoc, key: string) {
+  if (key === 'radius') {
+    return doc.radius !== undefined
+  }
+  if (key.startsWith('font.')) {
+    return !!doc.font?.[key.slice(5) as typeof FONTS[number]]
+  }
+  return !!doc.colors?.[key]
+}
+
 /** Any answer that isn't a status, a proxy's error page for instance, shows as a reason. */
 function toStatus(data: unknown, response: Response): Status {
   if (data && typeof data === 'object' && typeof (data as Status).ready === 'boolean') {
@@ -105,7 +116,7 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
   root.innerHTML = `<style>${STYLE}</style>
 <button type="button" class="toggle" aria-expanded="false"><i></i>Theme</button>
 <div class="panel" role="dialog" aria-label="Theme editor" hidden>
-  <header>Nuxt UI theme <span><button type="button" class="reset" title="Reset to the defaults">Reset</button><button type="button" class="close" aria-label="Close">×</button></span></header>
+  <header>Theme Studio <span><button type="button" class="reset" title="Reset to the defaults">Reset</button><button type="button" class="close" aria-label="Close">×</button></span></header>
   <div class="notes"></div>
   <div class="controls" hidden>
     <section><h2>Colors</h2><div class="colors"></div></section>
@@ -157,6 +168,13 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
   $<HTMLButtonElement>('.close').addEventListener('click', () => setOpen(false))
   reset.addEventListener('click', () => post({ patch: { reset: true } }))
 
+  // The font the page uses where the editor sets none, the app's own or Nuxt UI's
+  function pageFont(key: string) {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(`--font-${key}`)
+    const family = value.split(',')[0]!.trim().replace(/^(["'])(.*)\1$/, '$2')
+    return family && !/^(?:ui-|system-ui|sans-serif|serif|monospace|var\()/.test(family) ? family : 'Default'
+  }
+
   function buildColors(current: Extract<Status, { ready: true }>) {
     const key = JSON.stringify([current.aliases, current.palettes])
     if (key === built) {
@@ -199,7 +217,8 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
     if (current.exists && !current.linked) {
       items.push(`<code>${escape(current.main)}</code> doesn't import <code>${escape(current.file)}</code>, so changes don't show.<button type="button" class="link">Import it</button>`)
     }
-    for (const conflict of current.conflicts) {
+    // Only what the editor sets: the app's own font or color is no conflict until then
+    for (const conflict of current.conflicts.filter(conflict => isSet(doc, conflict.key))) {
       items.push(`<code>${escape(conflict.key)}</code> is also set in <code>${escape(conflict.at)}</code>.`)
     }
     notes.innerHTML = items.length ? `<section>${items.map(item => `<p class="note">${item}</p>`).join('')}</section>` : ''
@@ -226,6 +245,7 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
       if (!dirty.has(input)) {
         input.value = doc.font?.[input.dataset.font as typeof FONTS[number]] ?? ''
       }
+      input.placeholder = pageFont(input.dataset.font!)
     }
 
     reset.hidden = !current.exists
