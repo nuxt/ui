@@ -18,5 +18,6 @@ export const defaultOptions = {
   componentDetection: true,
   prose: undefined,
   content: false,
-  eslint: undefined
+  eslint: undefined,
+  themeEditor: false
 }

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { join, relative } from 'pathe'
 import { defu } from 'defu'
-import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPluginTemplate, addBuildPlugin, addVitePlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import { IconUsageScanner } from '@nuxt/icon/utils'
 import { createUnplugin } from 'unplugin'
 import type { HookResult, ModuleDependencies } from '@nuxt/schema'
@@ -15,6 +15,7 @@ import { generateI18nPlugin, getLocaleKeys } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
 import { findTailwindPrefix } from './utils/tailwind'
 import OptionalDepsPlugin from './plugins/optional-deps'
+import ThemeEditorPlugin, { THEME_EDITOR_CLIENT } from './plugins/theme-editor'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
@@ -90,6 +91,14 @@ export interface ModuleOptions {
    * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#scanpackages
    */
   scanPackages?: string[]
+
+  /**
+   * Add the theme editor to your app in dev: a panel that sets the colors, the
+   * radius and the fonts, and writes them to `theme.css` next to your main stylesheet.
+   * @defaultValue false
+   * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#themeeditor
+   */
+  themeEditor?: boolean
 }
 
 /**
@@ -271,6 +280,24 @@ export default defineNuxtModule<ModuleOptions>({
     }
 
     addBuildPlugin(createUnplugin(() => OptionalDepsPlugin(resolve('./runtime'))))
+
+    if (options.themeEditor && nuxt.options.dev) {
+      addVitePlugin(createUnplugin(() => ThemeEditorPlugin({ runtimeDir: resolve('./runtime'), framework: 'nuxt', root: nuxt.options.rootDir })).vite(), { server: false })
+      addPluginTemplate({
+        filename: 'ui-theme-editor.client.mjs',
+        mode: 'client',
+        getContents: () => `import { defineNuxtPlugin } from '#app'
+
+export default defineNuxtPlugin({
+  name: 'ui:theme-editor',
+  enforce: 'post',
+  setup(nuxtApp) {
+    nuxtApp.hook('app:mounted', () => import(${JSON.stringify(THEME_EDITOR_CLIENT)}))
+  }
+})
+`
+      })
+    }
 
     if (hasNuxtModule('@nuxtjs/i18n')) {
       addPluginTemplate({

@@ -24,6 +24,7 @@ import AutoImportPlugin from './plugins/auto-import'
 import IconsPlugin from './plugins/icons'
 import OptionalDepsPlugin from './plugins/optional-deps'
 import ColorsPlugin from './plugins/colors'
+import ThemeEditorPlugin from './plugins/theme-editor'
 
 import type { TVConfig, TVMergeConfig } from './runtime/types/tv'
 import type { CustomThemes, ThemeDefaultVariants } from './runtime/types/theme'
@@ -127,6 +128,7 @@ export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options 
     PluginsPlugin(options),
     TemplatePlugin(options, appConfig, runtimeDir),
     ColorsPlugin(options),
+    options.themeEditor ? ThemeEditorPlugin({ runtimeDir, framework: 'vue' }) : [],
     AppConfigPlugin(options, appConfig),
     <UnpluginOptions>{
       name: 'nuxt:ui:plugins-duplication-detection',
