@@ -119,6 +119,9 @@
   },
   "style": "./dist/runtime/css/index.css",
   "main": "./dist/module.mjs",
+  "bin": {
+    "nuxt-ui": "./dist/cli.mjs"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -130,7 +133,6 @@
   "scripts": {
     "build": "nuxt-module-build build",
     "prepack": "nuxt-module-build prepare && pnpm build",
-    "cli": "node ./cli/index.mjs",
     "dev": "nuxt dev playgrounds/nuxt",
     "dev:build": "nuxt build playgrounds/nuxt",
     "dev:vue": "pnpm --filter './playgrounds/vue' dev",
@@ -144,7 +146,7 @@
     "docs:build": "nuxt build docs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "typecheck": "vue-tsc --noEmit && vue-tsc --noEmit -p codemod && nuxt typecheck playgrounds/nuxt && nuxt typecheck docs",
+    "typecheck": "vue-tsc --noEmit && nuxt typecheck playgrounds/nuxt && nuxt typecheck docs",
     "test": "vitest",
     "test:vue": "vitest --project vue",
     "test:nuxt": "vitest --project nuxt",
