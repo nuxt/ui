@@ -162,6 +162,10 @@ function mapTheme(ctx: Context, component: string, config: Node) {
   const variants = property(config, 'variants')
   count += renameKeys(ctx, variants, renamed)
   for (const [key, variant] of properties(variants)) {
+    // Each variant value is an object of slots: `{ color: { primary: { left: '...' } } }`
+    if (THEME_SLOTS.includes(component)) {
+      for (const [, entry] of properties(variant.value)) count += renameKeys(ctx, entry.value, SIDE)
+    }
     const map = variantMaps[variantName(key)]
     if (!map) continue
     count += renameKeys(ctx, variant.value, map)
@@ -235,10 +239,13 @@ function migrateElement(ctx: Context, element: ElementNode) {
     let name = propName(prop)
     if (!name) continue
 
+    // `:direction` alone binds a variable of the same name (Vue 3.4+), keep reading it
+    const shorthand = prop.type === 7 && prop.name === 'bind' && !prop.exp
     const rename = RENAMED[component]?.[name]
     if (rename) {
       const range = nameRange(prop)!
       ctx.s.overwrite(range[0], range[1], rename)
+      if (shorthand) ctx.s.appendLeft(prop.loc.end.offset, `="${name}"`)
       record(ctx, SECTION)
       name = rename
     }
@@ -254,8 +261,13 @@ function migrateElement(ctx: Context, element: ElementNode) {
       continue
     }
 
+    const sided = PROPS[component]?.[name] || NESTED[component]?.[name] || (name === 'ui' && THEME_SLOTS.includes(component))
     const expression = expressionOf(prop)
-    if (!expression) continue
+    if (!expression) {
+      // A shorthand, or an expression with HTML entities that can't be edited in place
+      if (sided) report(ctx, SECTION, prop.loc.start.offset, `\`${name}\` on ${label}: values that name a side are now \`start\` and \`end\`. Check what this expression evaluates to.`)
+      continue
+    }
 
     if (PROPS[component]?.[name] || NESTED[component]?.[name]) {
       mapProp(ctx, component, name, expression, label)
@@ -285,9 +297,45 @@ function migrateElement(ctx: Context, element: ElementNode) {
   }
 }
 
-/** `h(USlideover, { side })`, `overlay.create(USlideover, { props: { side } })` and `useResizable(id, { side })`. */
+/** `<USlideover side="left" />` in JSX and TSX. */
+function migrateJSX(ctx: Context, element: Node) {
+  const component = element.name.type === 'JSXIdentifier' ? componentName(element.name.name, ctx.prefix) : undefined
+  if (!component || !isKnown(component)) return
+  const label = `${ctx.prefix}${component}`
+
+  for (const attribute of element.attributes) {
+    if (attribute.type === 'JSXSpreadAttribute') {
+      if (isObject(attribute.argument)) {
+        mapProps(ctx, component, attribute.argument, label)
+      } else {
+        report(ctx, SECTION, attribute.start, `Spread props on ${label}: values that name a side are now \`start\` and \`end\`. Check the object this expression holds.`)
+      }
+      continue
+    }
+    if (attribute.name.type !== 'JSXIdentifier') continue
+
+    let name = camelCase(attribute.name.name)
+    const rename = RENAMED[component]?.[name]
+    if (rename) {
+      ctx.s.overwrite(attribute.name.start, attribute.name.end, rename)
+      record(ctx, SECTION)
+      name = rename
+    }
+
+    const value = attribute.value?.type === 'JSXExpressionContainer' ? attribute.value.expression : attribute.value
+    if (!value || value.type === 'JSXEmptyExpression') continue
+    if (PROPS[component]?.[name] || NESTED[component]?.[name]) {
+      mapProp(ctx, component, name, value, label)
+    } else if (name === 'ui' && THEME_SLOTS.includes(component)) {
+      mapUi(ctx, value, label)
+    }
+  }
+}
+
+/** `h(USlideover, { side })`, `overlay.create(USlideover, { props: { side } })`, `useResizable(id, { side })` and JSX. */
 function migrateScript(ctx: Context, script: Node) {
   walk(script, (node) => {
+    if (node.type === 'JSXOpeningElement') return migrateJSX(ctx, node)
     if (node.type !== 'CallExpression') return
     const [first, second] = node.arguments
     const callee = node.callee

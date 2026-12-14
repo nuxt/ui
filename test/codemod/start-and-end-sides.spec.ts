@@ -368,4 +368,77 @@ const { width } = useResizable('panel', { side: panelSide })
       [12, expect.stringContaining('`md:ml-4`')]
     ])
   })
+
+  it('keeps same-name shorthands reading their variable', () => {
+    const { code, reports } = run(`<template>
+  <UDrawer :direction />
+  <USlideover :side />
+</template>
+`)
+    expect(code).toContain('<UDrawer :side="direction" />')
+    expect(reports.map(report => [report.line, report.message])).toEqual([
+      [2, expect.stringContaining('`side` on UDrawer')],
+      [3, expect.stringContaining('`side` on USlideover')]
+    ])
+  })
+
+  it('reports expressions with HTML entities instead of editing them', () => {
+    const input = `<template>
+  <UChip :position="ok &amp;&amp; 'top-left'" />
+</template>
+`
+    const { code, reports } = run(input)
+    expect(code).toBe(input)
+    expect(reports.map(report => report.line)).toEqual([2])
+  })
+
+  it('maps JSX', () => {
+    const { code, reports } = run(`export const Panel = () => (
+  <USlideover side="left" title="Menu">
+    <UDrawer direction={'right'} />
+    <UChip position={position} />
+  </USlideover>
+)
+`, 'components/Panel.tsx')
+    expect(code).toBe(`export const Panel = () => (
+  <USlideover side="start" title="Menu">
+    <UDrawer side={'end'} />
+    <UChip position={position} />
+  </USlideover>
+)
+`)
+    expect(reports.map(report => report.line)).toEqual([4])
+  })
+
+  it('renames slot keys inside variants of a renamed-slot component', () => {
+    const { code } = run(`export default defineAppConfig({
+  ui: {
+    banner: { variants: { color: { primary: { left: 'gap-2' } } } },
+    page: { variants: { left: { true: { right: 'lg:col-span-3' } } } }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`banner: { variants: { color: { primary: { start: 'gap-2' } } } }`)
+    expect(code).toContain(`page: { variants: { start: { true: { end: 'lg:col-span-3' } } } }`)
+  })
+
+  it('parses decorators', () => {
+    const { code } = run(`<script lang="ts">
+@Component
+export default class Panel extends Vue {}
+</script>
+
+<template>
+  <USlideover side="left" />
+</template>
+`)
+    expect(code).toContain('<USlideover side="start" />')
+  })
+
+  it('refuses non-HTML templates', () => {
+    expect(() => run(`<template lang="pug">
+USlideover(side="left")
+</template>
+`)).toThrow('isn\'t supported')
+  })
 })

@@ -3,11 +3,11 @@ import { readFile, stat, writeFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { consola } from 'consola'
 import { relative, resolve } from 'pathe'
-import { glob } from 'tinyglobby'
+import { escapePath, glob } from 'tinyglobby'
 import { GUIDE_URL, migrate, migrations } from './codemod'
 
 const IGNORE = ['**/node_modules/**', '**/dist/**', '**/.output/**', '**/.nuxt/**', '**/.data/**', '**/coverage/**']
-const EXTENSIONS = '{vue,js,jsx,ts,tsx,mjs,mts,cjs,cts,css,scss}'
+const EXTENSIONS = '{vue,js,jsx,ts,tsx,mjs,mts,cjs,cts,css,scss,sass,less,styl,pcss,postcss}'
 
 const HELP = `Usage: nuxt-ui migrate [paths...] [options]
 
@@ -50,8 +50,11 @@ async function run(argv: string[]) {
 
   const cwd = process.cwd()
   const patterns = await Promise.all((paths.length ? paths : ['.']).map(async (path) => {
-    const isDirectory = await stat(resolve(cwd, path)).then(stats => stats.isDirectory(), () => false)
-    return isDirectory ? `${path.replace(/\/$/, '')}/**/*.${EXTENSIONS}` : path
+    // A path that exists is taken literally: `(auth)` and `[...slug].vue` aren't patterns
+    const stats = await stat(resolve(cwd, path)).catch(() => undefined)
+    if (!stats) return path
+    const literal = escapePath(path.replace(/\/$/, ''))
+    return stats.isDirectory() ? `${literal}/**/*.${EXTENSIONS}` : literal
   }))
   const files = await glob(patterns, { cwd, ignore: IGNORE, absolute: true })
 
@@ -77,17 +80,17 @@ async function run(argv: string[]) {
 
       for (const report of result.reports) {
         reported++
-        consola.warn(`${name}:${report.line}:${report.column} ${report.message}\n  ${report.snippet}\n  ${GUIDE_URL}#${report.section}\n`)
+        consola.warn(`${name}:${report.line}:${report.column} ${report.message}\n  ${report.snippet}\n  ${GUIDE_URL}#${report.section}`)
       }
     } catch (error) {
       failed.push(name)
-      consola.error(`${name}: couldn't be parsed, skipped. ${(error as Error).message}`)
+      consola.error(`${name}: skipped, ${(error as Error).message}`)
     }
   }
 
   for (const migration of migrations) {
     if (migration.note && applied.has(migration.section)) {
-      consola.warn(`${migration.note}\n  ${GUIDE_URL}#${migration.section}\n`)
+      consola.warn(`${migration.note}\n  ${GUIDE_URL}#${migration.section}`)
     }
   }
 
@@ -95,6 +98,7 @@ async function run(argv: string[]) {
 }
 
 run(process.argv.slice(2)).catch((error) => {
-  consola.error(error)
+  // A mistyped option is the user's, not a crash: no stack
+  consola.error(String(error.code).startsWith('ERR_PARSE_ARGS') ? error.message : error)
   process.exit(1)
 })

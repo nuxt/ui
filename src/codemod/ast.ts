@@ -55,6 +55,8 @@ export function createContext(code: string, filename: string, prefix: string): C
   if (filename.endsWith('.vue')) {
     const { descriptor, errors } = parseSFC(code, { filename })
     if (errors.length) throw errors[0]
+    const lang = descriptor.template?.lang
+    if (lang && lang !== 'html') throw new Error(`\`<template lang="${lang}">\` isn't supported, migrate this file by hand`)
     ctx.template = descriptor.template?.ast ?? undefined
     for (const block of [descriptor.script, descriptor.scriptSetup]) {
       if (block) ctx.scripts.push(parseScript(block.content, block.loc.start.offset, block.lang ?? 'js'))
@@ -72,7 +74,8 @@ export function createContext(code: string, filename: string, prefix: string): C
 }
 
 function parseScript(content: string, offset: number, lang: string): Node {
-  const plugins: ('typescript' | 'jsx')[] = /^[cm]?ts/.test(lang) ? ['typescript'] : []
+  // As Vue's `compileScript` parses them, decorators included
+  const plugins: ('typescript' | 'jsx' | 'decorators-legacy')[] = /^[cm]?ts/.test(lang) ? ['typescript', 'decorators-legacy'] : []
   if (lang.endsWith('x') || !plugins.length) plugins.push('jsx')
   return shift(babelParse(content, { sourceType: 'module', plugins }).program, offset)
 }
@@ -177,10 +180,10 @@ export function attributeValue(prop: AttributeNode): { value: string, start: num
   return { value: prop.value.content, start: start.offset + quoted, end: end.offset - quoted }
 }
 
-/** A directive's expression, parsed. */
+/** A directive's expression, parsed. Undefined when it can't be edited in place: HTML entities shift the offsets. */
 export function expressionOf(prop: DirectiveNode): Node | undefined {
   const exp = prop.exp
-  if (exp?.type !== 4 || !exp.content.trim()) return
+  if (exp?.type !== 4 || !exp.content.trim() || exp.loc.source !== exp.content) return
   return parseExpression(exp.content, exp.loc.start.offset)
 }
 
