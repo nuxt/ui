@@ -37,7 +37,7 @@ import { computed, useTemplateRef } from 'vue'
 import { useClipboard } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { omitObjectAttrs, pick } from '../../utils'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UButton from '../Button.vue'
@@ -62,6 +62,10 @@ const baseRef = useTemplateRef('baseRef')
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
+const copyKeys = ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui']
+// Only the options set on `copy`, so an absent one keeps the button's default
+const copyProps = computed(() => typeof props.copy === 'object' ? Object.fromEntries(Object.entries(props.copy).filter(([key]) => copyKeys.includes(key))) : {})
+
 function copyCode() {
   const code = props.code ?? baseRef.value?.textContent ?? ''
 
@@ -84,7 +88,7 @@ function copyCode() {
       variant="outline"
       size="sm"
       :aria-label="t('prose.pre.copy')"
-      v-bind="(typeof props.copy === 'object' ? pick(props.copy, ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui']) : {})"
+      v-bind="copyProps"
       :class="ui.copy({ class: props.ui?.copy })"
       @click="copyCode"
     />

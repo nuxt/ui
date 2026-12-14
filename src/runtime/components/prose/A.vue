@@ -40,7 +40,14 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <ULink :href="isUnsafeLink(props.href) ? undefined : props.href" :target="props.target" :class="ui.base({ class: [props.ui?.base, props.class] })" raw v-bind="omitObjectAttrs(omit($attrs, ['to']))">
+  <ULink
+    :href="isUnsafeLink(props.href) ? undefined : props.href"
+    :target="props.target"
+    :to="typeof $attrs.to === 'string' && !isUnsafeLink($attrs.to) ? $attrs.to : undefined"
+    :class="ui.base({ class: [props.ui?.base, props.class] })"
+    raw
+    v-bind="omitObjectAttrs(omit($attrs, ['to']))"
+  >
     <slot />
   </ULink>
 </template>

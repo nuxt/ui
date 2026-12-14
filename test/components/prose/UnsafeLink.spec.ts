@@ -35,8 +35,18 @@ describe('unsafe links from markdown', () => {
     expect(wrapper.find('button').exists()).toBe(true)
   })
 
+  it('keeps the copy icon when `copy` sets other options', async () => {
+    const wrapper = await mountSuspended(Pre, { props: { copy: { color: 'primary' } }, slots: { default: () => 'b' } })
+    expect(wrapper.find('button [data-slot="button-leadingIcon"]').exists()).toBe(true)
+  })
+
   it('keeps a safe link', async () => {
     const wrapper = await mountSuspended(Card, { props: { title: 'a', to: '/docs' } })
+    expect(wrapper.find('a').attributes('href')).toBe('/docs')
+  })
+
+  it('keeps a safe `to` on ProseA', async () => {
+    const wrapper = await mountSuspended(A, { attrs: { to: '/docs' }, slots: { default: () => 'b' } })
     expect(wrapper.find('a').attributes('href')).toBe('/docs')
   })
 })
