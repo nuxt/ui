@@ -128,7 +128,7 @@ export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options 
     PluginsPlugin(options),
     TemplatePlugin(options, appConfig, runtimeDir),
     ColorsPlugin(options),
-    options.themeEditor ? ThemeEditorPlugin({ runtimeDir, framework: 'vue' }) : [],
+    options.studio ? ThemeEditorPlugin({ runtimeDir, framework: 'vue' }) : [],
     AppConfigPlugin(options, appConfig),
     <UnpluginOptions>{
       name: 'nuxt:ui:plugins-duplication-detection',

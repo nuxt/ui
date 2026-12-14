@@ -19,5 +19,5 @@ export const defaultOptions = {
   prose: undefined,
   content: false,
   eslint: undefined,
-  themeEditor: false
+  studio: false
 }

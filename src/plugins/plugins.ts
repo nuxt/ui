@@ -55,7 +55,7 @@ export default {
   install (app, pluginOptions = {}) {
 ${plugins.map(p => `    app.use(${genSafeVariableName(p)}, pluginOptions)`).join('\n')}
 ${proseImports.map(c => `    app.component('${c.name}', ${c.name})`).join('\n')}
-${options.themeEditor && serve ? `    if (typeof document !== 'undefined') import(${JSON.stringify(THEME_EDITOR_CLIENT)})` : ''}
+${options.studio && serve ? `    if (typeof document !== 'undefined') import(${JSON.stringify(THEME_EDITOR_CLIENT)})` : ''}
   }
 }
         `

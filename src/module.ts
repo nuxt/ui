@@ -93,12 +93,12 @@ export interface ModuleOptions {
   scanPackages?: string[]
 
   /**
-   * Add the theme editor to your app in dev: a panel that sets the colors, the
+   * Add the theme studio to your app in dev: a panel that sets the colors, the
    * radius and the fonts, and writes them to `theme.css` next to your main stylesheet.
    * @defaultValue false
-   * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#themeeditor
+   * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#studio
    */
-  themeEditor?: boolean
+  studio?: boolean
 }
 
 /**
@@ -281,7 +281,7 @@ export default defineNuxtModule<ModuleOptions>({
 
     addBuildPlugin(createUnplugin(() => OptionalDepsPlugin(resolve('./runtime'))))
 
-    if (options.themeEditor && nuxt.options.dev) {
+    if (options.studio && nuxt.options.dev) {
       addVitePlugin(createUnplugin(() => ThemeEditorPlugin({ runtimeDir: resolve('./runtime'), framework: 'nuxt', root: nuxt.options.rootDir })).vite(), { server: false })
       addPluginTemplate({
         filename: 'ui-theme-editor.client.mjs',
