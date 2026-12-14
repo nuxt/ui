@@ -124,6 +124,8 @@ describe('theme editor', () => {
     it('does not count an import inside a string or a comment as linked', () => {
       expect(importsThemeFile('.a::before { content: "@import \\"./theme.css\\";"; }')).toBe(false)
       expect(importsThemeFile('/*\n@import "./theme.css";\n*/')).toBe(false)
+      expect(importsThemeFile('@import "@nuxt/ui";\n.a::before {\n  content: "text\\\n@import \'./theme.css\';";\n}\n')).toBe(false)
+      expect(importsThemeFile('@import "@nuxt/ui";\n@import \'./theme.css\';\n')).toBe(true)
     })
 
     it('adds the import after a statement over several lines, not in a comment after it', () => {

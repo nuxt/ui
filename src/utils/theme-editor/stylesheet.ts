@@ -7,23 +7,55 @@
 export const THEME_FILE = 'theme.css'
 
 export const COMMENT = /\/\*[\s\S]*?\*\//g
-// The whole statement, its modifiers on another line too: `@nuxt/ui`, or the split
-// `@nuxt/ui/tailwind` and `@nuxt/ui/base`
-const UI_IMPORT = /^[ \t]*@import\s+["']@nuxt\/ui(?:\/tailwind|\/base)?["'][^;]*;/gm
-// At the start of a line, so the same text in a string doesn't count
-const THEME_IMPORT = new RegExp(`^[ \\t]*@import\\s+["']\\./${THEME_FILE.replace('.', '\\.')}["']`, 'm')
 
-// Comments blanked out, keeping their length so positions still match
-const blank = (css: string) => css.replace(COMMENT, match => match.replace(/[^\n]/g, ' '))
+/**
+ * The stylesheet with comments blanked out and the text of each string replaced, keeping
+ * every position, so only an `@import` the CSS runs is found, never one in a comment or a
+ * string, a string that goes on to the next line with `\` too.
+ */
+function mask(css: string): string {
+  let out = ''
+  for (let i = 0; i < css.length; i++) {
+    const char = css[i]!
+    if (char === '/' && css[i + 1] === '*') {
+      const close = css.indexOf('*/', i + 2)
+      const stop = close === -1 ? css.length : close + 2
+      out += css.slice(i, stop).replace(/[^\n]/g, ' ')
+      i = stop - 1
+    } else if (char === '"' || char === '\'') {
+      let j = i + 1
+      while (j < css.length && css[j] !== char && css[j] !== '\n') {
+        j += css[j] === '\\' ? 2 : 1
+      }
+      out += char + '_'.repeat(Math.min(j, css.length) - i - 1) + (j < css.length && css[j] === char ? char : '')
+      i = j < css.length && css[j] === char ? j : j - 1
+    } else {
+      out += char
+    }
+  }
+  return out
+}
+
+// An `@import` statement the CSS runs, at the start of a line, its modifiers on another line too
+const IMPORT = /^[ \t]*@import\s+(["'])(_*)\1[^;]*;/gm
+const UI_PATH = /^@nuxt\/ui(?:\/tailwind|\/base)?$/
+
+/** The `@import` statements of a stylesheet, with the path each one imports. */
+function imports(css: string) {
+  return [...mask(css).matchAll(IMPORT)].map(match => ({
+    path: css.slice(match.index! + match[0].indexOf(match[2]!), match.index! + match[0].indexOf(match[2]!) + match[2]!.length),
+    end: match.index! + match[0].length
+  }))
+}
 
 /** Whether a stylesheet imports Nuxt UI, the one `theme.css` goes next to. */
 export function importsNuxtUI(css: string): boolean {
-  return [...blank(css).matchAll(UI_IMPORT)].length > 0
+  return imports(css).some(({ path }) => UI_PATH.test(path))
 }
 
 /** Whether a stylesheet imports `./theme.css`. */
 export function importsThemeFile(css: string): boolean {
-  return THEME_IMPORT.test(blank(css))
+  return imports(css).some(({ path }) => path === `./${THEME_FILE}`)
 }
 
 /** The stylesheet with `@import "./theme.css";` right after its last Nuxt UI import statement. */
@@ -31,10 +63,10 @@ export function linkThemeFile(css: string): string {
   if (importsThemeFile(css)) {
     return css
   }
-  const match = [...blank(css).matchAll(UI_IMPORT)].pop()
-  if (!match) {
+  const last = imports(css).filter(({ path }) => UI_PATH.test(path)).pop()
+  if (!last) {
     throw new Error('Found no `@import "@nuxt/ui";` to add the theme after.')
   }
-  const at = match.index! + match[0].length
+  const at = last.end
   return `${css.slice(0, at)}\n@import "./${THEME_FILE}";${css.slice(at)}`
 }
