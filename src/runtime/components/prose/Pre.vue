@@ -42,6 +42,8 @@ import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UButton from '../Button.vue'
 
+defineOptions({ inheritAttrs: false })
+
 const _props = withDefaults(defineProps<ProsePreProps>(), {
   copy: true
 })
@@ -67,7 +69,7 @@ function copyCode() {
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })">
+  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="$attrs">
     <div v-if="props.filename && !props.hideHeader" :class="ui.header({ class: props.ui?.header })">
       <UCodeIcon :icon="props.icon" :filename="props.filename" :class="ui.icon({ class: props.ui?.icon })" />
 
@@ -86,6 +88,6 @@ function copyCode() {
       @click="copyCode"
     />
 
-    <pre ref="baseRef" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="$attrs"><slot /></pre>
+    <pre ref="baseRef" :class="ui.base({ class: [props.ui?.base, props.class] })"><slot /></pre>
   </div>
 </template>
