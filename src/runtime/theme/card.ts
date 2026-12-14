@@ -17,14 +17,14 @@ export default defineTheme({
         description: 'text-faint'
       },
       outline: {
-        root: 'bg-default ring ring-default divide-y divide-default'
+        root: 'bg-default ring ring-default dark:ring-strong divide-y divide-default'
       },
       soft: {
         root: 'bg-tint divide-y divide-default',
         description: 'text-default'
       },
       subtle: {
-        root: 'bg-tint ring ring-default divide-y divide-default',
+        root: 'bg-tint ring ring-default dark:ring-strong divide-y divide-default',
         description: 'text-default'
       }
     }
