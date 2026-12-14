@@ -100,7 +100,7 @@ export default defineConfig({
         test: {
           name: 'codemod',
           environment: 'node',
-          dir: './packages/codemod/test',
+          dir: './codemod/test',
           include: ['**/*.spec.ts'],
           benchmark: { include: [] }
         }

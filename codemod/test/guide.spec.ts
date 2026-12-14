@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { migrations } from '../src'
 
-const guide = readFileSync(fileURLToPath(new URL('../../../docs/content/docs/1.getting-started/3.migration.md', import.meta.url)), 'utf8')
+const guide = readFileSync(fileURLToPath(new URL('../../docs/content/docs/1.getting-started/3.migration.md', import.meta.url)), 'utf8')
 
 /** The heading anchors under "Changes from v4", in order, as the docs slugify them. */
 const sections = guide

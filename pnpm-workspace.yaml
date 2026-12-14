@@ -1,7 +1,7 @@
 packages:
   - ./
   - cli
-  - packages/*
+  - codemod
   - docs
   - playgrounds/nuxt
   - playgrounds/vue
