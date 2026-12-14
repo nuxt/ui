@@ -17,6 +17,11 @@ export interface SerializeOptions {
   imports?: boolean
   /** A palette a theme keeps under its own name, like a preset's, instead of taking the theme's. */
   keepPalette?: (key: string, shades: Record<string, string>) => boolean
+  /**
+   * Write `--font-sans` whenever the doc sets one, the studio's default too: the
+   * library sets no font, so a file added to an app can't leave it out.
+   */
+  keepFont?: boolean
 }
 
 /** A theme name the colors plugin takes: lowercase words joined by dashes, and not a color mode. */
@@ -38,7 +43,7 @@ import { buildExtras, EXTRAS_TABLES } from './extras'
 /* ======================================================== emit (export) == */
 
 /** Generate the minimal `main.css`, the doc only holds overrides, so everything present is emitted. */
-export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explicit = false, name, imports = true, keepPalette }: SerializeOptions = {}): string {
+export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explicit = false, name, imports = true, keepPalette, keepFont = false }: SerializeOptions = {}): string {
   // A theme is added to a page that already has its own colors, so it holds
   // every setting the page could have changed: a color, the radius or a font
   // left out would show the page's.
@@ -161,7 +166,7 @@ export function generateCSS(doc: ThemeDoc, framework: string = 'nuxt', { explici
   }
 
   const themeLines: string[] = []
-  if (explicit || (doc.font?.sans && doc.font.sans !== THEME_DEFAULTS.font)) {
+  if (explicit || (doc.font?.sans && (keepFont || doc.font.sans !== THEME_DEFAULTS.font))) {
     themeLines.push(`  --font-sans: '${doc.font?.sans ?? THEME_DEFAULTS.font}', sans-serif;`)
   }
   // In a theme the heading falls back to the theme's body font, not the page's heading

@@ -5,17 +5,16 @@ import type { ColorAlias, ThemeDoc } from './types'
 import { DEFAULT_COLORS } from './types'
 import { generateCSS } from './css'
 
-/**
+import { COMMENT, THEME_FILE } from './stylesheet'
+
+export { DEFAULT_COLORS, THEME_DEFAULTS } from './types'
+
+/*
  * The file the theme editor owns, `theme.css` next to the stylesheet that
  * imports `@nuxt/ui`. It starts with its theme document, so the editor reads
  * back exactly what it wrote, and writes it only while the rest of the file is
  * what that document gives: a file changed by hand is read, never written over.
  */
-export const THEME_FILE = 'theme.css'
-
-const COMMENT = /\/\*[\s\S]*?\*\//g
-const UI_IMPORT = /^[ \t]*@import\s+["']@nuxt\/ui["'][^;\n]*;[^\n]*$/m
-const THEME_IMPORT = new RegExp(`@import\\s+["']\\./${THEME_FILE.replace('.', '\\.')}["']`)
 const HEADER = /^\/\*\n {2}Nuxt UI theme[\s\S]*?\n {2}(\{.*\})\n\*\/\n/
 const ROOT_PLUGIN = /@plugin\s+["']@nuxt\/ui\/colors["']\s*\{([^}]*)\}/g
 
@@ -112,7 +111,7 @@ export function generateThemeFile(doc: ThemeDoc): string {
   // The Vue export fetches its fonts with `@import url(...)`, which only works at
   // the top of a stylesheet, and `theme.css` comes after Tailwind CSS: the fonts are
   // left to `@nuxt/fonts` in Nuxt, and to the app in Vue
-  const css = generateCSS(doc, 'nuxt', { imports: false }).replace(/^\n+/, '')
+  const css = generateCSS(doc, 'nuxt', { imports: false, keepFont: true }).replace(/^\n+/, '')
   return `${header}\n${css ? `\n${css}\n` : ''}`
 }
 
@@ -128,6 +127,8 @@ export function readThemeFile(css: string | undefined): ThemeFileState {
   if (css === undefined) {
     return { doc: { version: 1 }, editable: true }
   }
+  // A checkout on Windows can turn the line endings
+  css = css.replace(/\r\n/g, '\n')
   const json = css.match(HEADER)?.[1]
   if (!json) {
     return { doc: { version: 1 }, editable: false }
@@ -143,30 +144,6 @@ export function readThemeFile(css: string | undefined): ThemeFileState {
     return { doc: { version: 1 }, editable: false }
   }
   return { doc, editable: generateThemeFile(doc) === css }
-}
-
-/** Whether a stylesheet imports `@nuxt/ui`, the one `theme.css` goes next to. */
-export function importsNuxtUI(css: string): boolean {
-  return UI_IMPORT.test(css.replace(COMMENT, match => match.replace(/[^\n]/g, ' ')))
-}
-
-/** Whether a stylesheet imports `./theme.css`. */
-export function importsThemeFile(css: string): boolean {
-  return THEME_IMPORT.test(css.replace(COMMENT, ''))
-}
-
-/** The stylesheet with `@import "./theme.css";` on the line after its `@nuxt/ui` import. */
-export function linkThemeFile(css: string): string {
-  if (importsThemeFile(css)) {
-    return css
-  }
-  const source = css.replace(COMMENT, match => match.replace(/[^\n]/g, ' '))
-  const match = source.match(UI_IMPORT)
-  if (!match) {
-    throw new Error('Found no `@import "@nuxt/ui";` to add the theme after.')
-  }
-  const at = match.index! + match[0].length
-  return `${css.slice(0, at)}\n@import "./${THEME_FILE}";${css.slice(at)}`
 }
 
 export interface ThemeConflict {

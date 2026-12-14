@@ -33,7 +33,7 @@ type Status = {
   doc: ThemeDoc
   conflicts: Array<{ key: string, at: string }>
   aliases: string[]
-  defaults: { colors: Record<string, string>, radius: number, font: string }
+  defaults: { colors: Record<string, string>, radius: number }
   palettes: Palette[]
   error?: string
 }
@@ -170,7 +170,7 @@ function render() {
   radiusOutput.textContent = `${value}rem`
 
   fonts.innerHTML = FONTS.map(key =>
-    `<label class="row"><span>${key}</span><input type="text" data-font="${key}" value="${escape(doc.font?.[key] ?? '')}" placeholder="${key === 'sans' ? escape(defaults.font) : 'Default'}"${editable ? '' : ' disabled'}></label>`
+    `<label class="row"><span>${key}</span><input type="text" data-font="${key}" value="${escape(doc.font?.[key] ?? '')}" placeholder="Default"${editable ? '' : ' disabled'}></label>`
   ).join('')
 
   footer.innerHTML = `${current.exists ? 'Saves to' : 'The first change creates'} <code>${escape(current.file)}</code>${current.framework === 'vue' ? '. Fonts load from your own CSS in Vue.' : '.'}`
@@ -206,7 +206,17 @@ radius.addEventListener('input', () => {
   document.documentElement.style.setProperty('--ui-radius', `${radius.value}rem`)
   previews.add('--ui-radius')
 })
-radius.addEventListener('change', () => post({ patch: { radius: Number(radius.value) } }))
+radius.addEventListener('change', async () => {
+  const before = status?.ready ? status.doc.radius : undefined
+  await post({ patch: { radius: Number(radius.value) } })
+  const after = status?.ready ? status.doc.radius : undefined
+  // No new CSS is coming when the write failed or changed nothing, else it clears the preview
+  if (!status?.ready || status.error || before === after) {
+    clearPreviews()
+  } else {
+    setTimeout(clearPreviews, 10_000)
+  }
+})
 
 fonts.addEventListener('change', (event) => {
   const input = (event.target as HTMLElement).closest<HTMLInputElement>('input[data-font]')
@@ -224,8 +234,6 @@ function clearPreviews() {
 
 const hot = (import.meta as ImportMeta & { hot?: { on: (event: string, callback: () => void) => void } }).hot
 hot?.on('vite:afterUpdate', clearPreviews)
-// Without a CSS update (the same value again), drop the preview after a moment
-radius.addEventListener('change', () => setTimeout(clearPreviews, 2000))
 
 if (sessionStorage.getItem(OPEN_KEY)) {
   setOpen(true)

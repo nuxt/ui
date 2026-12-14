@@ -3,8 +3,10 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { dirname, join, relative } from 'pathe'
 import type { UnpluginOptions } from 'unplugin'
 import type { ThemeEditorPatch } from '../utils/theme-editor/file'
-import { EDITOR_ALIASES, EDITOR_PALETTES, THEME_FILE, applyPatch, findConflicts, generateThemeFile, importsNuxtUI, importsThemeFile, linkThemeFile, readThemeFile } from '../utils/theme-editor/file'
-import { DEFAULT_COLORS, THEME_DEFAULTS } from '../utils/theme-editor/types'
+import { THEME_FILE, importsNuxtUI, importsThemeFile, linkThemeFile } from '../utils/theme-editor/stylesheet'
+
+// The theme document and its CSS, loaded once the editor is used
+const loadFile = () => import('../utils/theme-editor/file')
 
 export const THEME_EDITOR_ENDPOINT = '/__nuxt-ui/theme'
 export const THEME_EDITOR_CLIENT = 'virtual:nuxt-ui/theme-editor'
@@ -12,7 +14,7 @@ export const THEME_EDITOR_CLIENT = 'virtual:nuxt-ui/theme-editor'
 export interface ThemeEditorOptions {
   /** Nuxt UI's runtime directory, which holds the panel's script. */
   runtimeDir: string
-  /** Vue adds the panel to `index.html`, Nuxt through a client plugin. */
+  /** Vue loads the panel with `@nuxt/ui/vue-plugin`, Nuxt with a client plugin. */
   framework: 'nuxt' | 'vue'
   /** The directory paths are shown from, Vite's root by default. */
   root?: string
@@ -48,7 +50,8 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
   // The stylesheet that imports `@nuxt/ui`, found as Vite loads it
   let main: string | undefined
 
-  function status() {
+  async function status() {
+    const { EDITOR_ALIASES, EDITOR_PALETTES, DEFAULT_COLORS, THEME_DEFAULTS, findConflicts, readThemeFile } = await loadFile()
     if (!main) {
       return { ready: false as const, reason: 'Found no stylesheet importing `@nuxt/ui` yet. Reload the page once your CSS is loaded.' }
     }
@@ -66,31 +69,42 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
       doc,
       conflicts: findConflicts(main, root),
       aliases: EDITOR_ALIASES,
-      defaults: { colors: DEFAULT_COLORS, radius: THEME_DEFAULTS.radius, font: THEME_DEFAULTS.font },
+      defaults: { colors: DEFAULT_COLORS, radius: THEME_DEFAULTS.radius },
       palettes: EDITOR_PALETTES
     }
   }
 
   async function handle(req: IncomingMessage, res: ServerResponse) {
+    // From the page the dev server serves only: another local app could reach it
+    // otherwise, since Vite answers the preflight of any `localhost` origin
+    const site = req.headers['sec-fetch-site']
+    const origin = req.headers.origin
+    if ((site && site !== 'same-origin') || (origin && new URL(origin).host !== req.headers.host)) {
+      return send(res, 403, { error: 'Only the app\'s own page can use the theme editor.' })
+    }
     if (req.method === 'GET') {
-      return send(res, 200, status())
+      return send(res, 200, await status())
     }
     if (req.method !== 'POST') {
       return send(res, 405, { error: 'GET or POST.' })
     }
-    // JSON only: another site can't send it without a preflight, which this endpoint doesn't answer
+    // JSON only, so a form on another site can't post without a preflight
     if (!req.headers['content-type']?.startsWith('application/json')) {
       return send(res, 415, { error: 'Expected JSON.' })
     }
-    const current = status()
+    const { applyPatch, generateThemeFile } = await loadFile()
+    const current = await status()
     if (!current.ready) {
       return send(res, 409, current)
     }
     const body = await readBody(req) as { link?: boolean, patch?: ThemeEditorPatch }
 
     if (body.link) {
-      writeFileSync(main!, linkThemeFile(readFileSync(main!, 'utf8')))
-      return send(res, 200, status())
+      // An import of a file that isn't there would fail the build
+      if (current.exists) {
+        writeFileSync(main!, linkThemeFile(readFileSync(main!, 'utf8')))
+      }
+      return send(res, 200, await status())
     }
 
     if (!current.editable) {
@@ -111,7 +125,7 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
     if (!current.exists && !current.linked) {
       writeFileSync(main!, linkThemeFile(readFileSync(main!, 'utf8')))
     }
-    return send(res, 200, status())
+    return send(res, 200, await status())
   }
 
   return {
@@ -132,12 +146,6 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
       apply: 'serve',
       configResolved(config) {
         root = options.root ?? config.root
-      },
-      transformIndexHtml() {
-        if (options.framework !== 'vue') {
-          return
-        }
-        return [{ tag: 'script', attrs: { type: 'module', src: `/@id/${THEME_EDITOR_CLIENT}` }, injectTo: 'body' }]
       },
       configureServer(server) {
         server.middlewares.use(THEME_EDITOR_ENDPOINT, (req, res) => {

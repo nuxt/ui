@@ -2,7 +2,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'pathe'
 import { describe, it, expect } from 'vitest'
-import { applyPatch, findConflicts, generateThemeFile, importsNuxtUI, importsThemeFile, linkThemeFile, readThemeFile } from '../../src/utils/theme-editor/file'
+import { applyPatch, findConflicts, generateThemeFile, readThemeFile } from '../../src/utils/theme-editor/file'
+import { importsNuxtUI, importsThemeFile, linkThemeFile } from '../../src/utils/theme-editor/stylesheet'
 import { generateCSS } from '../../src/utils/theme-editor/css'
 import type { ThemeDoc } from '../../src/utils/theme-editor/types'
 
@@ -68,6 +69,15 @@ describe('theme editor', () => {
       expect(readThemeFile(generateThemeFile(empty))).toEqual({ doc: empty, editable: true })
     })
 
+    it('reads a file checked out with CRLF line endings', () => {
+      const doc: ThemeDoc = { version: 1, colors: { primary: 'indigo' } }
+      expect(readThemeFile(generateThemeFile(doc).replace(/\n/g, '\r\n'))).toEqual({ doc, editable: true })
+    })
+
+    it('writes the sans font even when it is the studio default', () => {
+      expect(generateThemeFile({ version: 1, font: { sans: 'Public Sans' } })).toContain(`--font-sans: 'Public Sans', sans-serif;`)
+    })
+
     it('is editable when absent', () => {
       expect(readThemeFile(undefined)).toEqual({ doc: empty, editable: true })
     })
@@ -101,6 +111,12 @@ describe('theme editor', () => {
       expect(importsThemeFile(linked)).toBe(true)
       expect(linkThemeFile(linked)).toBe(linked)
       expect(() => linkThemeFile('@import "tailwindcss";')).toThrow()
+    })
+
+    it('handles the split import, after the last one', () => {
+      const split = '@import "tailwindcss" layer(framework);\n@import "@nuxt/ui/tailwind";\n@import "@nuxt/ui/base" layer(framework);\n'
+      expect(importsNuxtUI(split)).toBe(true)
+      expect(linkThemeFile(split)).toBe('@import "tailwindcss" layer(framework);\n@import "@nuxt/ui/tailwind";\n@import "@nuxt/ui/base" layer(framework);\n@import "./theme.css";\n')
     })
 
     it('lists what the app sets too, with the line', () => {
