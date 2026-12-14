@@ -134,8 +134,9 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
   let built = ''
   // Inputs changed since their last save, which an answer doesn't overwrite
   const dirty = new Set<HTMLInputElement>()
-  // Variables set on the root while a slider moves, cleared once the new CSS is in
-  const previews = new Set<string>()
+  // Variables set on the root while a slider moves, with the app's own inline value of
+  // each, put back once the new CSS is in
+  const previews = new Map<string, { value: string, priority: string }>()
   let previewTimer: ReturnType<typeof setTimeout> | undefined
 
   // The panel follows the page's color mode
@@ -259,8 +260,11 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
     // A new preview: the last one's timer mustn't clear it
     clearTimeout(previewTimer)
     radiusOutput.textContent = `${radius.value}rem`
-    document.documentElement.style.setProperty('--ui-radius', `${radius.value}rem`)
-    previews.add('--ui-radius')
+    const style = document.documentElement.style
+    if (!previews.has('--ui-radius')) {
+      previews.set('--ui-radius', { value: style.getPropertyValue('--ui-radius'), priority: style.getPropertyPriority('--ui-radius') })
+    }
+    style.setProperty('--ui-radius', `${radius.value}rem`)
   })
   radius.addEventListener('change', async () => {
     dirty.delete(radius)
@@ -298,8 +302,13 @@ export function start({ endpoint, token }: { endpoint: string, token: string }) 
       return
     }
     clearTimeout(previewTimer)
-    for (const variable of previews) {
-      document.documentElement.style.removeProperty(variable)
+    const style = document.documentElement.style
+    for (const [variable, before] of previews) {
+      if (before.value) {
+        style.setProperty(variable, before.value, before.priority)
+      } else {
+        style.removeProperty(variable)
+      }
     }
     previews.clear()
   }

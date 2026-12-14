@@ -24,6 +24,8 @@ const FONT_NAME = /^[\w -]{1,50}$/
 /** The aliases the editor sets, in the order it lists them. */
 export const EDITOR_ALIASES = Object.keys(DEFAULT_COLORS) as ColorAlias[]
 
+const SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950']
+
 const GRAYS = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'taupe', 'mauve', 'mist', 'olive']
 
 /** Tailwind CSS's palettes, each with its `500` for a swatch. */
@@ -173,9 +175,10 @@ function readStylesheets(main: string, root: string, seen = new Set<string>()): 
   // Comments blanked out, keeping their lines so positions still match
   const source = readFileSync(main, 'utf8').replace(COMMENT, match => match.replace(/[^\n]/g, ' '))
   const at = (index: number) => `${relative(root, main)}:${source.slice(0, index).split('\n').length}`
+  // In the order the CSS applies: `@import`s come first, then the rest of the file
   return [
-    { source, at },
-    ...[...source.matchAll(/@import\s+["'](\.{1,2}\/[^"']+\.css)["']/g)].flatMap(([, specifier]) => readStylesheets(join(dirname(main), specifier!), root, seen))
+    ...[...source.matchAll(/@import\s+["'](\.{1,2}\/[^"']+\.css)["']/g)].flatMap(([, specifier]) => readStylesheets(join(dirname(main), specifier!), root, seen)),
+    { source, at }
   ]
 }
 
@@ -215,17 +218,31 @@ export function findConflicts(main: string, root: string): ThemeConflict[] {
  * Tailwind CSS's `neutral` stays, the plugin reads it from the package.
  */
 export function findPalettes(main: string, root: string): typeof EDITOR_PALETTES {
+  // Per palette, its shades declared since it was last removed, in the order the CSS applies
+  const declared = new Map<string, Set<string>>()
   const removed = new Set<string>()
-  const declared = new Set<string>()
   let all = false
   for (const { source } of readStylesheets(main, root)) {
-    all ||= /(?<![\w-])--color-\*\s*:\s*initial\b/.test(source)
-    for (const [, name] of source.matchAll(/(?<![\w-])--color-([a-z]+)-\*\s*:\s*initial\b/g)) {
-      removed.add(name!)
-    }
-    for (const [, name] of source.matchAll(/(?<![\w-])--color-([a-z]+)-500\s*:/g)) {
-      declared.add(name!)
+    for (const [, name, shade, value] of source.matchAll(/(?<![\w-])--color-(?:([a-z]+)-(\*|\d+)|\*)\s*:\s*([^;}]*)/g)) {
+      const initial = /^initial\b/.test(value!.trim())
+      if (!name) {
+        if (initial) {
+          all = true
+          declared.clear()
+          removed.clear()
+        }
+      } else if (initial) {
+        removed.add(name)
+        if (shade === '*') {
+          declared.delete(name)
+        } else {
+          declared.get(name)?.delete(shade!)
+        }
+      } else if (shade !== '*') {
+        declared.set(name, (declared.get(name) ?? new Set()).add(shade!))
+      }
     }
   }
-  return EDITOR_PALETTES.filter(({ name }) => name === 'neutral' || declared.has(name) || (!all && !removed.has(name)))
+  const complete = (name: string) => SHADES.every(shade => declared.get(name)?.has(shade))
+  return EDITOR_PALETTES.filter(({ name }) => name === 'neutral' || complete(name) || (!all && !removed.has(name)))
 }

@@ -154,10 +154,10 @@ describe('theme editor', () => {
       writeFileSync(join(dir, 'css/theme.css'), generateThemeFile({ version: 1, radius: 1 }))
 
       expect(findConflicts(join(dir, 'css/main.css'), dir)).toEqual([
-        { key: 'font.sans', at: 'css/main.css:5' },
         { key: 'primary', at: 'css/colors.css:3' },
         { key: 'radius', at: 'css/colors.css:13' },
-        { key: 'primary', at: 'css/colors.css:14' }
+        { key: 'primary', at: 'css/colors.css:14' },
+        { key: 'font.sans', at: 'css/main.css:5' }
       ])
     })
 
@@ -170,8 +170,14 @@ describe('theme editor', () => {
       expect(names()).toContain('sky')
       expect(() => applyPatch(empty, { colors: { primary: 'indigo' } }, findPalettes(join(dir, 'main.css'), dir))).toThrow()
 
-      writeFileSync(join(dir, 'colors.css'), '@theme {\n  --color-*: initial;\n  --color-sky-500: #0ea5e9;\n}\n')
+      const ramp = (name: string) => ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'].map(shade => `  --color-${name}-${shade}: #000;`).join('\n')
+      writeFileSync(join(dir, 'colors.css'), `@theme {\n  --color-*: initial;\n${ramp('sky')}\n  --color-rose-500: #f43f5e;\n}\n`)
       expect(names().sort()).toEqual(['neutral', 'sky'])
+
+      // Removed after its shades were declared, then declared again
+      writeFileSync(join(dir, 'colors.css'), `@theme {\n${ramp('teal')}\n  --color-teal-*: initial;\n  --color-sky-*: initial;\n${ramp('sky')}\n}\n`)
+      expect(names()).not.toContain('teal')
+      expect(names()).toContain('sky')
     })
   })
 
