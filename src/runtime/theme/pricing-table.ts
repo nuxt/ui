@@ -45,8 +45,8 @@ export default defineTheme({
     },
     highlight: {
       true: {
-        tier: 'bg-tint border-x border-t border-default rounded-t-lg',
-        td: 'bg-tint border-x border-default',
+        tier: 'bg-tint bg-clip-padding border-x border-t border-default rounded-t-lg',
+        td: 'bg-tint bg-clip-padding border-x border-default',
         item: 'bg-tint'
       }
     }
