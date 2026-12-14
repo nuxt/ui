@@ -197,7 +197,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -486,7 +486,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -775,7 +775,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -1064,7 +1064,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -1293,7 +1293,7 @@ exports[`PricingTable > renders with tier slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">Tier slot</div>
       <div data-slot="pricing-table-section" class="mt-6 flex flex-col gap-2">
         <div data-slot="pricing-table-sectionTitle" class="font-semibold text-sm text-strong">Features</div>
@@ -1548,7 +1548,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div>Tier badge slot
@@ -1835,7 +1835,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -2112,7 +2112,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -2395,7 +2395,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -2684,7 +2684,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -2973,7 +2973,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -3262,7 +3262,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Tier title slot</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -3551,7 +3551,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
@@ -3840,7 +3840,7 @@ exports[`PricingTable > renders with ui correctly 1`] = `
         </div>
       </div>
     </li>
-    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint">
+    <li data-slot="pricing-table-item" class="p-6 flex flex-col border border-default rounded-lg bg-tint bg-clip-padding">
       <div data-slot="pricing-table-tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="pricing-table-tierTitleWrapper" class="flex items-center gap-3">
           <div data-slot="pricing-table-tierTitle" class="text-lg font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Pro</div><span data-slot="pricing-table-tierBadge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md truncate"><!--v-if--><span data-slot="badge-label" class="truncate">Most popular</span>
