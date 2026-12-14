@@ -30,7 +30,7 @@ import { computed, watch, onMounted, onBeforeUnmount, ref, onBeforeUpdate } from
 import { createLocalStorage } from '@ui-sdk/core'
 import { Tabs, TabsList, TabsIndicator, TabsTab, TabsPanel } from '@ui-sdk/vue/tabs'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
-import { omit, omitUnsafeAttrs } from '../../utils'
+import { omit, omitObjectAttrs, omitUnsafeAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import { tabs } from '@ui-sdk/core/tabs'
 import { usePartClasses } from '../../utils/parts'
@@ -120,7 +120,7 @@ onBeforeUpdate(() => rerenderCount.value++)
   <Tabs
     :value="value"
     :class="props.class"
-    v-bind="omit(omitUnsafeAttrs($attrs), ['aria-label', 'aria-labelledby'])"
+    v-bind="omit(omitUnsafeAttrs(omitObjectAttrs($attrs)), ['aria-label', 'aria-labelledby'])"
     @update:value="model = $event ?? undefined"
   >
     <TabsList :aria-label="($attrs['aria-label'] as string)" :aria-labelledby="($attrs['aria-labelledby'] as string)">

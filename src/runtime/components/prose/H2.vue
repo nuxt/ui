@@ -27,8 +27,11 @@ export interface ProseH2Slots {
 import { computed } from 'vue'
 import { useRuntimeConfig } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UIcon from '../Icon.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseH2Props>()
 
@@ -48,7 +51,7 @@ const generate = computed(() => props.id && (props.anchor ?? (typeof headings?.a
 </script>
 
 <template>
-  <h2 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <h2 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <a v-if="props.id && generate" :href="`#${props.id}`" :class="ui.link({ class: props.ui?.link })">
       <span :class="ui.leading({ class: props.ui?.leading })">
         <UIcon :name="appConfig.ui.icons.hash" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />

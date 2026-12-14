@@ -40,6 +40,12 @@ const props = withDefaults(defineProps<{
    */
   source?: boolean
   /**
+   * Whether to link the example to the playground. Turn it off for an example
+   * that needs more than its component, like CSS in the app's stylesheet.
+   * @defaultValue true
+   */
+  playground?: boolean
+  /**
    * A list of variable props to link to the component.
    */
   options?: Array<{
@@ -71,6 +77,7 @@ const props = withDefaults(defineProps<{
 }>(), {
   preview: true,
   source: true,
+  playground: true,
   lang: 'vue'
 })
 
@@ -163,7 +170,7 @@ const optionsValues = ref(props.options?.reduce((acc, option) => {
 
 const playgroundUrl = computed(() => {
   const rawCode = data.value?.code
-  if (!rawCode) return null
+  if (!rawCode || !props.playground) return null
   return getPlaygroundUrl(addVueImports(rawCode))
 })
 

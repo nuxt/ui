@@ -19,8 +19,11 @@ export interface ProseBadgeSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UBadge from '../Badge.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseBadgeProps>()
 
@@ -35,7 +38,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <UBadge color="primary" variant="subtle" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <UBadge color="primary" variant="subtle" v-bind="omitObjectAttrs($attrs)" :class="ui.base({ class: [props.ui?.base, props.class] })">
     <slot mdc-unwrap="p" />
   </UBadge>
 </template>

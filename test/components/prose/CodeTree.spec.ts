@@ -156,19 +156,16 @@ describe('CodeTree', () => {
     expect(wrapper.text()).toContain('content of app/app.vue')
   })
 
-  it('renders VNodes and components passed through `items`', async () => {
-    const Content = defineComponent({ render: () => 'content of b.ts' })
+  it('renders VNodes passed in the default slot and ignores `items`', async () => {
+    const files = { 'a.ts': h(Pre, { filename: 'a.ts' }, () => 'content of a.ts'), 'b.ts': h(Pre, { filename: 'b.ts' }, () => 'content of b.ts') }
     const wrapper = await mountSuspended(CodeTree, {
-      props: {
-        defaultValue: 'a.ts',
-        items: [
-          { label: 'a.ts', component: h(Pre, { filename: 'a.ts' }, () => 'content of a.ts') },
-          { label: 'b.ts', component: Content }
-        ]
-      }
+      props: { defaultValue: 'a.ts' },
+      attrs: { items: [{ label: 'c.ts', component: defineComponent({ render: () => 'content of c.ts' }) }] },
+      slots: { default: () => Object.values(files).map(vnode => h(vnode)) }
     })
 
     expect(wrapper.text()).toContain('content of a.ts')
+    expect(wrapper.text()).not.toContain('c.ts')
 
     await wrapper.findAll('[data-slot="tree-label"]').find(label => label.text().trim() === 'b.ts')!.trigger('click')
 

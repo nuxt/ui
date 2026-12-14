@@ -13,7 +13,6 @@ type TreeItem = {
 }
 
 export interface ProseCodeTreeProps {
-  items?: TreeItem[]
   /**
    * The selected path.
    * @example 'package.json'
@@ -49,7 +48,7 @@ import type { TreeItemData, TreeItemState, TreeAnnouncement } from '@ui-sdk/vue/
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { isAppComponent, omit } from '../../utils'
+import { omit, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import { tree } from '@ui-sdk/core/tree'
 import { usePartClasses } from '../../utils/parts'
@@ -68,7 +67,10 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as ProseCodeTree['AppConfig']
 const overrides = useComponentOverrides((ui: ProseCodeTree['AppConfig']['ui']) => ui.prose?.codeTree)
 
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: TreeItemData }>()
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: TreeItemData }>({
+  // Declared, or the item would fall through to the element as an attribute
+  props: { item: Object }
+})
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
@@ -81,11 +83,10 @@ const rerenderCount = ref(1)
 const flatItems = computed<TreeItem[]>(() => {
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions
   rerenderCount.value
-  return props.items?.filter(item => isAppComponent(item.component)) || slots.default?.()?.flatMap(transformSlot).filter(Boolean) || []
+  return slots.default?.()?.flatMap(transformSlot).filter(Boolean) || []
 })
 
 // The files as a tree, folders first, each level in alphabetical order
-// eslint-disable-next-line vue/no-dupe-keys
 const items = computed(() => sortTree(treeFromPaths(flatItems.value.map(item => item.label))))
 
 function sortTree(items: TreeItemData[]): TreeItemData[] {
@@ -210,7 +211,7 @@ onBeforeUpdate(() => rerenderCount.value++)
     </TreeItemPart>
   </DefineItemTemplate>
 
-  <div v-bind="omit($attrs, ['aria-label', 'aria-labelledby'])" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <div v-bind="omit(omitObjectAttrs($attrs), ['aria-label', 'aria-labelledby'])" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <Tree
       :items="items"
       :value="selected"

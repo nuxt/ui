@@ -15,8 +15,11 @@ export interface ProseIconProps {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UIcon from '../Icon.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseIconProps>()
 
@@ -29,5 +32,5 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <UIcon :name="props.name" :class="ui.base({ class: [props.ui?.base, props.class] })" />
+  <UIcon :name="props.name" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)" />
 </template>

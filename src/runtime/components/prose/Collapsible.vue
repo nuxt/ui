@@ -42,10 +42,12 @@ export interface ProseCollapsibleSlots {
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { transformUI } from '../../utils'
+import { transformUI, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCollapsible from '../Collapsible.vue'
 import UIcon from '../Icon.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCollapsibleProps>()
 
@@ -62,7 +64,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <UCollapsible keep-mounted :class="props.class" :ui="transformUI(ui, props.ui)">
+  <UCollapsible keep-mounted :class="props.class" :ui="transformUI(ui, props.ui)" v-bind="omitObjectAttrs($attrs)">
     <template #default="{ open }">
       <button :class="ui.trigger({ class: props.ui?.trigger })">
         <UIcon :name="props.icon || appConfig.ui.icons.chevronDown" :class="ui.triggerIcon({ class: props.ui?.triggerIcon })" />

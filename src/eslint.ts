@@ -93,7 +93,12 @@ function readColors(path: string, colors: Record<string, string> = { ...DEFAULT_
       readColors(resolve(dirname(path), specifier), colors, shades, importing)
       continue
     }
-    for (const [, alias, value] of block!.matchAll(OPTION)) {
+    const options = [...block!.matchAll(OPTION)]
+    // A theme's block sets the colors of a part of the page, the lint follows the page's
+    if (options.some(([, alias]) => alias === 'name')) {
+      continue
+    }
+    for (const [, alias, value] of options) {
       // The palette is the first word, like the plugin reads it: shades alone keep the alias's palette
       const words = value!.replace(/["']/g, '').trim().split(/\s+/)
       if (words[0] && !SHADE.test(words[0])) {

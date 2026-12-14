@@ -9,6 +9,11 @@ type ProseAccordion = ComponentConfig<typeof theme, AppConfig, 'accordion', 'ui.
 
 export interface ProseAccordionProps {
   type?: 'single' | 'multiple'
+  /**
+   * The item or items open by default.
+   * @example ['0']
+   */
+  defaultValue?: string | string[]
   class?: any
   ui?: ProseAccordion['slots'] & AccordionProps['ui']
 }
@@ -21,7 +26,7 @@ export interface ProseAccordionSlots {
 <script setup lang="ts">
 import { computed, ref, onBeforeUpdate } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
-import { omit, transformUI } from '../../utils'
+import { omit, omitObjectAttrs, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import UAccordion from '../Accordion.vue'
 
@@ -33,6 +38,11 @@ const _props = withDefaults(defineProps<ProseAccordionProps>(), {
 const slots = defineSlots<ProseAccordionSlots>()
 
 const props = useComponentProps('prose.accordion', _props, theme)
+
+const model = defineModel<string[]>()
+
+// The accordion takes a list, markdown may give one value
+const openByDefault = computed(() => props.defaultValue === undefined ? undefined : [props.defaultValue].flat())
 
 const overrides = useComponentOverrides((ui: ProseAccordion['AppConfig']['ui']) => ui.prose?.accordion)
 
@@ -71,12 +81,14 @@ onBeforeUpdate(() => rerenderCount.value++)
 
 <template>
   <UAccordion
+    v-model="model"
     :multiple="props.type === 'multiple'"
+    :default-value="openByDefault"
     :items="items"
     keep-mounted
     :class="props.class"
     :ui="transformUI(ui(), props.ui)"
-    v-bind="omit($attrs, ['items'])"
+    v-bind="omitObjectAttrs(omit($attrs, ['items']))"
   >
     <template #panel="{ item }">
       <component :is="item.component" />

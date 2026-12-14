@@ -29,7 +29,7 @@ import { useRuntimeConfig } from '#imports'
 import ImageComponent, { useImage } from '#build/ui-image-component'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { resolveBaseURL } from '../../utils'
+import { omitObjectAttrs, resolveBaseURL } from '../../utils'
 import { tv } from '../../utils/tv'
 import { usePartClasses } from '../../utils/parts'
 
@@ -131,7 +131,7 @@ if (props.zoom) {
       :alt="props.alt"
       :width="props.width"
       :height="props.height"
-      v-bind="{ ...$attrs, ...trigger }"
+      v-bind="{ ...omitObjectAttrs($attrs), ...trigger }"
       :style="open ? undefined : transitionStyle"
       :class="ui.base({ class: [props.ui?.base, props.class] })"
     />
@@ -153,7 +153,7 @@ if (props.zoom) {
           :is="ImageComponent"
           :src="refinedSrc"
           :alt="props.alt"
-          v-bind="$attrs"
+          v-bind="omitObjectAttrs($attrs)"
           :style="transitionStyle"
           :class="ui.zoomedImage({ class: props.ui?.zoomedImage })"
         />
