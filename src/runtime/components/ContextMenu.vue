@@ -121,7 +121,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
-import { omit, get, isArrayOfArray } from '../utils'
+import { omit, omitUnsafeAttrs, get, isArrayOfArray } from '../utils'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
@@ -220,7 +220,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   <DefineContentTemplate v-slot="level">
     <ContextMenu.Portal v-bind="portalProps">
       <FieldGroupReset>
-        <component :is="level.sub ? ContextMenu.SubContent : ContextMenu.Content" data-slot="context-menu-content" :class="ui.content({ class: [level.contentClass, level.content?.class] })" v-bind="omit(level.content ?? {}, ['class'])">
+        <component :is="level.sub ? ContextMenu.SubContent : ContextMenu.Content" data-slot="context-menu-content" :class="ui.content({ class: [level.contentClass, level.content?.class] })" v-bind="omitUnsafeAttrs(omit(level.content ?? {}, ['class']))">
           <slot name="content-top" :sub="level.sub" />
 
           <div role="presentation" data-slot="context-menu-viewport" :class="ui.viewport({ class: props.ui?.viewport })">
