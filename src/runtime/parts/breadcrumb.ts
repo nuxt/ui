@@ -11,7 +11,11 @@ const Link = defineComponent({
   name: 'BreadcrumbLinkBase',
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () => h(ULink, { 'as': attrs.to || attrs.href ? undefined : 'span', ...attrs, 'raw': true, 'aria-current': attrs.active ? 'page' : undefined }, slots)
+    return () => {
+      // A bare `active` in a template is an empty string
+      const active = attrs.active !== undefined && attrs.active !== false
+      return h(ULink, { 'as': attrs.to || attrs.href ? undefined : 'span', ...attrs, 'raw': true, 'aria-current': active ? 'page' : undefined }, slots)
+    }
   }
 }) as unknown as typeof ULink
 

@@ -28,6 +28,15 @@ describe('Breadcrumb parts', () => {
     expect(wrapper.html()).toMatchSnapshot()
   })
 
+  it('marks the current page from a bare `active`', async () => {
+    // What a template passes for `<BreadcrumbLink active>`, which the `active` type doesn't take
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Breadcrumb, () => h(BreadcrumbList, () => h(BreadcrumbItem, () => h(BreadcrumbLink, { active: '' } as Record<string, unknown>, () => 'Current'))))
+    }))
+
+    expect(wrapper.find('[data-slot="breadcrumb-link"]').attributes('aria-current')).toBe('page')
+  })
+
   it('gives each part the classes UBreadcrumb gives it', async () => {
     const parts = await mountSuspended(Composed)
     const breadcrumb = await mountSuspended(UBreadcrumb, { props: { items: [{ label: 'Docs', icon: 'i-lucide-book', to: '/docs' }, { label: 'Breadcrumb' }] } })
