@@ -25,7 +25,8 @@ function mask(css: string): string {
     } else if (char === '"' || char === '\'') {
       let j = i + 1
       while (j < css.length && css[j] !== char && css[j] !== '\n') {
-        j += css[j] === '\\' ? 2 : 1
+        // An escape takes the next character, both of a CRLF line break
+        j += css[j] !== '\\' ? 1 : css.startsWith('\r\n', j + 1) ? 3 : 2
       }
       out += char + '_'.repeat(Math.min(j, css.length) - i - 1) + (j < css.length && css[j] === char ? char : '')
       i = j < css.length && css[j] === char ? j : j - 1
