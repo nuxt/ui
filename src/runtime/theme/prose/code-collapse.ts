@@ -13,8 +13,8 @@ export default defineTheme({
         root: 'rounded-md'
       },
       false: {
-        root: 'max-h-50 overflow-hidden rounded-b-md border-b border-default dark:border-strong [&_pre]:overflow-hidden [&_pre]:border-b-0 [&_pre]:rounded-b-none',
-        footer: 'bottom-0 bg-linear-to-t from-default from-20% before:absolute before:inset-0 before:rounded-b-md before:pointer-events-none before:bg-linear-to-t before:from-tint dark:before:from-soft'
+        root: 'rounded-b-md [&_pre]:max-h-50 [&_pre]:overflow-hidden',
+        footer: 'bg-linear-to-t from-default from-20% before:absolute before:inset-0 before:rounded-b-md before:pointer-events-none before:bg-linear-to-t before:from-tint dark:before:from-soft'
       }
     }
   }
