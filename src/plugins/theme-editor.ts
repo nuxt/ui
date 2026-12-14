@@ -76,6 +76,7 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
     const path = join(dirname(main), THEME_FILE)
     const exists = existsSync(path)
     const { doc, editable } = file.readThemeFile(exists ? readFileSync(path, 'utf8') : undefined)
+    const palettes = file.findPalettes(main, root)
     return {
       ready: true as const,
       framework: options.framework,
@@ -88,7 +89,7 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
       conflicts: file.findConflicts(main, root),
       aliases: file.EDITOR_ALIASES,
       defaults: { colors: file.DEFAULT_COLORS, radius: file.THEME_DEFAULTS.radius },
-      palettes: file.EDITOR_PALETTES
+      palettes
     }
   }
 
@@ -120,7 +121,7 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
     }
     let doc
     try {
-      doc = file.applyPatch(current.doc, body.patch ?? {})
+      doc = file.applyPatch(current.doc, body.patch ?? {}, current.palettes)
     } catch (error) {
       return send(res, 400, { ...current, error: (error as Error).message })
     }

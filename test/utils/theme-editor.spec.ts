@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'pathe'
 import { describe, it, expect } from 'vitest'
-import { applyPatch, findConflicts, generateThemeFile, readThemeFile } from '../../src/utils/theme-editor/file'
+import { applyPatch, findConflicts, findPalettes, generateThemeFile, readThemeFile } from '../../src/utils/theme-editor/file'
 import { importsNuxtUI, importsThemeFile, linkThemeFile } from '../../src/utils/theme-editor/stylesheet'
 import { generateCSS } from '../../src/utils/theme-editor/css'
 import type { ThemeDoc } from '../../src/utils/theme-editor/types'
@@ -149,14 +149,28 @@ describe('theme editor', () => {
       const dir = mkdtempSync(join(tmpdir(), 'ui-theme-editor-'))
       mkdirSync(join(dir, 'css'))
       writeFileSync(join(dir, 'css/main.css'), `${main}\n@import "./colors.css";\n@import "./theme.css";\n`)
-      writeFileSync(join(dir, 'css/colors.css'), '/* primary: sky; */\n@plugin "@nuxt/ui/colors" {\n  primary: indigo;\n}\n\n@plugin "@nuxt/ui/colors" {\n  name: forest;\n  primary: green;\n}\n\n:root {\n  --custom--ui-radius: 1rem;\n  --ui-radius: 0.5rem;\n}\n')
+      writeFileSync(join(dir, 'css/colors.css'), '/* primary: sky; */\n@plugin "@nuxt/ui/colors" {\n  primary: indigo;\n}\n\n@plugin "@nuxt/ui/colors" {\n  name: forest;\n  primary: green;\n}\n\n:root {\n  --custom--ui-radius: 1rem;\n  --ui-radius: 0.5rem;\n  --ui-primary: red;\n}\n')
       writeFileSync(join(dir, 'css/theme.css'), generateThemeFile({ version: 1, radius: 1 }))
 
       expect(findConflicts(join(dir, 'css/main.css'), dir)).toEqual([
         { key: 'font.sans', at: 'css/main.css:5' },
         { key: 'primary', at: 'css/colors.css:3' },
-        { key: 'radius', at: 'css/colors.css:13' }
+        { key: 'radius', at: 'css/colors.css:13' },
+        { key: 'primary', at: 'css/colors.css:14' }
       ])
+    })
+
+    it('leaves out the palettes the app removes from its theme', () => {
+      const dir = mkdtempSync(join(tmpdir(), 'ui-theme-editor-'))
+      const names = () => findPalettes(join(dir, 'main.css'), dir).map(palette => palette.name)
+      writeFileSync(join(dir, 'main.css'), `${main}\n@import "./colors.css";\n`)
+      writeFileSync(join(dir, 'colors.css'), '@theme {\n  --color-indigo-*: initial;\n}\n')
+      expect(names()).not.toContain('indigo')
+      expect(names()).toContain('sky')
+      expect(() => applyPatch(empty, { colors: { primary: 'indigo' } }, findPalettes(join(dir, 'main.css'), dir))).toThrow()
+
+      writeFileSync(join(dir, 'colors.css'), '@theme {\n  --color-*: initial;\n  --color-sky-500: #0ea5e9;\n}\n')
+      expect(names().sort()).toEqual(['neutral', 'sky'])
     })
   })
 

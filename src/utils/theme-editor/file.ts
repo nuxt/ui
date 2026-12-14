@@ -46,7 +46,7 @@ export interface ThemeEditorPatch {
 /**
  * Applies a patch to a document, or throws on a value the editor doesn't write.
  */
-export function applyPatch(doc: ThemeDoc, patch: ThemeEditorPatch): ThemeDoc {
+export function applyPatch(doc: ThemeDoc, patch: ThemeEditorPatch, palettes = EDITOR_PALETTES): ThemeDoc {
   const next: ThemeDoc = patch.reset ? { version: 1 } : structuredClone(doc)
   for (const [alias, value] of Object.entries(patch.colors ?? {})) {
     if (!EDITOR_ALIASES.includes(alias as ColorAlias)) {
@@ -56,7 +56,7 @@ export function applyPatch(doc: ThemeDoc, patch: ThemeEditorPatch): ThemeDoc {
       if (next.colors) Reflect.deleteProperty(next.colors, alias)
       continue
     }
-    const palette = EDITOR_PALETTES.find(palette => palette.name === value)
+    const palette = palettes.find(palette => palette.name === value)
     // `neutral` takes a gray, the other colors any palette but the alias's own name
     if (!palette || (alias === 'neutral' && !palette.gray)) {
       throw new TypeError(`\`${alias}: ${value}\` isn't a palette the editor sets.`)
@@ -164,12 +164,8 @@ const VARIABLES: Record<string, string> = {
   '--font-mono': 'font.mono'
 }
 
-/**
- * What the app's stylesheet, and the ones it imports with a relative path,
- * sets that the editor sets too, so the panel can say a change may not show.
- * `theme.css` itself is left out.
- */
-export function findConflicts(main: string, root: string, seen = new Set<string>()): ThemeConflict[] {
+/** The app's stylesheet, then the ones it imports with a relative path, `theme.css` left out. */
+function readStylesheets(main: string, root: string, seen = new Set<string>()): Array<{ source: string, at: (index: number) => string }> {
   if (seen.has(main) || basename(main) === THEME_FILE || !existsSync(main)) {
     return []
   }
@@ -177,24 +173,59 @@ export function findConflicts(main: string, root: string, seen = new Set<string>
   // Comments blanked out, keeping their lines so positions still match
   const source = readFileSync(main, 'utf8').replace(COMMENT, match => match.replace(/[^\n]/g, ' '))
   const at = (index: number) => `${relative(root, main)}:${source.slice(0, index).split('\n').length}`
+  return [
+    { source, at },
+    ...[...source.matchAll(/@import\s+["'](\.{1,2}\/[^"']+\.css)["']/g)].flatMap(([, specifier]) => readStylesheets(join(dirname(main), specifier!), root, seen))
+  ]
+}
+
+/**
+ * What the app's stylesheets set that the editor sets too, so the panel can say
+ * a change may not show.
+ */
+export function findConflicts(main: string, root: string): ThemeConflict[] {
   const conflicts: ThemeConflict[] = []
-  for (const match of source.matchAll(ROOT_PLUGIN)) {
-    const block = match[1]!
-    // A theme's block sets its element, not the page
-    if (/(?:^|[;{\s])name\s*:/.test(block)) {
-      continue
+  for (const { source, at } of readStylesheets(main, root)) {
+    for (const match of source.matchAll(ROOT_PLUGIN)) {
+      const block = match[1]!
+      // A theme's block sets its element, not the page
+      if (/(?:^|[;{\s])name\s*:/.test(block)) {
+        continue
+      }
+      for (const option of block.matchAll(/(?:^|;)\s*([\w-]+)\s*:/g)) {
+        if (EDITOR_ALIASES.includes(option[1] as ColorAlias)) {
+          conflicts.push({ key: option[1]!, at: at(match.index! + match[0].indexOf(block) + option.index! + option[0].indexOf(option[1]!)) })
+        }
+      }
     }
-    for (const option of block.matchAll(/(?:^|;)\s*([\w-]+)\s*:/g)) {
-      if (EDITOR_ALIASES.includes(option[1] as ColorAlias)) {
-        conflicts.push({ key: option[1]!, at: at(match.index! + match[0].indexOf(block) + option.index! + option[0].indexOf(option[1]!)) })
+    for (const match of source.matchAll(/(?<![\w-])(--font-sans|--font-heading|--font-mono|--ui-[a-z]+)\s*:/g)) {
+      // `--ui-primary` set directly wins over the palette the editor picks
+      const key = VARIABLES[match[1]!] ?? EDITOR_ALIASES.find(alias => match[1] === `--ui-${alias}`)
+      if (key) {
+        conflicts.push({ key, at: at(match.index!) })
       }
     }
   }
-  for (const match of source.matchAll(/(?<![\w-])(--ui-radius|--font-sans|--font-heading|--font-mono)\s*:/g)) {
-    conflicts.push({ key: VARIABLES[match[1]!]!, at: at(match.index!) })
-  }
-  for (const [, specifier] of source.matchAll(/@import\s+["'](\.{1,2}\/[^"']+\.css)["']/g)) {
-    conflicts.push(...findConflicts(join(dirname(main), specifier!), root, seen))
-  }
   return conflicts
+}
+
+/**
+ * The palettes the app's theme keeps: `--color-indigo-*: initial` or `--color-*: initial`
+ * remove them, and the colors plugin can't read a palette that isn't there.
+ * Tailwind CSS's `neutral` stays, the plugin reads it from the package.
+ */
+export function findPalettes(main: string, root: string): typeof EDITOR_PALETTES {
+  const removed = new Set<string>()
+  const declared = new Set<string>()
+  let all = false
+  for (const { source } of readStylesheets(main, root)) {
+    all ||= /(?<![\w-])--color-\*\s*:\s*initial\b/.test(source)
+    for (const [, name] of source.matchAll(/(?<![\w-])--color-([a-z]+)-\*\s*:\s*initial\b/g)) {
+      removed.add(name!)
+    }
+    for (const [, name] of source.matchAll(/(?<![\w-])--color-([a-z]+)-500\s*:/g)) {
+      declared.add(name!)
+    }
+  }
+  return EDITOR_PALETTES.filter(({ name }) => name === 'neutral' || declared.has(name) || (!all && !removed.has(name)))
 }
