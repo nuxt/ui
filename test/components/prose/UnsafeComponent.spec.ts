@@ -31,7 +31,7 @@ const vnode = () => ({ __v_isVNode: true, type: 'i', props: { innerHTML: '1337' 
 
 describe('unsafe components from markdown', () => {
   it.each([
-    ['Field `as`', Field, { props: { as: payload() } }],
+    ['Field `as` fallthrough', Field, { attrs: { as: payload() } }],
     ['Icon `name`', Icon, { props: { name: payload() } }],
     ['Callout `icon`', Callout, { props: { icon: payload() } }],
     ['A `as` fallthrough', A, { attrs: { as: payload() } }],
@@ -40,12 +40,12 @@ describe('unsafe components from markdown', () => {
     ['ChatReasoning `as` fallthrough', ChatReasoning, { props: { text: 'Thinking' }, attrs: { as: payload() } }],
     ['Select `as` fallthrough', Select, { props: { items: ['a'] }, attrs: { as: payload() } }],
     ['SelectMenu `as` fallthrough', SelectMenu, { props: { items: ['a'] }, attrs: { as: payload() } }],
-    ['Field forged VNode `as`', Field, { props: { as: vnode() } }],
+    ['Field forged VNode `as` fallthrough', Field, { attrs: { as: vnode() } }],
     ['Icon forged VNode `name`', Icon, { props: { name: vnode() } }],
     ['Icon element-like `template`', Icon, { props: { name: { template: { nodeType: 1, innerHTML: '<b>{{ 7 * 191 }}</b>' } } } }],
     ['Popover `content.as`', Popover, { props: { open: true, portal: false, content: { as: payload() } }, slots: { content: () => 'Content' } }],
-    ['CodeTree `items` component', CodeTree, { props: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: payload() }] } }],
-    ['CodeTree `items` forged VNode', CodeTree, { props: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: vnode() }] } }],
+    ['CodeTree `items` fallthrough', CodeTree, { attrs: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: payload() }] } }],
+    ['CodeTree `items` fallthrough forged VNode', CodeTree, { attrs: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: vnode() }] } }],
     ['Accordion `items` fallthrough', ProseAccordion, { attrs: { items: [{ label: 'a', component: payload() }] }, slots: { default: () => h(ProseAccordionItem, { label: 'b' }, () => 'c') } }],
     ['Tabs `items` fallthrough', ProseTabs, { attrs: { items: [{ label: 'a', component: payload() }] }, slots: { default: () => h(ProseTabsItem, { label: 'b' }, () => 'c') } }]
   ])('does not render a template from %s', async (_, component: any, options) => {
@@ -54,16 +54,19 @@ describe('unsafe components from markdown', () => {
   })
 
   it.each([
-    ['Field `as`', Field, { props: { as: 'script' } }],
+    ['Field `as` fallthrough', Field, { attrs: { as: 'script' } }],
     ['Badge `as` fallthrough', Badge, { attrs: { as: 'iframe' } }],
     ['Select `as` fallthrough', Select, { props: { items: ['a'] }, attrs: { as: 'script' } }],
-    ['Field `as` with attributes', Field, { props: { as: 'img src=x onerror=alert(1)' } }],
+    ['Field `as` fallthrough with attributes', Field, { attrs: { as: 'img src=x onerror=alert(1)' } }],
     ['Badge `as` fallthrough with attributes', Badge, { attrs: { as: 'img src=x onerror=alert(1)' } }],
-    ['CodeTree `items` component string', CodeTree, { props: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: 'img src=x onerror=alert(1)' }] } }],
+    ['CodeTree `items` fallthrough component string', CodeTree, { attrs: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: 'img src=x onerror=alert(1)' }] } }],
     ['Tabs `items` fallthrough component string', ProseTabs, { attrs: { items: [{ label: 'a', component: 'img src=x onerror=alert(1)' }] }, slots: { default: () => h(ProseTabsItem, { label: 'b' }, () => 'c') } }]
   ])('does not render a script or iframe from %s', async (_, component: any, options) => {
     const wrapper = await mountSuspended(component, options)
-    expect(wrapper.html()).not.toMatch(/<(script|iframe)|onerror/)
+    // `ProseField` keeps an unknown `as` as a plain attribute, only an element carrying `onerror` runs it
+    const container = document.createElement('div')
+    container.innerHTML = wrapper.html()
+    expect(container.querySelector('script, iframe, [onerror]')).toBeNull()
   })
 
   it.each([['ChatTool', ChatTool], ['ChatReasoning', ChatReasoning]])('keeps attributes added after mount on %s', async (_, component: any) => {

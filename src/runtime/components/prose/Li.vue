@@ -19,7 +19,10 @@ export interface ProseLiSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseLiProps>()
 
@@ -34,7 +37,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <li :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <li :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <slot />
   </li>
 </template>

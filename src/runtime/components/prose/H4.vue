@@ -27,7 +27,10 @@ export interface ProseH4Slots {
 import { computed } from 'vue'
 import { useRuntimeConfig } from '#imports'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseH4Props>()
 
@@ -46,7 +49,7 @@ const generate = computed(() => props.id && (props.anchor ?? (typeof headings?.a
 </script>
 
 <template>
-  <h4 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <h4 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <a v-if="props.id && generate" :href="`#${props.id}`" :class="ui.link({ class: props.ui?.link })">
       <slot />
     </a>

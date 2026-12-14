@@ -20,7 +20,10 @@ export interface ProseThSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseThProps>()
 
@@ -35,7 +38,7 @@ const ui = computed(() => tv(theme, overrides.value)({ align: props.align }))
 </script>
 
 <template>
-  <th scope="col" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <th scope="col" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <slot />
   </th>
 </template>

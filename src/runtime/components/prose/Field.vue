@@ -8,11 +8,6 @@ type ProseField = ComponentConfig<typeof theme, AppConfig, 'field', 'ui.prose'>
 
 export interface ProseFieldProps {
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
-  /**
    * The name of the field.
    */
   name?: string
@@ -39,10 +34,11 @@ export interface ProseFieldSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
-import { isUnsafeAs } from '../../utils'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseFieldProps>()
 const slots = defineSlots<ProseFieldSlots>()
@@ -56,7 +52,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <Primitive :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <div :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <div :class="ui.container({ class: props.ui?.container })">
       <span v-if="props.name" :class="ui.name({ class: props.ui?.name })">
         {{ props.name }}
@@ -78,5 +74,5 @@ const ui = computed(() => tv(theme, overrides.value)())
         {{ props.description }}
       </slot>
     </div>
-  </Primitive>
+  </div>
 </template>

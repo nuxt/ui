@@ -20,8 +20,11 @@ export interface ProseKbdSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import UKbd from '../Kbd.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseKbdProps>()
 defineSlots<ProseKbdSlots>()
@@ -35,7 +38,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <UKbd :value="props.value" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <UKbd :value="props.value" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <slot />
   </UKbd>
 </template>

@@ -270,18 +270,13 @@ export function isUnsafeComponent(value: unknown): boolean {
 }
 
 /**
- * Whether a value passed as a component through data (like `items[].component`) was built by the app:
- * a function, a component with a `render`, `ssrRender` or `setup` function, or a VNode of one.
- * Bindings in untrusted markdown only carry JSON, which never holds a function or a symbol.
+ * Whether a link runs script when followed (`javascript:`, `vbscript:`, `data:`), once the
+ * whitespace and control characters browsers ignore in a URL are stripped.
+ * MDC only checks `href` and `src`, so a `to` bound from markdown reaches here unchecked.
  */
-export function isAppComponent(value: unknown): boolean {
-  if (typeof value === 'function') return true
-  if (!value || typeof value !== 'object') return false
-
-  const component = value as Record<string, any>
-  if (component.__v_isVNode) return typeof component.type === 'symbol' || isAppComponent(component.type)
-
-  return typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function'
+export function isUnsafeLink(value: unknown): boolean {
+  // eslint-disable-next-line no-control-regex
+  return typeof value === 'string' && /^(?:javascript|vbscript|data):/i.test(value.replace(/[\u0000-\u0020\u007F]/g, ''))
 }
 
 // Elements that run or load code from their content or attributes (`srcdoc`, `data`, …)
@@ -303,6 +298,17 @@ export function isUnsafeAs(value: unknown): boolean {
  */
 export function omitUnsafeAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
   return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => key === 'as' ? !isUnsafeAs(value) : !isUnsafeComponent(value)))
+}
+
+/**
+ * Drops attributes holding an object or an array, except `class`, `style` and listeners, for prose
+ * components that forward `$attrs`. Markdown binds any attribute on them (`:items='[...]'`),
+ * and an undeclared one would otherwise fall through to the props of the component they wrap.
+ */
+export function omitObjectAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => key === 'class' || key === 'style' || !value || typeof value !== 'object'
+    // Vue merges listeners into an array of functions, which JSON never holds
+    || (Array.isArray(value) && value.length > 0 && value.every(item => typeof item === 'function'))))
 }
 
 /**

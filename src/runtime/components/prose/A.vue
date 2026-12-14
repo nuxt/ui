@@ -21,8 +21,11 @@ export interface ProseASlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { isUnsafeLink, omit, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseAProps>()
 
@@ -37,7 +40,14 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <ULink :href="props.href" :target="props.target" :class="ui.base({ class: [props.ui?.base, props.class] })" raw>
+  <ULink
+    :href="isUnsafeLink(props.href) ? undefined : props.href"
+    :target="props.target"
+    :to="typeof $attrs.to === 'string' && !isUnsafeLink($attrs.to) ? $attrs.to : undefined"
+    :class="ui.base({ class: [props.ui?.base, props.class] })"
+    raw
+    v-bind="omitObjectAttrs(omit($attrs, ['to']))"
+  >
     <slot />
   </ULink>
 </template>
