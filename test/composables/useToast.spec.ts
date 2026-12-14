@@ -292,6 +292,34 @@ describe('useToast', () => {
       expect(toast.toasts.value).toHaveLength(0)
     })
 
+    it('reuses the original exit timer when removing a merged closed toast again', async () => {
+      toast.add({ id: 'x' })
+      await nextTick()
+
+      toast.remove('x')
+      vi.advanceTimersByTime(100)
+      toast.add({ id: 'x', open: false, title: 'X2' })
+      toast.remove('x')
+
+      expect(vi.getTimerCount()).toBe(1)
+      vi.advanceTimersByTime(99)
+      expect(toast.toasts.value).toMatchObject([{ id: 'x', title: 'X2', open: false }])
+      vi.advanceTimersByTime(1)
+      expect(toast.toasts.value).toHaveLength(0)
+    })
+
+    it('keeps a toast reopened after merging a closed duplicate', async () => {
+      toast.add({ id: 'x' })
+      await nextTick()
+
+      toast.remove('x')
+      toast.add({ id: 'x', open: false, title: 'X2' })
+      toast.add({ id: 'x', title: 'Reopened' })
+
+      vi.advanceTimersByTime(200)
+      expect(toast.toasts.value).toMatchObject([{ id: 'x', title: 'Reopened', open: true }])
+    })
+
     it('keeps a toast added with the same id after clearing', async () => {
       toast.add({ id: 'save' })
       await nextTick()
@@ -303,6 +331,19 @@ describe('useToast', () => {
 
       vi.advanceTimersByTime(200)
       expect(toast.toasts.value).toMatchObject([{ id: 'save', title: 'New', open: true }])
+    })
+
+    it('keeps a closed toast added with the same id after clearing', async () => {
+      toast.add({ id: 'x' })
+      await nextTick()
+
+      toast.remove('x')
+      toast.clear()
+      toast.add({ id: 'x', open: false, title: 'After clear' })
+      await nextTick()
+
+      vi.advanceTimersByTime(200)
+      expect(toast.toasts.value).toMatchObject([{ id: 'x', title: 'After clear', open: false }])
     })
 
     it('gives a reopened toast the full exit delay when closed again', async () => {
