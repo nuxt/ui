@@ -5,7 +5,7 @@ import type { ColorAlias, ThemeDoc } from './types'
 import { DEFAULT_COLORS } from './types'
 import { generateCSS } from './css'
 
-import { COMMENT, THEME_FILE } from './stylesheet'
+import { COMMENT, THEME_FILE, themeBlocks } from './stylesheet'
 
 export { DEFAULT_COLORS, THEME_DEFAULTS } from './types'
 
@@ -218,31 +218,39 @@ export function findConflicts(main: string, root: string): ThemeConflict[] {
  * Tailwind CSS's `neutral` stays, the plugin reads it from the package.
  */
 export function findPalettes(main: string, root: string): typeof EDITOR_PALETTES {
-  // Per palette, its shades declared since it was last removed, in the order the CSS applies
+  // Per palette, in the order the CSS applies: the shades declared since it was last removed,
+  // whether a wildcard removed it (then it needs a whole ramp again) and the single shades removed
   const declared = new Map<string, Set<string>>()
-  const removed = new Set<string>()
+  const missing = new Map<string, Set<string>>()
+  const wiped = new Set<string>()
   let all = false
   for (const { source } of readStylesheets(main, root)) {
-    for (const [, name, shade, value] of source.matchAll(/(?<![\w-])--color-(?:([a-z]+)-(\*|\d+)|\*)\s*:\s*([^;}]*)/g)) {
-      const initial = /^initial\b/.test(value!.trim())
-      if (!name) {
-        if (initial) {
-          all = true
-          declared.clear()
-          removed.clear()
-        }
-      } else if (initial) {
-        removed.add(name)
-        if (shade === '*') {
-          declared.delete(name)
-        } else {
+    for (const block of themeBlocks(source)) {
+      for (const [, name, shade, value] of block.matchAll(/(?<![\w-])--color-(?:([a-z]+)-(\*|\d+)|\*)\s*:\s*([^;}]*)/g)) {
+        const initial = /^initial\b/.test(value!.trim())
+        if (!name) {
+          if (initial) {
+            all = true
+            declared.clear()
+            missing.clear()
+            wiped.clear()
+          }
+        } else if (shade === '*') {
+          if (initial) {
+            wiped.add(name)
+            declared.delete(name)
+            missing.delete(name)
+          }
+        } else if (initial) {
           declared.get(name)?.delete(shade!)
+          missing.set(name, (missing.get(name) ?? new Set()).add(shade!))
+        } else {
+          declared.set(name, (declared.get(name) ?? new Set()).add(shade!))
+          missing.get(name)?.delete(shade!)
         }
-      } else if (shade !== '*') {
-        declared.set(name, (declared.get(name) ?? new Set()).add(shade!))
       }
     }
   }
   const complete = (name: string) => SHADES.every(shade => declared.get(name)?.has(shade))
-  return EDITOR_PALETTES.filter(({ name }) => name === 'neutral' || complete(name) || (!all && !removed.has(name)))
+  return EDITOR_PALETTES.filter(({ name }) => name === 'neutral' || complete(name) || (!all && !wiped.has(name) && !missing.get(name)?.size))
 }

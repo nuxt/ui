@@ -181,6 +181,16 @@ describe('theme editor', () => {
       writeFileSync(join(dir, 'colors.css'), `@theme {\n${ramp('teal')}\n  --color-teal-*: initial;\n  --color-sky-*: initial;\n${ramp('sky')}\n}\n`)
       expect(names()).not.toContain('teal')
       expect(names()).toContain('sky')
+
+      // A single shade removed, then declared again, keeps the rest of Tailwind CSS's ramp
+      writeFileSync(join(dir, 'colors.css'), '@theme {\n  --color-sky-500: initial;\n  --color-sky-500: #123456;\n  --color-rose-500: initial;\n}\n')
+      expect(names()).toContain('sky')
+      expect(names()).not.toContain('rose')
+
+      // Outside `@theme` a variable doesn't touch the theme
+      writeFileSync(join(dir, 'colors.css'), ':root {\n  --color-sky-500: initial;\n  --color-*: initial;\n}\n/* @theme { --color-rose-*: initial; } */\n')
+      expect(names()).toContain('sky')
+      expect(names()).toContain('rose')
     })
   })
 

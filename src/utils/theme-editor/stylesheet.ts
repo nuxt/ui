@@ -49,6 +49,25 @@ function imports(css: string) {
   }))
 }
 
+/**
+ * The declarations of each `@theme` block in a stylesheet, comments blanked out. Only these
+ * add or remove Tailwind CSS theme entries, a `:root` variable doesn't.
+ */
+export function themeBlocks(css: string): string[] {
+  const masked = mask(css)
+  const blocks: string[] = []
+  for (const match of masked.matchAll(/@theme\b[^{;]*\{/g)) {
+    const start = match.index! + match[0].length
+    let depth = 1
+    let i = start
+    for (; i < masked.length && depth; i++) {
+      depth += masked[i] === '{' ? 1 : masked[i] === '}' ? -1 : 0
+    }
+    blocks.push(masked.slice(start, depth ? i : i - 1))
+  }
+  return blocks
+}
+
 /** Whether a stylesheet imports Nuxt UI, the one `theme.css` goes next to. */
 export function importsNuxtUI(css: string): boolean {
   return imports(css).some(({ path }) => UI_PATH.test(path))
