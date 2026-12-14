@@ -124,6 +124,9 @@ export default defineLocale<Messages>({
       pending: 'טוען',
       resize: 'שינוי גודל'
     },
+    editorDragHandle: {
+      label: 'גרור כדי להזיז'
+    },
     editorEmojiMenu: {
       label: 'אמוג׳י'
     },

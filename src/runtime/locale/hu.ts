@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Betöltés',
       resize: 'Átméretezés'
     },
+    editorDragHandle: {
+      label: 'Húzza az áthelyezéshez'
+    },
     editorEmojiMenu: {
       label: 'Emojik'
     },

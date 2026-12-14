@@ -54,6 +54,7 @@ import { reactiveOmit } from '@vueuse/core'
 import { defu } from 'defu'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
+import { useLocale } from '../composables/useLocale'
 import { buildFloatingUIMiddleware } from '../utils/editor'
 import { transformUI } from '../utils'
 import { tv } from '../utils/tv'
@@ -68,6 +69,8 @@ const _props = withDefaults(defineProps<EditorDragHandleProps>(), {
 })
 defineSlots<EditorDragHandleSlots>()
 const emit = defineEmits<EditorDragHandleEmits>()
+
+const { t } = useLocale()
 
 const props = useComponentProps('editorDragHandle', _props, theme)
 
@@ -168,7 +171,8 @@ function onClick() {
       <UButton
         v-bind="{
           ...buttonProps,
-          icon: props.icon || appConfig.ui.icons.drag,
+          'icon': props.icon || appConfig.ui.icons.drag,
+          'aria-label': t('editorDragHandle.label'),
           ...$attrs
         }"
         data-slot="editor-drag-handle-handle"

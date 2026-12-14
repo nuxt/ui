@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Yuklanmoqda',
       resize: 'Oʻlchamini oʻzgartirish'
     },
+    editorDragHandle: {
+      label: 'Koʻchirish uchun torting'
+    },
     editorEmojiMenu: {
       label: 'Emojilar'
     },

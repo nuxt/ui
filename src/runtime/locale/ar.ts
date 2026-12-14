@@ -124,6 +124,9 @@ export default defineLocale<Messages>({
       pending: 'جارٍ التحميل',
       resize: 'تغيير الحجم'
     },
+    editorDragHandle: {
+      label: 'اسحب للنقل'
+    },
     editorEmojiMenu: {
       label: 'الرموز التعبيرية'
     },

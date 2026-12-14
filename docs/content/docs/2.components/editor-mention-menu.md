@@ -48,6 +48,8 @@ Use the `items` prop as an array of objects with the following properties:
 - `description?: string`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
 
+An item with `type: 'group'` holds `items` under a `label`, and an item with `type: 'separator'` divides them.
+
 ::component-example
 ---
 elevated: true
@@ -103,6 +105,18 @@ Use the `boundary` prop to choose where the trigger character may start. Default
 </template>
 ```
 
+### Spaces
+
+Use the `spaces` prop to let the query contain spaces, so `@Benjamin Canac` keeps the menu open. Set it to a number to allow up to that many words. Defaults to `false`{lang="ts-type"}.
+
+```vue
+<template>
+  <UEditor v-slot="{ editor }">
+    <UEditorMentionMenu :editor="editor" :items="items" :spaces="1" />
+  </UEditor>
+</template>
+```
+
 ### Content
 
 Use the `content` prop to control how the menu is positioned relative to the caret.
@@ -126,7 +140,7 @@ Use the `content` prop to control how the menu is positioned relative to the car
 
 ### Load items as you type
 
-Set the `filter` prop to `false` when a server already filters the items, and listen to `@query-change` to fetch the ones that match the text after the trigger character.
+Set the `filter` prop to `false` when a server already filters the items, and listen to `@query-change` to fetch the ones that match the text after the trigger character. Set the `loading` prop while the request runs, so screen readers hear that results are loading.
 
 ::component-example
 ---
@@ -146,6 +160,10 @@ This example uses [`refDebounced`](https://vueuse.org/shared/refDebounced/) to d
 ### Props
 
 :component-props
+
+### Emits
+
+:component-emits
 
 ## Theme
 

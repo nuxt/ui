@@ -124,6 +124,9 @@ export default defineLocale<Messages>({
       pending: 'لوڈ ہو رہا ہے',
       resize: 'سائز تبدیل کریں'
     },
+    editorDragHandle: {
+      label: 'منتقل کرنے کے لیے گھسیٹیں'
+    },
     editorEmojiMenu: {
       label: 'ایموجیز'
     },

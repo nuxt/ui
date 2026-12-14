@@ -124,6 +124,9 @@ export default defineLocale<Messages>({
       pending: 'يۈكلىنىۋاتىدۇ',
       resize: 'چوڭلۇقىنى ئۆزگەرتىش'
     },
+    editorDragHandle: {
+      label: 'يۆتكەش ئۈچۈن سۆرەڭ'
+    },
     editorEmojiMenu: {
       label: 'ئىموجىلار'
     },

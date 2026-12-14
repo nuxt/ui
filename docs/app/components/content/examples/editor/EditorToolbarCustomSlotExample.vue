@@ -9,11 +9,13 @@ You can also edit existing links like [this one](https://ui.nuxt.com).`)
 const toolbarItems = [{
   kind: 'mark',
   mark: 'bold',
-  icon: 'i-lucide-bold'
+  icon: 'i-lucide-bold',
+  tooltip: { text: 'Bold' }
 }, {
   kind: 'mark',
   mark: 'italic',
-  icon: 'i-lucide-italic'
+  icon: 'i-lucide-italic',
+  tooltip: { text: 'Italic' }
 }, {
   slot: 'link' as const
 }] satisfies EditorToolbarItem[]

@@ -162,6 +162,55 @@ describe('EditorToolbar', () => {
     expect(wrapper.find('[data-slot="toolbar-button"]').text()).toBe('Heading 2')
   })
 
+  it('runs the own onClick of a button, pending while its Promise is', async ({ onTestFinished }) => {
+    const editor = new Editor({ content: '<p>Text</p>', extensions: [StarterKit] })
+    onTestFinished(() => editor.destroy())
+
+    let resolve!: () => void
+    const onClick = vi.fn(() => new Promise<void>((done) => {
+      resolve = done
+    }))
+    const wrapper = await mountSuspended(EditorToolbar, { props: { editor, items: [{ label: 'Save', onClick }] } })
+
+    await wrapper.find('[data-slot="toolbar-button"]').trigger('click')
+    await flushPromises()
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(wrapper.find('[data-slot="toolbar-button"]').attributes('data-pending')).toBe('')
+
+    resolve()
+    await flushPromises()
+    expect(wrapper.find('[data-slot="toolbar-button"]').attributes('data-pending')).toBeUndefined()
+  })
+
+  it('passes orientation and disabled to the toolbar', async ({ onTestFinished }) => {
+    const editor = new Editor({ content: '<p>Text</p>', extensions: [StarterKit] })
+    onTestFinished(() => editor.destroy())
+
+    const wrapper = await mountSuspended(EditorToolbar, {
+      props: { editor, orientation: 'vertical', disabled: true, items: [{ label: 'Save' }] }
+    })
+
+    expect(wrapper.find('[role="toolbar"]').attributes('aria-orientation')).toBe('vertical')
+    expect(wrapper.find('[data-slot="toolbar-button"]').attributes('aria-disabled')).toBe('true')
+  })
+
+  it('wraps the arrow keys unless loop is false', async ({ onTestFinished }) => {
+    const editor = new Editor({ content: '<p>Text</p>', extensions: [StarterKit] })
+    onTestFinished(() => editor.destroy())
+
+    for (const [loop, expected] of [[undefined, 'First'], [false, 'Last']] as const) {
+      const wrapper = await mountSuspended(EditorToolbar, {
+        props: { editor, ...(loop === undefined ? {} : { loop }), items: [{ label: 'First' }, { label: 'Last' }] },
+        attachTo: document.body
+      })
+      const buttons = wrapper.findAll('[data-slot="toolbar-button"]')
+      ;(buttons[1]!.element as HTMLElement).focus()
+      await buttons[1]!.trigger('keydown', { key: 'ArrowRight' })
+      expect(document.activeElement?.textContent?.trim()).toBe(expected)
+      wrapper.unmount()
+    }
+  })
+
   it('disables a menu when every row in it is', async ({ onTestFinished }) => {
     const editor = new Editor({ content: '<p>Text</p>', extensions: [StarterKit], editable: false })
     onTestFinished(() => editor.destroy())

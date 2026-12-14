@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Зареждане',
       resize: 'Преоразмеряване'
     },
+    editorDragHandle: {
+      label: 'Плъзнете, за да преместите'
+    },
     editorEmojiMenu: {
       label: 'Емоджита'
     },

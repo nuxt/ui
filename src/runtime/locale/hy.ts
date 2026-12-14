@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Բեռնում',
       resize: 'Փոխել չափը'
     },
+    editorDragHandle: {
+      label: 'Քաշեք՝ տեղափոխելու համար'
+    },
     editorEmojiMenu: {
       label: 'Էմոջիներ'
     },

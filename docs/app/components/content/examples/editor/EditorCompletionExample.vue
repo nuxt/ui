@@ -76,6 +76,7 @@ const items = computed(() => [{
   type: 'separator'
 }, {
   icon: 'i-lucide-heading',
+  tooltip: { text: 'Headings' },
   menu: {
     content: {
       align: 'start'
@@ -102,15 +103,18 @@ const items = computed(() => [{
 }, {
   kind: 'mark',
   mark: 'bold',
-  icon: 'i-lucide-bold'
+  icon: 'i-lucide-bold',
+  tooltip: { text: 'Bold' }
 }, {
   kind: 'mark',
   mark: 'italic',
-  icon: 'i-lucide-italic'
+  icon: 'i-lucide-italic',
+  tooltip: { text: 'Italic' }
 }, {
   kind: 'mark',
   mark: 'underline',
-  icon: 'i-lucide-underline'
+  icon: 'i-lucide-underline',
+  tooltip: { text: 'Underline' }
 }] satisfies EditorToolbarItem<typeof customHandlers>[])
 </script>
 

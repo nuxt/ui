@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Indlæser',
       resize: 'Tilpas størrelse'
     },
+    editorDragHandle: {
+      label: 'Træk for at flytte'
+    },
     editorEmojiMenu: {
       label: 'Emojis'
     },

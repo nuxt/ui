@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Kargatzen',
       resize: 'Aldatu tamaina'
     },
+    editorDragHandle: {
+      label: 'Arrastatu mugitzeko'
+    },
     editorEmojiMenu: {
       label: 'Emojiak'
     },

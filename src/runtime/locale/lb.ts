@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Lueden',
       resize: 'Gréisst änneren'
     },
+    editorDragHandle: {
+      label: 'Zéien fir ze réckelen'
+    },
     editorEmojiMenu: {
       label: 'Emojien'
     },

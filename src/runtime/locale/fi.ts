@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Ladataan',
       resize: 'Muuta kokoa'
     },
+    editorDragHandle: {
+      label: 'Siirrä vetämällä'
+    },
     editorEmojiMenu: {
       label: 'Emojit'
     },

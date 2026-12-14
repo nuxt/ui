@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Ачаалж байна',
       resize: 'Хэмжээ өөрчлөх'
     },
+    editorDragHandle: {
+      label: 'Зөөхийн тулд чирнэ үү'
+    },
     editorEmojiMenu: {
       label: 'Эможи'
     },

@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Боргирӣ',
       resize: 'Тағйири андоза'
     },
+    editorDragHandle: {
+      label: 'Барои кӯчонидан кашед'
+    },
     editorEmojiMenu: {
       label: 'Эмодзиҳо'
     },

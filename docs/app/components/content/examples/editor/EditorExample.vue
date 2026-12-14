@@ -513,71 +513,74 @@ const handleItems = (editor: Editor): MenuItem[] => {
   ], customHandlers) as MenuItem[]
 }
 
-const suggestionItems = [[{
-  type: 'label',
-  label: 'AI'
+const suggestionItems = [{
+  type: 'group',
+  label: 'AI',
+  items: [{
+    kind: 'aiContinue',
+    label: 'Continue writing',
+    icon: 'i-lucide-sparkles'
+  }]
 }, {
-  kind: 'aiContinue',
-  label: 'Continue writing',
-  icon: 'i-lucide-sparkles'
-}], [{
-  type: 'label',
-  label: 'Style'
+  type: 'group',
+  label: 'Style',
+  items: [{
+    kind: 'paragraph',
+    label: 'Paragraph',
+    icon: 'i-lucide-type'
+  }, {
+    kind: 'heading',
+    level: 1,
+    label: 'Heading 1',
+    icon: 'i-lucide-heading-1'
+  }, {
+    kind: 'heading',
+    level: 2,
+    label: 'Heading 2',
+    icon: 'i-lucide-heading-2'
+  }, {
+    kind: 'heading',
+    level: 3,
+    label: 'Heading 3',
+    icon: 'i-lucide-heading-3'
+  }, {
+    kind: 'bulletList',
+    label: 'Bullet List',
+    icon: 'i-lucide-list'
+  }, {
+    kind: 'orderedList',
+    label: 'Numbered List',
+    icon: 'i-lucide-list-ordered'
+  }, {
+    kind: 'blockquote',
+    label: 'Blockquote',
+    icon: 'i-lucide-text-quote'
+  }, {
+    kind: 'codeBlock',
+    label: 'Code Block',
+    icon: 'i-lucide-square-code'
+  }]
 }, {
-  kind: 'paragraph',
-  label: 'Paragraph',
-  icon: 'i-lucide-type'
-}, {
-  kind: 'heading',
-  level: 1,
-  label: 'Heading 1',
-  icon: 'i-lucide-heading-1'
-}, {
-  kind: 'heading',
-  level: 2,
-  label: 'Heading 2',
-  icon: 'i-lucide-heading-2'
-}, {
-  kind: 'heading',
-  level: 3,
-  label: 'Heading 3',
-  icon: 'i-lucide-heading-3'
-}, {
-  kind: 'bulletList',
-  label: 'Bullet List',
-  icon: 'i-lucide-list'
-}, {
-  kind: 'orderedList',
-  label: 'Numbered List',
-  icon: 'i-lucide-list-ordered'
-}, {
-  kind: 'blockquote',
-  label: 'Blockquote',
-  icon: 'i-lucide-text-quote'
-}, {
-  kind: 'codeBlock',
-  label: 'Code Block',
-  icon: 'i-lucide-square-code'
-}], [{
-  type: 'label',
-  label: 'Insert'
-}, {
-  kind: 'mention',
-  label: 'Mention',
-  icon: 'i-lucide-at-sign'
-}, {
-  kind: 'emoji',
-  label: 'Emoji',
-  icon: 'i-lucide-smile-plus'
-}, {
-  kind: 'imageUpload',
-  label: 'Image',
-  icon: 'i-lucide-image'
-}, {
-  kind: 'horizontalRule',
-  label: 'Horizontal Rule',
-  icon: 'i-lucide-separator-horizontal'
-}]] satisfies EditorSuggestionMenuItem<typeof customHandlers>[][]
+  type: 'group',
+  label: 'Insert',
+  items: [{
+    kind: 'mention',
+    label: 'Mention',
+    icon: 'i-lucide-at-sign'
+  }, {
+    kind: 'emoji',
+    label: 'Emoji',
+    icon: 'i-lucide-smile-plus'
+  }, {
+    kind: 'imageUpload',
+    label: 'Image',
+    icon: 'i-lucide-image'
+  }, {
+    kind: 'horizontalRule',
+    label: 'Horizontal Rule',
+    icon: 'i-lucide-separator-horizontal'
+  }]
+}] satisfies EditorSuggestionMenuItem<typeof customHandlers>[]
 
 const mentionItems: EditorMentionMenuItem[] = [{
   label: 'benjamincanac',
@@ -611,6 +614,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
     v-slot="{ editor, handlers }"
     v-model="value"
     content-type="markdown"
+    :starter-kit="{ codeBlock: false }"
     :extensions="[
       Emoji,
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
@@ -670,6 +674,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
     <UEditorDragHandle v-slot="{ ui, onClick }" :editor="editor" @node-change="selectedNode = $event">
       <UButton
         icon="i-lucide-plus"
+        aria-label="Insert block"
         color="neutral"
         variant="ghost"
         size="sm"
@@ -695,6 +700,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
           active-variant="soft"
           size="sm"
           icon="i-lucide-grip-vertical"
+          aria-label="Block actions"
           :active="open"
           :class="ui.handle()"
         />

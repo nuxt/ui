@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: '読み込み中',
       resize: 'サイズを変更'
     },
+    editorDragHandle: {
+      label: 'ドラッグして移動'
+    },
     editorEmojiMenu: {
       label: '絵文字'
     },

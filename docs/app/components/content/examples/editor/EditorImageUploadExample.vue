@@ -29,6 +29,7 @@ const items = [{
   type: 'separator'
 }, {
   icon: 'i-lucide-heading',
+  tooltip: { text: 'Headings' },
   menu: {
     content: {
       align: 'start'
@@ -60,23 +61,28 @@ const items = [{
 }, {
   kind: 'mark',
   mark: 'bold',
-  icon: 'i-lucide-bold'
+  icon: 'i-lucide-bold',
+  tooltip: { text: 'Bold' }
 }, {
   kind: 'mark',
   mark: 'italic',
-  icon: 'i-lucide-italic'
+  icon: 'i-lucide-italic',
+  tooltip: { text: 'Italic' }
 }, {
   kind: 'mark',
   mark: 'underline',
-  icon: 'i-lucide-underline'
+  icon: 'i-lucide-underline',
+  tooltip: { text: 'Underline' }
 }, {
   kind: 'mark',
   mark: 'strike',
-  icon: 'i-lucide-strikethrough'
+  icon: 'i-lucide-strikethrough',
+  tooltip: { text: 'Strikethrough' }
 }, {
   kind: 'mark',
   mark: 'code',
-  icon: 'i-lucide-code'
+  icon: 'i-lucide-code',
+  tooltip: { text: 'Code' }
 }] satisfies EditorToolbarItem<typeof customHandlers>[]
 </script>
 

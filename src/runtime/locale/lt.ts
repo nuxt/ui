@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Įkeliama',
       resize: 'Keisti dydį'
     },
+    editorDragHandle: {
+      label: 'Vilkite, kad perkeltumėte'
+    },
     editorEmojiMenu: {
       label: 'Jaustukai'
     },

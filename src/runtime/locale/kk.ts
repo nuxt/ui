@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Жүктелуде',
       resize: 'Өлшемін өзгерту'
     },
+    editorDragHandle: {
+      label: 'Жылжыту үшін сүйреңіз'
+    },
     editorEmojiMenu: {
       label: 'Эмодзилер'
     },

@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Načítání',
       resize: 'Změnit velikost'
     },
+    editorDragHandle: {
+      label: 'Přetažením přesunete'
+    },
     editorEmojiMenu: {
       label: 'Emoji'
     },

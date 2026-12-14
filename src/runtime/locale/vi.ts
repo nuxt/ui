@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Đang tải',
       resize: 'Đổi kích thước'
     },
+    editorDragHandle: {
+      label: 'Kéo để di chuyển'
+    },
     editorEmojiMenu: {
       label: 'Biểu tượng cảm xúc'
     },

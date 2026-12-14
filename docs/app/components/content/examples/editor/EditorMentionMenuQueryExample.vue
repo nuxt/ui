@@ -8,7 +8,7 @@ Type @ to mention someone. Results are fetched from an API as you type.`)
 const query = ref('')
 const queryDebounced = refDebounced(query, 200)
 
-const { data: items } = useLazyFetch('https://dummyjson.com/users/search?limit=10', {
+const { data: items, status } = useLazyFetch('https://dummyjson.com/users/search?limit=10', {
   key: 'editor-mention-users-search',
   query: { q: queryDebounced },
   transform: (data: { users: { id: number, firstName: string, lastName: string, image: string }[] }) => {
@@ -30,6 +30,8 @@ const { data: items } = useLazyFetch('https://dummyjson.com/users/search?limit=1
       :editor="editor"
       :items="items"
       :filter="false"
+      :spaces="1"
+      :loading="status === 'pending'"
       @query-change="q => query = q"
     />
   </UEditor>

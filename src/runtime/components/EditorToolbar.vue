@@ -8,7 +8,7 @@ import type { FloatingMenuPluginProps } from '@tiptap/extension-floating-menu'
 import theme from '../theme/editor-toolbar'
 import type { ButtonProps } from './Button.vue'
 import type { MenuItem, MenuActionItem, MenuGroup, MenuSubmenu } from './Menu.vue'
-import type { ToolbarButtonItem, ToolbarMenuItem, ToolbarSeparator } from './Toolbar.vue'
+import type { ToolbarProps, ToolbarButtonItem, ToolbarMenuItem, ToolbarSeparator } from './Toolbar.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { EditorItem, EditorCustomHandlers } from '../types/editor'
 import type { DynamicSlots, MergeTypes } from '../types/utils'
@@ -86,6 +86,21 @@ type EditorToolbarBaseProps<T extends readonly EditorToolbarItem[] = EditorToolb
    * @defaultValue 'sm'
    */
   size?: ButtonProps['size']
+  /**
+   * The direction of the toolbar, which picks the arrow keys that move between its controls.
+   * @defaultValue 'horizontal'
+   */
+  orientation?: ToolbarProps['orientation']
+  /**
+   * Whether the arrow keys wrap from the last control to the first.
+   * @defaultValue true
+   */
+  loop?: boolean
+  /**
+   * Disables every control. They stay focusable, so the toolbar keeps its tab stop.
+   * @defaultValue false
+   */
+  disabled?: boolean
   /** The controls: commands with a `kind`, buttons, menus (with `items`), `{ type: 'group' }` and `{ type: 'separator' }`. */
   items?: T
   editor: Editor
@@ -130,10 +145,10 @@ import { defu } from 'defu'
 import { BubbleMenu, FloatingMenu } from '@tiptap/vue-3/menus'
 import { reactiveOmit } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { useForwardProps } from '../composables/useForwardProps'
+import { useForwardProps, useForwardAssignedProps } from '../composables/useForwardProps'
 import { Primitive } from '../utils/primitive'
 import { omit } from '../utils'
-import { createHandlers } from '../utils/editor'
+import { createHandlers, editorToggleKinds } from '../utils/editor'
 import { tv } from '../utils/tv'
 import UToolbar from './Toolbar.vue'
 
@@ -163,7 +178,10 @@ const Component = computed(() => {
   }[props.layout!])
 })
 
-const rootProps = useForwardProps(reactiveOmit(props, 'as', 'color', 'variant', 'activeColor', 'activeVariant', 'size', 'items', 'layout', 'editor', 'class', 'ui'))
+const rootProps = useForwardProps(reactiveOmit(props, 'as', 'color', 'variant', 'activeColor', 'activeVariant', 'size', 'orientation', 'loop', 'disabled', 'items', 'layout', 'editor', 'class', 'ui'))
+
+// Only the options set on the toolbar, so an absent `loop` keeps UI SDK's default
+const toolbarProps = useForwardAssignedProps(computed(() => ({ orientation: props.orientation, loop: props.loop, disabled: props.disabled })))
 
 const options = computed(() => defu((props as any).options, {
   offset: 8,
@@ -176,7 +194,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 }))
 
 // The kinds whose command has a state, rendered as toggles: pressed while the selection has it
-const toggleKinds = ['mark', 'heading', 'textAlign', 'blockquote', 'bulletList', 'orderedList', 'taskList', 'codeBlock', 'link']
+const toggleKinds = editorToggleKinds
 
 // The fields of an editor command, which aren't the button's
 const commandKeys = ['kind', 'mark', 'align', 'level', 'href', 'src', 'pos'] as const
@@ -322,7 +340,8 @@ function toControl(item: EditorToolbarControlItem): Record<string, any> {
       ? { ...button, type: 'toggle', pressed: isActive(item), disabled: isDisabled(item), onPressedChange: () => run(item) }
       : { ...button, active: isActive(item), disabled: isDisabled(item), onClick: (e: MouseEvent) => onClick(e, item) }
   } else {
-    control = { ...item, disabled: isDisabled(item), onClick: (e: MouseEvent) => onClick(e, item) }
+    // A button keeps its own `onClick`, so it gets how it was pressed and a returned Promise keeps it pending
+    control = { ...item, disabled: isDisabled(item) }
   }
 
   sources.set(control, item)
@@ -364,7 +383,7 @@ const slotNames = computed(() => Object.keys(slots) as Array<keyof EditorToolbar
       :active-variant="props.activeVariant"
       :size="props.size"
       data-slot="editor-toolbar"
-      v-bind="$attrs"
+      v-bind="{ ...toolbarProps, ...$attrs }"
       :class="ui.root({ class: [props.ui?.root, props.class] })"
       :ui="{ group: ui.group({ class: props.ui?.group }), separator: ui.separator({ class: props.ui?.separator }) }"
     >

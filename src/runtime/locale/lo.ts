@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'ກຳລັງໂຫຼດ',
       resize: 'ປັບຂະໜາດ'
     },
+    editorDragHandle: {
+      label: 'ລາກເພື່ອຍ້າຍ'
+    },
     editorEmojiMenu: {
       label: 'ອີໂມຈິ'
     },

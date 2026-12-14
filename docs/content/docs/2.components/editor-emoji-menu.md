@@ -46,12 +46,14 @@ Use the `items` prop as an array of objects with the following properties:
 
 - `name: string`{lang="ts-type"}
 - `emoji?: string`{lang="ts-type"}
-- `shortcodes?: string[]`{lang="ts-type"}
-- `tags?: string[]`{lang="ts-type"}
+- `shortcodes: string[]`{lang="ts-type"}
+- `tags: string[]`{lang="ts-type"}
 - `group?: string`{lang="ts-type"}
 - `fallbackImage?: string`{lang="ts-type"}
 
 The query matches the `name`, `shortcodes` and `tags` of an item, and the menu shows the first 42 matches.
+
+An item without `emoji`, like a custom emoji, inserts an `emoji` node by its `name`. The Emoji extension renders it with its `fallbackImage`. Without the extension, it inserts the `:shortcode:` as text.
 
 ::component-example
 ---
@@ -60,10 +62,6 @@ collapse: true
 name: 'editor-emoji-menu-items-example'
 class: 'p-8'
 ---
-::
-
-::note
-The query matches the `name`, the `shortcodes` and the `tags` of each emoji.
 ::
 
 ### Char

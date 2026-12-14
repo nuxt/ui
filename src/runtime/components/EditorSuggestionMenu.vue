@@ -1,24 +1,12 @@
 <script lang="ts">
 import type { Editor } from '@tiptap/vue-3'
 import type { IconProps } from './Icon.vue'
-import type { TriggerMenuProps, TriggerMenuItem, TriggerMenuItemObject } from './TriggerMenu.vue'
+import type { TriggerMenuProps, TriggerMenuItem, TriggerMenuItemObject, TriggerMenuGroup, TriggerMenuSeparator } from './TriggerMenu.vue'
 import type { EditorItem, EditorCustomHandlers } from '../types/editor'
 
-type EditorSuggestionMenuLabelItem = {
-  type: 'label'
-  label: string
-  class?: any
-  [key: string]: any
-}
-
-type EditorSuggestionMenuSeparatorItem = {
-  type: 'separator'
-  class?: any
-  [key: string]: any
-}
-
-type EditorSuggestionMenuActionItem<H extends EditorCustomHandlers = EditorCustomHandlers> = {
-  type?: never
+/** A command: it runs the handler of its `kind` in place of the trigger and the query. */
+export type EditorSuggestionMenuCommandItem<H extends EditorCustomHandlers = EditorCustomHandlers> = {
+  type?: 'item'
   label: string
   /** Identifies the item. Defaults to its label. */
   value?: string
@@ -34,10 +22,15 @@ type EditorSuggestionMenuActionItem<H extends EditorCustomHandlers = EditorCusto
   [key: string]: any
 } & EditorItem<H>
 
+export type EditorSuggestionMenuGroup<H extends EditorCustomHandlers = EditorCustomHandlers> = Omit<TriggerMenuGroup, 'items'> & {
+  items: EditorSuggestionMenuCommandItem<H>[]
+}
+
+/** A command, a group of commands under a `label`, or a separator. */
 export type EditorSuggestionMenuItem<H extends EditorCustomHandlers = EditorCustomHandlers>
-  = | EditorSuggestionMenuLabelItem
-    | EditorSuggestionMenuSeparatorItem
-    | EditorSuggestionMenuActionItem<H>
+  = | EditorSuggestionMenuCommandItem<H>
+    | EditorSuggestionMenuGroup<H>
+    | TriggerMenuSeparator
 
 export interface EditorSuggestionMenuProps<T extends EditorSuggestionMenuItem = EditorSuggestionMenuItem> extends Pick<TriggerMenuProps, 'content' | 'size' | 'autoHighlight' | 'loop' | 'container' | 'class' | 'ui'> {
   editor?: Editor
@@ -51,19 +44,19 @@ export interface EditorSuggestionMenuProps<T extends EditorSuggestionMenuItem = 
    * @defaultValue 'word'
    */
   boundary?: TriggerBoundary
-  /** The items, in groups when it's an array of arrays. A `label` item names its group. */
-  items?: T[] | T[][]
+  /** The commands, `{ type: 'group' }` and `{ type: 'separator' }`. */
+  items?: T[]
 }
 </script>
 
 <script setup lang="ts" generic="T extends EditorSuggestionMenuItem">
 import { computed, inject, toRef } from 'vue'
+import { closeHistory } from '@tiptap/pm/history'
 import type { TriggerBoundary, TriggerMenuSelectDetails } from '@ui-sdk/vue/trigger-menu'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useForwardAssignedProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { createHandlers } from '../utils/editor'
-import { isArrayOfArray } from '../utils'
 import UTriggerMenu from './TriggerMenu.vue'
 
 const props = withDefaults(defineProps<EditorSuggestionMenuProps<T>>(), {
@@ -79,37 +72,26 @@ const adapter = useEditorMenu(toRef(() => props.editor))
 // Only the options set on the menu, so an absent `autoHighlight` or `loop` keeps UI SDK's default
 const rootProps = useForwardAssignedProps(computed(() => ({ content: props.content, size: props.size, autoHighlight: props.autoHighlight, loop: props.loop, container: props.container })))
 
-// A list of groups, each named by its `label` item: a `separator` item splits it
-function toEntries(items: EditorSuggestionMenuItem[][]): TriggerMenuItem[] {
-  return items.flatMap((group) => {
-    const entries: TriggerMenuItem[] = []
-    let current: { type: 'group', label?: string, items: TriggerMenuItemObject[], class?: any } | undefined
+// A command is matched by its label, and is its own value when it has none
+function toItem(item: EditorSuggestionMenuCommandItem): TriggerMenuItemObject {
+  return { ...item, value: item.value ?? item.label } as TriggerMenuItemObject
+}
 
-    for (const item of group) {
-      if (item.type === 'label') {
-        current = { type: 'group', label: item.label, items: [], class: item.class }
-        entries.push(current)
-      } else if (item.type === 'separator') {
-        current = undefined
-        entries.push({ type: 'separator', class: item.class })
-      } else {
-        if (!current) {
-          current = { type: 'group', items: [] }
-          entries.push(current)
-        }
-        current.items.push({ ...item, value: item.value ?? item.label } as TriggerMenuItemObject)
-      }
-    }
-
-    return entries
-  })
+function toEntry(item: EditorSuggestionMenuItem): TriggerMenuItem {
+  if (item.type === 'group') {
+    return { ...item, items: item.items.map(toItem) }
+  }
+  if (item.type === 'separator') {
+    return item
+  }
+  return toItem(item as EditorSuggestionMenuCommandItem)
 }
 
 const triggers = computed(() => [{
   char: props.char,
   boundary: props.boundary,
   type: 'suggestion',
-  items: toEntries(props.items?.length ? (isArrayOfArray(props.items) ? props.items : [props.items]) as EditorSuggestionMenuItem[][] : [])
+  items: (props.items ?? []).map(toEntry)
 }])
 
 // The menu runs the item's command in place of the trigger and the query
@@ -121,7 +103,11 @@ function onSelect(_value: string, details: Omit<TriggerMenuSelectDetails<string>
     return
   }
 
-  editor.chain().focus().deleteRange({ from: details.match.start, to: details.match.end }).run()
+  // A step of its own in the history, so undo brings the trigger and the query back
+  editor.chain().focus().command(({ tr }) => {
+    closeHistory(tr)
+    return true
+  }).deleteRange({ from: details.match.start, to: details.match.end }).run()
 
   const handler = handlers?.value?.[details.item.kind as string]
   handler?.execute(editor, details.item).run()

@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Po ngarkohet',
       resize: 'Ndrysho madhësinë'
     },
+    editorDragHandle: {
+      label: 'Tërhiqe për ta zhvendosur'
+    },
     editorEmojiMenu: {
       label: 'Emoji'
     },

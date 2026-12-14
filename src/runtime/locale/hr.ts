@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Učitavanje',
       resize: 'Promijeni veličinu'
     },
+    editorDragHandle: {
+      label: 'Povucite za premještanje'
+    },
     editorEmojiMenu: {
       label: 'Emojiji'
     },

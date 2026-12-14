@@ -239,7 +239,7 @@ const value = ref('<h1>Hello World</h1>\n')
     v-model="value"
     :starter-kit="{
       blockquote: false,
-      headings: {
+      heading: {
         levels: [1, 2, 3, 4]
       },
       dropcursor: {

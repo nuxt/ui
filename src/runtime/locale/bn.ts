@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'লোড হচ্ছে',
       resize: 'আকার পরিবর্তন'
     },
+    editorDragHandle: {
+      label: 'সরাতে টেনে আনুন'
+    },
     editorEmojiMenu: {
       label: 'ইমোজি'
     },

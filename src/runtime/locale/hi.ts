@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'लोड हो रहा है',
       resize: 'आकार बदलें'
     },
+    editorDragHandle: {
+      label: 'खिसकाने के लिए खींचें'
+    },
     editorEmojiMenu: {
       label: 'इमोजी'
     },

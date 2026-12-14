@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: '로딩 중',
       resize: '크기 조정'
     },
+    editorDragHandle: {
+      label: '드래그하여 이동'
+    },
     editorEmojiMenu: {
       label: '이모지'
     },

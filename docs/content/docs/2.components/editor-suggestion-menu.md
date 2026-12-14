@@ -37,11 +37,15 @@ class: 'p-8'
 Use the `items` prop as an array of objects with the following properties:
 
 - [`kind?: "textAlign" | "heading" | "link" | "image" | "blockquote" | "bulletList" | "orderedList" | "taskList" | "codeBlock" | "horizontalRule" | "paragraph" | "clearFormatting" | "duplicate" | "delete" | "moveUp" | "moveDown" | "suggestion" | "mention" | "emoji"`{lang="ts-type"}](/docs/components/editor#handlers)
-- `label?: string`{lang="ts-type"}
+- `label: string`{lang="ts-type"}
+- `value?: string`{lang="ts-type"}
+- `keywords?: string[]`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
 - `icon?: string`{lang="ts-type"}
-- `type?: "label" | "separator"`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
+- `class?: any`{lang="ts-type"}
+
+An item with `type: 'group'` holds `items` under a `label`, and an item with `type: 'separator'` divides them.
 
 ::component-example
 ---
@@ -52,12 +56,8 @@ class: 'p-8'
 ---
 ::
 
-::note
-You can also pass an array of arrays to the `items` prop to create separated groups of items.
-::
-
 ::tip
-Use `type: 'label'` for section headers and `type: 'separator'` for visual dividers to organize commands into logical groups for better discoverability.
+Use groups with a `label` for section headers and `type: 'separator'` for visual dividers to organize commands into logical groups for better discoverability. The label names the group for screen readers.
 ::
 
 ### Char

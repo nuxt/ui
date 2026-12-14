@@ -124,6 +124,9 @@ export default defineLocale<Messages>({
       pending: 'در حال بارگذاری',
       resize: 'تغییر اندازه'
     },
+    editorDragHandle: {
+      label: 'برای جابه‌جایی بکشید'
+    },
     editorEmojiMenu: {
       label: 'ایموجی‌ها'
     },

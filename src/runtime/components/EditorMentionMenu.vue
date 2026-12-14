@@ -4,7 +4,7 @@ import type { ChangeDetails } from '@ui-sdk/core'
 import type { ListFilter, TriggerBoundary, TriggerMenuQueryChangeReason } from '@ui-sdk/vue/trigger-menu'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
-import type { TriggerMenuProps } from './TriggerMenu.vue'
+import type { TriggerMenuProps, TriggerMenuGroup, TriggerMenuSeparator } from './TriggerMenu.vue'
 
 export interface EditorMentionMenuItem {
   label: string
@@ -23,7 +23,11 @@ export interface EditorMentionMenuItem {
   [key: string]: any
 }
 
-export interface EditorMentionMenuProps<T extends EditorMentionMenuItem = EditorMentionMenuItem> extends Pick<TriggerMenuProps, 'content' | 'size' | 'autoHighlight' | 'loop' | 'container' | 'class' | 'ui'> {
+export type EditorMentionMenuGroup<T extends EditorMentionMenuItem = EditorMentionMenuItem> = Omit<TriggerMenuGroup, 'items'> & {
+  items: T[]
+}
+
+export interface EditorMentionMenuProps<T extends EditorMentionMenuItem = EditorMentionMenuItem> extends Pick<TriggerMenuProps, 'content' | 'size' | 'autoHighlight' | 'loop' | 'container' | 'loading' | 'class' | 'ui'> {
   editor?: Editor
   /**
    * The text that opens the menu.
@@ -35,8 +39,13 @@ export interface EditorMentionMenuProps<T extends EditorMentionMenuItem = Editor
    * @defaultValue 'word'
    */
   boundary?: TriggerBoundary
-  /** The people, or anything to mention. */
-  items?: T[]
+  /**
+   * Whether the query may contain spaces, or up to how many words, like `@Benjamin Canac`.
+   * @defaultValue false
+   */
+  spaces?: boolean | number
+  /** The people, or anything to mention, `{ type: 'group' }` and `{ type: 'separator' }`. */
+  items?: Array<T | EditorMentionMenuGroup<T> | TriggerMenuSeparator>
   /**
    * How typing narrows the items: `'contains'`, `'startsWith'`, a function, or `false` for items a server already filtered.
    * @defaultValue 'contains'
@@ -67,15 +76,32 @@ const { t } = useLocale()
 const adapter = useEditorMenu(toRef(() => props.editor))
 
 // Only the options set on the menu, so an absent `autoHighlight` or `loop` keeps UI SDK's default
-const rootProps = useForwardAssignedProps(computed(() => ({ content: props.content, size: props.size, autoHighlight: props.autoHighlight, loop: props.loop, container: props.container })))
+const rootProps = useForwardAssignedProps(computed(() => ({ content: props.content, size: props.size, autoHighlight: props.autoHighlight, loop: props.loop, container: props.container, loading: props.loading })))
+// Vue casts an absent `filter` or `spaces` to `false`, which would turn the filter off
+const triggerProps = useForwardAssignedProps(computed(() => ({ filter: props.filter, spaces: props.spaces })))
+
+// An item is its id, or its label when it has none
+function toItem(item: EditorMentionMenuItem) {
+  return { ...item, value: String(item.id ?? item.label) }
+}
+
+function toEntry(item: T | EditorMentionMenuGroup<T> | TriggerMenuSeparator) {
+  if (item.type === 'group') {
+    return { ...item, items: (item as EditorMentionMenuGroup<T>).items.map(toItem) }
+  }
+  if (item.type === 'separator') {
+    return item
+  }
+  return toItem(item as T)
+}
 
 // A mention node: Tiptap's Mention extension reads its `id`, its `label` and the trigger that made it
 const triggers = computed(() => [{
   char: props.char,
   boundary: props.boundary,
   type: 'mention',
-  filter: props.filter,
-  items: (props.items ?? []).map(item => ({ ...item, value: String(item.id ?? item.label) })),
+  ...triggerProps.value,
+  items: (props.items ?? []).map(toEntry),
   insert: (item: { value: string, label: string }) => ({ type: 'mention', value: item.value, label: item.label, data: { mentionSuggestionChar: props.char } })
 }])
 </script>

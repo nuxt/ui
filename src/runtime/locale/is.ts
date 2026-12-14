@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Hleður',
       resize: 'Breyta stærð'
     },
+    editorDragHandle: {
+      label: 'Dragðu til að færa'
+    },
     editorEmojiMenu: {
       label: 'Tjáknmyndir'
     },

@@ -120,6 +120,9 @@ export type Messages = {
     pending: string
     resize: string
   }
+  editorDragHandle: {
+    label: string
+  }
   editorEmojiMenu: {
     label: string
   }

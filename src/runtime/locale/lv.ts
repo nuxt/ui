@@ -118,6 +118,9 @@ export default defineLocale<Messages>({
       pending: 'Ielādē',
       resize: 'Mainīt izmēru'
     },
+    editorDragHandle: {
+      label: 'Velciet, lai pārvietotu'
+    },
     editorEmojiMenu: {
       label: 'Emocijzīmes'
     },

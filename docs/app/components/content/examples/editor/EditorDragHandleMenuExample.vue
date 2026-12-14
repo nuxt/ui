@@ -111,6 +111,7 @@ const items = (editor: Editor): MenuItem[] => {
       >
         <UButton
           icon="i-lucide-grip-vertical"
+          aria-label="Block actions"
           color="neutral"
           variant="ghost"
           active-variant="soft"

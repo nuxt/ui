@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'កំពុងផ្ទុក',
       resize: 'ប្តូរទំហំ'
     },
+    editorDragHandle: {
+      label: 'អូសដើម្បីផ្លាស់ទី'
+    },
     editorEmojiMenu: {
       label: 'អេម៉ូជិ'
     },

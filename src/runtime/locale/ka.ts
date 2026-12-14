@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Იტვირთება',
       resize: 'ზომის შეცვლა'
     },
+    editorDragHandle: {
+      label: 'გადაიტანეთ გადასაადგილებლად'
+    },
     editorEmojiMenu: {
       label: 'ემოჯები'
     },

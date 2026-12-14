@@ -171,21 +171,23 @@ const bubbleToolbarItems = computed<EditorToolbarItem[]>(() => [{
   tooltip: { text: 'Link' }
 }])
 
-const suggestionItems = computed<EditorSuggestionMenuItem[][]>(() => [[{
-  type: 'label',
-  label: 'Style'
+const suggestionItems = computed<EditorSuggestionMenuItem[]>(() => [{
+  type: 'group',
+  label: 'Style',
+  items: [{
+    kind: 'paragraph',
+    label: 'Paragraph',
+    icon: studioIcons.text
+  }, ...headingItems, ...blockItems.value]
 }, {
-  kind: 'paragraph',
-  label: 'Paragraph',
-  icon: studioIcons.text
-}, ...headingItems, ...blockItems.value], [{
-  type: 'label',
-  label: 'Insert'
-}, {
-  kind: 'horizontalRule',
-  label: 'Horizontal Rule',
-  icon: 'i-lucide-separator-horizontal'
-}]])
+  type: 'group',
+  label: 'Insert',
+  items: [{
+    kind: 'horizontalRule',
+    label: 'Horizontal Rule',
+    icon: 'i-lucide-separator-horizontal'
+  }]
+}])
 
 const mentionItems: EditorMentionMenuItem[] = [
   { label: 'benjamincanac', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const } },

@@ -424,60 +424,62 @@ The suggestion menu items use the same handlers as the toolbar. The `mention` an
 import type { EditorSuggestionMenuItem } from '@nuxt/ui'
 
 export function useEditorSuggestions() {
-  const items: EditorSuggestionMenuItem[][] = [[{
-    type: 'label',
-    label: 'Style'
+  const items: EditorSuggestionMenuItem[] = [{
+    type: 'group',
+    label: 'Style',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: 'i-lucide-type'
+    }, {
+      kind: 'heading',
+      level: 1,
+      label: 'Heading 1',
+      icon: 'i-lucide-heading-1'
+    }, {
+      kind: 'heading',
+      level: 2,
+      label: 'Heading 2',
+      icon: 'i-lucide-heading-2'
+    }, {
+      kind: 'heading',
+      level: 3,
+      label: 'Heading 3',
+      icon: 'i-lucide-heading-3'
+    }, {
+      kind: 'bulletList',
+      label: 'Bullet List',
+      icon: 'i-lucide-list'
+    }, {
+      kind: 'orderedList',
+      label: 'Numbered List',
+      icon: 'i-lucide-list-ordered'
+    }, {
+      kind: 'blockquote',
+      label: 'Blockquote',
+      icon: 'i-lucide-text-quote'
+    }, {
+      kind: 'codeBlock',
+      label: 'Code Block',
+      icon: 'i-lucide-square-code'
+    }]
   }, {
-    kind: 'paragraph',
-    label: 'Paragraph',
-    icon: 'i-lucide-type'
-  }, {
-    kind: 'heading',
-    level: 1,
-    label: 'Heading 1',
-    icon: 'i-lucide-heading-1'
-  }, {
-    kind: 'heading',
-    level: 2,
-    label: 'Heading 2',
-    icon: 'i-lucide-heading-2'
-  }, {
-    kind: 'heading',
-    level: 3,
-    label: 'Heading 3',
-    icon: 'i-lucide-heading-3'
-  }, {
-    kind: 'bulletList',
-    label: 'Bullet List',
-    icon: 'i-lucide-list'
-  }, {
-    kind: 'orderedList',
-    label: 'Numbered List',
-    icon: 'i-lucide-list-ordered'
-  }, {
-    kind: 'blockquote',
-    label: 'Blockquote',
-    icon: 'i-lucide-text-quote'
-  }, {
-    kind: 'codeBlock',
-    label: 'Code Block',
-    icon: 'i-lucide-square-code'
-  }], [{
-    type: 'label',
-    label: 'Insert'
-  }, {
-    kind: 'mention',
-    label: 'Mention',
-    icon: 'i-lucide-at-sign'
-  }, {
-    kind: 'emoji',
-    label: 'Emoji',
-    icon: 'i-lucide-smile-plus'
-  }, {
-    kind: 'horizontalRule',
-    label: 'Horizontal Rule',
-    icon: 'i-lucide-separator-horizontal'
-  }]]
+    type: 'group',
+    label: 'Insert',
+    items: [{
+      kind: 'mention',
+      label: 'Mention',
+      icon: 'i-lucide-at-sign'
+    }, {
+      kind: 'emoji',
+      label: 'Emoji',
+      icon: 'i-lucide-smile-plus'
+    }, {
+      kind: 'horizontalRule',
+      label: 'Horizontal Rule',
+      icon: 'i-lucide-separator-horizontal'
+    }]
+  }]
 
   return {
     items
@@ -1018,69 +1020,71 @@ And to the slash commands:
 ::code-tree-intersection
 :::code-collapse
 
-```ts [app/composables/useEditorSuggestions.ts] {1,3-5,55-58}
+```ts [app/composables/useEditorSuggestions.ts] {1,3-5,56-59}
 import type { EditorCustomHandlers, EditorSuggestionMenuItem } from '@nuxt/ui'
 
 // The handlers type the custom `kind` of the items, like `imageUpload`
 export function useEditorSuggestions<T extends EditorCustomHandlers>(_customHandlers?: T) {
-  const items: EditorSuggestionMenuItem<T>[][] = [[{
-    type: 'label',
-    label: 'Style'
+  const items: EditorSuggestionMenuItem<T>[] = [{
+    type: 'group',
+    label: 'Style',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: 'i-lucide-type'
+    }, {
+      kind: 'heading',
+      level: 1,
+      label: 'Heading 1',
+      icon: 'i-lucide-heading-1'
+    }, {
+      kind: 'heading',
+      level: 2,
+      label: 'Heading 2',
+      icon: 'i-lucide-heading-2'
+    }, {
+      kind: 'heading',
+      level: 3,
+      label: 'Heading 3',
+      icon: 'i-lucide-heading-3'
+    }, {
+      kind: 'bulletList',
+      label: 'Bullet List',
+      icon: 'i-lucide-list'
+    }, {
+      kind: 'orderedList',
+      label: 'Numbered List',
+      icon: 'i-lucide-list-ordered'
+    }, {
+      kind: 'blockquote',
+      label: 'Blockquote',
+      icon: 'i-lucide-text-quote'
+    }, {
+      kind: 'codeBlock',
+      label: 'Code Block',
+      icon: 'i-lucide-square-code'
+    }]
   }, {
-    kind: 'paragraph',
-    label: 'Paragraph',
-    icon: 'i-lucide-type'
-  }, {
-    kind: 'heading',
-    level: 1,
-    label: 'Heading 1',
-    icon: 'i-lucide-heading-1'
-  }, {
-    kind: 'heading',
-    level: 2,
-    label: 'Heading 2',
-    icon: 'i-lucide-heading-2'
-  }, {
-    kind: 'heading',
-    level: 3,
-    label: 'Heading 3',
-    icon: 'i-lucide-heading-3'
-  }, {
-    kind: 'bulletList',
-    label: 'Bullet List',
-    icon: 'i-lucide-list'
-  }, {
-    kind: 'orderedList',
-    label: 'Numbered List',
-    icon: 'i-lucide-list-ordered'
-  }, {
-    kind: 'blockquote',
-    label: 'Blockquote',
-    icon: 'i-lucide-text-quote'
-  }, {
-    kind: 'codeBlock',
-    label: 'Code Block',
-    icon: 'i-lucide-square-code'
-  }], [{
-    type: 'label',
-    label: 'Insert'
-  }, {
-    kind: 'mention',
-    label: 'Mention',
-    icon: 'i-lucide-at-sign'
-  }, {
-    kind: 'emoji',
-    label: 'Emoji',
-    icon: 'i-lucide-smile-plus'
-  }, {
-    kind: 'imageUpload',
-    label: 'Image',
-    icon: 'i-lucide-image'
-  }, {
-    kind: 'horizontalRule',
-    label: 'Horizontal Rule',
-    icon: 'i-lucide-separator-horizontal'
-  }]]
+    type: 'group',
+    label: 'Insert',
+    items: [{
+      kind: 'mention',
+      label: 'Mention',
+      icon: 'i-lucide-at-sign'
+    }, {
+      kind: 'emoji',
+      label: 'Emoji',
+      icon: 'i-lucide-smile-plus'
+    }, {
+      kind: 'imageUpload',
+      label: 'Image',
+      icon: 'i-lucide-image'
+    }, {
+      kind: 'horizontalRule',
+      label: 'Horizontal Rule',
+      icon: 'i-lucide-separator-horizontal'
+    }]
+  }]
 
   return {
     items
@@ -1983,76 +1987,79 @@ And a `Continue writing` command to the slash commands:
 ::code-tree-intersection
 :::code-collapse
 
-```ts [app/composables/useEditorSuggestions.ts] {6-12}
+```ts [app/composables/useEditorSuggestions.ts] {6-13}
 import type { EditorCustomHandlers, EditorSuggestionMenuItem } from '@nuxt/ui'
 
 // The handlers type the custom `kind` of the items, like `imageUpload`
 export function useEditorSuggestions<T extends EditorCustomHandlers>(_customHandlers?: T) {
-  const items: EditorSuggestionMenuItem<T>[][] = [[{
-    type: 'label',
-    label: 'AI'
+  const items: EditorSuggestionMenuItem<T>[] = [{
+    type: 'group',
+    label: 'AI',
+    items: [{
+      kind: 'aiContinue',
+      label: 'Continue writing',
+      icon: 'i-lucide-sparkles'
+    }]
   }, {
-    kind: 'aiContinue',
-    label: 'Continue writing',
-    icon: 'i-lucide-sparkles'
-  }], [{
-    type: 'label',
-    label: 'Style'
+    type: 'group',
+    label: 'Style',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: 'i-lucide-type'
+    }, {
+      kind: 'heading',
+      level: 1,
+      label: 'Heading 1',
+      icon: 'i-lucide-heading-1'
+    }, {
+      kind: 'heading',
+      level: 2,
+      label: 'Heading 2',
+      icon: 'i-lucide-heading-2'
+    }, {
+      kind: 'heading',
+      level: 3,
+      label: 'Heading 3',
+      icon: 'i-lucide-heading-3'
+    }, {
+      kind: 'bulletList',
+      label: 'Bullet List',
+      icon: 'i-lucide-list'
+    }, {
+      kind: 'orderedList',
+      label: 'Numbered List',
+      icon: 'i-lucide-list-ordered'
+    }, {
+      kind: 'blockquote',
+      label: 'Blockquote',
+      icon: 'i-lucide-text-quote'
+    }, {
+      kind: 'codeBlock',
+      label: 'Code Block',
+      icon: 'i-lucide-square-code'
+    }]
   }, {
-    kind: 'paragraph',
-    label: 'Paragraph',
-    icon: 'i-lucide-type'
-  }, {
-    kind: 'heading',
-    level: 1,
-    label: 'Heading 1',
-    icon: 'i-lucide-heading-1'
-  }, {
-    kind: 'heading',
-    level: 2,
-    label: 'Heading 2',
-    icon: 'i-lucide-heading-2'
-  }, {
-    kind: 'heading',
-    level: 3,
-    label: 'Heading 3',
-    icon: 'i-lucide-heading-3'
-  }, {
-    kind: 'bulletList',
-    label: 'Bullet List',
-    icon: 'i-lucide-list'
-  }, {
-    kind: 'orderedList',
-    label: 'Numbered List',
-    icon: 'i-lucide-list-ordered'
-  }, {
-    kind: 'blockquote',
-    label: 'Blockquote',
-    icon: 'i-lucide-text-quote'
-  }, {
-    kind: 'codeBlock',
-    label: 'Code Block',
-    icon: 'i-lucide-square-code'
-  }], [{
-    type: 'label',
-    label: 'Insert'
-  }, {
-    kind: 'mention',
-    label: 'Mention',
-    icon: 'i-lucide-at-sign'
-  }, {
-    kind: 'emoji',
-    label: 'Emoji',
-    icon: 'i-lucide-smile-plus'
-  }, {
-    kind: 'imageUpload',
-    label: 'Image',
-    icon: 'i-lucide-image'
-  }, {
-    kind: 'horizontalRule',
-    label: 'Horizontal Rule',
-    icon: 'i-lucide-separator-horizontal'
-  }]]
+    type: 'group',
+    label: 'Insert',
+    items: [{
+      kind: 'mention',
+      label: 'Mention',
+      icon: 'i-lucide-at-sign'
+    }, {
+      kind: 'emoji',
+      label: 'Emoji',
+      icon: 'i-lucide-smile-plus'
+    }, {
+      kind: 'imageUpload',
+      label: 'Image',
+      icon: 'i-lucide-image'
+    }, {
+      kind: 'horizontalRule',
+      label: 'Horizontal Rule',
+      icon: 'i-lucide-separator-horizontal'
+    }]
+  }]
 
   return {
     items

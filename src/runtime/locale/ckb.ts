@@ -124,6 +124,9 @@ export default defineLocale<Messages>({
       pending: 'بارکردن',
       resize: 'گۆڕینی قەبارە'
     },
+    editorDragHandle: {
+      label: 'ڕایبکێشە بۆ گواستنەوە'
+    },
     editorEmojiMenu: {
       label: 'ئیمۆجییەکان'
     },

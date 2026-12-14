@@ -123,6 +123,9 @@ export default defineLocale<Messages>({
       pending: 'Carregant',
       resize: 'Canvia la mida'
     },
+    editorDragHandle: {
+      label: 'Arrossega per moure'
+    },
     editorEmojiMenu: {
       label: 'Emojis'
     },
