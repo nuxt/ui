@@ -37,6 +37,37 @@ function fail(res: ServerResponse, status: number, reason: string) {
   }
 }
 
+// Vite's own default for `server.cors`: the page on any local port
+const LOCAL_ORIGIN = /^https?:\/\/(?:(?:[^:]+\.)?localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/
+
+type OriginRule = string | RegExp
+
+/**
+ * The origins whose pages may use the editor: local ones, and the ones `server.cors`
+ * names, a backend's `APP_URL` for instance. Not `cors: true`, which lets any
+ * site read the module that carries the token.
+ */
+export function editorOrigins(cors: unknown): OriginRule[] {
+  const origin = cors && typeof cors === 'object' ? (cors as { origin?: unknown }).origin : undefined
+  const rules = (Array.isArray(origin) ? origin : [origin]).filter((rule): rule is OriginRule => (typeof rule === 'string' && rule !== '*') || rule instanceof RegExp)
+  return [LOCAL_ORIGIN, ...rules]
+}
+
+/** A request with no `Origin` or the endpoint's own host is the dev server's own page. */
+export function isEditorOrigin(origin: string | undefined, host: string | undefined, rules: OriginRule[]): boolean {
+  if (!origin) {
+    return true
+  }
+  try {
+    if (new URL(origin).host === host) {
+      return true
+    }
+  } catch {
+    return false
+  }
+  return rules.some(rule => typeof rule === 'string' ? rule === origin : rule.test(origin))
+}
+
 async function readBody(req: IncomingMessage): Promise<any> {
   let raw = ''
   for await (const chunk of req) {
@@ -64,6 +95,7 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
   let main: string | undefined
   // One request at a time, so a write never works from a file another one changed
   let queue: Promise<unknown> = Promise.resolve()
+  let origins: OriginRule[] = [LOCAL_ORIGIN]
 
   function status(file: ThemeFileModule) {
     // A stylesheet renamed or moved is found again the next time Vite loads it
@@ -94,6 +126,10 @@ export default function ThemeEditorPlugin(options: ThemeEditorOptions): Unplugin
   }
 
   async function handle(req: IncomingMessage, res: ServerResponse) {
+    // The token alone isn't enough: with `server.cors: true`, any site can read it
+    if (!isEditorOrigin(req.headers.origin, req.headers.host, origins)) {
+      return fail(res, 403, 'The theme editor only answers pages from this machine or the origins `server.cors` allows.')
+    }
     if (req.headers['x-nuxt-ui-theme-editor'] !== token) {
       return fail(res, 403, 'Only the panel this dev server loaded can use the theme editor. Reload the page.')
     }
@@ -168,6 +204,7 @@ start({ endpoint: new URL(import.meta.url).origin + ${JSON.stringify(THEME_EDITO
         root = options.root ?? config.root
       },
       configureServer(server) {
+        origins = editorOrigins(server.config.server.cors)
         server.middlewares.use(THEME_EDITOR_ENDPOINT, (req, res) => {
           queue = queue.then(() => handle(req, res)).catch(error => fail(res, 500, (error as Error).message))
         })

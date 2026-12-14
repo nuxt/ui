@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest'
 import { applyPatch, findConflicts, findPalettes, generateThemeFile, readThemeFile } from '../../src/utils/theme-editor/file'
 import { importsNuxtUI, importsThemeFile, linkThemeFile } from '../../src/utils/theme-editor/stylesheet'
 import { generateCSS } from '../../src/utils/theme-editor/css'
+import { editorOrigins, isEditorOrigin } from '../../src/plugins/theme-editor'
 import type { ThemeDoc } from '../../src/utils/theme-editor/types'
 
 const empty: ThemeDoc = { version: 1 }
@@ -177,5 +178,18 @@ describe('theme editor', () => {
   it('leaves the imports out of the CSS on demand', () => {
     expect(generateCSS({ version: 1, radius: 0.5 })).toContain('@import "@nuxt/ui";')
     expect(generateCSS({ version: 1, radius: 0.5 }, 'nuxt', { imports: false })).not.toContain('@import')
+  })
+
+  it('answers local pages and the origins `server.cors` names, never any site', () => {
+    const local = editorOrigins(undefined)
+    expect(isEditorOrigin(undefined, 'localhost:5173', local)).toBe(true)
+    expect(isEditorOrigin('http://localhost:5173', 'localhost:5173', local)).toBe(true)
+    expect(isEditorOrigin('http://localhost:8000', 'localhost:5173', local)).toBe(true)
+    expect(isEditorOrigin('https://evil.example', 'localhost:5173', local)).toBe(false)
+    expect(isEditorOrigin('https://evil.example', 'localhost:5173', editorOrigins(true))).toBe(false)
+    expect(isEditorOrigin('https://evil.example', 'localhost:5173', editorOrigins({ origin: '*' }))).toBe(false)
+    expect(isEditorOrigin('http://app.test', 'localhost:5173', editorOrigins({ origin: ['http://app.test'] }))).toBe(true)
+    expect(isEditorOrigin('http://shop.test', 'localhost:5173', editorOrigins({ origin: /\.test$/ }))).toBe(true)
+    expect(isEditorOrigin('null', 'localhost:5173', local)).toBe(false)
   })
 })
