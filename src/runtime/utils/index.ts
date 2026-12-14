@@ -291,12 +291,14 @@ export function omitUnsafeAttrs(attrs: Record<string, unknown>): Record<string, 
 }
 
 /**
- * Drops attributes holding an object or an array, except `class` and `style`, for prose
+ * Drops attributes holding an object or an array, except `class`, `style` and listeners, for prose
  * components that forward `$attrs`. Markdown binds any attribute on them (`:items='[...]'`),
  * and an undeclared one would otherwise fall through to the props of the component they wrap.
  */
 export function omitObjectAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => key === 'class' || key === 'style' || !value || typeof value !== 'object'))
+  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => key === 'class' || key === 'style' || !value || typeof value !== 'object'
+    // Vue merges listeners into an array of functions, which JSON never holds
+    || (Array.isArray(value) && value.length > 0 && value.every(item => typeof item === 'function'))))
 }
 
 /**

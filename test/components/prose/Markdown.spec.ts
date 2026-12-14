@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 import { kebabCase } from 'scule'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -55,6 +55,11 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
     })
   })
 
+  it('keeps the open items of an accordion', async () => {
+    const wrapper = await render(`::accordion\n---\ndefaultValue:\n  - '1'\n---\n:::accordion-item{label="a"}\nb\n:::\n:::accordion-item{label="c"}\nd\n:::\n::`)
+    expect(wrapper.findAll('[data-slot="accordion-item"]').map(item => item.attributes('data-state'))).toEqual(['closed', 'open'])
+  })
+
   it('keeps string attributes', async () => {
     const wrapper = await render(`::tabs{variant="pill"}\n:::tabs-item{label="b"}\nc\n:::\n::`)
     expect(wrapper.find('[data-slot="tabs-list"]').classes()).toContain('rounded-lg')
@@ -72,4 +77,15 @@ describe.each(Object.entries(proseComponents))('%s', (_, component: any) => {
 
     expect(html).not.toMatch(/data-probe|a\.png|\[object Object\]|<img src="?x/)
   })
+})
+
+it('keeps listeners Vue merges into an array', async () => {
+  const own = vi.fn()
+  const inherited = vi.fn()
+  const Wrapper = defineComponent({ render: () => h(proseComponents.ProseA, { href: '#', onClick: own }, () => 'a') })
+  const wrapper = await mountSuspended(Wrapper, { attrs: { onClick: inherited } })
+  await wrapper.find('a').trigger('click')
+
+  expect(own).toHaveBeenCalledOnce()
+  expect(inherited).toHaveBeenCalledOnce()
 })

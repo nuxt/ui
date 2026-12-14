@@ -9,6 +9,11 @@ type ProseAccordion = ComponentConfig<typeof theme, AppConfig, 'accordion', 'ui.
 
 export interface ProseAccordionProps {
   type?: 'single' | 'multiple'
+  /**
+   * The item or items open by default.
+   * @example ['0']
+   */
+  defaultValue?: string | string[]
   class?: any
   ui?: ProseAccordion['slots'] & AccordionProps['ui']
 }
@@ -33,6 +38,8 @@ const _props = withDefaults(defineProps<ProseAccordionProps>(), {
 const slots = defineSlots<ProseAccordionSlots>()
 
 const props = useComponentProps('prose.accordion', _props, theme)
+
+const model = defineModel<string | string[]>()
 
 const overrides = useComponentOverrides((ui: ProseAccordion['AppConfig']['ui']) => ui.prose?.accordion)
 
@@ -71,7 +78,9 @@ onBeforeUpdate(() => rerenderCount.value++)
 
 <template>
   <UAccordion
+    v-model="model"
     :type="props.type"
+    :default-value="props.defaultValue"
     :items="items"
     :unmount-on-hide="false"
     :class="props.class"
