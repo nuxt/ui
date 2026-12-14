@@ -204,7 +204,7 @@ const urlSearchParams = computed(() => {
               size="sm"
               class="inline-flex ring ring-strong rounded-sm"
               :ui="{
-                wrapper: 'bg-tint rounded-l-sm flex border-r border-strong',
+                wrapper: 'bg-tint bg-clip-padding rounded-l-sm flex border-r border-strong',
                 label: 'text-muted px-2 py-1.5',
                 container: 'mt-0'
               }"
