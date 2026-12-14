@@ -139,10 +139,10 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
       </UTheme>
     </div>
 
-    <!-- Baseline: bare components must keep Reka primitives' own defaults -->
+    <!-- Baseline: bare components must keep UI SDK's own defaults -->
     <div class="flex flex-col gap-2">
       <p class="text-sm font-medium text-muted">
-        Without <code>&lt;UTheme&gt;</code> (baseline) — bare Tooltip uses Reka's default delay and has no arrow; bare Checkbox matches unstyled defaults
+        Without <code>&lt;UTheme&gt;</code> (baseline) — bare Tooltip uses UI SDK's default delay and has no arrow; bare Checkbox matches unstyled defaults
       </p>
 
       <div class="flex items-center gap-4">

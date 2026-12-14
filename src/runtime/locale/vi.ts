@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Đóng'
     },
     toaster: {
-      label: 'Thông báo',
       viewport: 'Thông báo ({hotkey})'
     },
     tree: {

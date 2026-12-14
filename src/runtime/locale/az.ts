@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Bağla'
     },
     toaster: {
-      label: 'Bildiriş',
       viewport: 'Bildirişlər ({hotkey})'
     },
     tree: {

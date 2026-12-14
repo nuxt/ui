@@ -260,7 +260,6 @@ export type Messages = {
     close: string
   }
   toaster: {
-    label: string
     viewport: string
   }
   tree: {

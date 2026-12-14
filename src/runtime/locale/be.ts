@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Закрыць'
     },
     toaster: {
-      label: 'Апавяшчэнне',
       viewport: 'Апавяшчэнні ({hotkey})'
     },
     tree: {

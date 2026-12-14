@@ -44,7 +44,7 @@ export const publicComposables: Record<string, string[]> = {
   createTreeController: ['createTreeController'],
   createTriggerMenuController: ['createTriggerMenuController'],
   defineLocale: ['defineLocale', 'extendLocale'],
-  defineShortcuts: ['defineShortcuts', 'extractShortcuts'],
+  defineShortcuts: ['defineShortcuts'],
   useComponentTheme: ['useComponentTheme'],
   useContentSearch: ['useContentSearch'],
   useFileUpload: ['useFileUpload'],

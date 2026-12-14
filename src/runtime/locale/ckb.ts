@@ -257,7 +257,6 @@ export default defineLocale<Messages>({
       close: 'داخستن'
     },
     toaster: {
-      label: 'ئاگادارکردنەوە',
       viewport: 'ئاگادارکردنەوەکان ({hotkey})'
     },
     tree: {

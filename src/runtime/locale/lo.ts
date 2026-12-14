@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'ປິດ'
     },
     toaster: {
-      label: 'ການແຈ້ງເຕືອນ',
       viewport: 'ການແຈ້ງເຕືອນ ({hotkey})'
     },
     tree: {

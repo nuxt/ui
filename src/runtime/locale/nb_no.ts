@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Lukk'
     },
     toaster: {
-      label: 'Varsel',
       viewport: 'Varsler ({hotkey})'
     },
     tree: {

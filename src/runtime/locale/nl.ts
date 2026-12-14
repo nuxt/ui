@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Sluiten'
     },
     toaster: {
-      label: 'Melding',
       viewport: 'Meldingen ({hotkey})'
     },
     tree: {

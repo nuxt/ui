@@ -276,7 +276,7 @@ Calls wait their turn: a second question appears once the first one has an answe
 ::
 
 ::note
-Every AlertDialog also exposes its `controller` through a template ref. `controller.open({ payload })` returns a promise that resolves once it closes, with the `reason` and the `returnValue`.
+Every AlertDialog also exposes its `controller` through a template ref. `controller.open({ payload })` returns a promise that resolves once it closes, with the `reason` and the `returnValue`. You can also pass your own controller, made with `createAlertDialogController()`, to the `controller` prop.
 ::
 
 ### Nested alert dialogs

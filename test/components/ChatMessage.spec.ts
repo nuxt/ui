@@ -1,6 +1,5 @@
 import { createCommentVNode, defineComponent, h } from 'vue'
 import { describe, it, expect } from 'vitest'
-import { TooltipProvider } from 'reka-ui'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -49,7 +48,7 @@ describe('ChatMessage', () => {
   it('uses the action label as aria-label', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup() {
-        return () => h(TooltipProvider, () => h(ChatMessage, { ...props, actions: [{ icon: 'i-lucide-copy', label: 'Copy' }] }))
+        return () => h(ChatMessage, { ...props, actions: [{ icon: 'i-lucide-copy', label: 'Copy' }] })
       }
     }))
 

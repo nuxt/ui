@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Tutup'
     },
     toaster: {
-      label: 'Notifikasi',
       viewport: 'Notifikasi ({hotkey})'
     },
     tree: {

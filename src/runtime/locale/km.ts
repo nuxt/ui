@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'បិទ'
     },
     toaster: {
-      label: 'ការជូនដំណឹង',
       viewport: 'ការជូនដំណឹង ({hotkey})'
     },
     tree: {

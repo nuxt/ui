@@ -65,7 +65,7 @@ const features = computed(() => [{
   icon: studioIcons.palette
 }, {
   title: 'Accessible by default',
-  description: 'Built on Reka UI for robust accessibility. WCAG compliant components that work for everyone.',
+  description: 'Built on UI SDK for robust accessibility. WCAG compliant components that work for everyone.',
   icon: studioIcons.a11y
 }, {
   title: 'Developer experience',

@@ -28,38 +28,36 @@ const items = computed<NavigationMenuItem[]>(() => [{
 </script>
 
 <template>
-  <UApp>
-    <UHeader>
-      <template #title>
-        <Logo class="h-6 w-auto" />
-      </template>
+  <UHeader>
+    <template #title>
+      <Logo class="h-6 w-auto" />
+    </template>
 
-      <UNavigationMenu :items="items" />
+    <UNavigationMenu :items="items" />
 
-      <template #end>
-        <UColorModeButton />
-        <UButton label="Sign in" color="neutral" variant="ghost" />
-        <UButton label="Get started" />
-      </template>
+    <template #end>
+      <UColorModeButton />
+      <UButton label="Sign in" color="neutral" variant="ghost" />
+      <UButton label="Get started" />
+    </template>
 
-      <template #body>
-        <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
-      </template>
-    </UHeader>
+    <template #body>
+      <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
+    </template>
+  </UHeader>
 
-    <UMain>
-      <NuxtPage />
-    </UMain>
+  <UMain>
+    <NuxtPage />
+  </UMain>
 
-    <UFooter>
-      <template #start>
-        <p class="text-muted text-sm">Copyright © {{ new Date().getFullYear() }}</p>
-      </template>
-      <template #end>
-        <UButton icon="i-simple-icons-github" color="neutral" variant="ghost" to="https://github.com" target="_blank" />
-      </template>
-    </UFooter>
-  </UApp>
+  <UFooter>
+    <template #start>
+      <p class="text-muted text-sm">Copyright © {{ new Date().getFullYear() }}</p>
+    </template>
+    <template #end>
+      <UButton icon="i-simple-icons-github" color="neutral" variant="ghost" to="https://github.com" target="_blank" />
+    </template>
+  </UFooter>
 </template>
 ```
 
@@ -90,7 +88,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
     title="Everything you need"
     description="A comprehensive suite of components and utilities."
     :features="[
-      { title: 'Accessible', description: 'Built on Reka UI with full ARIA support.', icon: 'i-lucide-accessibility' },
+      { title: 'Accessible', description: 'Built on UI SDK with full ARIA support.', icon: 'i-lucide-accessibility' },
       { title: 'Customizable', description: 'Variants-based theming with full control.', icon: 'i-lucide-palette' },
       { title: 'Responsive', description: 'Mobile-first components.', icon: 'i-lucide-monitor-smartphone' }
     ]"

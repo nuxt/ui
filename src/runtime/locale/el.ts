@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Κλείσιμο'
     },
     toaster: {
-      label: 'Ειδοποίηση',
       viewport: 'Ειδοποιήσεις ({hotkey})'
     },
     tree: {

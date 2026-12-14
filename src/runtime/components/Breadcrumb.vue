@@ -6,7 +6,7 @@ import theme from '../theme/breadcrumb'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
-import type { DynamicSlots, GetItemKeys } from '../types/utils'
+import type { DynamicSlots } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Breadcrumb = ComponentConfig<typeof theme, AppConfig, 'breadcrumb'>
@@ -41,11 +41,6 @@ export interface BreadcrumbProps<T extends BreadcrumbItem = BreadcrumbItem> {
    * @defaultValue 'primary'
    */
   color?: Breadcrumb['variants']['color']
-  /**
-   * The key used to get the label from the item.
-   * @defaultValue 'label'
-   */
-  labelKey?: GetItemKeys<T>
   class?: any
   ui?: Breadcrumb['slots']
 }
@@ -69,7 +64,6 @@ import { computed } from 'vue'
 import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import { get } from '../utils'
 import { tv } from '../utils/tv'
 import { pickLinkProps } from '../utils/link'
 import UIcon from './Icon.vue'
@@ -78,8 +72,7 @@ import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
 
 const _props = withDefaults(defineProps<BreadcrumbProps<T>>(), {
-  as: 'nav',
-  labelKey: 'label'
+  as: 'nav'
 })
 const slots = defineSlots<BreadcrumbSlots<T>>()
 
@@ -111,9 +104,9 @@ const ui = computed(() => tv(theme, overrides.value)({
                   <UAvatar v-else-if="item.avatar" size="3xs" v-bind="item.avatar" data-slot="breadcrumb-link-leading-avatar" :class="ui.linkLeadingAvatar({ class: [props.ui?.linkLeadingAvatar, item.ui?.linkLeadingAvatar], active: item.active ?? (index === props.items!.length - 1) })" />
                 </slot>
 
-                <span v-if="get(item, props.labelKey as string) || !!slots[(item.slot ? `${item.slot}-label`: 'item-label') as keyof BreadcrumbSlots<T>]" data-slot="breadcrumb-link-label" :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })">
+                <span v-if="item.label || !!slots[(item.slot ? `${item.slot}-label`: 'item-label') as keyof BreadcrumbSlots<T>]" data-slot="breadcrumb-link-label" :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })">
                   <slot :name="((item.slot ? `${item.slot}-label`: 'item-label') as keyof DynamicSlots<T, 'label'>)" :item="(item as Extract<T, { slot: string; }>)" :active="item.active ?? (index === props.items!.length - 1)" :index="index">
-                    {{ get(item, props.labelKey as string) }}
+                    {{ item.label }}
                   </slot>
                 </span>
 

@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Loka'
     },
     toaster: {
-      label: 'Tilkynning',
       viewport: 'Tilkynningar ({hotkey})'
     },
     tree: {

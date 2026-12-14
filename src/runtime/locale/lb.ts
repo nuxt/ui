@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Zoumaachen'
     },
     toaster: {
-      label: 'Notifikatioun',
       viewport: 'Notifikatiounen ({hotkey})'
     },
     tree: {

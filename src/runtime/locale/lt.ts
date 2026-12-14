@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Uždaryti'
     },
     toaster: {
-      label: 'Pranešimas',
       viewport: 'Pranešimai ({hotkey})'
     },
     tree: {

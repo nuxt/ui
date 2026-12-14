@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Zamknij'
     },
     toaster: {
-      label: 'Powiadomienie',
       viewport: 'Powiadomienia ({hotkey})'
     },
     tree: {

@@ -1,4 +1,5 @@
 ---
+title: PasswordInput
 description: An input to enter a password, with a button to show it.
 category: form
 keywords:

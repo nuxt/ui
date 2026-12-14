@@ -1,5 +1,4 @@
 import { defineComponent, ref } from 'vue'
-import { TooltipProvider } from 'reka-ui'
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -21,7 +20,7 @@ describe('Chart', () => {
     index: 'month',
     categories: ['desktop', 'mobile'],
     ariaLabel: 'Visitors',
-    // `UTooltip` needs the `TooltipProvider` from `UApp`, covered on its own below.
+    // The tooltip is covered on its own below.
     tooltip: false
   }
 
@@ -69,11 +68,11 @@ describe('Chart', () => {
     ['with ui', { props: { ...props, ui: { base: 'rounded-md' } } }]
   ])
 
-  it('renders with a tooltip inside a tooltip provider', async () => {
+  it('renders with a tooltip', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      components: { TooltipProvider, Chart },
+      components: { Chart },
       setup: () => ({ props: { ...props, tooltip: true } }),
-      template: '<TooltipProvider><Chart v-bind="props" /></TooltipProvider>'
+      template: '<Chart v-bind="props" />'
     }))
 
     expect(wrapper.find('svg.ts-chart').exists()).toBe(true)

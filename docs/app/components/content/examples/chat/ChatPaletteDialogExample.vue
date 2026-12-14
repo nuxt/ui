@@ -16,7 +16,7 @@ const initialMessages: UIMessage[] = [{
 }, {
   id: '2',
   role: 'assistant',
-  parts: [{ type: 'text', text: 'Nuxt UI is a Vue component library built on Reka UI, Tailwind CSS, and Tailwind Variants. It provides 125+ accessible components for building modern web apps.' }]
+  parts: [{ type: 'text', text: 'Nuxt UI is a Vue component library built on UI SDK, Tailwind CSS, and Tailwind Variants. It provides 125+ accessible components for building modern web apps.' }]
 }]
 const input = ref('')
 

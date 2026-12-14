@@ -275,7 +275,7 @@ ignore:
   - description
   - multiple
   - class
-  - ui.base
+  - ui.dropzone
 props:
   layout: list
   multiple: true
@@ -283,7 +283,7 @@ props:
   description: 'SVG, PNG, JPG or GIF (max. 2MB)'
   class: 'w-96'
   ui:
-    base: 'min-h-48'
+    dropzone: 'min-h-48'
 ---
 ::
 
@@ -312,7 +312,7 @@ ignore:
   - multiple
   - layout
   - class
-  - ui.base
+  - ui.dropzone
 props:
   position: inside
   layout: list
@@ -321,7 +321,7 @@ props:
   description: 'SVG, PNG, JPG or GIF (max. 2MB)'
   class: 'w-96'
   ui:
-    base: 'min-h-48'
+    dropzone: 'min-h-48'
 ---
 ::
 

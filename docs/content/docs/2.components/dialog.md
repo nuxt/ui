@@ -654,7 +654,7 @@ The slots also receive the rest of the content `state`: `open`, `modal`, `nested
 ::
 
 ::tip
-You can also pass your own controller to the `controller` prop, to share it or to type its `payload`.
+You can also pass your own controller, made with `createDialogController()`, to the `controller` prop, to share it or to type its `payload`.
 ::
 
 ### Inside a frame

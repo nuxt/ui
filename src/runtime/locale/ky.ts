@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Жабуу'
     },
     toaster: {
-      label: 'Билдирме',
       viewport: 'Билдирмелер ({hotkey})'
     },
     tree: {

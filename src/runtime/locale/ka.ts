@@ -258,7 +258,6 @@ export default defineLocale<Messages>({
       close: 'დახურვა'
     },
     toaster: {
-      label: 'შეტყობინება',
       viewport: 'შეტყობინებები ({hotkey})'
     },
     tree: {

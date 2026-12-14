@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Bezárás'
     },
     toaster: {
-      label: 'Értesítés',
       viewport: 'Értesítések ({hotkey})'
     },
     tree: {

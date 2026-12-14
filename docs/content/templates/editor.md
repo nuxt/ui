@@ -85,18 +85,6 @@ Create the main CSS file to import Tailwind CSS and Nuxt UI:
 ```
 ::
 
-Nuxt UI requires wrapping your app with `UApp` for tooltips, toasts and overlays to work properly:
-
-::code-tree-intersection
-```vue [app/app.vue]
-<template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
-</template>
-```
-::
-
 ## Creating the editor
 
 The [`UEditor`](/docs/components/editor) component turns its `v-model` into rich text. With `content-type="markdown"`, the content goes in and comes out as Markdown:
@@ -776,7 +764,7 @@ export default defineEventHandler((event) => {
 
 ### Creating the upload block
 
-The upload happens in a block of the document, displayed with the [`UFileUpload`](/docs/components/file-upload) component. Once the image is uploaded with NuxtHub's `useUpload` composable, the block replaces itself with the image:
+The upload happens in a block of the document, displayed with the [`UFileInput`](/docs/components/file-input) component. Once the image is uploaded with NuxtHub's `useUpload` composable, the block replaces itself with the image:
 
 ::code-tree-intersection
 :::code-collapse
@@ -793,7 +781,7 @@ const error = ref<string>()
 
 const upload = useUpload('/api/upload', { formKey: 'file', multiple: false })
 
-async function onUpload(file: File | null | undefined) {
+async function onUpload([file]: File[]) {
   if (!file) {
     return
   }
@@ -826,7 +814,7 @@ async function onUpload(file: File | null | undefined) {
 
 <template>
   <NodeViewWrapper>
-    <UFileUpload
+    <UFileInput
       accept="image/*"
       label="Upload an image"
       :description="error || 'SVG, PNG, JPG or GIF (max. 2MB)'"
@@ -842,7 +830,7 @@ async function onUpload(file: File | null | undefined) {
           :ui="{ icon: [loading && 'animate-spin', error && 'text-error'] }"
         />
       </template>
-    </UFileUpload>
+    </UFileInput>
   </NodeViewWrapper>
 </template>
 ```

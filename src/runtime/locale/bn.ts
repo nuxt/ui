@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'বন্ধ করুন'
     },
     toaster: {
-      label: 'বিজ্ঞপ্তি',
       viewport: 'বিজ্ঞপ্তিসমূহ ({hotkey})'
     },
     tree: {

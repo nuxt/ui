@@ -257,7 +257,6 @@ export default defineLocale<Messages>({
       close: 'بستن'
     },
     toaster: {
-      label: 'اعلان',
       viewport: 'اعلان‌ها ({hotkey})'
     },
     tree: {

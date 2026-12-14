@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Luk'
     },
     toaster: {
-      label: 'Notifikation',
       viewport: 'Notifikationer ({hotkey})'
     },
     tree: {

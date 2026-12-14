@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: '閉じる'
     },
     toaster: {
-      label: '通知',
       viewport: '通知 ({hotkey})'
     },
     tree: {

@@ -6,13 +6,12 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 
 | Component | Purpose |
 |---|---|
-| `UApp` | **Required** root wrapper — toasts, tooltips, overlays, i18n |
 | `UHeader` | Responsive header with mobile menu |
 | `UFooter` | Footer with left/right/top/bottom slots |
 | `UFooterColumns` | Multi-column footer with link groups |
 | `UMain` | Main content area |
 | `UContainer` | Centered max-width container |
-| `USplitter` | Resizable panels separated by draggable handles |
+| `UResizable` | Resizable panels separated by draggable handles |
 | `ULink` | Enhanced link — NuxtLink/RouterLink with active states |
 
 ## Element
@@ -33,10 +32,14 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `USkeleton` | Loading placeholder |
 | `UProgress` | Progress bar |
 | `UProgressGroup` | Segmented progress bar with a list of items |
-| `UToast` | Toast notification (shown via `useToast`) |
+| `UToaster` | Renders the toasts of `useToast`, add it once in the root component |
 | `UCalendar` | Date calendar (single, range, multiple) |
 | `UCollapsible` | Animated expand/collapse |
 | `UFieldGroup` | Group form inputs horizontally |
+| `UToggle` | Button pressed on or off |
+| `UToggleGroup` | Set of buttons pressed on or off |
+| `UToolbar` | Buttons, toggles, menus and fields with one tab stop |
+| `UChart` | Line, area, bar or donut chart (TanStack Charts, optional peer) |
 | `UMarquee` | Scrolling content ticker |
 | `UCarousel` | Image/content carousel with autoplay |
 | `UEmpty` | Empty state placeholder with icon, title, actions |
@@ -51,39 +54,44 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | Component | Purpose |
 |---|---|
 | `UAuthForm` | Pre-built auth form with social providers |
-| `UInput` | Text input — text, email, password, search |
-| `UTextarea` | Multi-line text with autoresize |
-| `USelect` | Native-like dropdown for small lists |
-| `USelectMenu` | Rich searchable dropdown, multi-select, groups |
-| `UInputMenu` | Autocomplete / combobox |
-| `UInputNumber` | Numeric input with +/- controls |
-| `UInputRating` | Rating input |
-| `UInputDate` | Date picker with calendar |
-| `UInputTime` | Time picker (12/24h) |
+| `UInput` | Text input — text, email, search |
+| `UPasswordInput` | Password input with a show/hide button |
+| `UTextarea` | Multi-line text with `auto-resize` |
+| `UTriggerMenu` | Textarea that suggests what to insert after `@`, `/` or `#` |
+| `USelect` | Dropdown, with `input` for a search field and `multiple` |
+| `UCombobox` | Type to filter and pick, multi-select, create values |
+| `UAutocomplete` | Free text with suggestions |
+| `UNumberInput` | Numeric input with +/- controls |
+| `URating` | Rating input |
+| `UDatePicker` | Typed date input with a calendar popup, single or range |
+| `UDateInput` | Date typed in segments |
+| `UTimeInput` | Time typed in segments (12/24h) |
+| `USegmentedControl` | Pick one of a few options in a row |
 | `UListbox` | Selectable list with search and virtualization |
 | `ULocaleSelect` | Select to switch between locales |
-| `UPinInput` | Verification code input |
+| `UOtpInput` | Verification code input |
 | `UCheckbox` | Single boolean checkbox |
 | `UCheckboxGroup` | Multiple checkboxes |
 | `URadioGroup` | Radio button group |
 | `USwitch` | Toggle switch |
 | `USlider` | Range slider |
 | `UColorPicker` | Color picker (hex/rgb/hsl) |
-| `UFileUpload` | File upload (button or drop area) |
+| `UFileInput` | File upload (button or drop area) |
 | `UForm` | Validation wrapper with Standard Schema |
-| `UFormField` | Field wrapper with label, hint, errors |
+| `UField` | Field wrapper with label, hint, errors |
 
 ## Overlay
 
 | Component | Purpose |
 |---|---|
-| `UModal` | Centered dialog — confirmations, forms |
-| `USlideover` | Side panel — details, editing |
-| `UDrawer` | Bottom sheet — mobile actions |
+| `UDialog` | Centered dialog — forms, focused tasks |
+| `UAlertDialog` | Confirmation with Cancel and confirm buttons |
+| `UDrawer` | Bottom sheet, or side panel with `side="end"` |
 | `UPopover` | Contextual popup attached to trigger |
+| `UHoverCard` | Link preview on hover or focus |
 | `UTooltip` | Hover/focus hint (non-interactive) |
-| `UContextMenu` | Right-click menu |
-| `UCommandPalette` | Search + keyboard navigation (Cmd+K) |
+| `UMenu` | Action menu on a trigger, or right-click menu with `#context` |
+| `UCommand` | Search + keyboard navigation (Cmd+K) |
 
 ## Navigation
 
@@ -94,7 +102,6 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UNavigationAccordion` | Sidebar tree, children open inline (docs sidebars, Nuxt Content navigation) |
 | `UTabs` | Tab switcher within a page |
 | `UBreadcrumb` | Location hierarchy |
-| `UDropdownMenu` | Action menu on a trigger |
 | `UPagination` | Page navigation |
 | `UStepper` | Multi-step wizard |
 | `UAccordion` | Collapsible sections |
@@ -207,8 +214,8 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 
 | Component | Purpose |
 |---|---|
-| `UContentToc` | Table of contents |
-| `UContentSurround` | Prev/next navigation |
+| `UPageToc` | Table of contents |
+| `UPageSurround` | Prev/next navigation |
 | `UContentSearch` | Search command palette |
 | `UContentSearchButton` | Trigger for content search |
 
@@ -222,6 +229,7 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `UChatTool` | Tool invocation status |
 | `UChatShimmer` | Streaming text animation |
 | `UChatPrompt` | Enhanced textarea for prompts |
+| `UChatAttachment` | File attached to a prompt or a message |
 | `UChatPromptSubmit` | Submit button with status |
 | `UChatPalette` | Chat layout for overlays |
 

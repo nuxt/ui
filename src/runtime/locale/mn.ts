@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Хаах'
     },
     toaster: {
-      label: 'Мэдэгдэл',
       viewport: 'Мэдэгдлүүд ({hotkey})'
     },
     tree: {

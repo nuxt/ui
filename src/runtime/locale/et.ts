@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Sulge'
     },
     toaster: {
-      label: 'Teavitus',
       viewport: 'Teavitused ({hotkey})'
     },
     tree: {

@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Itxi'
     },
     toaster: {
-      label: 'Jakinarazpena',
       viewport: 'Jakinarazpenak ({hotkey})'
     },
     tree: {

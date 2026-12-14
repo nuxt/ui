@@ -12,7 +12,7 @@ Build admin interfaces with resizable sidebars, multi-panel layouts, and toolbar
 ## Component tree
 
 ```
-UApp
+app.vue
 └── NuxtLayout (dashboard)
     └── UDashboardGroup
         ├── UDashboardSidebar
@@ -126,6 +126,7 @@ Root wrapper. Manages sidebar state and persistence.
 | `storage` | `'cookie'` | `'cookie'` or `'local'` |
 | `persistent` | `true` | Set to `false` to stop saving sizes |
 | `storage-key` | `'dashboard'` | Storage key name |
+| `unit` | `'%'` | `'%'`, `'rem'` or `'px'` for the panel sizes |
 
 ### DashboardSidebar
 
@@ -136,7 +137,7 @@ Resizable, collapsible sidebar. Must be inside `DashboardGroup`.
 | `resizable` | `false` | Drag to resize |
 | `collapsible` | `false` | Collapse when dragged to edge |
 | `side` | `'start'` | `'start'` or `'end'` |
-| `mode` | `'slideover'` | Mobile: `'modal'`, `'slideover'`, `'drawer'` |
+| `mode` | `'drawer'` | Mobile: `'drawer'`, or `'modal'` for a dialog |
 
 All slots receive `{ collapsed, collapse }` — `collapsed` is the boolean state, `collapse(value)` toggles it programmatically. Use `v-model:collapsed` and `v-model:open` (mobile) for state control.
 
@@ -201,6 +202,8 @@ definePageMeta({ layout: 'dashboard' })
 
 ## With search
 
+`UDashboardSearch` is a `UCommand` in a dialog, opened by `UDashboardSearchButton` or `Cmd+K`. Its `items` are flat, with `{ type: 'group', label, items }` entries.
+
 ```vue [layouts/dashboard.vue]
 <template>
   <UDashboardGroup>
@@ -212,7 +215,7 @@ definePageMeta({ layout: 'dashboard' })
 
     <slot />
 
-    <UDashboardSearch :groups="searchGroups" />
+    <UDashboardSearch :items="searchItems" />
   </UDashboardGroup>
 </template>
 ```

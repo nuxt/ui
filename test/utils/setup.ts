@@ -1,8 +1,7 @@
 import * as matchers from 'vitest-axe/matchers'
 
-import { beforeAll, expect } from 'vitest'
+import { expect } from 'vitest'
 import { configureAxe } from 'vitest-axe'
-import { preloadOverlayContent } from './overlays'
 
 // UI SDK popups render through the Popover API and wait on animations, which the test DOM lacks.
 // These stubs only let a popup render, they don't exercise native popup or animation behavior.
@@ -50,5 +49,3 @@ configureAxe({
 })
 
 expect.extend(matchers)
-
-beforeAll(preloadOverlayContent)

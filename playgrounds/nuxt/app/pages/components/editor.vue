@@ -13,7 +13,7 @@ const editorRef = useTemplateRef('editorRef')
 const content = ref(`# Nuxt UI: A Modern UI Library
 
 Welcome to **Nuxt UI**, a comprehensive UI library for *Nuxt 3* applications.
-Built with [Tailwind CSS](https://tailwindcss.com) and [Reka UI](https://reka-ui.com), it provides a complete set of components for building beautiful interfaces.
+Built with [Tailwind CSS](https://tailwindcss.com) and [UI SDK](https://ui-sdk.dev), it provides a complete set of components for building beautiful interfaces.
 
 ![Image](https://ui.nuxt.com/placeholder.jpeg)
 
@@ -24,7 +24,7 @@ Nuxt UI combines the best of modern web development
 - **Fully typed** with TypeScript support
 - *Customizable* theme system with semantic colors
 - <u>Accessible</u> components following ARIA guidelines
-- Built on top of \`Reka UI\` primitives
+- Built on top of \`UI SDK\` components
 - Support for ~~legacy browsers~~ modern standards
 
 ### Getting Started

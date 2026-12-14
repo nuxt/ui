@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'बंद करें'
     },
     toaster: {
-      label: 'सूचना',
       viewport: 'सूचनाएं ({hotkey})'
     },
     tree: {

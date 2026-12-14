@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Stäng'
     },
     toaster: {
-      label: 'Avisering',
       viewport: 'Aviseringar ({hotkey})'
     },
     tree: {

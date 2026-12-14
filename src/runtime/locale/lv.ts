@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Aizvērt'
     },
     toaster: {
-      label: 'Paziņojums',
       viewport: 'Paziņojumi ({hotkey})'
     },
     tree: {

@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Бастан'
     },
     toaster: {
-      label: 'Огоҳинома',
       viewport: 'Огоҳиномаҳо ({hotkey})'
     },
     tree: {

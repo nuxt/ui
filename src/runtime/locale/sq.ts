@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Mbyll'
     },
     toaster: {
-      label: 'Njoftim',
       viewport: 'Njoftime ({hotkey})'
     },
     tree: {

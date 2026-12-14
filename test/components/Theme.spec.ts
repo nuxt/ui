@@ -4,7 +4,6 @@ import type { ThemeProps, ThemeSlots } from '../../src/runtime/components/Theme.
 import Theme from '../../src/runtime/components/Theme.vue'
 import { renderEach, componentRender } from '../component-render'
 import { h, ref, nextTick, defineComponent } from 'vue'
-import { TooltipProvider } from 'reka-ui'
 import Button from '../../src/runtime/components/Button.vue'
 import Badge from '../../src/runtime/components/Badge.vue'
 import Alert from '../../src/runtime/components/Alert.vue'
@@ -395,16 +394,14 @@ describe('Theme', () => {
   // tooltip defaults, and the inner's button override applies only locally.
   test('nested :props inherits across different components', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, TooltipProvider, Tooltip, Button },
+      components: { Theme, Tooltip, Button },
       template: `
         <Theme :props="{ tooltip: { arrow: true }, button: { color: 'error', variant: 'soft' } }">
-          <TooltipProvider>
-            <Theme :props="{ button: { color: 'success' } }">
-              <Tooltip text="Inner tooltip" :open="true" :portal="false">
-                <Button label="Inner" class="inner-btn" />
-              </Tooltip>
-            </Theme>
-          </TooltipProvider>
+          <Theme :props="{ button: { color: 'success' } }">
+            <Tooltip text="Inner tooltip" :open="true">
+              <Button label="Inner" class="inner-btn" />
+            </Tooltip>
+          </Theme>
         </Theme>
       `
     })
@@ -492,18 +489,16 @@ describe('Theme', () => {
     expect(classes).not.toContain('rounded-full')
   })
 
-  // Boolean values supplied via `:props` must reach a Reka primitive root through
+  // Boolean values supplied via `:props` must reach a UI SDK root through
   // `useForwardProps`. This is the path where Vue's auto-casting of unset Boolean
   // props would otherwise turn the proxy result into `false` and silently swallow
   // the theme value — the test pins down that the proxy + forwarder cooperate.
-  test(':props forwards a boolean to a reka primitive root (tooltip arrow)', async () => {
+  test(':props forwards a boolean to a UI SDK root (tooltip arrow)', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, TooltipProvider, Tooltip },
+      components: { Theme, Tooltip },
       template: `
         <Theme :props="{ tooltip: { arrow: true } }">
-          <TooltipProvider>
-            <Tooltip text="Themed" :open="true" :portal="false" />
-          </TooltipProvider>
+          <Tooltip text="Themed" :open="true" />
         </Theme>
       `
     })
@@ -512,16 +507,14 @@ describe('Theme', () => {
   })
 
   // Without a `<UTheme :props>` ancestor, an unset Boolean prop must stay unset
-  // so the underlying Reka primitive's own default applies. The proxy gates the
+  // so the underlying UI SDK root's own default applies. The proxy gates the
   // `_props` fallback on `withDefaults` having a real default, otherwise Vue's
   // auto-cast `false` would leak through.
-  test('bare component does not pass Vue auto-cast `false` to reka primitive', async () => {
+  test('bare component does not pass Vue auto-cast `false` to a UI SDK root', async () => {
     const wrapper = await mountSuspended({
-      components: { TooltipProvider, Tooltip },
+      components: { Tooltip },
       template: `
-        <TooltipProvider>
-          <Tooltip text="Bare" :open="true" :portal="false" />
-        </TooltipProvider>
+        <Tooltip text="Bare" :open="true" />
       `
     })
 
@@ -742,17 +735,15 @@ describe('Theme', () => {
     })
   })
 
-  test('reactivity: toggling a boolean in :props re-renders the reka primitive', async () => {
+  test('reactivity: toggling a boolean in :props re-renders the UI SDK root', async () => {
     const themeProps = ref<{ tooltip: { arrow?: boolean } }>({ tooltip: { arrow: false } })
 
     const wrapper = await mountSuspended({
-      components: { Theme, TooltipProvider, Tooltip },
+      components: { Theme, Tooltip },
       setup: () => ({ themeProps }),
       template: `
         <Theme :props="themeProps">
-          <TooltipProvider>
-            <Tooltip text="Themed" :open="true" :portal="false" />
-          </TooltipProvider>
+          <Tooltip text="Themed" :open="true" />
         </Theme>
       `
     })

@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Kapat'
     },
     toaster: {
-      label: 'Bildirim',
       viewport: 'Bildirimler ({hotkey})'
     },
     tree: {

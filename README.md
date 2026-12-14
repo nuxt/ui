@@ -11,7 +11,7 @@
 [![License][license-src]][license-href]
 [![Nuxt][nuxt-src]][nuxt-href]
 
-Nuxt UI is a library of accessible, typed [Vue](https://vuejs.org) components built on [Reka UI](https://reka-ui.com/) and [Tailwind CSS](https://tailwindcss.com/). It works as a module in [Nuxt](https://nuxt.com) and as a [Vite](https://vite.dev) plugin in plain Vue apps.
+Nuxt UI is a library of accessible, typed [Vue](https://vuejs.org) components built on [UI SDK](https://ui-sdk.dev) and [Tailwind CSS](https://tailwindcss.com/). It works as a module in [Nuxt](https://nuxt.com) and as a [Vite](https://vite.dev) plugin in plain Vue apps.
 
 > [!NOTE]
 > You are on the `v5` development branch, check out the [v4 branch](https://github.com/nuxt/ui/tree/v4) for Nuxt UI v4.
@@ -140,6 +140,7 @@ Before opening a pull request, read the [contribution guide](https://ui.nuxt.com
 - [nuxt/icon](https://github.com/nuxt/icon)
 - [nuxt/fonts](https://github.com/nuxt/fonts)
 - [nuxt-modules/color-mode](https://github.com/nuxt-modules/color-mode)
+- [vercel-labs/ui](https://github.com/vercel-labs/ui)
 - [unovue/reka-ui](https://github.com/unovue/reka-ui)
 - [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss)
 - [vueuse/vueuse](https://github.com/vueuse/vueuse)

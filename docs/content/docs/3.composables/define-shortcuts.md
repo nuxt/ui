@@ -148,10 +148,3 @@ defineShortcuts({
 </script>
 ```
 
-### Extracting shortcuts from menu items
-
-Use the `extractShortcuts` utility to automatically define shortcuts from menu items.
-
-::tip{to="/docs/composables/extract-shortcuts"}
-Learn more about the **extractShortcuts** utility.
-::

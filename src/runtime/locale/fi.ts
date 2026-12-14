@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Sulje'
     },
     toaster: {
-      label: 'Ilmoitus',
       viewport: 'Ilmoitukset ({hotkey})'
     },
     tree: {

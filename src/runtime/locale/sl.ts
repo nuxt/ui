@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Zapri'
     },
     toaster: {
-      label: 'Obvestilo',
       viewport: 'Obvestila ({hotkey})'
     },
     tree: {

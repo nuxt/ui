@@ -257,7 +257,6 @@ export default defineLocale<Messages>({
       close: 'تاقاش'
     },
     toaster: {
-      label: 'ئۇقتۇرۇش',
       viewport: 'ئۇقتۇرۇشلار ({hotkey})'
     },
     tree: {

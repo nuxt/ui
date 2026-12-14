@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: 'Yopish'
     },
     toaster: {
-      label: 'Bildirishnoma',
       viewport: 'Bildirishnomalar ({hotkey})'
     },
     tree: {

@@ -256,7 +256,6 @@ export default defineLocale<Messages>({
       close: '닫기'
     },
     toaster: {
-      label: '알림',
       viewport: '알림 ({hotkey})'
     },
     tree: {
