@@ -336,6 +336,30 @@ name: 'tooltip-cursor-example'
 
 Tooltips render in place and show in the browser's top layer, so no ancestor clips or covers them. Use the `container` prop to render the Tooltip somewhere else, like a shadow root or an iframe. The `content` prop takes a `container` too.
 
+### With a popover
+
+A Tooltip can wrap the trigger of a [Popover](/docs/components/popover), a [Menu](/docs/components/menu) or a [Dialog](/docs/components/dialog). The button then shows the Tooltip on hover and opens the other one on press.
+
+::component-example
+---
+name: 'tooltip-popover-example'
+---
+::
+
+### With a custom transition
+
+The content has `data-starting-style` while it opens and `data-ending-style` while it closes, and stays mounted until the transition ends. A Tooltip that opens at once, because another one was open a moment ago, has `data-instant` and skips it. Override the default transition with the `ui` prop.
+
+```vue
+<template>
+  <UTooltip :ui="{ content: 'duration-200 data-starting-style:translate-y-1 data-ending-style:translate-y-1' }" />
+</template>
+```
+
+::note
+The content also has `data-open` or `data-closed`, `data-side` and `data-align`. The arrow has `data-side`, and `data-arrow-clamped` when it can't point at the middle of the trigger.
+::
+
 ## Parts
 
 The Tooltip renders its text and its shortcut for you. To arrange the DOM yourself, import its parts from `@nuxt/ui/tooltip`. Each one comes with the classes of the Tooltip theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/tooltip) of the same name.
@@ -392,6 +416,24 @@ The module also exports `unstyled`, the same parts without a class.
 ### Emits
 
 :component-emits
+
+The `open-change` event receives the new state and its `details`: the `reason`, the DOM `event`, the `source` and a `cancel()` function.
+
+| Reason | When |
+| ---- | ---- |
+| `trigger-hover`{lang="ts-type"} | The pointer rested on the trigger, or left it and the Tooltip. |
+| `trigger-focus`{lang="ts-type"} | Keyboard focus reached the trigger. |
+| `trigger-press`{lang="ts-type"} | The trigger was pressed, which closes the Tooltip unless `close-on-press` is `false`. |
+| `focus-out`{lang="ts-type"} | The focus moved out of the trigger. |
+| `escape-key`{lang="ts-type"} | The escape key. |
+| `close-press`{lang="ts-type"} | A close part was pressed. |
+| `outside-press`{lang="ts-type"} | A press outside of the Tooltip. |
+| `window-blur`{lang="ts-type"} | The window lost the focus. |
+| `back`{lang="ts-type"} | The Android back button or gesture. |
+| `anchor-hidden`{lang="ts-type"} | The trigger stopped rendering, like a trigger a breakpoint hides. |
+| `imperative`{lang="ts-type"} | The controller. |
+
+The `payload-change` event receives the new payload and its `details`, when another trigger opens the Tooltip or takes the open Tooltip over.
 
 ### Expose
 
