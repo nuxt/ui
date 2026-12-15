@@ -2,6 +2,7 @@ import { h } from 'vue'
 import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { MenuContent } from '@ui-sdk/vue/menu'
 import { createMenuController } from '../../src/runtime/composables/createMenuController'
 import type { AppConfig } from '@nuxt/schema'
 import { renderEach } from '../component-render'
@@ -248,6 +249,19 @@ describe('Menu', () => {
     const area = wrapper.find('[data-slot="menu-context-trigger"]')
     expect(area.classes()).toContain('w-full')
     expect(area.attributes('id')).toBe('area')
+  })
+
+  it('keeps the gap of the trigger off a right click in the area', async () => {
+    const wrapper = await mountSuspended(Menu, {
+      props: { items, content: { keepMounted: true } },
+      slots: { default: () => 'Open', context: () => h('div', { tabindex: 0 }, 'Area') }
+    })
+
+    const content = wrapper.findComponent(MenuContent)
+    expect(content.props('sideOffset')).toBe(8)
+
+    await wrapper.find('[data-slot="menu-context-trigger"]').trigger('contextmenu')
+    expect(content.props('sideOffset')).toBeUndefined()
   })
 
   it('puts `class` and the attributes on the content without a trigger or an area', async () => {

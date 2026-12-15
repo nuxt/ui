@@ -174,7 +174,7 @@ export interface MenuProps<T extends readonly MenuItem<any>[] = MenuItem<any>[],
   /** The right click area of the `context` slot: the `payload` it opens the menu with and `disabled`, which leaves the browser's own menu. */
   context?: Omit<MenuContextTriggerProps, 'controller' | 'id'>
   /**
-   * The content of the menu: its position against the trigger, where focus goes when it closes and `keepMounted`. Without a trigger, only `collisionPadding` is set.
+   * The content of the menu: its position against the trigger, where focus goes when it closes and `keepMounted`. Without a trigger, or opened from the right click area, only `collisionPadding` is set.
    * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8 }
    */
   content?: MenuContentProps
@@ -254,7 +254,7 @@ export type MenuSlots<T extends readonly MenuItem<any>[] = MenuItem<any>[], P = 
 </script>
 
 <script setup lang="ts" generic="T extends readonly MenuItem<any>[], P = unknown">
-import { computed, mergeProps, toRef } from 'vue'
+import { computed, mergeProps, ref, toRef } from 'vue'
 import { Menu as MenuRoot, MenuTrigger, MenuContextTrigger, MenuContent, MenuItem as MenuItemPart, MenuItemIcon, MenuCheckboxItem as MenuCheckboxItemPart, MenuRadioGroup as MenuRadioGroupPart, MenuRadioItem as MenuRadioItemPart, MenuItemIndicator, MenuShortcut, MenuGroup as MenuGroupPart, MenuGroupLabel, MenuSeparator as MenuSeparatorPart, MenuSub, MenuSubTrigger, MenuSubContent, MenuArrow } from '@ui-sdk/vue/menu'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
@@ -289,11 +289,20 @@ const appConfig = useThemeConfig() as Menu['AppConfig']
 const overrides = useComponentOverrides((ui: Menu['AppConfig']['ui']) => ui.menu)
 
 const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'itemShortcuts', 'loop', 'delay', 'presentation', 'modal', 'controller', 'dismissible', 'debug', 'container'])
+// Whether the right click area opened the menu, or took it over: a right click, the context menu key, or a long press
+// outside the button
+const fromContext = ref(false)
+
+function isContextOpen(event?: Event) {
+  const target = event?.target as Element | null | undefined
+  return event?.type === 'contextmenu' || (!!target?.closest?.('[data-slot="menu-context-trigger"]') && !target.closest('[data-slot="menu-trigger"]'))
+}
+
 // The 8px gap is for a menu under its button. At the pointer of a right click it has UI SDK's own, 4px.
 // The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:
 // the gap is then kept between the trigger and that tip.
 const contentProps = toRef(() => {
-  const content = defu(props.content, slots.default ? { side: 'bottom', sideOffset: 8, collisionPadding: 8 } : { collisionPadding: 8 }) as MenuContentProps
+  const content = defu(props.content, slots.default && !fromContext.value ? { side: 'bottom', sideOffset: 8, collisionPadding: 8 } : { collisionPadding: 8 }) as MenuContentProps
   return props.arrow ? { ...content, sideOffset: (content.sideOffset ?? 4) + 7 } : content
 })
 
@@ -355,10 +364,17 @@ function onAction(value: string, details: MenuActionDetails) {
 
 function onOpenChange(open: boolean, details: ChangeDetails<MenuOpenChangeReason>) {
   emits('openChange', open, details)
-  if (!details.canceled) {
-    emits('update:open', open)
+  if (details.canceled) {
+    return
   }
+  if (open) {
+    fromContext.value = isContextOpen(details.event)
+  }
+  emits('update:open', open)
 }
+
+// A right click in the area also moves a menu the button opened, with no `@open-change`
+const contextListeners = { onContextmenu: () => fromContext.value = true }
 
 // A part binds to the element its slot renders, a bare text gets the part's own element
 // UI SDK's `mod+shift+n` as the keys `UKbd` draws, which takes the same names.
@@ -592,10 +608,10 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
 
     <MenuContextTrigger v-if="!!slots.context" v-bind="props.context" :disabled="props.context?.disabled ?? props.disabled">
       <template #render="{ props: contextProps, state }">
-        <Slot v-if="hasElement(slots.context({ open: state.open }))" v-bind="slots.default ? contextProps : mergeProps($attrs, contextProps)" :class="!slots.default && props.class">
+        <Slot v-if="hasElement(slots.context({ open: state.open }))" v-bind="slots.default ? mergeProps(contextListeners, contextProps) : mergeProps($attrs, contextProps)" :class="!slots.default && props.class">
           <slot name="context" :open="state.open" />
         </Slot>
-        <div v-else v-bind="slots.default ? contextProps : mergeProps($attrs, contextProps)" :class="!slots.default && props.class">
+        <div v-else v-bind="slots.default ? mergeProps(contextListeners, contextProps) : mergeProps($attrs, contextProps)" :class="!slots.default && props.class">
           <slot name="context" :open="state.open" />
         </div>
       </template>

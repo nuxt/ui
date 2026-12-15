@@ -492,7 +492,7 @@ name: 'menu-context-example'
 ---
 ::
 
-The default slot and the `#context` slot can be used together, for a row with an actions button that also answers a right click.
+The default slot and the `#context` slot can be used together, for a row with an actions button that also answers a right click. The `sideOffset` of 8px only applies under the button: opened from the area, the menu sits at the pointer with UI SDK's own offsets.
 
 ::component-example
 ---
