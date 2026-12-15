@@ -13,7 +13,8 @@ export default defineTheme({
     loading: 'flex items-center justify-center rounded-lg ring ring-inset ring-default text-muted',
     loadingIcon: 'animate-spin shrink-0',
     // A hover tints the row, the option that has focus takes the neutral fill
-    item: 'group relative w-full in-data-[orientation=horizontal]:w-auto flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default hover:not-data-disabled:before:bg-tint data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors',
+    // In a list where other items have an icon, an item without one starts where their text does
+    item: 'group relative w-full in-data-[orientation=horizontal]:w-auto flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default hover:not-data-disabled:before:bg-tint data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=listbox-item-leading-avatar],>[data-slot=listbox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))]',
     itemIcon: 'shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors',
     itemLeadingAvatar: 'shrink-0',
     itemLeadingChip: 'shrink-0',

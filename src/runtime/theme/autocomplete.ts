@@ -40,7 +40,8 @@ export default defineTheme({
     group: '',
     groupLabel: 'flex items-center font-semibold text-strong',
     separator: '-mx-1 my-1 h-px bg-border',
-    item: option,
+    // In a list where other items have an icon, an item without one starts where their text does
+    item: `${option} in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=autocomplete-item-leading-avatar],>[data-slot=autocomplete-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))]`,
     itemIcon: 'shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors',
     itemLeadingAvatar: 'shrink-0',
     itemLeadingChip: 'shrink-0',
