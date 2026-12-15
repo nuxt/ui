@@ -152,7 +152,8 @@ h1 {
   })
 
   it('finds the end of `@layer theme` past braces in strings and comments', () => {
-    const { reports } = run(`@layer theme {
+    const { reports } = run(`.x\\" {}
+@layer theme {
   .icon { content: "}"; }
   /* } */
   :root { --ui-radius: 1rem; }
@@ -160,7 +161,8 @@ h1 {
 @layer theme { .a { content: "{"; } }
 :root { --ui-radius: 1rem; }
 `, 'main.css')
-    expect(reports.filter(report => report.message.includes('@layer base')).map(report => report.line)).toEqual([1])
+    expect(reports.filter(report => report.message.includes('@layer base')).map(report => report.line)).toEqual([2])
+    expect(run('.x\\" {} @layer theme { :root { --ui-radius: 1rem; } }\n', 'main.css').reports.some(report => report.message.includes('@layer base'))).toBe(true)
   })
 
   it('leaves v5 names and module paths alone', () => {

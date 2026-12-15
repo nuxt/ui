@@ -37,6 +37,15 @@ export function sameCase(from: string, to: string): string {
   return to
 }
 
+/** Whether every value an expression can give is written in it: `'sm'`, `big ? 'xl' : 'md'`. */
+function literal(node: Node): boolean {
+  if (node.type === 'StringLiteral') return true
+  if (node.type === 'TemplateLiteral') return !node.expressions.length
+  if (node.type === 'ConditionalExpression') return literal(node.consequent) && literal(node.alternate)
+  if (node.type === 'TSAsExpression' || node.type === 'TSSatisfiesExpression' || node.type === 'ParenthesizedExpression') return literal(node.expression)
+  return false
+}
+
 /** Renames an attribute, keeping its case. A shorthand `:start-index` keeps reading its variable: `:default-value="startIndex"`. */
 export function renameAttribute(ctx: Context, attribute: Attribute, to: string) {
   const written = ctx.code.slice(...attribute.range)
@@ -158,7 +167,7 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
       }
       if (prop.reportValues) {
         const values = attribute.value ? [attribute.value.value] : attribute.expression ? stringsIn(attribute.expression) : []
-        if (attribute.kind === 'bind' && !values.length) {
+        if (attribute.kind === 'bind' && attribute.expression && !literal(attribute.expression)) {
           const listed = Object.keys(prop.reportValues).map(value => `\`${value}\``)
           report(ctx, section, attribute.prop.loc.start.offset, `\`:${attribute.name}\` on ${label} is bound: where it gives ${listed.length > 1 ? `${listed.slice(0, -1).join(', ')} or ${listed.at(-1)}` : listed[0]}, see the guide`)
         }

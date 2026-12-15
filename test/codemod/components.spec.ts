@@ -374,10 +374,11 @@ const fn = b
     const { reports } = run(`<template>
   <USlider :size="sliderSize" />
   <USlider :size="big ? 'xl' : 'md'" />
+  <USlider :size="compact ? 'md' : sliderSize" />
   <USelect :ui="{ trailingIcon: iconClasses }" />
 </template>
 `)
-    expect(sections(reports)).toEqual(['track-thickness', 'track-thickness', 'rotating-chevrons'])
+    expect(sections(reports)).toEqual(['track-thickness', 'track-thickness', 'track-thickness', 'rotating-chevrons'])
     expect(sections(run(`import type * as UI from '@nuxt/ui/composables'
 import * as C from '@nuxt/ui/composables'
 import * as variants from 'tailwind-variants'

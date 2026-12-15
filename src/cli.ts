@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
 import { consola } from 'consola'
-import { basename, join, relative, resolve } from 'pathe'
+import { join, relative, resolve } from 'pathe'
 import { escapePath, glob, isDynamicPattern } from 'tinyglobby'
 import { GUIDE_URL, migrateFiles, migrations } from './codemod'
 
@@ -93,7 +93,8 @@ async function run(argv: string[]) {
     const backup = await mkdtemp(join(tmpdir(), 'nuxt-ui-migrate-'))
     const copies = new Map<number, string>()
     for (const [index] of pending) {
-      const copy = join(backup, `${index}-${basename(sources[index]!.filename)}`)
+      // The index alone: a long file name plus a prefix can pass the name limit
+      const copy = join(backup, String(index))
       await writeFile(copy, sources[index]!.code)
       copies.set(index, copy)
     }
@@ -110,10 +111,10 @@ async function run(argv: string[]) {
         await writeFile(sources[index]!.filename, sources[index]!.code).catch(() => lost.push(`${relative(cwd, sources[index]!.filename)} (original in ${copies.get(index)})`))
       }
       if (lost.length) throw new Error(`Writing failed: ${(error as Error).message}. These files could not be put back:\n${lost.join('\n')}`, { cause: error })
-      await rm(backup, { recursive: true, force: true })
+      await clean(backup)
       throw new Error(`Nothing was migrated, writing failed: ${(error as Error).message}`, { cause: error })
     }
-    await rm(backup, { recursive: true, force: true })
+    await clean(backup)
   }
 
   for (const [index, result] of results.entries()) {
@@ -145,6 +146,11 @@ async function run(argv: string[]) {
   consola.info(`${files.length} files scanned, ${changed} ${values.dry ? 'would change' : 'changed'}, ${reported} to check by hand${failed.length ? `, ${failed.length} skipped` : ''}.`)
   // A skipped file isn't migrated: an agent running this mustn't read it as done
   if (failed.length) process.exitCode = 1
+}
+
+/** Removes the backups. A failure here changes nothing in the app, so it only warns. */
+async function clean(backup: string) {
+  await rm(backup, { recursive: true, force: true }).catch((error: Error) => consola.warn(`Could not remove the backups in ${backup}: ${error.message}`))
 }
 
 run(process.argv.slice(2)).catch((error) => {

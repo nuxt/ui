@@ -393,6 +393,10 @@ export function maskCss(code: string): string {
       const stop = end < 0 ? code.length : end + 2
       out += code.slice(index, stop).replace(/[^\n]/g, ' ')
       index = stop
+    } else if (char === '\\') {
+      // An escape outside a string, like `.x\"`, opens nothing
+      out += code.slice(index, index + 2)
+      index += 2
     } else if (char === '"' || char === '\'') {
       let end = index + 1
       while (end < code.length && code[end] !== char && code[end] !== '\n') end += code[end] === '\\' ? 2 : 1
