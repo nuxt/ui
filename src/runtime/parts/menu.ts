@@ -79,7 +79,7 @@ const parts: Parts = styledParts('menu', theme, {
 /**
  * The parts of Menu with the classes of its theme, to arrange its DOM yourself.
  * `Menu` renders no element: it takes the variants (`size`, `arrow`, `color`) and `ui`.
- * An item takes `color`, `active` and `loading` for itself. The checkbox and radio items,
+ * An item takes `color`, `active` and `loading` for itself, and a `destructive` one without a `color` reads as an `error` one. The checkbox and radio items,
  * and a submenu's trigger and content, share the classes of the item and of the content.
  * Each part is UI SDK's, with the same props, slots and events. `MenuTrigger` is a Button and takes its props.
  * With a `#render` slot it is bound to what you render, and with a `controller` it works outside a `Menu`.

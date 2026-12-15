@@ -19,9 +19,10 @@ export default defineTheme({
     radioGroup: '',
     groupLabel: 'w-full flex items-center font-semibold text-strong',
     separator: '-mx-1 my-1 h-px bg-border',
+    // UI SDK draws the `shortcut` of an item after its content. A row with a trailing of ours draws its keys there instead.
     // A disabled item keeps the focus, as the menu pattern asks: it is highlighted, dimmed.
     // The highlight is a neutral fill, whatever the color of the item (#6588).
-    item: 'group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress *:data-[slot=menu-shortcut]:hidden',
+    item: 'group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress has-data-[slot=menu-item-trailing]:*:data-[slot=menu-shortcut]:hidden',
     itemIcon: 'shrink-0 inline-flex *:size-full',
     itemLeadingAvatar: 'shrink-0',
     itemWrapper: 'flex-1 flex flex-col text-start min-w-0',
@@ -31,11 +32,18 @@ export default defineTheme({
     itemTrailing: 'ms-auto inline-flex gap-(--ui-control-gap) items-center',
     // The chevron of a submenu, turned over in right to left text
     itemTrailingIcon: 'shrink-0 rtl:-scale-x-100',
-    shortcut: 'hidden lg:inline-flex items-center shrink-0',
+    shortcut: 'hidden lg:inline-flex items-center shrink-0 ms-auto text-muted',
     itemIndicator: 'shrink-0 inline-flex *:size-full'
   },
   variants: {
-    color: colorVariant({ item: '' }),
+    color: {
+      ...colorVariant({ item: '' }),
+      // A `destructive` item without a color of its own reads as an `error` one, as in UMenu
+      neutral: {
+        item: '[--ui-accent:var(--ui-neutral)] data-destructive:text-error data-destructive:data-highlighted:text-error',
+        itemIcon: 'group-data-destructive:text-error group-data-destructive:group-data-highlighted:text-error'
+      }
+    },
     active: {
       true: {
         item: 'text-accent before:bg-accent-strong',

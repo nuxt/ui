@@ -1025,7 +1025,7 @@ import { Menu, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, Me
         <MenuGroup>
           <MenuGroupLabel>Account</MenuGroupLabel>
 
-          <MenuItem value="profile">
+          <MenuItem value="profile" shortcut="mod+p">
             <MenuItemIcon>
               <UIcon name="i-lucide-user" />
             </MenuItemIcon>
@@ -1038,7 +1038,7 @@ import { Menu, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, Me
 
         <MenuSeparator />
 
-        <MenuItem value="delete" color="error">
+        <MenuItem value="delete" destructive>
           <MenuItemIcon>
             <UIcon name="i-lucide-trash" />
           </MenuItemIcon>
@@ -1060,7 +1060,7 @@ import { Menu, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, Me
 | `MenuContextTrigger`{lang="ts-type"} | The area a right click opens the menu from. |
 | `MenuContent`{lang="ts-type"}, `MenuArrow`{lang="ts-type"}, `MenuList`{lang="ts-type"} | The popup, a direct child of `Menu`, and the `div` that scrolls its items. |
 | `MenuGroup`{lang="ts-type"}, `MenuGroupLabel`{lang="ts-type"}, `MenuSeparator`{lang="ts-type"} | A group of items. |
-| `MenuItem`{lang="ts-type"}, `MenuCheckboxItem`{lang="ts-type"}, `MenuRadioGroup`{lang="ts-type"}, `MenuRadioItem`{lang="ts-type"} | An item. The three kinds share the classes of the `item` slot, and each takes `color`, `active` and `loading` for itself. |
+| `MenuItem`{lang="ts-type"}, `MenuCheckboxItem`{lang="ts-type"}, `MenuRadioGroup`{lang="ts-type"}, `MenuRadioItem`{lang="ts-type"} | An item. The three kinds share the classes of the `item` slot, and each takes `color`, `active` and `loading` for itself. A `destructive` item without a `color` of its own reads as an `error` one, and a `shortcut` shows its keys at the end of the item. |
 | `MenuSub`{lang="ts-type"}, `MenuSubTrigger`{lang="ts-type"}, `MenuSubContent`{lang="ts-type"} | A submenu. Its trigger has the classes of an item, its content the ones of the content. |
 | `MenuItemIcon`{lang="ts-type"}, `MenuItemIndicator`{lang="ts-type"}, `MenuShortcut`{lang="ts-type"} | The parts inside an item. `MenuItemIcon` wraps an [Icon](/docs/components/icon) and takes `active` and `loading` for itself. |
 | `MenuItemWrapper`{lang="ts-type"}, `MenuItemLabel`{lang="ts-type"}, `MenuItemDescription`{lang="ts-type"}, `MenuItemTrailing`{lang="ts-type"} | A `span` of the theme, for layout. |
