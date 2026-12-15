@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'Alfa',
       blue: 'Mėlyna',
+      brightness: 'Ryškumas',
+      chroma: 'Chroma',
       chromaLightness: 'Chroma ir šviesumas',
+      green: 'Žalia',
       hue: 'Atspalvis',
+      lightness: 'Šviesumas',
+      red: 'Raudona',
       redGreen: 'Raudona ir žalia',
+      saturation: 'Sodrumas',
       saturationBrightness: 'Sodrumas ir ryškumas',
       saturationLightness: 'Sodrumas ir šviesumas'
     },

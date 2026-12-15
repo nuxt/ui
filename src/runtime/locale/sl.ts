@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'Alfa',
       blue: 'Modra',
+      brightness: 'Sij',
+      chroma: 'Kroma',
       chromaLightness: 'Kroma in svetlost',
+      green: 'Zelena',
       hue: 'Odtenek',
+      lightness: 'Svetlost',
+      red: 'Rdeča',
       redGreen: 'Rdeča in zelena',
+      saturation: 'Nasičenost',
       saturationBrightness: 'Nasičenost in sij',
       saturationLightness: 'Nasičenost in svetlost'
     },

@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: '透明度',
       blue: '藍',
+      brightness: '明度',
+      chroma: '色度',
       chromaLightness: '色度和亮度',
+      green: '綠',
       hue: '色相',
+      lightness: '亮度',
+      red: '紅',
       redGreen: '紅和綠',
+      saturation: '飽和度',
       saturationBrightness: '飽和度和明度',
       saturationLightness: '飽和度和亮度'
     },

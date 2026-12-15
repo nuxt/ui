@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'Alfa',
       blue: 'Mavi',
+      brightness: 'Parlaqlıq',
+      chroma: 'Xroma',
       chromaLightness: 'Xroma və açıqlıq',
+      green: 'Yaşıl',
       hue: 'Çalar',
+      lightness: 'Açıqlıq',
+      red: 'Qırmızı',
       redGreen: 'Qırmızı və yaşıl',
+      saturation: 'Doyğunluq',
       saturationBrightness: 'Doyğunluq və parlaqlıq',
       saturationLightness: 'Doyğunluq və açıqlıq'
     },

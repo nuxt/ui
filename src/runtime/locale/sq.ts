@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'Alfa',
       blue: 'Blu',
+      brightness: 'Shkëlqimi',
+      chroma: 'Kroma',
       chromaLightness: 'Kroma dhe ndriçimi',
+      green: 'E gjelbër',
       hue: 'Nuanca',
+      lightness: 'Ndriçimi',
+      red: 'E kuqe',
       redGreen: 'E kuqe dhe e gjelbër',
+      saturation: 'Ngopja',
       saturationBrightness: 'Ngopja dhe shkëlqimi',
       saturationLightness: 'Ngopja dhe ndriçimi'
     },

@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'អាល់ហ្វា',
       blue: 'ខៀវ',
+      brightness: 'ភាពភ្លឺ',
+      chroma: 'ក្រូម៉ា',
       chromaLightness: 'ក្រូម៉ា និងពន្លឺ',
+      green: 'បៃតង',
       hue: 'ពណ៌',
+      lightness: 'ពន្លឺ',
+      red: 'ក្រហម',
       redGreen: 'ក្រហម និងបៃតង',
+      saturation: 'កម្រិតពណ៌',
       saturationBrightness: 'កម្រិតពណ៌ និងភាពភ្លឺ',
       saturationLightness: 'កម្រិតពណ៌ និងពន្លឺ'
     },

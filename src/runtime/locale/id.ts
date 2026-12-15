@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'Alfa',
       blue: 'Biru',
+      brightness: 'Kecerahan',
+      chroma: 'Kroma',
       chromaLightness: 'Kroma dan kecerahan',
+      green: 'Hijau',
       hue: 'Rona',
+      lightness: 'Terang',
+      red: 'Merah',
       redGreen: 'Merah dan hijau',
+      saturation: 'Saturasi',
       saturationBrightness: 'Saturasi dan kecerahan',
       saturationLightness: 'Saturasi dan terang'
     },

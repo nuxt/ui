@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'Alfa',
       blue: 'Blå',
+      brightness: 'Lysstyrke',
+      chroma: 'Kroma',
       chromaLightness: 'Kroma og lyshet',
+      green: 'Grønn',
       hue: 'Fargetone',
+      lightness: 'Lyshet',
+      red: 'Rød',
       redGreen: 'Rød og grønn',
+      saturation: 'Metning',
       saturationBrightness: 'Metning og lysstyrke',
       saturationLightness: 'Metning og lyshet'
     },

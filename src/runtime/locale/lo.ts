@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'ອັລຟາ',
       blue: 'ສີຟ້າ',
+      brightness: 'ຄວາມແຈ້ງ',
+      chroma: 'ໂຄຣມາ',
       chromaLightness: 'ໂຄຣມາ ແລະ ຄວາມສະຫວ່າງ',
+      green: 'ສີຂຽວ',
       hue: 'ໂທນສີ',
+      lightness: 'ຄວາມສະຫວ່າງ',
+      red: 'ສີແດງ',
       redGreen: 'ສີແດງ ແລະ ສີຂຽວ',
+      saturation: 'ຄວາມອີ່ມຕົວ',
       saturationBrightness: 'ຄວາມອີ່ມຕົວ ແລະ ຄວາມແຈ້ງ',
       saturationLightness: 'ຄວາມອີ່ມຕົວ ແລະ ຄວາມສະຫວ່າງ'
     },

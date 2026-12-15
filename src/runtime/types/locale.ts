@@ -85,9 +85,15 @@ export type Messages = {
   colorPicker: {
     alpha: string
     blue: string
+    brightness: string
+    chroma: string
     chromaLightness: string
+    green: string
     hue: string
+    lightness: string
+    red: string
     redGreen: string
+    saturation: string
     saturationBrightness: string
     saturationLightness: string
   }

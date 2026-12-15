@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: '알파',
       blue: '파랑',
+      brightness: '밝기',
+      chroma: '크로마',
       chromaLightness: '크로마와 명도',
+      green: '초록',
       hue: '색조',
+      lightness: '명도',
+      red: '빨강',
       redGreen: '빨강과 초록',
+      saturation: '채도',
       saturationBrightness: '채도와 밝기',
       saturationLightness: '채도와 명도'
     },

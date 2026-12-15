@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'Alpha',
       blue: 'Xanh lam',
+      brightness: 'Độ chói',
+      chroma: 'Sắc độ',
       chromaLightness: 'Sắc độ và độ sáng',
+      green: 'Xanh lục',
       hue: 'Sắc màu',
+      lightness: 'Độ sáng',
+      red: 'Đỏ',
       redGreen: 'Đỏ và xanh lục',
+      saturation: 'Độ bão hòa',
       saturationBrightness: 'Độ bão hòa và độ chói',
       saturationLightness: 'Độ bão hòa và độ sáng'
     },

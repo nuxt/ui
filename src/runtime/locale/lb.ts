@@ -96,9 +96,15 @@ export default defineLocale<Messages>({
     colorPicker: {
       alpha: 'Alpha',
       blue: 'Blo',
+      brightness: 'Hellwäert',
+      chroma: 'Chroma',
       chromaLightness: 'Chroma an Hellegkeet',
+      green: 'Gréng',
       hue: 'Faarftoun',
+      lightness: 'Hellegkeet',
+      red: 'Rout',
       redGreen: 'Rout a Gréng',
+      saturation: 'Sättegung',
       saturationBrightness: 'Sättegung a Hellwäert',
       saturationLightness: 'Sättegung an Hellegkeet'
     },
