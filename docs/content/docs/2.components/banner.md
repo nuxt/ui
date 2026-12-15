@@ -85,7 +85,7 @@ name: 'banner-example'
 ::
 
 ::note
-When closed, `banner-${id}` will be stored in the local storage to prevent it from being displayed again. :br For the example above, `banner-example` will be stored in the local storage.
+When closed, `banner-${id}` will be stored in the local storage to prevent it from being displayed again. :br For the example above, `banner-example` will be stored in the local storage. Banners with the same `id` close together, in other browser tabs too.
 ::
 
 ::caution
