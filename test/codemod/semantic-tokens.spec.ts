@@ -1,0 +1,154 @@
+import { describe, expect, it } from 'vitest'
+import { migrate } from '../../src/codemod'
+
+const run = (code: string, filename = 'app.vue') => migrate(code, filename, { sections: ['semantic-tokens', 'heading-font', 'container-width'] })
+
+describe('semantic-tokens', () => {
+  it('renames classes in templates', () => {
+    const { code, reports } = run(`<template>
+  <h2 class="text-highlighted font-bold">Title</h2>
+  <div class="bg-elevated hover:bg-accented md:hover:bg-elevated/50 hover:bg-elevated/75">
+    <p class="text-dimmed text-muted text-toned text-sm">Text</p>
+  </div>
+  <div class="ring ring-accented divide-y divide-muted border-t-muted bg-inverted text-inverted !bg-muted" />
+  <div class="bg-default ring-bg text-default outline-primary/25 from-elevated to-accented" />
+  <ULink active-class="text-highlighted" inactive-class="text-toned" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <h2 class="text-strong font-bold">Title</h2>
+  <div class="bg-soft hover:bg-strong md:hover:bg-tint hover:bg-soft/75">
+    <p class="text-faint text-muted text-default text-sm">Text</p>
+  </div>
+  <div class="ring ring-strong divide-y divide-default border-t-default bg-neutral text-contrast !bg-tint" />
+  <div class="bg-default ring-bg text-default outline-focus from-soft to-strong" />
+  <ULink active-class="text-strong" inactive-class="text-default" />
+</template>
+`)
+    expect(reports).toEqual([])
+  })
+
+  it('renames classes in expressions and scripts', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const classes = ['bg-elevated', active ? 'text-highlighted' : 'text-dimmed']
+const tone = \`bg-\${color}\`
+</script>
+
+<template>
+  <UCard :ui="{ root: 'bg-elevated', header: 'border-b border-muted' }" :class="{ 'bg-muted': active }" />
+  <div :style="{ color: 'var(--ui-text-highlighted)' }" style="background: var(--ui-bg)" />
+</template>
+`)
+    expect(code).toContain(`['bg-soft', active ? 'text-strong' : 'text-faint']`)
+    expect(code).toContain(`:ui="{ root: 'bg-soft', header: 'border-b border-default' }" :class="{ 'bg-tint': active }"`)
+    expect(code).toContain(`:style="{ color: 'var(--ui-text-strong)' }" style="background: var(--ui-bg-default)"`)
+    expect(reports.map(report => report.line)).toEqual([3])
+  })
+
+  it('renames app config classes', () => {
+    const { code } = run(`export default defineAppConfig({
+  ui: {
+    card: { slots: { root: 'bg-elevated ring-accented' } },
+    button: { compoundVariants: [{ color: 'neutral', class: { base: 'hover:bg-accented/75' } }] }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`root: 'bg-soft ring-strong'`)
+    expect(code).toContain(`base: 'hover:bg-strong/75'`)
+  })
+
+  it('renames variables and `@apply` in stylesheets, reports what needs a look', () => {
+    const { code, reports } = run(`@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+  --ui-bg: white;
+  --ui-text: var(--ui-color-neutral-700);
+  --ui-text-muted: var(--ui-color-neutral-500);
+  --ui-border-accented: var(--ui-color-neutral-300);
+  --ui-bg-elevated: color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent);
+  --ui-border-muted: var(--ui-color-neutral-200);
+}
+
+.card {
+  @apply bg-elevated text-highlighted;
+  color: var(--ui-text-dimmed);
+}
+
+@layer theme {
+  :root {
+    --ui-radius: 0.5rem;
+  }
+}
+`, 'main.css')
+    expect(code).toBe(`@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+  --ui-bg-default: white;
+  --ui-text-default: var(--ui-color-neutral-700);
+  --ui-text-muted: var(--ui-color-neutral-500);
+  --ui-border-strong: var(--ui-color-neutral-300);
+  --ui-bg-soft: color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent);
+  --ui-border-default: var(--ui-color-neutral-200);
+}
+
+.card {
+  @apply bg-soft text-strong;
+  color: var(--ui-text-faint);
+}
+
+@layer theme {
+  :root {
+    --ui-radius: 0.5rem;
+  }
+}
+`)
+    expect(reports.map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [8, '`--ui-border-strong`'],
+      [10, '`--ui-border-muted`'],
+      [18, 'The']
+    ])
+  })
+
+  it('renames `--font-heading` and `--ui-container`', () => {
+    const { code } = run(`@theme {
+  --font-heading: 'Outfit', sans-serif;
+}
+
+:root {
+  --ui-container: var(--container-8xl);
+  --ui-container-width: 80rem;
+}
+
+h1 {
+  @apply font-heading max-w-(--ui-container);
+}
+`, 'main.css')
+    expect(code).toBe(`@theme {
+  --font-display: 'Outfit', sans-serif;
+}
+
+:root {
+  --ui-container-width: var(--container-8xl);
+  --ui-container-width: 80rem;
+}
+
+h1 {
+  @apply font-display max-w-(--ui-container-width);
+}
+`)
+  })
+
+  it('leaves v5 names and module paths alone', () => {
+    const source = `<script setup lang="ts">
+import theme from '#build/ui/bg-muted'
+</script>
+
+<template>
+  <div class="text-strong bg-soft bg-tint border-default ring-neutral text-muted bg-muted-foo" />
+</template>
+`
+    expect(run(source).code).toBe(source)
+  })
+})

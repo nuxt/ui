@@ -1,5 +1,8 @@
 import type { Context, Report } from './ast'
 import { createContext } from './ast'
+import containerWidth from './migrations/container-width'
+import headingFont from './migrations/heading-font'
+import semanticTokens from './migrations/semantic-tokens'
 import startAndEndSides from './migrations/start-and-end-sides'
 
 export type { Report }
@@ -21,6 +24,9 @@ export interface Migration {
 
 /** In the order of "Changes from v4" in the migration guide. */
 export const migrations: Migration[] = [
+  semanticTokens,
+  headingFont,
+  containerWidth,
   startAndEndSides
 ]
 
