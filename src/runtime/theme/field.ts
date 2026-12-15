@@ -9,7 +9,7 @@ export default defineTheme({
     root: '',
     wrapper: '',
     labelWrapper: 'flex content-center items-center justify-between gap-1',
-    label: `block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error`,
+    label: `block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error`,
     container: 'relative',
     description: 'text-muted',
     error: 'mt-2 text-error',
