@@ -134,7 +134,7 @@ useTooltipParts(ui, () => props.ui)
     :default-open="props.defaultOpen"
     :delay="props.delay"
     :close-delay="props.closeDelay"
-    :disabled="!(props.text || props.kbds?.length || !!slots.content || !!props.controller) || props.disabled"
+    :disabled="!(props.text || props.kbds?.length || props.shortcut || !!slots.content || !!props.controller) || props.disabled"
     :toggleable="props.toggleable"
     :close-on-press="props.closeOnPress"
     :type="props.type"
@@ -158,7 +158,7 @@ useTooltipParts(ui, () => props.ui)
     </TooltipTrigger>
 
     <ButtonGroupReset>
-      <TooltipContent v-slot="{ state }" v-bind="contentProps" :class="!slots.default && props.class">
+      <TooltipContent v-slot="{ state }" v-bind="{ ...contentProps, ...(slots.default ? {} : $attrs) }" :class="!slots.default && props.class">
         <slot name="content" :ui="ui" :payload="state.payload">
           <span v-if="props.text" data-slot="tooltip-text" :class="ui.text({ class: props.ui?.text })">{{ props.text }}</span>
 

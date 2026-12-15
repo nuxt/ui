@@ -262,7 +262,7 @@ slots:
 Use the `modal` prop to control how the Dialog shares the page. Defaults to `true`.
 
 - `true` makes the rest of the page inert, locks scrolling and keeps focus inside.
-- `trap-focus` keeps focus inside while the page still scrolls and receives clicks.
+- `trap-focus` keeps focus inside while the page still scrolls and receives clicks. A click on the page closes the Dialog unless `close-on-outside-press` is `false`.
 - `false` lets focus leave the Dialog and keeps the page usable.
 
 ::note

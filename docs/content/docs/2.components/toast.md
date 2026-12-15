@@ -359,7 +359,7 @@ When calling `toast.add` with an `id` that is still showing, the toast is update
 
 ### With callback
 
-Pass an `onUpdateOpen` field to execute a callback when the toast is closed (either by expiration or user dismissal).
+Pass an `'onUpdate:open'` field to execute a callback when the toast is closed (either by expiration or user dismissal).
 
 ::component-example
 ---
@@ -445,18 +445,6 @@ The module also exports `unstyled`, the same parts without a class.
 ### Slots
 
 :component-slots
-
-### Emits
-
-:component-emits
-
-### Expose
-
-When accessing the component via a template ref, you can use the following:
-
-| Name | Type |
-| ---- | ---- |
-| `height`{lang="ts-type"} | `Ref<number>`{lang="ts-type"} |
 
 ## Theme
 

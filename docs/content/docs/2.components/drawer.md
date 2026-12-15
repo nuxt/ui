@@ -326,7 +326,7 @@ options:
 ::
 
 ::note
-The Drawer opens at the first snap point. Swiping past the smallest one closes it. Set `expand-on-scroll` so that dragging scrollable content grows the Drawer first, until it reaches its largest snap point.
+The Drawer opens at the first snap point. Swiping past the smallest one closes it. Dragging scrollable content grows the Drawer first, until it reaches its largest snap point. Set `:expand-on-scroll="false"` to scroll the content right away.
 ::
 
 ### Driver

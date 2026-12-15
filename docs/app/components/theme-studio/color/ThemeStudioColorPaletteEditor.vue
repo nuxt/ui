@@ -519,7 +519,7 @@ function resetEffects() {
               </span>
 
               <div class="flex items-center">
-                <UTooltip text="Copy oklch" ignore-non-keyboard-focus>
+                <UTooltip text="Copy oklch">
                   <UButton
                     size="xs"
                     color="neutral"
@@ -532,7 +532,7 @@ function resetEffects() {
                   />
                 </UTooltip>
 
-                <UTooltip :text="swatchDetail.pinned ? 'Unpin colour' : 'Pin this colour exactly'" ignore-non-keyboard-focus>
+                <UTooltip :text="swatchDetail.pinned ? 'Unpin colour' : 'Pin this colour exactly'">
                   <UButton
                     size="xs"
                     color="neutral"

@@ -82,9 +82,12 @@ function ownerOf(id: string | number) {
 }
 
 // The fields UI SDK's queue knows, the rest of a toast rides in its `data` for `UToast` to render
-function toOptions(toast: Partial<Toast>): ToastOptions<any> {
+function toOptions(toast: Partial<Toast>, current?: ToastData<any>): ToastOptions<any> {
   const { id, title, description, duration, type, priority, position: _position, 'onUpdate:open': onUpdateOpen, onDismiss, ...data } = toast
-  const time = duration ?? toastDefaults.duration
+  // The `duration` of `<UToaster>` goes to a new toast, or to one whose type changes, like a loading toast that settles.
+  // A loading toast keeps UI SDK's, so it stays until it's updated, and an update without one keeps the toast's.
+  const fresh = !current || (type !== undefined && type !== current.type)
+  const time = duration ?? (fresh && (type ?? current?.type) !== 'loading' ? toastDefaults.duration : undefined)
   return {
     ...(id !== undefined && { id: String(id) }),
     ...(title !== undefined && { title: typeof title === 'function' ? title() : title }),
@@ -92,15 +95,19 @@ function toOptions(toast: Partial<Toast>): ToastOptions<any> {
     ...(time !== undefined && { duration: time === 0 ? Infinity : time }),
     ...(type !== undefined && { type }),
     ...(priority !== undefined && { priority }),
-    ...((onUpdateOpen || onDismiss) && {
-      onDismiss: (details: ToastDismissDetails) => {
-        onDismiss?.(details)
-        if (!details.canceled) {
-          onUpdateOpen?.(false)
-        }
-      }
+    // Passing either key, even `undefined`, replaces the callback the toast had
+    ...(('onUpdate:open' in toast || 'onDismiss' in toast) && {
+      onDismiss: onUpdateOpen || onDismiss
+        ? (details: ToastDismissDetails) => {
+            onDismiss?.(details)
+            if (!details.canceled) {
+              onUpdateOpen?.(false)
+            }
+          }
+        : undefined
     }),
-    data: { ...data, type }
+    // An update without a `type` keeps the one the toast has
+    data: { ...data, ...(type !== undefined && { type }) }
   }
 }
 
@@ -118,7 +125,7 @@ export function useToast(options: UseToastOptions = {}) {
   function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>) {
     const toaster = ownerOf(id)
     const current = toaster?.toasts().find(item => item.id === String(id))
-    const options = toOptions(toast)
+    const options = toOptions(toast, current)
     toaster?.update(String(id), { ...options, data: { ...(current?.data as object), ...(options.data as object) } })
   }
 
@@ -145,7 +152,7 @@ export function useToast(options: UseToastOptions = {}) {
       }
       const resolved = resolveState(typeof state === 'function' ? state(value) : state)
       const type = state === options.error ? 'error' : 'success'
-      update(id, { icon: undefined, ...resolved, type: resolved.type ?? type, duration: resolved.duration ?? 5000 })
+      update(id, { icon: undefined, ...resolved, type: resolved.type ?? type })
     }
 
     promise.then(value => settle(options.success, value), (error) => {

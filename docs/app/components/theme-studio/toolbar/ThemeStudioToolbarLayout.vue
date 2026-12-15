@@ -123,7 +123,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
       <ThemeStudioSection label="Controls" section-key="controls">
         <template #actions>
           <UPopover v-model:open="scaleEditor" :content="editorContent" :ui="{ content: 'max-w-[calc(100vw-2rem)] p-3' }">
-            <UTooltip text="Edit scale" ignore-non-keyboard-focus>
+            <UTooltip text="Edit scale">
               <UButton
                 :icon="studioIcons.options"
                 color="neutral"

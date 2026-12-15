@@ -16,6 +16,8 @@ links:
 
 Use a [Button](/docs/components/button) or any other component in the default slot of the Tooltip.
 
+The Tooltip renders no element of its own. The `class` prop and every other attribute land on the trigger, or on the content when there is no trigger.
+
 ::component-code
 ---
 prettier: true
@@ -278,7 +280,7 @@ slots:
 
 ### Disabled buttons
 
-A natively disabled button never shows its Tooltip. Use `aria-disabled` on the button instead, which keeps it focusable and hoverable.
+A natively disabled button never shows its Tooltip. Set `focusable-when-disabled` on the Button instead, which keeps it focusable and hoverable while it stays disabled.
 
 ## Examples
 

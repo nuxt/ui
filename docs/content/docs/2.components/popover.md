@@ -216,7 +216,7 @@ slots:
 
 The `content` prop also controls where the focus goes when the Popover opens and closes, with `initialFocus` and `finalFocus`, and keeps its content in the page while it is closed with `keepMounted`.
 
-`initialFocus` defaults to an element with `autofocus`, then the first focusable element. Pass `none` to leave the focus alone, or a selector, an element or a function. `finalFocus` defaults to the trigger. Opening on hover never moves the focus.
+`initialFocus` defaults to the first focusable element, or the content when it has none. Pass `none` to leave the focus alone, or a selector, an element or a function. `finalFocus` defaults to the trigger. Opening on hover never moves the focus.
 
 ```vue
 <template>
@@ -633,7 +633,7 @@ The `open-change` event receives the new state and its `details`: the `reason`, 
 | `escape-key`{lang="ts-type"} | The escape key. |
 | `focus-out`{lang="ts-type"} | The focus moved out of a Popover that isn't modal. |
 | `window-blur`{lang="ts-type"} | The window lost the focus. |
-| `anchor-hidden`{lang="ts-type"} | The anchor was hidden or scrolled out of view. |
+| `anchor-hidden`{lang="ts-type"} | The anchor stopped rendering, like a trigger a breakpoint hides. |
 | `back`{lang="ts-type"} | The Android back button or gesture. |
 | `shortcut`{lang="ts-type"} | The `shortcut` of the trigger. |
 | `swipe`{lang="ts-type"} | A sheet was swiped away. |

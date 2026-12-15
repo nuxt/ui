@@ -67,6 +67,44 @@ describe('useToast', () => {
       expect(find(id)?.title).toBe('After')
       expect(find(id)?.data).toMatchObject({ icon: 'i-lucide-check', color: 'error' })
     })
+
+    it('keeps the type when the update has none', () => {
+      const { id } = toast.loading('Uploading 0%')
+
+      toast.update(id, { title: 'Uploading 20%' })
+
+      expect(find(id)?.data).toMatchObject({ type: 'loading' })
+    })
+
+    it('replaces or clears the dismiss callback when the update passes one', () => {
+      const calls: string[] = []
+      const { id } = toast.add({ 'title': 'A', 'onUpdate:open': () => calls.push('first') })
+
+      toast.update(id, { 'title': 'B', 'onUpdate:open': undefined })
+      toast.remove(id)
+
+      expect(calls).toEqual([])
+    })
+  })
+
+  describe('duration', () => {
+    it('gives the Toaster duration to new toasts and to settled ones, not to loading toasts', async () => {
+      const { toastDefaults } = await import('../../src/runtime/composables/useToast')
+      toastDefaults.duration = 2000
+
+      const loading = toast.loading('Saving')
+      expect(find(loading.id)?.duration).toBe(Infinity)
+
+      toast.update(loading.id, { title: 'Still saving' })
+      expect(find(loading.id)?.duration).toBe(Infinity)
+
+      toast.update(loading.id, { title: 'Saved', type: 'success' })
+      expect(find(loading.id)?.duration).toBe(2000)
+
+      expect(find(toast.add({ title: 'Plain' }).id)?.duration).toBe(2000)
+
+      toastDefaults.duration = undefined
+    })
   })
 
   describe('promise', () => {

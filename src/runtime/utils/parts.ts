@@ -381,6 +381,8 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
       provide(key, own ? computed(() => withOwn(ui.value, own())) : ui)
       return
     }
+    // The button parts, like a close, also work in the slots of the component around them
+    provide(key, ui)
     usePartClasses(options.primitives ?? [], () => ui.value, own, { variants: variantNames, attributes: options.attributes, bound: bound ? [...bound, ...(options.bound ?? [])] : options.bound, only: partSlots })
   }
 

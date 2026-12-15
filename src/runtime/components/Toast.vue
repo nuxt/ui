@@ -88,7 +88,8 @@ export interface ToastSlots {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, mergeProps } from 'vue'
+import type { ToastActionDetails } from '@ui-sdk/vue/toast'
 import { Toast as ToastRoot, ToastTitle, ToastDescription, ToastAction, ToastClose, ToastProgress } from '@ui-sdk/vue/toast'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -113,9 +114,9 @@ const appConfig = useThemeConfig() as Toast['AppConfig']
 const overrides = useComponentOverrides((ui: Toast['AppConfig']['ui']) => ui.toast)
 
 // An action's `onClick` runs as UI SDK's `@action`, so a returned Promise keeps the toast open and the button pending
-function runAction(onClick: ButtonProps['onClick'], event: Event | undefined) {
+function runAction(onClick: ButtonProps['onClick'], event: Event | undefined, details: ToastActionDetails) {
   const handlers = Array.isArray(onClick) ? onClick : onClick ? [onClick] : []
-  return Promise.all(handlers.map(handler => handler(event as MouseEvent, { source: 'programmatic' })))
+  return Promise.all(handlers.map(handler => handler(event as MouseEvent, details)))
 }
 
 // The type gives a color and an icon the toast doesn't set
@@ -169,10 +170,10 @@ useToastParts(ui, () => props.ui, ['close'])
             v-for="({ closeOnClick, onClick, ...action }, index) in props.actions"
             :key="index"
             :dismiss="closeOnClick ?? true"
-            @action="(event: Event | undefined) => runAction(onClick, event)"
+            @action="(event: Event | undefined, details: ToastActionDetails) => runAction(onClick, event, details)"
           >
             <template #render="{ props: actionProps, state: actionState }">
-              <UButton size="xs" :color="color" :loading="actionState.pending" v-bind="{ ...action, ...actionProps }" />
+              <UButton size="xs" :color="color" :loading="actionState.pending" v-bind="{ ...action, ...actionProps }" @click.stop />
             </template>
             {{ action.label }}
           </ToastAction>
@@ -187,10 +188,10 @@ useToastParts(ui, () => props.ui, ['close'])
             v-for="({ closeOnClick, onClick, ...action }, index) in props.actions"
             :key="index"
             :dismiss="closeOnClick ?? true"
-            @action="(event: Event | undefined) => runAction(onClick, event)"
+            @action="(event: Event | undefined, details: ToastActionDetails) => runAction(onClick, event, details)"
           >
             <template #render="{ props: actionProps, state: actionState }">
-              <UButton size="xs" :color="color" :loading="actionState.pending" v-bind="{ ...action, ...actionProps }" />
+              <UButton size="xs" :color="color" :loading="actionState.pending" v-bind="{ ...action, ...actionProps }" @click.stop />
             </template>
             {{ action.label }}
           </ToastAction>
@@ -207,8 +208,9 @@ useToastParts(ui, () => props.ui, ['close'])
               size="xs"
               :aria-label="t('toast.close')"
               data-slot="toast-close"
-              v-bind="{ ...(typeof props.close === 'object' ? props.close : {}), ...closeProps }"
+              v-bind="mergeProps(typeof props.close === 'object' ? props.close : {}, closeProps)"
               :class="ui.close({ class: props.ui?.close })"
+              @click.stop
             />
           </template>
         </ToastClose>

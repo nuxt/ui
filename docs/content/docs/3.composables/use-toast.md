@@ -92,12 +92,12 @@ Adds a new toast notification.
         A callback function invoked when the toast is clicked.
         ::
 
-        ::field{name="onUpdateOpen" type="(open: boolean) => void"}
+        ::field{name="'onUpdate:open'" type="(open: boolean) => void"}
         A callback function invoked when the toast open state changes. Useful to perform an action when the toast closes (expired or dismissed).
         ::
 
         ::field{name="onDismiss" type="(details: ToastDismissDetails) => void"}
-        A callback invoked when the toast closes, with why in `details.reason` (`timeout`, `close-press`, `swipe`, `escape-key`). Calling `details.cancel()` keeps it open.
+        A callback invoked when the toast closes, with why in `details.reason` (`timeout`, `close-press`, `action`, `swipe`, `escape-key`, `imperative`). Calling `details.cancel()` keeps it open.
         ::
 
         ::field{name="type" type="'default' | 'success' | 'info' | 'warning' | 'error' | 'loading'"}
@@ -152,7 +152,7 @@ Updates an existing toast notification.
   ::
 
   ::field{name="toast" type="Omit<Partial<Toast>, 'id'>" required}
-  A partial `Toast` object with the properties to update. The `id` cannot be changed, the toast is reopened, and `duration` is reset unless you pass it again.
+  A partial `Toast` object with the properties to update. The `id` cannot be changed. The fields you leave out, `type` and `duration` included, keep their value.
   ::
 ::
 
@@ -262,9 +262,9 @@ function clearAllToasts() {
 
 ### toasts
 
-`toasts: Ref<Toast[]>`{lang="ts-type"}
+`toasts: ShallowRef<ToastData[]>`{lang="ts-type"}
 
-A reactive array containing all current toast notifications.
+A reactive array of the toasts showing in every position, as UI SDK's queue holds them: the fields it knows at the top level, the rest of each toast in `data`.
 
 ```vue
 <script setup lang="ts">

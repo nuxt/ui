@@ -275,6 +275,10 @@ name: 'alert-dialog-confirm-example'
 Calls wait their turn: a second question appears once the first one has an answer.
 ::
 
+::warning
+Render the AlertDialog before calling `confirm`. A call made while no AlertDialog uses its `controller` never resolves, and the calls after it wait behind it.
+::
+
 ::note
 Every AlertDialog also exposes its `controller` through a template ref. `controller.open({ payload })` returns a promise that resolves once it closes, with the `reason` and the `returnValue`. You can also pass your own controller, made with `createAlertDialogController()`, to the `controller` prop.
 ::
@@ -375,7 +379,7 @@ The `open-change` event receives the new state and its `details`: the `reason`, 
 | ---- | ---- |
 | `trigger-press`{lang="ts-type"} | The trigger was pressed. |
 | `close-press`{lang="ts-type"} | The cancel or confirm button, or the `close` function of a slot, was used. |
-| `action`{lang="ts-type"} | The Promise of a button's `onClick` resolved. |
+| `action`{lang="ts-type"} | A button with an `onClick` was pressed and its `onClick` finished. A returned Promise has to resolve. |
 | `escape-key`{lang="ts-type"} | The escape key. |
 | `parent-close`{lang="ts-type"} | The AlertDialog it is nested in closed. |
 | `back`{lang="ts-type"} | The Android back button or gesture. |

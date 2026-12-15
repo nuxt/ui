@@ -69,4 +69,13 @@ describe('Dialog parts', () => {
     expect(wrapper.find('[data-slot="dialog-trigger"]').attributes('aria-keyshortcuts')).toBe('Shift+K')
     expect(wrapper.find('[data-slot="dialog-shortcut"]').exists()).toBe(true)
   })
+
+  it('closes from a close part in a slot of UDialog', async () => {
+    const wrapper = await mountSuspended(UDialog, { props: { open: true, title: 'Title' }, slots: { footer: () => h(DialogClose, { id: 'footer-close', label: 'Cancel' }) } })
+
+    await wrapper.find('#footer-close').trigger('click')
+    await flushPromises()
+
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
+  })
 })

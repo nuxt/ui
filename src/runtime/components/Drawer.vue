@@ -47,7 +47,7 @@ export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controlle
    */
   handle?: boolean
   /**
-   * How wide the drawer grows from the `left` or the `right`.
+   * How wide the drawer grows from the `start` or the `end`.
    * @defaultValue 'md'
    */
   size?: Drawer['variants']['size']

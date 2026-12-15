@@ -125,7 +125,7 @@ const shareOpen = ref(false)
           class="lg:hidden"
         />
 
-        <UTooltip text="Ask" :kbds="['mod', 'I']" ignore-non-keyboard-focus>
+        <UTooltip text="Ask" :kbds="['mod', 'I']">
           <UButton
             color="neutral"
             variant="outline"

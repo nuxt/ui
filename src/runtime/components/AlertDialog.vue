@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ChangeDetails } from '@ui-sdk/core'
+import type { ActionDetails, ChangeDetails } from '@ui-sdk/core'
 import type { DialogOpenChangeDetails, DialogDismissAttemptDetails, DialogContentState } from '@ui-sdk/vue/dialog'
 import type { AlertDialogOptions, AlertDialogController, AlertDialogTriggerProps, AlertDialogContentProps, AlertDialogContentState, AlertDialogOpenChangeReason, AlertDialogPayloadChangeReason } from '@ui-sdk/vue/alert-dialog'
 import theme from '../theme/alert-dialog'
@@ -143,7 +143,7 @@ function actionOf(button: boolean | Omit<ButtonProps, LinkPropsKeys> | undefined
     return undefined
   }
   const handlers = Array.isArray(onClick) ? onClick : [onClick]
-  return (event: Event | undefined) => Promise.all(handlers.map(handler => handler(event as MouseEvent, { source: 'programmatic' })))
+  return (event: Event | undefined, details: ActionDetails) => Promise.all(handlers.map(handler => handler(event as MouseEvent, details)))
 }
 
 function buttonProps(button: boolean | Omit<ButtonProps, LinkPropsKeys> | undefined) {

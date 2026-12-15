@@ -322,6 +322,7 @@ The `open-change` event receives the new state and its `details`: the `reason`, 
 | `escape-key`{lang="ts-type"} | The escape key. |
 | `outside-press`{lang="ts-type"} | A press outside of the card. |
 | `window-blur`{lang="ts-type"} | The window lost the focus. |
+| `anchor-hidden`{lang="ts-type"} | The link stopped rendering, like a link a breakpoint hides. |
 | `imperative`{lang="ts-type"} | The controller. |
 
 The `payload-change` event receives the new payload and its `details`, when another link opens the card or takes the open card over.
