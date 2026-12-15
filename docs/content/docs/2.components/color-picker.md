@@ -65,7 +65,7 @@ props:
 
 ### Space
 
-Use the `space` prop to set the space the area and the slider edit in: `hsv` has hue, saturation and brightness, `hsl` hue, saturation and lightness, `srgb` red, green and blue, and `oklch` lightness, chroma and hue. Defaults to `hsv`.
+Use the `space` prop to set the space the area and the slider edit in: `hsv` has hue, saturation and brightness, `hsl` hue, saturation and lightness, `srgb` red, green and blue, and `oklch` lightness, chroma and hue. Defaults to `hsv`. In `hsv` and `hsl`, the hue slider shows every hue at full saturation. In `oklch`, it shows them at the current lightness and chroma.
 
 ::component-code
 ---

@@ -67,6 +67,14 @@ describe('ColorPicker', () => {
     }
   })
 
+  it('draws the hue strip at full saturation in hsv and hsl', async () => {
+    for (const [space, rainbow] of [[undefined, true], ['hsv', true], ['hsl', true], ['oklch', false]] as const) {
+      const wrapper = await mountSuspended(ColorPicker, { props: { space } })
+
+      expect(wrapper.find('[data-slot="color-picker-slider"]').classes().join(' ').includes('linear-gradient(to_top,red'), space).toBe(rainbow)
+    }
+  })
+
   describe('emits', () => {
     test('update:modelValue and valueChange on a key, then valueCommit and change', async () => {
       const wrapper = mount(ColorPicker, { props: { defaultValue: '#ff0000' }, attachTo: document.body })

@@ -3,6 +3,10 @@ import { defineTheme } from '../utils/theme'
 // UI SDK positions the thumbs inline, at the start of their point: each one is centered on it here.
 // The area and the sliders are drawn by the gradients UI SDK writes in `--color-area-background`
 // and `--color-slider-background`, or by the area's canvas where no gradient can
+// UI SDK draws the hue at the color's saturation and lightness, one flat bar on black or a gray.
+// In `hsv` and `hsl` the hue strip is drawn at full saturation instead, from red at 0° to red at 360°.
+const hue = 'data-[channel=hue]:data-[orientation=vertical]:bg-[linear-gradient(to_top,red,yellow,lime,cyan,blue,magenta,red)] data-[channel=hue]:data-[orientation=horizontal]:bg-[linear-gradient(to_right,red,yellow,lime,cyan,blue,magenta,red)] data-[channel=hue]:data-[orientation=horizontal]:rtl:bg-[linear-gradient(to_left,red,yellow,lime,cyan,blue,magenta,red)]'
+
 export default defineTheme({
   slots: {
     root: 'flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)',
@@ -17,6 +21,12 @@ export default defineTheme({
     swatchItem: 'size-6 rounded-md bg-(--color-picker-color) ring ring-inset ring-default cursor-pointer data-selected:outline-2 data-selected:outline-offset-2 data-selected:outline-default data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)'
   },
   variants: {
+    space: {
+      hsv: { slider: hue },
+      hsl: { slider: hue },
+      srgb: '',
+      oklch: ''
+    },
     size: {
       xs: {
         area: 'size-38',
@@ -41,6 +51,7 @@ export default defineTheme({
     }
   },
   defaultVariants: {
+    space: 'hsv',
     size: 'md'
   }
 })

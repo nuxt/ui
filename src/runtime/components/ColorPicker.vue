@@ -61,6 +61,7 @@ const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
+  space: props.space,
   size: size.value
 }))
 
