@@ -2,8 +2,8 @@
 import type { ComboboxItem } from '@nuxt/ui'
 
 const items = ref<ComboboxItem[]>([
-  { type: 'group', label: 'Americas', selectAll: true, items: ['New York', 'Chicago', 'Denver', 'São Paulo'] },
-  { type: 'group', label: 'Europe', selectAll: true, items: ['London', 'Paris', 'Berlin', 'Madrid'] }
+  { type: 'group', label: 'Americas', items: ['New York', 'Chicago', 'Denver', 'São Paulo'] },
+  { type: 'group', label: 'Europe', items: ['London', 'Paris', 'Berlin', 'Madrid'] }
 ])
 
 const value = ref(['Paris'])
@@ -13,7 +13,7 @@ const value = ref(['Paris'])
   <UCombobox
     v-model="value"
     multiple
-    select-all
+    :select-all="{ label: 'Every timezone' }"
     chips-overflow
     :items="items"
     placeholder="Add timezones"

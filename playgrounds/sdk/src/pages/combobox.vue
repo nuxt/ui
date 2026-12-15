@@ -16,8 +16,6 @@ const items = [
   { type: 'group', label: 'Vegetables', items: vegetables }
 ] satisfies ComboboxItem[]
 
-const groupsWithSelectAll = items.map(entry => entry.type === 'group' ? { ...entry, selectAll: true } : entry) satisfies ComboboxItem[]
-
 const statuses = [{
   label: 'Backlog',
   value: 'backlog',
@@ -217,7 +215,7 @@ function onQueryChange(text: string, details: { reason: string }) {
       multiple
       select-all
       chips-overflow
-      :items="groupsWithSelectAll"
+      :items="items"
       placeholder="Select all"
       aria-label="Select all"
       class="w-64"

@@ -89,8 +89,8 @@ function loadMore() {
 const regions = ['US East', 'US West', 'Europe', 'Asia Pacific', 'South America']
 const selectedRegions = ref(['US East', 'Europe', 'Asia Pacific'])
 const grouped = [
-  { type: 'group', label: 'Fruits', selectAll: true, items: fruits },
-  { type: 'group', label: 'Vegetables', selectAll: { label: 'All vegetables' }, items: vegetables }
+  { type: 'group', label: 'Fruits', items: fruits },
+  { type: 'group', label: 'Vegetables', items: vegetables }
 ] satisfies SelectItem[]
 const selectedGrouped = ref<string[]>([])
 
@@ -298,7 +298,7 @@ function onValueChange(next: unknown, details: { reason: string }) {
     />
   </Example>
 
-  <Example title="Select all" description="select-all adds an option that selects or clears every item, of the list or of a group. max-labels counts the labels past it.">
+  <Example title="Select all" description="select-all adds an option that selects or clears every item, with a label of its own. max-labels counts the labels past it.">
     <USelect
       v-model="selectedRegions"
       multiple
@@ -312,6 +312,7 @@ function onValueChange(next: unknown, details: { reason: string }) {
     <USelect
       v-model="selectedGrouped"
       multiple
+      :select-all="{ label: 'Every product' }"
       :items="grouped"
       placeholder="By group"
       aria-label="Select all by group"

@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
-import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectSharedOptions } from '@ui-sdk/vue/select'
+import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectSelectAllState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectSharedOptions } from '@ui-sdk/vue/select'
 import theme from '../theme/select'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -42,7 +42,7 @@ interface SelectItemBase<V = string> extends ListItem<V> {
 export type SelectItemObject<V = string, TMeta extends object = {}> = SelectItemBase<V> & TMeta
 
 /**
- * The option that selects or clears every item, of the list or of its group.
+ * The option that selects or clears every item of the list.
  */
 export interface SelectSelectAllProps {
   /** The text of the option. */
@@ -51,8 +51,6 @@ export interface SelectSelectAllProps {
 }
 
 export interface SelectGroup<V = string, TMeta extends object = {}> extends ListGroup<V, SelectItemObject<V, TMeta>> {
-  /** With `multiple`, display an option that selects or clears every item of the group. */
-  selectAll?: boolean | SelectSelectAllProps
   class?: any
   ui?: Partial<Pick<Select['slots'], 'group' | 'groupLabel'>>
 }
@@ -245,7 +243,8 @@ export interface SelectSlots<T extends readonly SelectItem<any>[] = SelectItem<a
   'empty'?(props: { query: string, loading: boolean }): VNode[]
   /** Renders a live region under the list, for loading and result counts. */
   'status'?(props: SelectStatusState): VNode[]
-  'select-all'?(props: { checked: boolean, indeterminate: boolean, ui: Select['ui'] }): VNode[]
+  /** The content of the select all option: its label and its indicator. */
+  'select-all'?(props: { state: SelectSelectAllState, ui: Select['ui'] }): VNode[]
   'item'?(props: ItemSlotProps<I> & { ui: Select['ui'] }): VNode[]
   'item-leading'?(props: ItemSlotProps<I> & { ui: Select['ui'] }): VNode[]
   /** `segments` is the label in pieces, each marked when the search matched it. */
@@ -352,6 +351,8 @@ function optionsOf<O extends object>(prop: boolean | O | undefined): O {
 const clear = computed(() => optionsOf(props.clear))
 // eslint-disable-next-line vue/no-dupe-keys
 const input = computed(() => optionsOf(props.input))
+// eslint-disable-next-line vue/no-dupe-keys
+const selectAll = computed(() => optionsOf(props.selectAll))
 
 type Item = SelectItemObject<any>
 type Entry = Item | (Omit<SelectGroup<any>, 'items'> & { items: Item[] }) | SelectSeparator
@@ -534,11 +535,6 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
     row: { type: Number, required: false }
   }
 })
-const [DefineSelectAllTemplate, ReuseSelectAllTemplate] = createReusableTemplate<{ options: SelectSelectAllProps }>({
-  props: {
-    options: { type: Object, required: true }
-  }
-})
 
 const triggerRef = useTemplateRef('triggerRef')
 const listRef = useTemplateRef('listRef')
@@ -618,18 +614,6 @@ defineExpose({
       </slot>
     </SelectItemPart>
   </DefineItemTemplate>
-
-  <DefineSelectAllTemplate v-slot="{ options }">
-    <SelectSelectAll v-slot="{ state }" :class="options.class">
-      <slot name="select-all" :checked="state.checked" :indeterminate="state.indeterminate" :ui="ui">
-        {{ options.label ?? t('select.selectAll') }}
-      </slot>
-
-      <span data-slot="select-select-all-indicator" :class="ui.selectAllIndicator({ class: props.ui?.selectAllIndicator })">
-        <UIcon v-if="state.checked || state.indeterminate" :name="state.checked ? (props.selectedIcon || appConfig.ui.icons.check) : appConfig.ui.icons.minus" />
-      </span>
-    </SelectSelectAll>
-  </DefineSelectAllTemplate>
 
   <SelectRoot
     v-bind="rootProps"
@@ -723,7 +707,15 @@ defineExpose({
 
           <SelectList ref="listRef" v-slot="{ state }" @scroll="onScroll" @focusin="onFocusin">
             <template v-if="props.multiple && !!props.selectAll && !virtual">
-              <ReuseSelectAllTemplate :options="optionsOf(props.selectAll)" />
+              <SelectSelectAll v-slot="{ state: selectAllState }" :class="selectAll.class">
+                <slot name="select-all" :state="selectAllState" :ui="ui">
+                  {{ selectAll.label ?? t('select.selectAll') }}
+
+                  <span data-slot="select-select-all-indicator" :class="ui.selectAllIndicator({ class: props.ui?.selectAllIndicator })">
+                    <UIcon v-if="selectAllState.checked || selectAllState.indeterminate" :name="selectAllState.checked ? (props.selectedIcon || appConfig.ui.icons.check) : appConfig.ui.icons.minus" />
+                  </span>
+                </slot>
+              </SelectSelectAll>
               <SelectSeparatorPart />
             </template>
 
@@ -738,8 +730,6 @@ defineExpose({
                 <SelectGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
                   {{ entry.label }}
                 </SelectGroupLabel>
-
-                <ReuseSelectAllTemplate v-if="!!entry.selectAll" :options="optionsOf(entry.selectAll)" />
 
                 <ReuseItemTemplate v-for="(item, itemIndex) in entry.items" :key="keyOf(item.value)" :item="item" :index="itemIndex" />
               </SelectGroupPart>

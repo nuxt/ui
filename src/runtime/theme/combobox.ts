@@ -1,7 +1,7 @@
 import { colorVariant } from './color'
 import { defineTheme } from '../utils/theme'
 
-// The look of an option, shared by the items, the select all option and the create option
+// The look of an option, shared by the items and the create option
 const option = 'group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors'
 // The trigger: a neutral ghost button, 4px inside the box
 const button = 'flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors'
@@ -63,8 +63,9 @@ export default defineTheme({
     itemDescription: 'truncate text-muted',
     itemTrailing: 'ms-auto inline-flex gap-(--ui-control-gap) items-center',
     itemIndicator: 'shrink-0 inline-flex *:size-full',
-    selectAll: `${option} data-disabled:pointer-events-none`,
-    selectAllIcon: 'shrink-0',
+    // An option like the items, with its own check
+    selectAll: 'group relative w-full flex items-center select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-disabled:pointer-events-none text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors',
+    selectAllIndicator: 'ms-auto shrink-0 inline-flex *:size-full',
     create: `${option} data-pending:cursor-progress`,
     createIcon: 'shrink-0 animate-spin'
   },
@@ -89,7 +90,7 @@ export default defineTheme({
         item: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) gap-(--ui-control-gap)',
         create: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) gap-(--ui-control-gap)',
-        selectAllIcon: 'size-(--ui-control-icon-size)',
+        selectAllIndicator: 'size-(--ui-control-icon-size)',
         createIcon: 'size-(--ui-control-icon-size)',
         itemDescription: 'leading-(--ui-control-text-xs--leading)',
         itemIcon: 'size-(--ui-control-icon-size)',
@@ -113,7 +114,7 @@ export default defineTheme({
         item: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height) gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height) gap-(--ui-control-gap)',
         create: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height) gap-(--ui-control-gap)',
-        selectAllIcon: 'size-(--ui-control-icon-size)',
+        selectAllIndicator: 'size-(--ui-control-icon-size)',
         createIcon: 'size-(--ui-control-icon-size)',
         itemDescription: 'leading-(--ui-control-text-sm--leading)',
         itemIcon: 'size-(--ui-control-icon-size)',
@@ -137,7 +138,7 @@ export default defineTheme({
         item: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)',
         create: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)',
-        selectAllIcon: 'size-(--ui-control-icon-size)',
+        selectAllIndicator: 'size-(--ui-control-icon-size)',
         createIcon: 'size-(--ui-control-icon-size)',
         itemDescription: 'leading-(--ui-control-text-md--leading)',
         itemIcon: 'size-(--ui-control-icon-size)',
@@ -161,7 +162,7 @@ export default defineTheme({
         item: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) gap-(--ui-control-gap)',
         create: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) gap-(--ui-control-gap)',
-        selectAllIcon: 'size-(--ui-control-icon-size)',
+        selectAllIndicator: 'size-(--ui-control-icon-size)',
         createIcon: 'size-(--ui-control-icon-size)',
         itemDescription: 'leading-(--ui-control-text-lg--leading)',
         itemIcon: 'size-(--ui-control-icon-size)',
@@ -185,7 +186,7 @@ export default defineTheme({
         item: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height) gap-(--ui-control-gap)',
         selectAll: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height) gap-(--ui-control-gap)',
         create: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height) gap-(--ui-control-gap)',
-        selectAllIcon: 'size-(--ui-control-icon-size)',
+        selectAllIndicator: 'size-(--ui-control-icon-size)',
         createIcon: 'size-(--ui-control-icon-size)',
         itemDescription: 'leading-(--ui-control-text-xl--leading)',
         itemIcon: 'size-(--ui-control-icon-size)',

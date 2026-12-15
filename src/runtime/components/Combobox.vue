@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
-import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
+import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -53,8 +53,6 @@ export interface ComboboxGroup<V = string, TMeta extends object = {}> {
   /** The heading of the group, which names it. */
   label?: string
   items: (ComboboxItemObject<V, TMeta> | (V & string))[]
-  /** With `multiple`, display an option that selects every item of the group. */
-  selectAll?: boolean
   class?: any
   ui?: Partial<Pick<Combobox['slots'], 'group' | 'groupLabel'>>
 }
@@ -83,6 +81,15 @@ type ItemOf<T extends readonly unknown[]> = ToObject<EntryItem<T[number]>>
 export interface ComboboxClearProps extends Partial<Omit<ButtonProps, LinkPropsKeys>> {
   /** Whether the button stays in the page while there's nothing to clear. */
   keepMounted?: boolean
+}
+
+/**
+ * The option that selects or clears every matching item.
+ */
+export interface ComboboxSelectAllProps {
+  /** The text of the option. */
+  label?: string
+  class?: any
 }
 
 /**
@@ -178,10 +185,11 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
    */
   onCreate?: (query: string) => unknown
   /**
-   * With `multiple`, display an option at the top of the list that selects every matching item. A virtualized list renders none.
+   * With `multiple`, display an option at the top of the list that selects or clears every matching item. A virtualized list renders none.
+   * Can be an object: `{ label, class }`.
    * @defaultValue false
    */
-  selectAll?: boolean
+  selectAll?: boolean | ComboboxSelectAllProps
   /**
    * With `multiple`, keep the chips on one line and count the ones that don't fit.
    * @defaultValue false
@@ -294,7 +302,8 @@ export interface ComboboxSlots<T extends readonly ComboboxItem<any>[] = Combobox
   'item-label'?(props: { item: I, index: number, selected: boolean, segments: MatchSegment[], matched: boolean }): VNode[]
   'item-description'?(props: { item: I, index: number, selected: boolean }): VNode[]
   'item-trailing'?: ItemSlotProps<I>
-  'select-all'?(props: { checked: boolean, indeterminate: boolean, group?: ComboboxGroup<any> }): VNode[]
+  /** The content of the select all option: its label and its indicator. */
+  'select-all'?(props: { state: ComboboxSelectAllState, ui: Combobox['ui'] }): VNode[]
   'create'?(props: { query: string, pending: boolean, error: unknown }): VNode[]
   'content-top'?: (props?: {}) => VNode[]
   'content-bottom'?: (props?: {}) => VNode[]
@@ -393,6 +402,8 @@ const clear = computed<ComboboxClearProps>(() => typeof props.clear === 'object'
 // eslint-disable-next-line vue/no-dupe-keys
 const create = computed<ComboboxCreateProps>(() => typeof props.create === 'object' ? props.create : {})
 const input = computed<ComboboxInputProps>(() => typeof props.inputInContent === 'object' ? props.inputInContent : {})
+// eslint-disable-next-line vue/no-dupe-keys
+const selectAll = computed<ComboboxSelectAllProps>(() => typeof props.selectAll === 'object' ? props.selectAll : {})
 
 type Item = ComboboxItemObject<any>
 // The state of UI SDK's `ComboboxValue`
@@ -639,11 +650,6 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
     row: { type: Number, required: false }
   }
 })
-const [DefineSelectAllTemplate, ReuseSelectAllTemplate] = createReusableTemplate<{ group?: any }>({
-  props: {
-    group: { type: Object, required: false }
-  }
-})
 const [DefineCreateTemplate, ReuseCreateTemplate] = createReusableTemplate()
 const [DefineLeadingTemplate, ReuseLeadingTemplate] = createReusableTemplate<{ selection: Selection, item?: Item }>({
   props: {
@@ -755,20 +761,6 @@ group is reset inside it. -->
       </slot>
     </ComboboxItemPart>
   </DefineItemTemplate>
-
-  <DefineSelectAllTemplate v-slot="{ group }">
-    <ComboboxSelectAll v-slot="{ state }">
-      <slot name="select-all" :checked="state.checked" :indeterminate="state.indeterminate" :group="group">
-        <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: props.ui?.itemWrapper })">
-          {{ t('combobox.selectAll') }}
-        </span>
-
-        <span v-if="state.checked || state.indeterminate" data-slot="combobox-item-trailing" :class="ui.itemTrailing({ class: props.ui?.itemTrailing })">
-          <UIcon :name="state.indeterminate ? appConfig.ui.icons.minus : (props.selectedIcon || appConfig.ui.icons.check)" data-slot="combobox-select-all-icon" :class="ui.selectAllIcon({ class: props.ui?.selectAllIcon })" />
-        </span>
-      </slot>
-    </ComboboxSelectAll>
-  </DefineSelectAllTemplate>
 
   <DefineCreateTemplate>
     <ComboboxCreate v-slot="{ state }" :min-length="create.minLength" :on-create="props.onCreate" :class="create.class">
@@ -939,7 +931,18 @@ group is reset inside it. -->
 
           <ComboboxList ref="listRef" v-slot="{ state }" @scroll="onScroll">
             <ReuseCreateTemplate v-if="!!props.create && create.position === 'top'" />
-            <ReuseSelectAllTemplate v-if="!!props.selectAll && !!props.multiple && !virtualRows" />
+            <template v-if="!!props.selectAll && !!props.multiple && !virtualRows">
+              <ComboboxSelectAll v-slot="{ state: selectAllState }" :class="selectAll.class">
+                <slot name="select-all" :state="selectAllState" :ui="ui">
+                  {{ selectAll.label ?? t('combobox.selectAll') }}
+
+                  <span data-slot="combobox-select-all-indicator" :class="ui.selectAllIndicator({ class: props.ui?.selectAllIndicator })">
+                    <UIcon v-if="selectAllState.checked || selectAllState.indeterminate" :name="selectAllState.checked ? (props.selectedIcon || appConfig.ui.icons.check) : appConfig.ui.icons.minus" />
+                  </span>
+                </slot>
+              </ComboboxSelectAll>
+              <ComboboxSeparatorPart />
+            </template>
 
             <div v-if="virtualRows" :style="{ position: 'relative', height: `${flatten(state.items).length * virtualRows.row}px` }">
               <ReuseItemTemplate v-for="{ item, index } in windowed(state.items)" :key="keyOf(item.value)" :item="item" :index="index" :row="index" />
@@ -952,8 +955,6 @@ group is reset inside it. -->
                 <ComboboxGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
                   {{ entry.label }}
                 </ComboboxGroupLabel>
-
-                <ReuseSelectAllTemplate v-if="!!entry.selectAll && !!props.multiple" :group="entry" />
 
                 <ReuseItemTemplate v-for="(item, itemIndex) in entry.items" :key="keyOf(item.value)" :item="item" :index="itemIndex" />
               </ComboboxGroupPart>

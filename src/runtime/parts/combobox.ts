@@ -61,7 +61,7 @@ type Parts = StyledParts<typeof theme, 'combobox', {
   itemWrapper: 'span'
   itemDescription: 'span'
   itemTrailing: 'span'
-  selectAllIcon: typeof UIcon
+  selectAllIndicator: 'span'
   createIcon: typeof UIcon
 }, never, {
   clear: typeof UButton
@@ -110,7 +110,7 @@ const parts: Parts = styledParts('combobox', theme, {
   itemWrapper: 'span',
   itemDescription: 'span',
   itemTrailing: 'span',
-  selectAllIcon: UIcon,
+  selectAllIndicator: 'span',
   createIcon: UIcon
 }, {
   variants: fieldVariants,
@@ -164,7 +164,7 @@ export const ComboboxItemLeadingChip: Parts['itemLeadingChip'] = parts.itemLeadi
 export const ComboboxItemWrapper: Parts['itemWrapper'] = parts.itemWrapper
 export const ComboboxItemDescription: Parts['itemDescription'] = parts.itemDescription
 export const ComboboxItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
-export const ComboboxSelectAllIcon: Parts['selectAllIcon'] = parts.selectAllIcon
+export const ComboboxSelectAllIndicator: Parts['selectAllIndicator'] = parts.selectAllIndicator
 export const ComboboxCreateIcon: Parts['createIcon'] = parts.createIcon
 export const ComboboxLabel: Parts['label'] = parts.label
 export const ComboboxValueIcon: Parts['valueIcon'] = parts.valueIcon

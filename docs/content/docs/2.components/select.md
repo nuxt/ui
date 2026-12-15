@@ -451,7 +451,7 @@ props:
 ---
 ::
 
-You can pass an object with `label` and `class`, or use the `#select-all` slot. Set `selectAll` on a group to [cover that group only](#with-select-all-in-groups).
+You can pass an object with `label` and `class`. The `#select-all` slot replaces the content of the option, its label and its indicator, and gets the `state` of UI SDK's `SelectSelectAll`: `checked`, `indeterminate`, `highlighted` and `disabled`. An option for each group takes the [parts](#with-select-all-in-groups).
 
 ::note
 A [virtualized](#with-virtualization) list renders no select all option.
@@ -1066,7 +1066,7 @@ name: 'select-labels-example'
 
 ### With select all in groups
 
-Set `selectAll` on a group to display an option that selects or clears the items of that group.
+Use the [parts](#parts) to display an option that selects or clears the items of each group. Inside a `SelectGroup`, `SelectSelectAll` covers the items of that group.
 
 ::component-example
 ---
@@ -1323,8 +1323,8 @@ const value = ref('Backlog')
 | `SelectInput`{lang="ts-type"}, `SelectEmpty`{lang="ts-type"}, `SelectStatus`{lang="ts-type"}, `SelectSelectAll`{lang="ts-type"} | The search input and the states of the list. |
 | `SelectList`{lang="ts-type"}, `SelectGroup`{lang="ts-type"}, `SelectGroupLabel`{lang="ts-type"}, `SelectSeparator`{lang="ts-type"} | The list and its groups. |
 | `SelectItem`{lang="ts-type"}, `SelectItemIcon`{lang="ts-type"}, `SelectItemText`{lang="ts-type"}, `SelectItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`. |
-| `SelectLeading`{lang="ts-type"}, `SelectTrailing`{lang="ts-type"}, `SelectInputGroup`{lang="ts-type"}, `SelectItemWrapper`{lang="ts-type"}, `SelectItemDescription`{lang="ts-type"}, `SelectItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
-| `SelectLeadingIcon`{lang="ts-type"}, `SelectTrailingIcon`{lang="ts-type"}, `SelectInputIcon`{lang="ts-type"}, `SelectSelectAllIndicator`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `SelectLeading`{lang="ts-type"}, `SelectTrailing`{lang="ts-type"}, `SelectInputGroup`{lang="ts-type"}, `SelectSelectAllIndicator`{lang="ts-type"}, `SelectItemWrapper`{lang="ts-type"}, `SelectItemDescription`{lang="ts-type"}, `SelectItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
+| `SelectLeadingIcon`{lang="ts-type"}, `SelectTrailingIcon`{lang="ts-type"}, `SelectInputIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `SelectLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
 | `SelectLabel`{lang="ts-type"} | A `div` that names the trigger, outside a [Field](/docs/components/field). It has no class. |
 | `SelectScrollUpArrow`{lang="ts-type"}, `SelectScrollDownArrow`{lang="ts-type"} | A `div` around the items in `SelectList` that scrolls the list while the pointer rests on it, hidden at the end. It has no class. |

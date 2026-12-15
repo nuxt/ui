@@ -81,7 +81,6 @@ describe('Select', () => {
     ['with clear keepMounted and no value', { props: { ...props, clear: { keepMounted: true } } }],
     ['with selectAll', { props: { ...props, multiple: true, selectAll: true, modelValue: ['backlog'] } }],
     ['with selectAll label', { props: { ...props, multiple: true, selectAll: { label: 'Every status', class: 'font-medium' } } }],
-    ['with selectAll in a group', { props: { ...props, multiple: true, items: [{ type: 'group' as const, label: 'Open', selectAll: true, items: items.slice(0, 3) }] } }],
     ['with valueIcon', { props: { ...props, valueIcon: true, modelValue: 'backlog' } }],
     ['with item mirror', { props: { ...props, items: [{ label: 'Start', value: 'start', icon: 'i-lucide-text-align-start', mirror: true }] } }],
     ['with maxLabels and getMoreLabel', { props: { ...props, multiple: true, modelValue: ['backlog', 'todo', 'done'], maxLabels: 1, getMoreLabel: (count: number) => `${count} more` } }],
@@ -399,19 +398,25 @@ describe('Select', () => {
       wrapper.unmount()
     })
 
-    test('covers its group inside a group', async () => {
-      const wrapper = mountOpen({ props: { multiple: true, items: [{ type: 'group', label: 'Open', items: items.slice(0, 3) }, { type: 'group', label: 'Closed', selectAll: { label: 'All closed' }, items: items.slice(3) }] } })
-      await flushPromises()
-      const selectAll = wrapper.findAll('[data-slot="select-select-all"]')
-
-      expect(selectAll).toHaveLength(1)
-      expect(selectAll[0]!.text()).toBe('All closed')
-      expect(selectAll[0]!.element.parentElement).toBe(wrapper.findAll('[data-slot="select-group"]')[1]!.element)
-
-      await selectAll[0]!.trigger('click')
+    test('renders no option for a group, which takes the parts', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, items: [{ type: 'group', label: 'Open', selectAll: true, items: items.slice(0, 3) } as any] } })
       await flushPromises()
 
-      expect(wrapper.emitted('update:modelValue')).toEqual([[['done', 'canceled']]])
+      expect(wrapper.find('[data-slot="select-select-all"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('the slot replaces the label and the indicator, with the state of the option', async () => {
+      const slot = vi.fn(({ state }: any) => `${state.indeterminate ? 'Some' : 'None'} selected`)
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: { label: 'Every status', class: 'font-medium' }, defaultValue: ['backlog'] }, slots: { 'select-all': slot } })
+      await flushPromises()
+      const selectAll = wrapper.find('[data-slot="select-select-all"]')
+
+      expect(selectAll.text()).toBe('Some selected')
+      expect(selectAll.classes()).toContain('font-medium')
+      expect(selectAll.find('[data-slot="select-select-all-indicator"]').exists()).toBe(false)
+      const { state } = slot.mock.lastCall![0] as any
+      expect([state.checked, state.indeterminate, state.disabled]).toEqual([false, true, false])
       wrapper.unmount()
     })
   })

@@ -64,7 +64,7 @@ describe('Combobox', () => {
     ['with multiple and modelValue', { props: { ...props, multiple: true, modelValue: ['backlog', 'todo'] } }],
     ['with multiple and chipsOverflow', { props: { ...props, multiple: true, chipsOverflow: true, modelValue: ['backlog', 'todo'] } }],
     ['with multiple and selectAll', { props: { ...props, multiple: true, selectAll: true, modelValue: ['backlog'] } }],
-    ['with multiple and selectAll in a group', { props: { ...props, multiple: true, items: [{ type: 'group' as const, label: 'Open', selectAll: true, items: items.slice(0, 2) }] } }],
+    ['with multiple and selectAll label', { props: { ...props, multiple: true, selectAll: { label: 'Every status', class: 'font-medium' } } }],
     ['with multiple and maxSelected', { props: { ...props, multiple: true, maxSelected: 1, modelValue: ['backlog'] } }],
     ['with removeIcon', { props: { ...props, multiple: true, modelValue: ['backlog'], removeIcon: 'i-lucide-trash' } }],
     ['with itemToValue', { props: { ...props, items: [{ label: 'Ada', value: { id: 1 } }], itemToValue: (value: { id: number }) => String(value.id), modelValue: { id: 1 } } }],
@@ -214,7 +214,7 @@ describe('Combobox', () => {
         'combobox-leading-icon',
         'combobox-list',
         'combobox-select-all',
-        'combobox-select-all-icon',
+        'combobox-select-all-indicator',
         'combobox-separator',
         'combobox-status',
         'combobox-trailing-icon',
@@ -886,24 +886,56 @@ describe('Combobox', () => {
       expect(wrapper.find('[data-slot="combobox-chip-remove"]').attributes('aria-label')).toBe('Remove Backlog')
     })
 
-    test('select all selects every matching item, in the list or in its group', async () => {
-      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, items: [{ type: 'group', label: 'Open', selectAll: true, items: items.slice(0, 2) }, ...items.slice(2)] } })
+    test('select all selects every matching item, then clears them', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, items: [{ type: 'group', label: 'Open', items: items.slice(0, 2) }, ...items.slice(2)] } })
       await flushPromises()
-      const [all, group] = wrapper.findAll('[data-slot="combobox-select-all"]')
+      const all = wrapper.find('[data-slot="combobox-select-all"]')
 
-      expect(all!.text()).toBe('Select all')
-      expect(all!.attributes('role')).toBe('option')
-      expect(group!.element.parentElement).toBe(wrapper.find('[data-slot="combobox-group"]').element)
+      expect(all.text()).toBe('Select all')
+      expect(all.attributes('role')).toBe('option')
 
-      await group!.trigger('click')
-      await flushPromises()
-      expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual([['backlog', 'todo']])
-      expect(all!.attributes('aria-checked')).toBe('mixed')
-
-      await all!.trigger('click')
+      await all.trigger('click')
       await flushPromises()
       expect((wrapper.emitted('update:modelValue')!.at(-1)![0] as string[]).length).toBe(items.length)
-      expect(all!.attributes('aria-checked')).toBe('true')
+      expect(all.attributes('aria-checked')).toBe('true')
+
+      await all.trigger('click')
+      await flushPromises()
+      expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual([[]])
+      wrapper.unmount()
+    })
+
+    test('select all takes a label and a class like Select, with its indicator and a separator', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: { label: 'Every status', class: 'font-medium' }, defaultValue: ['backlog'] } })
+      await flushPromises()
+      const all = wrapper.find('[data-slot="combobox-select-all"]')
+
+      expect(all.text()).toBe('Every status')
+      expect(all.classes()).toContain('font-medium')
+      expect(all.attributes('aria-checked')).toBe('mixed')
+      expect(all.find('[data-slot="combobox-select-all-indicator"]').exists()).toBe(true)
+      expect(all.element.nextElementSibling?.getAttribute('data-slot')).toBe('combobox-separator')
+      wrapper.unmount()
+    })
+
+    test('select all renders no option for a group, which takes the parts', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, items: [{ type: 'group', label: 'Open', selectAll: true, items: items.slice(0, 2) } as any] } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="combobox-select-all"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('the select-all slot replaces the label and the indicator, with the state of the option', async () => {
+      const slot = vi.fn(({ state }: any) => `${state.indeterminate ? 'Some' : 'None'} selected`)
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, defaultValue: ['backlog'] }, slots: { 'select-all': slot } })
+      await flushPromises()
+      const all = wrapper.find('[data-slot="combobox-select-all"]')
+
+      expect(all.text()).toBe('Some selected')
+      expect(all.find('[data-slot="combobox-select-all-indicator"]').exists()).toBe(false)
+      const { state } = slot.mock.lastCall![0] as any
+      expect([state.checked, state.indeterminate, state.disabled]).toEqual([false, true, false])
       wrapper.unmount()
     })
 

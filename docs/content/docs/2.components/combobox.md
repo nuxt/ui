@@ -274,7 +274,9 @@ name: 'combobox-chips-overflow-example'
 
 ### Select All
 
-With `multiple`, use the `select-all` prop to display an option that selects every matching item. Set `selectAll: true` on a group to display one for its items. The option shows a mixed state while only some of its items are selected.
+With `multiple`, use the `select-all` prop to display an option that selects or clears every matching item. It shows a mixed state while only some are selected.
+
+You can pass an object with `label` and `class`. The `#select-all` slot replaces the content of the option, its label and its indicator, and gets the `state` of UI SDK's `ComboboxSelectAll`: `checked`, `indeterminate`, `highlighted` and `disabled`. An option for each group takes the [parts](#parts), as on the [Select](/docs/components/select#with-select-all-in-groups).
 
 ::component-example
 ---
@@ -1348,8 +1350,8 @@ const value = ref('Backlog')
 | `ComboboxEmpty`{lang="ts-type"}, `ComboboxStatus`{lang="ts-type"}, `ComboboxSelectAll`{lang="ts-type"}, `ComboboxCreate`{lang="ts-type"} | The states of the list. |
 | `ComboboxList`{lang="ts-type"}, `ComboboxGroup`{lang="ts-type"}, `ComboboxGroupLabel`{lang="ts-type"}, `ComboboxSeparator`{lang="ts-type"} | The list and its groups. |
 | `ComboboxItem`{lang="ts-type"}, `ComboboxItemIcon`{lang="ts-type"}, `ComboboxItemText`{lang="ts-type"}, `ComboboxItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`. |
-| `ComboboxLeading`{lang="ts-type"}, `ComboboxValue`{lang="ts-type"}, `ComboboxChipText`{lang="ts-type"}, `ComboboxInputGroup`{lang="ts-type"}, `ComboboxItemWrapper`{lang="ts-type"}, `ComboboxItemDescription`{lang="ts-type"}, `ComboboxItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
-| `ComboboxLeadingIcon`{lang="ts-type"}, `ComboboxTrailingIcon`{lang="ts-type"}, `ComboboxChipRemoveIcon`{lang="ts-type"}, `ComboboxInputIcon`{lang="ts-type"}, `ComboboxSelectAllIcon`{lang="ts-type"}, `ComboboxCreateIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `ComboboxLeading`{lang="ts-type"}, `ComboboxValue`{lang="ts-type"}, `ComboboxChipText`{lang="ts-type"}, `ComboboxInputGroup`{lang="ts-type"}, `ComboboxSelectAllIndicator`{lang="ts-type"}, `ComboboxItemWrapper`{lang="ts-type"}, `ComboboxItemDescription`{lang="ts-type"}, `ComboboxItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
+| `ComboboxLeadingIcon`{lang="ts-type"}, `ComboboxTrailingIcon`{lang="ts-type"}, `ComboboxChipRemoveIcon`{lang="ts-type"}, `ComboboxInputIcon`{lang="ts-type"}, `ComboboxCreateIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `ComboboxLeadingAvatar`{lang="ts-type"}, `ComboboxLeadingChip`{lang="ts-type"}, `ComboboxItemLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
 | `ComboboxLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class. |
 | `ComboboxValueIcon`{lang="ts-type"} | The selected item's icon, copied from its `ComboboxItemIcon`. It has no class. |
