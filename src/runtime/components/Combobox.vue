@@ -141,7 +141,7 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
   /** Whether several items can be selected. The value is then a list shown as chips, the list stays open as items toggle, and the input empties after each choice. */
   multiple?: M & boolean
   /** Items shown instead of `items` while the input is empty, like recent choices or suggestions. */
-  emptyItems?: T
+  emptyItems?: readonly ComboboxItem<any>[]
   /**
    * Whether Escape, an outside press, focus leaving and a swipe can close the list.
    * @defaultValue true

@@ -95,7 +95,7 @@ export interface AutocompleteProps<T extends readonly AutocompleteItem<any>[] = 
   /** The text of the Autocomplete when initially rendered, and after a form reset. */
   defaultValue?: string
   /** Suggestions shown instead of `items` while the input is empty, like recent searches. */
-  emptyItems?: T
+  emptyItems?: readonly AutocompleteItem<any>[]
   /**
    * Whether Escape, an outside press, focus leaving and a swipe can close the suggestions.
    * @defaultValue true
