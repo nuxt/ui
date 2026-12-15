@@ -37,7 +37,6 @@ export interface ErrorProps {
 }
 
 export interface ErrorSlots {
-  default?(props?: {}): VNode[]
   leading?(props: { ui: Error['ui'] }): VNode[]
   statusCode?(props?: {}): VNode[]
   statusMessage?(props?: {}): VNode[]
