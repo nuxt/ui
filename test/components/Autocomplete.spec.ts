@@ -268,6 +268,21 @@ describe('Autocomplete', () => {
     })
   })
 
+  it('passes the item state to the item slots', async () => {
+    const wrapper = mount(Autocomplete, {
+      attachTo: document.body,
+      props: { items: [{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }, { label: 'C', value: 'c' }], defaultOpen: true },
+      attrs: { 'aria-label': 'Letter' },
+      slots: { 'item-label': ({ item, highlighted, disabled }: any) => `${item.label}:${highlighted}:${disabled}` }
+    })
+    await flushPromises()
+
+    await wrapper.findAll('[role="option"]')[0]!.trigger('pointermove')
+    await flushPromises()
+    expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['A:true:false', 'B:false:true', 'C:false:false'])
+    wrapper.unmount()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Autocomplete, {
       props: {

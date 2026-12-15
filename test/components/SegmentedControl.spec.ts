@@ -77,6 +77,15 @@ describe('SegmentedControl', () => {
     expect(wrapper.find('[data-slot="segmented-control-label"]').text()).toBe('A 3 0 true')
   })
 
+  it('passes the item state to the slots', async () => {
+    const wrapper = await mountSuspended(SegmentedControl, {
+      props: { items: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B', disabled: true }], readOnly: true },
+      slots: { default: ({ item, disabled, readOnly }: any) => `${item.label}:${disabled}:${readOnly}` }
+    })
+
+    expect(wrapper.findAll('[data-slot="segmented-control-label"]').map(label => label.text())).toEqual(['A:false:true', 'B:true:true'])
+  })
+
   describe('emits', () => {
     test('update:modelValue, valueChange and change on click', async () => {
       const wrapper = mount(SegmentedControl, { props: { items: ['a', 'b'] } })

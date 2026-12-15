@@ -154,6 +154,24 @@ describe('Toolbar', () => {
     expect(custom.attributes('tabindex')).toBe('-1')
   })
 
+  it('passes the state of its control to a slot', async () => {
+    const wrapper = await mountSuspended(Toolbar, {
+      props: {
+        orientation: 'vertical',
+        items: [
+          { type: 'group', label: 'Marks', disabled: true, items: [{ label: 'Custom', slot: 'custom' as const }] },
+          { type: 'toggle', label: 'Bold', slot: 'bold' as const, defaultPressed: true }
+        ]
+      },
+      slots: {
+        custom: ({ disabled, orientation }: any) => h('button', { type: 'button' }, `${disabled} ${orientation}`),
+        bold: ({ pressed, orientation }: any) => h('button', { type: 'button' }, `${pressed} ${orientation}`)
+      }
+    })
+
+    expect(wrapper.findAll('button').map(button => button.text())).toEqual(['true vertical', 'true vertical'])
+  })
+
   it('is focused from a controller', async () => {
     const controller = createToolbarController()
     const wrapper = await mountSuspended(Toolbar, { props: { ...props, controller }, attachTo: document.body })

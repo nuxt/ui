@@ -424,6 +424,17 @@ describe('Command', () => {
     })
   })
 
+  it('passes the item state to the item slots', async () => {
+    const wrapper = await mountSuspended(Command, {
+      props: { items: [{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }, { label: 'C', value: 'c' }] },
+      slots: { 'item-label': ({ item, highlighted, disabled }: any) => `${item.label}:${highlighted}:${disabled}` }
+    })
+
+    await wrapper.findAll('[role="option"]')[2]!.trigger('pointermove')
+    await flushPromises()
+    expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['A:false:false', 'B:false:true', 'C:true:false'])
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Command, { props: { ...props, close: true } })
 
@@ -434,16 +445,16 @@ describe('Command', () => {
     // normal
     expectSlotProps('item', () => Command({
       items: [{ label: 'foo', value: 'bar' }]
-    })).toEqualTypeOf<{ item: { label: string, value: string }, index: number, active: boolean, pending: boolean, error: unknown, ui: Command['ui'] }>()
+    })).toEqualTypeOf<{ item: { label: string, value: string }, index: number, active: boolean, highlighted: boolean, disabled: boolean, pending: boolean, error: unknown, ui: Command['ui'] }>()
 
     // groups
     expectSlotProps('item', () => Command({
       items: [{ type: 'group' as const, items: [{ label: 'foo', value: 'bar' }] }]
-    })).toEqualTypeOf<{ item: { label: string, value: string }, index: number, active: boolean, pending: boolean, error: unknown, ui: Command['ui'] }>()
+    })).toEqualTypeOf<{ item: { label: string, value: string }, index: number, active: boolean, highlighted: boolean, disabled: boolean, pending: boolean, error: unknown, ui: Command['ui'] }>()
 
     // custom
     expectSlotProps('item', () => Command({
       items: [{ label: 'foo', value: 'bar', custom: 'nice' }]
-    })).toEqualTypeOf<{ item: { label: string, value: string, custom: string }, index: number, active: boolean, pending: boolean, error: unknown, ui: Command['ui'] }>()
+    })).toEqualTypeOf<{ item: { label: string, value: string, custom: string }, index: number, active: boolean, highlighted: boolean, disabled: boolean, pending: boolean, error: unknown, ui: Command['ui'] }>()
   })
 })

@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { SegmentedControlOptions, SegmentedControlIndicatorProps, SegmentedControlValueChangeReason } from '@ui-sdk/vue/segmented-control'
+import type { SegmentedControlOptions, SegmentedControlIndicatorProps, SegmentedControlItemState, SegmentedControlValueChangeReason } from '@ui-sdk/vue/segmented-control'
 import theme from '../theme/segmented-control'
 import type { IconProps } from './Icon.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -68,11 +68,11 @@ export interface SegmentedControlEmits {
 
 type NormalizedItem<T extends SegmentedControlItem> = Exclude<T, string> & { value: string }
 
-type SlotProps<T extends SegmentedControlItem> = (props: { item: NormalizedItem<T>, index: number, checked: boolean, ui: SegmentedControl['ui'] }) => VNode[]
+type SlotProps<T extends SegmentedControlItem> = (props: { item: NormalizedItem<T>, index: number, ui: SegmentedControl['ui'] } & SegmentedControlItemState) => VNode[]
 
 export interface SegmentedControlSlots<T extends SegmentedControlItem = SegmentedControlItem> {
   leading?: SlotProps<T>
-  default?(props: { item: NormalizedItem<T>, index: number, checked: boolean }): VNode[]
+  default?(props: { item: NormalizedItem<T>, index: number } & SegmentedControlItemState): VNode[]
   trailing?: SlotProps<T>
 }
 </script>
@@ -135,6 +135,12 @@ const normalizedItems = computed(() => (props.items ?? []).map((item, index) => 
   return { ...(item as SegmentedControlItemBase), value: item.value ?? String(index) } as NormalizedItem<T>
 }))
 
+// The state of a part reads its fields lazily, so `v-bind` would spread nothing: the slots get them copied
+function itemState(state: SegmentedControlItemState): SegmentedControlItemState {
+  const { checked, disabled, readOnly, required } = state
+  return { checked, disabled, readOnly, required }
+}
+
 function onValueChange(value: string | null, details: ChangeDetails<SegmentedControlValueChangeReason>) {
   emits('valueChange', value, details)
   if (details.canceled) {
@@ -179,15 +185,15 @@ defineExpose({
       :aria-label="item['aria-label']"
       :class="[item.ui?.item, item.class]"
     >
-      <slot name="leading" :item="item" :index="index" :checked="state.checked" :ui="ui">
+      <slot name="leading" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
         <UIcon v-if="item.icon" :name="item.icon" data-slot="segmented-control-icon" :class="ui.icon({ class: [props.ui?.icon, item.ui?.icon] })" />
       </slot>
 
       <span v-if="item.label || !!slots.default" data-slot="segmented-control-label" :class="ui.label({ class: [props.ui?.label, item.ui?.label] })">
-        <slot :item="item" :index="index" :checked="state.checked">{{ item.label }}</slot>
+        <slot :item="item" :index="index" v-bind="itemState(state)">{{ item.label }}</slot>
       </span>
 
-      <slot name="trailing" :item="item" :index="index" :checked="state.checked" :ui="ui" />
+      <slot name="trailing" :item="item" :index="index" v-bind="itemState(state)" :ui="ui" />
     </Item>
   </SegmentedControlRoot>
 </template>

@@ -1056,7 +1056,7 @@ name: 'select-object-values-example'
 
 ### With custom value
 
-Use the `#default` slot to customize the trigger. It receives the `modelValue`, the selected `item`, its `label` and each of the `labels`.
+Use the `#default` slot to customize the trigger. It receives the `modelValue`, the selected `item`, its `label` and each of the `labels`, with the state of the trigger: `open`, `disabled`, `readOnly`, `required` and `placeholder`.
 
 ::component-example
 ---

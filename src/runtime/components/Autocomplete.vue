@@ -2,7 +2,7 @@
 import type { VNode, StyleValue } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
-import type { ListAnnouncement, ListHighlightDetails, MatchSegment, AutocompleteContentProps, AutocompleteStatusState, AutocompleteValueChangeDetails, AutocompleteOpenChangeReason, AutocompleteDismissReason, AutocompleteSubmitDetails, AutocompleteOptions } from '@ui-sdk/vue/autocomplete'
+import type { ListAnnouncement, ListHighlightDetails, MatchSegment, AutocompleteContentProps, AutocompleteStatusState, AutocompleteValueChangeDetails, AutocompleteOpenChangeReason, AutocompleteDismissReason, AutocompleteSubmitDetails, AutocompleteItemState, AutocompleteOptions } from '@ui-sdk/vue/autocomplete'
 import theme from '../theme/autocomplete'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -188,7 +188,7 @@ export interface AutocompleteEmits {
   'focus': [event: FocusEvent]
 }
 
-type ItemSlotProps<I> = (props: { item: I, index: number, ui: Autocomplete['ui'] }) => VNode[]
+type ItemSlotProps<I> = (props: { item: I, index: number, ui: Autocomplete['ui'] } & AutocompleteItemState) => VNode[]
 
 type BoxSlotProps = (props: {
   modelValue: string
@@ -205,8 +205,8 @@ export interface AutocompleteSlots<T extends readonly AutocompleteItem<any>[] = 
   'status'?(props: AutocompleteStatusState): VNode[]
   'item'?: ItemSlotProps<I>
   'item-leading'?: ItemSlotProps<I>
-  'item-label'?(props: { item: I, index: number, segments: MatchSegment[], matched: boolean }): VNode[]
-  'item-description'?(props: { item: I, index: number }): VNode[]
+  'item-label'?(props: { item: I, index: number, segments: MatchSegment[], matched: boolean } & AutocompleteItemState): VNode[]
+  'item-description'?(props: { item: I, index: number } & AutocompleteItemState): VNode[]
   'item-trailing'?: ItemSlotProps<I>
   'content-top'?: (props?: {}) => VNode[]
   'content-bottom'?: (props?: {}) => VNode[]
@@ -328,9 +328,14 @@ const items = computed(() => toEntries(props.items) ?? [])
 // eslint-disable-next-line vue/no-dupe-keys
 const emptyItems = computed(() => toEntries(props.emptyItems))
 
-// What the slots of an item receive
-function itemOf(item: Item, index: number): any {
-  return { item, index, ui: ui.value }
+// What the slots of an item receive. The state of a part reads its fields lazily, so `v-bind` would spread nothing: they are copied
+function itemState(state: AutocompleteItemState): AutocompleteItemState {
+  const { highlighted, disabled } = state
+  return { highlighted, disabled }
+}
+
+function itemOf(item: Item, index: number, state: AutocompleteItemState): any {
+  return { item, index, ...itemState(state), ui: ui.value }
 }
 
 // Kept here for the slots of the box: UI SDK holds them while the autocomplete is uncontrolled
@@ -462,10 +467,11 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
     row: { type: Number, required: false }
   }
 })
-const [DefineItemContentTemplate, ReuseItemContentTemplate] = createReusableTemplate<{ item: any, index: number }>({
+const [DefineItemContentTemplate, ReuseItemContentTemplate] = createReusableTemplate<{ item: any, index: number, state: AutocompleteItemState }>({
   props: {
     item: { type: Object, required: true },
-    index: { type: Number, required: true }
+    index: { type: Number, required: true },
+    state: { type: Object, required: true }
   }
 })
 
@@ -516,9 +522,9 @@ defineExpose({
 and renders a bare content of its own when it doesn't find it. So the button group is reset inside it. -->
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineItemContentTemplate v-slot="{ item, index }">
-    <slot name="item" v-bind="itemOf(item, index)">
-      <slot name="item-leading" v-bind="itemOf(item, index)">
+  <DefineItemContentTemplate v-slot="{ item, index, state }">
+    <slot name="item" v-bind="itemOf(item, index, state)">
+      <slot name="item-leading" v-bind="itemOf(item, index, state)">
         <AutocompleteItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
           <UIcon :name="item.icon" />
         </AutocompleteItemIcon>
@@ -536,19 +542,26 @@ and renders a bare content of its own when it doesn't find it. So the button gro
 
       <span data-slot="autocomplete-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
         <AutocompleteItemText v-if="!!slots['item-label']" v-slot="{ state: text }" :class="item.ui?.itemText">
-          <slot name="item-label" :item="item" :index="index" :segments="text.segments" :matched="text.matched" />
+          <slot
+            name="item-label"
+            :item="item"
+            :index="index"
+            v-bind="itemState(state)"
+            :segments="text.segments"
+            :matched="text.matched"
+          />
         </AutocompleteItemText>
         <AutocompleteItemText v-else :class="item.ui?.itemText" />
 
         <span v-if="item.description || !!slots['item-description']" data-slot="autocomplete-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
-          <slot name="item-description" :item="item" :index="index">
+          <slot name="item-description" :item="item" :index="index" v-bind="itemState(state)">
             {{ item.description }}
           </slot>
         </span>
       </span>
 
       <span v-if="!!slots['item-trailing']" data-slot="autocomplete-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
-        <slot name="item-trailing" v-bind="itemOf(item, index)" />
+        <slot name="item-trailing" v-bind="itemOf(item, index, state)" />
       </span>
     </slot>
   </DefineItemContentTemplate>
@@ -563,14 +576,14 @@ and renders a bare content of its own when it doesn't find it. So the button gro
         :disabled="item.disabled"
         :index="row"
       >
-        <template #render="{ props: itemProps }">
+        <template #render="{ props: itemProps, state }">
           <ULinkBase
             data-slot="autocomplete-item"
             v-bind="mergeProps(linkProps, itemProps)"
             :style="rowStyle(row)"
             :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
           >
-            <ReuseItemContentTemplate :item="item" :index="index" />
+            <ReuseItemContentTemplate :item="item" :index="index" :state="state" />
           </ULinkBase>
         </template>
       </AutocompleteItemPart>
@@ -578,6 +591,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
 
     <AutocompleteItemPart
       v-else
+      v-slot="{ state }"
       :value="item.value"
       :label="item.label"
       :keywords="item.keywords"
@@ -586,7 +600,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
       :style="rowStyle(row)"
       :class="[item.ui?.item, item.class]"
     >
-      <ReuseItemContentTemplate :item="item" :index="index" />
+      <ReuseItemContentTemplate :item="item" :index="index" :state="state" />
     </AutocompleteItemPart>
   </DefineItemTemplate>
 

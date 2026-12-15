@@ -723,7 +723,7 @@ class: '!p-0'
 ::
 
 ::tip{to="#slots"}
-You can also use the `#item`, `#item-leading`, `#item-label`, `#item-description` and `#item-trailing` slots to customize all commands. The label slots get the `segments` of the label, each `matched` or not, to mark the search yourself.
+You can also use the `#item`, `#item-leading`, `#item-label`, `#item-description` and `#item-trailing` slots to customize all commands. The label slots get the `segments` of the label, each `matched` or not, to mark the search yourself. Every item slot gets whether the command is `highlighted` or `disabled`.
 ::
 
 ## Parts

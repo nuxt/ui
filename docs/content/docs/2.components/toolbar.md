@@ -494,7 +494,7 @@ You can also pass your own `createToolbarController()` to the `controller` prop,
 
 ### With custom slot
 
-Use the `slot` property to render a control yourself. What the slot renders becomes a toolbar button and joins the arrow keys, so render a single element, like a [Button](/docs/components/button).
+Use the `slot` property to render a control yourself. What the slot renders becomes a toolbar button and joins the arrow keys, so render a single element, like a [Button](/docs/components/button). The slot gets the `item`, its `index`, whether it is `disabled` and the `orientation` of the toolbar, plus `pressed` and `mixed` on a toggle.
 
 ::component-example
 ---

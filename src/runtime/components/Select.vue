@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode, StyleValue } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
-import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectSelectAllState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectSharedOptions } from '@ui-sdk/vue/select'
+import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectSelectAllState, SelectItemState, SelectTriggerState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectSharedOptions } from '@ui-sdk/vue/select'
 import theme from '../theme/select'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -231,11 +231,10 @@ export interface SelectEmits<T extends readonly SelectItem<any>[], M extends boo
 type TriggerSlotProps<T extends readonly SelectItem<any>[], M extends boolean, Mod extends Omit<ModelModifiers, 'lazy'>> = {
   modelValue: ApplyModifiers<SelectModelValue<T, M>, Mod>
   item: M extends true ? ItemOf<T>[] : ItemOf<T> | undefined
-  open: boolean
   ui: Select['ui']
-}
+} & SelectTriggerState
 
-type ItemSlotProps<I> = { item: I, index: number, selected: boolean }
+type ItemSlotProps<I> = { item: I, index: number } & SelectItemState
 
 export interface SelectSlots<T extends readonly SelectItem<any>[] = SelectItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>, I = ItemOf<T>> {
   'leading'?(props: TriggerSlotProps<T, M, Mod>): VNode[]
@@ -385,6 +384,17 @@ const emptyItems = computed(() => toEntries(props.emptyItems))
 // The key UI SDK identifies a value by: `itemToValue`, an object's `value` or `id`, or the value itself
 function keyOf(value: any): string {
   return props.itemToValue?.(value) ?? String(value !== null && typeof value === 'object' ? value.value ?? value.id : value)
+}
+
+// The state of a part reads its fields lazily, so `v-bind` would spread nothing: the slots get them copied
+function triggerState(state: SelectTriggerState): SelectTriggerState {
+  const { open, disabled, readOnly, required, placeholder } = state
+  return { open, disabled, readOnly, required, placeholder }
+}
+
+function itemState(state: SelectItemState): SelectItemState {
+  const { highlighted, selected, disabled } = state
+  return { highlighted, selected, disabled }
 }
 
 // The value and its item, for the trigger slots. UI SDK holds the value while the select is uncontrolled,
@@ -577,8 +587,8 @@ defineExpose({
       :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
       :class="[item.ui?.item, item.class]"
     >
-      <slot name="item" :item="item" :index="index" :selected="state.selected" :ui="ui">
-        <slot name="item-leading" :item="item" :index="index" :selected="state.selected" :ui="ui">
+      <slot name="item" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
+        <slot name="item-leading" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
           <SelectItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
             <UIcon :name="item.icon" />
           </SelectItemIcon>
@@ -600,7 +610,7 @@ defineExpose({
               name="item-label"
               :item="item"
               :index="index"
-              :selected="state.selected"
+              v-bind="itemState(state)"
               :segments="text.segments"
               :matched="text.matched"
             />
@@ -608,14 +618,14 @@ defineExpose({
           <SelectItemText v-else :class="item.ui?.itemText" />
 
           <span v-if="item.description || !!slots['item-description']" data-slot="select-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
-            <slot name="item-description" :item="item" :index="index" :selected="state.selected">
+            <slot name="item-description" :item="item" :index="index" v-bind="itemState(state)">
               {{ item.description }}
             </slot>
           </span>
         </span>
 
         <span data-slot="select-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
-          <slot name="item-trailing" :item="item" :index="index" :selected="state.selected" :ui="ui" />
+          <slot name="item-trailing" :item="item" :index="index" v-bind="itemState(state)" :ui="ui" />
 
           <SelectItemIndicator :class="item.ui?.itemIndicator">
             <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" />
@@ -650,7 +660,7 @@ defineExpose({
         v-bind="triggerAttrs"
       >
         <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="select-leading" :class="ui.leading({ class: props.ui?.leading })">
-          <slot name="leading" :model-value="value" :item="selectedItem" :open="state.open" :ui="ui">
+          <slot name="leading" :model-value="value" :item="selectedItem" v-bind="triggerState(state)" :ui="ui">
             <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="select-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
             <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="select-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
           </slot>
@@ -666,7 +676,7 @@ defineExpose({
           <slot
             :model-value="value"
             :item="selectedItem"
-            :open="state.open"
+            v-bind="triggerState(state)"
             :label="selection.label"
             :labels="selection.labels"
             :ui="ui"
@@ -676,7 +686,7 @@ defineExpose({
         </SelectValue>
 
         <span v-if="isTrailing || !!slots.trailing" data-slot="select-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
-          <slot name="trailing" :model-value="value" :item="selectedItem" :open="state.open" :ui="ui">
+          <slot name="trailing" :model-value="value" :item="selectedItem" v-bind="triggerState(state)" :ui="ui">
             <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="select-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
           </slot>
         </span>

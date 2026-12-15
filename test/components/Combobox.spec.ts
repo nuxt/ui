@@ -329,7 +329,7 @@ describe('Combobox', () => {
   })
 
   describe('item slots', () => {
-    test('receive the item as an object, its index, `selected` and the matched segments', async () => {
+    test('receive the item as an object, its index, its state and the matched segments', async () => {
       const received: any[] = []
       const wrapper = mountOpen({ props: { items: ['Apple', 'Banana'], defaultValue: 'Banana' }, slots: { 'item-label': (slotProps: any) => {
         received.push(slotProps)
@@ -338,8 +338,8 @@ describe('Combobox', () => {
       await flushPromises()
 
       expect(received.slice(-2).map(({ segments, ...rest }) => rest)).toEqual([
-        { item: { value: 'Apple', label: 'Apple' }, index: 0, selected: false, matched: false },
-        { item: { value: 'Banana', label: 'Banana' }, index: 1, selected: true, matched: false }
+        { item: { value: 'Apple', label: 'Apple' }, index: 0, highlighted: false, selected: false, disabled: false, maxReached: false, matched: false },
+        { item: { value: 'Banana', label: 'Banana' }, index: 1, highlighted: false, selected: true, disabled: false, maxReached: false, matched: false }
       ])
       expect(Array.isArray(received.at(-1).segments)).toBe(true)
       wrapper.unmount()
@@ -357,6 +357,31 @@ describe('Combobox', () => {
       expect(wrapper.findAll('[data-slot="combobox-item"]')[1]!.attributes('data-disabled')).toBeDefined()
       wrapper.unmount()
     })
+  })
+
+  it('passes the item state to the item slots', async () => {
+    const wrapper = mount(Combobox, {
+      attachTo: document.body,
+      props: { items: [{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }, { label: 'C', value: 'c' }], defaultOpen: true, defaultValue: 'c' },
+      attrs: { 'aria-label': 'Letter' },
+      slots: { 'item-label': ({ item, highlighted, disabled, selected }: any) => `${item.label}:${highlighted}:${disabled}:${selected}` }
+    })
+    await flushPromises()
+
+    await wrapper.findAll('[role="option"]')[0]!.trigger('pointermove')
+    await flushPromises()
+    expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['A:true:false:false', 'B:false:true:false', 'C:false:false:true'])
+    wrapper.unmount()
+  })
+
+  it('passes `disabled` to the chip slots', async () => {
+    const wrapper = await mountSuspended(Combobox, {
+      props: { items: [{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }, { label: 'C', value: 'c' }], multiple: true, defaultValue: ['a'], readOnly: true },
+      attrs: { 'aria-label': 'Letter' },
+      slots: { 'chip-text': ({ label, disabled }: any) => `${label}:${disabled}` }
+    })
+
+    expect(wrapper.find('[data-slot="combobox-chip-text"]').text()).toBe('A:true')
   })
 
   it('passes accessibility tests', async () => {

@@ -224,7 +224,7 @@ props:
 
 ### Max Selected
 
-With `multiple`, use the `max-selected` prop to limit the selection. Once the limit is reached, the other items are disabled. The item slots receive `maxReached`.
+With `multiple`, use the `max-selected` prop to limit the selection. Once the limit is reached, the other items are disabled. The item slots receive `maxReached`, next to `highlighted`, `selected` and `disabled`.
 
 ::component-example
 ---

@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { ToolbarOptions } from '@ui-sdk/vue/toolbar'
+import type { ToolbarOptions, ToolbarButtonState } from '@ui-sdk/vue/toolbar'
 import type { TogglePressedChangeReason } from '@ui-sdk/vue/toggle'
 import theme from '../theme/toolbar'
 import type { ButtonProps } from './Button.vue'
@@ -126,7 +126,11 @@ export interface ToolbarProps<T extends readonly ToolbarItem<any>[] = ToolbarIte
 type ItemSlotProps<I> = {
   item: I
   index: number
-}
+  /** Whether it is pressed, on a `toggle` item. */
+  pressed?: boolean
+  /** Whether it is partly pressed, on a `toggle` item. */
+  mixed?: boolean
+} & ToolbarButtonState
 
 export type ToolbarSlots<T extends readonly ToolbarItem<any>[] = ToolbarItem<any>[], I extends object = Extract<ControlOf<T[number]>, object>> = {
   /** After the items: anything that joins the toolbar, like `UToggle`, `UToggleGroup` or the parts of `@nuxt/ui/toolbar`. */
@@ -181,6 +185,9 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 // The parts take the classes of their theme slot from here
 useToolbarParts(ui, () => props.ui)
+
+// A toggle's state has no orientation: the item slots get the toolbar's
+const orientation = computed(() => props.orientation === 'vertical' ? 'vertical' as const : 'horizontal' as const)
 
 // What a control passes to its button: the toolbar's defaults, then the item, without what the part or the menu takes
 const controlKeys = ['type', 'slot', 'tooltip', 'items', 'menu', 'value', 'pressed', 'defaultPressed', 'onPressedChange', 'disabled', 'focusableWhenDisabled', 'class'] as const
@@ -239,7 +246,15 @@ defineExpose({
     >
       <template #render="{ props: part, state }">
         <Slot v-if="!!slots[slotName(item)]" v-bind="part" :class="item.class">
-          <slot :name="slotName(item)" :item="item" :index="index" />
+          <slot
+            :name="slotName(item)"
+            :item="item"
+            :index="index"
+            :disabled="state.disabled"
+            :orientation="orientation"
+            :pressed="state.pressed"
+            :mixed="state.mixed"
+          />
         </Slot>
         <component :is="item.tooltip ? UTooltip : Slot" v-else v-bind="tooltipProps(item)">
           <UButton v-bind="mergeProps(buttonProps(item), part)" :active="state.pressed" :class="item.class" />
@@ -257,9 +272,9 @@ defineExpose({
 
     <component :is="isMenu(item) ? UMenu : Slot" v-else v-bind="isMenu(item) ? { size: props.size, ...item.menu, items: item.items } : {}">
       <ToolbarButton :disabled="item.disabled" :focusable-when-disabled="item.focusableWhenDisabled">
-        <template #render="{ props: part }">
+        <template #render="{ props: part, state }">
           <Slot v-if="!!slots[slotName(item)]" v-bind="part" :class="item.class">
-            <slot :name="slotName(item)" :item="item" :index="index" />
+            <slot :name="slotName(item)" :item="item" :index="index" :disabled="state.disabled" :orientation="state.orientation" />
           </Slot>
           <component :is="item.tooltip ? UTooltip : Slot" v-else v-bind="tooltipProps(item)">
             <UButton v-bind="mergeProps(buttonProps(item), part)" :class="item.class" />

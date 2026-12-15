@@ -249,7 +249,7 @@ name: 'segmented-control-field-example'
 
 ### With slots
 
-Use the `#leading`, `#default` and `#trailing` slots to customize each item. They get `{ item, index, checked }`, here to show a count after the label.
+Use the `#leading`, `#default` and `#trailing` slots to customize each item. They get `{ item, index, checked, disabled, readOnly, required }`, here to show a count after the label.
 
 ::component-example
 ---

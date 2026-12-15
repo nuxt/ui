@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode, StyleValue } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
-import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxStatusState, ComboboxValueProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
+import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxStatusState, ComboboxValueProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxItemState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -279,7 +279,7 @@ export interface ComboboxEmits<T extends readonly ComboboxItem<any>[], M extends
   'focus': [event: FocusEvent]
 }
 
-type ItemSlotProps<I> = (props: { item: I, index: number, selected: boolean, maxReached: boolean, ui: Combobox['ui'] }) => VNode[]
+type ItemSlotProps<I> = (props: { item: I, index: number, ui: Combobox['ui'] } & ComboboxItemState) => VNode[]
 
 type BoxSlotProps<T extends readonly ComboboxItem<any>[], M extends boolean, Mod extends Omit<ModelModifiers, 'lazy'>> = (props: {
   modelValue: ApplyModifiers<ComboboxModelValue<T, M>, Mod>
@@ -294,16 +294,17 @@ export interface ComboboxSlots<T extends readonly ComboboxItem<any>[] = Combobox
   'leading'?: BoxSlotProps<T, M, Mod>
   'default'?: BoxSlotProps<T, M, Mod>
   'trailing'?: BoxSlotProps<T, M, Mod>
-  'chip-text'?(props: { item: I, index: number, label: string }): VNode[]
-  'chip-remove'?(props: { item: I, index: number, label: string, ui: Combobox['ui'] }): VNode[]
+  /** `disabled` is set when the combobox is disabled or read-only, so the chip can't be removed. */
+  'chip-text'?(props: { item: I, index: number, label: string, disabled: boolean }): VNode[]
+  'chip-remove'?(props: { item: I, index: number, label: string, disabled: boolean, ui: Combobox['ui'] }): VNode[]
   'chips-overflow'?(props: { count: number, labels: string[] }): VNode[]
   'empty'?(props: { query: string, loading: boolean }): VNode[]
   /** Renders a live region under the list, for loading and result counts. */
   'status'?(props: ComboboxStatusState): VNode[]
   'item'?: ItemSlotProps<I>
   'item-leading'?: ItemSlotProps<I>
-  'item-label'?(props: { item: I, index: number, selected: boolean, segments: MatchSegment[], matched: boolean }): VNode[]
-  'item-description'?(props: { item: I, index: number, selected: boolean }): VNode[]
+  'item-label'?(props: { item: I, index: number, segments: MatchSegment[], matched: boolean } & ComboboxItemState): VNode[]
+  'item-description'?(props: { item: I, index: number } & ComboboxItemState): VNode[]
   'item-trailing'?: ItemSlotProps<I>
   /** The content of the select all option: its label and its indicator. */
   'select-all'?(props: { state: ComboboxSelectAllState, ui: Combobox['ui'] }): VNode[]
@@ -476,9 +477,14 @@ function boxOf(selection: Selection): any {
   return { modelValue: selection.value, item: selectedOf(selection.value), labels: selection.labels, open: isOpen.value, ui: ui.value }
 }
 
-// What the slots of an item receive
-function itemOf(item: Item, index: number, state: { selected: boolean, maxReached: boolean }): any {
-  return { item, index, selected: state.selected, maxReached: state.maxReached, ui: ui.value }
+// What the slots of an item receive. The state of a part reads its fields lazily, so `v-bind` would spread nothing: they are copied
+function itemState(state: ComboboxItemState): ComboboxItemState {
+  const { highlighted, selected, disabled, maxReached } = state
+  return { highlighted, selected, disabled, maxReached }
+}
+
+function itemOf(item: Item, index: number, state: ComboboxItemState): any {
+  return { item, index, ...itemState(state), ui: ui.value }
 }
 
 // A chip stands for a value, whose item may not be in `items`: a custom value, or an async result
@@ -744,7 +750,7 @@ group is reset inside it. -->
               name="item-label"
               :item="item"
               :index="index"
-              :selected="state.selected"
+              v-bind="itemState(state)"
               :segments="text.segments"
               :matched="text.matched"
             />
@@ -752,7 +758,7 @@ group is reset inside it. -->
           <ComboboxItemText v-else :class="item.ui?.itemText" />
 
           <span v-if="item.description || !!slots['item-description']" data-slot="combobox-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
-            <slot name="item-description" :item="item" :index="index" :selected="state.selected">
+            <slot name="item-description" :item="item" :index="index" v-bind="itemState(state)">
               {{ item.description }}
             </slot>
           </span>
@@ -837,15 +843,22 @@ group is reset inside it. -->
 
         <template v-else>
           <ComboboxChips v-if="chips" :leading="hasLeading(selection.value)">
-            <ComboboxChip v-for="(chip, index) in chipsOf(selection)" :key="keyOf(chip.value)" :value="chip.value" :class="chip.item.ui?.chip">
+            <ComboboxChip v-for="(chip, index) in chipsOf(selection)" :key="keyOf(chip.value)" v-slot="{ state: chipState }" :value="chip.value" :class="chip.item.ui?.chip">
               <span data-slot="combobox-chip-text" :class="ui.chipText({ class: [props.ui?.chipText, chip.item.ui?.chipText] })">
-                <slot name="chip-text" :item="(chip.item as any)" :index="index" :label="chip.label">
+                <slot name="chip-text" :item="(chip.item as any)" :index="index" :label="chip.label" :disabled="chipState.disabled">
                   {{ chip.label }}
                 </slot>
               </span>
 
               <ComboboxChipRemove :aria-label="t('combobox.remove', { label: chip.label })" :class="chip.item.ui?.chipRemove">
-                <slot name="chip-remove" :item="(chip.item as any)" :index="index" :label="chip.label" :ui="ui">
+                <slot
+                  name="chip-remove"
+                  :item="(chip.item as any)"
+                  :index="index"
+                  :label="chip.label"
+                  :disabled="chipState.disabled"
+                  :ui="ui"
+                >
                   <UIcon :name="props.removeIcon || appConfig.ui.icons.close" data-slot="combobox-chip-remove-icon" :class="ui.chipRemoveIcon({ class: [props.ui?.chipRemoveIcon, chip.item.ui?.chipRemoveIcon] })" />
                 </slot>
               </ComboboxChipRemove>

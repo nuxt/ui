@@ -260,6 +260,21 @@ describe('Listbox', () => {
     })
   })
 
+  it('passes the item state to the item slots', async () => {
+    const wrapper = mount(Listbox, {
+      attachTo: document.body,
+      props: { items: [{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }, { label: 'C', value: 'c' }], defaultValue: 'c' },
+      attrs: { 'aria-label': 'Letter' },
+      slots: { 'item-label': ({ item, highlighted, disabled, selected }: any) => `${item.label}:${highlighted}:${disabled}:${selected}` }
+    })
+    await flushPromises()
+
+    ;(wrapper.findAll('[role="option"]')[0]!.element as HTMLElement).focus()
+    await flushPromises()
+    expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['A:true:false:false', 'B:false:true:false', 'C:false:false:true'])
+    wrapper.unmount()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Listbox, {
       props: {

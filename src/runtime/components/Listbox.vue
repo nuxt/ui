@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { ListItem, ListGroup, ListSeparator, ListHighlightDetails, ListboxSharedOptions, ListboxValueChangeReason } from '@ui-sdk/vue/listbox'
+import type { ListItem, ListGroup, ListSeparator, ListHighlightDetails, ListboxSharedOptions, ListboxItemState, ListboxValueChangeReason } from '@ui-sdk/vue/listbox'
 import theme from '../theme/listbox'
 import type { AvatarProps } from './Avatar.vue'
 import type { ChipProps } from './Chip.vue'
@@ -132,7 +132,7 @@ export interface ListboxEmits<T extends readonly ListboxItem<any>[], M extends b
   'change': [event: Event]
 }
 
-type ItemSlotProps<I> = { item: I, index: number, selected: boolean }
+type ItemSlotProps<I> = { item: I, index: number } & ListboxItemState
 
 export interface ListboxSlots<T extends readonly ListboxItem<any>[] = ListboxItem<any>[], I = ItemOf<T>> {
   'empty'?(props?: {}): VNode[]
@@ -221,6 +221,12 @@ function flatten(entries: Entry[]) {
 const entries = computed<Entry[]>(() => props.loading
   ? []
   : (props.items ?? []).map(entry => typeof entry === 'object' && entry.type === 'group' ? { ...entry, items: entry.items.map(toItem) } : typeof entry === 'object' && entry.type === 'separator' ? entry : toItem(entry as Item | string)))
+
+// The state of a part reads its fields lazily, so `v-bind` would spread nothing: the slots get them copied
+function itemState(state: ListboxItemState): ListboxItemState {
+  const { highlighted, selected, disabled } = state
+  return { highlighted, selected, disabled }
+}
 
 // The key UI SDK identifies a value by: `itemToValue`, an object's `value` or `id`, or the value itself
 function keyOf(value: any): string {
@@ -353,8 +359,8 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
       :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
       :class="[item.ui?.item, item.class]"
     >
-      <slot name="item" :item="item" :index="index" :selected="state.selected" :ui="ui">
-        <slot name="item-leading" :item="item" :index="index" :selected="state.selected" :ui="ui">
+      <slot name="item" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
+        <slot name="item-leading" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
           <ListboxItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
             <UIcon :name="item.icon" />
           </ListboxItemIcon>
@@ -372,20 +378,20 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
 
         <span data-slot="listbox-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
           <span data-slot="listbox-item-label" :class="ui.itemLabel({ class: [props.ui?.itemLabel, item.ui?.itemLabel] })">
-            <slot name="item-label" :item="item" :index="index" :selected="state.selected">
+            <slot name="item-label" :item="item" :index="index" v-bind="itemState(state)">
               {{ item.label }}
             </slot>
           </span>
 
           <span v-if="item.description || !!slots['item-description']" data-slot="listbox-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
-            <slot name="item-description" :item="item" :index="index" :selected="state.selected">
+            <slot name="item-description" :item="item" :index="index" v-bind="itemState(state)">
               {{ item.description }}
             </slot>
           </span>
         </span>
 
         <span data-slot="listbox-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
-          <slot name="item-trailing" :item="item" :index="index" :selected="state.selected" :ui="ui" />
+          <slot name="item-trailing" :item="item" :index="index" v-bind="itemState(state)" :ui="ui" />
 
           <ListboxItemIndicator :class="item.ui?.itemIndicator">
             <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" />

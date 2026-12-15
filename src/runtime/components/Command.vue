@@ -190,6 +190,10 @@ type ItemSlotProps<I> = {
   index: number
   /** Whether the command is a link to the current route. */
   active: boolean
+  /** Whether the command is highlighted, by the keyboard, the pointer or typing. */
+  highlighted: boolean
+  /** Whether the command can't run. */
+  disabled: boolean
   /** Whether the Promise the command's `onSelect` or `@action` returned is running. */
   pending: boolean
   /** Why the last run of the command failed, until it runs again. */
@@ -443,11 +447,13 @@ function scrollTo(index: number) {
 }
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, active?: boolean, pending?: boolean, error?: unknown }>({
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, active?: boolean, highlighted?: boolean, disabled?: boolean, pending?: boolean, error?: unknown }>({
   props: {
     item: { type: Object, required: true },
     index: { type: Number, required: true },
     active: Boolean,
+    highlighted: Boolean,
+    disabled: Boolean,
     pending: Boolean,
     error: null
   }
@@ -468,9 +474,9 @@ defineExpose({
 
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineItemTemplate v-slot="{ item, index, active = false, pending = false, error }">
-    <slot :name="slotName(item)" v-bind="{ item, index, active, pending, error }" :ui="ui">
-      <slot :name="slotName(item, 'leading')" v-bind="{ item, index, active, pending, error }" :ui="ui">
+  <DefineItemTemplate v-slot="{ item, index, active = false, highlighted = false, disabled = false, pending = false, error }">
+    <slot :name="slotName(item)" v-bind="{ item, index, active, highlighted, disabled, pending, error }" :ui="ui">
+      <slot :name="slotName(item, 'leading')" v-bind="{ item, index, active, highlighted, disabled, pending, error }" :ui="ui">
         <CommandItemIcon v-if="pending || item.loading" :class="item.ui?.itemIcon" :loading="true">
           <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" />
         </CommandItemIcon>
@@ -491,19 +497,19 @@ defineExpose({
 
       <span data-slot="command-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
         <CommandItemText v-if="!!slots[slotName(item, 'label')]" v-slot="{ state: text }" :class="item.ui?.itemText">
-          <slot :name="slotName(item, 'label')" v-bind="{ item, index, active, pending, error }" :segments="text.segments" :matched="text.matched" />
+          <slot :name="slotName(item, 'label')" v-bind="{ item, index, active, highlighted, disabled, pending, error }" :segments="text.segments" :matched="text.matched" />
         </CommandItemText>
         <CommandItemText v-else :class="item.ui?.itemText" />
 
         <span v-if="item.description || !!slots[slotName(item, 'description')]" data-slot="command-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
-          <slot :name="slotName(item, 'description')" v-bind="{ item, index, active, pending, error }">
+          <slot :name="slotName(item, 'description')" v-bind="{ item, index, active, highlighted, disabled, pending, error }">
             {{ item.description }}
           </slot>
         </span>
       </span>
 
       <span v-if="item.items?.length || item.shortcut || !!slots[slotName(item, 'trailing')]" data-slot="command-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
-        <slot :name="slotName(item, 'trailing')" v-bind="{ item, index, active, pending, error }" :ui="ui">
+        <slot :name="slotName(item, 'trailing')" v-bind="{ item, index, active, highlighted, disabled, pending, error }" :ui="ui">
           <UIcon v-if="item.items?.length" :name="appConfig.ui.icons.chevronRight" data-slot="command-item-trailing-icon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })" />
           <CommandShortcut v-else-if="item.shortcut" :class="ui.shortcut({ class: [props.ui?.shortcut, item.ui?.shortcut] })">
             <UKbd v-for="(key, keyIndex) in kbds(item.shortcut)" :key="keyIndex" :size="itemSize" :value="key" />
@@ -532,7 +538,15 @@ defineExpose({
             :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
             :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class], active })"
           >
-            <ReuseItemTemplate :item="item" :index="index" :active="active" :pending="state.pending" :error="state.error" />
+            <ReuseItemTemplate
+              :item="item"
+              :index="index"
+              :active="active"
+              :highlighted="state.highlighted"
+              :disabled="state.disabled"
+              :pending="state.pending"
+              :error="state.error"
+            />
           </ULinkBase>
         </template>
       </CommandItemPart>
@@ -553,7 +567,14 @@ defineExpose({
       :class="[item.ui?.item, item.class]"
       :active="false"
     >
-      <ReuseItemTemplate :item="item" :index="index" :pending="state.pending" :error="state.error" />
+      <ReuseItemTemplate
+        :item="item"
+        :index="index"
+        :highlighted="state.highlighted"
+        :disabled="state.disabled"
+        :pending="state.pending"
+        :error="state.error"
+      />
     </CommandItemPart>
   </DefineRowTemplate>
 

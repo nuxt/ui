@@ -463,6 +463,25 @@ describe('Select', () => {
     })
   })
 
+  it('passes the item state to the item slots and the trigger state to the trigger slots', async () => {
+    const wrapper = mount(Select, {
+      attachTo: document.body,
+      props: { items: [{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }, { label: 'C', value: 'c' }], defaultOpen: true, required: true },
+      attrs: { 'aria-label': 'Letter' },
+      slots: {
+        'item-label': ({ item, highlighted, disabled, selected }: any) => `${item.label}:${highlighted}:${disabled}:${selected}`,
+        'default': ({ open, required, placeholder }: any) => `${open}:${required}:${placeholder}`
+      }
+    })
+    await flushPromises()
+
+    await wrapper.findAll('[role="option"]')[0]!.trigger('pointermove')
+    await flushPromises()
+    expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['A:true:false:false', 'B:false:true:false', 'C:false:false:false'])
+    expect(wrapper.find('[data-slot="select-value"]').text()).toBe('true:true:true')
+    wrapper.unmount()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Select, {
       props: {
