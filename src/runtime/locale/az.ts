@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Bağla'
     },
-    blogPost: {
-      link: 'Yazı keçidi'
-    },
     breadcrumb: {
       label: 'naviqasiya yolu'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slayd',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'Versiya keçidi'
-    },
-    chart: {
-      label: 'Diaqram'
     },
     chatAttachment: {
       uploading: 'Yüklənir',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Axtar…'
-    },
-    pageCard: {
-      link: 'Kart keçidi'
-    },
-    pageFeature: {
-      link: 'Xüsusiyyət keçidi'
     },
     pageToc: {
       title: 'Bu səhifədə'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Şifrəni göstər'
     },
     pricingTable: {
-      caption: 'Qiymət planlarının müqayisəsi',
-      included: 'Daxildir',
-      notIncluded: 'Daxil deyil'
+      caption: 'Qiymət planlarının müqayisəsi'
     },
     prose: {
-      card: {
-        link: 'Kart keçidi'
-      },
       codeCollapse: {
         closeText: 'daralt',
         label: '{name} {text}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Xüsusiyyətləri',
         openText: 'göstər'
-      },
-      field: {
-        required: 'tələb olunur'
       },
       pre: {
         copy: 'Kodu buferə kopyala'

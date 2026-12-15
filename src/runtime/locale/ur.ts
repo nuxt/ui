@@ -28,9 +28,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'بند کریں'
     },
-    blogPost: {
-      link: 'پوسٹ کا لنک'
-    },
     breadcrumb: {
       label: 'نیویگیشن کا راستہ'
     },
@@ -52,12 +49,6 @@ export default defineLocale<Messages>({
       roledescription: 'کیروسل',
       slide: 'سلائیڈ',
       slideLabel: '{total} میں سے {slide}'
-    },
-    changelogVersion: {
-      link: 'ورژن کا لنک'
-    },
-    chart: {
-      label: 'چارٹ'
     },
     chatAttachment: {
       uploading: 'اپ لوڈ ہو رہا ہے',
@@ -120,12 +111,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'تلاش کریں…'
-    },
-    pageCard: {
-      link: 'کارڈ کا لنک'
-    },
-    pageFeature: {
-      link: 'فیچر کا لنک'
     },
     pageToc: {
       title: 'اس صفحے پر'
@@ -232,14 +217,9 @@ export default defineLocale<Messages>({
       show: 'پاس ورڈ دکھائیں'
     },
     pricingTable: {
-      caption: 'قیمت کے پلانز کا موازنہ',
-      included: 'شامل',
-      notIncluded: 'شامل نہیں'
+      caption: 'قیمت کے پلانز کا موازنہ'
     },
     prose: {
-      card: {
-        link: 'کارڈ کا لنک'
-      },
       codeCollapse: {
         closeText: 'سکیڑیں',
         label: '{name} {text}',
@@ -251,9 +231,6 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'خصوصیات',
         openText: 'دکھائیں'
-      },
-      field: {
-        required: 'لازمی'
       },
       pre: {
         copy: 'کوڈ کاپی کریں'

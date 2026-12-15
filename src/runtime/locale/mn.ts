@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Хаах'
     },
-    blogPost: {
-      link: 'Нийтлэлийн холбоос'
-    },
     breadcrumb: {
       label: 'навигацийн зам'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'Хувилбарын холбоос'
-    },
-    chart: {
-      label: 'Диаграм'
     },
     chatAttachment: {
       uploading: 'Байршуулж байна',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Хайх…'
-    },
-    pageCard: {
-      link: 'Картын холбоос'
-    },
-    pageFeature: {
-      link: 'Онцлогийн холбоос'
     },
     pageToc: {
       title: 'Энэ хуудсанд'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Нууц үгийг харуулах'
     },
     pricingTable: {
-      caption: 'Үнийн төлөвлөгөөний харьцуулалт',
-      included: 'Багтсан',
-      notIncluded: 'Багтаагүй'
+      caption: 'Үнийн төлөвлөгөөний харьцуулалт'
     },
     prose: {
-      card: {
-        link: 'Картын холбоос'
-      },
       codeCollapse: {
         closeText: 'хураах',
         label: '{name} {text}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Шинж чанаруудыг',
         openText: 'харуулах'
-      },
-      field: {
-        required: 'заавал'
       },
       pre: {
         copy: 'Кодыг санах ойд хуулах'

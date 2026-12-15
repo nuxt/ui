@@ -28,9 +28,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'داخستن'
     },
-    blogPost: {
-      link: 'بەستەری بابەت'
-    },
     breadcrumb: {
       label: 'ڕێڕەوی پەڕەکان'
     },
@@ -52,12 +49,6 @@ export default defineLocale<Messages>({
       roledescription: 'کارۆسێل',
       slide: 'سلاید',
       slideLabel: '{slide} لە {total}'
-    },
-    changelogVersion: {
-      link: 'بەستەری وەشان'
-    },
-    chart: {
-      label: 'هێڵکاری'
     },
     chatAttachment: {
       uploading: 'بارکردن',
@@ -120,12 +111,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'گەڕان…'
-    },
-    pageCard: {
-      link: 'بەستەری کارت'
-    },
-    pageFeature: {
-      link: 'بەستەری تایبەتمەندی'
     },
     pageToc: {
       title: 'لەم پەڕەیەدا'
@@ -232,14 +217,9 @@ export default defineLocale<Messages>({
       show: 'پیشاندانی تێپەڕەوشە'
     },
     pricingTable: {
-      caption: 'بەراورکردنی پلانی نرخدانان',
-      included: 'لەخۆگرتووە',
-      notIncluded: 'لەخۆنەگرتووە'
+      caption: 'بەراورکردنی پلانی نرخدانان'
     },
     prose: {
-      card: {
-        link: 'بەستەری کارت'
-      },
       codeCollapse: {
         closeText: 'داخستنی',
         label: '{text} {name}',
@@ -251,9 +231,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'تایبەتمەندییەکان',
         openText: 'پیشاندانی'
-      },
-      field: {
-        required: 'پێویستە'
       },
       pre: {
         copy: 'لەبەرگرتنەوەی کۆد'

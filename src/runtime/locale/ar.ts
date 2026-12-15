@@ -28,9 +28,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'إغلاق'
     },
-    blogPost: {
-      link: 'رابط المقال'
-    },
     breadcrumb: {
       label: 'مسار التنقل'
     },
@@ -52,12 +49,6 @@ export default defineLocale<Messages>({
       roledescription: 'عرض شرائح',
       slide: 'شريحة',
       slideLabel: '{slide} من {total}'
-    },
-    changelogVersion: {
-      link: 'رابط الإصدار'
-    },
-    chart: {
-      label: 'مخطط'
     },
     chatAttachment: {
       uploading: 'جارٍ الرفع',
@@ -120,12 +111,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'بحث…'
-    },
-    pageCard: {
-      link: 'رابط البطاقة'
-    },
-    pageFeature: {
-      link: 'رابط الميزة'
     },
     pageToc: {
       title: 'في هذه الصفحة'
@@ -232,14 +217,9 @@ export default defineLocale<Messages>({
       show: 'إظهار كلمة المرور'
     },
     pricingTable: {
-      caption: 'مقارنة الخطط السعرية',
-      included: 'مضمّن',
-      notIncluded: 'غير مضمّن'
+      caption: 'مقارنة الخطط السعرية'
     },
     prose: {
-      card: {
-        link: 'رابط البطاقة'
-      },
       codeCollapse: {
         closeText: 'طي',
         label: '{text} {name}',
@@ -251,9 +231,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'الخصائص',
         openText: 'إظهار'
-      },
-      field: {
-        required: 'مطلوب'
       },
       pre: {
         copy: 'نسخ الكود إلى الحافظة'

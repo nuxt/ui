@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'បិទ'
     },
-    blogPost: {
-      link: 'តំណប្រកាស'
-    },
     breadcrumb: {
       label: 'ផ្លូវរុករក'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'ការ៉ូសែល',
       slide: 'ស្លាយ',
       slideLabel: '{slide} នៃ {total}'
-    },
-    changelogVersion: {
-      link: 'តំណកំណែ'
-    },
-    chart: {
-      label: 'គំនូសតាង'
     },
     chatAttachment: {
       uploading: 'កំពុងផ្ទុកឡើង',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'ស្វែងរក…'
-    },
-    pageCard: {
-      link: 'តំណកាត'
-    },
-    pageFeature: {
-      link: 'តំណមុខងារ'
     },
     pageToc: {
       title: 'នៅលើទំព័រនេះ'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'បង្ហាញពាក្យសម្ងាត់'
     },
     pricingTable: {
-      caption: 'ការប្រៀបធៀបគម្រោងតម្លៃ',
-      included: 'រួមបញ្ចូល',
-      notIncluded: 'មិនរួមបញ្ចូល'
+      caption: 'ការប្រៀបធៀបគម្រោងតម្លៃ'
     },
     prose: {
-      card: {
-        link: 'តំណកាត'
-      },
       codeCollapse: {
         closeText: 'បង្រួម',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'លក្ខណៈសម្បត្តិ',
         openText: 'បង្ហាញ'
-      },
-      field: {
-        required: 'ចាំបាច់'
       },
       pre: {
         copy: 'ចម្លងកូដទៅក្ដារតម្បៀតខ្ទាស់'

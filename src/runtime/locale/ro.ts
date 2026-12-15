@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Închide'
     },
-    blogPost: {
-      link: 'Link către articol'
-    },
     breadcrumb: {
       label: 'traseu de navigare'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'carusel',
       slide: 'diapozitiv',
       slideLabel: '{slide} din {total}'
-    },
-    changelogVersion: {
-      link: 'Link către versiune'
-    },
-    chart: {
-      label: 'Grafic'
     },
     chatAttachment: {
       uploading: 'Se încarcă',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Caută…'
-    },
-    pageCard: {
-      link: 'Link către card'
-    },
-    pageFeature: {
-      link: 'Link către funcționalitate'
     },
     pageToc: {
       title: 'Pe această pagină'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Arată parola'
     },
     pricingTable: {
-      caption: 'Comparare prețuri',
-      included: 'Inclus',
-      notIncluded: 'Neinclus'
+      caption: 'Comparare prețuri'
     },
     prose: {
-      card: {
-        link: 'Link către card'
-      },
       codeCollapse: {
         closeText: 'Restrânge',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'proprietățile',
         openText: 'Afișează'
-      },
-      field: {
-        required: 'obligatoriu'
       },
       pre: {
         copy: 'Copiază codul în clipboard'

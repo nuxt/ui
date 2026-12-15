@@ -28,9 +28,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'بستن'
     },
-    blogPost: {
-      link: 'پیوند پست'
-    },
     breadcrumb: {
       label: 'مسیر ناوبری'
     },
@@ -52,12 +49,6 @@ export default defineLocale<Messages>({
       roledescription: 'کاروسل',
       slide: 'اسلاید',
       slideLabel: '{slide} از {total}'
-    },
-    changelogVersion: {
-      link: 'پیوند نسخه'
-    },
-    chart: {
-      label: 'نمودار'
     },
     chatAttachment: {
       uploading: 'در حال بارگذاری',
@@ -120,12 +111,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'جستجو…'
-    },
-    pageCard: {
-      link: 'پیوند کارت'
-    },
-    pageFeature: {
-      link: 'پیوند ویژگی'
     },
     pageToc: {
       title: 'در این صفحه'
@@ -232,14 +217,9 @@ export default defineLocale<Messages>({
       show: 'نمایش رمز عبور'
     },
     pricingTable: {
-      caption: 'مقایسه طرح قیمت',
-      included: 'شامل',
-      notIncluded: 'شامل نیست'
+      caption: 'مقایسه طرح قیمت'
     },
     prose: {
-      card: {
-        link: 'پیوند کارت'
-      },
       codeCollapse: {
         closeText: 'جمع کردن',
         label: '{text} {name}',
@@ -251,9 +231,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'ویژگی‌ها',
         openText: 'نمایش'
-      },
-      field: {
-        required: 'الزامی'
       },
       pre: {
         copy: 'کپی کد در کلیپ‌بورد'

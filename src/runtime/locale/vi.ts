@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Đóng'
     },
-    blogPost: {
-      link: 'Liên kết bài viết'
-    },
     breadcrumb: {
       label: 'đường dẫn điều hướng'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'băng chuyền',
       slide: 'slide',
       slideLabel: '{slide} trên {total}'
-    },
-    changelogVersion: {
-      link: 'Liên kết phiên bản'
-    },
-    chart: {
-      label: 'Biểu đồ'
     },
     chatAttachment: {
       uploading: 'Đang tải lên',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Tìm kiếm…'
-    },
-    pageCard: {
-      link: 'Liên kết thẻ'
-    },
-    pageFeature: {
-      link: 'Liên kết tính năng'
     },
     pageToc: {
       title: 'Trong trang này'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Hiển thị mật khẩu'
     },
     pricingTable: {
-      caption: 'So sánh các gói giá',
-      included: 'Đã bao gồm',
-      notIncluded: 'Không bao gồm'
+      caption: 'So sánh các gói giá'
     },
     prose: {
-      card: {
-        link: 'Liên kết thẻ'
-      },
       codeCollapse: {
         closeText: 'Thu gọn',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'thuộc tính',
         openText: 'Hiển thị'
-      },
-      field: {
-        required: 'bắt buộc'
       },
       pre: {
         copy: 'Sao chép mã vào bộ nhớ tạm'

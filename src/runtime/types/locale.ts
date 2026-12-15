@@ -21,9 +21,6 @@ export type Messages = {
   banner: {
     close: string
   }
-  blogPost: {
-    link: string
-  }
   breadcrumb: {
     label: string
   }
@@ -45,12 +42,6 @@ export type Messages = {
     roledescription: string
     slide: string
     slideLabel: string
-  }
-  changelogVersion: {
-    link: string
-  }
-  chart: {
-    label: string
   }
   chatAttachment: {
     uploading: string
@@ -110,12 +101,6 @@ export type Messages = {
   }
   contentSearchButton: {
     label: string
-  }
-  pageCard: {
-    link: string
-  }
-  pageFeature: {
-    link: string
   }
   pageToc: {
     title: string
@@ -231,13 +216,8 @@ export type Messages = {
   }
   pricingTable: {
     caption: string
-    included: string
-    notIncluded: string
   }
   prose: {
-    card: {
-      link: string
-    }
     codeCollapse: {
       closeText: string
       label: string
@@ -249,9 +229,6 @@ export type Messages = {
       label: string
       name: string
       openText: string
-    }
-    field: {
-      required: string
     }
     pre: {
       copy: string

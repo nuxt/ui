@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Жабуу'
     },
-    blogPost: {
-      link: 'Пост шилтемеси'
-    },
     breadcrumb: {
       label: 'навигациялык жол'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'Версия шилтемеси'
-    },
-    chart: {
-      label: 'Диаграмма'
     },
     chatAttachment: {
       uploading: 'Жүктөлүүдө',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Издөө…'
-    },
-    pageCard: {
-      link: 'Карта шилтемеси'
-    },
-    pageFeature: {
-      link: 'Мүмкүнчүлүк шилтемеси'
     },
     pageToc: {
       title: 'Бул бетте'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Сырсөздү көрсөтүү'
     },
     pricingTable: {
-      caption: 'Баалардын салыштыруу таблицасы',
-      included: 'Кирет',
-      notIncluded: 'Кирбейт'
+      caption: 'Баалардын салыштыруу таблицасы'
     },
     prose: {
-      card: {
-        link: 'Карта шилтемеси'
-      },
       codeCollapse: {
         closeText: 'жыйноо',
         label: '{name} {text}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Касиеттерди',
         openText: 'көрсөтүү'
-      },
-      field: {
-        required: 'милдеттүү'
       },
       pre: {
         copy: 'Кодду алмашуу буферине көчүрүү'

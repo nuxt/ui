@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Pechar'
     },
-    blogPost: {
-      link: 'Ligazón da publicación'
-    },
     breadcrumb: {
       label: 'ruta de navegación'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'carrusel',
       slide: 'diapositiva',
       slideLabel: '{slide} de {total}'
-    },
-    changelogVersion: {
-      link: 'Ligazón da versión'
-    },
-    chart: {
-      label: 'Gráfico'
     },
     chatAttachment: {
       uploading: 'Subindo',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Buscar…'
-    },
-    pageCard: {
-      link: 'Ligazón da tarxeta'
-    },
-    pageFeature: {
-      link: 'Ligazón da funcionalidade'
     },
     pageToc: {
       title: 'Nesta páxina'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Amosar contrasinal'
     },
     pricingTable: {
-      caption: 'Comparación de plans de prezos',
-      included: 'Incluído',
-      notIncluded: 'Non incluído'
+      caption: 'Comparación de plans de prezos'
     },
     prose: {
-      card: {
-        link: 'Ligazón da tarxeta'
-      },
       codeCollapse: {
         closeText: 'Contraer',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'propiedades',
         openText: 'Amosar'
-      },
-      field: {
-        required: 'obrigatorio'
       },
       pre: {
         copy: 'Copiar código ao portapapeis'

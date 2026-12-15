@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Yopish'
     },
-    blogPost: {
-      link: 'Post havolasi'
-    },
     breadcrumb: {
       label: 'navigatsiya zanjiri'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slayd',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'Versiya havolasi'
-    },
-    chart: {
-      label: 'Diagramma'
     },
     chatAttachment: {
       uploading: 'Yuklanmoqda',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Qidirish…'
-    },
-    pageCard: {
-      link: 'Karta havolasi'
-    },
-    pageFeature: {
-      link: 'Imkoniyat havolasi'
     },
     pageToc: {
       title: 'Ushbu sahifada'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Parolni koʻrsatish'
     },
     pricingTable: {
-      caption: 'Tarif rejalarini taqqoslash',
-      included: 'Kiritilgan',
-      notIncluded: 'Kiritilmagan'
+      caption: 'Tarif rejalarini taqqoslash'
     },
     prose: {
-      card: {
-        link: 'Karta havolasi'
-      },
       codeCollapse: {
         closeText: 'yigʻish',
         label: '{name} {text}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Xususiyatlarni',
         openText: 'koʻrsatish'
-      },
-      field: {
-        required: 'majburiy'
       },
       pre: {
         copy: 'Kodni buferga nusxalash'

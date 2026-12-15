@@ -28,9 +28,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'تاقاش'
     },
-    blogPost: {
-      link: 'يازما ئۇلانمىسى'
-    },
     breadcrumb: {
       label: 'يېتەكلەش يولى'
     },
@@ -52,12 +49,6 @@ export default defineLocale<Messages>({
       roledescription: 'ئايلانما كۆرسەتكۈچ',
       slide: 'سلايد',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'نەشر ئۇلانمىسى'
-    },
-    chart: {
-      label: 'دىئاگرامما'
     },
     chatAttachment: {
       uploading: 'يۈكلەۋاتىدۇ',
@@ -120,12 +111,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'ئىزدەش…'
-    },
-    pageCard: {
-      link: 'كارتا ئۇلانمىسى'
-    },
-    pageFeature: {
-      link: 'ئىقتىدار ئۇلانمىسى'
     },
     pageToc: {
       title: 'مەزمۇن'
@@ -232,14 +217,9 @@ export default defineLocale<Messages>({
       show: 'پارولنى كۆرسىتىش'
     },
     pricingTable: {
-      caption: 'باھا جەدۋىلى',
-      included: 'ئۆز ئىچىگە ئالىدۇ',
-      notIncluded: 'ئۆز ئىچىگە ئالمايدۇ'
+      caption: 'باھا جەدۋىلى'
     },
     prose: {
-      card: {
-        link: 'كارتا ئۇلانمىسى'
-      },
       codeCollapse: {
         closeText: 'تارايتىش',
         label: '{name} {text}',
@@ -251,9 +231,6 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'خاسلىقلارنى',
         openText: 'كۆرسىتىش'
-      },
-      field: {
-        required: 'زۆرۈر'
       },
       pre: {
         copy: 'كۆچۈرۈش'

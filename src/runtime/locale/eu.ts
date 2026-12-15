@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Itxi'
     },
-    blogPost: {
-      link: 'Argitalpenaren esteka'
-    },
     breadcrumb: {
       label: 'nabigazio-bidea'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karrusela',
       slide: 'diapositiba',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'Bertsioaren esteka'
-    },
-    chart: {
-      label: 'Grafikoa'
     },
     chatAttachment: {
       uploading: 'Igotzen',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Bilatu…'
-    },
-    pageCard: {
-      link: 'Txartelaren esteka'
-    },
-    pageFeature: {
-      link: 'Ezaugarriaren esteka'
     },
     pageToc: {
       title: 'Orri honetan'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Pasahitza erakutsi'
     },
     pricingTable: {
-      caption: 'Prezio-planen alderaketa',
-      included: 'Barne',
-      notIncluded: 'Ez dago barne'
+      caption: 'Prezio-planen alderaketa'
     },
     prose: {
-      card: {
-        link: 'Txartelaren esteka'
-      },
       codeCollapse: {
         closeText: 'Tolestu',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'propietateak',
         openText: 'Erakutsi'
-      },
-      field: {
-        required: 'derrigorrezkoa'
       },
       pre: {
         copy: 'Kopiatu kodea arbelera'

@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Жабу'
     },
-    blogPost: {
-      link: 'Жазба сілтемесі'
-    },
     breadcrumb: {
       label: 'навигациялық жол'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'Нұсқа сілтемесі'
-    },
-    chart: {
-      label: 'Диаграмма'
     },
     chatAttachment: {
       uploading: 'Жүктелуде',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Іздеу…'
-    },
-    pageCard: {
-      link: 'Карта сілтемесі'
-    },
-    pageFeature: {
-      link: 'Мүмкіндік сілтемесі'
     },
     pageToc: {
       title: 'Мазмұны'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Құпия сөзді көрсету'
     },
     pricingTable: {
-      caption: 'Баға кестесі',
-      included: 'Кіреді',
-      notIncluded: 'Кірмейді'
+      caption: 'Баға кестесі'
     },
     prose: {
-      card: {
-        link: 'Карта сілтемесі'
-      },
       codeCollapse: {
         closeText: 'жиыру',
         label: '{name} {text}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Қасиеттерді',
         openText: 'көрсету'
-      },
-      field: {
-        required: 'міндетті'
       },
       pre: {
         copy: 'Кодты алмасу буферіне көшіру'

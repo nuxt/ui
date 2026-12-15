@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Close'
     },
-    blogPost: {
-      link: 'Post link'
-    },
     breadcrumb: {
       label: 'breadcrumb'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'carousel',
       slide: 'slide',
       slideLabel: '{slide} of {total}'
-    },
-    changelogVersion: {
-      link: 'Version link'
-    },
-    chart: {
-      label: 'Chart'
     },
     chatAttachment: {
       uploading: 'Uploading',
@@ -114,12 +105,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Search…'
-    },
-    pageCard: {
-      link: 'Card link'
-    },
-    pageFeature: {
-      link: 'Feature link'
     },
     pageToc: {
       title: 'On this page'
@@ -226,14 +211,9 @@ export default defineLocale<Messages>({
       show: 'Show password'
     },
     pricingTable: {
-      caption: 'Pricing plan comparison',
-      included: 'Included',
-      notIncluded: 'Not included'
+      caption: 'Pricing plan comparison'
     },
     prose: {
-      card: {
-        link: 'Card link'
-      },
       codeCollapse: {
         closeText: 'Collapse',
         label: '{text} {name}',
@@ -245,9 +225,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'properties',
         openText: 'Show'
-      },
-      field: {
-        required: 'required'
       },
       pre: {
         copy: 'Copy code to clipboard'

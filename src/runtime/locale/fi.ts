@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Sulje'
     },
-    blogPost: {
-      link: 'Julkaisun linkki'
-    },
     breadcrumb: {
       label: 'murupolku'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karuselli',
       slide: 'dia',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'Version linkki'
-    },
-    chart: {
-      label: 'Kaavio'
     },
     chatAttachment: {
       uploading: 'Ladataan',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Hae…'
-    },
-    pageCard: {
-      link: 'Kortin linkki'
-    },
-    pageFeature: {
-      link: 'Ominaisuuden linkki'
     },
     pageToc: {
       title: 'Tällä sivulla'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Näytä salasana'
     },
     pricingTable: {
-      caption: 'Hinnoittelupakettien vertailu',
-      included: 'Sisältyy',
-      notIncluded: 'Ei sisälly'
+      caption: 'Hinnoittelupakettien vertailu'
     },
     prose: {
-      card: {
-        link: 'Kortin linkki'
-      },
       codeCollapse: {
         closeText: 'Supista',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'ominaisuudet',
         openText: 'Näytä'
-      },
-      field: {
-        required: 'pakollinen'
       },
       pre: {
         copy: 'Kopioi koodi leikepöydälle'

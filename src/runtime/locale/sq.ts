@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Mbyll'
     },
-    blogPost: {
-      link: 'Lidhja e postimit'
-    },
     breadcrumb: {
       label: 'shtegu i navigimit'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slajd',
       slideLabel: '{slide} nga {total}'
-    },
-    changelogVersion: {
-      link: 'Lidhja e versionit'
-    },
-    chart: {
-      label: 'Grafik'
     },
     chatAttachment: {
       uploading: 'Po ngarkohet',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Kërko…'
-    },
-    pageCard: {
-      link: 'Lidhja e kartës'
-    },
-    pageFeature: {
-      link: 'Lidhja e veçorisë'
     },
     pageToc: {
       title: 'Në këtë faqe'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Shfaq fjalëkalimin'
     },
     pricingTable: {
-      caption: 'Krahasimi i planeve të çmimeve',
-      included: 'Përfshihet',
-      notIncluded: 'Nuk përfshihet'
+      caption: 'Krahasimi i planeve të çmimeve'
     },
     prose: {
-      card: {
-        link: 'Lidhja e kartës'
-      },
       codeCollapse: {
         closeText: 'Palos',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'vetitë',
         openText: 'Shfaq'
-      },
-      field: {
-        required: 'i detyrueshëm'
       },
       pre: {
         copy: 'Kopjo kodin në kujtesë'

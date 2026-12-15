@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Lukk'
     },
-    blogPost: {
-      link: 'Lenke til innlegg'
-    },
     breadcrumb: {
       label: 'brødsmulesti'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karusell',
       slide: 'lysbilde',
       slideLabel: '{slide} av {total}'
-    },
-    changelogVersion: {
-      link: 'Lenke til versjon'
-    },
-    chart: {
-      label: 'Diagram'
     },
     chatAttachment: {
       uploading: 'Laster opp',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Søk…'
-    },
-    pageCard: {
-      link: 'Lenke til kort'
-    },
-    pageFeature: {
-      link: 'Lenke til funksjon'
     },
     pageToc: {
       title: 'På denne siden'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Vis passord'
     },
     pricingTable: {
-      caption: 'Sammenligning av prisplaner',
-      included: 'Inkludert',
-      notIncluded: 'Ikke inkludert'
+      caption: 'Sammenligning av prisplaner'
     },
     prose: {
-      card: {
-        link: 'Lenke til kort'
-      },
       codeCollapse: {
         closeText: 'Skjul',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'egenskaper',
         openText: 'Vis'
-      },
-      field: {
-        required: 'påkrevd'
       },
       pre: {
         copy: 'Kopier kode til utklippstavle'

@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Loka'
     },
-    blogPost: {
-      link: 'Tengill á færslu'
-    },
     breadcrumb: {
       label: 'brauðmolaslóð'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'hringekja',
       slide: 'mynd',
       slideLabel: '{slide} af {total}'
-    },
-    changelogVersion: {
-      link: 'Tengill á útgáfu'
-    },
-    chart: {
-      label: 'Graf'
     },
     chatAttachment: {
       uploading: 'Hleður upp',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Leita…'
-    },
-    pageCard: {
-      link: 'Tengill á spjald'
-    },
-    pageFeature: {
-      link: 'Tengill á eiginleika'
     },
     pageToc: {
       title: 'Á þessari síðu'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Sýna lykilorð'
     },
     pricingTable: {
-      caption: 'Samanburður verðflokka',
-      included: 'Innifalið',
-      notIncluded: 'Ekki innifalið'
+      caption: 'Samanburður verðflokka'
     },
     prose: {
-      card: {
-        link: 'Tengill á spjald'
-      },
       codeCollapse: {
         closeText: 'Fella saman',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'eiginleika',
         openText: 'Sýna'
-      },
-      field: {
-        required: 'nauðsynlegt'
       },
       pre: {
         copy: 'Afrita kóða á klippiborð'

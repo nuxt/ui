@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Tutup'
     },
-    blogPost: {
-      link: 'Tautan postingan'
-    },
     breadcrumb: {
       label: 'jejak navigasi'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'korsel',
       slide: 'slide',
       slideLabel: '{slide} dari {total}'
-    },
-    changelogVersion: {
-      link: 'Tautan versi'
-    },
-    chart: {
-      label: 'Grafik'
     },
     chatAttachment: {
       uploading: 'Mengunggah',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Cari…'
-    },
-    pageCard: {
-      link: 'Tautan kartu'
-    },
-    pageFeature: {
-      link: 'Tautan fitur'
     },
     pageToc: {
       title: 'Pada halaman ini'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Tampilkan kata sandi'
     },
     pricingTable: {
-      caption: 'Perbandingan Harga',
-      included: 'Termasuk',
-      notIncluded: 'Tidak termasuk'
+      caption: 'Perbandingan Harga'
     },
     prose: {
-      card: {
-        link: 'Tautan kartu'
-      },
       codeCollapse: {
         closeText: 'Ciutkan',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'properti',
         openText: 'Tampilkan'
-      },
-      field: {
-        required: 'wajib'
       },
       pre: {
         copy: 'Salin kode ke clipboard'

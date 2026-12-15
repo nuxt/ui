@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Zatvori'
     },
-    blogPost: {
-      link: 'Veza ka objavi'
-    },
     breadcrumb: {
       label: 'navigaciona putanja'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slajd',
       slideLabel: '{slide} od {total}'
-    },
-    changelogVersion: {
-      link: 'Veza ka verziji'
-    },
-    chart: {
-      label: 'Grafikon'
     },
     chatAttachment: {
       uploading: 'Otpremanje',
@@ -114,12 +105,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Pretraži…'
-    },
-    pageCard: {
-      link: 'Veza ka kartici'
-    },
-    pageFeature: {
-      link: 'Veza ka funkciji'
     },
     pageToc: {
       title: 'Na ovoj stranici'
@@ -226,14 +211,9 @@ export default defineLocale<Messages>({
       show: 'Prikaži lozinku'
     },
     pricingTable: {
-      caption: 'Poređenje cenovnih planova',
-      included: 'Uključeno',
-      notIncluded: 'Nije uključeno'
+      caption: 'Poređenje cenovnih planova'
     },
     prose: {
-      card: {
-        link: 'Veza ka kartici'
-      },
       codeCollapse: {
         closeText: 'Skupi',
         label: '{text} {name}',
@@ -245,9 +225,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'svojstva',
         openText: 'Prikaži'
-      },
-      field: {
-        required: 'obavezno'
       },
       pre: {
         copy: 'Kopiraj kod u privremenu memoriju'

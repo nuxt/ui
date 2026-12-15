@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: '閉じる'
     },
-    blogPost: {
-      link: '投稿へのリンク'
-    },
     breadcrumb: {
       label: 'パンくずリスト'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'カルーセル',
       slide: 'スライド',
       slideLabel: '{slide} / {total}'
-    },
-    changelogVersion: {
-      link: 'バージョンへのリンク'
-    },
-    chart: {
-      label: 'チャート'
     },
     chatAttachment: {
       uploading: 'アップロード中',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: '検索…'
-    },
-    pageCard: {
-      link: 'カードへのリンク'
-    },
-    pageFeature: {
-      link: '機能へのリンク'
     },
     pageToc: {
       title: 'このページ内'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'パスワードを表示'
     },
     pricingTable: {
-      caption: '価格プランの比較',
-      included: '含まれる',
-      notIncluded: '含まれない'
+      caption: '価格プランの比較'
     },
     prose: {
-      card: {
-        link: 'カードへのリンク'
-      },
       codeCollapse: {
         closeText: '折りたたむ',
         label: '{name}を{text}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{name}を{text}',
         name: 'プロパティ',
         openText: '表示'
-      },
-      field: {
-        required: '必須'
       },
       pre: {
         copy: 'コードをクリップボードにコピー'

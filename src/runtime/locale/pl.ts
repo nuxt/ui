@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Zamknij'
     },
-    blogPost: {
-      link: 'Link do wpisu'
-    },
     breadcrumb: {
       label: 'ścieżka nawigacji'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karuzela',
       slide: 'slajd',
       slideLabel: '{slide} z {total}'
-    },
-    changelogVersion: {
-      link: 'Link do wersji'
-    },
-    chart: {
-      label: 'Wykres'
     },
     chatAttachment: {
       uploading: 'Przesyłanie',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Szukaj…'
-    },
-    pageCard: {
-      link: 'Link do karty'
-    },
-    pageFeature: {
-      link: 'Link do funkcji'
     },
     pageToc: {
       title: 'Na tej stronie'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Pokaż hasło'
     },
     pricingTable: {
-      caption: 'Porównanie planów cenowych',
-      included: 'Zawarte',
-      notIncluded: 'Niezawarte'
+      caption: 'Porównanie planów cenowych'
     },
     prose: {
-      card: {
-        link: 'Link do karty'
-      },
       codeCollapse: {
         closeText: 'Zwiń',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'właściwości',
         openText: 'Pokaż'
-      },
-      field: {
-        required: 'wymagane'
       },
       pre: {
         copy: 'Kopiuj kod do schowka'

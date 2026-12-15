@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Zatvoriť'
     },
-    blogPost: {
-      link: 'Odkaz na príspevok'
-    },
     breadcrumb: {
       label: 'navigačná cesta'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'snímka',
       slideLabel: '{slide} z {total}'
-    },
-    changelogVersion: {
-      link: 'Odkaz na verziu'
-    },
-    chart: {
-      label: 'Graf'
     },
     chatAttachment: {
       uploading: 'Nahrávanie',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Hľadať…'
-    },
-    pageCard: {
-      link: 'Odkaz na kartu'
-    },
-    pageFeature: {
-      link: 'Odkaz na funkciu'
     },
     pageToc: {
       title: 'Na tejto stránke'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Zobraziť heslo'
     },
     pricingTable: {
-      caption: 'Porovnanie cien',
-      included: 'Zahrnuté',
-      notIncluded: 'Nezahrnuté'
+      caption: 'Porovnanie cien'
     },
     prose: {
-      card: {
-        link: 'Odkaz na kartu'
-      },
       codeCollapse: {
         closeText: 'Zbaliť',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'vlastnosti',
         openText: 'Zobraziť'
-      },
-      field: {
-        required: 'povinné'
       },
       pre: {
         copy: 'Kopírovať kód do schránky'

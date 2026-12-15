@@ -27,9 +27,6 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Fermer'
     },
-    blogPost: {
-      link: 'Lien de l\'article'
-    },
     breadcrumb: {
       label: 'fil d\'Ariane'
     },
@@ -51,12 +48,6 @@ export default defineLocale<Messages>({
       roledescription: 'carrousel',
       slide: 'diapositive',
       slideLabel: '{slide} sur {total}'
-    },
-    changelogVersion: {
-      link: 'Lien de la version'
-    },
-    chart: {
-      label: 'Graphique'
     },
     chatAttachment: {
       uploading: 'Envoi en cours',
@@ -119,12 +110,6 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Rechercher…'
-    },
-    pageCard: {
-      link: 'Lien de la carte'
-    },
-    pageFeature: {
-      link: 'Lien de la fonctionnalité'
     },
     pageToc: {
       title: 'Sur cette page'
@@ -231,14 +216,9 @@ export default defineLocale<Messages>({
       show: 'Afficher le mot de passe'
     },
     pricingTable: {
-      caption: 'Comparaison des plans de prix',
-      included: 'Inclus',
-      notIncluded: 'Non inclus'
+      caption: 'Comparaison des plans de prix'
     },
     prose: {
-      card: {
-        link: 'Lien de la carte'
-      },
       codeCollapse: {
         closeText: 'Réduire',
         label: '{text} {name}',
@@ -250,9 +230,6 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'les propriétés',
         openText: 'Afficher'
-      },
-      field: {
-        required: 'requis'
       },
       pre: {
         copy: 'Copier le code dans le presse-papiers'
