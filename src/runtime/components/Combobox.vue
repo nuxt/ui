@@ -102,7 +102,7 @@ export interface ComboboxCreateProps {
    */
   minLength?: number
   /**
-   * Where the option sits in the list.
+   * Where the option sits in the list. A virtualized list renders it at the bottom.
    * @defaultValue 'bottom'
    */
   position?: 'top' | 'bottom'
@@ -486,7 +486,8 @@ function chipsOf(selection: Selection) {
 
 // Virtualized, the way UI SDK's docs window a list: every item stays in `items`, only the rows
 // in view render, each with its `index`, and `@highlight` scrolls the list to the row.
-// A virtualized list renders one row per item, groups flattened.
+// A virtualized list renders one row per item, groups flattened, and the create option after the rows, whatever its
+// `position`: UI SDK's highlight index counts the option, so above the rows the row it scrolls to would be one off.
 const virtualRows = computed(() => {
   if (!props.virtualize) {
     return
@@ -919,7 +920,7 @@ group is reset inside it. -->
           </ComboboxEmpty>
 
           <ComboboxList ref="listRef" v-slot="{ state }" @scroll="onScroll">
-            <ReuseCreateTemplate v-if="!!props.create && create.position === 'top'" />
+            <ReuseCreateTemplate v-if="!!props.create && create.position === 'top' && !virtualRows" />
             <template v-if="!!props.selectAll && !!props.multiple && !virtualRows">
               <ComboboxSelectAll v-slot="{ state: selectAllState }" :class="selectAll.class">
                 <slot name="select-all" :state="selectAllState" :ui="ui">
@@ -951,7 +952,7 @@ group is reset inside it. -->
               <ReuseItemTemplate v-else :key="keyOf(entry.value)" :item="entry" :index="index" />
             </template>
 
-            <ReuseCreateTemplate v-if="!!props.create && create.position !== 'top'" />
+            <ReuseCreateTemplate v-if="!!props.create && (create.position !== 'top' || !!virtualRows)" />
           </ComboboxList>
 
           <ComboboxStatus v-if="!!slots.status" v-slot="{ state }">

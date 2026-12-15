@@ -866,6 +866,20 @@ describe('Combobox', () => {
       expect(wrapper.find('[data-slot="combobox-list"]').element.firstElementChild?.getAttribute('data-slot')).toBe('combobox-create')
       wrapper.unmount()
     })
+
+    test('sits at the bottom of a virtualized list, even with position top', async () => {
+      const many = Array.from({ length: 100 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
+      const wrapper = mountOpen({ props: { items: many, virtualize: { rowSize: 32 }, create: { position: 'top' } } })
+      await flushPromises()
+
+      await wrapper.find(input).setValue('Item')
+      await flushPromises()
+
+      const list = wrapper.find('[data-slot="combobox-list"]').element
+      expect(list.firstElementChild?.getAttribute('data-slot')).not.toBe('combobox-create')
+      expect(list.lastElementChild?.getAttribute('data-slot')).toBe('combobox-create')
+      wrapper.unmount()
+    })
   })
 
   describe('multiple', () => {

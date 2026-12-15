@@ -436,7 +436,7 @@ name: 'combobox-create-example'
 
 Return a Promise from the `@create` handler to mark the option as pending until it settles. The `#create` slot receives the `query`, `pending` and the `error` of a rejected Promise.
 
-Pass an object to wait for a number of characters with `minLength`, or to move the option with `position`.
+Pass an object to wait for a number of characters with `minLength`, or to move the option with `position`. A [virtualized](#with-virtualization) list renders it at the bottom.
 
 ```vue
 <template>
