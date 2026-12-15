@@ -6,8 +6,9 @@ import { defineTheme } from '../utils/theme'
 // The asterisk of a required label has an empty alternative text, so it stays out of the control's name.
 export default defineTheme({
   slots: {
-    root: '',
-    wrapper: '',
+    // The parts stack with a gap. UField's wrapper holds the label and the description, and takes no room while empty
+    root: 'flex flex-col gap-1',
+    wrapper: 'empty:hidden',
     labelWrapper: 'flex content-center items-center justify-between gap-1',
     label: `block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error`,
     container: 'relative',
@@ -30,10 +31,10 @@ export default defineTheme({
     },
     orientation: {
       vertical: {
-        container: 'mt-1'
+        root: ''
       },
       horizontal: {
-        root: 'flex justify-between place-items-baseline gap-2'
+        root: 'flex-row justify-between place-items-baseline gap-2'
       }
     }
   },

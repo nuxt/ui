@@ -280,7 +280,7 @@ name: 'field-parts-example'
 
 | Part | Renders |
 | ---- | ---- |
-| `Field`{lang="ts-type"} | The root, a `div`. Takes `size`, `orientation`, `ui` and `class`. |
+| `Field`{lang="ts-type"} | The root, a `div` that stacks its parts with a gap, side by side when `horizontal`. Takes `size`, `orientation`, `ui` and `class`. |
 | `FieldLabel`{lang="ts-type"} | The `label` of the control. |
 | `FieldDescription`{lang="ts-type"} | A text the control is described by. The Field renders its `description`, `hint` and `help` with it. |
 | `FieldError`{lang="ts-type"} | The error, shown while the field is invalid. `match` picks the native validity it shows for, like `valueMissing`. |

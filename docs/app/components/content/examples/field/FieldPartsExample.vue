@@ -4,7 +4,7 @@ import { Field, FieldLabel, FieldDescription, FieldError } from '@nuxt/ui/field'
 
 <template>
   <form class="flex flex-col items-start gap-4 w-full max-w-sm" @submit.prevent>
-    <Field name="username" class="flex flex-col gap-1 w-full">
+    <Field name="username" class="w-full">
       <FieldLabel>Username</FieldLabel>
       <UInput required pattern="[a-z0-9]+" placeholder="hollis" class="w-full" />
       <FieldDescription>Lowercase letters and numbers.</FieldDescription>

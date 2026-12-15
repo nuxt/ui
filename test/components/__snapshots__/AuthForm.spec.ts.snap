@@ -7,14 +7,14 @@ exports[`AuthForm > renders with as correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -23,14 +23,14 @@ exports[`AuthForm > renders with as correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -61,14 +61,14 @@ exports[`AuthForm > renders with as object correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -77,14 +77,14 @@ exports[`AuthForm > renders with as object correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -111,14 +111,14 @@ exports[`AuthForm > renders with class correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -127,14 +127,14 @@ exports[`AuthForm > renders with class correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -165,14 +165,14 @@ exports[`AuthForm > renders with description correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -181,14 +181,14 @@ exports[`AuthForm > renders with description correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -219,14 +219,14 @@ exports[`AuthForm > renders with description slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -235,14 +235,14 @@ exports[`AuthForm > renders with description slot correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -269,14 +269,14 @@ exports[`AuthForm > renders with disabled correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" disabled="" data-disabled="" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -285,14 +285,14 @@ exports[`AuthForm > renders with disabled correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input" data-disabled=""><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" disabled="" data-disabled="" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" data-disabled="" type="button" disabled=""><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -319,14 +319,14 @@ exports[`AuthForm > renders with fields correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -335,14 +335,14 @@ exports[`AuthForm > renders with fields correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -369,14 +369,14 @@ exports[`AuthForm > renders with footer slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -385,14 +385,14 @@ exports[`AuthForm > renders with footer slot correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -419,14 +419,14 @@ exports[`AuthForm > renders with header slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -435,14 +435,14 @@ exports[`AuthForm > renders with header slot correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -473,14 +473,14 @@ exports[`AuthForm > renders with icon correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -489,14 +489,14 @@ exports[`AuthForm > renders with icon correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -527,14 +527,14 @@ exports[`AuthForm > renders with leading slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -543,14 +543,14 @@ exports[`AuthForm > renders with leading slot correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -577,14 +577,14 @@ exports[`AuthForm > renders with loading correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -593,14 +593,14 @@ exports[`AuthForm > renders with loading correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -635,14 +635,14 @@ exports[`AuthForm > renders with providers correctly 1`] = `
       <!--v-if-->
     </div>
     <form id="v-0-0-2" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-3-label" for="ui-sdk-v-0-0-3-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-3-control" aria-labelledby="ui-sdk-v-0-0-3-label" aria-describedby="ui-sdk-v-0-0-3-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -651,14 +651,14 @@ exports[`AuthForm > renders with providers correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-7-label" for="ui-sdk-v-0-0-7-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-7-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-7-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-7-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -685,14 +685,14 @@ exports[`AuthForm > renders with providers slot correctly 1`] = `
     <div data-slot="auth-form-providers" class="space-y-3">Providers</div>
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -701,14 +701,14 @@ exports[`AuthForm > renders with providers slot correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -735,14 +735,14 @@ exports[`AuthForm > renders with separator correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -751,14 +751,14 @@ exports[`AuthForm > renders with separator correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -785,14 +785,14 @@ exports[`AuthForm > renders with submit correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -801,14 +801,14 @@ exports[`AuthForm > renders with submit correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -835,14 +835,14 @@ exports[`AuthForm > renders with submit slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -851,14 +851,14 @@ exports[`AuthForm > renders with submit slot correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -886,14 +886,14 @@ exports[`AuthForm > renders with title correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -902,14 +902,14 @@ exports[`AuthForm > renders with title correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -940,14 +940,14 @@ exports[`AuthForm > renders with title slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -956,14 +956,14 @@ exports[`AuthForm > renders with title slot correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -990,14 +990,14 @@ exports[`AuthForm > renders with ui correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -1006,14 +1006,14 @@ exports[`AuthForm > renders with ui correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
@@ -1040,14 +1040,14 @@ exports[`AuthForm > renders with validation slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-error)] ring ring-inset ring-accent w-full" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="email" type="text" autocomplete="off" data-slot="input" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-error" aria-invalid="true" data-invalid="" value="">
             <!--v-if-->
             <!--v-if-->
@@ -1056,14 +1056,14 @@ exports[`AuthForm > renders with validation slot correctly 1`] = `
           <!--v-if-->
         </div>
       </div>
-      <div class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
-        <div data-slot="field-wrapper" class="">
+      <div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+        <div data-slot="field-wrapper" class="empty:hidden">
           <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div data-slot="field-container" class="relative mt-1">
+        <div data-slot="field-container" class="relative">
           <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full" data-slot="password-input"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed pe-(--ui-control-gap)" data-slot="password-input-control" type="password" id="ui-sdk-v-0-0-5-control" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ui-sdk-v-0-0-5-label" value="">
             <!--v-if--><span data-slot="password-input-trailing" class="flex items-center pe-(--ui-control-px) has-[>button]:pe-1 [&amp;>button:not(:has(>[data-slot=button-label]))]:me-(--ui-field-gap) [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-gap:max(calc(var(--ui-control-px)-var(--ui-field-pad)-(--spacing(1))),0px)] [--ui-field-icon-size:var(--ui-control-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:p-(--ui-field-pad) [&amp;>button:not(:has(>[data-slot=button-label]))]:[--ui-control-icon-size:var(--ui-field-icon-size)] [&amp;>button:not(:has(>[data-slot=button-label]))]:rounded-sm"><button data-slot="password-input-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Show password" aria-pressed="false" aria-controls="ui-sdk-v-0-0-5-control" type="button"><span class="iconify i-lucide:eye shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
             <!--v-if-->
