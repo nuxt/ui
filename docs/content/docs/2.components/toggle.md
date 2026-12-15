@@ -192,6 +192,16 @@ props:
 Learn more about the mixed state in the UI SDK documentation.
 ::
 
+### With slots
+
+The `#leading`, `#default` and `#trailing` slots receive the `pressed` and `mixed` state of the Toggle, to change its icon or its label without a `v-model`.
+
+::component-example
+---
+name: 'toggle-slots-example'
+---
+::
+
 ### Style the pressed state
 
 The Toggle renders `data-pressed` when pressed, so you can style it with the `data-pressed` variant.
@@ -214,6 +224,14 @@ A Toggle doesn't submit a value with a form. Use a [Checkbox](/docs/components/c
 ## Parts
 
 The Toggle is a [Button](/docs/components/button) bound to the [UI SDK Toggle](https://ui-sdk.dev/docs/vue/components/toggle), so it has no parts of its own to arrange. To group toggles, use the [ToggleGroup](/docs/components/toggle-group) or its parts from `@nuxt/ui/toggle`, which also exports `ToggleIcon` and `unstyled`, UI SDK's parts without a class.
+
+A `Toggle` part goes inside a `ToggleGroup`. Give it an `icon` like a Button, or put an icon of your own in a `ToggleIcon` and set `square`. With `mirror`, the icon flips in right-to-left text.
+
+::component-example
+---
+name: 'toggle-parts-example'
+---
+::
 
 ## API
 
