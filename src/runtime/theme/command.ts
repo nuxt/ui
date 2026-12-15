@@ -12,7 +12,7 @@ export default defineTheme({
     // After the input in the DOM, so the input keeps the first place
     inputIcon: 'order-first shrink-0 ms-(--ui-control-px) size-(--ui-control-icon-size) text-faint',
     // Free standing buttons of ours, 4px inside the field like the buttons of an Input
-    back: 'order-first ms-1 -me-1',
+    back: 'order-first ms-1 -me-1 rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
     close: 'me-1',
     // Always in the page, a live region: its padding only shows while nothing matches
     empty: 'text-center text-muted',
