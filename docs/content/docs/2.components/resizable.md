@@ -242,7 +242,7 @@ name: 'resizable-nested-example'
 
 ### With custom handle
 
-The handle is invisible by default. Use the `ui` prop to restyle it, for example as a visible divider for flush layouts, and the `resize-handle` slot to render content inside it like a grip. The slot gets whether the handle is `dragging`, `hovering` or `disabled`. A handle has a `data-hovering` attribute while the pointer is over it and `data-dragging` while it is dragged.
+The handle is invisible at rest and shows a line while the pointer is over it or drags it. Use the `ui` prop to restyle it, for example as a visible divider for flush layouts, and the `resize-handle` slot to render content inside it like a grip. The slot gets whether the handle is `dragging`, `hovering` or `disabled`. A handle has a `data-hovering` attribute while the pointer is over it and `data-dragging` while it is dragged.
 
 ::component-example
 ---
