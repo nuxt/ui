@@ -54,7 +54,7 @@ import { TreeRoot, TreeItem } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { isAppComponent, omitUnsafeKeys } from '../../utils'
+import { isAppComponent } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UIcon from '../Icon.vue'
@@ -262,7 +262,7 @@ onBeforeUpdate(() => rerenderCount.value++)
     </li>
   </DefineTreeTemplate>
 
-  <div v-bind="omitUnsafeKeys($attrs)" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <div v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <TreeRoot
       v-model="model"
       v-model:expanded="expanded"

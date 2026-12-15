@@ -22,9 +22,6 @@ import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import { omitUnsafeKeys } from '../../utils'
-
-defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCodePreviewProps>()
 const slots = defineSlots<ProseCodePreviewSlots>()
@@ -38,7 +35,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.codePrevi
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitUnsafeKeys($attrs)">
+  <div :class="ui.root({ class: [props.ui?.root, props.class] })">
     <div :class="ui.preview({ class: [props.ui?.preview] })">
       <slot />
     </div>

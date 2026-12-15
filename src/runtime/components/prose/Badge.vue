@@ -22,9 +22,6 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import UBadge from '../Badge.vue'
-import { omitUnsafeKeys } from '../../utils'
-
-defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseBadgeProps>()
 
@@ -39,7 +36,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.badge || 
 </script>
 
 <template>
-  <UBadge color="primary" variant="subtle" :class="ui({ class: [props.ui?.base, props.class] })" v-bind="omitUnsafeKeys($attrs)">
+  <UBadge color="primary" variant="subtle" :class="ui({ class: [props.ui?.base, props.class] })">
     <slot mdc-unwrap="p" />
   </UBadge>
 </template>

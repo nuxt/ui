@@ -23,9 +23,6 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import UKbd from '../Kbd.vue'
-import { omitUnsafeKeys } from '../../utils'
-
-defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseKbdProps>()
 defineSlots<ProseKbdSlots>()
@@ -39,7 +36,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.kbd || {}
 </script>
 
 <template>
-  <UKbd :value="props.value" :class="ui({ class: [props.ui?.base, props.class] })" v-bind="omitUnsafeKeys($attrs)">
+  <UKbd :value="props.value" :class="ui({ class: [props.ui?.base, props.class] })">
     <slot />
   </UKbd>
 </template>

@@ -29,7 +29,7 @@ export interface ProseCalloutSlots {
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { isUnsafeLink, omitUnsafeKeys } from '../../utils'
+import { isUnsafeLink } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
 import UIcon from '../Icon.vue'
@@ -58,10 +58,10 @@ const target = computed(() => props.target || (!!to.value && typeof to.value ===
 </script>
 
 <template>
-  <div v-bind="!to ? omitUnsafeKeys($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!to ? $attrs : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
     <ULink
       v-if="to"
-      v-bind="{ to, target, ...omitUnsafeKeys($attrs) }"
+      v-bind="{ to, target, ...$attrs }"
       class="focus:outline-none"
       raw
     >

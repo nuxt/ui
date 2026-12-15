@@ -16,9 +16,6 @@ import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import { omitUnsafeKeys } from '../../utils'
-
-defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseHrProps>()
 
@@ -31,5 +28,5 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.hr || {})
 </script>
 
 <template>
-  <hr :class="ui({ class: [props.ui?.base, props.class] })" v-bind="omitUnsafeKeys($attrs)">
+  <hr :class="ui({ class: [props.ui?.base, props.class] })">
 </template>

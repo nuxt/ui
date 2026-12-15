@@ -17,9 +17,6 @@ import { computed } from 'vue'
 import { defu } from 'defu'
 import { useAppConfig } from '#imports'
 import UIcon from '../Icon.vue'
-import { omitUnsafeKeys } from '../../utils'
-
-defineOptions({ inheritAttrs: false })
 
 const props = defineProps<ProseCodeIconProps>()
 
@@ -46,5 +43,5 @@ const icon = computed(() => {
 </script>
 
 <template>
-  <UIcon v-if="icon" :name="icon" v-bind="omitUnsafeKeys($attrs)" />
+  <UIcon v-if="icon" :name="icon" />
 </template>

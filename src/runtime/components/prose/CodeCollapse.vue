@@ -44,9 +44,6 @@ import { useComponentProps } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
 import UButton from '../Button.vue'
-import { omitUnsafeKeys } from '../../utils'
-
-defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCodeCollapseProps>()
 
@@ -66,7 +63,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.codeColla
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitUnsafeKeys($attrs)">
+  <div :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot />
 
     <div :class="ui.footer({ class: props.ui?.footer })">

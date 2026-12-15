@@ -38,7 +38,6 @@ import { useClipboard } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { omitUnsafeKeys } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UButton from '../Button.vue'
@@ -62,6 +61,10 @@ const baseRef = useTemplateRef('baseRef')
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.pre || {}) })())
 
+// Only the options that style the button, `copy` can be bound from markdown
+const copyKeys = ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui']
+const copyProps = computed(() => props.copy && typeof props.copy === 'object' ? Object.fromEntries(Object.entries(props.copy).filter(([key]) => copyKeys.includes(key))) : {})
+
 function copyCode() {
   const code = props.code ?? baseRef.value?.textContent ?? ''
 
@@ -70,7 +73,7 @@ function copyCode() {
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="omitUnsafeKeys($attrs)">
+  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="$attrs">
     <div v-if="props.filename && !props.hideHeader" :class="ui.header({ class: props.ui?.header })">
       <UCodeIcon :icon="props.icon" :filename="props.filename" :class="ui.icon({ class: props.ui?.icon })" />
 
@@ -84,7 +87,7 @@ function copyCode() {
       variant="outline"
       size="sm"
       :aria-label="t('prose.pre.copy')"
-      v-bind="(props.copy && typeof props.copy === 'object' ? omitUnsafeKeys(props.copy) : {})"
+      v-bind="copyProps"
       :class="ui.copy({ class: props.ui?.copy })"
       @click="copyCode"
     />

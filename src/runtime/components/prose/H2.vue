@@ -29,9 +29,6 @@ import { useRuntimeConfig, useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import UIcon from '../Icon.vue'
-import { omitUnsafeKeys } from '../../utils'
-
-defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseH2Props>()
 
@@ -50,7 +47,7 @@ const generate = computed(() => props.id && (props.anchor ?? (typeof headings?.a
 </script>
 
 <template>
-  <h2 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitUnsafeKeys($attrs)">
+  <h2 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })">
     <a v-if="props.id && generate" :href="`#${props.id}`" :class="ui.link({ class: props.ui?.link })">
       <span :class="ui.leading({ class: props.ui?.leading })">
         <UIcon :name="appConfig.ui.icons.hash" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />

@@ -260,10 +260,8 @@ export function resolveBaseURL(path?: string, baseURL?: string): string | undefi
  * or a forged VNode, like one parsed from JSON in untrusted markdown (`:as='{"template":"..."}'`).
  * Components built by the app always carry a `render`, `ssrRender` or `setup` function.
  */
-export function isUnsafeComponent(value: unknown, depth = 0): boolean {
+export function isUnsafeComponent(value: unknown): boolean {
   if (!value || typeof value !== 'object') return false
-  // Nothing built by the app inherits this deep, and an endless chain would overflow the stack
-  if (depth > 8) return true
 
   const component = value as Record<string, any>
   if (typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function') return false
@@ -277,8 +275,8 @@ export function isUnsafeComponent(value: unknown, depth = 0): boolean {
   // Vue's full build also compiles an element-like `template` (`nodeType` + `innerHTML`)
   return typeof component.template === 'string'
     || (typeof component.template === 'object' && component.template !== null)
-    || isUnsafeComponent(component.extends, depth + 1)
-    || (Array.isArray(component.mixins) && component.mixins.some(mixin => isUnsafeComponent(mixin, depth + 1)))
+    || isUnsafeComponent(component.extends)
+    || (Array.isArray(component.mixins) && component.mixins.some(isUnsafeComponent))
 }
 
 /**
@@ -334,73 +332,6 @@ export function isUnsafeLink(value: unknown): boolean {
   }
   // eslint-disable-next-line no-control-regex
   return typeof link === 'string' && /^(?:javascript:|vbscript:|data:text\/(?:html|javascript|vbscript|css|plain|xml))/i.test(link.replace(/[\u0000-\u0020\u007F]/g, ''))
-}
-
-// DOM properties Vue sets as is, so a string in them becomes markup
-const UNSAFE_DOM_KEYS = new Set(['innerHTML', 'outerHTML', 'innerText', 'textContent'])
-// Keys whose value is followed as a link, lowercase as HTML attribute names aren't case sensitive
-const LINK_KEYS = new Set(['to', 'href', 'action', 'formaction', 'xlink:href', 'xlinkhref'])
-// Nothing valid nests this deep, so what's below is dropped rather than left unchecked
-const KEYS_DEPTH_LIMIT = 8
-const DROP = Symbol('drop')
-
-// A listener from the app is a function, or an array of them once Vue merges two
-function isListener(value: unknown): boolean {
-  return typeof value === 'function' || (Array.isArray(value) && value.every(isListener))
-}
-
-function isUnsafeEntry(key: string, value: unknown): boolean {
-  // Vue reads a leading `.` as a DOM property and `^` as an attribute
-  const name = key.replace(/^[.^]/, '')
-  // Any key starting with `on`: Vue renders an `onclick` string as an inline handler,
-  // and joins an array of them into one
-  if (UNSAFE_DOM_KEYS.has(name) || (/^on/i.test(name) && (typeof value === 'string' || Array.isArray(value)) && !isListener(value))) return true
-  if (LINK_KEYS.has(name.toLowerCase()) && isUnsafeLink(value)) return true
-  return name === 'as' ? isUnsafeAs(value) : isUnsafeComponent(value)
-}
-
-// Both return the value they were given when nothing is dropped, so props keep their identity
-function withoutUnsafeEntries(value: object, depth: number): Record<string, unknown> {
-  const entries = Object.entries(value)
-  let result: Record<string, unknown> | undefined
-  for (let i = 0; i < entries.length; i++) {
-    const [key, item] = entries[i]!
-    const safe = isUnsafeEntry(key, item) ? DROP : withoutUnsafeKeys(item, depth + 1)
-    if (safe !== item && !result) result = Object.fromEntries(entries.slice(0, i))
-    if (result && safe !== DROP) result[key] = safe
-  }
-  return result ?? value as Record<string, unknown>
-}
-
-function withoutUnsafeKeys(value: unknown, depth: number): unknown {
-  // A component built by the app is not data, its options stay as they are
-  if (!value || typeof value !== 'object' || isAppComponent(value)) return value
-  if (depth > KEYS_DEPTH_LIMIT) return DROP
-  if (Array.isArray(value)) {
-    let result: unknown[] | undefined
-    for (let i = 0; i < value.length; i++) {
-      const safe = withoutUnsafeKeys(value[i], depth + 1)
-      if (safe !== value[i] && !result) result = value.slice(0, i)
-      if (result && safe !== DROP) result.push(safe)
-    }
-    return result ?? value
-  }
-
-  // Only the plain objects JSON parses into, class instances (dates, files) stay as they are
-  const proto = Object.getPrototypeOf(value)
-  return proto === Object.prototype || proto === null ? withoutUnsafeEntries(value, depth) : value
-}
-
-/**
- * Drops what would run code once rendered from attributes and the objects and arrays they hold:
- * `innerHTML` and the like, inline handlers (`onclick`), script links, unsafe components and `as`.
- * Markdown binds any attribute on prose components (`:avatar='{...}'`), and MDC only checks the
- * attribute names, not the keys of a bound object, which reach the props of the component they wrap.
- */
-export function omitUnsafeKeys(attrs: Record<string, unknown> | null | undefined): Record<string, unknown> {
-  if (!attrs || typeof attrs !== 'object') return {}
-  // Not through `withoutUnsafeKeys`, `$attrs` doesn't have the plain object prototype
-  return withoutUnsafeEntries(attrs, 0)
 }
 
 /**

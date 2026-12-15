@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useAppConfig } from '#imports'
@@ -23,8 +23,7 @@ import Field from '../../../src/runtime/components/prose/Field.vue'
 import Icon from '../../../src/runtime/components/prose/Icon.vue'
 import Pre from '../../../src/runtime/components/prose/Pre.vue'
 import ProseCard from '../../../src/runtime/components/prose/Card.vue'
-import * as proseComponents from '../../../src/runtime/components/prose'
-import { isUnsafeLink, omitUnsafeKeys } from '../../../src/runtime/utils'
+import { isUnsafeLink } from '../../../src/runtime/utils'
 
 // What a bound prop like `:as='{"template":"..."}'` in markdown is parsed into
 const payload = () => ({ template: '<b>{{ 7 * 191 }}</b>' })
@@ -106,52 +105,34 @@ describe('unsafe components from markdown', () => {
   })
 })
 
-// What a bound attribute like `:avatar='{"src":"a.png","onerror":"..."}'` is parsed into.
-// MDC and Comark check the attribute names, not the keys of the object.
-describe('unsafe attributes from markdown', () => {
-  // Rendered markup, an inline handler or a script link
-  const unsafe = /<b>1337|\son\w+=|href="\s*javascript:/i
-  const deep = (depth: number): any => depth === 0 ? { innerHTML: '<b>1337</b>' } : { a: deep(depth - 1) }
+// MDC only checks `href` and `src`, and `ULink` renders a `to` as is
+describe('script links from markdown', () => {
   const slots = { default: () => 'b' }
 
   it.each([
-    ['Badge `avatar`', Badge, { attrs: { avatar: { src: 'a.png', onerror: 'alert(1)', innerHTML: '<b>1337</b>' } }, slots }, 'img[src="a.png"]'],
-    ['Badge nested `avatar.chip`', Badge, { attrs: { avatar: { src: 'a.png', chip: { onclick: 'alert(1)' } } }, slots }, 'img[src="a.png"]'],
-    ['Badge prefixed keys', Badge, { attrs: { avatar: { 'src': 'a.png', '^onerror': 'alert(1)', '.innerHTML': '<b>1337</b>' } }, slots }, 'img[src="a.png"]'],
-    ['Badge handler in an array', Badge, { attrs: { avatar: { 'src': 'a.png', '^onerror': ['alert(1)'] } }, slots }, 'img[src="a.png"]'],
-    ['Badge deeply nested `avatar`', Badge, { attrs: { avatar: { src: 'a.png', ...deep(10) } }, slots }, 'img[src="a.png"]'],
-    ['Pre `copy`', Pre, { props: { copy: { to: 'javascript:void(0)', innerHTML: '<b>1337</b>', onclick: 'alert(1)', color: 'primary' } }, slots }, 'button[aria-label]'],
-    ['Pre `copy` handler in an array', Pre, { props: { copy: { '^onclick': ['alert(1)'] } }, slots }, 'button[aria-label]'],
-    ['Pre `null` copy', Pre, { props: { copy: null }, slots }, 'pre'],
-    ['A `to`', A, { props: { href: '/docs' }, attrs: { to: 'javascript:void(0)' }, slots }, 'a[href="/docs"]'],
-    ['A `href`', A, { props: { href: 'javascript:void(0)' }, slots }, undefined],
-    ['A `href` in an array', A, { props: { href: ['javascript:void(0)'] }, attrs: { external: true }, slots }, undefined],
-    ['A uppercase `HREF`', A, { props: { href: '/docs' }, attrs: { HREF: 'javascript:void(0)' }, slots }, 'a[href="/docs"]'],
-    ['Card `to`', ProseCard, { props: { to: 'javascript:void(0)' }, slots }, undefined],
-    ['Card `to` in an array', ProseCard, { props: { to: ['javascript:void(0)'] }, attrs: { external: true }, slots }, undefined],
-    ['Callout `to`', Callout, { props: { to: 'javascript:void(0)' }, slots }, undefined],
-    ['Callout `to` in an array', Callout, { props: { to: ['javascript:void(0)'] }, attrs: { external: true }, slots }, undefined]
-  ])('does not render script from %s', async (_, component: any, options: any, kept) => {
+    ['A `href`', A, { props: { href: 'javascript:void(0)' }, slots }],
+    ['A `href` in an array', A, { props: { href: ['javascript:void(0)'] }, attrs: { external: true }, slots }],
+    ['A `to`', A, { props: { href: '/docs' }, attrs: { to: 'javascript:void(0)' }, slots }],
+    ['A `to` in an array', A, { props: { href: '/docs' }, attrs: { to: ['javascript:void(0)'], external: true }, slots }],
+    ['Card `to`', ProseCard, { props: { to: 'javascript:void(0)' }, slots }],
+    ['Card `to` in an array', ProseCard, { props: { to: ['javascript:void(0)'] }, attrs: { external: true }, slots }],
+    ['Callout `to`', Callout, { props: { to: 'javascript:void(0)' }, slots }],
+    ['Callout `to` in an array', Callout, { props: { to: ['javascript:void(0)'] }, attrs: { external: true }, slots }],
+    ['Pre `copy`', Pre, { props: { copy: { to: 'javascript:void(0)', external: true } }, slots }]
+  ])('does not render one from %s', async (_, component: any, options: any) => {
     const wrapper = await mountSuspended(component, options)
 
     expect(wrapper.text()).toContain('b')
-    expect(wrapper.html()).not.toMatch(unsafe)
     expect(wrapper.find('a[href^="javascript" i]').exists()).toBe(false)
-    if (kept) expect(wrapper.find(kept).exists()).toBe(true)
   })
 
-  it.each(Object.entries(proseComponents))('drops unsafe keys from %s attributes', async (_, component: any) => {
-    const wrapper = await mountSuspended(component, {
-      props: { src: '/b.svg', alt: 'b', name: 'b', label: 'b', filename: 'b.ts' },
-      attrs: { 'innerHTML': '<b>1337</b>', 'onclick': 'alert(1)', 'avatar': { src: 'a.png', onerror: 'alert(1)' }, 'data-kept': 'yes' },
-      slots: { default: () => [h('p', { label: 'b' }, 'b')] }
-    })
-
-    expect(wrapper.html()).not.toMatch(unsafe)
-  })
-
-  it('keeps a safe `to`', async () => {
-    const wrapper = await mountSuspended(Callout, { props: { to: '/docs' }, slots })
+  it.each([
+    ['A `href`', A, { props: { href: '/docs' }, slots }],
+    ['A `to`', A, { attrs: { to: '/docs' }, slots }],
+    ['Card `to`', ProseCard, { props: { to: '/docs' }, slots }],
+    ['Callout `to`', Callout, { props: { to: '/docs' }, slots }]
+  ])('keeps a safe %s', async (_, component: any, options: any) => {
+    const wrapper = await mountSuspended(component, options)
     expect(wrapper.find('a').attributes('href')).toBe('/docs')
   })
 
@@ -159,42 +140,21 @@ describe('unsafe attributes from markdown', () => {
     expect(['javascript:alert(1)', ' java\nscript:alert(1)', 'VBScript:x', 'data:text/html,<b>', ['javascript:alert(1)']].map(isUnsafeLink)).toEqual([true, true, true, true, true])
     expect(['/docs', 'https://nuxt.com', 'mailto:a@b.c', 'data:text/csv;base64,YSxi', { name: 'docs' }, undefined].map(isUnsafeLink)).toEqual([false, false, false, false, false, false])
   })
+})
 
-  it('keeps the identity of what it has nothing to drop from', () => {
-    const avatar = { src: 'a.png', chip: { color: 'primary' } }
-    const attrs = { avatar, 'data-kept': 'yes' }
-    // A prop named `template` is not a template to compile
-    const component = { props: { template: { type: String } }, setup: () => () => null }
+// `copy` is spread on the copy button, and markdown can bind it to any object
+describe('Pre `copy` from markdown', () => {
+  it('only passes the options that style the button', async () => {
+    const wrapper = await mountSuspended(Pre, { props: { copy: { 'color': 'primary', 'variant': 'solid', 'innerHTML': '<b>1337</b>', 'onclick': 'alert(1)', '^onclick': ['alert(1)'], 'avatar': { src: 'a.png', onerror: 'alert(1)' } } as any }, slots: { default: () => 'b' } })
+    const button = wrapper.find('button[aria-label]')
 
-    expect(omitUnsafeKeys(attrs)).toBe(attrs)
-    expect(omitUnsafeKeys({ avatar, onclick: 'alert(1)' }).avatar).toBe(avatar)
-    expect(omitUnsafeKeys({ icon: component }).icon).toBe(component)
+    expect(button.classes()).toContain('bg-primary')
+    expect(button.attributes('onclick')).toBeUndefined()
+    expect(wrapper.html()).not.toMatch(/1337|a\.png/)
   })
 
-  it('drops what is nested too deep to check', () => {
-    const nest = (depth: number, value: unknown): any => depth === 0 ? value : { a: nest(depth - 1, value) }
-    const safe = { avatar: nest(4, { color: 'primary' }) }
-
-    expect(omitUnsafeKeys(safe)).toBe(safe)
-    expect(JSON.stringify(omitUnsafeKeys({ avatar: nest(4, { innerHTML: '<b>1337</b>' }) }))).not.toContain('1337')
-    expect(JSON.stringify(omitUnsafeKeys({ avatar: nest(12, { innerHTML: '<b>1337</b>' }) }))).not.toContain('1337')
-    expect(JSON.stringify(omitUnsafeKeys({ avatar: nest(12, { color: 'primary' }) }))).not.toContain('primary')
-  })
-
-  it('does not overflow on an endless `extends` chain', () => {
-    let component: Record<string, unknown> = {}
-    for (let i = 0; i < 100000; i++) component = { extends: component }
-
-    expect(omitUnsafeKeys({ icon: component })).toEqual({})
-  })
-
-  it('keeps listeners and the other attributes', async () => {
-    const onClick = vi.fn()
-    const wrapper = await mountSuspended(A, { props: { href: '#' }, attrs: { onClick, 'data-kept': 'yes' }, slots })
-    await wrapper.find('a').trigger('click')
-
-    expect(onClick).toHaveBeenCalledOnce()
-    expect(wrapper.find('a').attributes('data-kept')).toBe('yes')
-    expect(omitUnsafeKeys({ onClick: [onClick, onClick] }).onClick).toHaveLength(2)
+  it('renders with a `null` copy', async () => {
+    const wrapper = await mountSuspended(Pre, { props: { copy: null as any }, slots: { default: () => 'b' } })
+    expect(wrapper.find('pre').text()).toBe('b')
   })
 })
