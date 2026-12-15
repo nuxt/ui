@@ -181,3 +181,22 @@ describe('Pre `copy` from markdown', () => {
     expect(wrapper.find('pre').text()).toBe('b')
   })
 })
+
+// `avatar` is spread on the avatar, and the keys it doesn't know end up as attributes on the image
+describe('Badge `avatar` from markdown', () => {
+  it('only passes the props of the avatar', async () => {
+    const wrapper = await mountSuspended(Badge, { attrs: { color: 'neutral', avatar: { 'src': 'a.png', 'alt': 'A', 'onerror': 'alert(1)', '^onerror': ['alert(1)'], 'innerHTML': '<b>1337</b>', 'chip': { onclick: 'alert(1)' } } }, slots: { default: () => 'b' } })
+    const img = wrapper.find('img[src="a.png"]')
+
+    expect(img.attributes('alt')).toBe('A')
+    expect(wrapper.classes()).toContain('ring-accented')
+    expect(wrapper.text()).toBe('b')
+    expect(wrapper.html()).not.toMatch(/1337|\son\w+=/i)
+  })
+
+  it.each([['an array', [{ onerror: 'alert(1)' }]], ['a string', 'a.png']])('ignores %s', async (_, avatar) => {
+    const wrapper = await mountSuspended(Badge, { attrs: { avatar }, slots: { default: () => 'b' } })
+    expect(wrapper.html()).not.toMatch(/<img|\son\w+=/i)
+    expect(wrapper.text()).toBe('b')
+  })
+})

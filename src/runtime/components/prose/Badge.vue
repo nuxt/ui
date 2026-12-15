@@ -23,6 +23,8 @@ import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import UBadge from '../Badge.vue'
 
+defineOptions({ inheritAttrs: false })
+
 const _props = defineProps<ProseBadgeProps>()
 
 defineSlots<ProseBadgeSlots>()
@@ -33,10 +35,19 @@ const appConfig = useAppConfig() as ProseBadge['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.badge || {}) }))
+
+// Only the props of the avatar: `avatar` can be bound from markdown, and the keys
+// the avatar doesn't know would end up as attributes on its image
+const avatarKeys = ['src', 'alt', 'icon', 'text', 'size', 'color', 'class', 'ui']
+function withAvatar({ avatar, ...attrs }: Record<string, unknown>) {
+  if (!avatar || typeof avatar !== 'object' || Array.isArray(avatar)) return attrs
+
+  return { ...attrs, avatar: Object.fromEntries(Object.entries(avatar).filter(([key]) => avatarKeys.includes(key))) }
+}
 </script>
 
 <template>
-  <UBadge color="primary" variant="subtle" :class="ui({ class: [props.ui?.base, props.class] })">
+  <UBadge color="primary" variant="subtle" v-bind="withAvatar($attrs)" :class="ui({ class: [props.ui?.base, props.class] })">
     <slot mdc-unwrap="p" />
   </UBadge>
 </template>
