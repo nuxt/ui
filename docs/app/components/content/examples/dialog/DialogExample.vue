@@ -74,7 +74,7 @@ function onSubmit() {
           </div>
         </div>
 
-        <UInput :model-value="link" readonly icon="i-lucide-link" class="w-full" :ui="{ trailing: 'pe-1' }">
+        <UInput :model-value="link" read-only icon="i-lucide-link" class="w-full" :ui="{ trailing: 'pe-1' }">
           <template #trailing>
             <UButton label="Copy" color="neutral" variant="ghost" size="sm" @click="onCopy" />
           </template>

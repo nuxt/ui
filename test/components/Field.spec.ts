@@ -6,6 +6,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import type { FieldProps } from '../../src/runtime/components/Field.vue'
 import theme from '#build/ui/field'
+import { renderForm } from '../utils/form'
 import {
   UInput,
   URadioGroup,
@@ -172,5 +173,29 @@ describe('Field', () => {
       expect(root.querySelector('[data-slot="field-help"]')).toBeNull()
       expect(root.querySelectorAll('[data-slot="field-description"]')).toHaveLength(1)
     })
+  })
+
+  test('hides an error from the form with error false', async () => {
+    const wrapper = await renderForm({
+      props: {
+        async validate() {
+          return [{ name: 'value', message: 'Form error' }, { name: 'other', message: 'Other error' }]
+        }
+      },
+      slotTemplate: `
+        <UField name="value" :error="false">
+          <UInput v-model="state.value" />
+        </UField>
+        <UField name="other">
+          <UInput v-model="state.other" />
+        </UField>
+      `
+    })
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(wrapper.text()).not.toContain('Form error')
+    expect(wrapper.text()).toContain('Other error')
+    expect(wrapper.findAll('[aria-invalid="true"]')).toHaveLength(1)
   })
 })

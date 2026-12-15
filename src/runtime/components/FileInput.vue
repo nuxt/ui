@@ -138,7 +138,7 @@ export interface FileInputSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, onScopeDispose, ref, toRef, useTemplateRef, watch } from 'vue'
+import { computed, onScopeDispose, ref, toRef, useId, useTemplateRef, watch } from 'vue'
 import { FileInput as FileInputRoot, FileInputDropzone, FileInputItem as FileInputItemPart, FileInputItemRemove, FileInputList, FileInputTrigger, createFileInputController, formatFileSize } from '@ui-sdk/vue/file-input'
 import { createReusableTemplate } from '@vueuse/core'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -199,6 +199,10 @@ const size = computed(() => formFieldSize.value ?? props.size)
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 // eslint-disable-next-line vue/no-dupe-keys
 const variant = computed(() => props.multiple ? 'area' : props.variant)
+
+// The trigger is named by the label: the visible one when the label slot renders it, a hidden copy otherwise
+const labelId = useId()
+const labelledBy = computed(() => !!slots.label && variant.value !== 'button' ? labelId : undefined)
 // eslint-disable-next-line vue/no-dupe-keys
 const layout = computed(() => props.variant === 'button' && !props.multiple ? 'grid' : props.layout)
 // eslint-disable-next-line vue/no-dupe-keys
@@ -375,7 +379,7 @@ defineExpose({
   <FileInputRoot
     ref="rootRef"
     v-slot="{ state }"
-    v-bind="rootProps"
+    v-bind="{ ...rootProps, ...(props.interactive ? {} : $attrs) }"
     :value="props.modelValue"
     :default-value="props.defaultValue"
     :name="name"
@@ -387,8 +391,10 @@ defineExpose({
   >
     <slot :open="open" :remove-file="removeFile" :state="state" :ui="ui">
       <component :is="props.dropzone ? FileInputDropzone : 'div'" data-slot="file-input-dropzone" :class="ui.dropzone({ class: props.ui?.dropzone })">
-        <FileInputTrigger v-if="props.interactive" :id="props.id" v-bind="$attrs">
-          <span v-if="props.label" class="sr-only">{{ props.label }}</span>
+        <FileInputTrigger v-if="props.interactive" :id="props.id" :aria-labelledby="labelledBy" v-bind="$attrs">
+          <span v-if="!labelledBy && (props.label || !!slots.label)" class="sr-only">
+            <slot name="label">{{ props.label }}</slot>
+          </span>
         </FileInputTrigger>
 
         <ReuseFilesTemplate v-if="position === 'inside'" />
@@ -402,7 +408,7 @@ defineExpose({
           </slot>
 
           <template v-if="variant !== 'button'">
-            <div v-if="props.label || !!slots.label" data-slot="file-input-label" :class="ui.label({ class: props.ui?.label })">
+            <div v-if="props.label || !!slots.label" :id="labelledBy" data-slot="file-input-label" :class="ui.label({ class: props.ui?.label })">
               <slot name="label">
                 {{ props.label }}
               </slot>

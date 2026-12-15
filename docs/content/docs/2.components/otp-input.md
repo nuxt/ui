@@ -54,7 +54,7 @@ props:
 
 ### Pattern
 
-Use the `pattern` prop to set which characters the OtpInput accepts: `digits`, `letters`, `alphanumeric`, or a regular expression each character must match, like `/[A-F0-9]/i`. Anything else typed or pasted is ignored. By default, it accepts any character.
+Use the `pattern` prop to set which characters the OtpInput accepts: `digits`, `letters`, `alphanumeric`, or a regular expression each character must match, like `/[A-F0-9]/i`. Anything else typed or pasted is ignored. Defaults to `digits`.
 
 ::component-code
 ---
@@ -69,7 +69,7 @@ props:
 ::
 
 ::tip
-Set `input-mode` to `numeric` to show a number pad on touch screens, and `auto-complete` to `one-time-code` to let phones offer a code from a message.
+`input-mode` follows the `pattern`, so digits show a number pad on touch screens, and `auto-complete` defaults to `one-time-code`, so phones offer a code from a message. Set them to change that.
 ::
 
 ### Mask

@@ -168,5 +168,30 @@ describe('Switch', () => {
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
     })
+
+    test('keeps the error and description of a UField around it with a label of its own', async () => {
+      const wrapper = await renderForm({
+        props: {
+          validateOnInputDelay: 0,
+          async validate() {
+            return [{ name: 'value', message: 'Error message' }]
+          }
+        },
+        slotTemplate: `
+        <UField name="value" label="Terms" description="Outer description">
+          <USwitch v-model="state.value" label="Own label" />
+        </UField>
+        `
+      })
+      await wrapper.find('form').trigger('submit')
+      await flushPromises()
+
+      const button = wrapper.find('[data-slot="switch"]')
+      const labels = wrapper.findAll('label[data-slot="field-label"]')
+      expect(labels.map(label => label.attributes('for'))).toEqual([button.attributes('id'), button.attributes('id')])
+      expect(button.attributes('aria-invalid')).toBe('true')
+      const described = button.attributes('aria-describedby')!.split(' ').map(id => wrapper.find(`[id="${id}"]`).text())
+      expect(described).toEqual(['Outer description', 'Error message'])
+    })
   })
 })

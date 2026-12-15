@@ -89,7 +89,7 @@ export interface NumberInputSlots {
 </script>
 
 <script setup lang="ts" generic="T extends NumberInputValue = NumberInputValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>">
-import { onMounted, onScopeDispose, computed, useTemplateRef, toRef } from 'vue'
+import { onMounted, onScopeDispose, computed, useTemplateRef, toRef, getCurrentInstance } from 'vue'
 import { NumberInput as NumberInputRoot, NumberInputGroup, NumberInputControl, NumberInputDecrement, NumberInputIncrement, createNumberInputController } from '@ui-sdk/vue/number-input'
 import { createReusableTemplate } from '@vueuse/core'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -172,6 +172,10 @@ const [DefineStep, ReuseStep] = createReusableTemplate<{ name: Step }>({ props: 
 
 const inputRef = useTemplateRef<{ $el: HTMLInputElement }>('inputRef')
 
+// With `v-model.optional`, `undefined` is the empty value, not a switch to uncontrolled
+const vnodeProps = getCurrentInstance()?.vnode.props
+const value = computed(() => props.modelModifiers?.optional && vnodeProps && 'modelValue' in vnodeProps ? (props.modelValue ?? null) : props.modelValue)
+
 function onValueChange(value: NumberInputValue, details: ChangeDetails<NumberInputValueChangeReason>) {
   emits('valueChange', value, details)
   if (details.canceled) {
@@ -231,7 +235,7 @@ defineExpose({
   <DefineStep v-slot="{ name: step }">
     <component :is="steps[step].part" v-if="!!steps[step].button" :disabled="steps[step].disabled || (typeof steps[step].button === 'object' && steps[step].button.disabled) || undefined">
       <template #render="{ props: part, state }">
-        <component :is="hasElement(slots[step]({ atBound: state.atBound, disabled: state.disabled })) ? Slot : 'button'" v-if="slots[step]" v-bind="part" :class="ui[step]({ class: props.ui?.[step] })">
+        <component :is="hasElement(slots[step]({ atBound: state.atBound, disabled: state.disabled })) ? Slot : 'button'" v-if="slots[step]" :aria-label="steps[step].label" v-bind="part" :class="ui[step]({ class: props.ui?.[step] })">
           <slot :name="step" :at-bound="state.atBound" :disabled="state.disabled" />
         </component>
         <UButton
@@ -250,7 +254,7 @@ defineExpose({
 
   <NumberInputRoot
     v-bind="rootProps"
-    :value="props.modelValue"
+    :value="value"
     :default-value="props.defaultValue"
     :locale="props.locale ?? code"
     :name="name"

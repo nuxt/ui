@@ -137,7 +137,7 @@ function send() {
 
         <template #content="{ close }">
           <div class="flex gap-2 p-4">
-            <UInput model-value="acme.app/d/q3-roadmap" readonly />
+            <UInput model-value="acme.app/d/q3-roadmap" read-only />
             <UButton label="Copy" @click="close" />
           </div>
         </template>

@@ -56,7 +56,7 @@ const input = useTemplateRef<{ inputRef: HTMLInputElement }>('input')
       <UButton label="Share" color="neutral" variant="outline" />
       <template #content="{ close }">
         <div class="flex gap-2 p-4">
-          <UInput model-value="acme.app/d/q3-roadmap" readonly class="flex-1" />
+          <UInput model-value="acme.app/d/q3-roadmap" read-only class="flex-1" />
           <UButton label="Copy" @click="close" />
         </div>
       </template>

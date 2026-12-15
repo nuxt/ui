@@ -47,7 +47,7 @@ const link = 'https://app.nuxt.com/invite/x8f2k'
         :model-value="link"
         variant="subtle"
         color="neutral"
-        readonly
+        read-only
         aria-label="Invite link"
         class="w-full"
       >

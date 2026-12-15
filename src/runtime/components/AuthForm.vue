@@ -179,7 +179,7 @@ function pickFieldProps(field: F) {
 }
 
 function omitFieldProps(field: F) {
-  const fields = ['errorPattern', 'help', 'error', 'hint', 'size', 'eagerValidation', 'validateOnInputDelay'] as (keyof F)[]
+  const fields = ['errorPattern', 'help', 'error', 'hint', 'size', 'eagerValidation', 'validateOnInputDelay', 'defaultValue'] as (keyof F)[]
 
   // Prevent binding `type` on other fields than Input
   if (field.type === 'checkbox' || field.type === 'select' || field.type === 'otp' || field.type === 'password') {

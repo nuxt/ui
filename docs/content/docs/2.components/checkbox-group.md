@@ -17,7 +17,7 @@ links:
 
 ## Usage
 
-Use the `v-model` directive to control the value of the CheckboxGroup or the `default-value` prop to set the initial value when you do not need to control its state. The value is an array of strings, in the order the items were checked.
+Use the `v-model` directive to control the value of the CheckboxGroup or the `default-value` prop to set the initial value when you do not need to control its state. The value is an array of strings, in the order of the items.
 
 ::component-code
 ---

@@ -93,7 +93,7 @@ props:
 
 ### Submit Shortcut
 
-Use the `submit-shortcut` prop to submit with the keyboard: `enter`, with :kbd{value="shift"} :kbd{value="enter"} for a new line, or `mod+enter`. The `submit` event receives the text. Without a listener, the shortcut submits the form the Textarea is in.
+Use the `submit-shortcut` prop to submit with the keyboard: `enter`, with :kbd{value="shift"} :kbd{value="enter"} for a new line, or `mod+enter`. The `@submit` listener receives the text. Without a listener, the shortcut submits the form the Textarea is in.
 
 ::component-example
 ---
@@ -294,7 +294,14 @@ Use the `v-model` directive or the `model-value` prop to control the value. The 
 
 ### With a controller
 
-Every Textarea has a controller, exposed through a template ref, to change or focus it from other controls. `setValue()` sets the text as if the user typed it and `clear()` empties it. You can also pass your own `createInputController()` to the `controller` prop, to share it.
+Every Textarea has a controller, exposed through a template ref, to change or focus it from other controls. `setValue()` sets the text as if the user typed it and `clear()` empties it. You can also pass your own `createInputController()` to the `controller` prop, here to empty the Textarea once the form is sent.
+
+::component-example
+---
+collapse: true
+name: 'textarea-controller-example'
+---
+::
 
 ## Parts
 
@@ -336,7 +343,7 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `textareaRef`{lang="ts-type"} | `Ref<HTMLTextAreaElement \| null>`{lang="ts-type"} |
+| `textareaRef`{lang="ts-type"} | `Ref<HTMLTextAreaElement \| undefined>`{lang="ts-type"} |
 | `controller`{lang="ts-type"} | `InputController`{lang="ts-type"}, with `getValue()`, `setValue(value)`, `clear()` and `focus()` |
 
 ## Theme

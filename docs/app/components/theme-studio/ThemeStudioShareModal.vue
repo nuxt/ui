@@ -153,7 +153,7 @@ watch(open, async (isOpen) => {
         <div class="flex items-center gap-2">
           <UInput
             :model-value="link"
-            readonly
+            read-only
             class="flex-1 min-w-0"
             :ui="{ root: 'font-mono text-xs py-2' }"
             aria-label="Link to this theme"

@@ -486,7 +486,7 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `inputRef`{lang="ts-type"} | `Ref<HTMLInputElement \| null>`{lang="ts-type"} |
+| `inputRef`{lang="ts-type"} | `Ref<HTMLInputElement \| undefined>`{lang="ts-type"} |
 | `controller`{lang="ts-type"} | `InputController`{lang="ts-type"}, with `getValue()`, `setValue(value)`, `clear()` and `focus()` |
 
 ## Theme

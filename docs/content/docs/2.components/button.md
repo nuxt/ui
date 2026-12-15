@@ -405,23 +405,24 @@ The slots receive the `state` of the Button: `disabled`, `pending` and `error`. 
 
 :component-example{name="button-source-example"}
 
-If the handler changes another component after an `await`, wrap that change in `withSource` to keep the original source. Otherwise the later change is reported as `programmatic`.
+If the handler changes another component after an `await`, wrap that change in `withSource` so a press by an agent stays the agent's. Otherwise the later change is reported as `programmatic`. Here `save()` is your request and `status` is the [controller](/docs/components/input#with-a-controller) of an Input:
 
 ```vue
 <script setup lang="ts">
 import type { ButtonProps } from '@nuxt/ui'
 import { withSource } from '@nuxt/ui/utils'
 
-const status = ref('')
+const status = createInputController()
 
 const onClick: ButtonProps['onClick'] = async (event, { source }) => {
   await save()
 
-  withSource(source, () => status.value = 'Saved')
+  withSource(source, () => status.setValue('Saved'))
 }
 </script>
 
 <template>
+  <UInput :controller="status" aria-label="Status" />
   <UButton label="Save" @click="onClick" />
 </template>
 ```

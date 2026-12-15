@@ -135,11 +135,13 @@ describe('CheckboxGroup', () => {
       expect(wrapper.emitted('change')).toMatchObject([[{ type: 'change' }]])
     })
 
-    test('appends in the order the items are checked', async () => {
-      const wrapper = mount(CheckboxGroup, { props: { items: ['a', 'b', 'c'], modelValue: ['c'] } })
+    test('keeps the value in the order of the items', async () => {
+      const wrapper = mount(CheckboxGroup, { props: { items: ['a', 'b', 'c'], modelValue: ['c'] }, attachTo: document.body })
+      await flushPromises()
       await wrapper.findAll('[data-slot="checkbox"]')[0]!.trigger('click')
 
-      expect(wrapper.emitted('update:modelValue')).toEqual([[['c', 'a']]])
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['a', 'c']]])
+      wrapper.unmount()
     })
 
     test('a disabled item does not change', async () => {

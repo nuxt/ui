@@ -48,7 +48,7 @@ Drag the thumbs, or focus them and use the arrow keys. The area is one slider fo
 
 ### Format
 
-Use the `format` prop to set how the value is written: `hex`, or a CSS color space like `srgb`, `hsl`, `hwb`, `lab`, `lch`, `oklab`, `oklch` or `display-p3`. Defaults to `hex`.
+Use the `format` prop to set how the value is written: `hex`, or a CSS color space like `srgb`, `hsl`, `hwb`, `lab`, `lch`, `oklab`, `oklch` or `display-p3`. Defaults to `hex` in the `hsv` space, and to the space itself in the others.
 
 ::component-code
 ---

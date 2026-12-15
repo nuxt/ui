@@ -92,8 +92,18 @@ const emits = defineEmits<CheckboxEmits>()
 const props = useComponentProps<CheckboxProps>('checkbox', _props, theme)
 
 // Inside a UField and without a label or a description of its own, the UField labels and describes it
-const inField = !!useFieldControl()
-const ownField = computed(() => !inField || !!(props.label || slots.label || props.description || slots.description))
+const fieldControl = useFieldControl()
+const ownField = computed(() => !fieldControl || !!(props.label || slots.label || props.description || slots.description))
+
+// With a label of its own inside a UField, the control keeps the UField's id, description, error and invalid state
+const outerField = computed<{ id?: string, attrs: Record<string, any> }>(() => {
+  if (!fieldControl || !ownField.value) {
+    return { attrs: {} }
+  }
+
+  const { id, 'aria-describedby': describedBy, 'aria-invalid': invalid } = fieldControl.props({}) as Record<string, any>
+  return { id, attrs: { 'aria-describedby': describedBy, 'aria-invalid': invalid } }
+})
 
 const appConfig = useThemeConfig() as Checkbox['AppConfig']
 const overrides = useComponentOverrides((ui: Checkbox['AppConfig']['ui']) => ui.checkbox)
@@ -166,8 +176,8 @@ defineExpose({
 
     <div data-slot="checkbox-container" :class="ui.container({ class: props.ui?.container })">
       <CheckboxRoot
-        :id="props.id"
-        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base') }"
+        :id="props.id ?? outerField.id"
+        v-bind="{ ...outerField.attrs, ...rootProps, ...getFormControlAttrs($attrs, 'base') }"
         :checked="props.modelValue"
         :name="name"
         :disabled="disabled"

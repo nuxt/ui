@@ -250,7 +250,7 @@ Use the `v-model` directive or the `model-value` prop to control the value. The 
 
 ### In a form
 
-Use the `name` prop to submit the value with a form, as one hidden input per thumb. A form reset restores the default value.
+Use the `name` prop to submit the value with a form: the number, or a range as `200/800`. A form reset restores the default value.
 
 :component-example{name="slider-form-example"}
 

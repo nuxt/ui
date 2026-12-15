@@ -101,12 +101,12 @@ props:
 
 ### Error reporting
 
-Errors are matched to the corresponding [Field](/docs/components/field) using its `name` prop. An error on the `email` field is shown by `<Field name="email">`{lang="vue"}.
+Errors are matched to the corresponding [Field](/docs/components/field) using its `name` prop. An error on the `email` field is shown by `<UField name="email">`{lang="vue"}.
 
-Nested fields are matched using dot notation. A schema like `{ user: z.object({ email: z.string() }) }`{lang="ts"} will be applied to `<Field name="user.email">`{lang="vue"}.
+Nested fields are matched using dot notation. A schema like `{ user: z.object({ email: z.string() }) }`{lang="ts"} will be applied to `<UField name="user.email">`{lang="vue"}.
 
 ::warning
-Errors on array items include the index in their name (e.g. `tags.0`, `tags.1`) and won't match `<Field name="tags">`{lang="vue"} by `name` alone. Use the `error-pattern` prop with a regular expression like `/^tags\..+/`{lang="ts"} to capture them. This is especially useful for components like a [Combobox](/docs/components/combobox) with `multiple`.
+Errors on array items include the index in their name (e.g. `tags.0`, `tags.1`) and won't match `<UField name="tags">`{lang="vue"} by `name` alone. Use the `error-pattern` prop with a regular expression like `/^tags\..+/`{lang="ts"} to capture them. This is especially useful for components like a [Combobox](/docs/components/combobox) with `multiple`.
 ::
 
 ::component-example

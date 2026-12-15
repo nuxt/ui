@@ -188,6 +188,24 @@ describe('NumberInput', () => {
       expect(wrapper.emitted('update:modelValue')).toEqual([[undefined]])
     })
 
+    test('stays controlled when a .optional model goes back to undefined', async () => {
+      const state = reactive<{ value?: number }>({ value: 5 })
+      const wrapper = await mountSuspended({
+        components: { NumberInput },
+        setup: () => ({ state }),
+        template: '<NumberInput v-model.optional="state.value" />'
+      })
+      const input = () => wrapper.find('[data-slot="number-input-control"]').element as HTMLInputElement
+
+      state.value = undefined
+      await flushPromises()
+      expect(input().value).toBe('')
+
+      state.value = 8
+      await flushPromises()
+      expect(input().value).toBe('8')
+    })
+
     test('blur event', async () => {
       const wrapper = await mountSuspended(NumberInput)
       await control(wrapper).trigger('blur')

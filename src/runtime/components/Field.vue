@@ -92,7 +92,7 @@ useFieldParts(ui, () => props.ui)
 const formErrors = inject<Ref<FormError[]> | null>(formErrorsInjectionKey, null)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const error = computed(() => props.error || formErrors?.value?.find(error => error.name === props.name || (props.errorPattern && error.name?.match(props.errorPattern)))?.message)
+const error = computed(() => props.error === false ? undefined : props.error || formErrors?.value?.find(error => error.name === props.name || (props.errorPattern && error.name?.match(props.errorPattern)))?.message)
 
 const message = computed(() => typeof error.value === 'string' && error.value ? error.value : undefined)
 
@@ -167,7 +167,7 @@ provide(formFieldInjectionKey, computed(() => ({
           </FieldLabel>
           <FieldDescription v-if="props.hint || !!slots.hint" unstyled>
             <template #render="{ props: part }">
-              <span data-slot="field-hint" v-bind="part" :class="ui.hint({ class: props.ui?.hint })">
+              <span v-bind="part" data-slot="field-hint" :class="ui.hint({ class: props.ui?.hint })">
                 <slot name="hint" :hint="props.hint" :state="state">
                   {{ props.hint }}
                 </slot>
@@ -194,7 +194,7 @@ provide(formFieldInjectionKey, computed(() => ({
 
         <FieldDescription v-if="(props.help || !!slots.help) && !state.invalid" unstyled>
           <template #render="{ props: part }">
-            <div data-slot="field-help" v-bind="part" :class="ui.help({ class: props.ui?.help })">
+            <div v-bind="part" data-slot="field-help" :class="ui.help({ class: props.ui?.help })">
               <slot name="help" :help="props.help" :state="state">
                 {{ props.help }}
               </slot>

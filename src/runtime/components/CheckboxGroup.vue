@@ -54,7 +54,7 @@ export interface CheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupI
   as?: any
   legend?: string
   items?: T[]
-  /** The checked items' values, in the order they were checked. Can be bound with `v-model`. */
+  /** The checked items' values, in the order of the items. Can be bound with `v-model`. */
   modelValue?: string[]
   /** The values checked at first, when uncontrolled. A form reset returns to them. */
   defaultValue?: string[]

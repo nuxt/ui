@@ -67,6 +67,9 @@ export const FieldGroup: FieldSetParts['group'] = fieldSetParts.group
 /** Gives the parts of a FieldSet below the calling component the classes of the Field theme, for a component of your own around them. */
 export const useFieldSetParts: FieldSetParts['use'] = fieldSetParts.use
 
+/** Joins a control of your own to the Field around it: its id, label, descriptions and validity. */
+export { useFieldControl } from '@ui-sdk/vue/field'
+
 /** UI SDK's parts as they are, without a class, for full control. */
 export const unstyled: {
   Root: typeof Root

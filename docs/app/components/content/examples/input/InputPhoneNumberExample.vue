@@ -50,6 +50,7 @@ watch(countryCode, () => {
         trailingIcon: 'size-4'
       }"
       trailing-icon="i-lucide-chevrons-up-down"
+      aria-label="Country code"
       @update:open="onOpen"
     >
       <span class="size-(--ui-control-icon-size) flex items-center text-lg">
@@ -72,6 +73,7 @@ watch(countryCode, () => {
       v-maska="mask"
       :placeholder="mask.replaceAll('#', '_')"
       :ui="{ leading: 'text-muted' }"
+      aria-label="Phone number"
     >
       <template #leading>
         {{ dialCode }}

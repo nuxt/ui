@@ -112,7 +112,7 @@ props:
 
 ### Variant
 
-Use the `variant` prop to change the variant of the Switch. With `card`, a press anywhere on the card toggles it.
+Use the `variant` prop to change the variant of the Switch. With `card` and a `label`, a press anywhere on the card toggles it.
 
 ::component-code
 ---
@@ -184,6 +184,16 @@ Call `details.cancel()` in the `checked-change` event to keep the current state 
 ---
 collapse: true
 name: 'switch-save-example'
+---
+::
+
+### Within a Field
+
+You can use the Switch within a [Field](/docs/components/field) component. Without a `label` of its own, the Field labels and describes the Switch. With one, the Switch keeps its label and the Field adds its description and error to it.
+
+::component-example
+---
+name: 'switch-field-example'
 ---
 ::
 

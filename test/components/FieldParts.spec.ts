@@ -5,7 +5,7 @@ import type { Component } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import UField from '../../src/runtime/components/Field.vue'
 import UInput from '../../src/runtime/components/Input.vue'
-import { Field, FieldLabel, FieldDescription, FieldError, FieldSet, FieldLegend, FieldGroup, unstyled } from '../../src/runtime/parts/field'
+import { Field, FieldLabel, FieldDescription, FieldError, FieldSet, FieldLegend, FieldGroup, unstyled, useFieldControl } from '../../src/runtime/parts/field'
 
 describe('Field parts', () => {
   // The description under the error, which `UField` renders above it
@@ -91,6 +91,23 @@ describe('Field parts', () => {
     const description = wrapper.find('fieldset > [data-slot="field-description"]')
     expect(description.classes()).toContain('text-muted')
     expect(wrapper.find('fieldset').attributes('aria-describedby')).toBe(description.attributes('id'))
+  })
+
+  it('exports useFieldControl to join a control of your own to a UField', async () => {
+    const Custom = defineComponent({
+      setup() {
+        const field = useFieldControl()
+        return () => h('input', field?.props({}))
+      }
+    })
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(UField, { label: 'Custom', description: 'Described' }, () => h(Custom))
+    }))
+    await nextTick()
+
+    const input = wrapper.find('input')
+    expect(wrapper.find('label').attributes('for')).toBe(input.attributes('id'))
+    expect(input.attributes('aria-describedby')).toBe(wrapper.find('[data-slot="field-description"]').attributes('id'))
   })
 
   it('exports the parts without a class too', async () => {

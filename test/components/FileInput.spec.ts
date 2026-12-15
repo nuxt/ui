@@ -185,10 +185,26 @@ describe('FileInput', () => {
     expect(wrapper.get('[data-slot="file-input-item-remove"]').attributes('aria-label')).toBe('Remove file.png')
   })
 
+  it('names the trigger with the label slot', async () => {
+    const wrapper = await mountSuspended(FileInput, { slots: { label: () => 'Slot label' } })
+    const trigger = wrapper.get('[data-slot="file-input-trigger"]')
+
+    expect(wrapper.get(`[id="${trigger.attributes('aria-labelledby')}"]`).text()).toBe('Slot label')
+
+    const button = await mountSuspended(FileInput, { props: { variant: 'button' }, slots: { label: () => 'Slot label' } })
+    expect(button.get('[data-slot="file-input-trigger"]').text()).toBe('Slot label')
+  })
+
   it('renders no trigger without interactive', async () => {
     const wrapper = await mountSuspended(FileInput, { props: { interactive: false } })
 
     expect(wrapper.find('[data-slot="file-input-trigger"]').exists()).toBe(false)
+  })
+
+  it('keeps its attributes without interactive', async () => {
+    const wrapper = await mountSuspended(FileInput, { props: { interactive: false }, attrs: { 'data-testid': 'upload' } })
+
+    expect(wrapper.find('[data-testid="upload"]').exists()).toBe(true)
   })
 
   it('opens the picker and removes files from the slots', async () => {

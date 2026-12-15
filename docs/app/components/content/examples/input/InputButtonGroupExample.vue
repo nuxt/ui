@@ -6,7 +6,7 @@ const domain = ref(domains[0])
 
 <template>
   <UButtonGroup>
-    <UInput v-model="value" placeholder="nuxt">
+    <UInput v-model="value" placeholder="nuxt" aria-label="Domain name">
       <template #leading>
         <p class="text-sm text-muted">
           https://
@@ -14,6 +14,6 @@ const domain = ref(domains[0])
       </template>
     </UInput>
 
-    <USelect v-model="domain" :items="domains" />
+    <USelect v-model="domain" :items="domains" aria-label="Extension" />
   </UButtonGroup>
 </template>

@@ -256,6 +256,16 @@ The `checked-change` event receives the new state and its `details`. Call `detai
 
 :component-example{name="checkbox-checked-change-example"}
 
+### Within a Field
+
+You can use the Checkbox within a [Field](/docs/components/field) component. Without a `label` of its own, the Field labels and describes the Checkbox. With one, the Checkbox keeps its label and the Field adds its description and error to it.
+
+::component-example
+---
+name: 'checkbox-field-example'
+---
+::
+
 ### Within a form
 
 Set `name` to include the Checkbox in a native form. A checked Checkbox submits its `value`, `on` by default, and an unchecked one submits nothing. Set `form` to the id of a form to join it from elsewhere on the page.

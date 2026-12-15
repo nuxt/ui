@@ -295,7 +295,7 @@ name: 'rating-parts-example'
 
 | Part | Renders |
 | ---- | ---- |
-| `Rating`{lang="ts-type"} | A `div` with the `radiogroup` role. Takes the variants of the theme, `ui` and `class`. It renders its default slot once per star. |
+| `Rating`{lang="ts-type"} | A `div` with the `radiogroup` role, or `img` when read-only. Takes the variants of the theme, `ui` and `class`. It renders its default slot once per star. |
 | `RatingItem`{lang="ts-type"} | A star, with the radios that pick its scores. Its slot gets the `index`, `fill`, `checked` and `highlighted` of the star. |
 | `RatingIndicator`{lang="ts-type"} | A `span` clipped to `--rating-fill`, for the part of the star the score covers. |
 | `RatingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon) for the filled star, inside the indicator. |

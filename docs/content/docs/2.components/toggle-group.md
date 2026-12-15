@@ -80,6 +80,7 @@ Use the `items` prop as an array of objects that accept the [Button](/docs/compo
 - `value?: string`{lang="ts-type"}
 - `label?: string`{lang="ts-type"}
 - `icon?: string`{lang="ts-type"}
+- `aria-label?: string`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `ui?: ButtonProps['ui']`{lang="ts-type"}

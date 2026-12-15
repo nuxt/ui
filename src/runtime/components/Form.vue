@@ -325,6 +325,10 @@ async function onSubmitWrapper(payload: Event) {
       ...event,
       errors: error.errors
     }
+
+    // Enable the fields again first, so a listener can focus the first one in error
+    loading.value = false
+    await nextTick()
     emits('error', errorEvent)
   } finally {
     loading.value = false

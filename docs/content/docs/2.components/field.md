@@ -234,7 +234,7 @@ slots:
 
 ### Native validation
 
-Outside a [Form](/docs/components/form), the Field shows the browser's validation of its control: `required`, `type="email"`, `pattern` and the other native constraints. The error appears after a submit attempt and updates as the value changes, and the first invalid control takes the focus.
+The Field shows the browser's validation of its control: `required`, `type="email"`, `pattern` and the other native constraints. The error appears after a submit attempt and updates as the value changes, and the first invalid control takes the focus. Inside a [Form](/docs/components/form), it runs before the Form's own validation.
 
 ::component-example
 ---
@@ -292,7 +292,7 @@ The module also exports `unstyled`, the same parts without a class.
 ::
 
 ::tip{to="https://ui-sdk.dev/docs/vue/components/field#custom-controls"}
-A control of your own joins the Field around it through UI SDK's `useFieldControl`.
+A control of your own joins the Field around it through `useFieldControl`, which `@nuxt/ui/field` exports from UI SDK.
 ::
 
 ## API
