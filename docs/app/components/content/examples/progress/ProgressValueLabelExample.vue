@@ -7,7 +7,14 @@ function getValueLabel(value: number, { max, formatted }: GaugeLabelDetails) {
 </script>
 
 <template>
-  <UProgress :value="3" :max="12" label="Import" status :get-value-label="getValueLabel" class="w-80">
+  <UProgress
+    :value="3"
+    :max="12"
+    label="Import"
+    status
+    :get-value-label="getValueLabel"
+    class="w-80"
+  >
     <template #value>
       3 / 12
     </template>

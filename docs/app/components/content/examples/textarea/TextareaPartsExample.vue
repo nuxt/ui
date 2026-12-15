@@ -9,7 +9,14 @@ const message = ref('')
     <Textarea v-model:value="message" placeholder="Write a message..." aria-label="Message" :rows="3" />
 
     <TextareaTrailing>
-      <UButton icon="i-lucide-send" color="neutral" variant="ghost" size="sm" aria-label="Send" :disabled="!message" />
+      <UButton
+        icon="i-lucide-send"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        aria-label="Send"
+        :disabled="!message"
+      />
     </TextareaTrailing>
   </TextareaGroup>
 </template>

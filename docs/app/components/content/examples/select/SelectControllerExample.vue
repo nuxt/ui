@@ -11,7 +11,14 @@ const items = ref(['Backlog', 'Todo', 'In Progress', 'Done'])
 
     <SelectTrigger :controller="controller">
       <template #render="{ props }">
-        <UButton label="Change status" aria-label="Change status" icon="i-lucide-list-filter" color="neutral" variant="outline" v-bind="props" />
+        <UButton
+          label="Change status"
+          aria-label="Change status"
+          icon="i-lucide-list-filter"
+          color="neutral"
+          variant="outline"
+          v-bind="props"
+        />
       </template>
     </SelectTrigger>
 

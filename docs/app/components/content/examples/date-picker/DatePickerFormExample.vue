@@ -16,7 +16,14 @@ function onSubmit(event: FormSubmitEvent<typeof state>) {
 <template>
   <UForm :state="state" class="flex flex-col gap-4 w-72" @submit="onSubmit">
     <UField label="Stay" name="stay" description="Pick your check-in and check-out dates.">
-      <UDatePicker v-model="state.stay" mode="range" start-name="check-in" end-name="check-out" required class="w-full" />
+      <UDatePicker
+        v-model="state.stay"
+        mode="range"
+        start-name="check-in"
+        end-name="check-out"
+        required
+        class="w-full"
+      />
     </UField>
 
     <UButton type="submit" label="Book" class="self-start" />
