@@ -4,10 +4,11 @@ import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/ui/prose/pre'
 import type { IconProps } from '../Icon.vue'
 import type { ButtonProps } from '../Button.vue'
-import type { LinkPropsKeys } from '../Link.vue'
 import type { ComponentConfig } from '../../types/tv'
 
 type ProsePre = ComponentConfig<typeof theme, AppConfig, 'pre', 'ui.prose'>
+
+type CopyKeys = 'label' | 'color' | 'activeColor' | 'variant' | 'activeVariant' | 'size' | 'square' | 'block' | 'icon' | 'leading' | 'leadingIcon' | 'trailing' | 'trailingIcon' | 'loading' | 'loadingIcon' | 'disabled' | 'active' | 'class' | 'ui'
 
 export interface ProsePreProps {
   icon?: IconProps['name']
@@ -22,7 +23,7 @@ export interface ProsePreProps {
    * `{ size: 'sm', color: 'neutral', variant: 'outline' }`{lang="ts-type"}
    * @defaultValue true
    */
-  copy?: boolean | Omit<ButtonProps, LinkPropsKeys>
+  copy?: boolean | Pick<ButtonProps, CopyKeys>
   class?: any
   ui?: ProsePre['slots']
 }
@@ -63,7 +64,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.pre || {}
 
 // Only the props that customize the button: `copy` can be bound from markdown, so links,
 // objects spread further down and anything that would fall through as an attribute stay out
-const copyKeys = ['label', 'color', 'activeColor', 'variant', 'activeVariant', 'size', 'square', 'block', 'icon', 'leading', 'leadingIcon', 'trailing', 'trailingIcon', 'loading', 'loadingIcon', 'disabled', 'active', 'class', 'ui']
+const copyKeys: string[] = ['label', 'color', 'activeColor', 'variant', 'activeVariant', 'size', 'square', 'block', 'icon', 'leading', 'leadingIcon', 'trailing', 'trailingIcon', 'loading', 'loadingIcon', 'disabled', 'active', 'class', 'ui'] satisfies CopyKeys[]
 const copyProps = computed(() => props.copy && typeof props.copy === 'object' ? Object.fromEntries(Object.entries(props.copy).filter(([key]) => copyKeys.includes(key))) : {})
 
 function copyCode() {
