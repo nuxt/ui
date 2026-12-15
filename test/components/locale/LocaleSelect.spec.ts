@@ -18,4 +18,15 @@ describe('LocaleSelect', () => {
 
     expect(wrapper.text()).toContain(flag)
   })
+  it('names the select after the language', async () => {
+    const wrapper = await mountSuspended(LocaleSelect, { props: { modelValue: 'en', locales: Object.values(locales) } })
+
+    expect(wrapper.find('[aria-haspopup="listbox"]').attributes('aria-label')).toBe('Language')
+  })
+
+  it('takes the name it is given', async () => {
+    const wrapper = await mountSuspended(LocaleSelect, { props: { modelValue: 'en', locales: Object.values(locales) }, attrs: { 'aria-label': 'Site language' } })
+
+    expect(wrapper.find('[aria-haspopup="listbox"]').attributes('aria-label')).toBe('Site language')
+  })
 })

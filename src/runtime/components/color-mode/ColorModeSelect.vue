@@ -48,7 +48,7 @@ const icon = computed(() => items.value.find(option => option.value === preferen
     <USelect
       v-model="preference"
       :icon="icon"
-      v-bind="{ ...(selectProps as any), ...$attrs }"
+      v-bind="{ 'aria-label': t('colorMode.label'), ...(selectProps as any), ...$attrs }"
       :items="items"
     />
 
@@ -56,7 +56,7 @@ const icon = computed(() => items.value.find(option => option.value === preferen
       <USelect
         :icon="items[0]?.icon"
         :model-value="items[0]?.value"
-        v-bind="{ ...(selectProps as any), ...$attrs }"
+        v-bind="{ 'aria-label': t('colorMode.label'), ...(selectProps as any), ...$attrs }"
         :items="items"
         disabled
       />

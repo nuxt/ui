@@ -73,7 +73,7 @@ const preference = computed({
   <UTabs
     v-if="!colorMode?.forced"
     v-model="preference"
-    v-bind="{ ...tabsProps, ...$attrs }"
+    v-bind="{ 'aria-label': t('colorMode.label'), ...tabsProps, ...$attrs }"
     :items="items"
     :ui="tabsUi"
     :panel="false"

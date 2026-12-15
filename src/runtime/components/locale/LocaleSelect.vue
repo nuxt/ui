@@ -11,11 +11,14 @@ export interface LocaleSelectProps extends Omit<SelectProps<SelectItemObject[]>,
 import { computed } from 'vue'
 import { useForwardAssignedProps } from '../../composables/useForwardProps'
 import { reactiveOmit } from '@vueuse/core'
+import { useLocale } from '../../composables/useLocale'
 import USelect from '../Select.vue'
 
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps<LocaleSelectProps>()
+
+const { t } = useLocale()
 
 const selectProps = useForwardAssignedProps(reactiveOmit(props, 'locales'))
 
@@ -89,7 +92,7 @@ function getEmojiFlag(locale: string): string {
 <template>
   <USelect
     :model-value="modelValue"
-    v-bind="{ ...selectProps, ...$attrs }"
+    v-bind="{ 'aria-label': t('localeSelect.label'), ...selectProps, ...$attrs }"
     :items="items"
     @update:model-value="value => value && (modelValue = value)"
   >

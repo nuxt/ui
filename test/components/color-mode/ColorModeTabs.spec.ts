@@ -13,6 +13,14 @@ describe('ColorModeTabs', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('names the list of tabs after the color mode', async () => {
+    const wrapper = await mountSuspended(ColorModeTabs)
+    expect(wrapper.find('[role="tablist"]').attributes('aria-label')).toBe('Color mode')
+
+    const named = await mountSuspended(ColorModeTabs, { attrs: { 'aria-label': 'Theme' } })
+    expect(named.find('[role="tablist"]').attributes('aria-label')).toBe('Theme')
+  })
+
   it('hides the labels visually unless the `ui` prop shows them', async () => {
     const hidden = await mountSuspended(ColorModeTabs)
     expect(hidden.find('[data-slot="tabs-label"]').classes()).toContain('sr-only')
