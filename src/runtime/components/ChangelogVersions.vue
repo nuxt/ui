@@ -11,7 +11,7 @@ type ChangelogVersions = ComponentConfig<typeof theme, AppConfig, 'changelogVers
 export interface ChangelogVersionsIndicator {
   /**
    * Track the nearest scroll container around the component instead of the page.
-   * Pass the container element or its ref.
+   * Only its presence matters, the element itself isn't read.
    */
   container?: HTMLElement | ComponentPublicInstance | null
 }

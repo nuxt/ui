@@ -214,7 +214,7 @@ props:
 
 ### With scroll container :badge{label="4.4+" class="align-text-top"}
 
-Pass an object with a `container` to the `indicator` prop to track the scroll of the container the component sits in. By default, the indicator tracks the scroll of the page.
+Pass an object with a `container` to the `indicator` prop to track the scroll of the nearest container the component sits in. Only its presence matters, the element itself isn't read. By default, the indicator tracks the scroll of the page.
 
 ```vue
 <script setup lang="ts">
