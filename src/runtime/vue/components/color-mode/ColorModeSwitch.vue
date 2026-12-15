@@ -40,7 +40,7 @@ const isDark = computed({
     :unchecked-icon="appConfig.ui.icons.light"
     v-bind="{
       ...switchProps,
-      'aria-label': isDark ? t('colorMode.switchToLight') : t('colorMode.switchToDark'),
+      'aria-label': t('colorMode.dark'),
       ...$attrs
     }"
   />
