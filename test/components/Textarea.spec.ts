@@ -257,7 +257,7 @@ describe('Textarea', () => {
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      ;(wrapper.findComponent(Textarea).vm as any).controller.setValue('valid')
+      ;(wrapper.findComponent(Textarea as any) as any).vm.controller.setValue('valid')
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })

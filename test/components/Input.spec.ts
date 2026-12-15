@@ -282,7 +282,7 @@ describe('Input', () => {
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      ;(wrapper.findComponent(Input).vm as any).controller.setValue('valid')
+      ;(wrapper.findComponent(Input as any) as any).vm.controller.setValue('valid')
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })
