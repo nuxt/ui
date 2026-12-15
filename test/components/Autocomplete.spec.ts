@@ -465,6 +465,26 @@ describe('Autocomplete', () => {
       wrapper.unmount()
     })
 
+    test('flips the icon of a mirror item', async () => {
+      const wrapper = mountOpen({ props: { items: [{ label: 'Start', value: 'start', icon: 'i-lucide-arrow-right', mirror: true }] } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="autocomplete-item-icon"]').attributes('data-mirror')).toBe('')
+      wrapper.unmount()
+    })
+
+    test('marks what matched in the label', async () => {
+      const wrapper = mountOpen()
+      await flushPromises()
+
+      await wrapper.find(input).setValue('do')
+      await flushPromises()
+
+      expect(wrapper.findAll('mark').map(mark => mark.text())).toEqual(['do', 'Do'])
+      expect(wrapper.find('[data-slot="autocomplete-item-text"]').attributes('data-matched')).toBe('')
+      wrapper.unmount()
+    })
+
     test('a function decides', async () => {
       const wrapper = mountOpen({ props: { filter: (item: { label: string }, query: string) => item.label.length === query.length } })
       await flushPromises()
@@ -585,6 +605,18 @@ describe('Autocomplete', () => {
       expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('clear-press')
       expect(value(wrapper)).toBe('')
       expect(wrapper.find('[data-slot="autocomplete-clear"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    it('runs a caller\'s `onClick` and still clears', async () => {
+      const onClick = vi.fn()
+      const wrapper = mount(Autocomplete, { attachTo: document.body, props: { items, defaultValue: 'Backlog', clear: { onClick } }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find('[data-slot="autocomplete-clear"]').trigger('click')
+      await flushPromises()
+
+      expect(onClick).toHaveBeenCalledTimes(1)
+      expect(wrapper.emitted('update:modelValue')).toEqual([['']])
       wrapper.unmount()
     })
   })

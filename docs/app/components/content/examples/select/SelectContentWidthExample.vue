@@ -25,6 +25,7 @@ function onOpen() {
   <USelect
     v-model="value"
     :items="users"
+    aria-label="User"
     placeholder="Select user"
     :ui="{ content: 'min-w-fit' }"
     class="w-48"

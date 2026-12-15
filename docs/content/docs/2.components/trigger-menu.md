@@ -64,9 +64,12 @@ Each trigger takes the following properties:
 
 - `char: string`{lang="ts-type"}: the text that opens the menu, like `'@'`, `'/'` or `'[['`.
 - `items?: TriggerMenuItem[] | (query, { signal }) => TriggerMenuItem[] | Promise<TriggerMenuItem[]>`{lang="ts-type"}: the suggestions, or a function that loads them.
-- `filter?: 'contains' | 'startsWith' | false | ((item, query) => boolean)`{lang="ts-type"}: how typing narrows the items. Defaults to `'contains'`{lang="ts-type"}.
+- `filter?: 'contains' | 'startsWith' | false | ((item, query) => boolean)`{lang="ts-type"}: how typing narrows the items. Defaults to `'contains'`{lang="ts-type"}. Loaded items aren't filtered.
+- `maxVisible?: number`{lang="ts-type"}: how many items show at most, after filtering.
 - `boundary?: 'start' | 'line' | 'word' | 'anywhere'`{lang="ts-type"}: where the trigger may start. Defaults to `'word'`{lang="ts-type"}.
 - `spaces?: boolean | number`{lang="ts-type"}: whether the query may contain spaces, or up to how many words.
+- `pattern?: RegExp`{lang="ts-type"}: the characters the query may contain.
+- `maxLength?: number`{lang="ts-type"}: the longest query before the match ends.
 - `insert?: (item, details) => string | TokenInsert`{lang="ts-type"}: what replaces the trigger and the query. Defaults to the trigger, the label and a space.
 - `type?: string`{lang="ts-type"}: the kind of token an editor inserts. Defaults to `'mention'`{lang="ts-type"}.
 
@@ -82,7 +85,7 @@ Use `items` as an array of strings, or of objects with the following properties:
 - [`chip?: ChipProps`{lang="ts-type"}](/docs/components/chip)
 - `keywords?: string[]`{lang="ts-type"}
 - `arguments?: TriggerArgument[]`{lang="ts-type"}
-- `after?: 'compose' | 'submit'`{lang="ts-type"}
+- `after?: 'compose' | 'continue' | 'submit'`{lang="ts-type"}: `'compose'` closes the menu, `'continue'` keeps it open for the same trigger, `'submit'` asks the editor to send. Defaults to `'compose'`{lang="ts-type"}.
 - `disabled?: boolean`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemWrapper?: ClassNameValue, itemLabel?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue }`{lang="ts-type"}
@@ -227,7 +230,7 @@ props:
 
 ### Load items as you type
 
-Pass a function as the `items` of a trigger to load them from the query. It gets an `AbortSignal` that aborts once the query changes. Set `filter` to `false` when the server already filters, and use the `#empty` slot to say what is loading or missing.
+Pass a function as the `items` of a trigger to load them from the query. It gets an `AbortSignal` that aborts once the query changes. Loaded items aren't filtered again, and the `#empty` slot says what is loading or missing.
 
 ::component-example
 ---

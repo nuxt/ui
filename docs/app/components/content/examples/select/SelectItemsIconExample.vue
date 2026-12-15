@@ -28,5 +28,5 @@ const value = ref('backlog')
 </script>
 
 <template>
-  <USelect v-model="value" :items="items" value-icon class="w-48" />
+  <USelect v-model="value" :items="items" aria-label="Status" value-icon class="w-48" />
 </template>

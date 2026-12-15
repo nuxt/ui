@@ -81,6 +81,7 @@ You can also pass an array of objects with the following properties:
 - [`keywords?: string[]`{lang="ts-type"}](#with-keywords)
 - `description?: string`{lang="ts-type"}
 - [`icon?: string`{lang="ts-type"}](#with-icon-in-items)
+- [`mirror?: boolean`{lang="ts-type"}](#with-icon-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
 - [`to?: string`{lang="ts-type"}](#with-links-in-items)
@@ -750,7 +751,7 @@ props:
 
 ### With icon in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items. The icon stays out of the name of the item, of the search and of the match marks.
+You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items. The icon stays out of the name of the item, of the search and of the match marks. Add `mirror` to an icon that points a way, like an arrow, to flip it in right-to-left text.
 
 ::component-example
 ---
@@ -816,13 +817,17 @@ name: 'autocomplete-rank-example'
 
 ### With highlighted matches
 
-Use the `segments` of the `#item-label` slot to render the part of each label that matched the input, each segment with its `text` and whether it is a `match`.
+The `#item-label` slot receives the label in `segments`, each marked when the input matched it.
 
 ::component-example
 ---
 collapse: true
 name: 'autocomplete-highlight-example'
 ---
+::
+
+::tip
+Without the slot, the matches are wrapped in a `<mark>` you can style from the `ui` prop, like `:ui="{ itemText: '[&_mark]:text-accent-default' }"`.
 ::
 
 ### With recent searches
@@ -884,7 +889,7 @@ Use the `dismissible` prop to refuse Escape, an outside press and a swipe, and `
 
 ### With a controller
 
-Pass a controller from UI SDK's `createAutocompleteController()` to the `controller` prop to open, close, read and set the Autocomplete from anywhere. `open()` resolves once the suggestions close, with the reason.
+Use the `createAutocompleteController` composable and the `controller` prop to open, close, read and set the Autocomplete from anywhere. `open()` resolves once the suggestions close, with the reason.
 
 ::component-example
 ---

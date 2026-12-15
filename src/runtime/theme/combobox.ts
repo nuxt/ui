@@ -59,7 +59,7 @@ export default defineTheme({
     itemLeadingChip: 'shrink-0',
     itemWrapper: 'flex-1 flex flex-col min-w-0',
     // The input's text is marked in a `<mark>`, which keeps the look of the text
-    itemText: 'truncate [&_mark]:bg-transparent [&_mark]:text-current',
+    itemText: 'truncate [&_mark]:bg-transparent [&_mark]:text-strong [&_mark]:font-medium',
     itemDescription: 'truncate text-muted',
     itemTrailing: 'ms-auto inline-flex gap-(--ui-control-gap) items-center',
     itemIndicator: 'shrink-0 inline-flex *:size-full',

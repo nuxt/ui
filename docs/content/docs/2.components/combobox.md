@@ -83,6 +83,7 @@ You can also pass an array of objects with the following properties:
 - [`keywords?: string[]`{lang="ts-type"}](#with-keywords)
 - `description?: string`{lang="ts-type"}
 - [`icon?: string`{lang="ts-type"}](#with-icon-in-items)
+- [`mirror?: boolean`{lang="ts-type"}](#with-icon-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
 - `disabled?: boolean`{lang="ts-type"}
@@ -284,6 +285,10 @@ name: 'combobox-select-all-example'
 
 ::tip
 Type to narrow the list, then choose the option: only the matching items are selected.
+::
+
+::note
+A [virtualized](#with-virtualization) list renders no select all option.
 ::
 
 ### Remove Icon
@@ -796,7 +801,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.check
 :::
 ::
 
-### Clear :badge{label="4.4+" class="align-text-top"}
+### Clear
 
 Use the `clear` prop to display a clear button in place of the trigger while there is a value or a text to clear. It empties both and keeps the focus in the input. You can pass any property from the [Button](/docs/components/button) component to customize it.
 
@@ -826,7 +831,7 @@ props:
 ---
 ::
 
-### Clear Icon :badge{label="4.4+" class="align-text-top"}
+### Clear Icon
 
 Use the `clear-icon` prop to customize the clear button [Icon](/docs/components/icon). Defaults to `i-lucide-x`.
 
@@ -1009,7 +1014,7 @@ props:
 
 ### With icon in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items. The icon stays out of the name of the item, of the search and of the match marks.
+You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items. The icon stays out of the name of the item, of the search and of the match marks. Add `mirror` to an icon that points a way, like an arrow, to flip it in right-to-left text.
 
 ::component-example
 ---
@@ -1068,13 +1073,17 @@ name: 'combobox-rank-example'
 
 ### With highlighted matches
 
-The text of an item is rendered with the part that matched the input in a `<mark>`, which keeps the look of the text by default. Style it with the `ui.itemText` slot, like `[&_mark]:font-semibold`, or use the `segments` of the `#item-label` slot to render the matches yourself.
+The `#item-label` slot receives the label in `segments`, each marked when the input matched it.
 
 ::component-example
 ---
 collapse: true
 name: 'combobox-highlight-example'
 ---
+::
+
+::tip
+Without the slot, the matches are wrapped in a `<mark>` you can style from the `ui` prop, like `:ui="{ itemText: '[&_mark]:text-accent-default' }"`.
 ::
 
 ### With recent items
@@ -1156,7 +1165,7 @@ Use the `dismissible` prop to refuse Escape, an outside press and a swipe, and `
 
 ### With a controller
 
-Pass a controller from UI SDK's `createComboboxController()` to the `controller` prop to open, close, read and set the Combobox from anywhere. `open()` resolves once the list closes, with the reason.
+Use the `createComboboxController` composable and the `controller` prop to open, close, read and set the Combobox from anywhere. `open()` resolves once the list closes, with the reason.
 
 ::component-example
 ---
@@ -1180,7 +1189,7 @@ name: 'combobox-form-example'
 Inside a [Form](/docs/components/form) and a [Field](/docs/components/field), the Combobox is validated like any other input.
 ::
 
-### With floating label :badge{label="4.12+" class="align-text-top"}
+### With floating label
 
 You can use the default slot with the `ui.input` slot to create a floating label.
 
@@ -1216,7 +1225,7 @@ name: 'combobox-filter-example'
 This example uses [`refDebounced`](https://vueuse.org/shared/refDebounced/#refdebounced) to debounce the API calls. Without the `#status` slot, the number of results is announced to screen readers once typing pauses. Use the `announcement` prop to change the words.
 ::
 
-### With load more :badge{label="4.4+" class="align-text-top"}
+### With load more
 
 The `@load-more` event runs when the highlight or scrolling reaches the last item, once for each set of items.
 
@@ -1231,7 +1240,7 @@ name: 'combobox-load-more-example'
 This example uses `useLazyFetch` with `immediate: false` so data is only loaded when the list opens.
 ::
 
-### With virtualization :badge{label="4.1+" class="align-text-top"}
+### With virtualization
 
 Use the `virtualize` prop to render only the rows in view, for large lists, as a boolean or an object with options like `{ rowSize: 32, overscan: 4 }`. Typing still filters every item, and the keyboard moves through all of them.
 

@@ -109,6 +109,8 @@ slots:
 ::
 
 ::note
+The Menu renders no element of its own. The `class` prop and every other attribute land on the trigger, on the [right click area](#context-menu) when there is no trigger, or on the content when there is neither.
+
 The Menu renders in place, next to its trigger, and shows in the browser's top layer. There is no portal: a press inside the menu bubbles to the elements around the trigger, so keep a Menu out of clickable cards and links, or stop the event there.
 ::
 
@@ -268,7 +270,7 @@ slots:
 
 Use `type: 'submenu'` with a `label` and `items` to add another level, as deep as needed. Hover or press the arrow key toward a submenu to open it. The pointer can travel diagonally into the submenu without choosing an item it passes over, and :kbd{value="Escape"} closes only the submenu.
 
-A submenu takes `open`, `defaultOpen`, `onOpenChange` and `onOpenChangeComplete` to control it, `disabled`, `loop`, and `content` to position it against its row.
+A submenu takes `open`, `defaultOpen`, `onOpenChange`, `onOpenChangeComplete` and `controller` to control it, `disabled`, `delay`, `loop`, `debug`, and `content` to position it against its row.
 
 ::component-code
 ---
@@ -593,6 +595,10 @@ slots:
 ---
 
 :u-button{label="Open" icon="i-lucide-menu" color="neutral" variant="outline"}
+::
+
+::note
+A sheet has nothing to point at, so the arrow isn't rendered in one. A [context menu](#context-menu) opens with its corner at the pointer, so leave the arrow out of it.
 ::
 
 ### Size
@@ -1087,7 +1093,7 @@ The parts of the Menu carry state attributes to style them from the `ui` prop:
 
 | Part | Attributes |
 | --- | --- |
-| `content` | `data-open`, `data-closed`, `data-starting-style`, `data-ending-style`, `data-side`, `data-align`, `data-presentation`, `data-nested` on a submenu, `data-has-icons` |
+| `content` | `data-open`, `data-closed`, `data-starting-style`, `data-ending-style`, `data-side`, `data-align`, `data-presentation`, `data-nested` on a submenu, `data-has-icons`, `data-modality` |
 | `item` | `data-highlighted`, `data-disabled`, `data-pending`, `data-destructive`, `data-has-icon`, `data-checked` and `data-unchecked` on checkbox and radio items, `data-open` on the row of an open submenu |
 | `itemIndicator` | `data-checked`, `data-unchecked` |
 | `itemIcon` | `data-mirror` |

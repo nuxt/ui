@@ -29,7 +29,7 @@ const value = ref('bug')
 </script>
 
 <template>
-  <USelect v-model="value" :items="items" class="w-48">
+  <USelect v-model="value" :items="items" aria-label="Label" class="w-48">
     <template #leading="{ item, ui }">
       <UChip
         v-if="item"

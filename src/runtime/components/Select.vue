@@ -258,7 +258,7 @@ export interface SelectSlots<T extends readonly SelectItem<any>[] = SelectItem<a
 </script>
 
 <script setup lang="ts" generic="T extends readonly SelectItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
-import { computed, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
+import { computed, mergeProps, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import { Select as SelectRoot, SelectTrigger, SelectValue, SelectValueIcon, SelectClear, SelectContent, SelectInput, SelectEmpty, SelectList, SelectStatus, SelectSelectAll, SelectGroup as SelectGroupPart, SelectGroupLabel, SelectSeparator as SelectSeparatorPart, SelectItem as SelectItemPart, SelectItemIcon, SelectItemText, SelectItemIndicator, SelectArrow } from '@ui-sdk/vue/select'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
@@ -696,7 +696,7 @@ defineExpose({
             variant="ghost"
             :aria-label="t('select.clear')"
             data-slot="select-clear"
-            v-bind="{ ...omit(clear, ['keepMounted', 'class']), ...clearProps }"
+            v-bind="mergeProps(omit(clear, ['keepMounted', 'class']), clearProps)"
             :class="ui.clear({ class: [props.ui?.clear, clear.class] })"
           />
         </template>

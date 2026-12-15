@@ -171,7 +171,7 @@ export interface MenuProps<T extends readonly MenuItem<any>[] = MenuItem<any>[],
   /** The right click area of the `context` slot: the `payload` it opens the menu with and `disabled`, which leaves the browser's own menu. */
   context?: Omit<MenuContextTriggerProps, 'controller' | 'id'>
   /**
-   * The content of the menu: its position against the trigger, where focus goes when it closes and `keepMounted`.
+   * The content of the menu: its position against the trigger, where focus goes when it closes and `keepMounted`. Without a trigger, only `collisionPadding` is set.
    * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8 }
    */
   content?: MenuContentProps
@@ -578,10 +578,10 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
   >
     <MenuTrigger v-if="!!slots.default" v-bind="props.trigger" :disabled="props.trigger?.disabled ?? props.disabled">
       <template #render="{ props: triggerProps, state }">
-        <Slot v-if="hasElement(slots.default({ open: state.open }))" v-bind="{ ...$attrs, ...triggerProps }" :class="props.class">
+        <Slot v-if="hasElement(slots.default({ open: state.open }))" v-bind="mergeProps($attrs, triggerProps)" :class="props.class">
           <slot :open="state.open" />
         </Slot>
-        <button v-else v-bind="{ ...$attrs, ...triggerProps }" :class="props.class">
+        <button v-else v-bind="mergeProps($attrs, triggerProps)" :class="props.class">
           <slot :open="state.open" />
         </button>
       </template>
@@ -589,16 +589,16 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
 
     <MenuContextTrigger v-if="!!slots.context" v-bind="props.context" :disabled="props.context?.disabled ?? props.disabled">
       <template #render="{ props: contextProps, state }">
-        <Slot v-if="hasElement(slots.context({ open: state.open }))" v-bind="slots.default ? contextProps : { ...$attrs, ...contextProps }" :class="!slots.default && props.class">
+        <Slot v-if="hasElement(slots.context({ open: state.open }))" v-bind="slots.default ? contextProps : mergeProps($attrs, contextProps)" :class="!slots.default && props.class">
           <slot name="context" :open="state.open" />
         </Slot>
-        <div v-else v-bind="slots.default ? contextProps : { ...$attrs, ...contextProps }" :class="!slots.default && props.class">
+        <div v-else v-bind="slots.default ? contextProps : mergeProps($attrs, contextProps)" :class="!slots.default && props.class">
           <slot name="context" :open="state.open" />
         </div>
       </template>
     </MenuContextTrigger>
 
-    <MenuContentOf v-slot="{ state }" data-slot="menu-content" v-bind="!slots.default && !slots.context ? { ...$attrs, ...contentProps } : contentProps" :class="ui.content({ class: [!slots.default && !slots.context && props.class, props.ui?.content] })">
+    <MenuContentOf v-slot="{ state }" data-slot="menu-content" v-bind="!slots.default && !slots.context ? mergeProps($attrs, contentProps) : contentProps" :class="ui.content({ class: [!slots.default && !slots.context && props.class, props.ui?.content] })">
       <ButtonGroupReset>
         <MenuArrow v-if="!!props.arrow" />
 

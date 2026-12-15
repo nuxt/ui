@@ -18,6 +18,7 @@ const value = ref<Member | null>({ ...members[1]! })
   <USelect
     v-model="value"
     :items="items"
+    aria-label="Assignee"
     :item-to-value="(member: Member) => String(member.id)"
     :item-to-label="(member: Member) => member.name"
     :is-item-equal-to-value="(item: Member, member: Member) => item.id === member.id"

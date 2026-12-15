@@ -7,6 +7,7 @@ const value = ref<string | null>(null)
   <USelect
     v-model="value"
     :items="items"
+    aria-label="Item"
     virtualize
     input
     placeholder="Select an item"

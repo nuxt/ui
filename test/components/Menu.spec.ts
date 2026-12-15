@@ -221,6 +221,23 @@ describe('Menu', () => {
     expect(wrapper.find('[data-slot="menu-content"]').classes()).not.toContain('w-full')
   })
 
+  it('keeps a caller\'s listeners on the trigger next to its own', async () => {
+    const onClick = vi.fn()
+    const onKeydown = vi.fn()
+    const wrapper = await mountSuspended(Menu, {
+      props,
+      attrs: { onClick, onKeydown },
+      slots: { default: () => h('button', 'Open') }
+    })
+
+    const trigger = wrapper.find('button')
+    await trigger.trigger('click')
+    await trigger.trigger('keydown', { key: 'a' })
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(onKeydown).toHaveBeenCalledTimes(1)
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+  })
+
   it('puts `class` and the attributes on the right click area without a trigger', async () => {
     const wrapper = await mountSuspended(Menu, {
       props: { ...props, class: 'w-full' },

@@ -818,7 +818,7 @@ The parts of the Command carry state attributes to style them from the `ui` prop
 
 | Part | Attributes |
 | --- | --- |
-| `root` | `data-loading` |
+| `root` | `data-loading`, `data-modality` |
 | `list` | `data-has-icons` |
 | `item` | `data-highlighted`, `data-disabled`, `data-pending`, `data-has-icon` |
 | `itemText` | `data-matched` |

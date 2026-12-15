@@ -46,5 +46,5 @@ const avatar = computed(() => items.value.find(item => item.value === value.valu
 </script>
 
 <template>
-  <USelect v-model="value" :items="items" :avatar="avatar" class="w-48" />
+  <USelect v-model="value" :items="items" aria-label="User" :avatar="avatar" class="w-48" />
 </template>

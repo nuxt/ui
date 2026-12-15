@@ -84,6 +84,8 @@ export interface TriggerMenuTrigger<TMeta extends object = {}> extends TriggerRu
    * @defaultValue 'contains'
    */
   filter?: ListFilter<string>
+  /** How many items show at most, after filtering, like 10 for a long list of people. */
+  maxVisible?: number
   /** What replaces the trigger and the query. Defaults to a token where the editor takes tokens, else the trigger, the label and a space. */
   insert?: (item: TriggerMenuItemObject<TMeta>, details: { match: TriggerMatch, arguments: Record<string, string> }) => string | TokenInsert
 }

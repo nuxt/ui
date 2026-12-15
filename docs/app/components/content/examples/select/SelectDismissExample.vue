@@ -9,6 +9,7 @@ const refused = ref<string>()
     <USelect
       v-model="value"
       :items="items"
+      aria-label="Status"
       multiple
       :dismissible="false"
       class="w-48"

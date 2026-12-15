@@ -746,7 +746,7 @@ The parts of the Listbox set attributes you can target from the `ui` prop or you
 
 | Slot | Attributes |
 | ---- | ---------- |
-| `root` | `data-orientation`, `data-disabled`, `data-readonly`, `data-required`, `data-has-icons` |
+| `root` | `data-orientation`, `data-disabled`, `data-readonly`, `data-required`, `data-has-icons`, `data-modality` |
 | `item` | `data-highlighted`, `data-selected`, `data-disabled`, `data-has-icon` |
 | `itemIndicator` | `data-selected` |
 | `itemIcon` | `data-mirror` |

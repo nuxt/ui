@@ -36,6 +36,7 @@ function onLoadMore() {
   <USelect
     placeholder="Select user"
     :items="users"
+    aria-label="User"
     :status="status === 'pending' ? 'loading' : 'idle'"
     class="w-48"
     @update:open="onOpen"

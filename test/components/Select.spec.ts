@@ -1,4 +1,4 @@
-import { describe, it, expect, test } from 'vitest'
+import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -622,6 +622,18 @@ describe('Select', () => {
       expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
       expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('clear-press')
       expect(wrapper.find('[data-slot="select-clear"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    it('runs a caller\'s `onClick` and still clears', async () => {
+      const onClick = vi.fn()
+      const wrapper = mount(Select, { attachTo: document.body, props: { items, defaultValue: 'backlog', clear: { onClick } }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find('[data-slot="select-clear"]').trigger('click')
+      await flushPromises()
+
+      expect(onClick).toHaveBeenCalledTimes(1)
+      expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
       wrapper.unmount()
     })
 

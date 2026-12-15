@@ -34,6 +34,8 @@ type AutocompleteItemBase = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & 
    * @IconifyIcon
    */
   icon?: IconProps['name']
+  /** Flips the icon in right-to-left text, for icons that point a way, like arrows. */
+  mirror?: boolean
   avatar?: AvatarProps
   chip?: ChipProps
   class?: any
@@ -200,7 +202,7 @@ export interface AutocompleteSlots<T extends readonly AutocompleteItem<any>[] = 
   'status'?(props: { status: 'idle' | 'loading' | 'error', loading: boolean, count: number }): VNode[]
   'item'?: ItemSlotProps<I>
   'item-leading'?: ItemSlotProps<I>
-  'item-label'?(props: { item: I, index: number, segments: MatchSegment[] }): VNode[]
+  'item-label'?(props: { item: I, index: number, segments: MatchSegment[], matched: boolean }): VNode[]
   'item-description'?(props: { item: I, index: number }): VNode[]
   'item-trailing'?: ItemSlotProps<I>
   'content-top'?: (props?: {}) => VNode[]
@@ -508,7 +510,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
   <DefineItemContentTemplate v-slot="{ item, index }">
     <slot name="item" v-bind="itemOf(item, index)">
       <slot name="item-leading" v-bind="itemOf(item, index)">
-        <AutocompleteItemIcon v-if="item.icon" :class="item.ui?.itemIcon">
+        <AutocompleteItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
           <UIcon :name="item.icon" />
         </AutocompleteItemIcon>
         <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="autocomplete-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -524,11 +526,10 @@ and renders a bare content of its own when it doesn't find it. So the button gro
       </slot>
 
       <span data-slot="autocomplete-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-        <AutocompleteItemText v-slot="{ state: matched }" :class="item.ui?.itemText">
-          <slot name="item-label" :item="item" :index="index" :segments="matched.segments">
-            {{ item.label }}
-          </slot>
+        <AutocompleteItemText v-if="!!slots['item-label']" v-slot="{ state: text }" :class="item.ui?.itemText">
+          <slot name="item-label" :item="item" :index="index" :segments="text.segments" :matched="text.matched" />
         </AutocompleteItemText>
+        <AutocompleteItemText v-else :class="item.ui?.itemText" />
 
         <span v-if="item.description || !!slots['item-description']" data-slot="autocomplete-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
           <slot name="item-description" :item="item" :index="index">
@@ -625,7 +626,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
             variant="ghost"
             :aria-label="t('autocomplete.clear')"
             data-slot="autocomplete-clear"
-            v-bind="{ ...omit(clear, ['keepMounted', 'class']), ...clearProps }"
+            v-bind="mergeProps(omit(clear, ['keepMounted', 'class']), clearProps)"
             :class="ui.clear({ class: [props.ui?.clear, clear.class] })"
           />
         </template>

@@ -340,8 +340,8 @@ describe('Combobox', () => {
       await flushPromises()
 
       expect(received.slice(-2).map(({ segments, ...rest }) => rest)).toEqual([
-        { item: { value: 'Apple', label: 'Apple' }, index: 0, selected: false },
-        { item: { value: 'Banana', label: 'Banana' }, index: 1, selected: true }
+        { item: { value: 'Apple', label: 'Apple' }, index: 0, selected: false, matched: false },
+        { item: { value: 'Banana', label: 'Banana' }, index: 1, selected: true, matched: false }
       ])
       expect(Array.isArray(received.at(-1).segments)).toBe(true)
       wrapper.unmount()
@@ -598,6 +598,26 @@ describe('Combobox', () => {
       wrapper.unmount()
     })
 
+    test('flips the icon of a mirror item', async () => {
+      const wrapper = mountOpen({ props: { items: [{ label: 'Start', value: 'start', icon: 'i-lucide-arrow-right', mirror: true }] } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="combobox-item-icon"]').attributes('data-mirror')).toBe('')
+      wrapper.unmount()
+    })
+
+    test('marks what matched in the label', async () => {
+      const wrapper = mountOpen()
+      await flushPromises()
+
+      await wrapper.find(input).setValue('do')
+      await flushPromises()
+
+      expect(wrapper.findAll('mark').map(mark => mark.text())).toEqual(['do', 'Do'])
+      expect(wrapper.find('[data-slot="combobox-item-text"]').attributes('data-matched')).toBe('')
+      wrapper.unmount()
+    })
+
     test('shows the empty message when nothing matches', async () => {
       const wrapper = mountOpen()
       await flushPromises()
@@ -682,6 +702,18 @@ describe('Combobox', () => {
       expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('clear-press')
       expect((wrapper.find(input).element as HTMLInputElement).value).toBe('')
       expect(wrapper.find('[data-slot="combobox-clear"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    it('runs a caller\'s `onClick` and still clears', async () => {
+      const onClick = vi.fn()
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, defaultValue: 'backlog', clear: { onClick } }, attrs: { 'aria-label': 'Status' } })
+
+      await wrapper.find('[data-slot="combobox-clear"]').trigger('click')
+      await flushPromises()
+
+      expect(onClick).toHaveBeenCalledTimes(1)
+      expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
       wrapper.unmount()
     })
 
@@ -877,6 +909,14 @@ describe('Combobox', () => {
 
     test('select all is not rendered without multiple', async () => {
       const wrapper = mountOpen({ props: { selectAll: true } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="combobox-select-all"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('select all is not rendered in a virtualized list', async () => {
+      const wrapper = mountOpen({ props: { multiple: true, selectAll: true, virtualize: true } })
       await flushPromises()
 
       expect(wrapper.find('[data-slot="combobox-select-all"]').exists()).toBe(false)

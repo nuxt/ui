@@ -14,6 +14,7 @@ const value = ref<string | null>(null)
   <USelect
     v-model="value"
     :items="items"
+    aria-label="Country"
     :empty-items="recent"
     input
     placeholder="Select country"

@@ -14,6 +14,7 @@ const value = ref(['Canada'])
   <USelect
     v-model="value"
     :items="items"
+    aria-label="Countries"
     multiple
     :max-labels="2"
     placeholder="Select countries"

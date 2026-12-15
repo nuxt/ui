@@ -21,6 +21,7 @@ function onOpen() {
 <template>
   <USelect
     :items="users"
+    aria-label="User"
     :loading="status === 'pending'"
     icon="i-lucide-user"
     placeholder="Select user"

@@ -34,6 +34,8 @@ interface ComboboxItemBase<V = string> {
    * @IconifyIcon
    */
   icon?: IconProps['name']
+  /** Flips the icon in right-to-left text, for icons that point a way, like arrows. */
+  mirror?: boolean
   avatar?: AvatarProps
   chip?: ChipProps
   class?: any
@@ -176,7 +178,7 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
    */
   onCreate?: (query: string) => unknown
   /**
-   * With `multiple`, display an option at the top of the list that selects every matching item.
+   * With `multiple`, display an option at the top of the list that selects every matching item. A virtualized list renders none.
    * @defaultValue false
    */
   selectAll?: boolean
@@ -289,7 +291,7 @@ export interface ComboboxSlots<T extends readonly ComboboxItem<any>[] = Combobox
   'status'?(props: { status: 'idle' | 'loading' | 'error', loading: boolean, count: number }): VNode[]
   'item'?: ItemSlotProps<I>
   'item-leading'?: ItemSlotProps<I>
-  'item-label'?(props: { item: I, index: number, selected: boolean, segments: MatchSegment[] }): VNode[]
+  'item-label'?(props: { item: I, index: number, selected: boolean, segments: MatchSegment[], matched: boolean }): VNode[]
   'item-description'?(props: { item: I, index: number, selected: boolean }): VNode[]
   'item-trailing'?: ItemSlotProps<I>
   'select-all'?(props: { checked: boolean, indeterminate: boolean, group?: ComboboxGroup<any> }): VNode[]
@@ -300,7 +302,7 @@ export interface ComboboxSlots<T extends readonly ComboboxItem<any>[] = Combobox
 </script>
 
 <script setup lang="ts" generic="T extends readonly ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
-import { computed, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
+import { computed, mergeProps, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import { Combobox as ComboboxRoot, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipRemove, ComboboxChipsOverflow, ComboboxContent, ComboboxEmpty, ComboboxStatus, ComboboxList, ComboboxGroup as ComboboxGroupPart, ComboboxGroupLabel, ComboboxSeparator as ComboboxSeparatorPart, ComboboxItem as ComboboxItemPart, ComboboxItemIcon, ComboboxItemText, ComboboxItemIndicator, ComboboxSelectAll, ComboboxCreate, ComboboxArrow, createComboboxController } from '@ui-sdk/vue/combobox'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
@@ -708,7 +710,7 @@ group is reset inside it. -->
     >
       <slot name="item" v-bind="itemOf(item, index, state)">
         <slot name="item-leading" v-bind="itemOf(item, index, state)">
-          <ComboboxItemIcon v-if="item.icon" :class="item.ui?.itemIcon">
+          <ComboboxItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
             <UIcon :name="item.icon" />
           </ComboboxItemIcon>
           <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="combobox-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -724,11 +726,17 @@ group is reset inside it. -->
         </slot>
 
         <span data-slot="combobox-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-          <ComboboxItemText v-slot="{ state: text }" :class="item.ui?.itemText">
-            <slot name="item-label" :item="item" :index="index" :selected="state.selected" :segments="text.segments">
-              {{ item.label }}
-            </slot>
+          <ComboboxItemText v-if="!!slots['item-label']" v-slot="{ state: text }" :class="item.ui?.itemText">
+            <slot
+              name="item-label"
+              :item="item"
+              :index="index"
+              :selected="state.selected"
+              :segments="text.segments"
+              :matched="text.matched"
+            />
           </ComboboxItemText>
+          <ComboboxItemText v-else :class="item.ui?.itemText" />
 
           <span v-if="item.description || !!slots['item-description']" data-slot="combobox-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
             <slot name="item-description" :item="item" :index="index" :selected="state.selected">
@@ -894,7 +902,7 @@ group is reset inside it. -->
               variant="ghost"
               :aria-label="t('combobox.clear')"
               data-slot="combobox-clear"
-              v-bind="{ ...omit(clear, ['keepMounted', 'class']), ...clearProps }"
+              v-bind="mergeProps(omit(clear, ['keepMounted', 'class']), clearProps)"
               :class="ui.clear({ class: [props.ui?.clear, clear.class] })"
             />
           </template>
@@ -931,7 +939,7 @@ group is reset inside it. -->
 
           <ComboboxList ref="listRef" v-slot="{ state }" @scroll="onScroll">
             <ReuseCreateTemplate v-if="!!props.create && create.position === 'top'" />
-            <ReuseSelectAllTemplate v-if="!!props.selectAll && !!props.multiple" />
+            <ReuseSelectAllTemplate v-if="!!props.selectAll && !!props.multiple && !virtualRows" />
 
             <div v-if="virtualRows" :style="{ position: 'relative', height: `${flatten(state.items).length * virtualRows.row}px` }">
               <ReuseItemTemplate v-for="{ item, index } in windowed(state.items)" :key="keyOf(item.value)" :item="item" :index="index" :row="index" />

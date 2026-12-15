@@ -19,7 +19,14 @@ function onValueChange(next: string | null, details: Details) {
 
 <template>
   <div class="flex items-center gap-2">
-    <USelect v-model="value" :items="items" clear class="w-48" @value-change="onValueChange" />
+    <USelect
+      v-model="value"
+      :items="items"
+      aria-label="Status"
+      clear
+      class="w-48"
+      @value-change="onValueChange"
+    />
 
     <span v-if="reason" class="text-sm text-muted">{{ reason }}</span>
   </div>

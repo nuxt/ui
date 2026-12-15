@@ -19,6 +19,7 @@ const { data: users, status } = await useLazyFetch('https://dummyjson.com/users/
     v-model="value"
     v-model:query="query"
     :items="users"
+    aria-label="User"
     :filter="false"
     :status="status === 'pending' ? 'loading' : status === 'error' ? 'error' : 'idle'"
     :input="{ placeholder: 'Search users…' }"
