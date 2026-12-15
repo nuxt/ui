@@ -565,6 +565,18 @@ function helper(useResizable) {
 `)
   })
 
+  it('resolves `useResizable` called on a namespace', () => {
+    const source = `import * as resize from '~/composables/resizable'
+import * as ui from '@nuxt/ui/composables'
+const a = resize.useResizable('panel', { side: 'left' })
+const b = ui.useResizable('panel', { side: 'left' })
+const c = store.useResizable('panel', { side: 'left' })
+`
+    const { code, reports } = run(source, 'd.ts')
+    expect(code).toBe(source.replace(`b = ui.useResizable('panel', { side: 'left' })`, `b = ui.useResizable('panel', { side: 'start' })`))
+    expect(reports.map(report => report.line)).toEqual([5])
+  })
+
   it('renames slots of a script `ui` object bound to a `<UTheme>`', () => {
     const { code } = run(`<script setup lang="ts">
 const options = { ui: { header: { left: 'font-bold' } } }

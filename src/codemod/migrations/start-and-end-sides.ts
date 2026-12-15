@@ -406,6 +406,19 @@ function resizableBindings(ctx: Context): { start: number, end: number, source: 
   return bindings
 }
 
+/** Where a namespace import comes from: `ui` in `ui.useResizable()` after `import * as ui from '...'`. Undefined for any other object. */
+function namespaceSource(ctx: Context, object: Node): ResizableSource {
+  if (object?.type !== 'Identifier') return
+  for (const script of ctx.scripts) {
+    for (const statement of script.body) {
+      if (statement.type !== 'ImportDeclaration') continue
+      if (statement.specifiers.some((specifier: Node) => specifier.type === 'ImportNamespaceSpecifier' && specifier.local.name === object.name)) {
+        return /^(?:@nuxt\/ui(?:\/|$)|#imports$)/.test(statement.source.value) ? 'nuxt-ui' : 'own'
+      }
+    }
+  }
+}
+
 /** The binding a call at `offset` reads: the innermost one around it. */
 function resizableSource(bindings: { start: number, end: number, source: ResizableSource }[], offset: number): ResizableSource {
   let best: { start: number, end: number, source: ResizableSource } | undefined
@@ -427,10 +440,10 @@ function migrateScript(ctx: Context, script: Node) {
 
     if (name === 'useResizable') {
       // One imported from elsewhere or declared here is the project's own: leave it
-      const own = resizableSource(bindings ??= resizableBindings(ctx), node.start)
+      const own = callee.type === 'Identifier' ? resizableSource(bindings ??= resizableBindings(ctx), node.start) : namespaceSource(ctx, callee.object)
       if (!second || own === 'own') return
-      // Nuxt UI's takes a string key first. Auto-imported with another key, it may be the project's own
-      if (own !== 'nuxt-ui' && first?.type !== 'StringLiteral' && first?.type !== 'TemplateLiteral') {
+      // Nuxt UI's takes a string key first. Auto-imported with another key, or called on an object, it may be the project's own
+      if (own !== 'nuxt-ui' && (callee.type !== 'Identifier' || (first?.type !== 'StringLiteral' && first?.type !== 'TemplateLiteral'))) {
         const side = isObject(second) ? property(second, 'side') : undefined
         if (!side || stringsIn(side).some(value => value in SIDE)) {
           report(ctx, SECTION, node.start, 'If this is Nuxt UI\'s `useResizable`, a `side` of `left` or `right` is now `start` or `end`.')
