@@ -359,7 +359,7 @@ The module also exports `unstyled`, the same parts without a class, and `resizab
 ::
 
 ::caution
-Reading `size` or `layout` in a slot renders that part on every frame of a drag. The assembled Resizable doesn't pass them to its slots for that reason.
+Reading `size` or `layout` in a slot renders that part on every frame of a drag. The assembled Resizable doesn't pass them to its slots for that reason. Each panel sets its size as `--resizable-panel-size`, like `30%`, to follow it in CSS instead.
 ::
 
 ## API
