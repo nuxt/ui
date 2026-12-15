@@ -542,6 +542,29 @@ const panel = useResizable(key, { side: 'left' })
 `, 'b.ts').code).toContain(`{ side: 'start' }`)
   })
 
+  it('resolves `useResizable` at each call\'s scope', () => {
+    const { code } = run(`import { useResizable } from '@nuxt/ui/composables'
+const panel = useResizable('panel', { side: 'left' })
+function local() {
+  const useResizable = localResize
+  return useResizable(el, { side: 'left' })
+}
+function helper(useResizable) {
+  return useResizable(el, { side: 'right' })
+}
+`, 'c.ts')
+    expect(code).toBe(`import { useResizable } from '@nuxt/ui/composables'
+const panel = useResizable('panel', { side: 'start' })
+function local() {
+  const useResizable = localResize
+  return useResizable(el, { side: 'left' })
+}
+function helper(useResizable) {
+  return useResizable(el, { side: 'right' })
+}
+`)
+  })
+
   it('renames slots of a script `ui` object bound to a `<UTheme>`', () => {
     const { code } = run(`<script setup lang="ts">
 const options = { ui: { header: { left: 'font-bold' } } }

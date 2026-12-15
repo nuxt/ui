@@ -374,23 +374,50 @@ function migrateJSX(ctx: Context, element: Node) {
   }
 }
 
-/** Where `useResizable` comes from: imported from Nuxt UI, the project's own (imported from elsewhere or declared here), or auto-imported. */
-function resizableSource(ctx: Context): 'nuxt-ui' | 'own' | undefined {
-  let source: 'nuxt-ui' | 'own' | undefined
-  for (const script of ctx.scripts) {
-    walk(script, (node) => {
-      if (node.type === 'ImportDeclaration' && node.specifiers.some((specifier: Node) => specifier.local.name === 'useResizable')) {
-        source = /^(?:@nuxt\/ui(?:\/|$)|#imports$)/.test(node.source.value) ? 'nuxt-ui' : 'own'
-      } else if ((node.type === 'FunctionDeclaration' && node.id?.name === 'useResizable') || (node.type === 'VariableDeclarator' && node.id.name === 'useResizable')) {
-        source = 'own'
-      }
-    })
+type ResizableSource = 'nuxt-ui' | 'own' | undefined
+
+/**
+ * Where each `useResizable` binding comes from, with the range it's visible in:
+ * imported from Nuxt UI, the project's own (imported from elsewhere, declared
+ * or a parameter), or none for an auto-import.
+ */
+function resizableBindings(ctx: Context): { start: number, end: number, source: ResizableSource }[] {
+  const bindings: { start: number, end: number, source: ResizableSource }[] = []
+  const visit = (node: Node, scope: Node) => {
+    if (!node || typeof node !== 'object') return
+    if (Array.isArray(node)) return node.forEach(child => visit(child, scope))
+    if (typeof node.type !== 'string') return
+    const named = (id: Node) => id?.type === 'Identifier' && id.name === 'useResizable'
+    if (node.type === 'ImportDeclaration' && node.specifiers.some((specifier: Node) => specifier.local.name === 'useResizable')) {
+      bindings.push({ start: scope.start, end: scope.end, source: /^(?:@nuxt\/ui(?:\/|$)|#imports$)/.test(node.source.value) ? 'nuxt-ui' : 'own' })
+    } else if ((node.type === 'FunctionDeclaration' && named(node.id)) || (node.type === 'VariableDeclarator' && named(node.id))) {
+      bindings.push({ start: scope.start, end: scope.end, source: 'own' })
+    }
+    const isFunction = /Function|ArrowFunction|ObjectMethod|ClassMethod/.test(node.type)
+    if (isFunction && node.params?.some((param: Node) => named(param) || named(param.left))) {
+      bindings.push({ start: node.start, end: node.end, source: 'own' })
+    }
+    const inner = node.type === 'BlockStatement' || node.type === 'Program' || isFunction ? node : scope
+    for (const key of Object.keys(node)) {
+      if (!['loc', 'start', 'end', 'extra', 'leadingComments', 'trailingComments', 'innerComments'].includes(key)) visit(node[key], inner)
+    }
   }
-  return source
+  for (const script of ctx.scripts) visit(script, script)
+  return bindings
+}
+
+/** The binding a call at `offset` reads: the innermost one around it. */
+function resizableSource(bindings: { start: number, end: number, source: ResizableSource }[], offset: number): ResizableSource {
+  let best: { start: number, end: number, source: ResizableSource } | undefined
+  for (const binding of bindings) {
+    if (binding.start <= offset && offset < binding.end && (!best || binding.end - binding.start < best.end - best.start)) best = binding
+  }
+  return best?.source
 }
 
 /** `h(USlideover, { side })`, `overlay.create(USlideover, { props: { side } })`, `useResizable(id, { side })` and JSX. */
 function migrateScript(ctx: Context, script: Node) {
+  let bindings: ReturnType<typeof resizableBindings> | undefined
   walk(script, (node) => {
     if (node.type === 'JSXOpeningElement') return migrateJSX(ctx, node)
     if (node.type !== 'CallExpression') return
@@ -400,7 +427,7 @@ function migrateScript(ctx: Context, script: Node) {
 
     if (name === 'useResizable') {
       // One imported from elsewhere or declared here is the project's own: leave it
-      const own = resizableSource(ctx)
+      const own = resizableSource(bindings ??= resizableBindings(ctx), node.start)
       if (!second || own === 'own') return
       // Nuxt UI's takes a string key first. Auto-imported with another key, it may be the project's own
       if (own !== 'nuxt-ui' && first?.type !== 'StringLiteral' && first?.type !== 'TemplateLiteral') {
