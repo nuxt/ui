@@ -109,9 +109,9 @@ export interface TriggerMenuProps<T extends readonly TriggerMenuTrigger<any>[] =
   triggers: T
   /**
    * Runs when a suggestion, with every required argument, is chosen. Also `@select`. The default insertion follows unless `details.preventDefault()`.
-   * Return a Promise to insert the token at once as pending, updated with what it resolves to and removed if it rejects.
+   * Return a Promise to insert the token at once as pending, updated with the `Partial<TokenInsert>` it resolves to and removed if it rejects.
    */
-  onSelect?: (value: string, details: Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: ItemOf<T> }) => void | Promise<void | Partial<TokenInsert>>
+  onSelect?: (value: string, details: Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: ItemOf<T> }) => unknown
   /**
    * The editor the menu reads and writes, for an editor of your own like Tiptap. The menu then renders
    * no textarea, only its content, and `class` lands on the content.
@@ -360,8 +360,8 @@ function onOpenChange(open: boolean, details: ChangeDetails<TriggerMenuOpenChang
 }
 
 // A Promise the `onSelect` prop returns reaches UI SDK, which inserts the token as pending until it settles
-function onSelect(value: string, details: TriggerMenuSelectDetails<string>) {
-  return props.onSelect?.(value, details as Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: ItemOf<T> })
+function select(value: string, details: TriggerMenuSelectDetails<string>) {
+  return props.onSelect?.(value, details as Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: ItemOf<T> }) as Promise<Partial<TokenInsert> | undefined> | undefined
 }
 
 // What screen readers hear about the suggestions once typing pauses, from the locale
@@ -517,7 +517,7 @@ it holds is a reusable template. -->
     :status="props.status ?? (props.loading ? 'loading' : undefined)"
     :controller="rootController"
     :pending-announcement="props.pendingAnnouncement ?? t('triggerMenu.pending')"
-    :on-select="onSelect"
+    :on-select="select"
     @open-change="onOpenChange"
     @open-change-complete="emits('openChangeComplete', $event)"
     @query-change="(query, details) => emits('queryChange', query, details)"
