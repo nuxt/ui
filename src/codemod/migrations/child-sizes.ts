@@ -1,5 +1,5 @@
 import type { Context, Node } from '../ast'
-import { configObjects, isObject, keyName, report, walk } from '../ast'
+import { configObjects, expressions, isObject, keyName, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, walkComponents } from '../components'
 
@@ -21,6 +21,14 @@ function run(ctx: Context) {
     if (isObject(ui?.expression)) check(ctx, ui!.expression)
   })
   for (const ui of configObjects(ctx)) check(ctx, ui)
+  // `ui.leadingAvatarSize()` in a slot
+  for (const expression of expressions(ctx)) {
+    walk(expression, (node) => {
+      const callee = node.type === 'CallExpression' || node.type === 'OptionalCallExpression' ? node.callee : undefined
+      const name = callee && callee.type.endsWith('MemberExpression') && !callee.computed ? callee.property.name : undefined
+      if (name && SIZES.includes(name)) report(ctx, SECTION, node.start, `\`${name}()\` is removed, set the size on the child: \`avatar.size\`, \`chip.size\` or a kbd's \`size\``)
+    })
+  }
 }
 
 export default {

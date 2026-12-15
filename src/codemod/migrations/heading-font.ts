@@ -1,5 +1,5 @@
 import type { Context } from '../ast'
-import { record } from '../ast'
+import { record, report } from '../ast'
 import type { Migration } from '..'
 import { classTokens, texts, utilityOf, variables } from '../strings'
 
@@ -11,7 +11,15 @@ const SECTION = 'heading-font'
  */
 function run(ctx: Context) {
   const all = texts(ctx)
-  if (all.some(text => /--font-display\s*:/.test(text.value))) return
+  if (all.some(text => /--font-display\s*:/.test(text.value))) {
+    // Already migrated, or a v4 file with both: only a person can tell
+    for (const text of all) {
+      for (const { start } of variables(text, /--font-heading(?=\s*:)/g)) {
+        report(ctx, SECTION, start, 'This file also sets `--font-display`: if this `--font-heading` is your v4 one, merge it into `--font-display`')
+      }
+    }
+    return
+  }
   for (const text of all) {
     for (const { token, start } of classTokens(text)) {
       const { utility, start: offset } = utilityOf(token)

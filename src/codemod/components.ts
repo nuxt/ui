@@ -37,10 +37,21 @@ export function sameCase(from: string, to: string): string {
   return to
 }
 
-/** Renames an attribute, keeping its case. */
+/** Renames an attribute, keeping its case. A shorthand `:start-index` keeps reading its variable: `:default-value="startIndex"`. */
 export function renameAttribute(ctx: Context, attribute: Attribute, to: string) {
   const written = ctx.code.slice(...attribute.range)
-  ctx.s.overwrite(attribute.range[0], attribute.range[1], sameCase(written, to))
+  const shorthand = attribute.kind === 'bind' && !(attribute.prop as DirectiveNode).exp
+  ctx.s.overwrite(attribute.range[0], attribute.range[1], sameCase(written, to) + (shorthand ? `="${camelCase(written)}"` : ''))
+}
+
+/** The quote an attribute's value is written in. */
+export function quoteOf(attribute: Attribute): '"' | '\'' {
+  return /=\s*'/.test(attribute.prop.loc.source) ? '\'' : '"'
+}
+
+/** Writes JavaScript inside an attribute value delimited by `quote`: the quote becomes an entity, which the template decodes. */
+export function inAttribute(code: string, quote: '"' | '\''): string {
+  return code.replace(quote === '"' ? /"/g : /'/g, quote === '"' ? '&quot;' : '&#39;')
 }
 
 /** Where an attribute starts, the space before it included. */
@@ -57,7 +68,12 @@ export function removeAttribute(ctx: Context, attribute: Attribute) {
 
 /** The source of an attribute's value as a JavaScript expression: `'x'` for `foo="x"`, `true` for `foo`. */
 export function valueSource(ctx: Context, attribute: Attribute): string | undefined {
-  if (attribute.kind === 'static') return attribute.value ? `'${attribute.value.value.replace(/'/g, '\\\'')}'` : 'true'
+  if (attribute.kind === 'static') {
+    if (!attribute.value) return 'true'
+    // The decoded value, as a JavaScript string: an `&` that reads as an entity stays one
+    const value = attribute.value.value.replace(/\\/g, '\\\\').replace(/'/g, '\\\'').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/&(?=#?\w+;)/g, '&amp;')
+    return `'${value}'`
+  }
   if (attribute.expression) return ctx.code.slice(attribute.expression.start, attribute.expression.end)
 }
 

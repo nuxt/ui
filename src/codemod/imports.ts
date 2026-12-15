@@ -18,11 +18,31 @@ export function importedName(specifier: Node): string | undefined {
   if (specifier.type === 'ImportSpecifier') return specifier.imported.name ?? specifier.imported.value
 }
 
-function specifierText(specifier: Node, rename: Record<string, string>): string {
+/** The local names `names` are imported as from `source`, and the namespaces imported from it. */
+export function localNames(ctx: Context, source: RegExp, names: string[]): { named: Map<string, string>, namespaces: Set<string> } {
+  const named = new Map<string, string>()
+  const namespaces = new Set<string>()
+  for (const statement of importsFrom(ctx, source)) {
+    for (const specifier of statement.specifiers) {
+      const name = importedName(specifier)
+      if (name && names.includes(name)) named.set(specifier.local.name, name)
+      else if (specifier.type === 'ImportNamespaceSpecifier') namespaces.add(specifier.local.name)
+    }
+  }
+  return { named, namespaces }
+}
+
+/** The export `node` reads from a namespace: `provideThemeContext` in `UI.provideThemeContext`. */
+export function namespaceMember(node: Node, namespaces: Set<string>): string | undefined {
+  if (!node.type.endsWith('MemberExpression') || node.computed || node.object.type !== 'Identifier' || !namespaces.has(node.object.name)) return
+  return node.property.name
+}
+
+function specifierText(specifier: Node, rename: Record<string, string>, type = specifier.importKind === 'type'): string {
   const imported = importedName(specifier)!
   const name = rename[imported] ?? imported
   const local = specifier.local.name
-  return `${specifier.importKind === 'type' ? 'type ' : ''}${name}${local !== name ? ` as ${local}` : ''}`
+  return `${type ? 'type ' : ''}${name}${local !== name ? ` as ${local}` : ''}`
 }
 
 /**
@@ -30,7 +50,7 @@ function specifierText(specifier: Node, rename: Record<string, string>): string 
  * them when `to` is undefined. `rename` renames what they import, keeping
  * their local name: `TVConfig` becomes `TVMergeConfig as TVConfig`.
  */
-export function moveSpecifiers(ctx: Context, statement: Node, pick: (specifier: Node) => boolean, to: string | undefined, rename: Record<string, string> = {}): number {
+export function moveSpecifiers(ctx: Context, statement: Node, pick: (specifier: Node) => boolean, to: string | undefined, rename: Record<string, string> = {}, types = false): number {
   const moved = statement.specifiers.filter((specifier: Node) => specifier.type === 'ImportSpecifier' && pick(specifier))
   if (!moved.length) return 0
   const kept = statement.specifiers.filter((specifier: Node) => !moved.includes(specifier))
@@ -47,7 +67,9 @@ export function moveSpecifiers(ctx: Context, statement: Node, pick: (specifier: 
     lines.push(`import ${kind}${parts.join(', ')} from ${quote}${statement.source.value}${quote}${semi}`)
   }
   if (to) {
-    lines.push(`import ${kind}{ ${moved.map((specifier: Node) => specifierText(specifier, rename)).join(', ')} } from ${quote}${to}${quote}${semi}`)
+    // `types`: what moves is only types, imported as such
+    const allTypes = types && !kind
+    lines.push(`import ${allTypes ? 'type ' : kind}{ ${moved.map((specifier: Node) => specifierText(specifier, rename, allTypes ? false : undefined)).join(', ')} } from ${quote}${to}${quote}${semi}`)
   }
   if (lines.length) {
     ctx.s.overwrite(statement.start, statement.end, lines.join('\n'))

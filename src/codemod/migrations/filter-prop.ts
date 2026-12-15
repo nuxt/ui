@@ -2,7 +2,7 @@ import type { Context, Node } from '../ast'
 import { isObject, properties, record, renameKeys, report } from '../ast'
 import type { Migration } from '..'
 import type { Attribute, ComponentRule } from '../components'
-import { attributesOf, localeMessages, migrateComponents, removeAttribute, valueSource, walkComponents } from '../components'
+import { attributesOf, inAttribute, localeMessages, migrateComponents, quoteOf, removeAttribute, valueSource, walkComponents } from '../components'
 
 const SECTION = 'filter-prop'
 
@@ -44,18 +44,19 @@ function moveIntoFilter(ctx: Context, component: string, attributes: Attribute[]
   if (!filter) {
     // In place of the first, so the attributes keep their lines
     const [first, ...rest] = moved
-    ctx.s.overwrite(first!.prop.loc.start.offset, first!.prop.loc.end.offset, `:filter="{ ${entries.join(', ')} }"`)
+    ctx.s.overwrite(first!.prop.loc.start.offset, first!.prop.loc.end.offset, `:filter="${inAttribute(`{ ${entries.join(', ')} }`, '"')}"`)
     for (const attribute of rest) removeAttribute(ctx, attribute)
     record(ctx, SECTION, moved.length)
     return first!.prop
   } else if (isObject(filter.expression)) {
     const object = filter.expression
     const last = object.properties[object.properties.length - 1]
-    if (last) ctx.s.appendLeft(last.end, `, ${entries.join(', ')}`)
-    else ctx.s.overwrite(object.start, object.end, `{ ${entries.join(', ')} }`)
+    const quote = quoteOf(filter)
+    if (last) ctx.s.appendLeft(last.end, inAttribute(`, ${entries.join(', ')}`, quote))
+    else ctx.s.overwrite(object.start, object.end, inAttribute(`{ ${entries.join(', ')} }`, quote))
   } else if (filter.kind === 'static' && !filter.value) {
     // `<UListbox filter autofocus>`
-    ctx.s.overwrite(filter.prop.loc.start.offset, filter.prop.loc.end.offset, `:filter="{ ${entries.join(', ')} }"`)
+    ctx.s.overwrite(filter.prop.loc.start.offset, filter.prop.loc.end.offset, `:filter="${inAttribute(`{ ${entries.join(', ')} }`, '"')}"`)
     rewritten = filter.prop
   } else {
     report(ctx, SECTION, filter.prop.loc.start.offset, `\`${moved.map(attribute => attribute.name).join('`, `')}\` on ${label} move into \`filter\``)

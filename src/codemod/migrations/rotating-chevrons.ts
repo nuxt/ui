@@ -1,5 +1,5 @@
 import type { Context, Node } from '../ast'
-import { configObjects, isObject, properties, property, record } from '../ast'
+import { configObjects, isObject, properties, property, record, report } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, walkComponents } from '../components'
 
@@ -11,6 +11,9 @@ const ROTATE = /(^|\s)group-data-\[state=open\]:rotate-180(?=\s|$)/g
 /** Drops `group-data-[state=open]:rotate-180` from `trailingIcon`: the chevron turns by itself. */
 function strip(ctx: Context, ui: Node) {
   const icon = property(ui, 'trailingIcon')
+  if (icon && icon.type !== 'StringLiteral' && /rotate/.test(ctx.code.slice(icon.start, icon.end))) {
+    report(ctx, SECTION, icon.start, 'The chevron turns by itself while open: drop the rotation bound to the open state')
+  }
   if (icon?.type !== 'StringLiteral') return
   // Only the class is removed, so other migrations' edits in the string stay
   const raw = ctx.code.slice(icon.start + 1, icon.end - 1)
@@ -28,6 +31,7 @@ function run(ctx: Context) {
     if (COMPONENTS.includes(component)) {
       const ui = attributesOf(element).find(attribute => attribute.name === 'ui' && attribute.kind === 'bind')
       if (isObject(ui?.expression)) strip(ctx, ui!.expression)
+      else if (ui) report(ctx, SECTION, ui.prop.loc.start.offset, `The ${ctx.prefix}${component} chevron turns by itself while open: drop a \`rotate-180\` this \`ui\` gives \`trailingIcon\``)
     }
   })
   for (const ui of configObjects(ctx)) {

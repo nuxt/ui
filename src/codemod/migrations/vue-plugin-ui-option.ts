@@ -30,7 +30,7 @@ function run(ctx: Context) {
         }
         insertBefore(ctx, options, ui.property, [`icons: ${sourceAt(ctx, property.value, '')}`])
       } else {
-        if (!carryOut(ctx, { section: SECTION, to: 'vue-plugin', key, value: sourceAt(ctx, property.value, ''), filename: ctx.filename, offset: property.start })) continue
+        if (!carryOut(ctx, { section: SECTION, to: 'vue-plugin', key, value: sourceAt(ctx, property.value, ''), filename: ctx.filename, offset: property.start }, property.value)) continue
       }
       removeProperty(ctx, ui.object, property)
       record(ctx, SECTION)

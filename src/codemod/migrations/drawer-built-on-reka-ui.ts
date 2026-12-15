@@ -43,8 +43,13 @@ function run(ctx: Context) {
       }
     }
 
-    if (!attributes.some(attribute => attribute.name === 'handle' || attribute.name === 'inset')) {
+    const unset = ['handle', 'inset'].filter(name => !attributes.some(attribute => attribute.name === name))
+    if (unset.length === 2) {
       report(ctx, SECTION, element.loc.start.offset, `${label}: \`handle\` now defaults to \`false\` and \`inset\` to \`true\`, add \`handle :inset="false"\` for the v4 look`)
+    } else if (unset[0] === 'handle') {
+      report(ctx, SECTION, element.loc.start.offset, `${label}: \`handle\` now defaults to \`false\`, add \`handle\` for the v4 look`)
+    } else if (unset[0] === 'inset') {
+      report(ctx, SECTION, element.loc.start.offset, `${label}: \`inset\` now defaults to \`true\`, add \`:inset="false"\` for the v4 look`)
     }
   })
 

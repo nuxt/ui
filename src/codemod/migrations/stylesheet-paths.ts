@@ -19,9 +19,10 @@ function run(ctx: Context) {
   }
 
   for (const { content, offset } of ctx.styles) {
-    for (const match of content.matchAll(/@import\s+(?:url\(\s*)?(["'])([^"']+)\1/g)) {
-      const value = match[2]!
-      const start = offset + match.index + match[0].length - value.length - 1
+    // `@import "x"`, `@import url("x")` and `@import url(x)`
+    for (const match of content.matchAll(/@import\s+(?:url\(\s*(["']?)([^"')\s]+)\1\s*\)|(["'])([^"']+)\3)/g)) {
+      const value = (match[2] ?? match[4])!
+      const start = offset + match.index + match[0].indexOf(value)
       path(value, start, () => ctx.s.overwrite(start, start + value.length, '@nuxt/ui'))
     }
   }

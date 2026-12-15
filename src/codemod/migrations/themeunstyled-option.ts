@@ -11,7 +11,7 @@ function run(ctx: Context) {
     const theme = objectOption(ctx, options, 'theme')
     const property = theme && propertyNode(theme.object, 'unstyled')
     if (!theme || !property || ctx.removed.has(property)) continue
-    if (!carryOut(ctx, { section: SECTION, to: vite ? 'vue-plugin' : 'app-config', key: 'unstyled', value: sourceAt(ctx, property.value, ''), filename: ctx.filename, offset: property.start })) continue
+    if (!carryOut(ctx, { section: SECTION, to: vite ? 'vue-plugin' : 'app-config', key: 'unstyled', value: sourceAt(ctx, property.value, ''), filename: ctx.filename, offset: property.start }, property.value)) continue
     removeNested(ctx, options, theme, property)
     record(ctx, SECTION)
   }

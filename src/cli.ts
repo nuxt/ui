@@ -68,8 +68,12 @@ async function run(argv: string[]) {
   const failed: string[] = []
   const applied = new Set<string>()
 
-  // Read together: settings move between files, like `ui.colors` from `app.config.ts` to the stylesheet
-  const read = await Promise.all(files.map(async filename => ({ filename, code: await readFile(filename, 'utf8').catch((error: Error) => error) })))
+  // Read together: settings move between files, like `ui.colors` from `app.config.ts` to the stylesheet.
+  // A few at a time, so a large app doesn't run out of file descriptors.
+  const read: { filename: string, code: string | Error }[] = []
+  for (let start = 0; start < files.length; start += 64) {
+    read.push(...await Promise.all(files.slice(start, start + 64).map(async filename => ({ filename, code: await readFile(filename, 'utf8').catch((error: Error) => error) }))))
+  }
   const sources: { filename: string, code: string }[] = []
   for (const { filename, code } of read) {
     if (typeof code === 'string') {
@@ -81,6 +85,21 @@ async function run(argv: string[]) {
   }
   const results = migrateFiles(sources, { prefix: values.prefix, sections })
 
+  // All or nothing: a setting moved out of one file must not be lost when writing the other fails
+  if (!values.dry) {
+    const written: number[] = []
+    try {
+      for (const [index, result] of results.entries()) {
+        if (result.error || result.code === sources[index]!.code) continue
+        await writeFile(result.filename, result.code)
+        written.push(index)
+      }
+    } catch (error) {
+      for (const index of written) await writeFile(sources[index]!.filename, sources[index]!.code).catch(() => {})
+      throw new Error(`Nothing was migrated, writing failed: ${(error as Error).message}`, { cause: error })
+    }
+  }
+
   for (const [index, result] of results.entries()) {
     const name = relative(cwd, resolve(result.filename))
     if (result.error) {
@@ -90,9 +109,6 @@ async function run(argv: string[]) {
     }
 
     if (result.code !== sources[index]!.code) {
-      if (!values.dry) {
-        await writeFile(result.filename, result.code)
-      }
       changed++
       for (const [section] of result.changes) applied.add(section)
       consola.success(`${name} ${result.changes.map(([section, count]) => `(${section}: ${count})`).join(' ')}`)

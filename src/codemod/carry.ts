@@ -25,6 +25,9 @@ export interface Unplaced {
 const IMPORT = /@import\s[^;]+;/g
 const NUXT_UI = /@import\s+(?:url\(\s*)?["']@nuxt\/ui["']/
 
+/** A stylesheet with its comments blanked out, offsets kept. */
+const uncommented = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, comment => comment.replace(/[^\n]/g, ' '))
+
 /** How many leading folders two paths share. */
 function shared(a: string, b: string): number {
   const x = a.split(/[/\\]/).slice(0, -1)
@@ -77,16 +80,22 @@ export function place(files: Placed[]): Unplaced[] {
   // Colors, by stylesheet. A `theme.colors` alias takes its palette from `ui.colors`.
   const colors = carried.filter(carry => carry.to === 'stylesheet')
   const named = new Set(colors.filter(carry => carry.value).map(carry => carry.key))
-  const stylesheets = parsed.filter(file => STYLE.test(file.filename) && NUXT_UI.test(file.code))
+  const stylesheets = parsed.filter(file => STYLE.test(file.filename) && NUXT_UI.test(uncommented(file.code)))
   const blocks = new Map<Placed, Carry[]>()
-  for (const carry of colors) {
+  // The app's own colors first, a layer's after
+  for (const carry of [...colors].sort((a, b) => depth(a.filename) - depth(b.filename))) {
     if (!carry.value) {
       if (!named.has(carry.key)) reportAt(files, carry, `Give \`${carry.key}\` a palette in \`@plugin "@nuxt/ui/colors"\`, like \`${carry.key}: indigo;\``)
       continue
     }
     const target = closest(stylesheets, carry.filename)
-    if (!target || /@plugin\s+["']@nuxt\/ui\/colors["']/.test(target.code)) {
+    if (!target || /@plugin\s+["']@nuxt\/ui\/colors["']/.test(uncommented(target.code))) {
       unplaced.push({ carry, message: addColor(carry.key, carry.value) })
+      continue
+    }
+    const first = blocks.get(target)?.find(entry => entry.key === carry.key)
+    if (first) {
+      if (first.value !== carry.value) unplaced.push({ carry, message: `\`${carry.key}\` is set to \`${first.value}\` from ${first.filename}, merge this into \`@plugin "@nuxt/ui/colors"\`` })
       continue
     }
     blocks.set(target, [...blocks.get(target) ?? [], carry])
@@ -94,9 +103,9 @@ export function place(files: Placed[]): Unplaced[] {
   for (const [target, entries] of blocks) {
     edit(target, (ctx) => {
       // After the last `@import`, which `NUXT_UI` found one of
-      const imports = [...ctx.code.matchAll(IMPORT)]
+      const imports = [...uncommented(ctx.code).matchAll(IMPORT)]
       const last = imports[imports.length - 1]!
-      const lines = [...new Map(entries.map(carry => [carry.key, `  ${carry.key}: ${carry.value};`])).values()]
+      const lines = entries.map(carry => `  ${carry.key}: ${carry.value};`)
       ctx.s.appendLeft(last.index + last[0].length, `\n\n@plugin "@nuxt/ui/colors" {\n${lines.join('\n')}\n}`)
       record(ctx, entries[0]!.section, lines.length)
       return true

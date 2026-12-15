@@ -156,6 +156,7 @@ table.value?.tableApi?.getState().pagination
     expect(reports.map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [2, '`data-vaul-drawer-wrapper`'],
       [3, 'UDrawer:'],
+      [4, 'UDrawer:'],
       [4, '`snap-points`'],
       [11, '`data-vaul-drawer-direction`']
     ])
@@ -293,5 +294,48 @@ document.querySelector('[data-slot="header"]')
 document.querySelector('[data-slot="card"]')
 `)
     expect(sections(reports)).toEqual(['theme-context', 'usescrollshadow-composable', 'data-slot-attributes'])
+  })
+})
+
+describe('edge cases', () => {
+  it('keeps shorthand binds and quotes valid', () => {
+    expect(run(`<template>
+  <UCarousel :start-index />
+  <UCommandPalette placeholder='Say "hello"' />
+</template>
+`).code).toBe(`<template>
+  <UCarousel :default-value="startIndex" />
+  <UCommandPalette :filter="{ placeholder: 'Say &quot;hello&quot;' }" />
+</template>
+`)
+  })
+
+  it('reports `mergeClasses` it can\'t rewrite, and keeps its import', () => {
+    const source = `<script setup lang="ts">
+import { mergeClasses } from '@nuxt/ui/utils'
+</script>
+
+<template>
+  <div :class="mergeClasses('a', 'b')" />
+</template>
+`
+    const { code, reports } = run(source)
+    expect(code).toBe(source)
+    expect(sections(reports)).toEqual(['mergeclasses-utility'])
+  })
+
+  it('reads values earlier migrations changed, and finds `extend` and types however written', () => {
+    expect(run(`export default defineAppConfig({
+  ui: { container: { base: 'bg-elevated', slots: {} } }
+})
+`, 'app.config.ts').code).toBe(`export default defineAppConfig({
+  ui: { container: { slots: { root: 'bg-soft' } } }
+})
+`)
+    const { code, reports } = run(`import { ClassValue, tv } from 'tailwind-variants'
+const x = tv({ base: '${'a '.repeat(150)}', extend: theme })
+`, 'a.ts')
+    expect(code.split('\n').slice(0, 2)).toEqual([`import { tv } from 'tailwind-variants'`, `import type { ClassValue } from '@nuxt/ui'`])
+    expect(sections(reports)).toEqual(['variants-engine'])
   })
 })

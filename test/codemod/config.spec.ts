@@ -330,3 +330,57 @@ app.mount('#app')
     expect(migrate(`import '@nuxt/ui/runtime/index.css'\n`, 'main.ts').code).toBe(`import '@nuxt/ui'\n`)
   })
 })
+
+describe('config edge cases', () => {
+  it('keeps conditions, commas and the object an insertion goes in', () => {
+    expect(migrate(`import ui from '@nuxt/ui/vite'
+export default { plugins: [ui({ inertia: enabled ? true : false }), ui({ router: false, inertia: flag })] }
+`, 'vite.config.ts').code).toBe(`import ui from '@nuxt/ui/vite'
+export default { plugins: [ui({ router: (enabled ? true : false) ? 'inertia' : true }), ui({ router: false, inertia: flag })] }
+`)
+    expect(migrate(`export default defineNuxtConfig({
+  ui: { eslint: true /* old */, fonts: false },
+  modules: []
+})
+`, 'nuxt.config.ts').code).toBe(`export default defineNuxtConfig({
+  ui: { fonts: false },
+  modules: []
+})
+`)
+    expect(migrate(`export default defineNuxtConfig({
+  ui: { theme: { prefix: 'tw', unknown: true },
+    fonts: false
+  }
+})
+`, 'nuxt.config.ts').code).toBe(`export default defineNuxtConfig({
+  ui: { tailwindPrefix: 'tw', theme: { unknown: true },
+    fonts: false
+  }
+})
+`)
+  })
+
+  it('leaves a value that reads a variable, and skips commented imports', () => {
+    const nuxt = `const defaults = { size: 'sm' }
+export default defineNuxtConfig({
+  ui: { theme: { defaultVariants: defaults } }
+})
+`
+    const result = files({
+      'nuxt.config.ts': nuxt,
+      'app/app.config.ts': `export default defineAppConfig({
+  ui: { colors: { primary: 'indigo' } }
+})
+`,
+      'app/assets/main.css': '@import "@nuxt/ui";\n/* @import "old.css"; */\n'
+    })
+    expect(result['nuxt.config.ts']!.code).toBe(nuxt)
+    expect(result['nuxt.config.ts']!.reports.map(report => report.message)).toContain('Move this to `ui.defaultVariants` by hand, with `defaults` it reads')
+    expect(result['app/assets/main.css']!.code).toBe('@import "@nuxt/ui";\n\n@plugin "@nuxt/ui/colors" {\n  primary: indigo;\n}\n/* @import "old.css"; */\n')
+  })
+
+  it('renames whole variable names and unquoted `url()` imports', () => {
+    expect(migrate(':root { --custom--ui-container: 1px; max-width: var(--ui-container); }\n@import url(@nuxt/ui/runtime/index.css);\n', 'main.css').code)
+      .toBe(':root { --custom--ui-container: 1px; max-width: var(--ui-container-width); }\n@import url(@nuxt/ui);\n')
+  })
+})

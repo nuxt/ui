@@ -1,5 +1,5 @@
 import type { Context } from '../ast'
-import { report, walk } from '../ast'
+import { expressions, report, walk } from '../ast'
 import type { Migration } from '..'
 import type { PropRule } from '../components'
 import { migrateComponents } from '../components'
@@ -22,7 +22,7 @@ function run(ctx: Context) {
     }
   })
 
-  for (const script of ctx.scripts) {
+  for (const script of expressions(ctx)) {
     walk(script, (node) => {
       if (!/^(?:Optional)?CallExpression$/.test(node.type) || !/^(?:Optional)?MemberExpression$/.test(node.callee.type) || node.callee.computed) return
       const name = node.callee.property.name

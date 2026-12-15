@@ -118,7 +118,6 @@ const tone = \`bg-\${color}\`
 
 :root {
   --ui-container: var(--container-8xl);
-  --ui-container-width: 80rem;
 }
 
 h1 {
@@ -131,7 +130,6 @@ h1 {
 
 :root {
   --ui-container-width: var(--container-8xl);
-  --ui-container-width: 80rem;
 }
 
 h1 {

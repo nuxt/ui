@@ -128,6 +128,20 @@ export function walk(node: Node, enter: (node: Node, parent?: Node) => void, par
   }
 }
 
+/** The scripts of a file and the expressions of its template, to walk for calls and references. */
+export function expressions(ctx: Context): Node[] {
+  const out: Node[] = [...ctx.scripts]
+  if (ctx.template) {
+    walkElements(ctx.template, (element) => {
+      for (const prop of element.props) {
+        const expression = prop.type === 7 ? expressionOf(prop) : undefined
+        if (expression) out.push(expression)
+      }
+    })
+  }
+  return out
+}
+
 /** Calls `enter` on every element of a template, with its parent. */
 export function walkElements(root: RootNode, enter: (element: ElementNode) => void) {
   const visit = (nodes: TemplateChildNode[]) => {

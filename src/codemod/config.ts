@@ -26,11 +26,29 @@ export function carryKey(carry: Carry): string {
   return `${carry.section}:${carry.key}:${carry.offset}`
 }
 
+/** The first variable a value reads, which would be unbound in another file. */
+function freeName(value: Node): string | undefined {
+  let name: string | undefined
+  walk(value, (node, parent) => {
+    if (name || node.type !== 'Identifier' || node.name === 'undefined') return
+    if (parent && !parent.computed && (parent.type === 'ObjectProperty' || parent.type === 'ObjectMethod') && parent.key === node && !parent.shorthand) return
+    if (parent && !parent.computed && (parent.type === 'MemberExpression' || parent.type === 'OptionalMemberExpression') && parent.property === node) return
+    name = node.name
+  })
+  return name
+}
+
 /**
  * Carries a setting out of its file. Returns `false` when no file takes it
- * (see `migrateFiles`): it's reported and must stay where it is.
+ * (see `migrateFiles`), or when its value reads a variable of this file:
+ * it's reported and must stay where it is.
  */
-export function carryOut(ctx: Context, carry: Carry): boolean {
+export function carryOut(ctx: Context, carry: Carry, value?: Node): boolean {
+  const name = value && freeName(value)
+  if (name) {
+    ctx.reports.push(reportIn(ctx.code, carry.section, carry.offset, `Move this to \`ui.${carry.key}\` by hand, with \`${name}\` it reads`))
+    return false
+  }
   const message = ctx.stay?.get(carryKey(carry))
   if (message === undefined) {
     ctx.carry.push(carry)
@@ -131,7 +149,14 @@ function indentUnit(code: string): string {
 /** The source of a node, its lines after the first indented for `indent` instead of where it was. */
 export function sourceAt(ctx: Context, node: Node, indent: string): string {
   const from = indentAt(ctx.code, node.start)
-  return ctx.code.slice(node.start, node.end).split('\n').map((line, index) => index && line.startsWith(from) ? indent + line.slice(from.length) : line).join('\n')
+  // With the edits earlier migrations made inside it, unless one wrote over its bounds
+  let source = ctx.code.slice(node.start, node.end)
+  try {
+    source = ctx.s.slice(node.start, node.end)
+  } catch {
+    // The original text, then
+  }
+  return source.split('\n').map((line, index) => index && line.startsWith(from) ? indent + line.slice(from.length) : line).join('\n')
 }
 
 /** Reindents a value written at no indentation, its lines after the first. */
@@ -144,10 +169,17 @@ function cut(ctx: Context, start: number, end: number) {
   if (end > start) ctx.s.overwrite(start, end, '', { contentOnly: true })
 }
 
-/** The offset of the comma after a property, or -1. */
+const TRIVIA = /\s+|\/\*[\s\S]*?\*\/|\/\/[^\n]*/y
+
+/** The offset of the comma after a property, past spaces, line breaks and comments, or -1. */
 function commaAfter(code: string, property: Node): number {
   let at = property.end
-  while (code[at] === ' ' || code[at] === '\t') at++
+  for (;;) {
+    TRIVIA.lastIndex = at
+    const match = TRIVIA.exec(code)
+    if (!match) break
+    at += match[0].length
+  }
   return code[at] === ',' ? at : -1
 }
 
@@ -217,7 +249,7 @@ export function finishObjects(ctx: Context) {
     for (const { before, text } of inserts) {
       if (!before || !left.includes(before)) {
         appended.push(...text)
-      } else if (multiline) {
+      } else if (multiline && !code.slice(lineStart(code, before.start), before.start).trim()) {
         const indent = indentAt(code, before.start)
         s.prependRight(lineStart(code, before.start), text.map(line => `${indent}${indentValue(line, indent)},\n`).join(''))
       } else {

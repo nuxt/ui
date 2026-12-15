@@ -1,5 +1,5 @@
 import type { Context } from '../ast'
-import { record } from '../ast'
+import { record, report } from '../ast'
 import type { Migration } from '..'
 import { booleanOf, moduleOptions, propertyNode, removeProperty } from '../config'
 
@@ -15,8 +15,11 @@ function run(ctx: Context) {
       ctx.s.overwrite(inertia.start, inertia.end, `router: 'inertia'`)
     } else if (value === false || value === true) {
       removeProperty(ctx, options, inertia)
+    } else if (propertyNode(options, 'router')) {
+      report(ctx, SECTION, inertia.start, '`inertia` is removed: merge it into `router`, `\'inertia\'` where it was true')
+      continue
     } else {
-      ctx.s.overwrite(inertia.start, inertia.end, `router: ${ctx.code.slice(inertia.value.start, inertia.value.end)} ? 'inertia' : true`)
+      ctx.s.overwrite(inertia.start, inertia.end, `router: (${ctx.code.slice(inertia.value.start, inertia.value.end)}) ? 'inertia' : true`)
     }
     record(ctx, SECTION)
   }

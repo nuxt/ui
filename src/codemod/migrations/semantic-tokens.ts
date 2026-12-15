@@ -70,7 +70,7 @@ function migrateClasses(ctx: Context) {
 
     if (text.kind === 'string' || text.kind === 'class') {
       // `` `bg-${tone}` `` builds a class the codemod can't read
-      const dynamic = text.value.match(/(?:^|\s|:)(?:text|bg|border|ring|divide|outline)-$/)
+      const dynamic = text.value.match(/(?:^|\s|:)!?(?:text|bg|from|via|to|border(?:-[xytrblse])?|ring|ring-offset|divide|outline|fill|stroke)-$/)
       if (dynamic && ctx.code[text.start + text.value.length] === '$') {
         report(ctx, SECTION, text.start + dynamic.index!, 'Runtime class: a token it builds may be renamed, like `bg-elevated` to `bg-soft`. Check the values it takes.')
       }
@@ -81,7 +81,8 @@ function migrateClasses(ctx: Context) {
       if (!to) continue
       ctx.s.overwrite(start, start + name.length, to)
       record(ctx, SECTION)
-      if (text.kind !== 'css') continue
+      // Stylesheets and `style` attributes declare, other strings read
+      if (text.kind !== 'css' && text.kind !== 'attribute') continue
       // A declaration, not a `var()` read
       const declaration = text.value.slice(start - text.start + name.length).match(/^\s*:([^;}]*)/)
       if (!declaration) continue
@@ -94,7 +95,13 @@ function migrateClasses(ctx: Context) {
 
     if (text.kind === 'css') {
       for (const match of text.value.matchAll(/@layer\s+theme\s*\{/g)) {
-        if (/--ui-/.test(text.value.slice(match.index, text.value.indexOf('}', match.index)))) {
+        // The whole block, nested rules included
+        let end = match.index + match[0].length
+        for (let depth = 1; depth && end < text.value.length; end++) {
+          if (text.value[end] === '{') depth++
+          else if (text.value[end] === '}') depth--
+        }
+        if (/--ui-/.test(text.value.slice(match.index, end))) {
           report(ctx, SECTION, text.start + match.index, 'The tokens move to `@layer base`: move this override to `@layer base` or out of any layer.')
         }
       }

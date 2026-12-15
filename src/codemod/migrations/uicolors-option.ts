@@ -25,7 +25,7 @@ function run(ctx: Context) {
     const colors = propertyNode(ui.object, 'colors')
     if (!colors || ctx.removed.has(colors)) continue
     const entries = properties(colors.value)
-    if (colors.value.type !== 'ObjectExpression' || opaqueMembers(colors.value).length || !entries.every(([, property]) => isString(property.value))) {
+    if (colors.value.type !== 'ObjectExpression' || opaqueMembers(colors.value).length || entries.length !== colors.value.properties.length || !entries.every(([, property]) => isString(property.value))) {
       report(ctx, SECTION, colors.start, 'Move these colors to `@plugin "@nuxt/ui/colors"` in your CSS by hand')
       continue
     }
