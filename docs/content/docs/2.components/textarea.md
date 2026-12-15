@@ -303,6 +303,8 @@ name: 'textarea-controller-example'
 ---
 ::
 
+Inside a [Form](/docs/components/form), a value set through the controller, by your code or by an agent, is validated right away.
+
 ## Parts
 
 To arrange the DOM yourself, import the parts of the Textarea from `@nuxt/ui/textarea`. Each one comes with the classes of the Textarea theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/textarea) of the same name.

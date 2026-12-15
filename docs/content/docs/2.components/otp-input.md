@@ -247,6 +247,8 @@ name: 'otp-input-controller-example'
 You can also pass your own `createOTPInputController()` to the `controller` prop, to share it.
 ::
 
+Inside a [Form](/docs/components/form), a value set through the controller, by your code or by an agent, is validated right away.
+
 ## Parts
 
 The OtpInput renders its slots from `max-length` and `separator`. To arrange the DOM yourself, import its parts from `@nuxt/ui/otp-input`. Each one comes with the classes of the OtpInput theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/otp-input) of the same name.

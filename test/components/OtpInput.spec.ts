@@ -195,5 +195,28 @@ describe('OtpInput', () => {
       await flushPromises()
       expect(wrapper.html()).not.toContain('Error message')
     })
+
+    test('validates on change a code set from the controller before it is complete', async () => {
+      const wrapper = await renderForm({
+        state: reactive({ value: '' }),
+        props: {
+          validateOn: ['change'],
+          validateOnInputDelay: 0,
+          validate: (state: any) => state.value.length < 3 ? [{ name: 'value', message: 'Error message' }] : []
+        },
+        slotTemplate: `
+        <UField name="value">
+          <UOtpInput v-model="state.value" />
+        </UField>
+        `
+      })
+      await (wrapper.vm as any).submit()
+      await flushPromises()
+      expect(wrapper.html()).toContain('Error message')
+
+      ;(wrapper.findComponent(OtpInput).vm as any).controller.setValue('123')
+      await flushPromises()
+      expect(wrapper.html()).not.toContain('Error message')
+    })
   })
 })

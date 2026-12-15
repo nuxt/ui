@@ -193,6 +193,10 @@ function onValueChange(value: string, details: ChangeDetails<InputValueChangeRea
   if (details.reason !== 'reset') {
     emitFormInput()
   }
+  // A value set from code, by an agent for one, is committed: no blur or Enter follows
+  if (details.reason === 'imperative') {
+    emitFormChange()
+  }
 }
 
 function onChange(event: Event) {

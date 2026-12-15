@@ -237,6 +237,8 @@ name: 'password-input-controller-example'
 You can also pass your own `createPasswordInputController()` to the `controller` prop, to share it.
 ::
 
+Inside a [Form](/docs/components/form), a value set through the controller, by your code or by an agent, is validated right away.
+
 ## Parts
 
 The PasswordInput renders its icon and its toggle from its props. To arrange the DOM yourself, import its parts from `@nuxt/ui/password-input`. Each one comes with the classes of the PasswordInput theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/password-input) of the same name.

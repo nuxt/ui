@@ -275,5 +275,16 @@ describe('Input', () => {
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })
+
+    test('validates a value set from the controller', async () => {
+      const { wrapper } = await createForm()
+      await (wrapper.vm as any).submit()
+      await flushPromises()
+      expect(wrapper.text()).toContain('Error message')
+
+      ;(wrapper.findComponent(Input).vm as any).controller.setValue('valid')
+      await flushPromises()
+      expect(wrapper.text()).not.toContain('Error message')
+    })
   })
 })
