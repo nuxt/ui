@@ -307,12 +307,14 @@ name: 'checkbox-parts-example'
 | ---- | ---- |
 | `CheckboxField`{lang="ts-type"} | UI SDK's `Field` around the checkbox, a `div`. Takes the variants of the theme, `ui` and `class`, and the size, color and highlight of a `Field` around it. |
 | `CheckboxContainer`{lang="ts-type"} | A `div` around the checkbox. |
-| `Checkbox`{lang="ts-type"} | A `button` with the `checkbox` role, and a hidden native input for forms. |
+| `Checkbox`{lang="ts-type"} | A `button` with the `checkbox` role, and a hidden native input for forms. With a `#render` slot it binds to what you render, like a chip that reads `state.checked`. |
 | `CheckboxIndicator`{lang="ts-type"} | A `span`, shown while the checkbox is checked or mixed. |
 | `CheckboxIcon`{lang="ts-type"} | An `Icon`, in the indicator or above the label. |
 | `CheckboxWrapper`{lang="ts-type"} | A `div` around the label and the description. |
 | `CheckboxLabel`{lang="ts-type"} | The field's `label`, which names the checkbox. |
 | `CheckboxDescription`{lang="ts-type"} | The field's `p`, which describes the checkbox. |
+
+UI SDK wraps a `Checkbox` in a `label`. With these parts, that's a `CheckboxField` with a `CheckboxLabel`: the parts take their classes and their size from the `CheckboxField` around them, and a `Checkbox` without one has no class.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

@@ -439,7 +439,7 @@ name: 'checkbox-group-parts-example'
 | `CheckboxGroupFieldset`{lang="ts-type"} | A `fieldset` around the items. |
 | `CheckboxGroupLegend`{lang="ts-type"} | A `legend`. Name the group with its `id` in `aria-labelledby`, or use `aria-label`. |
 
-Each item is made of the parts of [`@nuxt/ui/checkbox`](/docs/components/checkbox#parts): a `Checkbox` with a `value` in a `CheckboxField`. Give each `CheckboxField` the variants of the items, like `variant` or `indicator`.
+Each item is made of the parts of [`@nuxt/ui/checkbox`](/docs/components/checkbox#parts): a `Checkbox` with a `value` in a `CheckboxField`, which gives it its classes. Give each `CheckboxField` the variants of the items, like `variant` or `indicator`.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

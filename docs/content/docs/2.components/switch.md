@@ -245,6 +245,8 @@ name: 'switch-parts-example'
 | `SwitchLabel`{lang="ts-type"} | The field's `label`, which names the switch. |
 | `SwitchDescription`{lang="ts-type"} | The field's `p`, which describes the switch. |
 
+UI SDK wraps a `Switch` in a `label`. With these parts, that's a `SwitchField` with a `SwitchLabel`: the parts take their classes and their size from the `SwitchField` around them, and a `Switch` without one has no class.
+
 ::note
 The module also exports `unstyled`, the same parts without a class.
 ::
