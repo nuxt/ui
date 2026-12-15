@@ -18,6 +18,10 @@ export default defineTheme({
     sliderThumb: 'size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2',
     swatch: 'shrink-0 size-8 rounded-md bg-(--color-picker-color) ring ring-inset ring-default',
     swatches: 'flex flex-wrap gap-1.5',
+    // The text input, an outline field of the picker's size
+    input: 'min-w-0 rounded-md bg-default ring ring-inset ring-strong text-strong placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) transition-colors',
+    // A Button, styled by it
+    eyeDropper: '',
     swatchItem: 'size-6 rounded-md bg-(--color-picker-color) ring ring-inset ring-default cursor-pointer data-selected:outline-2 data-selected:outline-offset-2 data-selected:outline-default data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)'
   },
   variants: {
@@ -29,22 +33,27 @@ export default defineTheme({
     },
     size: {
       xs: {
+        input: '[--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)] text-[calc(var(--ui-control-text-xs)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-xs--line-height)+var(--ui-control-text-step,0px))]',
         area: 'size-38',
         slider: 'data-[orientation=vertical]:h-38'
       },
       sm: {
+        input: '[--ui-control-px:var(--ui-control-px-sm)] [--ui-control-py:calc(var(--ui-control-py-sm)-var(--ui-control-text-step,0px)/2)] text-[calc(var(--ui-control-text-sm)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-sm--line-height)+var(--ui-control-text-step,0px))]',
         area: 'size-40',
         slider: 'data-[orientation=vertical]:h-40'
       },
       md: {
+        input: '[--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))]',
         area: 'size-42',
         slider: 'data-[orientation=vertical]:h-42'
       },
       lg: {
+        input: '[--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:calc(var(--ui-control-py-lg)-var(--ui-control-text-step,0px)/2)] text-[calc(var(--ui-control-text-lg)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-lg--line-height)+var(--ui-control-text-step,0px))]',
         area: 'size-44',
         slider: 'data-[orientation=vertical]:h-44'
       },
       xl: {
+        input: '[--ui-control-px:var(--ui-control-px-xl)] [--ui-control-py:var(--ui-control-py-xl)] text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)',
         area: 'size-46',
         slider: 'data-[orientation=vertical]:h-46'
       }

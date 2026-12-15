@@ -3,7 +3,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import UColorPicker from '../../src/runtime/components/ColorPicker.vue'
-import { ColorPicker, ColorPickerArea, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerSliderThumb, ColorPickerSwatch, ColorPickerSwatches, ColorPickerSwatchItem, ColorPickerInput, unstyled, formatColor, parseColor } from '../../src/runtime/parts/color-picker'
+import { ColorPicker, ColorPickerArea, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerSliderThumb, ColorPickerSwatch, ColorPickerSwatches, ColorPickerSwatchItem, ColorPickerInput, ColorPickerEyeDropper, unstyled, formatColor, parseColor } from '../../src/runtime/parts/color-picker'
 import type { ColorFormat } from '../../src/runtime/parts/color-picker'
 
 describe('ColorPicker parts', () => {
@@ -38,6 +38,20 @@ describe('ColorPicker parts', () => {
     for (const slot of ['color-picker', 'color-picker-area', 'color-picker-area-thumb', 'color-picker-slider', 'color-picker-slider-thumb']) {
       expect(classes(parts, slot), slot).toEqual(classes(picker, slot))
     }
+  })
+
+  it('styles the input as a field and the eye dropper as a Button of the picker size', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(ColorPicker, { 'aria-label': 'Brand', 'size': 'lg' }, () => [
+        h(ColorPickerEyeDropper, { 'icon': 'i-lucide-pipette', 'aria-label': 'Pick from screen' }),
+        h(ColorPickerInput, { 'aria-label': 'Hex' })
+      ])
+    }))
+
+    expect(wrapper.find('[data-slot="color-picker-input"]').classes()).toEqual(expect.arrayContaining(['rounded-md', 'ring-strong', '[--ui-control-px:var(--ui-control-px-lg)]']))
+    const button = wrapper.findComponent({ name: 'Button' }) as any
+    expect(button.props()).toMatchObject({ color: 'neutral', variant: 'outline', size: 'lg', icon: 'i-lucide-pipette' })
+    expect(wrapper.find('button[data-slot="color-picker-eye-dropper"]').attributes('aria-label')).toBe('Pick from screen')
   })
 
   it('picks a preset', async () => {

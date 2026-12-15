@@ -1,8 +1,12 @@
 import { colorPicker } from '@ui-sdk/core/color-picker'
 import { ColorPicker as Root, ColorPickerArea as Area, ColorPickerAreaCanvas as AreaCanvas, ColorPickerAreaThumb as AreaThumb, ColorPickerSlider as Slider, ColorPickerSliderThumb as SliderThumb, ColorPickerSwatch as Swatch, ColorPickerSwatches as Swatches, ColorPickerSwatchItem as SwatchItem, ColorPickerInput as Input, ColorPickerChannelInput as ChannelInput, ColorPickerEyeDropper as EyeDropper } from '@ui-sdk/vue/color-picker'
 import theme from '../theme/color-picker'
+import UButton from '../components/Button.vue'
 import { fieldVariants, styledParts } from '../utils/parts'
-import type { StyledParts } from '../utils/parts'
+import type { ButtonDefaults, StyledParts } from '../utils/parts'
+
+// The eye dropper: a neutral outline button of the picker's size, with the icon or the label it's given
+const eyeDropperDefaults: ButtonDefaults = (_slots, _attrs, variants) => () => ({ color: 'neutral', variant: 'outline', size: variants().size })
 
 type Parts = StyledParts<typeof theme, 'colorPicker', {
   root: typeof Root
@@ -17,7 +21,9 @@ type Parts = StyledParts<typeof theme, 'colorPicker', {
   input: typeof Input
   channelInput: typeof ChannelInput
   eyeDropper: typeof EyeDropper
-}, {}>
+}, {}, never, {
+  eyeDropper: typeof UButton
+}>
 
 const parts: Parts = styledParts('colorPicker', theme, {
   root: Root,
@@ -34,6 +40,9 @@ const parts: Parts = styledParts('colorPicker', theme, {
   eyeDropper: EyeDropper
 }, {}, {
   variants: fieldVariants,
+  buttons: {
+    eyeDropper: [UButton, eyeDropperDefaults]
+  },
   primitives: [colorPicker]
 })
 
@@ -41,7 +50,8 @@ const parts: Parts = styledParts('colorPicker', theme, {
  * The parts of ColorPicker with the classes of its theme, to arrange its DOM yourself.
  * `ColorPicker` is UI SDK's root and takes the variant `size`, `ui` and `class`. Like `UColorPicker`,
  * it takes its size from the Field around it. Each part is UI SDK's, with the same props, slots and events.
- * `ColorPickerInput`, `ColorPickerChannelInput` and `ColorPickerEyeDropper` have no class of ours.
+ * `ColorPickerInput` is an outline field of the picker's size. `ColorPickerEyeDropper` is a Button and takes
+ * its props, like `icon`. With a `#render` slot it is bound to what you render. `ColorPickerChannelInput` has no class of ours.
  */
 export const ColorPicker: Parts['root'] = parts.root
 export const ColorPickerArea: Parts['area'] = parts.area
