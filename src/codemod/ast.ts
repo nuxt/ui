@@ -245,11 +245,32 @@ export function property(object: Node, key: string): Node | undefined {
 }
 
 /** Renames the keys of an object literal. */
-export function renameKeys(ctx: Context, object: Node, map: ValueMap): number {
+export function renameKeys(ctx: Context, object: Node, map: ValueMap, collide?: (property: Node, key: string, to: string) => void): number {
+  const entries = properties(object)
+  // A key whose new name another key keeps, or takes first, stays: `{ root, base }` with `base` to `root`
+  const kept = new Set<string>()
+  for (let changed = true; changed;) {
+    changed = false
+    const taken = new Set(entries.filter(([key]) => !map[key] || kept.has(key)).map(([key]) => key))
+    for (const [key] of entries) {
+      const to = map[key]
+      if (!to || kept.has(key)) continue
+      if (taken.has(to)) {
+        kept.add(key)
+        changed = true
+      } else {
+        taken.add(to)
+      }
+    }
+  }
   let count = 0
-  for (const [key, prop] of properties(object)) {
+  for (const [key, prop] of entries) {
     const to = map[key]
     if (!to) continue
+    if (kept.has(key)) {
+      collide?.(prop, key, to)
+      continue
+    }
     if (prop.shorthand) {
       // `{ left }` reads a variable named `left`: `{ start: left }`
       ctx.s.appendLeft(prop.key.start, `${to}: `)

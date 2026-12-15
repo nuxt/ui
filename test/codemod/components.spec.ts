@@ -105,7 +105,60 @@ table.value?.tableApi?.getState().pagination
   <UTable v-model:column-resizing="info" :sorting-options="{ enableMultiSort: true }" />
 </template>
 `)
-    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui', 'tanstack-table-v9', 'drawer-built-on-reka-ui', 'tanstack-table-v9'])
+    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui', 'tanstack-table-v9', 'drawer-built-on-reka-ui', 'drawer-built-on-reka-ui', 'tanstack-table-v9'])
+  })
+
+  it('keeps slots another key already has, and runs twice the same', () => {
+    const source = `<template>
+  <UInputTags :ui="{ root: 'w-full', base: 'rounded-full' }" />
+  <UEditorToolbar :ui="{ base: 'gap-2', root: 'shadow' }" />
+  <USelect :ui="{ trailingIcon: 'text-dimmed group-data-[state=open]:rotate-180' }" />
+</template>
+`
+    const once = run(source)
+    expect(once.code).toBe(`<template>
+  <UInputTags :ui="{ root: 'w-full', base: 'rounded-full' }" />
+  <UEditorToolbar :ui="{ root: 'gap-2', menu: 'shadow' }" />
+  <USelect :ui="{ trailingIcon: 'text-faint' }" />
+</template>
+`)
+    expect(once.reports.map(report => report.message)).toContain('`base` in `ui` on UInputTags: `root` is already set, merge `base` into it if it\'s the v4 `base`')
+    expect(run(once.code).code).toBe(once.code)
+  })
+
+  it('migrates Drawer snap points, defaults and vaul selectors, and Carousel `playOnInit`', () => {
+    const { code, reports } = run(`<template>
+  <div data-vaul-drawer-wrapper>
+    <UDrawer :snap-points="[0.4, 1]" />
+    <UDrawer handle :snap-points="points" />
+    <UCarousel :autoplay="{ playOnInit: false }" />
+    <UCarousel :autoplay="{ delay: 2000, playOnInit: false }" />
+  </div>
+</template>
+
+<style>
+[data-vaul-drawer-direction=bottom] { color: red; }
+</style>
+`)
+    expect(code).toBe(`<template>
+  <div data-vaul-drawer-wrapper>
+    <UDrawer :snap-points="[0.4, 1]" :default-snap-point="0.4" />
+    <UDrawer handle :snap-points="points" />
+    <UCarousel autoplay :default-playing="false" />
+    <UCarousel :autoplay="{ delay: 2000 }" :default-playing="false" />
+  </div>
+</template>
+
+<style>
+[data-vaul-drawer-direction=bottom] { color: red; }
+</style>
+`)
+    expect(reports.map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`data-vaul-drawer-wrapper`'],
+      [3, 'UDrawer:'],
+      [4, '`snap-points`'],
+      [11, '`data-vaul-drawer-direction`']
+    ])
   })
 
   it('reports child sizes', () => {
@@ -206,6 +259,16 @@ export default { plugins: [ui({})] }
 })
 
 describe('scripts', () => {
+  it('knows which one-word components no theme has as a slot', async () => {
+    const { readdirSync } = await import('node:fs')
+    const { kebabCase } = await import('scule')
+    const { COMPONENT_ONLY } = await import('../../src/codemod/migrations/data-slot-attributes')
+    const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose'), await import('../../src/runtime/theme/content')]
+    const slots = new Set(themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))))
+    const names = readdirSync('src/runtime/components').filter(file => file.endsWith('.vue')).map(file => kebabCase(file.slice(0, -4))).filter(name => /^[a-z]+$/.test(name))
+    expect([...COMPONENT_ONLY]).toEqual(names.filter(name => !slots.has(name)))
+  })
+
   it('rewrites imports', () => {
     const { code, reports } = run(`import { useEditorMenu, useToast } from '@nuxt/ui/composables'
 import { mergeClasses } from '@nuxt/ui/utils'
@@ -216,6 +279,7 @@ import { tv } from 'tailwind-variants'
 const classes = mergeClasses(appConfig.ui.myComponent?.base, props.class)
 const { style } = useScrollShadow(el)
 document.querySelector('[data-slot="header"]')
+document.querySelector('[data-slot="card"]')
 `, 'a.ts')
     expect(code).toBe(`import { useToast } from '@nuxt/ui/composables'
 import { useEditorMenu } from '@nuxt/ui/composables/useEditorMenu'
@@ -226,6 +290,7 @@ import { tv } from 'tailwind-variants'
 const classes = [appConfig.ui.myComponent?.base, props.class]
 const { style } = useScrollShadow(el)
 document.querySelector('[data-slot="header"]')
+document.querySelector('[data-slot="card"]')
 `)
     expect(sections(reports)).toEqual(['theme-context', 'usescrollshadow-composable', 'data-slot-attributes'])
   })

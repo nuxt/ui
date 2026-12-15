@@ -24,6 +24,9 @@ function run(ctx: Context) {
       const classes = attributes.find(attribute => attribute.name === 'class' && attribute.kind === 'static')
       if (classes?.value) {
         ctx.s.appendLeft(classes.value.end, classes.value.value.trim() ? ` ${CLASS}` : CLASS)
+      } else if (classes) {
+        // A bare `class` takes the value
+        ctx.s.overwrite(classes.prop.loc.start.offset, classes.prop.loc.end.offset, `class="${CLASS}"`)
       } else {
         ctx.s.overwrite(fixed.prop.loc.start.offset, fixed.prop.loc.end.offset, `class="${CLASS}"`)
         record(ctx, SECTION)

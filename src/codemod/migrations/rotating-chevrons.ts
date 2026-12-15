@@ -12,10 +12,13 @@ const ROTATE = /(^|\s)group-data-\[state=open\]:rotate-180(?=\s|$)/g
 function strip(ctx: Context, ui: Node) {
   const icon = property(ui, 'trailingIcon')
   if (icon?.type !== 'StringLiteral') return
+  // Only the class is removed, so other migrations' edits in the string stay
   const raw = ctx.code.slice(icon.start + 1, icon.end - 1)
-  const next = raw.replace(ROTATE, '').trim()
-  if (next !== raw.trim()) {
-    ctx.s.overwrite(icon.start + 1, icon.end - 1, next)
+  for (const match of raw.matchAll(ROTATE)) {
+    let end = match.index + match[0].length
+    // The first class takes the space after it
+    if (!match[1]) end += /^\s*/.exec(raw.slice(end))![0].length
+    ctx.s.remove(icon.start + 1 + match.index, icon.start + 1 + end)
     record(ctx, SECTION)
   }
 }

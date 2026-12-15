@@ -185,7 +185,11 @@ function mapSlots(ctx: Context, section: string, component: string, object: Node
     const message = rule.slotReports?.[key]
     if (message) report(ctx, section, entry.start, `\`${key}\` in ${where}: ${message}`)
   }
-  if (rule.slots) record(ctx, section, renameKeys(ctx, object, rule.slots))
+  if (rule.slots) {
+    record(ctx, section, renameKeys(ctx, object, rule.slots, (entry, key, to) => {
+      report(ctx, section, entry.start, `\`${key}\` in ${where}: \`${to}\` is already set, merge \`${key}\` into it if it's the v4 \`${key}\``)
+    }))
+  }
 }
 
 /** Renames the slots of a theme: `slots`, the slot objects of `variants` and `compoundVariants` classes. */

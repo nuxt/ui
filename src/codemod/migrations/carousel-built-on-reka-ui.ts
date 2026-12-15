@@ -1,9 +1,9 @@
 import type { Context } from '../ast'
-import { report, walk } from '../ast'
+import { properties, record, report, walk } from '../ast'
 import type { Migration } from '..'
 import type { PropRule } from '../components'
-import { localeMessages, migrateComponents } from '../components'
-import { propertyNode } from '../config'
+import { attributesOf, localeMessages, migrateComponents, walkComponents } from '../components'
+import { propertyNode, removeProperty } from '../config'
 
 const SECTION = 'carousel-built-on-reka-ui'
 
@@ -22,6 +22,27 @@ function run(ctx: Context) {
       },
       events: { select: { to: 'update:modelValue' } }
     }
+  })
+
+  // `playOnInit: false` is `:default-playing="false"`
+  walkComponents(ctx, (element, component) => {
+    if (component !== 'Carousel') return
+    const attributes = attributesOf(element)
+    const autoplay = attributes.find(attribute => attribute.name === 'autoplay' && attribute.kind === 'bind')
+    const option = autoplay?.expression?.type === 'ObjectExpression' ? propertyNode(autoplay.expression, 'playOnInit') : undefined
+    if (!autoplay || !option) return
+    if (option.value.type !== 'BooleanLiteral' || attributes.some(attribute => attribute.name === 'defaultPlaying')) {
+      report(ctx, SECTION, option.start, `\`playOnInit\` on ${ctx.prefix}${component} is removed, set \`default-playing\` to \`false\` where it was false`)
+      return
+    }
+    const playing = option.value.value ? '' : ' :default-playing="false"'
+    if (properties(autoplay.expression).length === 1 && autoplay.expression.properties.length === 1) {
+      ctx.s.overwrite(autoplay.prop.loc.start.offset, autoplay.prop.loc.end.offset, `autoplay${playing}`)
+    } else {
+      removeProperty(ctx, autoplay.expression, option)
+      if (playing) ctx.s.appendLeft(autoplay.prop.loc.end.offset, playing)
+    }
+    record(ctx, SECTION)
   })
 
   for (const script of ctx.scripts) {
