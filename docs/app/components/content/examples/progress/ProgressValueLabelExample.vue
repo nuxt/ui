@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { GaugeLabelDetails } from '@nuxt/ui'
 
-function getValueLabel(value: number, { max, formatted }: GaugeLabelDetails) {
+function getValueLabel(value: number | null, { max, formatted }: GaugeLabelDetails<number | null>) {
   return `${value} of ${max} files, ${formatted}`
 }
 </script>
