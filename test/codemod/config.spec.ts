@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { migrate, migrateFiles } from '../../src/codemod'
+import { migrate, migrateFiles, prefixOf } from '../../src/codemod'
 
 const files = (input: Record<string, string>) => Object.fromEntries(
   migrateFiles(Object.entries(input).map(([filename, code]) => ({ filename, code }))).map(result => [result.filename, result])
@@ -395,6 +395,13 @@ export default defineNuxtConfig({
       'app/app.vue': `<template>\n  <NuiSlideover side="left" />\n</template>\n`
     })
     expect(out['app/app.vue']!.code).toContain('side="start"')
+    const inline = files({
+      'nuxt.config.ts': `export default defineNuxtConfig({ modules: [['@nuxt/ui', { prefix: 'N' }]], ui: { prefix: 'X' } })\n`,
+      'app/app.vue': `<template>\n  <NSlideover side="left" />\n</template>\n`
+    })
+    expect(inline['app/app.vue']!.code).toContain('side="start"')
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const prefix = 'Nui'\nexport default defineNuxtConfig({ ui: { prefix } })\n` }])).toBeNull()
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: {} })\n` }])).toBeUndefined()
   })
 
   it('leaves `font-heading` alone once the app declares `--font-display`, and reports `--color-accent`', () => {
@@ -404,5 +411,33 @@ export default defineNuxtConfig({
     })
     expect(out['app/New.vue']!.code).toContain('font-heading')
     expect(out['app/assets/css/main.css']!.reports.map(report => report.section)).toEqual(['accent-color'])
+
+    // Only declarations count: a string or a comment doesn't, nor a longer name
+    const v4 = files({
+      'app/assets/css/main.css': `@theme {\n  --font-heading: 'Outfit';\n  /* --font-display: x; --color-accent: red; */\n  --brand--color-accent: red;\n}\n`,
+      'app/notes.ts': `export const example = '--font-display: Georgia'\n`,
+      'app/Old.vue': `<template>\n  <h1 class="font-heading" />\n</template>\n`
+    })
+    expect(v4['app/Old.vue']!.code).toContain('font-display')
+    expect(v4['app/assets/css/main.css']!.reports).toEqual([])
+
+    // Both declared: the uses are reported too
+    const both = files({
+      'app/assets/css/main.css': `@theme {\n  --font-heading: 'Outfit';\n  --font-display: 'Inter';\n}\n.title { font-family: var(--font-heading); }\n`,
+      'app/Old.vue': `<template>\n  <h1 class="font-heading" />\n</template>\n`
+    })
+    expect(both['app/Old.vue']!.code).toContain('font-heading')
+    expect(both['app/Old.vue']!.reports.map(report => report.section)).toEqual(['heading-font'])
+    expect(both['app/assets/css/main.css']!.reports.map(report => report.section)).toEqual(['heading-font', 'heading-font'])
+  })
+
+  it('reports replacer functions that drop the accent scope class', () => {
+    const { reports } = migrate(`export default defineAppConfig({
+  ui: {
+    button: { variants: { color: { primary: { base: () => 'bg-red-500' } } } }
+  }
+})
+`, 'app.config.ts')
+    expect(reports.map(report => report.section)).toEqual(['accent-color'])
   })
 })

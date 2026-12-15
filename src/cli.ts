@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util'
 import { consola } from 'consola'
 import { join, relative, resolve } from 'pathe'
 import { escapePath, glob, isDynamicPattern } from 'tinyglobby'
-import { GUIDE_URL, migrateFiles, migrations } from './codemod'
+import { GUIDE_URL, migrateFiles, migrations, prefixOf } from './codemod'
 
 const IGNORE = ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.git/**', '**/.output/**', '**/.nuxt/**', '**/.data/**', '**/.cache/**', '**/.vercel/**', '**/.netlify/**', '**/.wrangler/**', '**/.turbo/**', '**/.yarn/**']
 const EXTENSIONS = '{vue,js,jsx,ts,tsx,mjs,mts,cjs,cts,css,scss,sass,less,styl,pcss,postcss,md}'
@@ -85,6 +85,9 @@ async function run(argv: string[]) {
       failed.push(filename)
       consola.error(`${relative(cwd, resolve(filename))}: skipped, ${code.message}`)
     }
+  }
+  if (!values.prefix && prefixOf(sources) === null) {
+    consola.warn('The component `prefix` of the module options isn\'t a string: pass it with `--prefix`, components are read as `U` until then.')
   }
   const results = migrateFiles(sources, { prefix: values.prefix, sections })
 

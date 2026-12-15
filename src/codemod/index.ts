@@ -1,9 +1,9 @@
-import type { Context, Report } from './ast'
-import { createContext, reportIn } from './ast'
+import type { Context, Node, Report } from './ast'
+import { createContext, declares, isObject, reportIn } from './ast'
 import type { Carry } from './config'
 import type { Placed } from './carry'
 import { place } from './carry'
-import { carryKey, finishObjects, moduleOptions, propertyNode } from './config'
+import { carryKey, exportedConfig, finishObjects, moduleOptions, propertyNode } from './config'
 import optionalPeerDependencies from './migrations/optional-peer-dependencies'
 import themeShape from './migrations/theme-shape'
 import variantsEngine from './migrations/variants-engine'
@@ -111,6 +111,8 @@ export interface MigrateOptions {
   stay?: Map<string, string>
   /** A file of the app declares `--font-display`, set by `migrateFiles`. */
   fontDisplay?: boolean
+  /** A file of the app declares `--font-heading`, set by `migrateFiles`. */
+  fontHeading?: boolean
 }
 
 export interface MigrateResult {
@@ -137,6 +139,7 @@ export function migrate(code: string, filename: string, options: MigrateOptions 
     const ctx = createContext(output, filename, options.prefix ?? 'U')
     ctx.stay = options.stay
     ctx.fontDisplay = options.fontDisplay
+    ctx.fontHeading = options.fontHeading
     for (const migration of phase) migration.run(ctx)
     finishObjects(ctx)
     for (const [section, count] of ctx.changes) changes.set(section, (changes.get(section) ?? 0) + count)
@@ -167,9 +170,10 @@ export interface FileResult extends Omit<MigrateResult, 'carry'> {
 export function migrateFiles(files: { filename: string, code: string }[], options: MigrateOptions = {}): FileResult[] {
   options = {
     ...options,
-    prefix: options.prefix ?? prefixOf(files),
+    prefix: options.prefix ?? prefixOf(files) ?? 'U',
     // Read across the app: a second run must not take the v5 `font-heading` for the v4 one
-    fontDisplay: options.fontDisplay ?? files.some(({ code }) => /--font-display\s*:/.test(code))
+    fontDisplay: options.fontDisplay ?? declaredIn(files, '--font-display'),
+    fontHeading: options.fontHeading ?? declaredIn(files, '--font-heading')
   }
   // What no file takes stays where it was: the run starts over leaving it there
   const stay = new Map<string, Map<string, string>>()
@@ -199,18 +203,47 @@ export function migrateFiles(files: { filename: string, code: string }[], option
   }))
 }
 
-/** The component prefix the module options of the app set, `U` when none does. */
-export function prefixOf(files: { filename: string, code: string }[]): string {
+/** A stylesheet of the app declares this custom property. */
+function declaredIn(files: { filename: string, code: string }[], property: string): boolean {
+  return files.some(({ filename, code }) => {
+    if (!code.includes(property)) return false
+    try {
+      return declares(createContext(code, filename, 'U'), property)
+    } catch {
+      return false
+    }
+  })
+}
+
+/**
+ * The component prefix the module options of the app set: `undefined` when none does,
+ * `null` when one does with a value that isn't a string literal, which only `--prefix` can give.
+ */
+export function prefixOf(files: { filename: string, code: string }[]): string | null | undefined {
   for (const { filename, code } of files) {
     if (!/(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/.test(filename) || !code.includes('prefix')) continue
     try {
-      for (const { object } of moduleOptions(createContext(code, filename, 'U'))) {
+      const ctx = createContext(code, filename, 'U')
+      // Inline options of `modules: [['@nuxt/ui', { ... }]]` win over the `ui` key
+      const objects = [...inlineOptions(ctx), ...moduleOptions(ctx).map(({ object }) => object)]
+      for (const object of objects) {
         const prefix = propertyNode(object, 'prefix')?.value
-        if (prefix?.type === 'StringLiteral') return prefix.value
+        if (!prefix) continue
+        return prefix.type === 'StringLiteral' ? prefix.value : null
       }
     } catch {
       // A config that doesn't parse is reported by its own run
     }
   }
-  return 'U'
+  return undefined
+}
+
+/** The options of `['@nuxt/ui', { ... }]` in the `modules` of `nuxt.config`. */
+function inlineOptions(ctx: Context): Node[] {
+  const config = exportedConfig(ctx, 'defineNuxtConfig')
+  const modules = config && propertyNode(config, 'modules')?.value
+  if (modules?.type !== 'ArrayExpression') return []
+  return modules.elements.filter((element: Node | null) => element?.type === 'ArrayExpression'
+    && element.elements[0]?.type === 'StringLiteral' && element.elements[0].value === '@nuxt/ui'
+    && isObject(element.elements[1])).map((element: Node) => element.elements[1])
 }

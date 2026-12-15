@@ -58,6 +58,8 @@ export interface Context {
   stay?: Map<string, string>
   /** A file of the app declares `--font-display`: it was migrated already. */
   fontDisplay?: boolean
+  /** A file of the app declares `--font-heading`. */
+  fontHeading?: boolean
 }
 
 const SCRIPT = /\.[cm]?[jt]sx?$/
@@ -383,6 +385,12 @@ export function configObjects(ctx: Context): Node[] {
     })
   }
   return objects
+}
+
+/** The stylesheets of a file declare this custom property, outside comments and strings. */
+export function declares(ctx: Context, property: string): boolean {
+  const pattern = new RegExp(`(?<![\\w-])${property}\\s*:`)
+  return ctx.styles.some(({ content }) => pattern.test(maskCss(content)))
 }
 
 /** A stylesheet with its comments and the inside of its strings blanked out, offsets and quotes kept. */

@@ -15,6 +15,8 @@ function run(ctx: Context) {
       if (attribute.kind !== 'bind') continue
       const expression = attribute.expression
       if (attribute.name === 'indicator') {
+        // `true` and `false` still turn the indicator on and off
+        if (expression?.type === 'BooleanLiteral') continue
         if (!isObject(expression)) {
           report(ctx, SECTION, attribute.prop.loc.start.offset, `\`indicator\` on ${label} only takes a \`container\` now: drop \`target\`, \`axis\`, \`offset\` and motion options`)
           continue

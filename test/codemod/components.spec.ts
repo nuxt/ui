@@ -421,6 +421,9 @@ variants.tv({ extend: base })
     expect(code).toBe(`::field{name="id"}\n::\n\n::code-tree{:items="items"}\n::\n`)
     expect(sections(reports)).toEqual(['prose-attributes'])
     const docs = 'Use `::field{as="li"}` here.\n\n```diff\n-::field{name="id" as="li"}\n+::field{name="id"}\n```\n\n~~~md\n::code-tree{:items="items"}\n~~~\n'
+    expect(run('::field{name="render as=li" as="div"}\n::\n', 'content/a.md').code).toBe('::field{name="render as=li"}\n::\n')
+    const spans = '``a ` ::field{as="li"}`` and ::field{as="li"}\n::\n'
+    expect(run(spans, 'content/b.md').code).toBe('``a ` ::field{as="li"}`` and ::field{}\n::\n')
     const fenced = run(docs, 'content/guide.md')
     expect(fenced.code).toBe(docs)
     expect(fenced.reports).toEqual([])
@@ -441,5 +444,13 @@ variants.tv({ extend: base })
 `)
     expect(sections(reports)).toEqual(['carousel-built-on-reka-ui'])
     expect(run(code).code).toBe(code)
+
+    const bound = run(`<template>
+  <USelect :avatar="avatar" :ui="selectUi" />
+  <UInput :ui="{ root: () => 'w-full', base() { return 'x' } }" />
+  <UChangelogVersions :indicator="false" />
+</template>
+`)
+    expect(sections(bound.reports)).toEqual(['fields', 'rotating-chevrons', 'accent-color', 'accent-color'])
   })
 })

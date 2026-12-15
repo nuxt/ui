@@ -1,5 +1,5 @@
 import type { Context } from '../ast'
-import { properties, record } from '../ast'
+import { isObject, opaqueMembers, properties, record, report } from '../ast'
 import type { Migration } from '..'
 import type { ComponentRule } from '../components'
 import { attributesOf, migrateComponents, walkComponents } from '../components'
@@ -28,7 +28,11 @@ function run(ctx: Context) {
     if (!['Select', 'SelectMenu', 'InputMenu'].includes(component)) return
     const attributes = attributesOf(element)
     if (!attributes.some(attribute => attribute.name === 'avatar')) return
-    const entries = properties(attributes.find(attribute => attribute.name === 'ui' && attribute.kind === 'bind')?.expression)
+    const ui = attributes.find(attribute => attribute.name === 'ui' && attribute.kind === 'bind')
+    if (ui && (!isObject(ui.expression) || opaqueMembers(ui.expression).length)) {
+      report(ctx, SECTION, ui.prop.loc.start.offset, `\`:ui\` on ${ctx.prefix}${component} is bound: the \`avatar\` prop reads \`leadingAvatar\` now, copy any \`itemLeadingAvatar\` classes to it`)
+    }
+    const entries = properties(ui?.expression)
     const item = entries.find(([key]) => key === 'itemLeadingAvatar')?.[1]
     if (!item || entries.some(([key]) => key === 'leadingAvatar')) return
     ctx.s.appendLeft(item.start, `leadingAvatar: ${ctx.code.slice(item.value.start, item.value.end)}, `)
