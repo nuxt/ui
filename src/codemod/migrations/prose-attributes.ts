@@ -62,7 +62,7 @@ export function* mdcComponents(source: string, names: RegExp): Generator<{ compo
   const wanted = new RegExp(`^(?:${names.source})$`)
   // Every directive, so the attributes of any of them are skipped as text. Like remark-mdc, one
   // starts a line or follows a space, `[`, `*`, `_` or `(`: `\:field{}` and `x=":field{}"` are text
-  for (const match of code.matchAll(/(?<![^\s[*_(]):+([a-z][\w-]*)\{/gi)) {
+  for (const match of code.matchAll(/(?<![^ \t\r\n[*_(]):+([a-z][\w-]*)\{/gi)) {
     const start = match.index + match[0].length
     // A directive written inside the attributes of another one is text: `title=":field{as='li'}"`
     if (match.index < after) continue
@@ -95,8 +95,8 @@ function attributeList(code: string, from: number): { end: number, attributes: M
     if (char === '#' || char === '.') {
       // `#id` and `.class` shortcuts
       index++
-      if (!/[^\s"'#.<=>`}]/.test(code[index] ?? '')) return
-      while (/[^\s"'.<=>`}]/.test(code[index] ?? '')) index++
+      if (!/[^ \t\r\n"'#.<=>`}]/.test(code[index] ?? '')) return
+      while (/[^ \t\r\n"'.<=>`}]/.test(code[index] ?? '')) index++
       if (/["'<=>`]/.test(code[index] ?? '')) return
       attributes.push({ name: code.slice(start, index), value: '', from: before, start, end: index })
       continue
@@ -123,14 +123,14 @@ function attributeList(code: string, from: number): { end: number, attributes: M
       index++
       while (code[index] !== quote) {
         if (code[index] === undefined || code[index] === '\n' || code[index] === '\r') return
-        index += bound && code[index] === '\\' ? 2 : 1
+        index += bound && code[index] === '\\' ? (code.startsWith('\r\n', index + 1) ? 3 : 2) : 1
       }
       index++
       // Something must separate it from what follows
       if (!space(index) && code[index] !== '}') return
     } else {
-      if (!/[^\s<=>`}]/.test(quote ?? '')) return
-      while (/[^\s"'<=>`}]/.test(code[index] ?? '')) index++
+      if (!/[^ \t\r\n<=>`}]/.test(quote ?? '')) return
+      while (/[^ \t\r\n"'<=>`}]/.test(code[index] ?? '')) index++
       if (/["'<=>`]/.test(code[index] ?? '')) return
     }
     end = index
