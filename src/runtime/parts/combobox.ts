@@ -1,5 +1,5 @@
 import { combobox } from '@ui-sdk/core/combobox'
-import { Combobox as Root, ComboboxInput as Input, ComboboxTrigger as Trigger, ComboboxClear as Clear, ComboboxChips as Chips, ComboboxChip as Chip, ComboboxChipRemove as ChipRemove, ComboboxChipsOverflow as ChipsOverflow, ComboboxContent as Content, ComboboxEmpty as Empty, ComboboxStatus as Status, ComboboxList as List, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxSeparator as Separator, ComboboxItem as Item, ComboboxItemIcon as ItemIcon, ComboboxItemText as ItemText, ComboboxItemIndicator as ItemIndicator, ComboboxSelectAll as SelectAll, ComboboxCreate as Create, ComboboxArrow as Arrow, ComboboxLabel as Label, ComboboxValueIcon as ValueIcon, ComboboxItems as Items } from '@ui-sdk/vue/combobox'
+import { Combobox as Root, ComboboxInput as Input, ComboboxTrigger as Trigger, ComboboxClear as Clear, ComboboxChips as Chips, ComboboxChip as Chip, ComboboxChipRemove as ChipRemove, ComboboxChipsOverflow as ChipsOverflow, ComboboxContent as Content, ComboboxEmpty as Empty, ComboboxStatus as Status, ComboboxList as List, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxSeparator as Separator, ComboboxItem as Item, ComboboxItemIcon as ItemIcon, ComboboxItemText as ItemText, ComboboxItemIndicator as ItemIndicator, ComboboxSelectAll as SelectAll, ComboboxCreate as Create, ComboboxArrow as Arrow, ComboboxLabel as Label, ComboboxValue as Value, ComboboxValueIcon as ValueIcon, ComboboxItems as Items } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import UAvatar from '../components/Avatar.vue'
 import UButton from '../components/Button.vue'
@@ -42,6 +42,7 @@ type Parts = StyledParts<typeof theme, 'combobox', {
   create: typeof Create
   arrow: typeof Arrow
   label: typeof Label
+  value: typeof Value
   valueIcon: typeof ValueIcon
   items: typeof Items
 }, {
@@ -50,7 +51,7 @@ type Parts = StyledParts<typeof theme, 'combobox', {
   leadingIcon: typeof UIcon
   leadingAvatar: typeof UAvatar
   trailingIcon: typeof UIcon
-  value: 'span'
+  valueText: 'span'
   chipText: 'span'
   chipRemoveIcon: typeof UIcon
   inputGroup: 'div'
@@ -90,6 +91,7 @@ const parts: Parts = styledParts('combobox', theme, {
   create: Create,
   arrow: Arrow,
   label: Label,
+  value: Value,
   valueIcon: ValueIcon,
   items: Items
 }, {
@@ -98,7 +100,7 @@ const parts: Parts = styledParts('combobox', theme, {
   leadingIcon: UIcon,
   leadingAvatar: UAvatar,
   trailingIcon: UIcon,
-  value: 'span',
+  valueText: 'span',
   chipText: 'span',
   chipRemoveIcon: UIcon,
   inputGroup: 'div',
@@ -151,7 +153,7 @@ export const ComboboxLeading: Parts['leading'] = parts.leading
 export const ComboboxLeadingIcon: Parts['leadingIcon'] = parts.leadingIcon
 export const ComboboxLeadingAvatar: Parts['leadingAvatar'] = parts.leadingAvatar
 export const ComboboxTrailingIcon: Parts['trailingIcon'] = parts.trailingIcon
-export const ComboboxValue: Parts['value'] = parts.value
+export const ComboboxValueText: Parts['valueText'] = parts.valueText
 export const ComboboxChipText: Parts['chipText'] = parts.chipText
 export const ComboboxChipRemoveIcon: Parts['chipRemoveIcon'] = parts.chipRemoveIcon
 export const ComboboxInputGroup: Parts['inputGroup'] = parts.inputGroup
@@ -164,6 +166,7 @@ export const ComboboxItemTrailing: Parts['itemTrailing'] = parts.itemTrailing
 export const ComboboxSelectAllIndicator: Parts['selectAllIndicator'] = parts.selectAllIndicator
 export const ComboboxCreateIcon: Parts['createIcon'] = parts.createIcon
 export const ComboboxLabel: Parts['label'] = parts.label
+export const ComboboxValue: Parts['value'] = parts.value
 export const ComboboxValueIcon: Parts['valueIcon'] = parts.valueIcon
 export const ComboboxItems: Parts['items'] = parts.items
 
@@ -195,6 +198,7 @@ export const unstyled: {
   Create: typeof Create
   Arrow: typeof Arrow
   Label: typeof Label
+  Value: typeof Value
   ValueIcon: typeof ValueIcon
   Items: typeof Items
-} = { Root, Input, Trigger, Clear, Chips, Chip, ChipRemove, ChipsOverflow, Content, Empty, Status, List, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, SelectAll, Create, Arrow, Label, ValueIcon, Items }
+} = { Root, Input, Trigger, Clear, Chips, Chip, ChipRemove, ChipsOverflow, Content, Empty, Status, List, Group, GroupLabel, Separator, Item, ItemIcon, ItemText, ItemIndicator, SelectAll, Create, Arrow, Label, Value, ValueIcon, Items }

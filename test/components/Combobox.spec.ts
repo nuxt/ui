@@ -230,7 +230,7 @@ describe('Combobox', () => {
       await flushPromises()
 
       const trigger = wrapper.find('[data-slot="combobox"] > [data-slot="combobox-trigger"]')
-      expect(trigger.find('[data-slot="combobox-value"]').text()).toBe('Backlog')
+      expect(trigger.find('[data-slot="combobox-value-text"]').text()).toBe('Backlog')
       expect(wrapper.find('[data-slot="combobox-content"] [data-slot="combobox-input-group"] [data-slot="combobox-input"]').exists()).toBe(true)
       expect(wrapper.find('[data-slot="combobox-content"] [data-slot="combobox-input-icon"]').exists()).toBe(true)
       expect(wrapper.find('[data-slot="combobox-chips"]').exists()).toBe(false)
@@ -440,14 +440,14 @@ describe('Combobox', () => {
     test('with inputInContent and multiple, the trigger joins the labels', () => {
       const wrapper = mount(Combobox, { props: { items, inputInContent: true, multiple: true, modelValue: ['backlog', 'done'] }, attrs: { 'aria-label': 'Status' } })
 
-      expect(wrapper.find('[data-slot="combobox-value"]').text()).toBe('Backlog, Done')
+      expect(wrapper.find('[data-slot="combobox-value-text"]').text()).toBe('Backlog, Done')
     })
 
     test('with inputInContent and no value, the trigger shows the placeholder', () => {
       const wrapper = mount(Combobox, { props: { items, inputInContent: true, placeholder: 'Select a status' }, attrs: { 'aria-label': 'Status' } })
 
-      expect(wrapper.find('[data-slot="combobox-value"]').text()).toBe('Select a status')
-      expect(wrapper.find('[data-slot="combobox-value"]').attributes('data-placeholder')).toBeDefined()
+      expect(wrapper.find('[data-slot="combobox-value-text"]').text()).toBe('Select a status')
+      expect(wrapper.find('[data-slot="combobox-value-text"]').attributes('data-placeholder')).toBeDefined()
     })
   })
 
@@ -1043,7 +1043,7 @@ describe('Combobox', () => {
 
       await choose(wrapper, 0)
       expect(wrapper.emitted('update:modelValue')).toEqual([['todo']])
-      expect(wrapper.find('[data-slot="combobox-value"]').text()).toBe('Todo')
+      expect(wrapper.find('[data-slot="combobox-value-text"]').text()).toBe('Todo')
       wrapper.unmount()
     })
 

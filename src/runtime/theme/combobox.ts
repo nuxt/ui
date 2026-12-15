@@ -28,7 +28,7 @@ export default defineTheme({
     // A neutral ghost Button, 4px inside the box like the trigger
     clear: 'me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm',
     // With `inputInContent`, the text of the trigger: the label of the value, or the placeholder
-    value: 'flex-1 min-w-0 truncate text-strong data-placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py)',
+    valueText: 'flex-1 min-w-0 truncate text-strong data-placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py)',
     // The chips wrap in their own container, so the leading and the trigger stay centered on the box whatever its
     // number of lines. They sit on the reading line, so their row gives back the difference, and keeps the height
     // of the field when it only holds the input
@@ -207,12 +207,12 @@ export default defineTheme({
       none: { root: 'bg-transparent' }
     },
     color: colorVariant({ root: '' }),
-    // Next to a leading or a trigger, the padding of the input, the chips or the value is the gap to it
+    // Next to a leading or a trigger, the padding of the input, the chips or the value text is the gap to it
     leading: {
-      true: { input: 'ps-(--ui-control-gap)', chips: 'ps-(--ui-control-gap)', value: 'ps-(--ui-control-gap)' }
+      true: { input: 'ps-(--ui-control-gap)', chips: 'ps-(--ui-control-gap)', valueText: 'ps-(--ui-control-gap)' }
     },
     trailing: {
-      true: { input: 'pe-(--ui-control-gap)', chips: 'pe-(--ui-control-gap)', value: 'pe-(--ui-control-gap)' }
+      true: { input: 'pe-(--ui-control-gap)', chips: 'pe-(--ui-control-gap)', valueText: 'pe-(--ui-control-gap)' }
     },
     // The component turns it off on the trailing icon when the leading one is the loading icon
     loading: {

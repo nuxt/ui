@@ -814,7 +814,7 @@ group is reset inside it. -->
         >
           <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" />
 
-          <span data-slot="combobox-value" :data-placeholder="selection.label ? undefined : ''" :class="ui.value({ class: props.ui?.value, leading: hasLeading(selection.value) })">
+          <span data-slot="combobox-value-text" :data-placeholder="selection.label ? undefined : ''" :class="ui.valueText({ class: props.ui?.valueText, leading: hasLeading(selection.value) })">
             <slot v-bind="boxOf(selection)">
               {{ selection.label || (props.placeholder ?? '&nbsp;') }}
             </slot>

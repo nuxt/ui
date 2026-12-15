@@ -4,7 +4,7 @@ import { flushPromises } from '@vue/test-utils'
 import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import UCombobox from '../../src/runtime/components/Combobox.vue'
-import { Combobox, ComboboxInput, ComboboxClear, ComboboxTrigger, ComboboxTrailingIcon, ComboboxContent, ComboboxList, ComboboxItem, ComboboxItemWrapper, ComboboxItemText, ComboboxItemIndicator } from '../../src/runtime/parts/combobox'
+import { Combobox, ComboboxInput, ComboboxClear, ComboboxTrigger, ComboboxTrailingIcon, ComboboxContent, ComboboxList, ComboboxItem, ComboboxItemWrapper, ComboboxItemText, ComboboxItemIndicator, ComboboxValue, ComboboxValueText } from '../../src/runtime/parts/combobox'
 import { expectSameClasses } from '../utils/parts'
 
 describe('Combobox parts', () => {
@@ -34,6 +34,22 @@ describe('Combobox parts', () => {
     await flushPromises()
 
     expectSameClasses(parts, combobox, ['combobox', 'combobox-input', 'combobox-trigger', 'combobox-trailing-icon', 'combobox-content', 'combobox-list', 'combobox-item', 'combobox-item-wrapper', 'combobox-item-text', 'combobox-item-indicator'])
+  })
+
+  it('exports UI SDK\'s ComboboxValue, which renders no element, and the span of the theme as ComboboxValueText', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Combobox, { items: ['Apple', 'Banana', 'Cherry'], multiple: true, defaultValue: ['Apple', 'Banana', 'Cherry'], inputInContent: true }, () => [
+        h(ComboboxTrigger, { 'aria-label': 'Fruits' }, () => h(ComboboxValue, { maxLabels: 1, getMoreLabel: (count: number) => `${count} more` }, {
+          default: ({ state }: { state: { label: string } }) => h(ComboboxValueText, () => state.label)
+        }))
+      ])
+    }))
+    await flushPromises()
+
+    const text = wrapper.find('[data-slot="combobox-value-text"]')
+    expect(text.element.parentElement!.getAttribute('data-slot')).toBe('combobox-trigger')
+    expect(text.text()).toBe('Apple and 2 more')
+    expect(text.classes()).toContain('truncate')
   })
 
   it('renders the clear part as a Button of the size of its root', async () => {
