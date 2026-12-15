@@ -150,4 +150,21 @@ describe('PageCard', () => {
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
   })
+
+  it('renders a button over the card when `onClick` is set without `to`', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(PageCard, {
+      props: { title: 'Title', description: 'Description', onClick },
+      attrs: { 'aria-describedby': 'hint' }
+    })
+
+    const buttons = wrapper.findAll('button[type="button"]')
+    expect(buttons.length).toBeGreaterThan(0)
+    expect(buttons[0]!.attributes('aria-label')).toBe('Title')
+    expect(buttons[0]!.attributes('aria-describedby')).toBe('hint')
+    expect(wrapper.attributes('aria-describedby')).toBeUndefined()
+
+    await buttons[0]!.trigger('click')
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
 })

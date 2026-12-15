@@ -91,6 +91,8 @@ props:
 
 You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component such as `to`, `target`, `rel`, etc.
 
+With `onClick` and no `to`, a `button` covers the PageCard instead, so it can be reached with the keyboard.
+
 ::component-code
 ---
 prettier: true

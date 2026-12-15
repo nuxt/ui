@@ -161,7 +161,7 @@ const ariaLabel = computed(() => {
   <Primitive
     ref="cardRef"
     :as="as.root"
-    v-bind="!props.to ? $attrs : {}"
+    v-bind="!props.to && !props.onClick ? $attrs : {}"
     :data-orientation="props.orientation"
     :data-slot="($attrs['data-slot'] as string | undefined) ?? 'page-card'"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -215,5 +215,12 @@ const ariaLabel = computed(() => {
     >
       <span :class="prefix('absolute inset-0')" aria-hidden="true" />
     </ULink>
+    <button
+      v-else-if="props.onClick"
+      type="button"
+      :aria-label="ariaLabel"
+      v-bind="{ ...$attrs, 'data-slot': undefined }"
+      :class="prefix('focus:outline-none peer absolute inset-0')"
+    />
   </Primitive>
 </template>

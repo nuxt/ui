@@ -143,6 +143,13 @@ const ariaLabel = computed(() => {
     >
       <span :class="prefix('absolute inset-0')" aria-hidden="true" />
     </ULink>
+    <button
+      v-else-if="props.onClick"
+      type="button"
+      :aria-label="ariaLabel"
+      v-bind="{ ...$attrs, 'data-slot': undefined }"
+      :class="prefix('focus:outline-none peer absolute inset-0')"
+    />
   </DefineLinkTemplate>
 
   <DefineDateTemplate v-slot="{ hidden }">
@@ -153,7 +160,7 @@ const ariaLabel = computed(() => {
     </time>
   </DefineDateTemplate>
 
-  <Primitive :as="as.root" v-bind="!props.to ? $attrs : {}" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'changelog-version'" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="props.onClick">
+  <Primitive :as="as.root" v-bind="!props.to && !props.onClick ? $attrs : {}" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'changelog-version'" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="props.onClick">
     <div v-if="!!props.indicator || !!slots.indicator" data-slot="changelog-version-indicator" :class="ui.indicator({ class: props.ui?.indicator })">
       <slot name="indicator" :ui="ui">
         <ReuseDateTemplate />

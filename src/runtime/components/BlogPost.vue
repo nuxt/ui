@@ -130,7 +130,7 @@ const ariaLabel = computed(() => {
 <template>
   <Primitive
     :as="as.root"
-    v-bind="!props.to ? $attrs : {}"
+    v-bind="!props.to && !props.onClick ? $attrs : {}"
     :data-orientation="props.orientation"
     :data-slot="($attrs['data-slot'] as string | undefined) ?? 'blog-post'"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -142,6 +142,13 @@ const ariaLabel = computed(() => {
       v-bind="{ 'to': props.to, 'target': props.target, ...$attrs, 'data-slot': undefined }"
       :class="prefix('focus:outline-none absolute inset-0')"
       raw
+    />
+    <button
+      v-else-if="props.onClick"
+      type="button"
+      :aria-label="ariaLabel"
+      v-bind="{ ...$attrs, 'data-slot': undefined }"
+      :class="prefix('focus:outline-none absolute inset-0')"
     />
 
     <div v-if="props.image || !!slots.header" data-slot="blog-post-header" :class="ui.header({ class: props.ui?.header })">

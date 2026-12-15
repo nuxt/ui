@@ -617,7 +617,7 @@ exports[`PageCard > renders with title slot correctly 1`] = `
 `;
 
 exports[`PageCard > renders with to correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-default ring ring-default outline-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-tint has-[>a:focus-visible]:ring-primary">
+"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-default ring ring-default outline-focus has-[>:is(a,button):focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-tint has-[>:is(a,button):focus-visible]:ring-primary">
   <!--v-if-->
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <!--v-if-->
@@ -680,7 +680,7 @@ exports[`PageCard > renders with variant ghost highlight correctly 1`] = `
 `;
 
 exports[`PageCard > renders with variant ghost to correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg outline-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-tint">
+"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg outline-focus has-[>:is(a,button):focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-tint">
   <!--v-if-->
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
@@ -733,7 +733,7 @@ exports[`PageCard > renders with variant naked highlight correctly 1`] = `
 `;
 
 exports[`PageCard > renders with variant naked to correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg outline-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)]">
+"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg outline-focus has-[>:is(a,button):focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)]">
   <!--v-if-->
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-0 sm:p-0">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
@@ -786,7 +786,7 @@ exports[`PageCard > renders with variant outline highlight correctly 1`] = `
 `;
 
 exports[`PageCard > renders with variant outline to correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-default ring ring-default outline-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-tint has-[>a:focus-visible]:ring-primary">
+"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-default ring ring-default outline-focus has-[>:is(a,button):focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-tint has-[>:is(a,button):focus-visible]:ring-primary">
   <!--v-if-->
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
@@ -839,7 +839,7 @@ exports[`PageCard > renders with variant soft highlight correctly 1`] = `
 `;
 
 exports[`PageCard > renders with variant soft to correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-tint outline-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-soft">
+"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-tint outline-focus has-[>:is(a,button):focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-soft">
   <!--v-if-->
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
@@ -892,7 +892,7 @@ exports[`PageCard > renders with variant solid highlight correctly 1`] = `
 `;
 
 exports[`PageCard > renders with variant solid to correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-neutral text-contrast outline-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-neutral-hover">
+"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-neutral text-contrast outline-focus has-[>:is(a,button):focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-neutral-hover">
   <!--v-if-->
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">
@@ -945,7 +945,7 @@ exports[`PageCard > renders with variant subtle highlight correctly 1`] = `
 `;
 
 exports[`PageCard > renders with variant subtle to correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-tint ring ring-default outline-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-soft hover:ring-strong has-[>a:focus-visible]:ring-primary">
+"<div data-orientation="vertical" data-slot="page-card" class="relative flex rounded-lg bg-tint ring ring-default outline-focus has-[>:is(a,button):focus-visible]:outline-(length:--ui-focus-width) transition [--ui-accent:var(--ui-primary)] [--spotlight-color:var(--ui-primary)] hover:bg-soft hover:ring-strong has-[>:is(a,button):focus-visible]:ring-primary">
   <!--v-if-->
   <div data-slot="page-card-container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-(--ui-gutter)">
     <div data-slot="page-card-wrapper" class="flex flex-col flex-1 items-start">

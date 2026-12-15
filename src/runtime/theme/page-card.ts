@@ -57,7 +57,7 @@ export default defineTheme({
     },
     to: {
       true: {
-        root: 'outline-focus has-[>a:focus-visible]:outline-(length:--ui-focus-width) transition'
+        root: 'outline-focus has-[>:is(a,button):focus-visible]:outline-(length:--ui-focus-width) transition'
       }
     },
     title: {
@@ -114,7 +114,7 @@ export default defineTheme({
     to: true,
     highlight: false,
     class: {
-      root: 'has-[>a:focus-visible]:ring-primary'
+      root: 'has-[>:is(a,button):focus-visible]:ring-primary'
     }
   }, {
     variant: 'ghost',

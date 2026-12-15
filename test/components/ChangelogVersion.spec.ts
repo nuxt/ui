@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -104,5 +104,22 @@ describe('ChangelogVersion', () => {
     })
     expect(wrapper.find('[data-slot="changelog-version"]').attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
+  })
+
+  it('renders a button over the changelog version when `onClick` is set without `to`', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(ChangelogVersion, {
+      props: { title: 'Title', description: 'Description', onClick },
+      attrs: { 'aria-describedby': 'hint' }
+    })
+
+    const buttons = wrapper.findAll('button[type="button"]')
+    expect(buttons.length).toBeGreaterThan(0)
+    expect(buttons[0]!.attributes('aria-label')).toBe('Title')
+    expect(buttons[0]!.attributes('aria-describedby')).toBe('hint')
+    expect(wrapper.attributes('aria-describedby')).toBeUndefined()
+
+    await buttons[0]!.trigger('click')
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 })
