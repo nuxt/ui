@@ -100,26 +100,44 @@ export function exportedConfig(ctx: Context, define: string): Node | undefined {
  */
 export function moduleOptions(ctx: Context): { object: Node, vite: boolean }[] {
   const out: { object: Node, vite: boolean }[] = []
-  if (NUXT_CONFIG.test(ctx.filename)) {
-    const ui = properties(exportedConfig(ctx, 'defineNuxtConfig')).find(([key]) => key === 'ui')?.[1]?.value
-    if (isObject(ui)) out.push({ object: ui, vite: false })
-  }
-  const plugins = importedNames(ctx, /^@nuxt\/ui\/(?:vite|unplugin)$/)
-  const unplugin = importedNames(ctx, '@nuxt/ui/unplugin', 'NuxtUIPlugin')
-  if (plugins.size || unplugin.size) {
-    for (const script of ctx.scripts) {
-      walk(script, (node) => {
-        if (node.type !== 'CallExpression' || !isObject(node.arguments[0])) return
-        const callee = node.callee
-        // `ui()`, and `NuxtUIPlugin.vite()` from `@nuxt/ui/unplugin`
-        if ((callee.type === 'Identifier' && plugins.has(callee.name))
-          || (callee.type === 'MemberExpression' && callee.object.type === 'Identifier' && (plugins.has(callee.object.name) || unplugin.has(callee.object.name)))) {
-          out.push({ object: node.arguments[0], vite: true })
-        }
-      })
-    }
+  const ui = nuxtUiOption(ctx)
+  if (isObject(ui)) out.push({ object: ui, vite: false })
+  for (const call of pluginCalls(ctx)) {
+    if (isObject(call.arguments[0])) out.push({ object: call.arguments[0], vite: true })
   }
   return out
+}
+
+/** Module options given by a value the codemod can't read: `ui: shared` in `nuxt.config`, `ui(options)` in `vite.config`. */
+export function opaqueModuleOptions(ctx: Context): boolean {
+  const ui = nuxtUiOption(ctx)
+  if (ui && !isObject(ui)) return true
+  return pluginCalls(ctx).some(call => call.arguments[0] && !isObject(call.arguments[0]))
+}
+
+/** The value of `ui` in `defineNuxtConfig({ ui })`. */
+function nuxtUiOption(ctx: Context): Node | undefined {
+  if (!NUXT_CONFIG.test(ctx.filename)) return
+  return properties(exportedConfig(ctx, 'defineNuxtConfig')).find(([key]) => key === 'ui')?.[1]?.value
+}
+
+/** The calls of the Vite plugin: `ui()` from `@nuxt/ui/vite`, and `NuxtUIPlugin.vite()` from `@nuxt/ui/unplugin`. */
+function pluginCalls(ctx: Context): Node[] {
+  const calls: Node[] = []
+  const plugins = importedNames(ctx, /^@nuxt\/ui\/(?:vite|unplugin)$/)
+  const unplugin = importedNames(ctx, '@nuxt/ui/unplugin', 'NuxtUIPlugin')
+  if (!plugins.size && !unplugin.size) return calls
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      if (node.type !== 'CallExpression') return
+      const callee = node.callee
+      if ((callee.type === 'Identifier' && plugins.has(callee.name))
+        || (callee.type === 'MemberExpression' && callee.object.type === 'Identifier' && (plugins.has(callee.object.name) || unplugin.has(callee.object.name)))) {
+        calls.push(node)
+      }
+    })
+  }
+  return calls
 }
 
 /** The property of an object literal, by key. */

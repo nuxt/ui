@@ -3,7 +3,7 @@ import { createContext, declares, isObject, opaqueMembers, reportIn } from './as
 import type { Carry } from './config'
 import type { Placed } from './carry'
 import { place } from './carry'
-import { carryKey, exportedConfig, finishObjects, moduleOptions, propertyNode } from './config'
+import { carryKey, exportedConfig, finishObjects, moduleOptions, opaqueModuleOptions, propertyNode } from './config'
 import optionalPeerDependencies from './migrations/optional-peer-dependencies'
 import themeShape from './migrations/theme-shape'
 import variantsEngine from './migrations/variants-engine'
@@ -234,7 +234,10 @@ export function prefixOf(files: { filename: string, code: string }[]): string | 
     try {
       const ctx = createContext(code, filename, 'U')
       // Inline options of `modules: [['@nuxt/ui', { ... }]]` win over the `ui` key
-      const objects = [...inlineOptions(ctx), ...moduleOptions(ctx).map(({ object }) => object)]
+      const inline = inlineOptions(ctx)
+      // Options held in a variable (`ui: shared`, `['@nuxt/ui', options]`) can set it too
+      if (inline.some(options => !isObject(options)) || opaqueModuleOptions(ctx)) return null
+      const objects = [...inline, ...moduleOptions(ctx).map(({ object }) => object)]
       for (const object of objects) {
         const property = propertyNode(object, 'prefix')
         // A spread or a computed key can set it from elsewhere
@@ -252,12 +255,12 @@ export function prefixOf(files: { filename: string, code: string }[]): string | 
   return undefined
 }
 
-/** The options of `['@nuxt/ui', { ... }]` in the `modules` of `nuxt.config`. */
+/** The options of `['@nuxt/ui', { ... }]` in the `modules` of `nuxt.config`, object literals or not. */
 function inlineOptions(ctx: Context): Node[] {
   const config = exportedConfig(ctx, 'defineNuxtConfig')
   const modules = config && propertyNode(config, 'modules')?.value
   if (modules?.type !== 'ArrayExpression') return []
   return modules.elements.filter((element: Node | null) => element?.type === 'ArrayExpression'
     && element.elements[0]?.type === 'StringLiteral' && element.elements[0].value === '@nuxt/ui'
-    && isObject(element.elements[1])).map((element: Node) => element.elements[1])
+    && element.elements[1]).map((element: Node) => element.elements[1])
 }

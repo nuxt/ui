@@ -58,10 +58,14 @@ interface MdcAttribute {
  */
 export function* mdcComponents(source: string, names: RegExp): Generator<{ component: string, attributes: MdcAttribute[] }> {
   const code = maskCode(source)
+  let after = 0
   for (const match of code.matchAll(new RegExp(`(?<![\\w:\\\\]):+(${names.source})\\{`, 'g'))) {
     const start = match.index + match[0].length
+    // A directive written inside the attributes of another one is text: `title=":field{as='li'}"`
+    if (match.index < after) continue
     const end = closingBrace(code, start)
     if (end < 0) continue
+    after = end
     // Attributes one by one, so a quoted value is never read as one
     // A bound value (`:title="a\\"b"`) takes escapes, a static one keeps its backslashes
     const attributes = [...code.slice(start, end).matchAll(/(\s*)(?:(:[^\s=]+)(?:=("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+))?|([^\s=]+)(?:=("[^"]*"|'[^']*'|\S+))?)/g)].map(attribute => ({
@@ -93,9 +97,11 @@ function closingBrace(code: string, from: number) {
   return -1
 }
 
-/** Blanks fenced code blocks and inline code spans, keeping offsets. */
+/** Blanks the front matter, fenced code blocks and inline code spans, keeping offsets. */
 function maskCode(code: string) {
   const blank = (text: string) => text.replace(/[^\n]/g, ' ')
+  const front = /^---[ \t]*\r?\n(?:[^\n]*\n)*?---[ \t]*(?:\r?\n|$)/.exec(code)?.[0] ?? ''
+  code = blank(front) + code.slice(front.length)
   let fence: string | undefined
   const lines = code.split('\n').map((line) => {
     const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1]

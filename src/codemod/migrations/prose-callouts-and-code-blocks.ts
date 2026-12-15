@@ -19,6 +19,18 @@ function baseKey(object: Node): Node | undefined {
   return found
 }
 
+/** An MDC `ui` value gives `base`, or can't be read: `'{"base":"…"}'`, `"ui"` from the front matter. */
+function mdcBase(value: string) {
+  const quote = value[0]
+  const raw = quote === '"' || quote === '\'' ? value.slice(1, -1).replace(/\\(.)/g, '$1') : value
+  try {
+    const parsed = JSON.parse(raw)
+    return !parsed || typeof parsed !== 'object' || Object.hasOwn(parsed, 'base')
+  } catch {
+    return true
+  }
+}
+
 /** A colored callout keeps a neutral surface: classes given to its `base` slot are reported. */
 function run(ctx: Context) {
   if (ctx.template) {
@@ -35,7 +47,7 @@ function run(ctx: Context) {
     // `::warning{:ui='{"base":"bg-warning/10"}'}`, and a `ui` read from the front matter
     for (const { attributes } of mdcComponents(ctx.code, /callout|note|tip|warning|caution/)) {
       const ui = attributes.find(attribute => attribute.name === 'ui' || attribute.name === ':ui')
-      if (ui && (/\bbase\b/.test(ui.value) || !ui.value.includes('{'))) report(ctx, SECTION, ui.start, MESSAGE)
+      if (ui && mdcBase(ui.value)) report(ctx, SECTION, ui.start, MESSAGE)
     }
   }
   for (const ui of configObjects(ctx)) {
