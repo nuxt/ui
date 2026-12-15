@@ -115,11 +115,11 @@ describe('Slider', () => {
 
   it('passes the state of each thumb to the thumb slot', async () => {
     const wrapper = await mountSuspended(Slider, {
-      props: { defaultValue: [25, 75] },
-      slots: { thumb: ({ index, thumbValue, percent }: { index: number, thumbValue: number, percent: number }) => `${index}:${thumbValue}:${percent}` }
+      props: { defaultValue: [25, 75], disabled: true, orientation: 'vertical' },
+      slots: { thumb: ({ index, thumbValue, percent, disabled, orientation }: any) => `${index}:${thumbValue}:${percent}:${disabled}:${orientation}` }
     })
 
-    expect(wrapper.findAll('[data-slot="slider-thumb"]').map(thumb => thumb.text())).toEqual(['0:25:25', '1:75:75'])
+    expect(wrapper.findAll('[data-slot="slider-thumb"]').map(thumb => thumb.text())).toEqual(['0:25:25:true:vertical', '1:75:75:true:vertical'])
   })
 
   it('passes accessibility tests', async () => {

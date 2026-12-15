@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { SliderOptions, SliderValueChangeDetails, SliderValueCommitDetails } from '@ui-sdk/vue/slider'
+import type { SliderOptions, SliderThumbState, SliderValueChangeDetails, SliderValueCommitDetails } from '@ui-sdk/vue/slider'
 import theme from '../theme/slider'
 import type { ComponentConfig } from '../types/tv'
 
@@ -41,7 +41,7 @@ export interface SliderEmits<T extends SliderValue = SliderValue> {
 }
 
 export interface SliderSlots {
-  thumb?(props: { index: number, thumbValue: number, percent: number, dragging: boolean }): VNode[]
+  thumb?(props: SliderThumbState): VNode[]
 }
 </script>
 
@@ -97,6 +97,12 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 // The parts take the classes of their theme slot from here
 useSliderParts(ui, () => props.ui)
+
+// The state of a part reads its fields lazily, so `v-bind` would spread nothing: the slot gets them copied
+function thumbState(state: SliderThumbState): SliderThumbState {
+  const { index, thumbValue, percent, dragging, disabled, readOnly, required, orientation } = state
+  return { index, thumbValue, percent, dragging, disabled, readOnly, required, orientation }
+}
 
 // The name of a single thumb goes to its input. A range is a group named by these,
 // and each thumb gets a name of its own so they can be told apart.
@@ -175,7 +181,7 @@ defineExpose({
           :aria-label="thumbLabel(index - 1, count(state.value))"
         >
           <template v-if="!!slots.thumb" #default="{ state: thumb }">
-            <slot name="thumb" :index="thumb.index" :thumb-value="thumb.thumbValue" :percent="thumb.percent" :dragging="thumb.dragging" />
+            <slot name="thumb" v-bind="thumbState(thumb)" />
           </template>
         </SliderThumb>
       </SliderTrack>

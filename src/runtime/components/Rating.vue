@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { RatingOptions, RatingValueChangeReason } from '@ui-sdk/vue/rating'
+import type { RatingOptions, RatingItemState, RatingValueChangeReason } from '@ui-sdk/vue/rating'
 import theme from '../theme/rating'
 import type { IconProps } from './Icon.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -51,8 +51,11 @@ export interface RatingEmits {
 }
 
 export interface RatingSlots {
-  /** Rendered for each star. `filled` is `false` for the empty layer and `true` for the layer clipped to the score. */
-  item?(props: { index: number, filled: boolean }): VNode[]
+  /**
+   * Rendered for each star, with its state. `filled` is `false` for the empty layer and `true` for the layer clipped to the score,
+   * and `fill` how much of the star the score covers, from 0 to 1.
+   */
+  item?(props: { filled: boolean } & RatingItemState): VNode[]
 }
 </script>
 
@@ -112,6 +115,12 @@ useRatingParts(ui, () => props.ui)
 
 const starIcon = computed(() => props.icon ?? appConfig.ui.icons.star)
 
+// The state of a part reads its fields lazily, so `v-bind` would spread nothing: the slot gets them copied
+function itemState(state: RatingItemState): RatingItemState {
+  const { index, fill, checked, highlighted, disabled, readOnly } = state
+  return { index, fill, checked, highlighted, disabled, readOnly }
+}
+
 // A read-only Rating is one image of the score, so it reads "Rated", not "Rate"
 function getValueLabel(value: number, max: number) {
   return props.getValueLabel?.(value, max) ?? t(props.readOnly ? 'rating.rated' : 'rating.rate', { value, length: max })
@@ -153,12 +162,12 @@ defineExpose({
     @value-change="onValueChange"
   >
     <RatingItem v-slot="{ state }">
-      <slot name="item" :index="state.index" :filled="false">
+      <slot name="item" v-bind="itemState(state)" :filled="false">
         <UIcon :name="props.emptyIcon ?? starIcon" data-slot="rating-empty-icon" :class="ui.emptyIcon({ class: props.ui?.emptyIcon })" />
       </slot>
 
       <span data-slot="rating-indicator" :class="ui.indicator({ class: props.ui?.indicator })">
-        <slot name="item" :index="state.index" :filled="true">
+        <slot name="item" v-bind="itemState(state)" :filled="true">
           <UIcon :name="starIcon" data-slot="rating-icon" :class="ui.icon({ class: props.ui?.icon })" />
         </slot>
       </span>

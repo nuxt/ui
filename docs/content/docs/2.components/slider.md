@@ -234,7 +234,7 @@ name: 'slider-field-example'
 
 ### With the value on the thumb
 
-Use the `#thumb` slot to render something inside each thumb. It gets `{ index, thumbValue, percent, dragging }`, here to show the value above the thumb.
+Use the `#thumb` slot to render something inside each thumb. It gets the state of the thumb, `{ index, thumbValue, percent, dragging, disabled, readOnly, required, orientation }`, here to show the value above the thumb.
 
 ::component-example
 ---

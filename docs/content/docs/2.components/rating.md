@@ -247,7 +247,7 @@ name: 'rating-field-example'
 
 ### With custom stars
 
-Use the `#item` slot to render each star yourself. It is rendered twice per star with `{ index, filled }`: once for the empty layer, and once for the layer clipped to the score.
+Use the `#item` slot to render each star yourself. It is rendered twice per star with `filled`: once for the empty layer, and once for the layer clipped to the score. It also gets the state of the star: its `index`, the `fill` the score covers from 0 to 1, `checked`, `highlighted`, `disabled` and `readOnly`.
 
 ::component-example
 ---

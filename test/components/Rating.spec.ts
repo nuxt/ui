@@ -62,6 +62,15 @@ describe('Rating', () => {
     expect(wrapper.findAll('[data-slot="rating-item"]')[4]!.attributes('style')).toContain('--rating-fill: 0.2')
   })
 
+  it('passes the state of each star to the item slot', async () => {
+    const wrapper = await mountSuspended(Rating, {
+      props: { step: 0.5, modelValue: 2.5, max: 3 },
+      slots: { item: ({ index, fill, checked, highlighted, disabled, readOnly, filled }: any) => filled ? '' : `${index}:${fill}:${checked}:${highlighted}:${disabled}:${readOnly}` }
+    })
+
+    expect(wrapper.findAll('[data-slot="rating-item"]').map(item => item.text())).toEqual(['1:1:false:false:false:false', '2:1:false:false:false:false', '3:0.5:true:false:false:false'])
+  })
+
   it('steps with the arrow keys', async () => {
     const wrapper = await mountSuspended(Rating, { props: { defaultValue: 3 }, attachTo: document.body })
 
