@@ -144,6 +144,10 @@ props:
 ---
 ::
 
+::note
+Use the `as` prop to render the Separator as another element, like a `li` in a list. The Separator renders its lines inside it, so keep an element that holds children: a void element like `hr` can't.
+::
+
 ## Parts
 
 The Separator renders a label, an icon or an avatar from its props. To put anything else between its borders, import its parts from `@nuxt/ui/separator`. Each one comes with the classes of the Separator theme, and the root takes the props of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/separator).
