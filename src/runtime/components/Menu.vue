@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { PropType, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
+import type { ActionDetails, ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
 import type { MenuData, MenuOptions, MenuController, MenuTriggerProps, MenuContextTriggerProps, MenuContentProps, MenuActionDetails, MenuCheckedChangeDetails, MenuCheckedChangeReason, MenuValueChangeDetails, MenuValueChangeReason, MenuOpenChangeReason, MenuPayloadChangeReason, MenuDismissReason } from '@ui-sdk/vue/menu'
 import theme from '../theme/menu'
 import type { AvatarProps } from './Avatar.vue'
@@ -56,8 +56,11 @@ export type MenuActionItem<TMeta extends object = {}> = MenuRow & Omit<LinkProps
   closeOnSelect?: boolean
   /** Shows the loading icon. An item is also loading while the Promise its `onSelect` or `@action` returned is pending. */
   loading?: boolean
-  /** Runs when the item is selected. `event.preventDefault()` keeps the menu open and skips `@action`. Return a Promise to keep the item pending until it settles. */
-  onSelect?: (event: Event) => unknown
+  /**
+   * Runs when the item is selected. `event.preventDefault()` keeps the menu open and skips `@action`. Return a Promise to keep the item pending until it settles.
+   * `details.source` says how it was chosen, like `'mouse'`, `'keyboard'` or `'agent'`.
+   */
+  onSelect?: (event: Event, details: ActionDetails) => unknown
 } & TMeta
 
 export type MenuCheckboxItem<TMeta extends object = {}> = MenuRow & {
@@ -339,14 +342,14 @@ function find(entries: Record<string, any>[], value: string): MenuActionItem | u
 // the item's `onSelect` runs from there, unless the item just ran it.
 let selected = false
 
-function onSelect(item: MenuActionItem, event: Event) {
+function onSelect(item: MenuActionItem, event: Event, details: ActionDetails) {
   selected = true
   queueMicrotask(() => selected = false)
-  return item.onSelect?.(event)
+  return item.onSelect?.(event, details)
 }
 
 function onAction(value: string, details: MenuActionDetails) {
-  const results = [selected ? undefined : find(entries.value, value)?.onSelect?.(details.event ?? new Event('select')), props.onAction?.(value, details)].filter(result => result instanceof Promise)
+  const results = [selected ? undefined : find(entries.value, value)?.onSelect?.(details.event ?? new Event('select'), { source: details.source }), props.onAction?.(value, details)].filter(result => result instanceof Promise)
   return results.length ? Promise.all(results) : undefined
 }
 
@@ -534,7 +537,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
           :destructive="entry.destructive"
           :shortcut="entry.shortcut"
           :close-on-select="entry.closeOnSelect"
-          :on-select="(event: Event) => onSelect(entry, event)"
+          :on-select="(event: Event, details: ActionDetails) => onSelect(entry, event, details)"
         >
           <template #render="{ props: itemProps, state }">
             <ULinkBase data-slot="menu-item" v-bind="mergeProps(linkProps, itemProps)" :class="ui.item({ class: [props.ui?.item, entry.ui?.item, entry.class], color: colorOf(entry), active })">
@@ -554,7 +557,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
         :destructive="entry.destructive"
         :shortcut="entry.shortcut"
         :close-on-select="entry.closeOnSelect"
-        :on-select="(event: Event) => onSelect(entry, event)"
+        :on-select="(event: Event, details: ActionDetails) => onSelect(entry, event, details)"
         :class="[entry.ui?.item, entry.class]"
         :color="colorOf(entry)"
         :active="false"

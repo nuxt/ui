@@ -323,6 +323,19 @@ describe('Menu', () => {
       expect(wrapper.emitted('openChange')!.at(-1)).toMatchObject([false, { reason: 'item-press' }])
     })
 
+    it('hands the details of UI SDK to the onSelect of an item', async () => {
+      const onSelect = vi.fn()
+      const wrapper = await mountSuspended(Menu, {
+        props: { defaultOpen: true, items: [{ label: 'Rename', onSelect }] }
+      })
+
+      await wrapper.find('[role="menuitem"]').trigger('click')
+
+      expect(onSelect).toHaveBeenCalledTimes(1)
+      expect(onSelect.mock.calls[0]![0]).toBeInstanceOf(Event)
+      expect(onSelect.mock.calls[0]![1]).toMatchObject({ source: expect.any(String) })
+    })
+
     it('reports the value of an item to the action', async () => {
       const onAction = vi.fn()
       const wrapper = await mountSuspended(Menu, {

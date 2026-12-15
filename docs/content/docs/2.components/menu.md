@@ -140,7 +140,7 @@ An item takes the following properties:
 - [`loading?: boolean`{lang="ts-type"}](#with-pending-items)
 - [`closeOnSelect?: boolean`{lang="ts-type"}](#keep-the-menu-open)
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
-- [`onSelect?: (event: Event) => unknown`{lang="ts-type"}](#run-an-action)
+- [`onSelect?: (event: Event, details: ActionDetails) => unknown`{lang="ts-type"}](#run-an-action)
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemWrapper?: ClassNameValue, itemLabel?: ClassNameValue, itemLabelExternalIcon?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, shortcut?: ClassNameValue, itemIndicator?: ClassNameValue }`{lang="ts-type"}
 
@@ -218,7 +218,7 @@ function onAction(value: string) {
 </template>
 ```
 
-The `onSelect` of an item runs first, with the event that selected it. Call `event.preventDefault()` there to [keep the menu open](#keep-the-menu-open) and skip `@action`. Return a Promise from either to [keep the item pending](#with-pending-items) until it settles.
+The `onSelect` of an item runs first, with the event that selected it and its `details`. `details.source` says how the item was chosen, like `'mouse'`, `'keyboard'` or `'agent'`. Call `event.preventDefault()` there to [keep the menu open](#keep-the-menu-open) and skip `@action`. Return a Promise from either to [keep the item pending](#with-pending-items) until it settles.
 
 ::note
 Side effects belong in `onSelect` and `@action`, not in a `click` listener: a keyboard shortcut and an agent run an item without a click.
