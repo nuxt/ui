@@ -76,6 +76,17 @@ describe('Tooltip', () => {
     expect(wrapper.find('[role="tooltip"]').text()).toBe('Bold')
   })
 
+  it('opens on the top side by default', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props,
+      slots: { default: () => h('button', { type: 'button' }, 'Save') },
+      attachTo: document.body
+    })
+
+    await vi.waitFor(() => expect(wrapper.find('[role="tooltip"]').attributes('data-side')).toBe('top'))
+    wrapper.unmount()
+  })
+
   it('exposes its controller', async () => {
     const wrapper = await mountSuspended(Tooltip, {
       props: { text: 'Save' },

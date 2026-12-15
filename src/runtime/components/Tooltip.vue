@@ -26,7 +26,7 @@ export interface TooltipProps<P = unknown> extends Omit<TooltipOptions, 'control
   controller?: TooltipController<P>
   /**
    * The content of the tooltip: its position against the trigger, or an `anchor` to position it against instead, and its own `container`.
-   * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8 }
+   * @defaultValue { side: 'top', sideOffset: 8, collisionPadding: 8 }
    */
   content?: TooltipContentProps
   /**
@@ -75,7 +75,7 @@ const overrides = useComponentOverrides((ui: Tooltip['AppConfig']['ui']) => ui.t
 // The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:
 // the gap is then kept between the trigger and that tip.
 const contentProps = toRef(() => {
-  const content = defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8 }) as TooltipContentProps
+  const content = defu(props.content, { side: 'top', sideOffset: 8, collisionPadding: 8 }) as TooltipContentProps
   return props.arrow ? { ...content, sideOffset: (content.sideOffset ?? 0) + 7 } : content
 })
 

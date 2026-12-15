@@ -107,7 +107,7 @@ This can be configured globally through the `tooltip.delay` default in your `app
 
 ### Content
 
-Use the `content` prop to control how the Tooltip content is rendered, like its `align` or `side` for example.
+Use the `content` prop to control how the Tooltip content is rendered, like its `align` or `side` for example. It opens on the `top` side by default.
 
 ::tip
 This can be configured globally through the `tooltip.content` default in your `app.config.ts` or `<UTheme :props>`.
@@ -131,7 +131,7 @@ items:
 props:
   content:
     align: center
-    side: bottom
+    side: top
     sideOffset: 8
   text: 'Open on GitHub'
 slots:
