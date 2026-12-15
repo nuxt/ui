@@ -352,6 +352,10 @@ slots:
 :placeholder{class="h-24 m-4"}
 ::
 
+::tip
+The escape key reaches the elements inside the Popover first. One that handles it and calls `preventDefault()`, like a search input that clears its text, keeps the Popover open. To close it anyway, listen to `keydown` on the content in the capture phase with `@keydown.capture` and close it from there.
+::
+
 ### Presentation
 
 Use the `presentation` prop to present the Popover as a sheet that slides up from the bottom of the screen and can be swiped away. With `auto`, it only does on small touch screens. A sheet is modal.
@@ -496,15 +500,13 @@ name: 'popover-cursor-example'
 
 Every Popover has a controller, exposed through a template ref. `controller.open({ payload, anchor })` opens it next to any element with a `payload`, which the slots read from `state.payload`, and returns a promise that resolves once the Popover closes, with the `reason` and the `returnValue`. One Popover can serve a whole list.
 
+To connect triggers outside of the Popover, pass a controller from `createPopoverController()` to the `controller` prop and to each `PopoverTrigger` part of `@nuxt/ui/popover`, with its `payload`. Only the active trigger is expanded and gets the focus back.
+
 ::component-example
 ---
 collapse: true
 name: 'popover-controller-example'
 ---
-::
-
-::tip
-To connect triggers outside of the Popover, pass a controller from `createPopoverController()` to the `controller` prop and to each `PopoverTrigger` part, with its `payload`. Only the active trigger is expanded and gets the focus back.
 ::
 
 ### With keyboard shortcut
