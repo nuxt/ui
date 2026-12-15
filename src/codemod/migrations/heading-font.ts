@@ -5,9 +5,14 @@ import { classTokens, texts, utilityOf, variables } from '../strings'
 
 const SECTION = 'heading-font'
 
-/** Your `--font-heading` is now Nuxt UI's: yours becomes `--font-display`, and `font-heading` `font-display`. */
+/**
+ * Your `--font-heading` is now Nuxt UI's: yours becomes `--font-display`, and `font-heading` `font-display`.
+ * A file that already declares `--font-display` was migrated: its `--font-heading` is the v5 one.
+ */
 function run(ctx: Context) {
-  for (const text of texts(ctx)) {
+  const all = texts(ctx)
+  if (all.some(text => /--font-display\s*:/.test(text.value))) return
+  for (const text of all) {
     for (const { token, start } of classTokens(text)) {
       const { utility, start: offset } = utilityOf(token)
       if (utility === 'font-heading') {
