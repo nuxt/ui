@@ -268,6 +268,16 @@ name: 'input-character-limit-example'
 ---
 ::
 
+### With a prefix and suffix
+
+Use the `#leading` and `#trailing` slots to put text around the value, like a protocol or a domain ending. It stays out of the value, so give the Input a label that names the whole field for screen readers.
+
+::component-example
+---
+name: 'input-prefix-suffix-example'
+---
+::
+
 ### With keyboard shortcut
 
 You can use the [Kbd](/docs/components/kbd) component inside the `#trailing` slot to add a keyboard shortcut to the Input.
