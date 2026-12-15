@@ -80,7 +80,7 @@ const slots = defineSlots<ChangelogVersionSlots>()
 
 const props = useComponentProps('changelogVersion', _props, theme)
 
-const { locale } = useLocale()
+const { locale, t } = useLocale()
 const overrides = useComponentOverrides((ui: ChangelogVersion['AppConfig']['ui']) => ui.changelogVersion)
 const prefix = usePrefix()
 
@@ -127,7 +127,7 @@ const datetime = computed(() => {
 })
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Version link').trim()
+  return (slotText || props.title || t('changelogVersion.link')).trim()
 })
 </script>
 

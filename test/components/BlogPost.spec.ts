@@ -1,11 +1,25 @@
+import { ref } from 'vue'
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import BlogPost from '../../src/runtime/components/BlogPost.vue'
 import theme from '#build/ui/blog-post'
+import fr from '../../src/runtime/locale/fr'
 
 describe('BlogPost', () => {
+  // First in the file and unmounted after: `useLocale` is shared on the client
+  it('names the link from the locale without a title', async () => {
+    const wrapper = await mountSuspended(BlogPost, {
+      props: { to: '/blog/post' },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+
+    expect(wrapper.find('a').attributes('aria-label')).toBe('Lien de l\'article')
+
+    wrapper.unmount()
+  })
+
   const variants = Object.keys(theme.variants.variant) as any
   const orientations = Object.keys(theme.variants.orientation) as any
 

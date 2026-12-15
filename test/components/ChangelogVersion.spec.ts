@@ -1,10 +1,24 @@
+import { ref } from 'vue'
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import ChangelogVersion from '../../src/runtime/components/ChangelogVersion.vue'
+import fr from '../../src/runtime/locale/fr'
 
 describe('ChangelogVersion', () => {
+  // First in the file and unmounted after: `useLocale` is shared on the client
+  it('names the link from the locale without a title', async () => {
+    const wrapper = await mountSuspended(ChangelogVersion, {
+      props: { to: '/changelog/v1', image: 'https://picsum.photos/640/360' },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+
+    expect(wrapper.find('a').attributes('aria-label')).toBe('Lien de la version')
+
+    wrapper.unmount()
+  })
+
   renderEach(ChangelogVersion, [
     // Props
     ['with title', { props: { title: 'Title' } }],

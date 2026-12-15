@@ -1,9 +1,23 @@
+import { ref } from 'vue'
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import Card from '../../../src/runtime/components/prose/Card.vue'
+import fr from '../../../src/runtime/locale/fr'
 
 describe('Card', () => {
+  // First in the file and unmounted after: `useLocale` is shared on the client
+  it('names the link from the locale without a title', async () => {
+    const wrapper = await mountSuspended(Card, {
+      props: { to: '/docs' },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+
+    expect(wrapper.find('a').attributes('aria-label')).toBe('Lien de la carte')
+
+    wrapper.unmount()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Card, {
       props: { title: 'Card' }

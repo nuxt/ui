@@ -45,6 +45,7 @@ export interface PageFeatureSlots {
 import { computed } from 'vue'
 import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { getSlotChildrenText, resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -59,6 +60,8 @@ const _props = withDefaults(defineProps<PageFeatureProps>(), {
 const slots = defineSlots<PageFeatureSlots>()
 
 const props = useComponentProps('pageFeature', _props, theme)
+
+const { t } = useLocale()
 
 const overrides = useComponentOverrides((ui: PageFeature['AppConfig']['ui']) => ui.pageFeature)
 const prefix = usePrefix()
@@ -75,7 +78,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Feature link').trim()
+  return (slotText || props.title || t('pageFeature.link')).trim()
 })
 </script>
 

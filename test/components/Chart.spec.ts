@@ -7,6 +7,7 @@ import { renderEach } from '../component-render'
 import { defineChart } from '@tanstack/charts'
 import theme from '#build/ui/chart'
 import ar from '../../src/runtime/locale/ar'
+import fr from '../../src/runtime/locale/fr'
 
 describe('Chart', () => {
   const types = Object.keys(theme.variants.type) as any
@@ -35,6 +36,18 @@ describe('Chart', () => {
     const x = (key: string) => Number(wrapper.find(`[data-ts-key="${key}"]`).attributes('x'))
     expect(x('x-tick-label:string:3:Jan')).toBeGreaterThan(x('x-tick-label:string:3:Feb'))
     expect(Number(wrapper.find('[data-ts-key="y-axis"]').attributes('x1'))).toBeGreaterThan(x('x-tick-label:string:3:Feb'))
+
+    wrapper.unmount()
+  })
+
+  // Unmounted after: `useLocale` is shared on the client
+  it('names a chart without series from the locale', async () => {
+    const wrapper = await mountSuspended(Chart, {
+      props: { data: props.data, index: 'month', categories: [], tooltip: false },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+
+    expect(wrapper.find('[role="img"]').attributes('aria-label')).toBe('Graphique')
 
     wrapper.unmount()
   })

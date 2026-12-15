@@ -73,6 +73,7 @@ export interface PageCardSlots {
 import { computed, effectScope, ref, shallowRef, watch, onMounted, onBeforeUnmount } from 'vue'
 import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { useSpotlight } from '../composables/useSpotlight'
 import { getSlotChildrenText, resolveAs } from '../utils'
@@ -89,6 +90,8 @@ const _props = withDefaults(defineProps<PageCardProps>(), {
 const slots = defineSlots<PageCardSlots>()
 
 const props = useComponentProps('pageCard', _props, theme)
+
+const { t } = useLocale()
 
 const cardRef = ref<HTMLElement>()
 
@@ -150,7 +153,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Card link').trim()
+  return (slotText || props.title || t('pageCard.link')).trim()
 })
 </script>
 

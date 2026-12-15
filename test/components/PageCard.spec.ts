@@ -1,3 +1,4 @@
+import { ref } from 'vue'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -5,8 +6,21 @@ import { renderEach } from '../component-render'
 import PageCard from '../../src/runtime/components/PageCard.vue'
 import theme from '#build/ui/page-card'
 import { requestIdleCallback } from '../../src/runtime/utils/prefetch'
+import fr from '../../src/runtime/locale/fr'
 
 describe('PageCard', () => {
+  // First in the file and unmounted after: `useLocale` is shared on the client
+  it('names the link from the locale without a title', async () => {
+    const wrapper = await mountSuspended(PageCard, {
+      props: { to: '/docs', description: 'Description' },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+
+    expect(wrapper.find('a').attributes('aria-label')).toBe('Lien de la carte')
+
+    wrapper.unmount()
+  })
+
   const variants = Object.keys(theme.variants.variant) as any
   const orientations = Object.keys(theme.variants.orientation) as any
   const highlightColors = Object.keys(theme.variants.highlightColor) as any

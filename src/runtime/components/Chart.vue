@@ -177,7 +177,7 @@ const slots = defineSlots<ChartSlots>()
 
 const props = useComponentProps<ChartProps<T>>('chart', _props, theme)
 
-const { dir, code } = useLocale()
+const { dir, code, t } = useLocale()
 const overrides = useComponentOverrides((ui: Chart['AppConfig']['ui']) => ui.chart)
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -498,7 +498,7 @@ const chartDefinition = computed(() => (props.definition ?? generatedDefinition.
   <div ref="rootRef" data-slot="chart" :data-measured="revealed || undefined" :class="ui.root({ class: [props.ui?.root, props.class] })" :style="style">
     <TanStackChart
       :definition="chartDefinition"
-      :aria-label="props.ariaLabel || seriesLabels.join(', ') || 'Chart'"
+      :aria-label="props.ariaLabel || seriesLabels.join(', ') || t('chart.label')"
       :aria-description="props.ariaDescription"
       :height="chartHeight"
       :aspect-ratio="props.aspectRatio"

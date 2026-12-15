@@ -82,7 +82,7 @@ const slots = defineSlots<BlogPostSlots>()
 
 const props = useComponentProps('blogPost', _props, theme)
 
-const { locale } = useLocale()
+const { locale, t } = useLocale()
 const overrides = useComponentOverrides((ui: BlogPost['AppConfig']['ui']) => ui.blogPost)
 const prefix = usePrefix()
 
@@ -122,7 +122,7 @@ const datetime = computed(() => {
 })
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Post link').trim()
+  return (slotText || props.title || t('blogPost.link')).trim()
 })
 </script>
 
