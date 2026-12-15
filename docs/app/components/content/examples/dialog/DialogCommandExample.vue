@@ -24,13 +24,18 @@ function onOpen() {
 </script>
 
 <template>
-  <UDialog @update:open="onOpen">
+  <UDialog title="Search users" :trigger="{ shortcut: 'mod+k' }" @update:open="onOpen">
     <UButton
       label="Search users..."
       color="neutral"
       variant="subtle"
       icon="i-lucide-search"
-    />
+    >
+      <template #trailing>
+        <UKbd value="mod" />
+        <UKbd value="K" />
+      </template>
+    </UButton>
 
     <template #content>
       <UCommand

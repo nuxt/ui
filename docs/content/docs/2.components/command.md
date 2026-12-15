@@ -651,7 +651,7 @@ name: 'popover-command-example'
 
 ### Within a Dialog
 
-You can use the Command inside the content of a [Dialog](/docs/components/dialog). The Dialog moves focus to the search field, handles dismissal and gives focus back to its trigger.
+You can use the Command inside the content of a [Dialog](/docs/components/dialog). The Dialog moves focus to the search field, handles dismissal and gives focus back to its trigger. Give the Dialog a `title`, read by screen readers only with the `#content` slot, and a `trigger.shortcut` like :kbd{value="mod"} :kbd{value="K"} to open it from anywhere.
 
 ::component-example
 ---
