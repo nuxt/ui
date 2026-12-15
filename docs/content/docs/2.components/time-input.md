@@ -211,6 +211,12 @@ Every TimeInput has a controller, exposed through a template ref, with `getValue
 
 To arrange the DOM yourself, import `TimeInput`, `TimeInputSegment`, `TimeInputLeading` and `TimeInputTrailing` from `@nuxt/ui/time-input`. They work like the [parts of the DateInput](/docs/components/date-input#parts), with the classes of the TimeInput theme.
 
+::component-example
+---
+name: 'time-input-parts-example'
+---
+::
+
 ## API
 
 ### Props
