@@ -135,12 +135,92 @@ updateAppConfig({ ui: { colors: { primary: 'blue' } } })
 })
 `
     })
+    // They stay, so nothing is lost
     expect(result['app.config.ts']!.code).toBe(`export default defineAppConfig({
   ui: {
+    colors: { primary: 'indigo' }
   }
 })
 `)
     expect(result['app.config.ts']!.reports.map(report => [report.line, report.message])).toEqual([[3, 'Add `primary: indigo;` to `@plugin "@nuxt/ui/colors"` in the stylesheet that imports `@nuxt/ui`']])
+  })
+
+  it('leaves `ui` keys in place when no file takes them', () => {
+    const nuxt = `export default defineNuxtConfig({
+  ui: {
+    theme: {
+      defaultVariants: { color: 'neutral' }
+    }
+  }
+})
+`
+    const result = files({ 'nuxt.config.ts': nuxt, 'app/app.vue': '<template><div /></template>\n' })
+    expect(result['nuxt.config.ts']!.code).toBe(nuxt)
+    expect(result['nuxt.config.ts']!.reports.map(report => [report.line, report.message])).toEqual([
+      [3, '`theme` is removed, see the guide for each of its options'],
+      [4, 'Move this to `ui.defaultVariants` in `app.config.ts`']
+    ])
+
+    // Two Vue plugin files tie: neither takes them
+    const vite = `import ui from '@nuxt/ui/vite'
+
+export default {
+  plugins: [ui({ ui: { button: { slots: { base: 'px-2' } } } })]
+}
+`
+    const plugin = `import ui from '@nuxt/ui/vue-plugin'
+
+app.use(ui)
+`
+    const vue = files({ 'vite.config.ts': vite, 'src/main.ts': plugin, '.storybook/preview.ts': plugin })
+    expect(vue['vite.config.ts']!.code).toBe(vite)
+    expect(vue['src/main.ts']!.code).toBe(plugin)
+    expect(vue['vite.config.ts']!.reports.map(report => report.message)).toEqual(['Move this to `ui.button` in the Vue plugin options, `app.use(ui, { ui })`'])
+  })
+
+  it('writes one value per key, the app\'s over a layer\'s', () => {
+    const config = (color: string) => `export default defineNuxtConfig({
+  ui: {
+    theme: {
+      defaultVariants: { color: '${color}' }
+    }
+  }
+})
+`
+    const result = files({
+      'nuxt.config.ts': config('neutral'),
+      'layers/base/nuxt.config.ts': config('primary'),
+      'app/app.config.ts': 'export default defineAppConfig({})\n'
+    })
+    expect(result['app/app.config.ts']!.code).toBe(`export default defineAppConfig({
+  ui: {
+    defaultVariants: { color: 'neutral' }
+  }
+})
+`)
+    expect(result['layers/base/nuxt.config.ts']!.code).toBe(config('primary'))
+    expect(result['layers/base/nuxt.config.ts']!.reports.map(report => report.message)).toEqual([
+      '`theme` is removed, see the guide for each of its options',
+      '`ui.defaultVariants` in app.config.ts is set from nuxt.config.ts, merge this into it'
+    ])
+  })
+
+  it('places colors after imports on one line, and skips files that don\'t parse', () => {
+    const result = files({
+      'app/assets/css/main.css': '  @import "tailwindcss"; @import "@nuxt/ui";\n',
+      'app/app.config.ts': `export default defineAppConfig({
+  ui: { colors: { primary: 'indigo' } }
+})
+`,
+      'app/broken/app.config.ts': 'export default {\n'
+    })
+    expect(result['app/assets/css/main.css']!.code).toBe(`  @import "tailwindcss"; @import "@nuxt/ui";
+
+@plugin "@nuxt/ui/colors" {
+  primary: indigo;
+}
+`)
+    expect(result['app/broken/app.config.ts']!.error).toBeDefined()
   })
 
   it('migrates the Vite plugin options to the Vue plugin', () => {

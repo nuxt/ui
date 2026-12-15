@@ -1,7 +1,7 @@
 import type { Context, Node, Report } from './ast'
 import { createContext, isObject, record, STYLE, walk } from './ast'
 import type { Carry } from './config'
-import { APP_CONFIG, appendProperties, exportedConfig, finishObjects, importedNames, indentAt, objectOption, propertyNode } from './config'
+import { addColor, APP_CONFIG, appendProperties, exportedConfig, finishObjects, importedNames, indentAt, objectOption, propertyNode } from './config'
 
 /** A file of the run, after its own migrations. */
 export interface Placed {
@@ -12,9 +12,17 @@ export interface Placed {
   changes: [section: string, count: number][]
   reports: Report[]
   carry: Carry[]
+  /** Set when the file can't be parsed: nothing is written into it. */
+  error?: Error
 }
 
-const IMPORT = /^@import\s[^;]+;[ \t]*$/gm
+/** A carried setting no file takes, with what to tell the user where it stays. */
+export interface Unplaced {
+  carry: Carry
+  message: string
+}
+
+const IMPORT = /@import\s[^;]+;/g
 const NUXT_UI = /@import\s+(?:url\(\s*)?["']@nuxt\/ui["']/
 
 /** How many leading folders two paths share. */
@@ -52,19 +60,24 @@ function edit(file: Placed, change: (ctx: Context) => boolean) {
   return true
 }
 
+/** How deep a file is, so the app's root config wins over a layer's. */
+const depth = (filename: string) => filename.split(/[/\\]/).length
+
 /**
  * Writes what the migrations carried out of their files into the files that
  * take it: colors into the stylesheet that imports `@nuxt/ui`, `ui` keys into
- * `app.config.ts` or `app.use(ui, { ui })`. What finds no single file is
- * reported where it was.
+ * `app.config.ts` or `app.use(ui, { ui })`. Returns what finds no single file,
+ * which `migrateFiles` leaves where it was.
  */
-export function place(files: Placed[]) {
+export function place(files: Placed[]): Unplaced[] {
+  const unplaced: Unplaced[] = []
   const carried = files.flatMap(file => file.carry)
+  const parsed = files.filter(file => !file.error)
 
   // Colors, by stylesheet. A `theme.colors` alias takes its palette from `ui.colors`.
   const colors = carried.filter(carry => carry.to === 'stylesheet')
   const named = new Set(colors.filter(carry => carry.value).map(carry => carry.key))
-  const stylesheets = files.filter(file => STYLE.test(file.filename) && NUXT_UI.test(file.code))
+  const stylesheets = parsed.filter(file => STYLE.test(file.filename) && NUXT_UI.test(file.code))
   const blocks = new Map<Placed, Carry[]>()
   for (const carry of colors) {
     if (!carry.value) {
@@ -73,13 +86,14 @@ export function place(files: Placed[]) {
     }
     const target = closest(stylesheets, carry.filename)
     if (!target || /@plugin\s+["']@nuxt\/ui\/colors["']/.test(target.code)) {
-      reportAt(files, carry, `Add \`${carry.key}: ${carry.value};\` to \`@plugin "@nuxt/ui/colors"\` in the stylesheet that imports \`@nuxt/ui\``)
+      unplaced.push({ carry, message: addColor(carry.key, carry.value) })
       continue
     }
     blocks.set(target, [...blocks.get(target) ?? [], carry])
   }
   for (const [target, entries] of blocks) {
     edit(target, (ctx) => {
+      // After the last `@import`, which `NUXT_UI` found one of
       const imports = [...ctx.code.matchAll(IMPORT)]
       const last = imports[imports.length - 1]!
       const lines = [...new Map(entries.map(carry => [carry.key, `  ${carry.key}: ${carry.value};`])).values()]
@@ -90,23 +104,32 @@ export function place(files: Placed[]) {
   }
 
   // `ui` keys, by `app.config.ts` or by the file calling `app.use(ui)`
-  const appConfigs = files.filter(file => APP_CONFIG.test(file.filename))
-  const vuePlugins = files.filter(file => /\.[cm]?[jt]sx?$/.test(file.filename) && file.code.includes('@nuxt/ui/vue-plugin'))
+  const appConfigs = parsed.filter(file => APP_CONFIG.test(file.filename))
+  const vuePlugins = parsed.filter(file => /\.[cm]?[jt]sx?$/.test(file.filename) && file.code.includes('@nuxt/ui/vue-plugin'))
   const keys = new Map<Placed, Carry[]>()
   for (const carry of carried.filter(carry => carry.to !== 'stylesheet')) {
     const target = closest(carry.to === 'app-config' ? appConfigs : vuePlugins, carry.filename)
     if (!target) {
-      reportAt(files, carry, carry.to === 'app-config' ? `Move this to \`ui.${carry.key}\` in \`app.config.ts\`` : `Move this to \`ui.${carry.key}\` in the Vue plugin options, \`app.use(ui, { ui })\``)
+      unplaced.push({ carry, message: carry.to === 'app-config' ? `Move this to \`ui.${carry.key}\` in \`app.config.ts\`` : `Move this to \`ui.${carry.key}\` in the Vue plugin options, \`app.use(ui, { ui })\`` })
       continue
     }
     keys.set(target, [...keys.get(target) ?? [], carry])
   }
-  for (const [target, entries] of keys) {
+  for (const [target, all] of keys) {
+    const name = target.filename.split(/[/\\]/).pop()
+    // One value per key: the app's own over a layer's
+    const entries: Carry[] = []
+    for (const carry of [...all].sort((a, b) => depth(a.filename) - depth(b.filename))) {
+      const first = entries.find(entry => entry.key === carry.key)
+      if (first) unplaced.push({ carry, message: `\`ui.${carry.key}\` in ${name} is set from ${first.filename}, merge this into it` })
+      else entries.push(carry)
+    }
     const placed = edit(target, ctx => entries[0]!.to === 'app-config' ? intoAppConfig(ctx, entries) : intoVuePlugin(ctx, entries))
     if (!placed) {
-      for (const carry of entries) reportAt(files, carry, `Move this to \`ui.${carry.key}\` in ${target.filename.split(/[/\\]/).pop()}`)
+      for (const carry of entries) unplaced.push({ carry, message: `Move this to \`ui.${carry.key}\` in ${name}` })
     }
   }
+  return unplaced
 }
 
 /** Adds the keys to an object's `ui` object, writing `ui` when it has none. */

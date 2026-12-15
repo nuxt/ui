@@ -54,6 +54,8 @@ export interface Context {
   objects: Map<Node, { before?: Node, text: string[] }[]>
   /** Settings that move to another file, see `Carry`. */
   carry: Carry[]
+  /** Carried settings no file takes, by `carryKey`: they stay where they are, with this report. */
+  stay?: Map<string, string>
 }
 
 const SCRIPT = /\.[cm]?[jt]sx?$/

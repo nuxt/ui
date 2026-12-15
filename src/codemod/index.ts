@@ -1,8 +1,9 @@
 import type { Context, Report } from './ast'
 import { createContext, reportIn } from './ast'
 import type { Carry } from './config'
+import type { Placed } from './carry'
 import { place } from './carry'
-import { finishObjects } from './config'
+import { carryKey, finishObjects } from './config'
 import optionalPeerDependencies from './migrations/optional-peer-dependencies'
 import themeShape from './migrations/theme-shape'
 import variantsEngine from './migrations/variants-engine'
@@ -100,6 +101,8 @@ export interface MigrateOptions {
   prefix?: string
   /** Only run these sections of the guide, by heading anchor. */
   sections?: string[]
+  /** Carried settings to leave in place, set by `migrateFiles`. */
+  stay?: Map<string, string>
 }
 
 export interface MigrateResult {
@@ -124,6 +127,7 @@ export function migrate(code: string, filename: string, options: MigrateOptions 
   for (const phase of [selected.filter(migration => !migration.moves), selected.filter(migration => migration.moves)]) {
     if (!phase.length) continue
     const ctx = createContext(output, filename, options.prefix ?? 'U')
+    ctx.stay = options.stay
     for (const migration of phase) migration.run(ctx)
     finishObjects(ctx)
     for (const [section, count] of ctx.changes) changes.set(section, (changes.get(section) ?? 0) + count)
@@ -152,14 +156,25 @@ export interface FileResult extends Omit<MigrateResult, 'carry'> {
  * `theme.defaultVariants` from `nuxt.config.ts` to `app.config.ts`.
  */
 export function migrateFiles(files: { filename: string, code: string }[], options: MigrateOptions = {}): FileResult[] {
-  const placed = files.map(({ filename, code }) => {
-    try {
-      return { filename, original: code, ...migrate(code, filename, options) }
-    } catch (error) {
-      return { filename, original: code, code, changes: [], reports: [], carry: [], error: error as Error }
+  // What no file takes stays where it was: the run starts over leaving it there
+  const stay = new Map<string, Map<string, string>>()
+  let placed: Placed[]
+  // Each round leaves more settings in place, so it ends
+  for (;;) {
+    placed = files.map(({ filename, code }) => {
+      try {
+        return { filename, original: code, ...migrate(code, filename, { ...options, stay: stay.get(filename) }) }
+      } catch (error) {
+        return { filename, original: code, code, changes: [], reports: [], carry: [], error: error as Error }
+      }
+    })
+    const unplaced = place(placed)
+    if (!unplaced.length) break
+    for (const { carry, message } of unplaced) {
+      if (!stay.has(carry.filename)) stay.set(carry.filename, new Map())
+      stay.get(carry.filename)!.set(carryKey(carry), message)
     }
-  })
-  place(placed)
+  }
   return placed.map(({ filename, code, changes, reports, error }) => ({
     filename,
     code,

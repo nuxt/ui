@@ -1,7 +1,7 @@
 import type { Context } from '../ast'
 import { record } from '../ast'
 import type { Migration } from '..'
-import { moduleOptions, objectOption, propertyNode, removeNested, sourceAt } from '../config'
+import { carryOut, moduleOptions, objectOption, propertyNode, removeNested, sourceAt } from '../config'
 
 const SECTION = 'themeunstyled-option'
 
@@ -11,7 +11,7 @@ function run(ctx: Context) {
     const theme = objectOption(ctx, options, 'theme')
     const property = theme && propertyNode(theme.object, 'unstyled')
     if (!theme || !property || ctx.removed.has(property)) continue
-    ctx.carry.push({ section: SECTION, to: vite ? 'vue-plugin' : 'app-config', key: 'unstyled', value: sourceAt(ctx, property.value, ''), filename: ctx.filename, offset: property.start })
+    if (!carryOut(ctx, { section: SECTION, to: vite ? 'vue-plugin' : 'app-config', key: 'unstyled', value: sourceAt(ctx, property.value, ''), filename: ctx.filename, offset: property.start })) continue
     removeNested(ctx, options, theme, property)
     record(ctx, SECTION)
   }

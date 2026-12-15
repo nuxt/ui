@@ -1,7 +1,7 @@
 import type { Context, Node } from '../ast'
 import { isString, keyName, opaqueMembers, properties, record, report, walk } from '../ast'
 import type { Migration } from '..'
-import { APP_CONFIG, exportedConfig, moduleOptions, objectOption, propertyNode, remaining, removeProperty } from '../config'
+import { addColor, APP_CONFIG, carryKey, carryOut, exportedConfig, moduleOptions, objectOption, propertyNode, remaining, removeProperty } from '../config'
 
 const SECTION = 'uicolors-option'
 
@@ -29,9 +29,13 @@ function run(ctx: Context) {
       report(ctx, SECTION, colors.start, 'Move these colors to `@plugin "@nuxt/ui/colors"` in your CSS by hand')
       continue
     }
-    for (const [key, property] of entries) {
-      ctx.carry.push({ section: SECTION, to: 'stylesheet', key, value: property.value.value, filename: ctx.filename, offset: property.start })
+    // They all go to the same stylesheet: when it can't take them, they all stay
+    const carried = entries.map(([key, property]) => ({ section: SECTION, to: 'stylesheet' as const, key, value: property.value.value, filename: ctx.filename, offset: property.start }))
+    if (carried.some(carry => ctx.stay?.has(carryKey(carry)))) {
+      for (const carry of carried) report(ctx, SECTION, carry.offset, ctx.stay!.get(carryKey(carry)) ?? addColor(carry.key, carry.value))
+      continue
     }
+    for (const carry of carried) carryOut(ctx, carry)
     removeProperty(ctx, ui.object, colors)
     // The Vite plugin has no `ui` option left, `app.config.ts` keeps its `ui`
     if (vite && !remaining(ctx, ui.object).length) removeProperty(ctx, options, ui.property)

@@ -1,5 +1,5 @@
 import type { Context, Node, Report } from './ast'
-import { isObject, properties, walk } from './ast'
+import { isObject, properties, reportIn, walk } from './ast'
 
 /**
  * A setting that moves to another file: a color from `app.config.ts` to the
@@ -18,6 +18,26 @@ export interface Carry {
   offset: number
   /** Where `offset` is, set once the file is migrated: its lines can move in between. */
   at?: Report
+}
+
+export const addColor = (key: string, value: string) => `Add \`${key}: ${value};\` to \`@plugin "@nuxt/ui/colors"\` in the stylesheet that imports \`@nuxt/ui\``
+
+export function carryKey(carry: Carry): string {
+  return `${carry.section}:${carry.key}:${carry.offset}`
+}
+
+/**
+ * Carries a setting out of its file. Returns `false` when no file takes it
+ * (see `migrateFiles`): it's reported and must stay where it is.
+ */
+export function carryOut(ctx: Context, carry: Carry): boolean {
+  const message = ctx.stay?.get(carryKey(carry))
+  if (message === undefined) {
+    ctx.carry.push(carry)
+    return true
+  }
+  ctx.reports.push(reportIn(ctx.code, carry.section, carry.offset, message))
+  return false
 }
 
 /** `nuxt.config.ts` and layer configs. */

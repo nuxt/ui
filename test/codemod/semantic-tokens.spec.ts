@@ -140,6 +140,19 @@ h1 {
 `)
   })
 
+  it('leaves the v5 `--font-heading` alone once `--font-display` is declared', () => {
+    const source = `@theme {
+  --font-display: 'Outfit', sans-serif;
+  --font-heading: var(--font-display);
+}
+
+h1 {
+  @apply font-heading;
+}
+`
+    expect(run(source, 'main.css').code).toBe(source)
+  })
+
   it('leaves v5 names and module paths alone', () => {
     const source = `<script setup lang="ts">
 import theme from '#build/ui/bg-muted'
