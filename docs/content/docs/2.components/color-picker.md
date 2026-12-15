@@ -65,7 +65,7 @@ props:
 
 ### Space
 
-Use the `space` prop to set the space the area and the slider edit in: `hsv` has hue, saturation and brightness, `hsl` hue, saturation and lightness, `srgb` red, green and blue, and `oklch` lightness, chroma and hue. Defaults to `hsv`. In `hsv` and `hsl`, the hue slider shows every hue at full saturation. In `oklch`, it shows them at the current lightness and chroma. The thumbs of the area and the sliders are named in the language of the [locale](/docs/getting-started/integrations/i18n/nuxt), like `Saturation and brightness` and `Hue`.
+Use the `space` prop to set the space the area and the slider edit in: `hsv` has hue, saturation and brightness, `hsl` hue, saturation and lightness, `srgb` red, green and blue, and `oklch` lightness, chroma and hue. Defaults to `hsv`. In `hsv` and `hsl`, the hue slider shows every hue at full saturation. In `oklch`, it shows them at the current lightness and chroma. The thumbs of the area and the sliders are named and read in the language of the [locale](/docs/getting-started/integrations/i18n/nuxt), like `Saturation and brightness` and `Saturation 50%, Brightness 30%`.
 
 ::component-code
 ---
@@ -182,7 +182,7 @@ You can also pass your own `createColorPickerController()` to the `controller` p
 
 ## Parts
 
-The ColorPicker renders an area and a hue slider. To arrange the DOM yourself, for example to add an eye dropper, an alpha slider, a format select, a text input that reads any CSS color and presets, import its parts from `@nuxt/ui/color-picker`. Each one comes with the classes of the ColorPicker theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/color-picker) of the same name. The parts name their thumbs in English: pass `aria-label` to a thumb to name it in another language.
+The ColorPicker renders an area and a hue slider. To arrange the DOM yourself, for example to add an eye dropper, an alpha slider, a format select, a text input that reads any CSS color and presets, import its parts from `@nuxt/ui/color-picker`. Each one comes with the classes of the ColorPicker theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/color-picker) of the same name. The parts name their thumbs and read their values in English: pass `aria-label` and `aria-valuetext` to a thumb to say them in another language.
 
 It also exports UI SDK's color helpers: `parseColor` reads any CSS color and `formatColor` writes one in a `ColorFormat`, like `hex` or `oklch`. Use them to switch the format of the value. `convertColor`, `toGamut`, `mixColor` and `contrastRatio` convert, mix and compare colors.
 

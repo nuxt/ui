@@ -9,6 +9,7 @@ import { provideLocale } from '../../src/runtime/composables/useLocale'
 import { UForm, UField, UColorPicker } from '#components'
 import { defineComponent, h, reactive } from 'vue'
 import en from '../../src/runtime/locale/en'
+import fr from '../../src/runtime/locale/fr'
 
 describe('ColorPicker', () => {
   const formats = [
@@ -39,6 +40,25 @@ describe('ColorPicker', () => {
     expect(await labels('hsl')).toEqual(['Saturation et luminosité', 'Teinte', 'Opacité'])
     expect(await labels('srgb')).toEqual(['Rouge et vert', 'Bleu', 'Opacité'])
     expect(await labels('oklch')).toEqual(['Chroma et luminosité', 'Teinte', 'Opacité'])
+  })
+
+  it('reads the values of the thumbs in the locale', async () => {
+    const percent = (value: number) => new Intl.NumberFormat('fr', { style: 'unit', unit: 'percent' }).format(value)
+    const degrees = (value: number) => new Intl.NumberFormat('fr', { style: 'unit', unit: 'degree', unitDisplay: 'long' }).format(value)
+    const texts = async (space?: string) => {
+      const wrapper = await mountSuspended(defineComponent({
+        setup() {
+          provideLocale(fr)
+        },
+        render: () => h(ColorPicker, { space, alpha: true, defaultValue: '#408040' } as any)
+      }))
+      const values = [wrapper.find('[data-slot="color-picker-area-thumb"]'), ...wrapper.findAll('[data-slot="color-picker-slider-thumb"]')].map(thumb => thumb.attributes('aria-valuetext'))
+      wrapper.unmount()
+      return values
+    }
+
+    expect(await texts()).toEqual([`Saturation ${percent(50)}, Luminosité ${percent(50)}`, degrees(120), percent(100)])
+    expect(await texts('srgb')).toEqual(['Rouge 64, Vert 128', '64', percent(100)])
   })
 
   renderEach(ColorPicker, [

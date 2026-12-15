@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { AppConfig } from '@nuxt/schema'
-import type { ColorPickerOptions, ColorPickerValueChangeDetails, ColorPickerValueCommitDetails } from '@ui-sdk/vue/color-picker'
+import type { ColorPickerOptions, ColorPickerState, ColorPickerValueChangeDetails, ColorPickerValueCommitDetails } from '@ui-sdk/vue/color-picker'
 import theme from '../theme/color-picker'
 import type { ComponentConfig } from '../types/tv'
 
@@ -71,7 +71,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 // The parts take the classes of their theme slot from here
 useColorPickerParts(ui, () => props.ui)
 
-const { t } = useLocale()
+const { t, code } = useLocale()
 
 // UI SDK names the thumbs in English, by the channels they move: the area's two, and the slider's hue, or blue in `srgb`
 const labels = computed(() => {
@@ -82,6 +82,45 @@ const labels = computed(() => {
     alpha: t('colorPicker.alpha')
   }
 })
+
+// UI SDK reads the values of the thumbs in English too, like "Saturation 50%, Brightness 30%" or "120 degrees".
+// The same channels, read in the locale: the coordinate of the color, its scale, its unit and its decimals.
+type Channel = [index: number, scale: number, unit: 'degree' | 'percent' | undefined, digits: number]
+type ChannelName = 'saturation' | 'brightness' | 'lightness' | 'chroma' | 'red' | 'green'
+
+const hue: Channel = [0, 1, 'degree', 0]
+const percent = (index: number): Channel => [index, 1, 'percent', 0]
+const byte = (index: number): Channel => [index, 255, undefined, 0]
+const CHANNELS: Record<NonNullable<ColorPickerProps['space']>, { area: [[ChannelName, Channel], [ChannelName, Channel]], slider: Channel }> = {
+  hsv: { area: [['saturation', percent(1)], ['brightness', percent(2)]], slider: hue },
+  hsl: { area: [['saturation', percent(1)], ['lightness', percent(2)]], slider: hue },
+  srgb: { area: [['red', byte(0)], ['green', byte(1)]], slider: byte(2) },
+  oklch: { area: [['chroma', [1, 1, undefined, 3]], ['lightness', [0, 100, 'percent', 1]]], slider: [2, 1, 'degree', 0] }
+}
+
+const formatters = computed(() => {
+  const cache = new Map<string, Intl.NumberFormat>()
+  return (unit: Channel[2], digits: number) => {
+    const key = `${unit}-${digits}`
+    if (!cache.has(key)) {
+      cache.set(key, new Intl.NumberFormat(code.value, { maximumFractionDigits: digits, ...(unit && { style: 'unit', unit, unitDisplay: unit === 'degree' ? 'long' : 'short' }) }))
+    }
+    return cache.get(key)!
+  }
+})
+
+function read(color: ColorPickerState['color'], [index, scale, unit, digits]: Channel) {
+  const coord = index === 3 ? color.alpha : color.coords[index]
+  return formatters.value(unit, digits).format((Number.isFinite(coord) ? coord as number : 0) * scale)
+}
+
+function valueText(color: ColorPickerState['color'], thumb: 'area' | 'slider' | 'alpha') {
+  const { area: [[x, xChannel], [y, yChannel]], slider } = CHANNELS[props.space ?? 'hsv']
+  if (thumb === 'area') {
+    return `${t(`colorPicker.${x}`)} ${read(color, xChannel)}, ${t(`colorPicker.${y}`)} ${read(color, yChannel)}`
+  }
+  return read(color, thumb === 'slider' ? slider : [3, 100, 'percent', 0])
+}
 
 // No gradient draws the area of these spaces, so a canvas paints it
 const canvas = computed(() => props.space === 'oklch' || props.space === 'srgb')
@@ -124,17 +163,19 @@ defineExpose({
     @value-change="onValueChange"
     @value-commit="onValueCommit"
   >
-    <ColorPickerArea>
-      <ColorPickerAreaCanvas v-if="canvas" />
-      <ColorPickerAreaThumb :aria-label="labels.area" />
-    </ColorPickerArea>
+    <template #default="{ state }">
+      <ColorPickerArea>
+        <ColorPickerAreaCanvas v-if="canvas" />
+        <ColorPickerAreaThumb :aria-label="labels.area" :aria-valuetext="valueText(state.color, 'area')" />
+      </ColorPickerArea>
 
-    <ColorPickerSlider orientation="vertical">
-      <ColorPickerSliderThumb :aria-label="labels.slider" />
-    </ColorPickerSlider>
+      <ColorPickerSlider orientation="vertical">
+        <ColorPickerSliderThumb :aria-label="labels.slider" :aria-valuetext="valueText(state.color, 'slider')" />
+      </ColorPickerSlider>
 
-    <ColorPickerSlider v-if="props.alpha" channel="alpha" orientation="vertical">
-      <ColorPickerSliderThumb :aria-label="labels.alpha" />
-    </ColorPickerSlider>
+      <ColorPickerSlider v-if="props.alpha" channel="alpha" orientation="vertical">
+        <ColorPickerSliderThumb :aria-label="labels.alpha" :aria-valuetext="valueText(state.color, 'alpha')" />
+      </ColorPickerSlider>
+    </template>
   </ColorPickerRoot>
 </template>
