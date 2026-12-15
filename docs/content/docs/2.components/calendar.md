@@ -61,7 +61,7 @@ Dates are always Gregorian.
 
 ### Mode
 
-Use the `mode` prop to change what the calendar selects. Defaults to `single`.
+Use the `mode` prop to change what the calendar selects. Defaults to `single`. In `single` mode, set `deselectable` to let a second press on the selected date clear it.
 
 With `multiple`, the value is a sorted list of dates and each press toggles one.
 
@@ -452,6 +452,8 @@ The `value-change` and `month-change` events run before `update:modelValue` and 
 | `list-navigation`{lang="ts-type"} | A key moved focus to another month. |
 | `select-change`{lang="ts-type"} | The month or the year select changed. |
 | `imperative`{lang="ts-type"} | The controller. |
+
+In `range` mode, `anchor-change` reports the start while the end is being picked, and `null` once the range is done or :kbd{value="escape"} drops it. `focused-change` reports the date that takes the Tab stop. Use them to show the range being picked outside the Calendar. Both run before the change and can be canceled.
 
 ### Expose
 
