@@ -340,6 +340,16 @@ The `value-change` event receives the new value and its `details`. Call `details
 
 :component-example{name="radio-group-value-change-example"}
 
+### Within a Field
+
+You can use the RadioGroup within a [Field](/docs/components/field) component. The label of the Field names the group in place of a `legend`, and a press on it moves the focus to the checked radio.
+
+::component-example
+---
+name: 'radio-group-field-example'
+---
+::
+
 ### Within a form
 
 Set `name` to include the RadioGroup in a native form. The checked radio submits its `value` under that name.
@@ -395,7 +405,7 @@ name: 'radio-group-parts-example'
 | `RadioGroupLegend`{lang="ts-type"} | A `legend`. Name the group with its `id` in `aria-labelledby`, or use `aria-label`. |
 | `RadioGroupItem`{lang="ts-type"} | UI SDK's `Field` around a radio, a `div`. |
 | `RadioGroupContainer`{lang="ts-type"} | A `div` around the radio. |
-| `Radio`{lang="ts-type"} | A `button` with the `radio` role. Give each one its `value`. |
+| `Radio`{lang="ts-type"} | A `button` with the `radio` role. Give each one its `value`. With a `#render` slot it binds to what you render, like a full-width button that reads `state.checked`. |
 | `RadioIndicator`{lang="ts-type"} | A `span`, the dot. |
 | `RadioGroupWrapper`{lang="ts-type"} | A `div` around the label and the description. |
 | `RadioGroupLabel`{lang="ts-type"} | The field's `label`, which names the radio. |
