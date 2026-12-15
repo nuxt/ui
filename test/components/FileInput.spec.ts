@@ -300,6 +300,39 @@ describe('FileInput', () => {
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     })
 
+    it('takes the files dropped anywhere on the page with `target: \'document\'`', async () => {
+      const wrapper = await mountSuspended(FileInput, { props: { dropzone: { target: 'document' } }, attachTo: document.body })
+      const data = new DataTransfer()
+      data.items.add(file)
+
+      for (const type of ['dragenter', 'drop']) {
+        const event = new Event(type, { bubbles: true, cancelable: true })
+        Object.defineProperty(event, 'dataTransfer', { value: data })
+        document.body.dispatchEvent(event)
+      }
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([file])
+      wrapper.unmount()
+    })
+
+    it('takes the files pasted in its `pasteTarget`', async () => {
+      const prompt = document.createElement('textarea')
+      prompt.id = 'prompt'
+      document.body.appendChild(prompt)
+      const wrapper = await mountSuspended(FileInput, { props: { dropzone: { pasteTarget: '#prompt' } }, attachTo: document.body })
+      await flushPromises()
+
+      const event = new Event('paste', { bubbles: true, cancelable: true })
+      Object.defineProperty(event, 'clipboardData', { value: { files: [file], items: [], getData: () => '' } })
+      prompt.dispatchEvent(event)
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([file])
+      wrapper.unmount()
+      prompt.remove()
+    })
+
     it('clears the drag state when dropzone is disabled mid-drag', async () => {
       const wrapper = await mountSuspended(FileInput, { props: { dropzone: true } })
       const dropzone = () => wrapper.find('[data-slot="file-input-dropzone"]')

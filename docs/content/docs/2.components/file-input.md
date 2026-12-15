@@ -50,7 +50,7 @@ props:
 
 ### Dropzone
 
-Use the `dropzone` prop to enable/disable dropping and pasting files on the box. Defaults to `true`.
+Use the `dropzone` prop to enable/disable dropping and pasting files on the box. Defaults to `true`. Pass an object to take more: `target: 'document'` takes the files dropped anywhere on the page, and `pasteTarget` the files pasted in another element, like `'#prompt'`.
 
 ::component-code
 ---

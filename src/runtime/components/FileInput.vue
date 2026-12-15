@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { CommitDetails } from '@ui-sdk/core'
-import type { FileInputOptions, FileInputState, FileInputValueChangeDetails, FileInputValueChangeReason, FileRejection } from '@ui-sdk/vue/file-input'
+import type { FileInputOptions, FileInputState, FileInputValueChangeDetails, FileInputValueChangeReason, FileInputDropzoneTarget, FileInputPasteTarget, FileRejection } from '@ui-sdk/vue/file-input'
 import theme from '../theme/file-input'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
@@ -53,9 +53,10 @@ export interface FileInputProps extends Omit<FileInputOptions, 'value' | 'defaul
   highlight?: boolean
   /**
    * Take the files dropped on the box and pasted while focus is inside it.
+   * Pass `target: 'document'` to take files dropped anywhere on the page, and `pasteTarget` to take pastes from somewhere else too, like a text area.
    * @defaultValue true
    */
-  dropzone?: boolean
+  dropzone?: boolean | { target?: FileInputDropzoneTarget, pasteTarget?: FileInputPasteTarget }
   /**
    * Open the picker on a click anywhere in the box.
    * Without it, open it from a button of your own with `open` in the slots.
@@ -224,7 +225,7 @@ const position = computed(() => {
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
-  dropzone: props.dropzone,
+  dropzone: !!props.dropzone,
   interactive: props.interactive,
   color: color.value,
   size: size.value,
@@ -402,7 +403,7 @@ defineExpose({
     @reject="onReject"
   >
     <slot :open="open" :remove-file="removeFile" :state="state" :ui="ui">
-      <component :is="props.dropzone ? FileInputDropzone : 'div'" data-slot="file-input-dropzone" :class="ui.dropzone({ class: props.ui?.dropzone })">
+      <component :is="props.dropzone ? FileInputDropzone : 'div'" v-bind="typeof props.dropzone === 'object' ? props.dropzone : {}" data-slot="file-input-dropzone" :class="ui.dropzone({ class: props.ui?.dropzone })">
         <FileInputTrigger v-if="props.interactive" :id="props.id" :aria-labelledby="labelledBy" v-bind="$attrs" :class="ui.trigger({ class: props.ui?.trigger })">
           <span v-if="!labelledBy && (props.label || !!slots.label)" class="sr-only">
             <slot name="label">{{ props.label }}</slot>
