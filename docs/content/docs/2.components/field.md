@@ -252,6 +252,55 @@ name: 'field-character-count-example'
 ---
 ::
 
+### With the field state
+
+The slots receive the `state` of the Field: `invalid`, `valid`, `focused`, `required` and `disabled`. `invalid` and `valid` follow the browser's validation once a submit has shown it. Here the description changes once the username is valid.
+
+::component-example
+---
+name: 'field-state-example'
+---
+::
+
+### With a native select
+
+Use the `FieldControl` part of `@nuxt/ui/field` for a control Nuxt UI doesn't ship, like a native `select`. Its `#render` slot binds the `id`, the ARIA attributes and the `name` to what you render, so the Field labels, describes and validates it.
+
+::component-example
+---
+name: 'field-control-example'
+---
+::
+
+### With a control of your own
+
+A component of your own joins the Field around it through `useFieldControl` from `@nuxt/ui/field`. Outside a Field it returns `null`. Inside one, `props()` merges the `id`, the ARIA attributes, `disabled` and the data attributes of the Field into the props of your control. Call it while rendering, so the control follows the Field.
+
+```vue [PhoneInput.vue]
+<script setup lang="ts">
+import { useFieldControl } from '@nuxt/ui/field'
+
+defineOptions({ inheritAttrs: false })
+
+const attrs = useAttrs()
+const field = useFieldControl()
+
+const input = () => ({ type: 'tel', autocomplete: 'tel', name: field?.name(), ...attrs })
+</script>
+
+<template>
+  <input v-bind="field ? field.props(input()) : input()">
+</template>
+```
+
+```vue
+<template>
+  <UField label="Phone">
+    <PhoneInput required />
+  </UField>
+</template>
+```
+
 ### Field set
 
 Group related fields under a legend with the `FieldSet`, `FieldLegend` and `FieldGroup` parts. The set is a native `fieldset`: its legend names the group, a description right inside it describes the group, and `disabled` disables every field in it.
@@ -291,10 +340,6 @@ name: 'field-parts-example'
 The module also exports `unstyled`, the same parts without a class.
 ::
 
-::tip{to="https://ui-sdk.dev/docs/vue/components/field#custom-controls"}
-A control of your own joins the Field around it through `useFieldControl`, which `@nuxt/ui/field` exports from UI SDK.
-::
-
 ## API
 
 ### Props
@@ -306,6 +351,8 @@ A control of your own joins the Field around it through `useFieldControl`, which
 :component-slots
 
 ## Theme
+
+Every part of the Field gets the same state attributes: `data-invalid` and `data-valid` once validated, `data-focused`, `data-required` and `data-disabled`. A label can turn red with its control, like with `data-invalid:text-error` on the `label` slot.
 
 :component-theme
 
