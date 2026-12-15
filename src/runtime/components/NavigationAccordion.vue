@@ -15,14 +15,17 @@ type NavigationAccordion = ComponentConfig<typeof theme, AppConfig, 'navigationA
 
 /**
  * A link, or a section that opens its `children` below it. With `to` and `children`, it is a link and a trigger beside it.
- * The same item as `NavigationMenu`'s, so one list of items fits both.
+ * The fields of `NavigationMenu`'s item, so one list of items fits both, with a `ui` of this component's slots.
  */
-export type NavigationAccordionLinkItem<TMeta extends object = {}> = NavigationMenuLinkItem<TMeta>
+export type NavigationAccordionLinkItem<TMeta extends object = {}> = Omit<NavigationMenuLinkItem, 'children' | 'ui'> & {
+  children?: NavigationAccordionLinkItem<TMeta>[]
+  ui?: Partial<Pick<NavigationAccordion['slots'], 'item' | 'header' | 'link' | 'trigger' | 'linkIcon' | 'linkLeadingAvatar' | 'linkLeadingChip' | 'linkLabel' | 'linkLabelExternalIcon' | 'linkTrailing' | 'linkTrailingBadge' | 'linkTrailingIcon' | 'panel' | 'childItem'>>
+} & TMeta
 
 /**
  * An entry of the accordion: an item, a group of items or a separator.
  */
-export type NavigationAccordionItem<TMeta extends object = {}> = NavigationMenuLinkItem<TMeta> | NavigationMenuGroup<TMeta> | NavigationMenuSeparator
+export type NavigationAccordionItem<TMeta extends object = {}> = NavigationAccordionLinkItem<TMeta> | (Omit<NavigationMenuGroup, 'items'> & { items: NavigationAccordionLinkItem<TMeta>[] }) | NavigationMenuSeparator
 
 type ItemOf<T> = T extends { type: 'group', items: readonly (infer G)[] } ? G : T extends { type: 'separator' } ? never : T
 
@@ -150,46 +153,42 @@ const ui = computed(() => tv(theme, overrides.value)({
 // The parts keep the classes bound below, which change per item and level, and take none from an Accordion around
 usePartClasses([accordion], () => ({}))
 
-const [DefineLabelTemplate, ReuseLabelTemplate] = createReusableTemplate<{ item: NavigationMenuLinkItem, index: number, active: boolean, open: boolean, chevron?: boolean }>({
+const [DefineLabelTemplate, ReuseLabelTemplate] = createReusableTemplate<{ item: NavigationAccordionLinkItem, index: number, active: boolean, open: boolean, chevron?: boolean }>({
   props: { item: Object, index: Number, active: Boolean, open: Boolean, chevron: Boolean }
 })
 const [DefineListTemplate, ReuseListTemplate] = createReusableTemplate<{ items: NavigationAccordionItem[], level: number, path: string }>({
   props: { items: Array, level: Number, path: String }
 })
-const [DefineEntryTemplate, ReuseEntryTemplate] = createReusableTemplate<{ item: NavigationMenuLinkItem, index: number, level: number, value: string }>({
+const [DefineEntryTemplate, ReuseEntryTemplate] = createReusableTemplate<{ item: NavigationAccordionLinkItem, index: number, level: number, value: string }>({
   props: { item: Object, index: Number, level: Number, value: String }
 })
 
-function slotName(item: NavigationMenuLinkItem, suffix?: string) {
+function slotName(item: NavigationAccordionLinkItem, suffix?: string) {
   return (item.slot ? (suffix ? `${item.slot}-${suffix}` : item.slot) : (suffix ? `item-${suffix}` : 'item')) as keyof NavigationAccordionSlots<T>
 }
 
-// The `ui` of an item, with the slots of this component
-function itemUi(item: NavigationMenuLinkItem) {
-  return item.ui as Partial<NavigationAccordion['slots']> | undefined
-}
 
 // The classes of UI SDK's parts, which set their own `data-slot`: the first level is the accordion, a nested one the list of a section
 function listClass(level: number) {
   return level === 0 ? ui.value.accordion({ class: props.ui?.accordion }) : ui.value.childList({ class: props.ui?.childList })
 }
 
-function sectionClass(slot: 'item' | 'header', item: NavigationMenuLinkItem, level: number) {
+function sectionClass(slot: 'item' | 'header', item: NavigationAccordionLinkItem, level: number) {
   return slot === 'item'
-    ? ui.value.item({ class: [props.ui?.item, itemUi(item)?.item, level > 0 && ui.value.childItem({ class: [props.ui?.childItem, itemUi(item)?.childItem] })] })
-    : ui.value.header({ class: [props.ui?.header, itemUi(item)?.header] })
+    ? ui.value.item({ class: [props.ui?.item, item.ui?.item, level > 0 && ui.value.childItem({ class: [props.ui?.childItem, item.ui?.childItem] })] })
+    : ui.value.header({ class: [props.ui?.header, item.ui?.header] })
 }
 
-function isLink(item: NavigationMenuLinkItem) {
+function isLink(item: NavigationAccordionLinkItem) {
   return !!(item.to || item.href)
 }
 
-function valueOf(item: NavigationMenuLinkItem, path: string, index: number) {
+function valueOf(item: NavigationAccordionLinkItem, path: string, index: number) {
   return item.value ?? (path ? `${path}-${index}` : String(index))
 }
 
 // Whether a link is the current page, or one of its descendants is. Only string `to` are matched: an object route needs the router to resolve
-function holdsCurrentPage(item: NavigationMenuLinkItem): boolean {
+function holdsCurrentPage(item: NavigationAccordionLinkItem): boolean {
   return !!item.active || (typeof item.to === 'string' && item.to === route?.path) || !!item.children?.some(holdsCurrentPage)
 }
 
@@ -208,7 +207,7 @@ function openSections(items: NavigationAccordionItem[] | undefined, path: string
 
 const defaultValue = computed(() => props.defaultValue ?? openSections(props.items, ''))
 
-function tooltipOf(item: NavigationMenuLinkItem): TooltipProps | undefined {
+function tooltipOf(item: NavigationAccordionLinkItem): TooltipProps | undefined {
   // A disabled button can't be focused, so keyboard users would never reach its tooltip
   if (item.disabled) {
     return
@@ -268,29 +267,29 @@ defineExpose({
         :open="open"
         :ui="ui"
       >
-        <UAvatar v-if="item.avatar" size="3xs" v-bind="item.avatar" data-slot="navigation-accordion-link-leading-avatar" :class="ui.linkLeadingAvatar({ class: [props.ui?.linkLeadingAvatar, itemUi(item)?.linkLeadingAvatar] })" />
+        <UAvatar v-if="item.avatar" size="3xs" v-bind="item.avatar" data-slot="navigation-accordion-link-leading-avatar" :class="ui.linkLeadingAvatar({ class: [props.ui?.linkLeadingAvatar, item.ui?.linkLeadingAvatar] })" />
         <UChip
           v-else-if="item.icon && item.chip"
           size="sm"
           inset
           v-bind="typeof item.chip === 'object' ? item.chip : {}"
           data-slot="navigation-accordion-link-leading-chip"
-          :class="ui.linkLeadingChip({ class: [props.ui?.linkLeadingChip, itemUi(item)?.linkLeadingChip] })"
+          :class="ui.linkLeadingChip({ class: [props.ui?.linkLeadingChip, item.ui?.linkLeadingChip] })"
         >
-          <UIcon :name="item.icon" data-slot="navigation-accordion-link-icon" :class="ui.linkIcon({ class: [props.ui?.linkIcon, itemUi(item)?.linkIcon], active, disabled: !!item.disabled })" />
+          <UIcon :name="item.icon" data-slot="navigation-accordion-link-icon" :class="ui.linkIcon({ class: [props.ui?.linkIcon, item.ui?.linkIcon], active, disabled: !!item.disabled })" />
         </UChip>
-        <UIcon v-else-if="item.icon" :name="item.icon" data-slot="navigation-accordion-link-icon" :class="ui.linkIcon({ class: [props.ui?.linkIcon, itemUi(item)?.linkIcon], active, disabled: !!item.disabled })" />
+        <UIcon v-else-if="item.icon" :name="item.icon" data-slot="navigation-accordion-link-icon" :class="ui.linkIcon({ class: [props.ui?.linkIcon, item.ui?.linkIcon], active, disabled: !!item.disabled })" />
       </slot>
 
-      <span v-if="item.label || !!slots[slotName(item, 'label')]" data-slot="navigation-accordion-link-label" :class="ui.linkLabel({ class: [props.ui?.linkLabel, itemUi(item)?.linkLabel] })">
+      <span v-if="item.label || !!slots[slotName(item, 'label')]" data-slot="navigation-accordion-link-label" :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })">
         <slot :name="slotName(item, 'label')" :item="(item as any)" :index="index" :active="active" :open="open">
           {{ item.label }}
         </slot>
 
-        <UIcon v-if="item.target === '_blank' && props.externalIcon !== false" :name="typeof props.externalIcon === 'string' ? props.externalIcon : appConfig.ui.icons.external" data-slot="navigation-accordion-link-label-external-icon" :class="ui.linkLabelExternalIcon({ class: [props.ui?.linkLabelExternalIcon, itemUi(item)?.linkLabelExternalIcon] })" />
+        <UIcon v-if="item.target === '_blank' && props.externalIcon !== false" :name="typeof props.externalIcon === 'string' ? props.externalIcon : appConfig.ui.icons.external" data-slot="navigation-accordion-link-label-external-icon" :class="ui.linkLabelExternalIcon({ class: [props.ui?.linkLabelExternalIcon, item.ui?.linkLabelExternalIcon] })" />
       </span>
 
-      <span v-if="(item.badge || item.badge === 0) || chevron || item.trailingIcon || !!slots[slotName(item, 'trailing')]" data-slot="navigation-accordion-link-trailing" :class="ui.linkTrailing({ class: [props.ui?.linkTrailing, itemUi(item)?.linkTrailing] })">
+      <span v-if="(item.badge || item.badge === 0) || chevron || item.trailingIcon || !!slots[slotName(item, 'trailing')]" data-slot="navigation-accordion-link-trailing" :class="ui.linkTrailing({ class: [props.ui?.linkTrailing, item.ui?.linkTrailing] })">
         <slot
           :name="slotName(item, 'trailing')"
           :item="(item as any)"
@@ -306,10 +305,10 @@ defineExpose({
             size="sm"
             v-bind="(typeof item.badge === 'string' || typeof item.badge === 'number') ? { label: item.badge } : item.badge"
             data-slot="navigation-accordion-link-trailing-badge"
-            :class="ui.linkTrailingBadge({ class: [props.ui?.linkTrailingBadge, itemUi(item)?.linkTrailingBadge] })"
+            :class="ui.linkTrailingBadge({ class: [props.ui?.linkTrailingBadge, item.ui?.linkTrailingBadge] })"
           />
 
-          <UIcon v-if="chevron || item.trailingIcon" :name="(chevron ? props.trailingIcon : undefined) || item.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="navigation-accordion-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, itemUi(item)?.linkTrailingIcon] })" />
+          <UIcon v-if="chevron || item.trailingIcon" :name="(chevron ? props.trailingIcon : undefined) || item.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="navigation-accordion-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon] })" />
         </slot>
       </span>
     </slot>
@@ -317,7 +316,7 @@ defineExpose({
 
   <!-- A link, or a section: a header with its trigger, and a panel with the nested links -->
   <DefineEntryTemplate v-slot="{ item, index, level, value }">
-    <ULink v-slot="{ active: linkActive, ...linkProps }" v-bind="isLink(item) ? pickLinkProps(item as Omit<NavigationMenuLinkItem, 'type'>) : {}" custom>
+    <ULink v-slot="{ active: linkActive, ...linkProps }" v-bind="isLink(item) ? pickLinkProps(item as Omit<NavigationAccordionLinkItem, 'type'>) : {}" custom>
       <AccordionItem
         v-if="item.children?.length"
         v-slot="{ state }"
@@ -328,31 +327,31 @@ defineExpose({
         <AccordionHeader :class="sectionClass('header', item, level)">
           <template v-if="isLink(item)">
             <MaybeTooltip :tooltip="tooltipOf(item)">
-              <ULinkBase v-bind="mergeProps(linkProps, { onClick: item.onSelect })" :aria-current="linkActive || item.active ? 'page' : undefined" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, itemUi(item)?.link, item.class], active: linkActive || !!item.active, disabled: !!item.disabled, level: level > 0 })">
+              <ULinkBase v-bind="mergeProps(linkProps, { onClick: item.onSelect })" :aria-current="linkActive || item.active ? 'page' : undefined" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], active: linkActive || !!item.active, disabled: !!item.disabled, level: level > 0 })">
                 <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :open="state.open" />
               </ULinkBase>
             </MaybeTooltip>
 
-            <Trigger :aria-label="t('navigationMenu.more', { label: item.label ?? '' })" :class="ui.trigger({ class: [props.ui?.trigger, itemUi(item)?.trigger], active: false, disabled: !!item.disabled, split: true })">
-              <UIcon :name="props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="navigation-accordion-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, itemUi(item)?.linkTrailingIcon] })" />
+            <Trigger :aria-label="t('navigationMenu.more', { label: item.label ?? '' })" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger], active: false, disabled: !!item.disabled, split: true })">
+              <UIcon :name="props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="navigation-accordion-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon] })" />
             </Trigger>
           </template>
 
           <MaybeTooltip v-else :tooltip="tooltipOf(item)">
-            <Trigger :class="ui.trigger({ class: [props.ui?.trigger, itemUi(item)?.trigger, item.class], active: !!item.active, disabled: !!item.disabled })" @click.capture="expandSidebar($event, value)">
+            <Trigger :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger, item.class], active: !!item.active, disabled: !!item.disabled })" @click.capture="expandSidebar($event, value)">
               <ReuseLabelTemplate :item="item" :index="index" :active="!!item.active" :open="state.open" :chevron="true" />
             </Trigger>
           </MaybeTooltip>
         </AccordionHeader>
 
-        <Panel :class="ui.panel({ class: [props.ui?.panel, itemUi(item)?.panel] })">
+        <Panel :class="ui.panel({ class: [props.ui?.panel, item.ui?.panel] })">
           <ReuseListTemplate :items="item.children" :level="level + 1" :path="value" />
         </Panel>
       </AccordionItem>
 
-      <li v-else data-slot="navigation-accordion-item" :class="ui.item({ class: [props.ui?.item, itemUi(item)?.item, level > 0 && ui.childItem({ class: [props.ui?.childItem, itemUi(item)?.childItem] })] })">
+      <li v-else data-slot="navigation-accordion-item" :class="ui.item({ class: [props.ui?.item, item.ui?.item, level > 0 && ui.childItem({ class: [props.ui?.childItem, item.ui?.childItem] })] })">
         <MaybeTooltip :tooltip="tooltipOf(item)">
-          <ULinkBase v-bind="mergeProps(linkProps, { onClick: item.onSelect })" :disabled="item.disabled" :aria-current="linkActive || item.active ? 'page' : undefined" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, itemUi(item)?.link, item.class], active: linkActive || !!item.active, disabled: !!item.disabled, level: level > 0 })">
+          <ULinkBase v-bind="mergeProps(linkProps, { onClick: item.onSelect })" :disabled="item.disabled" :aria-current="linkActive || item.active ? 'page' : undefined" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], active: linkActive || !!item.active, disabled: !!item.disabled, level: level > 0 })">
             <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :open="false" />
           </ULinkBase>
         </MaybeTooltip>
@@ -370,7 +369,7 @@ defineExpose({
       @update:value="level === 0 && emits('update:value', $event)"
       @value-change="(value: string[], details: ChangeDetails<AccordionValueChangeReason>) => level === 0 && emits('valueChange', value, details)"
     >
-      <template v-for="(entry, index) in entries" :key="(entry as NavigationMenuLinkItem).value ?? index">
+      <template v-for="(entry, index) in entries" :key="(entry as NavigationAccordionLinkItem).value ?? index">
         <li v-if="entry.type === 'separator'" aria-hidden="true" data-slot="navigation-accordion-separator" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
 
         <li v-else-if="entry.type === 'group'" data-slot="navigation-accordion-group" :class="ui.group({ class: [props.ui?.group, entry.class] })">
@@ -388,7 +387,7 @@ defineExpose({
           </ul>
         </li>
 
-        <ReuseEntryTemplate v-else :item="(entry as NavigationMenuLinkItem)" :index="index" :level="level" :value="valueOf(entry as NavigationMenuLinkItem, path, index)" />
+        <ReuseEntryTemplate v-else :item="(entry as NavigationAccordionLinkItem)" :index="index" :level="level" :value="valueOf(entry as NavigationAccordionLinkItem, path, index)" />
       </template>
     </AccordionRoot>
   </DefineListTemplate>

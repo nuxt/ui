@@ -1,4 +1,4 @@
-import { describe, it, expect, test } from 'vitest'
+import { describe, it, expect, expectTypeOf, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
@@ -10,7 +10,8 @@ import { defineComponent, h, ref } from 'vue'
 import NavigationAccordion from '../../src/runtime/components/NavigationAccordion.vue'
 import Sidebar from '../../src/runtime/components/Sidebar.vue'
 import Tooltip from '../../src/runtime/components/Tooltip.vue'
-import type { NavigationAccordionItem } from '../../src/runtime/components/NavigationAccordion.vue'
+import type { NavigationAccordionItem, NavigationAccordionLinkItem } from '../../src/runtime/components/NavigationAccordion.vue'
+import type { NavigationMenuItem } from '../../src/runtime/components/NavigationMenu.vue'
 import type { ComponentConfig } from '../../src/runtime/types/tv'
 import { expectSlotProps } from '../utils/types'
 import theme from '#build/ui/navigation-accordion'
@@ -132,6 +133,26 @@ describe('NavigationAccordion', () => {
       expect(wrapper.find('[data-slot="navigation-accordion-group-label"]').text()).toBe('More')
     })
 
+    it('styles a section through the `ui` of its item', async () => {
+      const wrapper = await mountSuspended(NavigationAccordion, {
+        props: {
+          items: [{
+            label: 'Guide',
+            ui: { item: 'item-class', header: 'header-class', trigger: 'trigger-class', panel: 'panel-class' },
+            children: [{ label: 'Introduction', to: '/guide', ui: { childItem: 'child-item-class', link: 'link-class' } }]
+          }] satisfies NavigationAccordionItem[],
+          keepMounted: true
+        }
+      })
+
+      expect(wrapper.find('[data-slot="accordion-item"]').classes()).toContain('item-class')
+      expect(wrapper.find('[data-slot="accordion-header"]').classes()).toContain('header-class')
+      expect(wrapper.find('[data-slot="accordion-trigger"]').classes()).toContain('trigger-class')
+      expect(wrapper.find('[data-slot="accordion-panel"]').classes()).toContain('panel-class')
+      expect(wrapper.find('[data-slot="navigation-accordion-item"]').classes()).toContain('child-item-class')
+      expect(wrapper.find('[data-slot="navigation-accordion-link"]').classes()).toContain('link-class')
+    })
+
     it('marks the current page', async () => {
       const wrapper = await mountSuspended(NavigationAccordion, { props })
 
@@ -239,6 +260,11 @@ describe('NavigationAccordion', () => {
   })
 
   test('should have the correct types', () => {
+    // the item `ui` holds this component's slots
+    expectTypeOf<keyof NonNullable<NavigationAccordionLinkItem['ui']>>().toEqualTypeOf<'item' | 'header' | 'link' | 'trigger' | 'linkIcon' | 'linkLeadingAvatar' | 'linkLeadingChip' | 'linkLabel' | 'linkLabelExternalIcon' | 'linkTrailing' | 'linkTrailingBadge' | 'linkTrailingIcon' | 'panel' | 'childItem'>()
+    // one list of items fits NavigationMenu too
+    expectTypeOf<NavigationMenuItem[]>().toExtend<NavigationAccordionItem[]>()
+
     // normal
     expectSlotProps('item', () => NavigationAccordion({
       items: [{ label: 'foo', value: 'bar' }]
