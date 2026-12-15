@@ -14,6 +14,7 @@ links:
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Meter.vue
+navigation.badge: New
 ---
 
 ## Usage

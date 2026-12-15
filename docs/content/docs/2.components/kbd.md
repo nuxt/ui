@@ -110,7 +110,7 @@ slots:
 
 ### `class` prop
 
-Use the `class` prop to override the base styles of the Badge.
+Use the `class` prop to override the base styles of the Kbd.
 
 ::component-code
 ---

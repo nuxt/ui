@@ -37,7 +37,7 @@ const items = [
   <UBreadcrumb :items="items">
     <template #dropdown="{ item }">
       <UMenu :items="item.children">
-        <UButton :icon="item.icon" color="neutral" variant="link" class="p-0.5" />
+        <UButton :icon="item.icon" aria-label="More pages" color="neutral" variant="link" class="p-0.5" />
       </UMenu>
     </template>
   </UBreadcrumb>
