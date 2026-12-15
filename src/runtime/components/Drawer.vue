@@ -43,7 +43,7 @@ export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controlle
   inset?: boolean
   /**
    * Render a handle on the drawer. With more than one snap point, it's a button that moves the drawer between them.
-   * @defaultValue false
+   * Defaults to `true` from the `top` and the `bottom`, `false` from the `start` and the `end`.
    */
   handle?: boolean
   /**
@@ -149,6 +149,9 @@ const hasTitle = () => !!(props.title || slots.title)
 const hasDescription = () => !!(props.description || slots.description)
 const hasClose = () => !!(props.close || slots.close)
 
+// A sheet from the top or the bottom shows its handle unless told otherwise, a panel from the start or the end doesn't
+const hasHandle = () => props.handle ?? ['top', 'bottom'].includes(props.side ?? 'bottom')
+
 // A snap point other than `content` needs the drawer as large as it can be, since a snap point can't make it larger
 const sizedSnapPoints = computed(() => (props.snapPoints ?? []).filter(point => point !== 'content'))
 
@@ -182,7 +185,7 @@ defineExpose({
 
     <ButtonGroupReset>
       <DrawerContentOf v-slot="{ state }" v-bind="{ ...props.content, ...$attrs }" data-slot="drawer-content" :class="ui.content({ class: [!slots.default && props.class, props.ui?.content] })">
-        <template v-if="props.handle">
+        <template v-if="hasHandle()">
           <DrawerHandle v-if="(props.snapPoints?.length ?? 0) > 1" :aria-label="t('drawer.resize')" />
           <div v-else data-slot="drawer-handle" aria-hidden="true" :class="ui.handle({ class: props.ui?.handle })" />
         </template>

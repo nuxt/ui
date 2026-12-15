@@ -145,10 +145,24 @@ describe('Drawer', () => {
       expect(handle.attributes('aria-label')).toBe('Resize')
     })
 
-    it('does not render by default', async () => {
-      const wrapper = await mountSuspended(Drawer, { props: { open: true } })
+    it.each([
+      [undefined, true],
+      ['top', true],
+      ['bottom', true],
+      ['start', false],
+      ['end', false]
+    ] as const)('renders by default from the %s side: %s', async (side, rendered) => {
+      const wrapper = await mountSuspended(Drawer, { props: { open: true, side } })
 
-      expect(wrapper.find('[data-slot="drawer-handle"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="drawer-handle"]').exists()).toBe(rendered)
+    })
+
+    it('follows an explicit `handle` on any side', async () => {
+      const bottom = await mountSuspended(Drawer, { props: { open: true, side: 'bottom', handle: false } })
+      const end = await mountSuspended(Drawer, { props: { open: true, side: 'end', handle: true } })
+
+      expect(bottom.find('[data-slot="drawer-handle"]').exists()).toBe(false)
+      expect(end.find('[data-slot="drawer-handle"]').exists()).toBe(true)
     })
   })
 

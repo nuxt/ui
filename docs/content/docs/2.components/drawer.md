@@ -276,7 +276,7 @@ A Drawer from the `top` or the `bottom` takes the width of the screen. Give it a
 
 ### Handle
 
-Use the `handle` prop to render a grab handle on the Drawer. Defaults to `false`.
+A Drawer from the `top` or the `bottom` renders a grab handle, a Drawer from the `start` or the `end` doesn't. Set the `handle` prop to `false` or `true` to choose.
 
 ::note
 The whole Drawer can be dragged without it, so a handle is a hint on touch screens. With more than one snap point, it's a button that moves the Drawer to the next one, from the keyboard too.
@@ -288,8 +288,8 @@ prettier: true
 ignore:
   - title
 props:
-  handle: true
-  title: 'Drawer with handle'
+  handle: false
+  title: 'Drawer without handle'
 slots:
   default: |
 
