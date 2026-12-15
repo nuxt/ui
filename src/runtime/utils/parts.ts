@@ -388,12 +388,13 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
     usePartClasses(options.primitives ?? [], () => ui.value, own, { variants: variantNames, attributes: options.attributes, bound: bound ? [...bound, ...(options.bound ?? [])] : options.bound, only: partSlots })
   }
 
-  // A part the theme has no slot for, like a trigger, also works on its own, bound to a controller
+  // A part the theme has no slot for, like a trigger, also works on its own, bound to a controller.
+  // So does a part bound to a controller outside its root, like a carousel's step: its slot only places it in the root
   const none = computed<ThemeSlots>(() => ({}))
 
-  function useSlots(part: string, slot = part) {
+  function useSlots(part: string, slot = part, attrs?: Record<string, unknown>) {
     const ui = inject(key, undefined)
-    if (!ui && slot in (theme.slots ?? {})) {
+    if (!ui && slot in (theme.slots ?? {}) && !attrs?.controller) {
       throw new Error(`<${pascal(name)}${pascal(part)}> must be used inside <${pascal(name)}>.`)
     }
     return ui ?? none
@@ -527,7 +528,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
         name: `${pascal(name)}${pascal(part)}`,
         inheritAttrs: false,
         setup(_, { attrs, slots }) {
-          const ui = useSlots(part, slot)
+          const ui = useSlots(part, slot, attrs)
           const rootVariants = inject(variantsKey, undefined)
           const defaults = button[1]?.(slots, attrs, () => rootVariants?.value ?? {})
 
@@ -576,7 +577,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
     } else {
       // A function and no instance of its own to set up: a list renders one per item
       const styled: FunctionalComponent = (_, { attrs, slots }) => {
-        const ui = useSlots(part, slot)
+        const ui = useSlots(part, slot, attrs)
         const { forwarded, overrides } = split(attrs)
 
         // A part the theme has no slot for, like a dialog's trigger, keeps its own class. UI SDK leaves the class of a wrapped part alone

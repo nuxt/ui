@@ -72,6 +72,22 @@ describe('Carousel parts', () => {
     expect(toggle.text()).toBe('Pause')
   })
 
+  it('steps from outside the carousel through a controller', async () => {
+    const controller = createCarouselController()
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h('div', [
+        h('header', [h(CarouselPrevious, { controller }), h(CarouselNext, { controller })]),
+        h(Carousel, { 'aria-label': 'Photos', controller }, () => h(CarouselViewport, () => h(CarouselContent, () => items.map(item => h(CarouselItem, { key: item }, () => item)))))
+      ])
+    }))
+
+    const next = wrapper.find('header [data-slot="carousel-next"]')
+    expect(next.attributes('aria-label')).toBe('Next')
+    await next.trigger('click')
+    await flushPromises()
+    expect(controller.getPage()).toBe(2)
+  })
+
   it('takes `ui` and `class` on the root, and a `class` on each part', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(Carousel, { 'class': 'w-96', 'ui': { item: 'basis-1/2' }, 'aria-label': 'Photos' }, () => h(CarouselViewport, { class: 'rounded-lg' }, () => h(CarouselContent, () => h(CarouselItem, () => 'One'))))
