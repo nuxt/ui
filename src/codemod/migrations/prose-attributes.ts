@@ -27,22 +27,51 @@ function run(ctx: Context) {
 
   if (!/\.md$/.test(ctx.filename)) return
   // MDC: `::field{name="id" as="li"}`, `:field-group{as="ul"}`, outside code fences and inline code
-  const code = maskCode(ctx.code)
-  for (const match of code.matchAll(/(?<![\w:]):+(field(?:-group)?|code-tree)\{/g)) {
+  for (const { component, attributes } of mdcComponents(ctx.code, /field(?:-group)?|code-tree/)) {
+    for (const attribute of attributes) {
+      if (component === 'code-tree') {
+        if (attribute.name === 'items' || attribute.name === ':items') report(ctx, SECTION, attribute.start, '`items` on `code-tree` is removed: pass the code blocks in the default slot')
+      } else if (attribute.name === 'as' || attribute.name === ':as') {
+        ctx.s.remove(attribute.from, attribute.end)
+        record(ctx, SECTION)
+      }
+    }
+  }
+}
+
+interface MdcAttribute {
+  /** The name as written, `:` included on a bound one. */
+  name: string
+  /** The value as written, quotes included. */
+  value: string
+  /** Where the attribute starts, after its leading spaces. */
+  start: number
+  /** Where its leading spaces start. */
+  from: number
+  end: number
+}
+
+/**
+ * The MDC components of a Markdown file whose name matches, with their attributes:
+ * `::field{name="id" as="li"}`, `:field-group{as="ul"}`. Code fences, inline code
+ * and escaped directives (`\:field{}`) are left out.
+ */
+export function* mdcComponents(source: string, names: RegExp): Generator<{ component: string, attributes: MdcAttribute[] }> {
+  const code = maskCode(source)
+  for (const match of code.matchAll(new RegExp(`(?<![\\w:\\\\]):+(${names.source})\\{`, 'g'))) {
     const start = match.index + match[0].length
     const end = closingBrace(code, start)
     if (end < 0) continue
     // Attributes one by one, so a quoted value is never read as one
     // A bound value (`:title="a\\"b"`) takes escapes, a static one keeps its backslashes
-    for (const attribute of code.slice(start, end).matchAll(/(\s*)(?:(:[^\s=]+)=(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+)|([^\s=]+)(?:=(?:"[^"]*"|'[^']*'|\S+))?)/g)) {
-      const name = attribute[2] ?? attribute[3]!
-      if (match[1] === 'code-tree') {
-        if (name === 'items' || name === ':items') report(ctx, SECTION, start + attribute.index + attribute[1]!.length, '`items` on `code-tree` is removed: pass the code blocks in the default slot')
-      } else if (name === 'as') {
-        ctx.s.remove(start + attribute.index, start + attribute.index + attribute[0].length)
-        record(ctx, SECTION)
-      }
-    }
+    const attributes = [...code.slice(start, end).matchAll(/(\s*)(?:(:[^\s=]+)(?:=("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+))?|([^\s=]+)(?:=("[^"]*"|'[^']*'|\S+))?)/g)].map(attribute => ({
+      name: attribute[2] ?? attribute[4]!,
+      value: attribute[3] ?? attribute[5] ?? '',
+      from: start + attribute.index,
+      start: start + attribute.index + attribute[1]!.length,
+      end: start + attribute.index + attribute[0].length
+    }))
+    yield { component: match[1]!, attributes }
   }
 }
 

@@ -1,5 +1,5 @@
 import type { Context, Node, Report } from './ast'
-import { createContext, declares, isObject, reportIn } from './ast'
+import { createContext, declares, isObject, opaqueMembers, reportIn } from './ast'
 import type { Carry } from './config'
 import type { Placed } from './carry'
 import { place } from './carry'
@@ -230,13 +230,15 @@ function declaredIn(files: { filename: string, code: string }[], property: strin
  */
 export function prefixOf(files: { filename: string, code: string }[]): string | null | undefined {
   for (const { filename, code } of files) {
-    if (!/(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/.test(filename) || !code.includes('prefix')) continue
+    if (!/(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/.test(filename)) continue
     try {
       const ctx = createContext(code, filename, 'U')
       // Inline options of `modules: [['@nuxt/ui', { ... }]]` win over the `ui` key
       const objects = [...inlineOptions(ctx), ...moduleOptions(ctx).map(({ object }) => object)]
       for (const object of objects) {
         const property = propertyNode(object, 'prefix')
+        // A spread or a computed key can set it from elsewhere
+        if (!property?.value && opaqueMembers(object).length) return null
         if (!property?.value) continue
         // A spread after the key can set another one
         const later = object.properties.slice(object.properties.indexOf(property) + 1)
