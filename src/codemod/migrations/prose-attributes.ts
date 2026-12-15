@@ -67,10 +67,6 @@ export function* mdcComponents(source: string, names: RegExp): Generator<{ compo
     if (match.index < after) continue
     const end = closingBrace(code, start)
     if (end < 0) continue
-    // A `{` outside quotes means the list never closed: `:card{ :field{as="li"}` holds a live field
-    if (code.slice(start, end).replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '').includes('{')) continue
-    after = end
-    if (!wanted.test(match[1]!)) continue
     // Attributes one by one, so a quoted value is never read as one
     // A bound value (`:title="a\\"b"`) takes escapes, a static one keeps its backslashes
     const attributes = [...code.slice(start, end).matchAll(/(\s*)(?:(:[^\s=]+)(?:=("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+))?|([^\s=]+)(?:=("[^"]*"|'[^']*'|\S+))?)/g)].map(attribute => ({
@@ -80,6 +76,11 @@ export function* mdcComponents(source: string, names: RegExp): Generator<{ compo
       start: start + attribute.index + attribute[1]!.length,
       end: start + attribute.index + attribute[0].length
     }))
+    // A `{` in a name means the list never closed: `:card{ :field{as="li"}` holds a live field.
+    // One in a value is fine: `name=a{b`
+    if (attributes.some(attribute => attribute.name.includes('{'))) continue
+    after = end
+    if (!wanted.test(match[1]!)) continue
     yield { component: match[1]!, attributes }
   }
 }
