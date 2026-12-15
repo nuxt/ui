@@ -83,6 +83,8 @@ describe('Carousel parts', () => {
 
     const next = wrapper.find('header [data-slot="carousel-next"]')
     expect(next.attributes('aria-label')).toBe('Next')
+    // A step outside the carousel keeps the button's look, not the position the carousel gives its own steps
+    expect(next.classes()).not.toContain('absolute')
     await next.trigger('click')
     await flushPromises()
     expect(controller.getPage()).toBe(2)

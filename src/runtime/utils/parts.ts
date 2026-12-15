@@ -547,7 +547,8 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
                 (attr in propsOf(component) ? own : rest)[attr] = attrs[attr]
               }
             }
-            return h(component, { ...own, class: hooked || !ui.value[slot] ? attrs.class : ui.value[slot]({ class: attrs.class }) }, {
+            // Outside its root, bound to a controller, a part keeps the button's look: UI SDK would give it the classes the root places it with
+            return h(component, { ...own, ...(hooked && ui === none && attrs.controller ? { unstyled: true } : {}), class: hooked || !ui.value[slot] ? attrs.class : ui.value[slot]({ class: attrs.class }) }, {
               render: ({ props, state }: { props: Record<string, unknown>, state: Record<string, any> }) => {
                 // The slots get the state of the part, as UI SDK's part gives it, in place of the button's
                 const given: Record<string, (scope?: Record<string, unknown>) => unknown> = {}
