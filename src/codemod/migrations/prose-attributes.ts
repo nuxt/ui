@@ -65,43 +65,76 @@ export function* mdcComponents(source: string, names: RegExp): Generator<{ compo
     const start = match.index + match[0].length
     // A directive written inside the attributes of another one is text: `title=":field{as='li'}"`
     if (match.index < after) continue
-    const end = closingBrace(code, start)
-    if (end < 0) continue
-    // Attributes one by one, so a quoted value is never read as one
-    // A bound value (`:title="a\\"b"`) takes escapes, a static one keeps its backslashes
-    const attributes = [...code.slice(start, end).matchAll(/(\s*)(?:(:[^\s=]+)(?:=("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+))?|([^\s=]+)(?:=("[^"]*"|'[^']*'|\S+))?)/g)].map(attribute => ({
-      name: attribute[2] ?? attribute[4]!,
-      value: attribute[3] ?? attribute[5] ?? '',
-      from: start + attribute.index,
-      start: start + attribute.index + attribute[1]!.length,
-      end: start + attribute.index + attribute[0].length
-    }))
-    // A `{` in a name means the list never closed: `:card{ :field{as="li"}` holds a live field.
-    // One in a value is fine: `name=a{b`. Text the attributes don't cover (`as=` with no value) makes the list text
-    const covered = attributes.every((attribute, index) => attribute.from === (attributes[index - 1]?.end ?? start))
-    if (!covered || (attributes.at(-1)?.end ?? start) < start + code.slice(start, end).trimEnd().length || attributes.some(attribute => attribute.name.includes('{'))) continue
+    const list = attributeList(code, start)
+    if (!list) continue
+    const { end, attributes } = list
     after = end
     if (!wanted.test(match[1]!)) continue
     yield { component: match[1]!, attributes }
   }
 }
 
-/** The `}` that closes an MDC attribute list on its line, outside quoted values, or -1. */
-function closingBrace(code: string, from: number) {
-  for (let index = from; index < code.length; index++) {
+/**
+ * Reads an MDC attribute list from just after its `{` the way remark-mdc does, on one line.
+ * Returns undefined when remark-mdc would keep the list as text: `:card{ :field{as="li"}`,
+ * `name="id"as="li"`, `as=`. A bound value (`:title="a\\"b"`) takes escapes, a static one keeps
+ * its backslashes.
+ */
+function attributeList(code: string, from: number): { end: number, attributes: MdcAttribute[] } | undefined {
+  const attributes: MdcAttribute[] = []
+  const space = (index: number) => code[index] === ' ' || code[index] === '\t'
+  let index = from
+  while (true) {
+    const before = index
+    while (space(index)) index++
     const char = code[index]
-    if (char === '}') return index
-    if (char === '\n') return -1
-    if (char === '"' || char === '\'') {
-      // To the closing quote, past escaped ones in a bound value like `:title="a\"b"`
-      const bound = /(?:^|[\s{]):[^\s=]+=$/.test(code.slice(Math.max(from - 1, 0), index))
-      let close = index + 1
-      while (close < code.length && code[close] !== char && code[close] !== '\n') close += bound && code[close] === '\\' ? 2 : 1
-      if (code[close] !== char) return -1
-      index = close
+    if (char === '}') return { end: index, attributes }
+    if (char === undefined || char === '\n' || char === '\r') return
+    const start = index
+    if (char === '#' || char === '.') {
+      // `#id` and `.class` shortcuts
+      index++
+      if (!/[^\s"'#.<=>`}]/.test(code[index] ?? '')) return
+      while (/[^\s"'.<=>`}]/.test(code[index] ?? '')) index++
+      if (/["'<=>`]/.test(code[index] ?? '')) return
+      attributes.push({ name: code.slice(start, index), value: '', from: before, start, end: index })
+      continue
     }
+    if (!/[:_a-z]/i.test(char)) return
+    const bound = char === ':'
+    index++
+    while (bound ? /[-a-z0-9]/i.test(code[index] ?? '') : /[-.:\w]/.test(code[index] ?? '')) index++
+    const name = code.slice(start, index)
+    let end = index
+    while (space(index)) index++
+    if (code[index] !== '=') {
+      // A bound attribute needs a value, a static one is a boolean
+      if (bound) return
+      attributes.push({ name, value: '', from: before, start, end })
+      index = end
+      continue
+    }
+    index++
+    while (space(index)) index++
+    const quote = code[index]
+    const valueStart = index
+    if (quote === '"' || quote === '\'') {
+      index++
+      while (code[index] !== quote) {
+        if (code[index] === undefined || code[index] === '\n' || code[index] === '\r') return
+        index += bound && code[index] === '\\' ? 2 : 1
+      }
+      index++
+      // Something must separate it from what follows
+      if (!space(index) && code[index] !== '}') return
+    } else {
+      if (!/[^\s<=>`}]/.test(quote ?? '')) return
+      while (/[^\s"'<=>`}]/.test(code[index] ?? '')) index++
+      if (/["'<=>`]/.test(code[index] ?? '')) return
+    }
+    end = index
+    attributes.push({ name, value: code.slice(valueStart, end), from: before, start, end })
   }
-  return -1
 }
 
 /** Blanks the front matter, fenced code blocks and inline code spans, keeping offsets. */
