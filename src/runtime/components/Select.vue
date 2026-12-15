@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { ComputedRef, VNode } from 'vue'
+import type { ComputedRef, VNode, StyleValue } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
 import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectSelectAllState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectSharedOptions } from '@ui-sdk/vue/select'
@@ -257,7 +257,6 @@ export interface SelectSlots<T extends readonly SelectItem<any>[] = SelectItem<a
 </script>
 
 <script setup lang="ts" generic="T extends readonly SelectItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
-import type { StyleValue } from 'vue'
 import { computed, mergeProps, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import { Select as SelectRoot, SelectTrigger, SelectValue, SelectValueIcon, SelectClear, SelectContent, SelectInput, SelectEmpty, SelectList, SelectStatus, SelectSelectAll, SelectGroup as SelectGroupPart, SelectGroupLabel, SelectSeparator as SelectSeparatorPart, SelectItem as SelectItemPart, SelectItemIcon, SelectItemText, SelectItemIndicator, SelectArrow } from '@ui-sdk/vue/select'
 import { defu } from 'defu'

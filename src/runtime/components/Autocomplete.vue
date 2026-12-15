@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { VNode, StyleValue } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
 import type { ListAnnouncement, ListHighlightDetails, MatchSegment, AutocompleteContentProps, AutocompleteStatusState, AutocompleteValueChangeDetails, AutocompleteOpenChangeReason, AutocompleteDismissReason, AutocompleteSubmitDetails, AutocompleteOptions } from '@ui-sdk/vue/autocomplete'
@@ -212,7 +212,6 @@ export interface AutocompleteSlots<T extends readonly AutocompleteItem<any>[] = 
 </script>
 
 <script setup lang="ts" generic="T extends readonly AutocompleteItem<any>[]">
-import type { StyleValue } from 'vue'
 import { computed, mergeProps, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import { Autocomplete as AutocompleteRoot, AutocompleteInput, AutocompleteTrigger, AutocompleteClear, AutocompleteContent, AutocompleteEmpty, AutocompleteStatus, AutocompleteList, AutocompleteGroup as AutocompleteGroupPart, AutocompleteGroupLabel, AutocompleteSeparator as AutocompleteSeparatorPart, AutocompleteItem as AutocompleteItemPart, AutocompleteItemIcon, AutocompleteItemText, AutocompleteArrow, createAutocompleteController } from '@ui-sdk/vue/autocomplete'
 import { defu } from 'defu'
