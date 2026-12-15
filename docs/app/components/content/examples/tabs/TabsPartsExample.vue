@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { Tabs, TabsList, TabsTab, TabsIndicator, TabsPanel, TabsLabel } from '@nuxt/ui/tabs'
+import { Tabs, TabsList, TabsTab, TabsTabIcon, TabsIndicator, TabsPanel, TabsLabel } from '@nuxt/ui/tabs'
 
 const files = [
-  { value: 'app', label: 'app.vue', lines: 42 },
-  { value: 'config', label: 'nuxt.config.ts', lines: 18 },
-  { value: 'readme', label: 'README.md', lines: 7 }
+  { value: 'app', label: 'app.vue', icon: 'i-vscode-icons-file-type-vue', lines: 42 },
+  { value: 'config', label: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt', lines: 18 },
+  { value: 'readme', label: 'README.md', icon: 'i-vscode-icons-file-type-markdown', lines: 7 }
 ]
 
 const value = ref<string | null>('app')
@@ -21,6 +21,9 @@ const value = ref<string | null>('app')
         <TabsIndicator />
 
         <TabsTab v-for="file in files" :key="file.value" :value="file.value">
+          <TabsTabIcon>
+            <UIcon :name="file.icon" />
+          </TabsTabIcon>
           <TabsLabel>{{ file.label }}</TabsLabel>
         </TabsTab>
       </TabsList>

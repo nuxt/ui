@@ -11,7 +11,7 @@ export default defineTheme({
     // like on a page rendered on the server, the indicator is anchored to that tab in CSS
     indicator: 'absolute [position-anchor:--tabs-tab] transition-[left,top,width,height] duration-200 ease-out data-[activation-direction=none]:transition-none motion-reduce:transition-none',
     tab: 'group relative inline-flex items-center min-w-0 data-selected:[anchor-name:--tabs-tab] not-data-selected:text-muted hover:not-data-selected:not-data-disabled:text-default font-medium rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width)',
-    tabIcon: 'shrink-0 rtl:data-mirror:-scale-x-100',
+    tabIcon: 'shrink-0 *:size-full rtl:data-mirror:-scale-x-100',
     leadingAvatar: 'shrink-0',
     label: 'truncate',
     trailingBadge: 'shrink-0',
