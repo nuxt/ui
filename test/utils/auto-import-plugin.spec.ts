@@ -12,6 +12,7 @@ vi.mock('../../src/unplugin', () => ({ runtimeDir: join(process.cwd(), 'src/runt
 // The UI SDK helpers an app reaches through Nuxt UI, never through `@ui-sdk/vue`
 const helpers = {
   controllers: ['createToaster'],
+  defineShortcuts: ['useShortcutHint'],
   useAsyncOptions: ['useAsyncOptions', 'createAsyncOptions']
 }
 
@@ -35,9 +36,11 @@ describe('auto-imports', () => {
   })
 
   it('exports the UI SDK helpers from `@nuxt/ui/composables`', () => {
-    for (const name of Object.values(helpers).flat()) {
+    for (const name of [...Object.values(helpers).flat(), 'formatShortcut', 'ariaKeyshortcuts']) {
       expect((composables as Record<string, unknown>)[name], name).toBeTypeOf('function')
     }
+    expect(composables.shortcuts.setScope).toBeTypeOf('function')
+    expect(composables.shortcuts.list).toBeTypeOf('function')
   })
 
   // The Nuxt module adds the same list with `addImports`, from the same files

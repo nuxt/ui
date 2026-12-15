@@ -48,7 +48,7 @@ export const publicComposables: Record<string, string[]> = {
     'createTriggerMenuController'
   ],
   defineLocale: ['defineLocale', 'extendLocale'],
-  defineShortcuts: ['defineShortcuts'],
+  defineShortcuts: ['defineShortcuts', 'useShortcutHint'],
   useAsyncOptions: ['useAsyncOptions', 'createAsyncOptions'],
   useComponentTheme: ['useComponentTheme'],
   useContentSearch: ['useContentSearch'],

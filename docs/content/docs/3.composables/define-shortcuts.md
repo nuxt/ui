@@ -54,7 +54,8 @@ Shortcuts are defined using the following format:
 - Single key: `'a'`, `'1'`, `'?'`, `'escape'`, etc.
 - Key combinations: Use `+` to join keys, e.g. `'mod+k'`, `'ctrl+shift+f'`
 - Several keys for one action: Use a space between them, e.g. `'mod+shift+z mod+y'`
-- Key sequences: Use `then` between the steps, e.g. `'g then d'`. Each step has to follow the one before within a second. A shortcut on the first key of a sequence, like `'g'`, waits until the sequence can no longer follow
+
+Key sequences, like `'g then d'`, are not supported yet.
 
 ### Modifiers
 
@@ -104,7 +105,7 @@ Each shortcut can be defined as a function or an object with the following prope
   ::
 
   ::field{name="scope" type="string"}
-  A named scope. The shortcut runs only while that scope is on, see [`shortcuts.setScope`](https://ui-sdk.dev/docs/vue/utilities/shortcuts#limit-a-shortcut-to-an-area).
+  A named scope. The shortcut runs only while that scope is on, see [Limit a shortcut to an area](#limit-a-shortcut-to-an-area).
   ::
 
   ::field{name="layer" type="MaybeRefOrGetter<Element | null | undefined>"}
@@ -116,7 +117,7 @@ Each shortcut can be defined as a function or an object with the following prope
   ::
 
   ::field{name="description" type="string"}
-  What the shortcut does, for a help screen that lists the shortcuts.
+  What the shortcut does, for a help screen that lists the shortcuts, see [List the shortcuts](#list-the-shortcuts).
   ::
 ::
 
@@ -128,8 +129,7 @@ Each shortcut can be defined as a function or an object with the following prope
 <script setup lang="ts">
 defineShortcuts({
   '?': () => openHelpModal(),
-  'mod+k': () => openCommandPalette(),
-  'g then d': () => navigateToDashboard()
+  'mod+k': () => openCommandPalette()
 })
 </script>
 ```
@@ -159,3 +159,81 @@ defineShortcuts({
 })
 </script>
 ```
+
+### Limit a shortcut to an area
+
+Give shortcuts a `scope` and turn it on with `shortcuts.setScope` while their area has focus. Scope names are shared, so the shortcuts of one name turn on together.
+
+```vue
+<script setup lang="ts">
+import { shortcuts } from '@nuxt/ui/composables'
+
+const text = ref('')
+
+defineShortcuts({
+  escape: {
+    scope: 'note',
+    allowInInput: true,
+    handler: () => {
+      text.value = ''
+    }
+  }
+})
+
+onScopeDispose(() => shortcuts.setScope('note', false))
+</script>
+
+<template>
+  <UTextarea
+    v-model="text"
+    aria-label="Note"
+    @focus="shortcuts.setScope('note', true)"
+    @blur="shortcuts.setScope('note', false)"
+  />
+</template>
+```
+
+### List the shortcuts
+
+Call `shortcuts.list()` when a help screen opens. It returns the shortcuts that can run now, with their `keys`, the `hint` formatted for the platform and their `description`.
+
+```vue
+<script setup lang="ts">
+import { shortcuts } from '@nuxt/ui/composables'
+
+const open = ref(false)
+const list = ref<ReturnType<typeof shortcuts.list>>([])
+
+defineShortcuts({
+  '?': {
+    description: 'Show the shortcuts',
+    handler: () => {
+      list.value = shortcuts.list()
+      open.value = true
+    }
+  }
+})
+</script>
+```
+
+### Show the keys
+
+Use the auto-imported `useShortcutHint` to show the keys of a shortcut on a custom button. It returns the `text` formatted for the platform, like `⌘S` or `Ctrl+S`, and the matching `ariaKeyshortcuts`, as computed refs.
+
+```vue
+<script setup lang="ts">
+defineShortcuts({
+  'mod+s': () => save()
+})
+
+const { text, ariaKeyshortcuts } = useShortcutHint('mod+s')
+</script>
+
+<template>
+  <button type="button" :aria-keyshortcuts="ariaKeyshortcuts" @click="save">
+    Save <kbd aria-hidden="true">{{ text }}</kbd>
+  </button>
+</template>
+```
+
+Outside of a component, import `formatShortcut` for the text or `ariaKeyshortcuts` for the attribute from `@nuxt/ui/composables`.

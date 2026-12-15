@@ -3,6 +3,11 @@ import type { MaybeRefOrGetter } from 'vue'
 import { shortcuts } from '@ui-sdk/vue/shortcuts'
 import type { ShortcutHandler, UseShortcutOptions } from '@ui-sdk/vue/shortcuts'
 
+// UI SDK's registry and hint helpers, re-exported so an app never needs `@ui-sdk/vue` as a dependency of its own:
+// `shortcuts.setScope()` turns a `scope` on, `shortcuts.list()` feeds a help screen, the rest show the keys
+export { ariaKeyshortcuts, formatShortcut, shortcuts, useShortcutHint } from '@ui-sdk/vue/shortcuts'
+export type { ShortcutInfo, Shortcuts } from '@ui-sdk/vue/shortcuts'
+
 export interface ShortcutConfig extends UseShortcutOptions {
   handler: ShortcutHandler
 }

@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { shortcuts } from '@ui-sdk/vue/shortcuts'
-import { defineShortcuts } from '../../src/runtime/composables/defineShortcuts'
+import { defineShortcuts, shortcuts } from '../../src/runtime/composables/defineShortcuts'
 import type { ShortcutsConfig } from '../../src/runtime/composables/defineShortcuts'
 
 function fireKeydown(key: string, options: Partial<KeyboardEventInit> = {}, target: EventTarget = document.activeElement ?? document.body) {
@@ -55,6 +54,19 @@ describe('defineShortcuts', () => {
       await registerShortcuts({ 'ctrl+k': { handler: () => {}, description: 'Search' } })
 
       expect(shortcuts.list()).toContainEqual(expect.objectContaining({ keys: 'ctrl+k', description: 'Search' }))
+    })
+
+    it('runs a scoped shortcut only while `shortcuts.setScope` turns its scope on', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ escape: { handler, scope: 'note' } })
+
+      fireKeydown('Escape')
+      expect(handler).not.toHaveBeenCalled()
+
+      shortcuts.setScope('note', true)
+      fireKeydown('Escape')
+      shortcuts.setScope('note', false)
+      expect(handler).toHaveBeenCalledOnce()
     })
 
     it('registers again when the config changes', async () => {
