@@ -81,6 +81,7 @@ import { SegmentedControl as SegmentedControlRoot, SegmentedControlIndicator, Se
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { useSegmentedControlParts } from '../parts/segmented-control'
 import UIcon from './Icon.vue'
@@ -100,6 +101,9 @@ const overrides = useComponentOverrides((ui: SegmentedControl['AppConfig']['ui']
 const rootProps = useForwardProps(props, ['defaultValue', 'orientation', 'readOnly', 'required', 'form', 'loop', 'debug'])
 
 const { emitFormChange, emitFormInput, color: formFieldColor, name, size: formFieldSize, disabled: formFieldDisabled } = useFormField<SegmentedControlProps<T>>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => null)
 
 // The caller's controller or our own, exposed to check an item from a template ref
 const controller = props.controller ?? createSegmentedControlController()
@@ -155,7 +159,7 @@ defineExpose({
 <template>
   <SegmentedControlRoot
     v-bind="{ ...rootProps, ...$attrs }"
-    :value="props.modelValue"
+    :value="model"
     :name="name"
     :disabled="disabled"
     :controller="controller"

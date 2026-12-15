@@ -146,6 +146,7 @@ import { useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
 import { useDatePickerParts } from '../parts/date-picker'
@@ -174,6 +175,9 @@ const rootProps = useForwardProps(props, ['mode', 'month', 'defaultMonth', 'open
 const contentProps = toRef(() => defu(props.content, { side: 'bottom', align: 'start', sideOffset: 8, collisionPadding: 8 }) as DatePickerContentProps)
 
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<DatePickerProps<M>>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => null)
 const { orientation, size: buttonGroupSize } = useButtonGroup<DatePickerProps<M>>(_props)
 const { isLeading, leadingIconName } = useComponentIcons(toRef(() => ({ icon: props.icon, avatar: props.avatar, loading: props.loading, loadingIcon: props.loadingIcon })))
 
@@ -335,7 +339,7 @@ defineExpose({
   <DatePickerRoot
     v-slot="{ state }"
     v-bind="rootProps"
-    :value="props.modelValue"
+    :value="model"
     :default-value="props.defaultValue"
     :locale="locale"
     :name="name"

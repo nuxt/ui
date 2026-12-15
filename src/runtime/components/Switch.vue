@@ -70,6 +70,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
 import { Primitive } from '../utils/primitive'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { usePartClasses } from '../utils/parts'
 import { field } from '@ui-sdk/core/field'
@@ -103,6 +104,9 @@ const overrides = useComponentOverrides((ui: Switch['AppConfig']['ui']) => ui.sw
 const rootProps = useForwardProps(props, ['defaultChecked', 'readOnly', 'required', 'value', 'form', 'debug'])
 
 const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled } = useFormField<SwitchProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => false)
 
 // The caller's controller or our own, exposed to change the switch from a template ref
 const controller = props.controller ?? createSwitchController()
@@ -168,7 +172,7 @@ defineExpose({
       <SwitchRoot
         :id="props.id ?? outerField.id"
         v-bind="{ ...outerField.attrs, ...rootProps, ...getFormControlAttrs($attrs, 'base') }"
-        :checked="props.modelValue"
+        :checked="model"
         :name="name"
         :disabled="disabled"
         :controller="controller"

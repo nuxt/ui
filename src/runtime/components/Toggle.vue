@@ -50,6 +50,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useButtonGroup } from '../composables/useButtonGroup'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { toggle } from '@ui-sdk/core/toggle'
 import { usePartClasses } from '../utils/parts'
@@ -73,6 +74,9 @@ const rootProps = useForwardProps(props, ['defaultPressed', 'value', 'focusableW
 const buttonProps = useForwardProps(reactiveOmit(props, 'id', 'modelValue', 'defaultPressed', 'value', 'disabled', 'focusableWhenDisabled', 'controller', 'debug', 'color', 'size', 'class'))
 
 const { size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, emitFormChange, emitFormInput } = useFormField<ToggleProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => false)
 
 // The caller's controller or our own, exposed to press the toggle from a template ref
 const controller = props.controller ?? createToggleController()
@@ -115,7 +119,7 @@ defineExpose({
 <template>
   <ToggleRoot
     v-bind="rootProps"
-    :pressed="props.modelValue"
+    :pressed="model"
     :disabled="disabled"
     :controller="controller"
     :class="props.class"

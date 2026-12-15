@@ -870,6 +870,46 @@ describe('Form', () => {
     wrapper.unmount()
   })
 
+  it('empties the bound controls when the state goes back to undefined', async () => {
+    const items = [{ label: 'One', value: 'one' }, { label: 'Two', value: 'two' }]
+    const filled = () => ({ select: 'two', radio: 'two', number: 4, checkbox: true, group: ['two'], rating: 3, otp: '12', password: 'secret' })
+    const state = reactive<Record<string, any>>(filled())
+    const wrapper: any = await renderForm({
+      state,
+      slotVars: { items },
+      slotTemplate: `
+        <USelect v-model="state.select" :items="items" aria-label="Select" />
+        <URadioGroup v-model="state.radio" :items="items" legend="Radio" />
+        <UNumberInput v-model="state.number" aria-label="Number" />
+        <UCheckbox v-model="state.checkbox" label="Checkbox" />
+        <UCheckboxGroup v-model="state.group" :items="items" legend="Group" />
+        <URating v-model="state.rating" aria-label="Rating" />
+        <UOtpInput v-model="state.otp" aria-label="Code" />
+        <UPasswordInput v-model="state.password" aria-label="Password" />
+      `
+    })
+    await flushPromises()
+
+    const value = (selector: string) => (wrapper.find(selector).element as HTMLInputElement).value
+    const shown = () => ({
+      select: wrapper.find('[data-slot="select-value"]').text(),
+      radio: wrapper.findAll('[data-slot="radio-group"] [role="radio"][aria-checked="true"]').length,
+      number: value('[data-slot="number-input-control"]'),
+      checkbox: wrapper.find('[role="checkbox"]').attributes('aria-checked'),
+      group: wrapper.findAll('[data-slot="checkbox-group"] [role="checkbox"][aria-checked="true"]').length,
+      rating: wrapper.findAll('[data-slot="rating"] [data-checked]').length,
+      otp: value('[data-slot="otp-input-control"]'),
+      password: value('[data-slot="password-input-control"]')
+    })
+    const before = shown()
+
+    Object.assign(state, Object.fromEntries(Object.keys(filled()).map(key => [key, undefined])))
+    await flushPromises()
+
+    expect(before).not.toEqual(shown())
+    expect(shown()).toMatchObject({ select: '', radio: 0, number: '', checkbox: 'false', group: 0, rating: 0, otp: '', password: '' })
+  })
+
   describe('state type', () => {
     function defineFormProps<S extends z.ZodType<object, object>>(props: FormProps<S>) {
       return props

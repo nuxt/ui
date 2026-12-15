@@ -85,6 +85,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { buttonGroupInjectionKey, useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { omit } from '../utils'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { useToggleGroupParts } from '../parts/toggle'
 import UButton from './Button.vue'
@@ -107,6 +108,9 @@ const overrides = useComponentOverrides((ui: ToggleGroup['AppConfig']['ui']) => 
 const rootProps = useForwardProps(props, ['multiple', 'deselectable', 'orientation', 'loop', 'debug'])
 
 const { size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, emitFormChange, emitFormInput } = useFormField<ToggleGroupProps<T>>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => [])
 const groupId = _props.id ?? useId()
 const { size: buttonGroupSize } = useButtonGroup<ToggleGroupProps<T>>(_props)
 
@@ -172,7 +176,7 @@ defineExpose({
 <template>
   <ToggleGroupRoot
     v-bind="{ ...rootProps, ...$attrs, id: groupId }"
-    :value="props.modelValue"
+    :value="model"
     :default-value="props.defaultValue"
     :disabled="disabled"
     :controller="controller"

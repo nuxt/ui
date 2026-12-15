@@ -223,7 +223,7 @@ import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit, omitUnsafeAttrs } from '../utils'
-import { isFieldClick } from '../utils/field'
+import { isFieldClick, useModelValue } from '../utils/field'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
@@ -251,9 +251,12 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as Autocomplete['AppConfig']
 const overrides = useComponentOverrides((ui: Autocomplete['AppConfig']['ui']) => ui.autocomplete)
 
-const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'filter', 'inlineComplete', 'autoHighlight', 'openOnFocus', 'submitOnSelect', 'loop', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'debug', 'container'])
+const rootProps = useForwardProps(props, ['defaultValue', 'open', 'defaultOpen', 'filter', 'inlineComplete', 'autoHighlight', 'openOnFocus', 'submitOnSelect', 'loop', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'debug', 'container'])
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => '')
 const { orientation, size: buttonGroupSize } = useButtonGroup<InputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
@@ -333,7 +336,7 @@ const text = ref(props.defaultValue ?? '')
 const opened = ref(!!props.defaultOpen)
 const isOpen = computed(() => props.open ?? opened.value)
 
-const box = computed(() => ({ modelValue: props.modelValue ?? text.value, open: isOpen.value, ui: ui.value }))
+const box = computed(() => ({ modelValue: model.value ?? text.value, open: isOpen.value, ui: ui.value }))
 
 // Virtualized, the way UI SDK's docs window a list: every item stays in `items`, only the rows
 // in view render, each with its `index`, and `@highlight` scrolls the list to the row.
@@ -587,6 +590,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
 
   <AutocompleteRoot
     v-bind="rootProps"
+    :value="model"
     :items="items"
     :empty-items="emptyItems"
     :name="name"

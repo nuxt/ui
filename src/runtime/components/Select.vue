@@ -268,6 +268,7 @@ import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { looseToNumber, omit, omitUnsafeAttrs } from '../utils'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
@@ -294,7 +295,7 @@ const appConfig = useThemeConfig() as Select['AppConfig']
 const overrides = useComponentOverrides((ui: Select['AppConfig']['ui']) => ui.select)
 
 // UI SDK's root is overloaded on `multiple`, which a generic `M` can't pick: the forwarded props go untyped
-const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['modelValue', 'defaultValue', 'multiple', 'open', 'defaultOpen', 'query', 'defaultQuery', 'filter', 'placeholder', 'itemToValue', 'itemToLabel', 'isItemEqualToValue', 'loop', 'virtualFocus', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'autoComplete', 'controller', 'container', 'debug'])
+const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['defaultValue', 'multiple', 'open', 'defaultOpen', 'query', 'defaultQuery', 'filter', 'placeholder', 'itemToValue', 'itemToLabel', 'isItemEqualToValue', 'loop', 'virtualFocus', 'modal', 'presentation', 'dismissible', 'readOnly', 'required', 'form', 'autoComplete', 'controller', 'container', 'debug'])
 // The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:
 // the gap is then kept between the trigger and that tip.
 const contentProps = toRef(() => {
@@ -303,6 +304,10 @@ const contentProps = toRef(() => {
 })
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => props.multiple ? [] : null)
+
 const { orientation, size: buttonGroupSize } = useButtonGroup<InputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(computed(() => ({
   icon: props.icon,
@@ -383,7 +388,7 @@ function keyOf(value: any): string {
 // The value and its item, for the trigger slots. UI SDK holds the value while the select is uncontrolled,
 // and only its `SelectValue` part reads it, so it's mirrored here from `@value-change`.
 const uncontrolled = ref<any>(props.defaultValue ?? (props.multiple ? [] : null))
-const value = computed<any>(() => props.modelValue !== undefined ? props.modelValue : uncontrolled.value)
+const value = computed<any>(() => model.value !== undefined ? model.value : uncontrolled.value)
 
 const selectedItem = computed<any>(() => {
   const all = flatten(items.value)
@@ -620,6 +625,7 @@ defineExpose({
 
   <SelectRoot
     v-bind="rootProps"
+    :value="model"
     :items="items"
     :empty-items="emptyItems"
     :name="name"

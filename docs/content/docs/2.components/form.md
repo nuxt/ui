@@ -181,6 +181,8 @@ A button with `type="reset"` resets the form. Each control goes back to its `def
 Without `default-value`, an Input or a Textarea empties and the other controls keep their value.
 ::
 
+To reset from your code, set the `state` back and call `form.clear()`. A control bound with `v-model` empties when its value goes back to `undefined`.
+
 ### HTML5 validation :badge{label="4.5+" class="align-text-top"}
 
 When calling `form.submit()` programmatically, the Form component automatically triggers native HTML5 validation before submission.

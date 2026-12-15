@@ -59,6 +59,7 @@ import { useButtonGroup } from '../composables/useButtonGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
 import { useTimeInputParts } from '../parts/time-input'
@@ -80,6 +81,9 @@ const overrides = useComponentOverrides((ui: TimeInput['AppConfig']['ui']) => ui
 
 const rootProps = useForwardProps(props, ['granularity', 'hourCycle', 'min', 'max', 'readOnly', 'required', 'form', 'debug'])
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<TimeInputProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => null)
 
 const { orientation, size: buttonGroupSize } = useButtonGroup<TimeInputProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
@@ -172,7 +176,7 @@ defineExpose({
     :id="props.id"
     v-slot="{ state }"
     v-bind="{ ...rootProps, ...$attrs }"
-    :value="props.modelValue"
+    :value="model"
     :default-value="props.defaultValue"
     :locale="props.locale ?? code"
     :name="name"

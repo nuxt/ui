@@ -152,6 +152,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { looseToNumber, omitUnsafeAttrs } from '../utils'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
@@ -173,9 +174,12 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as Listbox['AppConfig']
 const overrides = useComponentOverrides((ui: Listbox['AppConfig']['ui']) => ui.listbox)
 
-const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['modelValue', 'defaultValue', 'multiple', 'activation', 'deselectable', 'orientation', 'loop', 'virtualFocus', 'keepInView', 'itemToValue', 'isItemEqualToValue', 'readOnly', 'required', 'form', 'controller', 'debug'])
+const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['defaultValue', 'multiple', 'activation', 'deselectable', 'orientation', 'loop', 'virtualFocus', 'keepInView', 'itemToValue', 'isItemEqualToValue', 'readOnly', 'required', 'form', 'controller', 'debug'])
 
 const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => props.multiple ? [] : null)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -393,6 +397,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
     :id="props.id"
     ref="rootRef"
     v-bind="{ ...rootProps, ...rootAttrs }"
+    :value="model"
     :items="entries"
     :name="name"
     :disabled="disabled"

@@ -89,7 +89,7 @@ export interface NumberInputSlots {
 </script>
 
 <script setup lang="ts" generic="T extends NumberInputValue = NumberInputValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>">
-import { onMounted, onScopeDispose, computed, useTemplateRef, toRef, getCurrentInstance } from 'vue'
+import { onMounted, onScopeDispose, computed, useTemplateRef, toRef } from 'vue'
 import { NumberInput as NumberInputRoot, NumberInputGroup, NumberInputControl, NumberInputDecrement, NumberInputIncrement, createNumberInputController } from '@ui-sdk/vue/number-input'
 import { createReusableTemplate } from '@vueuse/core'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -97,7 +97,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
-import { isFieldClick } from '../utils/field'
+import { isFieldClick, useModelValue } from '../utils/field'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import { useNumberInputParts } from '../parts/number-input'
@@ -123,6 +123,9 @@ const overrides = useComponentOverrides((ui: NumberInput['AppConfig']['ui']) => 
 const rootProps = useForwardProps(props, ['min', 'max', 'step', 'largeStep', 'smallStep', 'format', 'wheel', 'readOnly', 'required', 'form', 'debug'])
 
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, color: formFieldColor, size: formFieldSize, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<NumberInputProps<T, Mod>>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => null)
 
 const { orientation, size: buttonGroupSize } = useButtonGroup<NumberInputProps<T, Mod>>(_props)
 
@@ -171,10 +174,6 @@ type Step = 'increment' | 'decrement'
 const [DefineStep, ReuseStep] = createReusableTemplate<{ name: Step }>({ props: { name: String as PropType<Step> } })
 
 const inputRef = useTemplateRef<{ $el: HTMLInputElement }>('inputRef')
-
-// With `v-model.optional`, `undefined` is the empty value, not a switch to uncontrolled
-const vnodeProps = getCurrentInstance()?.vnode.props
-const value = computed(() => props.modelModifiers?.optional && vnodeProps && 'modelValue' in vnodeProps ? (props.modelValue ?? null) : props.modelValue)
 
 function onValueChange(value: NumberInputValue, details: ChangeDetails<NumberInputValueChangeReason>) {
   emits('valueChange', value, details)
@@ -257,7 +256,7 @@ defineExpose({
 
   <NumberInputRoot
     v-bind="rootProps"
-    :value="value"
+    :value="model"
     :default-value="props.defaultValue"
     :locale="props.locale ?? code"
     :name="name"

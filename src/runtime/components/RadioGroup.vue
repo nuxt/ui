@@ -92,6 +92,7 @@ import { Field, FieldLabel, FieldDescription } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { usePartClasses } from '../utils/parts'
 import { field } from '@ui-sdk/core/field'
@@ -113,6 +114,9 @@ const overrides = useComponentOverrides((ui: RadioGroup['AppConfig']['ui']) => u
 const rootProps = useForwardProps(props, ['readOnly', 'required', 'form', 'loop', 'debug'])
 
 const { emitFormChange, emitFormInput, color: formFieldColor, name, size: formFieldSize, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<RadioGroupProps<T>>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => null)
 
 const legendId = useId()
 
@@ -183,7 +187,7 @@ defineExpose({
 <template>
   <RadioGroupRoot
     v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : ariaLabelledby), 'aria-orientation': props.orientation, ...rootProps, ...$attrs }"
-    :value="props.modelValue"
+    :value="model"
     :default-value="props.defaultValue"
     :name="name"
     :disabled="disabled"

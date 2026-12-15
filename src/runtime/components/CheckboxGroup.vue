@@ -104,6 +104,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { usePartClasses } from '../utils/parts'
 import { field } from '@ui-sdk/core/field'
@@ -129,6 +130,9 @@ const checkboxOverrides = useComponentOverrides((ui: Checkbox['AppConfig']['ui']
 const rootProps = useForwardProps(props, ['readOnly', 'required', 'form', 'debug'])
 
 const { emitFormChange, emitFormInput, color: formFieldColor, highlight: formFieldHighlight, name, size: formFieldSize, disabled: formFieldDisabled } = useFormField<CheckboxGroupProps<T>>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => [])
 
 const legendId = useId()
 
@@ -228,7 +232,7 @@ defineExpose({
 <template>
   <CheckboxGroupRoot
     v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : ariaLabelledby), ...rootProps, ...$attrs }"
-    :value="props.modelValue"
+    :value="model"
     :default-value="props.defaultValue"
     :all-values="selectAllOptions ? allValues : undefined"
     :name="name"

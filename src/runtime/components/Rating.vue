@@ -61,6 +61,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { useRatingParts } from '../parts/rating'
 import UIcon from './Icon.vue'
@@ -82,6 +83,9 @@ const overrides = useComponentOverrides((ui: Rating['AppConfig']['ui']) => ui.ra
 const rootProps = useForwardProps(props, ['defaultValue', 'max', 'step', 'deselectable', 'previewOnHover', 'readOnly', 'required', 'form', 'loop', 'debug'])
 
 const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, disabled: formFieldDisabled } = useFormField<RatingProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => null)
 
 // The caller's controller or our own, exposed to set the score from a template ref
 const controller = props.controller ?? createRatingController()
@@ -137,7 +141,7 @@ defineExpose({
   <RatingRoot
     :id="props.id"
     v-bind="{ ...rootProps, ...$attrs }"
-    :value="props.modelValue"
+    :value="model"
     :name="name"
     :disabled="disabled"
     :get-value-label="getValueLabel"

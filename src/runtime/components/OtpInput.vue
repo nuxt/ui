@@ -65,6 +65,7 @@ import { OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot, createOTPInpu
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { useOtpInputParts } from '../parts/otp-input'
 
@@ -84,6 +85,9 @@ const overrides = useComponentOverrides((ui: OtpInput['AppConfig']['ui']) => ui.
 const rootProps = useForwardProps(props, ['maxLength', 'pattern', 'inputMode', 'textAlign', 'autoComplete', 'readOnly', 'required', 'form', 'debug'])
 
 const { emitFormInput, emitFormFocus, emitFormChange, emitFormBlur, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<OtpInputProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => '')
 
 // The caller's controller or our own, exposed to fill, clear and focus the code from a template ref
 const controller = props.controller ?? createOTPInputController()
@@ -194,7 +198,7 @@ defineExpose({
     v-bind="{ ...rootProps, ...$attrs }"
     :id="props.id"
     ref="rootRef"
-    :value="props.modelValue"
+    :value="model"
     :default-value="props.defaultValue"
     :name="name"
     :disabled="disabled"

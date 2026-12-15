@@ -94,6 +94,7 @@ import { useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { usePasswordInputParts } from '../parts/password-input'
 import UIcon from './Icon.vue'
@@ -117,6 +118,9 @@ const overrides = useComponentOverrides((ui: PasswordInput['AppConfig']['ui']) =
 const rootProps = useForwardProps(props, ['visible', 'defaultVisible', 'autoComplete', 'form', 'required', 'readOnly', 'debug'])
 
 const { emitFormBlur, emitFormFocus, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<PasswordInputProps>(_props, { deferInputValidation: true })
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => '')
 
 const { orientation, size: buttonGroupSize } = useButtonGroup<PasswordInputProps>(_props)
 
@@ -214,7 +218,7 @@ defineExpose({
   <PasswordInputRoot
     v-slot="{ state }"
     v-bind="rootProps"
-    :value="props.modelValue"
+    :value="model"
     :default-value="props.defaultValue"
     :name="name"
     :disabled="disabled"

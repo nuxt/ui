@@ -146,6 +146,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { useFileInputParts } from '../parts/file-input'
 import UAvatar from './Avatar.vue'
@@ -177,6 +178,9 @@ const rootProps = useForwardProps(props, ['accept', 'multiple', 'directory', 'ca
 const [DefineFilesTemplate, ReuseFilesTemplate] = createReusableTemplate()
 
 const { emitFormInput, emitFormChange, name, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<FileInputProps>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => [])
 
 // The caller's controller or our own, exposed to open the picker and add or remove files from a template ref
 const controller = props.controller ?? createFileInputController()
@@ -383,7 +387,7 @@ defineExpose({
     ref="rootRef"
     v-slot="{ state }"
     v-bind="{ ...rootProps, ...(props.interactive ? {} : $attrs) }"
-    :value="props.modelValue"
+    :value="model"
     :default-value="props.defaultValue"
     :name="name"
     :disabled="disabled"
