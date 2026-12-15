@@ -13,6 +13,9 @@ const itemRemoveDefaults: ButtonDefaults = (slots, attrs) => {
   return () => ({ color: 'neutral', variant: 'ghost', size: 'xs', ...(slots.default || attrs.label ? {} : { icon: appConfig.ui.icons.close }) })
 }
 
+// The trigger: a neutral outline button of the size of the input, which opens the picker
+const triggerDefaults: ButtonDefaults = (_slots, _attrs, variants) => () => ({ color: 'neutral', variant: 'outline', size: variants().size })
+
 type Parts = StyledParts<typeof theme, 'fileInput', {
   root: typeof Root
   trigger: typeof Trigger
@@ -21,6 +24,7 @@ type Parts = StyledParts<typeof theme, 'fileInput', {
   item: typeof Item
   itemRemove: typeof ItemRemove
 }, {}, never, {
+  trigger: typeof UButton
   itemRemove: typeof UButton
 }>
 
@@ -34,19 +38,21 @@ const parts: Parts = styledParts('fileInput', theme, {
 }, {}, {
   variants: fieldVariants,
   buttons: {
+    trigger: [UButton, triggerDefaults],
     itemRemove: [UButton, itemRemoveDefaults]
   },
-  primitives: [fileInput]
+  primitives: [fileInput],
+  // The `trigger` slot is the button UFileInput stretches over its box. The trigger part is a Button of its own
+  bound: ['trigger']
 })
 
 /**
  * The parts of FileInput with the classes of its theme, to arrange its DOM yourself.
  * `FileInput` is UI SDK's root, with the hidden native input, and takes the variants (`color`, `variant`,
  * `size`, `layout`, `highlight`...), `ui` and `class`. Like `UFileInput`, it takes its size, its error color
- * and its highlight from the Field around it. `FileInputDropzone` is the box. `FileInputTrigger` covers the box,
- * so a click anywhere in it opens the picker: give it a name for screen readers, like a `sr-only` text.
- * `FileInputList` and `FileInputItem` are UI SDK's, with the same props and slots. `FileInputItemRemove`
- * is a Button and takes its props. With a `#render` slot it is bound to what you render.
+ * and its highlight from the Field around it. `FileInputDropzone` is the box. `FileInputList` and `FileInputItem`
+ * are UI SDK's, with the same props and slots. `FileInputTrigger`, which opens the picker, and `FileInputItemRemove`
+ * are Buttons and take their props. With a `#render` slot they are bound to what you render.
  */
 export const FileInput: Parts['root'] = parts.root
 export const FileInputTrigger: Parts['trigger'] = parts.trigger

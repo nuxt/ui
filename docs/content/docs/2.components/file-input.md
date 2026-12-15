@@ -432,8 +432,8 @@ name: 'file-input-parts-example'
 | Part | Renders |
 | ---- | ---- |
 | `FileInput`{lang="ts-type"} | A `div`, with the hidden file input a form submits. Takes the variants of the theme, `ui` and `class`. |
-| `FileInputDropzone`{lang="ts-type"} | The box, a `div` that takes dropped and pasted files. |
-| `FileInputTrigger`{lang="ts-type"} | A `button` that covers the box and opens the picker. Give it a name for screen readers. |
+| `FileInputDropzone`{lang="ts-type"} | The box, a `div` that takes dropped and pasted files. Its border turns red while a dragged file is refused. |
+| `FileInputTrigger`{lang="ts-type"} | A [Button](/docs/components/button) that opens the picker. |
 | `FileInputList`{lang="ts-type"} | The files, a `div` with the `list` role. Its slot renders once for each file. |
 | `FileInputItem`{lang="ts-type"} | One file. Its slot `state` has the `file` and its `index`. |
 | `FileInputItemRemove`{lang="ts-type"} | A [Button](/docs/components/button) that removes its item's file. |

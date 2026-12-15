@@ -403,7 +403,7 @@ defineExpose({
   >
     <slot :open="open" :remove-file="removeFile" :state="state" :ui="ui">
       <component :is="props.dropzone ? FileInputDropzone : 'div'" data-slot="file-input-dropzone" :class="ui.dropzone({ class: props.ui?.dropzone })">
-        <FileInputTrigger v-if="props.interactive" :id="props.id" :aria-labelledby="labelledBy" v-bind="$attrs">
+        <FileInputTrigger v-if="props.interactive" :id="props.id" :aria-labelledby="labelledBy" v-bind="$attrs" :class="ui.trigger({ class: props.ui?.trigger })">
           <span v-if="!labelledBy && (props.label || !!slots.label)" class="sr-only">
             <slot name="label">{{ props.label }}</slot>
           </span>

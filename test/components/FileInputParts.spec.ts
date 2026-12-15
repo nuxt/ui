@@ -11,7 +11,7 @@ describe('FileInput parts', () => {
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
     setup: props => () => h(FileInput, { defaultValue: [file], layout: 'list', ...props.root }, () => [
-      h(FileInputDropzone, null, () => h(FileInputTrigger, null, () => h('span', { class: 'sr-only' }, 'Upload'))),
+      h(FileInputDropzone, null, () => h(FileInputTrigger, { label: 'Browse' })),
       h(FileInputList, null, () => h(FileInputItem, null, {
         default: ({ state }: { state: { file: File } }) => [state.file.name, h(FileInputItemRemove)]
       }))
@@ -32,9 +32,21 @@ describe('FileInput parts', () => {
     const parts = await mountSuspended(Composed)
     const input = await mountSuspended(UFileInput, { props: { defaultValue: [file], layout: 'list' } })
 
-    for (const slot of ['file-input', 'file-input-dropzone', 'file-input-trigger', 'file-input-list', 'file-input-item']) {
+    for (const slot of ['file-input', 'file-input-dropzone', 'file-input-list', 'file-input-item']) {
       expect(classes(parts, slot), slot).toEqual(classes(input, slot))
     }
+  })
+
+  it('renders the trigger as a Button that opens the picker, where UFileInput stretches it over the box', async () => {
+    const parts = await mountSuspended(Composed)
+    const input = await mountSuspended(UFileInput, { props: { defaultValue: [file], layout: 'list' } })
+    const trigger = parts.find('[data-slot="file-input-trigger"]')
+
+    expect(trigger.element.tagName).toBe('BUTTON')
+    expect(trigger.text()).toBe('Browse')
+    expect(trigger.classes()).toEqual(expect.arrayContaining(['inline-flex', 'ring-accent-strong', '[--ui-accent:var(--ui-neutral)]']))
+    expect(trigger.classes()).not.toContain('absolute')
+    expect(input.find('[data-slot="file-input-trigger"]').classes()).toEqual(expect.arrayContaining(['absolute', 'inset-0']))
   })
 
   it('removes a file with the remove button, named for its file', async () => {
