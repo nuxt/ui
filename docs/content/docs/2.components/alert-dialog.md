@@ -171,6 +171,10 @@ slots:
 :u-button{label="Open" color="neutral" variant="subtle"}
 ::
 
+::note
+The content and the backdrop have `data-starting-style` while they open and `data-ending-style` while they close, and stay mounted until the transition ends. The content also has `data-open` or `data-closed`, `data-nested` and `data-nested-open` when another AlertDialog is open above it, and `data-keyboard` while the on-screen keyboard covers the page. It sets the `--dialog-stack`, `--keyboard-inset`, `--visual-viewport-width`, `--visual-viewport-height` and `--visual-viewport-top` CSS variables.
+::
+
 ### Backdrop
 
 Use the `backdrop` prop to control whether the AlertDialog has a backdrop or not. Defaults to `true`.
@@ -272,7 +276,7 @@ name: 'alert-dialog-confirm-example'
 ::
 
 ::tip
-Calls wait their turn: a second question appears once the first one has an answer.
+Calls wait their turn: a second question appears once the first one has an answer. To withdraw a question nobody needs answered anymore, pass a signal with `confirm(payload, { signal })`. It resolves `false` when the signal aborts, and closes the AlertDialog or takes the question out of the queue.
 ::
 
 ::warning
@@ -349,7 +353,7 @@ import { AlertDialog, AlertDialogTrigger, AlertDialogBackdrop, AlertDialogConten
 | ---- | ---- |
 | `AlertDialog`{lang="ts-type"} | No element. Takes `size`, `transition`, `inline` and `ui`. |
 | `AlertDialogTrigger`{lang="ts-type"} | A [Button](/docs/components/button), with its props. With a `#render` slot it binds to what you render. |
-| `AlertDialogCancel`{lang="ts-type"}, `AlertDialogConfirm`{lang="ts-type"} | A [Button](/docs/components/button), with its props, labelled Cancel and Continue unless given a label. `AlertDialogConfirm` closes with the `value` `confirm`. Put Cancel first. |
+| `AlertDialogCancel`{lang="ts-type"}, `AlertDialogConfirm`{lang="ts-type"} | A [Button](/docs/components/button), with its props, labelled Cancel and Continue unless given a label. `AlertDialogConfirm` closes with the `value` `confirm`. Put Cancel first. Both have `data-slot="alert-dialog-close"`, like an element of the `#cancel` and `#confirm` slots, where the answers of the AlertDialog have `alert-dialog-cancel` and `alert-dialog-confirm`. |
 | `AlertDialogTitle`{lang="ts-type"}, `AlertDialogDescription`{lang="ts-type"} | An `h2` and a `p`, or the element `as` names. |
 | `AlertDialogBackdrop`{lang="ts-type"}, `AlertDialogContent`{lang="ts-type"} | A `div`. |
 | `AlertDialogHeader`{lang="ts-type"}, `AlertDialogWrapper`{lang="ts-type"}, `AlertDialogActions`{lang="ts-type"}, `AlertDialogBody`{lang="ts-type"}, `AlertDialogFooter`{lang="ts-type"} | A `div`. |
