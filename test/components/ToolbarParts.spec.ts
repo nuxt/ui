@@ -49,6 +49,16 @@ describe('Toolbar parts', () => {
     expectSameClasses(parts, toolbar, ['toolbar', 'toolbar-button', 'toolbar-separator', 'toolbar-group', 'toggle', 'toolbar-link'])
   })
 
+  it('calls the slots of a button part with the state of the part', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Toolbar, { 'aria-label': 'Formatting', 'orientation': 'vertical' }, () => h(ToolbarGroup, { 'aria-label': 'Marks', 'disabled': true }, () => h(ToolbarButton, null, {
+        default: ({ state }: { state: { disabled: boolean, orientation: string } }) => `${state.disabled} ${state.orientation}`
+      })))
+    }))
+
+    expect(wrapper.find('[data-slot="toolbar-button"]').text()).toBe('true vertical')
+  })
+
   it('takes `ui` and `class` on the root, and a `class` on each part', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(Toolbar, { 'class': 'w-96', 'ui': { separator: 'bg-accented' }, 'aria-label': 'Formatting' }, () => [

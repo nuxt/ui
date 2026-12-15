@@ -55,6 +55,16 @@ describe('Pagination parts', () => {
     expect(wrapper.find('[data-slot="pagination-next"]').attributes('aria-disabled')).toBe('true')
   })
 
+  it('calls the slots of a button part with the state of the part', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Pagination, { 'aria-label': 'Results', 'pageCount': 3, 'defaultPage': 2 }, () => h(PaginationList, () => h(PaginationItem, () => h(PaginationLink, { page: 2 }, {
+        default: ({ state }: { state: { page: number, current: boolean } }) => `${state.page}/${state.current}`
+      }))))
+    }))
+
+    expect(wrapper.find('[data-slot="pagination-link"]').text()).toBe('2/true')
+  })
+
   it('takes `ui` and `class` on the root, and a `class` on each part', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(Pagination, { 'class': 'w-96', 'ui': { list: 'gap-4' }, 'aria-label': 'Results', 'pageCount': 3 }, () => h(PaginationList, { class: 'px-2' }))

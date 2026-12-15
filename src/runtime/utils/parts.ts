@@ -547,7 +547,14 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
               }
             }
             return h(component, { ...own, class: hooked || !ui.value[slot] ? attrs.class : ui.value[slot]({ class: attrs.class }) }, {
-              render: ({ props, state }: { props: Record<string, unknown>, state: Record<string, any> }) => h(button[0], mergeProps({ ...defaults?.(state ?? {}), ...rest }, props), slots)
+              render: ({ props, state }: { props: Record<string, unknown>, state: Record<string, any> }) => {
+                // The slots get the state of the part, as UI SDK's part gives it, in place of the button's
+                const given: Record<string, (scope?: Record<string, unknown>) => unknown> = {}
+                for (const name in slots) {
+                  given[name] = (scope?: Record<string, unknown>) => slots[name]!({ ...scope, state })
+                }
+                return h(button[0], mergeProps({ ...defaults?.(state ?? {}), ...rest }, props), given)
+              }
             })
           }
         }
