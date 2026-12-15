@@ -58,6 +58,13 @@ describe('Toast', () => {
     expect(onClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'toast', title: 'Toast' }))
   })
 
+  it('keeps the `data` of a toast off the element', async () => {
+    const wrapper = await mountSuspended(ToastWrapper, { props: { title: 'Toast', data: { initials: 'HG' } } })
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast"]').exists()).toBe(true))
+    expect(wrapper.find('[data-slot="toast"]').attributes('data')).toBeUndefined()
+  })
+
   it('labels the region with the label prop', async () => {
     const wrapper = await mountSuspended(Toaster, { props: { label: 'Alerts' } })
     useToast().add({ title: 'Toast', duration: 0 })

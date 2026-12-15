@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { toast as uiToast } from '@ui-sdk/vue/toast'
@@ -43,6 +43,15 @@ describe('useToast', () => {
       expect(item?.data).not.toHaveProperty('dismissible')
     })
 
+    it('keeps the `data` of the toast for custom rendering', () => {
+      const { id } = toast.add({ title: 'Hollis Grant', data: { initials: 'HG' } })
+
+      expect(find(id)?.data).toMatchObject({ data: { initials: 'HG' } })
+
+      toast.update(id, { description: 'Can you review the draft?' })
+      expect(find(id)?.data).toMatchObject({ data: { initials: 'HG' } })
+    })
+
     it('passes the type and the priority to UI SDK', () => {
       expect(find(toast.add({ title: 'A', type: 'error' }).id)?.type).toBe('error')
       expect(find(toast.error('B').id)?.type).toBe('error')
@@ -84,6 +93,16 @@ describe('useToast', () => {
       toast.update(id, { title: 'Uploading 20%' })
 
       expect(find(id)?.data).toMatchObject({ type: 'loading' })
+    })
+
+    it('returns whether the toast was still showing', () => {
+      const { id } = toast.add({ title: 'Uploading' })
+
+      expect(toast.update(id, { title: 'Uploaded' })).toBe(true)
+
+      toast.remove(id)
+      expect(toast.update(id, { title: 'Too late' })).toBe(false)
+      expect(toast.update('unknown', { title: 'Nothing' })).toBe(false)
     })
 
     it('replaces or clears the dismiss callback when the update passes one', () => {
@@ -157,6 +176,19 @@ describe('useToast', () => {
 
       expect(find(loading!.id)?.title).toBe('Saved file')
       expect(find(loading!.id)?.duration).not.toBe(Infinity)
+    })
+
+    it('takes a function that returns the promise, and calls it once', async () => {
+      const upload = vi.fn(() => Promise.resolve('report.pdf'))
+
+      const result = toast.promise(upload, { loading: 'Uploading', success: value => `Uploaded ${value}` })
+
+      expect(upload).toHaveBeenCalledTimes(1)
+      const loading = queue().find(item => item.title === 'Uploading')
+      expect(loading).toBeTruthy()
+
+      expect(await result).toBe('report.pdf')
+      expect(find(loading!.id)?.title).toBe('Uploaded report.pdf')
     })
   })
 })

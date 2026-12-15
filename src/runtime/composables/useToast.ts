@@ -18,6 +18,8 @@ export interface Toast extends ToastProps {
    * @defaultValue true
    */
   'dismissible'?: boolean
+  /** Anything else the toast needs, for your own rendering. `UToaster` leaves it alone. */
+  'data'?: unknown
   'onClick'?: (toast: Toast) => void
   /** Runs when the toast closes, with why. `details.cancel()` keeps it open. */
   'onDismiss'?: (details: ToastDismissDetails) => void
@@ -166,11 +168,12 @@ export function useToast(options: UseToastOptions = {}) {
     return { ...toast, id } as Toast
   }
 
-  function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>) {
+  /** Returns whether the toast was still showing. */
+  function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>): boolean {
     const toaster = ownerOf(id)
     const current = toaster?.toasts().find(item => item.id === String(id))
     const options = toOptions(toast, defaults, current)
-    toaster?.update(String(id), { ...options, data: { ...(current?.data as object), ...(options.data as object) } })
+    return toaster?.update(String(id), { ...options, data: { ...(current?.data as object), ...(options.data as object) } }) ?? false
   }
 
   function remove(id: string | number) {
@@ -185,7 +188,8 @@ export function useToast(options: UseToastOptions = {}) {
     owners.clear()
   }
 
-  function promise<T>(promise: Promise<T>, options: ToastPromiseOptions<T>): Promise<T> {
+  function promise<T>(source: Promise<T> | (() => Promise<T>), options: ToastPromiseOptions<T>): Promise<T> {
+    const promise = typeof source === 'function' ? source() : source
     const loading = resolveState(options.loading)
     const { id } = add({ type: 'loading', duration: 0, ...loading })
 

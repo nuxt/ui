@@ -89,6 +89,10 @@ Adds a new toast notification.
         The duration in milliseconds before the toast auto-closes. Defaults to `5000`. Set to `0` to keep the toast open until it's manually closed. Can also be set for every toast with the `duration` prop of `UToaster`.
         ::
 
+        ::field{name="data" type="unknown"}
+        Anything else the toast needs, like the initials of an avatar, for your own rendering with the [parts](/docs/components/toast#parts). `UToaster` doesn't render it. In `toasts`, it's under `data.data`.
+        ::
+
         ::field{name="onClick" type="(toast: Toast) => void"}
         A callback function invoked when the toast is clicked.
         ::
@@ -145,7 +149,7 @@ Shortcuts that add a toast with its `type` set, like `toast.success('Saved')`.
 
 ### update()
 
-`update(id: string | number, toast: Omit<Partial<Toast>, 'id'>): void`{lang="ts-type"}
+`update(id: string | number, toast: Omit<Partial<Toast>, 'id'>): boolean`{lang="ts-type"}
 
 Updates an existing toast notification.
 
@@ -160,6 +164,8 @@ Updates an existing toast notification.
   A partial `Toast` object with the properties to update. The `id` cannot be changed. The fields you leave out, `type` and `duration` included, keep their value.
   ::
 ::
+
+**Returns:** Whether the toast was still showing. A toast the user closed returns `false`, so a running task can stop updating it.
 
 ```vue
 <script setup lang="ts">
@@ -176,15 +182,15 @@ function updateToast(id: string | number) {
 
 ### promise() :badge{label="4.13+" class="align-text-top"}
 
-`promise<T>(promise: Promise<T>, options: ToastPromiseOptions<T>): Promise<T>`{lang="ts-type"}
+`promise<T>(promise: Promise<T> | (() => Promise<T>), options: ToastPromiseOptions<T>): Promise<T>`{lang="ts-type"}
 
 Displays a loading toast while the promise is pending, then updates it when the promise settles.
 
 #### Parameters
 
 ::field-group
-  ::field{name="promise" type="Promise<T>" required}
-  The promise to track.
+  ::field{name="promise" type="Promise<T> | (() => Promise<T>)" required}
+  The promise to track, or a function that returns it. The function is called right away.
   ::
 
   ::field{name="options" type="ToastPromiseOptions<T>" required}
@@ -209,7 +215,7 @@ Displays a loading toast while the promise is pending, then updates it when the 
   ::
 ::
 
-**Returns:** The promise passed in, so you can await its result.
+**Returns:** The promise passed in, or the one the function returned, so you can await its result.
 
 ```vue
 <script setup lang="ts">

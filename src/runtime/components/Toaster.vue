@@ -118,7 +118,7 @@ const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
   >
     <template #default="{ toast }">
       <UToast
-        v-bind="omit(toast.data as Record<string, any>, ['onClick'])"
+        v-bind="omit(toast.data as Record<string, any>, ['onClick', 'data'])"
         :title="toast.title"
         :description="toast.description"
         :progress="(toast.data as { progress?: boolean } | undefined)?.progress ?? props.progress"
