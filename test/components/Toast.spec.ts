@@ -89,6 +89,43 @@ describe('Toast', () => {
     await vi.waitFor(() => expect(useToast().toasts.value.find(item => item.id === 'toast' && !('leaving' in item && item.leaving))).toBeUndefined())
   })
 
+  it('keeps the toast open and the close button pending while the `close` `onClick` runs', async () => {
+    let resolve!: () => void
+    const onClick = vi.fn(() => new Promise<void>((done) => {
+      resolve = done
+    }))
+    const onDismiss = vi.fn()
+    const wrapper = await mountSuspended(ToastWrapper, { props: { title: 'Toast', close: { onClick }, onDismiss } })
+    const close = () => wrapper.find('[data-slot="toast-close"]')
+    await vi.waitFor(() => expect(close().exists()).toBe(true))
+
+    await close().trigger('click')
+    await flushPromises()
+
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(close().attributes('data-pending')).toBeDefined()
+    expect(wrapper.find('[data-slot="toast"]').attributes('data-ending-style')).toBeUndefined()
+    expect(onDismiss).not.toHaveBeenCalled()
+
+    resolve()
+    await flushPromises()
+
+    await vi.waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1))
+  })
+
+  it('keeps the toast open when the `close` `onClick` rejects', async () => {
+    const onDismiss = vi.fn()
+    const wrapper = await mountSuspended(ToastWrapper, { props: { title: 'Toast', close: { onClick: () => Promise.reject(new Error('Failed')) }, onDismiss } })
+    const close = () => wrapper.find('[data-slot="toast-close"]')
+    await vi.waitFor(() => expect(close().exists()).toBe(true))
+
+    await close().trigger('click')
+    await flushPromises()
+
+    expect(onDismiss).not.toHaveBeenCalled()
+    expect(wrapper.find('[data-slot="toast"]').attributes('data-ending-style')).toBeUndefined()
+  })
+
   it('runs a progress bar out over the toast duration', async () => {
     const wrapper = await mountSuspended(ToastWrapper, { props: { title: 'Toast', duration: 4000 } })
 

@@ -41,6 +41,7 @@ export interface ToastProps {
   orientation?: Toast['variants']['orientation']
   /**
    * Display a close button to dismiss the toast.
+   * Its `onClick` runs before the toast closes, and a Promise it returns keeps the toast open and the button loading until it settles.
    * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue true
    */
@@ -95,6 +96,7 @@ import type { ToastActionDetails } from '@ui-sdk/vue/toast'
 import { Toast as ToastRoot, ToastTitle, ToastDescription, ToastAction, ToastClose, ToastProgress } from '@ui-sdk/vue/toast'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { closeAction, closeButtonProps } from '../utils/close'
 import { tv } from '../utils/tv'
 import { useToastParts } from '../parts/toast'
 import UIcon from './Icon.vue'
@@ -201,16 +203,17 @@ useToastParts(ui, () => props.ui, ['close'])
       </template>
 
       <slot name="close" :ui="ui">
-        <ToastClose v-if="props.close">
-          <template #render="{ props: closeProps }">
+        <ToastClose v-if="props.close" :action="closeAction(props.close)">
+          <template #render="{ props: closeProps, state: closeState }">
             <UButton
               :icon="props.closeIcon || appConfig.ui.icons.close"
               color="neutral"
               variant="ghost"
               size="xs"
+              :loading="closeState.pending"
               :aria-label="t('toast.close')"
               data-slot="toast-close"
-              v-bind="mergeProps(typeof props.close === 'object' ? props.close : {}, closeProps)"
+              v-bind="mergeProps(closeButtonProps(props.close), closeProps)"
               :class="ui.close({ class: props.ui?.close })"
               @click.stop
             />

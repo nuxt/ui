@@ -123,6 +123,8 @@ name: 'toast-close-example'
 ---
 ::
 
+Its `onClick` runs before the toast closes. A Promise it returns keeps the toast open and the button loading until it settles, and a rejection keeps it open.
+
 ### Close Icon
 
 Pass a `closeIcon` field to customize the close button [Icon](/docs/components/icon). Defaults to `i-lucide-x`.
