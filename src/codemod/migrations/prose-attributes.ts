@@ -27,10 +27,13 @@ function run(ctx: Context) {
 
   if (!/\.md$/.test(ctx.filename)) return
   // MDC: `::field{name="id" as="li"}`, `:field-group{as="ul"}`, outside code fences and inline code
-  for (const match of maskCode(ctx.code).matchAll(/(?<![\w:]):+(field(?:-group)?|code-tree)\{([^}\n]*)\}/g)) {
-    const start = match.index + match[0].indexOf('{') + 1
+  const code = maskCode(ctx.code)
+  for (const match of code.matchAll(/(?<![\w:]):+(field(?:-group)?|code-tree)\{/g)) {
+    const start = match.index + match[0].length
+    const end = closingBrace(code, start)
+    if (end < 0) continue
     // Attributes one by one, so a quoted value is never read as one
-    for (const attribute of match[2]!.matchAll(/(\s*)([^\s=]+)(?:=(?:"[^"]*"|'[^']*'|\S+))?/g)) {
+    for (const attribute of code.slice(start, end).matchAll(/(\s*)([^\s=]+)(?:=(?:"[^"]*"|'[^']*'|\S+))?/g)) {
       const name = attribute[2]!
       if (match[1] === 'code-tree') {
         if (name === 'items' || name === ':items') report(ctx, SECTION, start + attribute.index + attribute[1]!.length, '`items` on `code-tree` is removed: pass the code blocks in the default slot')
@@ -40,6 +43,22 @@ function run(ctx: Context) {
       }
     }
   }
+}
+
+/** The `}` that closes an MDC attribute list on its line, outside quoted values, or -1. */
+function closingBrace(code: string, from: number) {
+  for (let index = from; index < code.length; index++) {
+    const char = code[index]
+    if (char === '}') return index
+    if (char === '\n') return -1
+    if (char === '"' || char === '\'') {
+      const close = code.indexOf(char, index + 1)
+      const line = code.indexOf('\n', index + 1)
+      if (close < 0 || (line >= 0 && line < close)) return -1
+      index = close
+    }
+  }
+  return -1
 }
 
 /** Blanks fenced code blocks and inline code spans, keeping offsets. */
@@ -68,6 +87,14 @@ function maskInline(code: string) {
   while (index < code.length) {
     const open = code.indexOf('`', index)
     if (open < 0) break
+    // `\`` is a backtick, not an opener: the run starts after it
+    let slashes = 0
+    while (code[open - 1 - slashes] === '\\') slashes++
+    if (slashes % 2) {
+      out += code.slice(index, open + 1)
+      index = open + 1
+      continue
+    }
     let length = 1
     while (code[open + length] === '`') length++
     let close = -1
@@ -82,7 +109,7 @@ function maskInline(code: string) {
     }
     // An unclosed run, or a span across a paragraph, is text
     const span = close < 0 ? '' : code.slice(open, close + length)
-    if (!span || span.includes('\n\n')) {
+    if (!span || /\n[ \t\r]*\n/.test(span)) {
       out += code.slice(index, open + length)
       index = open + length
       continue

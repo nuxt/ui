@@ -227,9 +227,12 @@ export function prefixOf(files: { filename: string, code: string }[]): string | 
       // Inline options of `modules: [['@nuxt/ui', { ... }]]` win over the `ui` key
       const objects = [...inlineOptions(ctx), ...moduleOptions(ctx).map(({ object }) => object)]
       for (const object of objects) {
-        const prefix = propertyNode(object, 'prefix')?.value
-        if (!prefix) continue
-        return prefix.type === 'StringLiteral' ? prefix.value : null
+        const property = propertyNode(object, 'prefix')
+        if (!property?.value) continue
+        // A spread after the key can set another one
+        const later = object.properties.slice(object.properties.indexOf(property) + 1)
+        if (later.some((member: Node) => member.type === 'SpreadElement')) return null
+        return property.value.type === 'StringLiteral' ? property.value.value : null
       }
     } catch {
       // A config that doesn't parse is reported by its own run

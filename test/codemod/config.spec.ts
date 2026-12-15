@@ -401,6 +401,7 @@ export default defineNuxtConfig({
     })
     expect(inline['app/app.vue']!.code).toContain('side="start"')
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const prefix = 'Nui'\nexport default defineNuxtConfig({ ui: { prefix } })\n` }])).toBeNull()
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N', ...shared } })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: {} })\n` }])).toBeUndefined()
   })
 
