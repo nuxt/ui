@@ -148,6 +148,32 @@ class: 'p-8 px-16 pb-12'
 ---
 ::
 
+### Align
+
+Use the `align` prop to line up the pages at the `start` of the viewport, its `center` or its `end`. Defaults to `start`. Centered slides narrower than the viewport let their neighbors peek in, and the first and last pages stay at the ends.
+
+::component-example
+---
+name: 'carousel-align-example'
+class: 'p-8 px-16'
+---
+::
+
+### Pages
+
+Use the `slides-per-page` prop to set how many slides a page holds: the arrows move that many and each dot stands for that many. `auto` fits as many as show.
+
+::component-example
+---
+name: 'carousel-pages-example'
+class: 'p-8 px-16 pb-12'
+---
+::
+
+### Drag
+
+A mouse or a pen drags the slides, and touch, trackpads and wheels scroll them. One swipe moves one page at most: set `skip-snaps` to let it skip pages, or `drag-free` to let the slides coast to wherever they stop, like a strip of thumbnails. Set `:drag="false"` to page only with the arrows, the dots, the keys and the controller.
+
 ### Auto Height
 
 Use the `auto-height` prop to give the viewport the height of the tallest slide on the current page. It animates between pages. Horizontal only.
@@ -231,6 +257,28 @@ name: 'carousel-expose-example'
 You can also pass your own `createCarouselController()` to the `controller` prop, to share it.
 ::
 
+### Paging from anywhere
+
+Pass the same controller to a `CarouselPrevious` and a `CarouselNext` from `@nuxt/ui/carousel` placed outside the Carousel, like in a section header. They keep the `aria-controls` and the disabled state of the arrows. The controller's `subscribe()` calls you back on each change, to show the page anywhere.
+
+::component-example
+---
+collapse: true
+name: 'carousel-paging-example'
+---
+::
+
+### With a progress bar
+
+The root sets `--carousel-progress`, from `0` on the first page to `1` on the last, on every frame of a scroll. A bar inside the parts can follow it in CSS. The controller's `getProgress()` reads the same number.
+
+::component-example
+---
+collapse: true
+name: 'carousel-progress-example'
+---
+::
+
 ## Parts
 
 The Carousel renders its slides, arrows and dots from its props. To arrange the DOM yourself, import its parts from `@nuxt/ui/carousel`. Each one comes with the classes of the Carousel theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/carousel) of the same name.
@@ -253,6 +301,8 @@ class: 'p-8 px-16'
 | `CarouselIndicatorGroup`{lang="ts-type"} | A `div`, the list of dots. Give it the accessible name. |
 | `CarouselIndicator`{lang="ts-type"} | A `button`, with its `page`. Give it the accessible name. |
 | `CarouselPlayToggle`{lang="ts-type"} | A `button` that starts and stops the rotation, without a class. Its slots get `{ state }` with `playing`. |
+
+The default slot of `Carousel` gets `{ state }` with the `page`, the `pageCount` and whether it's `playing`, to render a dot per page. `pageCount` is `null` until the slides are measured. `CarouselPrevious` and `CarouselNext` take a `#render` slot like the other button parts, to render a link at the end of the slides in place of the arrow.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.
@@ -285,13 +335,15 @@ The `page-change` event receives the new page and its `details`: the `reason`, t
 | `content-resize`{lang="ts-type"} | The current page went away when the slides resized. |
 | `imperative`{lang="ts-type"} | The controller. |
 
+The `playing-change` event receives its `details` the same way. Its `reason` is `toggle-press` for a play toggle, `focus-in` when keyboard focus moved into the carousel, `imperative` for the controller, or the reason of the page change that stopped the rotation, like `swipe`.
+
 ### Expose
 
 When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `controller`{lang="ts-type"} | `CarouselController`{lang="ts-type"}, with `setPage(page)`, `next()`, `previous()`, `getPage()`, `getPageCount()`, `canNext()`, `canPrevious()`, `play()`, `pause()` and `isPlaying()` |
+| `controller`{lang="ts-type"} | `CarouselController`{lang="ts-type"}, with `setPage(page)`, `next()`, `previous()`, `getPage()`, `getPageCount()`, `canNext()`, `canPrevious()`, `play()`, `pause()`, `setPlaying(playing)`, `isPlaying()`, `getProgress()` and `subscribe(listener)` |
 
 ## Theme
 
