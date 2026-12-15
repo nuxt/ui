@@ -23,7 +23,7 @@ import Field from '../../../src/runtime/components/prose/Field.vue'
 import Icon from '../../../src/runtime/components/prose/Icon.vue'
 import Pre from '../../../src/runtime/components/prose/Pre.vue'
 import ProseCard from '../../../src/runtime/components/prose/Card.vue'
-import { isUnsafeLink } from '../../../src/runtime/utils'
+import { isAppComponent, isUnsafeComponent, isUnsafeLink } from '../../../src/runtime/utils'
 
 // What a bound prop like `:as='{"template":"..."}'` in markdown is parsed into
 const payload = () => ({ template: '<b>{{ 7 * 191 }}</b>' })
@@ -102,6 +102,27 @@ describe('unsafe components from markdown', () => {
     const App = defineComponent({ render: () => h(Theme, { props: { card: { as: payload() } } }, { default: () => h(Card) }) })
     const wrapper = await mountSuspended(App)
     expect(wrapper.html()).not.toContain('1337')
+  })
+
+  it('does not overflow on an endless `extends` chain', async () => {
+    let name: Record<string, unknown> = {}
+    for (let i = 0; i < 100000; i++) name = { extends: name }
+
+    expect(isUnsafeComponent(name)).toBe(true)
+    expect(isUnsafeComponent({ mixins: [name] })).toBe(true)
+    expect(isUnsafeComponent({ extends: { extends: { render: () => null } } })).toBe(false)
+
+    const wrapper = await mountSuspended(Icon, { props: { name: name as any } })
+    expect(wrapper.html()).toBe('<!--v-if-->')
+  })
+
+  it('does not overflow on an endless VNode `type` chain', () => {
+    let component: Record<string, unknown> = {}
+    for (let i = 0; i < 100000; i++) component = { __v_isVNode: true, type: component }
+
+    expect(isAppComponent(component)).toBe(false)
+    expect(isAppComponent(h(Button))).toBe(true)
+    expect(isAppComponent(h('div'))).toBe(false)
   })
 })
 

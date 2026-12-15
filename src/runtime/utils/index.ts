@@ -260,8 +260,10 @@ export function resolveBaseURL(path?: string, baseURL?: string): string | undefi
  * or a forged VNode, like one parsed from JSON in untrusted markdown (`:as='{"template":"..."}'`).
  * Components built by the app always carry a `render`, `ssrRender` or `setup` function.
  */
-export function isUnsafeComponent(value: unknown): boolean {
+export function isUnsafeComponent(value: unknown, depth = 0): boolean {
   if (!value || typeof value !== 'object') return false
+  // Nothing built by the app inherits this deep, and an endless chain would overflow the stack
+  if (depth > 8) return true
 
   const component = value as Record<string, any>
   if (typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function') return false
@@ -275,8 +277,8 @@ export function isUnsafeComponent(value: unknown): boolean {
   // Vue's full build also compiles an element-like `template` (`nodeType` + `innerHTML`)
   return typeof component.template === 'string'
     || (typeof component.template === 'object' && component.template !== null)
-    || isUnsafeComponent(component.extends)
-    || (Array.isArray(component.mixins) && component.mixins.some(isUnsafeComponent))
+    || isUnsafeComponent(component.extends, depth + 1)
+    || (Array.isArray(component.mixins) && component.mixins.some(mixin => isUnsafeComponent(mixin, depth + 1)))
 }
 
 /**
@@ -284,12 +286,13 @@ export function isUnsafeComponent(value: unknown): boolean {
  * a function, a component with a `render`, `ssrRender` or `setup` function, or a VNode of one.
  * Bindings in untrusted markdown only carry JSON, which never holds a function or a symbol.
  */
-export function isAppComponent(value: unknown): boolean {
+export function isAppComponent(value: unknown, vnode = false): boolean {
   if (typeof value === 'function') return true
   if (!value || typeof value !== 'object') return false
 
   const component = value as Record<string, any>
-  if (component.__v_isVNode) return typeof component.type === 'symbol' || isAppComponent(component.type)
+  // The `type` of a VNode is never a VNode itself, and an endless chain would overflow the stack
+  if (component.__v_isVNode) return !vnode && (typeof component.type === 'symbol' || isAppComponent(component.type, true))
 
   return typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function'
 }
