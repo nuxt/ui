@@ -499,7 +499,7 @@ props:
 
 ### With a search
 
-Combine a search field with a controlled Accordion: filter the items and set the value to the ones that match. Give each item a `value`, since the index of an item changes as the list is filtered.
+Combine a search field with a controlled Accordion: filter the items and set the value to the ones that match. Give each item a `value`, since the index of an item changes as the list is filtered. The `#default` and `#body` slots wrap the matches in a `mark`, and a `status` region that stays mounted tells screen readers when nothing matches.
 
 ::component-example
 ---
@@ -611,7 +611,7 @@ The Accordion renders its items from `items`. To arrange the DOM yourself, impor
 
 ```vue
 <script setup lang="ts">
-import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel, AccordionLabel, AccordionBody } from '@nuxt/ui/accordion'
+import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel, AccordionLabel, AccordionTrailingIcon, AccordionBody } from '@nuxt/ui/accordion'
 </script>
 
 <template>
@@ -620,6 +620,7 @@ import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionP
       <AccordionHeader>
         <AccordionTrigger>
           <AccordionLabel>Shipping</AccordionLabel>
+          <AccordionTrailingIcon name="i-lucide-chevron-down" />
         </AccordionTrigger>
       </AccordionHeader>
 
