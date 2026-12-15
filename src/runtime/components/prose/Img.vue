@@ -146,8 +146,8 @@ if (props.zoom) {
 
     <DialogBackdrop />
 
-    <!-- The image can't take focus, so focus stays where the press left it once the zoom closes. The press that closes it stops here, so a link around the image doesn't follow it -->
-    <DialogContent final-focus="none" @click.stop>
+    <!-- The image can't take focus, so focus stays where the press left it once the zoom closes. The zoom renders in place, so the press that closes it is cancelled here, or a link around the image would follow it -->
+    <DialogContent final-focus="none" @click.stop.prevent>
       <DialogClose :aria-label="t('dialog.close')">
         <component
           :is="ImageComponent"

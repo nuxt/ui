@@ -132,11 +132,13 @@ describe('ProseImg', () => {
     await nextTick()
     onLinkClick.mockClear()
 
-    ;(document.querySelector('[data-slot="dialog-close"]') as HTMLElement).click()
+    // The zoom renders inside the link, so the browser would follow it unless the press is cancelled
+    const followed = document.querySelector('[data-slot="dialog-close"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
     await nextTick()
     await nextTick()
 
     expect(document.querySelector('[role="dialog"]')).toBeNull()
+    expect(followed).toBe(false)
     expect(onLinkClick).not.toHaveBeenCalled()
 
     wrapper.unmount()
