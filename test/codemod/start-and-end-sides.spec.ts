@@ -515,16 +515,43 @@ const plain = useResizable('plain')
     expect(reports).toEqual([])
   })
 
-  it('leaves `ui` objects that aren\'t a theme and other `useResizable` alone', () => {
+  it('reports `ui` objects that aren\'t a theme and `useResizable` it can\'t tell apart, without editing them', () => {
     const source = `export const useUiStore = defineStore('ui', () => {
   const state = reactive({ ui: { header: { left: 'Menu', right: 'Account' }, page: { left: true } } })
   const panel = useResizable(el, { side: 'left' })
-  return { state, panel }
+  const other = useResizable(el, { side: 'top' })
+  return { state, panel, other }
 })
 `
     const { code, reports } = run(source, 'stores/ui.ts')
     expect(code).toBe(source)
-    expect(reports).toEqual([])
+    expect(reports.map(report => [report.line, report.message])).toEqual([
+      [2, 'If this sets UHeader slots, `left` and `right` are now `start` and `end`.'],
+      [2, 'If this sets UPage slots, `left` and `right` are now `start` and `end`.'],
+      [3, 'If this is Nuxt UI\'s `useResizable`, a `side` of `left` or `right` is now `start` or `end`.']
+    ])
+  })
+
+  it('leaves a project\'s own `useResizable` alone, and migrates Nuxt UI\'s with any key', () => {
+    const own = `import { useResizable } from '~/composables/resizable'
+const panel = useResizable(el, { side: 'left' })
+`
+    expect(run(own, 'a.ts')).toMatchObject({ code: own, reports: [] })
+    expect(run(`import { useResizable } from '@nuxt/ui/composables'
+const panel = useResizable(key, { side: 'left' })
+`, 'b.ts').code).toContain(`{ side: 'start' }`)
+  })
+
+  it('renames slots of a script `ui` object bound to a `<UTheme>`', () => {
+    const { code } = run(`<script setup lang="ts">
+const options = { ui: { header: { left: 'font-bold' } } }
+</script>
+
+<template>
+  <UTheme v-bind="options"><UHeader /></UTheme>
+</template>
+`)
+    expect(code).toContain(`{ ui: { header: { start: 'font-bold' } } }`)
   })
 
   it('refuses non-HTML templates', () => {

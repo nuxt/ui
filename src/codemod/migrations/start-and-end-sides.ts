@@ -374,6 +374,21 @@ function migrateJSX(ctx: Context, element: Node) {
   }
 }
 
+/** Where `useResizable` comes from: imported from Nuxt UI, the project's own (imported from elsewhere or declared here), or auto-imported. */
+function resizableSource(ctx: Context): 'nuxt-ui' | 'own' | undefined {
+  let source: 'nuxt-ui' | 'own' | undefined
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      if (node.type === 'ImportDeclaration' && node.specifiers.some((specifier: Node) => specifier.local.name === 'useResizable')) {
+        source = /^(?:@nuxt\/ui(?:\/|$)|#imports$)/.test(node.source.value) ? 'nuxt-ui' : 'own'
+      } else if ((node.type === 'FunctionDeclaration' && node.id?.name === 'useResizable') || (node.type === 'VariableDeclarator' && node.id.name === 'useResizable')) {
+        source = 'own'
+      }
+    })
+  }
+  return source
+}
+
 /** `h(USlideover, { side })`, `overlay.create(USlideover, { props: { side } })`, `useResizable(id, { side })` and JSX. */
 function migrateScript(ctx: Context, script: Node) {
   walk(script, (node) => {
@@ -384,8 +399,17 @@ function migrateScript(ctx: Context, script: Node) {
     const name = callee.type === 'Identifier' ? callee.name : callee.property?.name
 
     if (name === 'useResizable') {
-      // Nuxt UI's takes a string key first. Another `useResizable` is the project's own: leave it
-      if (!second || (first?.type !== 'StringLiteral' && first?.type !== 'TemplateLiteral')) return
+      // One imported from elsewhere or declared here is the project's own: leave it
+      const own = resizableSource(ctx)
+      if (!second || own === 'own') return
+      // Nuxt UI's takes a string key first. Auto-imported with another key, it may be the project's own
+      if (own !== 'nuxt-ui' && first?.type !== 'StringLiteral' && first?.type !== 'TemplateLiteral') {
+        const side = isObject(second) ? property(second, 'side') : undefined
+        if (!side || stringsIn(side).some(value => value in SIDE)) {
+          report(ctx, SECTION, node.start, 'If this is Nuxt UI\'s `useResizable`, a `side` of `left` or `right` is now `start` or `end`.')
+        }
+        return
+      }
       if (!isObject(second)) {
         report(ctx, SECTION, second.start, '`useResizable` options: a `side` of `left` or `right` is now `start` or `end`. Check what this expression holds.')
         return
@@ -432,11 +456,23 @@ export default {
     for (const script of ctx.scripts) {
       migrateScript(ctx, script)
     }
+    // A `ui` object in a script can feed `<UTheme v-bind>`, which takes slots directly
+    let usesTheme = false
+    if (ctx.template) {
+      walkElements(ctx.template, (element) => {
+        usesTheme ||= componentName(element.tag, ctx.prefix) === 'Theme'
+      })
+    }
     for (const ui of configObjects(ctx)) {
       // A `ui` object in a script is only a theme when its entries are: `{ header: { slots } }`.
       // A store or a locale named `ui` can hold `{ header: { left } }` too
       for (const [component, config] of byComponent(ui)) {
-        if (isThemeConfig(config)) mapTheme(ctx, component, config)
+        if (isThemeConfig(config) || (usesTheme && THEME_SLOTS.includes(component))) {
+          mapTheme(ctx, component, config)
+        } else if (THEME_SLOTS.includes(component) && ['left', 'right'].some(slot => property(config, slot))) {
+          // `{ ui: { header: { left } } }` bound to a `<UTheme>` in another file
+          report(ctx, SECTION, config.start, `If this sets ${ctx.prefix}${component} slots, \`left\` and \`right\` are now \`start\` and \`end\`.`)
+        }
       }
     }
     for (const { content, offset } of ctx.styles) {
