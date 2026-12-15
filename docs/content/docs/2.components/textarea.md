@@ -290,7 +290,13 @@ name: 'textarea-field-example'
 
 ### Control the value
 
-Use the `v-model` directive or the `model-value` prop to control the value. The `value-change` event receives the new text and its `details`, with the `reason` of the change. Call `details.cancel()` to keep the current text.
+Use the `v-model` directive or the `model-value` prop to control the value. The `value-change` event receives the new text and its `details`, with the `reason` of the change. Call `details.cancel()` to keep the current text. Here `maxlength` caps the text and a count shows what's left.
+
+::component-example
+---
+name: 'textarea-value-change-example'
+---
+::
 
 ### With a controller
 
@@ -308,6 +314,12 @@ Inside a [Form](/docs/components/form), a value set through the controller, by y
 ## Parts
 
 To arrange the DOM yourself, import the parts of the Textarea from `@nuxt/ui/textarea`. Each one comes with the classes of the Textarea theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/textarea) of the same name.
+
+::component-example
+---
+name: 'textarea-parts-example'
+---
+::
 
 | Part | Renders |
 | ---- | ---- |
