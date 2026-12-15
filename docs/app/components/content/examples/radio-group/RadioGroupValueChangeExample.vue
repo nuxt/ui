@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import type { RadioGroupEmits } from '@nuxt/ui'
+import type { ChangeDetails, RadioGroupValueChangeReason } from '@nuxt/ui'
 
 const plan = ref<string | null>('hobby')
 const toast = useToast()
 
-type ValueChange = RadioGroupEmits['valueChange']
-
-function onValueChange(next: ValueChange[0], details: ValueChange[1]) {
+function onValueChange(next: string | null, details: ChangeDetails<RadioGroupValueChangeReason>) {
   if (next === 'enterprise') {
     details.cancel()
 

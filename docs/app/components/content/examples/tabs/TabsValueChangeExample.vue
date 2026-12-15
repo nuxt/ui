@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TabsItem, TabsEmits } from '@nuxt/ui'
+import type { TabsItem, ChangeDetails, TabsValueChangeReason } from '@nuxt/ui'
 
 const items: TabsItem[] = [
   {
@@ -18,9 +18,7 @@ const active = ref<string | null>('draft')
 const saved = ref(false)
 const toast = useToast()
 
-type ValueChange = TabsEmits['valueChange']
-
-function onValueChange(value: ValueChange[0], details: ValueChange[1]) {
+function onValueChange(value: string | null, details: ChangeDetails<TabsValueChangeReason>) {
   if (value === 'preview' && !saved.value) {
     details.cancel()
 

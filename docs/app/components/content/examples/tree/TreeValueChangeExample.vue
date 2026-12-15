@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TreeItem, TreeEmits } from '@nuxt/ui'
+import type { TreeItem, ChangeDetails, TreeValueChangeReason } from '@nuxt/ui'
 
 const items: TreeItem[] = [
   {
@@ -17,9 +17,7 @@ const items: TreeItem[] = [
 const value = ref<string | null>('nuxt.config.ts')
 const toast = useToast()
 
-type ValueChange = TreeEmits['valueChange']
-
-function onValueChange(value: ValueChange[0], details: ValueChange[1]) {
+function onValueChange(value: string | null, details: ChangeDetails<TreeValueChangeReason>) {
   if (value === '.env') {
     details.cancel()
 

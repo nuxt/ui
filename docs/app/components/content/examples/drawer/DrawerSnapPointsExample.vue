@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { DrawerProps } from '@nuxt/ui'
+import type { SnapPoint } from '@nuxt/ui'
 
 const { inset = true } = defineProps<{
   inset?: boolean
 }>()
 
-const snapPoints: DrawerProps['snapPoints'] = ['20rem', 0.6, 1]
-const snapPoint = ref<DrawerProps['snapPoint']>('20rem')
+const snapPoints: SnapPoint[] = ['20rem', 0.6, 1]
+const snapPoint = ref<SnapPoint>('20rem')
 
 const places = [
   { name: 'Blue Bottle Coffee', category: 'Café', distance: '120 m', icon: 'i-lucide-coffee' },

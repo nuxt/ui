@@ -1,5 +1,7 @@
 <script setup lang="ts">
-function getValueLabel(value: number, { max, formatted }: { max: number, formatted: string }) {
+import type { MeterLabelDetails } from '@nuxt/ui'
+
+function getValueLabel(value: number, { max, formatted }: MeterLabelDetails) {
   return `${value} of ${max} requests, ${formatted}`
 }
 </script>

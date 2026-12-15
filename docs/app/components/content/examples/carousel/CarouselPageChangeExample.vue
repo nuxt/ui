@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CarouselEmits } from '@nuxt/ui'
+import type { ChangeDetails, CarouselPageChangeReason } from '@nuxt/ui'
 
 const items = [
   'https://picsum.photos/640/640?random=1',
@@ -11,11 +11,9 @@ const items = [
 ]
 
 const page = ref(1)
-const reason = ref<string>()
+const reason = ref<CarouselPageChangeReason>()
 
-type PageChange = CarouselEmits['pageChange']
-
-function onPageChange(_: PageChange[0], details: PageChange[1]) {
+function onPageChange(_: number, details: ChangeDetails<CarouselPageChangeReason>) {
   reason.value = details.reason
 }
 </script>

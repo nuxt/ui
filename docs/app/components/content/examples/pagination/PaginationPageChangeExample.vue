@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import type { PaginationEmits } from '@nuxt/ui'
+import type { ChangeDetails, PaginationPageChangeReason } from '@nuxt/ui'
 
 const page = ref(1)
 const saved = ref(false)
 const toast = useToast()
 
-type PageChange = PaginationEmits['pageChange']
-
-function onPageChange(page: PageChange[0], details: PageChange[1]) {
+function onPageChange(page: number, details: ChangeDetails<PaginationPageChangeReason>) {
   if (!saved.value) {
     details.cancel()
 

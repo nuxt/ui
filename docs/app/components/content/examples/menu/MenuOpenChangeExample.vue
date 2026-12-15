@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { MenuEmits } from '@nuxt/ui'
+import type { ChangeDetails, MenuOpenChangeReason } from '@nuxt/ui'
 
 const reason = ref('')
 
 // Escape is refused, every other way to close the menu goes through
-const onOpenChange: (...args: MenuEmits['openChange']) => void = (open, details) => {
+function onOpenChange(open: boolean, details: ChangeDetails<MenuOpenChangeReason>) {
   if (!open && details.reason === 'escape-key') {
     details.cancel()
   }

@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import type { SwitchEmits } from '@nuxt/ui'
+import type { ChangeDetails, SwitchCheckedChangeReason } from '@nuxt/ui'
 
 const backups = useTemplateRef('backups')
 const saving = ref(false)
 
-type CheckedChange = SwitchEmits['checkedChange']
-
-function onCheckedChange(checked: CheckedChange[0], details: CheckedChange[1]) {
+function onCheckedChange(checked: boolean, details: ChangeDetails<SwitchCheckedChangeReason>) {
   // The controller commits the saved state
   if (details.reason === 'imperative' && details.source !== 'agent') {
     return

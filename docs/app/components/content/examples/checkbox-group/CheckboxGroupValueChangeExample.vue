@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import type { CheckboxGroupEmits } from '@nuxt/ui'
+import type { ChangeDetails, CheckboxGroupValueChangeReason } from '@nuxt/ui'
 
 const value = ref(['email'])
 const toast = useToast()
 
-type ValueChange = CheckboxGroupEmits['valueChange']
-
-function onValueChange(next: ValueChange[0], details: ValueChange[1]) {
+function onValueChange(next: string[], details: ChangeDetails<CheckboxGroupValueChangeReason>) {
   if (!next.length) {
     details.cancel()
 

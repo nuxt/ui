@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { AvatarEmits } from '@nuxt/ui'
+import type { AvatarLoadingStatus } from '@nuxt/ui'
 
-const status = ref<AvatarEmits['loadingStatusChange'][0]>('idle')
+const status = ref<AvatarLoadingStatus>('idle')
 </script>
 
 <template>

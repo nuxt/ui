@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DrawerProps } from '@nuxt/ui'
+import type { SnapPoint } from '@nuxt/ui'
 import { defineAsyncComponent } from 'vue'
 import theme from '#build/ui/drawer'
 
@@ -15,7 +15,7 @@ const side = ref<typeof sides[number]>('bottom')
 const size = ref<typeof sizes[number]>('md')
 
 const snapPoints = [0.4, 0.75, 1]
-const snapPoint = ref<DrawerProps['snapPoint']>(0.4)
+const snapPoint = ref<SnapPoint>(0.4)
 
 const fruit = ref('Apple')
 const clicks = ref(0)

@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import type { CheckboxEmits } from '@nuxt/ui'
+import type { ChangeDetails, CheckboxCheckedChangeReason, CheckedState } from '@nuxt/ui'
 
 const subscribed = ref(true)
 const toast = useToast()
 
-type CheckedChange = CheckboxEmits['checkedChange']
-
-function onCheckedChange(checked: CheckedChange[0], details: CheckedChange[1]) {
+function onCheckedChange(checked: CheckedState, details: ChangeDetails<CheckboxCheckedChangeReason>) {
   if (!checked) {
     details.cancel()
 
