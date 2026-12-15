@@ -110,8 +110,9 @@ useRatingParts(ui, () => props.ui)
 
 const starIcon = computed(() => props.icon ?? appConfig.ui.icons.star)
 
+// A read-only Rating is one image of the score, so it reads "Rated", not "Rate"
 function getValueLabel(value: number, max: number) {
-  return props.getValueLabel?.(value, max) ?? t('rating.rate', { value, length: max })
+  return props.getValueLabel?.(value, max) ?? t(props.readOnly ? 'rating.rated' : 'rating.rate', { value, length: max })
 }
 
 function onValueChange(value: number | null, details: ChangeDetails<RatingValueChangeReason>) {

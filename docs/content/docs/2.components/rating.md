@@ -221,7 +221,7 @@ props:
 
 ### Read-only
 
-Use the `read-only` prop to show a score that can't change, like an average. Any score shows, like 4.2, which fills a fifth of the last star. Unlike `disabled`, it keeps its normal look. The Rating becomes one image for screen readers, named by `get-value-label`.
+Use the `read-only` prop to show a score that can't change, like an average. Any score shows, like 4.2, which fills a fifth of the last star. Unlike `disabled`, it keeps its normal look. The Rating becomes one image for screen readers, named `Rated 4.2 out of 5` by default or by `get-value-label`.
 
 ::component-code
 ---

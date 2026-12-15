@@ -64,7 +64,7 @@ describe('Rating', () => {
 
     const root = wrapper.get('[data-slot="rating"]')
     expect(root.attributes('role')).toBe('img')
-    expect(root.attributes('aria-label')).toBe('Rate 4.2 out of 5')
+    expect(root.attributes('aria-label')).toBe('Rated 4.2 out of 5')
     expect(wrapper.findAll('[data-slot="rating-item"]')[4]!.attributes('style')).toContain('--rating-fill: 0.2')
   })
 
