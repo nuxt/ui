@@ -7,7 +7,7 @@ import { defineTheme } from '../utils/theme'
 // The content and its items look like the ones of an Autocomplete.
 export default defineTheme({
   slots: {
-    root: 'relative inline-flex items-start rounded-md cursor-text has-[>textarea:disabled]:cursor-not-allowed has-[>textarea:disabled]:opacity-(--ui-disabled-opacity) transition-colors',
+    root: 'relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors',
     // The resize handle stops at one line of text
     input: 'w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed',
     // As tall as a one-line input and centered on its first line, like a Textarea's
@@ -100,12 +100,12 @@ export default defineTheme({
         empty: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)'
       }
     },
-    // The textarea takes the focus
+    // The input takes the focus, a textarea or what `as` renders
     variant: {
-      outline: { root: 'bg-default ring ring-inset ring-strong outline-accent-focus has-[>textarea:focus-visible]:outline-(length:--ui-focus-width) has-[>textarea:focus-visible]:ring-accent' },
-      soft: { root: 'bg-tint hover:bg-soft has-[>textarea:focus]:bg-soft has-[>textarea:disabled]:bg-tint outline-accent-focus has-[>textarea:focus-visible]:outline-(length:--ui-focus-width)' },
-      subtle: { root: 'bg-soft ring ring-inset ring-strong outline-accent-focus has-[>textarea:focus-visible]:outline-(length:--ui-focus-width) has-[>textarea:focus-visible]:ring-accent' },
-      ghost: { root: 'bg-transparent hover:bg-soft has-[>textarea:focus]:bg-soft has-[>textarea:disabled]:bg-transparent dark:has-[>textarea:disabled]:bg-transparent outline-accent-focus has-[>textarea:focus-visible]:outline-(length:--ui-focus-width)' },
+      outline: { root: 'bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent' },
+      soft: { root: 'bg-tint hover:bg-soft has-[>[data-slot=trigger-menu-input]:focus]:bg-soft has-[>[data-slot=trigger-menu-input]:disabled]:bg-tint outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width)' },
+      subtle: { root: 'bg-soft ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent' },
+      ghost: { root: 'bg-transparent hover:bg-soft has-[>[data-slot=trigger-menu-input]:focus]:bg-soft has-[>[data-slot=trigger-menu-input]:disabled]:bg-transparent dark:has-[>[data-slot=trigger-menu-input]:disabled]:bg-transparent outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width)' },
       none: { root: 'bg-transparent' }
     },
     color: colorVariant({ root: '' }),
