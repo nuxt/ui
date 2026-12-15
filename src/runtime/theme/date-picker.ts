@@ -20,6 +20,8 @@ export default defineTheme({
     trailingIcon: 'shrink-0 text-faint me-(--ui-control-gap)',
     trigger: '',
     clear: '',
+    // The format of the locale, in the box where the parts place it, after the inputs
+    hint: 'shrink-0 pe-(--ui-control-px) text-muted tabular-nums',
     content: 'flex items-start gap-2 p-2 bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:flex-col data-[presentation=sheet]:items-center data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none',
     presets: 'flex flex-col gap-1 self-stretch pe-2 border-e border-default',
     preset: 'justify-start',

@@ -355,7 +355,7 @@ name: 'date-picker-parts-example'
 | `DatePickerTrigger`{lang="ts-type"}, `DatePickerClear`{lang="ts-type"} | A [Button](/docs/components/button) that opens the calendar, or clears the value. |
 | `DatePickerContent`{lang="ts-type"} | The popup, a `div` with the `dialog` role. Renders a calendar when empty. |
 | `DatePickerPreset`{lang="ts-type"} | A [Button](/docs/components/button) that picks its `value`. |
-| `DatePickerHint`{lang="ts-type"} | A `span` with the format of the locale, which describes the input. |
+| `DatePickerHint`{lang="ts-type"} | A `span` with the format of the locale, which describes the input, in muted text inside the box. |
 | `DatePickerLeading`{lang="ts-type"}, `DatePickerTrailing`{lang="ts-type"}, `DatePickerPresets`{lang="ts-type"} | The `span` elements at the start and the end of the box, and the `div` of the presets. |
 
 ## API
