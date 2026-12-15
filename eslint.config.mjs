@@ -318,6 +318,9 @@ const themeClassMatchers = [
  * (before any `v-bind` spread, so a caller's `data-slot` still wins). A tag
  * whose `:class` picks between two slots, and a `:data-slot` expression, are
  * reported rather than guessed: their value is written by hand.
+ *
+ * A tag a UI SDK part renders through its `#render` slot, spreading the props
+ * it hands over, takes the part's `data-slot` from them: it needs none of ours.
  */
 const SLOT_CALL = /\bui(?:\.value)?\.(\w+)\(/g
 
@@ -359,6 +362,12 @@ const dataSlotNamespace = {
     const attribute = (element, name) => element.startTag.attributes.find(attr => !attr.directive && attr.key.name === name)
     const directive = (element, name) => element.startTag.attributes.find(attr => attr.directive && attr.key.name.name === 'bind' && attr.key.argument?.name === name)
     const spread = element => element.startTag.attributes.find(attr => attr.directive && attr.key.name.name === 'bind' && !attr.key.argument)
+    // `<Part><template #render="{ props }"><ULinkBase v-bind="props" /></template></Part>`
+    const rendersPart = element => !!spread(element)
+      && element.parent?.type === 'VElement'
+      && element.parent.rawName === 'template'
+      && element.parent.startTag.attributes.some(attr => attr.directive && attr.key.name.name === 'slot' && attr.key.argument?.name === 'render')
+      && parts.has(element.parent.parent?.rawName)
 
     return parserServices.defineTemplateBodyVisitor(
       {
@@ -456,7 +465,7 @@ const dataSlotNamespace = {
               context.report({ node: element.startTag, messageId: 'ambiguous', data: { slots: slots.join(' / ') } })
               continue
             }
-            if (!slot || parts.has(element.rawName)) {
+            if (!slot || parts.has(element.rawName) || rendersPart(element)) {
               continue
             }
 

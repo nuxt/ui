@@ -152,6 +152,17 @@ describe('NavigationMenu', () => {
       expect(wrapper.find('[data-slot="navigation-menu-link"]').element.tagName).toBe('SPAN')
     })
 
+    it('names the links of a panel after UI SDK\'s link part, with the classes of `childLink`', async () => {
+      const wrapper = await mountSuspended(NavigationMenu, { props: { ...props, content: { keepMounted: true }, ui: { childLink: 'child-link-class' } } })
+      const links = wrapper.findAll('[data-slot="navigation-menu-content"] a')
+
+      expect(links.length).toBeGreaterThan(0)
+      for (const link of links) {
+        expect(link.attributes('data-slot')).toBe('navigation-menu-link')
+        expect(link.classes()).toContain('child-link-class')
+      }
+    })
+
     it('renders groups and separators', async () => {
       const wrapper = await mountSuspended(NavigationMenu, { props })
 

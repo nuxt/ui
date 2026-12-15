@@ -411,7 +411,7 @@ defineExpose({
             <ULink v-else v-slot="{ active: childActive, ...linkProps }" v-bind="pickLinkProps(child as Omit<NavigationMenuLinkItem, 'type'>)" custom>
               <Link :current="childActive || child.active" :close-on-select="child.closeOnSelect">
                 <template #render="{ props: partProps }">
-                  <ULinkBase data-slot="navigation-menu-child-link" v-bind="mergeProps(linkProps, partProps, { onClick: (event: Event) => onLinkClick(child, event) })" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, child.ui?.childLink, child.class], active: childActive || child.active })">
+                  <ULinkBase v-bind="mergeProps(linkProps, partProps, { onClick: (event: Event) => onLinkClick(child, event) })" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, child.ui?.childLink, child.class], active: childActive || child.active })">
                     <LinkIcon v-if="child.icon" :mirror="child.mirror" :class="ui.childLinkIcon({ class: [props.ui?.childLinkIcon, item.ui?.childLinkIcon, child.ui?.childLinkIcon], active: childActive || child.active })">
                       <template #render="{ props: iconProps }">
                         <UIcon :name="child.icon" v-bind="iconProps" />
