@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { h } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import Callout from '../../../src/runtime/components/prose/Callout.vue'
@@ -27,5 +28,15 @@ describe('Callout', () => {
     })
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
+  })
+
+  it('keeps the first paragraph inline after its icons', async () => {
+    const wrapper = await mountSuspended(Callout, {
+      props: { icon: 'i-lucide-info', to: 'https://github.com/benjamincanac' },
+      slots: { default: () => h('p', 'text') }
+    })
+    const [icon, externalIcon] = wrapper.findAll('[data-slot$="icon"]').map(el => el.attributes('data-slot'))
+    expect(wrapper.classes()).toContain(`[&>[data-slot=${icon}]+p]:inline`)
+    expect(wrapper.classes()).toContain(`[&>[data-slot=${icon}]+[data-slot=${externalIcon}]+p]:inline`)
   })
 })
