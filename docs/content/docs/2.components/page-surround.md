@@ -27,7 +27,7 @@ props:
 
 ### Prev / Next
 
-Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon).
+Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon). They flip in right-to-left text, the `icon` of a link doesn't.
 
 ::component-code{prefix="content"}
 ---

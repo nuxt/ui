@@ -33,6 +33,7 @@ export interface BreadcrumbProps<T extends BreadcrumbItem = BreadcrumbItem> {
   items?: T[]
   /**
    * The icon to use as a separator.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronRight
    * @IconifyIcon
    */
@@ -78,12 +79,12 @@ const slots = defineSlots<BreadcrumbSlots<T>>()
 
 const props = useComponentProps<BreadcrumbProps<T>>('breadcrumb', _props, theme)
 
-const { dir, t } = useLocale()
+const { t } = useLocale()
 const appConfig = useThemeConfig() as Breadcrumb['AppConfig']
 const overrides = useComponentOverrides((ui: Breadcrumb['AppConfig']['ui']) => ui.breadcrumb)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const separatorIcon = computed(() => props.separatorIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight))
+const separatorIcon = computed(() => props.separatorIcon || appConfig.ui.icons.chevronRight)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({

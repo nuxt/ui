@@ -7,15 +7,15 @@ import { useLocale } from '../composables/useLocale'
 import { styledParts } from '../utils/parts'
 import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
-// A step: a neutral outline button with its arrow, named for screen readers unless it has content
+// A step: a neutral outline button with its arrow, named for screen readers unless it has content.
+// The arrow points the LTR way and the theme mirrors it in right-to-left text.
 function stepDefaults(step: 'previous' | 'next'): ButtonDefaults {
   return (slots, attrs) => {
-    const { dir, t } = useLocale()
+    const { t } = useLocale()
     const appConfig = useThemeConfig()
 
     return () => {
-      const start = (dir.value === 'rtl') === (step === 'next')
-      const icon = start ? appConfig.ui.icons.arrowLeft : appConfig.ui.icons.arrowRight
+      const icon = step === 'previous' ? appConfig.ui.icons.arrowLeft : appConfig.ui.icons.arrowRight
 
       return { color: 'neutral', variant: 'outline', ...(slots.default || attrs.label ? {} : { 'icon': icon, 'aria-label': t(`carousel.${step === 'previous' ? 'prev' : 'next'}`) }) }
     }

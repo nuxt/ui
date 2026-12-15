@@ -22,19 +22,19 @@ const linkDefaults: ButtonDefaults = (slots) => {
   })
 }
 
-// A step: an outline button with its icon, named for screen readers unless it has content
+// A step: an outline button with its icon, named for screen readers unless it has content.
+// The icon points the LTR way and the theme mirrors it in right-to-left text.
 function stepDefaults(step: 'first' | 'previous' | 'next' | 'last'): ButtonDefaults {
   return (slots, attrs) => {
-    const { dir, t } = useLocale()
+    const { t } = useLocale()
     const appConfig = useThemeConfig()
 
     return () => {
-      const rtl = dir.value === 'rtl'
       const icon = {
-        first: rtl ? appConfig.ui.icons.chevronDoubleRight : appConfig.ui.icons.chevronDoubleLeft,
-        previous: rtl ? appConfig.ui.icons.chevronRight : appConfig.ui.icons.chevronLeft,
-        next: rtl ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight,
-        last: rtl ? appConfig.ui.icons.chevronDoubleLeft : appConfig.ui.icons.chevronDoubleRight
+        first: appConfig.ui.icons.chevronDoubleLeft,
+        previous: appConfig.ui.icons.chevronLeft,
+        next: appConfig.ui.icons.chevronRight,
+        last: appConfig.ui.icons.chevronDoubleRight
       }[step]
 
       return { color: 'neutral', variant: 'outline', ...(slots.default || attrs.label ? {} : { 'icon': icon, 'aria-label': t(`pagination.${step === 'previous' ? 'prev' : step}`) }) }

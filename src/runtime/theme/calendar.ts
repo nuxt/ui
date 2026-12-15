@@ -7,11 +7,12 @@ export default defineTheme({
     // Ours: the row of Previous, the heading and Next
     header: 'flex items-center gap-1',
     heading: 'flex-1 min-w-0 truncate text-center font-medium',
-    previous: '',
-    next: '',
+    // The chevrons of the steps point the LTR way, mirrored in right-to-left text
+    previous: 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
+    next: 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
     // Ours: buttons that turn a year
-    prevYear: '',
-    nextYear: '',
+    prevYear: 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
+    nextYear: 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
     // Ours: holds the month and the year selects in place of the heading
     selects: 'flex-1 flex items-center justify-center gap-1',
     monthSelect: 'field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors',

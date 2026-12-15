@@ -17,24 +17,28 @@ export type { PaginationLinkState, PaginationStepState }
 export interface PaginationProps extends Omit<PaginationOptions, 'onPageChange'> {
   /**
    * The icon to use for the first page control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronDoubleLeft
    * @IconifyIcon
    */
   firstIcon?: IconProps['name']
   /**
    * The icon to use for the previous page control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronLeft
    * @IconifyIcon
    */
   prevIcon?: IconProps['name']
   /**
    * The icon to use for the next page control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronRight
    * @IconifyIcon
    */
   nextIcon?: IconProps['name']
   /**
    * The icon to use for the last page control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronDoubleRight
    * @IconifyIcon
    */
@@ -117,7 +121,7 @@ const slots = defineSlots<PaginationSlots>()
 
 const props = useComponentProps('pagination', _props, theme)
 
-const { dir, t } = useLocale()
+const { t } = useLocale()
 const appConfig = useThemeConfig() as Pagination['AppConfig']
 const overrides = useComponentOverrides((ui: Pagination['AppConfig']['ui']) => ui.pagination)
 const buttonOverrides = useComponentOverrides((ui: Pagination['AppConfig']['ui']) => ui.button)
@@ -129,13 +133,11 @@ const controller = props.controller ?? createPaginationController()
 
 type Step = 'first' | 'previous' | 'next' | 'last'
 
-const rtl = computed(() => dir.value === 'rtl')
-
 const steps = computed<Record<Step, { part: Component, icon: string, label: string }>>(() => ({
-  first: { part: PaginationFirst, icon: props.firstIcon || (rtl.value ? appConfig.ui.icons.chevronDoubleRight : appConfig.ui.icons.chevronDoubleLeft), label: t('pagination.first') },
-  previous: { part: PaginationPrevious, icon: props.prevIcon || (rtl.value ? appConfig.ui.icons.chevronRight : appConfig.ui.icons.chevronLeft), label: t('pagination.prev') },
-  next: { part: PaginationNext, icon: props.nextIcon || (rtl.value ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight), label: t('pagination.next') },
-  last: { part: PaginationLast, icon: props.lastIcon || (rtl.value ? appConfig.ui.icons.chevronDoubleLeft : appConfig.ui.icons.chevronDoubleRight), label: t('pagination.last') }
+  first: { part: PaginationFirst, icon: props.firstIcon || appConfig.ui.icons.chevronDoubleLeft, label: t('pagination.first') },
+  previous: { part: PaginationPrevious, icon: props.prevIcon || appConfig.ui.icons.chevronLeft, label: t('pagination.prev') },
+  next: { part: PaginationNext, icon: props.nextIcon || appConfig.ui.icons.chevronRight, label: t('pagination.next') },
+  last: { part: PaginationLast, icon: props.lastIcon || appConfig.ui.icons.chevronDoubleRight, label: t('pagination.last') }
 }))
 
 // A slot that renders text only gets the part's own element around it

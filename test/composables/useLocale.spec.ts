@@ -6,6 +6,7 @@ import { localeContextInjectionKey, provideLocale, useLocale } from '../../src/r
 import UToaster from '../../src/runtime/components/Toaster.vue'
 import UBreadcrumb from '../../src/runtime/components/Breadcrumb.vue'
 import UButton from '../../src/runtime/components/Button.vue'
+import { UIcon } from '#components'
 import UCalendar from '../../src/runtime/components/Calendar.vue'
 import UCarousel from '../../src/runtime/components/Carousel.vue'
 import UCommand from '../../src/runtime/components/Command.vue'
@@ -107,19 +108,61 @@ describe('useLocale', () => {
     expect(await mountDir({ dir: 'ltr', toaster: null }, ar)).toBe('rtl')
   })
 
-  it('flips Pagination icons with the App dir prop and no locale', async () => {
-    const wrapper = await mountSuspended(defineComponent({
-      render: () => h(UApp, { dir: 'rtl' }, () => h(UPagination, { total: 100, page: 5 }))
-    }))
-    teardowns.push(() => wrapper.unmount())
+  // The step icons point the LTR way and the theme mirrors them from the DOM direction,
+  // so a `dir="rtl"` subtree under an LTR locale gets them right too
+  const mirror = 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100'
 
-    const labels = en.messages.pagination
-    const icon = (control: 'first' | 'prev' | 'next' | 'last') => wrapper.findAllComponents(UButton).find(b => b.attributes('aria-label') === labels[control])?.props('icon')
+  it('keeps the LTR Pagination icons in RTL and mirrors them in CSS', async () => {
+    const wrapper = await mountInApp({ locale: ar }, () => h(UPagination, { total: 100, page: 5 }))
 
-    expect(icon('first')).toBe('i-lucide-chevrons-right')
-    expect(icon('prev')).toBe('i-lucide-chevron-right')
-    expect(icon('next')).toBe('i-lucide-chevron-left')
-    expect(icon('last')).toBe('i-lucide-chevrons-left')
+    const icon = (step: 'first' | 'previous' | 'next' | 'last') => wrapper.findAllComponents(UButton).find(button => button.attributes('data-slot') === `pagination-${step}`)!
+
+    expect(icon('first').props('icon')).toBe('i-lucide-chevrons-left')
+    expect(icon('previous').props('icon')).toBe('i-lucide-chevron-left')
+    expect(icon('next').props('icon')).toBe('i-lucide-chevron-right')
+    expect(icon('last').props('icon')).toBe('i-lucide-chevrons-right')
+    for (const step of ['first', 'previous', 'next', 'last'] as const) {
+      expect(icon(step).classes(), step).toContain(mirror)
+    }
+  })
+
+  it('keeps the LTR Breadcrumb separator in RTL and mirrors it in CSS', async () => {
+    const wrapper = await mountInApp({ locale: ar }, () => h(UBreadcrumb, { items: [{ label: 'Home' }, { label: 'Docs' }] }))
+    const separator = wrapper.findAllComponents(UIcon).find(icon => icon.attributes('data-slot') === 'breadcrumb-separator-icon')!
+
+    expect(separator.props('name')).toBe('i-lucide-chevron-right')
+    expect(separator.classes()).toContain('rtl:-scale-x-100')
+  })
+
+  it('keeps the LTR Calendar icons in RTL and mirrors them in CSS', async () => {
+    const wrapper = await mountInApp({ locale: ar }, () => h(UCalendar, { yearControls: true }))
+
+    const button = (slot: string) => wrapper.findAllComponents(UButton).find(button => button.attributes('data-slot') === `calendar-${slot}`)!
+
+    expect(button('prev-year').props('icon')).toBe('i-lucide-chevrons-left')
+    expect(button('previous').props('icon')).toBe('i-lucide-chevron-left')
+    expect(button('next').props('icon')).toBe('i-lucide-chevron-right')
+    expect(button('next-year').props('icon')).toBe('i-lucide-chevrons-right')
+    for (const slot of ['prev-year', 'previous', 'next', 'next-year']) {
+      expect(button(slot).classes(), slot).toContain(mirror)
+    }
+  })
+
+  it('keeps the LTR Carousel arrows in RTL and mirrors them in CSS when horizontal', async () => {
+    const render = (orientation: 'horizontal' | 'vertical') => () => h(UCarousel, { items: [1, 2], arrows: true, orientation }, { default: ({ item }: { item: number }) => h('span', item) })
+    const horizontal = await mountInApp({ locale: ar }, render('horizontal'))
+    const vertical = await mountInApp({ locale: ar }, render('vertical'))
+
+    const button = (wrapper: typeof horizontal, step: 'previous' | 'next') => wrapper.findAllComponents(UButton).find(button => button.attributes('data-slot') === `carousel-${step}`)!
+
+    expect(button(horizontal, 'previous').props('icon')).toBe('i-lucide-arrow-left')
+    expect(button(horizontal, 'next').props('icon')).toBe('i-lucide-arrow-right')
+    expect(button(horizontal, 'previous').classes()).toContain(mirror)
+    expect(button(horizontal, 'next').classes()).toContain(mirror)
+    // A vertical carousel turns the LTR arrows a quarter, whatever the direction
+    expect(button(vertical, 'previous').props('icon')).toBe('i-lucide-arrow-left')
+    expect(button(vertical, 'previous').classes()).not.toContain(mirror)
+    expect(button(vertical, 'previous').classes()).not.toContain('rtl:-rotate-90')
   })
 
   it('labels Pagination controls and pages in the App locale', async () => {

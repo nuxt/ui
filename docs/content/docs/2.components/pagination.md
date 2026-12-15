@@ -139,7 +139,7 @@ props:
 
 ### Show Controls
 
-Use the `show-controls` prop to show the first, previous, next and last buttons. Defaults to `true`.
+Use the `show-controls` prop to show the first, previous, next and last buttons. Defaults to `true`. Their icons, `first-icon`, `prev-icon`, `next-icon` and `last-icon`, flip in right-to-left text.
 
 ::component-code
 ---

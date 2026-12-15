@@ -139,7 +139,7 @@ props:
 ---
 ::
 
-Use the `prev-month` and `next-month` props to override the month buttons.
+Use the `prev-month` and `next-month` props to override the month buttons. Their icons, `prev-month-icon` and `next-month-icon` like `prev-year-icon` and `next-year-icon`, flip in right-to-left text.
 
 ::component-code
 ---

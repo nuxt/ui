@@ -37,6 +37,7 @@ export interface CalendarProps<M extends CalendarMode = 'single'> extends Omit<C
   showOutsideDays?: boolean
   /**
    * The icon to use for the next year control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronDoubleRight
    * @IconifyIcon
    */
@@ -48,6 +49,7 @@ export interface CalendarProps<M extends CalendarMode = 'single'> extends Omit<C
   nextYear?: Omit<ButtonProps, LinkPropsKeys>
   /**
    * The icon to use for the next month control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronRight
    * @IconifyIcon
    */
@@ -59,6 +61,7 @@ export interface CalendarProps<M extends CalendarMode = 'single'> extends Omit<C
   nextMonth?: Omit<ButtonProps, LinkPropsKeys>
   /**
    * The icon to use for the previous year control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronDoubleLeft
    * @IconifyIcon
    */
@@ -70,6 +73,7 @@ export interface CalendarProps<M extends CalendarMode = 'single'> extends Omit<C
   prevYear?: Omit<ButtonProps, LinkPropsKeys>
   /**
    * The icon to use for the previous month control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronLeft
    * @IconifyIcon
    */
@@ -172,7 +176,7 @@ const slots = defineSlots<CalendarSlots>()
 
 const props = useComponentProps<CalendarProps<M>>('calendar', _props, theme)
 
-const { dir, t, code } = useLocale()
+const { t, code } = useLocale()
 const appConfig = useThemeConfig() as Calendar['AppConfig']
 const overrides = useComponentOverrides((ui: Calendar['AppConfig']['ui']) => ui.calendar)
 
@@ -191,16 +195,14 @@ function stateOf(scope?: { state: { month: string, disabled: boolean } }) {
   return picker ? { month: picker.month() ?? '', disabled: picker.disabled() } : scope!.state
 }
 
-const rtl = computed(() => dir.value === 'rtl')
-
 // eslint-disable-next-line vue/no-dupe-keys
-const nextYearIcon = computed(() => props.nextYearIcon || (rtl.value ? appConfig.ui.icons.chevronDoubleLeft : appConfig.ui.icons.chevronDoubleRight))
+const nextYearIcon = computed(() => props.nextYearIcon || appConfig.ui.icons.chevronDoubleRight)
 // eslint-disable-next-line vue/no-dupe-keys
-const nextMonthIcon = computed(() => props.nextMonthIcon || (rtl.value ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight))
+const nextMonthIcon = computed(() => props.nextMonthIcon || appConfig.ui.icons.chevronRight)
 // eslint-disable-next-line vue/no-dupe-keys
-const prevYearIcon = computed(() => props.prevYearIcon || (rtl.value ? appConfig.ui.icons.chevronDoubleRight : appConfig.ui.icons.chevronDoubleLeft))
+const prevYearIcon = computed(() => props.prevYearIcon || appConfig.ui.icons.chevronDoubleLeft)
 // eslint-disable-next-line vue/no-dupe-keys
-const prevMonthIcon = computed(() => props.prevMonthIcon || (rtl.value ? appConfig.ui.icons.chevronRight : appConfig.ui.icons.chevronLeft))
+const prevMonthIcon = computed(() => props.prevMonthIcon || appConfig.ui.icons.chevronLeft)
 
 const selects = computed(() => !!props.monthSelect || !!props.yearSelect)
 

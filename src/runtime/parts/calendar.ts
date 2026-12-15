@@ -7,17 +7,15 @@ import { useLocale } from '../composables/useLocale'
 import { styledParts } from '../utils/parts'
 import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
-// A step: a neutral ghost button of the calendar's size with its chevron, named for screen readers unless it has content
+// A step: a neutral ghost button of the calendar's size with its chevron, named for screen readers unless it has content.
+// The chevron points the LTR way and the theme mirrors it in right-to-left text.
 function stepDefaults(step: 'previous' | 'next'): ButtonDefaults {
   return (slots, attrs, variants) => {
-    const { dir, t } = useLocale()
+    const { t } = useLocale()
     const appConfig = useThemeConfig()
 
     return () => {
-      const rtl = dir.value === 'rtl'
-      const icon = step === 'previous'
-        ? (rtl ? appConfig.ui.icons.chevronRight : appConfig.ui.icons.chevronLeft)
-        : (rtl ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight)
+      const icon = step === 'previous' ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight
 
       return { color: 'neutral', variant: 'ghost', size: variants().size, ...(slots.default || attrs.label ? {} : { 'icon': icon, 'aria-label': t(`calendar.${step === 'previous' ? 'prevMonth' : 'nextMonth'}`) }) }
     }

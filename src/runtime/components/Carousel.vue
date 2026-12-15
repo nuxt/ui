@@ -32,6 +32,7 @@ export interface CarouselProps<T extends CarouselItem = CarouselItem> extends Om
   prev?: Omit<ButtonProps, LinkPropsKeys>
   /**
    * The icon displayed in the prev button.
+   * It flips in right-to-left text, unless the carousel is vertical.
    * @defaultValue appConfig.ui.icons.arrowLeft
    * @IconifyIcon
    */
@@ -43,6 +44,7 @@ export interface CarouselProps<T extends CarouselItem = CarouselItem> extends Om
   next?: Omit<ButtonProps, LinkPropsKeys>
   /**
    * The icon displayed in the next button.
+   * It flips in right-to-left text, unless the carousel is vertical.
    * @defaultValue appConfig.ui.icons.arrowRight
    * @IconifyIcon
    */
@@ -105,7 +107,7 @@ const emits = defineEmits<CarouselEmits>()
 
 const props = useComponentProps<CarouselProps<T>>('carousel', _props, theme)
 
-const { dir, t } = useLocale()
+const { t } = useLocale()
 const appConfig = useThemeConfig() as Carousel['AppConfig']
 const overrides = useComponentOverrides((ui: Carousel['AppConfig']['ui']) => ui.carousel)
 
@@ -114,14 +116,10 @@ const rootProps = useForwardProps(props, ['page', 'defaultPage', 'playing', 'def
 // The caller's controller or our own, exposed to page it from a template ref
 const controller = props.controller ?? createCarouselController()
 
-const steps = computed(() => {
-  const rtl = dir.value === 'rtl'
-
-  return {
-    previous: { part: CarouselPrevious, icon: props.prevIcon || (rtl ? appConfig.ui.icons.arrowRight : appConfig.ui.icons.arrowLeft), label: t('carousel.prev'), button: props.prev },
-    next: { part: CarouselNext, icon: props.nextIcon || (rtl ? appConfig.ui.icons.arrowLeft : appConfig.ui.icons.arrowRight), label: t('carousel.next'), button: props.next }
-  }
-})
+const steps = computed(() => ({
+  previous: { part: CarouselPrevious, icon: props.prevIcon || appConfig.ui.icons.arrowLeft, label: t('carousel.prev'), button: props.prev },
+  next: { part: CarouselNext, icon: props.nextIcon || appConfig.ui.icons.arrowRight, label: t('carousel.next'), button: props.next }
+}))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({

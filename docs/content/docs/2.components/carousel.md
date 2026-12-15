@@ -100,7 +100,7 @@ class: 'p-8'
 
 ### Prev / Next Icons
 
-Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon). Defaults to `i-lucide-arrow-left` / `i-lucide-arrow-right`.
+Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon). Defaults to `i-lucide-arrow-left` / `i-lucide-arrow-right`. Give icons that point the left-to-right way: they flip in right-to-left text, except in a vertical carousel.
 
 ::component-example
 ---

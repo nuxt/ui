@@ -19,14 +19,16 @@ export default defineTheme({
       vertical: {
         viewport: '-mt-4',
         item: 'pt-4',
-        previous: 'top-4 sm:-top-12 left-1/2 -translate-x-1/2 rotate-90 rtl:-rotate-90',
-        next: 'bottom-4 sm:-bottom-12 left-1/2 -translate-x-1/2 rotate-90 rtl:-rotate-90'
+        // The LTR arrows turned a quarter, the same in right-to-left text
+        previous: 'top-4 sm:-top-12 left-1/2 -translate-x-1/2 rotate-90',
+        next: 'bottom-4 sm:-bottom-12 left-1/2 -translate-x-1/2 rotate-90'
       },
       horizontal: {
         viewport: '-ms-4',
         item: 'ps-4',
-        previous: 'inset-s-4 sm:-inset-s-12 top-1/2 -translate-y-1/2',
-        next: 'inset-e-4 sm:-inset-e-12 top-1/2 -translate-y-1/2'
+        // The arrows point the LTR way, mirrored in right-to-left text
+        previous: 'inset-s-4 sm:-inset-s-12 top-1/2 -translate-y-1/2 rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
+        next: 'inset-e-4 sm:-inset-e-12 top-1/2 -translate-y-1/2 rtl:*:data-[slot=button-leading-icon]:-scale-x-100'
       }
     },
     // The viewport follows the tallest slide of the page, which UI SDK measures. Slides keep their own height with `items-start`.
