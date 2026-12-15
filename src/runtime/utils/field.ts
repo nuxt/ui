@@ -34,7 +34,7 @@ export function isFieldClick(event: MouseEvent): boolean {
  * the control holds its own value from `default-value`.
  * @internal
  */
-export function useModelValue<T, E>(value: () => T | null | undefined, empty: () => E): ComputedRef<T | E | null | undefined> {
+export function useModelValue<T, E>(value: () => T | null | undefined, empty: () => E): ComputedRef<T | E | undefined> {
   const instance = getCurrentInstance()
 
   return computed(() => {
@@ -42,6 +42,6 @@ export function useModelValue<T, E>(value: () => T | null | undefined, empty: ()
     const vnodeProps = instance?.vnode.props
     const bound = !!vnodeProps && ('modelValue' in vnodeProps || 'model-value' in vnodeProps)
 
-    return bound ? (current ?? empty()) : current
+    return bound ? (current ?? empty()) : (current ?? undefined)
   })
 }
