@@ -894,6 +894,16 @@ props:
 ---
 ::
 
+### Container
+
+The panels render in place and show in the browser's top layer, so no ancestor clips or covers them. Set the `container` prop to render the viewport, or each content without one, into another element, like a shadow root or an iframe.
+
+```vue
+<template>
+  <UNavigationMenu :items="items" :container="shadowRoot" />
+</template>
+```
+
 ## Examples
 
 ### Control the open item
@@ -1174,6 +1184,8 @@ The `value-change` event receives the open item's value, or `null`, and its `det
 | `link-press`{lang="ts-type"} | A link was pressed and closes the menu. |
 | `outside-press`{lang="ts-type"} | A press outside the menu. |
 | `escape-key`{lang="ts-type"} | The Escape key. |
+| `close-press`{lang="ts-type"} | A close part was pressed. |
+| `parent-close`{lang="ts-type"} | The panel a nested menu sits in closed. |
 | `focus-out`{lang="ts-type"} | The focus left the menu. |
 | `find-in-page`{lang="ts-type"} | The browser's find in page matched a link in a closed panel. |
 | `imperative`{lang="ts-type"} | The controller. |
