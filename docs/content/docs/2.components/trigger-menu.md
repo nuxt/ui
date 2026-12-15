@@ -461,7 +461,7 @@ name: 'trigger-menu-slots-example'
 
 ### With content top and bottom
 
-Use the `#content-top` and `#content-bottom` slots to add content above and below the suggestions, like a heading or a hint.
+Use the `#content-top` and `#content-bottom` slots to add content above and below the suggestions, like a heading or a hint. They get the `trigger` of the match, the `query` after it, the `argument` being typed and the `status` of the items.
 
 ::component-example
 ---

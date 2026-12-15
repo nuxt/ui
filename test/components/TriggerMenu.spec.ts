@@ -130,6 +130,16 @@ describe('TriggerMenu', () => {
       expect(options()).toEqual([])
     })
 
+    test('content-top and content-bottom slots get the trigger and the query', async () => {
+      const { wrapper } = await mountOpen({ slots: {
+        'content-top': ({ trigger, query, argument }: any) => h('p', { id: 'top' }, `${trigger}:${query}:${argument}`),
+        'content-bottom': ({ trigger, status }: any) => h('p', { id: 'bottom' }, `${trigger}:${status}`)
+      } })
+      await type(wrapper, 'be')
+      await vi.waitFor(() => expect(document.querySelector('#top')?.textContent).toBe('@:be:null'))
+      expect(document.querySelector('#bottom')?.textContent).toBe('@:idle')
+    })
+
     test('without the empty slot it closes with no match', async () => {
       const { wrapper, controller } = await mountOpen()
       await type(wrapper, 'zz')

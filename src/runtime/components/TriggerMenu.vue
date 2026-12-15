@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, ListHighlightDetails } from '@ui-sdk/core'
-import type { ListFilter, TextEditorAdapter, TokenInsert, TriggerAfter, TriggerArgument, TriggerMatch, TriggerRule, TriggerMenuContentProps, TriggerMenuDismissReason, TriggerMenuOpenChangeReason, TriggerMenuOptions, TriggerMenuQueryChangeReason, TriggerMenuSelectDetails } from '@ui-sdk/vue/trigger-menu'
+import type { ListFilter, TextEditorAdapter, TokenInsert, TriggerAfter, TriggerArgument, TriggerMatch, TriggerRule, TriggerMenuContentProps, TriggerMenuContentState, TriggerMenuDismissReason, TriggerMenuOpenChangeReason, TriggerMenuOptions, TriggerMenuQueryChangeReason, TriggerMenuSelectDetails } from '@ui-sdk/vue/trigger-menu'
 import theme from '../theme/trigger-menu'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -183,6 +183,8 @@ export interface TriggerMenuEmits {
 
 type ItemSlotProps<I> = (props: { item: I, index: number, ui: TriggerMenu['ui'] }) => VNode[]
 
+type ContentSlotProps = Pick<TriggerMenuContentState, 'trigger' | 'query' | 'argument' | 'status'>
+
 type BoxSlotProps = (props: {
   modelValue: string
   open: boolean
@@ -199,8 +201,9 @@ export interface TriggerMenuSlots<T extends readonly TriggerMenuTrigger<any>[] =
   'item-label'?: ItemSlotProps<I>
   'item-description'?: ItemSlotProps<I>
   'item-trailing'?: ItemSlotProps<I>
-  'content-top'?: (props?: {}) => VNode[]
-  'content-bottom'?: (props?: {}) => VNode[]
+  /** `trigger` is the trigger of the match, like `@`, `query` the text after it, and `argument` the argument being typed. */
+  'content-top'?: (props: ContentSlotProps) => VNode[]
+  'content-bottom'?: (props: ContentSlotProps) => VNode[]
 }
 </script>
 
@@ -404,7 +407,17 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
   }
 })
 
-const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate()
+// The state of a part reads its fields lazily, so `v-bind` would spread nothing: the slots get them copied
+const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate<{ state: TriggerMenuContentState }>({
+  props: {
+    state: { type: Object, required: true }
+  }
+})
+
+function contentState(state: TriggerMenuContentState): ContentSlotProps {
+  const { trigger, query, argument, status } = state
+  return { trigger, query, argument, status }
+}
 
 const rootRef = useTemplateRef<HTMLElement>('rootRef')
 const listRef = useTemplateRef('listRef')
@@ -484,9 +497,9 @@ it holds is a reusable template. -->
     </TriggerMenuItemPart>
   </DefineItemTemplate>
 
-  <DefineContentTemplate>
+  <DefineContentTemplate v-slot="{ state: content }">
     <ButtonGroupReset>
-      <slot name="content-top" />
+      <slot name="content-top" v-bind="contentState(content)" />
 
       <TriggerMenuEmpty v-if="!!slots.empty" v-slot="{ state }">
         <slot name="empty" :query="state.query" :loading="state.loading" />
@@ -508,7 +521,7 @@ it holds is a reusable template. -->
         </template>
       </TriggerMenuList>
 
-      <slot name="content-bottom" />
+      <slot name="content-bottom" v-bind="contentState(content)" />
     </ButtonGroupReset>
   </DefineContentTemplate>
 
@@ -564,8 +577,8 @@ it holds is a reusable template. -->
         {{ statusText(state) }}
       </TriggerMenuStatus>
 
-      <TriggerMenuContent v-bind="contentProps">
-        <ReuseContentTemplate />
+      <TriggerMenuContent v-slot="{ state }" v-bind="contentProps">
+        <ReuseContentTemplate :state="state" />
       </TriggerMenuContent>
     </div>
 
@@ -576,8 +589,8 @@ it holds is a reusable template. -->
         {{ statusText(state) }}
       </TriggerMenuStatus>
 
-      <TriggerMenuContent v-bind="contentProps" :class="props.class">
-        <ReuseContentTemplate />
+      <TriggerMenuContent v-slot="{ state }" v-bind="contentProps" :class="props.class">
+        <ReuseContentTemplate :state="state" />
       </TriggerMenuContent>
     </template>
   </TriggerMenuRoot>
