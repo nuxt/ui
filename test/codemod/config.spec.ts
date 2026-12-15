@@ -388,4 +388,21 @@ export default defineNuxtConfig({
     const source = `a::before { content: '@import url(#build/ui.css)'; }\n/* @import "#build/ui.css"; */\n@import URL("#build/ui.css");\n`
     expect(migrate(source, 'main.css').code).toBe(source.replace('URL("#build/ui.css")', 'URL("@nuxt/ui")'))
   })
+
+  it('reads the component prefix from the module options', () => {
+    const out = files({
+      'nuxt.config.ts': `export default defineNuxtConfig({ modules: ['@nuxt/ui'], ui: { prefix: 'Nui' } })\n`,
+      'app/app.vue': `<template>\n  <NuiSlideover side="left" />\n</template>\n`
+    })
+    expect(out['app/app.vue']!.code).toContain('side="start"')
+  })
+
+  it('leaves `font-heading` alone once the app declares `--font-display`, and reports `--color-accent`', () => {
+    const out = files({
+      'app/assets/css/main.css': `@import "tailwindcss";\n@import "@nuxt/ui";\n@theme {\n  --font-display: 'Outfit';\n  --color-accent: red;\n}\n`,
+      'app/New.vue': `<template>\n  <h1 class="font-heading" />\n</template>\n`
+    })
+    expect(out['app/New.vue']!.code).toContain('font-heading')
+    expect(out['app/assets/css/main.css']!.reports.map(report => report.section)).toEqual(['accent-color'])
+  })
 })

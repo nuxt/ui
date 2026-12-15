@@ -28,6 +28,11 @@ function run(ctx: Context) {
   walkComponents(ctx, (element, component) => {
     if (component !== 'Carousel') return
     const attributes = attributesOf(element)
+    // `default-value` only sets the first snap
+    const start = attributes.find(attribute => attribute.name === 'startIndex' && attribute.kind === 'bind')
+    if (start && start.expression?.type !== 'NumericLiteral') {
+      report(ctx, SECTION, start.prop.loc.start.offset, `\`start-index\` on ${ctx.prefix}${component} is now \`default-value\`, which only sets the first snap: use \`v-model\` or \`scrollTo\` if this value changes after mount`)
+    }
     const autoplay = attributes.find(attribute => attribute.name === 'autoplay' && attribute.kind === 'bind')
     const option = autoplay?.expression?.type === 'ObjectExpression' ? propertyNode(autoplay.expression, 'playOnInit') : undefined
     if (!autoplay || !option) return

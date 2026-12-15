@@ -3,7 +3,7 @@ import { createContext, reportIn } from './ast'
 import type { Carry } from './config'
 import type { Placed } from './carry'
 import { place } from './carry'
-import { carryKey, finishObjects } from './config'
+import { carryKey, finishObjects, moduleOptions, propertyNode } from './config'
 import optionalPeerDependencies from './migrations/optional-peer-dependencies'
 import themeShape from './migrations/theme-shape'
 import variantsEngine from './migrations/variants-engine'
@@ -21,6 +21,9 @@ import tanstackTableV9 from './migrations/tanstack-table-v9'
 import drawerBuiltOnRekaUi from './migrations/drawer-built-on-reka-ui'
 import carouselBuiltOnRekaUi from './migrations/carousel-built-on-reka-ui'
 import useScrollShadowComposable from './migrations/usescrollshadow-composable'
+import proseAttributes from './migrations/prose-attributes'
+import accentColor from './migrations/accent-color'
+import motionVDependency from './migrations/motion-v-dependency'
 import containerWidth from './migrations/container-width'
 import eslintOption from './migrations/eslint-option'
 import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
@@ -72,6 +75,7 @@ export const migrations: Migration[] = [
   experimentalComponentDetectionOption,
   mdcOption,
   eslintOption,
+  accentColor,
   semanticTokens,
   headingFont,
   containerWidth,
@@ -87,11 +91,13 @@ export const migrations: Migration[] = [
   fixedProp,
   filterProp,
   rotatingChevrons,
+  motionVDependency,
   tanstackTableV9,
   startAndEndSides,
   drawerBuiltOnRekaUi,
   carouselBuiltOnRekaUi,
-  useScrollShadowComposable
+  useScrollShadowComposable,
+  proseAttributes
 ]
 
 export const GUIDE_URL = 'https://ui.nuxt.com/docs/getting-started/migration'
@@ -103,6 +109,8 @@ export interface MigrateOptions {
   sections?: string[]
   /** Carried settings to leave in place, set by `migrateFiles`. */
   stay?: Map<string, string>
+  /** A file of the app declares `--font-display`, set by `migrateFiles`. */
+  fontDisplay?: boolean
 }
 
 export interface MigrateResult {
@@ -128,6 +136,7 @@ export function migrate(code: string, filename: string, options: MigrateOptions 
     if (!phase.length) continue
     const ctx = createContext(output, filename, options.prefix ?? 'U')
     ctx.stay = options.stay
+    ctx.fontDisplay = options.fontDisplay
     for (const migration of phase) migration.run(ctx)
     finishObjects(ctx)
     for (const [section, count] of ctx.changes) changes.set(section, (changes.get(section) ?? 0) + count)
@@ -156,6 +165,12 @@ export interface FileResult extends Omit<MigrateResult, 'carry'> {
  * `theme.defaultVariants` from `nuxt.config.ts` to `app.config.ts`.
  */
 export function migrateFiles(files: { filename: string, code: string }[], options: MigrateOptions = {}): FileResult[] {
+  options = {
+    ...options,
+    prefix: options.prefix ?? prefixOf(files),
+    // Read across the app: a second run must not take the v5 `font-heading` for the v4 one
+    fontDisplay: options.fontDisplay ?? files.some(({ code }) => /--font-display\s*:/.test(code))
+  }
   // What no file takes stays where it was: the run starts over leaving it there
   const stay = new Map<string, Map<string, string>>()
   let placed: Placed[]
@@ -182,4 +197,20 @@ export function migrateFiles(files: { filename: string, code: string }[], option
     reports: reports.sort((a, b) => a.line - b.line || a.column - b.column),
     ...(error && { error })
   }))
+}
+
+/** The component prefix the module options of the app set, `U` when none does. */
+export function prefixOf(files: { filename: string, code: string }[]): string {
+  for (const { filename, code } of files) {
+    if (!/(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/.test(filename) || !code.includes('prefix')) continue
+    try {
+      for (const { object } of moduleOptions(createContext(code, filename, 'U'))) {
+        const prefix = propertyNode(object, 'prefix')?.value
+        if (prefix?.type === 'StringLiteral') return prefix.value
+      }
+    } catch {
+      // A config that doesn't parse is reported by its own run
+    }
+  }
+  return 'U'
 }

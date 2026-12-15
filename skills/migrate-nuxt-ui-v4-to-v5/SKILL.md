@@ -26,7 +26,7 @@ Don't edit anything yet.
 ## 2. Apply
 
 1. Update `@nuxt/ui` to `@nuxt/ui@next` with the project's package manager. Install the optional peer dependencies the guide lists for the components the project uses.
-2. Run the codemod that ships with v5: `npx @nuxt/ui migrate` (`pnpm exec nuxt-ui migrate` with pnpm), with `--prefix <prefix>` if the project sets a component prefix. It applies the changes it covers, and lists the places to check by hand, each with a link to its section. Review its diff, keep that list for the next steps.
+2. Run the codemod that ships with v5: `npx @nuxt/ui migrate` (`pnpm exec nuxt-ui migrate` with pnpm), once, on the v4 code: some v4 names are also v5 names, which a second run would move again. It reads the component prefix from the module options (`--prefix <prefix>` overrides it). It applies the changes it covers, and lists the places to check by hand, each with a link to its section. Review its diff, keep that list for the next steps. A non-zero exit means it skipped files it couldn't parse: migrate those by hand.
 3. Apply the rest of each section one at a time, in the order of the guide, starting with the places the codemod listed. Some renames have to run in a given order, the guide says which.
 4. A section that says it can be applied by a find and replace is mechanical: replace whole names only, and review the diff.
 5. A section that says it **can't** be applied by a find and replace needs each match read in context. Follow what that paragraph says to look for. When the right change depends on what the user wants, ask instead of guessing.

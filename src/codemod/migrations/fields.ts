@@ -1,7 +1,8 @@
 import type { Context } from '../ast'
+import { properties, record } from '../ast'
 import type { Migration } from '..'
 import type { ComponentRule } from '../components'
-import { migrateComponents } from '../components'
+import { attributesOf, migrateComponents, walkComponents } from '../components'
 
 const SECTION = 'fields'
 
@@ -21,6 +22,18 @@ const RULES: Record<string, ComponentRule> = {
 /** InputTags, InputDate and InputTime boxes are `root`. The box of other fields is reported: what moves depends on the class. */
 function run(ctx: Context) {
   migrateComponents(ctx, SECTION, RULES)
+
+  // The `avatar` prop now reads `leadingAvatar`: `itemLeadingAvatar` classes go to both
+  walkComponents(ctx, (element, component) => {
+    if (!['Select', 'SelectMenu', 'InputMenu'].includes(component)) return
+    const attributes = attributesOf(element)
+    if (!attributes.some(attribute => attribute.name === 'avatar')) return
+    const entries = properties(attributes.find(attribute => attribute.name === 'ui' && attribute.kind === 'bind')?.expression)
+    const item = entries.find(([key]) => key === 'itemLeadingAvatar')?.[1]
+    if (!item || entries.some(([key]) => key === 'leadingAvatar')) return
+    ctx.s.appendLeft(item.start, `leadingAvatar: ${ctx.code.slice(item.value.start, item.value.end)}, `)
+    record(ctx, SECTION)
+  })
 }
 
 export default {

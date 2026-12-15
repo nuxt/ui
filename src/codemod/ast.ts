@@ -56,6 +56,8 @@ export interface Context {
   carry: Carry[]
   /** Carried settings no file takes, by `carryKey`: they stay where they are, with this report. */
   stay?: Map<string, string>
+  /** A file of the app declares `--font-display`: it was migrated already. */
+  fontDisplay?: boolean
 }
 
 const SCRIPT = /\.[cm]?[jt]sx?$/

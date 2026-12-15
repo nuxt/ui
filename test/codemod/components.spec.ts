@@ -379,7 +379,7 @@ const fn = b
   <USelect :ui="{ trailingIcon: iconClasses }" />
 </template>
 `)
-    expect(sections(reports)).toEqual(['track-thickness', 'track-thickness', 'track-thickness', 'track-thickness', 'rotating-chevrons'])
+    expect(sections(reports)).toEqual([...Array(6).fill('track-thickness'), 'rotating-chevrons'])
     expect(sections(run(`import type * as UI from '@nuxt/ui/composables'
 import * as C from '@nuxt/ui/composables'
 import * as variants from 'tailwind-variants'
@@ -388,5 +388,58 @@ C['provideThemeContext']({})
 const { injectThemeContext } = C
 variants.tv({ extend: base })
 `, 'a.ts').reports)).toEqual(['theme-context', 'theme-context', 'theme-context', 'variants-engine'])
+  })
+
+  it('reports thickness changes, defaults included', () => {
+    const { code, reports } = run(`<template>
+  <UProgress />
+  <UProgress size="sm" />
+  <USlider size="xs" />
+  <USeparator size="lg" />
+  <USeparator />
+  <UProgress v-bind="attrs" />
+  <UTheme :props="{ progress: { size: '2xs' } }" />
+</template>
+`)
+    expect(code).toContain(`:props="{ progress: { size: 'xs' } }"`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'track-thickness'], [3, 'track-thickness'], [4, 'track-thickness'], [5, 'track-thickness']])
+    expect(reports[1]!.message).toContain('`md` keeps 4px')
+    expect(sections(run(`export default defineAppConfig({ ui: { progress: { defaultVariants: { size: 'md' } } } })\n`, 'app.config.ts').reports)).toEqual(['track-thickness'])
+  })
+
+  it('migrates prose attributes in templates and Markdown', () => {
+    expect(run(`<template>
+  <ProseField name="id" as="li" />
+  <ProseCodeTree :items="items" />
+</template>
+`).code).toBe(`<template>
+  <ProseField name="id" />
+  <ProseCodeTree :items="items" />
+</template>
+`)
+    const { code, reports } = run(`::field{name="id" as="li"}\n::\n\n::code-tree{:items="items"}\n::\n`, 'content/index.md')
+    expect(code).toBe(`::field{name="id"}\n::\n\n::code-tree{:items="items"}\n::\n`)
+    expect(sections(reports)).toEqual(['prose-attributes'])
+    const docs = 'Use `::field{as="li"}` here.\n\n```diff\n-::field{name="id" as="li"}\n+::field{name="id"}\n```\n\n~~~md\n::code-tree{:items="items"}\n~~~\n'
+    const fenced = run(docs, 'content/guide.md')
+    expect(fenced.code).toBe(docs)
+    expect(fenced.reports).toEqual([])
+  })
+
+  it('copies `itemLeadingAvatar` to `leadingAvatar`, reports bound `start-index` and drops motion options', () => {
+    const { code, reports } = run(`<template>
+  <USelect :avatar="avatar" :ui="{ itemLeadingAvatar: 'rounded-sm' }" />
+  <UCarousel :start-index="current" />
+  <UChangelogVersions :indicator="{ container, offset: ['start start', 'end end'] }" :indicator-motion="{ damping: 20 }" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <USelect :avatar="avatar" :ui="{ leadingAvatar: 'rounded-sm', itemLeadingAvatar: 'rounded-sm' }" />
+  <UCarousel :default-value="current" />
+  <UChangelogVersions :indicator="{ container }" />
+</template>
+`)
+    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui'])
+    expect(run(code).code).toBe(code)
   })
 })

@@ -8,18 +8,20 @@ import { escapePath, glob, isDynamicPattern } from 'tinyglobby'
 import { GUIDE_URL, migrateFiles, migrations } from './codemod'
 
 const IGNORE = ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.git/**', '**/.output/**', '**/.nuxt/**', '**/.data/**', '**/.cache/**', '**/.vercel/**', '**/.netlify/**', '**/.wrangler/**', '**/.turbo/**', '**/.yarn/**']
-const EXTENSIONS = '{vue,js,jsx,ts,tsx,mjs,mts,cjs,cts,css,scss,sass,less,styl,pcss,postcss}'
+const EXTENSIONS = '{vue,js,jsx,ts,tsx,mjs,mts,cjs,cts,css,scss,sass,less,styl,pcss,postcss,md}'
 
 const HELP = `Usage: nuxt-ui migrate [paths...] [options]
 
 Migrates an app from Nuxt UI v4 to v5: rewrites what the migration guide
-allows, and lists the places to check by hand.
+allows, and lists the places to check by hand. Run it once, on v4 code:
+some v4 names are also v5 names, which a second run would move again.
+A file it can't parse is skipped and the exit code is 1.
 
 Options:
   --dry              List the files it would change without writing them
   --section <list>   Only run these sections of the guide, comma separated:
                      ${migrations.map(migration => migration.section).join(', ')}
-  --prefix <prefix>  The component prefix set in the module options (default: U)
+  --prefix <prefix>  The component prefix (default: read from the module options, else U)
   -h, --help         Show this help
 
 ${GUIDE_URL}`
@@ -31,7 +33,7 @@ async function run(argv: string[]) {
     options: {
       dry: { type: 'boolean' },
       section: { type: 'string' },
-      prefix: { type: 'string', default: 'U' },
+      prefix: { type: 'string' },
       help: { type: 'boolean', short: 'h' }
     }
   })
