@@ -1,5 +1,3 @@
-import { useFilter } from '@nuxt/ui/composables'
-
 export interface GoogleFont {
   name: string
   category: string
@@ -26,16 +24,20 @@ export function useGoogleFonts() {
     }
   }
 
-  const { filter } = useFilter()
-
   /**
-   * Relevance-tiered (exact > prefix > substring, locale-aware) and
-   * popularity-ordered within each tier, `filter`'s sort being stable.
+   * Relevance-tiered (exact > prefix > substring) and popularity-ordered
+   * within each tier, the sort being stable.
    */
   function search(query: string, limit = 30): GoogleFont[] {
-    const q = query.trim()
+    const q = query.trim().toLowerCase()
     if (!q) return []
-    return filter(catalog.value, q, ['name']).slice(0, limit)
+    const rank = (name: string) => name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : -1
+    return catalog.value
+      .map(font => ({ font, rank: rank(font.name.toLowerCase()) }))
+      .filter(({ rank }) => rank >= 0)
+      .sort((a, b) => a.rank - b.rank)
+      .slice(0, limit)
+      .map(({ font }) => font)
   }
 
   return { catalog, status, load, search }
