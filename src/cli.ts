@@ -86,7 +86,7 @@ async function run(argv: string[]) {
       consola.error(`${relative(cwd, resolve(filename))}: skipped, ${code.message}`)
     }
   }
-  if (!values.prefix && prefixOf(sources) === null) {
+  if (values.prefix === undefined && prefixOf(sources) === null) {
     // Reading components as `U` would migrate the wrong ones
     consola.error('The component `prefix` of the module options can\'t be read: pass it with `--prefix`. Nothing was changed.')
     process.exit(1)

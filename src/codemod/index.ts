@@ -22,6 +22,7 @@ import drawerBuiltOnRekaUi from './migrations/drawer-built-on-reka-ui'
 import carouselBuiltOnRekaUi from './migrations/carousel-built-on-reka-ui'
 import useScrollShadowComposable from './migrations/usescrollshadow-composable'
 import proseAttributes from './migrations/prose-attributes'
+import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
 import accentColor from './migrations/accent-color'
 import motionVDependency from './migrations/motion-v-dependency'
 import containerWidth from './migrations/container-width'
@@ -97,7 +98,8 @@ export const migrations: Migration[] = [
   drawerBuiltOnRekaUi,
   carouselBuiltOnRekaUi,
   useScrollShadowComposable,
-  proseAttributes
+  proseAttributes,
+  proseCalloutsAndCodeBlocks
 ]
 
 export const GUIDE_URL = 'https://ui.nuxt.com/docs/getting-started/migration'

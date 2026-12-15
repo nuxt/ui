@@ -407,6 +407,18 @@ variants.tv({ extend: base })
     expect(sections(run(`export default defineAppConfig({ ui: { progress: { defaultVariants: { size: 'md' } } } })\n`, 'app.config.ts').reports)).toEqual(['track-thickness'])
   })
 
+  it('reports classes on a callout\'s base', () => {
+    const { reports } = run(`<template>
+  <ProseCallout color="warning" :ui="{ base: 'bg-warning/10' }" />
+  <ProseNote :ui="{ icon: 'size-5' }" />
+  <ProseTip :ui="ui" />
+</template>
+`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'prose-callouts-and-code-blocks'], [4, 'prose-callouts-and-code-blocks']])
+    expect(sections(run(`export default defineAppConfig({ ui: { prose: { callout: { variants: { color: { warning: { base: 'bg-warning/10' } } } } } } })\n`, 'app.config.ts').reports)).toEqual(['prose-callouts-and-code-blocks'])
+    expect(run(`export default defineAppConfig({ ui: { prose: { pre: { slots: { base: 'p-4' } } } } })\n`, 'app.config.ts').reports).toEqual([])
+  })
+
   it('migrates prose attributes in templates and Markdown', () => {
     expect(run(`<template>
   <ProseField name="id" as="li" />
@@ -426,6 +438,7 @@ variants.tv({ extend: base })
     expect(run(spans, 'content/b.md').code).toBe('``a ` ::field{as="li"}`` and ::field{}\n::\n')
     expect(run('::field{name="a}b" as="li"}\n::\n', 'content/c.md').code).toBe('::field{name="a}b"}\n::\n')
     expect(run(':field{:title="a\\"b" as="li"}\n', 'content/f.md').code).toBe(':field{:title="a\\"b"}\n')
+    expect(run('::field{title="C:\\" as="li"}\n::\n', 'content/g.md').code).toBe('::field{title="C:\\"}\n::\n')
     expect(run('\\` :field{as="li"} `\n', 'content/d.md').code).toBe('\\` :field{} `\n')
     expect(run('`orphan\r\n \r\n:field{as="li"}\r\n`\r\n', 'content/e.md').code).toBe('`orphan\r\n \r\n:field{}\r\n`\r\n')
     const fenced = run(docs, 'content/guide.md')

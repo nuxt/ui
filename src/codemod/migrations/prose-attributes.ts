@@ -33,8 +33,9 @@ function run(ctx: Context) {
     const end = closingBrace(code, start)
     if (end < 0) continue
     // Attributes one by one, so a quoted value is never read as one
-    for (const attribute of code.slice(start, end).matchAll(/(\s*)([^\s=]+)(?:=(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+))?/g)) {
-      const name = attribute[2]!
+    // A bound value (`:title="a\\"b"`) takes escapes, a static one keeps its backslashes
+    for (const attribute of code.slice(start, end).matchAll(/(\s*)(?:(:[^\s=]+)=(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+)|([^\s=]+)(?:=(?:"[^"]*"|'[^']*'|\S+))?)/g)) {
+      const name = attribute[2] ?? attribute[3]!
       if (match[1] === 'code-tree') {
         if (name === 'items' || name === ':items') report(ctx, SECTION, start + attribute.index + attribute[1]!.length, '`items` on `code-tree` is removed: pass the code blocks in the default slot')
       } else if (name === 'as') {
@@ -52,9 +53,10 @@ function closingBrace(code: string, from: number) {
     if (char === '}') return index
     if (char === '\n') return -1
     if (char === '"' || char === '\'') {
-      // To the closing quote, past escaped ones like `:title="a\"b"`
+      // To the closing quote, past escaped ones in a bound value like `:title="a\"b"`
+      const bound = /(?:^|[\s{]):[^\s=]+=$/.test(code.slice(Math.max(from - 1, 0), index))
       let close = index + 1
-      while (close < code.length && code[close] !== char && code[close] !== '\n') close += code[close] === '\\' ? 2 : 1
+      while (close < code.length && code[close] !== char && code[close] !== '\n') close += bound && code[close] === '\\' ? 2 : 1
       if (code[close] !== char) return -1
       index = close
     }
