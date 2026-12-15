@@ -73,6 +73,10 @@ Each trigger takes the following properties:
 - `insert?: (item, details) => string | TokenInsert`{lang="ts-type"}: what replaces the trigger and the query. Defaults to the trigger, the label and a space.
 - `type?: string`{lang="ts-type"}: the kind of token an editor inserts. Defaults to `'mention'`{lang="ts-type"}.
 
+::tip
+The TriggerMenu renders every item that matches. For a long list, set `maxVisible`. To render only the rows in view instead, build the list with the parts: give each `TriggerMenuItem` its `index` among the list's `items`, and scroll your virtualizer to the row the `highlight` event names.
+::
+
 ### Items
 
 Use `items` as an array of strings, or of objects with the following properties:
@@ -133,6 +137,14 @@ const triggers = [{
 
 ::note
 The [EditorMentionMenu](/docs/components/editor-mention-menu), [EditorSuggestionMenu](/docs/components/editor-suggestion-menu) and [EditorEmojiMenu](/docs/components/editor-emoji-menu) are built this way.
+::
+
+For an input or a textarea of your own, `textFieldAdapter(element)` from `@nuxt/ui/trigger-menu` returns the adapter, like for the [Input](/docs/components/input) below.
+
+::component-example
+---
+name: 'trigger-menu-input-example'
+---
 ::
 
 ### Content
@@ -574,10 +586,11 @@ When accessing the component via a template ref, you can use the following:
 | :kbd{value="Escape"} | Closes the menu, so typing on doesn't reopen it |
 | :kbd{value="Control"} :kbd{value="Space"} | Reopens a closed match with the caret in it, `shortcut` changes the key |
 | :kbd{value="Backspace"} | Past an argument's start, goes back to the previous argument |
+| :kbd{value="meta"} :kbd{value="Z"} | After choosing an item, brings the query back. The textarea keeps its undo history |
 
 ## Theme
 
-The parts follow UI SDK's TriggerMenu: each one has a `data-slot` like `trigger-menu-input` or `trigger-menu-item`, and shows its state through data attributes such as `data-open`, `data-highlighted` and `data-disabled`. The content has `data-starting-style` and `data-ending-style` while it opens and closes, which the theme transitions from.
+The parts follow UI SDK's TriggerMenu: each one has a `data-slot` like `trigger-menu-input` or `trigger-menu-item`, and shows its state through data attributes such as `data-open`, `data-highlighted` and `data-disabled`. The content has `data-trigger`, the `char` of the open trigger, to style each list its own way. It gets `data-has-icons` while one of its items has an icon, and each of those items `data-has-icon`. The content has `data-starting-style` and `data-ending-style` while it opens and closes, which the theme transitions from.
 
 :component-theme
 
