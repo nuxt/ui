@@ -67,7 +67,7 @@ const parts: Parts = styledParts('numberInput', theme, {
  * it takes its size, its error color and its highlight from the Field and the ButtonGroup around it.
  * Each part is UI SDK's, with the same props, slots and events. `NumberInputIncrement` and
  * `NumberInputDecrement` are a Button and take its props. With a `#render` slot they are bound to what you render.
- * `NumberInputScrubArea` and `NumberInputScrubAreaCursor` have no class of ours.
+ * `NumberInputScrubArea` shows a resize pointer, and `NumberInputScrubAreaCursor` sizes the icon in it.
  */
 export const NumberInput: Parts['root'] = parts.root
 export const NumberInputGroup: Parts['group'] = parts.group

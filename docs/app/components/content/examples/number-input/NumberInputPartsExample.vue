@@ -23,11 +23,11 @@ const fields = [
     >
       <NumberInputGroup>
         <NumberInputLeading>
-          <NumberInputScrubArea :pixels-per-step="1" class="cursor-ew-resize text-muted select-none">
+          <NumberInputScrubArea :pixels-per-step="1" class="text-muted">
             <span aria-hidden="true">{{ field.handle }}</span>
 
             <NumberInputScrubAreaCursor>
-              <UIcon name="i-lucide-move-horizontal" class="size-4 -ms-2 -mt-2" />
+              <UIcon name="i-lucide-move-horizontal" />
             </NumberInputScrubAreaCursor>
           </NumberInputScrubArea>
         </NumberInputLeading>

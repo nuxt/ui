@@ -404,7 +404,7 @@ name: 'number-input-parts-example'
 | `NumberInputControl`{lang="ts-type"} | The text `input`. Give it the accessible name. |
 | `NumberInputIncrement`{lang="ts-type"}, `NumberInputDecrement`{lang="ts-type"} | A [Button](/docs/components/button), with the icon of its step. |
 | `NumberInputLeading`{lang="ts-type"}, `NumberInputTrailing`{lang="ts-type"} | A `span` before or after the input in the box. |
-| `NumberInputScrubArea`{lang="ts-type"} | A `span` that changes the value as the pointer drags across it. |
+| `NumberInputScrubArea`{lang="ts-type"} | A `span` that changes the value as the pointer drags across it, with a resize pointer. |
 | `NumberInputScrubAreaCursor`{lang="ts-type"} | The cursor shown while scrubbing, inside the scrub area. |
 
 ::note
