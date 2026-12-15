@@ -180,7 +180,7 @@ slots:
 A disabled or pending link does not navigate. It keeps its `href`, gets `aria-disabled` and leaves the tab order when disabled.
 ::
 
-Use the `as` prop to render another element or component when the Button is not a link. It gets `role="button"`, joins the tab order and responds to :kbd{value="enter"} and :kbd{value="space"}.
+Use the `as` prop to render another element or component when the Button is not a link. It gets `role="button"`, joins the tab order and responds to :kbd{value="enter"} and :kbd{value="space"}. An `a` without an `href` gets the `button` role too, unless you give it `role="link"`.
 
 When the Button is a link or when using the `active` prop, you can use the `active-color` and `active-variant` props to customize the active state.
 
@@ -395,7 +395,7 @@ Keep the label and change only the visual. Changing the text renames the Button 
 
 ### With error handling
 
-The slots receive the `state` of the Button: `disabled`, `pending` and `error`. When the `@click` handler throws or its Promise rejects, `state.error` holds the error. The next press clears it and runs the handler again.
+The slots receive the `state` of the Button: `disabled`, `pending` and `error`. When the `@click` handler throws or its Promise rejects, `state.error` holds the error. The next press clears it and runs the handler again. The error still reaches `onErrorCaptured` and `app.config.errorHandler`, like the error of any other listener.
 
 :component-example{name="button-state-example"}
 
@@ -537,7 +537,7 @@ import { Button, ButtonLabel, ButtonLeadingIcon } from '@nuxt/ui/button'
 Inside a [ButtonGroup](/docs/components/button-group), `Button` takes its size and its place in the group from it, as `UButton` does.
 
 ::note
-`Button` is a button. It does not render a link: use `UButton` with `to` for that.
+`Button` has no link of its own: use `UButton` with `to`, or render an `a` through its `#render` slot and bind the `props` it gives to it. The link keeps the classes of the Button.
 ::
 
 ## API
