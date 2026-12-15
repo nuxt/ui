@@ -49,7 +49,6 @@ type Parts = StyledParts<typeof theme, 'combobox', {
   leading: 'span'
   leadingIcon: typeof UIcon
   leadingAvatar: typeof UAvatar
-  leadingChip: typeof UChip
   trailingIcon: typeof UIcon
   value: 'span'
   chipText: 'span'
@@ -98,7 +97,6 @@ const parts: Parts = styledParts('combobox', theme, {
   leading: 'span',
   leadingIcon: UIcon,
   leadingAvatar: UAvatar,
-  leadingChip: UChip,
   trailingIcon: UIcon,
   value: 'span',
   chipText: 'span',
@@ -152,7 +150,6 @@ export const ComboboxArrow: Parts['arrow'] = parts.arrow
 export const ComboboxLeading: Parts['leading'] = parts.leading
 export const ComboboxLeadingIcon: Parts['leadingIcon'] = parts.leadingIcon
 export const ComboboxLeadingAvatar: Parts['leadingAvatar'] = parts.leadingAvatar
-export const ComboboxLeadingChip: Parts['leadingChip'] = parts.leadingChip
 export const ComboboxTrailingIcon: Parts['trailingIcon'] = parts.trailingIcon
 export const ComboboxValue: Parts['value'] = parts.value
 export const ComboboxChipText: Parts['chipText'] = parts.chipText

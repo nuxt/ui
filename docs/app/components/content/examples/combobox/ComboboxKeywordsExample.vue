@@ -25,13 +25,16 @@ function onOpen() {
   <UCombobox
     :items="users"
     :loading="status === 'pending'"
-    value-icon
-    icon="i-lucide-user"
     placeholder="Search by name or email"
     aria-label="User"
     class="w-80"
     @update:open="onOpen"
   >
+    <template #leading="{ item, ui }">
+      <UAvatar v-if="item" v-bind="item.avatar" size="3xs" :class="ui.leadingAvatar()" />
+      <UIcon v-else name="i-lucide-user" :class="ui.leadingIcon()" />
+    </template>
+
     <template #item-description="{ item }">
       {{ item.email }}
     </template>

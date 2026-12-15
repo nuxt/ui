@@ -466,7 +466,7 @@ This is a [`Select`](/docs/components/select) with its `input` prop, with what o
 
 ### Value Icon
 
-Use the `value-icon` prop to display the `icon`, the `avatar` or the `chip` of the selected item in the leading of the input.
+Use the `value-icon` prop to display the icon of the selected item before the input. It renders UI SDK's `ComboboxValueIcon`, a copy of the item's icon, as on the [Select](/docs/components/select#value-icon).
 
 ::component-code
 ---
@@ -1040,6 +1040,10 @@ name: 'combobox-items-avatar-example'
 ---
 ::
 
+::note
+In this example, the `#leading` slot uses its `item` prop to display the avatar of the selected item.
+::
+
 ### With chip in items
 
 You can use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
@@ -1049,6 +1053,10 @@ You can use the `chip` property to display a [Chip](/docs/components/chip) insid
 collapse: true
 name: 'combobox-items-chip-example'
 ---
+::
+
+::note
+In this example, the `#leading` slot uses its `item` prop to display the chip of the selected item.
 ::
 
 ### With keywords
@@ -1352,9 +1360,9 @@ const value = ref('Backlog')
 | `ComboboxItem`{lang="ts-type"}, `ComboboxItemIcon`{lang="ts-type"}, `ComboboxItemText`{lang="ts-type"}, `ComboboxItemIndicator`{lang="ts-type"} | An item, with its `value` and `label`. |
 | `ComboboxLeading`{lang="ts-type"}, `ComboboxValue`{lang="ts-type"}, `ComboboxChipText`{lang="ts-type"}, `ComboboxInputGroup`{lang="ts-type"}, `ComboboxSelectAllIndicator`{lang="ts-type"}, `ComboboxItemWrapper`{lang="ts-type"}, `ComboboxItemDescription`{lang="ts-type"}, `ComboboxItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
 | `ComboboxLeadingIcon`{lang="ts-type"}, `ComboboxTrailingIcon`{lang="ts-type"}, `ComboboxChipRemoveIcon`{lang="ts-type"}, `ComboboxInputIcon`{lang="ts-type"}, `ComboboxCreateIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
-| `ComboboxLeadingAvatar`{lang="ts-type"}, `ComboboxLeadingChip`{lang="ts-type"}, `ComboboxItemLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
+| `ComboboxLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
 | `ComboboxLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class. |
-| `ComboboxValueIcon`{lang="ts-type"} | The selected item's icon, copied from its `ComboboxItemIcon`. It has no class. |
+| `ComboboxValueIcon`{lang="ts-type"} | The selected item's icon, copied from its `ComboboxItemIcon`. |
 | `ComboboxItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |
 
 Inside a [Field](/docs/components/field) or a [ButtonGroup](/docs/components/button-group), `Combobox` takes its size, its error color and its place in the group from them, as `UCombobox` does.

@@ -44,5 +44,9 @@ const value = ref<string | null>('benjamincanac')
 </script>
 
 <template>
-  <UCombobox v-model="value" value-icon :items="items" aria-label="User" />
+  <UCombobox v-model="value" :items="items" aria-label="User">
+    <template #leading="{ item, ui }">
+      <UAvatar v-if="item" v-bind="item.avatar" size="3xs" :class="ui.leadingAvatar()" />
+    </template>
+  </UCombobox>
 </template>

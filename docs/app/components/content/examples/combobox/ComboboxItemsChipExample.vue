@@ -29,5 +29,16 @@ const value = ref<string | null>('bug')
 </script>
 
 <template>
-  <UCombobox v-model="value" value-icon :items="items" aria-label="Label" />
+  <UCombobox v-model="value" :items="items" aria-label="Label">
+    <template #leading="{ item, ui }">
+      <UChip
+        v-if="item"
+        v-bind="item.chip"
+        inset
+        standalone
+        size="sm"
+        :class="ui.itemLeadingChip()"
+      />
+    </template>
+  </UCombobox>
 </template>

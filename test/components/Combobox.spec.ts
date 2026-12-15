@@ -444,6 +444,31 @@ describe('Combobox', () => {
     })
   })
 
+  describe('valueIcon', () => {
+    test('renders UI SDK\'s value icon, a copy of the selected item\'s icon', async () => {
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items, valueIcon: true, modelValue: 'todo' }, attrs: { 'aria-label': 'Status' } })
+      await flushPromises()
+
+      const icon = wrapper.find('[data-slot="combobox-leading"] [data-slot="combobox-value-icon"]')
+      expect(icon.exists()).toBe(true)
+      // The item's icon, copied: a class in Nuxt, an svg in Vue
+      expect(icon.element.children).toHaveLength(1)
+      expect(icon.attributes('aria-hidden')).toBe('true')
+      expect(wrapper.find('[data-slot="combobox-leading-icon"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    test('shows no avatar or chip of the selected item, the leading slot does', async () => {
+      const people = [{ label: 'Ben', value: 'ben', avatar: { alt: 'Ben' } }]
+      const wrapper = mount(Combobox, { attachTo: document.body, props: { items: people, valueIcon: true, modelValue: 'ben' }, attrs: { 'aria-label': 'User' } })
+      await flushPromises()
+
+      expect(wrapper.find('[data-slot="combobox-leading"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="combobox-input"]').classes()).not.toContain('ps-(--ui-control-gap)')
+      wrapper.unmount()
+    })
+  })
+
   describe('emits', () => {
     test('update:modelValue and valueChange with its reason', async () => {
       const wrapper = mountOpen()

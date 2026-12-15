@@ -196,7 +196,7 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
    */
   chipsOverflow?: boolean
   /**
-   * Show the icon of the selected item in the leading, without `multiple`.
+   * Display the icon of the selected item before the input, without `multiple`.
    * @defaultValue false
    */
   valueIcon?: boolean
@@ -312,7 +312,7 @@ export interface ComboboxSlots<T extends readonly ComboboxItem<any>[] = Combobox
 
 <script setup lang="ts" generic="T extends readonly ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
 import { computed, mergeProps, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
-import { Combobox as ComboboxRoot, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipRemove, ComboboxChipsOverflow, ComboboxContent, ComboboxEmpty, ComboboxStatus, ComboboxList, ComboboxGroup as ComboboxGroupPart, ComboboxGroupLabel, ComboboxSeparator as ComboboxSeparatorPart, ComboboxItem as ComboboxItemPart, ComboboxItemIcon, ComboboxItemText, ComboboxItemIndicator, ComboboxSelectAll, ComboboxCreate, ComboboxArrow, createComboboxController } from '@ui-sdk/vue/combobox'
+import { Combobox as ComboboxRoot, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipRemove, ComboboxChipsOverflow, ComboboxContent, ComboboxEmpty, ComboboxStatus, ComboboxList, ComboboxGroup as ComboboxGroupPart, ComboboxGroupLabel, ComboboxSeparator as ComboboxSeparatorPart, ComboboxItem as ComboboxItemPart, ComboboxItemIcon, ComboboxItemText, ComboboxItemIndicator, ComboboxSelectAll, ComboboxCreate, ComboboxArrow, ComboboxValueIcon, createComboboxController } from '@ui-sdk/vue/combobox'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
@@ -455,16 +455,14 @@ function selectedOf(value: unknown): any {
   return value === null || value === undefined ? undefined : findItem(value)
 }
 
-// With `valueIcon`, the selected item when it has something to show in the leading. UI SDK's `ComboboxValueIcon` copies
-// the icon an item rendered, which a list rendered from `items` only has once it has opened.
-function valueItemOf(value: unknown): Item | undefined {
-  const item = props.valueIcon && !props.multiple ? selectedOf(value) : undefined
-  return item?.icon || item?.avatar || item?.chip ? item : undefined
+// With `valueIcon`, whether UI SDK's `ComboboxValueIcon` shows: the selected item has an icon, which it copies
+function hasValueIcon(value: unknown) {
+  return !!props.valueIcon && !props.multiple && !!selectedOf(value)?.icon
 }
 
-// Whether something sits before the input: the icon of the value, the leading icon or avatar, or the slot
+// Whether something sits before the input: the leading icon or avatar, the slot, or the icon of the value
 function hasLeading(value: unknown) {
-  return isLeading.value || !!props.avatar || !!slots.leading || !!valueItemOf(value)
+  return isLeading.value || !!props.avatar || !!slots.leading || hasValueIcon(value)
 }
 
 // What the slots of the box receive. `any`: the types come from `items`, which the template can't follow
@@ -651,10 +649,9 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
   }
 })
 const [DefineCreateTemplate, ReuseCreateTemplate] = createReusableTemplate()
-const [DefineLeadingTemplate, ReuseLeadingTemplate] = createReusableTemplate<{ selection: Selection, item?: Item }>({
+const [DefineLeadingTemplate, ReuseLeadingTemplate] = createReusableTemplate<{ selection: Selection }>({
   props: {
-    selection: { type: Object, required: true },
-    item: { type: Object, required: false }
+    selection: { type: Object, required: true }
   }
 })
 
@@ -776,23 +773,14 @@ group is reset inside it. -->
     </ComboboxCreate>
   </DefineCreateTemplate>
 
-  <DefineLeadingTemplate v-slot="{ selection, item }">
+  <DefineLeadingTemplate v-slot="{ selection }">
     <span data-slot="combobox-leading" :class="ui.leading({ class: props.ui?.leading })">
       <slot name="leading" v-bind="boxOf(selection)">
-        <UIcon v-if="item?.icon" :name="item.icon" data-slot="combobox-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon, loading: false })" />
-        <UAvatar v-else-if="item?.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="combobox-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
-        <UChip
-          v-else-if="item?.chip"
-          :size="itemSize"
-          inset
-          standalone
-          v-bind="item.chip"
-          data-slot="combobox-leading-chip"
-          :class="ui.leadingChip({ class: props.ui?.leadingChip })"
-        />
-        <UIcon v-else-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="combobox-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+        <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="combobox-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
         <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="combobox-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
       </slot>
+
+      <ComboboxValueIcon v-if="props.valueIcon && !props.multiple" />
     </span>
   </DefineLeadingTemplate>
 
@@ -823,7 +811,7 @@ group is reset inside it. -->
           ref="triggerRef"
           v-bind="controlAttrs"
         >
-          <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" :item="valueItemOf(selection.value)" />
+          <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" />
 
           <span data-slot="combobox-value" :data-placeholder="selection.label ? undefined : ''" :class="ui.value({ class: props.ui?.value, leading: hasLeading(selection.value) })">
             <slot v-bind="boxOf(selection)">
@@ -882,7 +870,7 @@ group is reset inside it. -->
 
           <slot v-bind="boxOf(selection)" />
 
-          <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" :item="valueItemOf(selection.value)" />
+          <ReuseLeadingTemplate v-if="hasLeading(selection.value)" :selection="selection" />
         </template>
 
         <ComboboxClear v-if="!!props.clear && !disabled && !props.readOnly" :keep-mounted="clear.keepMounted">

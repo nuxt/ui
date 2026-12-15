@@ -31,12 +31,15 @@ function onOpen() {
     :filter="false"
     :status="status === 'pending' ? 'loading' : status === 'error' ? 'error' : 'idle'"
     :loading="status === 'pending'"
-    value-icon
-    icon="i-lucide-user"
     placeholder="Search a user"
     aria-label="User"
     @update:open="onOpen"
   >
+    <template #leading="{ item, ui }">
+      <UAvatar v-if="item" v-bind="item.avatar" size="3xs" :class="ui.leadingAvatar()" />
+      <UIcon v-else name="i-lucide-user" :class="ui.leadingIcon()" />
+    </template>
+
     <template #status="{ status: state, count }">
       {{ state === 'error' ? 'Could not load users.' : state === 'loading' ? 'Searching…' : `${count} users` }}
     </template>
