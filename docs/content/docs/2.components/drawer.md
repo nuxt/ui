@@ -571,7 +571,7 @@ name: 'drawer-responsive-example'
 
 ### With a controller
 
-Every Drawer has a controller, exposed through a template ref, to open it from anywhere. `controller.open({ payload })` hands the content a `payload`, which the slots read from `state.payload`, and `controller.setSnapPoint()` moves it. You can also pass your own controller, made with `createDrawerController()`, to the `controller` prop.
+Every Drawer has a controller, exposed through a template ref, to open it from anywhere. `controller.open({ payload })` hands the content a `payload`, which the slots read from `state.payload`, and `controller.setSnapPoint()` moves it. You can also pass your own controller, made with `createDrawerController()`, to the `controller` prop. To open one Drawer from every row of a list, give each row a `DrawerTrigger` from `@nuxt/ui/drawer` with the same `controller` and its own `payload`, like the [Popover](/docs/components/popover#with-a-controller) does.
 
 `controller.open()` returns a promise that resolves once the Drawer closes, with the `reason` and the `returnValue` the `close` function of the slots was given. An action sheet reads the chosen action from it. The escape key, an outside press or a swipe give no value.
 
