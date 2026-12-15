@@ -1,6 +1,6 @@
 import { NavigationMenu as Root, NavigationMenuList as List, NavigationMenuItem as Item, NavigationMenuTrigger as Trigger, NavigationMenuContent as Content, NavigationMenuLink as Link, NavigationMenuLinkIcon as LinkIcon, NavigationMenuIndicator as Indicator, NavigationMenuViewport as Viewport } from '@ui-sdk/vue/navigation-menu'
 import { defineComponent, h, inject, provide } from 'vue'
-import type { FunctionalComponent, InjectionKey } from 'vue'
+import type { Component, FunctionalComponent, InjectionKey } from 'vue'
 import theme from '../theme/navigation-menu'
 import UAvatar from '../components/Avatar.vue'
 import UBadge from '../components/Badge.vue'
@@ -99,11 +99,11 @@ const StyledContent = defineComponent({
 }) as unknown as Parts['content']
 
 // `current` marks the link `active`, unless `active` says otherwise
-const StyledLink: FunctionalComponent = (_, { attrs, slots }) => h(inject(inPanel, false) ? parts.childLink : parts.link, { active: attrs.current, ...attrs }, slots)
+const StyledLink: FunctionalComponent = (_, { attrs, slots }) => h((inject(inPanel, false) ? parts.childLink : parts.link) as Component, { active: attrs.current, ...attrs }, slots)
 StyledLink.displayName = 'NavigationMenuLink'
 StyledLink.inheritAttrs = false
 
-const StyledLinkIcon: FunctionalComponent = (_, { attrs, slots }) => h(inject(inPanel, false) ? parts.childLinkIcon : parts.linkIcon, attrs, slots)
+const StyledLinkIcon: FunctionalComponent = (_, { attrs, slots }) => h((inject(inPanel, false) ? parts.childLinkIcon : parts.linkIcon) as Component, attrs, slots)
 StyledLinkIcon.displayName = 'NavigationMenuLinkIcon'
 StyledLinkIcon.inheritAttrs = false
 
