@@ -247,6 +247,14 @@ Give an action a `to` to render it as a link. It keeps normal link behavior, inc
 
 A toast can be swiped toward the side of its position, and toward the end it's aligned to unless it's centered. Escape on a focused toast and its close button dismiss it too. The `onDismiss` field says why, and `details.cancel()` keeps it open.
 
+Set the `dismissible` field to `false` for a toast the user has to act on: swiping and the escape key no longer close it. Its close button, its actions, its timer and `toast.remove()` still do.
+
+::component-example
+---
+name: 'toast-dismissible-example'
+---
+::
+
 ### Keyboard shortcut
 
 F6 moves focus to the newest toast and back. Use the `shortcut` prop of `UToaster` to use another key, or `null` to turn it off.

@@ -13,7 +13,8 @@ name: 'use-toast-example'
 ---
 ::
 
-- Toasts live in [UI SDK](https://ui-sdk.dev/docs/vue/components/toast)'s toast queues, one per position, and `<UToaster />` renders them. Add it once in your `app.vue`.
+- Toasts live in [UI SDK](https://ui-sdk.dev/docs/vue/components/toast) toast queues of their own, one per position, and `<UToaster />` renders them. Add it once in your `app.vue`.
+- `useToast` works anywhere in your app, inside or outside of components. On the server, each request keeps its own toasts.
 - Three toasts show at a time by default, the others wait with their timers stopped. Change it with the `max` prop of `UToaster`.
 - Timers pause while the pointer or focus is in the toasts, and while the page is hidden or its window inactive. F6 moves focus to the newest toast and back.
 - Pass a `position` to `useToast({ position })` for every toast it adds, or to a single toast.
@@ -106,6 +107,10 @@ Adds a new toast notification.
 
         ::field{name="priority" type="'assertive' | 'polite'"}
         How screen readers announce the toast: `assertive` interrupts, `polite` waits for a pause.
+        ::
+
+        ::field{name="dismissible" type="boolean"}
+        Whether swiping and the escape key close the toast. Defaults to `true`. Its close button, its actions, its timer and `remove()` still close it.
         ::
 
         ::field{name="position" type="'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'"}

@@ -1,12 +1,15 @@
 import { describe, it, expect, beforeEach } from 'vitest'
+import { createSSRApp, defineComponent, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import { toast as uiToast } from '@ui-sdk/vue/toast'
-import { useToast } from '../../src/runtime/composables/useToast'
+import { useToast, useToastStore } from '../../src/runtime/composables/useToast'
 
 // `useToast` maps our toasts onto UI SDK's queue: the fields it knows go to it, the rest to `data`
 describe('useToast', () => {
   let toast: ReturnType<typeof useToast>
 
-  const find = (id: string | number) => uiToast.toasts().find(item => item.id === String(id))
+  const queue = () => useToastStore().toasters.get('default')!.toasts()
+  const find = (id: string | number) => queue().find(item => item.id === String(id))
 
   beforeEach(() => {
     toast = useToast()
@@ -33,6 +36,13 @@ describe('useToast', () => {
       expect(find(id)?.duration).toBe(Infinity)
     })
 
+    it('passes `dismissible` to UI SDK, not to the data', () => {
+      const item = find(toast.add({ title: 'Session', dismissible: false }).id)
+
+      expect(item?.dismissible).toBe(false)
+      expect(item?.data).not.toHaveProperty('dismissible')
+    })
+
     it('passes the type and the priority to UI SDK', () => {
       expect(find(toast.add({ title: 'A', type: 'error' }).id)?.type).toBe('error')
       expect(find(toast.error('B').id)?.type).toBe('error')
@@ -41,8 +51,8 @@ describe('useToast', () => {
   })
 
   describe('position', () => {
-    it('queues a toast with a position on its own toaster, a default one on the shared toaster', async () => {
-      const { toasters } = await import('../../src/runtime/composables/useToast')
+    it('queues a toast with a position on its own toaster, a default one on the default toaster', async () => {
+      const { toasters } = useToastStore()
       const top = useToast({ position: 'top-center' })
 
       const own = top.add({ title: 'Top' })
@@ -89,8 +99,8 @@ describe('useToast', () => {
 
   describe('duration', () => {
     it('gives the Toaster duration to new toasts and to settled ones, not to loading toasts', async () => {
-      const { toastDefaults } = await import('../../src/runtime/composables/useToast')
-      toastDefaults.duration = 2000
+      const { defaults } = useToastStore()
+      defaults.duration = 2000
 
       const loading = toast.loading('Saving')
       expect(find(loading.id)?.duration).toBe(Infinity)
@@ -103,7 +113,32 @@ describe('useToast', () => {
 
       expect(find(toast.add({ title: 'Plain' }).id)?.duration).toBe(2000)
 
-      toastDefaults.duration = undefined
+      defaults.duration = undefined
+    })
+  })
+
+  describe('queue', () => {
+    it('keeps its toasts off UI SDK\'s shared toast', () => {
+      const { id } = toast.add({ title: 'Ours' })
+
+      expect(find(id)).toBeTruthy()
+      expect(uiToast.toasts().some(item => item.id === String(id))).toBe(false)
+    })
+
+    it('gives each app its own toasts, like each request on the server', async () => {
+      const render = (title: string) => {
+        const app = createSSRApp(defineComponent({
+          setup() {
+            const { add, toasts } = useToast()
+            add({ title })
+            return () => h('p', toasts.value.map(item => item.title).join(','))
+          }
+        }))
+        return renderToString(app)
+      }
+
+      expect(await render('First')).toBe('<p>First</p>')
+      expect(await render('Second')).toBe('<p>Second</p>')
     })
   })
 
@@ -114,7 +149,7 @@ describe('useToast', () => {
 
       toast.promise(pending, { loading: 'Saving', success: value => `Saved ${value}` })
 
-      const loading = uiToast.toasts().find(item => item.title === 'Saving')
+      const loading = queue().find(item => item.title === 'Saving')
       expect(loading?.duration).toBe(Infinity)
 
       resolve('file')

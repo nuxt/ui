@@ -61,7 +61,7 @@ import { computed, watchEffect } from 'vue'
 import { ToastRegion } from '@ui-sdk/vue/toast'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import { toasters, toastDefaults } from '../composables/useToast'
+import { useToastStore } from '../composables/useToast'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import UToast from './Toast.vue'
@@ -81,8 +81,11 @@ const props = useComponentProps('toaster', _props, theme)
 
 const { t } = useLocale()
 
+// The toasts of the page, which `useToast` adds to
+const { toasters, defaults } = useToastStore()
+
 watchEffect(() => {
-  toastDefaults.duration = props.duration
+  defaults.duration = props.duration
 })
 const overrides = useComponentOverrides((ui: Toaster['AppConfig']['ui']) => ui.toaster)
 

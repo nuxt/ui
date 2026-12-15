@@ -1,3 +1,5 @@
+import type { Component } from 'vue'
+import { defineComponent, h } from 'vue'
 import { toastRegion } from '@ui-sdk/core/toast'
 import { Toast as Root, ToastTitle as Title, ToastDescription as Description, ToastAction as Action, ToastClose as Close, ToastProgress as Progress, ToastRegion as Region } from '@ui-sdk/vue/toast'
 import theme from '../theme/toast'
@@ -7,6 +9,7 @@ import UButton from '../components/Button.vue'
 import UIcon from '../components/Icon.vue'
 import { useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { useToastStore } from '../composables/useToast'
 import { styledParts } from '../utils/parts'
 import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
@@ -29,8 +32,18 @@ type ToasterParts = StyledParts<typeof toasterTheme, 'toaster', {
 
 const toaster: ToasterParts = styledParts('toaster', toasterTheme, { root: [Region, 'region'], toast: [Root, 'toast'] })
 
-/** The region the toasts stack in, with the classes of the Toaster theme. It takes `side`, `ui` and `class`. */
-export const ToastRegion: ToasterParts['root'] = toaster.root
+/**
+ * The region the toasts stack in, with the classes of the Toaster theme. It takes `side`, `ui` and `class`.
+ * Without a `toaster`, it shows the toasts `useToast` adds without a position.
+ */
+export const ToastRegion: ToasterParts['root'] = defineComponent({
+  name: 'ToastRegion',
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    const { toaster: toasterOf } = useToastStore()
+    return () => h(toaster.root as Component, { toaster: toasterOf(), ...attrs }, slots)
+  }
+}) as unknown as ToasterParts['root']
 
 type Parts = StyledParts<typeof theme, 'toast', {
   root: ToasterParts['toast']

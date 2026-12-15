@@ -8,7 +8,7 @@ import Toaster from '../../src/runtime/components/Toaster.vue'
 import { useToast } from '../../src/runtime/composables/useToast'
 import type { Toast } from '../../src/runtime/composables/useToast'
 
-// Every Toaster renders UI SDK's shared queue, so one left mounted by a test slows down the next ones
+// Every Toaster renders the page's queue, so one left mounted by a test slows down the next ones
 enableAutoUnmount(afterEach)
 
 // Toasts render in `<UToaster>` from UI SDK's queue: the wrapper mounts one and adds its props as a toast

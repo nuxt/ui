@@ -7,7 +7,7 @@ import { useToast } from '../../src/runtime/composables/useToast'
 import { ToastRegion, Toast, ToastWrapper, ToastTitle, ToastDescription, ToastIcon, ToastActions, ToastClose, ToastProgress } from '../../src/runtime/parts/toast'
 import { expectSameClasses } from '../utils/parts'
 
-// Every region renders UI SDK's shared queue, so one left mounted by a test slows down the next ones
+// Every region renders the page's queue, so one left mounted by a test slows down the next ones
 enableAutoUnmount(afterEach)
 
 describe('Toast parts', () => {
