@@ -203,6 +203,10 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       <UButton variant="outline" @click="form?.clear()">
         Clear
       </UButton>
+
+      <UButton type="reset" color="neutral" variant="outline">
+        Reset
+      </UButton>
     </div>
   </UForm>
 </template>

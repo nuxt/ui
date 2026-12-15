@@ -189,7 +189,10 @@ function onValueChange(value: string, details: ChangeDetails<InputValueChangeRea
 
   text.value = value
   emits('update:modelValue', toModel(value))
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormInput()
+  }
 }
 
 function onChange(event: Event) {

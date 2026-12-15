@@ -120,8 +120,11 @@ function onValueChange(value: number | null, details: ChangeDetails<RatingValueC
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
   emits('change', new Event('change', { target: { value } }))
-  emitFormChange()
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormChange()
+    emitFormInput()
+  }
 }
 
 defineExpose({

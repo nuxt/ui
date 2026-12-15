@@ -128,12 +128,12 @@ const state = computed(() => {
 provide(formBusInjectionKey, bus)
 provide(formStateInjectionKey, state)
 
-const nestedForms = ref<Map<string | number, { validate: typeof _validate, clearDirty: () => void, name?: string, api: Form<any> }>>(new Map())
+const nestedForms = ref<Map<string | number, { validate: typeof _validate, clearDirty: () => void, reset: () => void, name?: string, api: Form<any> }>>(new Map())
 
 onMounted(async () => {
   if (parentBus) {
     await nextTick()
-    parentBus.emit({ type: 'attach', validate: _validate, clearDirty, formId, name: props.name, api })
+    parentBus.emit({ type: 'attach', validate: _validate, clearDirty, reset, formId, name: props.name, api })
   }
 })
 
@@ -147,7 +147,7 @@ onUnmounted(() => {
 onMounted(async () => {
   bus.on(async (event) => {
     if (event.type === 'attach') {
-      nestedForms.value.set(event.formId, { validate: event.validate, clearDirty: event.clearDirty, name: event.name, api: event.api as any })
+      nestedForms.value.set(event.formId, { validate: event.validate, clearDirty: event.clearDirty, reset: event.reset, name: event.name, api: event.api as any })
       return
     }
 
@@ -214,6 +214,19 @@ function clearDirty() {
   }
   for (const form of nestedForms.value.values()) {
     form.clearDirty()
+  }
+}
+
+// A native reset puts the fields back as they were: no errors, nothing dirty, touched or blurred.
+// The controls skip the form events of the reset, and validations still running are stale.
+function reset() {
+  epoch++
+  api.clear()
+  dirtyFields.clear()
+  touchedFields.clear()
+  blurredFields.clear()
+  for (const form of nestedForms.value.values()) {
+    form.reset()
   }
 }
 
@@ -509,6 +522,7 @@ defineExpose(api)
     data-slot="form"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
     @submit.prevent="onSubmitWrapper"
+    @reset="reset"
   >
     <slot :errors="errors" :loading="loading" />
   </component>

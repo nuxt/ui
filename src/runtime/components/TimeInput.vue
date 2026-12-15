@@ -123,8 +123,11 @@ function onValueChange(value: string | null, details: ChangeDetails<TimeInputVal
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
   emits('change', new Event('change', { target: { value } }))
-  emitFormChange()
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormChange()
+    emitFormInput()
+  }
 }
 
 // Focus moves between the segments inside the box, so only entering or leaving it counts

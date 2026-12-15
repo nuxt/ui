@@ -77,7 +77,10 @@ function onValueChange(value: string, details: ColorPickerValueChangeDetails) {
   }
 
   emits('update:modelValue', value)
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormInput()
+  }
 }
 
 function onValueCommit(value: string, details: ColorPickerValueCommitDetails) {

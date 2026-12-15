@@ -173,6 +173,14 @@ props:
 ---
 ::
 
+### Reset
+
+A button with `type="reset"` resets the form. Each control goes back to its `default-value`, or `default-checked` on a Checkbox or a Switch. The errors are cleared, and `dirtyFields`, `touchedFields` and `blurredFields` are emptied. A reset doesn't validate.
+
+::note
+Without `default-value`, an Input or a Textarea empties and the other controls keep their value.
+::
+
 ### HTML5 validation :badge{label="4.5+" class="align-text-top"}
 
 When calling `form.submit()` programmatically, the Form component automatically triggers native HTML5 validation before submission.

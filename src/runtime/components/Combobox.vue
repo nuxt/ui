@@ -551,8 +551,11 @@ function onValueChange(next: any, details: ChangeDetails<ComboboxValueChangeReas
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
   emits('change', new Event('change', { target: { value: next } }))
-  emitFormChange()
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormChange()
+    emitFormInput()
+  }
 }
 
 // Kept here for the slots of the box: UI SDK holds it while the list is uncontrolled

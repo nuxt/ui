@@ -127,7 +127,10 @@ function onValueChange(value: SliderValue, details: SliderValueChangeDetails) {
   }
 
   emits('update:modelValue', value as T)
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormInput()
+  }
 }
 
 function onValueCommit(value: SliderValue, details: SliderValueCommitDetails) {

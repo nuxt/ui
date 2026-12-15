@@ -392,8 +392,11 @@ function onValueChange(next: string, details: AutocompleteValueChangeDetails) {
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
   emits('change', new Event('change', { target: { value: next } }))
-  emitFormChange()
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormChange()
+    emitFormInput()
+  }
 
   // The matches change, a virtualized list starts over from its first row
   const el = listRef.value?.$el as HTMLElement | undefined

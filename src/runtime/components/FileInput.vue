@@ -291,8 +291,11 @@ function onValueChange(value: File[], details: FileInputValueChangeDetails) {
 
   files.value = value
   emits('update:modelValue', value)
-  emitFormChange()
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormChange()
+    emitFormInput()
+  }
 }
 
 function onReject(rejected: FileRejection[], details: CommitDetails<FileInputValueChangeReason>) {

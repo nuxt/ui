@@ -417,8 +417,11 @@ function onValueChange(next: any, details: ChangeDetails<SelectValueChangeReason
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
   emits('change', new Event('change', { target: { value: next } }))
-  emitFormChange()
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormChange()
+    emitFormInput()
+  }
 }
 
 function onOpenChange(open: boolean, details: ChangeDetails<SelectOpenChangeReason>) {

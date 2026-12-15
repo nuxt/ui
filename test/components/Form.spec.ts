@@ -817,6 +817,59 @@ describe('Form', () => {
     expect(wrapper.html()).toContain('General error')
   })
 
+  it('hides the errors and forgets the fields on a native reset', async () => {
+    const state = reactive<{ email?: string, plan?: string | null, tos?: boolean }>({ email: 'bad', plan: 'pro', tos: false })
+    const wrapper: any = await renderForm({
+      state,
+      props: {
+        validateOnInputDelay: 0,
+        schema: z.object({
+          email: z.email('Invalid email'),
+          // The reset values fail, so a control validating on reset shows an error
+          plan: z.literal('pro', 'Choose Pro'),
+          tos: z.literal(false, 'Leave it off')
+        })
+      },
+      slotTemplate: `
+        <UField name="email" label="Email">
+          <UInput id="email" v-model="state.email" />
+        </UField>
+        <UField name="plan" label="Plan">
+          <URadioGroup v-model="state.plan" default-value="free" :items="[{ label: 'Pro', value: 'pro' }, { label: 'Free', value: 'free' }]" />
+        </UField>
+        <UField name="tos">
+          <UCheckbox v-model="state.tos" default-checked label="Terms" />
+        </UField>
+        <button type="reset">Reset</button>
+      `
+    })
+    const form = wrapper.vm
+    // UI SDK hears the reset on the document
+    document.body.appendChild(wrapper.element)
+
+    await wrapper.find('#email').setValue('still bad')
+    await wrapper.find('#email').trigger('blur')
+    await form.submit()
+    await flushPromises()
+    expect(wrapper.text()).toContain('Invalid email')
+    expect(form.dirty).toBe(true)
+
+    ;(wrapper.element as HTMLFormElement).reset()
+    await new Promise(resolve => setTimeout(resolve, 10))
+    await flushPromises()
+
+    expect(state).toEqual({ email: '', plan: 'free', tos: true })
+    expect(form.errors).toEqual([])
+    expect(wrapper.text()).not.toContain('Invalid email')
+    expect(wrapper.text()).not.toContain('Choose Pro')
+    expect(wrapper.text()).not.toContain('Leave it off')
+    expect(form.dirty).toBe(false)
+    expect(form.touchedFields.size).toBe(0)
+    expect(form.blurredFields.size).toBe(0)
+
+    wrapper.unmount()
+  })
+
   describe('state type', () => {
     function defineFormProps<S extends z.ZodType<object, object>>(props: FormProps<S>) {
       return props

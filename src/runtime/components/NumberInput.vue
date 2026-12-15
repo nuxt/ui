@@ -183,7 +183,10 @@ function onValueChange(value: NumberInputValue, details: ChangeDetails<NumberInp
   }
 
   emits('update:modelValue', (props.modelModifiers?.optional ? value ?? undefined : value) as ApplyModifiers<T, Mod>)
-  emitFormInput()
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormInput()
+  }
 }
 
 // A change is committed once the interaction ends: typing on Enter or blur, a step when the key or the button is released
