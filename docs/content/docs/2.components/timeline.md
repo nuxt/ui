@@ -313,6 +313,17 @@ Use the available slots to create a more complex Timeline.
 
 :component-example{name="timeline-slots-example" prettier}
 
+### With details
+
+Put a [Collapsible](/docs/components/collapsible) in the `#description` slot for details that open on demand. Its trigger is a button inside the event, so :kbd{value="tab"} reaches it and the arrow keys still move between events. Here `:as="{ title: 'h3' }"` also renders each title as a heading, so people can move between events by heading.
+
+::component-example
+---
+collapse: true
+name: 'timeline-details-example'
+---
+::
+
 ## Parts
 
 The Timeline renders its items from the `items` prop. To arrange the DOM yourself, import its parts from `@nuxt/ui/timeline`. Each one comes with the classes of the Timeline theme, and takes the props and slots of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/timeline) of the same name.
@@ -337,7 +348,7 @@ name: 'timeline-parts-example'
 | `TimelineDescription`{lang="ts-type"} | A `div` that describes its item. |
 
 ::note
-The module also exports `unstyled`, the same parts without a class.
+The root sets `--timeline-count`, how many events it holds, and each item `--timeline-index`, its place from `0`. Use them to size the columns of a horizontal grid or to stagger an animation. The module also exports `unstyled`, the same parts without a class.
 ::
 
 ## API
