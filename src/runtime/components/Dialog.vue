@@ -2,7 +2,7 @@
 import type { FunctionalComponent, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { DialogOptions, DialogController, DialogTriggerProps, DialogContentProps, DialogContentState, DialogOpenChangeDetails, DialogPayloadChangeReason, DialogDismissAttemptDetails } from '@ui-sdk/vue/dialog'
+import type { DialogOptions, DialogController, DialogTriggerProps, DialogContentProps, DialogContentState, DialogCloseState, DialogOpenChangeDetails, DialogPayloadChangeReason, DialogDismissAttemptDetails } from '@ui-sdk/vue/dialog'
 import theme from '../theme/dialog'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
@@ -52,6 +52,7 @@ export interface DialogProps<P = unknown> extends Omit<DialogOptions, 'controlle
   size?: Dialog['variants']['size']
   /**
    * Display a close button to dismiss the dialog.
+   * Its `onClick` runs before the dialog closes, and a Promise it returns keeps the dialog open and the button loading until it settles.
    * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue true
    */
@@ -88,7 +89,7 @@ export interface DialogSlots<P = unknown> {
   title?(props: Pick<DialogSlotProps<P>, 'state'>): VNode[]
   description?(props: Pick<DialogSlotProps<P>, 'state'>): VNode[]
   actions?(props: Pick<DialogSlotProps<P>, 'state'>): VNode[]
-  close?(props: { ui: Dialog['ui'] }): VNode[]
+  close?(props: { ui: Dialog['ui'], state: DialogCloseState }): VNode[]
   body?(props: DialogSlotProps<P>): VNode[]
   footer?(props: DialogSlotProps<P>): VNode[]
 }
@@ -102,6 +103,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useForwardProps } from '../composables/useForwardProps'
 import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
+import { closeAction, closeButtonProps } from '../utils/close'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
@@ -219,18 +221,19 @@ defineExpose({
                 <div v-if="!!slots.actions || hasClose()" data-slot="dialog-actions" :class="ui.actions({ class: props.ui?.actions })">
                   <slot name="actions" :state="state" />
 
-                  <DialogClose v-if="hasClose()">
-                    <template #render="{ props: closeProps }">
-                      <component :is="!slots.close || hasElement(slots.close({ ui })) ? Slot : 'button'" v-bind="closeProps">
-                        <slot name="close" :ui="ui">
+                  <DialogClose v-if="hasClose()" :action="closeAction(props.close)">
+                    <template #render="{ props: closeProps, state: closeState }">
+                      <component :is="!slots.close || hasElement(slots.close({ ui, state: closeState })) ? Slot : 'button'" v-bind="closeProps">
+                        <slot name="close" :ui="ui" :state="closeState">
                           <UButton
                             :icon="props.closeIcon || appConfig.ui.icons.close"
                             color="neutral"
                             variant="ghost"
                             size="xs"
+                            :loading="closeState.pending"
                             :aria-label="t('dialog.close')"
                             data-slot="dialog-close"
-                            v-bind="typeof props.close === 'object' ? props.close : {}"
+                            v-bind="closeButtonProps(props.close)"
                             :class="ui.close({ class: props.ui?.close })"
                           />
                         </slot>

@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
-import type { DialogOpenChangeDetails } from '@ui-sdk/vue/dialog'
+import type { DialogOpenChangeDetails, DialogCloseState } from '@ui-sdk/vue/dialog'
 import type { DrawerOptions, DrawerController, DrawerTriggerProps, DrawerContentProps, DrawerContentState, DrawerOpenChangeReason, DrawerPayloadChangeReason, DrawerSnapPointChangeReason, DrawerDismissAttemptDetails, SnapPoint } from '@ui-sdk/vue/drawer'
 import theme from '../theme/drawer'
 import type { ButtonProps } from './Button.vue'
@@ -53,6 +53,7 @@ export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controlle
   size?: Drawer['variants']['size']
   /**
    * Display a close button to dismiss the drawer.
+   * Its `onClick` runs before the drawer closes, and a Promise it returns keeps the drawer open and the button loading until it settles.
    * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue false
    */
@@ -91,7 +92,7 @@ export interface DrawerSlots<P = unknown> {
   title?(props: Pick<DrawerSlotProps<P>, 'state'>): VNode[]
   description?(props: Pick<DrawerSlotProps<P>, 'state'>): VNode[]
   actions?(props: Pick<DrawerSlotProps<P>, 'state'>): VNode[]
-  close?(props: { ui: Drawer['ui'] }): VNode[]
+  close?(props: { ui: Drawer['ui'], state: DialogCloseState }): VNode[]
   body?(props: DrawerSlotProps<P>): VNode[]
   footer?(props: DrawerSlotProps<P>): VNode[]
 }
@@ -105,6 +106,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useForwardProps } from '../composables/useForwardProps'
 import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
+import { closeAction, closeButtonProps } from '../utils/close'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
@@ -226,18 +228,19 @@ defineExpose({
               <div v-if="!!slots.actions || hasClose()" data-slot="drawer-actions" :class="ui.actions({ class: props.ui?.actions })">
                 <slot name="actions" :state="state" />
 
-                <DrawerClose v-if="hasClose()">
-                  <template #render="{ props: closeProps }">
-                    <component :is="!slots.close || hasElement(slots.close({ ui })) ? Slot : 'button'" v-bind="closeProps">
-                      <slot name="close" :ui="ui">
+                <DrawerClose v-if="hasClose()" :action="closeAction(props.close)">
+                  <template #render="{ props: closeProps, state: closeState }">
+                    <component :is="!slots.close || hasElement(slots.close({ ui, state: closeState })) ? Slot : 'button'" v-bind="closeProps">
+                      <slot name="close" :ui="ui" :state="closeState">
                         <UButton
                           :icon="props.closeIcon || appConfig.ui.icons.close"
                           color="neutral"
                           variant="ghost"
                           size="xs"
+                          :loading="closeState.pending"
                           :aria-label="t('drawer.close')"
                           data-slot="drawer-close"
-                          v-bind="typeof props.close === 'object' ? props.close : {}"
+                          v-bind="closeButtonProps(props.close)"
                           :class="ui.close({ class: props.ui?.close })"
                         />
                       </slot>

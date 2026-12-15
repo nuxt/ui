@@ -134,6 +134,8 @@ slots:
 The close button is not displayed if the `#content` slot is used as it's a part of the header.
 ::
 
+Its `onClick` runs before the Drawer closes. A Promise it returns keeps the Drawer open and the button loading until it settles, and a rejection keeps it open. The `#close` slot receives this `state`, with `pending` and `error`.
+
 ### Close Icon
 
 Use the `close-icon` prop to customize the close button [Icon](/docs/components/icon). Defaults to `i-lucide-x`.
@@ -667,6 +669,7 @@ The `open-change` event receives the new state and its `details`: the `reason`, 
 | ---- | ---- |
 | `trigger-press`{lang="ts-type"} | The trigger was pressed. |
 | `close-press`{lang="ts-type"} | The close button or the `close` function of a slot was used, or a form with `method="dialog"` was submitted. |
+| `action`{lang="ts-type"} | The close button had an `onClick` and it finished. A returned Promise has to resolve. |
 | `outside-press`{lang="ts-type"} | A press outside of the Drawer. |
 | `escape-key`{lang="ts-type"} | The escape key. |
 | `swipe`{lang="ts-type"} | The Drawer was swiped away. |

@@ -367,6 +367,43 @@ describe('Dialog', () => {
       expect(close.text()).toBe('Dismiss')
       expect(close.classes()).toContain('text-accent-muted')
     })
+
+    it('keeps the dialog open and the close button pending while the `close` `onClick` runs', async () => {
+      let resolve!: () => void
+      const onClick = () => new Promise<void>((done) => {
+        resolve = done
+      })
+      const wrapper = await mountSuspended(Dialog, { props: { defaultOpen: true, title: 'Title', close: { onClick } } })
+
+      await wrapper.find('[data-slot="dialog-close"]').trigger('click')
+      await flushPromises()
+
+      const close = wrapper.find('[data-slot="dialog-close"]')
+      expect(close.attributes('data-pending')).toBeDefined()
+      expect(close.attributes('aria-busy')).toBe('true')
+      expect(wrapper.emitted('update:open')).toBeUndefined()
+
+      resolve()
+      await flushPromises()
+
+      const [open, details] = wrapper.emitted('openChange')![0] as [boolean, { reason: string }]
+      expect(open).toBe(false)
+      expect(details.reason).toBe('action')
+    })
+
+    it('stays open and gives the close slot the error when the `close` `onClick` rejects', async () => {
+      const error = new Error('Failed')
+      const wrapper = await mountSuspended(Dialog, {
+        props: { defaultOpen: true, title: 'Title', close: { onClick: () => Promise.reject(error) } },
+        slots: { close: ({ state }: { state: { error: unknown } }) => h('button', { id: 'custom' }, state.error ? 'Retry' : 'Close') }
+      })
+
+      await wrapper.find('#custom').trigger('click')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:open')).toBeUndefined()
+      expect(wrapper.find('#custom').text()).toBe('Retry')
+    })
   })
 
   describe('state and controller', () => {

@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ActionDetails, ChangeDetails } from '@ui-sdk/core'
+import type { ChangeDetails } from '@ui-sdk/core'
 import type { DialogOpenChangeDetails, DialogDismissAttemptDetails, DialogContentState } from '@ui-sdk/vue/dialog'
 import type { AlertDialogOptions, AlertDialogController, AlertDialogTriggerProps, AlertDialogContentProps, AlertDialogContentState, AlertDialogOpenChangeReason, AlertDialogPayloadChangeReason } from '@ui-sdk/vue/alert-dialog'
 import theme from '../theme/alert-dialog'
@@ -96,6 +96,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
+import { closeAction, closeButtonProps } from '../utils/close'
 import { usePartsAs } from '../utils/parts'
 import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
@@ -133,25 +134,6 @@ const controller = (props.controller ?? createAlertDialogController()) as AlertD
 // A button's `@click` hands its event over, only a string is a return value
 function close(returnValue?: unknown) {
   controller.close({ reason: 'close-press', returnValue: typeof returnValue === 'string' ? returnValue : undefined })
-}
-
-// A button's `onClick` runs as the Close part's `action`, so a returned Promise keeps the alert dialog open and pending.
-// Without one, the part closes on its own with the reason `close-press`.
-function actionOf(button: boolean | Omit<ButtonProps, LinkPropsKeys> | undefined) {
-  const onClick = typeof button === 'object' ? button.onClick : undefined
-  if (!onClick) {
-    return undefined
-  }
-  const handlers = Array.isArray(onClick) ? onClick : [onClick]
-  return (event: Event | undefined, details: ActionDetails) => Promise.all(handlers.map(handler => handler(event as MouseEvent, details)))
-}
-
-function buttonProps(button: boolean | Omit<ButtonProps, LinkPropsKeys> | undefined) {
-  if (typeof button !== 'object') {
-    return {}
-  }
-  const { onClick: _onClick, ...rest } = button
-  return rest
 }
 
 // Cancel renders first: the alert dialog opens on its first Close part, the least destructive answer.
@@ -242,7 +224,7 @@ defineExpose({
 
           <div v-if="!!slots.footer || hasCancel() || hasConfirm()" data-slot="alert-dialog-footer" :class="ui.footer({ class: props.ui?.footer })">
             <slot name="footer" :close="close" :state="alertState(state)">
-              <AlertDialogClose v-if="hasCancel()" :action="actionOf(props.cancel)">
+              <AlertDialogClose v-if="hasCancel()" :action="closeAction(props.cancel)">
                 <template #render="{ props: cancelProps, state: cancelState }">
                   <component :is="!slots.cancel || hasElement(slots.cancel({ ui })) ? Slot : 'button'" v-bind="cancelProps">
                     <slot name="cancel" :ui="ui">
@@ -252,7 +234,7 @@ defineExpose({
                         variant="outline"
                         :loading="cancelState.pending"
                         data-slot="alert-dialog-cancel"
-                        v-bind="buttonProps(props.cancel)"
+                        v-bind="closeButtonProps(props.cancel)"
                         :class="ui.cancel({ class: props.ui?.cancel })"
                       />
                     </slot>
@@ -260,7 +242,7 @@ defineExpose({
                 </template>
               </AlertDialogClose>
 
-              <AlertDialogClose v-if="hasConfirm()" value="confirm" :action="actionOf(props.confirm)">
+              <AlertDialogClose v-if="hasConfirm()" value="confirm" :action="closeAction(props.confirm)">
                 <template #render="{ props: confirmProps, state: confirmState }">
                   <component :is="!slots.confirm || hasElement(slots.confirm({ ui })) ? Slot : 'button'" v-bind="confirmProps">
                     <slot name="confirm" :ui="ui">
@@ -268,7 +250,7 @@ defineExpose({
                         :label="t('alertDialog.confirm')"
                         :loading="confirmState.pending"
                         data-slot="alert-dialog-confirm"
-                        v-bind="buttonProps(props.confirm)"
+                        v-bind="closeButtonProps(props.confirm)"
                         :class="ui.confirm({ class: props.ui?.confirm })"
                       />
                     </slot>
