@@ -40,7 +40,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    */
   side?: Sidebar['variants']['side']
   /**
-   * The title displayed in the sidebar header.
+   * The title displayed in the sidebar header. It also names the menu on mobile, which falls back to the `sidebar.title` locale key.
    */
   title?: string
   /**
@@ -228,8 +228,9 @@ const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 
 const Menu = computed(() => (props.mode === 'dialog' ? UDialog : UDrawer) as Component)
 
+// The menu is a dialog, so it needs a name even when the sidebar has no title
 const menuProps = toRef(() => defu(props.menu, {
-  title: props.title,
+  title: props.title || t('sidebar.title'),
   description: props.description,
   close: props.close,
   closeIcon: props.closeIcon

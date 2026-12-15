@@ -113,7 +113,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 
 ### Title
 
-Use the `title` prop to set the title of the sidebar header.
+Use the `title` prop to set the title of the sidebar header. On mobile, it also names the menu for screen readers. Without one, the menu is named `Navigation`, from the `sidebar.title` locale key.
 
 ::component-code
 ---

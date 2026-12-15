@@ -54,6 +54,22 @@ describe('Sidebar', () => {
     expect(wrapper.find('[role="dialog"]').text()).toContain('Default slot')
   })
 
+  it.each([
+    ['without a title', {}, 'Navigation'],
+    ['with a title', { title: 'Settings' }, 'Settings'],
+    ['with a menu title', { title: 'Settings', menu: { title: 'Account' } }, 'Account']
+  ])('names the mobile menu %s', async (_, props, name) => {
+    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: '2xl', ...props }, slots: { default: () => 'Default slot' } })
+
+    await wrapper.setProps({ open: true })
+    await vi.dynamicImportSettled()
+
+    const dialog = wrapper.find('[role="dialog"]')
+    const labelledby = dialog.attributes('aria-labelledby')
+    expect(labelledby).toBeTruthy()
+    expect(dialog.find(`[id="${labelledby}"]`).text()).toBe(name)
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {
