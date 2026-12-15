@@ -61,6 +61,42 @@ Yes! Nuxt UI is used in production by thousands of applications with extensive t
 
 ::
 
+### Multiple
+
+Several items can be open at the same time. Set `multiple` to `false` to open one at a time.
+
+::code-preview{class="[&>div]:*:my-0"}
+
+:::accordion{:multiple="false"}
+
+::accordion-item{label="Is Nuxt UI free to use?" icon="i-lucide-circle-help"}
+Yes! Nuxt UI is completely free and open source under the MIT license. All 125+ components are available to everyone.
+::
+
+::accordion-item{label="Is Nuxt UI production-ready?" icon="i-lucide-circle-help"}
+Yes! Nuxt UI is used in production by thousands of applications with extensive tests, regular updates, and active maintenance.
+::
+
+:::
+
+#code
+
+```mdc
+::accordion{:multiple="false"}
+
+::accordion-item{label="Is Nuxt UI free to use?" icon="i-lucide-circle-help"}
+Yes! Nuxt UI is completely free and open source under the MIT license. All 125+ components are available to everyone.
+::
+
+::accordion-item{label="Is Nuxt UI production-ready?" icon="i-lucide-circle-help"}
+Yes! Nuxt UI is used in production by thousands of applications with extensive tests, regular updates, and active maintenance.
+::
+
+::
+```
+
+::
+
 ## API
 
 ### Props

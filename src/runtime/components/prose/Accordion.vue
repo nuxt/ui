@@ -8,7 +8,11 @@ import type { ComponentConfig } from '../../types/tv'
 type ProseAccordion = ComponentConfig<typeof theme, AppConfig, 'accordion', 'ui.prose'>
 
 export interface ProseAccordionProps {
-  type?: 'single' | 'multiple'
+  /**
+   * Whether several items can be open at the same time.
+   * @defaultValue true
+   */
+  multiple?: boolean
   /**
    * The item or items open by default.
    * @example ['0']
@@ -33,7 +37,7 @@ import UAccordion from '../Accordion.vue'
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<ProseAccordionProps>(), {
-  type: 'multiple'
+  multiple: true
 })
 const slots = defineSlots<ProseAccordionSlots>()
 
@@ -82,7 +86,7 @@ onBeforeUpdate(() => rerenderCount.value++)
 <template>
   <UAccordion
     v-model="model"
-    :multiple="props.type === 'multiple'"
+    :multiple="props.multiple"
     :default-value="openByDefault"
     :items="items"
     keep-mounted
