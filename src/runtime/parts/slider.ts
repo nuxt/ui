@@ -30,7 +30,7 @@ const parts: Parts = styledParts('slider', theme, {
  * `Slider` is UI SDK's root and takes the variants (`color`, `size`, `orientation`, `disabled`), `ui` and `class`.
  * Like `USlider`, it takes its size and its error color from the Field around it.
  * Each part is UI SDK's, with the same props, slots and events. Give each `SliderThumb` its `index` and,
- * in a range, its own `aria-label`. `SliderValue` has no class of ours.
+ * in a range, its own `aria-label`. `SliderValue` shows the formatted value in muted text.
  */
 export const Slider: Parts['root'] = parts.root
 export const SliderControl: Parts['control'] = parts.control

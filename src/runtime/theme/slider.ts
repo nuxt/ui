@@ -7,6 +7,8 @@ export default defineTheme({
     control: 'relative flex items-center select-none touch-none',
     track: 'relative bg-border-strong rounded-xs grow',
     indicator: 'rounded-xs bg-accent',
+    // The formatted value, next to a label
+    value: 'text-sm text-muted tabular-nums',
     thumb: 'size-(--ui-control-box) rounded-lg bg-white ring ring-black/10 shadow-md transition-shadow duration-200 ease-out motion-reduce:transition-none not-has-focus-visible:not-data-disabled:hover:ring-(length:--ui-focus-width) not-has-focus-visible:not-data-disabled:hover:ring-accent-focus outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width)'
   },
   variants: {

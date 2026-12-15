@@ -15,7 +15,7 @@ import { Slider, SliderControl, SliderTrack, SliderIndicator, SliderThumb, Slide
     >
       <div class="flex items-center justify-between mb-2">
         <FieldLabel>Price</FieldLabel>
-        <SliderValue class="text-sm text-muted tabular-nums" />
+        <SliderValue />
       </div>
 
       <SliderControl>

@@ -287,7 +287,7 @@ name: 'slider-parts-example'
 | `SliderTrack`{lang="ts-type"} | The track, which holds the indicator and the thumbs. |
 | `SliderIndicator`{lang="ts-type"} | The filled part of the track. |
 | `SliderThumb`{lang="ts-type"} | A thumb, around a native range input. Give each one its `index`, and in a range its own `aria-label`. |
-| `SliderValue`{lang="ts-type"} | An `output` with the formatted value, a range joined with an en dash. It has no class. |
+| `SliderValue`{lang="ts-type"} | An `output` with the formatted value, a range joined with an en dash, in muted text. |
 
 ::note
 The module also exports `unstyled`, the same parts without a class.
