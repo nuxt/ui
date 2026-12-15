@@ -25,7 +25,6 @@ export interface ProseH2Slots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRuntimeConfig } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
@@ -41,13 +40,11 @@ const props = useComponentProps('prose.h2', _props, theme)
 
 const appConfig = useThemeConfig() as ProseH2['AppConfig']
 const overrides = useComponentOverrides((ui: ProseH2['AppConfig']['ui']) => ui.prose?.h2)
-// NOTE: the `mdc.headings.anchorLinks` fallback is deprecated, remove in v5 in favor of the `anchor` prop.
-const { headings } = useRuntimeConfig().public?.mdc || {}
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-const generate = computed(() => props.id && (props.anchor ?? (typeof headings?.anchorLinks === 'boolean' ? headings.anchorLinks : headings?.anchorLinks?.h2) ?? false))
+const generate = computed(() => !!props.id && !!props.anchor)
 </script>
 
 <template>

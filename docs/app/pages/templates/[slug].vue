@@ -76,7 +76,9 @@ provide('scrolled', scrolled)
       </UPageHeader>
 
       <UPageBody>
-        <ContentRenderer v-if="page.body" :value="page" />
+        <UTheme :props="{ prose: { h2: { anchor: true }, h3: { anchor: true }, h4: { anchor: true } } }">
+          <ContentRenderer v-if="page.body" :value="page" />
+        </UTheme>
       </UPageBody>
 
       <template #end>
