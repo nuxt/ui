@@ -67,6 +67,8 @@ export function* mdcComponents(source: string, names: RegExp): Generator<{ compo
     if (match.index < after) continue
     const end = closingBrace(code, start)
     if (end < 0) continue
+    // A `{` outside quotes means the list never closed: `:card{ :field{as="li"}` holds a live field
+    if (code.slice(start, end).replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '').includes('{')) continue
     after = end
     if (!wanted.test(match[1]!)) continue
     // Attributes one by one, so a quoted value is never read as one
