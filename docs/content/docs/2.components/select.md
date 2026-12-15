@@ -653,6 +653,32 @@ props:
 ---
 ::
 
+### Virtual Focus
+
+Use the `virtual-focus` prop to keep the focus on the trigger while the list is open, like a native select. The arrow keys, Home, End and typing move a highlight through the items, and the trigger points at it with `aria-activedescendant`. A search input in the list still takes the focus.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - modelValue
+  - class
+external:
+  - items
+  - modelValue
+props:
+  modelValue: 'Backlog'
+  virtualFocus: true
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+  class: 'w-48'
+---
+::
+
 ### Color
 
 Use the `color` prop to change the ring color when the Select is focused.
@@ -1131,6 +1157,8 @@ In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcu
 
 Use the `createSelectController` composable and the `controller` prop to open, read or change the Select from outside its component. Its `open()` method returns a promise that resolves once the list closes.
 
+Pass the same controller to a `SelectTrigger` part of `@nuxt/ui/select` to open the list from another button. It gets `aria-expanded` and `aria-controls`, and the focus comes back to it when the list closes.
+
 ::component-example
 ---
 name: 'select-controller-example'
@@ -1259,7 +1287,7 @@ The parts of the Select set attributes you can target from the `ui` prop or your
 | `trigger` | `data-open`, `data-closed`, `data-placeholder`, `data-disabled`, `data-readonly`, `data-required` |
 | `value` | `data-placeholder` |
 | `clear` | `data-disabled` |
-| `content` | `data-open`, `data-closed`, `data-starting-style`, `data-ending-style`, `data-presentation`, `data-modality`, `data-has-icons` |
+| `content` | `data-open`, `data-closed`, `data-starting-style`, `data-ending-style`, `data-presentation`, `data-side`, `data-align`, `data-modality`, `data-has-icons` |
 | `item` | `data-highlighted`, `data-selected`, `data-disabled`, `data-has-icon` |
 | `itemText` | `data-matched` |
 | `itemIndicator` | `data-selected` |
@@ -1267,10 +1295,10 @@ The parts of the Select set attributes you can target from the `ui` prop or your
 | `selectAll` | `data-highlighted`, `data-unchecked`, `data-disabled` |
 | `empty` | `data-empty`, `data-loading` |
 | `status` | `data-loading` |
-| `arrow` | `data-open`, `data-closed` |
+| `arrow` | `data-open`, `data-closed`, `data-side`, `data-arrow-clamped` |
 
 ::note
-The content animates with a transition from `data-starting-style` and to `data-ending-style`. The `open-change-complete` event runs once it has finished opening or closing.
+The content animates with a transition from `data-starting-style` and to `data-ending-style`. The `open-change-complete` event runs once it has finished opening or closing. As a sheet, it sets the `--drawer-progress`, `--drawer-dim`, `--drawer-expand` and `--drawer-stack` CSS variables as it moves, and reads `--sheet-backdrop`.
 ::
 
 ## Parts
@@ -1286,31 +1314,33 @@ const value = ref('Backlog')
 </script>
 
 <template>
-  <Select v-model:value="value" :items="items" size="lg" trailing>
-    <SelectTrigger aria-label="Status">
-      <SelectValue />
+  <UField label="Status">
+    <Select v-model:value="value" :items="items" size="lg" trailing>
+      <SelectTrigger>
+        <SelectValue />
 
-      <SelectTrailing>
-        <SelectTrailingIcon name="i-lucide-chevron-down" />
-      </SelectTrailing>
-    </SelectTrigger>
+        <SelectTrailing>
+          <SelectTrailingIcon name="i-lucide-chevron-down" />
+        </SelectTrailing>
+      </SelectTrigger>
 
-    <SelectContent>
-      <p class="px-2 py-1.5 text-xs text-muted">
-        Pick a status
-      </p>
+      <SelectContent>
+        <p class="px-2 py-1.5 text-xs text-muted">
+          Pick a status
+        </p>
 
-      <SelectList>
-        <SelectItem v-for="item in items" :key="item" :value="item" :label="item">
-          <SelectItemWrapper>
-            <SelectItemText />
-          </SelectItemWrapper>
+        <SelectList>
+          <SelectItem v-for="item in items" :key="item" :value="item" :label="item">
+            <SelectItemWrapper>
+              <SelectItemText />
+            </SelectItemWrapper>
 
-          <SelectItemIndicator />
-        </SelectItem>
-      </SelectList>
-    </SelectContent>
-  </Select>
+            <SelectItemIndicator />
+          </SelectItem>
+        </SelectList>
+      </SelectContent>
+    </Select>
+  </UField>
 </template>
 ```
 
@@ -1326,7 +1356,7 @@ const value = ref('Backlog')
 | `SelectLeading`{lang="ts-type"}, `SelectTrailing`{lang="ts-type"}, `SelectInputGroup`{lang="ts-type"}, `SelectSelectAllIndicator`{lang="ts-type"}, `SelectItemWrapper`{lang="ts-type"}, `SelectItemDescription`{lang="ts-type"}, `SelectItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
 | `SelectLeadingIcon`{lang="ts-type"}, `SelectTrailingIcon`{lang="ts-type"}, `SelectInputIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `SelectLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingAvatar`{lang="ts-type"}, `SelectItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
-| `SelectLabel`{lang="ts-type"} | A `div` that names the trigger, outside a [Field](/docs/components/field). It has no class. |
+| `SelectLabel`{lang="ts-type"} | A `div` that names the trigger, outside a [Field](/docs/components/field). It has no class: for a styled label, wrap `Select` in a Field with a `label` instead, as above. |
 | `SelectScrollUpArrow`{lang="ts-type"}, `SelectScrollDownArrow`{lang="ts-type"} | A `div` around the items in `SelectList` that scrolls the list while the pointer rests on it, hidden at the end. It has no class. |
 | `SelectItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |
 
