@@ -226,6 +226,12 @@ Wrap the OtpInput in a [Field](/docs/components/field) to give it a label, a des
 
 :component-example{name="otp-input-field-example"}
 
+### Within a form
+
+Set `name` to include the code in a native form. With `required`, an empty code blocks the submit and a partial one fails as too short. A form reset empties it.
+
+:component-example{name="otp-input-form-example"}
+
 ### Verify on complete
 
 The `value-commit` event runs once every slot is filled, with the whole code. Use it to verify the code without a submit button.
