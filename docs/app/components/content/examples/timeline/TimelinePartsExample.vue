@@ -24,10 +24,10 @@ const commits = [{
 
 <template>
   <Timeline size="xs" aria-label="Commits" class="w-96">
-    <TimelineItem v-for="(commit, index) in commits" :key="commit.sha" :value="commit.sha">
+    <TimelineItem v-for="commit in commits" :key="commit.sha" :value="commit.sha">
       <TimelineContainer>
         <TimelineMarker :src="`https://github.com/${commit.author}.png`" :alt="commit.author" loading="lazy" />
-        <TimelineConnector v-if="index < commits.length - 1" />
+        <TimelineConnector />
       </TimelineContainer>
 
       <TimelineWrapper class="flex items-start justify-between gap-2">

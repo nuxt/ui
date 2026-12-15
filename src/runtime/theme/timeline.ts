@@ -8,8 +8,9 @@ export default defineTheme({
     item: 'relative flex flex-1 gap-3 rounded-md outline-focus focus-visible:outline-(length:--ui-focus-width)',
     container: 'relative flex items-center gap-1.5',
     marker: 'text-muted bg-soft in-data-complete:text-accent-contrast in-data-complete:bg-accent in-data-current:text-accent-contrast in-data-current:bg-accent',
-    // The line to the next event: filled once the event is done, and from the current event when the next one is done
-    connector: 'flex-1 rounded-full bg-border-strong data-complete:bg-accent data-current:in-[[data-slot=timeline-item]:has(+[data-complete])]:bg-accent',
+    // The line to the next event: filled once the event is done, and from the current event when the next one is done.
+    // The last event has none, also in markup rendered on the server, where UI SDK hasn't set `data-last` yet
+    connector: 'flex-1 rounded-full bg-border-strong in-[[data-slot=timeline-item]:last-child]:hidden data-complete:bg-accent data-current:in-[[data-slot=timeline-item]:has(+[data-complete])]:bg-accent',
     wrapper: 'w-full',
     time: 'block text-faint text-xs/5',
     title: 'font-medium text-strong text-sm',
