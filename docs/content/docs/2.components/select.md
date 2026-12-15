@@ -1169,12 +1169,12 @@ collapse: true
 ::
 
 ::note
-This example uses `useLazyFetch` with `immediate: false` to only fetch data when the menu opens, avoiding unnecessary API calls on page load.
+This example loads the items with the auto-imported [`useAsyncOptions`](https://ui-sdk.dev/docs/vue/utilities/async-options) composable, only when the menu first opens. It cancels the request when the component unmounts.
 ::
 
 ### With searched items
 
-When the server filters the items, set the `filter` prop to `false` to keep every item it returns, bind `v-model:query` to your request and pass its state to the `status` prop. The `#empty` slot receives the `query` and whether it is `loading`.
+When the server filters the items, set the `filter` prop to `false` to keep every item it returns, pass the query of `@query-change` to your request and its state to the `status` prop. [`useAsyncOptions`](https://ui-sdk.dev/docs/vue/utilities/async-options) waits for typing to pause and cancels a request that a newer search replaces. The `#empty` slot receives the `query` and whether it is `loading`.
 
 ::component-example
 ---
@@ -1189,7 +1189,7 @@ Result counts are announced to screen readers once typing pauses. Use the `annou
 
 ### With infinite scroll
 
-The `load-more` event runs when the highlight or scrolling reaches the last item, so the next page can load. The `#status` slot renders a live region under the list with the `status`, whether it is `loading` and the `count` of items shown.
+The `load-more` event runs when the highlight or scrolling reaches the last item, so the next page can load. `useAsyncOptions` passes the `page` to load and appends it. The `#status` slot renders a live region under the list with the `status`, whether it is `loading` and the `count` of items shown.
 
 ::component-example
 ---

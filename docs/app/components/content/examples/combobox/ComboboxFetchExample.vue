@@ -1,27 +1,26 @@
 <script setup lang="ts">
-const { data: users, status, execute } = await useLazyFetch('https://jsonplaceholder.typicode.com/users', {
-  key: 'typicode-users',
-  transform: (data: { id: number, name: string }[]) => {
-    return data?.map(user => ({
-      label: user.name,
-      value: String(user.id),
-      avatar: { src: `https://i.pravatar.cc/120?img=${user.id}`, loading: 'lazy' as const }
-    }))
-  },
-  immediate: false
+const { state: users, reload } = useAsyncOptions(async (_query, { signal }) => {
+  const response = await fetch('https://jsonplaceholder.typicode.com/users', { signal })
+  const data: { id: number, name: string }[] = await response.json()
+
+  return data.map(user => ({
+    label: user.name,
+    value: String(user.id),
+    avatar: { src: `https://i.pravatar.cc/120?img=${user.id}`, loading: 'lazy' as const }
+  }))
 })
 
-function onOpen() {
-  if (!users.value?.length) {
-    execute()
+function onOpen(open: boolean) {
+  if (open && !users.value.items.length) {
+    reload()
   }
 }
 </script>
 
 <template>
   <UCombobox
-    :items="users"
-    :loading="status === 'pending'"
+    :items="users.items"
+    :loading="users.status === 'loading'"
     placeholder="Select user"
     aria-label="User"
     @update:open="onOpen"

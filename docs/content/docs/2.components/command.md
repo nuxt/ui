@@ -570,7 +570,7 @@ class: '!p-0'
 
 ### With fetched items
 
-Fetch the commands as the user types and set the `filter` prop to `false` to keep the order of the server. Use the `loading` prop while results load, and the `status` prop with `'error'` when they fail.
+Fetch the commands as the user types and set the `filter` prop to `false` to keep the order of the server. The auto-imported [`useAsyncOptions`](https://ui-sdk.dev/docs/vue/utilities/async-options) composable waits for typing to pause and cancels a request that a newer search replaces. Use the `loading` prop for the icon while results load, and pass the `status` so the list says when they fail.
 
 ::component-example
 ---

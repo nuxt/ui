@@ -1,23 +1,22 @@
 <script setup lang="ts">
-const { data: countries, status, execute } = await useLazyFetch('/api/countries.json', {
-  key: 'api-countries-combobox',
-  transform: (data: { name: string, code: string, emoji: string }[]) => {
-    return data?.map(country => ({ label: country.name, value: country.code, emoji: country.emoji }))
-  },
-  immediate: false
+const { state: countries, reload } = useAsyncOptions(async (_query, { signal }) => {
+  const response = await fetch('/api/countries.json', { signal })
+  const data: { name: string, code: string, emoji: string }[] = await response.json()
+
+  return data.map(country => ({ label: country.name, value: country.code, emoji: country.emoji }))
 })
 
-function onOpen() {
-  if (!countries.value?.length) {
-    execute()
+function onOpen(open: boolean) {
+  if (open && !countries.value.items.length) {
+    reload()
   }
 }
 </script>
 
 <template>
   <UCombobox
-    :items="countries"
-    :loading="status === 'pending'"
+    :items="countries.items"
+    :loading="countries.status === 'loading'"
     placeholder="Select country"
     aria-label="Country"
     class="w-48"

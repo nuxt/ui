@@ -1251,7 +1251,7 @@ name: 'combobox-fetch-example'
 
 ### With server search
 
-Set `:filter="false"` when a server filters the list, bind the query with `v-model:query` and pass the `status` of the request. The `#status` slot renders a live region under the list for loading, errors and result counts, and the `#empty` slot receives `loading`.
+Set `:filter="false"` when a server filters the list, pass the query of `@query-change` to your request and its `status` to the Combobox. The `#status` slot renders a live region under the list for loading, errors and result counts, and the `#empty` slot receives `loading`.
 
 ::component-example
 ---
@@ -1261,7 +1261,7 @@ name: 'combobox-filter-example'
 ::
 
 ::note
-This example uses [`refDebounced`](https://vueuse.org/shared/refDebounced/#refdebounced) to debounce the API calls. Without the `#status` slot, the number of results is announced to screen readers once typing pauses. Use the `announcement` prop to change the words.
+This example uses the auto-imported [`useAsyncOptions`](https://ui-sdk.dev/docs/vue/utilities/async-options) composable, which waits for typing to pause and cancels a request that a newer search replaces. Without the `#status` slot, the number of results is announced to screen readers once typing pauses. Use the `announcement` prop to change the words.
 ::
 
 ### With load more
@@ -1276,7 +1276,7 @@ name: 'combobox-load-more-example'
 ::
 
 ::note
-This example uses `useLazyFetch` with `immediate: false` so data is only loaded when the list opens.
+This example uses `useAsyncOptions`, which passes the `page` to load and appends it. Data is only loaded when the list opens.
 ::
 
 ### With virtualization
@@ -1333,7 +1333,7 @@ name: 'combobox-countries-example'
 ::
 
 ::note
-This example uses `useLazyFetch` with `immediate: false` to only load countries when the list is first opened.
+This example uses the auto-imported [`useAsyncOptions`](https://ui-sdk.dev/docs/vue/utilities/async-options) composable to only load countries when the list is first opened.
 ::
 
 ## Parts
