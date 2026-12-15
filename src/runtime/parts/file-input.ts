@@ -67,3 +67,6 @@ export const unstyled: {
   Item: typeof Item
   ItemRemove: typeof ItemRemove
 } = { Root, Trigger, Dropzone, List, Item, ItemRemove }
+
+/** `formatFileSize` writes a size like `1.2 MB`, `relativePath` reads the path of a file dropped with its folder. */
+export { formatFileSize, relativePath } from '@ui-sdk/vue/file-input'

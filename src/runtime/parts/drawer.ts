@@ -105,3 +105,8 @@ export const unstyled: {
   Outlet: typeof Outlet
   Shortcut: typeof Shortcut
 } = { Root, Trigger, Backdrop, Content, Handle, Title, Description, Close, Outlet, Shortcut }
+
+/** The physics presets of a sheet, `ios` is the default. Start a `physics` of your own from one. */
+export { sheetPhysics } from '@ui-sdk/vue/drawer'
+/** Whether `presentation="auto"` shows a sheet now, to make a Drawer `side` follow the popups that use it. */
+export { matchesSheet } from '@ui-sdk/core'

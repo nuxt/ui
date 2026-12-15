@@ -113,5 +113,4 @@ export const unstyled: {
 } = { Root, Previous, Next, Heading, MonthSelect, YearSelect, Grid, Weekdays, Weekday, Weeks, Day }
 
 // UI SDK's date helpers, for the arithmetic and the formatting of the ISO dates a Calendar takes
-export { addDays, addMonths, addYears, clampDate, daysBetween, daysInMonth, endOfMonth, endOfWeek, formatDate, formatDateRange, isISODate, isSameMonth, isoDate, parseDate, startOfMonth, startOfWeek, toISODate, todayDate, weekday } from '@ui-sdk/vue/date'
-export type { ISODate } from '@ui-sdk/vue/date'
+export * from '@ui-sdk/vue/date'

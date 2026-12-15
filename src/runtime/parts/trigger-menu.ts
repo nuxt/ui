@@ -120,3 +120,6 @@ export const unstyled: {
   ItemIcon: typeof ItemIcon
   Items: typeof Items
 } = { Root, Input, Content, Empty, Status, Hint, List, Group, GroupLabel, Separator, Item, ItemIcon, Items }
+
+/** Turns an `<input>` or a `<textarea>` into the `editor` a TriggerMenu reads and writes. */
+export { textFieldAdapter } from '@ui-sdk/vue/trigger-menu'
