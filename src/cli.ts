@@ -3,10 +3,10 @@ import { readFile, stat, writeFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { consola } from 'consola'
 import { relative, resolve } from 'pathe'
-import { escapePath, glob } from 'tinyglobby'
+import { escapePath, glob, isDynamicPattern } from 'tinyglobby'
 import { GUIDE_URL, migrate, migrations } from './codemod'
 
-const IGNORE = ['**/node_modules/**', '**/dist/**', '**/.output/**', '**/.nuxt/**', '**/.data/**', '**/coverage/**']
+const IGNORE = ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.git/**', '**/.output/**', '**/.nuxt/**', '**/.data/**', '**/.cache/**', '**/.vercel/**', '**/.netlify/**', '**/.wrangler/**', '**/.turbo/**', '**/.yarn/**']
 const EXTENSIONS = '{vue,js,jsx,ts,tsx,mjs,mts,cjs,cts,css,scss,sass,less,styl,pcss,postcss}'
 
 const HELP = `Usage: nuxt-ui migrate [paths...] [options]
@@ -52,11 +52,16 @@ async function run(argv: string[]) {
   const patterns = await Promise.all((paths.length ? paths : ['.']).map(async (path) => {
     // A path that exists is taken literally: `(auth)` and `[...slug].vue` aren't patterns
     const stats = await stat(resolve(cwd, path)).catch(() => undefined)
-    if (!stats) return path
+    if (!stats) {
+      if (isDynamicPattern(path)) return path
+      consola.error(`${path}: no such file or directory`)
+      process.exit(1)
+    }
     const literal = escapePath(path.replace(/\/$/, ''))
     return stats.isDirectory() ? `${literal}/**/*.${EXTENSIONS}` : literal
   }))
-  const files = await glob(patterns, { cwd, ignore: IGNORE, absolute: true })
+  // `dot`: `.vitepress` and `.storybook` hold components too
+  const files = await glob(patterns, { cwd, ignore: IGNORE, absolute: true, dot: true })
 
   let changed = 0
   let reported = 0
@@ -95,6 +100,8 @@ async function run(argv: string[]) {
   }
 
   consola.info(`${files.length} files scanned, ${changed} ${values.dry ? 'would change' : 'changed'}, ${reported} to check by hand${failed.length ? `, ${failed.length} skipped` : ''}.`)
+  // A skipped file isn't migrated: an agent running this mustn't read it as done
+  if (failed.length) process.exitCode = 1
 }
 
 run(process.argv.slice(2)).catch((error) => {

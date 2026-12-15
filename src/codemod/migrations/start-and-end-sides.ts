@@ -36,8 +36,22 @@ const RENAMED: Record<string, ValueMap> = {
 /** Props that take an object holding a side. */
 const NESTED: Record<string, Record<string, Record<string, ValueMap>>> = {
   App: { toaster: { position: POSITION } },
-  ChatMessages: { user: { side: SIDE }, assistant: { side: SIDE } }
+  ChatMessages: { user: { side: SIDE }, assistant: { side: SIDE } },
+  Avatar: { chip: { position: POSITION } },
+  User: { chip: { position: POSITION } },
+  // The props of the Slideover or Drawer the menu opens in
+  Header: { menu: { side: SIDE } },
+  Sidebar: { menu: { side: SIDE } },
+  DashboardSidebar: { menu: { side: SIDE } }
 }
+
+/** Keys renamed inside a nested prop: Drawer's `direction` in a `menu`. */
+const NESTED_RENAMED: Record<string, ValueMap> = {
+  menu: { direction: 'side' }
+}
+
+/** Components whose `v-bind` objects are too common to report when they can't be read: `<UAvatar v-bind="user.avatar" />`. */
+const QUIET_SPREADS = ['Avatar', 'User']
 
 /** Components whose `left` and `right` slots are now `start` and `end`. */
 const SLOTS = ['Header', 'Footer', 'Page', 'DashboardNavbar', 'DashboardToolbar', 'FooterColumns']
@@ -87,12 +101,12 @@ function checkPhysical(ctx: Context, component: string, node: Node) {
   }
 }
 
-/** Renames the `left` and `right` slots of an object to `start` and `end`, reports physical classes in them. */
-function renameSlots(ctx: Context, component: string, object: Node, label: string): number {
+/**
+ * Renames the `left` and `right` slots of an object to `start` and `end`. Their classes stay:
+ * the slots already followed the writing direction, only their names change.
+ */
+function renameSlots(ctx: Context, object: Node, label: string): number {
   if (!isObject(object)) return 0
-  for (const [key, prop] of properties(object)) {
-    if (SIDE[key]) checkPhysical(ctx, component, prop.value)
-  }
   reportOpaque(ctx, object, `${label}: the \`left\` and \`right\` slots are now \`start\` and \`end\`. Check what this member holds.`)
   return renameKeys(ctx, object, SIDE)
 }
@@ -118,14 +132,18 @@ function mapProps(ctx: Context, component: string, object: Node, label: string) 
 function mapProp(ctx: Context, component: string, name: string, value: Node, label: string) {
   const nested = NESTED[component]?.[name]
   if (nested) {
+    // `:chip="true"`
+    if (value.type === 'BooleanLiteral') return
     if (!isObject(value)) {
       report(ctx, SECTION, value.start, `\`${name}\` on ${label}: its ${Object.keys(nested).map(key => `\`${key}\``).join(' and ')} values are now ${list(Object.values(nested)[0]!)}. Check the object this expression holds.`)
       return
     }
     reportOpaque(ctx, value, `\`${name}\` on ${label}: values that name a side are now ${list(Object.values(nested)[0]!)}. Check what this member holds.`)
-    for (const [key, map] of Object.entries(nested)) {
-      const inner = property(value, key)
-      if (inner) mapLiteral(ctx, inner, map, `\`${name}.${key}\` on ${label}`)
+    const renamed = NESTED_RENAMED[name] ?? {}
+    record(ctx, SECTION, renameKeys(ctx, value, renamed))
+    for (const [key, prop] of properties(value)) {
+      const to = renamed[key] ?? key
+      if (nested[to]) mapLiteral(ctx, prop.value, nested[to], `\`${name}.${to}\` on ${label}`)
     }
     return
   }
@@ -144,7 +162,7 @@ function mapLiteral(ctx: Context, value: Node, map: ValueMap, label: string) {
 
 function mapUi(ctx: Context, component: string, value: Node, label: string) {
   if (isObject(value)) {
-    record(ctx, SECTION, renameSlots(ctx, component, value, `\`ui\` on ${label}`))
+    record(ctx, SECTION, renameSlots(ctx, value, `\`ui\` on ${label}`))
   } else {
     report(ctx, SECTION, value.start, `\`ui\` on ${label}: the \`left\` and \`right\` keys are now \`start\` and \`end\`. Check the object this expression holds.`)
   }
@@ -167,7 +185,7 @@ function mapTheme(ctx: Context, component: string, config: Node) {
 
   // `<UTheme :ui="{ header: { left: '...' } }">` sets slots directly
   if (!isThemeConfig(config)) {
-    if (THEME_SLOTS.includes(component)) record(ctx, SECTION, renameSlots(ctx, component, config, label))
+    if (THEME_SLOTS.includes(component)) record(ctx, SECTION, renameSlots(ctx, config, label))
     return
   }
 
@@ -178,7 +196,7 @@ function mapTheme(ctx: Context, component: string, config: Node) {
 
   let count = 0
   if (THEME_SLOTS.includes(component)) {
-    count += renameSlots(ctx, component, property(config, 'slots'), label)
+    count += renameSlots(ctx, property(config, 'slots'), label)
   }
 
   const variants = property(config, 'variants')
@@ -186,7 +204,7 @@ function mapTheme(ctx: Context, component: string, config: Node) {
   for (const [key, variant] of properties(variants)) {
     // Each variant value is an object of slots: `{ color: { primary: { left: '...' } } }`
     if (THEME_SLOTS.includes(component)) {
-      for (const [, entry] of properties(variant.value)) count += renameSlots(ctx, component, entry.value, label)
+      for (const [, entry] of properties(variant.value)) count += renameSlots(ctx, entry.value, label)
     }
     const map = variantMaps[variantName(key)]
     if (!map) continue
@@ -215,7 +233,7 @@ function mapTheme(ctx: Context, component: string, config: Node) {
     const classes = property(compound, 'class')
     if (THEME_SLOTS.includes(component)) {
       // A sided compound checks all its classes below, once
-      count += sided ? renameKeys(ctx, classes, SIDE) : renameSlots(ctx, component, classes, label)
+      count += sided ? renameKeys(ctx, classes, SIDE) : renameSlots(ctx, classes, label)
     }
     if (sided) checkPhysical(ctx, component, classes)
   }
@@ -253,7 +271,7 @@ function migrateElement(ctx: Context, element: ElementNode) {
       const expression = expressionOf(prop)
       if (isObject(expression)) {
         mapProps(ctx, component, expression, label)
-      } else if (prop.exp) {
+      } else if (prop.exp && !QUIET_SPREADS.includes(component)) {
         report(ctx, SECTION, prop.loc.start.offset, `\`v-bind\` on ${label}: values that name a side are now \`start\` and \`end\`. Check the object this expression holds.`)
       }
       continue
@@ -366,7 +384,8 @@ function migrateScript(ctx: Context, script: Node) {
     const name = callee.type === 'Identifier' ? callee.name : callee.property?.name
 
     if (name === 'useResizable') {
-      if (!second) return
+      // Nuxt UI's takes a string key first. Another `useResizable` is the project's own: leave it
+      if (!second || (first?.type !== 'StringLiteral' && first?.type !== 'TemplateLiteral')) return
       if (!isObject(second)) {
         report(ctx, SECTION, second.start, '`useResizable` options: a `side` of `left` or `right` is now `start` or `end`. Check what this expression holds.')
         return
@@ -414,7 +433,11 @@ export default {
       migrateScript(ctx, script)
     }
     for (const ui of configObjects(ctx)) {
-      for (const [component, config] of byComponent(ui)) mapTheme(ctx, component, config)
+      // A `ui` object in a script is only a theme when its entries are: `{ header: { slots } }`.
+      // A store or a locale named `ui` can hold `{ header: { left } }` too
+      for (const [component, config] of byComponent(ui)) {
+        if (isThemeConfig(config)) mapTheme(ctx, component, config)
+      }
     }
     for (const { content, offset } of ctx.styles) {
       migrateStyle(ctx, content, offset)

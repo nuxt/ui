@@ -10,7 +10,7 @@ Nuxt UI is a component library built on [Reka UI](https://reka-ui.com/) and [Tai
 
 This is the `v5` branch, where breaking changes land. Non-breaking work targets `v4`, and `v5` is rebased on top of `v4` regularly. The rebase rewrites the history of `v5`, so a branch opened against it has to be rebased after each sync. Releases from this branch are betas published under the `next` npm tag.
 
-Every breaking change must keep three places in sync in the same PR:
+Every breaking change must keep four places in sync in the same PR:
 
 - **Migration guide**: add a section under "Changes from v4" in [docs/content/docs/1.getting-started/3.migration.md](docs/content/docs/1.getting-started/3.migration.md) with a `diff` showing the before and after. If part of the change can't be applied by a find-and-replace (call-site dependent, a semantics flip, user CSS selectors, non-literal `:ui` objects), say so in the section: the codemod and the `migrate-nuxt-ui-v4-to-v5` skill are both derived from this file.
 - **Codemod**: when part of the section is mechanical, add a migration in `src/codemod/migrations/<section-anchor>.ts` (run by `npx @nuxt/ui migrate`) with tests in `test/codemod/`. It rewrites what the `diff` shows and reports what the section says a find-and-replace can't apply.

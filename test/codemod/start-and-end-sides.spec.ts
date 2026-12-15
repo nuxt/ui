@@ -473,7 +473,7 @@ const plain = useResizable('plain')
     ])
   })
 
-  it('reports physical classes in renamed slots and dynamic theme values', () => {
+  it('reports dynamic theme values, not the classes of renamed slots', () => {
     const { code, reports } = run(`export default defineAppConfig({
   ui: {
     header: {
@@ -486,11 +486,45 @@ const plain = useResizable('plain')
   }
 })
 `, 'app.config.ts')
+    // The slots already followed the writing direction: their classes aren't reported
     expect(code).toContain(`slots: { start: 'right-4 flex' }`)
-    expect(reports.map(report => report.line)).toEqual([4, 7, 8])
-    expect(reports[0]!.message).toContain('`right-4`')
-    expect(reports[1]!.message).toContain('`defaultVariants.side`')
-    expect(reports[2]!.message).toContain('`compoundVariants` `side`')
+    expect(reports.map(report => report.line)).toEqual([7, 8])
+    expect(reports[0]!.message).toContain('`defaultVariants.side`')
+    expect(reports[1]!.message).toContain('`compoundVariants` `side`')
+  })
+
+  it('maps the `chip` and `menu` props', () => {
+    const { code, reports } = run(`<template>
+  <UUser :chip="{ position: 'top-left' }" />
+  <UAvatar :chip="{ color: 'primary', position: 'bottom-left' }" />
+  <UAvatar chip />
+  <UAvatar :chip="true" v-bind="avatar" />
+  <UHeader mode="slideover" :menu="{ side: 'left' }" />
+  <UDashboardSidebar mode="drawer" :menu="{ direction: 'right', handle: false }" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UUser :chip="{ position: 'top-start' }" />
+  <UAvatar :chip="{ color: 'primary', position: 'bottom-start' }" />
+  <UAvatar chip />
+  <UAvatar :chip="true" v-bind="avatar" />
+  <UHeader mode="slideover" :menu="{ side: 'start' }" />
+  <UDashboardSidebar mode="drawer" :menu="{ side: 'end', handle: false }" />
+</template>
+`)
+    expect(reports).toEqual([])
+  })
+
+  it('leaves `ui` objects that aren\'t a theme and other `useResizable` alone', () => {
+    const source = `export const useUiStore = defineStore('ui', () => {
+  const state = reactive({ ui: { header: { left: 'Menu', right: 'Account' }, page: { left: true } } })
+  const panel = useResizable(el, { side: 'left' })
+  return { state, panel }
+})
+`
+    const { code, reports } = run(source, 'stores/ui.ts')
+    expect(code).toBe(source)
+    expect(reports).toEqual([])
   })
 
   it('refuses non-HTML templates', () => {
