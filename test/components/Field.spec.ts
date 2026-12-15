@@ -78,7 +78,6 @@ describe('Field', () => {
   renderEach(FormFieldWrapper, [
     // Props
     ['with label and description', { props: { label: 'Username', description: 'Enter your username' } }],
-    ['with invalid', { props: { label: 'Username', invalid: true } }],
     ['with help', { props: { help: 'Username must be unique' } }],
     ['with error', { props: { error: 'Username is already taken' } }],
     ['with hint', { props: { hint: 'Use letters, numbers, and special characters' } }],
@@ -166,6 +165,11 @@ describe('Field', () => {
     test('binds aria-invalid on error', async () => {
       const { root } = await control({ error: 'someerror' }, inputComponent)
       expect(root.querySelector('[aria-invalid="true"]')).not.toBeNull()
+    })
+
+    test('takes no invalid prop, error marks it invalid', async () => {
+      const { root } = await control({ invalid: true } as any, inputComponent)
+      expect(root.querySelector('[aria-invalid="true"]')).toBeNull()
     })
 
     test('renders no help when no help prop is provided', async () => {

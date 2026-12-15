@@ -7,7 +7,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Field = ComponentConfig<typeof theme, AppConfig, 'field'>
 
-export interface FieldProps extends FieldOptions {
+// `error` is the one way to mark the field invalid, so UI SDK's `invalid` is left out
+export interface FieldProps extends Omit<FieldOptions, 'invalid'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -61,9 +62,13 @@ import { computed, inject, provide, watch, useTemplateRef } from 'vue'
 import { Field as FieldRoot, FieldLabel, FieldDescription, FieldError } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { formFieldInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
+import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import { useFieldParts } from '../parts/field'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
+
+// An `invalid` attribute would reach UI SDK's Field and win over `error`, so the attributes are bound without it
+defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<FieldProps>(), {
   error: undefined,
@@ -98,7 +103,7 @@ const message = computed(() => typeof error.value === 'string' && error.value ? 
 
 // An error from code shows now, `false` hides every error, and without either the browser's validation shows after a submit
 
-const invalid = computed(() => props.invalid ?? (error.value ? true : props.error === false ? false : undefined))
+const invalid = computed(() => error.value ? true : props.error === false ? false : undefined)
 
 // While code marks the field invalid, the error part shows its message or the slot, and nothing without either.
 // Otherwise it shows the browser's message for any problem.
@@ -150,6 +155,7 @@ provide(formFieldInjectionKey, computed(() => ({
     :debug="props.debug"
     :data-orientation="props.orientation"
     :class="props.class"
+    v-bind="omit($attrs, ['invalid'])"
   >
     <template v-if="props.as" #render="{ props: part, children }">
       <component :is="props.as" v-bind="part">
