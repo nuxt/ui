@@ -339,7 +339,7 @@ Use the DatePicker in a [Field](/docs/components/field) to give it a label, a de
 
 ## Parts
 
-To arrange the DOM yourself, import the parts from `@nuxt/ui/date-picker`. Each one comes with the classes of the DatePicker theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/date-picker) of the same name. In the content, the parts of `@nuxt/ui/calendar` read the picker's calendar.
+To arrange the DOM yourself, import the parts from `@nuxt/ui/date-picker`. Each one comes with the classes of the DatePicker theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/date-picker) of the same name. In the content, the parts of `@nuxt/ui/calendar` read the picker's calendar and take the classes of the Calendar theme, at the picker's size and color.
 
 ::component-example
 ---

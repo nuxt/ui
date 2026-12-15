@@ -4,7 +4,7 @@ import { CalendarHeader, CalendarHeading, CalendarPrevious, CalendarNext, Calend
 </script>
 
 <template>
-  <DatePicker default-value="2026-10-16" mode="range" :months="2" page-by="page">
+  <DatePicker mode="range" :default-value="['2026-10-12', '2026-10-16']" :months="2" page-by="page">
     <DatePickerInput aria-label="Check-in" />
     <DatePickerInput end aria-label="Check-out" />
     <DatePickerTrailing>

@@ -253,8 +253,9 @@ type ButtonsOf<B> = { [K in keyof B]: B[K] extends readonly [infer C, ...unknown
 /**
  * Gives the parts below the calling component the classes of `ui`, with `own`, its `ui` prop, under a part's own class.
  * `bound` are the theme slots the component binds itself, like a close part whose `#render` already holds a styled button.
+ * `variants` are the variants the button parts read from their root, like the `size` of a step, when no root is around them.
  */
-export type UseParts = (ui: ComputedRef<any>, own?: () => Record<string, any> | undefined, bound?: readonly string[]) => void
+export type UseParts = (ui: ComputedRef<any>, own?: () => Record<string, any> | undefined, bound?: readonly string[], variants?: () => Record<string, unknown>) => void
 
 export interface StyledPartsOptions<A extends string = string, B extends Record<string, ButtonSpec> = Record<string, ButtonSpec>, X extends string = string> {
   /**
@@ -375,14 +376,15 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
   const hooked = !!options.primitives?.length
   const partSlots = Object.keys(parts).map(part => specOf(part)[1])
   const variantNames = variants.map(([variant]) => variant)
-  const use: UseParts = (ui, own, bound) => {
-    // Elements of ours find the classes through the root's context, which a component of the app provides here
+  const use: UseParts = (ui, own, bound, values) => {
+    // Elements of ours and the button parts find the classes through the root's context, which a component of the app provides here
+    provide(key, own ? computed(() => withOwn(ui.value, own())) : ui)
+    if (values) {
+      provide(variantsKey, computed(values))
+    }
     if (plain) {
-      provide(key, own ? computed(() => withOwn(ui.value, own())) : ui)
       return
     }
-    // The button parts, like a close, also work in the slots of the component around them
-    provide(key, ui)
     usePartClasses(options.primitives ?? [], () => ui.value, own, { variants: variantNames, attributes: options.attributes, bound: bound ? [...bound, ...(options.bound ?? [])] : options.bound, only: partSlots })
   }
 
