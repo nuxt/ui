@@ -35,6 +35,7 @@ import { ColorPicker as ColorPickerRoot, ColorPickerArea, ColorPickerAreaCanvas,
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
+import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import { useColorPickerParts } from '../parts/color-picker'
 
@@ -67,6 +68,18 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 // The parts take the classes of their theme slot from here
 useColorPickerParts(ui, () => props.ui)
+
+const { t } = useLocale()
+
+// UI SDK names the thumbs in English, by the channels they move: the area's two, and the slider's hue, or blue in `srgb`
+const labels = computed(() => {
+  const space = props.space ?? 'hsv'
+  return {
+    area: t({ hsv: 'colorPicker.saturationBrightness', hsl: 'colorPicker.saturationLightness', srgb: 'colorPicker.redGreen', oklch: 'colorPicker.chromaLightness' }[space]),
+    slider: t(space === 'srgb' ? 'colorPicker.blue' : 'colorPicker.hue'),
+    alpha: t('colorPicker.alpha')
+  }
+})
 
 // No gradient draws the area of these spaces, so a canvas paints it
 const canvas = computed(() => props.space === 'oklch' || props.space === 'srgb')
@@ -111,15 +124,15 @@ defineExpose({
   >
     <ColorPickerArea>
       <ColorPickerAreaCanvas v-if="canvas" />
-      <ColorPickerAreaThumb />
+      <ColorPickerAreaThumb :aria-label="labels.area" />
     </ColorPickerArea>
 
     <ColorPickerSlider orientation="vertical">
-      <ColorPickerSliderThumb />
+      <ColorPickerSliderThumb :aria-label="labels.slider" />
     </ColorPickerSlider>
 
     <ColorPickerSlider v-if="props.alpha" channel="alpha" orientation="vertical">
-      <ColorPickerSliderThumb />
+      <ColorPickerSliderThumb :aria-label="labels.alpha" />
     </ColorPickerSlider>
   </ColorPickerRoot>
 </template>

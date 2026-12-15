@@ -5,9 +5,11 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createColorPickerController } from '@ui-sdk/vue/color-picker'
 import { renderEach } from '../component-render'
 import ColorPicker from '../../src/runtime/components/ColorPicker.vue'
+import { provideLocale } from '../../src/runtime/composables/useLocale'
 import theme from '#build/ui/color-picker'
 import { UForm, UField, UColorPicker } from '#components'
-import { reactive } from 'vue'
+import { defineComponent, h, reactive } from 'vue'
+import en from '../../src/runtime/locale/en'
 
 describe('ColorPicker', () => {
   const sizes = Object.keys(theme.variants.size) as any
@@ -18,6 +20,28 @@ describe('ColorPicker', () => {
     ['lab', 'lab(68.88 -60.41 32.55)'],
     ['oklch', 'oklch(0.7 0.18 152)']
   ]
+
+  // First: `useLocale` is shared on the client, so a picker still mounted by another test would keep English
+  it('names the thumbs from the locale', async () => {
+    const colorPicker = { alpha: 'Opacité', blue: 'Bleu', chromaLightness: 'Chroma et luminosité', hue: 'Teinte', redGreen: 'Rouge et vert', saturationBrightness: 'Saturation et valeur', saturationLightness: 'Saturation et luminosité' }
+    const locale = { ...en, messages: { ...en.messages, colorPicker } } as any
+    const labels = async (space?: string) => {
+      const wrapper = await mountSuspended(defineComponent({
+        setup() {
+          provideLocale(locale)
+        },
+        render: () => h(ColorPicker, { space, alpha: true } as any)
+      }))
+      const names = [wrapper.find('[data-slot="color-picker-area-thumb"]'), ...wrapper.findAll('[data-slot="color-picker-slider-thumb"]')].map(thumb => thumb.attributes('aria-label'))
+      wrapper.unmount()
+      return names
+    }
+
+    expect(await labels()).toEqual(['Saturation et valeur', 'Teinte', 'Opacité'])
+    expect(await labels('hsl')).toEqual(['Saturation et luminosité', 'Teinte', 'Opacité'])
+    expect(await labels('srgb')).toEqual(['Rouge et vert', 'Bleu', 'Opacité'])
+    expect(await labels('oklch')).toEqual(['Chroma et luminosité', 'Teinte', 'Opacité'])
+  })
 
   renderEach(ColorPicker, [
     // Props
