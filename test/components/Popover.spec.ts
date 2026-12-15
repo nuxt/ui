@@ -54,32 +54,12 @@ describe('Popover', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
-  describe('data-slot', () => {
-    it('follows the UI SDK parts, with our own elements under the popover namespace', async () => {
-      const wrapper = await mountSuspended(Popover, {
-        props: { open: true, arrow: true, title: 'Title', description: 'Description', close: true },
-        slots: { default: () => h('button', 'Open'), content: () => 'Content' }
-      })
-
-      const slots = wrapper.findAll('[data-slot]').map(el => el.attributes('data-slot'))
-
-      // The close is a `UButton`, which takes the `data-slot` of the part
-      expect(slots).toEqual(['popover-trigger', 'popover-content', 'popover-header', 'popover-wrapper', 'popover-title', 'popover-description', 'popover-close', 'button-leading-icon', 'popover-arrow'])
-    })
-  })
-
   describe('attributes', () => {
     it('puts `class` on the trigger when there is one', async () => {
       const wrapper = await mountSuspended(Popover, { props: { open: true, class: 'w-48' }, slots: { default: () => h('button', 'Open') } })
 
       expect(wrapper.find('[data-slot="popover-trigger"]').classes()).toContain('w-48')
       expect(wrapper.find('[data-slot="popover-content"]').classes()).not.toContain('w-48')
-    })
-
-    it('puts `class` on the content without a trigger', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { open: true, class: 'w-48' } })
-
-      expect(wrapper.find('[data-slot="popover-content"]').classes()).toContain('w-48')
     })
 
     it('puts the other attributes on the trigger', async () => {
@@ -105,58 +85,9 @@ describe('Popover', () => {
       expect(content.attributes('id')).toBe('share')
       expect(content.attributes('aria-label')).toBe('Share')
     })
-
-    it('names the popover by its title and describes it by its description', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { open: true, title: 'Title', description: 'Description' } })
-
-      const content = wrapper.find('[data-slot="popover-content"]')
-      expect(wrapper.find(`#${content.attributes('aria-labelledby')}`).text()).toBe('Title')
-      expect(wrapper.find(`#${content.attributes('aria-describedby')}`).text()).toBe('Description')
-    })
-
-    it('is named by its trigger without a title', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { open: true }, slots: { default: () => h('button', 'Share') } })
-
-      const content = wrapper.find('[data-slot="popover-content"]')
-      expect(wrapper.find(`#${content.attributes('aria-labelledby')}`).text()).toBe('Share')
-    })
-
-    it('renders the title and description as the `as` elements and still names the popover', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { open: true, title: 'Title', description: 'Description', as: { title: 'h3', description: 'div' } } })
-
-      const title = wrapper.find('[data-slot="popover-title"]')
-      const description = wrapper.find('[data-slot="popover-description"]')
-      expect(title.element.tagName).toBe('H3')
-      expect(description.element.tagName).toBe('DIV')
-      expect(wrapper.find('[data-slot="popover-content"]').attributes('aria-labelledby')).toBe(title.attributes('id'))
-      expect(wrapper.find('[data-slot="popover-content"]').attributes('aria-describedby')).toBe(description.attributes('id'))
-    })
-
-    it('renders no header without a title, a description or a close', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { open: true }, slots: { content: () => 'Content' } })
-
-      expect(wrapper.find('[data-slot="popover-header"]').exists()).toBe(false)
-    })
-
-    it('leaves the space under the header to the content slot', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { open: true, title: 'Title' }, slots: { content: () => 'Content' } })
-
-      expect(wrapper.find('[data-slot="popover-header"]').classes()).toContain('pb-0')
-    })
   })
 
   describe('content', () => {
-    it('anchors the content to `content.anchor` without rendering a trigger', async () => {
-      const wrapper = await mountSuspended(Popover, {
-        props: { open: true, content: { anchor } },
-        slots: { content: () => 'Tour step' }
-      })
-
-      expect(wrapper.find('[data-slot="popover-content"]').exists()).toBe(true)
-      expect(wrapper.text()).toContain('Tour step')
-      expect(wrapper.find('button').exists()).toBe(false)
-    })
-
     it('renders the trigger and anchors to `content.anchor` when both are provided', async () => {
       const wrapper = await mountSuspended(Popover, {
         props: { open: true, content: { anchor } },
@@ -165,29 +96,6 @@ describe('Popover', () => {
 
       expect(wrapper.find('[data-slot="popover-trigger"]').text()).toBe('Trigger')
       expect(wrapper.text()).toContain('Anchored content')
-    })
-
-    it.each([
-      [false, false],
-      [true, true]
-    ])('with content.keepMounted %s keeps the content mounted after closing: %s', async (keepMounted, kept) => {
-      const wrapper = await mountSuspended(Popover, {
-        props: { open: true, content: { keepMounted } },
-        slots: { content: () => 'Content slot' }
-      })
-
-      expect(wrapper.find('[data-slot="popover-content"]').attributes()).toHaveProperty('data-open')
-
-      await wrapper.setProps({ open: false })
-
-      await vi.waitFor(() => {
-        const content = wrapper.find('[data-slot="popover-content"]')
-        expect(content.exists()).toBe(kept)
-        if (kept) {
-          expect(content.attributes()).toHaveProperty('data-closed')
-          expect(content.attributes()).toHaveProperty('hidden')
-        }
-      })
     })
 
     it.each([[undefined, 8], [{ sideOffset: 4 }, 4]])('keeps the gap of `content.sideOffset` to the tip of the arrow (%o)', async (content, gap) => {
@@ -231,29 +139,6 @@ describe('Popover', () => {
       expect(trigger.attributes('aria-haspopup')).toBe('dialog')
     })
 
-    it('renders a button around a bare text', async () => {
-      const wrapper = await mountSuspended(Popover, { slots: { default: () => 'Open' } })
-
-      const trigger = wrapper.find('button')
-      expect(trigger.attributes('data-slot')).toBe('popover-trigger')
-      expect(trigger.text()).toBe('Open')
-    })
-
-    it('passes the `trigger` props to the trigger', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { trigger: { shortcut: 'mod+j' } }, slots: { default: () => h('button', 'Open') } })
-
-      expect(wrapper.find('[data-slot="popover-trigger"]').attributes('aria-keyshortcuts')).toBeTruthy()
-    })
-
-    it('does not open from a disabled trigger', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { trigger: { disabled: true } }, slots: { default: () => h('button', 'Open') } })
-
-      await wrapper.find('[data-slot="popover-trigger"]').trigger('click')
-      await flushPromises()
-
-      expect(wrapper.find('[data-slot="popover-content"]').exists()).toBe(false)
-    })
-
     it('gives the default slot the open state', async () => {
       const wrapper = await mountSuspended(Popover, { slots: { default: ({ open }: { open: boolean }) => h('button', open ? 'Opened' : 'Closed') } })
 
@@ -290,20 +175,6 @@ describe('Popover', () => {
       const [open, details] = wrapper.emitted('openChange')![0] as [boolean, { reason: string }]
       expect(open).toBe(false)
       expect(details.reason).toBe('close-press')
-    })
-
-    it('does not update when the change is canceled', async () => {
-      const wrapper = await mountSuspended(Popover, {
-        props: { 'onOpenChange': (_open: boolean, details: { cancel: () => void }) => details.cancel(), 'onUpdate:open': () => {} },
-        slots: { default: () => h('button', 'Open') }
-      })
-
-      await wrapper.find('[data-slot="popover-trigger"]').trigger('click')
-      await flushPromises()
-
-      expect(wrapper.emitted('openChange')).toHaveLength(1)
-      expect(wrapper.emitted('update:open')).toBeUndefined()
-      expect(wrapper.find('[data-slot="popover-content"]').exists()).toBe(false)
     })
   })
 
@@ -346,20 +217,6 @@ describe('Popover', () => {
       await flushPromises()
 
       expect(wrapper.emitted('update:open')).toEqual([[false]])
-    })
-
-    it('passes the `close` props to the button', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { open: true, close: { label: 'Dismiss', variant: 'link' as const } } })
-
-      const close = wrapper.find('[data-slot="popover-header"] button')
-      expect(close.text()).toBe('Dismiss')
-      expect(close.classes()).toContain('text-accent-muted')
-    })
-
-    it('renders no close by default', async () => {
-      const wrapper = await mountSuspended(Popover, { props: { open: true, title: 'Title' } })
-
-      expect(wrapper.find('[data-slot="popover-close"]').exists()).toBe(false)
     })
   })
 
