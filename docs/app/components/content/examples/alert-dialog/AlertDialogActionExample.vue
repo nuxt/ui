@@ -20,8 +20,12 @@ async function deleteProject() {
     title="Delete this project?"
     description="The project, its files and its deployment history will be deleted for everyone on your team."
     pending-announcement="Deleting the project"
-    :confirm="{ label: 'Delete', color: 'error', onClick: deleteProject }"
+    :confirm="{ onClick: deleteProject }"
   >
     <UButton label="Delete project" color="error" variant="subtle" />
+
+    <template #confirm="{ state }">
+      <UButton :label="state.error ? 'Try again' : 'Delete'" color="error" :loading="state.pending" />
+    </template>
   </UAlertDialog>
 </template>

@@ -247,7 +247,7 @@ Listen to the `open-change` event to know how the AlertDialog was answered. Its 
 
 ### With an async action
 
-Return a Promise from the `onClick` of `confirm` to keep the AlertDialog open while the work runs. The button shows it is loading, and Cancel and the escape key wait for it. A rejection keeps the AlertDialog open so the user can try again.
+Return a Promise from the `onClick` of `confirm` to keep the AlertDialog open while the work runs. The button shows it is loading, and Cancel and the escape key wait for it. A rejection keeps the AlertDialog open so the user can try again. The `#cancel` and `#confirm` slots receive the `state` of their button, with `pending` and the `error` of the last rejection.
 
 ::component-example
 ---

@@ -189,6 +189,30 @@ describe('AlertDialog', () => {
       expect(wrapper.find('[data-slot="alert-dialog-content"]').exists()).toBe(true)
     })
 
+    it('gives the confirm and cancel slots the pending state and the error of their button', async () => {
+      let reject!: (error: Error) => void
+      const onClick = () => new Promise<void>((_, fail) => {
+        reject = fail
+      })
+      const label = (name: string) => ({ state }: { state?: { pending: boolean, error: unknown } }) => h('button', { id: name }, state?.pending ? 'Pending' : state?.error instanceof Error ? state.error.message : name)
+      const wrapper = await mountSuspended(AlertDialog, {
+        props: { defaultOpen: true, title: 'Title', confirm: { onClick } },
+        slots: { cancel: label('cancel'), confirm: label('confirm') }
+      })
+
+      await wrapper.find('#confirm').trigger('click')
+      await flushPromises()
+
+      expect(wrapper.find('#confirm').text()).toBe('Pending')
+      expect(wrapper.find('#cancel').text()).toBe('cancel')
+
+      reject(new Error('Failed'))
+      await flushPromises()
+
+      expect(wrapper.find('#confirm').text()).toBe('Failed')
+      expect(wrapper.emitted('update:open')).toBeUndefined()
+    })
+
     it('binds the confirm to the element of the confirm slot', async () => {
       const wrapper = await mountSuspended(AlertDialog, { props: { defaultOpen: true, title: 'Title' }, slots: { confirm: () => h('button', { id: 'custom' }, 'Delete') } })
 

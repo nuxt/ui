@@ -3,7 +3,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { DialogOpenChangeDetails, DialogDismissAttemptDetails, DialogContentState } from '@ui-sdk/vue/dialog'
-import type { AlertDialogOptions, AlertDialogController, AlertDialogTriggerProps, AlertDialogContentProps, AlertDialogContentState, AlertDialogOpenChangeReason, AlertDialogPayloadChangeReason } from '@ui-sdk/vue/alert-dialog'
+import type { AlertDialogOptions, AlertDialogController, AlertDialogCloseState, AlertDialogTriggerProps, AlertDialogContentProps, AlertDialogContentState, AlertDialogOpenChangeReason, AlertDialogPayloadChangeReason } from '@ui-sdk/vue/alert-dialog'
 import theme from '../theme/alert-dialog'
 import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -83,8 +83,8 @@ export interface AlertDialogSlots<P = unknown> {
   actions?(props: Pick<AlertDialogSlotProps<P>, 'state'>): VNode[]
   body?(props: AlertDialogSlotProps<P>): VNode[]
   footer?(props: AlertDialogSlotProps<P>): VNode[]
-  cancel?(props: { ui: AlertDialog['ui'] }): VNode[]
-  confirm?(props: { ui: AlertDialog['ui'] }): VNode[]
+  cancel?(props: { ui: AlertDialog['ui'], state: AlertDialogCloseState }): VNode[]
+  confirm?(props: { ui: AlertDialog['ui'], state: AlertDialogCloseState }): VNode[]
 }
 </script>
 
@@ -226,8 +226,8 @@ defineExpose({
             <slot name="footer" :close="close" :state="alertState(state)">
               <AlertDialogClose v-if="hasCancel()" :action="closeAction(props.cancel)">
                 <template #render="{ props: cancelProps, state: cancelState }">
-                  <component :is="!slots.cancel || hasElement(slots.cancel({ ui })) ? Slot : 'button'" v-bind="cancelProps">
-                    <slot name="cancel" :ui="ui">
+                  <component :is="!slots.cancel || hasElement(slots.cancel({ ui, state: cancelState })) ? Slot : 'button'" v-bind="cancelProps">
+                    <slot name="cancel" :ui="ui" :state="cancelState">
                       <UButton
                         :label="t('alertDialog.cancel')"
                         color="neutral"
@@ -244,8 +244,8 @@ defineExpose({
 
               <AlertDialogClose v-if="hasConfirm()" value="confirm" :action="closeAction(props.confirm)">
                 <template #render="{ props: confirmProps, state: confirmState }">
-                  <component :is="!slots.confirm || hasElement(slots.confirm({ ui })) ? Slot : 'button'" v-bind="confirmProps">
-                    <slot name="confirm" :ui="ui">
+                  <component :is="!slots.confirm || hasElement(slots.confirm({ ui, state: confirmState })) ? Slot : 'button'" v-bind="confirmProps">
+                    <slot name="confirm" :ui="ui" :state="confirmState">
                       <UButton
                         :label="t('alertDialog.confirm')"
                         :loading="confirmState.pending"
