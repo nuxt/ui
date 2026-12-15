@@ -86,8 +86,8 @@ export default defineTheme({
     active: false,
     variant: 'pill',
     class: {
-      link: 'hover:text-default hover:before:bg-tint transition-colors before:transition-colors',
-      trigger: 'hover:text-default hover:before:bg-tint transition-colors before:transition-colors',
+      link: 'hover:text-strong hover:before:bg-tint transition-colors before:transition-colors',
+      trigger: 'hover:text-strong hover:before:bg-tint transition-colors before:transition-colors',
       linkIcon: 'group-hover:text-default transition-colors'
     }
   }, {
@@ -119,8 +119,8 @@ export default defineTheme({
     active: false,
     variant: 'link',
     class: {
-      link: 'hover:text-default transition-colors',
-      trigger: 'hover:text-default transition-colors',
+      link: 'hover:text-strong transition-colors',
+      trigger: 'hover:text-strong transition-colors',
       linkIcon: 'group-hover:text-default transition-colors'
     }
   }, {
