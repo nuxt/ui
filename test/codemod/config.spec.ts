@@ -407,6 +407,7 @@ export default defineNuxtConfig({
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: [['@nuxt/ui', options]] })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui(options)] })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui()] })\n` }])).toBeUndefined()
+    expect(prefixOf([{ filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nconst read = (ui: (value: string) => unknown, options: string) => ui(options)\nexport default defineConfig({ plugins: [ui({ prefix: 'N' })] })\n` }])).toBe('N')
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: {} })\n` }])).toBeUndefined()
     // An unread prefix stops the run, unless one is given
     const dynamic = [{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N', ...shared } })\n` }, { filename: 'app/app.vue', code: `<template>\n  <NSlideover side="left" />\n</template>\n` }]

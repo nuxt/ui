@@ -59,13 +59,16 @@ interface MdcAttribute {
 export function* mdcComponents(source: string, names: RegExp): Generator<{ component: string, attributes: MdcAttribute[] }> {
   const code = maskCode(source)
   let after = 0
-  for (const match of code.matchAll(new RegExp(`(?<![\\w:\\\\]):+(${names.source})\\{`, 'g'))) {
+  const wanted = new RegExp(`^(?:${names.source})$`)
+  // Every directive, so the attributes of any of them are skipped as text
+  for (const match of code.matchAll(/(?<![\w:\\]):+([a-z][\w-]*)\{/gi)) {
     const start = match.index + match[0].length
     // A directive written inside the attributes of another one is text: `title=":field{as='li'}"`
     if (match.index < after) continue
     const end = closingBrace(code, start)
     if (end < 0) continue
     after = end
+    if (!wanted.test(match[1]!)) continue
     // Attributes one by one, so a quoted value is never read as one
     // A bound value (`:title="a\\"b"`) takes escapes, a static one keeps its backslashes
     const attributes = [...code.slice(start, end).matchAll(/(\s*)(?:(:[^\s=]+)(?:=("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+))?|([^\s=]+)(?:=("[^"]*"|'[^']*'|\S+))?)/g)].map(attribute => ({

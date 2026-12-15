@@ -127,9 +127,27 @@ function pluginCalls(ctx: Context): Node[] {
   const plugins = importedNames(ctx, /^@nuxt\/ui\/(?:vite|unplugin)$/)
   const unplugin = importedNames(ctx, '@nuxt/ui/unplugin', 'NuxtUIPlugin')
   if (!plugins.size && !unplugin.size) return calls
+  const names = new Set([...plugins, ...unplugin])
   for (const script of ctx.scripts) {
+    // Functions that declare one of the names again: calls inside them aren't the plugin's
+    const shadowed: [number, number][] = []
     walk(script, (node) => {
-      if (node.type !== 'CallExpression') return
+      if (!FUNCTION.has(node.type)) return
+      const declared: string[] = []
+      walk(node.params, (param) => {
+        if (param.type === 'Identifier') declared.push(param.name)
+      })
+      walk(node.body, (child) => {
+        if (child.type === 'VariableDeclarator' || child.type === 'FunctionDeclaration') {
+          walk(child.id, (id) => {
+            if (id.type === 'Identifier') declared.push(id.name)
+          })
+        }
+      })
+      if (declared.some(name => names.has(name))) shadowed.push([node.start, node.end])
+    })
+    walk(script, (node) => {
+      if (node.type !== 'CallExpression' || shadowed.some(([start, end]) => node.start > start && node.end <= end)) return
       const callee = node.callee
       if ((callee.type === 'Identifier' && plugins.has(callee.name))
         || (callee.type === 'MemberExpression' && callee.object.type === 'Identifier' && (plugins.has(callee.object.name) || unplugin.has(callee.object.name)))) {
@@ -139,6 +157,8 @@ function pluginCalls(ctx: Context): Node[] {
   }
   return calls
 }
+
+const FUNCTION = new Set(['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression', 'ObjectMethod', 'ClassMethod'])
 
 /** The property of an object literal, by key. */
 export function propertyNode(object: Node, key: string): Node | undefined {
