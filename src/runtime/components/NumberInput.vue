@@ -2,7 +2,7 @@
 import type { PropType, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, CommitDetails } from '@ui-sdk/core'
-import type { NumberInputOptions, NumberInputValueChangeReason } from '@ui-sdk/vue/number-input'
+import type { NumberInputOptions, NumberInputState, NumberInputValueChangeReason } from '@ui-sdk/vue/number-input'
 import theme from '../theme/number-input'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
@@ -83,8 +83,8 @@ export interface NumberInputEmits<T extends NumberInputValue = NumberInputValue,
 type StepSlotProps = (props: { atBound: boolean, disabled: boolean }) => VNode[]
 
 export interface NumberInputSlots {
-  leading?(props: { ui: NumberInput['ui'] }): VNode[]
-  trailing?(props: { ui: NumberInput['ui'] }): VNode[]
+  leading?(props: { ui: NumberInput['ui'], state: NumberInputState }): VNode[]
+  trailing?(props: { ui: NumberInput['ui'], state: NumberInputState }): VNode[]
   increment?: StepSlotProps
   decrement?: StepSlotProps
 }
@@ -257,6 +257,7 @@ defineExpose({
   </DefineStep>
 
   <NumberInputRoot
+    v-slot="{ state }"
     v-bind="rootProps"
     :value="model"
     :default-value="props.defaultValue"
@@ -282,13 +283,13 @@ defineExpose({
       />
 
       <span v-if="!!slots.trailing" data-slot="number-input-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
-        <slot name="trailing" :ui="ui" />
+        <slot name="trailing" :ui="ui" :state="state" />
       </span>
 
       <ReuseStep name="increment" />
 
       <span v-if="!!slots.leading" data-slot="number-input-leading" :class="ui.leading({ class: props.ui?.leading })">
-        <slot name="leading" :ui="ui" />
+        <slot name="leading" :ui="ui" :state="state" />
       </span>
     </NumberInputGroup>
   </NumberInputRoot>

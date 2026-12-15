@@ -141,6 +141,19 @@ describe('NumberInput', () => {
     expect(increment.text()).toBe('at bound: true')
   })
 
+  it('passes the state of the input to the leading and trailing slots', async () => {
+    const wrapper = await mountSuspended(NumberInput, {
+      props: { defaultValue: 4, readOnly: true },
+      slots: {
+        leading: ({ state }: any) => `${state.value}:${state.readOnly}`,
+        trailing: ({ state }: any) => `${state.scrubbing}`
+      }
+    })
+
+    expect(wrapper.find('[data-slot="number-input-leading"]').text()).toBe('4:true')
+    expect(wrapper.find('[data-slot="number-input-trailing"]').text()).toBe('false')
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(NumberInput, {
       props: {

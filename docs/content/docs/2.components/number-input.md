@@ -321,7 +321,7 @@ name: 'number-input-currency-example'
 
 ### With a unit
 
-Use the `#leading` and `#trailing` slots to display a unit that `format` doesn't cover. It stays out of the value, so name the unit in the label of the input for screen readers.
+Use the `#leading` and `#trailing` slots to display a unit that `format` doesn't cover. It stays out of the value, so name the unit in the label of the input for screen readers. Both slots get the `state` of the input: its `value`, `disabled`, `readOnly`, `required` and `scrubbing`.
 
 ::component-example
 ---
