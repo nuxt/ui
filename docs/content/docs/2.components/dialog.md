@@ -279,6 +279,8 @@ To keep a part of the page usable while a `modal` Dialog is open, like a chat la
 </template>
 ```
 
+For an overlay of another package, like a chat widget or a toaster, call `bindPersistentLayer(element)` from `@nuxt/ui/composables`. The element stays usable and above the backdrop, and the function it returns undoes it.
+
 ::component-code
 ---
 prettier: true

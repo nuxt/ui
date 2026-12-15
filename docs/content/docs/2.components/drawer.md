@@ -343,6 +343,8 @@ Tune the spring of the `pointer` driver with the `physics` prop:
 </template>
 ```
 
+The object overrides part of `sheetPhysics.ios`, the default spring, which `@nuxt/ui/drawer` exports.
+
 ::tip
 Set `theme-color` to dim the page's `<meta name="theme-color">` with the backdrop, so the browser's toolbars follow it. Set `prevent-edge-swipe` to keep a press near the edges of the screen from starting the back and forward swipe of iOS Safari.
 ::
@@ -558,6 +560,8 @@ name: 'drawer-nested-example'
 ### Responsive drawer
 
 You can render a [Dialog](/docs/components/dialog) component on desktop and a Drawer on mobile for example.
+
+To switch at the same point as the popups with `presentation="auto"`, read `matchesSheet()` from `@nuxt/ui/drawer` as the Drawer opens. It returns `true` on a small touch screen.
 
 ::component-example
 ---
