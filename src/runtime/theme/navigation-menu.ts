@@ -58,7 +58,8 @@ export default defineTheme({
         link: 'before:inset-x-px before:inset-y-0',
         trigger: 'before:inset-x-px before:inset-y-0',
         linkTrailingIcon: 'group-data-open:rotate-180',
-        childLink: 'px-3 py-2 gap-2',
+        // In a panel where other links have an icon, a link without one starts where their text does
+        childLink: 'px-3 py-2 gap-2 in-[[data-slot=navigation-menu-content][data-has-icons]]:not-data-has-icon:ps-9',
         childLinkLabel: 'font-medium',
         indicator: 'left-(--active-item-left) w-(--active-item-width) bottom-0'
       },
@@ -73,7 +74,7 @@ export default defineTheme({
         groupLabel: 'group-data-[collapsible=icon]/sidebar:sr-only',
         // The label of an item heads its panel while the labels are hidden
         childLabel: 'hidden group-data-[collapsible=icon]/sidebar:block',
-        childLink: 'p-1.5 gap-1.5',
+        childLink: 'p-1.5 gap-1.5 in-[[data-slot=navigation-menu-content][data-has-icons]]:not-data-has-icon:ps-7',
         childList: 'p-1 gap-0.5 min-w-48',
         indicator: 'hidden'
       }

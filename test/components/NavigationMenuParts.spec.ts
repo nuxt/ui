@@ -48,6 +48,26 @@ describe('NavigationMenu parts', () => {
     }
   })
 
+  it('styles a link in a panel as a child link, `current` as active and `disabled` on a trigger', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(NavigationMenu, { 'aria-label': 'Main', 'defaultValue': 'docs', 'viewport': false }, () => h(NavigationMenuList, () => [
+        h(NavigationMenuItem, { value: 'docs' }, () => [
+          h(NavigationMenuTrigger, () => 'Docs'),
+          h(NavigationMenuContent, () => h(NavigationMenuLink, { 'href': '/docs', 'current': true, 'data-test': 'child' }, () => 'Introduction'))
+        ]),
+        h(NavigationMenuItem, { value: 'pricing' }, () => h(NavigationMenuTrigger, { 'disabled': true, 'data-test': 'disabled' }, () => 'Pricing')),
+        h(NavigationMenuItem, () => h(NavigationMenuLink, { 'href': '/blog', 'current': true, 'data-test': 'bar' }, () => 'Blog'))
+      ]))
+    }))
+    await flushPromises()
+
+    expect(wrapper.find('[data-test="child"]').classes()).toEqual(expect.arrayContaining(['items-start', 'before:bg-soft', 'text-strong']))
+    expect(wrapper.find('[data-test="child"]').classes()).not.toContain('font-medium')
+    expect(wrapper.find('[data-test="bar"]').classes()).toEqual(expect.arrayContaining(['font-medium', 'text-accent']))
+    expect(wrapper.find('[data-test="disabled"]').classes()).toEqual(expect.arrayContaining(['cursor-not-allowed', 'opacity-(--ui-disabled-opacity)']))
+    expect(wrapper.find('[data-test="disabled"]').attributes('disabled')).toBeDefined()
+  })
+
   it('opens the panel of a trigger on press', async () => {
     const wrapper = await mountSuspended(Bar)
 

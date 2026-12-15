@@ -1,4 +1,6 @@
 import { NavigationMenu as Root, NavigationMenuList as List, NavigationMenuItem as Item, NavigationMenuTrigger as Trigger, NavigationMenuContent as Content, NavigationMenuLink as Link, NavigationMenuLinkIcon as LinkIcon, NavigationMenuIndicator as Indicator, NavigationMenuViewport as Viewport } from '@ui-sdk/vue/navigation-menu'
+import { defineComponent, h, inject, provide } from 'vue'
+import type { FunctionalComponent, InjectionKey } from 'vue'
 import theme from '../theme/navigation-menu'
 import UAvatar from '../components/Avatar.vue'
 import UBadge from '../components/Badge.vue'
@@ -14,6 +16,8 @@ type Parts = StyledParts<typeof theme, 'navigationMenu', {
   content: typeof Content
   link: typeof Link
   linkIcon: typeof LinkIcon
+  childLink: [typeof Link, 'childLink']
+  childLinkIcon: [typeof LinkIcon, 'childLinkIcon']
   indicator: typeof Indicator
   viewport: typeof Viewport
 }, {
@@ -34,7 +38,7 @@ type Parts = StyledParts<typeof theme, 'navigationMenu', {
   childLinkLabel: 'p'
   childLinkDescription: 'p'
   arrow: 'div'
-}>
+}, never, {}, 'disabled'>
 
 const parts: Parts = styledParts('navigationMenu', theme, {
   root: Root,
@@ -44,6 +48,8 @@ const parts: Parts = styledParts('navigationMenu', theme, {
   content: Content,
   link: Link,
   linkIcon: LinkIcon,
+  childLink: [Link, 'childLink'],
+  childLinkIcon: [LinkIcon, 'childLinkIcon'],
   indicator: Indicator,
   viewport: Viewport
 }, {
@@ -66,22 +72,55 @@ const parts: Parts = styledParts('navigationMenu', theme, {
   arrow: 'div'
 }, {
   // The highlight takes the color of the menu, unless it has its own
-  variants: (_props, resolved) => () => ({ highlightColor: resolved.highlightColor || resolved.color })
+  variants: (_props, resolved) => () => ({ highlightColor: resolved.highlightColor || resolved.color }),
+  // `disabled` is a prop of UI SDK's trigger: it reaches it and picks the classes
+  attributes: ['disabled']
 })
+
+// A panel tells the links in it to take the classes of a child link. A menu inside it starts over
+const inPanel: InjectionKey<boolean> = Symbol('navigation-menu-panel')
+
+const StyledRoot = defineComponent({
+  name: 'NavigationMenu',
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    provide(inPanel, false)
+    return () => h(parts.root, attrs, slots)
+  }
+}) as unknown as Parts['root']
+
+const StyledContent = defineComponent({
+  name: 'NavigationMenuContent',
+  inheritAttrs: false,
+  setup(_, { attrs, slots }) {
+    provide(inPanel, true)
+    return () => h(parts.content, attrs, slots)
+  }
+}) as unknown as Parts['content']
+
+// `current` marks the link `active`, unless `active` says otherwise
+const StyledLink: FunctionalComponent = (_, { attrs, slots }) => h(inject(inPanel, false) ? parts.childLink : parts.link, { active: attrs.current, ...attrs }, slots)
+StyledLink.displayName = 'NavigationMenuLink'
+StyledLink.inheritAttrs = false
+
+const StyledLinkIcon: FunctionalComponent = (_, { attrs, slots }) => h(inject(inPanel, false) ? parts.childLinkIcon : parts.linkIcon, attrs, slots)
+StyledLinkIcon.displayName = 'NavigationMenuLinkIcon'
+StyledLinkIcon.inheritAttrs = false
 
 /**
  * The parts of NavigationMenu with the classes of its theme, to arrange its DOM yourself.
  * `NavigationMenu` takes the variants (`color`, `variant`, `orientation`, `contentOrientation`, `highlight`, `collapsed`), `ui` and `class`.
- * A link or a trigger takes `active` and `disabled` for itself. Each part is UI SDK's, with the same props, slots and events.
+ * A link or a trigger takes `active` and `disabled` for itself, and a link with `current` is `active`. In a `NavigationMenuContent`,
+ * a link and its icon take the classes of a link of a panel. Each part is UI SDK's, with the same props, slots and events.
  * With a `#render` slot, `NavigationMenuLink` is bound to what you render, like a `ULink`.
  */
-export const NavigationMenu: Parts['root'] = parts.root
+export const NavigationMenu: Parts['root'] = StyledRoot
 export const NavigationMenuList: Parts['list'] = parts.list
 export const NavigationMenuItem: Parts['item'] = parts.item
 export const NavigationMenuTrigger: Parts['trigger'] = parts.trigger
-export const NavigationMenuContent: Parts['content'] = parts.content
-export const NavigationMenuLink: Parts['link'] = parts.link
-export const NavigationMenuLinkIcon: Parts['linkIcon'] = parts.linkIcon
+export const NavigationMenuContent: Parts['content'] = StyledContent
+export const NavigationMenuLink: Parts['link'] = StyledLink as unknown as Parts['link']
+export const NavigationMenuLinkIcon: Parts['linkIcon'] = StyledLinkIcon as unknown as Parts['linkIcon']
 export const NavigationMenuIndicator: Parts['indicator'] = parts.indicator
 export const NavigationMenuViewport: Parts['viewport'] = parts.viewport
 export const NavigationMenuLinkLeadingAvatar: Parts['linkLeadingAvatar'] = parts.linkLeadingAvatar

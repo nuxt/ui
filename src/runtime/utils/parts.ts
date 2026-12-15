@@ -402,7 +402,8 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
 
   // A variant set on a part or an element, and not one of its props, styles it alone
   function splitVariants(component: Component | string, as = false) {
-    const own = variants.map(([variant]) => variant).filter(variant => typeof component === 'string' || !(variant in propsOf(component)))
+    // One of `attributes` picks the classes even when it's a prop of the part, like the `disabled` of a trigger
+    const own = variants.map(([variant]) => variant).filter(variant => typeof component === 'string' || !(variant in propsOf(component)) || options.attributes?.includes(variant as X))
 
     return (attrs: Record<string, unknown>) => {
       const forwarded: Record<string, unknown> = {}

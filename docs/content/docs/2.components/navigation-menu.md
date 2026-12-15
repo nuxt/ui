@@ -1132,10 +1132,10 @@ import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuT
 | `NavigationMenu`{lang="ts-type"} | A `nav`. Takes the variants, `ui` and `class`. |
 | `NavigationMenuList`{lang="ts-type"} | A `ul`. |
 | `NavigationMenuItem`{lang="ts-type"} | An `li`, with its `value`. |
-| `NavigationMenuTrigger`{lang="ts-type"} | A `button` that opens the panel of its item. |
+| `NavigationMenuTrigger`{lang="ts-type"} | A `button` that opens the panel of its item. `disabled` dims it. |
 | `NavigationMenuContent`{lang="ts-type"} | A `div`, the panel of an item. |
-| `NavigationMenuLink`{lang="ts-type"} | An `a`. Render a `ULink` in its `#render` slot for router links. |
-| `NavigationMenuLinkIcon`{lang="ts-type"} | A `span` around an icon, mirrored with `mirror`. |
+| `NavigationMenuLink`{lang="ts-type"} | An `a`, styled as the current page with `current`, and as a link of a panel inside a `NavigationMenuContent`. Render a `ULink` in its `#render` slot for router links. |
+| `NavigationMenuLinkIcon`{lang="ts-type"} | A `span` around an icon, mirrored with `mirror`, sized for a panel inside a `NavigationMenuContent`. |
 | `NavigationMenuLinkLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
 | `NavigationMenuIndicator`{lang="ts-type"} | A `div` under the open item. |
 | `NavigationMenuArrow`{lang="ts-type"} | A `div` in the indicator, the arrow of the `arrow` prop. |
