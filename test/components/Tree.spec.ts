@@ -134,6 +134,16 @@ describe('Tree', () => {
       expectTypeOf<NonNullable<TreeItem<{ size: number }>['children']>[number]['size']>().toEqualTypeOf<number>()
     })
 
+    it('keeps the children of a collapsed item mounted with its own `keepMounted` and `hiddenUntilFound`', async () => {
+      const wrapper = await mountSuspended(Tree, {
+        props: { items: [{ ...items[0]!, keepMounted: true }, { value: 'server', label: 'server', hiddenUntilFound: true, children: [{ value: 'server/api', label: 'api' }] }] }
+      })
+
+      expect(labels(wrapper)).toEqual(expect.arrayContaining(['composables', 'api']))
+      const groups = wrapper.findAll('[data-slot="tree-group"]')
+      expect(groups.map(group => group.attributes('hidden'))).toEqual(['', 'until-found'])
+    })
+
     it('keeps an empty string value as the item key', async () => {
       const wrapper = await mountSuspended(Tree, {
         props: { expanded: [''], items: [{ label: 'references', value: '', children: [{ label: 'nuxt.md', value: 'nuxt.md' }] }] }

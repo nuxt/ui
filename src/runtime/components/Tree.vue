@@ -28,6 +28,10 @@ interface TreeItemBase extends Omit<TreeItemData, 'children' | 'href'>, Pick<Lin
    * @IconifyIcon
    */
   trailingIcon?: IconProps['name']
+  /** Whether the children stay in the page, hidden, while the item is collapsed. Overrides the tree's. */
+  keepMounted?: boolean
+  /** Whether the children stay findable with `hidden="until-found"` while the item is collapsed. Overrides the tree's. */
+  hiddenUntilFound?: boolean
   /** The name of a slot to render this item with, and `<slot>-leading`, `<slot>-label`, `<slot>-trailing`. */
   slot?: string
   class?: any
@@ -382,7 +386,7 @@ defineExpose({
         <ReuseRowTemplate :item="item" :index="index" :state="stateProps(state)" />
       </TreeItemLabel>
 
-      <TreeGroup v-if="nested && item.children" :class="item.ui?.group">
+      <TreeGroup v-if="nested && item.children" :keep-mounted="item.keepMounted" :hidden-until-found="item.hiddenUntilFound" :class="item.ui?.group">
         <ReuseItemTemplate v-for="(child, childIndex) in (item.children as T[])" :key="child.value" :item="child" :index="childIndex" />
       </TreeGroup>
     </TreeItemPart>

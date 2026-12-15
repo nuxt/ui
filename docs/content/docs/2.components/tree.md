@@ -83,6 +83,8 @@ Use the `items` prop as an array of objects with the following properties:
 - [`trailingIcon?: string`{lang="ts-type"}](#trailing-icon)
 - [`disabled?: boolean`{lang="ts-type"}](#disabled)
 - `children?: TreeItem[]`{lang="ts-type"}
+- [`keepMounted?: boolean`{lang="ts-type"}](#keep-mounted)
+- [`hiddenUntilFound?: boolean`{lang="ts-type"}](#hidden-until-found)
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, label?: ClassNameValue, checkbox?: ClassNameValue, itemIcon?: ClassNameValue, itemText?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, indicator?: ClassNameValue, group?: ClassNameValue }`{lang="ts-type"}
@@ -440,7 +442,7 @@ Flat, the rows are siblings in the DOM, which a drag and drop library can reorde
 
 ### Keep Mounted
 
-A collapsed branch removes its children from the DOM. Use the `keep-mounted` prop to keep them, hidden.
+A collapsed branch removes its children from the DOM. Use the `keep-mounted` prop to keep them, hidden. The `keepMounted` field of an item overrides it for its children.
 
 ::component-code
 ---
@@ -491,7 +493,7 @@ props:
 
 ### Hidden Until Found
 
-Use the `hidden-until-found` prop to keep collapsed branches in the DOM with `hidden="until-found"`. The browser's find in page then matches the hidden items and expands their branches.
+Use the `hidden-until-found` prop to keep collapsed branches in the DOM with `hidden="until-found"`. The browser's find in page then matches the hidden items and expands their branches. The `hiddenUntilFound` field of an item overrides it for its children.
 
 ::component-code
 ---
