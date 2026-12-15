@@ -62,11 +62,11 @@ describe('Tooltip', () => {
 
   it('renders a shared tooltip with the payload of the trigger that opened it', async () => {
     const { createTooltipController, TooltipTrigger } = await import('@ui-sdk/vue/tooltip')
-    const controller = createTooltipController<string>()
+    const controller = createTooltipController()
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => [
         h(TooltipTrigger, { 'controller': controller, 'payload': 'Bold', 'aria-label': 'Bold' }),
-        h(Tooltip, { controller }, { content: ({ payload }: { payload: unknown }) => String(payload ?? '') })
+        h(Tooltip, { controller }, { content: ({ state }: { state: { payload?: unknown } }) => String(state.payload ?? '') })
       ]
     }))
 
@@ -74,6 +74,22 @@ describe('Tooltip', () => {
     await nextTick()
 
     expect(wrapper.find('[role="tooltip"]').text()).toBe('Bold')
+  })
+
+  it('exposes its controller', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props: { text: 'Save' },
+      slots: { default: () => h('button', { type: 'button' }, 'Save') }
+    })
+
+    const { controller } = wrapper.vm as unknown as { controller: { open: () => void, isOpen: () => boolean } }
+    expect(controller.isOpen()).toBe(false)
+
+    controller.open()
+    await nextTick()
+
+    expect(controller.isOpen()).toBe(true)
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([true])
   })
 
   it('passes accessibility tests', async () => {

@@ -24,8 +24,8 @@ const tooltip = createTooltipController<string>()
     </TooltipTrigger>
 
     <UTooltip :controller="tooltip">
-      <template #content="{ payload }">
-        {{ payload }}
+      <template #content="{ state }">
+        {{ state.payload }}
       </template>
     </UTooltip>
   </div>

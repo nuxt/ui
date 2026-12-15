@@ -294,7 +294,7 @@ function tooltipOf(item: NavigationMenuLinkItem): TooltipProps | undefined {
 }
 
 // Wraps an item in a `UTooltip` when it has one
-const MaybeTooltip: FunctionalComponent<{ tooltip?: TooltipProps }> = (p, { slots: s }) => p.tooltip ? h(UTooltip, p.tooltip, s) : s.default?.()
+const MaybeTooltip: FunctionalComponent<{ tooltip?: TooltipProps }> = (p, { slots: s }) => p.tooltip ? h(UTooltip, p.tooltip as Record<string, any>, s) : s.default?.()
 
 function itemClass(item: NavigationMenuLinkItem, active: boolean, extra: Record<string, unknown> = {}) {
   return { active, disabled: !!item.disabled, ...extra }

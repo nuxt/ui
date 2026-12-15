@@ -310,12 +310,16 @@ name: 'tooltip-truncated-example'
 
 ### Shared tooltip
 
-A toolbar, a chart or a long list can share one Tooltip instead of rendering one per item. Connect the triggers and the Tooltip to one `createTooltipController()`. Each trigger passes a `payload`, which the `content` slot receives.
+A toolbar, a chart or a long list can share one Tooltip instead of rendering one per item. Connect the triggers and the Tooltip to one `createTooltipController()`. Each trigger passes a `payload`, which the `content` slot reads from `state.payload`.
 
 ::component-example
 ---
 name: 'tooltip-shared-example'
 ---
+::
+
+::tip
+`controller.open({ payload, anchor })` opens the Tooltip from code. The Tooltip also exposes its own controller through a template ref.
 ::
 
 ### With following cursor
@@ -330,7 +334,7 @@ name: 'tooltip-cursor-example'
 
 ### In a container
 
-Tooltips render in place and show in the browser's top layer, so no ancestor clips or covers them. Use the `container` prop to render the Tooltip somewhere else, like a shadow root or an iframe.
+Tooltips render in place and show in the browser's top layer, so no ancestor clips or covers them. Use the `container` prop to render the Tooltip somewhere else, like a shadow root or an iframe. The `content` prop takes a `container` too.
 
 ## Parts
 
@@ -387,6 +391,14 @@ The module also exports `unstyled`, the same parts without a class.
 ### Emits
 
 :component-emits
+
+### Expose
+
+When accessing the component via a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `TooltipController`{lang="ts-type"}, with `open({ payload, anchor })`, `close()`, `setOpen()`, `toggle()`, `isOpen()`, `getPayload()` and `focus()` |
 
 ## Theme
 

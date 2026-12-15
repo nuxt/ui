@@ -241,7 +241,7 @@ function expandSidebar(event: Event, value: string) {
 }
 
 // Wraps an item in a `UTooltip` when it has one
-const MaybeTooltip: FunctionalComponent<{ tooltip?: TooltipProps }> = (p, { slots: s }) => p.tooltip ? h(UTooltip, p.tooltip, s) : s.default?.()
+const MaybeTooltip: FunctionalComponent<{ tooltip?: TooltipProps }> = (p, { slots: s }) => p.tooltip ? h(UTooltip, p.tooltip as Record<string, any>, s) : s.default?.()
 
 defineExpose({
   /** The controller of the top-level sections: `open()`, `close()`, `toggle()`, `openAll()`, `closeAll()`, `setValue()`, `getValue()`, `isOpen()` and `focus()`. */
