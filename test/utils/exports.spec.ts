@@ -15,6 +15,7 @@ import type {
   DrawerOpenChangeReason,
   DrawerProps,
   NumberInputEmits,
+  NumberInputValueChangeReason,
   PopoverEmits,
   PopoverOpenChangeReason,
   PopoverController,
@@ -33,7 +34,7 @@ import * as drawerParts from '../../src/runtime/parts/drawer'
 import * as fileInputParts from '../../src/runtime/parts/file-input'
 import * as triggerMenuParts from '../../src/runtime/parts/trigger-menu'
 import * as composables from '../../src/runtime/composables'
-import type { createPopoverController, createTimelineController } from '../../src/runtime/composables/controllers'
+import type { PopoverController as ComposablesPopoverController, TimelineController as ComposablesTimelineController } from '../../src/runtime/composables/controllers'
 
 describe('type exports', () => {
   it('types an event handler without `@ui-sdk/*`', () => {
@@ -41,7 +42,7 @@ describe('type exports', () => {
     expectTypeOf<PopoverEmits['openChange'][1]>().toEqualTypeOf<ChangeDetails<PopoverOpenChangeReason>>()
     expectTypeOf<DrawerEmits['openChange'][1]>().toEqualTypeOf<DialogOpenChangeDetails<DrawerOpenChangeReason>>()
     expectTypeOf<SliderEmits['valueChange'][1]>().toEqualTypeOf<SliderValueChangeDetails>()
-    expectTypeOf<NumberInputEmits['valueCommit'][1]>().toEqualTypeOf<CommitDetails>()
+    expectTypeOf<NumberInputEmits['valueCommit'][1]>().toEqualTypeOf<CommitDetails<NumberInputValueChangeReason>>()
     expectTypeOf<AvatarEmits['loadingStatusChange'][0]>().toEqualTypeOf<AvatarLoadingStatus>()
   })
 
@@ -52,8 +53,8 @@ describe('type exports', () => {
   })
 
   it('exports the controller types', () => {
-    expectTypeOf<PopoverController>().toEqualTypeOf<ReturnType<typeof createPopoverController>>()
-    expectTypeOf<TimelineController>().toEqualTypeOf<ReturnType<typeof createTimelineController>>()
+    expectTypeOf<PopoverController>().toEqualTypeOf<ComposablesPopoverController>()
+    expectTypeOf<TimelineController>().toEqualTypeOf<ComposablesTimelineController>()
   })
 })
 
