@@ -257,6 +257,7 @@ export interface SelectSlots<T extends readonly SelectItem<any>[] = SelectItem<a
 </script>
 
 <script setup lang="ts" generic="T extends readonly SelectItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
+import type { StyleValue } from 'vue'
 import { computed, mergeProps, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import { Select as SelectRoot, SelectTrigger, SelectValue, SelectValueIcon, SelectClear, SelectContent, SelectInput, SelectEmpty, SelectList, SelectStatus, SelectSelectAll, SelectGroup as SelectGroupPart, SelectGroupLabel, SelectSeparator as SelectSeparatorPart, SelectItem as SelectItemPart, SelectItemIcon, SelectItemText, SelectItemIndicator, SelectArrow } from '@ui-sdk/vue/select'
 import { defu } from 'defu'
@@ -519,9 +520,9 @@ function onHighlight(value: any, details: ListHighlightDetails) {
   }
 }
 
-// `class` lands on the root. The other attributes land on the trigger, the control a label and an agent address.
+// `class` and `style` land on the root. The other attributes land on the trigger, the control a label and an agent address.
 const triggerAttrs = computed(() => ({
-  ...omitUnsafeAttrs(attrs)
+  ...omitUnsafeAttrs(omit(attrs, ['style']))
 }))
 
 // `SelectContent` is never inside another component: UI SDK's root looks for it among its children's elements,
@@ -631,7 +632,7 @@ defineExpose({
     @highlight="onHighlight"
     @load-more="emits('loadMore')"
   >
-    <div data-slot="select" :class="ui.root({ class: [props.ui?.root, props.class] })">
+    <div data-slot="select" :class="ui.root({ class: [props.ui?.root, props.class] })" :style="attrs.style as StyleValue">
       <SelectTrigger
         :id="props.id"
         ref="triggerRef"

@@ -246,6 +246,13 @@ describe('Combobox', () => {
       expect(wrapper.find('[data-slot="combobox-input"]').classes()).not.toContain('w-48')
     })
 
+    test('`style` lands on the root with `class`', () => {
+      const wrapper = mount(Combobox, { props: { items, class: 'w-48' }, attrs: { 'aria-label': 'Status', 'style': 'width: 300px' } })
+
+      expect(wrapper.find('[data-slot="combobox"]').attributes('style')).toBe('width: 300px;')
+      expect(wrapper.find('[data-slot="combobox-input"]').attributes('style')).toBeUndefined()
+    })
+
     test('with inputInContent, the attributes land on the trigger', () => {
       const wrapper = mount(Combobox, { props: { items, inputInContent: true, class: 'w-48' }, attrs: { 'aria-label': 'Status' } })
 

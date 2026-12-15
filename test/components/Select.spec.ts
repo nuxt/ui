@@ -224,6 +224,13 @@ describe('Select', () => {
       expect(wrapper.find('[data-slot="select-trigger"]').attributes()).toMatchObject({ 'aria-label': 'Status', 'data-agent-confirm': '' })
       expect(wrapper.find('[data-slot="select-trigger"]').classes()).not.toContain('w-48')
     })
+
+    test('`style` lands on the root with `class`', () => {
+      const wrapper = mount(Select, { props: { items, class: 'w-48' }, attrs: { 'aria-label': 'Status', 'style': 'width: 300px' } })
+
+      expect(wrapper.find('[data-slot="select"]').attributes('style')).toBe('width: 300px;')
+      expect(wrapper.find('[data-slot="select-trigger"]').attributes('style')).toBeUndefined()
+    })
   })
 
   // UI SDK's root renders a bare content of its own when it doesn't find ours among its children

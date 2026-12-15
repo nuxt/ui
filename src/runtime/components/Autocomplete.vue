@@ -212,6 +212,7 @@ export interface AutocompleteSlots<T extends readonly AutocompleteItem<any>[] = 
 </script>
 
 <script setup lang="ts" generic="T extends readonly AutocompleteItem<any>[]">
+import type { StyleValue } from 'vue'
 import { computed, mergeProps, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import { Autocomplete as AutocompleteRoot, AutocompleteInput, AutocompleteTrigger, AutocompleteClear, AutocompleteContent, AutocompleteEmpty, AutocompleteStatus, AutocompleteList, AutocompleteGroup as AutocompleteGroupPart, AutocompleteGroupLabel, AutocompleteSeparator as AutocompleteSeparatorPart, AutocompleteItem as AutocompleteItemPart, AutocompleteItemIcon, AutocompleteItemText, AutocompleteArrow, createAutocompleteController } from '@ui-sdk/vue/autocomplete'
 import { defu } from 'defu'
@@ -441,9 +442,9 @@ function announce(change: ListAnnouncement) {
   return change.count ? t('autocomplete.results', { count: change.count }) : t('autocomplete.noMatch', { searchTerm: change.query })
 }
 
-// `class` lands on the root, the box. The other attributes land on the input, which a label and an agent address
+// `class` and `style` land on the root, the box. The other attributes land on the input, which a label and an agent address
 const inputAttrs = computed(() => ({
-  ...omitUnsafeAttrs(attrs)
+  ...omitUnsafeAttrs(omit(attrs, ['style']))
 }))
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
@@ -599,7 +600,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
     @load-more="emits('loadMore')"
     @dismiss-attempt="emits('dismissAttempt', $event)"
   >
-    <div ref="rootRef" data-slot="autocomplete" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="onRootClick">
+    <div ref="rootRef" data-slot="autocomplete" :class="ui.root({ class: [props.ui?.root, props.class] })" :style="attrs.style as StyleValue" @click="onRootClick">
       <AutocompleteInput
         :id="props.id"
         :placeholder="props.placeholder"

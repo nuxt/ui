@@ -199,6 +199,13 @@ describe('Autocomplete', () => {
       expect(wrapper.find(input).classes()).not.toContain('w-48')
     })
 
+    test('`style` lands on the root with `class`', () => {
+      const wrapper = mount(Autocomplete, { props: { items, class: 'w-48' }, attrs: { 'aria-label': 'Status', 'style': 'width: 300px' } })
+
+      expect(wrapper.find('[data-slot="autocomplete"]').attributes('style')).toBe('width: 300px;')
+      expect(wrapper.find('[data-slot="autocomplete-input"]').attributes('style')).toBeUndefined()
+    })
+
     test('submits no hidden input: the native input is the form control', () => {
       const wrapper = mount(Autocomplete, { props: { items, name: 'status', modelValue: 'Todo' }, attrs: { 'aria-label': 'Status' } })
 

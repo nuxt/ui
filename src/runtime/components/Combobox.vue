@@ -312,6 +312,7 @@ export interface ComboboxSlots<T extends readonly ComboboxItem<any>[] = Combobox
 </script>
 
 <script setup lang="ts" generic="T extends readonly ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
+import type { StyleValue } from 'vue'
 import { computed, mergeProps, onMounted, onScopeDispose, ref, toRef, useAttrs, useTemplateRef } from 'vue'
 import { Combobox as ComboboxRoot, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipRemove, ComboboxChipsOverflow, ComboboxContent, ComboboxEmpty, ComboboxStatus, ComboboxList, ComboboxGroup as ComboboxGroupPart, ComboboxGroupLabel, ComboboxSeparator as ComboboxSeparatorPart, ComboboxItem as ComboboxItemPart, ComboboxItemIcon, ComboboxItemText, ComboboxItemIndicator, ComboboxSelectAll, ComboboxCreate, ComboboxArrow, ComboboxValueIcon, createComboboxController } from '@ui-sdk/vue/combobox'
 import { defu } from 'defu'
@@ -635,10 +636,10 @@ function announce(change: ListAnnouncement) {
   return change.count ? t('combobox.results', { count: change.count }) : t('combobox.noMatch', { searchTerm: change.query })
 }
 
-// `class` lands on the root, the box. The other attributes land on the control a label and an agent address:
+// `class` and `style` land on the root, the box. The other attributes land on the control a label and an agent address:
 // the input, or the trigger with the input in the content.
 const controlAttrs = computed(() => ({
-  ...omitUnsafeAttrs(attrs)
+  ...omitUnsafeAttrs(omit(attrs, ['style']))
 }))
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
@@ -804,7 +805,7 @@ group is reset inside it. -->
     @load-more="emits('loadMore')"
     @dismiss-attempt="emits('dismissAttempt', $event)"
   >
-    <div ref="rootRef" data-slot="combobox" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="onRootClick">
+    <div ref="rootRef" data-slot="combobox" :class="ui.root({ class: [props.ui?.root, props.class] })" :style="attrs.style as StyleValue" @click="onRootClick">
       <ComboboxValue v-slot="{ state: selection }">
         <ComboboxTrigger
           v-if="inContent"

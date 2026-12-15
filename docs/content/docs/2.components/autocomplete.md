@@ -1058,7 +1058,7 @@ The module also exports `unstyled`, the same parts without a class.
 :component-props
 
 ::callout{icon="i-simple-icons-mdnwebdocs" to="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attributes" target="_blank"}
-This component also supports all native `<input>` HTML attributes. They land on the input, and `class` lands on the box around it.
+This component also supports all native `<input>` HTML attributes. They land on the input, and `class` and `style` land on the box around it.
 ::
 
 ### Slots

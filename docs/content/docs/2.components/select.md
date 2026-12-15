@@ -1342,7 +1342,7 @@ The module also exports `unstyled`, the same parts without a class.
 :component-props
 
 ::callout{icon="i-simple-icons-mdnwebdocs" to="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attributes" target="_blank"}
-This component also supports all native `<button>` HTML attributes. They land on the trigger, and `class` lands on the root.
+This component also supports all native `<button>` HTML attributes. They land on the trigger, and `class` and `style` land on the root.
 ::
 
 ### Slots
