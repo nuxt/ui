@@ -586,7 +586,7 @@ When accessing the component via a template ref, you can use the following:
 | :kbd{value="Escape"} | Closes the menu, so typing on doesn't reopen it |
 | :kbd{value="Control"} :kbd{value="Space"} | Reopens a closed match with the caret in it, `shortcut` changes the key |
 | :kbd{value="Backspace"} | Past an argument's start, goes back to the previous argument |
-| :kbd{value="meta"} :kbd{value="Z"} | After choosing an item, brings the query back. The textarea keeps its undo history |
+| :kbd{value="mod"} :kbd{value="Z"} | After choosing an item, brings the query back. The textarea keeps its undo history |
 
 ## Theme
 
