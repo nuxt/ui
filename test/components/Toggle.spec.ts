@@ -85,6 +85,18 @@ describe('Toggle', () => {
     expect(button.attributes('data-mixed')).toBeUndefined()
   })
 
+  it('passes `pressed` and `mixed` to the slots', async () => {
+    const wrapper = await mountSuspended(Toggle, {
+      props: { 'defaultPressed': 'mixed', 'aria-label': 'Bold' },
+      slots: { default: ({ pressed, mixed }: any) => `${pressed}:${mixed}` }
+    })
+    const button = wrapper.find('button')
+
+    expect(button.text()).toBe('false:true')
+    await button.trigger('click')
+    expect(button.text()).toBe('true:false')
+  })
+
   it('starts partly pressed with defaultPressed mixed', async () => {
     const wrapper = await mountSuspended(Toggle, { props: { ...props, defaultPressed: 'mixed' } })
     const button = wrapper.find('button')

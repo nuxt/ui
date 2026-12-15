@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { ToggleOptions, TogglePressedChangeReason, TogglePressedState } from '@ui-sdk/vue/toggle'
@@ -41,7 +42,14 @@ export interface ToggleEmits {
   'change': [event: Event]
 }
 
-export interface ToggleSlots extends ButtonSlots {}
+/** The props of the Button's slots, with whether the toggle is `pressed` or `mixed`. */
+type SlotProps = Parameters<NonNullable<ButtonSlots['default']>>[0] & { pressed: boolean, mixed: boolean }
+
+export interface ToggleSlots {
+  leading?(props: SlotProps): VNode[]
+  default?(props: SlotProps): VNode[]
+  trailing?(props: SlotProps): VNode[]
+}
 </script>
 
 <script setup lang="ts">
@@ -135,7 +143,7 @@ defineExpose({
         :active="state.pressed"
       >
         <template v-for="(_, slotName) in slots" #[slotName]="slotData">
-          <slot :name="slotName" v-bind="slotData" />
+          <slot :name="slotName" v-bind="slotData" :pressed="state.pressed" :mixed="state.mixed" />
         </template>
       </UButton>
     </template>
