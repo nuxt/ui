@@ -38,7 +38,7 @@ You can use the `FooterColumns` component to display a list of links inside the 
 
 Use the Footer component in your `app.vue` or in a layout:
 
-```vue [app.vue]{32-67}
+```vue [app.vue]{30-65}
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 

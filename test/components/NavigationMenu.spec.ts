@@ -146,6 +146,12 @@ describe('NavigationMenu', () => {
       expect(trigger.attributes('aria-label')).toBe('More Components pages')
     })
 
+    it('renders an item without a link as its `as`', async () => {
+      const wrapper = await mountSuspended(NavigationMenu, { props: { items: [{ label: 'More', as: 'span' }] } })
+
+      expect(wrapper.find('[data-slot="navigation-menu-link"]').element.tagName).toBe('SPAN')
+    })
+
     it('renders groups and separators', async () => {
       const wrapper = await mountSuspended(NavigationMenu, { props })
 

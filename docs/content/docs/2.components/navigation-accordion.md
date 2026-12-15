@@ -689,7 +689,8 @@ import { NavigationAccordion, NavigationAccordionItem, NavigationAccordionHeader
 | `NavigationAccordionPanel`{lang="ts-type"} | A `div`, or the element of `as`. |
 | `NavigationAccordionLink`{lang="ts-type"} | An `a`. |
 | `NavigationAccordionLinkLabel`{lang="ts-type"}, `NavigationAccordionLinkTrailing`{lang="ts-type"} | A `span`. |
-| `NavigationAccordionLinkIcon`{lang="ts-type"}, `NavigationAccordionLinkTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `NavigationAccordionLinkLeadingAvatar`{lang="ts-type"}, `NavigationAccordionLinkTrailingBadge`{lang="ts-type"} | An [Avatar](/docs/components/avatar) and a [Badge](/docs/components/badge). |
+| `NavigationAccordionLinkIcon`{lang="ts-type"}, `NavigationAccordionLinkTrailingIcon`{lang="ts-type"}, `NavigationAccordionLinkLabelExternalIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `NavigationAccordionChildList`{lang="ts-type"}, `NavigationAccordionChildItem`{lang="ts-type"} | A `ul` and an `li`. |
 | `NavigationAccordionGroup`{lang="ts-type"}, `NavigationAccordionGroupLabel`{lang="ts-type"}, `NavigationAccordionGroupList`{lang="ts-type"}, `NavigationAccordionSeparator`{lang="ts-type"} | An `li`, a `span`, a `ul` and an `li`. |
 

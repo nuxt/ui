@@ -45,6 +45,7 @@ const menuItems: MenuItem[] = [
           <UButton
             as="div"
             icon="i-lucide-ellipsis"
+            aria-label="Project actions"
             color="neutral"
             variant="ghost"
             size="xs"

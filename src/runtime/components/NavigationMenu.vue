@@ -477,7 +477,7 @@ defineExpose({
         <MaybeTooltip v-else-if="!isLink(item)" :tooltip="tooltipOf(item)">
           <Link :current="!!item.active" :close-on-select="item.closeOnSelect">
             <template #render="{ props: partProps }">
-              <ULinkBase data-slot="navigation-menu-link" v-bind="mergeProps(partProps, { disabled: item.disabled, onClick: (event: Event) => onLinkClick(item, event) })" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], ...itemClass(item, !!item.active) })">
+              <ULinkBase data-slot="navigation-menu-link" v-bind="mergeProps(partProps, { as: item.as, disabled: item.disabled, onClick: (event: Event) => onLinkClick(item, event) })" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], ...itemClass(item, !!item.active) })">
                 <ReuseLabelTemplate :item="item" :index="index" :active="!!item.active" :in-link="true" />
               </ULinkBase>
             </template>

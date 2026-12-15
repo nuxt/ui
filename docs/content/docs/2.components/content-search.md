@@ -43,7 +43,7 @@ It is recommended to wrap the `ContentSearch` component in a [ClientOnly](https:
 
 Use the `navigation` prop with [`queryCollectionNavigation`](https://content.nuxt.com/docs/utils/query-collection-navigation) to group search results by section:
 
-```vue [app.vue] {2, 9}
+```vue [app.vue] {2, 8}
 <script setup lang="ts">
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('content'))
 </script>
@@ -61,7 +61,7 @@ const { data: navigation } = await useAsyncData('navigation', () => queryCollect
 
 Use the `files` prop with [`queryCollectionSearchSections`](https://content.nuxt.com/docs/utils/query-collection-search-sections) to load all search sections upfront and search them in the browser:
 
-```vue [app.vue] {4-8, 16}
+```vue [app.vue] {4-8, 15}
 <script setup lang="ts">
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('content'))
 
@@ -94,7 +94,7 @@ Use the `search` prop with [`useSearchCollection`](https://content.nuxt.com/docs
 Requires `@nuxt/content` v3.14+.
 ::
 
-```vue [app.vue] {4-7, 24-25}
+```vue [app.vue] {4-7, 23-24}
 <script setup lang="ts">
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('content'))
 
@@ -136,7 +136,7 @@ When using the `search` prop, you don't need to pass `files`. The component call
 
 Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the ContentSearch component. Defaults to `mod+k` (:kbd{value="mod"} :kbd{value="K"}), where `mod` is Command on Apple platforms and Control elsewhere.
 
-```vue [app.vue]{5}
+```vue [app.vue]{4}
 <template>
   <ClientOnly>
     <LazyUContentSearch
@@ -150,7 +150,7 @@ Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/c
 
 Use the `links` prop to add a group of quick-access links at the top of the command palette:
 
-```vue [app.vue] {21}
+```vue [app.vue] {20}
 <script setup lang="ts">
 const links = [{
   label: 'Docs',
@@ -190,7 +190,7 @@ definePageMeta({
 
 You can disable this behavior by setting the `color-mode` prop to `false`:
 
-```vue [app.vue]{5}
+```vue [app.vue]{4}
 <template>
   <ClientOnly>
     <LazyUContentSearch

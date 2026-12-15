@@ -37,7 +37,7 @@ You can open the Command by pressing :kbd{value="mod"} :kbd{value="K" class="ms-
 
 ### Shortcut
 
-Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the ContentSearch component. Defaults to `mod+k` (:kbd{value="mod"} :kbd{value="K"}), where `mod` is Command on Apple platforms and Control elsewhere.
+Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the DashboardSearch component. Defaults to `mod+k` (:kbd{value="mod"} :kbd{value="K"}), where `mod` is Command on Apple platforms and Control elsewhere.
 
 ```vue [app.vue]{4}
 <template>

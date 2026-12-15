@@ -190,7 +190,7 @@ props:
 
 ### Collapsed
 
-Use the `collapsed` prop to only show the icons of a vertical menu. Inside a Sidebar, the menu [follows its state](#within-a-sidebar) without it. The label of an item moves into its panel, and the [`tooltip`](#with-tooltip-in-items) prop shows it on hover for an item without `children`.
+Use the `collapsed` prop to only show the icons of a vertical menu. Inside a Sidebar, the menu [follows its state](#within-a-sidebar) without it. The label of an item moves into its panel, and the [`tooltip`](#with-tooltip-in-items) prop shows it in a tooltip.
 
 ::note
 The `collapsed` prop only works when `orientation` is `vertical`.
@@ -339,7 +339,7 @@ props:
       icon: i-simple-icons-github
       to: https://github.com/nuxt/ui
       target: _blank
-  class: 'w-full justify-center'
+  class: 'w-full justify-center border-b border-default'
 ---
 ::
 
@@ -929,7 +929,7 @@ const menu = useTemplateRef('menu')
 
 ### With tooltip in items
 
-When the menu is `collapsed`, set the `tooltip` prop to `true` to display a [Tooltip](/docs/components/tooltip) with the label of each item without `children`, or pass the props of the Tooltip. Use the `tooltip` property of an item to display a tooltip around it in any orientation.
+When the menu is `collapsed`, set the `tooltip` prop to `true` to display a [Tooltip](/docs/components/tooltip) with the label of each item, or pass the props of the Tooltip. Use the `tooltip` property of an item to display a tooltip around it in any orientation.
 
 ::component-code
 ---
@@ -1136,12 +1136,16 @@ import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuT
 | `NavigationMenuContent`{lang="ts-type"} | A `div`, the panel of an item. |
 | `NavigationMenuLink`{lang="ts-type"} | An `a`. Render a `ULink` in its `#render` slot for router links. |
 | `NavigationMenuLinkIcon`{lang="ts-type"} | A `span` around an icon, mirrored with `mirror`. |
+| `NavigationMenuLinkLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
 | `NavigationMenuIndicator`{lang="ts-type"} | A `div` under the open item. |
+| `NavigationMenuArrow`{lang="ts-type"} | A `div` in the indicator, the arrow of the `arrow` prop. |
 | `NavigationMenuViewport`{lang="ts-type"} | A `div` in the top layer that holds the open panel. |
 | `NavigationMenuLinkLabel`{lang="ts-type"}, `NavigationMenuLinkTrailing`{lang="ts-type"} | A `span`. |
+| `NavigationMenuLinkTrailingBadge`{lang="ts-type"} | A [Badge](/docs/components/badge). |
 | `NavigationMenuLinkTrailingIcon`{lang="ts-type"}, `NavigationMenuLinkLabelExternalIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `NavigationMenuGroup`{lang="ts-type"}, `NavigationMenuGroupLabel`{lang="ts-type"}, `NavigationMenuGroupList`{lang="ts-type"}, `NavigationMenuSeparator`{lang="ts-type"} | An `li`, a `span`, a `ul` and an `li`. |
-| `NavigationMenuChildList`{lang="ts-type"}, `NavigationMenuChildItem`{lang="ts-type"} | A `ul` and an `li` in a panel. |
+| `NavigationMenuChildList`{lang="ts-type"}, `NavigationMenuChildItem`{lang="ts-type"}, `NavigationMenuChildLabel`{lang="ts-type"} | A `ul`, an `li` and an `li` in a panel. |
+| `NavigationMenuChildLinkWrapper`{lang="ts-type"}, `NavigationMenuChildLinkLabel`{lang="ts-type"}, `NavigationMenuChildLinkDescription`{lang="ts-type"} | A `div` and two `p` in a link of a panel. |
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { Component, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/dashboard-search'
 import type { ButtonProps } from './Button.vue'
@@ -44,7 +44,7 @@ export type DashboardSearchSlots = CommandSlots & {
 </script>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, useTemplateRef } from 'vue'
+import { computed, onServerPrefetch, shallowRef, useTemplateRef, watch } from 'vue'
 import { useColorMode, defineShortcuts, useRuntimeHook } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -106,12 +106,24 @@ const entries = computed<CommandItem[]>(() => {
   }]
 })
 
-const loadCommand = () => import('./Command.vue')
+// Rendered once loaded, not through `defineAsyncComponent`: a Command that mounts a tick after the dialog misses its initial focus
+const UCommand = shallowRef<Component>()
+const loadCommand = () => import('./Command.vue').then((module) => {
+  UCommand.value = module.default
+})
 
 const UDialog = lazyOverlays.dialog
-const UCommand = defineAsyncComponent(loadCommand)
 
 const renderModal = useLazyOverlay(() => open.value || !!props.content?.keepMounted, () => Promise.all([loadOverlay('dialog'), loadCommand()]))
+
+watch(renderModal, (rendered) => {
+  if (rendered && !UCommand.value) {
+    loadCommand()
+  }
+}, { immediate: true })
+
+// The server waits for it when the dialog renders there, with `keepMounted`
+onServerPrefetch(() => renderModal.value ? loadCommand() : undefined)
 
 const commandRef = useTemplateRef('commandRef')
 
@@ -139,7 +151,7 @@ defineExpose({
 
 <template>
   <UDialog
-    v-if="renderModal"
+    v-if="renderModal && UCommand"
     v-model:open="open"
     :title="props.title || locale.messages.dashboardSearch?.title || t('dashboardSearchButton.label')"
     :description="props.description || locale.messages.dashboardSearch?.description"
@@ -149,7 +161,8 @@ defineExpose({
   >
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
-        <UCommand
+        <component
+          :is="UCommand"
           ref="commandRef"
           v-model:query="query"
           v-bind="commandProps"
@@ -161,7 +174,7 @@ defineExpose({
           <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
             <slot :name="name" v-bind="(slotData as any)" />
           </template>
-        </UCommand>
+        </component>
       </slot>
     </template>
   </UDialog>

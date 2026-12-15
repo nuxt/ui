@@ -21,7 +21,7 @@ The Main component uses the `--ui-header-height` CSS variable to position itself
 
 Use the Main component in your `app.vue` or in a layout:
 
-```vue [app.vue]{5-9}
+```vue [app.vue]{4-8}
 <template>
   <UHeader />
 

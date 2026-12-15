@@ -50,7 +50,7 @@ const items = [
   <UNavigationMenu :items="items" class="w-full justify-center">
     <template #more="{ item }">
       <UMenu :items="item.items">
-        <UButton icon="i-lucide-ellipsis" color="neutral" variant="link" />
+        <UButton icon="i-lucide-ellipsis" color="neutral" variant="link" aria-label="More pages" />
       </UMenu>
     </template>
 

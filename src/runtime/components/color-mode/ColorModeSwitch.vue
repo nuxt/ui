@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { SwitchProps } from '../Switch.vue'
 
-export interface ColorModeSwitchProps extends Omit<SwitchProps, 'checkedIcon' | 'uncheckedIcon' | 'modelValue'> {
+export interface ColorModeSwitchProps extends Omit<SwitchProps, 'checkedIcon' | 'uncheckedIcon' | 'modelValue' | 'defaultChecked'> {
 }
 </script>
 

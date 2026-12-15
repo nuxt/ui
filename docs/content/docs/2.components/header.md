@@ -202,7 +202,7 @@ props:
 
 Use the Header component in your `app.vue` or in a layout:
 
-```vue [app.vue]{28-51}
+```vue [app.vue]{26-49}
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 

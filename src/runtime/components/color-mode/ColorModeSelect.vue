@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { SelectProps, SelectItemObject } from '../Select.vue'
 
-export interface ColorModeSelectProps extends Omit<SelectProps<SelectItemObject[]>, 'icon' | 'items' | 'modelValue' | 'defaultValue' | 'multiple'> {
+export interface ColorModeSelectProps extends Omit<SelectProps<SelectItemObject[]>, 'icon' | 'items' | 'modelValue' | 'defaultValue' | 'multiple' | 'itemToValue' | 'itemToLabel' | 'isItemEqualToValue'> {
 }
 </script>
 

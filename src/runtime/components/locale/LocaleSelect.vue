@@ -2,7 +2,7 @@
 import type { SelectProps, SelectItemObject } from '../Select.vue'
 import type { Locale } from '../../types/locale'
 
-export interface LocaleSelectProps extends Omit<SelectProps<SelectItemObject[]>, 'items' | 'modelValue' | 'defaultValue' | 'multiple'> {
+export interface LocaleSelectProps extends Omit<SelectProps<SelectItemObject[]>, 'items' | 'modelValue' | 'defaultValue' | 'multiple' | 'itemToValue' | 'itemToLabel' | 'isItemEqualToValue'> {
   locales?: Locale<any>[]
 }
 </script>
@@ -94,13 +94,13 @@ function getEmojiFlag(locale: string): string {
     @update:model-value="value => value && (modelValue = value)"
   >
     <template #leading>
-      <span v-if="modelValue" class="size-(--ui-control-icon-size) text-center">
+      <span v-if="modelValue" class="size-(--ui-control-icon-size) text-center" aria-hidden="true">
         {{ getEmojiFlag(modelValue) }}
       </span>
     </template>
 
     <template #item-leading="{ item }">
-      <span class="size-(--ui-control-icon-size) text-center">
+      <span class="size-(--ui-control-icon-size) text-center" aria-hidden="true">
         {{ getEmojiFlag(item.value) }}
       </span>
     </template>

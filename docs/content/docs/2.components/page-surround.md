@@ -60,7 +60,7 @@ props:
 
 Use the PageSurround component in a page to display the prev and next links:
 
-```vue [pages/\[...slug\\].vue]{19}
+```vue [pages/\[...slug\\].vue]{21}
 <script setup lang="ts">
 const route = useRoute()
 
@@ -68,6 +68,8 @@ const { data: page } = await useAsyncData(route.path, () => queryCollection('doc
 if (!page.value) {
   throw createError({ status: 404, statusText: 'Page not found', fatal: true })
 }
+
+const { data: surround } = await useAsyncData(`${route.path}-surround`, () => queryCollectionItemSurroundings('docs', route.path, { fields: ['description'] }))
 </script>
 
 <template>

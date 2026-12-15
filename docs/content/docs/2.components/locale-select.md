@@ -90,15 +90,11 @@ You can use it with Vue i18n:
 import { useI18n } from 'vue-i18n'
 import { de, en } from '@nuxt/ui/locale'
 
-const { locale, setLocale } = useI18n()
+const { locale } = useI18n()
 </script>
 
 <template>
-  <ULocaleSelect
-    :model-value="locale"
-    :locales="[de, en]"
-    @update:model-value="setLocale($event)"
-  />
+  <ULocaleSelect v-model="locale" :locales="[de, en]" />
 </template>
 ```
 

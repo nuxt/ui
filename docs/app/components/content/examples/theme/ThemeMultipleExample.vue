@@ -7,7 +7,7 @@
     }"
     :ui="{
       button: { root: 'rounded-full' },
-      input: { root: 'rounded-full' },
+      input: { group: 'rounded-full' },
       select: { trigger: 'rounded-full' }
     }"
   >
