@@ -1349,31 +1349,33 @@ const value = ref('Backlog')
 </script>
 
 <template>
-  <Combobox v-model:value="value" :items="items" trailing>
-    <ComboboxInput aria-label="Status" />
+  <UField label="Status">
+    <Combobox v-model:value="value" :items="items" trailing>
+      <ComboboxInput />
 
-    <ComboboxTrigger>
-      <ComboboxTrailingIcon name="i-lucide-chevron-down" />
-    </ComboboxTrigger>
+      <ComboboxTrigger>
+        <ComboboxTrailingIcon name="i-lucide-chevron-down" />
+      </ComboboxTrigger>
 
-    <ComboboxContent>
-      <ComboboxEmpty>No status found</ComboboxEmpty>
+      <ComboboxContent>
+        <ComboboxEmpty>No status found</ComboboxEmpty>
 
-      <ComboboxList>
-        <ComboboxItem v-for="item in items" :key="item" :value="item" :label="item">
-          <ComboboxItemWrapper>
-            <ComboboxItemText />
-          </ComboboxItemWrapper>
+        <ComboboxList>
+          <ComboboxItem v-for="item in items" :key="item" :value="item" :label="item">
+            <ComboboxItemWrapper>
+              <ComboboxItemText />
+            </ComboboxItemWrapper>
 
-          <ComboboxItemIndicator />
-        </ComboboxItem>
-      </ComboboxList>
+            <ComboboxItemIndicator />
+          </ComboboxItem>
+        </ComboboxList>
 
-      <p class="px-2 py-1.5 text-xs text-muted">
-        Press Enter to select
-      </p>
-    </ComboboxContent>
-  </Combobox>
+        <p class="px-2 py-1.5 text-xs text-muted">
+          Press Enter to select
+        </p>
+      </ComboboxContent>
+    </Combobox>
+  </UField>
 </template>
 ```
 
@@ -1390,7 +1392,7 @@ const value = ref('Backlog')
 | `ComboboxLeading`{lang="ts-type"}, `ComboboxValueText`{lang="ts-type"}, `ComboboxChipText`{lang="ts-type"}, `ComboboxInputGroup`{lang="ts-type"}, `ComboboxSelectAllIndicator`{lang="ts-type"}, `ComboboxItemWrapper`{lang="ts-type"}, `ComboboxItemDescription`{lang="ts-type"}, `ComboboxItemTrailing`{lang="ts-type"} | A `span` or a `div` of the theme, for layout. |
 | `ComboboxLeadingIcon`{lang="ts-type"}, `ComboboxTrailingIcon`{lang="ts-type"}, `ComboboxChipRemoveIcon`{lang="ts-type"}, `ComboboxInputIcon`{lang="ts-type"}, `ComboboxCreateIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `ComboboxLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingAvatar`{lang="ts-type"}, `ComboboxItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
-| `ComboboxLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class. |
+| `ComboboxLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class and renders inside the box of `Combobox`: for a styled label, wrap `Combobox` in a Field with a `label` instead, as above. |
 | `ComboboxValue`{lang="ts-type"} | Renders no element: its slot gets the selected `value`, its `labels` and their `label`, which `max-labels` shortens. It has no class. |
 | `ComboboxValueIcon`{lang="ts-type"} | The selected item's icon, copied from its `ComboboxItemIcon`. |
 | `ComboboxItems`{lang="ts-type"} | Renders the items given to its `items` prop as the parts above. |

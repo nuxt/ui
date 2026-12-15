@@ -1004,29 +1004,31 @@ const value = ref('')
 </script>
 
 <template>
-  <Autocomplete v-model:value="value" :items="items" trailing>
-    <AutocompleteInput aria-label="Fruit" />
+  <UField label="Fruit">
+    <Autocomplete v-model:value="value" :items="items" trailing>
+      <AutocompleteInput />
 
-    <AutocompleteTrigger aria-label="Show fruits">
-      <AutocompleteTrailingIcon name="i-lucide-chevron-down" />
-    </AutocompleteTrigger>
+      <AutocompleteTrigger aria-label="Show fruits">
+        <AutocompleteTrailingIcon name="i-lucide-chevron-down" />
+      </AutocompleteTrigger>
 
-    <AutocompleteContent>
-      <AutocompleteEmpty>No fruit found</AutocompleteEmpty>
+      <AutocompleteContent>
+        <AutocompleteEmpty>No fruit found</AutocompleteEmpty>
 
-      <AutocompleteList>
-        <AutocompleteItem v-for="item in items" :key="item" :value="item" :label="item">
-          <AutocompleteItemWrapper>
-            <AutocompleteItemText />
-          </AutocompleteItemWrapper>
-        </AutocompleteItem>
-      </AutocompleteList>
+        <AutocompleteList>
+          <AutocompleteItem v-for="item in items" :key="item" :value="item" :label="item">
+            <AutocompleteItemWrapper>
+              <AutocompleteItemText />
+            </AutocompleteItemWrapper>
+          </AutocompleteItem>
+        </AutocompleteList>
 
-      <p class="px-2 py-1.5 text-xs text-muted">
-        Any fruit, listed or not
-      </p>
-    </AutocompleteContent>
-  </Autocomplete>
+        <p class="px-2 py-1.5 text-xs text-muted">
+          Any fruit, listed or not
+        </p>
+      </AutocompleteContent>
+    </Autocomplete>
+  </UField>
 </template>
 ```
 
@@ -1042,7 +1044,7 @@ const value = ref('')
 | `AutocompleteLeading`{lang="ts-type"}, `AutocompleteItemWrapper`{lang="ts-type"}, `AutocompleteItemDescription`{lang="ts-type"}, `AutocompleteItemTrailing`{lang="ts-type"} | A `span` of the theme, for layout. |
 | `AutocompleteLeadingIcon`{lang="ts-type"}, `AutocompleteTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `AutocompleteLeadingAvatar`{lang="ts-type"}, `AutocompleteItemLeadingAvatar`{lang="ts-type"}, `AutocompleteItemLeadingChip`{lang="ts-type"} | An [Avatar](/docs/components/avatar) or a [Chip](/docs/components/chip). |
-| `AutocompleteLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class. |
+| `AutocompleteLabel`{lang="ts-type"} | A `label` for the input, outside a [Field](/docs/components/field). It has no class and renders inside the box of `Autocomplete`: for a styled label, wrap `Autocomplete` in a Field with a `label` instead, as above. |
 | `AutocompleteItems`{lang="ts-type"} | Renders the suggestions given to its `items` prop as the parts above. |
 
 Inside a [Field](/docs/components/field) or a [ButtonGroup](/docs/components/button-group), `Autocomplete` takes its size, its error color and its place in the group from them, as `UAutocomplete` does.
@@ -1094,6 +1096,20 @@ When accessing the component via a template ref, you can use the following:
 The parts follow UI SDK's Autocomplete: each one has a `data-slot` like `autocomplete-input` or `autocomplete-item`, and shows its state through data attributes such as `data-open`, `data-highlighted` and `data-disabled`. The content has `data-starting-style` and `data-ending-style` while it opens and closes, which the theme transitions from, and `data-modality="keyboard"` while the keyboard moves the highlight.
 
 :component-theme
+
+The parts of the Autocomplete carry state attributes to style them from the `ui` prop:
+
+| Slot | Attributes |
+| --- | --- |
+| `input`, `trigger` | `data-open`, `data-closed`, `data-disabled`, `data-readonly`, `data-required` |
+| `clear` | `data-disabled` |
+| `content` | `data-open`, `data-closed`, `data-starting-style`, `data-ending-style`, `data-presentation`, `data-side`, `data-align`, `data-modality`, `data-has-icons` |
+| `item` | `data-highlighted`, `data-disabled`, `data-has-icon` |
+| `itemText` | `data-matched` |
+| `itemIcon` | `data-mirror` |
+| `empty` | `data-empty`, `data-loading` |
+| `status` | `data-loading` |
+| `arrow` | `data-open`, `data-closed`, `data-side`, `data-align`, `data-arrow-clamped` |
 
 ## Changelog
 
