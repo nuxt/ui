@@ -260,8 +260,10 @@ export function resolveBaseURL(path?: string, baseURL?: string): string | undefi
  * or a forged VNode, like one parsed from JSON in untrusted markdown (`:as='{"template":"..."}'`).
  * Components built by the app always carry a `render`, `ssrRender` or `setup` function.
  */
-export function isUnsafeComponent(value: unknown): boolean {
+export function isUnsafeComponent(value: unknown, depth = 0): boolean {
   if (!value || typeof value !== 'object') return false
+  // Nothing built by the app inherits this deep, and an endless chain would overflow the stack
+  if (depth > 8) return true
 
   const component = value as Record<string, any>
   if (typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function') return false
@@ -275,8 +277,8 @@ export function isUnsafeComponent(value: unknown): boolean {
   // Vue's full build also compiles an element-like `template` (`nodeType` + `innerHTML`)
   return typeof component.template === 'string'
     || (typeof component.template === 'object' && component.template !== null)
-    || isUnsafeComponent(component.extends)
-    || (Array.isArray(component.mixins) && component.mixins.some(isUnsafeComponent))
+    || isUnsafeComponent(component.extends, depth + 1)
+    || (Array.isArray(component.mixins) && component.mixins.some(mixin => isUnsafeComponent(mixin, depth + 1)))
 }
 
 /**
@@ -316,13 +318,22 @@ export function omitUnsafeAttrs(attrs: Record<string, unknown>): Record<string, 
 }
 
 /**
- * Whether a link runs script when followed (`javascript:`, `vbscript:`, `data:`), once the
- * whitespace and control characters browsers ignore in a URL are stripped.
+ * Whether a link runs script when followed, once the whitespace and control characters browsers
+ * ignore in a URL are stripped: `javascript:`, `vbscript:` and the `data:` types MDC rejects in `href`.
  * MDC only checks `href` and `src`, so a `to` bound from markdown reaches here unchecked.
  */
 export function isUnsafeLink(value: unknown): boolean {
+  let link = value
+  // An array ends up joined into the attribute
+  if (Array.isArray(value)) {
+    try {
+      link = String(value)
+    } catch {
+      return true
+    }
+  }
   // eslint-disable-next-line no-control-regex
-  return typeof value === 'string' && /^(?:javascript|vbscript|data):/i.test(value.replace(/[\u0000-\u0020\u007F]/g, ''))
+  return typeof link === 'string' && /^(?:javascript:|vbscript:|data:text\/(?:html|javascript|vbscript|css|plain|xml))/i.test(link.replace(/[\u0000-\u0020\u007F]/g, ''))
 }
 
 // DOM properties Vue sets as is, so a string in them becomes markup
@@ -333,12 +344,17 @@ const LINK_KEYS = new Set(['to', 'href', 'action', 'formaction', 'xlink:href', '
 const KEYS_DEPTH_LIMIT = 8
 const DROP = Symbol('drop')
 
+// A listener from the app is a function, or an array of them once Vue merges two
+function isListener(value: unknown): boolean {
+  return typeof value === 'function' || (Array.isArray(value) && value.every(isListener))
+}
+
 function isUnsafeEntry(key: string, value: unknown): boolean {
   // Vue reads a leading `.` as a DOM property and `^` as an attribute
   const name = key.replace(/^[.^]/, '')
-  // Any string starting with `on`: Vue renders an `onclick` string as an inline handler,
-  // where a listener from the app is a function
-  if (UNSAFE_DOM_KEYS.has(name) || (typeof value === 'string' && /^on/i.test(name))) return true
+  // Any key starting with `on`: Vue renders an `onclick` string as an inline handler,
+  // and joins an array of them into one
+  if (UNSAFE_DOM_KEYS.has(name) || (/^on/i.test(name) && (typeof value === 'string' || Array.isArray(value)) && !isListener(value))) return true
   if (LINK_KEYS.has(name.toLowerCase()) && isUnsafeLink(value)) return true
   return name === 'as' ? isUnsafeAs(value) : isUnsafeComponent(value)
 }
@@ -357,7 +373,8 @@ function withoutUnsafeEntries(value: object, depth: number): Record<string, unkn
 }
 
 function withoutUnsafeKeys(value: unknown, depth: number): unknown {
-  if (!value || typeof value !== 'object') return value
+  // A component built by the app is not data, its options stay as they are
+  if (!value || typeof value !== 'object' || isAppComponent(value)) return value
   if (depth > KEYS_DEPTH_LIMIT) return DROP
   if (Array.isArray(value)) {
     let result: unknown[] | undefined
