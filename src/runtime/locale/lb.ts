@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Zoumaachen'
     },
+    blogPost: {
+      link: 'Link op de Bäitrag'
+    },
     breadcrumb: {
       label: 'Navigatiounswee'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'Karussell',
       slide: 'Dia',
       slideLabel: '{slide} vun {total}'
+    },
+    changelogVersion: {
+      link: 'Link op d\'Versioun'
+    },
+    chart: {
+      label: 'Diagramm'
     },
     chatAttachment: {
       uploading: 'Gëtt eropgelueden',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Sichen…'
+    },
+    pageCard: {
+      link: 'Link op d\'Kaart'
+    },
+    pageFeature: {
+      link: 'Link op d\'Funktioun'
     },
     pageToc: {
       title: 'Op dëser Säit'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Passwuert uweisen'
     },
     pricingTable: {
-      caption: 'Vergläich vun de Präispläng'
+      caption: 'Vergläich vun de Präispläng',
+      included: 'Abegraff',
+      notIncluded: 'Net abegraff'
     },
     prose: {
+      card: {
+        link: 'Link op d\'Kaart'
+      },
       codeCollapse: {
         closeText: 'zouklappen',
         label: '{name} {text}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Eegenschaften',
         openText: 'uweisen'
+      },
+      field: {
+        required: 'obligatoresch'
       },
       pre: {
         copy: 'Code an d\'Zwëschspäicher kopéieren'

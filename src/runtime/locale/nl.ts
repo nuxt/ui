@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Sluiten'
     },
+    blogPost: {
+      link: 'Link naar bericht'
+    },
     breadcrumb: {
       label: 'kruimelpad'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'carrousel',
       slide: 'dia',
       slideLabel: '{slide} van {total}'
+    },
+    changelogVersion: {
+      link: 'Link naar versie'
+    },
+    chart: {
+      label: 'Grafiek'
     },
     chatAttachment: {
       uploading: 'Uploaden',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Zoeken…'
+    },
+    pageCard: {
+      link: 'Link naar kaart'
+    },
+    pageFeature: {
+      link: 'Link naar functie'
     },
     pageToc: {
       title: 'Op deze pagina'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Wachtwoord tonen'
     },
     pricingTable: {
-      caption: 'Prijsplanvergelijking'
+      caption: 'Prijsplanvergelijking',
+      included: 'Inbegrepen',
+      notIncluded: 'Niet inbegrepen'
     },
     prose: {
+      card: {
+        link: 'Link naar kaart'
+      },
       codeCollapse: {
         closeText: 'invouwen',
         label: '{name} {text}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Eigenschappen',
         openText: 'tonen'
+      },
+      field: {
+        required: 'verplicht'
       },
       pre: {
         copy: 'Code naar klembord kopiëren'

@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Закрити'
     },
+    blogPost: {
+      link: 'Посилання на допис'
+    },
     breadcrumb: {
       label: 'навігаційний ланцюжок'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} з {total}'
+    },
+    changelogVersion: {
+      link: 'Посилання на версію'
+    },
+    chart: {
+      label: 'Діаграма'
     },
     chatAttachment: {
       uploading: 'Завантаження',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Пошук…'
+    },
+    pageCard: {
+      link: 'Посилання на картку'
+    },
+    pageFeature: {
+      link: 'Посилання на функцію'
     },
     pageToc: {
       title: 'На цій сторінці'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Показати пароль'
     },
     pricingTable: {
-      caption: 'Порівняння тарифних планів'
+      caption: 'Порівняння тарифних планів',
+      included: 'Включено',
+      notIncluded: 'Не включено'
     },
     prose: {
+      card: {
+        link: 'Посилання на картку'
+      },
       codeCollapse: {
         closeText: 'Згорнути',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'властивості',
         openText: 'Показати'
+      },
+      field: {
+        required: 'обовʼязково'
       },
       pre: {
         copy: 'Копіювати код у буфер обміну'

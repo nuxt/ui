@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Bezárás'
     },
+    blogPost: {
+      link: 'Bejegyzés hivatkozása'
+    },
     breadcrumb: {
       label: 'navigációs útvonal'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'körhinta',
       slide: 'dia',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Verzió hivatkozása'
+    },
+    chart: {
+      label: 'Diagram'
     },
     chatAttachment: {
       uploading: 'Feltöltés',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Keresés…'
+    },
+    pageCard: {
+      link: 'Kártya hivatkozása'
+    },
+    pageFeature: {
+      link: 'Funkció hivatkozása'
     },
     pageToc: {
       title: 'Ezen az oldalon'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Jelszó megjelenítése'
     },
     pricingTable: {
-      caption: 'Árlista összehasonlítása'
+      caption: 'Árlista összehasonlítása',
+      included: 'Benne van',
+      notIncluded: 'Nincs benne'
     },
     prose: {
+      card: {
+        link: 'Kártya hivatkozása'
+      },
       codeCollapse: {
         closeText: 'összecsukása',
         label: '{name} {text}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Tulajdonságok',
         openText: 'megjelenítése'
+      },
+      field: {
+        required: 'kötelező'
       },
       pre: {
         copy: 'Kód másolása a vágólapra'

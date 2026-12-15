@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Бастан'
     },
+    blogPost: {
+      link: 'Пайванди навишта'
+    },
     breadcrumb: {
       label: 'занҷираи навигатсия'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусел',
       slide: 'слайд',
       slideLabel: '{slide} аз {total}'
+    },
+    changelogVersion: {
+      link: 'Пайванди версия'
+    },
+    chart: {
+      label: 'Диаграмма'
     },
     chatAttachment: {
       uploading: 'Боргузорӣ',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Ҷустуҷӯ…'
+    },
+    pageCard: {
+      link: 'Пайванди корт'
+    },
+    pageFeature: {
+      link: 'Пайванди хусусият'
     },
     pageToc: {
       title: 'Мундариҷа'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Намоиши парол'
     },
     pricingTable: {
-      caption: 'Ҷадвали нархҳо'
+      caption: 'Ҷадвали нархҳо',
+      included: 'Дохил аст',
+      notIncluded: 'Дохил нест'
     },
     prose: {
+      card: {
+        link: 'Пайванди корт'
+      },
       codeCollapse: {
         closeText: 'кам кардан',
         label: '{name} {text}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Хусусиятҳоро',
         openText: 'намоиш додан'
+      },
+      field: {
+        required: 'ҳатмӣ'
       },
       pre: {
         copy: 'Нусха бардоштан'

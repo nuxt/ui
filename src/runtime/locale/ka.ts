@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'დახურვა'
     },
+    blogPost: {
+      link: 'პოსტის ბმული'
+    },
     breadcrumb: {
       label: 'ნავიგაციის ბილიკი'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'კარუსელი',
       slide: 'სლაიდი',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'ვერსიის ბმული'
+    },
+    chart: {
+      label: 'დიაგრამა'
     },
     chatAttachment: {
       uploading: 'იტვირთება',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'ძიება…'
+    },
+    pageCard: {
+      link: 'ბარათის ბმული'
+    },
+    pageFeature: {
+      link: 'ფუნქციის ბმული'
     },
     pageToc: {
       title: 'ამ გვერდზე'
@@ -218,9 +233,14 @@ export default defineLocale<Messages>({
       show: 'პაროლის ჩვენება'
     },
     pricingTable: {
-      caption: 'ფასის გეგმების შედარება'
+      caption: 'ფასის გეგმების შედარება',
+      included: 'შედის',
+      notIncluded: 'არ შედის'
     },
     prose: {
+      card: {
+        link: 'ბარათის ბმული'
+      },
       codeCollapse: {
         closeText: 'ჩაკეცვა',
         label: '{name} {text}',
@@ -232,6 +252,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'თვისებების',
         openText: 'ჩვენება'
+      },
+      field: {
+        required: 'სავალდებულო'
       },
       pre: {
         copy: 'კოდის კოპირება ბუფერში'

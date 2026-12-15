@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Aizvērt'
     },
+    blogPost: {
+      link: 'Ieraksta saite'
+    },
     breadcrumb: {
       label: 'navigācijas ceļš'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karuselis',
       slide: 'slaids',
       slideLabel: '{slide} no {total}'
+    },
+    changelogVersion: {
+      link: 'Versijas saite'
+    },
+    chart: {
+      label: 'Diagramma'
     },
     chatAttachment: {
       uploading: 'Augšupielādē',
@@ -105,6 +114,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Meklēt…'
+    },
+    pageCard: {
+      link: 'Kartītes saite'
+    },
+    pageFeature: {
+      link: 'Funkcijas saite'
     },
     pageToc: {
       title: 'Šajā lapā'
@@ -211,9 +226,14 @@ export default defineLocale<Messages>({
       show: 'Rādīt paroli'
     },
     pricingTable: {
-      caption: 'Cenu plānu salīdzinājums'
+      caption: 'Cenu plānu salīdzinājums',
+      included: 'Iekļauts',
+      notIncluded: 'Nav iekļauts'
     },
     prose: {
+      card: {
+        link: 'Kartītes saite'
+      },
       codeCollapse: {
         closeText: 'Sakļaut',
         label: '{text} {name}',
@@ -225,6 +245,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'īpašības',
         openText: 'Rādīt'
+      },
+      field: {
+        required: 'obligāts'
       },
       pre: {
         copy: 'Kopēt kodu'

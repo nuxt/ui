@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Luk'
     },
+    blogPost: {
+      link: 'Link til indlæg'
+    },
     breadcrumb: {
       label: 'brødkrummesti'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karrusel',
       slide: 'dias',
       slideLabel: '{slide} af {total}'
+    },
+    changelogVersion: {
+      link: 'Link til version'
+    },
+    chart: {
+      label: 'Diagram'
     },
     chatAttachment: {
       uploading: 'Uploader',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Søg…'
+    },
+    pageCard: {
+      link: 'Link til kort'
+    },
+    pageFeature: {
+      link: 'Link til funktion'
     },
     pageToc: {
       title: 'På denne side'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Vis adgangskode'
     },
     pricingTable: {
-      caption: 'Sammenligning af prisplaner'
+      caption: 'Sammenligning af prisplaner',
+      included: 'Inkluderet',
+      notIncluded: 'Ikke inkluderet'
     },
     prose: {
+      card: {
+        link: 'Link til kort'
+      },
       codeCollapse: {
         closeText: 'Sammenfold',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'egenskaber',
         openText: 'Vis'
+      },
+      field: {
+        required: 'påkrævet'
       },
       pre: {
         copy: 'Kopiér kode til udklipsholder'

@@ -172,7 +172,7 @@ Standard Markdown elements auto-resolved by Comark/Content/MDC. No `::` prefix n
 
 | Component | Renders | Notable |
 |---|---|---|
-| `H1` `H2` `H3` `H4` | Headings | H1–H3 get anchor links + TOC entries |
+| `H1` `H2` `H3` `H4` | Headings | `anchor` wraps them in a link to their `id`, off by default |
 | `P` | Paragraph | |
 | `A` | Link | External links get target/rel handling |
 | `Strong` | Bold | |
@@ -201,7 +201,7 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `Card` `CardGroup` | Content card and card grid |
 | `Steps` | Numbered step list (`level` prop sets heading depth) |
 | `Tabs` `TabsItem` | Tabbed content (`sync` for localStorage, `hash` for scroll-on-change) |
-| `Accordion` `AccordionItem` | Collapsible accordion sections |
+| `Accordion` `AccordionItem` | Collapsible accordion sections (`multiple`, on by default) |
 | `Collapsible` | Single collapsible section |
 | `Field` `ButtonGroup` | Form field display |
 | `CodeGroup` | Tabbed code blocks |

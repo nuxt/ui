@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Tutup'
     },
+    blogPost: {
+      link: 'Pautan siaran'
+    },
     breadcrumb: {
       label: 'jejak navigasi'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slaid',
       slideLabel: '{slide} daripada {total}'
+    },
+    changelogVersion: {
+      link: 'Pautan versi'
+    },
+    chart: {
+      label: 'Carta'
     },
     chatAttachment: {
       uploading: 'Memuat naik',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Cari…'
+    },
+    pageCard: {
+      link: 'Pautan kad'
+    },
+    pageFeature: {
+      link: 'Pautan ciri'
     },
     pageToc: {
       title: 'Di halaman ini'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Tunjukkan kata laluan'
     },
     pricingTable: {
-      caption: 'Perbandingan pelan harga'
+      caption: 'Perbandingan pelan harga',
+      included: 'Termasuk',
+      notIncluded: 'Tidak termasuk'
     },
     prose: {
+      card: {
+        link: 'Pautan kad'
+      },
       codeCollapse: {
         closeText: 'Runtuhkan',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'sifat',
         openText: 'Tunjukkan'
+      },
+      field: {
+        required: 'wajib'
       },
       pre: {
         copy: 'Salin kod ke papan klip'

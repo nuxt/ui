@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Kapat'
     },
+    blogPost: {
+      link: 'Gönderi bağlantısı'
+    },
     breadcrumb: {
       label: 'içerik haritası'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slayt',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Sürüm bağlantısı'
+    },
+    chart: {
+      label: 'Grafik'
     },
     chatAttachment: {
       uploading: 'Yükleniyor',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Ara…'
+    },
+    pageCard: {
+      link: 'Kart bağlantısı'
+    },
+    pageFeature: {
+      link: 'Özellik bağlantısı'
     },
     pageToc: {
       title: 'Bu sayfada'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Şifreyi göster'
     },
     pricingTable: {
-      caption: 'Fiyat planlarını karşılaştır'
+      caption: 'Fiyat planlarını karşılaştır',
+      included: 'Dahil',
+      notIncluded: 'Dahil değil'
     },
     prose: {
+      card: {
+        link: 'Kart bağlantısı'
+      },
       codeCollapse: {
         closeText: 'daralt',
         label: '{name} {text}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'Özellikleri',
         openText: 'göster'
+      },
+      field: {
+        required: 'zorunlu'
       },
       pre: {
         copy: 'Kodu panoya kopyala'

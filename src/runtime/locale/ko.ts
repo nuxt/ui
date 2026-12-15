@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: '닫기'
     },
+    blogPost: {
+      link: '게시물 링크'
+    },
     breadcrumb: {
       label: '탐색 경로'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: '캐러셀',
       slide: '슬라이드',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: '버전 링크'
+    },
+    chart: {
+      label: '차트'
     },
     chatAttachment: {
       uploading: '업로드 중',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: '검색…'
+    },
+    pageCard: {
+      link: '카드 링크'
+    },
+    pageFeature: {
+      link: '기능 링크'
     },
     pageToc: {
       title: '이 페이지에서'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: '비밀번호 표시'
     },
     pricingTable: {
-      caption: '가격 플랜 비교'
+      caption: '가격 플랜 비교',
+      included: '포함',
+      notIncluded: '포함되지 않음'
     },
     prose: {
+      card: {
+        link: '카드 링크'
+      },
       codeCollapse: {
         closeText: '접기',
         label: '{name} {text}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: '속성',
         openText: '보기'
+      },
+      field: {
+        required: '필수'
       },
       pre: {
         copy: '코드를 클립보드에 복사'

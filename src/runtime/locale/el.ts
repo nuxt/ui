@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Κλείσιμο'
     },
+    blogPost: {
+      link: 'Σύνδεσμος ανάρτησης'
+    },
     breadcrumb: {
       label: 'διαδρομή πλοήγησης'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'καρουζέλ',
       slide: 'διαφάνεια',
       slideLabel: '{slide} από {total}'
+    },
+    changelogVersion: {
+      link: 'Σύνδεσμος έκδοσης'
+    },
+    chart: {
+      label: 'Γράφημα'
     },
     chatAttachment: {
       uploading: 'Μεταφόρτωση',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Αναζήτηση…'
+    },
+    pageCard: {
+      link: 'Σύνδεσμος κάρτας'
+    },
+    pageFeature: {
+      link: 'Σύνδεσμος λειτουργίας'
     },
     pageToc: {
       title: 'Σε αυτή τη σελίδα'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Εμφάνιση κωδικού'
     },
     pricingTable: {
-      caption: 'Σύγκριση προγραμμάτων τιμολόγησης'
+      caption: 'Σύγκριση προγραμμάτων τιμολόγησης',
+      included: 'Περιλαμβάνεται',
+      notIncluded: 'Δεν περιλαμβάνεται'
     },
     prose: {
+      card: {
+        link: 'Σύνδεσμος κάρτας'
+      },
       codeCollapse: {
         closeText: 'Σύμπτυξη',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'ιδιοτήτων',
         openText: 'Εμφάνιση'
+      },
+      field: {
+        required: 'απαιτείται'
       },
       pre: {
         copy: 'Αντιγραφή κώδικα στο πρόχειρο'

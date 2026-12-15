@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'ปิด'
     },
+    blogPost: {
+      link: 'ลิงก์โพสต์'
+    },
     breadcrumb: {
       label: 'เส้นทางนำทาง'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'ภาพหมุนเวียน',
       slide: 'สไลด์',
       slideLabel: '{slide} จาก {total}'
+    },
+    changelogVersion: {
+      link: 'ลิงก์เวอร์ชัน'
+    },
+    chart: {
+      label: 'แผนภูมิ'
     },
     chatAttachment: {
       uploading: 'กำลังอัปโหลด',
@@ -105,6 +114,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'ค้นหา…'
+    },
+    pageCard: {
+      link: 'ลิงก์การ์ด'
+    },
+    pageFeature: {
+      link: 'ลิงก์ฟีเจอร์'
     },
     pageToc: {
       title: 'ในหน้านี้'
@@ -211,9 +226,14 @@ export default defineLocale<Messages>({
       show: 'แสดงรหัสผ่าน'
     },
     pricingTable: {
-      caption: 'การเปรียบเทียบราคา'
+      caption: 'การเปรียบเทียบราคา',
+      included: 'รวมอยู่',
+      notIncluded: 'ไม่รวม'
     },
     prose: {
+      card: {
+        link: 'ลิงก์การ์ด'
+      },
       codeCollapse: {
         closeText: 'ย่อ',
         label: '{text} {name}',
@@ -225,6 +245,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'คุณสมบัติ',
         openText: 'แสดง'
+      },
+      field: {
+        required: 'จำเป็น'
       },
       pre: {
         copy: 'คัดลอกโค้ดไปยังคลิปบอร์ด'
