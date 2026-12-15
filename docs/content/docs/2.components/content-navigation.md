@@ -247,7 +247,7 @@ Use the ContentNavigation component inside a [PageAside](/docs/components/page-a
 
 ```vue [layouts/docs.vue]{11}
 <script setup lang="ts">
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '@nuxt/ui'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
@@ -271,7 +271,7 @@ Use the ContentNavigation component inside the `content` slot of a [Header](/doc
 
 ```vue [components/Header.vue]{9-11}
 <script setup lang="ts">
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '@nuxt/ui'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>

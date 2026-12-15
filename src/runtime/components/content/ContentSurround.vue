@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { PropType, VNode } from 'vue'
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '../../types/content'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../../theme/content/content-surround'
 import type { IconProps } from '../Icon.vue'

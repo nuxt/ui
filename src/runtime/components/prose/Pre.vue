@@ -20,7 +20,7 @@ export interface ProsePreProps {
   meta?: string
   /**
    * Display a button to copy the code to the clipboard.
-   * `{ size: 'sm', color: 'neutral', variant: 'outline' }`{lang="ts-type"}
+   * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue true
    */
   copy?: boolean | Pick<ButtonProps, CopyKeys>
@@ -61,7 +61,10 @@ const overrides = useComponentOverrides((ui: ProsePre['AppConfig']['ui']) => ui.
 const baseRef = useTemplateRef('baseRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, overrides.value)())
+const ui = computed(() => tv(theme, overrides.value)({
+  filename: !!props.filename,
+  copy: !!props.copy
+}))
 
 const copyKeys: string[] = ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui'] satisfies CopyKeys[]
 // Only the options set on `copy`, so an absent one keeps the button's default
@@ -75,7 +78,7 @@ function copyCode() {
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="omitObjectAttrs($attrs)">
+  <div :class="ui.root({ class: props.ui?.root })" v-bind="omitObjectAttrs($attrs)">
     <div v-if="props.filename && !props.hideHeader" :class="ui.header({ class: props.ui?.header })">
       <UCodeIcon :icon="props.icon" :filename="props.filename" :class="ui.icon({ class: props.ui?.icon })" />
 
@@ -86,8 +89,8 @@ function copyCode() {
       v-if="props.copy"
       :icon="copied ? appConfig.ui.icons.copyCheck : appConfig.ui.icons.copy"
       color="neutral"
-      variant="outline"
-      size="sm"
+      variant="ghost"
+      size="xs"
       :aria-label="t('prose.pre.copy')"
       v-bind="copyProps"
       :class="ui.copy({ class: props.ui?.copy })"

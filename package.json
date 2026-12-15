@@ -195,6 +195,7 @@
   "devDependencies": {
     "@codspeed/vitest-plugin": "catalog:",
     "@comark/vue": "catalog:",
+    "@nuxt/content": "catalog:",
     "@nuxt/eslint-config": "catalog:",
     "@nuxt/image": "catalog:",
     "@nuxt/module-builder": "catalog:",
@@ -237,7 +238,6 @@
     "@inertiajs/vue3": "^2.0.7 || ^3",
     "@internationalized/date": "^3",
     "@internationalized/number": "^3",
-    "@nuxt/content": "^3",
     "@tanstack/charts": "^1",
     "@tanstack/table-core": "^9",
     "@tanstack/vue-table": "^9",
@@ -276,9 +276,6 @@
       "optional": true
     },
     "@internationalized/number": {
-      "optional": true
-    },
-    "@nuxt/content": {
       "optional": true
     },
     "@tanstack/charts": {

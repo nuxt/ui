@@ -2,7 +2,7 @@
 import type { AccordionRootProps, AccordionRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '../../types/content'
 import theme from '../../theme/content/content-navigation'
 import type { BadgeProps } from '../Badge.vue'
 import type { IconProps } from '../Icon.vue'

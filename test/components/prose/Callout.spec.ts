@@ -28,4 +28,21 @@ describe('Callout', () => {
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
   })
+
+  it('keeps a neutral surface and colors the icon', async () => {
+    const wrapper = await mountSuspended(Callout, {
+      props: { color: 'warning', icon: 'i-lucide-triangle-alert' }
+    })
+    expect(wrapper.classes()).toContain('[--ui-accent:var(--ui-neutral)]')
+    expect(wrapper.classes()).not.toContain('[--ui-accent:var(--ui-warning)]')
+    expect(wrapper.find('[data-slot="icon"]').classes()).toContain('[--ui-accent:var(--ui-warning)]')
+  })
+
+  it('takes a color scope on `base` over the neutral one', async () => {
+    const wrapper = await mountSuspended(Callout, {
+      props: { color: 'warning', ui: { base: '[--ui-accent:var(--ui-warning)]' } }
+    })
+    expect(wrapper.classes()).toContain('[--ui-accent:var(--ui-warning)]')
+    expect(wrapper.classes()).not.toContain('[--ui-accent:var(--ui-neutral)]')
+  })
 })
