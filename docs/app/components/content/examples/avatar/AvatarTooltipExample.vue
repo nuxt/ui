@@ -2,6 +2,7 @@
   <UTooltip text="Benjamin Canac">
     <UAvatar
       as="button"
+      type="button"
       aria-label="Benjamin Canac"
       src="https://github.com/benjamincanac.png"
       alt="Benjamin Canac"

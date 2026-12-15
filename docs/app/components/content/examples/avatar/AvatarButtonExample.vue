@@ -5,6 +5,7 @@ const toast = useToast()
 <template>
   <UAvatar
     as="button"
+    type="button"
     src="https://github.com/benjamincanac.png"
     alt=""
     aria-label="Benjamin Canac"
