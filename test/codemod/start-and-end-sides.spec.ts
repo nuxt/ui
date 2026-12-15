@@ -290,7 +290,7 @@ app.use(ui, {
     const code = `/// <reference types="vite/client" />
 const a = { ...b ?? c }
 `
-    expect(run(code, 'src/vite-env.d.ts')).toEqual({ code, changes: [], reports: [] })
+    expect(run(code, 'src/vite-env.d.ts')).toEqual({ code, carry: [], changes: [], reports: [] })
   })
 
   it('maps lazy components', () => {

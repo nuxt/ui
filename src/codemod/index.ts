@@ -1,11 +1,26 @@
 import type { Context, Report } from './ast'
 import { createContext } from './ast'
+import type { Carry } from './config'
+import { place } from './carry'
+import { finishObjects } from './config'
 import containerWidth from './migrations/container-width'
+import eslintOption from './migrations/eslint-option'
+import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
 import headingFont from './migrations/heading-font'
+import inertiaOption from './migrations/inertia-option'
+import mdcOption from './migrations/mdc-option'
 import semanticTokens from './migrations/semantic-tokens'
 import startAndEndSides from './migrations/start-and-end-sides'
+import stylesheetPaths from './migrations/stylesheet-paths'
+import themeColorsOption from './migrations/themecolors-option'
+import themeDefaultVariantsOption from './migrations/themedefaultvariants-option'
+import themePrefixOption from './migrations/themeprefix-option'
+import themeTransitionsOption from './migrations/themetransitions-option'
+import themeUnstyledOption from './migrations/themeunstyled-option'
+import uiColorsOption from './migrations/uicolors-option'
+import vuePluginUiOption from './migrations/vue-plugin-ui-option'
 
-export type { Report }
+export type { Carry, Report }
 
 /**
  * One section under "Changes from v4" in the migration guide.
@@ -24,6 +39,18 @@ export interface Migration {
 
 /** In the order of "Changes from v4" in the migration guide. */
 export const migrations: Migration[] = [
+  stylesheetPaths,
+  vuePluginUiOption,
+  themeColorsOption,
+  uiColorsOption,
+  themeTransitionsOption,
+  themeDefaultVariantsOption,
+  themeUnstyledOption,
+  themePrefixOption,
+  inertiaOption,
+  experimentalComponentDetectionOption,
+  mdcOption,
+  eslintOption,
   semanticTokens,
   headingFont,
   containerWidth,
@@ -45,6 +72,8 @@ export interface MigrateResult {
   changes: [section: string, count: number][]
   /** What's left to migrate by hand. */
   reports: Report[]
+  /** Settings that move to another file, which `migrateFiles` writes there. */
+  carry: Carry[]
 }
 
 /** Migrates one file. Only the ranges a migration changes are rewritten, the rest of the file stays as it is. */
@@ -55,9 +84,40 @@ export function migrate(code: string, filename: string, options: MigrateOptions 
       migration.run(ctx)
     }
   }
+  finishObjects(ctx)
   return {
     code: ctx.s.hasChanged() ? ctx.s.toString() : code,
     changes: [...ctx.changes],
-    reports: ctx.reports.sort((a, b) => a.line - b.line || a.column - b.column)
+    reports: ctx.reports.sort((a, b) => a.line - b.line || a.column - b.column),
+    carry: ctx.carry
   }
+}
+
+export interface FileResult extends Omit<MigrateResult, 'carry'> {
+  filename: string
+  /** Set when the file can't be parsed: it's left as it is. */
+  error?: Error
+}
+
+/**
+ * Migrates the files of an app together, so settings can move between them:
+ * `ui.colors` from `app.config.ts` to the stylesheet that imports `@nuxt/ui`,
+ * `theme.defaultVariants` from `nuxt.config.ts` to `app.config.ts`.
+ */
+export function migrateFiles(files: { filename: string, code: string }[], options: MigrateOptions = {}): FileResult[] {
+  const placed = files.map(({ filename, code }) => {
+    try {
+      return { filename, original: code, ...migrate(code, filename, options) }
+    } catch (error) {
+      return { filename, original: code, code, changes: [], reports: [], carry: [], error: error as Error }
+    }
+  })
+  place(placed)
+  return placed.map(({ filename, code, changes, reports, error }) => ({
+    filename,
+    code,
+    changes,
+    reports: reports.sort((a, b) => a.line - b.line || a.column - b.column),
+    ...(error && { error })
+  }))
 }

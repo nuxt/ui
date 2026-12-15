@@ -5,12 +5,12 @@ import { migrations } from '../../src/codemod'
 
 const guide = readFileSync(join(process.cwd(), 'docs/content/docs/1.getting-started/3.migration.md'), 'utf8')
 
-/** The heading anchors under "Changes from v4", in order, as the docs slugify them. */
+/** The heading anchors under "Changes from v4", in order, as the docs slugify them: `theme.colors` gives `themecolors`. */
 const sections = guide
   .slice(guide.indexOf('## Changes from v4'))
   .split('\n')
   .filter(line => line.startsWith('### '))
-  .map(line => line.slice(4).replace(/`/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))
+  .map(line => line.slice(4).toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s/g, '-'))
 
 describe('migration guide', () => {
   it('has a section for every migration', () => {

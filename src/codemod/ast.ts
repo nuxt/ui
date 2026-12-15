@@ -1,6 +1,7 @@
 import { babelParse, MagicString, parse as parseSFC } from 'vue/compiler-sfc'
 import type { SFCTemplateBlock } from 'vue/compiler-sfc'
 import { camelCase, kebabCase, pascalCase } from 'scule'
+import type { Carry } from './config'
 
 // `vue/compiler-sfc` doesn't re-export the template AST types, they're read off the block
 export type RootNode = NonNullable<SFCTemplateBlock['ast']>
@@ -43,14 +44,24 @@ export interface Context {
   /** Edits made, by section. */
   changes: Map<string, number>
   reports: Report[]
+  /** Object properties removed so far, so the next migration sees what's left. */
+  removed: WeakSet<Node>
+  /** Object properties written over, like `theme` with `tailwindPrefix`. */
+  replaced: WeakSet<Node>
+  /** Values of removed or replaced properties: nothing is written into them. */
+  dead: WeakSet<Node>
+  /** Objects with removed properties, and the properties to write into them, see `finishObjects`. */
+  objects: Map<Node, { before?: Node, text: string[] }[]>
+  /** Settings that move to another file, see `Carry`. */
+  carry: Carry[]
 }
 
 const SCRIPT = /\.[cm]?[jt]sx?$/
-const STYLE = /\.(?:css|scss|sass|less|styl|pcss|postcss)$/
+export const STYLE = /\.(?:css|scss|sass|less|styl|pcss|postcss)$/
 
 /** Parses a file. Throws on a syntax error. */
 export function createContext(code: string, filename: string, prefix: string): Context {
-  const ctx: Context = { filename, code, prefix, scripts: [], styles: [], s: new MagicString(code), changes: new Map(), reports: [] }
+  const ctx: Context = { filename, code, prefix, scripts: [], styles: [], s: new MagicString(code), changes: new Map(), reports: [], removed: new WeakSet(), replaced: new WeakSet(), dead: new WeakSet(), objects: new Map(), carry: [] }
 
   if (filename.endsWith('.vue')) {
     const { descriptor, errors } = parseSFC(code, { filename })
@@ -135,17 +146,21 @@ export function record(ctx: Context, section: string, count = 1) {
 }
 
 export function report(ctx: Context, section: string, offset: number, message: string) {
-  const before = ctx.code.slice(0, offset)
-  const line = before.split('\n').length
+  ctx.reports.push(reportIn(ctx.code, section, offset, message))
+}
+
+/** A report at `offset` in `code`. */
+export function reportIn(code: string, section: string, offset: number, message: string): Report {
+  const before = code.slice(0, offset)
   const lineStart = before.lastIndexOf('\n') + 1
-  const lineEnd = ctx.code.indexOf('\n', offset)
-  ctx.reports.push({
+  const lineEnd = code.indexOf('\n', offset)
+  return {
     section,
     message,
-    line,
+    line: before.split('\n').length,
     column: offset - lineStart + 1,
-    snippet: ctx.code.slice(lineStart, lineEnd === -1 ? undefined : lineEnd).trim()
-  })
+    snippet: code.slice(lineStart, lineEnd === -1 ? undefined : lineEnd).trim()
+  }
 }
 
 /** The component an element or identifier names, without its prefix: `UHeader`, `u-header` and `LazyUHeader` give `Header`. */

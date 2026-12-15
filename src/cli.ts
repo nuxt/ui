@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util'
 import { consola } from 'consola'
 import { relative, resolve } from 'pathe'
 import { escapePath, glob, isDynamicPattern } from 'tinyglobby'
-import { GUIDE_URL, migrate, migrations } from './codemod'
+import { GUIDE_URL, migrateFiles, migrations } from './codemod'
 
 const IGNORE = ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.git/**', '**/.output/**', '**/.nuxt/**', '**/.data/**', '**/.cache/**', '**/.vercel/**', '**/.netlify/**', '**/.wrangler/**', '**/.turbo/**', '**/.yarn/**']
 const EXTENSIONS = '{vue,js,jsx,ts,tsx,mjs,mts,cjs,cts,css,scss,sass,less,styl,pcss,postcss}'
@@ -68,28 +68,39 @@ async function run(argv: string[]) {
   const failed: string[] = []
   const applied = new Set<string>()
 
-  for (const file of files) {
-    const name = relative(cwd, resolve(file))
-    try {
-      const code = await readFile(file, 'utf8')
-      const result = migrate(code, file, { prefix: values.prefix, sections })
+  // Read together: settings move between files, like `ui.colors` from `app.config.ts` to the stylesheet
+  const read = await Promise.all(files.map(async filename => ({ filename, code: await readFile(filename, 'utf8').catch((error: Error) => error) })))
+  const sources: { filename: string, code: string }[] = []
+  for (const { filename, code } of read) {
+    if (typeof code === 'string') {
+      sources.push({ filename, code })
+    } else {
+      failed.push(filename)
+      consola.error(`${relative(cwd, resolve(filename))}: skipped, ${code.message}`)
+    }
+  }
+  const results = migrateFiles(sources, { prefix: values.prefix, sections })
 
-      if (result.code !== code) {
-        if (!values.dry) {
-          await writeFile(file, result.code)
-        }
-        changed++
-        for (const [section] of result.changes) applied.add(section)
-        consola.success(`${name} ${result.changes.map(([section, count]) => `(${section}: ${count})`).join(' ')}`)
-      }
-
-      for (const report of result.reports) {
-        reported++
-        consola.warn(`${name}:${report.line}:${report.column} ${report.message}\n  ${report.snippet}\n  ${GUIDE_URL}#${report.section}`)
-      }
-    } catch (error) {
+  for (const [index, result] of results.entries()) {
+    const name = relative(cwd, resolve(result.filename))
+    if (result.error) {
       failed.push(name)
-      consola.error(`${name}: skipped, ${(error as Error).message}`)
+      consola.error(`${name}: skipped, ${result.error.message}`)
+      continue
+    }
+
+    if (result.code !== sources[index]!.code) {
+      if (!values.dry) {
+        await writeFile(result.filename, result.code)
+      }
+      changed++
+      for (const [section] of result.changes) applied.add(section)
+      consola.success(`${name} ${result.changes.map(([section, count]) => `(${section}: ${count})`).join(' ')}`)
+    }
+
+    for (const report of result.reports) {
+      reported++
+      consola.warn(`${name}:${report.line}:${report.column} ${report.message}\n  ${report.snippet}\n  ${GUIDE_URL}#${report.section}`)
     }
   }
 

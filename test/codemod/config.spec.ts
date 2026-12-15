@@ -1,0 +1,252 @@
+import { describe, expect, it } from 'vitest'
+import { migrate, migrateFiles } from '../../src/codemod'
+
+const files = (input: Record<string, string>) => Object.fromEntries(
+  migrateFiles(Object.entries(input).map(([filename, code]) => ({ filename, code }))).map(result => [result.filename, result])
+)
+
+describe('config', () => {
+  it('migrates the Nuxt module options', () => {
+    const { code, reports } = migrate(`export default defineNuxtConfig({
+  modules: ['@nuxt/ui'],
+  css: ['~/assets/css/main.css'],
+  ui: {
+    theme: {
+      colors: ['primary', 'error'],
+      transitions: true,
+      prefix: 'tw'
+    },
+    experimental: {
+      componentDetection: true
+    },
+    mdc: true,
+    eslint: true
+  }
+})
+`, 'nuxt.config.ts')
+    expect(code).toBe(`export default defineNuxtConfig({
+  modules: ['@nuxt/ui'],
+  css: ['~/assets/css/main.css'],
+  ui: {
+    tailwindPrefix: 'tw',
+    componentDetection: true,
+    prose: true
+  }
+})
+`)
+    expect(reports.map(report => report.section)).toEqual(['mdc-option'])
+  })
+
+  it('removes `theme` once empty, and reports what it can\'t move', () => {
+    const { code, reports } = migrate(`export default defineNuxtConfig({
+  ui: { theme: { transitions: false, colors }, mdc: false, eslint: false, experimental: { componentDetection: ['Modal'], other: true } }
+})
+`, 'nuxt.config.ts')
+    expect(code).toBe(`export default defineNuxtConfig({
+  ui: { theme: { colors }, prose: false, eslint: false, componentDetection: ['Modal'], experimental: { other: true } }
+})
+`)
+    expect(reports.map(report => report.section)).toEqual(['themeprefix-option', 'themetransitions-option', 'themecolors-option', 'experimentalcomponentdetection-option'])
+  })
+
+  it('moves `ui.colors` to the stylesheet that imports `@nuxt/ui`', () => {
+    const result = files({
+      'nuxt.config.ts': `export default defineNuxtConfig({
+  ui: {
+    theme: {
+      colors: ['primary', 'secondary', 'tertiary', 'brand'],
+      defaultVariants: {
+        color: 'neutral',
+        size: 'sm'
+      }
+    }
+  }
+})
+`,
+      'app/app.config.ts': `export default defineAppConfig({
+  ui: {
+    colors: {
+      primary: 'indigo',
+      tertiary: 'pink',
+      neutral: 'zinc'
+    },
+    button: {
+      slots: { base: 'font-bold' }
+    }
+  }
+})
+`,
+      'app/assets/css/main.css': `@import "tailwindcss";
+@import "@nuxt/ui/runtime/index.css";
+
+@theme {
+  --font-sans: 'Public Sans', sans-serif;
+}
+`,
+      'app/pages/index.vue': `<script setup lang="ts">
+const appConfig = useAppConfig()
+appConfig.ui.colors.primary = 'red'
+updateAppConfig({ ui: { colors: { primary: 'blue' } } })
+</script>
+`
+    })
+
+    expect(result['nuxt.config.ts']!.code).toBe(`export default defineNuxtConfig({
+  ui: {
+  }
+})
+`)
+    expect(result['app/app.config.ts']!.code).toBe(`export default defineAppConfig({
+  ui: {
+    button: {
+      slots: { base: 'font-bold' }
+    },
+    defaultVariants: {
+      color: 'neutral',
+      size: 'sm'
+    }
+  }
+})
+`)
+    expect(result['app/assets/css/main.css']!.code).toBe(`@import "tailwindcss";
+@import "@nuxt/ui";
+
+@plugin "@nuxt/ui/colors" {
+  primary: indigo;
+  tertiary: pink;
+  neutral: zinc;
+}
+
+@theme {
+  --font-sans: 'Public Sans', sans-serif;
+}
+`)
+    expect(result['app/assets/css/main.css']!.changes).toEqual([['stylesheet-paths', 1], ['uicolors-option', 3]])
+    expect(result['nuxt.config.ts']!.reports.map(report => report.message)).toEqual(['Give `brand` a palette in `@plugin "@nuxt/ui/colors"`, like `brand: indigo;`'])
+    expect(result['app/pages/index.vue']!.reports.map(report => [report.section, report.line])).toEqual([['uicolors-option', 3], ['uicolors-option', 4]])
+  })
+
+  it('reports colors no stylesheet takes', () => {
+    const result = files({
+      'app.config.ts': `export default defineAppConfig({
+  ui: {
+    colors: { primary: 'indigo' }
+  }
+})
+`
+    })
+    expect(result['app.config.ts']!.code).toBe(`export default defineAppConfig({
+  ui: {
+  }
+})
+`)
+    expect(result['app.config.ts']!.reports.map(report => [report.line, report.message])).toEqual([[3, 'Add `primary: indigo;` to `@plugin "@nuxt/ui/colors"` in the stylesheet that imports `@nuxt/ui`']])
+  })
+
+  it('migrates the Vite plugin options to the Vue plugin', () => {
+    const result = files({
+      'vite.config.ts': `import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import ui from '@nuxt/ui/vite'
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    ui({
+      inertia: true,
+      ui: {
+        colors: {
+          primary: 'green'
+        },
+        icons: {
+          close: 'i-lucide-circle-x'
+        },
+        button: {
+          slots: {
+            base: 'font-bold'
+          }
+        }
+      },
+      theme: {
+        defaultVariants: {
+          size: 'sm'
+        },
+        unstyled: true
+      }
+    })
+  ]
+})
+`,
+      'src/main.ts': `import { createApp } from 'vue'
+import ui from '@nuxt/ui/vue-plugin'
+import App from './App.vue'
+import './assets/main.css'
+
+const app = createApp(App)
+
+app.use(ui)
+
+app.mount('#app')
+`,
+      'src/assets/main.css': `@import "tailwindcss";
+@import "@nuxt/ui";
+`
+    })
+
+    expect(result['vite.config.ts']!.code).toBe(`import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import ui from '@nuxt/ui/vite'
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    ui({
+      router: 'inertia',
+      icons: {
+        close: 'i-lucide-circle-x'
+      }
+    })
+  ]
+})
+`)
+    expect(result['src/main.ts']!.code).toBe(`import { createApp } from 'vue'
+import ui from '@nuxt/ui/vue-plugin'
+import App from './App.vue'
+import './assets/main.css'
+
+const app = createApp(App)
+
+app.use(ui, {
+  ui: {
+    button: {
+      slots: {
+        base: 'font-bold'
+      }
+    },
+    defaultVariants: {
+      size: 'sm'
+    },
+    unstyled: true
+  }
+})
+
+app.mount('#app')
+`)
+    expect(result['src/assets/main.css']!.code).toBe(`@import "tailwindcss";
+@import "@nuxt/ui";
+
+@plugin "@nuxt/ui/colors" {
+  primary: green;
+}
+`)
+    expect(Object.values(result).flatMap(file => file.reports)).toEqual([])
+  })
+
+  it('rewrites stylesheet paths', () => {
+    expect(migrate(`@import "tailwindcss";\n@import '#build/ui.css';\n@import "@nuxt/ui/runtime/keyframes.css";\n`, 'main.css')).toMatchObject({
+      code: `@import "tailwindcss";\n@import '@nuxt/ui';\n@import "@nuxt/ui/runtime/keyframes.css";\n`,
+      reports: [{ section: 'stylesheet-paths', line: 3 }]
+    })
+    expect(migrate(`import '@nuxt/ui/runtime/index.css'\n`, 'main.ts').code).toBe(`import '@nuxt/ui'\n`)
+  })
+})
