@@ -57,6 +57,7 @@ import { Avatar as AvatarRoot, AvatarImage, AvatarFallback } from '@ui-sdk/vue/a
 import ImageComponent from '#build/ui-image-component'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useAvatarGroup } from '../composables/useAvatarGroup'
+import { usePrefix } from '../composables/usePrefix'
 import { resolveAs } from '../utils'
 import { Primitive } from '../utils/primitive'
 import { tv } from '../utils/tv'
@@ -81,6 +82,10 @@ const as = computed(() => resolveAs<{ root: PartTag, img?: any }>(props.as, { ro
 const imageAs = computed(() => as.value.img ?? ImageComponent)
 
 const fallback = computed(() => props.text || Array.from((props.alt || '').split(' ').map(word => Array.from(word)[0] ?? '').join('')).slice(0, 2).join(''))
+
+// Initials and an icon drawn from `alt` say nothing to a screen reader, so the fallback reads the `alt` instead
+const named = computed(() => !props.text && !!props.alt)
+const prefix = usePrefix()
 
 const overrides = useComponentOverrides((ui: Avatar['AppConfig']['ui']) => ui.avatar)
 
@@ -163,7 +168,12 @@ function onLoadingStatusChange(status: AvatarLoadingStatus, details: ChangeDetai
 
     <AvatarFallback v-slot="{ state }" :delay="props.delay">
       <slot :loading-status="state.loadingStatus">
-        <UIcon v-if="props.icon" :name="props.icon" data-slot="avatar-icon" :class="ui.icon({ class: props.ui?.icon })" />
+        <template v-if="named">
+          <UIcon v-if="props.icon" :name="props.icon" data-slot="avatar-icon" :class="ui.icon({ class: props.ui?.icon })" />
+          <span v-else aria-hidden="true">{{ fallback }}</span>
+          <span :class="prefix('sr-only')">{{ props.alt }}</span>
+        </template>
+        <UIcon v-else-if="props.icon" :name="props.icon" data-slot="avatar-icon" :class="ui.icon({ class: props.ui?.icon })" />
         <template v-else>
           {{ fallback || '&nbsp;' }}
         </template>

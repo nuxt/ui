@@ -100,7 +100,7 @@ props:
 
 ### Alt
 
-When no icon or text is provided, the **initials** of the `alt` prop is used as fallback.
+When no icon or text is provided, the **initials** of the `alt` prop is used as fallback. Screen readers read the `alt` in place of the initials or the icon, while the image loads or after it fails.
 
 ::component-code
 ---

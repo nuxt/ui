@@ -46,8 +46,23 @@ describe('Avatar', () => {
     await flushPromises()
 
     expect(wrapper.emitted('loadingStatusChange')?.at(-1)?.[0]).toBe('error')
-    expect(wrapper.find('[data-slot="avatar-fallback"]').text()).toBe('BC')
+    expect(wrapper.find('[data-slot="avatar-fallback"] [aria-hidden="true"]').text()).toBe('BC')
     wrapper.unmount()
+  })
+
+  it('names the fallback with the `alt`, not its initials or icon', async () => {
+    const initials = await mountSuspended(Avatar, { props: { alt: 'Benjamin Canac' } })
+    const fallback = initials.find('[data-slot="avatar-fallback"]')
+    expect(fallback.find('[aria-hidden="true"]').text()).toBe('BC')
+    expect(fallback.find('.sr-only').text()).toBe('Benjamin Canac')
+
+    const icon = await mountSuspended(Avatar, { props: { alt: 'Benjamin Canac', icon: 'i-lucide-user' } })
+    expect(icon.find('[data-slot="avatar-fallback"] .sr-only').text()).toBe('Benjamin Canac')
+
+    // A `text` is what the fallback says
+    const text = await mountSuspended(Avatar, { props: { alt: 'Benjamin Canac', text: '+3' } })
+    expect(text.find('[data-slot="avatar-fallback"]').text()).toBe('+3')
+    expect(text.find('[data-slot="avatar-fallback"] .sr-only').exists()).toBe(false)
   })
 
   it('gives the fallback slot the loading status', async () => {
