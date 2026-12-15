@@ -768,7 +768,7 @@ const value = ref('Backlog')
 </script>
 
 <template>
-  <Listbox v-model="value" :items="items" size="lg" aria-label="Status">
+  <Listbox v-model:value="value" :items="items" size="lg" aria-label="Status">
     <ListboxItem v-for="item in items" :key="item" :value="item">
       <ListboxItemWrapper>
         <ListboxItemLabel>{{ item }}</ListboxItemLabel>

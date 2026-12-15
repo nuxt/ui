@@ -12,7 +12,7 @@ const value = ref(['Canada'])
 
 <template>
   <Select
-    v-model="value"
+    v-model:value="value"
     :items="items"
     multiple
     trailing

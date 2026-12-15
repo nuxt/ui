@@ -1004,7 +1004,7 @@ const value = ref('')
 </script>
 
 <template>
-  <Autocomplete v-model="value" :items="items" trailing>
+  <Autocomplete v-model:value="value" :items="items" trailing>
     <AutocompleteInput aria-label="Fruit" />
 
     <AutocompleteTrigger aria-label="Show fruits">

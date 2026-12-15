@@ -1349,7 +1349,7 @@ const value = ref('Backlog')
 </script>
 
 <template>
-  <Combobox v-model="value" :items="items" trailing>
+  <Combobox v-model:value="value" :items="items" trailing>
     <ComboboxInput aria-label="Status" />
 
     <ComboboxTrigger>

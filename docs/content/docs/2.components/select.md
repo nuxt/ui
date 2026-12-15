@@ -1286,7 +1286,7 @@ const value = ref('Backlog')
 </script>
 
 <template>
-  <Select v-model="value" :items="items" size="lg" trailing>
+  <Select v-model:value="value" :items="items" size="lg" trailing>
     <SelectTrigger aria-label="Status">
       <SelectValue />
 
