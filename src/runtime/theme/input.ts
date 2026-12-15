@@ -82,7 +82,9 @@ export default defineTheme({
       true: { group: 'ring ring-inset ring-accent' }
     },
     type: {
-      file: { root: 'file:me-1.5 file:font-medium file:text-muted file:outline-none' }
+      file: { root: 'file:me-1.5 file:font-medium file:text-muted file:outline-none' },
+      // WebKit draws its own clear button, the `clear` prop gives ours
+      search: { root: '[&::-webkit-search-cancel-button]:appearance-none' }
     }
   },
   defaultVariants: {
