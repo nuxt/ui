@@ -149,12 +149,13 @@ export interface CalendarSlots {
 </script>
 
 <script setup lang="ts" generic="M extends CalendarMode = 'single'">
-import { computed, inject } from 'vue'
+import { computed, inject, mergeProps } from 'vue'
 import { addYears } from '@ui-sdk/core/date'
 import { createCalendarController, Calendar as CalendarRoot, CalendarPrevious, CalendarNext, CalendarHeading, CalendarMonthSelect, CalendarYearSelect, CalendarGrid, CalendarWeekday, CalendarDay } from '@ui-sdk/vue/calendar'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import { datePicker } from '@ui-sdk/core/date-picker'
 import { usePartClasses } from '../utils/parts'
@@ -277,7 +278,7 @@ defineExpose({
             :size="props.size"
             color="neutral"
             variant="ghost"
-            v-bind="{ ...part, 'aria-label': t('calendar.prevMonth'), ...props.prevMonth, 'class': part.class }"
+            v-bind="mergeProps(part, { 'aria-label': t('calendar.prevMonth') }, omit(props.prevMonth ?? {}, ['class']))"
           />
         </template>
       </CalendarPrevious>
@@ -300,7 +301,7 @@ defineExpose({
             :size="props.size"
             color="neutral"
             variant="ghost"
-            v-bind="{ ...part, 'aria-label': t('calendar.nextMonth'), ...props.nextMonth, 'class': part.class }"
+            v-bind="mergeProps(part, { 'aria-label': t('calendar.nextMonth') }, omit(props.nextMonth ?? {}, ['class']))"
           />
         </template>
       </CalendarNext>

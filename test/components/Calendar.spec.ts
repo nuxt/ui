@@ -94,6 +94,18 @@ describe('Calendar', () => {
       expect(wrapper.emitted('update:month')).toEqual([['2025-02']])
       expect(wrapper.get('[data-slot="calendar-heading"]').text()).toBe('February 2025')
     })
+
+    test('a month button runs its onClick and still turns the month', async () => {
+      const onClick = vi.fn()
+      const wrapper = await mountSuspended(Calendar, { props: { defaultMonth: '2025-01', nextMonth: { onClick }, prevMonth: { onClick } } })
+
+      await wrapper.get('[data-slot="calendar-next"]').trigger('click')
+      await wrapper.get('[data-slot="calendar-next"]').trigger('click')
+      await wrapper.get('[data-slot="calendar-previous"]').trigger('click')
+
+      expect(onClick).toHaveBeenCalledTimes(3)
+      expect(wrapper.emitted('update:month')).toEqual([['2025-02'], ['2025-03'], ['2025-02']])
+    })
   })
 
   describe('year controls', () => {

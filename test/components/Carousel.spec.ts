@@ -1,5 +1,5 @@
 import { defineComponent, ref } from 'vue'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
@@ -81,6 +81,21 @@ describe('Carousel', () => {
     await flushPromises()
     expect(wrapper.emitted('update:page')?.[1]?.[0]).toBe(5)
     expect((wrapper.emitted('pageChange')?.[1]?.[1] as { reason: string }).reason).toBe('item-press')
+  })
+
+  it('runs the onClick of the arrows and still pages', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(Carousel, {
+      props: { items, arrows: true, prev: { onClick }, next: { onClick } }
+    })
+
+    await wrapper.find('[data-slot="carousel-next"]').trigger('click')
+    await flushPromises()
+    await wrapper.find('[data-slot="carousel-previous"]').trigger('click')
+    await flushPromises()
+
+    expect(onClick).toHaveBeenCalledTimes(2)
+    expect(wrapper.emitted('update:page')).toEqual([[2], [1]])
   })
 
   it('keeps the page when page-change is canceled', async () => {

@@ -323,6 +323,16 @@ name: 'date-picker-controller-example'
 You can also pass your own `createDatePickerController()` to the `controller` prop, to share it.
 ::
 
+### Control dismissal
+
+Set the `dismissible` prop to `false` to stop the :kbd{value="Escape"} key, an outside press and focus leaving from closing the calendar, like while a range has no end yet. The `dismiss-attempt` event runs for each refused dismissal with its `reason`. Set the `close-on-select` prop to `false` to keep the calendar open after a pick.
+
+::component-example
+---
+name: 'date-picker-dismiss-example'
+---
+::
+
 ### Within a Form
 
 Use the DatePicker in a [Field](/docs/components/field) to give it a label, a description and the error of its form. The `name` prop submits the ISO date, and `start-name` and `end-name` the ends of a range. The `required` prop and text that isn't a date both block the submit.

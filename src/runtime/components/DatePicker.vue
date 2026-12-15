@@ -1,8 +1,8 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ChangeDetails } from '@ui-sdk/core'
-import type { DatePickerOptions, DatePickerMode, DatePickerValue, DatePickerState, DatePickerContentProps, DatePickerController, DatePickerValueChangeReason, DatePickerMonthChangeReason, DatePickerOpenChangeReason } from '@ui-sdk/vue/date-picker'
+import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
+import type { DatePickerOptions, DatePickerMode, DatePickerValue, DatePickerState, DatePickerContentProps, DatePickerController, DatePickerValueChangeReason, DatePickerMonthChangeReason, DatePickerOpenChangeReason, DatePickerDismissReason } from '@ui-sdk/vue/date-picker'
 import theme from '../theme/date-picker'
 import type { AvatarProps } from './Avatar.vue'
 import type { ButtonProps } from './Button.vue'
@@ -119,6 +119,10 @@ export interface DatePickerEmits<M extends DatePickerMode = 'single'> {
   'monthChange': [month: string, details: ChangeDetails<DatePickerMonthChangeReason>]
   'update:open': [open: boolean]
   'openChange': [open: boolean, details: ChangeDetails<DatePickerOpenChangeReason>]
+  /** Runs once the calendar has finished opening or closing, after any animation. */
+  'openChangeComplete': [open: boolean]
+  /** Runs when `dismissible` refused a dismissal made on purpose. */
+  'dismissAttempt': [details: DismissAttemptDetails<DatePickerDismissReason>]
   'change': [event: Event]
   'blur': [event: FocusEvent]
   'focus': [event: FocusEvent]
@@ -131,7 +135,7 @@ export interface DatePickerSlots extends CalendarSlots {
 </script>
 
 <script setup lang="ts" generic="M extends DatePickerMode = 'single'">
-import { computed, onMounted, onScopeDispose, provide, ref, toRef, useTemplateRef, watch } from 'vue'
+import { computed, mergeProps, onMounted, onScopeDispose, provide, ref, toRef, useTemplateRef, watch } from 'vue'
 import { defu } from 'defu'
 import { DatePicker as DatePickerRoot, DatePickerInput, DatePickerTrigger, DatePickerClear, DatePickerContent, DatePickerPreset as DatePickerPresetPart, createDatePickerController } from '@ui-sdk/vue/date-picker'
 import { datePattern, formatDate, formatDateRange, todayDate } from '@ui-sdk/vue/date'
@@ -141,6 +145,7 @@ import { useComponentIcons } from '../composables/useComponentIcons'
 import { useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
+import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
 import { useDatePickerParts } from '../parts/date-picker'
@@ -151,12 +156,7 @@ import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
-// UI SDK's defaults: an absent Boolean prop would be `false`
 const _props = withDefaults(defineProps<DatePickerProps<M>>(), {
-  open: undefined,
-  defaultOpen: undefined,
-  closeOnSelect: undefined,
-  dismissible: undefined,
   showOutsideDays: true,
   trigger: true,
   autofocusDelay: 0
@@ -342,6 +342,8 @@ defineExpose({
     @value-change="onValueChange"
     @month-change="onMonthChange"
     @open-change="onOpenChange"
+    @open-change-complete="emits('openChangeComplete', $event)"
+    @dismiss-attempt="emits('dismissAttempt', $event)"
     @focusout="onFocusOut"
     @focusin="onFocusIn"
   >
@@ -377,7 +379,7 @@ defineExpose({
             variant="ghost"
             :aria-label="t('datePicker.clear')"
             data-slot="date-picker-clear"
-            v-bind="{ ...clearProps, ...part }"
+            v-bind="mergeProps(omit(clearProps, ['class']), part)"
             :class="ui.clear({ class: [props.ui?.clear, clearProps.class] })"
           />
         </template>
@@ -391,7 +393,7 @@ defineExpose({
             color="neutral"
             variant="ghost"
             data-slot="date-picker-trigger"
-            v-bind="{ ...triggerProps, ...part, 'aria-label': triggerLabel(state.value) }"
+            v-bind="mergeProps(omit(triggerProps, ['class']), part, { 'aria-label': triggerLabel(state.value) })"
             :class="ui.trigger({ class: [props.ui?.trigger, triggerProps.class] })"
           />
         </template>

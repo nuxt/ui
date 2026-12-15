@@ -87,11 +87,12 @@ export interface CarouselEmits {
 </script>
 
 <script setup lang="ts" generic="T extends CarouselItem">
-import { computed } from 'vue'
+import { computed, mergeProps } from 'vue'
 import { createCarouselController, Carousel as CarouselRoot, CarouselViewport, CarouselContent, CarouselItem as CarouselSlide, CarouselPrevious, CarouselNext, CarouselIndicatorGroup, CarouselIndicator } from '@ui-sdk/vue/carousel'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
+import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import { useCarouselParts } from '../parts/carousel'
 import UButton from './Button.vue'
@@ -179,7 +180,7 @@ defineExpose({
                 color="neutral"
                 variant="outline"
                 :aria-label="step.label"
-                v-bind="{ ...step.button, ...part }"
+                v-bind="mergeProps(omit(step.button ?? {}, ['class']), part)"
                 :class="ui[name]({ class: [props.ui?.[name], step.button?.class] })"
               />
             </template>

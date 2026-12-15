@@ -109,6 +109,20 @@ describe('DatePicker', () => {
       expect(wrapper.find('[data-slot="date-picker-clear"]').exists()).toBe(false)
     })
 
+    test('the clear and trigger buttons run their onClick too', async () => {
+      const onClear = vi.fn()
+      const onTrigger = vi.fn()
+      const wrapper = await mountSuspended(DatePicker, { props: { clear: { onClick: onClear }, trigger: { onClick: onTrigger }, defaultValue: '2025-01-15' } })
+
+      await wrapper.find('[data-slot="date-picker-trigger"]').trigger('click')
+      expect(onTrigger).toHaveBeenCalledOnce()
+      expect(wrapper.emitted('update:open')).toEqual([[true]])
+
+      await wrapper.find('[data-slot="date-picker-clear"]').trigger('click')
+      expect(onClear).toHaveBeenCalledOnce()
+      expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
+    })
+
     test('the trigger opens the calendar on the month of the value', async () => {
       const wrapper = await mountSuspended(DatePicker, { props: { defaultValue: '2025-03-15' } })
 
