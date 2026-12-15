@@ -12,6 +12,8 @@ import type { PartTag } from '../utils/parts'
 
 type Accordion = ComponentConfig<typeof theme, AppConfig, 'accordion'>
 
+export type { AccordionValueChangeReason, AccordionChangeOptions, AccordionState, AccordionItemState, AccordionHeaderState, AccordionTriggerState, AccordionPanelState, AccordionItemProps, AccordionTriggerProps, AccordionPanelProps } from '@ui-sdk/vue/accordion'
+
 /**
  * An item of the accordion: the props of UI SDK's `AccordionItem`, with the fields Nuxt UI renders.
  */

@@ -10,6 +10,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Switch = ComponentConfig<typeof theme, AppConfig, 'switch'>
 
+export type { SwitchCheckedChangeReason, SwitchState, SwitchThumbState } from '@ui-sdk/vue/switch'
+
 export interface SwitchProps extends Omit<SwitchOptions, 'checked' | 'onCheckedChange'>, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled' | 'name' | 'value' | 'form'> {
   /**
    * The element or component the field around the switch renders as.

@@ -14,6 +14,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Toolbar = ComponentConfig<typeof theme, AppConfig, 'toolbar'>
 
+export type { ToolbarOrientation, ToolbarState, ToolbarButtonState, ToolbarGroupState, ToolbarInputState, ToolbarLinkState, ToolbarSeparatorState } from '@ui-sdk/vue/toolbar'
+
 interface ToolbarControl {
   /** A tooltip on the control. An icon-only control without an `aria-label` takes its `text` as its name. */
   'tooltip'?: TooltipProps

@@ -9,6 +9,8 @@ import type { PartTag } from '../utils/parts'
 
 type Progress = ComponentConfig<typeof theme, AppConfig, 'progress'>
 
+export type { GaugeLabelDetails, ProgressStatus, ProgressState, ProgressValueState } from '@ui-sdk/vue/progress'
+
 export interface ProgressProps extends Omit<ProgressOptions, 'max'> {
   /**
    * The element the root should render as.

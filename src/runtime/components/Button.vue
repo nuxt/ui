@@ -10,7 +10,7 @@ import { linkKeys, LinkSlot } from '../utils/link'
 
 type Button = ComponentConfig<typeof theme, AppConfig, 'button'>
 
-export type { ButtonState, ButtonActionDetails }
+export type { ButtonActionDetails, ButtonState } from '@ui-sdk/vue/button'
 
 export type ButtonClickHandler = (event: MouseEvent, details: ButtonActionDetails) => unknown
 

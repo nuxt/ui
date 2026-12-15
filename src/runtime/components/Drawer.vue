@@ -13,6 +13,8 @@ import type { PartTag } from '../utils/parts'
 
 type Drawer = ComponentConfig<typeof theme, AppConfig, 'drawer'>
 
+export type { SnapPoint, SheetPhysics, DrawerSide, DrawerDismissAttemptDetails, DrawerOpenChangeReason, DrawerPayloadChangeReason, DrawerSnapPointChangeReason, DrawerDismissReason, DrawerBackdropState, DrawerContentState, DrawerHandleState, DrawerOutletState, DrawerTriggerProps, DrawerContentProps } from '@ui-sdk/vue/drawer'
+
 export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controller' | 'side' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt' | 'onSnapPointChange'> {
   /**
    * The element each part should render as, like `{ title: 'h3' }`.

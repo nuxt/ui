@@ -9,6 +9,8 @@ import type { PartTag } from '../utils/parts'
 
 type Collapsible = ComponentConfig<typeof theme, AppConfig, 'collapsible'>
 
+export type { CollapsibleOpenChangeReason, CollapsibleChangeOptions, CollapsibleState, CollapsiblePanelState, CollapsibleTriggerState, CollapsiblePanelProps } from '@ui-sdk/vue/collapsible'
+
 export interface CollapsibleProps extends Omit<CollapsibleOptions, 'onOpenChange' | 'onOpenChangeComplete'>, CollapsiblePanelProps {
   /**
    * The element each part should render as. A single value is the root.

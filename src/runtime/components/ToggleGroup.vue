@@ -10,6 +10,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type ToggleGroup = ComponentConfig<typeof theme, AppConfig, 'toggleGroup'>
 
+export type { ToggleGroupValueChangeReason, ToggleGroupChangeOptions, ToggleGroupOrientation, ToggleGroupState } from '@ui-sdk/vue/toggle'
+
 interface ToggleGroupItemBase extends Omit<ButtonProps, Exclude<LinkPropsKeys, 'activeClass' | 'inactiveClass'> | 'type' | 'loadingAuto' | 'focusableWhenDisabled' | 'debug'> {
   /** What the group's value holds while this toggle is pressed. Always a string, defaults to the index as a string. */
   'value'?: string

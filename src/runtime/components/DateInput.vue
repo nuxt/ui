@@ -9,6 +9,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type DateInput = ComponentConfig<typeof theme, AppConfig, 'dateInput'>
 
+export type { DateInputValueChangeReason, DateInputChangeOptions, DateInputGranularity, DateInputState, DateInputSegmentState, DateInputSegmentData, DateInputSegmentType } from '@ui-sdk/vue/date-input'
+
 export interface DateInputProps extends Omit<DateInputOptions, 'value' | 'defaultValue' | 'onValueChange'>, UseComponentIconsProps {
   id?: string
   /**

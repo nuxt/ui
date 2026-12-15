@@ -15,6 +15,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Input = ComponentConfig<typeof theme, AppConfig, 'input'>
 
+export type { InputState, InputGroupState } from '@ui-sdk/vue/input'
+
 export type InputValue = AcceptableValue
 
 /**

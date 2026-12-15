@@ -10,6 +10,8 @@ import type { PartTag } from '../utils/parts'
 
 type Separator = ComponentConfig<typeof theme, AppConfig, 'separator'>
 
+export type { SeparatorOrientation, SeparatorState } from '@ui-sdk/vue/separator'
+
 export interface SeparatorProps extends Omit<SeparatorOptions, 'orientation'> {
   /**
    * The element the separator renders as.

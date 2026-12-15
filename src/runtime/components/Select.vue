@@ -17,6 +17,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Select = ComponentConfig<typeof theme, AppConfig, 'select'>
 
+export type { SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectDismissReason, SelectChangeOptions, SelectInitialFocus, SelectFinalFocus, SelectArrowState, SelectClearState, SelectContentState, SelectEmptyState, SelectInputState, SelectItemIconState, SelectItemIndicatorState, SelectItemState, SelectItemTextState, SelectSelectAllState, SelectStatusState, SelectTriggerState, SelectValueState, SelectContentProps, SelectValueProps } from '@ui-sdk/vue/select'
+
 /**
  * An item of the list: UI SDK's `ListItem` (`value`, `label`, `keywords`, `disabled`), with the fields Nuxt UI renders.
  */

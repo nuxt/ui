@@ -9,6 +9,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type SegmentedControl = ComponentConfig<typeof theme, AppConfig, 'segmentedControl'>
 
+export type { SegmentedControlValueChangeReason, SegmentedControlChangeOptions, SegmentedControlDirection, SegmentedControlOrientation, SegmentedControlState, SegmentedControlIndicatorState, SegmentedControlItemState, SegmentedControlIndicatorProps } from '@ui-sdk/vue/segmented-control'
+
 interface SegmentedControlItemBase {
   'label'?: string
   /**

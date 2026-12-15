@@ -12,6 +12,8 @@ import type { PartTag } from '../utils/parts'
 
 type Popover = ComponentConfig<typeof theme, AppConfig, 'popover'>
 
+export type { PopoverOpenChangeReason, PopoverPayloadChangeReason, PopoverDismissReason, PopoverInitialFocus, PopoverFinalFocus, PopoverArrowState, PopoverContentState, PopoverShortcutState, PopoverTriggerState, PopoverTriggerProps, PopoverContentProps } from '@ui-sdk/vue/popover'
+
 export interface PopoverProps<P = unknown> extends Omit<PopoverOptions, 'controller' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt'> {
   /**
    * The element each part should render as, like `{ title: 'h3' }`.

@@ -11,7 +11,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type FileInput = ComponentConfig<typeof theme, AppConfig, 'fileInput'>
 
-export type { FileRejection, FileInputValueChangeDetails }
+export type { FileRejection, FileRejectionReason, FileInputValueChangeDetails, FileInputValueChangeReason, FileInputChangeOptions, FileInputChange, FileInputDropzoneTarget, FileInputPasteTarget, FileLike, FileRules, FileInputState, FileInputDropzoneState, FileInputItemState, FileInputItemRemoveState } from '@ui-sdk/vue/file-input'
 
 export interface FileInputProps extends Omit<FileInputOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onReject'> {
   /** The id of the button that opens the picker. */

@@ -12,6 +12,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Carousel = ComponentConfig<typeof theme, AppConfig, 'carousel'>
 
+export type { CarouselPageChangeReason, CarouselPlayingChangeReason, CarouselPageOptions, CarouselPlayingOptions, CarouselAlign, CarouselOrientation, CarouselSlidesPerPage, CarouselState, CarouselContentState, CarouselIndicatorGroupState, CarouselIndicatorState, CarouselItemState, CarouselNextState, CarouselPlayToggleState, CarouselPreviousState, CarouselStepState, CarouselViewportState } from '@ui-sdk/vue/carousel'
+
 export type CarouselValue = AcceptableValue
 export type CarouselItem = CarouselValue | {
   class?: any

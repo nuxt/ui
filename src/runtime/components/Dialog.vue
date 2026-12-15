@@ -12,6 +12,8 @@ import type { PartTag } from '../utils/parts'
 
 type Dialog = ComponentConfig<typeof theme, AppConfig, 'dialog'>
 
+export type { DialogOpenChangeDetails, DialogDismissAttemptDetails, DialogCloseActionDetails, DialogOpenChangeReason, DialogPayloadChangeReason, DialogDismissReason, DialogInitialFocus, DialogFinalFocus, DialogBackdropState, DialogCloseState, DialogContentState, DialogShortcutState, DialogTriggerState, DialogViewportState, DialogTriggerProps, DialogContentProps } from '@ui-sdk/vue/dialog'
+
 export interface DialogProps<P = unknown> extends Omit<DialogOptions, 'controller' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt'> {
   /**
    * The element each part should render as, like `{ title: 'h3' }`.

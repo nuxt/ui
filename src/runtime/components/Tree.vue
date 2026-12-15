@@ -12,6 +12,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Tree = ComponentConfig<typeof theme, AppConfig, 'tree'>
 
+export type { TreeActionDetails, TreeValueChangeReason, TreeExpandedChangeReason, TreeCheckedChangeReason, TreeChangeOptions, TreeMode, TreeCheckStrategy, TreeCheckedState, TreeAnnouncement, TreeState, TreeItemState, TreeGroupState } from '@ui-sdk/vue/tree'
+
 /**
  * An item: UI SDK's `TreeItemData` (`value`, `label`, `children`, `disabled`), with the fields Nuxt UI renders.
  * With `to` or `href` it is a link.

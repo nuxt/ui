@@ -9,6 +9,8 @@ import type { PartTag } from '../utils/parts'
 
 type Meter = ComponentConfig<typeof theme, AppConfig, 'meter'>
 
+export type { MeterLabelDetails, MeterState, MeterValueState } from '@ui-sdk/vue/meter'
+
 export interface MeterProps extends MeterOptions {
   /**
    * The element the root should render as.

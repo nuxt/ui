@@ -12,6 +12,8 @@ import type { PartTag } from '../utils/parts'
 
 type Avatar = ComponentConfig<typeof theme, AppConfig, 'avatar'>
 
+export type { AvatarLoadingStatus, AvatarLoadingStatusChangeReason, AvatarState, AvatarFallbackProps } from '@ui-sdk/vue/avatar'
+
 export interface AvatarProps extends Omit<AvatarOptions, 'onLoadingStatusChange'>, Pick<AvatarFallbackProps, 'delay'>, /** @vue-ignore */ Omit<ImgHTMLAttributes, 'src' | 'alt'> {
   /**
    * The element each part should render as. A single value is the root.

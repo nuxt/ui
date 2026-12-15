@@ -13,6 +13,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type TriggerMenu = ComponentConfig<typeof theme, AppConfig, 'triggerMenu'>
 
+export type { TriggerMenuSelectDetails, TriggerMenuOpenChangeReason, TriggerMenuQueryChangeReason, TriggerMenuDismissReason, TriggerMenuChangeOptions, TextEditorAdapter, TextRange, TextRect, EditorChange, EditorReplaceOptions, TokenInsert, TriggerArgument, TriggerAfter, TriggerMatch, TriggerRule, TriggerBoundary, TriggerItemsLoader, TriggerMenuContentState, TriggerMenuEmptyState, TriggerMenuHintState, TriggerMenuInputState, TriggerMenuItemIconState, TriggerMenuItemState, TriggerMenuStatusState, TriggerMenuContentProps } from '@ui-sdk/vue/trigger-menu'
+
 /**
  * A suggestion: UI SDK's `TriggerMenuDataItem`, whose value is a string, with the fields Nuxt UI renders.
  */

@@ -40,4 +40,3 @@ export const unstyled: {
 
 /** The key `auto-save-id` saves a layout under, to read a saved layout on the server, from a cookie. */
 export { resizableStorageKey } from '@ui-sdk/vue/resizable'
-export type { ResizableSize, ResizableStorage } from '@ui-sdk/vue/resizable'

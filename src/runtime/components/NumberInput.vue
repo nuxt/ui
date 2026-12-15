@@ -13,6 +13,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type NumberInput = ComponentConfig<typeof theme, AppConfig, 'numberInput'>
 
+export type { NumberInputValueChangeReason, NumberInputChangeOptions, NumberInputState, NumberInputButtonState } from '@ui-sdk/vue/number-input'
+
 type NumberInputValue = number | null
 
 type ApplyModifiers<T extends NumberInputValue, Mod extends Pick<ModelModifiers, 'optional'>>

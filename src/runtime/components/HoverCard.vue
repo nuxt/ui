@@ -9,6 +9,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type HoverCard = ComponentConfig<typeof theme, AppConfig, 'hoverCard'>
 
+export type { HoverCardOpenChangeReason, HoverCardPayloadChangeReason, HoverCardArrowState, HoverCardContentState, HoverCardTriggerState, HoverCardContentProps } from '@ui-sdk/vue/hover-card'
+
 export interface HoverCardProps<P = unknown> extends Omit<HoverCardOptions, 'controller' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange'>, /** @vue-ignore */ Pick<LinkProps, LinkPropsKeys> {
   /** Opens, closes and inspects the card from anywhere, connects links outside it and gives it a typed `payload`. Create one with `createHoverCardController()`. */
   controller?: HoverCardController<P>

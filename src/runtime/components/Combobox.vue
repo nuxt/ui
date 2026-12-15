@@ -17,6 +17,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Combobox = ComponentConfig<typeof theme, AppConfig, 'combobox'>
 
+export type { ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxChangeOptions, ComboboxArrowState, ComboboxChipState, ComboboxChipsOverflowState, ComboboxClearState, ComboboxContentState, ComboboxCreateState, ComboboxEmptyState, ComboboxInputState, ComboboxItemIconState, ComboboxItemIndicatorState, ComboboxItemState, ComboboxItemTextState, ComboboxSelectAllState, ComboboxStatusState, ComboboxTriggerState, ComboboxValueState, ComboboxContentProps, ComboboxValueProps } from '@ui-sdk/vue/combobox'
+
 /**
  * An item of the list: UI SDK's `ListItem`, with the fields Nuxt UI renders.
  */

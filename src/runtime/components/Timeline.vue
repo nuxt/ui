@@ -12,6 +12,8 @@ import type { PartTag } from '../utils/parts'
 
 type Timeline = ComponentConfig<typeof theme, AppConfig, 'timeline'>
 
+export type { TimelineStatus, TimelineOrientation, TimelineState, TimelineItemState, TimelineMarkerState, TimelineConnectorState, TimelineTimeState, TimelineTitleState, TimelineDescriptionState } from '@ui-sdk/vue/timeline'
+
 interface TimelineItemBase {
   /** When the event happened, as people read it. */
   time?: string

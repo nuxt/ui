@@ -16,6 +16,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Autocomplete = ComponentConfig<typeof theme, AppConfig, 'autocomplete'>
 
+export type { AutocompleteValueChangeDetails, AutocompleteSubmitDetails, AutocompleteValueChangeReason, AutocompleteOpenChangeReason, AutocompleteDismissReason, AutocompleteChangeOptions, AutocompleteArrowState, AutocompleteClearState, AutocompleteContentState, AutocompleteEmptyState, AutocompleteInputState, AutocompleteItemIconState, AutocompleteItemState, AutocompleteItemTextState, AutocompleteStatusState, AutocompleteTriggerState, AutocompleteContentProps } from '@ui-sdk/vue/autocomplete'
+
 /**
  * A suggestion: UI SDK's `ListItem`, whose value is a string, with the fields Nuxt UI renders.
  * With `to` or `href` it is a link, which Enter and a click follow.

@@ -6,6 +6,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type ColorPicker = ComponentConfig<typeof theme, AppConfig, 'colorPicker'>
 
+export type { ColorPickerValueChangeDetails, ColorPickerValueCommitDetails, ColorPickerValueChangeReason, ColorPickerChangeOptions, ColorPickerSpace, ColorChannel, ColorPickerState, ColorPickerSliderState, ColorPickerSwatchItemState } from '@ui-sdk/vue/color-picker'
+
 export interface ColorPickerProps extends Omit<ColorPickerOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit'> {
   /** The value at first, when uncontrolled, as a CSS color. A form reset returns to it. Black when not set. */
   defaultValue?: string

@@ -12,7 +12,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type Pagination = ComponentConfig<typeof theme, AppConfig, 'pagination'>
 
-export type { PaginationLinkState, PaginationStepState }
+export type { PaginationPageChangeReason, PaginationChangeOptions, PaginationState, PaginationLinkState, PaginationStepState } from '@ui-sdk/vue/pagination'
 
 export interface PaginationProps extends Omit<PaginationOptions, 'onPageChange'> {
   /**

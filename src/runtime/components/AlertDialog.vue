@@ -12,6 +12,8 @@ import type { PartTag } from '../utils/parts'
 
 type AlertDialog = ComponentConfig<typeof theme, AppConfig, 'alertDialog'>
 
+export type { AlertDialogOpenChangeReason, AlertDialogPayloadChangeReason, AlertDialogCloseActionDetails, AlertDialogBackdropState, AlertDialogCloseState, AlertDialogContentState, AlertDialogShortcutState, AlertDialogTriggerState, AlertDialogTriggerProps, AlertDialogContentProps, ConfirmOptions, ConfirmEntry } from '@ui-sdk/vue/alert-dialog'
+
 export interface AlertDialogProps<P = unknown> extends Omit<AlertDialogOptions, 'controller' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange' | 'onDismissAttempt'> {
   /**
    * The element each part should render as, like `{ title: 'h3' }`.

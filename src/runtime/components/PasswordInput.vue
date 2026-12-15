@@ -12,6 +12,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type PasswordInput = ComponentConfig<typeof theme, AppConfig, 'passwordInput'>
 
+export type { PasswordInputVisibleChangeReason, PasswordInputState } from '@ui-sdk/vue/password-input'
+
 /**
  * The toggle: a Button, with its props.
  */

@@ -14,6 +14,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Command = ComponentConfig<typeof theme, AppConfig, 'command'>
 
+export type { CommandActionDetails, CommandValueChangeDetails, CommandValueChangeReason, CommandQueryChangeReason, CommandPagesChangeReason, CommandChangeOptions, CommandState, CommandEmptyState, CommandInputState, CommandItemIconState, CommandItemState, CommandItemTextState, CommandListState, CommandShortcutState, CommandStatusState } from '@ui-sdk/vue/command'
+
 /**
  * A command: UI SDK's data command, with the fields Nuxt UI renders. With `to` or `href` it is a link.
  * `TMeta` adds custom fields, like `CommandActionItem<{ id: number }>`. They reach the item slots typed.

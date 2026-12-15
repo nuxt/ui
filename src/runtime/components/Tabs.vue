@@ -15,6 +15,8 @@ import type { PartTag } from '../utils/parts'
 
 type Tabs = ComponentConfig<typeof theme, AppConfig, 'tabs'>
 
+export type { TabsValueChangeReason, TabsChangeOptions, TabsDirection, TabsOrientation, TabsState, TabsIndicatorState, TabsListState, TabsPanelState, TabsTabIconState, TabsTabState, TabsIndicatorProps } from '@ui-sdk/vue/tabs'
+
 interface TabsItemBase extends Pick<LinkProps, LinkPropsKeys> {
   label?: string
   /**

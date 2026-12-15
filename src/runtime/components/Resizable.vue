@@ -2,7 +2,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ResizableOptions, ResizablePanelProps, ResizableHandleProps, ResizableLayoutChangeDetails, ResizableLayoutCommitDetails, ResizableSize, ResizableStorage } from '@ui-sdk/vue/resizable'
+import type { ResizableOptions, ResizablePanelProps, ResizableHandleProps, ResizableLayoutChangeDetails, ResizableLayoutCommitDetails, ResizableSize } from '@ui-sdk/vue/resizable'
 import theme from '../theme/resizable'
 import type { DynamicSlots } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
@@ -10,7 +10,7 @@ import type { PartTag } from '../utils/parts'
 
 type Resizable = ComponentConfig<typeof theme, AppConfig, 'resizable'>
 
-export type { ResizableLayoutChangeDetails, ResizableLayoutCommitDetails, ResizableSize, ResizableStorage }
+export type { ResizableLayoutChangeDetails, ResizableLayoutCommitDetails, ResizableLayoutChangeReason, ResizableChangeOptions, ResizableSize, ResizableStorage, ResizableState, ResizablePanelState, ResizableHandleState, ResizablePanelProps, ResizableHandleProps } from '@ui-sdk/vue/resizable'
 
 /**
  * A panel of the group: the props of UI SDK's `ResizablePanel`, with the fields Nuxt UI renders.

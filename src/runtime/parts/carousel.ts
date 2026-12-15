@@ -90,4 +90,3 @@ export const unstyled: {
 
 // UI SDK's controller for a Carousel: reads and sets its page and rotation from anywhere through its `controller` prop
 export { createCarouselController } from '@ui-sdk/vue/carousel'
-export type { CarouselController } from '@ui-sdk/vue/carousel'

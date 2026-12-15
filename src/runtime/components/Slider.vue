@@ -7,6 +7,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Slider = ComponentConfig<typeof theme, AppConfig, 'slider'>
 
+export type { SliderValueChangeDetails, SliderValueCommitDetails, SliderValueChangeReason, SliderChangeOptions, SliderState, SliderThumbState, SliderValueState } from '@ui-sdk/vue/slider'
+
 type SliderValue = number | number[]
 
 export interface SliderProps<T extends SliderValue = SliderValue> extends Omit<SliderOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit' | 'orientation'> {

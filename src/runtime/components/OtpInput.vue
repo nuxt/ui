@@ -8,6 +8,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type OtpInput = ComponentConfig<typeof theme, AppConfig, 'otpInput'>
 
+export type { OTPInputValueChangeReason, OTPInputChangeOptions, OTPInputPattern, OTPInputSlotData, OTPInputState, OTPInputSlotState } from '@ui-sdk/vue/otp-input'
+
 export interface OtpInputProps extends Omit<OTPInputOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit'> {
   id?: string
   /**

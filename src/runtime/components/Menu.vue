@@ -12,6 +12,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Menu = ComponentConfig<typeof theme, AppConfig, 'menu'>
 
+export type { MenuActionDetails, MenuCheckedChangeDetails, MenuValueChangeDetails, MenuCheckedChangeReason, MenuValueChangeReason, MenuOpenChangeReason, MenuPayloadChangeReason, MenuDismissReason, MenuOpenOptions, MenuFinalFocus, MenuArrowState, MenuCheckboxItemState, MenuContentState, MenuContextTriggerState, MenuItemIconState, MenuItemIndicatorState, MenuItemState, MenuRadioGroupState, MenuRadioItemState, MenuTriggerState, MenuTriggerProps, MenuContextTriggerProps, MenuContentProps } from '@ui-sdk/vue/menu'
+
 /**
  * What Nuxt UI renders on a row, next to the fields of UI SDK's `MenuData`.
  */

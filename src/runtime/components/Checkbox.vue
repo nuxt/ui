@@ -10,6 +10,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Checkbox = ComponentConfig<typeof theme, AppConfig, 'checkbox'>
 
+export type { CheckedState, CheckboxCheckedChangeReason, CheckboxChangeOptions, CheckboxState, CheckboxIndicatorState } from '@ui-sdk/vue/checkbox'
+
 export interface CheckboxProps extends Omit<CheckboxOptions, 'checked' | 'onCheckedChange'>, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled' | 'name' | 'value' | 'form'> {
   /**
    * The element or component the field around the checkbox renders as.

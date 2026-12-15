@@ -1,5 +1,15 @@
 import type { VNode } from 'vue'
 
+// UI SDK's types that several components share, re-exported so an app never needs `@ui-sdk/*` as a dependency of its own.
+// Each component re-exports its own reason, details, state and option types next to its props.
+export type { ActionDetails, ChangeDetails, ChangeOptions, ChangeReason, ChangeSource, CommitDetails, DismissAttemptDetails, DismissAttemptReason, DismissReason, ListFilter, ListHighlightDetails, TextChangeDetails } from '@ui-sdk/core'
+export type { ListAnnouncement, SearchFilter } from '@ui-sdk/vue/autocomplete'
+export type { MatchSegment } from '@ui-sdk/vue/text-match'
+export type { NumberFormat } from '@ui-sdk/vue/number'
+export type { DateMatcher, DateMatchers } from '@ui-sdk/vue/calendar'
+export type { HourCycle } from '@ui-sdk/vue/time-input'
+export type { InputValueChangeReason } from '@ui-sdk/vue/input'
+
 export type DeepPartial<T> = {
   [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P] | undefined
 }

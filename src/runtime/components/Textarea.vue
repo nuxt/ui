@@ -11,6 +11,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Textarea = ComponentConfig<typeof theme, AppConfig, 'textarea'>
 
+export type { TextareaSubmitDetails, TextareaState } from '@ui-sdk/vue/textarea'
+
 type TextareaValue = string | number | null
 
 export interface TextareaProps<T extends TextareaValue = TextareaValue, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends Omit<TextareaOptions, 'value' | 'defaultValue' | 'onValueChange'>, UseComponentIconsProps, /** @vue-ignore */ Omit<TextareaHTMLAttributes, 'name' | 'placeholder' | 'required' | 'autofocus' | 'disabled' | 'readonly' | 'rows' | 'onSubmit'> {

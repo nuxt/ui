@@ -16,6 +16,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type NavigationMenu = ComponentConfig<typeof theme, AppConfig, 'navigationMenu'>
 
+export type { NavigationMenuValueChangeReason, NavigationMenuChangeOptions, NavigationMenuMotion, NavigationMenuState, NavigationMenuContentState, NavigationMenuIndicatorState, NavigationMenuItemState, NavigationMenuLinkIconState, NavigationMenuLinkState, NavigationMenuListState, NavigationMenuTriggerState, NavigationMenuViewportState, NavigationMenuContentProps, NavigationMenuViewportProps } from '@ui-sdk/vue/navigation-menu'
+
 /**
  * A link or a trigger: with `children` or a `#<slot>-content` slot it opens a panel, with `to` or `href` it is a link, with both it is a link and a trigger beside it.
  * `TMeta` adds custom fields, like `NavigationMenuLinkItem<{ id: number }>`. They reach the slots typed.

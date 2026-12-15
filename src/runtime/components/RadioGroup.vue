@@ -9,6 +9,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type RadioGroup = ComponentConfig<typeof theme, AppConfig, 'radioGroup'>
 
+export type { RadioGroupValueChangeReason, RadioGroupChangeOptions, RadioGroupState, RadioState, RadioIndicatorState } from '@ui-sdk/vue/radio'
+
 interface RadioGroupItemBase {
   label?: string
   description?: string

@@ -9,6 +9,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Tooltip = ComponentConfig<typeof theme, AppConfig, 'tooltip'>
 
+export type { TooltipOpenChangeReason, TooltipPayloadChangeReason, TooltipArrowState, TooltipContentState, TooltipShortcutState, TooltipTriggerState, TooltipContentProps } from '@ui-sdk/vue/tooltip'
+
 export interface TooltipProps<P = unknown> extends Omit<TooltipOptions, 'controller' | 'onOpenChange' | 'onOpenChangeComplete' | 'onPayloadChange'> {
   /** The text content of the tooltip. */
   text?: string

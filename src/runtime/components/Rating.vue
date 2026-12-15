@@ -9,6 +9,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Rating = ComponentConfig<typeof theme, AppConfig, 'rating'>
 
+export type { RatingValueChangeReason, RatingChangeOptions, RatingState, RatingItemState } from '@ui-sdk/vue/rating'
+
 export interface RatingProps extends Omit<RatingOptions, 'value' | 'onValueChange'> {
   /** The id of the rating. */
   id?: string

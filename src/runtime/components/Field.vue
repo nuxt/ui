@@ -7,6 +7,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Field = ComponentConfig<typeof theme, AppConfig, 'field'>
 
+export type { FieldState, FieldErrorState, FieldDescriptionState, FieldSetState, ValidityKey } from '@ui-sdk/vue/field'
+
 // `error` is the one way to mark the field invalid, so UI SDK's `invalid` is left out
 export interface FieldProps extends Omit<FieldOptions, 'invalid'> {
   /**

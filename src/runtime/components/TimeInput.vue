@@ -9,6 +9,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type TimeInput = ComponentConfig<typeof theme, AppConfig, 'timeInput'>
 
+export type { TimeInputValueChangeReason, TimeInputChangeOptions, TimeInputGranularity, TimeInputState, TimeInputSegmentState, TimeInputSegmentData, TimeInputSegmentType } from '@ui-sdk/vue/time-input'
+
 export interface TimeInputProps extends Omit<TimeInputOptions, 'value' | 'defaultValue' | 'onValueChange'>, UseComponentIconsProps {
   id?: string
   /**

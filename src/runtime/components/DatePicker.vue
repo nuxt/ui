@@ -13,7 +13,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type DatePicker = ComponentConfig<typeof theme, AppConfig, 'datePicker'>
 
-export type { DatePickerMode }
+export type { DatePickerMode, DatePickerValue, DatePickerValueChangeReason, DatePickerMonthChangeReason, DatePickerOpenChangeReason, DatePickerDismissReason, DatePickerChangeOptions, DatePickerState, DatePickerClearState, DatePickerContentState, DatePickerHintState, DatePickerInputState, DatePickerPresetState, DatePickerTriggerState, DatePickerContentProps } from '@ui-sdk/vue/date-picker'
 
 /** The value for a mode: an ISO date or `null`, or `[start, end]` or `null`. */
 export type DatePickerModelValue<M extends DatePickerMode = 'single'> = M extends 'range' ? [string, string] | null : string | null

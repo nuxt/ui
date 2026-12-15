@@ -11,7 +11,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type Calendar = ComponentConfig<typeof theme, AppConfig, 'calendar'>
 
-export type { CalendarMode, CalendarDayState, CalendarWeekdayState, CalendarHeadingState }
+export type { CalendarMode, CalendarValue, CalendarValueChangeReason, CalendarMonthChangeReason, CalendarFocusedChangeReason, CalendarAnchorChangeReason, CalendarChangeOptions, CalendarState, CalendarDayState, CalendarGridState, CalendarHeadingState, CalendarSelectState, CalendarStepState, CalendarWeekdayState, CalendarGridCell, CalendarSelectOption, ISOMonth } from '@ui-sdk/vue/calendar'
 
 /** The value for a mode: an ISO date or `null`, a sorted list of them, or `[start, end]` or `null`. */
 export type CalendarModelValue<M extends CalendarMode = 'single'> = M extends 'multiple'

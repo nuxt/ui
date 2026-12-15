@@ -11,6 +11,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Toast = ComponentConfig<typeof theme, AppConfig, 'toast'>
 
+export type { ToastActionDetails, ToastDismissDetails, ToastDismissReason, ToastPauseReason, ToastState, ToastButtonState, ToastProgressState, ToastRegionState } from '@ui-sdk/vue/toast'
+
 export interface ToastProps {
   title?: StringOrVNode
   description?: StringOrVNode

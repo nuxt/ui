@@ -9,6 +9,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Toggle = ComponentConfig<typeof theme, AppConfig, 'toggle'>
 
+export type { TogglePressedState, TogglePressedChangeReason, ToggleChangeOptions, ToggleState, ToggleIconState } from '@ui-sdk/vue/toggle'
+
 export interface ToggleProps extends Omit<ToggleOptions, 'pressed' | 'onPressedChange'>, Omit<ButtonProps, Exclude<LinkPropsKeys, 'activeClass' | 'inactiveClass'> | 'type' | 'loadingAuto' | 'focusableWhenDisabled' | 'debug' | 'color' | 'variant' | 'activeColor' | 'activeVariant'> {
   id?: string
   /** Whether it's pressed. Can be bound with `v-model`. `'mixed'` shows it as partly pressed, like Bold over text that's only partly bold, and a press makes it `true`. */

@@ -10,6 +10,8 @@ import type { IconProps } from './Icon.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type CheckboxGroup = ComponentConfig<typeof theme, AppConfig, 'checkboxGroup'>
+
+export type { CheckboxGroupValueChangeReason, CheckboxGroupChangeOptions, CheckboxGroupState } from '@ui-sdk/vue/checkbox'
 type Checkbox = ComponentConfig<typeof checkboxTheme, AppConfig, 'checkbox'>
 
 /** The classes of each item's parts: the field around it (`item`), its checkbox and what the `checkbox` theme styles. */

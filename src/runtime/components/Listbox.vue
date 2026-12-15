@@ -13,6 +13,8 @@ import type { ComponentConfig } from '../types/tv'
 
 type Listbox = ComponentConfig<typeof theme, AppConfig, 'listbox'>
 
+export type { ListboxValueChangeReason, ListboxChangeOptions, ListboxState, ListboxItemIconState, ListboxItemIndicatorState, ListboxItemState } from '@ui-sdk/vue/listbox'
+
 /**
  * An item of the list: UI SDK's `ListItem` (`value`, `label`, `keywords`, `disabled`), with the fields Nuxt UI renders.
  */
