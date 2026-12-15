@@ -167,7 +167,8 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
       }
       if (prop.reportValues) {
         const values = attribute.value ? [attribute.value.value] : attribute.expression ? stringsIn(attribute.expression) : []
-        if (attribute.kind === 'bind' && attribute.expression && !literal(attribute.expression)) {
+        // A shorthand `:size` or a value the codemod can't parse can give any size too
+        if (attribute.kind === 'bind' && !(attribute.expression && literal(attribute.expression))) {
           const listed = Object.keys(prop.reportValues).map(value => `\`${value}\``)
           report(ctx, section, attribute.prop.loc.start.offset, `\`:${attribute.name}\` on ${label} is bound: where it gives ${listed.length > 1 ? `${listed.slice(0, -1).join(', ')} or ${listed.at(-1)}` : listed[0]}, see the guide`)
         }

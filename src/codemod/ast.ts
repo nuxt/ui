@@ -394,8 +394,8 @@ export function maskCss(code: string): string {
       out += code.slice(index, stop).replace(/[^\n]/g, ' ')
       index = stop
     } else if (char === '\\') {
-      // An escape outside a string, like `.x\"`, opens nothing
-      out += code.slice(index, index + 2)
+      // An escape outside a string, like `.x\"` or `.x\}`, opens and closes nothing
+      out += code.slice(index, index + 2).replace(/[^\n]/g, ' ')
       index += 2
     } else if (char === '"' || char === '\'') {
       let end = index + 1

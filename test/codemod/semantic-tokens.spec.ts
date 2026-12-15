@@ -162,6 +162,7 @@ h1 {
 :root { --ui-radius: 1rem; }
 `, 'main.css')
     expect(reports.filter(report => report.message.includes('@layer base')).map(report => report.line)).toEqual([2])
+    expect(run('@layer theme { .x\\"\\} {} :root { --ui-radius: 1rem; } }\n', 'main.css').reports.some(report => report.message.includes('@layer base'))).toBe(true)
     expect(run('.x\\" {} @layer theme { :root { --ui-radius: 1rem; } }\n', 'main.css').reports.some(report => report.message.includes('@layer base'))).toBe(true)
   })
 
