@@ -133,7 +133,7 @@ Values are clamped between `0` and `max`, and segments that add up to more than 
 
 ### Format
 
-Each segment is a UI SDK [Meter](https://ui-sdk.dev/docs/vue/components/meter) named by its `label`, so screen readers announce every reading on its own, like "Compute, 42%". Use the `format` prop to change how they read, with `Intl.NumberFormat` options or a function of the value.
+Each segment is a UI SDK [Meter](https://ui-sdk.dev/docs/vue/components/meter) named by its `label`, so screen readers announce every reading on its own, like "Compute, 42%". Use the `format` prop to change how they read, with `Intl.NumberFormat` options or a function of the value. The list shows each reading the same way and the status shows their sum. Screen readers skip the values of the list, since each meter reads its own.
 
 ::component-code
 ---

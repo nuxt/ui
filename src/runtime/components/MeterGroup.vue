@@ -50,7 +50,7 @@ export interface MeterGroupProps<T extends MeterGroupItem = MeterGroupItem> exte
    * @defaultValue 100
    */
   max?: number
-  /** Display the summed value. */
+  /** Display the summed value, formatted like the readings. */
   status?: boolean
   /**
    * @defaultValue 'md'
@@ -90,6 +90,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import { meter } from '@ui-sdk/core/meter'
+import { formatNumber } from '@ui-sdk/core/number'
 import { usePartClasses } from '../utils/parts'
 import { resolveColor } from '../utils'
 import UIcon from './Icon.vue'
@@ -125,6 +126,27 @@ const percents = computed(() => (props.items ?? []).map((item) => {
 
 const percent = computed(() => Math.min(100, Math.round(percents.value.reduce((total, value) => total + value, 0))))
 
+const locale = computed(() => props.locale ?? code.value)
+
+// A reading the way its meter reads it to screen readers: the share of `max` as a percent
+// in the locale, or with a `format` of another style or a function, the value itself
+function formatReading(value: number, share: number) {
+  const format = props.format
+  if (typeof format === 'function' || (format && format.style !== 'percent')) {
+    return formatNumber(value, locale.value, format)
+  }
+  return formatNumber(share / 100, locale.value, format ?? { style: 'percent' })
+}
+
+// The list shows them hidden from screen readers, since each meter already reads its own,
+// unless an `#item-trailing` slot puts something else there
+const readings = computed(() => (props.items ?? []).map((item, index) => formatReading(Number(item.value) || 0, percents.value[index] ?? 0)))
+
+const total = computed(() => formatReading(
+  (props.items ?? []).reduce((sum, item) => sum + (Number(item.value) || 0), 0),
+  Math.min(100, percents.value.reduce((sum, value) => sum + value, 0))
+))
+
 // The theme reads the size off `--percent` so `ui.status` can override it, an inline
 // `width` would win over the class.
 const statusStyle = computed(() => ({ '--percent': `${percent.value}%` }))
@@ -148,7 +170,7 @@ const hasList = computed(() => !!props.items?.length
   <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="meter-group" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <div v-if="props.status || !!slots.status" data-slot="meter-group-status" :class="ui.status({ class: props.ui?.status })" :style="statusStyle">
       <slot name="status" :percent="percent">
-        {{ percent }}%
+        {{ total }}
       </slot>
     </div>
 
@@ -182,9 +204,9 @@ const hasList = computed(() => !!props.items?.length
             </slot>
           </span>
 
-          <span data-slot="meter-group-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
+          <span data-slot="meter-group-item-trailing" :aria-hidden="slots[(item.slot ? `${item.slot}-trailing` : 'item-trailing') as keyof MeterGroupSlots<T>] ? undefined : 'true'" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
             <slot :name="((item.slot ? `${item.slot}-trailing` : 'item-trailing') as keyof MeterGroupSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" :index="index" :percent="percents[index] ?? 0">
-              {{ Math.round(percents[index] ?? 0) }}%
+              {{ readings[index] }}
             </slot>
           </span>
         </slot>

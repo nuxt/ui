@@ -84,6 +84,34 @@ describe('MeterGroup', () => {
     expect(wrapper.find('[data-slot="meter-group-status"]').text()).toBe('100%')
   })
 
+  it('formats the total and the legend like the meters read them, in the locale', async () => {
+    const wrapper = await mountSuspended(MeterGroup, { props: { ...props, status: true, locale: 'de-DE' } })
+    const meters = wrapper.findAll('[data-slot="meter"]')
+    const legend = wrapper.findAll('[data-slot="meter-group-item-trailing"]')
+
+    expect(wrapper.find('[data-slot="meter-group-status"]').text()).toBe('67\u00A0%')
+    expect(legend.map(value => value.text())).toEqual(['19\u00A0%', '6\u00A0%', '9\u00A0%', '33\u00A0%'])
+    expect(legend.map(value => value.text())).toEqual(meters.map(meter => meter.attributes('aria-valuetext')))
+  })
+
+  it('formats the total and the legend with the format of the meters', async () => {
+    const wrapper = await mountSuspended(MeterGroup, { props: { ...props, status: true, format: { style: 'unit', unit: 'gigabyte' } } })
+    const meters = wrapper.findAll('[data-slot="meter"]')
+    const legend = wrapper.findAll('[data-slot="meter-group-item-trailing"]')
+
+    expect(wrapper.find('[data-slot="meter-group-status"]').text()).toBe('86 GB')
+    expect(legend.map(value => value.text())).toEqual(meters.map(meter => meter.attributes('aria-valuetext')))
+    expect(legend[0]!.text()).toBe('24 GB')
+  })
+
+  it('hides the legend values from screen readers, unless a slot replaces them', async () => {
+    const wrapper = await mountSuspended(MeterGroup, { props })
+    const slotted = await mountSuspended(MeterGroup, { props, slots: { 'item-trailing': () => '24 GB' } })
+
+    expect(wrapper.findAll('[data-slot="meter-group-item-trailing"]').map(value => value.attributes('aria-hidden'))).toEqual(['true', 'true', 'true', 'true'])
+    expect(slotted.find('[data-slot="meter-group-item-trailing"]').attributes('aria-hidden')).toBeUndefined()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(MeterGroup, {
       props: {
