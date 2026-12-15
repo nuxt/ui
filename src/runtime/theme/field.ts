@@ -3,12 +3,13 @@ import { defineTheme } from '../utils/theme'
 // `root`, `label`, `description` and `error` are UI SDK's Field parts, `hint` and `help` are
 // descriptions too. UI SDK marks every part with `data-required` when the control is required,
 // `data-invalid` while it shows as invalid and `data-disabled`.
+// The asterisk of a required label has an empty alternative text, so it stays out of the control's name.
 export default defineTheme({
   slots: {
     root: '',
     wrapper: '',
     labelWrapper: 'flex content-center items-center justify-between gap-1',
-    label: `block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error`,
+    label: `block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error`,
     container: 'relative',
     description: 'text-muted',
     error: 'mt-2 text-error',

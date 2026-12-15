@@ -40,7 +40,7 @@ slots:
 The Field finds the control inside it and wires its `id`, the label's `for` and the control's `aria-describedby`. A control without an `id` gets one.
 ::
 
-Set `required` on the control and the Field marks the label with an asterisk.
+Set `required` on the control and the Field marks the label with an asterisk, which stays out of its accessible name.
 
 ::component-code
 ---

@@ -9,7 +9,7 @@ exports[`AuthForm > renders with as correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -25,7 +25,7 @@ exports[`AuthForm > renders with as correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -63,7 +63,7 @@ exports[`AuthForm > renders with as object correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -79,7 +79,7 @@ exports[`AuthForm > renders with as object correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -113,7 +113,7 @@ exports[`AuthForm > renders with class correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -129,7 +129,7 @@ exports[`AuthForm > renders with class correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -167,7 +167,7 @@ exports[`AuthForm > renders with description correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -183,7 +183,7 @@ exports[`AuthForm > renders with description correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -221,7 +221,7 @@ exports[`AuthForm > renders with description slot correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -237,7 +237,7 @@ exports[`AuthForm > renders with description slot correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -271,7 +271,7 @@ exports[`AuthForm > renders with disabled correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -287,7 +287,7 @@ exports[`AuthForm > renders with disabled correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -321,7 +321,7 @@ exports[`AuthForm > renders with fields correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -337,7 +337,7 @@ exports[`AuthForm > renders with fields correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -371,7 +371,7 @@ exports[`AuthForm > renders with footer slot correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -387,7 +387,7 @@ exports[`AuthForm > renders with footer slot correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -421,7 +421,7 @@ exports[`AuthForm > renders with header slot correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -437,7 +437,7 @@ exports[`AuthForm > renders with header slot correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -475,7 +475,7 @@ exports[`AuthForm > renders with icon correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -491,7 +491,7 @@ exports[`AuthForm > renders with icon correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -529,7 +529,7 @@ exports[`AuthForm > renders with leading slot correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -545,7 +545,7 @@ exports[`AuthForm > renders with leading slot correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -579,7 +579,7 @@ exports[`AuthForm > renders with loading correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -595,7 +595,7 @@ exports[`AuthForm > renders with loading correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -637,7 +637,7 @@ exports[`AuthForm > renders with providers correctly 1`] = `
     <form id="v-0-0-2" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-3-label" for="ui-sdk-v-0-0-3-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-3-label" for="ui-sdk-v-0-0-3-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -653,7 +653,7 @@ exports[`AuthForm > renders with providers correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-7-label" for="ui-sdk-v-0-0-7-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-7-label" for="ui-sdk-v-0-0-7-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -687,7 +687,7 @@ exports[`AuthForm > renders with providers slot correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -703,7 +703,7 @@ exports[`AuthForm > renders with providers slot correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -737,7 +737,7 @@ exports[`AuthForm > renders with separator correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -753,7 +753,7 @@ exports[`AuthForm > renders with separator correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -787,7 +787,7 @@ exports[`AuthForm > renders with submit correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -803,7 +803,7 @@ exports[`AuthForm > renders with submit correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -837,7 +837,7 @@ exports[`AuthForm > renders with submit slot correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -853,7 +853,7 @@ exports[`AuthForm > renders with submit slot correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -888,7 +888,7 @@ exports[`AuthForm > renders with title correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -904,7 +904,7 @@ exports[`AuthForm > renders with title correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -942,7 +942,7 @@ exports[`AuthForm > renders with title slot correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -958,7 +958,7 @@ exports[`AuthForm > renders with title slot correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -992,7 +992,7 @@ exports[`AuthForm > renders with ui correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -1008,7 +1008,7 @@ exports[`AuthForm > renders with ui correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -1042,7 +1042,7 @@ exports[`AuthForm > renders with validation slot correctly 1`] = `
     <form id="v-0-0-0" method="post" data-slot="auth-form-form" class="space-y-5">
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-invalid="">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control" data-invalid="">Email</label>
             <!--v-if-->
           </div>
           <!--v-if-->
@@ -1058,7 +1058,7 @@ exports[`AuthForm > renders with validation slot correctly 1`] = `
       </div>
       <div data-orientation="vertical" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
         <div data-slot="field-wrapper" class="">
-          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
+          <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'_/_''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-5-label" for="ui-sdk-v-0-0-5-control">Password</label>
             <!--v-if-->
           </div>
           <!--v-if-->
