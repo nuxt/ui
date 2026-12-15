@@ -121,4 +121,24 @@ describe('ProseImg', () => {
 
     wrapper.unmount()
   })
+
+  it('keeps the press that closes the zoom from reaching a link around the image', async () => {
+    const onLinkClick = vi.fn((event: MouseEvent) => event.preventDefault())
+    const wrapper = await mountSuspended(defineComponent({
+      render: () => h('a', { href: '/elsewhere', onClick: onLinkClick }, [h(Img, { src: '/image.png', alt: 'Image' })])
+    }), { attachTo: document.body })
+
+    await wrapper.find('img').trigger('click')
+    await nextTick()
+    onLinkClick.mockClear()
+
+    ;(document.querySelector('[data-slot="dialog-close"]') as HTMLElement).click()
+    await nextTick()
+    await nextTick()
+
+    expect(document.querySelector('[role="dialog"]')).toBeNull()
+    expect(onLinkClick).not.toHaveBeenCalled()
+
+    wrapper.unmount()
+  })
 })
