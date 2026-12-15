@@ -205,28 +205,48 @@ props:
 ---
 ::
 
+## Examples
+
+### With formats and locales
+
+Each bar formats its own value as a unit, a currency, custom text or a localized percentage. Set `dir="rtl"` on the surrounding content to fill the track from the right.
+
+::component-example
+---
+name: progress-format-example
+---
+::
+
+### With a value label
+
+Use the `get-value-label` prop when a screen reader needs more context than the visible number. It receives the value and details with the `formatted` value, its `percent`, `min` and `max`. Here the visible value stays compact while screen readers announce "3 of 12 files, 25%".
+
+::component-example
+---
+name: progress-value-label-example
+---
+::
+
+### Changing the value
+
+Pass the latest `value` as the task goes on. The indicator animates to it, unless the user prefers reduced motion, and the bar gets `data-complete` once the value reaches `max`.
+
+::component-example
+---
+collapse: true
+name: progress-changing-value-example
+---
+::
+
 ## Parts
 
 To arrange the DOM yourself, import the parts of the Progress from `@nuxt/ui/progress`. Each one comes with the classes of the Progress theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/progress) of the same name.
 
-```vue
-<script setup lang="ts">
-import { Progress, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicator } from '@nuxt/ui/progress'
-</script>
-
-<template>
-  <Progress :value="40">
-    <div class="flex justify-between">
-      <ProgressLabel>Uploading</ProgressLabel>
-      <ProgressValue />
-    </div>
-
-    <ProgressTrack>
-      <ProgressIndicator />
-    </ProgressTrack>
-  </Progress>
-</template>
-```
+::component-example
+---
+name: progress-parts-example
+---
+::
 
 | Part | Renders |
 | ---- | ---- |
@@ -238,7 +258,7 @@ import { Progress, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicato
 | `ProgressSteps`{lang="ts-type"}, `ProgressStep`{lang="ts-type"} | A `div`, the list of steps and one step. A step takes its `step` variant. |
 
 ::note
-The module also exports `unstyled`, the same parts without a class.
+The root exposes the value as `--progress-value`, like `40%`, unset while indeterminate. Every part gets `data-indeterminate` while the value is unknown, since the indicator has no width then, `data-progressing` while it's below `max` and `data-complete` once it reaches it. The module also exports `unstyled`, the same parts without a class.
 ::
 
 ## API
