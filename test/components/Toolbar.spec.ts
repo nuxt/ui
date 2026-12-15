@@ -7,7 +7,7 @@ import { renderEach } from '../component-render'
 import Toolbar from '../../src/runtime/components/Toolbar.vue'
 import type { ToolbarItem } from '../../src/runtime/components/Toolbar.vue'
 import UToggleGroup from '../../src/runtime/components/ToggleGroup.vue'
-import { createToolbarController } from '../../src/runtime/composables/createToolbarController'
+import { createToolbarController } from '../../src/runtime/composables/controllers'
 
 describe('Toolbar', () => {
   const items: ToolbarItem[] = [{

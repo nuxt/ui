@@ -7,7 +7,7 @@ import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import Resizable from '../../src/runtime/components/Resizable.vue'
 import type { ResizableItem } from '../../src/runtime/components/Resizable.vue'
-import { createResizableController } from '../../src/runtime/composables/createResizableController'
+import { createResizableController } from '../../src/runtime/composables/controllers'
 
 describe('Resizable', () => {
   const items: ResizableItem[] = [{

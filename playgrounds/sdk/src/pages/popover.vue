@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Example from '../components/Example.vue'
-import { createPopoverController } from '@nuxt/ui/composables/createPopoverController'
+import { createPopoverController } from '@nuxt/ui/composables'
 import { PopoverTrigger, PopoverShortcut } from '@nuxt/ui/popover'
 
 const open = ref(false)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MenuItem } from '@nuxt/ui'
-import { createMenuController } from '@nuxt/ui/composables/createMenuController'
+import { createMenuController } from '@nuxt/ui/composables'
 import Example from '../components/Example.vue'
 
 const toast = useToast()

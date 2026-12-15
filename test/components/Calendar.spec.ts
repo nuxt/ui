@@ -3,7 +3,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Calendar from '../../src/runtime/components/Calendar.vue'
-import { createCalendarController } from '../../src/runtime/composables/createCalendarController'
+import { createCalendarController } from '../../src/runtime/composables/controllers'
 import theme from '#build/ui/calendar'
 
 describe('Calendar', () => {

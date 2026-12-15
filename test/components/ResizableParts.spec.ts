@@ -5,7 +5,7 @@ import { defineComponent, h } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import UResizable from '../../src/runtime/components/Resizable.vue'
 import { Resizable, ResizablePanel, ResizableHandle, unstyled, resizableStorageKey } from '../../src/runtime/parts/resizable'
-import { createResizableController } from '../../src/runtime/composables/createResizableController'
+import { createResizableController } from '../../src/runtime/composables/controllers'
 
 describe('Resizable parts', () => {
   const Composed = defineComponent({

@@ -5,7 +5,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Carousel from '../../src/runtime/components/Carousel.vue'
-import { createCarouselController } from '../../src/runtime/composables/createCarouselController'
+import { createCarouselController } from '../../src/runtime/composables/controllers'
 import fr from '../../src/runtime/locale/fr'
 
 const CarouselWrapper = defineComponent({

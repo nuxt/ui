@@ -4,7 +4,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Pagination from '../../src/runtime/components/Pagination.vue'
-import { createPaginationController } from '../../src/runtime/composables/createPaginationController'
+import { createPaginationController } from '../../src/runtime/composables/controllers'
 import theme from '#build/ui/button'
 
 describe('Pagination', () => {
