@@ -211,6 +211,15 @@ name: 'color-picker-parts-example'
 The module also exports `unstyled`, the same parts without a class.
 ::
 
+The parts can edit other channels than the ColorPicker does. Set `x` and `y` on `ColorPickerArea`, or `channel` and `orientation` on `ColorPickerSlider`, like a hue and lightness area next to a vertical saturation slider. Each part gets its `state` in its default slot: a slider thumb has its `channelValue`, a preset whether it's `selected`, and every part the `color`.
+
+::component-example
+---
+collapse: true
+name: 'color-picker-channels-example'
+---
+::
+
 ## API
 
 ### Props
