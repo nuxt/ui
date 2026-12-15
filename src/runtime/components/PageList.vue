@@ -42,7 +42,7 @@ const ui = computed(() => tv(theme, overrides.value)({ divide: props.divide }))
 </script>
 
 <template>
-  <Primitive :as="props.as" role="list" data-slot="page-list" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <Primitive :as="props.as" data-slot="page-list" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot />
   </Primitive>
 </template>
