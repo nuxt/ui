@@ -108,7 +108,9 @@ const { emitFormChange, emitFormInput, color: formFieldColor, name, size: formFi
 const model = useModelValue(() => props.modelValue, () => null)
 
 // The caller's controller or our own, exposed to check an item from a template ref
-const controller = props.controller ?? createSegmentedControlController()
+// Read through a computed, like Tree's, so a controller passed later or swapped takes over
+const ownController = createSegmentedControlController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)

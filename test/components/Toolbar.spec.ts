@@ -183,6 +183,18 @@ describe('Toolbar', () => {
     wrapper.unmount()
   })
 
+  it('follows a controller passed after the mount', async () => {
+    const wrapper = await mountSuspended(Toolbar, { props, attachTo: document.body })
+    const controller = createToolbarController()
+    await wrapper.setProps({ controller })
+    await flushPromises()
+
+    controller.focus()
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Undo')
+
+    wrapper.unmount()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Toolbar, { props })
 

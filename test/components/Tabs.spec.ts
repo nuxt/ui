@@ -311,6 +311,17 @@ describe('Tabs', () => {
       await nextTick()
       expect(selected(wrapper)).toEqual(['Tab3'])
     })
+
+    it('follows a controller passed after the mount', async () => {
+      const { createTabsController } = await import('@ui-sdk/vue/tabs')
+      const wrapper = await mountSuspended(Tabs, { props })
+      const controller = createTabsController()
+      await wrapper.setProps({ controller })
+
+      expect(controller.select('2')).toBe(true)
+      await nextTick()
+      expect(selected(wrapper)).toEqual(['Tab3'])
+    })
   })
 
   describe('SSR', () => {

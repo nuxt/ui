@@ -174,7 +174,9 @@ const overrides = useComponentOverrides((ui: Toolbar['AppConfig']['ui']) => ui.t
 const rootProps = useForwardProps(props, ['orientation', 'loop', 'disabled', 'debug'])
 
 // The caller's controller or our own, exposed to focus the toolbar from a template ref
-const controller = props.controller ?? createToolbarController()
+// Read through a computed, like Tree's, so a controller passed later or swapped takes over
+const ownController = createToolbarController()
+const controller = computed(() => props.controller ?? ownController)
 
 const { root: ToolbarRoot } = usePartsAs(toolbar, () => props.as, { root: ['div', Root] })
 

@@ -149,6 +149,18 @@ describe('SegmentedControl', () => {
       expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'imperative' })
       expect(controller.getValue()).toBe('a')
     })
+
+    test('follows a controller passed after the mount', async () => {
+      const wrapper = mount(SegmentedControl, { props: { items: ['a', 'b'] } })
+      const controller = createSegmentedControlController()
+      await wrapper.setProps({ controller })
+      await flushPromises()
+
+      controller.setValue('b')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['b']])
+    })
   })
 
   describe('native form', () => {

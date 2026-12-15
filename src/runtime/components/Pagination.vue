@@ -129,7 +129,9 @@ const buttonOverrides = useComponentOverrides((ui: Pagination['AppConfig']['ui']
 const rootProps = useForwardProps(props, ['page', 'defaultPage', 'pageCount', 'total', 'pageSize', 'siblings', 'boundaries', 'getHref', 'disabled', 'debug'], emits)
 
 // The caller's controller or our own, exposed to page it from a template ref
-const controller = props.controller ?? createPaginationController()
+// Read through a computed, like Tree's, so a controller passed later or swapped takes over
+const ownController = createPaginationController()
+const controller = computed(() => props.controller ?? ownController)
 
 type Step = 'first' | 'previous' | 'next' | 'last'
 

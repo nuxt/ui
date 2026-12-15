@@ -148,7 +148,9 @@ const rootProps = useForwardProps(props, ['defaultValue', 'orientation', 'activa
 const { root: TabsRoot, list: TabsList, panel: TabsPanel } = usePartsAs(tabs, () => props.as, { root: ['div', Root], list: ['div', List], panel: ['div', Panel] })
 
 // The caller's controller or our own, exposed to select a tab from a template ref
-const controller = props.controller ?? createTabsController()
+// Read through a computed, like Tree's, so a controller passed later or swapped takes over
+const ownController = createTabsController()
+const controller = computed(() => props.controller ?? ownController)
 
 const avatarSize = computed(() => getAvatarSize(props.size))
 const badgeSize = computed(() => getBadgeSize(props.size))

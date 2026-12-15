@@ -162,6 +162,18 @@ describe('Pagination', () => {
     expect(controller.getPageCount()).toBe(10)
   })
 
+  it('follows a controller passed after the mount', async () => {
+    const wrapper = await mountSuspended(Pagination, { props: { total: 100 } })
+    const controller = createPaginationController()
+    await wrapper.setProps({ controller })
+    await flushPromises()
+
+    expect(controller.next()).toBe(true)
+    await flushPromises()
+
+    expect(wrapper.emitted('update:page')).toEqual([[2]])
+  })
+
   it('exposes its own controller', async () => {
     const wrapper = await mountSuspended(Pagination, { props: { total: 100 } })
 
