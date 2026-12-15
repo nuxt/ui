@@ -18,7 +18,7 @@ type TriggerMenu = ComponentConfig<typeof theme, AppConfig, 'triggerMenu'>
  */
 type TriggerMenuItemBase = {
   type?: 'item'
-  /** Identifies the suggestion, and is what `@select` receives. */
+  /** Identifies the suggestion, and is what `onSelect` receives. */
   value: string
   /** The text shown, matched by the query and inserted. */
   label: string
@@ -37,6 +37,8 @@ type TriggerMenuItemBase = {
    * @IconifyIcon
    */
   icon?: IconProps['name']
+  /** Flips the icon in right-to-left text, for icons that point a way, like arrows. */
+  mirror?: boolean
   avatar?: AvatarProps
   chip?: ChipProps
   class?: any
@@ -97,14 +99,19 @@ type ItemsOf<R> = R extends { items?: infer I } ? (I extends readonly (infer E)[
 type ItemOf<T extends readonly TriggerMenuTrigger<any>[]> = ToObject<EntryItem<ItemsOf<T[number]>>>
 
 /**
- * UI SDK's root options, with their docs and defaults. The triggers are ours, for our item type,
- * the callbacks are emits, and the editor and the position have props of their own.
+ * UI SDK's root options, with their docs and defaults. The triggers and `onSelect` are ours, for our item type,
+ * the other callbacks are emits, and the editor and the position have props of their own.
  */
-type TriggerMenuRootProps = Omit<TriggerMenuOptions, 'triggers' | 'editor' | 'onOpenChange' | 'onOpenChangeComplete' | 'onQueryChange' | 'onSelect' | 'onHighlight' | 'onDismissAttempt' | 'pendingAnnouncement'>
+type TriggerMenuRootProps = Omit<TriggerMenuOptions, 'triggers' | 'editor' | 'onOpenChange' | 'onOpenChangeComplete' | 'onQueryChange' | 'onSelect' | 'onHighlight' | 'onDismissAttempt'>
 
 export interface TriggerMenuProps<T extends readonly TriggerMenuTrigger<any>[] = TriggerMenuTrigger<any>[]> extends TriggerMenuRootProps, UseComponentIconsProps, /** @vue-ignore */ Omit<TextareaHTMLAttributes, 'name' | 'placeholder' | 'required' | 'autofocus' | 'disabled' | 'readonly' | 'rows' | 'onSelect'> {
   /** The texts that open the menu, like `@`, `/` or `#`, and what each one lists. */
   triggers: T
+  /**
+   * Runs when a suggestion, with every required argument, is chosen. Also `@select`. The default insertion follows unless `details.preventDefault()`.
+   * Return a Promise to insert the token at once as pending, updated with what it resolves to and removed if it rejects.
+   */
+  onSelect?: (value: string, details: Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: ItemOf<T> }) => void | Promise<void | Partial<TokenInsert>>
   /**
    * The editor the menu reads and writes, for an editor of your own like Tiptap. The menu then renders
    * no textarea, only its content, and `class` lands on the content.
@@ -155,7 +162,7 @@ export interface TriggerMenuProps<T extends readonly TriggerMenuTrigger<any>[] =
   ui?: TriggerMenu['slots']
 }
 
-export interface TriggerMenuEmits<I = TriggerMenuItemObject> {
+export interface TriggerMenuEmits {
   'update:modelValue': [value: string]
   'update:open': [value: boolean]
   /** Runs before `update:open`. `details.reason` says why, `details.trigger` which trigger, and `details.cancel()` stops it. */
@@ -163,8 +170,6 @@ export interface TriggerMenuEmits<I = TriggerMenuItemObject> {
   'openChangeComplete': [open: boolean]
   /** Runs when the text after the trigger changes. `details.argument` names the argument being typed. */
   'queryChange': [query: string, details: ChangeDetails<TriggerMenuQueryChangeReason> & { trigger: string, argument?: string }]
-  /** Runs when a suggestion, with every required argument, is chosen. The default insertion follows unless `details.preventDefault()`. */
-  'select': [value: string, details: Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: I }]
   /** Runs when the highlighted suggestion changes. `details.index` is its row. */
   'highlight': [value: string | null, details: ListHighlightDetails]
   /** Runs when `dismissible` refused a dismissal made on purpose: Escape or an outside press. */
@@ -224,7 +229,7 @@ const _props = withDefaults(defineProps<TriggerMenuProps<T>>(), {
   rows: 3,
   autofocusDelay: 0
 })
-const emits = defineEmits<TriggerMenuEmits<ItemOf<T>>>()
+const emits = defineEmits<TriggerMenuEmits>()
 const slots = defineSlots<TriggerMenuSlots<T>>()
 
 const props = useComponentProps<TriggerMenuProps<T>>('triggerMenu', _props, theme)
@@ -354,8 +359,9 @@ function onOpenChange(open: boolean, details: ChangeDetails<TriggerMenuOpenChang
   emits('update:open', open)
 }
 
+// A Promise the `onSelect` prop returns reaches UI SDK, which inserts the token as pending until it settles
 function onSelect(value: string, details: TriggerMenuSelectDetails<string>) {
-  emits('select', value, details as Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: ItemOf<T> })
+  return props.onSelect?.(value, details as Omit<TriggerMenuSelectDetails<string>, 'item'> & { item: ItemOf<T> })
 }
 
 // What screen readers hear about the suggestions once typing pauses, from the locale
@@ -440,7 +446,7 @@ it holds is a reusable template. -->
     >
       <slot name="item" v-bind="itemOf(item, index)">
         <slot name="item-leading" v-bind="itemOf(item, index)">
-          <TriggerMenuItemIcon v-if="item.icon" :class="item.ui?.itemIcon">
+          <TriggerMenuItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
             <UIcon :name="item.icon" />
           </TriggerMenuItemIcon>
           <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="trigger-menu-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
@@ -510,7 +516,7 @@ it holds is a reusable template. -->
     :editor="props.editor"
     :status="props.status ?? (props.loading ? 'loading' : undefined)"
     :controller="rootController"
-    :pending-announcement="t('triggerMenu.pending')"
+    :pending-announcement="props.pendingAnnouncement ?? t('triggerMenu.pending')"
     :on-select="onSelect"
     @open-change="onOpenChange"
     @open-change-complete="emits('openChangeComplete', $event)"

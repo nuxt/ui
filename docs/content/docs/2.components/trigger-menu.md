@@ -81,6 +81,7 @@ Use `items` as an array of strings, or of objects with the following properties:
 - `label: string`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
 - [`icon?: string`{lang="ts-type"}](/docs/components/icon)
+- `mirror?: boolean`{lang="ts-type"}: flips the icon in right-to-left text, for icons that point a way, like arrows.
 - [`avatar?: AvatarProps`{lang="ts-type"}](/docs/components/avatar)
 - [`chip?: ChipProps`{lang="ts-type"}](/docs/components/chip)
 - `keywords?: string[]`{lang="ts-type"}
@@ -257,6 +258,24 @@ Use `@select` to know what was inserted, and `@query-change` to follow the text 
 name: 'trigger-menu-events-example'
 ---
 ::
+
+### With pending selections
+
+`@select` is the `onSelect` prop, a function: return a Promise from it for work that takes time, like creating a link. Where the editor takes tokens, the token is inserted at once as pending, updated with what the Promise resolves to and removed if it rejects. The menu closes either way.
+
+Screen readers hear the `pending-announcement` prop once a selection has been pending for a second. It defaults to the `triggerMenu.pending` string of the locale.
+
+```vue
+<script setup lang="ts">
+async function onSelect(value: string) {
+  await $fetch('/api/mentions', { method: 'POST', body: { value } })
+}
+</script>
+
+<template>
+  <UTriggerMenu :triggers="triggers" pending-announcement="Mentioning…" aria-label="Message" @select="onSelect" />
+</template>
+```
 
 ### With a controller
 

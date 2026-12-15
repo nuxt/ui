@@ -111,6 +111,13 @@ describe('TriggerMenu', () => {
       expect(document.querySelectorAll('[data-slot="trigger-menu-item-icon"]')).toHaveLength(3)
     })
 
+    test('flips the icon of an item with mirror', async () => {
+      await mountOpen({ props: { triggers: [{ char: '/', items: [{ value: 'reply', label: 'Reply', icon: 'i-lucide-reply', mirror: true }, { value: 'clock', label: 'Clock', icon: 'i-lucide-clock' }] }] } }, '/')
+      const icons = document.querySelectorAll('[data-slot="trigger-menu-item-icon"]')
+      expect(icons[0]!.hasAttribute('data-mirror')).toBe(true)
+      expect(icons[1]!.hasAttribute('data-mirror')).toBe(false)
+    })
+
     test('turns string items into objects', async () => {
       await mountOpen({ props: { triggers: [{ char: '#', items: ['general', 'random'] }] } }, '#')
       expect(options()).toEqual(['general', 'random'])
@@ -140,11 +147,12 @@ describe('TriggerMenu', () => {
 
   describe('select', () => {
     test('inserts the trigger, the label and a space into the textarea', async () => {
-      const { wrapper } = await mountOpen()
+      const onSelect = vi.fn()
+      const { wrapper } = await mountOpen({ props: { onSelect } })
       document.querySelector<HTMLElement>('[data-slot="trigger-menu-item"]')!.click()
       await flushPromises()
 
-      const [value, details] = wrapper.emitted('select')![0] as [string, any]
+      const [value, details] = onSelect.mock.calls[0] as unknown as [string, any]
       expect(value).toBe('benjamin')
       expect(details.item.description).toBe('benjamincanac')
       expect(details.trigger).toBe('@')
@@ -156,6 +164,19 @@ describe('TriggerMenu', () => {
       document.querySelector<HTMLElement>('[data-slot="trigger-menu-item"]')!.click()
       await flushPromises()
       expect((wrapper.find(textarea).element as HTMLTextAreaElement).value).toBe('@')
+    })
+
+    test('keeps the selection pending while the Promise of onSelect runs, and announces it', async () => {
+      let done!: () => void
+      const onSelect = vi.fn(() => new Promise<void>(resolve => done = resolve))
+      await mountOpen({ props: { onSelect, pendingAnnouncement: 'Mentioning' } })
+      document.querySelector<HTMLElement>('[data-slot="trigger-menu-item"]')!.click()
+      await flushPromises()
+
+      expect(onSelect).toHaveBeenCalledTimes(1)
+      // UI SDK announces a selection still pending after a second
+      await vi.waitFor(() => expect(document.body.textContent).toContain('Mentioning'), { timeout: 2000 })
+      done()
     })
 
     test('a trigger insert replaces the default', async () => {
