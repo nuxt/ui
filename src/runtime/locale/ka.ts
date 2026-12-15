@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'ბნელი',
+      label: 'ფერის რეჟიმი',
       light: 'ნათელი',
       switchToDark: 'ბნელ რეჟიმზე გადასვლა',
       switchToLight: 'ნათელ რეჟიმზე გადასვლა',
@@ -188,6 +189,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'მონაცემები არ არის'
     },
+    localeSelect: {
+      label: 'ენა'
+    },
     dialog: {
       close: 'დახურვა',
       pending: 'Იტვირთება'
@@ -229,6 +233,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'დახურვა',
+      title: 'ნავიგაცია',
       toggle: 'გადართვა'
     },
     select: {

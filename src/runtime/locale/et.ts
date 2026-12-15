@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Tume',
+      label: 'Värvirežiim',
       light: 'Hele',
       switchToDark: 'Lülitu tumedasse režiimi',
       switchToLight: 'Lülitu heledasse režiimi',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Pole andmeid'
     },
+    localeSelect: {
+      label: 'Keel'
+    },
     dialog: {
       close: 'Sulge',
       pending: 'Laadimine'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Sulge',
+      title: 'Navigeerimine',
       toggle: 'Lülita'
     },
     select: {

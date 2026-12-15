@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Хар',
+      label: 'Өнгөний горим',
       light: 'Цагаан',
       switchToDark: 'Хар горимд шилжих',
       switchToLight: 'Цагаан горимд шилжих',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Мэдээлэл байхгүй'
     },
+    localeSelect: {
+      label: 'Хэл'
+    },
     dialog: {
       close: 'Хаах',
       pending: 'Ачаалж байна'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Хаах',
+      title: 'Навигаци',
       toggle: 'Сэлгэх'
     },
     select: {

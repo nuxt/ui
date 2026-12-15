@@ -73,6 +73,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Tamno',
+      label: 'Režim boja',
       light: 'Svetlo',
       switchToDark: 'Prebaci na tamni režim',
       switchToLight: 'Prebaci na svetli režim',
@@ -181,6 +182,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Nema podataka'
     },
+    localeSelect: {
+      label: 'Jezik'
+    },
     dialog: {
       close: 'Zatvori',
       pending: 'Učitavanje'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Zatvori',
+      title: 'Navigacija',
       toggle: 'Prikaži/sakrij'
     },
     select: {

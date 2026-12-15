@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Mørk',
+      label: 'Fargemodus',
       light: 'Lys',
       switchToDark: 'Bytt til mørk modus',
       switchToLight: 'Bytt til lys modus',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Ingen data'
     },
+    localeSelect: {
+      label: 'Språk'
+    },
     dialog: {
       close: 'Lukk',
       pending: 'Laster inn'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Lukk',
+      title: 'Navigasjon',
       toggle: 'Veksle'
     },
     select: {

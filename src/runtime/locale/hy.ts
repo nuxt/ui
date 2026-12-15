@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Մուգ',
+      label: 'Գունային ռեժիմ',
       light: 'Լուսավոր',
       switchToDark: 'Անցնել մուգ ռեժիմի',
       switchToLight: 'Անցնել լուսավոր ռեժիմի',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Տվյալներ չկան'
     },
+    localeSelect: {
+      label: 'Լեզու'
+    },
     dialog: {
       close: 'Փակել',
       pending: 'Բեռնում'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Փակել',
+      title: 'Նավիգացիա',
       toggle: 'Փոխարկել'
     },
     select: {

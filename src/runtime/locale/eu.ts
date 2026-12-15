@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Iluna',
+      label: 'Kolore modua',
       light: 'Argia',
       switchToDark: 'Aldatu ilunera',
       switchToLight: 'Aldatu argira',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Daturik gabe'
     },
+    localeSelect: {
+      label: 'Hizkuntza'
+    },
     dialog: {
       close: 'Itxi',
       pending: 'Kargatzen'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Itxi',
+      title: 'Nabigazioa',
       toggle: 'Txandakatu'
     },
     select: {

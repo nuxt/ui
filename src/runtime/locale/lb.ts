@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Donkel',
+      label: 'Faarfmodus',
       light: 'Hell',
       switchToDark: 'Op de Donkelmodus wiesselen',
       switchToLight: 'Op den hellen Modus wiesselen',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Keng Donnéeën'
     },
+    localeSelect: {
+      label: 'Sprooch'
+    },
     dialog: {
       close: 'Zoumaachen',
       pending: 'Lueden'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Zoumaachen',
+      title: 'Navigatioun',
       toggle: 'Ëmschalten'
     },
     select: {

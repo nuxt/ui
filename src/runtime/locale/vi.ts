@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Tối',
+      label: 'Chế độ màu',
       light: 'Sáng',
       switchToDark: 'Chuyển sang chế độ tối',
       switchToLight: 'Chuyển sang chế độ sáng',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Không có dữ liệu'
     },
+    localeSelect: {
+      label: 'Ngôn ngữ'
+    },
     dialog: {
       close: 'Đóng',
       pending: 'Đang tải'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Đóng',
+      title: 'Điều hướng',
       toggle: 'Mở/đóng'
     },
     select: {

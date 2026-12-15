@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Întunecat',
+      label: 'Mod de culoare',
       light: 'Luminos',
       switchToDark: 'Comută la modul întunecat',
       switchToLight: 'Comută la modul luminos',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Nu există date'
     },
+    localeSelect: {
+      label: 'Limbă'
+    },
     dialog: {
       close: 'Închide',
       pending: 'Se încarcă'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Închide',
+      title: 'Navigare',
       toggle: 'Comută'
     },
     select: {

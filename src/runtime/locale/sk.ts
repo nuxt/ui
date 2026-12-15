@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Tmavý',
+      label: 'Farebný režim',
       light: 'Svetlý',
       switchToDark: 'Prepnúť na tmavý režim',
       switchToLight: 'Prepnúť na svetlý režim',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Žiadne dáta'
     },
+    localeSelect: {
+      label: 'Jazyk'
+    },
     dialog: {
       close: 'Zatvoriť',
       pending: 'Načítava sa'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Zatvoriť',
+      title: 'Navigácia',
       toggle: 'Prepnúť'
     },
     select: {

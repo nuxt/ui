@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Sötét',
+      label: 'Színmód',
       light: 'Világos',
       switchToDark: 'Váltás sötét módra',
       switchToLight: 'Váltás világos módra',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Nincs adat'
     },
+    localeSelect: {
+      label: 'Nyelv'
+    },
     dialog: {
       close: 'Bezárás',
       pending: 'Betöltés'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Bezárás',
+      title: 'Navigáció',
       toggle: 'Váltás'
     },
     select: {

@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Tumma',
+      label: 'Väritila',
       light: 'Vaalea',
       switchToDark: 'Vaihda tummaan tilaan',
       switchToLight: 'Vaihda vaaleaan tilaan',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Ei tietoja'
     },
+    localeSelect: {
+      label: 'Kieli'
+    },
     dialog: {
       close: 'Sulje',
       pending: 'Ladataan'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Sulje',
+      title: 'Navigointi',
       toggle: 'Vaihda'
     },
     select: {

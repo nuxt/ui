@@ -73,6 +73,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Tumšs',
+      label: 'Krāsu režīms',
       light: 'Gaišs',
       switchToDark: 'Pārslēgt uz tumšo režīmu',
       switchToLight: 'Pārslēgt uz gaišo režīmu',
@@ -181,6 +182,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Nav datu'
     },
+    localeSelect: {
+      label: 'Valoda'
+    },
     dialog: {
       close: 'Aizvērt',
       pending: 'Ielādē'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Aizvērt',
+      title: 'Navigācija',
       toggle: 'Pārslēgt'
     },
     select: {

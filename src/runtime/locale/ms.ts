@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Gelap',
+      label: 'Mod warna',
       light: 'Cerah',
       switchToDark: 'Tukar ke mod gelap',
       switchToLight: 'Tukar ke mod cerah',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Tiada data'
     },
+    localeSelect: {
+      label: 'Bahasa'
+    },
     dialog: {
       close: 'Tutup',
       pending: 'Memuatkan'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Tutup',
+      title: 'Navigasi',
       toggle: 'Togol'
     },
     select: {

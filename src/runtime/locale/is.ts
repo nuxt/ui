@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Dökkt',
+      label: 'Litastilling',
       light: 'Ljóst',
       switchToDark: 'Skipta yfir í dökkan ham',
       switchToLight: 'Skipta yfir í ljósan ham',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Engin gögn'
     },
+    localeSelect: {
+      label: 'Tungumál'
+    },
     dialog: {
       close: 'Loka',
       pending: 'Hleður'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Loka',
+      title: 'Leiðsögn',
       toggle: 'Skipta'
     },
     select: {

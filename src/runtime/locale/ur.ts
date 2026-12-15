@@ -79,6 +79,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'تاریک',
+      label: 'رنگ موڈ',
       light: 'روشن',
       switchToDark: 'تاریک موڈ میں تبدیل کریں',
       switchToLight: 'روشن موڈ میں تبدیل کریں',
@@ -187,6 +188,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'کوئی ڈیٹا نہیں'
     },
+    localeSelect: {
+      label: 'زبان'
+    },
     dialog: {
       close: 'بند کریں',
       pending: 'لوڈ ہو رہا ہے'
@@ -228,6 +232,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'بند کریں',
+      title: 'نیویگیشن',
       toggle: 'ٹوگل کریں'
     },
     select: {

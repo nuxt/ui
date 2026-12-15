@@ -79,6 +79,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'داكن',
+      label: 'وضع الألوان',
       light: 'فاتح',
       switchToDark: 'التبديل إلى الوضع الداكن',
       switchToLight: 'التبديل إلى الوضع الفاتح',
@@ -187,6 +188,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'لا توجد بيانات'
     },
+    localeSelect: {
+      label: 'اللغة'
+    },
     dialog: {
       close: 'إغلاق',
       pending: 'جارٍ التحميل'
@@ -228,6 +232,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'إغلاق',
+      title: 'التنقل',
       toggle: 'تبديل'
     },
     select: {

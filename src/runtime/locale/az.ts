@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Qaranlıq',
+      label: 'Rəng rejimi',
       light: 'İşıqlı',
       switchToDark: 'Qaranlıq rejimə keç',
       switchToLight: 'İşıqlı rejimə keç',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Məlumat yoxdur'
     },
+    localeSelect: {
+      label: 'Dil'
+    },
     dialog: {
       close: 'Bağla',
       pending: 'Yüklənir'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Bağla',
+      title: 'Naviqasiya',
       toggle: 'Aç/bağla'
     },
     select: {

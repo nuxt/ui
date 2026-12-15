@@ -67,6 +67,7 @@ export type Messages = {
   }
   colorMode: {
     dark: string
+    label: string
     light: string
     switchToDark: string
     switchToLight: string
@@ -185,6 +186,9 @@ export type Messages = {
   listbox: {
     noData: string
   }
+  localeSelect: {
+    label: string
+  }
   dialog: {
     close: string
     pending: string
@@ -231,6 +235,7 @@ export type Messages = {
   }
   sidebar: {
     close: string
+    title: string
     toggle: string
   }
   select: {

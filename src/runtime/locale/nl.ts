@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Donker',
+      label: 'Kleurmodus',
       light: 'Licht',
       switchToDark: 'Overschakelen naar donkere modus',
       switchToLight: 'Overschakelen naar lichte modus',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Geen gegevens'
     },
+    localeSelect: {
+      label: 'Taal'
+    },
     dialog: {
       close: 'Sluiten',
       pending: 'Laden'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Sluiten',
+      title: 'Navigatie',
       toggle: 'Schakelen'
     },
     select: {

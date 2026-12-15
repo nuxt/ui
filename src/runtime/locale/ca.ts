@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Fosc',
+      label: 'Mode de color',
       light: 'Clar',
       switchToDark: 'Canviar a mode fosc',
       switchToLight: 'Canviar a mode clar',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Sense dades'
     },
+    localeSelect: {
+      label: 'Idioma'
+    },
     dialog: {
       close: 'Tancar',
       pending: 'Carregant'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Tancar',
+      title: 'Navegació',
       toggle: 'Alternar'
     },
     select: {

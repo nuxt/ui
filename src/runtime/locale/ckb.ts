@@ -79,6 +79,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'تاریک',
+      label: 'دۆخی ڕەنگ',
       light: 'ڕووناک',
       switchToDark: 'گۆڕین بۆ دۆخی تاریک',
       switchToLight: 'گۆڕین بۆ دۆخی ڕووناک',
@@ -187,6 +188,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'هیچ داتایەک نییە'
     },
+    localeSelect: {
+      label: 'زمان'
+    },
     dialog: {
       close: 'داخستن',
       pending: 'بارکردن'
@@ -228,6 +232,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'داخستن',
+      title: 'ڕێنیشاندەر',
       toggle: 'گۆڕین'
     },
     select: {

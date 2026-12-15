@@ -79,6 +79,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'قاراڭغۇ',
+      label: 'رەڭ ھالىتى',
       light: 'يورۇق',
       switchToDark: 'قاراڭغۇ ھالەتكە ئالماشتۇرۇش',
       switchToLight: 'يورۇق ھالەتكە ئالماشتۇرۇش',
@@ -187,6 +188,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'سانلىق مەلۇمات يوق'
     },
+    localeSelect: {
+      label: 'تىل'
+    },
     dialog: {
       close: 'تاقاش',
       pending: 'يۈكلىنىۋاتىدۇ'
@@ -228,6 +232,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'تاقاش',
+      title: 'يول باشلاش',
       toggle: 'ئالماشتۇرۇش'
     },
     select: {

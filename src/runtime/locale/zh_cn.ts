@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: '深色',
+      label: '颜色模式',
       light: '浅色',
       switchToDark: '切换到深色模式',
       switchToLight: '切换到浅色模式',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: '没有数据'
     },
+    localeSelect: {
+      label: '语言'
+    },
     dialog: {
       close: '关闭',
       pending: '加载中'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: '关闭',
+      title: '导航',
       toggle: '切换'
     },
     select: {

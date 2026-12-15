@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Koyu',
+      label: 'Renk modu',
       light: 'Açık',
       switchToDark: 'Koyu moda geç',
       switchToLight: 'Açık moda geç',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Veri yok'
     },
+    localeSelect: {
+      label: 'Dil'
+    },
     dialog: {
       close: 'Kapat',
       pending: 'Yükleniyor'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Kapat',
+      title: 'Gezinme',
       toggle: 'Aç/kapat'
     },
     select: {

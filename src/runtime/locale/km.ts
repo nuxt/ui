@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'ងងឹត',
+      label: 'របៀបពណ៌',
       light: 'ភ្លឺ',
       switchToDark: 'ប្តូរទៅរបៀបងងឹត',
       switchToLight: 'ប្តូរទៅរបៀបភ្លឺ',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'មិនមានទិន្នន័យ'
     },
+    localeSelect: {
+      label: 'ភាសា'
+    },
     dialog: {
       close: 'បិទ',
       pending: 'កំពុងផ្ទុក'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'បិទ',
+      title: 'ការរុករក',
       toggle: 'បិទ/បើក'
     },
     select: {

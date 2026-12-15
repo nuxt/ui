@@ -79,6 +79,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'تیره',
+      label: 'حالت رنگ',
       light: 'روشن',
       switchToDark: 'تغییر به حالت تیره',
       switchToLight: 'تغییر به حالت روشن',
@@ -187,6 +188,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'داده‌ای موجود نیست'
     },
+    localeSelect: {
+      label: 'زبان'
+    },
     dialog: {
       close: 'بستن',
       pending: 'در حال بارگذاری'
@@ -228,6 +232,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'بستن',
+      title: 'ناوبری',
       toggle: 'تغییر وضعیت'
     },
     select: {

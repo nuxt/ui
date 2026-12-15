@@ -73,6 +73,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'มืด',
+      label: 'โหมดสี',
       light: 'สว่าง',
       switchToDark: 'เปลี่ยนเป็นโหมดมืด',
       switchToLight: 'เปลี่ยนเป็นโหมดสว่าง',
@@ -181,6 +182,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'ไม่มีข้อมูล'
     },
+    localeSelect: {
+      label: 'ภาษา'
+    },
     dialog: {
       close: 'ปิด',
       pending: 'กำลังโหลด'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'ปิด',
+      title: 'การนำทาง',
       toggle: 'สลับ'
     },
     select: {

@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Қараңғы',
+      label: 'Түс режимі',
       light: 'Ашық',
       switchToDark: 'Қараңғы режимге ауысу',
       switchToLight: 'Ашық режимге ауысу',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Деректер жоқ'
     },
+    localeSelect: {
+      label: 'Тіл'
+    },
     dialog: {
       close: 'Жабу',
       pending: 'Жүктелуде'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Жабу',
+      title: 'Навигация',
       toggle: 'Ашу/жабу'
     },
     select: {

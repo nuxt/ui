@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Qorongʻi',
+      label: 'Rang rejimi',
       light: 'Yorugʻ',
       switchToDark: 'Qorongʻi rejimga oʻtish',
       switchToLight: 'Yorugʻ rejimga oʻtish',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Maʼlumot yoʻq'
     },
+    localeSelect: {
+      label: 'Til'
+    },
     dialog: {
       close: 'Yopish',
       pending: 'Yuklanmoqda'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Yopish',
+      title: 'Navigatsiya',
       toggle: 'Almashtirish'
     },
     select: {

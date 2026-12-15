@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'ມືດ',
+      label: 'ໂໝດສີ',
       light: 'ແຈ້ງ',
       switchToDark: 'ປ່ຽນເປັນໂຫມດມືດ',
       switchToLight: 'ປ່ຽນເປັນໂຫມດແຈ້ງ',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'ບໍ່ມີຂໍ້ມູນ'
     },
+    localeSelect: {
+      label: 'ພາສາ'
+    },
     dialog: {
       close: 'ປິດ',
       pending: 'ກຳລັງໂຫຼດ'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'ປິດ',
+      title: 'ການນຳທາງ',
       toggle: 'ສະລັບ'
     },
     select: {

@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Σκοτεινό',
+      label: 'Λειτουργία χρωμάτων',
       light: 'Φωτεινό',
       switchToDark: 'Αλλαγή σε σκοτεινή λειτουργία',
       switchToLight: 'Αλλαγή σε φωτεινή λειτουργία',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Δεν υπάρχουν δεδομένα'
     },
+    localeSelect: {
+      label: 'Γλώσσα'
+    },
     dialog: {
       close: 'Κλείσιμο',
       pending: 'Φόρτωση'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Κλείσιμο',
+      title: 'Πλοήγηση',
       toggle: 'Εναλλαγή'
     },
     select: {

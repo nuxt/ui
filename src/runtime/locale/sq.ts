@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'I errët',
+      label: 'Modaliteti i ngjyrave',
       light: 'I ndritshëm',
       switchToDark: 'Kalo në modalitetin e errët',
       switchToLight: 'Kalo në modalitetin e ndritshëm',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Nuk ka të dhëna'
     },
+    localeSelect: {
+      label: 'Gjuha'
+    },
     dialog: {
       close: 'Mbyll',
       pending: 'Po ngarkohet'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Mbyll',
+      title: 'Navigimi',
       toggle: 'Ndërro'
     },
     select: {

@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'গাঢ়',
+      label: 'রঙের মোড',
       light: 'হালকা',
       switchToDark: 'গাঢ় মোডে পরিবর্তন করুন',
       switchToLight: 'হালকা মোডে পরিবর্তন করুন',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'কোনো তথ্য নেই'
     },
+    localeSelect: {
+      label: 'ভাষা'
+    },
     dialog: {
       close: 'বন্ধ করুন',
       pending: 'লোড হচ্ছে'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'বন্ধ করুন',
+      title: 'নেভিগেশন',
       toggle: 'টগল করুন'
     },
     select: {

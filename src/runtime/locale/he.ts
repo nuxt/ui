@@ -79,6 +79,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'כהה',
+      label: 'מצב צבע',
       light: 'בהיר',
       switchToDark: 'עבור למצב כהה',
       switchToLight: 'עבור למצב בהיר',
@@ -187,6 +188,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'אין נתונים'
     },
+    localeSelect: {
+      label: 'שפה'
+    },
     dialog: {
       close: 'סגור',
       pending: 'טוען'
@@ -228,6 +232,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'סגור',
+      title: 'ניווט',
       toggle: 'פתיחה/סגירה'
     },
     select: {

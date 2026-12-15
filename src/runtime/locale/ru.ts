@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Тёмная',
+      label: 'Цветовая схема',
       light: 'Светлая',
       switchToDark: 'Переключиться на тёмный режим',
       switchToLight: 'Переключиться на светлый режим',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Нет данных'
     },
+    localeSelect: {
+      label: 'Язык'
+    },
     dialog: {
       close: 'Закрыть',
       pending: 'Загрузка'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Закрыть',
+      title: 'Навигация',
       toggle: 'Переключить'
     },
     select: {

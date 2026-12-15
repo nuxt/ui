@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Scuro',
+      label: 'Modalità colore',
       light: 'Chiaro',
       switchToDark: 'Passa alla modalità scura',
       switchToLight: 'Passa alla modalità chiara',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Nessun dato'
     },
+    localeSelect: {
+      label: 'Lingua'
+    },
     dialog: {
       close: 'Chiudi',
       pending: 'Caricamento'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Chiudi',
+      title: 'Navigazione',
       toggle: 'Alterna'
     },
     select: {

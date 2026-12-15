@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'ダーク',
+      label: 'カラーモード',
       light: 'ライト',
       switchToDark: 'ダークモードに切り替え',
       switchToLight: 'ライトモードに切り替え',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'データがありません'
     },
+    localeSelect: {
+      label: '言語'
+    },
     dialog: {
       close: '閉じる',
       pending: '読み込み中'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: '閉じる',
+      title: 'ナビゲーション',
       toggle: '切り替え'
     },
     select: {

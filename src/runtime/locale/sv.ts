@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Mörkt',
+      label: 'Färgläge',
       light: 'Ljust',
       switchToDark: 'Byt till mörkt läge',
       switchToLight: 'Byt till ljust läge',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Inga data'
     },
+    localeSelect: {
+      label: 'Språk'
+    },
     dialog: {
       close: 'Stäng',
       pending: 'Laddar'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Stäng',
+      title: 'Navigering',
       toggle: 'Växla'
     },
     select: {

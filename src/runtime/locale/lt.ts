@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Tamsus',
+      label: 'Spalvų režimas',
       light: 'Šviesus',
       switchToDark: 'Perjungti į tamsų režimą',
       switchToLight: 'Perjungti į šviesų režimą',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Nėra duomenų'
     },
+    localeSelect: {
+      label: 'Kalba'
+    },
     dialog: {
       close: 'Uždaryti',
       pending: 'Įkeliama'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Uždaryti',
+      title: 'Naršymas',
       toggle: 'Perjungti'
     },
     select: {

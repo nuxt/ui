@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Торик',
+      label: 'Реҷаи ранг',
       light: 'Рӯшно',
       switchToDark: 'Гузариш ба ҳолати торик',
       switchToLight: 'Гузариш ба ҳолати рӯшно',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: 'Маълумот нест'
     },
+    localeSelect: {
+      label: 'Забон'
+    },
     dialog: {
       close: 'Бастан',
       pending: 'Боргирӣ'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Бастан',
+      title: 'Навигатсия',
       toggle: 'Кушодан/бастан'
     },
     select: {

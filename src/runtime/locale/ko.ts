@@ -78,6 +78,7 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: '다크',
+      label: '색상 모드',
       light: '라이트',
       switchToDark: '다크 모드로 전환',
       switchToLight: '라이트 모드로 전환',
@@ -186,6 +187,9 @@ export default defineLocale<Messages>({
     listbox: {
       noData: '데이터가 없습니다.'
     },
+    localeSelect: {
+      label: '언어'
+    },
     dialog: {
       close: '닫기',
       pending: '로딩 중'
@@ -227,6 +231,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: '닫기',
+      title: '내비게이션',
       toggle: '토글'
     },
     select: {
