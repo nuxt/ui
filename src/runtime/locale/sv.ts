@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Stäng'
     },
+    blogPost: {
+      link: 'Länk till inlägg'
+    },
     breadcrumb: {
       label: 'brödsmulor'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusell',
       slide: 'bild',
       slideLabel: '{slide} av {total}'
+    },
+    changelogVersion: {
+      link: 'Länk till version'
+    },
+    chart: {
+      label: 'Diagram'
     },
     chatAttachment: {
       uploading: 'Laddar upp',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Sök…'
+    },
+    pageCard: {
+      link: 'Länk till kort'
+    },
+    pageFeature: {
+      link: 'Länk till funktion'
     },
     pageToc: {
       title: 'På denna sida'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Visa lösenord'
     },
     pricingTable: {
-      caption: 'Jämförelse av prisplaner'
+      caption: 'Jämförelse av prisplaner',
+      included: 'Ingår',
+      notIncluded: 'Ingår inte'
     },
     prose: {
+      card: {
+        link: 'Länk till kort'
+      },
       codeCollapse: {
         closeText: 'Minimera',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'egenskaper',
         openText: 'Visa'
+      },
+      field: {
+        required: 'obligatorisk'
       },
       pre: {
         copy: 'Kopiera kod till urklipp'

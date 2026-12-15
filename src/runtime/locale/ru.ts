@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Закрыть'
     },
+    blogPost: {
+      link: 'Ссылка на запись'
+    },
     breadcrumb: {
       label: 'навигационная цепочка'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} из {total}'
+    },
+    changelogVersion: {
+      link: 'Ссылка на версию'
+    },
+    chart: {
+      label: 'Диаграмма'
     },
     chatAttachment: {
       uploading: 'Загрузка',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Поиск…'
+    },
+    pageCard: {
+      link: 'Ссылка на карточку'
+    },
+    pageFeature: {
+      link: 'Ссылка на функцию'
     },
     pageToc: {
       title: 'На этой странице'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Показать пароль'
     },
     pricingTable: {
-      caption: 'Сравнение тарифных планов'
+      caption: 'Сравнение тарифных планов',
+      included: 'Включено',
+      notIncluded: 'Не включено'
     },
     prose: {
+      card: {
+        link: 'Ссылка на карточку'
+      },
       codeCollapse: {
         closeText: 'Свернуть',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'свойства',
         openText: 'Показать'
+      },
+      field: {
+        required: 'обязательно'
       },
       pre: {
         copy: 'Скопировать код в буфер обмена'

@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Sulge'
     },
+    blogPost: {
+      link: 'Postituse link'
+    },
     breadcrumb: {
       label: 'navigeerimisrada'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karussell',
       slide: 'slaid',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Versiooni link'
+    },
+    chart: {
+      label: 'Diagramm'
     },
     chatAttachment: {
       uploading: 'Üleslaadimine',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Otsi…'
+    },
+    pageCard: {
+      link: 'Kaardi link'
+    },
+    pageFeature: {
+      link: 'Funktsiooni link'
     },
     pageToc: {
       title: 'Sellel lehel'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Näita parooli'
     },
     pricingTable: {
-      caption: 'Hinnaplaanide võrdlus'
+      caption: 'Hinnaplaanide võrdlus',
+      included: 'Sisaldub',
+      notIncluded: 'Ei sisaldu'
     },
     prose: {
+      card: {
+        link: 'Kaardi link'
+      },
       codeCollapse: {
         closeText: 'Ahenda',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'omadused',
         openText: 'Näita'
+      },
+      field: {
+        required: 'kohustuslik'
       },
       pre: {
         copy: 'Kopeeri kood lõikelauale'

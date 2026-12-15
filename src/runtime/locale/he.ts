@@ -28,6 +28,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'סגור'
     },
+    blogPost: {
+      link: 'קישור לפוסט'
+    },
     breadcrumb: {
       label: 'פירורי לחם'
     },
@@ -49,6 +52,12 @@ export default defineLocale<Messages>({
       roledescription: 'קרוסלה',
       slide: 'שקופית',
       slideLabel: '{slide} מתוך {total}'
+    },
+    changelogVersion: {
+      link: 'קישור לגרסה'
+    },
+    chart: {
+      label: 'תרשים'
     },
     chatAttachment: {
       uploading: 'מעלה',
@@ -111,6 +120,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'חיפוש…'
+    },
+    pageCard: {
+      link: 'קישור לכרטיס'
+    },
+    pageFeature: {
+      link: 'קישור לתכונה'
     },
     pageToc: {
       title: 'בדף זה'
@@ -217,9 +232,14 @@ export default defineLocale<Messages>({
       show: 'הצג סיסמה'
     },
     pricingTable: {
-      caption: 'השוואת תוכניות מחיר'
+      caption: 'השוואת תוכניות מחיר',
+      included: 'כלול',
+      notIncluded: 'לא כלול'
     },
     prose: {
+      card: {
+        link: 'קישור לכרטיס'
+      },
       codeCollapse: {
         closeText: 'כווץ',
         label: '{text} {name}',
@@ -231,6 +251,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'מאפיינים',
         openText: 'הצג'
+      },
+      field: {
+        required: 'חובה'
       },
       pre: {
         copy: 'העתק קוד ללוח'

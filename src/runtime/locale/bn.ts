@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'বন্ধ করুন'
     },
+    blogPost: {
+      link: 'পোস্টের লিংক'
+    },
     breadcrumb: {
       label: 'ব্রেডক্রাম্ব'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'ক্যারোসেল',
       slide: 'স্লাইড',
       slideLabel: '{total} এর মধ্যে {slide}'
+    },
+    changelogVersion: {
+      link: 'সংস্করণের লিংক'
+    },
+    chart: {
+      label: 'চার্ট'
     },
     chatAttachment: {
       uploading: 'আপলোড হচ্ছে',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'অনুসন্ধান করুন…'
+    },
+    pageCard: {
+      link: 'কার্ডের লিংক'
+    },
+    pageFeature: {
+      link: 'ফিচারের লিংক'
     },
     pageToc: {
       title: 'এই পৃষ্ঠায়'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'পাসওয়ার্ড দেখান'
     },
     pricingTable: {
-      caption: 'প্রাইসিং প্ল্যানের তুলনা'
+      caption: 'প্রাইসিং প্ল্যানের তুলনা',
+      included: 'অন্তর্ভুক্ত',
+      notIncluded: 'অন্তর্ভুক্ত নয়'
     },
     prose: {
+      card: {
+        link: 'কার্ডের লিংক'
+      },
       codeCollapse: {
         closeText: 'সংকুচিত করুন',
         label: '{name} {text}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'বৈশিষ্ট্যসমূহ',
         openText: 'দেখান'
+      },
+      field: {
+        required: 'আবশ্যক'
       },
       pre: {
         copy: 'কোড ক্লিপবোর্ডে কপি করুন'

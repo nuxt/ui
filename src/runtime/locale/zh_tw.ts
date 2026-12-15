@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: '關閉'
     },
+    blogPost: {
+      link: '文章連結'
+    },
     breadcrumb: {
       label: '導覽路徑'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: '輪播',
       slide: '投影片',
       slideLabel: '第 {slide} 張，共 {total} 張'
+    },
+    changelogVersion: {
+      link: '版本連結'
+    },
+    chart: {
+      label: '圖表'
     },
     chatAttachment: {
       uploading: '正在上傳',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: '搜尋…'
+    },
+    pageCard: {
+      link: '卡片連結'
+    },
+    pageFeature: {
+      link: '功能連結'
     },
     pageToc: {
       title: '本頁內容'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: '顯示密碼'
     },
     pricingTable: {
-      caption: '價格方案比較'
+      caption: '價格方案比較',
+      included: '包含',
+      notIncluded: '不包含'
     },
     prose: {
+      card: {
+        link: '卡片連結'
+      },
       codeCollapse: {
         closeText: '收起',
         label: '{text}{name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text}{name}',
         name: '屬性',
         openText: '顯示'
+      },
+      field: {
+        required: '必填'
       },
       pre: {
         copy: '複製程式碼到剪貼簿'

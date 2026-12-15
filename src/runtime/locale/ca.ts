@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Tancar'
     },
+    blogPost: {
+      link: 'Enllaç de l\'entrada'
+    },
     breadcrumb: {
       label: 'ruta de navegació'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'carrusel',
       slide: 'diapositiva',
       slideLabel: '{slide} de {total}'
+    },
+    changelogVersion: {
+      link: 'Enllaç de la versió'
+    },
+    chart: {
+      label: 'Gràfic'
     },
     chatAttachment: {
       uploading: 'S\'està pujant',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Cercar…'
+    },
+    pageCard: {
+      link: 'Enllaç de la targeta'
+    },
+    pageFeature: {
+      link: 'Enllaç de la funcionalitat'
     },
     pageToc: {
       title: 'En aquesta pàgina'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Mostrar contrasenya'
     },
     pricingTable: {
-      caption: 'Comparació de plans de preu'
+      caption: 'Comparació de plans de preu',
+      included: 'Inclòs',
+      notIncluded: 'No inclòs'
     },
     prose: {
+      card: {
+        link: 'Enllaç de la targeta'
+      },
       codeCollapse: {
         closeText: 'Replegar',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'propietats',
         openText: 'Mostrar'
+      },
+      field: {
+        required: 'obligatori'
       },
       pre: {
         copy: 'Copiar codi al portapapers'

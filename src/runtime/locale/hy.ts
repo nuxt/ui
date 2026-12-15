@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Փակել'
     },
+    blogPost: {
+      link: 'Գրառման հղում'
+    },
     breadcrumb: {
       label: 'նավիգացիոն ուղի'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'կարուսել',
       slide: 'սլայդ',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Տարբերակի հղում'
+    },
+    chart: {
+      label: 'Գծապատկեր'
     },
     chatAttachment: {
       uploading: 'Վերբեռնվում է',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Որոնել…'
+    },
+    pageCard: {
+      link: 'Քարտի հղում'
+    },
+    pageFeature: {
+      link: 'Գործառույթի հղում'
     },
     pageToc: {
       title: 'Այս էջում'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Ցույց տալ գաղտնաբառը'
     },
     pricingTable: {
-      caption: 'Սակագնային պլանների համեմատություն'
+      caption: 'Սակագնային պլանների համեմատություն',
+      included: 'Ներառված է',
+      notIncluded: 'Ներառված չէ'
     },
     prose: {
+      card: {
+        link: 'Քարտի հղում'
+      },
       codeCollapse: {
         closeText: 'Ծալել',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'հատկությունները',
         openText: 'Ցույց տալ'
+      },
+      field: {
+        required: 'պարտադիր'
       },
       pre: {
         copy: 'Պատճենել կոդը սեղմատախտակին'

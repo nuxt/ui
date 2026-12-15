@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'Uždaryti'
     },
+    blogPost: {
+      link: 'Įrašo nuoroda'
+    },
     breadcrumb: {
       label: 'naršymo kelias'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karuselė',
       slide: 'skaidrė',
       slideLabel: '{slide} iš {total}'
+    },
+    changelogVersion: {
+      link: 'Versijos nuoroda'
+    },
+    chart: {
+      label: 'Diagrama'
     },
     chatAttachment: {
       uploading: 'Įkeliama',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'Ieškoti…'
+    },
+    pageCard: {
+      link: 'Kortelės nuoroda'
+    },
+    pageFeature: {
+      link: 'Funkcijos nuoroda'
     },
     pageToc: {
       title: 'Šiame puslapyje'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'Rodyti slaptažodį'
     },
     pricingTable: {
-      caption: 'Kainų planų palyginimas'
+      caption: 'Kainų planų palyginimas',
+      included: 'Įtraukta',
+      notIncluded: 'Neįtraukta'
     },
     prose: {
+      card: {
+        link: 'Kortelės nuoroda'
+      },
       codeCollapse: {
         closeText: 'Suskleisti',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'savybes',
         openText: 'Rodyti'
+      },
+      field: {
+        required: 'privaloma'
       },
       pre: {
         copy: 'Kopijuoti kodą į iškarpinę'

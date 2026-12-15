@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'ປິດ'
     },
+    blogPost: {
+      link: 'ລິ້ງໂພສ'
+    },
     breadcrumb: {
       label: 'ເສັ້ນທາງນຳທາງ'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'ຄາຣູເຊວ',
       slide: 'ສະໄລ້',
       slideLabel: '{slide} ຈາກ {total}'
+    },
+    changelogVersion: {
+      link: 'ລິ້ງເວີຊັນ'
+    },
+    chart: {
+      label: 'ແຜນພູມ'
     },
     chatAttachment: {
       uploading: 'ກຳລັງອັບໂຫຼດ',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'ຄົ້ນຫາ…'
+    },
+    pageCard: {
+      link: 'ລິ້ງບັດ'
+    },
+    pageFeature: {
+      link: 'ລິ້ງຄຸນສົມບັດ'
     },
     pageToc: {
       title: 'ໃນໜ້ານີ້'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'ສະແດງລະຫັດຜ່ານ'
     },
     pricingTable: {
-      caption: 'ປຽບທຽບແພັກເກັດລາຄາ'
+      caption: 'ປຽບທຽບແພັກເກັດລາຄາ',
+      included: 'ລວມຢູ່',
+      notIncluded: 'ບໍ່ລວມ'
     },
     prose: {
+      card: {
+        link: 'ລິ້ງບັດ'
+      },
       codeCollapse: {
         closeText: 'ຫຍໍ້',
         label: '{text} {name}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'ຄຸນສົມບັດ',
         openText: 'ສະແດງ'
+      },
+      field: {
+        required: 'ຈຳເປັນ'
       },
       pre: {
         copy: 'ຄັດລອກໂຄ້ດ'

@@ -27,6 +27,9 @@ export default defineLocale<Messages>({
     banner: {
       close: 'बंद करें'
     },
+    blogPost: {
+      link: 'पोस्ट लिंक'
+    },
     breadcrumb: {
       label: 'ब्रेडक्रंब'
     },
@@ -48,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'कैरोसेल',
       slide: 'स्लाइड',
       slideLabel: '{total} में से {slide}'
+    },
+    changelogVersion: {
+      link: 'संस्करण लिंक'
+    },
+    chart: {
+      label: 'चार्ट'
     },
     chatAttachment: {
       uploading: 'अपलोड हो रहा है',
@@ -110,6 +119,12 @@ export default defineLocale<Messages>({
     },
     contentSearchButton: {
       label: 'खोजें…'
+    },
+    pageCard: {
+      link: 'कार्ड लिंक'
+    },
+    pageFeature: {
+      link: 'फ़ीचर लिंक'
     },
     pageToc: {
       title: 'इस पृष्ठ पर'
@@ -216,9 +231,14 @@ export default defineLocale<Messages>({
       show: 'पासवर्ड दिखाएं'
     },
     pricingTable: {
-      caption: 'कीमत योजनाओं की तुलना'
+      caption: 'कीमत योजनाओं की तुलना',
+      included: 'शामिल',
+      notIncluded: 'शामिल नहीं'
     },
     prose: {
+      card: {
+        link: 'कार्ड लिंक'
+      },
       codeCollapse: {
         closeText: 'संकुचित करें',
         label: '{name} {text}',
@@ -230,6 +250,9 @@ export default defineLocale<Messages>({
         label: '{name} {text}',
         name: 'गुण',
         openText: 'दिखाएँ'
+      },
+      field: {
+        required: 'आवश्यक'
       },
       pre: {
         copy: 'कोड को क्लिपबोर्ड पर कॉपी करें'
