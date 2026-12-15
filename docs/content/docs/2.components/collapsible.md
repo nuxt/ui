@@ -180,6 +180,16 @@ name: 'collapsible-icon-example'
 ---
 ::
 
+### With a custom transition
+
+The panel sets its measured height as `--collapsible-panel-height` while it opens or closes. It has `data-starting-style` on its first frame and `data-ending-style` while it closes, and stays mounted until the transition ends. Override the transition with the `ui` prop. The `open-change-complete` event runs once it ends.
+
+::component-example
+---
+name: 'collapsible-transition-example'
+---
+::
+
 ## Parts
 
 To arrange the DOM yourself, import the parts of the Collapsible from `@nuxt/ui/collapsible`. Each one comes with the classes of the Collapsible theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/collapsible) of the same name.
