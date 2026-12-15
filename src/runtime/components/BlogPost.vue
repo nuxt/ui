@@ -61,6 +61,7 @@ export interface BlogPostSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from '../utils/primitive'
+import { dateFormatter } from '@ui-sdk/vue/date'
 import { useLocale } from '../composables/useLocale'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
@@ -104,7 +105,7 @@ const date = computed(() => {
   }
 
   try {
-    return new Intl.DateTimeFormat(locale.value.code, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(props.date))
+    return dateFormatter(locale.value.code, { dateStyle: 'medium' }).format(new Date(props.date))
   } catch {
     return props.date
   }

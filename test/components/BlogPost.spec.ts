@@ -6,8 +6,26 @@ import { renderEach } from '../component-render'
 import BlogPost from '../../src/runtime/components/BlogPost.vue'
 import theme from '#build/ui/blog-post'
 import fr from '../../src/runtime/locale/fr'
+import fa_ir from '../../src/runtime/locale/fa_ir'
 
 describe('BlogPost', () => {
+  // First in the file and unmounted after: `useLocale` is shared on the client
+  it.each([
+    ['a string', '2025-03-20'],
+    ['a Date', new Date(Date.UTC(2025, 2, 20))]
+  ])('formats %s in the Gregorian calendar of the locale', async (_, date) => {
+    const wrapper = await mountSuspended(BlogPost, {
+      props: { title: 'Title', date },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fa_ir) } }
+    })
+
+    const time = wrapper.find('[data-slot="blog-post-date"]')
+    expect(time.text()).toBe(new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', calendar: 'gregory', timeZone: 'UTC' }).format(Date.UTC(2025, 2, 20)))
+    expect(time.attributes('datetime')).toBe('2025-03-20T00:00:00.000Z')
+
+    wrapper.unmount()
+  })
+
   // First in the file and unmounted after: `useLocale` is shared on the client
   it('names the link from the locale without a title', async () => {
     const wrapper = await mountSuspended(BlogPost, {
