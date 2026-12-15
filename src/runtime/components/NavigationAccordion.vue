@@ -213,7 +213,7 @@ function tooltipOf(item: NavigationMenuLinkItem): TooltipProps | undefined {
   if (item.disabled) {
     return
   }
-  // In a collapsed sidebar, every item shows its label beside it, like shadcn/ui's sidebar
+  // In a collapsed sidebar, every item shows its label beside it as a tooltip
   if (iconOnly.value) {
     return { delay: 0, content: { side: 'inline-end' }, text: item.label, ...(typeof item.tooltip === 'object' ? item.tooltip : {}) }
   }

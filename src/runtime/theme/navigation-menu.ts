@@ -140,7 +140,7 @@ export default defineTheme({
     }
   },
   compoundVariants: [{
-    // In a collapsed sidebar, a link keeps its icon and its chevron hides, like shadcn/ui's menu actions
+    // In a collapsed sidebar, a link keeps its icon and its chevron hides
     orientation: 'vertical',
     split: true,
     class: {

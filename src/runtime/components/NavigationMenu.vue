@@ -228,7 +228,7 @@ const root = useTemplateRef<{ $el: Element }>('root')
 const vertical = computed(() => props.orientation === 'vertical')
 const isCollapsed = computed(() => vertical.value && !!props.collapsed)
 // In a sidebar collapsed to its icons, the theme hides the labels from the sidebar's `data-collapsible`.
-// Its state only gives each item a tooltip, like shadcn/ui's sidebar
+// Its state only gives each item a tooltip
 const sidebar = useSidebar()
 const iconOnly = computed(() => vertical.value && !!sidebar?.iconOnly.value)
 // Panels follow their item in a vertical menu

@@ -13,7 +13,7 @@ export interface SidebarContext {
 export const sidebarInjectionKey: InjectionKey<SidebarContext> = Symbol('nuxt-ui.sidebar')
 
 /**
- * Reads the state of a wrapping `<USidebar>`, like shadcn/ui's `useSidebar()`.
+ * Reads the state of a wrapping `<USidebar>`.
  * Returns `undefined` outside a sidebar.
  */
 export function useSidebar(): SidebarContext | undefined {
