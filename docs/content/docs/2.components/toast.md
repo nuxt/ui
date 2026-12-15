@@ -261,6 +261,10 @@ name: 'toast-dismissible-example'
 
 F6 moves focus to the newest toast and back. Use the `shortcut` prop of `UToaster` to use another key, or `null` to turn it off.
 
+::tip
+`UToaster` passes its other attributes to each region. Set `container` to render the toasts into another element, like a shadow root or an iframe, and `debug` to log every change of the queue to the console in development.
+::
+
 ## Examples
 
 ### Change global duration
