@@ -440,6 +440,7 @@ The `value-change` and `value-commit` events receive the value and its `details`
 | `wheel`{lang="ts-type"} | The mouse wheel, with `wheel`. |
 | `scrub`{lang="ts-type"} | A drag on a scrub area. |
 | `reset`{lang="ts-type"} | A form reset. |
+| `restore`{lang="ts-type"} | The browser restored the value, like after going back. |
 | `imperative`{lang="ts-type"} | The controller. |
 
 ### Expose

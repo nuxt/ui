@@ -363,6 +363,16 @@ name: 'file-input-reject-example'
 ---
 ::
 
+::note
+Screen readers hear the files that were added, removed or rejected, in English. Use the `announcement` prop to write the message in the language of your app, from the `added`, `removed` and `rejected` files it receives, or return `null` to say nothing.
+
+```vue
+<template>
+  <UFileInput :announcement="({ added }) => added.length ? `${added.length} fichier(s) ajouté(s).` : null" />
+</template>
+```
+::
+
 ### With default slot
 
 You can use the default slot to make your own FileInput component.
