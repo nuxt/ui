@@ -60,8 +60,9 @@ export function* mdcComponents(source: string, names: RegExp): Generator<{ compo
   const code = maskCode(source)
   let after = 0
   const wanted = new RegExp(`^(?:${names.source})$`)
-  // Every directive, so the attributes of any of them are skipped as text
-  for (const match of code.matchAll(/(?<![\w:\\]):+([a-z][\w-]*)\{/gi)) {
+  // Every directive, so the attributes of any of them are skipped as text. Like remark-mdc, one
+  // starts a line or follows a space, `[`, `*`, `_` or `(`: `\:field{}` and `x=":field{}"` are text
+  for (const match of code.matchAll(/(?<![^\s[*_(]):+([a-z][\w-]*)\{/gi)) {
     const start = match.index + match[0].length
     // A directive written inside the attributes of another one is text: `title=":field{as='li'}"`
     if (match.index < after) continue
