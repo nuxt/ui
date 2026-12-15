@@ -22,7 +22,7 @@ const parts: Parts = styledParts('collapsible', theme, {
 /**
  * The parts of Collapsible with the classes of its theme, to arrange its DOM yourself.
  * `Collapsible` takes `ui` and `class`. Each part is UI SDK's, with the same props, slots and events.
- * `Collapsible` and `CollapsiblePanel` take `as`. `CollapsibleTrigger` renders a `button` with no class of its own.
+ * `Collapsible` and `CollapsiblePanel` take `as`. `CollapsibleTrigger` renders a `button` laid out like an accordion's trigger.
  */
 export const Collapsible: Parts['root'] = parts.root
 export const CollapsibleTrigger: Parts['trigger'] = parts.trigger

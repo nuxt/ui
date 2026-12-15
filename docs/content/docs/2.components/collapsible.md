@@ -204,7 +204,7 @@ import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from '@nuxt/ui/coll
 | Part | Renders |
 | ---- | ---- |
 | `Collapsible`{lang="ts-type"} | A `div`. Takes `ui`, `class` and `as`. |
-| `CollapsibleTrigger`{lang="ts-type"} | A `button`, with no class of its own. |
+| `CollapsibleTrigger`{lang="ts-type"} | A `button`, laid out like the trigger of an [Accordion](/docs/components/accordion). |
 | `CollapsiblePanel`{lang="ts-type"} | A `div`. Takes `as`. |
 
 ::note

@@ -68,8 +68,8 @@ const { root: CollapsibleRoot, panel: CollapsiblePanel } = usePartsAs(collapsibl
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-// The parts take the classes of their theme slot from here
-useCollapsibleParts(ui, () => props.ui)
+// The parts take the classes of their theme slot from here. The trigger is what the default slot renders, without the trigger's classes
+useCollapsibleParts(ui, () => props.ui, ['trigger'])
 
 defineExpose({
   /** The controller of the collapsible: `open()`, `close()`, `toggle()`, `setOpen()`, `isOpen()` and `focus()`. */
