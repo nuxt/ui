@@ -183,8 +183,10 @@ const overrides = useComponentOverrides((ui: Tree['AppConfig']['ui']) => ui.tree
 
 const rootProps = useForwardProps(props, ['mode', 'defaultValue', 'activation', 'expanded', 'defaultExpanded', 'expandOnPress', 'checkable', 'checked', 'defaultChecked', 'checkStrategy', 'onAction', 'loadChildren', 'current', 'disabled', 'focusableWhenDisabled', 'keepMounted', 'hiddenUntilFound', 'debug'])
 
-// The caller's controller or our own, exposed to drive the tree from a template ref
-const treeController = props.controller ?? createTreeController()
+// The caller's controller or our own, exposed to drive the tree from a template ref. Read through a computed,
+// like Command's, so a controller passed later or swapped takes over
+const ownController = createTreeController()
+const treeController = computed(() => props.controller ?? ownController)
 
 // `paths` gives the items too: the tree renders them as it renders `items`.
 // UI SDK types them `TreeItemData`, whose `href` is a string, where ours takes the `to` and `href` of a link
@@ -215,7 +217,7 @@ const rows = computed(() => nested.value ? [] : visibleTreeRows(treeItems.value 
 
 onMounted(() => {
   if (!nested.value) {
-    uncontrolledExpanded.value = treeController.getExpanded()
+    uncontrolledExpanded.value = treeController.value.getExpanded()
   }
 })
 

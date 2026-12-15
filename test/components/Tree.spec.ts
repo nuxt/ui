@@ -407,6 +407,17 @@ describe('Tree', () => {
       await nextTick()
       expect(item(wrapper, 'app').attributes('aria-expanded')).toBe('true')
     })
+
+    it('follows a controller passed after the mount, like Command', async () => {
+      const { createTreeController } = await import('@ui-sdk/vue/tree')
+      const wrapper = await mountSuspended(Tree, { props })
+      const controller = createTreeController()
+      await wrapper.setProps({ controller })
+
+      controller.expand('app')
+      await nextTick()
+      expect(item(wrapper, 'app').attributes('aria-expanded')).toBe('true')
+    })
   })
 
   it('does not throw when flattened with a custom theme size', async () => {
