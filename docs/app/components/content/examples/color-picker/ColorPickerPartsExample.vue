@@ -14,7 +14,11 @@ const presets = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#0ea5e9', '#6366f1
 const format = ref<ColorFormat>('hex')
 const value = ref('#0ea5e9')
 
-function changeFormat(next: ColorFormat) {
+function changeFormat(next: ColorFormat | null) {
+  if (!next) {
+    return
+  }
+
   format.value = next
   value.value = formatColor(parseColor(value.value)!, next)
 }
