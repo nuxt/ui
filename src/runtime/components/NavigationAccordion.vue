@@ -167,7 +167,6 @@ function slotName(item: NavigationAccordionLinkItem, suffix?: string) {
   return (item.slot ? (suffix ? `${item.slot}-${suffix}` : item.slot) : (suffix ? `item-${suffix}` : 'item')) as keyof NavigationAccordionSlots<T>
 }
 
-
 // The classes of UI SDK's parts, which set their own `data-slot`: the first level is the accordion, a nested one the list of a section
 function listClass(level: number) {
   return level === 0 ? ui.value.accordion({ class: props.ui?.accordion }) : ui.value.childList({ class: props.ui?.childList })
