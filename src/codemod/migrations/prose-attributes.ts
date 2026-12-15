@@ -77,8 +77,9 @@ export function* mdcComponents(source: string, names: RegExp): Generator<{ compo
       end: start + attribute.index + attribute[0].length
     }))
     // A `{` in a name means the list never closed: `:card{ :field{as="li"}` holds a live field.
-    // One in a value is fine: `name=a{b`
-    if (attributes.some(attribute => attribute.name.includes('{'))) continue
+    // One in a value is fine: `name=a{b`. Text the attributes don't cover (`as=` with no value) makes the list text
+    const covered = attributes.every((attribute, index) => attribute.from === (attributes[index - 1]?.end ?? start))
+    if (!covered || (attributes.at(-1)?.end ?? start) < start + code.slice(start, end).trimEnd().length || attributes.some(attribute => attribute.name.includes('{'))) continue
     after = end
     if (!wanted.test(match[1]!)) continue
     yield { component: match[1]!, attributes }
