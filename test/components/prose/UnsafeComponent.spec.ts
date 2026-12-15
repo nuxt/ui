@@ -21,6 +21,9 @@ import ProseTabs from '../../../src/runtime/components/prose/Tabs.vue'
 import ProseTabsItem from '../../../src/runtime/components/prose/TabsItem.vue'
 import Field from '../../../src/runtime/components/prose/Field.vue'
 import Icon from '../../../src/runtime/components/prose/Icon.vue'
+import Pre from '../../../src/runtime/components/prose/Pre.vue'
+import ProseCard from '../../../src/runtime/components/prose/Card.vue'
+import { isAppComponent, isUnsafeComponent, isUnsafeLink } from '../../../src/runtime/utils'
 
 // What a bound prop like `:as='{"template":"..."}'` in markdown is parsed into
 const payload = () => ({ template: '<b>{{ 7 * 191 }}</b>' })
@@ -99,5 +102,101 @@ describe('unsafe components from markdown', () => {
     const App = defineComponent({ render: () => h(Theme, { props: { card: { as: payload() } } }, { default: () => h(Card) }) })
     const wrapper = await mountSuspended(App)
     expect(wrapper.html()).not.toContain('1337')
+  })
+
+  it('does not overflow on an endless `extends` chain', async () => {
+    let name: Record<string, unknown> = {}
+    for (let i = 0; i < 100000; i++) name = { extends: name }
+
+    expect(isUnsafeComponent(name)).toBe(true)
+    expect(isUnsafeComponent({ mixins: [name] })).toBe(true)
+    expect(isUnsafeComponent({ extends: { extends: { render: () => null } } })).toBe(false)
+
+    const wrapper = await mountSuspended(Icon, { props: { name: name as any } })
+    expect(wrapper.html()).toBe('<!--v-if-->')
+  })
+
+  it('does not overflow on an endless VNode `type` chain', () => {
+    let component: Record<string, unknown> = {}
+    for (let i = 0; i < 100000; i++) component = { __v_isVNode: true, type: component }
+
+    expect(isAppComponent(component)).toBe(false)
+    expect(isAppComponent(h(Button))).toBe(true)
+    expect(isAppComponent(h('div'))).toBe(false)
+  })
+})
+
+// MDC only checks `href` and `src`, and `ULink` renders a `to` as is
+describe('script links from markdown', () => {
+  const slots = { default: () => 'b' }
+
+  it.each([
+    ['A `href`', A, { props: { href: 'javascript:void(0)' }, slots }],
+    ['A `href` in an array', A, { props: { href: ['javascript:void(0)'] }, attrs: { external: true }, slots }],
+    ['A `to`', A, { props: { href: '/docs' }, attrs: { to: 'javascript:void(0)' }, slots }],
+    ['A `to` in an array', A, { props: { href: '/docs' }, attrs: { to: ['javascript:void(0)'], external: true }, slots }],
+    ['Card `to`', ProseCard, { props: { to: 'javascript:void(0)' }, slots }],
+    ['Card `to` in an array', ProseCard, { props: { to: ['javascript:void(0)'] }, attrs: { external: true }, slots }],
+    ['Callout `to`', Callout, { props: { to: 'javascript:void(0)' }, slots }],
+    ['Callout `to` in an array', Callout, { props: { to: ['javascript:void(0)'] }, attrs: { external: true }, slots }],
+    ['Pre `copy`', Pre, { props: { copy: { to: 'javascript:void(0)', external: true } }, slots }]
+  ])('does not render one from %s', async (_, component: any, options: any) => {
+    const wrapper = await mountSuspended(component, options)
+
+    expect(wrapper.text()).toContain('b')
+    expect(wrapper.find('a[href^="javascript" i]').exists()).toBe(false)
+  })
+
+  it.each([
+    ['A `href`', A, { props: { href: '/docs' }, slots }],
+    ['A `to`', A, { attrs: { to: '/docs' }, slots }],
+    ['Card `to`', ProseCard, { props: { to: '/docs' }, slots }],
+    ['Callout `to`', Callout, { props: { to: '/docs' }, slots }]
+  ])('keeps a safe %s', async (_, component: any, options: any) => {
+    const wrapper = await mountSuspended(component, options)
+    expect(wrapper.find('a').attributes('href')).toBe('/docs')
+  })
+
+  it('only rejects links that run script', () => {
+    expect(['javascript:alert(1)', ' java\nscript:alert(1)', 'VBScript:x', 'data:text/html,<b>', ['javascript:alert(1)']].map(isUnsafeLink)).toEqual([true, true, true, true, true])
+    expect(['/docs', 'https://nuxt.com', 'mailto:a@b.c', 'data:text/csv;base64,YSxi', { name: 'docs' }, undefined].map(isUnsafeLink)).toEqual([false, false, false, false, false, false])
+  })
+})
+
+// `copy` is spread on the copy button, and markdown can bind it to any object
+describe('Pre `copy` from markdown', () => {
+  it('only passes the props that customize the button', async () => {
+    const wrapper = await mountSuspended(Pre, { props: { copy: { 'color': 'primary', 'variant': 'solid', 'label': 'Copy', 'disabled': true, 'innerHTML': '<b>1337</b>', 'onclick': 'alert(1)', '^onclick': ['alert(1)'], 'avatar': { src: 'a.png', onerror: 'alert(1)' } } as any }, slots: { default: () => 'b' } })
+    const button = wrapper.find('button[aria-label]')
+
+    expect(button.classes()).toContain('bg-primary')
+    expect(button.text()).toBe('Copy')
+    expect(button.attributes('disabled')).toBeDefined()
+    expect(button.attributes('onclick')).toBeUndefined()
+    expect(wrapper.html()).not.toMatch(/1337|a\.png/)
+  })
+
+  it('renders with a `null` copy', async () => {
+    const wrapper = await mountSuspended(Pre, { props: { copy: null as any }, slots: { default: () => 'b' } })
+    expect(wrapper.find('pre').text()).toBe('b')
+  })
+})
+
+// `avatar` is spread on the avatar, and the keys it doesn't know end up as attributes on the image
+describe('Badge `avatar` from markdown', () => {
+  it('only passes the props of the avatar', async () => {
+    const wrapper = await mountSuspended(Badge, { attrs: { color: 'neutral', avatar: { 'src': 'a.png', 'alt': 'A', 'onerror': 'alert(1)', '^onerror': ['alert(1)'], 'innerHTML': '<b>1337</b>', 'chip': { onclick: 'alert(1)' } } }, slots: { default: () => 'b' } })
+    const img = wrapper.find('img[src="a.png"]')
+
+    expect(img.attributes('alt')).toBe('A')
+    expect(wrapper.classes()).toContain('ring-accented')
+    expect(wrapper.text()).toBe('b')
+    expect(wrapper.html()).not.toMatch(/1337|\son\w+=/i)
+  })
+
+  it.each([['an array', [{ onerror: 'alert(1)' }]], ['a string', 'a.png']])('ignores %s', async (_, avatar) => {
+    const wrapper = await mountSuspended(Badge, { attrs: { avatar }, slots: { default: () => 'b' } })
+    expect(wrapper.html()).not.toMatch(/<img|\son\w+=/i)
+    expect(wrapper.text()).toBe('b')
   })
 })

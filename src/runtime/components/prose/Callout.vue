@@ -29,6 +29,7 @@ export interface ProseCalloutSlots {
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
+import { isUnsafeLink } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
 import UIcon from '../Icon.vue'
@@ -44,20 +45,23 @@ const props = useComponentProps('prose.callout', _props)
 const appConfig = useAppConfig() as ProseCallout['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
+const to = computed(() => isUnsafeLink(props.to) ? undefined : props.to)
+
+// eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.callout || {}) })({
   color: props.color,
-  to: !!props.to
+  to: !!to.value
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const target = computed(() => props.target || (!!props.to && typeof props.to === 'string' && props.to.startsWith('http') ? '_blank' : undefined))
+const target = computed(() => props.target || (!!to.value && typeof to.value === 'string' && to.value.startsWith('http') ? '_blank' : undefined))
 </script>
 
 <template>
-  <div v-bind="!props.to ? $attrs : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!to ? $attrs : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
     <ULink
-      v-if="props.to"
-      v-bind="{ to: props.to, target, ...$attrs }"
+      v-if="to"
+      v-bind="{ to, target, ...$attrs }"
       class="focus:outline-none"
       raw
     >
@@ -65,7 +69,7 @@ const target = computed(() => props.target || (!!props.to && typeof props.to ===
     </ULink>
 
     <UIcon v-if="props.icon" :name="props.icon" data-slot="icon" :class="ui.icon({ class: props.ui?.icon })" />
-    <UIcon v-if="!!props.to && target === '_blank'" :name="appConfig.ui.icons.external" data-slot="externalIcon" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
+    <UIcon v-if="!!to && target === '_blank'" :name="appConfig.ui.icons.external" data-slot="externalIcon" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
 
     <slot mdc-unwrap="p" />
   </div>
