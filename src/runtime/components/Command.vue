@@ -35,7 +35,7 @@ export type CommandActionItem<TMeta extends object = {}> = Omit<LinkProps, 'type
   'mirror'?: boolean
   'avatar'?: AvatarProps
   'chip'?: ChipProps
-  /** A keyboard shortcut like `'mod+n'`, where `mod` is Command on Apple platforms and Control elsewhere. Its keys are displayed in the item, and it runs the command while the list is in the page. */
+  /** A keyboard shortcut like `'mod+n'`, where `mod` is Command on Apple platforms and Control elsewhere. Its keys are displayed in the item, and it runs the command while the list is in the page. A command with `items` shows only its chevron. */
   'shortcut'?: string
   /** Keeps the command from running. Arrow keys and the pointer skip it. */
   'disabled'?: boolean

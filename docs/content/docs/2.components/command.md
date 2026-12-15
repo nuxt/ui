@@ -171,7 +171,7 @@ class: '!p-0'
 
 Use the `shortcut` property of a command to display its keys with [Kbd](/docs/components/kbd) components and set `aria-keyshortcuts`. `mod+s` reads as :kbd{value="⌘"} :kbd{value="S" class="ms-px"} on Apple platforms and :kbd{value="Ctrl"} :kbd{value="S" class="ms-px"} elsewhere.
 
-The shortcut runs the command while the Command is in the page, even when the search hides it.
+The shortcut runs the command while the Command is in the page, even when the search hides it. A command with [`items`](#pages) shows only its chevron, not its keys.
 
 ::component-example
 ---
