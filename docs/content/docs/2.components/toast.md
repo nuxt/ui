@@ -444,6 +444,17 @@ import { ToastRegion, Toast, ToastIcon, ToastWrapper, ToastTitle, ToastDescripti
 The module also exports `unstyled`, the same parts without a class.
 ::
 
+`ToastRegion` shows the toasts of `useToast` by default. Use the auto-imported `createToaster()` to make a queue of your own, like for a panel or an editor, and pass it to a region with the `toaster` prop. Call it to show a toast, and put what your parts render in `data`.
+
+::component-example
+---
+collapse: true
+name: 'toast-create-toaster-example'
+---
+::
+
+It's [UI SDK's toaster](https://ui-sdk.dev/docs/vue/components/toast#update-and-dismiss), with `success`, `error`, `info`, `warning`, `loading`, `promise`, `update` and `dismiss`.
+
 ## API
 
 ### Props

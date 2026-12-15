@@ -11,6 +11,7 @@ vi.mock('../../src/unplugin', () => ({ runtimeDir: join(process.cwd(), 'src/runt
 
 // The UI SDK helpers an app reaches through Nuxt UI, never through `@ui-sdk/vue`
 const helpers = {
+  controllers: ['createToaster'],
   useAsyncOptions: ['useAsyncOptions', 'createAsyncOptions']
 }
 
