@@ -8,10 +8,11 @@ export interface LocaleSelectProps extends Omit<SelectProps<SelectItemObject[]>,
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import { useForwardAssignedProps } from '../../composables/useForwardProps'
 import { reactiveOmit } from '@vueuse/core'
 import { useLocale } from '../../composables/useLocale'
+import { formFieldInjectionKey } from '../../composables/useFormField'
 import USelect from '../Select.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -19,6 +20,8 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps<LocaleSelectProps>()
 
 const { t } = useLocale()
+// Named after the language, unless a Field around names it with its label
+const inField = !!inject(formFieldInjectionKey, undefined)
 
 const selectProps = useForwardAssignedProps(reactiveOmit(props, 'locales'))
 
@@ -92,7 +95,7 @@ function getEmojiFlag(locale: string): string {
 <template>
   <USelect
     :model-value="modelValue"
-    v-bind="{ 'aria-label': t('localeSelect.label'), ...selectProps, ...$attrs }"
+    v-bind="{ 'aria-label': inField ? undefined : t('localeSelect.label'), ...selectProps, ...$attrs }"
     :items="items"
     @update:model-value="value => value && (modelValue = value)"
   >

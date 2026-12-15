@@ -15,7 +15,7 @@ links:
 
 The LocaleSelect component extends the [Select](/docs/components/select) component, so you can pass any property such as `color`, `variant`, `size`, etc.
 
-Screen readers name the select `Language`, from the `localeSelect.label` locale key. Pass an `aria-label` to name it yourself.
+Screen readers name the select `Language`, from the `localeSelect.label` locale key. Inside a [Field](/docs/components/field), its label names it. Pass an `aria-label` to name it yourself.
 
 ::framework-only
 #nuxt

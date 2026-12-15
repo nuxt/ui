@@ -6,10 +6,11 @@ export interface ColorModeSelectProps extends Omit<SelectProps<SelectItemObject[
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import { useForwardAssignedProps } from '../../../composables/useForwardProps'
 import { useColorMode } from '#imports'
 import { useLocale } from '../../../composables/useLocale'
+import { formFieldInjectionKey } from '../../../composables/useFormField'
 import USelect from '../../../components/Select.vue'
 import { useThemeConfig } from '../../../composables/useComponentProps'
 
@@ -18,6 +19,8 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps<ColorModeSelectProps>()
 
 const { t } = useLocale()
+// Named after the color mode, unless a Field around names it with its label
+const inField = !!inject(formFieldInjectionKey, undefined)
 const colorMode = useColorMode()
 const appConfig = useThemeConfig()
 
@@ -47,7 +50,7 @@ const icon = computed(() => items.value.find(option => option.value === preferen
   <USelect
     v-model="preference"
     :icon="icon"
-    v-bind="{ 'aria-label': t('colorMode.label'), ...(selectProps as any), ...$attrs }"
+    v-bind="{ 'aria-label': inField ? undefined : t('colorMode.label'), ...(selectProps as any), ...$attrs }"
     :items="items"
   />
 </template>
