@@ -1,4 +1,5 @@
 export * from './controllers'
+export * from './useAsyncOptions'
 // Lifts an overlay of another package, like a chat widget, above an open modal and keeps it usable
 export { bindPersistentLayer } from '@ui-sdk/core'
 export * from './defineLocale'

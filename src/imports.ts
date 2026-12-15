@@ -48,6 +48,7 @@ export const publicComposables: Record<string, string[]> = {
   ],
   defineLocale: ['defineLocale', 'extendLocale'],
   defineShortcuts: ['defineShortcuts'],
+  useAsyncOptions: ['useAsyncOptions', 'createAsyncOptions'],
   useComponentTheme: ['useComponentTheme'],
   useContentSearch: ['useContentSearch'],
   useFileUpload: ['useFileUpload'],
