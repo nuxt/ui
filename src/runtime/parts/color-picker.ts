@@ -50,8 +50,8 @@ const parts: Parts = styledParts('colorPicker', theme, {
  * The parts of ColorPicker with the classes of its theme, to arrange its DOM yourself.
  * `ColorPicker` is UI SDK's root and takes the variant `size`, `ui` and `class`. Like `UColorPicker`,
  * it takes its size from the Field around it. Each part is UI SDK's, with the same props, slots and events.
- * `ColorPickerInput` is an outline field of the picker's size. `ColorPickerEyeDropper` is a Button and takes
- * its props, like `icon`. With a `#render` slot it is bound to what you render. `ColorPickerChannelInput` has no class of ours.
+ * `ColorPickerInput` is an outline field of the picker's size, `ColorPickerChannelInput` the same field at a fixed width.
+ * `ColorPickerEyeDropper` is a Button and takes its props, like `icon`. With a `#render` slot it is bound to what you render.
  */
 export const ColorPicker: Parts['root'] = parts.root
 export const ColorPickerArea: Parts['area'] = parts.area

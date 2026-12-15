@@ -204,7 +204,7 @@ name: 'color-picker-parts-example'
 | `ColorPickerSwatch`{lang="ts-type"} | The color, named for screen readers. |
 | `ColorPickerSwatches`{lang="ts-type"}, `ColorPickerSwatchItem`{lang="ts-type"} | A list of preset colors, one tab stop. |
 | `ColorPickerInput`{lang="ts-type"} | A text `input` that reads any CSS color, styled as an outline field of the picker's size. |
-| `ColorPickerChannelInput`{lang="ts-type"} | A number `input` for one `channel`. It has no class. |
+| `ColorPickerChannelInput`{lang="ts-type"} | A number `input` for one `channel`, styled like `ColorPickerInput` at a fixed width. |
 | `ColorPickerEyeDropper`{lang="ts-type"} | A [Button](/docs/components/button) that picks a color from the screen, where the browser can. A neutral outline Button of the picker's size, it takes the props of a Button, like `icon`. |
 
 ::note
