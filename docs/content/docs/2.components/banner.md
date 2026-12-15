@@ -183,7 +183,7 @@ props:
 ::
 
 ::note
-The `NuxtLink` component will inherit all other attributes you pass to the `User` component.
+The `NuxtLink` component will inherit all other attributes you pass to the `Banner` component.
 ::
 
 ## Examples

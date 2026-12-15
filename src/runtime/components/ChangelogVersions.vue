@@ -24,7 +24,7 @@ export interface ChangelogVersionsProps<T extends ChangelogVersionProps = Change
   as?: any
   versions?: T[]
   /**
-   * Display an indicator bar on the left.
+   * Display an indicator bar on the start side.
    * By default, the indicator tracks the scroll of the page.
    * @defaultValue true
    */

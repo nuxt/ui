@@ -218,8 +218,7 @@ exports[`ChangelogVersion > renders with date correctly 1`] = `
 
 exports[`ChangelogVersion > renders with date slot correctly 1`] = `
 "<article data-slot="changelog-version" class="relative">
-  <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0">
-    <!--v-if-->
+  <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0"><time data-slot="changelog-version-date" class="text-sm/6 text-default truncate">Date slot</time>
     <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
       <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
     </div>
@@ -227,8 +226,7 @@ exports[`ChangelogVersion > renders with date slot correctly 1`] = `
   <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
     <div data-slot="changelog-version-header" class="">
       <div data-slot="changelog-version-meta" class="flex items-center gap-3 mb-2 lg:hidden">
-        <!--v-if-->
-        <!--v-if-->
+        <!--v-if--><time data-slot="changelog-version-date" class="text-sm/6 text-default truncate lg:hidden">Date slot</time>
       </div>
       <!--v-if-->
       <!--v-if-->

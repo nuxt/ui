@@ -68,7 +68,7 @@ props:
 
 ### Indicator
 
-Use the `indicator` prop to hide the indicator bar on the left. Defaults to `true`.
+Use the `indicator` prop to hide the indicator bar on the start side. Defaults to `true`.
 
 ::component-code
 ---

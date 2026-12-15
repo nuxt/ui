@@ -3,7 +3,7 @@
 exports[`PricingTable > renders with as correctly 1`] = `
 "<section data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -72,7 +72,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -86,7 +86,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -100,7 +100,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -122,7 +122,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -136,7 +136,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -361,7 +361,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -375,7 +375,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -389,7 +389,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -411,7 +411,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -425,7 +425,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -650,7 +650,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -664,7 +664,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -678,7 +678,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -700,7 +700,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -714,7 +714,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -870,7 +870,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
 exports[`PricingTable > renders with class correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative max-w-sm">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -939,7 +939,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -953,7 +953,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -967,7 +967,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -989,7 +989,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -1003,7 +1003,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -1159,7 +1159,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
 exports[`PricingTable > renders with tier slot correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -1183,7 +1183,7 @@ exports[`PricingTable > renders with tier slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -1197,7 +1197,7 @@ exports[`PricingTable > renders with tier slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -1211,7 +1211,7 @@ exports[`PricingTable > renders with tier slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -1233,7 +1233,7 @@ exports[`PricingTable > renders with tier slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -1247,7 +1247,7 @@ exports[`PricingTable > renders with tier slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -1358,7 +1358,7 @@ exports[`PricingTable > renders with tier slot correctly 1`] = `
 exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -1424,7 +1424,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -1438,7 +1438,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -1452,7 +1452,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -1474,7 +1474,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -1488,7 +1488,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -1641,7 +1641,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
 exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -1710,7 +1710,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -1724,7 +1724,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -1738,7 +1738,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -1760,7 +1760,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -1774,7 +1774,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -1930,7 +1930,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
 exports[`PricingTable > renders with tier-button slot correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -1990,7 +1990,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -2004,7 +2004,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -2018,7 +2018,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -2040,7 +2040,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -2054,7 +2054,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -2201,7 +2201,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
 exports[`PricingTable > renders with tier-description slot correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -2270,7 +2270,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -2284,7 +2284,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -2298,7 +2298,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -2320,7 +2320,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -2334,7 +2334,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -2490,7 +2490,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
 exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -2559,7 +2559,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -2573,7 +2573,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -2587,7 +2587,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -2609,7 +2609,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -2623,7 +2623,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -2779,7 +2779,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
 exports[`PricingTable > renders with tier-price slot correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -2848,7 +2848,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -2862,7 +2862,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -2876,7 +2876,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -2898,7 +2898,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -2912,7 +2912,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -3068,7 +3068,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
 exports[`PricingTable > renders with tier-title slot correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -3137,7 +3137,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -3151,7 +3151,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -3165,7 +3165,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -3187,7 +3187,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -3201,7 +3201,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -3357,7 +3357,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
 exports[`PricingTable > renders with tiers and sections correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full table-fixed border-separate border-spacing-x-0 hidden md:table h-fit">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -3426,7 +3426,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -3440,7 +3440,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -3454,7 +3454,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -3476,7 +3476,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -3490,7 +3490,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>
@@ -3646,7 +3646,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
 exports[`PricingTable > renders with ui correctly 1`] = `
 "<div data-slot="pricing-table" class="w-full relative">
   <table data-slot="pricing-table-table" class="w-full border-separate border-spacing-x-0 hidden md:table h-fit table-auto">
-    <!--v-if-->
+    <caption data-slot="pricing-table-caption" class="sr-only">Pricing plan comparison</caption>
     <thead data-slot="pricing-table-thead" class="">
       <tr data-slot="pricing-table-tr" class="">
         <td></td>
@@ -3715,7 +3715,7 @@ exports[`PricingTable > renders with ui correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited projects</div>
         </th>
@@ -3729,7 +3729,7 @@ exports[`PricingTable > renders with ui correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited members</div>
         </th>
@@ -3743,7 +3743,7 @@ exports[`PricingTable > renders with ui correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Unlimited integrations</div>
         </th>
@@ -3765,7 +3765,7 @@ exports[`PricingTable > renders with ui correctly 1`] = `
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b bg-tint border-x border-default"></td>
         <td data-slot="pricing-table-td" class="px-6 py-4 text-center border-b border-default"></td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">Email support</div>
         </th>
@@ -3779,7 +3779,7 @@ exports[`PricingTable > renders with ui correctly 1`] = `
           <div data-slot="pricing-table-feature-value" class="text-sm text-muted flex justify-center min-w-5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="pricing-table-tier-feature-icon" class="size-4 shrink-0 text-primary"></svg></div>
         </td>
       </tr>
-      <tr>
+      <tr data-slot="pricing-table-tr" class="">
         <th scope="row" data-slot="pricing-table-th" class="py-4 font-normal text-start border-b border-default">
           <div data-slot="pricing-table-feature-title" class="text-sm text-default">24/7 support</div>
         </th>

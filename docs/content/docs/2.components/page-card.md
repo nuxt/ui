@@ -137,10 +137,6 @@ props:
 ---
 ::
 
-::tip
-You can apply the `light` or `dark` class to the `links` slot when using the `solid` variant to reverse the colors.
-::
-
 ### Orientation
 
 Use the `orientation` prop to change the orientation with the default slot. Defaults to `vertical`.

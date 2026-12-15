@@ -1,5 +1,5 @@
 ---
-description: 'A grid layout for your pages with left and right columns.'
+description: 'A grid layout for your pages with start and end columns.'
 category: page
 links:
   - label: GitHub
@@ -9,7 +9,7 @@ links:
 
 ## Usage
 
-The Page component helps you create layouts with optional left and right columns. It's perfect for building documentation sites and other content-focused pages.
+The Page component helps you create layouts with optional start and end columns. It's perfect for building documentation sites and other content-focused pages.
 
 ```vue {2,6}
 <template>

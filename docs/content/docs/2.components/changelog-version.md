@@ -52,7 +52,7 @@ ui.container: 'max-w-lg'
 ::
 
 ::tip{to="/docs/components/changelog-versions"}
-Use the `ChangelogVersions` component to display multiple changelog versions in a timeline with an indicator bar on the left.
+Use the `ChangelogVersions` component to display multiple changelog versions in a timeline with an indicator bar on the start side.
 ::
 
 ### Title
@@ -180,7 +180,7 @@ props:
 
 ### Image
 
-Use the `image` prop to display an image in the BlogPost.
+Use the `image` prop to display an image in the ChangelogVersion.
 
 ::framework-only
 #nuxt
@@ -303,7 +303,7 @@ props:
 
 ### Indicator
 
-Use the `indicator` prop to hide the indicator dot on the left. Defaults to `true`.
+Use the `indicator` prop to hide the indicator dot on the start side. Defaults to `true`.
 
 ::component-code
 ---

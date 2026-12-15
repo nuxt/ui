@@ -112,6 +112,7 @@ name: Chip
 ignore:
   - as
   - size
+  - inset
   - standalone
 ---
 ::

@@ -116,6 +116,7 @@ onBeforeUpdate(() => rerenderCount.value++)
 <template>
   <UTabs
     v-model="model"
+    :default-value="props.defaultValue"
     color="primary"
     variant="link"
     :items="items"

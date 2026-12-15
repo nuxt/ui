@@ -31,7 +31,7 @@ export interface ChangelogVersionProps {
   /** The image of the changelog version. Can be a string or an object. */
   image?: string | (Partial<ImgHTMLAttributes> & { [key: string]: any })
   /**
-   * Display an indicator dot on the left.
+   * Display an indicator dot on the start side.
    * @defaultValue true
    */
   indicator?: boolean
@@ -145,7 +145,7 @@ const ariaLabel = computed(() => {
   </DefineLinkTemplate>
 
   <DefineDateTemplate v-slot="{ hidden }">
-    <time v-if="date" :datetime="datetime" data-slot="changelog-version-date" :class="ui.date({ class: props.ui?.date, hidden })">
+    <time v-if="date || !!slots.date" :datetime="datetime" data-slot="changelog-version-date" :class="ui.date({ class: props.ui?.date, hidden })">
       <slot name="date">
         {{ date }}
       </slot>

@@ -200,7 +200,7 @@ const ariaLabel = computed(() => {
                   :class="ui.avatar({ class: props.ui?.avatar, to: !!author.to })"
                   raw
                 >
-                  <UAvatar v-bind="author.avatar" />
+                  <UAvatar :alt="author.name" v-bind="author.avatar" />
                 </ULink>
               </UAvatarGroup>
               <UUser v-else v-bind="props.authors[0]" />

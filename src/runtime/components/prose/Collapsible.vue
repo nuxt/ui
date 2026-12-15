@@ -20,12 +20,12 @@ export interface ProseCollapsibleProps {
    */
   name?: string
   /**
-   * The text displayed when the collapsible is open.
+   * The text displayed when the collapsible is closed.
    * @defaultValue t('prose.collapsible.openText')
    */
   openText?: string
   /**
-   * The text displayed when the collapsible is closed.
+   * The text displayed when the collapsible is open.
    * @defaultValue t('prose.collapsible.closeText')
    */
   closeText?: string

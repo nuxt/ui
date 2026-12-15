@@ -230,7 +230,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
   </DefineTierTemplate>
 
   <DefineFeatureTemplate v-slot="{ feature, tier }">
-    <template v-if="feature.tiers?.[tier.id]">
+    <template v-if="feature.tiers?.[tier.id] || feature.tiers?.[tier.id] === 0">
       <UIcon v-if="typeof feature.tiers[tier.id] === 'boolean'" :name="appConfig.ui.icons.success" data-slot="pricing-table-tier-feature-icon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon, active: true })" />
       <template v-else>
         {{ feature.tiers[tier.id] }}
@@ -242,7 +242,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
 
   <Primitive :as="props.as" data-slot="pricing-table" v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <table data-slot="pricing-table-table" :class="ui.table({ class: props.ui?.table })">
-      <caption v-if="props.caption || !!slots.caption" data-slot="pricing-table-caption" :class="ui.caption({ class: [props.ui?.caption] })">
+      <caption data-slot="pricing-table-caption" :class="ui.caption({ class: [props.ui?.caption] })">
         <slot name="caption">
           {{ props.caption || t('pricingTable.caption') }}
         </slot>
@@ -285,7 +285,7 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
             />
           </tr>
 
-          <tr v-for="(feature, featureIndex) in section.features" :key="`${sectionIndex}-feature-${featureIndex}`">
+          <tr v-for="(feature, featureIndex) in section.features" :key="`${sectionIndex}-feature-${featureIndex}`" data-slot="pricing-table-tr" :class="ui.tr({ class: props.ui?.tr })">
             <th scope="row" data-slot="pricing-table-th" :class="ui.th({ class: props.ui?.th })">
               <div data-slot="pricing-table-feature-title" :class="ui.featureTitle({ class: props.ui?.featureTitle })">
                 <slot :name="(`feature-${formatSlotName(feature)}-title` as keyof PricingTableSlots<T>)" :feature="feature" :section="section">
