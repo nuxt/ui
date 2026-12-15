@@ -318,10 +318,13 @@ The `open-change` event receives the new state and its `details`: the `reason`, 
 | ---- | ---- |
 | `trigger-hover`{lang="ts-type"} | The pointer rested on the link, or left it and the card. |
 | `trigger-focus`{lang="ts-type"} | Keyboard focus stayed on the link. |
+| `trigger-press`{lang="ts-type"} | The link was pressed. |
 | `focus-out`{lang="ts-type"} | The focus moved out of the link and the card. |
 | `escape-key`{lang="ts-type"} | The escape key. |
+| `close-press`{lang="ts-type"} | A close part was pressed. |
 | `outside-press`{lang="ts-type"} | A press outside of the card. |
 | `window-blur`{lang="ts-type"} | The window lost the focus. |
+| `back`{lang="ts-type"} | The Android back button or gesture. |
 | `anchor-hidden`{lang="ts-type"} | The link stopped rendering, like a link a breakpoint hides. |
 | `imperative`{lang="ts-type"} | The controller. |
 
