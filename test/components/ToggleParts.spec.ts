@@ -72,12 +72,12 @@ describe('Toggle parts', () => {
     expect(wrapper.find('[data-slot="toggle"]').classes()).toEqual(expect.arrayContaining(['rounded-full', 'px-6']))
   })
 
-  it('renders the icon of UI SDK, mirrored in RTL with mirror', async () => {
+  it('renders the icon of UI SDK at the icon size of a Button, mirrored in RTL with mirror', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(ToggleGroup, { 'aria-label': 'Marks', 'defaultValue': ['bold'] }, () => h(Toggle, { 'value': 'bold', 'aria-label': 'Bold' }, () => h(ToggleIcon, { class: 'size-4', mirror: true }, () => 'B')))
     }))
 
-    expect(wrapper.find('[data-slot="toggle-icon"]').attributes()).toMatchObject({ 'class': 'size-4', 'data-mirror': '' })
+    expect(wrapper.find('[data-slot="toggle-icon"]').attributes()).toMatchObject({ 'class': 'inline-flex shrink-0 *:size-full size-4', 'data-mirror': '' })
   })
 
   it('exports the parts without a class too', async () => {

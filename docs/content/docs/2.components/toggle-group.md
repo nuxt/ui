@@ -432,7 +432,7 @@ name: 'toggle-group-parts-example'
 | ---- | ---- |
 | `ToggleGroup`{lang="ts-type"} | A `div` with the `group` role. Takes `orientation`, `button-group`, `ui` and `class`. Give it the accessible name. |
 | `Toggle`{lang="ts-type"} | A [Button](/docs/components/button), with its `value`. It goes inside a `ToggleGroup`, a [Toggle](/docs/components/toggle) works there too. |
-| `ToggleIcon`{lang="ts-type"} | A `span`, flipped in right-to-left text with `mirror`. |
+| `ToggleIcon`{lang="ts-type"} | A `span` around an icon, sized like the icon of a Button and flipped in right-to-left text with `mirror`. |
 
 ::note
 The module also exports `unstyled`, the same parts without a class.

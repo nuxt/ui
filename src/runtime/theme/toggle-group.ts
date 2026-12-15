@@ -5,7 +5,9 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'relative',
-    toggle: ''
+    toggle: '',
+    // Sized like the icon of the Button the toggle is
+    icon: 'inline-flex shrink-0 size-(--ui-control-icon-size) *:size-full'
   },
   variants: {
     orientation: {
