@@ -202,7 +202,7 @@ Ensure to pass an array to the `default-value` prop or the `v-model` directive.
 
 ### Activation
 
-Without `multiple`, the selection follows the focus: the arrow keys, Home, End and typing select the item they move to. Use the `activation` prop set to `manual` to browse without selecting. <kbd value="space"></kbd>, <kbd value="enter"></kbd> or a press then chooses the focused item.
+Without `multiple`, the selection follows the focus: the arrow keys, Page Up, Page Down, Home, End and typing select the item they move to. Page Up and Page Down move ten items. Use the `activation` prop set to `manual` to browse without selecting. <kbd value="space"></kbd>, <kbd value="enter"></kbd> or a press then chooses the focused item.
 
 ::component-code
 ---
@@ -738,6 +738,16 @@ name: 'listbox-transfer-list-example'
 
 ::note
 In this example, the `class` prop sets the height of the list, and of the empty message in its place.
+::
+
+### With links
+
+Render each option as a link with the `#render` slot of a `ListboxItem` part of `@nuxt/ui/listbox`. The link takes the classes of the item. A press or Enter follows the link and selects the option, and `activation="manual"` keeps the arrow keys from selecting as they browse.
+
+::component-example
+---
+name: 'listbox-links-example'
+---
 ::
 
 ### With styled states
