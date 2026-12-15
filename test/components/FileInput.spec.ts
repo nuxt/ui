@@ -333,6 +333,13 @@ describe('FileInput', () => {
       expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'picker', added: [file] })
     })
 
+    test('change event when a file is removed', async () => {
+      const wrapper = mount(FileInput, { props })
+      await wrapper.find('[data-slot="file-input-item-remove"]').trigger('click')
+      expect(wrapper.emitted('change')).toHaveLength(1)
+      expect(wrapper.emitted('change')?.[0]?.[0]).toMatchObject({ type: 'change' })
+    })
+
     test('reject event', async () => {
       const wrapper = mount(FileInput, { props: { accept: 'image/*' }, attachTo: document.body })
       const file = new File(['foo'], 'file.pdf', { type: 'application/pdf' })

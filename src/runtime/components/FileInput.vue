@@ -101,6 +101,7 @@ export interface FileInputProps extends Omit<FileInputOptions, 'value' | 'defaul
 export interface FileInputEmits {
   'update:modelValue': [value: File[]]
   'valueChange': [value: File[], details: FileInputValueChangeDetails]
+  'change': [event: Event]
   'reject': [rejected: FileRejection[], details: CommitDetails<FileInputValueChangeReason>]
 }
 
@@ -295,6 +296,10 @@ function onValueChange(value: File[], details: FileInputValueChangeDetails) {
 
   files.value = value
   emits('update:modelValue', value)
+
+  // @ts-expect-error - 'target' does not exist in type 'EventInit'
+  emits('change', new Event('change', { target: { value } }))
+
   // A form reset hides the errors, it doesn't validate
   if (details.reason !== 'reset') {
     emitFormChange()
