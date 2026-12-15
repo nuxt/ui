@@ -106,6 +106,7 @@ import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
 import UBadge from './Badge.vue'
 import UButton from './Button.vue'
@@ -119,6 +120,7 @@ const slots = defineSlots<PricingTableSlots<T>>()
 const props = useComponentProps<PricingTableProps<T>>('pricingTable', _props, theme)
 
 const { t } = useLocale()
+const prefix = usePrefix()
 const appConfig = useThemeConfig() as PricingTable['AppConfig']
 const overrides = useComponentOverrides((ui: PricingTable['AppConfig']['ui']) => ui.pricingTable)
 
@@ -231,13 +233,19 @@ const [DefineFeatureTemplate, ReuseFeatureTemplate] = createReusableTemplate<{ t
 
   <DefineFeatureTemplate v-slot="{ feature, tier }">
     <template v-if="feature.tiers?.[tier.id] || feature.tiers?.[tier.id] === 0">
-      <UIcon v-if="typeof feature.tiers[tier.id] === 'boolean'" :name="appConfig.ui.icons.success" data-slot="pricing-table-tier-feature-icon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon, active: true })" />
+      <template v-if="typeof feature.tiers[tier.id] === 'boolean'">
+        <UIcon :name="appConfig.ui.icons.success" data-slot="pricing-table-tier-feature-icon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon, active: true })" />
+        <span :class="prefix('sr-only')">{{ t('pricingTable.included') }}</span>
+      </template>
       <template v-else>
         {{ feature.tiers[tier.id] }}
       </template>
     </template>
 
-    <UIcon v-else :name="appConfig.ui.icons.minus" data-slot="pricing-table-tier-feature-icon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon })" />
+    <template v-else>
+      <UIcon :name="appConfig.ui.icons.minus" data-slot="pricing-table-tier-feature-icon" :class="ui.tierFeatureIcon({ class: props.ui?.tierFeatureIcon })" />
+      <span :class="prefix('sr-only')">{{ t('pricingTable.notIncluded') }}</span>
+    </template>
   </DefineFeatureTemplate>
 
   <Primitive :as="props.as" data-slot="pricing-table" v-bind="$attrs" :class="ui.root({ class: [props.ui?.root, props.class] })">
