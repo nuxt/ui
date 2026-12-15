@@ -223,7 +223,7 @@ defineExpose({
     v-slot="{ state }"
     v-bind="rootProps"
     :value="model"
-    :default-value="props.defaultValue"
+    :default-value="props.defaultValue ?? ''"
     :name="name"
     :disabled="disabled"
     :controller="controller"

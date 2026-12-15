@@ -124,6 +124,24 @@ describe('PasswordInput', () => {
     })
   })
 
+  it('empties on a native form reset without a default value', async () => {
+    const state = reactive({ password: '' })
+    const wrapper = await renderForm({ state, slotTemplate: '<UPasswordInput v-model="state.password" aria-label="Password" />' })
+    // UI SDK hears the reset on the document
+    document.body.appendChild(wrapper.element)
+
+    await type(control(wrapper), 'hunter22')
+    expect(state.password).toBe('hunter22')
+
+    ;(wrapper.element as HTMLFormElement).reset()
+    await new Promise(resolve => setTimeout(resolve, 10))
+    await flushPromises()
+
+    expect(state.password).toBe('')
+    expect((control(wrapper).element as HTMLInputElement).value).toBe('')
+    wrapper.unmount()
+  })
+
   describe('form integration', async () => {
     async function createForm(validateOn?: FormInputEvents[], eagerValidation?: boolean) {
       const wrapper = await renderForm({

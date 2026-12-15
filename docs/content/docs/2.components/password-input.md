@@ -30,7 +30,7 @@ props:
 ---
 ::
 
-Use the `default-value` prop to set the initial value when you do not need to control its state.
+Use the `default-value` prop to set the initial value when you do not need to control its state. A form reset restores it, or empties the password without one.
 
 ::component-code
 ---
