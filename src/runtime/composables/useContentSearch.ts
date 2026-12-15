@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '../types/content'
 import { createSharedComposable } from '@vueuse/core'
 import { sanitizeSnippet } from '../utils/search'
 import type { ContentSearchFile, ContentSearchItem, ContentSearchLink, ContentSearchResult } from '../components/content/ContentSearch.vue'

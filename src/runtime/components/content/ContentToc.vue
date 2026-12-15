@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { CollapsibleRootProps, CollapsibleRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
-import type { TocLink } from '@nuxt/content'
+import type { TocLink } from '../../types/content'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../../theme/content/content-toc'
 import type { IconProps } from '../Icon.vue'
