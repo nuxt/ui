@@ -33,7 +33,7 @@ function run(ctx: Context) {
     const end = closingBrace(code, start)
     if (end < 0) continue
     // Attributes one by one, so a quoted value is never read as one
-    for (const attribute of code.slice(start, end).matchAll(/(\s*)([^\s=]+)(?:=(?:"[^"]*"|'[^']*'|\S+))?/g)) {
+    for (const attribute of code.slice(start, end).matchAll(/(\s*)([^\s=]+)(?:=(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S+))?/g)) {
       const name = attribute[2]!
       if (match[1] === 'code-tree') {
         if (name === 'items' || name === ':items') report(ctx, SECTION, start + attribute.index + attribute[1]!.length, '`items` on `code-tree` is removed: pass the code blocks in the default slot')
@@ -52,9 +52,10 @@ function closingBrace(code: string, from: number) {
     if (char === '}') return index
     if (char === '\n') return -1
     if (char === '"' || char === '\'') {
-      const close = code.indexOf(char, index + 1)
-      const line = code.indexOf('\n', index + 1)
-      if (close < 0 || (line >= 0 && line < close)) return -1
+      // To the closing quote, past escaped ones like `:title="a\"b"`
+      let close = index + 1
+      while (close < code.length && code[close] !== char && code[close] !== '\n') close += code[close] === '\\' ? 2 : 1
+      if (code[close] !== char) return -1
       index = close
     }
   }

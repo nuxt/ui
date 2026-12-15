@@ -170,7 +170,7 @@ export interface FileResult extends Omit<MigrateResult, 'carry'> {
 export function migrateFiles(files: { filename: string, code: string }[], options: MigrateOptions = {}): FileResult[] {
   options = {
     ...options,
-    prefix: options.prefix ?? prefixOf(files) ?? 'U',
+    prefix: options.prefix ?? resolvedPrefix(files),
     // Read across the app: a second run must not take the v5 `font-heading` for the v4 one
     fontDisplay: options.fontDisplay ?? declaredIn(files, '--font-display'),
     fontHeading: options.fontHeading ?? declaredIn(files, '--font-heading')
@@ -201,6 +201,13 @@ export function migrateFiles(files: { filename: string, code: string }[], option
     reports: reports.sort((a, b) => a.line - b.line || a.column - b.column),
     ...(error && { error })
   }))
+}
+
+/** The prefix of the module options, `U` when they set none. One that can't be read stops the run: only `prefix` can give it. */
+function resolvedPrefix(files: { filename: string, code: string }[]): string {
+  const prefix = prefixOf(files)
+  if (prefix === null) throw new Error('The component `prefix` of the module options can\'t be read: pass it with `--prefix`')
+  return prefix ?? 'U'
 }
 
 /** A stylesheet of the app declares this custom property. */

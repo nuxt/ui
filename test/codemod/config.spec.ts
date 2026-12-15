@@ -403,6 +403,10 @@ export default defineNuxtConfig({
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const prefix = 'Nui'\nexport default defineNuxtConfig({ ui: { prefix } })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N', ...shared } })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: {} })\n` }])).toBeUndefined()
+    // An unread prefix stops the run, unless one is given
+    const dynamic = [{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N', ...shared } })\n` }, { filename: 'app/app.vue', code: `<template>\n  <NSlideover side="left" />\n</template>\n` }]
+    expect(() => migrateFiles(dynamic)).toThrow('--prefix')
+    expect(migrateFiles(dynamic, { prefix: 'N' })[1]!.code).toContain('side="start"')
   })
 
   it('leaves `font-heading` alone once the app declares `--font-display`, and reports `--color-accent`', () => {

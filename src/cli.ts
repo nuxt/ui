@@ -87,7 +87,9 @@ async function run(argv: string[]) {
     }
   }
   if (!values.prefix && prefixOf(sources) === null) {
-    consola.warn('The component `prefix` of the module options isn\'t a string: pass it with `--prefix`, components are read as `U` until then.')
+    // Reading components as `U` would migrate the wrong ones
+    consola.error('The component `prefix` of the module options can\'t be read: pass it with `--prefix`. Nothing was changed.')
+    process.exit(1)
   }
   const results = migrateFiles(sources, { prefix: values.prefix, sections })
 

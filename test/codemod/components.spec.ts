@@ -425,6 +425,7 @@ variants.tv({ extend: base })
     const spans = '``a ` ::field{as="li"}`` and ::field{as="li"}\n::\n'
     expect(run(spans, 'content/b.md').code).toBe('``a ` ::field{as="li"}`` and ::field{}\n::\n')
     expect(run('::field{name="a}b" as="li"}\n::\n', 'content/c.md').code).toBe('::field{name="a}b"}\n::\n')
+    expect(run(':field{:title="a\\"b" as="li"}\n', 'content/f.md').code).toBe(':field{:title="a\\"b"}\n')
     expect(run('\\` :field{as="li"} `\n', 'content/d.md').code).toBe('\\` :field{} `\n')
     expect(run('`orphan\r\n \r\n:field{as="li"}\r\n`\r\n', 'content/e.md').code).toBe('`orphan\r\n \r\n:field{}\r\n`\r\n')
     const fenced = run(docs, 'content/guide.md')
