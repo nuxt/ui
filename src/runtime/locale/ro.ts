@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Comută la modul luminos',
       system: 'Sistem'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Albastru',
+      chromaLightness: 'Croma și luminozitate',
+      hue: 'Nuanță',
+      redGreen: 'Roșu și verde',
+      saturationBrightness: 'Saturație și strălucire',
+      saturationLightness: 'Saturație și luminozitate'
+    },
     command: {
       back: 'Înapoi',
       close: 'Închide',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'câmp numeric'
     },
     rating: {
-      rate: 'Evaluează cu {value} din {length}'
+      rate: 'Evaluează cu {value} din {length}',
+      rated: 'Evaluat cu {value} din {length}'
     },
     resizable: {
       resize: 'Redimensionează'

@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Цагаан горимд шилжих',
       system: 'Систем'
     },
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Цэнхэр',
+      chromaLightness: 'Хрома ба цайвар',
+      hue: 'Өнгө аяс',
+      redGreen: 'Улаан ба ногоон',
+      saturationBrightness: 'Ханалт ба тод байдал',
+      saturationLightness: 'Ханалт ба цайвар'
+    },
     command: {
       back: 'Буцах',
       close: 'Хаах',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'тоон талбар'
     },
     rating: {
-      rate: '{value}/{length} гэж үнэлэх'
+      rate: '{value}/{length} гэж үнэлэх',
+      rated: '{value}/{length} гэж үнэлэгдсэн'
     },
     resizable: {
       resize: 'Хэмжээ өөрчлөх'

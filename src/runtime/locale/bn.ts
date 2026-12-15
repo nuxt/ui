@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'হালকা মোডে পরিবর্তন করুন',
       system: 'সিস্টেম'
     },
+    colorPicker: {
+      alpha: 'আলফা',
+      blue: 'নীল',
+      chromaLightness: 'ক্রোমা ও উজ্জ্বলতা',
+      hue: 'হিউ',
+      redGreen: 'লাল ও সবুজ',
+      saturationBrightness: 'স্যাচুরেশন ও ব্রাইটনেস',
+      saturationLightness: 'স্যাচুরেশন ও লাইটনেস'
+    },
     command: {
       back: 'ফিরে যান',
       close: 'বন্ধ করুন',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'সংখ্যা ক্ষেত্র'
     },
     rating: {
-      rate: '{length}-এর মধ্যে {value} রেটিং দিন'
+      rate: '{length}-এর মধ্যে {value} রেটিং দিন',
+      rated: '{length}-এর মধ্যে {value} রেটিং পেয়েছে'
     },
     resizable: {
       resize: 'আকার পরিবর্তন'

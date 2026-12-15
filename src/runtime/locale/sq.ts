@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Kalo në modalitetin e ndritshëm',
       system: 'Sistem'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blu',
+      chromaLightness: 'Kroma dhe ndriçimi',
+      hue: 'Nuanca',
+      redGreen: 'E kuqe dhe e gjelbër',
+      saturationBrightness: 'Ngopja dhe shkëlqimi',
+      saturationLightness: 'Ngopja dhe ndriçimi'
+    },
     command: {
       back: 'Prapa',
       close: 'Mbyll',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'fushë numerike'
     },
     rating: {
-      rate: 'Vlerëso me {value} nga {length}'
+      rate: 'Vlerëso me {value} nga {length}',
+      rated: 'Vlerësuar me {value} nga {length}'
     },
     resizable: {
       resize: 'Ndrysho madhësinë'

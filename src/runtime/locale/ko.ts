@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: '라이트 모드로 전환',
       system: '시스템'
     },
+    colorPicker: {
+      alpha: '알파',
+      blue: '파랑',
+      chromaLightness: '크로마와 명도',
+      hue: '색조',
+      redGreen: '빨강과 초록',
+      saturationBrightness: '채도와 밝기',
+      saturationLightness: '채도와 명도'
+    },
     command: {
       back: '뒤로',
       close: '닫기',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: '숫자 필드'
     },
     rating: {
-      rate: '{length}점 중 {value}점으로 평가'
+      rate: '{length}점 중 {value}점으로 평가',
+      rated: '{length}점 중 {value}점'
     },
     resizable: {
       resize: '크기 조정'

@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'हल्के मोड में बदलें',
       system: 'सिस्टम'
     },
+    colorPicker: {
+      alpha: 'अल्फा',
+      blue: 'नीला',
+      chromaLightness: 'क्रोमा और हल्कापन',
+      hue: 'ह्यू',
+      redGreen: 'लाल और हरा',
+      saturationBrightness: 'संतृप्ति और चमक',
+      saturationLightness: 'संतृप्ति और हल्कापन'
+    },
     command: {
       back: 'वापस',
       close: 'बंद करें',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'संख्या फ़ील्ड'
     },
     rating: {
-      rate: '{length} में से {value} रेटिंग दें'
+      rate: '{length} में से {value} रेटिंग दें',
+      rated: '{length} में से {value} रेटिंग मिली'
     },
     resizable: {
       resize: 'आकार बदलें'

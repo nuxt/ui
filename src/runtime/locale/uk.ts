@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Перейти до світлого режиму',
       system: 'Системна'
     },
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Синій',
+      chromaLightness: 'Хрома і світлість',
+      hue: 'Відтінок',
+      redGreen: 'Червоний і зелений',
+      saturationBrightness: 'Насиченість і яскравість',
+      saturationLightness: 'Насиченість і світлість'
+    },
     command: {
       back: 'Назад',
       close: 'Закрити',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'числове поле'
     },
     rating: {
-      rate: 'Оцінити на {value} з {length}'
+      rate: 'Оцінити на {value} з {length}',
+      rated: 'Оцінено на {value} з {length}'
     },
     resizable: {
       resize: 'Змінити розмір'

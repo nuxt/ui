@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'ប្តូរទៅរបៀបភ្លឺ',
       system: 'ប្រព័ន្ធ'
     },
+    colorPicker: {
+      alpha: 'អាល់ហ្វា',
+      blue: 'ខៀវ',
+      chromaLightness: 'ក្រូម៉ា និងពន្លឺ',
+      hue: 'ពណ៌',
+      redGreen: 'ក្រហម និងបៃតង',
+      saturationBrightness: 'កម្រិតពណ៌ និងភាពភ្លឺ',
+      saturationLightness: 'កម្រិតពណ៌ និងពន្លឺ'
+    },
     command: {
       back: 'ត្រឡប់',
       close: 'បិទ',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'វាលលេខ'
     },
     rating: {
-      rate: 'វាយតម្លៃ {value} ក្នុងចំណោម {length}'
+      rate: 'វាយតម្លៃ {value} ក្នុងចំណោម {length}',
+      rated: 'បានវាយតម្លៃ {value} ក្នុងចំណោម {length}'
     },
     resizable: {
       resize: 'ប្តូរទំហំ'

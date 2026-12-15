@@ -85,6 +85,15 @@ export default defineLocale<Messages>({
       switchToLight: 'تغییر به حالت روشن',
       system: 'سیستم'
     },
+    colorPicker: {
+      alpha: 'آلفا',
+      blue: 'آبی',
+      chromaLightness: 'کروما و روشنایی',
+      hue: 'فام',
+      redGreen: 'قرمز و سبز',
+      saturationBrightness: 'اشباع و درخشندگی',
+      saturationLightness: 'اشباع و روشنایی'
+    },
     command: {
       back: 'بازگشت',
       close: 'بستن',
@@ -174,7 +183,8 @@ export default defineLocale<Messages>({
       roledescription: 'فیلد عددی'
     },
     rating: {
-      rate: 'امتیاز {value} از {length}'
+      rate: 'امتیاز {value} از {length}',
+      rated: 'امتیاز داده شده {value} از {length}'
     },
     resizable: {
       resize: 'تغییر اندازه'

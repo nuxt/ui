@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Preklopi na svetli način',
       system: 'Sistem'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Modra',
+      chromaLightness: 'Kroma in svetlost',
+      hue: 'Odtenek',
+      redGreen: 'Rdeča in zelena',
+      saturationBrightness: 'Nasičenost in sij',
+      saturationLightness: 'Nasičenost in svetlost'
+    },
     command: {
       back: 'Nazaj',
       close: 'Zapri',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'številsko polje'
     },
     rating: {
-      rate: 'Oceni z {value} od {length}'
+      rate: 'Oceni z {value} od {length}',
+      rated: 'Ocenjeno z {value} od {length}'
     },
     resizable: {
       resize: 'Spremeni velikost'

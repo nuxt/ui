@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Açık moda geç',
       system: 'Sistem'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Mavi',
+      chromaLightness: 'Kroma ve açıklık',
+      hue: 'Ton',
+      redGreen: 'Kırmızı ve yeşil',
+      saturationBrightness: 'Doygunluk ve parlaklık',
+      saturationLightness: 'Doygunluk ve açıklık'
+    },
     command: {
       back: 'Geri',
       close: 'Kapat',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'sayı alanı'
     },
     rating: {
-      rate: '{length} üzerinden {value} puan ver'
+      rate: '{length} üzerinden {value} puan ver',
+      rated: '{length} üzerinden {value} puan aldı'
     },
     resizable: {
       resize: 'Yeniden boyutlandır'

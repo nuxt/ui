@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Гузариш ба ҳолати рӯшно',
       system: 'Система'
     },
+    colorPicker: {
+      alpha: 'Алфа',
+      blue: 'Кабуд',
+      chromaLightness: 'Хрома ва равшанӣ',
+      hue: 'Тобиш',
+      redGreen: 'Сурх ва сабз',
+      saturationBrightness: 'Серӣ ва дурахшонӣ',
+      saturationLightness: 'Серӣ ва равшанӣ'
+    },
     command: {
       back: 'Бозгашт',
       close: 'Бастан',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'майдони рақамӣ'
     },
     rating: {
-      rate: '{value} аз {length} баҳо додан'
+      rate: '{value} аз {length} баҳо додан',
+      rated: '{value} аз {length} баҳо дода шудааст'
     },
     resizable: {
       resize: 'Тағйири андоза'

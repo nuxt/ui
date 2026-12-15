@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'İşıqlı rejimə keç',
       system: 'Sistem'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Mavi',
+      chromaLightness: 'Xroma və açıqlıq',
+      hue: 'Çalar',
+      redGreen: 'Qırmızı və yaşıl',
+      saturationBrightness: 'Doyğunluq və parlaqlıq',
+      saturationLightness: 'Doyğunluq və açıqlıq'
+    },
     command: {
       back: 'Geri',
       close: 'Bağla',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'rəqəm sahəsi'
     },
     rating: {
-      rate: '{length} üzərindən {value} qiymət ver'
+      rate: '{length} üzərindən {value} qiymət ver',
+      rated: '{length} üzərindən {value} qiymətləndirilib'
     },
     resizable: {
       resize: 'Ölçünü dəyiş'

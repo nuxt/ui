@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Chuyển sang chế độ sáng',
       system: 'Hệ thống'
     },
+    colorPicker: {
+      alpha: 'Alpha',
+      blue: 'Xanh lam',
+      chromaLightness: 'Sắc độ và độ sáng',
+      hue: 'Sắc màu',
+      redGreen: 'Đỏ và xanh lục',
+      saturationBrightness: 'Độ bão hòa và độ chói',
+      saturationLightness: 'Độ bão hòa và độ sáng'
+    },
     command: {
       back: 'Quay lại',
       close: 'Đóng',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'trường số'
     },
     rating: {
-      rate: 'Đánh giá {value} trên {length}'
+      rate: 'Đánh giá {value} trên {length}',
+      rated: 'Được đánh giá {value} trên {length}'
     },
     resizable: {
       resize: 'Đổi kích thước'

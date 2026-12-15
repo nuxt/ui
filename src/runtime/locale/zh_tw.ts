@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: '切換到淺色模式',
       system: '系統'
     },
+    colorPicker: {
+      alpha: '透明度',
+      blue: '藍',
+      chromaLightness: '色度和亮度',
+      hue: '色相',
+      redGreen: '紅和綠',
+      saturationBrightness: '飽和度和明度',
+      saturationLightness: '飽和度和亮度'
+    },
     command: {
       back: '返回',
       close: '關閉',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: '數字輸入欄位'
     },
     rating: {
-      rate: '評分 {value} 分，滿分 {length} 分'
+      rate: '評分 {value} 分，滿分 {length} 分',
+      rated: '已評 {value} 分，滿分 {length} 分'
     },
     resizable: {
       resize: '調整大小'

@@ -73,6 +73,15 @@ export type Messages = {
     switchToLight: string
     system: string
   }
+  colorPicker: {
+    alpha: string
+    blue: string
+    chromaLightness: string
+    hue: string
+    redGreen: string
+    saturationBrightness: string
+    saturationLightness: string
+  }
   command: {
     back: string
     close: string
@@ -173,6 +182,7 @@ export type Messages = {
   }
   rating: {
     rate: string
+    rated: string
   }
   resizable: {
     resize: string

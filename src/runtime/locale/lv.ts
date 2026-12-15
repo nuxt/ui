@@ -79,6 +79,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Pārslēgt uz gaišo režīmu',
       system: 'Sistēmas'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Zils',
+      chromaLightness: 'Hroma un gaišums',
+      hue: 'Nokrāsa',
+      redGreen: 'Sarkans un zaļš',
+      saturationBrightness: 'Piesātinājums un spilgtums',
+      saturationLightness: 'Piesātinājums un gaišums'
+    },
     command: {
       back: 'Atpakaļ',
       close: 'Aizvērt',
@@ -168,7 +177,8 @@ export default defineLocale<Messages>({
       roledescription: 'skaitļu lauks'
     },
     rating: {
-      rate: 'Novērtēt ar {value} no {length}'
+      rate: 'Novērtēt ar {value} no {length}',
+      rated: 'Novērtēts ar {value} no {length}'
     },
     resizable: {
       resize: 'Mainīt izmēru'

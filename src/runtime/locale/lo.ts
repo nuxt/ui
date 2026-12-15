@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'ປ່ຽນເປັນໂຫມດແຈ້ງ',
       system: 'ລະບົບ'
     },
+    colorPicker: {
+      alpha: 'ອັລຟາ',
+      blue: 'ສີຟ້າ',
+      chromaLightness: 'ໂຄຣມາ ແລະ ຄວາມສະຫວ່າງ',
+      hue: 'ໂທນສີ',
+      redGreen: 'ສີແດງ ແລະ ສີຂຽວ',
+      saturationBrightness: 'ຄວາມອີ່ມຕົວ ແລະ ຄວາມແຈ້ງ',
+      saturationLightness: 'ຄວາມອີ່ມຕົວ ແລະ ຄວາມສະຫວ່າງ'
+    },
     command: {
       back: 'ກັບຄືນ',
       close: 'ປິດ',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'ຊ່ອງຕົວເລກ'
     },
     rating: {
-      rate: 'ໃຫ້ຄະແນນ {value} ຈາກ {length}'
+      rate: 'ໃຫ້ຄະແນນ {value} ຈາກ {length}',
+      rated: 'ໄດ້ຄະແນນ {value} ຈາກ {length}'
     },
     resizable: {
       resize: 'ປັບຂະໜາດ'

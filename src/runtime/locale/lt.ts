@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Perjungti į šviesų režimą',
       system: 'Sistema'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Mėlyna',
+      chromaLightness: 'Chroma ir šviesumas',
+      hue: 'Atspalvis',
+      redGreen: 'Raudona ir žalia',
+      saturationBrightness: 'Sodrumas ir ryškumas',
+      saturationLightness: 'Sodrumas ir šviesumas'
+    },
     command: {
       back: 'Atgal',
       close: 'Uždaryti',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'skaičių laukas'
     },
     rating: {
-      rate: 'Įvertinti {value} iš {length}'
+      rate: 'Įvertinti {value} iš {length}',
+      rated: 'Įvertinta {value} iš {length}'
     },
     resizable: {
       resize: 'Keisti dydį'

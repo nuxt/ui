@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Skipta yfir í ljósan ham',
       system: 'Kerfi'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blár',
+      chromaLightness: 'Króma og ljósleiki',
+      hue: 'Litblær',
+      redGreen: 'Rauður og grænn',
+      saturationBrightness: 'Litmettun og birtustig',
+      saturationLightness: 'Litmettun og ljósleiki'
+    },
     command: {
       back: 'Til baka',
       close: 'Loka',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'talnareitur'
     },
     rating: {
-      rate: 'Gefa einkunnina {value} af {length}'
+      rate: 'Gefa einkunnina {value} af {length}',
+      rated: 'Fékk einkunnina {value} af {length}'
     },
     resizable: {
       resize: 'Breyta stærð'

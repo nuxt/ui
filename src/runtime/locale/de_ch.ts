@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Zum hellen Modus wechseln',
       system: 'System'
     },
+    colorPicker: {
+      alpha: 'Alpha',
+      blue: 'Blau',
+      chromaLightness: 'Chroma und Helligkeit',
+      hue: 'Farbton',
+      redGreen: 'Rot und Grün',
+      saturationBrightness: 'Sättigung und Hellwert',
+      saturationLightness: 'Sättigung und Helligkeit'
+    },
     command: {
       back: 'Zurück',
       close: 'Schliessen',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'Zahlenfeld'
     },
     rating: {
-      rate: 'Mit {value} von {length} bewerten'
+      rate: 'Mit {value} von {length} bewerten',
+      rated: 'Mit {value} von {length} bewertet'
     },
     resizable: {
       resize: 'Grösse ändern'

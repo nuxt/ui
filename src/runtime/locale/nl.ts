@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Overschakelen naar lichte modus',
       system: 'Systeem'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blauw',
+      chromaLightness: 'Chroma en lichtheid',
+      hue: 'Tint',
+      redGreen: 'Rood en groen',
+      saturationBrightness: 'Verzadiging en helderheid',
+      saturationLightness: 'Verzadiging en lichtheid'
+    },
     command: {
       back: 'Terug',
       close: 'Sluiten',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'getalveld'
     },
     rating: {
-      rate: 'Beoordeel met {value} van {length}'
+      rate: 'Beoordeel met {value} van {length}',
+      rated: 'Beoordeeld met {value} van {length}'
     },
     resizable: {
       resize: 'Formaat wijzigen'

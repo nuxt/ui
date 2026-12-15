@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Canviar a mode clar',
       system: 'Sistema'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blau',
+      chromaLightness: 'Croma i lluminositat',
+      hue: 'To',
+      redGreen: 'Vermell i verd',
+      saturationBrightness: 'Saturació i brillantor',
+      saturationLightness: 'Saturació i lluminositat'
+    },
     command: {
       back: 'Enrere',
       close: 'Tancar',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'camp numèric'
     },
     rating: {
-      rate: 'Valorar {value} de {length}'
+      rate: 'Valorar {value} de {length}',
+      rated: 'Valorat amb {value} de {length}'
     },
     resizable: {
       resize: 'Canvia la mida'

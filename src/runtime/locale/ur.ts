@@ -85,6 +85,15 @@ export default defineLocale<Messages>({
       switchToLight: 'روشن موڈ میں تبدیل کریں',
       system: 'سسٹم'
     },
+    colorPicker: {
+      alpha: 'الفا',
+      blue: 'نیلا',
+      chromaLightness: 'کروما اور ہلکا پن',
+      hue: 'رنگت',
+      redGreen: 'سرخ اور سبز',
+      saturationBrightness: 'سیچوریشن اور چمک',
+      saturationLightness: 'سیچوریشن اور ہلکا پن'
+    },
     command: {
       back: 'واپس',
       close: 'بند کریں',
@@ -174,7 +183,8 @@ export default defineLocale<Messages>({
       roledescription: 'عددی فیلڈ'
     },
     rating: {
-      rate: '{length} میں سے {value} کی درجہ بندی کریں'
+      rate: '{length} میں سے {value} کی درجہ بندی کریں',
+      rated: '{length} میں سے {value} کی درجہ بندی'
     },
     resizable: {
       resize: 'سائز تبدیل کریں'

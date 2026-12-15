@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Cambiar a modo claro',
       system: 'Sistema'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Azul',
+      chromaLightness: 'Croma y luminosidad',
+      hue: 'Tono',
+      redGreen: 'Rojo y verde',
+      saturationBrightness: 'Saturación y brillo',
+      saturationLightness: 'Saturación y luminosidad'
+    },
     command: {
       back: 'Atrás',
       close: 'Cerrar',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'campo numérico'
     },
     rating: {
-      rate: 'Valorar {value} de {length}'
+      rate: 'Valorar {value} de {length}',
+      rated: 'Valorado con {value} de {length}'
     },
     resizable: {
       resize: 'Cambiar tamaño'

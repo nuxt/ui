@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Przełącz na tryb jasny',
       system: 'System'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Niebieski',
+      chromaLightness: 'Chroma i jasność',
+      hue: 'Odcień',
+      redGreen: 'Czerwony i zielony',
+      saturationBrightness: 'Nasycenie i jaskrawość',
+      saturationLightness: 'Nasycenie i jasność'
+    },
     command: {
       back: 'Wstecz',
       close: 'Zamknij',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'pole liczbowe'
     },
     rating: {
-      rate: 'Oceń na {value} z {length}'
+      rate: 'Oceń na {value} z {length}',
+      rated: 'Oceniono na {value} z {length}'
     },
     resizable: {
       resize: 'Zmień rozmiar'

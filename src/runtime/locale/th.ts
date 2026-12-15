@@ -79,6 +79,15 @@ export default defineLocale<Messages>({
       switchToLight: 'เปลี่ยนเป็นโหมดสว่าง',
       system: 'ระบบ'
     },
+    colorPicker: {
+      alpha: 'อัลฟา',
+      blue: 'สีน้ำเงิน',
+      chromaLightness: 'โครมาและความสว่าง',
+      hue: 'เฉดสี',
+      redGreen: 'สีแดงและสีเขียว',
+      saturationBrightness: 'ความอิ่มตัวและความสว่างจ้า',
+      saturationLightness: 'ความอิ่มตัวและความสว่าง'
+    },
     command: {
       back: 'ย้อนกลับ',
       close: 'ปิด',
@@ -168,7 +177,8 @@ export default defineLocale<Messages>({
       roledescription: 'ช่องตัวเลข'
     },
     rating: {
-      rate: 'ให้คะแนน {value} จาก {length}'
+      rate: 'ให้คะแนน {value} จาก {length}',
+      rated: 'ได้คะแนน {value} จาก {length}'
     },
     resizable: {
       resize: 'ปรับขนาด'

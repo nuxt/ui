@@ -85,6 +85,15 @@ export default defineLocale<Messages>({
       switchToLight: 'עבור למצב בהיר',
       system: 'מערכת'
     },
+    colorPicker: {
+      alpha: 'אלפא',
+      blue: 'כחול',
+      chromaLightness: 'כרומה ובהירות',
+      hue: 'גוון',
+      redGreen: 'אדום וירוק',
+      saturationBrightness: 'רוויה ועוצמת אור',
+      saturationLightness: 'רוויה ובהירות'
+    },
     command: {
       back: 'חזור',
       close: 'סגור',
@@ -174,7 +183,8 @@ export default defineLocale<Messages>({
       roledescription: 'שדה מספרי'
     },
     rating: {
-      rate: 'דירוג {value} מתוך {length}'
+      rate: 'דירוג {value} מתוך {length}',
+      rated: 'דורג {value} מתוך {length}'
     },
     resizable: {
       resize: 'שינוי גודל'

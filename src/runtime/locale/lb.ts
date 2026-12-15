@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Op den hellen Modus wiesselen',
       system: 'System'
     },
+    colorPicker: {
+      alpha: 'Alpha',
+      blue: 'Blo',
+      chromaLightness: 'Chroma an Hellegkeet',
+      hue: 'Faarftoun',
+      redGreen: 'Rout a Gréng',
+      saturationBrightness: 'Sättegung a Hellwäert',
+      saturationLightness: 'Sättegung an Hellegkeet'
+    },
     command: {
       back: 'Zréck',
       close: 'Zoumaachen',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'Zuelefeld'
     },
     rating: {
-      rate: '{value} vu {length} bewäerten'
+      rate: '{value} vu {length} bewäerten',
+      rated: 'Mat {value} vu {length} bewäert'
     },
     resizable: {
       resize: 'Gréisst änneren'

@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Prebaci na svijetli način rada',
       system: 'Sustav'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Plava',
+      chromaLightness: 'Kroma i svjetlina',
+      hue: 'Nijansa',
+      redGreen: 'Crvena i zelena',
+      saturationBrightness: 'Zasićenost i sjajnost',
+      saturationLightness: 'Zasićenost i svjetlina'
+    },
     command: {
       back: 'Natrag',
       close: 'Zatvori',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'brojčano polje'
     },
     rating: {
-      rate: 'Ocijeni {value} od {length}'
+      rate: 'Ocijeni {value} od {length}',
+      rated: 'Ocijenjeno s {value} od {length}'
     },
     resizable: {
       resize: 'Promijeni veličinu'

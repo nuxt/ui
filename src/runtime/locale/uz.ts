@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Yorugʻ rejimga oʻtish',
       system: 'Tizim'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Koʻk',
+      chromaLightness: 'Xroma va yorugʻlik',
+      hue: 'Tus',
+      redGreen: 'Qizil va yashil',
+      saturationBrightness: 'Toʻyinganlik va yorqinlik',
+      saturationLightness: 'Toʻyinganlik va yorugʻlik'
+    },
     command: {
       back: 'Orqaga',
       close: 'Yopish',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'raqamli maydon'
     },
     rating: {
-      rate: '{length} balldan {value} baho qoʻyish'
+      rate: '{length} balldan {value} baho qoʻyish',
+      rated: '{length} balldan {value} baho qoʻyilgan'
     },
     resizable: {
       resize: 'Oʻlchamini oʻzgartirish'

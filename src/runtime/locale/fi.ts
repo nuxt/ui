@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Vaihda vaaleaan tilaan',
       system: 'Järjestelmä'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Sininen',
+      chromaLightness: 'Kroma ja vaaleus',
+      hue: 'Sävy',
+      redGreen: 'Punainen ja vihreä',
+      saturationBrightness: 'Kylläisyys ja kirkkaus',
+      saturationLightness: 'Kylläisyys ja vaaleus'
+    },
     command: {
       back: 'Takaisin',
       close: 'Sulje',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'numerokenttä'
     },
     rating: {
-      rate: 'Anna arvosana {value}/{length}'
+      rate: 'Anna arvosana {value}/{length}',
+      rated: 'Arvosana {value}/{length}'
     },
     resizable: {
       resize: 'Muuta kokoa'

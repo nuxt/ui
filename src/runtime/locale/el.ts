@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Αλλαγή σε φωτεινή λειτουργία',
       system: 'Σύστημα'
     },
+    colorPicker: {
+      alpha: 'Άλφα',
+      blue: 'Μπλε',
+      chromaLightness: 'Χρώμα και φωτεινότητα',
+      hue: 'Απόχρωση',
+      redGreen: 'Κόκκινο και πράσινο',
+      saturationBrightness: 'Κορεσμός και λαμπρότητα',
+      saturationLightness: 'Κορεσμός και φωτεινότητα'
+    },
     command: {
       back: 'Πίσω',
       close: 'Κλείσιμο',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'αριθμητικό πεδίο'
     },
     rating: {
-      rate: 'Βαθμολόγηση {value} από {length}'
+      rate: 'Βαθμολόγηση {value} από {length}',
+      rated: 'Βαθμολογία {value} από {length}'
     },
     resizable: {
       resize: 'Αλλαγή μεγέθους'

@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Aldatu argira',
       system: 'Sistema'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Urdina',
+      chromaLightness: 'Kroma eta argitasuna',
+      hue: 'Ñabardura',
+      redGreen: 'Gorria eta berdea',
+      saturationBrightness: 'Saturazioa eta distira',
+      saturationLightness: 'Saturazioa eta argitasuna'
+    },
     command: {
       back: 'Atzera',
       close: 'Itxi',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'zenbaki-eremua'
     },
     rating: {
-      rate: 'Baloratu {length}(e)tik {value}'
+      rate: 'Baloratu {length}(e)tik {value}',
+      rated: '{length}(e)tik {value} baloratua'
     },
     resizable: {
       resize: 'Aldatu tamaina'

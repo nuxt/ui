@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Váltás világos módra',
       system: 'Rendszer'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Kék',
+      chromaLightness: 'Króma és világosság',
+      hue: 'Színárnyalat',
+      redGreen: 'Vörös és zöld',
+      saturationBrightness: 'Telítettség és fényerő',
+      saturationLightness: 'Telítettség és világosság'
+    },
     command: {
       back: 'Vissza',
       close: 'Bezárás',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'számmező'
     },
     rating: {
-      rate: 'Értékelés: {value} / {length}'
+      rate: 'Értékelés: {value} / {length}',
+      rated: 'Értékelve: {value} / {length}'
     },
     resizable: {
       resize: 'Átméretezés'

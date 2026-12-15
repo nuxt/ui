@@ -85,6 +85,15 @@ export default defineLocale<Messages>({
       switchToLight: 'يورۇق ھالەتكە ئالماشتۇرۇش',
       system: 'سىستېما'
     },
+    colorPicker: {
+      alpha: 'ئالفا',
+      blue: 'كۆك',
+      chromaLightness: 'خروما ۋە يورۇقلۇق',
+      hue: 'رەڭ تۈسى',
+      redGreen: 'قىزىل ۋە يېشىل',
+      saturationBrightness: 'تويۇنۇش ۋە پارلاقلىق',
+      saturationLightness: 'تويۇنۇش ۋە يورۇقلۇق'
+    },
     command: {
       back: 'قايتىش',
       close: 'تاقاش',
@@ -174,7 +183,8 @@ export default defineLocale<Messages>({
       roledescription: 'سان بۆلىكى'
     },
     rating: {
-      rate: '{value} نومۇر بېرىش، جەمئىي {length}'
+      rate: '{value} نومۇر بېرىش، جەمئىي {length}',
+      rated: '{value} نومۇر بېرىلگەن، جەمئىي {length}'
     },
     resizable: {
       resize: 'چوڭلۇقىنى ئۆزگەرتىش'

@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Ашық режимге ауысу',
       system: 'Жүйе'
     },
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Көк',
+      chromaLightness: 'Хрома және ашықтық',
+      hue: 'Реңк',
+      redGreen: 'Қызыл және жасыл',
+      saturationBrightness: 'Қанықтық және жарықтық',
+      saturationLightness: 'Қанықтық және ашықтық'
+    },
     command: {
       back: 'Артқа',
       close: 'Жабу',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'сандық өріс'
     },
     rating: {
-      rate: '{length} ішінен {value} деп бағалау'
+      rate: '{length} ішінен {value} деп бағалау',
+      rated: '{length} ішінен {value} деп бағаланған'
     },
     resizable: {
       resize: 'Өлшемін өзгерту'

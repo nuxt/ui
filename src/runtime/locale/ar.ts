@@ -85,6 +85,15 @@ export default defineLocale<Messages>({
       switchToLight: 'التبديل إلى الوضع الفاتح',
       system: 'النظام'
     },
+    colorPicker: {
+      alpha: 'ألفا',
+      blue: 'أزرق',
+      chromaLightness: 'الكروما والإضاءة',
+      hue: 'درجة اللون',
+      redGreen: 'أحمر وأخضر',
+      saturationBrightness: 'التشبع والسطوع',
+      saturationLightness: 'التشبع والإضاءة'
+    },
     command: {
       back: 'رجوع',
       close: 'إغلاق',
@@ -174,7 +183,8 @@ export default defineLocale<Messages>({
       roledescription: 'حقل رقمي'
     },
     rating: {
-      rate: 'تقييم {value} من {length}'
+      rate: 'تقييم {value} من {length}',
+      rated: 'مُقيَّم بـ {value} من {length}'
     },
     resizable: {
       resize: 'تغيير الحجم'

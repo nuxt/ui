@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Bytt til lys modus',
       system: 'System'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blå',
+      chromaLightness: 'Kroma og lyshet',
+      hue: 'Fargetone',
+      redGreen: 'Rød og grønn',
+      saturationBrightness: 'Metning og lysstyrke',
+      saturationLightness: 'Metning og lyshet'
+    },
     command: {
       back: 'Tilbake',
       close: 'Lukk',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'tallfelt'
     },
     rating: {
-      rate: 'Gi {value} av {length}'
+      rate: 'Gi {value} av {length}',
+      rated: 'Vurdert {value} av {length}'
     },
     resizable: {
       resize: 'Endre størrelse'

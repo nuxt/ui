@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'ნათელ რეჟიმზე გადასვლა',
       system: 'სისტემური'
     },
+    colorPicker: {
+      alpha: 'ალფა',
+      blue: 'ლურჯი',
+      chromaLightness: 'ქრომა და სიღია',
+      hue: 'ელფერი',
+      redGreen: 'წითელი და მწვანე',
+      saturationBrightness: 'გაჯერება და სიკაშკაშე',
+      saturationLightness: 'გაჯერება და სიღია'
+    },
     command: {
       back: 'უკან',
       close: 'დახურვა',
@@ -175,7 +184,8 @@ export default defineLocale<Messages>({
       roledescription: 'რიცხვითი ველი'
     },
     rating: {
-      rate: 'შეფასება {value} {length}-დან'
+      rate: 'შეფასება {value} {length}-დან',
+      rated: 'შეფასებულია {value} {length}-დან'
     },
     resizable: {
       resize: 'ზომის შეცვლა'

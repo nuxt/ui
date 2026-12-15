@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Жарык режимге өтүү',
       system: 'Система'
     },
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Көк',
+      chromaLightness: 'Хрома жана ачыктык',
+      hue: 'Түс өңү',
+      redGreen: 'Кызыл жана жашыл',
+      saturationBrightness: 'Каныктык жана жарыктык',
+      saturationLightness: 'Каныктык жана ачыктык'
+    },
     command: {
       back: 'Артка',
       close: 'Жабуу',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'сандык талаа'
     },
     rating: {
-      rate: '{length} ичинен {value} деп баалоо'
+      rate: '{length} ичинен {value} деп баалоо',
+      rated: '{length} ичинен {value} деп бааланган'
     },
     resizable: {
       resize: 'Өлчөмүн өзгөртүү'

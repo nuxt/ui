@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Byt till ljust läge',
       system: 'System'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blå',
+      chromaLightness: 'Kroma och ljushet',
+      hue: 'Nyans',
+      redGreen: 'Röd och grön',
+      saturationBrightness: 'Mättnad och ljusstyrka',
+      saturationLightness: 'Mättnad och ljushet'
+    },
     command: {
       back: 'Tillbaka',
       close: 'Stäng',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'sifferfält'
     },
     rating: {
-      rate: 'Betygsätt {value} av {length}'
+      rate: 'Betygsätt {value} av {length}',
+      rated: 'Betygsatt {value} av {length}'
     },
     resizable: {
       resize: 'Ändra storlek'

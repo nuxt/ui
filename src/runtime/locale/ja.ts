@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'ライトモードに切り替え',
       system: 'システム'
     },
+    colorPicker: {
+      alpha: 'アルファ',
+      blue: '青',
+      chromaLightness: 'クロマと輝度',
+      hue: '色相',
+      redGreen: '赤と緑',
+      saturationBrightness: '彩度と明度',
+      saturationLightness: '彩度と輝度'
+    },
     command: {
       back: '戻る',
       close: '閉じる',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: '数値フィールド'
     },
     rating: {
-      rate: '{length}段階中{value}で評価'
+      rate: '{length}段階中{value}で評価',
+      rated: '{length}段階中{value}の評価'
     },
     resizable: {
       resize: 'サイズを変更'

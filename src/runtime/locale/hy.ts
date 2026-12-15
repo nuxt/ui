@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Անցնել լուսավոր ռեժիմի',
       system: 'Համակարգային'
     },
+    colorPicker: {
+      alpha: 'Ալֆա',
+      blue: 'Կապույտ',
+      chromaLightness: 'Քրոմա և լուսավորություն',
+      hue: 'Երանգ',
+      redGreen: 'Կարմիր և կանաչ',
+      saturationBrightness: 'Հագեցվածություն և պայծառություն',
+      saturationLightness: 'Հագեցվածություն և լուսավորություն'
+    },
     command: {
       back: 'Հետ',
       close: 'Փակել',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'թվային դաշտ'
     },
     rating: {
-      rate: 'Գնահատել {value}՝ {length}-ից'
+      rate: 'Գնահատել {value}՝ {length}-ից',
+      rated: 'Գնահատված է {value}՝ {length}-ից'
     },
     resizable: {
       resize: 'Փոխել չափը'

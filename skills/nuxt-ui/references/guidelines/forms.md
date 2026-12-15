@@ -45,6 +45,8 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 - An empty value is `null`, not `undefined`: use `.nullable()` in the schema for optional selects
 - Use `reactive<Partial<Schema>>({})` for state — `Partial` allows empty initial values
 - `@submit` only fires when validation passes
+- A `<UButton type="reset">` puts each control back to its `default-value` and clears the errors, without validating. To reset from code, set the state back and call `form.clear()`
+- With `v-model`, a state value set back to `undefined` empties the control
 - For nested objects, use dot notation: `name="address.city"`
 
 ## UField props

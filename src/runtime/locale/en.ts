@@ -79,6 +79,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Switch to light mode',
       system: 'System'
     },
+    colorPicker: {
+      alpha: 'Alpha',
+      blue: 'Blue',
+      chromaLightness: 'Chroma and lightness',
+      hue: 'Hue',
+      redGreen: 'Red and green',
+      saturationBrightness: 'Saturation and brightness',
+      saturationLightness: 'Saturation and lightness'
+    },
     command: {
       back: 'Back',
       close: 'Close',
@@ -168,7 +177,8 @@ export default defineLocale<Messages>({
       roledescription: 'number field'
     },
     rating: {
-      rate: 'Rate {value} out of {length}'
+      rate: 'Rate {value} out of {length}',
+      rated: 'Rated {value} out of {length}'
     },
     resizable: {
       resize: 'Resize'

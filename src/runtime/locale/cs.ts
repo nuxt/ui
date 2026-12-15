@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Přepnout na světlý režim',
       system: 'Systémový'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Modrá',
+      chromaLightness: 'Chroma a světlost',
+      hue: 'Odstín',
+      redGreen: 'Červená a zelená',
+      saturationBrightness: 'Sytost a jas',
+      saturationLightness: 'Sytost a světlost'
+    },
     command: {
       back: 'Zpět',
       close: 'Zavřít',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'číselné pole'
     },
     rating: {
-      rate: 'Ohodnotit {value} z {length}'
+      rate: 'Ohodnotit {value} z {length}',
+      rated: 'Hodnoceno {value} z {length}'
     },
     resizable: {
       resize: 'Změnit velikost'

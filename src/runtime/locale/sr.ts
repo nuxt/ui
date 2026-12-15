@@ -79,6 +79,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Пребаци на светли режим',
       system: 'Систем'
     },
+    colorPicker: {
+      alpha: 'Алфа',
+      blue: 'Плава',
+      chromaLightness: 'Хрома и светлина',
+      hue: 'Нијанса',
+      redGreen: 'Црвена и зелена',
+      saturationBrightness: 'Засићеност и осветљеност',
+      saturationLightness: 'Засићеност и светлина'
+    },
     command: {
       back: 'Назад',
       close: 'Затвори',
@@ -168,7 +177,8 @@ export default defineLocale<Messages>({
       roledescription: 'нумеричко поље'
     },
     rating: {
-      rate: 'Оцени {value} од {length}'
+      rate: 'Оцени {value} од {length}',
+      rated: 'Оцењено са {value} од {length}'
     },
     resizable: {
       resize: 'Промени величину'

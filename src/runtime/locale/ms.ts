@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Tukar ke mod cerah',
       system: 'Sistem'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Biru',
+      chromaLightness: 'Kroma dan kecerahan',
+      hue: 'Rona',
+      redGreen: 'Merah dan hijau',
+      saturationBrightness: 'Ketepuan dan kecerahan',
+      saturationLightness: 'Ketepuan dan kecerahan cahaya'
+    },
     command: {
       back: 'Kembali',
       close: 'Tutup',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'medan nombor'
     },
     rating: {
-      rate: 'Beri nilai {value} daripada {length}'
+      rate: 'Beri nilai {value} daripada {length}',
+      rated: 'Dinilai {value} daripada {length}'
     },
     resizable: {
       resize: 'Ubah saiz'

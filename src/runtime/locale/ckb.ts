@@ -85,6 +85,15 @@ export default defineLocale<Messages>({
       switchToLight: 'گۆڕین بۆ دۆخی ڕووناک',
       system: 'سیستەم'
     },
+    colorPicker: {
+      alpha: 'ئەلفا',
+      blue: 'شین',
+      chromaLightness: 'کرۆما و ڕووناکی',
+      hue: 'ڕەنگ',
+      redGreen: 'سوور و سەوز',
+      saturationBrightness: 'تێری و درەوشانەوە',
+      saturationLightness: 'تێری و ڕووناکی'
+    },
     command: {
       back: 'گەڕانەوە',
       close: 'داخستن',
@@ -174,7 +183,8 @@ export default defineLocale<Messages>({
       roledescription: 'خانەی ژمارە'
     },
     rating: {
-      rate: 'هەڵسەنگاندن بە {value} لە {length}'
+      rate: 'هەڵسەنگاندن بە {value} لە {length}',
+      rated: 'هەڵسەنگێنراوە بە {value} لە {length}'
     },
     resizable: {
       resize: 'گۆڕینی قەبارە'

@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Lülitu heledasse režiimi',
       system: 'Süsteem'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Sinine',
+      chromaLightness: 'Kroma ja heledus',
+      hue: 'Toon',
+      redGreen: 'Punane ja roheline',
+      saturationBrightness: 'Küllastus ja eredus',
+      saturationLightness: 'Küllastus ja heledus'
+    },
     command: {
       back: 'Tagasi',
       close: 'Sulge',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'numbriväli'
     },
     rating: {
-      rate: 'Hinnang {value} {length}-st'
+      rate: 'Hinnang {value} {length}-st',
+      rated: 'Hinnatud {value} {length}-st'
     },
     resizable: {
       resize: 'Muuda suurust'

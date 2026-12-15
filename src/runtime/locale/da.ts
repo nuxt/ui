@@ -84,6 +84,15 @@ export default defineLocale<Messages>({
       switchToLight: 'Skift til lys tilstand',
       system: 'System'
     },
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blå',
+      chromaLightness: 'Kroma og lyshed',
+      hue: 'Farvetone',
+      redGreen: 'Rød og grøn',
+      saturationBrightness: 'Mætning og lysstyrke',
+      saturationLightness: 'Mætning og lyshed'
+    },
     command: {
       back: 'Tilbage',
       close: 'Luk',
@@ -173,7 +182,8 @@ export default defineLocale<Messages>({
       roledescription: 'talfelt'
     },
     rating: {
-      rate: 'Bedøm {value} ud af {length}'
+      rate: 'Bedøm {value} ud af {length}',
+      rated: 'Bedømt {value} ud af {length}'
     },
     resizable: {
       resize: 'Tilpas størrelse'
