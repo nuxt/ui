@@ -172,6 +172,13 @@ describe('CheckboxGroup', () => {
       expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['a', 'b']])
     })
 
+    test('takes indeterminateIcon while mixed', async () => {
+      const wrapper = mount(CheckboxGroup, {
+        props: { items: ['a', 'b'], modelValue: ['a'], selectAll: true, indeterminateIcon: 'i-lucide-trash' }
+      })
+      expect((wrapper.findAllComponents({ name: 'Icon' }) as any[])[0].props('name')).toBe('i-lucide-trash')
+    })
+
     test('submits nothing itself', async () => {
       const wrapper = mount({
         components: { CheckboxGroup },

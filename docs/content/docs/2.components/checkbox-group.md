@@ -333,7 +333,7 @@ props:
 
 ### Select All
 
-Use the `select-all` prop to render a first checkbox that checks or unchecks every enabled item. It shows mixed while some are checked, and submits nothing itself. Pass an object to set its `label` and `description`.
+Use the `select-all` prop to render a first checkbox that checks or unchecks every enabled item. It shows mixed while some are checked, with the `indeterminate-icon` like a [Checkbox](/docs/components/checkbox#indeterminate-icon), and submits nothing itself. Pass an object to set its `label` and `description`.
 
 ::component-code
 ---

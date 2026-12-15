@@ -46,7 +46,7 @@ export interface CheckboxGroupSelectAll {
   class?: any
 }
 
-export interface CheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupItem> extends Omit<CheckboxGroupOptions, 'value' | 'defaultValue' | 'onValueChange' | 'allValues'>, Pick<CheckboxProps, 'color' | 'highlight' | 'indicator' | 'icon'> {
+export interface CheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupItem> extends Omit<CheckboxGroupOptions, 'value' | 'defaultValue' | 'onValueChange' | 'allValues'>, Pick<CheckboxProps, 'color' | 'highlight' | 'indicator' | 'icon' | 'indeterminateIcon'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -263,7 +263,7 @@ defineExpose({
         <div data-slot="checkbox-group-container" :class="checkboxUi.container({ class: [ui.container(), props.ui?.container] })">
           <Checkbox parent>
             <CheckboxIndicator v-if="props.indicator !== 'hidden'" v-slot="{ state }">
-              <UIcon :name="state.indeterminate ? appConfig.ui.icons.minus : (props.icon || appConfig.ui.icons.check)" data-slot="checkbox-group-icon" :class="checkboxUi.icon({ class: [ui.icon(), props.ui?.icon] })" />
+              <UIcon :name="state.indeterminate ? (props.indeterminateIcon || appConfig.ui.icons.minus) : (props.icon || appConfig.ui.icons.check)" data-slot="checkbox-group-icon" :class="checkboxUi.icon({ class: [ui.icon(), props.ui?.icon] })" />
             </CheckboxIndicator>
           </Checkbox>
         </div>
