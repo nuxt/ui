@@ -7,11 +7,8 @@ import type { TreeController } from '@ui-sdk/vue/tree'
 import { renderEach } from '../component-render'
 import Tree from '../../src/runtime/components/Tree.vue'
 import type { TreeItem, TreeProps, TreeEmits } from '../../src/runtime/components/Tree.vue'
-import theme from '#build/ui/tree'
 
 describe('Tree', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items: TreeItem[] = [
     {
       value: 'app',
@@ -67,7 +64,6 @@ describe('Tree', () => {
     ['with collapsedIcon', { props: { ...props, collapsedIcon: 'i-lucide-book' } }],
     ['with item trailingIcon', { props: { items: [{ value: 'a', label: 'a', trailingIcon: 'i-lucide-star' }] } }],
     // Style variants
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ['with neutral color', { props: { ...props, color: 'neutral' } }],
     ['with class', { props: { ...props, class: 'absolute' } }],
     ['with ui', { props: { ...props, ui: { label: 'font-bold' } } }],

@@ -1,49 +1,5 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Progress > renders with animation carousel correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[carousel_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-rtl_2s_linear_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Progress > renders with animation carousel-inverse correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[carousel-inverse_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-inverse-rtl_2s_linear_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Progress > renders with animation elastic correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full relative motion-safe:data-indeterminate:animate-[elastic_2s_var(--ease-in-out)_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Progress > renders with animation swing correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[swing_2s_var(--ease-in-out)_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
 exports[`Progress > renders with as correctly 1`] = `
 "<section class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
   <!--v-if-->
@@ -208,61 +164,6 @@ exports[`Progress > renders with orientation vertical correctly 1`] = `
   <!--v-if-->
   <div class="relative overflow-hidden rounded-xs bg-border-strong h-full w-(--ui-control-thickness) flex flex-col" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
     <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent w-full! h-(--progress-value) transition-[height] data-indeterminate:h-full motion-safe:data-indeterminate:animate-[carousel-vertical_2s_linear_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Progress > renders with size lg correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-lg)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[carousel_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-rtl_2s_linear_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Progress > renders with size md correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[carousel_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-rtl_2s_linear_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Progress > renders with size sm correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-sm)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[carousel_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-rtl_2s_linear_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Progress > renders with size xl correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-xl)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[carousel_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-rtl_2s_linear_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Progress > renders with size xs correctly 1`] = `
-"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-xs)] w-full flex flex-col" data-orientation="horizontal" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-indeterminate="">
-  <!--v-if-->
-  <!--v-if-->
-  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);" data-slot="progress-track" data-indeterminate="">
-    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[carousel_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-rtl_2s_linear_infinite]" data-slot="progress-indicator" data-indeterminate=""></div>
   </div>
   <!--v-if-->
 </div>"

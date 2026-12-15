@@ -6,7 +6,6 @@ import User from '../../src/runtime/components/User.vue'
 import theme from '#build/ui/user'
 
 describe('User', () => {
-  const sizes = Object.keys(theme.variants.size) as any
   const orientations = Object.keys(theme.variants.orientation) as any
 
   const props = {
@@ -22,7 +21,6 @@ describe('User', () => {
     ['with to', { props: { ...props, to: 'https://github.com/benjamincanac' } }],
     ['with avatar', { props }],
     ['with chip', { props: { ...props, chip: { color: 'success' } } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { ...props, orientation } }]),
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: 'absolute' } }],

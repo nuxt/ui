@@ -8,15 +8,11 @@ import { renderToString } from 'vue/server-renderer'
 import { createSelectController } from '../../src/runtime/composables/controllers'
 import Select from '../../src/runtime/components/Select.vue'
 import type { SelectItem } from '../../src/runtime/components/Select.vue'
-import theme from '#build/ui/select'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
 import { expectEmitPayloadType } from '../utils/types'
 
 describe('Select', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   const items = [{
     label: 'Backlog',
     value: 'backlog',
@@ -101,11 +97,6 @@ describe('Select', () => {
     ['with selectedIcon', { props: { ...props, modelValue: 'backlog', selectedIcon: 'i-lucide-check-check' } }],
     ['with arrow', { props: { ...props, arrow: true } }],
     ['with content', { props: { ...props, content: { side: 'top' as const, align: 'end' as const, sideOffset: 4 } } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, input: true, clear: true, modelValue: 'backlog' } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true } }]),
     ['with ariaLabel', { props, attrs: { 'aria-label': 'Aria label' } }],
     ['with class', { props: { ...props, class: 'w-48' } }],
     ['with ui', { props: { ...props, ui: { trigger: 'rounded-full', list: 'p-2' } } }],

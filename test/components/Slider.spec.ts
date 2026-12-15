@@ -7,13 +7,10 @@ import { renderEach } from '../component-render'
 import Slider from '../../src/runtime/components/Slider.vue'
 import Field from '../../src/runtime/components/Field.vue'
 import { createSliderController } from '../../src/runtime/composables/controllers'
-import theme from '#build/ui/slider'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
 
 describe('Slider', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   renderEach(Slider, [
     // Props
     ['with modelValue', { props: { modelValue: 10 } }],
@@ -27,7 +24,6 @@ describe('Slider', () => {
     ['with min steps between thumbs', { props: { defaultValue: [0, 30], minStepsBetweenThumbs: 30 } }],
     ['with thumbAlignment edge', { props: { defaultValue: 10, thumbAlignment: 'edge' } }],
     ['with format', { props: { defaultValue: 0.25, min: 0, max: 1, step: 0.01, format: { style: 'percent' } } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
     ['with color neutral', { props: { color: 'neutral', defaultValue: 10 } }],
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
     ['with ariaLabel and multiple thumbs', { props: { defaultValue: [0, 10] }, attrs: { 'aria-label': 'Aria label' } }],

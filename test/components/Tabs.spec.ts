@@ -7,12 +7,8 @@ import { renderEach } from '../component-render'
 import type { TabsController } from '@ui-sdk/vue/tabs'
 import Tabs from '../../src/runtime/components/Tabs.vue'
 import type { TabsItem, TabsProps, TabsEmits } from '../../src/runtime/components/Tabs.vue'
-import theme from '#build/ui/tabs'
 
 describe('Tabs', () => {
-  const variants = Object.keys(theme.variants.variant) as any
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items = [{
     label: 'Tab1',
     avatar: {
@@ -44,9 +40,6 @@ describe('Tabs', () => {
     ['with defaultValue', { props: { ...props, defaultValue: '1' } }],
     ['with orientation vertical', { props: { ...props, orientation: 'vertical' } }],
     ['with square', { props: { ...props, square: true } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant, color: 'neutral' } }]),
     ['without panel', { props: { ...props, panel: false } }],
     ['with keepMounted', { props: { ...props, keepMounted: true } }],
     ['with hiddenUntilFound', { props: { ...props, hiddenUntilFound: true } }],

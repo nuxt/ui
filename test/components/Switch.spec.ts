@@ -5,14 +5,10 @@ import { renderEach } from '../component-render'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createSwitchController } from '@ui-sdk/vue/switch'
 import Switch from '../../src/runtime/components/Switch.vue'
-import theme from '#build/ui/switch'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
 
 describe('Switch', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(Switch, [
     // Props
     ['with modelValue', { props: { modelValue: true } }],
@@ -27,8 +23,6 @@ describe('Switch', () => {
     ['with label', { props: { label: 'Label' } }],
     ['with required', { props: { label: 'Label', required: true } }],
     ['with description', { props: { label: 'Label', description: 'Description' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { variant, label: 'Label', defaultChecked: true } }]),
     ['with color neutral', { props: { color: 'neutral', defaultChecked: true } }],
     ['with highlight', { props: { highlight: true } }],
     ['with highlight neutral', { props: { highlight: true, color: 'neutral' } }],

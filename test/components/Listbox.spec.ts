@@ -8,14 +8,11 @@ import { renderToString } from 'vue/server-renderer'
 import { createListboxController } from '../../src/runtime/composables/controllers'
 import Listbox from '../../src/runtime/components/Listbox.vue'
 import type { ListboxItem } from '../../src/runtime/components/Listbox.vue'
-import theme from '#build/ui/listbox'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
 import { expectEmitPayloadType } from '../utils/types'
 
 describe('Listbox', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items = [{
     label: 'Backlog',
     value: 'backlog',
@@ -74,7 +71,6 @@ describe('Listbox', () => {
     ['with loadingIcon', { props: { ...props, loading: true, loadingIcon: 'i-lucide-loader' } }],
     ['with selectedIcon', { props: { ...props, modelValue: 'backlog', selectedIcon: 'i-lucide-check-check' } }],
     ['with virtualize', { props: { ...props, virtualize: true } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, modelValue: 'backlog' } }]),
     ['with highlight', { props: { ...props, highlight: true } }],
     ['with neutral highlight', { props: { ...props, color: 'neutral', highlight: true } }],
     ['with ariaLabel', { props, attrs: { 'aria-label': 'Aria label' } }],

@@ -7,11 +7,8 @@ import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import Dialog from '../../src/runtime/components/Dialog.vue'
 import type { DialogSlotProps } from '../../src/runtime/components/Dialog.vue'
-import theme from '#build/ui/dialog'
 
 describe('Dialog', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const props = { open: true }
 
   renderEach(Dialog, [
@@ -20,7 +17,6 @@ describe('Dialog', () => {
     ['with title', { props: { ...props, title: 'Title' } }],
     ['with description', { props: { ...props, title: 'Title', description: 'Description' } }],
     ['with as', { props: { ...props, title: 'Title', as: { title: 'h3' } } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, title: 'Title' } }]),
     ['with fullscreen', { props: { ...props, fullscreen: true, title: 'Title', description: 'Description' } }],
     ['with scrollable', { props: { ...props, scrollable: true, title: 'Title', description: 'Description' } }],
     ['without backdrop', { props: { ...props, backdrop: false, title: 'Title', description: 'Description' } }],

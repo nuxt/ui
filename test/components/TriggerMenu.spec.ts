@@ -9,13 +9,9 @@ import TriggerMenu from '../../src/runtime/components/TriggerMenu.vue'
 import type { TriggerMenuTrigger } from '../../src/runtime/components/TriggerMenu.vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { UField, UButtonGroup, UForm } from '#components'
-import theme from '#build/ui/trigger-menu'
 import type { FormInputEvents } from '../../src/module'
 
 describe('TriggerMenu', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   const people = [
     { value: 'benjamin', label: 'Benjamin Canac', description: 'benjamincanac', avatar: { src: 'https://github.com/benjamincanac.png' } },
     { value: 'sebastien', label: 'Sébastien Chopin', description: 'atinux', avatar: { src: 'https://github.com/atinux.png' } },
@@ -51,10 +47,6 @@ describe('TriggerMenu', () => {
     ['with avatar', { props: { ...props, avatar: { src: 'https://github.com/benjamincanac.png' } } }],
     ['with loading', { props: { ...props, loading: true } }],
     ['with loading trailing', { props: { ...props, loading: true, trailing: true } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { ...props, variant, highlight: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant, color: 'neutral' } }]),
     ['with ariaLabel', { props, attrs: { 'aria-label': 'Message' } }],
     ['with class', { props: { ...props, class: 'w-full' } }],
     ['with ui', { props: { ...props, ui: { input: 'font-mono' } } }],

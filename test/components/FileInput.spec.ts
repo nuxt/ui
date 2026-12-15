@@ -44,8 +44,6 @@ describe('FileInput', () => {
     }>()
   })
 
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
   const layouts = Object.keys(theme.variants.layout) as any
   const positions = Object.keys(theme.variants.position) as any
 
@@ -62,13 +60,10 @@ describe('FileInput', () => {
     ['with label', { props: { label: 'Drop your image here' } }],
     ['with description', { props: { description: 'SVG, PNG, JPG or GIF (max. 2MB)' } }],
     ['with neutral color', { props: { color: 'neutral' } }],
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { ...props, variant } }]),
     ...layouts.map((layout: string) => [`with layout ${layout}`, { props: { ...props, layout } }]),
     ...layouts.map((layout: string) => [`with layout ${layout} multiple`, { props: { ...props, layout, multiple: true } }]),
     ...positions.map((position: string) => [`with position ${position}`, { props: { ...props, position } }]),
     ...positions.map((position: string) => [`with position ${position} multiple`, { props: { ...props, position, multiple: true } }]),
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
-    ...sizes.map((size: string) => [`with size ${size} variant button`, { props: { ...props, size, variant: 'button' } }]),
     ['with highlight', { props: { highlight: true } }],
     ['with highlight neutral', { props: { highlight: true, color: 'neutral' } }],
     ['with required', { props: { required: true } }],

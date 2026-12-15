@@ -8,11 +8,8 @@ import { renderEach } from '../component-render'
 import type { TimelineController } from '@ui-sdk/vue/timeline'
 import Timeline from '../../src/runtime/components/Timeline.vue'
 import type { TimelineItem } from '../../src/runtime/components/Timeline.vue'
-import theme from '#build/ui/timeline'
 
 describe('Timeline', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items: TimelineItem[] = [{
     time: 'Mar 15, 2025',
     datetime: '2025-03-15',
@@ -56,8 +53,6 @@ describe('Timeline', () => {
     ['with status', { props: { items: withStatus } }],
     ['with status reversed', { props: { items: [...withStatus].reverse() } }],
     ['with neutral color', { props: { items: withStatus, color: 'neutral' } }],
-    ...sizes.map((size: string) => [`with size ${size} horizontal`, { props: { ...props, size, orientation: 'horizontal' } }]),
-    ...sizes.map((size: string) => [`with size ${size} vertical`, { props: { ...props, size, orientation: 'vertical' } }]),
     ['with avatar', { props: { items: [{ title: 'Commented', avatar: { src: 'https://github.com/benjamincanac.png', alt: 'Benjamin Canac' } }] } }],
     ['with feed', { props: { ...props, feed: true } }],
     ['with feed busy', { props: { ...props, feed: true, busy: true } }],

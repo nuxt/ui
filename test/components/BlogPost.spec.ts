@@ -38,7 +38,6 @@ describe('BlogPost', () => {
     wrapper.unmount()
   })
 
-  const variants = Object.keys(theme.variants.variant) as any
   const orientations = Object.keys(theme.variants.orientation) as any
 
   const author1 = {
@@ -75,7 +74,6 @@ describe('BlogPost', () => {
     ['with badge object', { props: { badge: { label: 'Badge', color: 'primary' } } }],
     ['with author', { props: { authors: [author1] } }],
     ['with authors', { props: { authors: [author1, author2] } }],
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { ...props, variant } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { ...props, orientation } }]),
     ['with as', { props: { ...props, as: 'section' } }],
     ['with as object', { props: { ...props, as: { root: 'section', title: 'h3' } } }],

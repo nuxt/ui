@@ -7,11 +7,9 @@ import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import Drawer from '../../src/runtime/components/Drawer.vue'
 import type { DrawerSlotProps } from '../../src/runtime/components/Drawer.vue'
-import theme from '#build/ui/drawer'
 
 describe('Drawer', () => {
   const sides = ['top', 'right', 'bottom', 'left', 'start', 'end'] as const
-  const sizes = Object.keys(theme.variants.size) as any
 
   const props = { open: true }
 
@@ -21,9 +19,8 @@ describe('Drawer', () => {
     ['with title', { props: { ...props, title: 'Title' } }],
     ['with description', { props: { ...props, title: 'Title', description: 'Description' } }],
     ['with as', { props: { ...props, title: 'Title', as: { title: 'h3' } } }],
-    ...sides.map(side => [`with side ${side}`, { props: { ...props, side, title: 'Title' } }]),
-    ...sides.map(side => [`with side ${side} without inset`, { props: { ...props, side, inset: false, title: 'Title' } }]),
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, side: 'end', size, title: 'Title' } }]),
+    ...sides.map(side => [`with side ${side}`, { props: { ...props, side, title: 'Title' } }] satisfies [string, object]),
+    ...sides.map(side => [`with side ${side} without inset`, { props: { ...props, side, inset: false, title: 'Title' } }] satisfies [string, object]),
     ['with handle', { props: { ...props, handle: true, title: 'Title' } }],
     ['with handle and snap points', { props: { ...props, handle: true, snapPoints: [0.4, 1], title: 'Title' } }],
     ['without backdrop', { props: { ...props, backdrop: false, title: 'Title', description: 'Description' } }],

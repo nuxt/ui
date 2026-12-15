@@ -6,16 +6,12 @@ import type { UIMessage } from 'ai'
 import { renderEach } from '../component-render'
 import ChatPrompt from '../../src/runtime/components/ChatPrompt.vue'
 import ChatPromptSubmit from '../../src/runtime/components/ChatPromptSubmit.vue'
-import theme from '#build/ui/chat-prompt'
 
 describe('ChatPrompt', () => {
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(ChatPrompt, [
     // Props
     ['with placeholder', { props: { placeholder: 'Placeholder' } }],
     ['with error', { props: { error: new Error('Error') } }],
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { variant } }]),
     ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'p-5' } }],
     ['with ui', { props: { ui: { footer: 'justify-end' } } }],

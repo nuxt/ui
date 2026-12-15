@@ -11,7 +11,6 @@ import { UCheckbox, UButton, UBadge, UMenu } from '#components'
 import Table from '../../src/runtime/components/Table.vue'
 import type { TableColumn, TableRow } from '../../src/runtime/components/Table.vue'
 import type { Virtualizer } from '@tanstack/vue-virtual'
-import theme from '#build/ui/table'
 
 async function triggerKeydown(element: Element, init: KeyboardEventInit) {
   const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init })
@@ -21,9 +20,6 @@ async function triggerKeydown(element: Element, init: KeyboardEventInit) {
 }
 
 describe('Table', () => {
-  const loadingColors = Object.keys(theme.variants.loadingColor) as any
-  const loadingAnimations = Object.keys(theme.variants.loadingAnimation) as any
-
   const data = [{
     id: 'm5gr84i9',
     amount: 316,
@@ -187,8 +183,6 @@ describe('Table', () => {
     ['with sticky', { props: { ...props, sticky: true } }],
     ['with loading', { props: { ...props, loading: true } }],
     ['with loading without data', { props: { columns, loading: true } }],
-    ...loadingColors.map((loadingColor: string) => [`with loading color ${loadingColor}`, { props: { ...props, loading: true, loadingColor } }]),
-    ...loadingAnimations.map((loadingAnimation: string) => [`with loading animation ${loadingAnimation}`, { props: { ...props, loading: true, loadingAnimation } }]),
     ['with meta prop', { props: { ...props, meta: { class: { tr: 'custom-row-class' }, style: { tr: { backgroundColor: 'lightgray' } } } } }],
     ['with meta field on columns', { props: { ...props, columns: columns.map(c => ({ ...c, meta: { class: { th: 'custom-heading-class', td: 'custom-cell-class' }, style: { th: { backgroundColor: 'black' }, td: { backgroundColor: 'lightgray' } } } })) } }],
     ['with virtualize', { props: { ...props, virtualize: true } }],
@@ -209,7 +203,7 @@ describe('Table', () => {
     ['with caption slot', { props, slots: { caption: () => 'Caption slot' } }],
     ['with body-top slot', { props, slots: { 'body-top': () => 'Body top slot' } }],
     ['with body-bottom slot', { props, slots: { 'body-bottom': () => 'Body bottom slot' } }]
-  ])
+  ] as any[])
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Table, {

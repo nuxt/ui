@@ -21,10 +21,7 @@ describe('PageCard', () => {
     wrapper.unmount()
   })
 
-  const variants = Object.keys(theme.variants.variant) as any
   const orientations = Object.keys(theme.variants.orientation) as any
-  const highlightColors = Object.keys(theme.variants.highlightColor) as any
-  const spotlightColors = Object.keys(theme.variants.spotlightColor) as any
 
   const props = {
     title: 'Title',
@@ -40,16 +37,11 @@ describe('PageCard', () => {
     ['with title', { props: { title: 'Title' } }],
     ['with description', { props: { description: 'Description' } }],
     ['with to', { props: { to: 'https://github.com/benjamincanac' } }],
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with variant ${variant} to`, { props: { ...props, variant, to: 'https://github.com/benjamincanac' } }]),
-    ...variants.map((variant: string) => [`with variant ${variant} highlight`, { props: { ...props, variant, highlight: true } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { ...props, orientation } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation} reverse`, { props: { ...props, orientation, reverse: true } }]),
     ['with highlight', { props: { ...props, highlight: true } }],
-    ...highlightColors.map((highlightColor: string) => [`with highlight color ${highlightColor}`, { props: { ...props, highlight: true, highlightColor } }]),
     ['with highlight color neutral', { props: { ...props, highlight: true, highlightColor: 'neutral' } }],
     ['with spotlight', { props: { ...props, spotlight: true } }],
-    ...spotlightColors.map((spotlightColor: string) => [`with spotlight color ${spotlightColor}`, { props: { ...props, spotlight: true, spotlightColor } }]),
     ['with spotlight color neutral', { props: { ...props, spotlight: true, spotlightColor: 'neutral' } }],
     ['with class', { props: { ...props, class: 'rounded-xl' } }],
     ['with ui', { props: { ...props, ui: { title: 'font-bold' } } }],

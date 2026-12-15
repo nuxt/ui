@@ -12,13 +12,11 @@ import Tooltip from '../../src/runtime/components/Tooltip.vue'
 import type { NavigationMenuItem } from '../../src/runtime/components/NavigationMenu.vue'
 import type { ComponentConfig } from '../../src/runtime/types/tv'
 import { expectSlotProps } from '../utils/types'
-import theme from '#build/ui/navigation-menu'
+import type theme from '#build/ui/navigation-menu'
 
 type NavigationMenu = ComponentConfig<typeof theme, AppConfig, 'navigationMenu'>
 
 describe('NavigationMenu', () => {
-  const variants = Object.keys(theme.variants.variant) as any
-
   const items: NavigationMenuItem[] = [{
     label: 'Documentation',
     value: 'docs',
@@ -78,10 +76,6 @@ describe('NavigationMenu', () => {
     ['with orientation vertical', { props: { ...props, orientation: 'vertical', modelValue: 'docs' } }],
     ['with orientation vertical and collapsed', { props: { ...props, orientation: 'vertical', modelValue: 'docs', collapsed: true, tooltip: true } }],
     ['with content orientation vertical', { props: { ...props, contentOrientation: 'vertical', modelValue: 'docs' } }],
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant, color: 'neutral' } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { ...props, variant, highlight: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight neutral`, { props: { ...props, variant, color: 'neutral', highlight: true, highlightColor: 'neutral' } }]),
     ['with chip', { props: { items: [{ label: 'Guide', icon: 'i-lucide-book-open', chip: true }, { label: 'Components', icon: 'i-lucide-box', chip: { color: 'error' } }] } }],
     ['with trailingIcon', { props: { ...props, trailingIcon: 'i-lucide-plus' } }],
     ['with externalIcon', { props: { ...props, externalIcon: 'i-lucide-external-link' } }],

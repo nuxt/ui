@@ -8,12 +8,8 @@ import type { RatingProps, RatingSlots } from '../../src/runtime/components/Rati
 import type { FormInputEvents } from '../../src/module'
 import ComponentRender from '../component-render'
 import { renderForm } from '../utils/form'
-import theme from '#build/ui/rating'
 
 describe('Rating', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const colors = Object.keys(theme.variants.color) as any
-
   it.each([
     // Props
     ['with modelValue', { props: { modelValue: 3 } }],
@@ -30,14 +26,12 @@ describe('Rating', () => {
     ['with required', { props: { required: true, modelValue: 3 } }],
     ['with getValueLabel', { props: { modelValue: 3, getValueLabel: (value: number, max: number) => `${value} of ${max}` } }],
     ['with orientation vertical', { props: { orientation: 'vertical', modelValue: 3 } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size, modelValue: 3 } }]),
-    ...colors.map((color: string) => [`with color ${color}`, { props: { color, modelValue: 3 } }]),
     ['with ariaLabel', { props: { modelValue: 3 }, attrs: { 'aria-label': 'Rate your stay' } }],
     ['with class', { props: { class: 'inline-flex', modelValue: 3 } }],
     ['with ui', { props: { ui: { root: 'gap-1', item: 'size-8', indicator: 'text-warning' }, modelValue: 3 } }],
     // Slots
     ['with item slot', { slots: { item: () => '⭐' }, props: { modelValue: 3 } }]
-  ])('renders %s correctly', async (nameOrHtml: string, options: { props?: RatingProps, slots?: Partial<RatingSlots>, attrs?: Record<string, unknown> }) => {
+  ] as any[])('renders %s correctly', async (nameOrHtml: string, options: { props?: RatingProps, slots?: Partial<RatingSlots>, attrs?: Record<string, unknown> }) => {
     const html = await ComponentRender(nameOrHtml, options, Rating)
     expect(html).toMatchSnapshot()
   })

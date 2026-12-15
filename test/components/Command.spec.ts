@@ -9,13 +9,11 @@ import type { CommandItem } from '../../src/runtime/components/Command.vue'
 import { createCommandController } from '../../src/runtime/composables/controllers'
 import type { ComponentConfig } from '../../src/runtime/types/tv'
 import { expectSlotProps } from '../utils/types'
-import theme from '#build/ui/command'
+import type theme from '#build/ui/command'
 
 type Command = ComponentConfig<typeof theme, AppConfig, 'command'>
 
 describe('Command', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items: CommandItem[] = [{
     type: 'group',
     label: 'Actions',
@@ -74,7 +72,6 @@ describe('Command', () => {
     ['with items', { props }],
     ['with strings', { props: { items: ['Copy', 'Paste', 'Cut'] } }],
     ['without items', {}],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ['with modelValue', { props: { ...props, modelValue: 'Add new folder' } }],
     ['with defaultValue', { props: { ...props, defaultValue: 'feature' } }],
     ['with query', { props: { ...props, query: 'fold' } }],

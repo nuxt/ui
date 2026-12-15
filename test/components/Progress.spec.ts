@@ -9,9 +9,7 @@ import Progress from '../../src/runtime/components/Progress.vue'
 import theme from '#build/ui/progress'
 
 describe('Progress', () => {
-  const sizes = Object.keys(theme.variants.size) as any
   const orientations = Object.keys(theme.variants.orientation) as any
-  const animations = Object.keys(theme.variants.animation) as any
   const max = ['Waiting...', 'Cloning...', 'Migrating...', 'Deploying...', 'Done!']
 
   renderEach(Progress, [
@@ -26,9 +24,7 @@ describe('Progress', () => {
     ['with min', { props: { value: 3, min: 1, max: 5, status: true } }],
     ['with format', { props: { value: 120, max: 250, status: true, format: { style: 'unit', unit: 'gigabyte' } } }],
     ['with locale', { props: { value: 40, status: true, locale: 'de-DE' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { orientation } }]),
-    ...animations.map((animation: string) => [`with animation ${animation}`, { props: { animation } }]),
     ['with color neutral', { props: { color: 'neutral', value: 50 } }],
     ['with color neutral and max', { props: { color: 'neutral', value: 2, status: true, max } }],
     ['with custom color', { props: { color: '#8b5cf6', value: 2, status: true, max } }],

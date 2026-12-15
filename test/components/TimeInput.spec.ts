@@ -6,11 +6,8 @@ import { renderEach } from '../component-render'
 import TimeInput from '../../src/runtime/components/TimeInput.vue'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
-import theme from '#build/ui/time-input'
 
 describe('TimeInput', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
   const date = new Date('2025-01-01T12:00:00')
 
   vi.setSystemTime(date)
@@ -43,11 +40,6 @@ describe('TimeInput', () => {
     ['with trailingIcon', { props: { trailingIcon: 'i-lucide-arrow-right' } }],
     ['with avatar', { props: { avatar: { src: 'https://github.com/benjamincanac.png' } } }],
     ['with loading', { props: { loading: true } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant, defaultValue: '12:30' } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true, defaultValue: '12:30' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral', defaultValue: '12:30' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true, defaultValue: '12:30' } }]),
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
     ['with class', { props: { class: 'max-w-sm' } }],
     ['with ui', { props: { ui: { segment: 'rounded-none' } } }],

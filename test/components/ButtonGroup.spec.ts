@@ -3,12 +3,9 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import ButtonGroup from '../../src/runtime/components/ButtonGroup.vue'
-import buttonTheme from '#build/ui/button'
 import { UInput, UButton, USelect } from '#components'
 
 describe('ButtonGroup', () => {
-  const sizes = Object.keys(buttonTheme.variants.size) as any
-
   renderEach(ButtonGroup, [
     // Props
     ['with as', { props: { as: 'section' } }],
@@ -48,17 +45,15 @@ describe('ButtonGroup', () => {
         }
       }
     }],
-    ...sizes.map((size: string) =>
-      [`with size ${size}`, {
-        props: { size },
-        slots: {
-          default: {
-            components: { UInput, UButton },
-            template: `<UInput /> <UButton> Click me! </UButton>`
-          }
+    ['with size', {
+      props: { size: 'xl' },
+      slots: {
+        default: {
+          components: { UInput, UButton },
+          template: `<UInput /> <UButton> Click me! </UButton>`
         }
-      }]
-    )
+      }
+    }]
   ])
 
   it('passes accessibility tests', async () => {

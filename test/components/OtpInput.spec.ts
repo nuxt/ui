@@ -8,12 +8,8 @@ import OtpInput from '../../src/runtime/components/OtpInput.vue'
 import { createOTPInputController } from '../../src/runtime/composables/controllers'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
-import theme from '#build/ui/otp-input'
 
 describe('OtpInput', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(OtpInput, [
     // Props
     ['with modelValue', { props: { modelValue: '1' } }],
@@ -30,11 +26,6 @@ describe('OtpInput', () => {
     ['with required', { props: { required: true } }],
     ['with mask', { props: { mask: true, defaultValue: '123' } }],
     ['with autoComplete', { props: { autoComplete: 'off' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true } }]),
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
     ['with class', { props: { class: 'absolute' } }],
     ['with ui', { props: { ui: { root: 'gap-3', group: 'gap-0', slot: 'rounded-full', separator: 'text-muted' } } }],

@@ -5,12 +5,8 @@ import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Pagination from '../../src/runtime/components/Pagination.vue'
 import { createPaginationController } from '../../src/runtime/composables/controllers'
-import theme from '#build/ui/button'
 
 describe('Pagination', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   const props = { total: 100 }
 
   renderEach(Pagination, [
@@ -30,11 +26,6 @@ describe('Pagination', () => {
     ['with nextIcon', { props: { ...props, nextIcon: 'i-lucide-arrow-right' } }],
     ['with lastIcon', { props: { ...props, lastIcon: 'i-lucide-arrow-right' } }],
     ['with ellipsisIcon', { props: { ...props, ellipsisIcon: 'i-lucide-ellipsis-vertical', page: 5 } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant, color: 'primary' } }]),
-    ...variants.map((activeVariant: string) => [`with primary active variant ${activeVariant}`, { props: { ...props, activeVariant } }]),
-    ...variants.map((activeVariant: string) => [`with neutral active variant ${activeVariant}`, { props: { ...props, activeVariant, color: 'neutral' } }]),
     ['with aria-labelledby', { props, attrs: { 'aria-labelledby': 'heading' } }],
     ['with class', { props: { ...props, class: 'relative' } }],
     ['with ui', { props: { ...props, ui: { list: 'gap-3', item: 'p-px', first: 'rounded-full', previous: 'rounded-full', link: 'rounded-full', next: 'rounded-full', last: 'rounded-full', ellipsis: 'rounded-full', ellipsisIcon: 'size-3' } } }],

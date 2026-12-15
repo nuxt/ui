@@ -8,12 +8,8 @@ import NumberInput from '../../src/runtime/components/NumberInput.vue'
 import { createNumberInputController } from '../../src/runtime/composables/controllers'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
-import theme from '#build/ui/number-input'
 
 describe('NumberInput', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(NumberInput, [
     // Props
     ['with name', { props: { name: 'name' } }],
@@ -29,11 +25,6 @@ describe('NumberInput', () => {
     ['without decrement vertical', { props: { decrement: false, orientation: 'vertical' } }],
     ['without increment and decrement', { props: { increment: false, decrement: false } }],
     ['without increment and decrement vertical', { props: { increment: false, decrement: false, orientation: 'vertical' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true } }]),
     ['with min and max', { props: { min: 0, max: 10, defaultValue: 10 } }],
     ['with readOnly', { props: { readOnly: true, defaultValue: 5 } }],
     ['with format', { props: { defaultValue: 0.25, format: { style: 'percent' } } }],

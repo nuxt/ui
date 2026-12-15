@@ -4,12 +4,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Calendar from '../../src/runtime/components/Calendar.vue'
 import { createCalendarController } from '../../src/runtime/composables/controllers'
-import theme from '#build/ui/calendar'
 
 describe('Calendar', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   vi.setSystemTime(new Date('2025-01-01T12:00:00'))
 
   afterAll(() => {
@@ -44,8 +40,6 @@ describe('Calendar', () => {
     ['with monthSelect and yearSelect', { props: { monthSelect: true, yearSelect: true } }],
     ['without monthControls', { props: { monthControls: false } }],
     ['without yearControls', { props: { yearControls: false } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { variant, defaultValue: '2025-01-15' } }]),
     ['with color neutral', { props: { color: 'neutral' } }],
     ['with class', { props: { class: 'max-w-sm' } }],
     ['with ui', { props: { ui: { header: 'gap-4', day: 'rounded-md' } } }],

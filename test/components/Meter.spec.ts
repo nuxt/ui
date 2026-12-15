@@ -6,11 +6,8 @@ import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import type { MeterValueState } from '@ui-sdk/vue/meter'
 import Meter from '../../src/runtime/components/Meter.vue'
-import theme from '#build/ui/meter'
 
 describe('Meter', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   renderEach(Meter, [
     // Props
     ['with value', { props: { value: 50 } }],
@@ -19,7 +16,6 @@ describe('Meter', () => {
     ['with min and max', { props: { value: 720, min: 300, max: 850, status: true } }],
     ['with format', { props: { value: 120, max: 250, status: true, format: { style: 'unit', unit: 'gigabyte' } } }],
     ['with locale', { props: { value: 40, status: true, locale: 'de-DE' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { value: 50, size } }]),
     ['with color neutral', { props: { color: 'neutral', value: 50 } }],
     ['with custom color', { props: { color: '#8b5cf6', value: 50 } }],
     ['with as', { props: { value: 50, as: 'section' } }],

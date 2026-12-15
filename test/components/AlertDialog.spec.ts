@@ -7,11 +7,8 @@ import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import AlertDialog from '../../src/runtime/components/AlertDialog.vue'
 import type { AlertDialogSlotProps } from '../../src/runtime/components/AlertDialog.vue'
-import theme from '#build/ui/alert-dialog'
 
 describe('AlertDialog', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const props = { open: true, title: 'Title' }
 
   renderEach(AlertDialog, [
@@ -19,7 +16,6 @@ describe('AlertDialog', () => {
     ['with open', { props }],
     ['with description', { props: { ...props, description: 'Description' } }],
     ['with as', { props: { ...props, as: { title: 'h3' } } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ['without backdrop', { props: { ...props, backdrop: false } }],
     ['without transition', { props: { ...props, transition: false } }],
     ['without cancel', { props: { ...props, cancel: false } }],

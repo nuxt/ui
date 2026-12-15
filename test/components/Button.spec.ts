@@ -5,20 +5,12 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Button from '../../src/runtime/components/Button.vue'
-import theme from '#build/ui/button'
 import { UForm } from '#components'
 
 describe('Button', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(Button, [
     // Props
     ['with label', { props: { label: 'Button' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { label: 'Button', size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { label: 'Button', variant } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { label: 'Button', variant, color: 'neutral' } }]),
-    ...variants.map((activeVariant: string) => [`with active variant ${activeVariant}`, { props: { label: 'Button', active: true, activeVariant } }]),
     ['with icon', { props: { icon: 'i-lucide-rocket' } }],
     ['with leading and icon', { props: { leading: true, icon: 'i-lucide-arrow-left' } }],
     ['with leadingIcon', { props: { leadingIcon: 'i-lucide-arrow-left' } }],

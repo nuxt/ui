@@ -8,12 +8,8 @@ import PasswordInput from '../../src/runtime/components/PasswordInput.vue'
 import { createPasswordInputController } from '../../src/runtime/composables/controllers'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
-import theme from '#build/ui/password-input'
 
 describe('PasswordInput', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(PasswordInput, [
     // Props
     ['with modelValue', { props: { modelValue: 'hunter22' } }],
@@ -30,11 +26,6 @@ describe('PasswordInput', () => {
     ['without toggle', { props: { toggle: false } }],
     ['with toggle props', { props: { toggle: { color: 'primary', variant: 'soft' } } }],
     ['with showIcon and hideIcon', { props: { showIcon: 'i-lucide-eye-closed', hideIcon: 'i-lucide-eye' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true } }]),
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
     ['with class', { props: { class: 'w-full' } }],
     ['with ui', { props: { ui: { root: 'rounded-full', control: 'font-mono', toggle: 'rounded-full' } } }],

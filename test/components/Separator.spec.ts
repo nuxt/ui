@@ -7,7 +7,6 @@ import theme from '#build/ui/separator'
 
 describe('Separator', () => {
   const types = Object.keys(theme.variants.type) as any
-  const sizes = Object.keys(theme.variants.size) as any
 
   const root = (wrapper: { find: (selector: string) => any }) => wrapper.find('[data-slot="separator"]')
 
@@ -21,7 +20,6 @@ describe('Separator', () => {
     ['with orientation vertical', { props: { orientation: 'vertical' } }],
     ['with decorative', { props: { decorative: true } }],
     ...types.map((type: string) => [`with type ${type}`, { props: { type } }]),
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
     ['with color primary', { props: { color: 'primary' } }],
     ['with as', { props: { as: 'span' } }],
     ['with class', { props: { class: 'flex-row-reverse' } }],

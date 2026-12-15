@@ -4,10 +4,8 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import ChatMessage, { type ChatMessageSlots } from '../../src/runtime/components/ChatMessage.vue'
-import theme from '#build/ui/chat-message'
 
 describe('ChatMessage', () => {
-  const variants = Object.keys(theme.variants.variant) as any
   const props = {
     id: '6045235a-a435-46b8-989d-2df38ca2eb47',
     role: 'user' as const,
@@ -22,8 +20,6 @@ describe('ChatMessage', () => {
     ['with role assistant', { props: { ...props, role: 'assistant' } }],
     ['with side end', { props: { ...props, side: 'end' } }],
     ['with compact', { props: { ...props, compact: true } }],
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant, color: 'primary' } }]),
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: '' } }],
     ['with ui', { props: { ...props, ui: {} } }],

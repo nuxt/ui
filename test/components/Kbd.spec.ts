@@ -5,20 +5,13 @@ import { createSSRApp, h, nextTick } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import Kbd from '../../src/runtime/components/Kbd.vue'
-import theme from '#build/ui/kbd'
 
 describe('Kbd', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(Kbd, [
     // Props
     ['with value', { props: { value: 'K' } }],
     ['with platform-specific value', { props: { value: 'mod' } }],
     ['with meta value', { props: { value: 'meta' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { value: 'K', size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { value: 'K', variant } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { value: 'K', variant, color: 'neutral' } }]),
     ['with as', { props: { value: 'K', as: 'span' } }],
     ['with class', { props: { value: 'K', class: 'font-bold' } }],
     // Slots

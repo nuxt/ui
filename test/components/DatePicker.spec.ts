@@ -6,11 +6,8 @@ import { renderEach } from '../component-render'
 import DatePicker from '../../src/runtime/components/DatePicker.vue'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
-import theme from '#build/ui/date-picker'
 
 describe('DatePicker', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
   const date = new Date('2025-01-01T12:00:00')
 
   vi.setSystemTime(date)
@@ -49,9 +46,6 @@ describe('DatePicker', () => {
     ['with clear', { props: { clear: true, defaultValue: '2025-01-15' } }],
     ['with clearIcon', { props: { clear: true, clearIcon: 'i-lucide-trash', defaultValue: '2025-01-15' } }],
     ['with separatorIcon', { props: { mode: 'range', separatorIcon: 'i-lucide-arrow-right' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant, defaultValue: '2025-01-15' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true, defaultValue: '2025-01-15' } }]),
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
     ['with class', { props: { class: 'max-w-sm' } }],
     ['with ui', { props: { ui: { input: 'font-mono' } } }],

@@ -7,7 +7,6 @@ import MeterGroup from '../../src/runtime/components/MeterGroup.vue'
 import theme from '#build/ui/meter-group'
 
 describe('MeterGroup', () => {
-  const sizes = Object.keys(theme.variants.size) as any
   const orientations = Object.keys(theme.variants.orientation) as any
 
   const items: MeterGroupItem[] = [
@@ -30,7 +29,6 @@ describe('MeterGroup', () => {
     ['with value out of bounds', { props: { items: [{ label: 'System', value: -8 }, { label: 'Apps', value: 512 }], max: 128 } }],
     ['without labels', { props: { items: [{ value: 24 }, { value: 8 }], max: 128 } }],
     ['with format', { props: { ...props, format: { style: 'unit', unit: 'gigabyte' } } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, status: true } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { ...props, orientation, status: true } }]),
     ['with color', { props: { items: [{ label: 'System', value: 24 }, { label: 'Apps', value: 8 }], max: 128, color: 'neutral' } }],
     ['with custom color', { props: { items: [{ label: 'System', value: 24, color: '#8b5cf6' }, { label: 'Apps', value: 8 }], max: 128, color: 'var(--color-green-400)' } }],

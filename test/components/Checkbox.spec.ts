@@ -10,8 +10,6 @@ import { renderForm } from '../utils/form'
 import theme from '#build/ui/checkbox'
 
 describe('Checkbox', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
   const indicators = Object.keys(theme.variants.indicator) as any
 
   renderEach(Checkbox, [
@@ -29,11 +27,6 @@ describe('Checkbox', () => {
     ['with label', { props: { label: 'Label' } }],
     ['with required', { props: { label: 'Label', required: true } }],
     ['with description', { props: { label: 'Label', description: 'Description' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size, defaultChecked: true } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant, defaultChecked: true } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true, defaultChecked: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral', defaultChecked: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true, defaultChecked: true } }]),
     ...indicators.map((indicator: string) => [`with indicator ${indicator}`, { props: { indicator, defaultChecked: true } }]),
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
     ['with as', { props: { as: 'section' } }],

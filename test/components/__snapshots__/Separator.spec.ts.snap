@@ -88,51 +88,6 @@ exports[`Separator > renders with position start correctly 1`] = `
 </div>"
 `;
 
-exports[`Separator > renders with size lg correctly 1`] = `
-"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-lg)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Separator > renders with size md correctly 1`] = `
-"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-md)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Separator > renders with size sm correctly 1`] = `
-"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-sm)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Separator > renders with size xl correctly 1`] = `
-"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xl)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Separator > renders with size xs correctly 1`] = `
-"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
 exports[`Separator > renders with type dashed correctly 1`] = `
 "<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->

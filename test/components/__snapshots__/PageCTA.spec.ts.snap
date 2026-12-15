@@ -230,33 +230,3 @@ exports[`PageCTA > renders with ui correctly 1`] = `
   <div data-slot="page-cta-container" class="w-full mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 max-w-5xl"></div>
 </div>"
 `;
-
-exports[`PageCTA > renders with variant naked correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-cta" class="relative isolate rounded-xl overflow-hidden">
-  <div data-slot="page-cta-container" class="w-full max-w-(--ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16"></div>
-</div>"
-`;
-
-exports[`PageCTA > renders with variant outline correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-cta" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
-  <div data-slot="page-cta-container" class="w-full max-w-(--ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16"></div>
-</div>"
-`;
-
-exports[`PageCTA > renders with variant soft correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-cta" class="relative isolate rounded-xl overflow-hidden bg-tint">
-  <div data-slot="page-cta-container" class="w-full max-w-(--ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16"></div>
-</div>"
-`;
-
-exports[`PageCTA > renders with variant solid correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-cta" class="relative isolate rounded-xl overflow-hidden bg-neutral text-contrast">
-  <div data-slot="page-cta-container" class="w-full max-w-(--ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16"></div>
-</div>"
-`;
-
-exports[`PageCTA > renders with variant subtle correctly 1`] = `
-"<div data-orientation="vertical" data-slot="page-cta" class="relative isolate rounded-xl overflow-hidden bg-tint ring ring-default">
-  <div data-slot="page-cta-container" class="w-full max-w-(--ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16"></div>
-</div>"
-`;

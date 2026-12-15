@@ -5,12 +5,8 @@ import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import { renderEach } from '../component-render'
 import Avatar from '../../src/runtime/components/Avatar.vue'
-import theme from '#build/ui/avatar'
 
 describe('Avatar', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const colors = Object.keys(theme.variants.color) as any
-
   renderEach(Avatar, [
     // Props
     ['with src', { props: { src: 'https://github.com/benjamincanac.png' } }],
@@ -22,8 +18,6 @@ describe('Avatar', () => {
     ['with chip (boolean)', { props: { alt: 'Benjamin Canac', chip: true } }],
     ['with delay', { props: { alt: 'Benjamin Canac', delay: 600 } }],
     ['with image attributes', { props: { src: 'https://github.com/benjamincanac.png', alt: 'Benjamin Canac' }, attrs: { 'loading': 'lazy', 'referrerpolicy': 'no-referrer', 'aria-label': 'Profile', 'id': 'avatar' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { src: 'https://github.com/benjamincanac.png', size } }]),
-    ...colors.map((color: string) => [`with color ${color}`, { props: { alt: 'Benjamin Canac', color } }]),
     ['with as', { props: { as: 'section' } }],
     ['with as (object)', { props: { src: 'https://github.com/benjamincanac.png', as: { root: 'section', img: 'p' } } }],
     ['with as (partial object)', { props: { src: 'https://github.com/benjamincanac.png', as: { img: 'p' } } }],

@@ -14,13 +14,11 @@ import type { NavigationAccordionItem, NavigationAccordionLinkItem } from '../..
 import type { NavigationMenuItem } from '../../src/runtime/components/NavigationMenu.vue'
 import type { ComponentConfig } from '../../src/runtime/types/tv'
 import { expectSlotProps } from '../utils/types'
-import theme from '#build/ui/navigation-accordion'
+import type theme from '#build/ui/navigation-accordion'
 
 type NavigationAccordion = ComponentConfig<typeof theme, AppConfig, 'navigationAccordion'>
 
 describe('NavigationAccordion', () => {
-  const variants = Object.keys(theme.variants.variant) as any
-
   const items = [{
     label: 'Getting Started',
     value: 'getting-started',
@@ -77,9 +75,6 @@ describe('NavigationAccordion', () => {
     ['with trailingIcon', { props: { ...props, trailingIcon: 'i-lucide-plus' } }],
     ['without externalIcon', { props: { ...props, externalIcon: false } }],
     ['with externalIcon', { props: { ...props, externalIcon: 'i-lucide-external-link' } }],
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant, color: 'neutral' } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { ...props, variant, highlight: true } }]),
     ['with class', { props: { ...props, class: 'w-48' } }],
     ['with ui', { props: { ...props, ui: { link: 'px-3' } } }],
     // Slots

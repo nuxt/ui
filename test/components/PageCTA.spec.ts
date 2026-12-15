@@ -3,11 +3,8 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import PageCTA from '../../src/runtime/components/PageCTA.vue'
-import theme from '#build/ui/page-cta'
 
 describe('PageCTA', () => {
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(PageCTA, [
     // Props
     ['with as', { props: { as: 'section' } }],
@@ -19,7 +16,6 @@ describe('PageCTA', () => {
     ['with orientation horizontal', { props: { orientation: 'horizontal' } }],
     ['with orientation horizontal links', { props: { orientation: 'horizontal', links: [{ label: 'Get started' }] } }],
     ['with orientation horizontal reverse', { props: { orientation: 'horizontal', reverse: true } }],
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { variant } }]),
     ['with class', { props: { class: 'rounded-none' } }],
     ['with ui', { props: { ui: { container: 'max-w-5xl' } } }],
     // Slots

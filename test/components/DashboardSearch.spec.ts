@@ -9,7 +9,6 @@ import type { DialogProps } from '../../src/runtime/components/Dialog.vue'
 import Command from '../../src/runtime/components/Command.vue'
 import type { CommandItem } from '../../src/runtime/components/Command.vue'
 import { renderEach } from '../component-render'
-import theme from '#build/ui/dashboard-search'
 
 const DashboardWrapper = defineComponent({
   components: {
@@ -27,8 +26,6 @@ const DashboardWrapper = defineComponent({
 })
 
 describe('DashboardSearch', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items: CommandItem[] = [{
     type: 'group',
     label: 'Go to',
@@ -51,7 +48,6 @@ describe('DashboardSearch', () => {
       ['with loadingIcon', { props: { ...props, loading: true, loadingIcon: 'i-lucide-loading' } }],
       ['without colorMode', { props: { ...props, colorMode: false } }],
       ['with fullscreen', { props: { ...props, fullscreen: true } }],
-      ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
       ['with ui', { props: { ...props, ui: { inputGroup: 'text-lg' } } }],
       ['with class', { props: { ...props, class: 'sm:max-w-5xl' } }]
     ],

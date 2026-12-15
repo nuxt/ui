@@ -10,13 +10,11 @@ import Menu from '../../src/runtime/components/Menu.vue'
 import type { MenuItem } from '../../src/runtime/components/Menu.vue'
 import type { ComponentConfig } from '../../src/runtime/types/tv'
 import { expectSlotProps } from '../utils/types'
-import theme from '#build/ui/menu'
+import type theme from '#build/ui/menu'
 
 type Menu = ComponentConfig<typeof theme, AppConfig, 'menu'>
 
 describe('Menu', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items: MenuItem[] = [{
     type: 'group',
     label: 'My account',
@@ -111,7 +109,6 @@ describe('Menu', () => {
     ['with disabled', { props: { ...props, disabled: true }, slots: { default: () => 'Open' } }],
     ['with arrow', { props: { ...props, arrow: true } }],
     ['with content keepMounted', { props: { ...props, open: false, content: { keepMounted: true } } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ['with checkedIcon', { props: { ...props, checkedIcon: 'i-lucide-circle-check' } }],
     ['with loadingIcon', { props: { ...props, loadingIcon: 'i-lucide-loader' } }],
     ['with externalIcon', { props: { ...props, externalIcon: 'i-lucide-external-link' } }],

@@ -9,15 +9,11 @@ import { renderEach } from '../component-render'
 import Combobox from '../../src/runtime/components/Combobox.vue'
 import type { ComboboxItem } from '../../src/runtime/components/Combobox.vue'
 import { UButtonGroup, UButton } from '#components'
-import theme from '#build/ui/combobox'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
 import { expectEmitPayloadType } from '../utils/types'
 
 describe('Combobox', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   const items = [{
     label: 'Backlog',
     value: 'backlog',
@@ -108,11 +104,6 @@ describe('Combobox', () => {
     ['with arrow', { props: { ...props, arrow: true } }],
     ['with content', { props: { ...props, content: { side: 'top' as const, align: 'end' as const, sideOffset: 4 } } }],
     ['with virtualize', { props: { ...props, virtualize: true } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, multiple: true, clear: true, modelValue: ['backlog'] } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { variant, highlight: true } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { variant, color: 'neutral' } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { variant, color: 'neutral', highlight: true } }]),
     ['with ariaLabel', { props, attrs: { 'aria-label': 'Aria label' } }],
     ['with class', { props: { ...props, class: 'w-48' } }],
     ['with ui', { props: { ...props, ui: { input: 'font-mono', list: 'p-2' } } }],

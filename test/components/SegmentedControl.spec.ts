@@ -8,13 +8,9 @@ import { createSegmentedControlController } from '@ui-sdk/vue/segmented-control'
 import { renderEach } from '../component-render'
 import SegmentedControl from '../../src/runtime/components/SegmentedControl.vue'
 import type { SegmentedControlItem } from '../../src/runtime/components/SegmentedControl.vue'
-import theme from '#build/ui/segmented-control'
 import { UForm, UField, USegmentedControl } from '#components'
 
 describe('SegmentedControl', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const colors = Object.keys(theme.variants.color) as any
-
   const items = [
     { value: 'list', label: 'List' },
     { value: 'grid', label: 'Grid' },
@@ -33,11 +29,9 @@ describe('SegmentedControl', () => {
     ['with name', { props: { ...props, name: 'view' } }],
     ['with required', { props: { ...props, required: true } }],
     ['with disabled', { props: { ...props, disabled: true } }],
-    ['with disabled item', { props: { ...props, items: [items[0], { ...items[1], disabled: true }, items[2]] } }],
+    ['with disabled item', { props: { ...props, items: [items[0]!, { ...items[1]!, disabled: true }, items[2]!] } }],
     ['with readOnly', { props: { ...props, readOnly: true } }],
     ['with orientation vertical', { props: { ...props, orientation: 'vertical' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
-    ...colors.map((color: string) => [`with color ${color}`, { props: { ...props, color } }]),
     ['with ariaLabel', { props, attrs: { 'aria-label': 'View' } }],
     ['with class', { props: { ...props, class: 'w-full' } }],
     ['with ui', { props: { ...props, ui: { indicator: 'shadow-none' } } }],

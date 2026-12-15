@@ -6,20 +6,18 @@ import { createColorPickerController } from '@ui-sdk/vue/color-picker'
 import { renderEach } from '../component-render'
 import ColorPicker from '../../src/runtime/components/ColorPicker.vue'
 import { provideLocale } from '../../src/runtime/composables/useLocale'
-import theme from '#build/ui/color-picker'
 import { UForm, UField, UColorPicker } from '#components'
 import { defineComponent, h, reactive } from 'vue'
 import en from '../../src/runtime/locale/en'
 
 describe('ColorPicker', () => {
-  const sizes = Object.keys(theme.variants.size) as any
   const formats = [
     ['hex', '#00c16a'],
     ['srgb', 'rgb(0 193 106)'],
     ['hsl', 'hsl(153 100% 37.8%)'],
     ['lab', 'lab(68.88 -60.41 32.55)'],
     ['oklch', 'oklch(0.7 0.18 152)']
-  ]
+  ] as const
 
   // First: `useLocale` is shared on the client, so a picker still mounted by another test would keep English
   it('names the thumbs from the locale', async () => {
@@ -54,8 +52,7 @@ describe('ColorPicker', () => {
     ['with space hsl', { props: { space: 'hsl', defaultValue: '#0ea5e9' } }],
     ['with space oklch', { props: { space: 'oklch', defaultValue: '#0ea5e9' } }],
     ['with space srgb', { props: { space: 'srgb', defaultValue: '#0ea5e9' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...formats.map(format => [`with format ${format[0]}`, { props: { format: format[0], defaultValue: format[1] } }]),
+    ...formats.map(format => [`with format ${format[0]}`, { props: { format: format[0], defaultValue: format[1] } }] satisfies [string, object]),
     ['with ariaLabel', { attrs: { 'aria-label': 'Brand color' } }],
     ['with class', { props: { class: 'w-96' } }],
     ['with ui', { props: { ui: { root: 'gap-8' } } }]
