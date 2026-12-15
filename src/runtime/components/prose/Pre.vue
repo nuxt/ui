@@ -61,8 +61,9 @@ const baseRef = useTemplateRef('baseRef')
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.pre || {}) })())
 
-// Only the options that style the button, `copy` can be bound from markdown
-const copyKeys = ['color', 'variant', 'size', 'icon', 'square', 'class', 'ui']
+// Only the props that customize the button: `copy` can be bound from markdown, so links,
+// objects spread further down and anything that would fall through as an attribute stay out
+const copyKeys = ['label', 'color', 'activeColor', 'variant', 'activeVariant', 'size', 'square', 'block', 'icon', 'leading', 'leadingIcon', 'trailing', 'trailingIcon', 'loading', 'loadingIcon', 'disabled', 'active', 'class', 'ui']
 const copyProps = computed(() => props.copy && typeof props.copy === 'object' ? Object.fromEntries(Object.entries(props.copy).filter(([key]) => copyKeys.includes(key))) : {})
 
 function copyCode() {

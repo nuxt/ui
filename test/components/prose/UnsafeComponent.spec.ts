@@ -144,11 +144,13 @@ describe('script links from markdown', () => {
 
 // `copy` is spread on the copy button, and markdown can bind it to any object
 describe('Pre `copy` from markdown', () => {
-  it('only passes the options that style the button', async () => {
-    const wrapper = await mountSuspended(Pre, { props: { copy: { 'color': 'primary', 'variant': 'solid', 'innerHTML': '<b>1337</b>', 'onclick': 'alert(1)', '^onclick': ['alert(1)'], 'avatar': { src: 'a.png', onerror: 'alert(1)' } } as any }, slots: { default: () => 'b' } })
+  it('only passes the props that customize the button', async () => {
+    const wrapper = await mountSuspended(Pre, { props: { copy: { 'color': 'primary', 'variant': 'solid', 'label': 'Copy', 'disabled': true, 'innerHTML': '<b>1337</b>', 'onclick': 'alert(1)', '^onclick': ['alert(1)'], 'avatar': { src: 'a.png', onerror: 'alert(1)' } } as any }, slots: { default: () => 'b' } })
     const button = wrapper.find('button[aria-label]')
 
     expect(button.classes()).toContain('bg-primary')
+    expect(button.text()).toBe('Copy')
+    expect(button.attributes('disabled')).toBeDefined()
     expect(button.attributes('onclick')).toBeUndefined()
     expect(wrapper.html()).not.toMatch(/1337|a\.png/)
   })
