@@ -398,7 +398,15 @@ name: 'pagination-parts-example'
 | `PaginationEllipsis`{lang="ts-type"} | A `span`, hidden from screen readers. |
 
 ::note
-The module also exports `unstyled`, the same parts without a class, and `paginationRange()`, the range the parts render, as a pure function.
+The module also exports `unstyled`, the same parts without a class.
+::
+
+`paginationRange({ page, pageCount, siblings, boundaries })` is the range the parts render, as a pure function. Import it from `@nuxt/ui/pagination` to build a range that isn't a list of pages, like a strip of slide dots that keeps the same length.
+
+::component-example
+---
+name: 'pagination-range-example'
+---
 ::
 
 ## API
