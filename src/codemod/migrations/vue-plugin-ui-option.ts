@@ -1,7 +1,7 @@
 import type { Context } from '../ast'
 import { opaqueMembers, record, report } from '../ast'
 import type { Migration } from '..'
-import { insertBefore, moduleOptions, objectOption, propertyNode, remaining, removeProperty, sourceAt } from '../config'
+import { carryOut, insertBefore, moduleOptions, objectOption, propertyNode, remaining, removeProperty, sourceAt } from '../config'
 
 const SECTION = 'vue-plugin-ui-option'
 
@@ -30,7 +30,7 @@ function run(ctx: Context) {
         }
         insertBefore(ctx, options, ui.property, [`icons: ${sourceAt(ctx, property.value, '')}`])
       } else {
-        ctx.carry.push({ section: SECTION, to: 'vue-plugin', key, value: sourceAt(ctx, property.value, ''), filename: ctx.filename, offset: property.start })
+        if (!carryOut(ctx, { section: SECTION, to: 'vue-plugin', key, value: sourceAt(ctx, property.value, ''), filename: ctx.filename, offset: property.start })) continue
       }
       removeProperty(ctx, ui.object, property)
       record(ctx, SECTION)
