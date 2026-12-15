@@ -168,6 +168,15 @@ describe('Resizable', () => {
     expect(controller.getLayout()).toEqual([35, 65])
   })
 
+  it('gives the handle slot its state', async () => {
+    const wrapper = await mountSuspended(Resizable, {
+      props: { items: [{ ...items[0]!, handle: { disabled: true } }, items[1]!] },
+      slots: { ...slots, 'resize-handle': ({ index, dragging, hovering, disabled }: any) => `${index}:${dragging}:${hovering}:${disabled}` }
+    })
+
+    expect(wrapper.find('[data-slot="resizable-handle"]').text()).toBe('0:false:false:true')
+  })
+
   it('gives the panel slots its state and methods', async () => {
     const wrapper = await mountSuspended(Resizable, {
       props: { items },

@@ -2,7 +2,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ResizableOptions, ResizablePanelProps, ResizableHandleProps, ResizableLayoutChangeDetails, ResizableLayoutCommitDetails, ResizableSize } from '@ui-sdk/vue/resizable'
+import type { ResizableOptions, ResizablePanelProps, ResizableHandleProps, ResizableHandleState, ResizableLayoutChangeDetails, ResizableLayoutCommitDetails, ResizableSize } from '@ui-sdk/vue/resizable'
 import theme from '../theme/resizable'
 import type { DynamicSlots } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
@@ -80,7 +80,7 @@ interface ResizablePanelSlotProps {
 type SlotProps<T extends ResizableItem> = (props: { item: T } & ResizablePanelSlotProps) => VNode[]
 
 export type ResizableSlots<T extends ResizableItem = ResizableItem> = {
-  'resize-handle'?: (props: { index: number, ui: Resizable['ui'] }) => VNode[]
+  'resize-handle'?: (props: { index: number, ui: Resizable['ui'] } & Pick<ResizableHandleState, 'dragging' | 'hovering' | 'disabled'>) => VNode[]
 } & DynamicSlots<T, undefined, ResizablePanelSlotProps> & {
   [key: `panel-${number}`]: SlotProps<T> | undefined
 }
@@ -166,11 +166,19 @@ defineExpose({
 
       <ResizableHandle
         v-if="index < props.items!.length - 1"
+        v-slot="{ state: handle }"
         :aria-label="t('resizable.resize')"
         v-bind="item.handle"
         :class="item.ui?.handle"
       >
-        <slot name="resize-handle" :index="index" :ui="ui" />
+        <slot
+          name="resize-handle"
+          :index="index"
+          :dragging="handle.dragging"
+          :hovering="handle.hovering"
+          :disabled="handle.disabled"
+          :ui="ui"
+        />
       </ResizableHandle>
     </template>
   </ResizableRoot>
