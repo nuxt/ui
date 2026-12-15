@@ -443,6 +443,18 @@ describe('Combobox', () => {
       expect(wrapper.find('[data-slot="combobox-value-text"]').text()).toBe('Backlog, Done')
     })
 
+    test('with inputInContent and multiple, maxLabels counts the labels past it like Select', () => {
+      const wrapper = mount(Combobox, { props: { items, inputInContent: true, multiple: true, maxLabels: 1, modelValue: ['backlog', 'todo', 'done'] }, attrs: { 'aria-label': 'Status' } })
+
+      expect(wrapper.find('[data-slot="combobox-value-text"]').text()).toBe('Backlog and 2 more')
+    })
+
+    test('getMoreLabel writes the count', () => {
+      const wrapper = mount(Combobox, { props: { items, inputInContent: true, multiple: true, maxLabels: 2, getMoreLabel: (count: number) => `+${count}`, modelValue: ['backlog', 'todo', 'done'] }, attrs: { 'aria-label': 'Status' } })
+
+      expect(wrapper.find('[data-slot="combobox-value-text"]').text()).toBe('Backlog, Todo, and +1')
+    })
+
     test('with inputInContent and no value, the trigger shows the placeholder', () => {
       const wrapper = mount(Combobox, { props: { items, inputInContent: true, placeholder: 'Select a status' }, attrs: { 'aria-label': 'Status' } })
 

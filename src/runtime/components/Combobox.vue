@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode, StyleValue } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
-import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxStatusState, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
+import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxStatusState, ComboboxValueProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -129,7 +129,7 @@ export interface ComboboxInputProps {
  */
 type ComboboxRootProps<V> = Omit<ComboboxSharedOptions<V>, 'items' | 'emptyItems' | 'onOpenChange' | 'onOpenChangeComplete' | 'onQueryChange' | 'onLoadMore' | 'onHighlight' | 'onDismissAttempt' | 'side' | 'align' | 'sideOffset' | 'alignOffset' | 'keepMounted'>
 
-export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends ComboboxRootProps<ComboboxItemValue<T>>, UseComponentIconsProps, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'name' | 'placeholder' | 'autofocus' | 'required' | 'form' | 'size'> {
+export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = ComboboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends ComboboxRootProps<ComboboxItemValue<T>>, Pick<ComboboxValueProps, 'maxLabels' | 'getMoreLabel'>, UseComponentIconsProps, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'name' | 'placeholder' | 'autofocus' | 'required' | 'form' | 'size'> {
   id?: string
   /** The items as UI SDK's `ListData`: strings, items, `{ type: 'group' }` and `{ type: 'separator' }`. */
   items?: T
@@ -805,7 +805,7 @@ group is reset inside it. -->
     @dismiss-attempt="emits('dismissAttempt', $event)"
   >
     <div ref="rootRef" data-slot="combobox" :class="ui.root({ class: [props.ui?.root, props.class] })" :style="attrs.style as StyleValue" @click="onRootClick">
-      <ComboboxValue v-slot="{ state: selection }">
+      <ComboboxValue v-slot="{ state: selection }" :max-labels="props.maxLabels" :get-more-label="props.getMoreLabel ?? (count => t('select.more', { count }))">
         <ComboboxTrigger
           v-if="inContent"
           :id="props.id"

@@ -458,7 +458,36 @@ name: 'combobox-input-in-content-example'
 ---
 ::
 
-Pass an object to set the `placeholder`, the `icon` and the `label` of the input. With `multiple`, the button shows the labels of the values instead of chips.
+Pass an object to set the `placeholder`, the `icon` and the `label` of the input. With `multiple`, the button shows the labels of the values instead of chips. Use the `max-labels` prop to count the labels past a number, and the `get-more-label` prop to write that count, as on the [Select](/docs/components/select#multiple).
+
+::component-code
+---
+prettier: true
+ignore:
+  - modelValue
+  - items
+  - multiple
+  - inputInContent
+  - class
+external:
+  - items
+  - modelValue
+props:
+  modelValue:
+    - Backlog
+    - Todo
+    - Done
+  multiple: true
+  inputInContent: true
+  maxLabels: 1
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+  class: 'w-48'
+---
+::
 
 ::tip
 This is a [`Select`](/docs/components/select) with its `input` prop, with what only a Combobox has: `create`, `allow-custom-value`, `select-all` and `max-selected`.
