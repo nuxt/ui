@@ -7,6 +7,7 @@ import { MarkdownDocument } from '@comark/vue'
 import { parseMarkdown as parseMDC } from '@nuxtjs/mdc/runtime'
 import MDCRenderer from '@nuxtjs/mdc/runtime/components/MDCRenderer.vue'
 import * as proseComponents from '../../../src/runtime/components/prose'
+import { omitUnsafeKeys } from '../../../src/runtime/utils'
 
 // `ProseBadge` answers to `:badge` in both renderers, like the module registers it
 const components: Record<string, any> = Object.fromEntries(Object.entries(proseComponents).flatMap(([name, component]) => [[name, component], [kebabCase(name.replace(/^Prose/, ''))!, component]]))
@@ -22,7 +23,8 @@ const renderers = {
   }
 }
 
-const unsafe = /1337|onclick|onerror|javascript:/
+// Rendered markup, a handler or a script link, not the payload left as text by a renderer that ignores it
+const unsafe = /<b>1337|\bonclick=|\bonerror=|href="\s*javascript:/i
 
 describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
   it.each([
@@ -30,6 +32,11 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
     ['Badge nested `avatar.chip`', `:badge[b]{:avatar='{"src":"a.png","chip":{"onclick":"alert(1)"}}'}`],
     ['Pre `copy`', `::pre{:copy='{"to":"javascript:void(0)","innerHTML":"<b>1337</b>","onclick":"alert(1)","color":"primary"}'}\nb\n::`],
     ['A `to`', '[b](/docs){to="javascript:void(0)"}'],
+    ['A `href`', '[b](javascript:void(0))'],
+    ['A uppercase `HREF`', '[b](/docs){HREF="javascript:void(0)"}'],
+    ['Badge prefixed keys', `:badge[b]{:avatar='{"src":"a.png","^onerror":"alert(1)",".innerHTML":"<b>1337</b>"}'}`],
+    ['Badge deeply nested `avatar`', `:badge[b]{:avatar='{"src":"a.png","a":{"a":{"a":{"a":{"a":{"a":{"a":{"a":{"a":{"innerHTML":"<b>1337</b>"}}}}}}}}}}'}`],
+    ['Pre `null` copy', `::pre{:copy='null'}\nb\n::`],
     ['Card `to`', '::card{title="b" to="javascript:void(0)"}\n::'],
     ['Card bound `to`', `::card{title="b" :to='"javascript:void(0)"'}\n::`],
     ['Callout `to`', '::callout{to="javascript:void(0)"}\nb\n::'],
@@ -63,6 +70,14 @@ describe.each(Object.entries(proseComponents))('%s', (_, component: any) => {
 
     expect(wrapper.html()).not.toMatch(unsafe)
   })
+})
+
+it('keeps the identity of an object it has nothing to drop', () => {
+  const avatar = { src: 'a.png', chip: { color: 'primary' } }
+  const attrs = { avatar, 'data-kept': 'yes' }
+
+  expect(omitUnsafeKeys(attrs)).toBe(attrs)
+  expect(omitUnsafeKeys({ avatar, onclick: 'alert(1)' }).avatar).toBe(avatar)
 })
 
 it('keeps listeners and the attributes it binds', async () => {

@@ -84,7 +84,7 @@ function copyCode() {
       variant="outline"
       size="sm"
       :aria-label="t('prose.pre.copy')"
-      v-bind="(typeof props.copy === 'object' ? omitUnsafeKeys(props.copy) : {})"
+      v-bind="(props.copy && typeof props.copy === 'object' ? omitUnsafeKeys(props.copy) : {})"
       :class="ui.copy({ class: props.ui?.copy })"
       @click="copyCode"
     />

@@ -327,27 +327,47 @@ export function isUnsafeLink(value: unknown): boolean {
 
 // DOM properties Vue sets as is, so a string in them becomes markup
 const UNSAFE_DOM_KEYS = new Set(['innerHTML', 'outerHTML', 'innerText', 'textContent'])
-// Keys whose value is followed as a link
-const LINK_KEYS = new Set(['to', 'href', 'action', 'formaction', 'formAction', 'xlink:href', 'xlinkHref'])
+// Keys whose value is followed as a link, lowercase as HTML attribute names aren't case sensitive
+const LINK_KEYS = new Set(['to', 'href', 'action', 'formaction', 'xlink:href', 'xlinkhref'])
+// Nothing valid nests this deep, so what's below is dropped rather than left unchecked
+const KEYS_DEPTH_LIMIT = 8
+const DROP = Symbol('drop')
 
 function isUnsafeEntry(key: string, value: unknown): boolean {
-  // Vue renders an `onclick` string as an inline handler, a listener from the app is a function
-  if (UNSAFE_DOM_KEYS.has(key) || (typeof value === 'string' && /^on/i.test(key))) return true
-  if (LINK_KEYS.has(key) && isUnsafeLink(value)) return true
-  return key === 'as' ? isUnsafeAs(value) : isUnsafeComponent(value)
+  // Vue reads a leading `.` as a DOM property and `^` as an attribute
+  const name = key.replace(/^[.^]/, '')
+  // Any string starting with `on`: Vue renders an `onclick` string as an inline handler,
+  // where a listener from the app is a function
+  if (UNSAFE_DOM_KEYS.has(name) || (typeof value === 'string' && /^on/i.test(name))) return true
+  if (LINK_KEYS.has(name.toLowerCase()) && isUnsafeLink(value)) return true
+  return name === 'as' ? isUnsafeAs(value) : isUnsafeComponent(value)
 }
 
+// Both return the value they were given when nothing is dropped, so props keep their identity
 function withoutUnsafeEntries(value: object, depth: number): Record<string, unknown> {
-  const result: Record<string, unknown> = {}
-  for (const [key, item] of Object.entries(value)) {
-    if (!isUnsafeEntry(key, item)) result[key] = withoutUnsafeKeys(item, depth + 1)
+  const entries = Object.entries(value)
+  let result: Record<string, unknown> | undefined
+  for (let i = 0; i < entries.length; i++) {
+    const [key, item] = entries[i]!
+    const safe = isUnsafeEntry(key, item) ? DROP : withoutUnsafeKeys(item, depth + 1)
+    if (safe !== item && !result) result = Object.fromEntries(entries.slice(0, i))
+    if (result && safe !== DROP) result[key] = safe
   }
-  return result
+  return result ?? value as Record<string, unknown>
 }
 
 function withoutUnsafeKeys(value: unknown, depth: number): unknown {
-  if (!value || typeof value !== 'object' || depth > 8) return value
-  if (Array.isArray(value)) return value.map(item => withoutUnsafeKeys(item, depth + 1))
+  if (!value || typeof value !== 'object') return value
+  if (depth > KEYS_DEPTH_LIMIT) return DROP
+  if (Array.isArray(value)) {
+    let result: unknown[] | undefined
+    for (let i = 0; i < value.length; i++) {
+      const safe = withoutUnsafeKeys(value[i], depth + 1)
+      if (safe !== value[i] && !result) result = value.slice(0, i)
+      if (result && safe !== DROP) result.push(safe)
+    }
+    return result ?? value
+  }
 
   // Only the plain objects JSON parses into, class instances (dates, files) stay as they are
   const proto = Object.getPrototypeOf(value)
@@ -360,8 +380,9 @@ function withoutUnsafeKeys(value: unknown, depth: number): unknown {
  * Markdown binds any attribute on prose components (`:avatar='{...}'`), and MDC only checks the
  * attribute names, not the keys of a bound object, which reach the props of the component they wrap.
  */
-export function omitUnsafeKeys(attrs: Record<string, unknown>): Record<string, unknown> {
-  // `$attrs` doesn't have the plain object prototype
+export function omitUnsafeKeys(attrs: Record<string, unknown> | null | undefined): Record<string, unknown> {
+  if (!attrs || typeof attrs !== 'object') return {}
+  // Not through `withoutUnsafeKeys`, `$attrs` doesn't have the plain object prototype
   return withoutUnsafeEntries(attrs, 0)
 }
 

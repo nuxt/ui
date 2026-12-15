@@ -24,7 +24,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
-import { omitUnsafeKeys } from '../../utils'
+import { isUnsafeLink, omitUnsafeKeys } from '../../utils'
 
 defineOptions({ inheritAttrs: false })
 
@@ -41,7 +41,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.a || {}) 
 </script>
 
 <template>
-  <ULink :href="props.href" :target="props.target" :class="ui({ class: [props.ui?.base, props.class] })" raw v-bind="omitUnsafeKeys($attrs)">
+  <ULink :href="isUnsafeLink(props.href) ? undefined : props.href" :target="props.target" :class="ui({ class: [props.ui?.base, props.class] })" raw v-bind="omitUnsafeKeys($attrs)">
     <slot />
   </ULink>
 </template>
