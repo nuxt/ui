@@ -180,6 +180,26 @@ props:
 
 ## Examples
 
+### Within a Field
+
+You can use the DateInput within a [Field](/docs/components/field) component to display a label, help text, required indicator, etc. The Field labels and describes the group of segments.
+
+::component-example
+---
+name: 'date-input-field-example'
+---
+::
+
+### Within a form
+
+Set `name` to submit the ISO date with a native form. With `required`, an empty or partial date blocks the submit. :kbd{value="enter"} in a segment submits the form, and a form reset restores the default value.
+
+::component-example
+---
+name: 'date-input-form-example'
+---
+::
+
 ### With min/max dates
 
 Use the `min` and `max` props to limit the dates. A date outside of them is invalid: the input sets `data-invalid` and its form won't submit.
