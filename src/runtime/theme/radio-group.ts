@@ -7,10 +7,12 @@ export default defineTheme({
     root: 'relative',
     fieldset: 'flex gap-x-2',
     legend: 'mb-1 block font-medium text-default',
-    item: 'relative flex items-start data-disabled:opacity-(--ui-disabled-opacity)',
+    // Dimmed when the item or the radio in it is disabled, by itself or by its group
+    item: 'relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed',
     container: 'relative flex items-center',
     radio: 'rounded-full ring ring-inset ring-strong overflow-hidden focus-visible:outline-none data-disabled:cursor-not-allowed',
-    indicator: 'flex items-center justify-center size-full text-accent-contrast after:bg-current after:rounded-full bg-accent',
+    // Hidden while unchecked when kept mounted, it fades and scales in and out
+    indicator: 'flex items-center justify-center size-full text-accent-contrast after:bg-current after:rounded-full bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none',
     wrapper: 'w-full',
     label: 'block font-medium text-default data-disabled:cursor-not-allowed',
     icon: 'shrink-0',
