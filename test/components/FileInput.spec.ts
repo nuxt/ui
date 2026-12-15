@@ -285,6 +285,17 @@ describe('FileInput', () => {
       expect(wrapper.emitted('update:modelValue')).toHaveLength(1)
     })
 
+    it('takes a null model as no files', async () => {
+      const wrapper = await mountSuspended(FileInput, { props: { modelValue: [file] } })
+      expect(wrapper.findAll('[data-slot="file-input-item"]')).toHaveLength(1)
+
+      await wrapper.setProps({ modelValue: null })
+      expect(wrapper.findAll('[data-slot="file-input-item"]')).toHaveLength(0)
+
+      await drag(wrapper, ['dragenter', 'drop'])
+      expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([file])
+    })
+
     it('ignores drops once dropzone is disabled', async () => {
       const wrapper = await mountSuspended(FileInput, { props: { dropzone: true } })
 

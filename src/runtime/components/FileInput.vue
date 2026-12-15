@@ -92,8 +92,8 @@ export interface FileInputProps extends Omit<FileInputOptions, 'value' | 'defaul
   preview?: boolean
   /** The files at first, when uncontrolled. A form reset returns to them. */
   defaultValue?: File[]
-  /** The files. Can be bound with `v-model`. */
-  modelValue?: File[]
+  /** The files. Can be bound with `v-model`. `null` counts as no files. */
+  modelValue?: File[] | null
   class?: any
   ui?: FileInput['slots']
 }
@@ -180,15 +180,15 @@ const [DefineFilesTemplate, ReuseFilesTemplate] = createReusableTemplate()
 
 const { emitFormInput, emitFormChange, name, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<FileInputProps>(_props)
 
-// With `v-model` bound, a model set back to `undefined` empties the control
+// With `v-model` bound, a model set back to `undefined` or `null` empties the control
 const model = useModelValue(() => props.modelValue, () => [])
 
 // The caller's controller or our own, exposed to open the picker and add or remove files from a template ref
 const controller = props.controller ?? createFileInputController()
 
 // The files UI SDK holds, for the slots and the previews: `modelValue` when controlled, the last change otherwise
-const files = ref<File[]>(props.modelValue ?? props.defaultValue ?? [])
-watch(() => props.modelValue, (value) => {
+const files = ref<File[]>(model.value ?? props.defaultValue ?? [])
+watch(model, (value) => {
   if (value) {
     files.value = value
   }
