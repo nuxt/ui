@@ -1,6 +1,7 @@
 import { hoverCard } from '@ui-sdk/core/hover-card'
 import { HoverCard as Root, HoverCardTrigger as Trigger, HoverCardContent as Content, HoverCardArrow as Arrow } from '@ui-sdk/vue/hover-card'
 import theme from '../theme/hover-card'
+import ULink from '../components/Link.vue'
 import { styledParts } from '../utils/parts'
 import type { StyledParts } from '../utils/parts'
 
@@ -9,7 +10,9 @@ type Parts = StyledParts<typeof theme, 'hoverCard', {
   trigger: typeof Trigger
   content: typeof Content
   arrow: typeof Arrow
-}, {}>
+}, {}, never, {
+  trigger: typeof ULink
+}>
 
 const parts: Parts = styledParts('hoverCard', theme, {
   root: Root,
@@ -17,13 +20,16 @@ const parts: Parts = styledParts('hoverCard', theme, {
   content: Content,
   arrow: Arrow
 }, {}, {
+  buttons: {
+    trigger: [ULink]
+  },
   primitives: [hoverCard]
 })
 
 /**
  * The parts of HoverCard with the classes of its theme, to arrange its DOM yourself.
  * `HoverCard` renders no element and takes `ui`. Each part is UI SDK's, with the same props, slots and events.
- * `HoverCardTrigger` is an `a`: give it an `href`, or render a `ULink` in its `#render` slot.
+ * `HoverCardTrigger` is a Link and takes its props, like `to` or `href`. With a `#render` slot it is bound to what you render.
  */
 export const HoverCard: Parts['root'] = parts.root
 export const HoverCardTrigger: Parts['trigger'] = parts.trigger

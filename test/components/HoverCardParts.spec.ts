@@ -25,6 +25,17 @@ describe('HoverCard parts', () => {
     expect(wrapper.find('[data-slot="hover-card-content"] > [data-slot="hover-card-arrow"]').exists()).toBe(true)
   })
 
+  it('renders the trigger as a Link, which takes `to`', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(HoverCard, () => h(HoverCardTrigger, { to: '/people/hollis' }, () => '@hollis'))
+    }))
+    const trigger = wrapper.find('[data-slot="hover-card-trigger"]')
+
+    expect(trigger.element.tagName).toBe('A')
+    expect(trigger.attributes('href')).toBe('/people/hollis')
+    expect(trigger.classes()).toContain('transition-colors')
+  })
+
   it('gives each part the classes UHoverCard gives it', async () => {
     const parts = await mountSuspended(Composed, { props: { root: { open: true } } })
     const card = await mountSuspended(UHoverCard, { props: { open: true, arrow: true } })

@@ -291,7 +291,7 @@ import { HoverCard, HoverCardTrigger, HoverCardContent, HoverCardArrow } from '@
 | Part | Renders |
 | ---- | ---- |
 | `HoverCard`{lang="ts-type"} | No element. Takes `ui`. |
-| `HoverCardTrigger`{lang="ts-type"} | An `a`. Give it an `href`, or bind its `#render` slot to a `ULink`. |
+| `HoverCardTrigger`{lang="ts-type"} | A [Link](/docs/components/link) that takes its props, like `to` or `href`. With a `#render` slot it binds to what you render. |
 | `HoverCardContent`{lang="ts-type"}, `HoverCardArrow`{lang="ts-type"} | A `div`. |
 
 ::note
