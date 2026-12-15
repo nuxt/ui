@@ -337,6 +337,12 @@ name: 'date-picker-dismiss-example'
 
 Use the DatePicker in a [Field](/docs/components/field) to give it a label, a description and the error of its form. The `name` prop submits the ISO date, and `start-name` and `end-name` the ends of a range. The `required` prop and text that isn't a date both block the submit.
 
+::component-example
+---
+name: 'date-picker-form-example'
+---
+::
+
 ## Parts
 
 To arrange the DOM yourself, import the parts from `@nuxt/ui/date-picker`. Each one comes with the classes of the DatePicker theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/date-picker) of the same name. In the content, the parts of `@nuxt/ui/calendar` read the picker's calendar and take the classes of the Calendar theme, at the picker's size and color.
