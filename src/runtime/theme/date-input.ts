@@ -6,7 +6,8 @@ import { defineTheme } from '../utils/theme'
 // input and takes the focus, so the box follows it with `has-focus`.
 export default defineTheme({
   slots: {
-    root: 'group relative inline-flex items-center rounded-md select-none text-strong data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors',
+    // Takes the look of a form error while it has UI SDK's `data-invalid`
+    root: 'group relative inline-flex items-center rounded-md select-none text-strong data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors data-invalid:ring data-invalid:ring-inset data-invalid:ring-error',
     segment: 'min-w-0 p-0 rounded-sm bg-transparent text-center outline-hidden placeholder:text-faint data-[type=literal]:text-muted aria-invalid:text-error data-disabled:cursor-not-allowed transition-colors',
     // After the segments in the DOM, so they keep the first tab stops. The invisible
     // character gives the leading the baseline of the text, see `input.ts`. The box

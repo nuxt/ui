@@ -10,7 +10,8 @@ export default defineTheme({
   slots: {
     // The browser paints its autofill tint on the input alone: `bg-clip-text` keeps
     // it behind the glyphs, and the box takes a tint of its own
-    root: 'relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors',
+    // Takes the look of a form error while its input has UI SDK's `data-invalid`
+    root: 'relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors has-[>[data-invalid]]:ring has-[>[data-invalid]]:ring-inset has-[>[data-invalid]]:ring-error',
     control: 'w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed',
     // After the input in the DOM, so the input keeps the first tab stop. An inline
     // box sits on a line of text by its first item: the invisible character gives

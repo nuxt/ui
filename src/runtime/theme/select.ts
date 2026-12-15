@@ -7,7 +7,8 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'group/select-root relative inline-flex rounded-md',
-    trigger: 'group group/select relative flex-1 min-w-0 inline-flex items-center rounded-[inherit] text-strong px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) transition-colors',
+    // Takes the look of a form error while it has UI SDK's `data-invalid`
+    trigger: 'group group/select relative flex-1 min-w-0 inline-flex items-center rounded-[inherit] text-strong px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) transition-colors data-invalid:ring data-invalid:ring-inset data-invalid:ring-error',
     // The invisible character gives the leading the baseline of the text, see `input.ts`
     leading: `flex items-center before:content-['x'] before:w-0 before:invisible`,
     leadingIcon: 'shrink-0 text-faint',

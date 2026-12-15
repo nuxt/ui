@@ -7,7 +7,8 @@ export default defineTheme({
     // Ours around UI SDK's: it holds the hidden input the form submits, and takes the place of the box in a button group
     root: 'relative inline-flex rounded-md',
     // The box, with the sizes of the buttons in it
-    group: 'flex-1 min-w-0 inline-flex items-center rounded-[inherit] cursor-text [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-icon-size:var(--ui-control-icon-size)] has-[>input:autofill]:bg-accent-soft has-[>input:disabled]:cursor-not-allowed has-[>input:disabled]:opacity-(--ui-disabled-opacity) transition-colors',
+    // Takes the look of a form error while its input has UI SDK's `data-invalid`
+    group: 'flex-1 min-w-0 inline-flex items-center rounded-[inherit] cursor-text [--ui-field-pad:calc(var(--ui-field-py)-(--spacing(1)))] [--ui-field-icon-size:var(--ui-control-icon-size)] has-[>input:autofill]:bg-accent-soft has-[>input:disabled]:cursor-not-allowed has-[>input:disabled]:opacity-(--ui-disabled-opacity) transition-colors has-[>[data-invalid]]:ring has-[>[data-invalid]]:ring-inset has-[>[data-invalid]]:ring-error',
     control: 'w-full min-w-0 flex-1 self-stretch border-0 bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed',
     // After the input in the DOM, so the input keeps the first tab stop. The invisible
     // character gives the leading the baseline of the text, see `input.ts`
