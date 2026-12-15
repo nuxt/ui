@@ -316,6 +316,56 @@ export function omitUnsafeAttrs(attrs: Record<string, unknown>): Record<string, 
 }
 
 /**
+ * Whether a link runs script when followed (`javascript:`, `vbscript:`, `data:`), once the
+ * whitespace and control characters browsers ignore in a URL are stripped.
+ * MDC only checks `href` and `src`, so a `to` bound from markdown reaches here unchecked.
+ */
+export function isUnsafeLink(value: unknown): boolean {
+  // eslint-disable-next-line no-control-regex
+  return typeof value === 'string' && /^(?:javascript|vbscript|data):/i.test(value.replace(/[\u0000-\u0020\u007F]/g, ''))
+}
+
+// DOM properties Vue sets as is, so a string in them becomes markup
+const UNSAFE_DOM_KEYS = new Set(['innerHTML', 'outerHTML', 'innerText', 'textContent'])
+// Keys whose value is followed as a link
+const LINK_KEYS = new Set(['to', 'href', 'action', 'formaction', 'formAction', 'xlink:href', 'xlinkHref'])
+
+function isUnsafeEntry(key: string, value: unknown): boolean {
+  // Vue renders an `onclick` string as an inline handler, a listener from the app is a function
+  if (UNSAFE_DOM_KEYS.has(key) || (typeof value === 'string' && /^on/i.test(key))) return true
+  if (LINK_KEYS.has(key) && isUnsafeLink(value)) return true
+  return key === 'as' ? isUnsafeAs(value) : isUnsafeComponent(value)
+}
+
+function withoutUnsafeEntries(value: object, depth: number): Record<string, unknown> {
+  const result: Record<string, unknown> = {}
+  for (const [key, item] of Object.entries(value)) {
+    if (!isUnsafeEntry(key, item)) result[key] = withoutUnsafeKeys(item, depth + 1)
+  }
+  return result
+}
+
+function withoutUnsafeKeys(value: unknown, depth: number): unknown {
+  if (!value || typeof value !== 'object' || depth > 8) return value
+  if (Array.isArray(value)) return value.map(item => withoutUnsafeKeys(item, depth + 1))
+
+  // Only the plain objects JSON parses into, class instances (dates, files) stay as they are
+  const proto = Object.getPrototypeOf(value)
+  return proto === Object.prototype || proto === null ? withoutUnsafeEntries(value, depth) : value
+}
+
+/**
+ * Drops what would run code once rendered from attributes and the objects and arrays they hold:
+ * `innerHTML` and the like, inline handlers (`onclick`), script links, unsafe components and `as`.
+ * Markdown binds any attribute on prose components (`:avatar='{...}'`), and MDC only checks the
+ * attribute names, not the keys of a bound object, which reach the props of the component they wrap.
+ */
+export function omitUnsafeKeys(attrs: Record<string, unknown>): Record<string, unknown> {
+  // `$attrs` doesn't have the plain object prototype
+  return withoutUnsafeEntries(attrs, 0)
+}
+
+/**
  * Resolves an `as` prop that accepts either a single element / component (applied to `root`)
  * or an object targeting multiple elements, e.g. `{ root: 'div', title: 'h3' }`.
  */

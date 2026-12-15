@@ -34,7 +34,7 @@ export interface ProseTabsSlots {
 import { computed, watch, onMounted, ref, onBeforeUpdate } from 'vue'
 import { useState, useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { omit, transformUI } from '../../utils'
+import { omit, transformUI, omitUnsafeKeys } from '../../utils'
 import { tv } from '../../utils/tv'
 import UTabs from '../Tabs.vue'
 
@@ -122,7 +122,7 @@ onBeforeUpdate(() => rerenderCount.value++)
     :class="props.class"
     :unmount-on-hide="false"
     :ui="transformUI(ui(), props.ui)"
-    v-bind="omit($attrs, ['items'])"
+    v-bind="omitUnsafeKeys(omit($attrs, ['items']))"
     @update:model-value="onUpdateModelValue"
   >
     <template #content="{ item }">

@@ -38,6 +38,7 @@ import { useClipboard } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
+import { omitUnsafeKeys } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UButton from '../Button.vue'
@@ -69,7 +70,7 @@ function copyCode() {
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="$attrs">
+  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="omitUnsafeKeys($attrs)">
     <div v-if="props.filename && !props.hideHeader" :class="ui.header({ class: props.ui?.header })">
       <UCodeIcon :icon="props.icon" :filename="props.filename" :class="ui.icon({ class: props.ui?.icon })" />
 
@@ -83,7 +84,7 @@ function copyCode() {
       variant="outline"
       size="sm"
       :aria-label="t('prose.pre.copy')"
-      v-bind="(typeof props.copy === 'object' ? props.copy : {})"
+      v-bind="(typeof props.copy === 'object' ? omitUnsafeKeys(props.copy) : {})"
       :class="ui.copy({ class: props.ui?.copy })"
       @click="copyCode"
     />

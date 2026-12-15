@@ -26,6 +26,9 @@ import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
+import { omitUnsafeKeys } from '../../utils'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCodeProps>()
 
@@ -40,7 +43,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.code || {
 </script>
 
 <template>
-  <code :class="ui({ class: [props.ui?.base, (props.class || '').split(',').join(' ')], color: props.color })">
+  <code :class="ui({ class: [props.ui?.base, (props.class || '').split(',').join(' ')], color: props.color })" v-bind="omitUnsafeKeys($attrs)">
     <slot />
   </code>
 </template>

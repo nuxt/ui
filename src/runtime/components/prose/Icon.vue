@@ -18,6 +18,9 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import UIcon from '../Icon.vue'
+import { omitUnsafeKeys } from '../../utils'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseIconProps>()
 
@@ -30,5 +33,5 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.icon || {
 </script>
 
 <template>
-  <UIcon :name="props.name" :class="ui({ class: [props.ui?.base, props.class] })" />
+  <UIcon :name="props.name" :class="ui({ class: [props.ui?.base, props.class] })" v-bind="omitUnsafeKeys($attrs)" />
 </template>

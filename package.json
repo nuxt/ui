@@ -212,10 +212,12 @@
   },
   "devDependencies": {
     "@codspeed/vitest-plugin": "catalog:",
+    "@comark/vue": "catalog:",
     "@nuxt/eslint-config": "catalog:",
     "@nuxt/image": "catalog:",
     "@nuxt/module-builder": "catalog:",
     "@nuxt/test-utils": "catalog:",
+    "@nuxtjs/mdc": "catalog:",
     "@tanstack/charts": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vue/test-utils": "catalog:",

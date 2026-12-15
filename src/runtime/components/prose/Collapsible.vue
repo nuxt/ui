@@ -43,10 +43,12 @@ import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { transformUI } from '../../utils'
+import { transformUI, omitUnsafeKeys } from '../../utils'
 import { tv } from '../../utils/tv'
 import UCollapsible from '../Collapsible.vue'
 import UIcon from '../Icon.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCollapsibleProps>()
 
@@ -62,7 +64,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.collapsib
 </script>
 
 <template>
-  <UCollapsible :unmount-on-hide="false" :class="props.class" :ui="transformUI(ui, props.ui)">
+  <UCollapsible :unmount-on-hide="false" :class="props.class" :ui="transformUI(ui, props.ui)" v-bind="omitUnsafeKeys($attrs)">
     <template #default="{ open }">
       <button :class="ui.trigger({ class: props.ui?.trigger })">
         <UIcon :name="props.icon || appConfig.ui.icons.chevronDown" :class="ui.triggerIcon({ class: props.ui?.triggerIcon })" />

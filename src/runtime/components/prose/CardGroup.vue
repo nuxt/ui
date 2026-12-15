@@ -21,6 +21,9 @@ import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
+import { omitUnsafeKeys } from '../../utils'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCardGroupProps>()
 
@@ -35,7 +38,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.cardGroup
 </script>
 
 <template>
-  <div :class="ui({ class: [props.ui?.base, props.class] })">
+  <div :class="ui({ class: [props.ui?.base, props.class] })" v-bind="omitUnsafeKeys($attrs)">
     <slot />
   </div>
 </template>

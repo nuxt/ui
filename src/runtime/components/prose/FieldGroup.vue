@@ -26,8 +26,10 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { isUnsafeAs } from '../../utils'
+import { isUnsafeAs, omitUnsafeKeys } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseFieldGroupProps>()
 
@@ -42,7 +44,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.fieldGrou
 </script>
 
 <template>
-  <Primitive :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" :class="ui({ class: [props.ui?.base, props.class] })">
+  <Primitive :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" :class="ui({ class: [props.ui?.base, props.class] })" v-bind="omitUnsafeKeys($attrs)">
     <slot />
   </Primitive>
 </template>

@@ -22,7 +22,7 @@ export interface ProseAccordionSlots {
 import { computed, ref, onBeforeUpdate } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { omit, transformUI } from '../../utils'
+import { omit, transformUI, omitUnsafeKeys } from '../../utils'
 import { tv } from '../../utils/tv'
 import UAccordion from '../Accordion.vue'
 
@@ -77,7 +77,7 @@ onBeforeUpdate(() => rerenderCount.value++)
     :unmount-on-hide="false"
     :class="props.class"
     :ui="transformUI(ui(), props.ui)"
-    v-bind="omit($attrs, ['items'])"
+    v-bind="omitUnsafeKeys(omit($attrs, ['items']))"
   >
     <template #content="{ item }">
       <component :is="item.component" />

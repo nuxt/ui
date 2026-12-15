@@ -28,7 +28,7 @@ import { useEventListener, createReusableTemplate } from '@vueuse/core'
 import { useRuntimeConfig, useAppConfig } from '#imports'
 import ImageComponent, { useImage } from '#build/ui-image-component'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { resolveBaseURL } from '../../utils'
+import { resolveBaseURL, omitUnsafeKeys } from '../../utils'
 import { tv } from '../../utils/tv'
 
 defineOptions({ inheritAttrs: false })
@@ -84,7 +84,7 @@ if (props.zoom) {
       :alt="props.alt"
       :width="props.width"
       :height="props.height"
-      v-bind="$attrs"
+      v-bind="omitUnsafeKeys($attrs)"
       :class="ui.base({ class: [props.ui?.base, props.class] })"
     />
   </DefineImageTemplate>
@@ -94,7 +94,7 @@ if (props.zoom) {
       :is="ImageComponent"
       :src="refinedSrc"
       :alt="props.alt"
-      v-bind="$attrs"
+      v-bind="omitUnsafeKeys($attrs)"
       :class="ui.zoomedImage({ class: [props.ui?.zoomedImage] })"
     />
   </DefineZoomedImageTemplate>
