@@ -100,7 +100,7 @@ A command takes the following properties:
 - [`items?: CommandItem[]`{lang="ts-type"}](#pages)
 - [`placeholder?: string`{lang="ts-type"}](#pages)
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
-- [`onSelect?: (event: Event) => unknown`{lang="ts-type"}](#run-a-command)
+- [`onSelect?: (event: Event, details: ActionDetails) => unknown`{lang="ts-type"}](#run-a-command)
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemWrapper?: ClassNameValue, itemText?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, shortcut?: ClassNameValue }`{lang="ts-type"}
 
@@ -122,7 +122,7 @@ class: '!p-0'
 ---
 ::
 
-The `onSelect` of a command runs first, with the event that ran it. Call `event.preventDefault()` there to skip `@action`. Return a Promise from either to [keep the command pending](#with-pending-commands) until it settles.
+The `onSelect` of a command runs first, with the event that ran it and its `details`. `details.source` says how the command was run, like `'mouse'`, `'keyboard'` or `'agent'`. Call `event.preventDefault()` there to skip `@action`. Return a Promise from either to [keep the command pending](#with-pending-commands) until it settles.
 
 ::note
 Side effects belong in `onSelect` and `@action`, not in a `click` listener: a keyboard shortcut and an agent run a command without a click.

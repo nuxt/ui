@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ChangeDetails, TextChangeDetails } from '@ui-sdk/core'
+import type { ActionDetails, ChangeDetails, TextChangeDetails } from '@ui-sdk/core'
 import type { CommandOptions, CommandController, CommandData, CommandActionDetails, CommandValueChangeDetails, CommandQueryChangeReason, CommandPagesChangeReason, CommandStatusState, ListAnnouncement, MatchSegment } from '@ui-sdk/vue/command'
 import theme from '../theme/command'
 import type { AvatarProps } from './Avatar.vue'
@@ -51,8 +51,11 @@ export type CommandActionItem<TMeta extends object = {}> = Omit<LinkProps, 'type
   'aria-label'?: string
   /** The name of a slot to render this command with, and `<slot>-leading`, `<slot>-label`, `<slot>-description`, `<slot>-trailing`. */
   'slot'?: string
-  /** Runs when the command runs, before `@action`. `event.preventDefault()` skips `@action` and the page. Return a Promise to keep the command pending until it settles. */
-  'onSelect'?: (event: Event) => unknown
+  /**
+   * Runs when the command runs, before `@action`. `event.preventDefault()` skips `@action` and the page. Return a Promise to keep the command pending until it settles.
+   * `details.source` says how it was run, like `'mouse'`, `'keyboard'` or `'agent'`.
+   */
+  'onSelect'?: (event: Event, details: ActionDetails) => unknown
   'class'?: any
   'ui'?: Partial<Pick<Command['slots'], 'item' | 'itemIcon' | 'itemLeadingAvatar' | 'itemLeadingChip' | 'itemWrapper' | 'itemText' | 'itemDescription' | 'itemTrailing' | 'itemTrailingIcon' | 'shortcut'>>
 } & TMeta
@@ -327,15 +330,15 @@ function flatten(entries: Entry[]): Entry[] {
 // hides only runs `@action`: the command's `onSelect` runs from there, unless the command just ran it.
 let selected = false
 
-function onSelect(item: Entry, event: Event) {
+function onSelect(item: Entry, event: Event, details: ActionDetails) {
   selected = true
   queueMicrotask(() => selected = false)
-  return item.onSelect?.(event)
+  return item.onSelect?.(event, details)
 }
 
 function onAction(value: string, details: CommandActionDetails) {
   const item = selected ? undefined : (find(entries.value, value) ?? find(emptyEntries.value, value))
-  const results = [item?.onSelect?.(details.event ?? new Event('select')), props.onAction?.(value, details)].filter(result => result instanceof Promise)
+  const results = [item?.onSelect?.(details.event ?? new Event('select'), { source: details.source }), props.onAction?.(value, details)].filter(result => result instanceof Promise)
   return results.length ? Promise.all(results) : undefined
 }
 
@@ -529,7 +532,7 @@ defineExpose({
         :disabled="item.disabled"
         :shortcut="item.shortcut"
         :index="row"
-        :on-select="(event: Event) => onSelect(item, event)"
+        :on-select="(event: Event, details: ActionDetails) => onSelect(item, event, details)"
       >
         <template #render="{ props: itemProps, state }">
           <ULinkBase
@@ -562,7 +565,7 @@ defineExpose({
       :disabled="item.disabled"
       :shortcut="item.shortcut"
       :index="row"
-      :on-select="(event: Event) => onSelect(item, event)"
+      :on-select="(event: Event, details: ActionDetails) => onSelect(item, event, details)"
       :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
       :class="[item.ui?.item, item.class]"
       :active="false"

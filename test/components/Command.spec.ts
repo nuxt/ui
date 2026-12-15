@@ -266,6 +266,17 @@ describe('Command', () => {
       expect(onSelect).toHaveBeenCalledTimes(1)
     })
 
+    it('hands the details of UI SDK to the onSelect of a command', async () => {
+      const onSelect = vi.fn()
+      const wrapper = await mountSuspended(Command, { props: { items: [{ label: 'Rename', onSelect }] } })
+
+      await wrapper.find('[role="option"]').trigger('click')
+
+      expect(onSelect).toHaveBeenCalledTimes(1)
+      expect(onSelect.mock.calls[0]![0]).toBeInstanceOf(Event)
+      expect(onSelect.mock.calls[0]![1]).toMatchObject({ source: expect.any(String) })
+    })
+
     it('runs the highlighted command with Enter', async () => {
       const onAction = vi.fn()
       const wrapper = await mountSuspended(Command, { props: { items: ['Copy', 'Paste'], onAction } })
@@ -324,6 +335,7 @@ describe('Command', () => {
       await flushPromises()
 
       expect(onSelect).toHaveBeenCalledTimes(1)
+      expect(onSelect.mock.calls[0]![1]).toEqual({ source: expect.any(String) })
       expect(onAction.mock.calls[0]![0]).toBe('New file')
       wrapper.unmount()
     })
