@@ -1,7 +1,7 @@
 import type { Context } from '../ast'
 import { report, walk } from '../ast'
 import type { Migration } from '..'
-import { importedName, importsFrom, localNames, namespaceMember } from '../imports'
+import { importedName, importsFrom, localNames, namespaceKeys, namespaceMember } from '../imports'
 
 const SECTION = 'theme-context'
 
@@ -24,6 +24,9 @@ function run(ctx: Context) {
     walk(script, (node) => {
       const name = namespaceMember(node, namespaces)
       if (name && NAMES.includes(name)) report(ctx, SECTION, node.start, message(name))
+      for (const [key, property] of namespaceKeys(node, namespaces)) {
+        if (NAMES.includes(key)) report(ctx, SECTION, property.start, message(key))
+      }
     })
   }
 }

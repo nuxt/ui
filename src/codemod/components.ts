@@ -40,13 +40,15 @@ export function sameCase(from: string, to: string): string {
 /** Renames an attribute, keeping its case. A shorthand `:start-index` keeps reading its variable: `:default-value="startIndex"`. */
 export function renameAttribute(ctx: Context, attribute: Attribute, to: string) {
   const written = ctx.code.slice(...attribute.range)
-  const shorthand = attribute.kind === 'bind' && !(attribute.prop as DirectiveNode).exp
-  ctx.s.overwrite(attribute.range[0], attribute.range[1], sameCase(written, to) + (shorthand ? `="${camelCase(written)}"` : ''))
+  ctx.s.overwrite(attribute.range[0], attribute.range[1], sameCase(written, to))
+  // After the modifiers: `:start-index.camel` gives `:default-value.camel="startIndex"`
+  if (attribute.kind === 'bind' && !(attribute.prop as DirectiveNode).exp) ctx.s.appendLeft(attribute.prop.loc.end.offset, `="${camelCase(written)}"`)
 }
 
 /** The quote an attribute's value is written in. */
 export function quoteOf(attribute: Attribute): '"' | '\'' {
-  return /=\s*'/.test(attribute.prop.loc.source) ? '\'' : '"'
+  // The delimiter right after the name's `=`, never a quote inside the expression
+  return /^[^\s=]+\s*=\s*'/.test(attribute.prop.loc.source) ? '\'' : '"'
 }
 
 /** Writes JavaScript inside an attribute value delimited by `quote`: the quote becomes an entity, which the template decodes. */
@@ -156,6 +158,10 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
       }
       if (prop.reportValues) {
         const values = attribute.value ? [attribute.value.value] : attribute.expression ? stringsIn(attribute.expression) : []
+        if (attribute.kind === 'bind' && !values.length) {
+          const listed = Object.keys(prop.reportValues).map(value => `\`${value}\``)
+          report(ctx, section, attribute.prop.loc.start.offset, `\`:${attribute.name}\` on ${label} is bound: where it gives ${listed.length > 1 ? `${listed.slice(0, -1).join(', ')} or ${listed.at(-1)}` : listed[0]}, see the guide`)
+        }
         for (const value of values) {
           const message = prop.reportValues[value]
           if (message) report(ctx, section, attribute.prop.loc.start.offset, `\`${attribute.name}="${value}"\` on ${label}: ${message}`)

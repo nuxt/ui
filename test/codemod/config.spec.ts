@@ -383,4 +383,9 @@ export default defineNuxtConfig({
     expect(migrate(':root { --custom--ui-container: 1px; max-width: var(--ui-container); }\n@import url(@nuxt/ui/runtime/index.css);\n', 'main.css').code)
       .toBe(':root { --custom--ui-container: 1px; max-width: var(--ui-container-width); }\n@import url(@nuxt/ui);\n')
   })
+
+  it('reads imports outside strings and comments, `url` in any case', () => {
+    const source = `a::before { content: '@import url(#build/ui.css)'; }\n/* @import "#build/ui.css"; */\n@import URL("#build/ui.css");\n`
+    expect(migrate(source, 'main.css').code).toBe(source.replace('URL("#build/ui.css")', 'URL("@nuxt/ui")'))
+  })
 })

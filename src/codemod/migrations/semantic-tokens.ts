@@ -1,5 +1,5 @@
 import type { Context, ValueMap } from '../ast'
-import { record, report } from '../ast'
+import { maskCss, record, report } from '../ast'
 import type { Migration } from '..'
 import { classTokens, texts, utilityOf, variables } from '../strings'
 
@@ -94,12 +94,14 @@ function migrateClasses(ctx: Context) {
     }
 
     if (text.kind === 'css') {
-      for (const match of text.value.matchAll(/@layer\s+theme\s*\{/g)) {
+      // Braces in strings and comments don't count
+      const masked = maskCss(text.value)
+      for (const match of masked.matchAll(/@layer\s+theme\s*\{/g)) {
         // The whole block, nested rules included
         let end = match.index + match[0].length
-        for (let depth = 1; depth && end < text.value.length; end++) {
-          if (text.value[end] === '{') depth++
-          else if (text.value[end] === '}') depth--
+        for (let depth = 1; depth && end < masked.length; end++) {
+          if (masked[end] === '{') depth++
+          else if (masked[end] === '}') depth--
         }
         if (/--ui-/.test(text.value.slice(match.index, end))) {
           report(ctx, SECTION, text.start + match.index, 'The tokens move to `@layer base`: move this override to `@layer base` or out of any layer.')

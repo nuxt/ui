@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-import { readFile, stat, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
 import { consola } from 'consola'
-import { relative, resolve } from 'pathe'
+import { basename, join, relative, resolve } from 'pathe'
 import { escapePath, glob, isDynamicPattern } from 'tinyglobby'
 import { GUIDE_URL, migrateFiles, migrations } from './codemod'
 
@@ -86,18 +87,33 @@ async function run(argv: string[]) {
   const results = migrateFiles(sources, { prefix: values.prefix, sections })
 
   // All or nothing: a setting moved out of one file must not be lost when writing the other fails
-  if (!values.dry) {
+  const pending = [...results.entries()].filter(([index, result]) => !result.error && result.code !== sources[index]!.code)
+  if (!values.dry && pending.length) {
+    // The originals stay on disk until every file is written or put back
+    const backup = await mkdtemp(join(tmpdir(), 'nuxt-ui-migrate-'))
+    const copies = new Map<number, string>()
+    for (const [index] of pending) {
+      const copy = join(backup, `${index}-${basename(sources[index]!.filename)}`)
+      await writeFile(copy, sources[index]!.code)
+      copies.set(index, copy)
+    }
     const written: number[] = []
     try {
-      for (const [index, result] of results.entries()) {
-        if (result.error || result.code === sources[index]!.code) continue
-        await writeFile(result.filename, result.code)
+      for (const [index, result] of pending) {
         written.push(index)
+        await writeFile(result.filename, result.code)
       }
     } catch (error) {
-      for (const index of written) await writeFile(sources[index]!.filename, sources[index]!.code).catch(() => {})
+      // The file that failed is put back too: a failed write can leave it cut short
+      const lost: string[] = []
+      for (const index of written) {
+        await writeFile(sources[index]!.filename, sources[index]!.code).catch(() => lost.push(`${relative(cwd, sources[index]!.filename)} (original in ${copies.get(index)})`))
+      }
+      if (lost.length) throw new Error(`Writing failed: ${(error as Error).message}. These files could not be put back:\n${lost.join('\n')}`, { cause: error })
+      await rm(backup, { recursive: true, force: true })
       throw new Error(`Nothing was migrated, writing failed: ${(error as Error).message}`, { cause: error })
     }
+    await rm(backup, { recursive: true, force: true })
   }
 
   for (const [index, result] of results.entries()) {

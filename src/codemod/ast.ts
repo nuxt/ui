@@ -131,15 +131,35 @@ export function walk(node: Node, enter: (node: Node, parent?: Node) => void, par
 /** The scripts of a file and the expressions of its template, to walk for calls and references. */
 export function expressions(ctx: Context): Node[] {
   const out: Node[] = [...ctx.scripts]
-  if (ctx.template) {
-    walkElements(ctx.template, (element) => {
-      for (const prop of element.props) {
-        const expression = prop.type === 7 ? expressionOf(prop) : undefined
+  const visit = (nodes: TemplateChildNode[]) => {
+    for (const node of nodes) {
+      if (node.type === 1) {
+        for (const prop of node.props) {
+          if (prop.type !== 7) continue
+          // A listener can hold statements: `@click="close(); open()"`
+          const expression = expressionOf(prop) ?? (prop.name === 'on' ? statementsOf(prop) : undefined)
+          if (expression) out.push(expression)
+        }
+      } else if (node.type === 5 && node.content.type === 4) {
+        const expression = node.content.loc.source === node.content.content ? parseExpression(node.content.content, node.content.loc.start.offset) : undefined
         if (expression) out.push(expression)
       }
-    })
+      if ('children' in node && Array.isArray(node.children)) visit(node.children as TemplateChildNode[])
+    }
   }
+  if (ctx.template) visit(ctx.template.children)
   return out
+}
+
+/** The statements of a listener, as written in the file. */
+function statementsOf(prop: DirectiveNode): Node | undefined {
+  const exp = prop.exp
+  if (exp?.type !== 4 || !exp.content.trim() || exp.loc.source !== exp.content) return
+  try {
+    return shift(babelParse(exp.content, { plugins: ['typescript'] }).program, exp.loc.start.offset)
+  } catch {
+    return undefined
+  }
 }
 
 /** Calls `enter` on every element of a template, with its parent. */
@@ -361,4 +381,28 @@ export function configObjects(ctx: Context): Node[] {
     })
   }
   return objects
+}
+
+/** A stylesheet with its comments and the inside of its strings blanked out, offsets and quotes kept. */
+export function maskCss(code: string): string {
+  let out = ''
+  for (let index = 0; index < code.length;) {
+    const char = code[index]!
+    if (char === '/' && code[index + 1] === '*') {
+      const end = code.indexOf('*/', index + 2)
+      const stop = end < 0 ? code.length : end + 2
+      out += code.slice(index, stop).replace(/[^\n]/g, ' ')
+      index = stop
+    } else if (char === '"' || char === '\'') {
+      let end = index + 1
+      while (end < code.length && code[end] !== char && code[end] !== '\n') end += code[end] === '\\' ? 2 : 1
+      end = Math.min(end, code.length)
+      out += char + code.slice(index + 1, end).replace(/[^\n]/g, ' ') + (code[end] === char ? char : '')
+      index = code[end] === char ? end + 1 : end
+    } else {
+      out += char
+      index++
+    }
+  }
+  return out
 }

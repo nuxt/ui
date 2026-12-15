@@ -32,10 +32,25 @@ export function localNames(ctx: Context, source: RegExp, names: string[]): { nam
   return { named, namespaces }
 }
 
-/** The export `node` reads from a namespace: `provideThemeContext` in `UI.provideThemeContext`. */
+/**
+ * The export `node` reads from a namespace: `provideThemeContext` in
+ * `UI.provideThemeContext` and `UI['provideThemeContext']`, `ThemeContext` in the type `UI.ThemeContext`.
+ */
 export function namespaceMember(node: Node, namespaces: Set<string>): string | undefined {
-  if (!node.type.endsWith('MemberExpression') || node.computed || node.object.type !== 'Identifier' || !namespaces.has(node.object.name)) return
-  return node.property.name
+  if (node.type === 'TSQualifiedName') {
+    return node.left.type === 'Identifier' && namespaces.has(node.left.name) ? node.right.name : undefined
+  }
+  if (!node.type.endsWith('MemberExpression') || node.object.type !== 'Identifier' || !namespaces.has(node.object.name)) return
+  if (!node.computed) return node.property.name
+  if (node.property.type === 'StringLiteral') return node.property.value
+}
+
+/** The keys `node` takes from a namespace, by name: `provideThemeContext` in `const { provideThemeContext } = UI`. */
+export function namespaceKeys(node: Node, namespaces: Set<string>): [string, Node][] {
+  if (node.type !== 'VariableDeclarator' || node.id.type !== 'ObjectPattern' || node.init?.type !== 'Identifier' || !namespaces.has(node.init.name)) return []
+  return node.id.properties
+    .filter((property: Node) => property.type === 'ObjectProperty' && !property.computed)
+    .map((property: Node) => [property.key.name ?? property.key.value, property])
 }
 
 function specifierText(specifier: Node, rename: Record<string, string>, type = specifier.importKind === 'type'): string {

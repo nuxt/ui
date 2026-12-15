@@ -151,6 +151,18 @@ h1 {
     expect(run(source, 'main.css').code).toBe(source)
   })
 
+  it('finds the end of `@layer theme` past braces in strings and comments', () => {
+    const { reports } = run(`@layer theme {
+  .icon { content: "}"; }
+  /* } */
+  :root { --ui-radius: 1rem; }
+}
+@layer theme { .a { content: "{"; } }
+:root { --ui-radius: 1rem; }
+`, 'main.css')
+    expect(reports.filter(report => report.message.includes('@layer base')).map(report => report.line)).toEqual([1])
+  })
+
   it('leaves v5 names and module paths alone', () => {
     const source = `<script setup lang="ts">
 import theme from '#build/ui/bg-muted'

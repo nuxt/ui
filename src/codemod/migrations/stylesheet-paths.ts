@@ -1,11 +1,13 @@
 import type { Context } from '../ast'
-import { isString, record, report, setString, walk } from '../ast'
+import { isString, maskCss, record, report, setString, walk } from '../ast'
 import type { Migration } from '..'
 
 const SECTION = 'stylesheet-paths'
 
 const OLD = new Set(['@nuxt/ui/runtime/index.css', '#build/ui.css'])
 const OTHER = /^@nuxt\/ui\/runtime\/[^/]+\.css$/
+// `url` in any case, the path as written
+const IMPORT = /^@import\s+(?:[uU][rR][lL]\(\s*(["']?)([^"')\s]+)\1\s*\)|(["'])([^"']+)\3)/
 
 /** `@nuxt/ui/runtime/index.css` and `#build/ui.css` become `@nuxt/ui`, in `@import` and in scripts. */
 function run(ctx: Context) {
@@ -19,10 +21,13 @@ function run(ctx: Context) {
   }
 
   for (const { content, offset } of ctx.styles) {
-    // `@import "x"`, `@import url("x")` and `@import url(x)`
-    for (const match of content.matchAll(/@import\s+(?:url\(\s*(["']?)([^"')\s]+)\1\s*\)|(["'])([^"']+)\3)/g)) {
+    // `@import "x"`, `@import url("x")` and `@import url(x)`, outside strings and comments
+    const masked = maskCss(content)
+    for (const at of masked.matchAll(/@import\s/g)) {
+      const match = IMPORT.exec(content.slice(at.index))
+      if (!match) continue
       const value = (match[2] ?? match[4])!
-      const start = offset + match.index + match[0].indexOf(value)
+      const start = offset + at.index + match[0].indexOf(value)
       path(value, start, () => ctx.s.overwrite(start, start + value.length, '@nuxt/ui'))
     }
   }

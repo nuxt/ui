@@ -28,20 +28,17 @@ function usedOtherwise(ctx: Context, name: string): boolean {
 
 /** `mergeClasses(a, b)` becomes `[a, b]`, and its import goes. */
 function run(ctx: Context) {
-  const names = new Set<string>()
-  for (const statement of importsFrom(ctx, /^@nuxt\/ui\/utils$/)) {
-    for (const specifier of statement.specifiers as Node[]) {
-      if (importedName(specifier) !== 'mergeClasses') continue
-      // A call the codemod can't see, or a shadowing declaration: the import stays for a hand edit
-      if (usedOtherwise(ctx, specifier.local.name)) {
-        report(ctx, SECTION, specifier.start, '`mergeClasses` is removed: pass an array of classes instead, `[a, b]`')
-        return
-      }
-      names.add(specifier.local.name)
-    }
-    moveSpecifiers(ctx, statement, specifier => importedName(specifier) === 'mergeClasses', undefined)
+  const statements = importsFrom(ctx, /^@nuxt\/ui\/utils$/)
+  const specifiers = statements.flatMap(statement => (statement.specifiers as Node[]).filter(specifier => importedName(specifier) === 'mergeClasses'))
+  if (!specifiers.length) return
+  // A call the codemod can't see, or a shadowing declaration: every import stays for a hand edit
+  const unsafe = specifiers.filter(specifier => usedOtherwise(ctx, specifier.local.name))
+  if (unsafe.length) {
+    for (const specifier of unsafe) report(ctx, SECTION, specifier.start, '`mergeClasses` is removed: pass an array of classes instead, `[a, b]`')
+    return
   }
-  if (!names.size) return
+  const names = new Set(specifiers.map(specifier => specifier.local.name as string))
+  for (const statement of statements) moveSpecifiers(ctx, statement, specifier => importedName(specifier) === 'mergeClasses', undefined)
   for (const script of ctx.scripts) {
     walk(script, (node) => {
       if (node.type !== 'CallExpression' || node.callee.type !== 'Identifier' || !names.has(node.callee.name)) return

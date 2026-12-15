@@ -2,7 +2,7 @@ import type { Context } from '../ast'
 import { configObjects, keyName, properties, record, renameKeys, report, walk } from '../ast'
 import type { Migration } from '..'
 import { insertBefore, objectOption, removeProperty, sourceAt } from '../config'
-import { importedName, importsFrom, localNames, moveSpecifiers } from '../imports'
+import { importedName, importsFrom, localNames, moveSpecifiers, namespaceMember } from '../imports'
 
 const SECTION = 'variants-engine'
 
@@ -41,14 +41,14 @@ function run(ctx: Context) {
     }
   }
 
-  // `tv`, imported under any name
-  const { named } = localNames(ctx, /^(?:tailwind-variants|@nuxt\/ui\/utils(?:\/tv)?)$/, ['tv'])
+  // `tv`, imported under any name or read from a namespace
+  const { named, namespaces } = localNames(ctx, /^(?:tailwind-variants|@nuxt\/ui\/utils(?:\/tv)?)$/, ['tv'])
   const tvNames = new Set(['tv', ...named.keys()])
   for (const script of ctx.scripts) {
     walk(script, (node) => {
       if (keyName(node) === 'compoundSlots') {
         report(ctx, SECTION, node.start, '`compoundSlots` is dropped: move its entries to per-slot `class` objects in `compoundVariants`')
-      } else if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && tvNames.has(node.callee.name)) {
+      } else if (node.type === 'CallExpression' && ((node.callee.type === 'Identifier' && tvNames.has(node.callee.name)) || namespaceMember(node.callee, namespaces) === 'tv')) {
         const extend = properties(node.arguments[0]).find(([key]) => key === 'extend')?.[1]
         if (extend) report(ctx, SECTION, extend.start, '`tv` takes the theme and the overrides as two arguments: `tv(theme, overrides)`')
       }

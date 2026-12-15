@@ -11,7 +11,9 @@ const ROTATE = /(^|\s)group-data-\[state=open\]:rotate-180(?=\s|$)/g
 /** Drops `group-data-[state=open]:rotate-180` from `trailingIcon`: the chevron turns by itself. */
 function strip(ctx: Context, ui: Node) {
   const icon = property(ui, 'trailingIcon')
-  if (icon && icon.type !== 'StringLiteral' && /rotate/.test(ctx.code.slice(icon.start, icon.end))) {
+  // A value the codemod can't read may give the rotation too
+  const fixed = icon?.type === 'TemplateLiteral' && !icon.expressions.length && !/rotate/.test(ctx.code.slice(icon.start, icon.end))
+  if (icon && icon.type !== 'StringLiteral' && !fixed) {
     report(ctx, SECTION, icon.start, 'The chevron turns by itself while open: drop the rotation bound to the open state')
   }
   if (icon?.type !== 'StringLiteral') return

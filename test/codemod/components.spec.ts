@@ -338,4 +338,53 @@ const x = tv({ base: '${'a '.repeat(150)}', extend: theme })
     expect(code.split('\n').slice(0, 2)).toEqual([`import { tv } from 'tailwind-variants'`, `import type { ClassValue } from '@nuxt/ui'`])
     expect(sections(reports)).toEqual(['variants-engine'])
   })
+
+  it('keeps modifiers and expression quotes, and reads listeners and interpolations', () => {
+    expect(run(`<template>
+  <UCarousel :start-index.camel />
+  <UCommandPalette :input="{ variant: x === 'y' ? 'none' : 'outline' }" placeholder='Say "hi"' />
+</template>
+`).code).toBe(`<template>
+  <UCarousel :default-value.camel="startIndex" />
+  <UCommandPalette :filter="{ variant: x === 'y' ? 'none' : 'outline', placeholder: 'Say &quot;hi&quot;' }" />
+</template>
+`)
+    const { reports } = run(`<template>
+  <p>{{ table.tableApi.getState().pagination }}</p>
+  <button @click="close(); table.tableApi.getState()" />
+</template>
+`)
+    expect(sections(reports)).toEqual(['tanstack-table-v9', 'tanstack-table-v9'])
+  })
+
+  it('leaves every `mergeClasses` import when one can\'t be rewritten', () => {
+    const source = `<script setup lang="ts">
+import { mergeClasses as a } from '@nuxt/ui/utils'
+import { mergeClasses as b } from '@nuxt/ui/utils'
+const x = a('p-2', 'p-4')
+const fn = b
+</script>
+`
+    const { code, reports } = run(source)
+    expect(code).toBe(source)
+    expect(sections(reports)).toEqual(['mergeclasses-utility'])
+  })
+
+  it('reports what it can\'t read: bound sizes, `trailingIcon` values, namespaces', () => {
+    const { reports } = run(`<template>
+  <USlider :size="sliderSize" />
+  <USlider :size="big ? 'xl' : 'md'" />
+  <USelect :ui="{ trailingIcon: iconClasses }" />
+</template>
+`)
+    expect(sections(reports)).toEqual(['track-thickness', 'track-thickness', 'rotating-chevrons'])
+    expect(sections(run(`import type * as UI from '@nuxt/ui/composables'
+import * as C from '@nuxt/ui/composables'
+import * as variants from 'tailwind-variants'
+type T = UI.ThemeContext
+C['provideThemeContext']({})
+const { injectThemeContext } = C
+variants.tv({ extend: base })
+`, 'a.ts').reports)).toEqual(['theme-context', 'theme-context', 'theme-context', 'variants-engine'])
+  })
 })
