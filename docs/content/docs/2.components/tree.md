@@ -70,7 +70,7 @@ Give the Tree an `aria-label` or `aria-labelledby` attribute to name it. Every a
 ::
 
 ::tip
-The Tree has one tab stop. :kbd{value="tab"} enters at the current item, the selected item or the first item. :kbd{value="arrowup"} and :kbd{value="arrowdown"} move between the items that show, :kbd{value="arrowright"} expands a branch then enters it, :kbd{value="arrowleft"} collapses it then goes to its parent. :kbd{value="home"} and :kbd{value="end"} move to the first and last items, :kbd{value="*"} expands the branches beside the focused item and typing moves to the next item whose label starts with the text. In right-to-left text, left and right swap.
+The Tree has one tab stop. :kbd{value="tab"} enters at the current item, the selected item or the first item. :kbd{value="arrowup"} and :kbd{value="arrowdown"} move between the items that show, :kbd{value="arrowright"} expands a branch then enters it, :kbd{value="arrowleft"} collapses it then goes to its parent. With :kbd{value="alt"}, :kbd{value="arrowright"} and :kbd{value="arrowleft"} expand or collapse a branch and all its descendants. :kbd{value="home"} and :kbd{value="end"} move to the first and last items, :kbd{value="*"} expands the branches beside the focused item and typing moves to the next item whose label starts with the text. In right-to-left text, left and right swap.
 ::
 
 ### Items
@@ -169,6 +169,8 @@ props:
 ### Mode
 
 Use the `mode` prop to choose how many items can be selected: `single` by default, `multiple` for several, or `none` for a tree that only navigates or runs actions.
+
+With `multiple`, a press with :kbd{value="mod"} toggles one item, :kbd{value="shift"} extends a range from the last item chosen, and :kbd{value="mod"} :kbd{value="A"} selects the items that show.
 
 ::component-code
 ---
@@ -774,7 +776,7 @@ You can customize these icons globally in your `vite.config.ts` under `icons.fol
 
 ### Disabled
 
-Use the `disabled` prop to disable the whole Tree, or the `disabled` property of an item. A disabled item can't be selected, checked, expanded or run, and stays focusable so screen readers find it. Set the `focusable-when-disabled` prop to `false` to skip it.
+Use the `disabled` prop to disable the whole Tree, or the `disabled` property of an item. A disabled item can't be selected, checked, expanded or run, and stays focusable so screen readers find it. Set the `focusable-when-disabled` prop to `false` to skip it. A disabled `<fieldset>` around the Tree disables it too.
 
 ::component-code
 ---
@@ -879,7 +881,7 @@ props:
 
 ### With an action
 
-Selection and activation are separate. This example uses `activation="automatic"` so arrow keys select a file, then `@action` opens it. Return a promise from the action handler to show a pending state while it opens.
+Selection and activation are separate. This example uses `activation="automatic"` so arrow keys select a file, then `@action` opens it. Return a promise from the action handler to show a pending state while it opens. The `source` of its second argument says how the item was chosen, like `keyboard`.
 
 ::component-example
 ---
