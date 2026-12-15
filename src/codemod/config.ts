@@ -1,4 +1,4 @@
-import type { Context, Node } from './ast'
+import type { Context, Node, Report } from './ast'
 import { isObject, properties, walk } from './ast'
 
 /**
@@ -16,6 +16,8 @@ export interface Carry {
   /** Where it was written, to report it there when no file takes it. */
   filename: string
   offset: number
+  /** Where `offset` is, set once the file is migrated: its lines can move in between. */
+  at?: Report
 }
 
 /** `nuxt.config.ts` and layer configs. */
@@ -204,7 +206,11 @@ export function finishObjects(ctx: Context) {
     }
 
     if (!left.length) {
-      if (!appended.length) continue
+      if (!appended.length) {
+        // `{ a }` emptied inline reads `{}`, a multiline object keeps its lines
+        if (!multiline && all.length) s.overwrite(object.start, object.end, '{}')
+        continue
+      }
       const indent = indentAt(code, object.start)
       const inner = indent + indentUnit(code)
       s.overwrite(object.start, object.end, multiline || appended.some(line => line.includes('\n'))

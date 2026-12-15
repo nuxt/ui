@@ -41,8 +41,8 @@ function run(ctx: Context) {
   // Colors set at runtime
   for (const script of ctx.scripts) {
     walk(script, (node) => {
-      if (node.type === 'MemberExpression' && !node.computed && node.property.name === 'colors'
-        && node.object.type === 'MemberExpression' && !node.object.computed && node.object.property.name === 'ui') {
+      const member = (n: Node) => /^(?:Optional)?MemberExpression$/.test(n?.type) && !n.computed
+      if (member(node) && node.property.name === 'colors' && member(node.object) && node.object.property.name === 'ui') {
         report(ctx, SECTION, node.start, '`appConfig.ui.colors` is `undefined`, set `--ui-color-*` variables in a `<style>` to change colors at runtime')
       } else if (node.type === 'CallExpression' && node.callee.name === 'updateAppConfig') {
         walk(node.arguments[0], (child) => {
@@ -55,5 +55,6 @@ function run(ctx: Context) {
 
 export default {
   section: SECTION,
+  moves: true,
   run
 } satisfies Migration

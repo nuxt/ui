@@ -1,8 +1,25 @@
 import type { Context, Report } from './ast'
-import { createContext } from './ast'
+import { createContext, reportIn } from './ast'
 import type { Carry } from './config'
 import { place } from './carry'
 import { finishObjects } from './config'
+import optionalPeerDependencies from './migrations/optional-peer-dependencies'
+import themeShape from './migrations/theme-shape'
+import variantsEngine from './migrations/variants-engine'
+import mergeClassesUtility from './migrations/mergeclasses-utility'
+import themeContext from './migrations/theme-context'
+import rootSlot from './migrations/root-slot'
+import dataSlotAttributes from './migrations/data-slot-attributes'
+import childSizes from './migrations/child-sizes'
+import trackThickness from './migrations/track-thickness'
+import fields from './migrations/fields'
+import fixedProp from './migrations/fixed-prop'
+import filterProp from './migrations/filter-prop'
+import rotatingChevrons from './migrations/rotating-chevrons'
+import tanstackTableV9 from './migrations/tanstack-table-v9'
+import drawerBuiltOnRekaUi from './migrations/drawer-built-on-reka-ui'
+import carouselBuiltOnRekaUi from './migrations/carousel-built-on-reka-ui'
+import useScrollShadowComposable from './migrations/usescrollshadow-composable'
 import containerWidth from './migrations/container-width'
 import eslintOption from './migrations/eslint-option'
 import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
@@ -35,10 +52,13 @@ export interface Migration {
   run: (ctx: Context) => void
   /** Printed once at the end when the migration changed something, for what no file can show. */
   note?: string
+  /** Moves object properties: runs after the others, on their output, so what it moves is migrated. */
+  moves?: boolean
 }
 
 /** In the order of "Changes from v4" in the migration guide. */
 export const migrations: Migration[] = [
+  optionalPeerDependencies,
   stylesheetPaths,
   vuePluginUiOption,
   themeColorsOption,
@@ -54,7 +74,23 @@ export const migrations: Migration[] = [
   semanticTokens,
   headingFont,
   containerWidth,
-  startAndEndSides
+  themeShape,
+  variantsEngine,
+  mergeClassesUtility,
+  themeContext,
+  rootSlot,
+  dataSlotAttributes,
+  childSizes,
+  trackThickness,
+  fields,
+  fixedProp,
+  filterProp,
+  rotatingChevrons,
+  tanstackTableV9,
+  startAndEndSides,
+  drawerBuiltOnRekaUi,
+  carouselBuiltOnRekaUi,
+  useScrollShadowComposable
 ]
 
 export const GUIDE_URL = 'https://ui.nuxt.com/docs/getting-started/migration'
@@ -78,18 +114,29 @@ export interface MigrateResult {
 
 /** Migrates one file. Only the ranges a migration changes are rewritten, the rest of the file stays as it is. */
 export function migrate(code: string, filename: string, options: MigrateOptions = {}): MigrateResult {
-  const ctx = createContext(code, filename, options.prefix ?? 'U')
-  for (const migration of migrations) {
-    if (!options.sections?.length || options.sections.includes(migration.section)) {
-      migration.run(ctx)
-    }
+  const selected = migrations.filter(migration => !options.sections?.length || options.sections.includes(migration.section))
+  const changes = new Map<string, number>()
+  const reports: Report[] = []
+  const carry: Carry[] = []
+  let output = code
+
+  // Migrations that move properties run on the output of the in-place ones, so what they move is migrated
+  for (const phase of [selected.filter(migration => !migration.moves), selected.filter(migration => migration.moves)]) {
+    if (!phase.length) continue
+    const ctx = createContext(output, filename, options.prefix ?? 'U')
+    for (const migration of phase) migration.run(ctx)
+    finishObjects(ctx)
+    for (const [section, count] of ctx.changes) changes.set(section, (changes.get(section) ?? 0) + count)
+    reports.push(...ctx.reports)
+    for (const entry of ctx.carry) carry.push({ ...entry, at: reportIn(ctx.code, entry.section, entry.offset, '') })
+    if (ctx.s.hasChanged()) output = ctx.s.toString()
   }
-  finishObjects(ctx)
+
   return {
-    code: ctx.s.hasChanged() ? ctx.s.toString() : code,
-    changes: [...ctx.changes],
-    reports: ctx.reports.sort((a, b) => a.line - b.line || a.column - b.column),
-    carry: ctx.carry
+    code: output,
+    changes: [...changes],
+    reports: reports.sort((a, b) => a.line - b.line || a.column - b.column),
+    carry
   }
 }
 

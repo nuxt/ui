@@ -1,5 +1,5 @@
 import type { Context, Node, Report } from './ast'
-import { createContext, isObject, record, reportIn, STYLE, walk } from './ast'
+import { createContext, isObject, record, STYLE, walk } from './ast'
 import type { Carry } from './config'
 import { APP_CONFIG, appendProperties, exportedConfig, finishObjects, importedNames, indentAt, objectOption, propertyNode } from './config'
 
@@ -35,7 +35,7 @@ function closest(files: Placed[], filename: string): Placed | undefined {
 
 function reportAt(files: Placed[], carry: Carry, message: string) {
   const file = files.find(file => file.filename === carry.filename)!
-  file.reports.push(reportIn(file.original, carry.section, carry.offset, message))
+  file.reports.push({ ...carry.at!, message })
 }
 
 /** Edits a placed file in place, through a fresh context on its migrated code. */

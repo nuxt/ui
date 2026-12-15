@@ -17,5 +17,6 @@ function run(ctx: Context) {
 
 export default {
   section: SECTION,
+  moves: true,
   run
 } satisfies Migration
