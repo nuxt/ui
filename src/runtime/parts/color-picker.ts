@@ -74,3 +74,7 @@ export const unstyled: {
   ChannelInput: typeof ChannelInput
   EyeDropper: typeof EyeDropper
 } = { Root, Area, AreaCanvas, AreaThumb, Slider, SliderThumb, Swatch, Swatches, SwatchItem, Input, ChannelInput, EyeDropper }
+
+/** UI SDK's helpers to read and write a color: `parseColor` reads any CSS color, `formatColor` writes one in a format. */
+export { formatColor, parseColor } from '@ui-sdk/vue/color'
+export type { ColorFormat } from '@ui-sdk/vue/color'

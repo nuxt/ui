@@ -3,7 +3,8 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import UColorPicker from '../../src/runtime/components/ColorPicker.vue'
-import { ColorPicker, ColorPickerArea, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerSliderThumb, ColorPickerSwatch, ColorPickerSwatches, ColorPickerSwatchItem, ColorPickerInput, unstyled } from '../../src/runtime/parts/color-picker'
+import { ColorPicker, ColorPickerArea, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerSliderThumb, ColorPickerSwatch, ColorPickerSwatches, ColorPickerSwatchItem, ColorPickerInput, unstyled, formatColor, parseColor } from '../../src/runtime/parts/color-picker'
+import type { ColorFormat } from '../../src/runtime/parts/color-picker'
 
 describe('ColorPicker parts', () => {
   const presets = ['#ef4444', '#22c55e', '#0ea5e9']
@@ -59,6 +60,11 @@ describe('ColorPicker parts', () => {
     }))
 
     expect(wrapper.find('[data-slot="color-picker-swatch"]').attributes('class')).toBeUndefined()
+  })
+
+  it('exports the helpers to read and write a color', () => {
+    const format: ColorFormat = 'hsl'
+    expect(formatColor(parseColor('#ff0000')!, format)).toBe('hsl(0 100% 50%)')
   })
 
   it('types the root with the options of UI SDK and the variants of the theme', () => {
