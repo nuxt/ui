@@ -247,6 +247,16 @@ name: 'segmented-control-field-example'
 ---
 ::
 
+### Within a Toolbar
+
+You can use the SegmentedControl in the default slot of a [Toolbar](/docs/components/toolbar). It joins the toolbar's tab stop: the arrow keys move between its items without checking them, and :kbd{value="enter"} or :kbd{value="space"} checks the focused one. A disabled toolbar disables it too.
+
+::component-example
+---
+name: 'segmented-control-toolbar-example'
+---
+::
+
 ### With slots
 
 Use the `#leading`, `#default` and `#trailing` slots to customize each item. They get `{ item, index, checked, disabled, readOnly, required }`, here to show a count after the label.

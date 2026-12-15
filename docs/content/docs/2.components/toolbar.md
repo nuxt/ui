@@ -136,7 +136,7 @@ props:
 ::
 
 ::tip{to="#with-a-toggle-group"}
-A [Toggle](/docs/components/toggle) or a [ToggleGroup](/docs/components/toggle-group) in the default slot joins the toolbar too.
+A [Toggle](/docs/components/toggle), a [ToggleGroup](/docs/components/toggle-group) or a [SegmentedControl](/docs/components/segmented-control) in the default slot joins the toolbar too.
 ::
 
 ### Menus
@@ -456,7 +456,7 @@ props:
 
 ### With a toggle group
 
-Put a [ToggleGroup](/docs/components/toggle-group) or a [Toggle](/docs/components/toggle) in the default slot. It joins the toolbar: the group is no tab stop of its own, and the arrow keys move into it and out of it.
+Put a [ToggleGroup](/docs/components/toggle-group) or a [Toggle](/docs/components/toggle) in the default slot. It joins the toolbar: the group is no tab stop of its own, and the arrow keys move into it and out of it. A [SegmentedControl](/docs/components/segmented-control#within-a-toolbar) joins it the same way, and :kbd{value="enter"} or :kbd{value="space"} checks its focused item.
 
 :component-example{name="toolbar-toggle-group-example"}
 
@@ -526,7 +526,7 @@ name: 'toolbar-parts-example'
 | `ToolbarGroup`{lang="ts-type"} | A `div` with the `group` role. Give it an `aria-label`. |
 | `ToolbarSeparator`{lang="ts-type"} | A line between controls. |
 
-A [Toggle](/docs/components/toggle) and a [ToggleGroup](/docs/components/toggle-group) join a `Toolbar` on their own.
+A [Toggle](/docs/components/toggle), a [ToggleGroup](/docs/components/toggle-group) and a [SegmentedControl](/docs/components/segmented-control) join a `Toolbar` on their own.
 
 ::note
 The module also exports `unstyled`, the same parts without a class.
