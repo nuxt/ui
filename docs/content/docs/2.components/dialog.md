@@ -706,6 +706,16 @@ name: 'dialog-footer-slot-example'
 ---
 ::
 
+### With an async action
+
+Give a `DialogClose` part of `@nuxt/ui/dialog` an `action` to answer from the `#footer` slot. A returned promise keeps the Dialog open until it resolves, and the part gets `data-pending` and `aria-busy`. The escape key, an outside press can't close it meanwhile. A rejection keeps it open with the reason in the `error` of the part's `state`.
+
+::component-example
+---
+name: 'dialog-action-example'
+---
+::
+
 ### With command palette
 
 You can use a [Command](/docs/components/command) component inside the Dialog's content.
