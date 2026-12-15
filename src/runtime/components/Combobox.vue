@@ -2,7 +2,7 @@
 import type { ComputedRef, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
-import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
+import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxStatusState, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
 import theme from '../theme/combobox'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -296,7 +296,8 @@ export interface ComboboxSlots<T extends readonly ComboboxItem<any>[] = Combobox
   'chip-remove'?(props: { item: I, index: number, label: string, ui: Combobox['ui'] }): VNode[]
   'chips-overflow'?(props: { count: number, labels: string[] }): VNode[]
   'empty'?(props: { query: string, loading: boolean }): VNode[]
-  'status'?(props: { status: 'idle' | 'loading' | 'error', loading: boolean, count: number }): VNode[]
+  /** Renders a live region under the list, for loading and result counts. */
+  'status'?(props: ComboboxStatusState): VNode[]
   'item'?: ItemSlotProps<I>
   'item-leading'?: ItemSlotProps<I>
   'item-label'?(props: { item: I, index: number, selected: boolean, segments: MatchSegment[], matched: boolean }): VNode[]

@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
-import type { ListAnnouncement, ListHighlightDetails, MatchSegment, AutocompleteContentProps, AutocompleteValueChangeDetails, AutocompleteOpenChangeReason, AutocompleteDismissReason, AutocompleteSubmitDetails, AutocompleteOptions } from '@ui-sdk/vue/autocomplete'
+import type { ListAnnouncement, ListHighlightDetails, MatchSegment, AutocompleteContentProps, AutocompleteStatusState, AutocompleteValueChangeDetails, AutocompleteOpenChangeReason, AutocompleteDismissReason, AutocompleteSubmitDetails, AutocompleteOptions } from '@ui-sdk/vue/autocomplete'
 import theme from '../theme/autocomplete'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { AvatarProps } from './Avatar.vue'
@@ -199,7 +199,8 @@ export interface AutocompleteSlots<T extends readonly AutocompleteItem<any>[] = 
   'default'?: BoxSlotProps
   'trailing'?: BoxSlotProps
   'empty'?(props: { query: string, loading: boolean }): VNode[]
-  'status'?(props: { status: 'idle' | 'loading' | 'error', loading: boolean, count: number }): VNode[]
+  /** Renders a live region under the list, for loading and result counts. */
+  'status'?(props: AutocompleteStatusState): VNode[]
   'item'?: ItemSlotProps<I>
   'item-leading'?: ItemSlotProps<I>
   'item-label'?(props: { item: I, index: number, segments: MatchSegment[], matched: boolean }): VNode[]

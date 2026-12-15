@@ -49,7 +49,8 @@ export default defineTheme({
     inputIcon: 'order-first shrink-0 ms-(--ui-control-px) size-(--ui-control-icon-size) text-faint',
     // Always in the page, a live region: its padding only shows while nothing matches. The create option takes its place
     empty: 'data-empty:p-[calc(var(--ui-control-py)+(--spacing(1)))] text-center text-muted group-has-data-[slot=combobox-create]/combobox-content:hidden',
-    status: 'py-1.5 text-muted empty:hidden',
+    // A live region under the list, with the `status` slot
+    status: 'px-(--ui-control-px) py-(--ui-control-py) border-t border-default text-muted',
     list: 'relative isolate p-1 scroll-py-1 overflow-y-auto flex-1 min-h-0',
     group: '',
     groupLabel: 'flex items-center font-semibold text-strong',
@@ -98,7 +99,7 @@ export default defineTheme({
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         itemIndicator: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-xs)-0.125rem)]/[calc(var(--ui-control-text-xs--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)'
       },
       sm: {
         root: '[--ui-control-px:var(--ui-control-px-sm)] [--ui-control-py:calc(var(--ui-control-py-sm)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-sm)] [--ui-control-gap:var(--ui-control-gap-sm)] [--ui-control-icon-size:var(--ui-control-icon-size-sm)] text-[calc(var(--ui-control-text-sm)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-sm--line-height)+var(--ui-control-text-step,0px))]',
@@ -122,7 +123,7 @@ export default defineTheme({
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         itemIndicator: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-sm)-0.125rem)]/[calc(var(--ui-control-text-sm--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height)'
       },
       md: {
         root: '[--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))]',
@@ -146,7 +147,7 @@ export default defineTheme({
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         itemIndicator: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-md)-0.125rem)]/[calc(var(--ui-control-text-md--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)'
       },
       lg: {
         root: '[--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:calc(var(--ui-control-py-lg)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] text-[calc(var(--ui-control-text-lg)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-lg--line-height)+var(--ui-control-text-step,0px))]',
@@ -170,7 +171,7 @@ export default defineTheme({
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         itemIndicator: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-lg)-0.125rem)]/[calc(var(--ui-control-text-lg--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height)'
       },
       xl: {
         root: '[--ui-control-px:var(--ui-control-px-xl)] [--ui-control-py:var(--ui-control-py-xl)] [--ui-field-py:var(--ui-control-py-xl)] [--ui-control-gap:var(--ui-control-gap-xl)] [--ui-control-icon-size:var(--ui-control-icon-size-xl)] text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)',
@@ -194,7 +195,7 @@ export default defineTheme({
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         itemIndicator: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-xl)-0.125rem)]/[calc(var(--ui-control-text-xl--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)'
       }
     },
     // The input takes the focus, in the box or in the chips. With `inputInContent` the trigger does

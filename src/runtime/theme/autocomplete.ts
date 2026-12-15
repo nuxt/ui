@@ -34,7 +34,8 @@ export default defineTheme({
     content: 'group/autocomplete-content max-h-[min(15rem,var(--available-height,15rem))] w-(--anchor-width) bg-overlay shadow-lg rounded-md ring ring-default overflow-hidden has-[>[data-slot=autocomplete-arrow]]:overflow-visible origin-(--transform-origin) pointer-events-auto data-closed:pointer-events-none! transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none flex flex-col cursor-default *:data-[slot=autocomplete-header]:flex *:data-[slot=autocomplete-header]:border-b *:data-[slot=autocomplete-header]:border-default',
     // Always in the page, a live region: its padding only shows while nothing matches
     empty: 'data-empty:p-[calc(var(--ui-control-py)+(--spacing(1)))] text-center text-muted',
-    status: 'py-1.5 text-muted empty:hidden',
+    // A live region under the list, with the `status` slot
+    status: 'px-(--ui-control-px) py-(--ui-control-py) border-t border-default text-muted',
     list: 'relative isolate p-1 scroll-py-1 overflow-y-auto flex-1 min-h-0',
     group: '',
     groupLabel: 'flex items-center font-semibold text-strong',
@@ -63,7 +64,7 @@ export default defineTheme({
         itemIcon: 'size-(--ui-control-icon-size)',
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-xs)-0.125rem)]/[calc(var(--ui-control-text-xs--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)'
       },
       sm: {
         root: '[--ui-control-px:var(--ui-control-px-sm)] [--ui-control-py:calc(var(--ui-control-py-sm)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-sm)] [--ui-control-gap:var(--ui-control-gap-sm)] [--ui-control-icon-size:var(--ui-control-icon-size-sm)] text-[calc(var(--ui-control-text-sm)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-sm--line-height)+var(--ui-control-text-step,0px))]',
@@ -76,7 +77,7 @@ export default defineTheme({
         itemIcon: 'size-(--ui-control-icon-size)',
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-sm)-0.125rem)]/[calc(var(--ui-control-text-sm--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--line-height)'
       },
       md: {
         root: '[--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))]',
@@ -89,7 +90,7 @@ export default defineTheme({
         itemIcon: 'size-(--ui-control-icon-size)',
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-md)-0.125rem)]/[calc(var(--ui-control-text-md--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)'
       },
       lg: {
         root: '[--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:calc(var(--ui-control-py-lg)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] text-[calc(var(--ui-control-text-lg)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-lg--line-height)+var(--ui-control-text-step,0px))]',
@@ -102,7 +103,7 @@ export default defineTheme({
         itemIcon: 'size-(--ui-control-icon-size)',
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-lg)-0.125rem)]/[calc(var(--ui-control-text-lg--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height)'
       },
       xl: {
         root: '[--ui-control-px:var(--ui-control-px-xl)] [--ui-control-py:var(--ui-control-py-xl)] [--ui-field-py:var(--ui-control-py-xl)] [--ui-control-gap:var(--ui-control-gap-xl)] [--ui-control-icon-size:var(--ui-control-icon-size-xl)] text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)',
@@ -115,7 +116,7 @@ export default defineTheme({
         itemIcon: 'size-(--ui-control-icon-size)',
         itemLeadingChip: 'size-(--ui-control-icon-size)',
         empty: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)',
-        status: 'px-[calc(var(--ui-control-px)-(--spacing(1)))] text-[calc(var(--ui-control-text-xl)-0.125rem)]/[calc(var(--ui-control-text-xl--leading)-0.25rem)]'
+        status: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)'
       }
     },
     // The input takes the focus
