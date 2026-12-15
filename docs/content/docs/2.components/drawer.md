@@ -328,7 +328,7 @@ options:
 ::
 
 ::note
-The Drawer opens at the first snap point. Swiping past the smallest one closes it. Dragging scrollable content grows the Drawer first, until it reaches its largest snap point. Set `:expand-on-scroll="false"` to scroll the content right away.
+The Drawer opens at the first snap point. Swiping past the smallest one closes it. Dragging scrollable content grows the Drawer first, until it reaches its largest snap point. Set `:expand-on-scroll="false"` to scroll the content right away. Inputs, sliders and color areas keep their own drags. Add `data-drawer-no-drag` to a drag surface of your own, like a canvas or a map, so a drag that starts there doesn't move the Drawer.
 ::
 
 ### Driver
@@ -573,8 +573,26 @@ name: 'drawer-responsive-example'
 
 Every Drawer has a controller, exposed through a template ref, to open it from anywhere. `controller.open({ payload })` hands the content a `payload`, which the slots read from `state.payload`, and `controller.setSnapPoint()` moves it. You can also pass your own controller, made with `createDrawerController()`, to the `controller` prop.
 
+`controller.open()` returns a promise that resolves once the Drawer closes, with the `reason` and the `returnValue` the `close` function of the slots was given. An action sheet reads the chosen action from it. The escape key, an outside press or a swipe give no value.
+
+::component-example
+---
+name: 'drawer-action-sheet-example'
+---
+::
+
 ::note
 The slots also receive the rest of the content `state`: `open`, `modal`, `nested`, `nestedOpen`, `stack`, `pending`, `side`, `snapPoint`, `expanded`, `dragging` and `interactive`.
+::
+
+### With an outlet
+
+The `DrawerOutlet` part of `@nuxt/ui/drawer` makes an element follow the Drawer as it moves. Its `keyframes` run from closed to fully open, like the page behind a sheet that scales down. Outside the Drawer, pass it the same `controller`.
+
+::component-example
+---
+name: 'drawer-outlet-example'
+---
 ::
 
 ### With a custom transition
@@ -588,6 +606,16 @@ Use the `#footer` slot to add content after the Drawer's body.
 ::component-example
 ---
 name: 'drawer-footer-slot-example'
+---
+::
+
+### With an async action
+
+Give a `DrawerClose` part of `@nuxt/ui/drawer` an `action` to answer from the `#footer` slot. A returned promise keeps the Drawer open until it resolves, and the part gets `data-pending` and `aria-busy`. The escape key, an outside press and a swipe can't close it meanwhile. A rejection keeps it open with the reason in the `error` of the part's `state`.
+
+::component-example
+---
+name: 'drawer-action-example'
 ---
 ::
 
