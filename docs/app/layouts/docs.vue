@@ -61,6 +61,7 @@ defineShortcuts({
               :key="navigationKey"
               :items="mapNavigationGroups(filteredNavigation)"
               highlight
+              class="-mx-2.5 -mt-1.5"
               :ui="{
                 linkTrailingBadge: 'font-semibold uppercase'
               }"

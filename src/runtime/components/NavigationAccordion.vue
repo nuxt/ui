@@ -176,7 +176,7 @@ function listClass(level: number) {
 
 function sectionClass(slot: 'item' | 'header', item: NavigationMenuLinkItem, level: number) {
   return slot === 'item'
-    ? ui.value.item({ class: [props.ui?.item, itemUi(item)?.item, level > 0 && [props.ui?.childItem, itemUi(item)?.childItem]] })
+    ? ui.value.item({ class: [props.ui?.item, itemUi(item)?.item, level > 0 && ui.value.childItem({ class: [props.ui?.childItem, itemUi(item)?.childItem] })] })
     : ui.value.header({ class: [props.ui?.header, itemUi(item)?.header] })
 }
 
@@ -350,7 +350,7 @@ defineExpose({
         </Panel>
       </AccordionItem>
 
-      <li v-else data-slot="navigation-accordion-item" :class="ui.item({ class: [props.ui?.item, itemUi(item)?.item, level > 0 && [props.ui?.childItem, itemUi(item)?.childItem]] })">
+      <li v-else data-slot="navigation-accordion-item" :class="ui.item({ class: [props.ui?.item, itemUi(item)?.item, level > 0 && ui.childItem({ class: [props.ui?.childItem, itemUi(item)?.childItem] })] })">
         <MaybeTooltip :tooltip="tooltipOf(item)">
           <ULinkBase v-bind="mergeProps(linkProps, { onClick: item.onSelect })" :disabled="item.disabled" :aria-current="linkActive || item.active ? 'page' : undefined" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, itemUi(item)?.link, item.class], active: linkActive || !!item.active, disabled: !!item.disabled, level: level > 0 })">
             <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :open="false" />
@@ -382,7 +382,7 @@ defineExpose({
               :key="item.value ?? itemIndex"
               :item="item"
               :index="itemIndex"
-              :level="level"
+              :level="level + 1"
               :value="valueOf(item, path ? `${path}-${index}` : String(index), itemIndex)"
             />
           </ul>

@@ -12,6 +12,14 @@ export function mapNavigationGroups(categories: ContentNavigationItem[]): Naviga
   }))
 }
 
+// The categories as sections that open and close, all open at first
+export function mapNavigationSections(categories: ContentNavigationItem[]): NavigationAccordionItem[] {
+  return categories.map(category => ({
+    label: category.title,
+    children: mapContentNavigation(category.children ?? []) as NavigationAccordionLinkItem[]
+  }))
+}
+
 const categories = {
   components: [{
     id: 'layout',

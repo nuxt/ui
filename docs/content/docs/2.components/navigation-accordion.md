@@ -106,7 +106,7 @@ The sections that hold the current page start open: an item with `active`, or wi
 
 ### Groups
 
-Use `{ type: 'group' }` items to put links under a label, like the categories of a docs sidebar, and `{ type: 'separator' }` items to separate them.
+Use `{ type: 'group' }` items to put links under a label that always stays open, like the categories of a docs sidebar, and `{ type: 'separator' }` items to separate them. The links of a group sit one level down, like the children of a section, so the [`highlight`](#highlight) prop marks the current one.
 
 ::component-code
 ---

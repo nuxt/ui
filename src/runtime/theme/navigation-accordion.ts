@@ -2,15 +2,16 @@ import { colorVariant, highlightColorVariant } from './color'
 import { defineTheme } from '../utils/theme'
 
 // The look of a link and of a trigger that shows its label
-const entry = 'group relative w-full flex items-center gap-(--ui-control-gap) font-medium text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) text-start before:absolute before:z-[-1] before:rounded-md before:inset-y-px before:inset-x-0 focus:outline-none focus-visible:outline-none focus-visible:before:outline-(length:--ui-focus-width) before:outline-accent-focus'
+const entry = 'group relative w-full flex items-center gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) text-start before:absolute before:z-[-1] before:rounded-md before:inset-y-px before:inset-x-0 focus:outline-none focus-visible:outline-none focus-visible:before:outline-(length:--ui-focus-width) before:outline-accent-focus'
 
 export default defineTheme({
   slots: {
     root: 'flex flex-col',
     accordion: 'isolate min-w-0',
-    item: 'min-w-0',
+    // An open section keeps some room under its links
+    item: 'min-w-0 data-open:mb-1.5 group-data-[collapsible=icon]/sidebar:mb-0',
     header: 'flex items-center min-w-0',
-    trigger: `${entry} group-data-[collapsible=icon]/sidebar:px-(--ui-control-py)`,
+    trigger: `${entry} font-semibold group-data-[collapsible=icon]/sidebar:px-(--ui-control-py)`,
     link: `${entry} group-data-[collapsible=icon]/sidebar:px-(--ui-control-py)`,
     linkIcon: 'shrink-0 size-(--ui-control-icon-size)',
     linkLeadingAvatar: 'shrink-0',
@@ -24,10 +25,11 @@ export default defineTheme({
     panel: 'h-(--accordion-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none group-data-[collapsible=icon]/sidebar:hidden',
     // Under the center of the parent's icon, its padding plus half the icon
     childList: 'isolate ms-4.5 border-s border-default',
-    childItem: 'ps-1.5 -ms-px',
-    group: 'min-w-0',
-    groupLabel: 'w-full flex items-center [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] px-(--ui-control-px) py-(--ui-control-py) font-semibold text-xs/4 text-strong group-data-[collapsible=icon]/sidebar:sr-only',
-    groupList: 'min-w-0',
+    childItem: 'ps-1.5 -ms-px group-data-[collapsible=icon]/sidebar:ps-0 group-data-[collapsible=icon]/sidebar:ms-0',
+    group: 'min-w-0 not-last:mb-1.5',
+    groupLabel: 'w-full flex items-center [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] px-(--ui-control-px) py-(--ui-control-py) font-semibold text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) text-strong group-data-[collapsible=icon]/sidebar:sr-only',
+    // The links of a group read as one level down, like the children of a section
+    groupList: 'isolate min-w-0 ms-5 border-s border-default group-data-[collapsible=icon]/sidebar:ms-0 group-data-[collapsible=icon]/sidebar:border-s-0',
     separator: 'my-1.5 h-px bg-border'
   },
   variants: {
@@ -44,10 +46,12 @@ export default defineTheme({
       }
     },
     active: {
-      true: '',
+      true: {
+        link: 'font-medium'
+      },
       false: {
         link: 'text-muted',
-        trigger: 'text-muted',
+        trigger: 'text-muted data-open:text-strong',
         linkIcon: 'text-faint'
       }
     },
@@ -68,7 +72,7 @@ export default defineTheme({
     highlight: true,
     level: true,
     class: {
-      link: 'after:absolute after:-inset-s-1.5 after:inset-y-0.5 after:block after:w-px after:rounded-full after:transition-colors'
+      link: 'after:absolute after:-inset-s-1.5 after:inset-y-0.5 after:block after:w-px after:rounded-full after:transition-colors group-data-[collapsible=icon]/sidebar:after:hidden'
     }
   }, {
     highlight: true,
