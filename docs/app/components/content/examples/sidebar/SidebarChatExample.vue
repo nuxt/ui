@@ -33,23 +33,6 @@ function onSubmit() {
 
   input.value = ''
 }
-
-const ui = {
-  prose: {
-    p: { base: 'my-2 text-sm/6' },
-    li: { base: 'my-0.5 text-sm/6' },
-    ul: { base: 'my-2' },
-    ol: { base: 'my-2' },
-    h1: { base: 'text-xl mb-4' },
-    h2: { base: 'text-lg mt-6 mb-3' },
-    h3: { base: 'text-base mt-4 mb-2' },
-    h4: { base: 'text-sm mt-3 mb-1.5' },
-    code: { base: 'text-xs' },
-    pre: { root: 'my-2', base: 'text-xs/5' },
-    table: { root: 'my-2' },
-    hr: { base: 'my-4' }
-  }
-}
 </script>
 
 <template>
@@ -78,25 +61,23 @@ const ui = {
       :style="{ '--sidebar-width': '20rem' }"
       :ui="{ container: 'h-full' }"
     >
-      <UTheme :ui="ui">
-        <UChatMessages
-          :messages="messages"
-          :status="status"
-          compact
-          :user="{ ui: { text: 'text-sm/6' } }"
-          class="px-0"
-        >
-          <template #part="{ part, message, streaming }">
-            <Markdown
-              v-if="isTextUIPart(part) && message.role === 'assistant'"
-              :value="part.text"
-              :streaming="isPartStreaming(part, streaming)"
-              :plugins="plugins"
-              class="*:first:mt-0 *:last:mb-0"
-            />
-          </template>
-        </UChatMessages>
-      </UTheme>
+      <UChatMessages
+        :messages="messages"
+        :status="status"
+        compact
+        :user="{ ui: { text: 'text-sm/6' } }"
+        class="px-0"
+      >
+        <template #part="{ part, message, streaming }">
+          <Markdown
+            v-if="isTextUIPart(part) && message.role === 'assistant'"
+            :value="part.text"
+            :streaming="isPartStreaming(part, streaming)"
+            :plugins="plugins"
+            class="text-sm [--ui-prose-flow:0.5rem] [--ui-prose-leading:1.7] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0"
+          />
+        </template>
+      </UChatMessages>
 
       <template #footer>
         <UChatPrompt

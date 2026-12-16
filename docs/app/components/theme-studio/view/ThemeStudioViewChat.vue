@@ -92,22 +92,6 @@ const models = [
 
 const model = ref('anthropic/claude-haiku-5.5')
 const activeModel = computed(() => models.find(m => m.value === model.value))
-
-const ui = {
-  prose: {
-    p: { base: 'my-2 leading-6' },
-    li: { base: 'my-0.5 leading-6' },
-    ul: { base: 'my-2' },
-    ol: { base: 'my-2' },
-    h1: { base: 'text-xl my-2' },
-    h2: { base: 'text-lg my-2' },
-    h3: { base: 'text-base my-2' },
-    h4: { base: 'text-sm my-2' },
-    pre: { root: 'my-2' },
-    table: { root: 'my-2' },
-    hr: { base: 'my-2' }
-  }
-}
 </script>
 
 <template>
@@ -235,73 +219,71 @@ const ui = {
         <template #body>
           <!-- The template caps the column at --ui-container-width: 3xl. -->
           <UContainer class="flex-1 flex flex-col gap-4 sm:gap-6" style="--ui-container-width: var(--container-3xl)">
-            <UTheme :ui="ui">
-              <UChatMessages
-                :messages="messages"
-                :status="status"
-                should-auto-scroll
-                :user="{ ui: { text: 'leading-6' } }"
-                class="pt-(--ui-header-height)"
-                :ui="{ footer: 'pt-4 sm:pt-6' }"
-              >
-                <template #part="{ part, message, streaming }">
-                  <Markdown
-                    v-if="isTextUIPart(part) && message.role === 'assistant'"
-                    :value="part.text"
-                    :streaming="isPartStreaming(part, streaming)"
-                    :plugins="plugins"
-                    class="*:first:mt-0 *:last:mb-0"
-                  />
-                </template>
+            <UChatMessages
+              :messages="messages"
+              :status="status"
+              should-auto-scroll
+              :user="{ ui: { text: 'leading-6' } }"
+              class="pt-(--ui-header-height)"
+              :ui="{ footer: 'pt-4 sm:pt-6' }"
+            >
+              <template #part="{ part, message, streaming }">
+                <Markdown
+                  v-if="isTextUIPart(part) && message.role === 'assistant'"
+                  :value="part.text"
+                  :streaming="isPartStreaming(part, streaming)"
+                  :plugins="plugins"
+                  class="[--ui-prose-flow:0.5rem] [--ui-prose-leading:1.5] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0"
+                />
+              </template>
 
-                <template #footer>
-                  <UChatPrompt
-                    v-model="input"
-                    :status="status"
-                    color="neutral"
-                    variant="subtle"
-                    placeholder="Ask anything about Nuxt UI..."
-                    class="rounded-b-none"
-                    :ui="{ base: 'px-1.5' }"
-                    @submit="onSubmit"
-                  >
-                    <template #footer>
-                      <div class="flex items-center gap-1">
-                        <UTooltip text="Attach file" :content="{ side: 'top' }">
-                          <UButton
-                            :icon="studioIcons.paperclip"
-                            color="neutral"
-                            variant="ghost"
-                            size="sm"
-                            square
-                            aria-label="Attach file"
-                          />
-                        </UTooltip>
-
-                        <USelectMenu
-                          v-model="model"
-                          :items="models"
-                          :icon="activeModel?.icon"
-                          value-key="value"
+              <template #footer>
+                <UChatPrompt
+                  v-model="input"
+                  :status="status"
+                  color="neutral"
+                  variant="subtle"
+                  placeholder="Ask anything about Nuxt UI..."
+                  class="rounded-b-none"
+                  :ui="{ base: 'px-1.5' }"
+                  @submit="onSubmit"
+                >
+                  <template #footer>
+                    <div class="flex items-center gap-1">
+                      <UTooltip text="Attach file" :content="{ side: 'top' }">
+                        <UButton
+                          :icon="studioIcons.paperclip"
                           color="neutral"
                           variant="ghost"
                           size="sm"
-                          class="data-[state=open]:bg-soft"
+                          square
+                          aria-label="Attach file"
                         />
-                      </div>
+                      </UTooltip>
 
-                      <UChatPromptSubmit
-                        :status="status"
+                      <USelectMenu
+                        v-model="model"
+                        :items="models"
+                        :icon="activeModel?.icon"
+                        value-key="value"
                         color="neutral"
+                        variant="ghost"
                         size="sm"
-                        @stop="stop()"
-                        @reload="regenerate()"
+                        class="data-[state=open]:bg-soft"
                       />
-                    </template>
-                  </UChatPrompt>
-                </template>
-              </UChatMessages>
-            </UTheme>
+                    </div>
+
+                    <UChatPromptSubmit
+                      :status="status"
+                      color="neutral"
+                      size="sm"
+                      @stop="stop()"
+                      @reload="regenerate()"
+                    />
+                  </template>
+                </UChatPrompt>
+              </template>
+            </UChatMessages>
           </UContainer>
         </template>
       </UDashboardPanel>
