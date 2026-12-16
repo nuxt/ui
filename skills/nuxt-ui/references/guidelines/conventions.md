@@ -208,7 +208,6 @@ if (await instance) { /* confirmed */ }
 defineShortcuts({
   'mod+k': () => openSearch(),
   'escape': () => close(),
-  'g then d': () => navigateTo('/dashboard'),
   'mod+enter': {
     handler: () => submit(),
     when: () => isFormValid.value
@@ -216,7 +215,7 @@ defineShortcuts({
 })
 ```
 
-Keys: `mod` (Cmd on Apple, Ctrl elsewhere), `ctrl`, `meta`, `alt`, `shift`, joined with `+`. A space separates several keys for one action, `then` joins the steps of a sequence. Plain keys wait while a text field has focus (`allowInInput: true` to run there), and page shortcuts pause while a modal is open.
+Keys: `mod` (Cmd on Apple, Ctrl elsewhere), `ctrl`, `meta`, `alt`, `shift`, joined with `+`. A space separates several keys for one action. Key sequences are not supported yet. Plain keys wait while a text field has focus (`allowInInput: true` to run there), and page shortcuts pause while a modal is open.
 
 ### Shortcuts on items
 
