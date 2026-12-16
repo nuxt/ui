@@ -1,6 +1,6 @@
 import type { AppContext, Component } from 'vue'
 import { reactive, markRaw, shallowReactive, computed, createVNode, defineComponent, getCurrentInstance, h, render } from 'vue'
-import { createSharedComposable } from '@vueuse/core'
+import { createSharedComposable, tryOnScopeDispose } from '@vueuse/core'
 import type { ComponentProps, ComponentEmit } from 'vue-component-type-helpers'
 
 type CloseEventArgTypeSimple<T> = T extends (event: 'close', arg_0: infer Arg, ...args: any[]) => void ? Arg : never
@@ -65,7 +65,8 @@ type OpenedOverlay<T extends Component> = Omit<OverlayInstance<T>, 'open' | 'clo
 // Overlays render themselves: the components they open (Dialog, Drawer...) show in the browser's top layer,
 // so they only need a place in the DOM to mount from, never a portal target or a z-index. One root per app,
 // rendered with the app's context so plugins, `app.provide()` and the components registered on the app reach them.
-function mountRoot(overlays: Overlay[], appContext: AppContext, onClose: (id: symbol, value?: any) => void, onUnmount: (id: symbol) => void) {
+// Returns what removes it again.
+function mountRoot(overlays: Overlay[], appContext: AppContext, onClose: (id: symbol, value?: any) => void, onUnmount: (id: symbol) => void): () => void {
   const OverlayRoot = defineComponent({
     name: 'OverlayRoot',
     setup() {
@@ -101,6 +102,11 @@ function mountRoot(overlays: Overlay[], appContext: AppContext, onClose: (id: sy
   const vnode = createVNode(OverlayRoot)
   vnode.appContext = appContext
   render(vnode, container)
+
+  return () => {
+    render(null, container)
+    container.remove()
+  }
 }
 
 function _useOverlay() {
@@ -108,15 +114,22 @@ function _useOverlay() {
 
   // The app context of the component that first used the composable, the root mounts on the first overlay
   let appContext = getCurrentInstance()?.appContext
-  let rooted = false
+  let disposeRoot: (() => void) | undefined
   function ensureRoot() {
     appContext ??= getCurrentInstance()?.appContext
-    if (rooted || !import.meta.client || !appContext) {
+    // Not `import.meta.client`: the Vue integration replaces it with `true`, on the server too
+    if (disposeRoot || !appContext || typeof document === 'undefined') {
       return
     }
-    rooted = true
-    mountRoot(overlays, appContext, close, unmount)
+    disposeRoot = mountRoot(overlays, appContext, close, unmount)
   }
+
+  // The state goes once nothing uses it, like when the app unmounts: its root goes with it,
+  // or the next `useOverlay()` would mount a second one next to it
+  tryOnScopeDispose(() => {
+    disposeRoot?.()
+    disposeRoot = undefined
+  })
 
   const create = <T extends Component>(component: T, _options?: OverlayOptions<ComponentProps<T>>): OverlayInstance<T> => {
     const { props, defaultOpen, destroyOnClose } = _options || {}
