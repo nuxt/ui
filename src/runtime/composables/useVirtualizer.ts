@@ -105,28 +105,8 @@ export function useVirtualizer(config: () => VirtualizerConfig | undefined, scro
     }
   })
 
-  const stops = new WeakMap<Element, { index: number, stop: () => void }>()
-  function measure(el: Element, index: number | undefined) {
-    const previous = stops.get(el)
-    if (previous?.index === index) {
-      return
-    }
-    previous?.stop()
-    stops.delete(el)
-    if (current.value && index !== undefined && config()?.measure) {
-      stops.set(el, { index, stop: current.value.measure(index, el as HTMLElement) })
-    }
-  }
-
   /** Measures the row it's on, with `measure`: `v-measure="row.index"`. */
-  const vMeasure: Directive<Element, number | undefined> = {
-    mounted: (el, { value }) => measure(el, value),
-    updated: (el, { value }) => measure(el, value),
-    unmounted: (el) => {
-      stops.get(el)?.stop()
-      stops.delete(el)
-    }
-  }
+  const vMeasure = createMeasureDirective(() => config()?.measure ? current.value : undefined)
 
   /** Scrolls the list so the row shows. */
   function scrollToIndex(index: number) {
@@ -136,4 +116,35 @@ export function useVirtualizer(config: () => VirtualizerConfig | undefined, scro
   }
 
   return { VirtualRows, scrollToIndex, vMeasure }
+}
+
+/**
+ * A directive that measures the row it's on with a virtualizer: `v-measure="index"`.
+ * It follows the row to a new index, like after sorting, and stops when the row unmounts.
+ * @internal
+ */
+export function createMeasureDirective(virtualizer: () => Virtualizer | undefined): Directive<Element, number | undefined> {
+  const stops = new WeakMap<Element, { index: number, stop: () => void }>()
+
+  function measure(el: Element, index: number | undefined) {
+    const previous = stops.get(el)
+    if (previous?.index === index) {
+      return
+    }
+    previous?.stop()
+    stops.delete(el)
+    const virtual = virtualizer()
+    if (virtual && index !== undefined) {
+      stops.set(el, { index, stop: virtual.measure(index, el as HTMLElement) })
+    }
+  }
+
+  return {
+    mounted: (el, { value }) => measure(el, value),
+    updated: (el, { value }) => measure(el, value),
+    unmounted: (el) => {
+      stops.get(el)?.stop()
+      stops.delete(el)
+    }
+  }
 }

@@ -846,7 +846,7 @@ class: '!p-0'
 
 ### With virtualization :badge{label="4.1+" class="align-text-top"}
 
-Use the `virtualize` prop to enable virtualization for large datasets as a boolean or an object with options like `{ estimateSize: 65, overscan: 12 }`. You can also pass other [TanStack Virtual options](https://tanstack.com/virtual/v3/docs/api/virtualizer#optional-options) to customize the virtualization behavior. The `sticky` prop works in combination with `virtualize` to keep the header or footer visible while scrolling through large datasets.
+Use the `virtualize` prop to enable virtualization for large datasets as a boolean or an object with options like `{ estimateSize: 65, overscan: 12 }`. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the table as it renders, scrolls and resizes. The `sticky` prop works in combination with `virtualize` to keep the header or footer visible while scrolling through large datasets.
 
 ::warning
 [Cell spanning](#with-cell-spanning) only applies `spanColumns` when virtualization is enabled, `spanRows` is ignored.
@@ -867,7 +867,7 @@ A height constraint is required on the table for virtualization to work properly
 ::
 
 ::tip
-Rows are measured as they render, so `estimateSize` only needs to be a close guess. Rows can have variable heights, and you can pass a custom `measureElement` to control how each one is measured (the height of its expanded row is added to it).
+Rows are measured as they render, so `estimateSize` only needs to be a close guess. Rows can have variable heights, and an expanded row is measured as a row of its own.
 ::
 
 ### With external scroll element :badge{label="4.10+" class="align-text-top"}
