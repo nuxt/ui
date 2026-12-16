@@ -335,9 +335,9 @@ function prefixIn({ filename, code }: { filename: string, code: string }): strin
       // A spread or a computed key can set it from elsewhere
       if (!property?.value && opaqueMembers(object).length) return null
       if (!property?.value) continue
-      // A spread or a computed key after it can set another one
+      // A spread, a computed key or another `prefix` after it can set another one
       const later = object.properties.slice(object.properties.indexOf(property) + 1)
-      if (later.some((member: Node) => member.type === 'SpreadElement' || member.computed)) return null
+      if (later.some((member: Node) => member.type === 'SpreadElement' || member.computed || (member.key?.name ?? member.key?.value) === 'prefix')) return null
       return property.value.type === 'StringLiteral' ? property.value.value : null
     }
   } catch {

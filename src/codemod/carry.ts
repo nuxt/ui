@@ -80,16 +80,15 @@ export function place(files: Placed[]): Unplaced[] {
 
   // Colors, by stylesheet. A `theme.colors` alias takes its palette from `ui.colors`.
   const colors = carried.filter(carry => carry.to === 'stylesheet')
-  const named = new Set(colors.filter(carry => carry.value).map(carry => carry.key))
   const stylesheets = parsed.filter(file => STYLE.test(file.filename) && NUXT_UI.test(uncommented(file.code)))
   const blocks = new Map<Placed, Carry[]>()
+  // The colors each stylesheet gets, or is told to get, a palette for
+  const given = new Map<Placed | undefined, Set<string>>()
   // The app's own colors first, a layer's after
   for (const carry of [...colors].sort((a, b) => depth(a.filename) - depth(b.filename))) {
-    if (!carry.value) {
-      if (!named.has(carry.key)) reportAt(files, carry, `Give \`${carry.key}\` a palette in \`@plugin "@nuxt/ui/colors"\`, like \`${carry.key}: indigo;\``)
-      continue
-    }
+    if (!carry.value) continue
     const target = closest(stylesheets, carry.filename)
+    given.set(target, new Set([...given.get(target) ?? [], carry.key]))
     if (!target || /@plugin\s+["']@nuxt\/ui\/colors["']/.test(uncommented(target.code))) {
       unplaced.push({ carry, message: addColor(carry.key, carry.value) })
       continue
@@ -100,6 +99,10 @@ export function place(files: Placed[]): Unplaced[] {
       continue
     }
     blocks.set(target, [...blocks.get(target) ?? [], carry])
+  }
+  // An alias is done only when its own stylesheet takes the palette
+  for (const carry of colors.filter(carry => !carry.value)) {
+    if (!given.get(closest(stylesheets, carry.filename))?.has(carry.key)) reportAt(files, carry, `Give \`${carry.key}\` a palette in \`@plugin "@nuxt/ui/colors"\`, like \`${carry.key}: indigo;\``)
   }
   for (const [target, entries] of blocks) {
     edit(target, (ctx) => {

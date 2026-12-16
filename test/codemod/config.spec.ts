@@ -222,6 +222,19 @@ app.use(ui)
     ])
   })
 
+  it('reports an alias whose own stylesheet gets no palette for it', () => {
+    const css = '@import "tailwindcss";\n@import "@nuxt/ui";\n'
+    const result = files({
+      'apps/a/nuxt.config.ts': 'export default defineNuxtConfig({ ui: { theme: { colors: [\'brand\'] } } })\n',
+      'apps/a/app/assets/css/main.css': css,
+      'apps/b/app/app.config.ts': 'export default defineAppConfig({ ui: { colors: { brand: \'pink\' } } })\n',
+      'apps/b/app/assets/css/main.css': css
+    })
+    expect(result['apps/b/app/assets/css/main.css']!.code).toContain('brand: pink;')
+    expect(result['apps/a/app/assets/css/main.css']!.code).toBe(css)
+    expect(result['apps/a/nuxt.config.ts']!.reports.map(report => report.message)).toEqual(['Give `brand` a palette in `@plugin "@nuxt/ui/colors"`, like `brand: indigo;`'])
+  })
+
   it('leaves a setting in place when a spread in app.config may already give `ui`', () => {
     const config = `export default defineNuxtConfig({
   ui: {
@@ -461,6 +474,7 @@ export default defineNuxtConfig({
     expect(inline['app/app.vue']!.code).toContain('side="start"')
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const prefix = 'Nui'\nexport default defineNuxtConfig({ ui: { prefix } })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N', ...shared } })\n` }])).toBeNull()
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N', prefix: 'M' } })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { ...shared } })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: shared })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: [['@nuxt/ui', options]] })\n` }])).toBeNull()
