@@ -93,10 +93,5 @@ function getEmojiFlag(locale: string): string {
     <ProseNote to="https://github.com/nuxt/ui/tree/v5/src/runtime/locale" target="_blank">
       If you need additional languages, you can contribute by creating a PR to add a new locale in <ProseCode>src/runtime/locale/</ProseCode>.
     </ProseNote>
-    <ProseTip>
-      You can use the CLI to create a new locale:
-
-      <ProsePre language="bash">{{ 'pnpm cli make locale --code <code>' }}</ProsePre>
-    </ProseTip>
   </div>
 </template>

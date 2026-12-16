@@ -8,9 +8,16 @@ export default defineBuildConfig({
     // ESLint config for apps
     './src/eslint',
     // Tailwind CSS plugin for colors
-    './src/colors'
+    './src/colors',
+    // `nuxt-ui migrate`, the v4 to v5 codemod
+    './src/cli'
   ],
   hooks: {
+    'rollup:dts:options'(ctx, options) {
+      // A bin has no types to ship, and one more entry in the types build
+      // takes it past the 4 GB heap of CI runners
+      delete (options.input as Record<string, string>).cli
+    },
     'mkdist:entry:options'(ctx, entry, options) {
       options.addRelativeDeclarationExtensions = false
       // Tailwind scans the built themes, so a class keeps its characters as
