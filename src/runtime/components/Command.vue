@@ -226,7 +226,7 @@ export type CommandSlots<T extends readonly CommandItem<any>[] = CommandItem<any
 </script>
 
 <script setup lang="ts" generic="T extends readonly CommandItem<any>[]">
-import { computed, mergeProps, ref, useTemplateRef } from 'vue'
+import { computed, mergeProps, useTemplateRef } from 'vue'
 import { Command as CommandRoot, CommandInput, CommandEmpty, CommandList, CommandStatus, CommandGroup as CommandGroupPart, CommandGroupLabel, CommandSeparator as CommandSeparatorPart, CommandItem as CommandItemPart, CommandItemIcon, CommandItemText, CommandShortcut, createCommandController } from '@ui-sdk/vue/command'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
@@ -236,6 +236,7 @@ import { getAvatarSize, getItemSize } from '../utils/size'
 import { omit } from '../utils'
 import { getItemAttrs } from '../utils/attributes'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useVirtualScroll } from '../composables/useVirtualScroll'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
 import { useCommandParts } from '../parts/command'
@@ -419,16 +420,12 @@ const virtual = computed(() => {
 })
 
 const listRef = useTemplateRef('listRef')
-const scroll = ref({ top: 0, height: 0 })
-
-function onScroll(event: Event) {
-  const el = event.currentTarget as HTMLElement
-  scroll.value = { top: el.scrollTop, height: el.clientHeight }
-}
+// The rows in view, measured once the list renders and when it resizes
+const { scroll, onScroll } = useVirtualScroll(() => virtual.value ? listRef.value?.$el as HTMLElement | undefined : undefined)
 
 function visibleRows(rows: Entry[]) {
   const { overscan, row } = virtual.value!
-  // Before the first scroll the list hasn't been measured, render a screen of rows
+  // Before the list is measured, like on the server, render a screen of rows
   const height = scroll.value.height || row * 10
   const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
   const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)

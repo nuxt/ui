@@ -1,4 +1,4 @@
-import { describe, it, expect, test } from 'vitest'
+import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -109,6 +109,38 @@ describe('Listbox', () => {
       expect(options[0]!.attributes('aria-posinset')).toBe('1')
       expect(options[0]!.attributes('aria-setsize')).toBe('1000')
       wrapper.unmount()
+    })
+
+    test('measures the list before it scrolls and when it resizes', async () => {
+      const observed: [ResizeObserverCallback, Element][] = []
+      vi.stubGlobal('ResizeObserver', class {
+        constructor(private callback: ResizeObserverCallback) {}
+        observe(target: Element) {
+          observed.push([this.callback, target])
+        }
+
+        unobserve() {}
+        disconnect() {}
+      })
+      const resize = async (height: number) => {
+        for (const [callback, target] of observed) {
+          Object.defineProperty(target, 'clientHeight', { value: height, configurable: true })
+          callback([], {} as ResizeObserver)
+        }
+        await flushPromises()
+      }
+
+      const wrapper = mountList({ props: { items: many, virtualize: { rowSize: 32, overscan: 0 } } })
+      await flushPromises()
+
+      await resize(640)
+      expect(wrapper.findAll('[role="option"]')).toHaveLength(20)
+
+      await resize(320)
+      expect(wrapper.findAll('[role="option"]')).toHaveLength(10)
+
+      wrapper.unmount()
+      vi.unstubAllGlobals()
     })
 
     test('keeps the focused row rendered once it is scrolled out of view', async () => {

@@ -689,7 +689,7 @@ name: 'listbox-virtualize-example'
 ::
 
 ::warning
-Rows share one height and groups are flattened. You can pass an object with `rowSize` to set the height in pixels, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge.
+Rows share one height, groups are flattened and only a vertical list is windowed. You can pass an object with `rowSize` to set the height in pixels, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge.
 ::
 
 ### With a controller

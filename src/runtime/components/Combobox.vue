@@ -332,6 +332,7 @@ import { isFieldClick, useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useVirtualScroll } from '../composables/useVirtualScroll'
 import { useComboboxParts } from '../parts/combobox'
 import UIcon from './Icon.vue'
 import UButton from './Button.vue'
@@ -513,17 +514,10 @@ const virtualRows = computed(() => {
   }
 })
 
-const scroll = ref({ top: 0, height: 0 })
-
-function onScroll(event: Event) {
-  const el = event.currentTarget as HTMLElement
-  scroll.value = { top: el.scrollTop, height: el.clientHeight }
-}
-
 function windowed(entries: unknown) {
   const rows = flatten(entries)
   const { overscan, row } = virtualRows.value!
-  // Before the first scroll the list hasn't been measured, render a screen of rows
+  // Before the list is measured, like on the server, render a screen of rows
   const height = scroll.value.height || row * 10
   const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
   const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)
@@ -676,6 +670,8 @@ const [DefineLeadingTemplate, ReuseLeadingTemplate] = createReusableTemplate<{ s
 const rootRef = useTemplateRef<HTMLElement>('rootRef')
 const triggerRef = useTemplateRef('triggerRef')
 const listRef = useTemplateRef('listRef')
+// The rows in view, measured once the list renders and when it resizes
+const { scroll, onScroll } = useVirtualScroll(() => virtualRows.value ? listRef.value?.$el as HTMLElement | undefined : undefined)
 
 // The list is as wide as the box and opens against it, whatever the box holds
 // The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:

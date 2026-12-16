@@ -160,6 +160,7 @@ import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useVirtualScroll } from '../composables/useVirtualScroll'
 import { useListboxParts } from '../parts/listbox'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
@@ -277,13 +278,7 @@ const virtual = computed(() => {
   }
 })
 
-const scroll = ref({ top: 0, height: 0 })
 const focused = ref(-1)
-
-function onScroll(event: Event) {
-  const el = event.currentTarget as HTMLElement
-  scroll.value = { top: el.scrollTop, height: el.clientHeight }
-}
 
 // The row that holds the focus, from the position UI SDK writes on it
 function onFocusin(event: FocusEvent) {
@@ -292,7 +287,7 @@ function onFocusin(event: FocusEvent) {
 
 function visibleRows(rows: Item[]) {
   const { overscan, row } = virtual.value!
-  // Before the first scroll the list hasn't been measured, render a screen of rows
+  // Before the list is measured, like on the server, render a screen of rows
   const height = scroll.value.height || row * 10
   const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
   const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)
@@ -307,6 +302,8 @@ function visibleRows(rows: Item[]) {
 }
 
 const rootRef = useTemplateRef('rootRef')
+// The rows in view, measured once the list renders and when it resizes
+const { scroll, onScroll } = useVirtualScroll(() => virtual.value ? listElement() : undefined)
 
 // UI SDK's root renders the list and its hidden inputs, so `$el` is the fragment's start anchor: the list follows it
 function listElement() {

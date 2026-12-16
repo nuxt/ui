@@ -168,6 +168,7 @@ import { useLocale } from '../composables/useLocale'
 import { pickLinkProps } from '../utils/link'
 import { getItemAttrs } from '../utils/attributes'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useVirtualScroll } from '../composables/useVirtualScroll'
 import { tv } from '../utils/tv'
 import { useTreeParts } from '../parts/tree'
 import ULink from './Link.vue'
@@ -233,17 +234,11 @@ function onExpanded(value: string[]) {
   emits('update:expanded', value)
 }
 
-const scroll = ref({ top: 0, height: 0 })
 const focused = ref<string>()
-
-function onScroll(event: Event) {
-  const el = event.currentTarget as HTMLElement
-  scroll.value = { top: el.scrollTop, height: el.clientHeight }
-}
 
 function visibleRows() {
   const { overscan, row } = virtual.value!
-  // Before the first scroll the tree hasn't been measured, render a screen of rows
+  // Before the tree is measured, like on the server, render a screen of rows
   const height = scroll.value.height || row * 10
   const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
   const end = Math.min(rows.value.length, Math.ceil((scroll.value.top + height) / row) + overscan)
@@ -257,6 +252,8 @@ function visibleRows() {
 }
 
 const rootRef = useTemplateRef('rootRef')
+// The rows in view, measured once the list renders and when it resizes
+const { scroll, onScroll } = useVirtualScroll(() => virtual.value ? rootRef.value?.$el as HTMLElement | undefined : undefined)
 
 function onHighlight(value: string, details: ListHighlightDetails) {
   emits('highlight', value, details)
