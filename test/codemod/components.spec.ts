@@ -411,12 +411,18 @@ const x = tv({ base: '${'a '.repeat(150)}', extend: theme })
   <UPagination :page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1" />
   <button @click="close(); table.tableApi.getState()" />
   <p>{{ other.getState().pagination }}</p>
+  <p>{{ table.tableApi.getState().columnSizingInfo.isResizingColumn }}</p>
+  <p>{{ (table.tableApi.getState()).pagination }}</p>
+  <p>{{ table.tableApi.getState()?.columnSizingInfo }}</p>
 </template>
 `).code).toBe(`<template>
   <p>{{ table.tableApi.atoms.pagination.get() }}</p>
   <UPagination :page="(table?.tableApi?.atoms.pagination.get().pageIndex || 0) + 1" />
   <button @click="close(); table.tableApi.store.state" />
   <p>{{ other.getState().pagination }}</p>
+  <p>{{ table.tableApi.atoms.columnResizing.get().isResizingColumn }}</p>
+  <p>{{ (table.tableApi.store.state).pagination }}</p>
+  <p>{{ table.tableApi.store.state?.columnResizing }}</p>
 </template>
 `)
   })
@@ -538,6 +544,13 @@ export const id = (row: Row<User>) => row.id
 `, 'a.ts').code).toBe(`import type { TableRow } from '@nuxt/ui'
 export const id = (row: TableRow<User>) => row.id
 `)
+    // `TableRow` already names another export here: reported, not rewritten
+    const aliased = run(`import type { TableColumn as TableRow } from '@nuxt/ui'
+import type { Row } from '@tanstack/vue-table'
+export const id = (row: Row<User>, column: TableRow<User>) => row.id
+`, 'a.ts')
+    expect(aliased.code).toContain('(row: Row<User>, column: TableRow<User>)')
+    expect(aliased.reports.map(report => report.message)).toEqual([expect.stringContaining('Its name is already taken in this file')])
   })
 
   it('reports Drawers imported from their file', () => {

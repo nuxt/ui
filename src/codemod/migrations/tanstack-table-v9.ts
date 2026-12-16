@@ -174,10 +174,21 @@ function migrateTypes(ctx: Context, edits: ImportEdits) {
       }
     })
   }
+  const imports = importsFrom(ctx, '@nuxt/ui')
+  // A `@nuxt/ui` binding holding the name it needs: `TableRow` reused, `{ TableColumn as TableRow }` or `* as TableRow` blocking it
+  const bound = new Map<string, string | undefined>()
+  for (const statement of imports) {
+    for (const specifier of statement.specifiers) bound.set(specifier.local.name, specifier.type === 'ImportSpecifier' ? importedName(specifier) : undefined)
+  }
+  const taken = (type: string) => bound.has(type) && bound.get(type) !== type
   const needed = new Set<string>()
   const dropped: Node[] = []
   for (const [local, { name, specifier }] of locals) {
     const nodes = references.get(local) ?? []
+    if (taken(name === 'Row' ? 'TableRow' : 'TableFeatures')) {
+      if (nodes.length) report(ctx, SECTION, specifier.start, `\`${name}\` takes the features first: \`${name === 'Row' ? 'TableRow<T>' : `${name}<TableFeatures, T>`}\`, from \`@nuxt/ui\`. Its name is already taken in this file.`)
+      continue
+    }
     // Every read is a type with one argument: `Row<User>`, not `Row<TableFeatures, User>` or `typeof Row`
     const all = [...ctx.code.matchAll(new RegExp(`(?<![\\w$.])${local}(?![\\w$])`, 'g'))].length
     if (!nodes.length || all !== nodes.length + (specifier.local.start === specifier.imported?.start ? 1 : 2) || nodes.some(node => (node.typeParameters ?? node.typeArguments)?.params.length !== 1)) {
@@ -203,11 +214,9 @@ function migrateTypes(ctx: Context, edits: ImportEdits) {
 
   for (const specifier of dropped) editOf(edits, [...locals.values()].find(entry => entry.specifier === specifier)!.statement).remove.add(specifier)
 
-  const imports = importsFrom(ctx, '@nuxt/ui')
   const ui = imports.find((statement: Node) => statement.importKind === 'type' && statement.specifiers.length && statement.specifiers.every((specifier: Node) => specifier.type === 'ImportSpecifier'))
   // Every `@nuxt/ui` import, `import { type TableRow }` included
-  const have = new Set(imports.flatMap((statement: Node) => statement.specifiers.map((specifier: Node) => specifier.local.name)))
-  const missing = [...needed].filter(name => !have.has(name))
+  const missing = [...needed].filter(name => !bound.has(name))
   if (!missing.length) return
   if (ui) {
     ctx.s.appendLeft(ui.specifiers.at(-1).end, `, ${missing.join(', ')}`)
@@ -249,10 +258,15 @@ function run(ctx: Context) {
       const first = node.arguments[0]
       if (name === 'getState' && !node.arguments.length && ctx.code.slice(node.callee.object.start, node.callee.object.end).replace(/[?!]$/, '').endsWith('tableApi')) {
         // `tableApi.getState().pagination` reads the atom, `tableApi.getState()` the whole store
-        if (/^(?:Optional)?MemberExpression$/.test(parent?.type) && parent.object === node && !parent.computed && !parent.optional && parent.property.type === 'Identifier') {
-          ctx.s.overwrite(node.callee.property.start, parent.property.end, `atoms.${parent.property.name}.get()`)
+        const member = /^(?:Optional)?MemberExpression$/.test(parent?.type) && parent.object === node && !parent.computed && parent.property.type === 'Identifier'
+        // `columnSizingInfo` is the `columnResizing` state now
+        const key = member && parent.property.name === 'columnSizingInfo' ? 'columnResizing' : member && parent.property.name
+        // `(tableApi.getState()).pagination` keeps its parentheses around the store
+        if (member && !parent.optional && !node.extra?.parenthesized) {
+          ctx.s.overwrite(node.callee.property.start, parent.property.end, `atoms.${key}.get()`)
         } else {
           ctx.s.overwrite(node.callee.property.start, node.end, 'store.state')
+          if (key && key !== parent.property.name) ctx.s.overwrite(parent.property.start, parent.property.end, key)
         }
         record(ctx, SECTION)
       } else if (name === 'getIsSomeRowsSelected' || name === 'getIsSomePageRowsSelected') {

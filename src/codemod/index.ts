@@ -239,8 +239,12 @@ function declaredIn(files: { filename: string, code: string }[], property: strin
  * `null` when one does with a value that isn't a string literal, which only `--prefix` can give.
  */
 export function prefixOf(files: { filename: string, code: string }[]): string | null | undefined {
-  for (const { filename, code } of files) {
-    if (!/(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/.test(filename)) continue
+  const configs = files.filter(({ filename }) => /(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/.test(filename))
+  // The app's own config is the one nearest the root: `examples/demo/nuxt.config.ts` or a test's `vite.config.ts` is another app
+  const depth = (filename: string) => filename.split(/[/\\]/).length
+  const top = Math.min(...configs.map(({ filename }) => depth(filename)))
+  for (const { filename, code } of configs) {
+    if (depth(filename) !== top) continue
     try {
       const ctx = createContext(code, filename, 'U')
       // Inline options of `modules: [['@nuxt/ui', { ... }]]` win over the `ui` key

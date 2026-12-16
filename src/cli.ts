@@ -87,11 +87,11 @@ async function run(argv: string[]) {
       consola.error(`${relative(cwd, resolve(filename))}: skipped, ${code.message}`)
     }
   }
-  // With paths, the rest of the app still sets the prefix and the fonts: its configs and stylesheets are read, not written
+  // With paths, the rest of the app still sets the prefix and the fonts: its root configs and stylesheets are read, not written
   const context: { filename: string, code: string }[] = []
   if (paths.length) {
     const taken = new Set(sources.map(source => source.filename))
-    const others = (await glob([`**/{nuxt,vite}.config.{js,ts,mjs,mts,cjs,cts}`, `**/*.{css,scss,sass,less,styl,pcss,postcss}`], { cwd, ignore: IGNORE, absolute: true, dot: true })).filter(filename => !taken.has(filename))
+    const others = (await glob([`{nuxt,vite}.config.{js,ts,mjs,mts,cjs,cts}`, `**/*.{css,scss,sass,less,styl,pcss,postcss}`], { cwd, ignore: IGNORE, absolute: true, dot: true })).filter(filename => !taken.has(filename))
     for (const filename of others) {
       const code = await readFile(filename, 'utf8').catch(() => undefined)
       if (code !== undefined) context.push({ filename, code })
