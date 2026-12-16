@@ -6,9 +6,9 @@ export default defineTheme({
     content: 'relative size-full flex-1',
     base: [
       // The editor has no `color`, so selections use `primary`
-      'w-full outline-none *:my-5 *:first:mt-0 *:last:mb-0 sm:px-8 [--ui-accent:var(--ui-primary)] selection:bg-accent-strong',
+      'w-full outline-none *:my-(--ui-prose-flow) *:first:mt-0 *:last:mb-0 sm:px-8 [--ui-accent:var(--ui-primary)] selection:bg-accent-strong',
       // Paragraph
-      '[&_p]:leading-7',
+      '[&_p]:leading-(--ui-prose-leading)',
       // Links
       '[&_a]:text-primary [&_a]:border-b [&_a]:border-transparent [&_a]:hover:border-current [&_a]:focus-visible:border-transparent [&_a]:font-medium [&_a]:focus-visible:rounded-xs [&_a]:outline-focus [&_a]:focus-visible:outline-(length:--ui-focus-width) [&_a:has(>code)]:focus-visible:outline-0',
       '[&_a]:transition-colors',
@@ -43,7 +43,7 @@ export default defineTheme({
       '[&_:is(ul,ol)]:ps-6',
       '[&_ul]:list-disc [&_ul]:marker:text-(--ui-border-strong)',
       '[&_ol]:list-decimal [&_ol]:marker:text-muted',
-      '[&_li]:my-1.5 [&_li]:ps-1.5',
+      '[&_li]:my-[calc(var(--ui-prose-flow)/4)] [&_li]:ps-1.5',
       // Images
       '[&_img]:rounded-md [&_img]:block [&_img]:max-w-full [&_img.ProseMirror-selectednode]:outline-2 [&_img.ProseMirror-selectednode]:outline-primary',
       // Selected nodes
