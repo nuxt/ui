@@ -1,13 +1,28 @@
-import { describe, it, expect, afterEach } from 'vitest'
+import { describe, it, expect, afterEach, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import type { VueWrapper } from '@vue/test-utils'
 import { defineComponent, h, nextTick } from 'vue'
+import { createTriggerMenuController } from '@ui-sdk/vue/trigger-menu'
 import { useTour } from '../../src/runtime/composables/useTour'
+import type { MenuItem as MenuItemData } from '../../src/runtime/components/Menu.vue'
+import type { TabsItem } from '../../src/runtime/components/Tabs.vue'
+import type { SelectItem as SelectItemData, SelectInputProps } from '../../src/runtime/components/Select.vue'
 import UTabs from '../../src/runtime/components/Tabs.vue'
 import USelect from '../../src/runtime/components/Select.vue'
 import UMenu from '../../src/runtime/components/Menu.vue'
 import UNavigationMenu from '../../src/runtime/components/NavigationMenu.vue'
+import UCombobox from '../../src/runtime/components/Combobox.vue'
+import UListbox from '../../src/runtime/components/Listbox.vue'
+import UAutocomplete from '../../src/runtime/components/Autocomplete.vue'
+import URadioGroup from '../../src/runtime/components/RadioGroup.vue'
+import UCheckboxGroup from '../../src/runtime/components/CheckboxGroup.vue'
+import UAccordion from '../../src/runtime/components/Accordion.vue'
+import UTree from '../../src/runtime/components/Tree.vue'
+import UNavigationAccordion from '../../src/runtime/components/NavigationAccordion.vue'
+import UBreadcrumb from '../../src/runtime/components/Breadcrumb.vue'
+import UCommand from '../../src/runtime/components/Command.vue'
+import UTriggerMenu from '../../src/runtime/components/TriggerMenu.vue'
 import { Tabs, TabsList, TabsTab, TabsPanel } from '../../src/runtime/parts/tabs'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectInput, SelectList, SelectItem } from '../../src/runtime/parts/select'
 import { Field, FieldLabel, FieldControl, FieldError } from '../../src/runtime/parts/field'
@@ -19,7 +34,7 @@ import { Pagination, PaginationList, PaginationItem, PaginationLink } from '../.
 
 // Prototype for the GitHub requests asking for data attributes on inner elements
 // (#5137, #6610, #6835, #2746, #5869, #6782): each part renders one element, and what an app
-// sets on a part lands on that element. The `gaps` block pins what the assembled components drop.
+// sets on a part lands on that element. The assembled components take them from their items.
 
 const mounted: VueWrapper[] = []
 async function mount(render: () => any, options: { body?: boolean } = {}) {
@@ -145,20 +160,66 @@ describe('data attributes on parts', () => {
   })
 })
 
-// What the assembled components drop today. Each fails on purpose: once one passes, turn it into `it`.
-describe('gaps', () => {
-  it.fails('UTabs passes data-* from an item to its tab', async () => {
-    const wrapper = await mount(() => h(UTabs, { items: [{ 'label': 'Settings', 'value': 'settings', 'data-tour': 'settings' }] as any }))
-    expect(wrapper.find('[data-tour="settings"]').exists()).toBe(true)
+// The `aria-*` and `data-*` of an item go to the element its `class` goes to, on every component with items.
+describe('item attributes', () => {
+  const plain = { 'label': 'Plain', 'value': 'plain', 'data-track': 'plain', 'aria-keyshortcuts': 'P' }
+  const link = { 'label': 'Link', 'value': 'link', 'to': '/link', 'data-track': 'link' }
+  const parent = { 'label': 'Parent', 'value': 'parent', 'data-track': 'parent', 'children': [{ label: 'Child', value: 'child', to: '/child' }] }
+  const slot = (selector: string) => [...document.querySelectorAll<HTMLElement>('[data-track]')].map(element => [element.dataset.track, element.dataset.slot]).filter(([, slot]) => !selector || slot?.startsWith(selector))
+
+  it.each([
+    ['UTabs', UTabs, { items: [plain, link] }, [['plain', 'tabs-tab'], ['link', 'tabs-tab']]],
+    ['USelect', USelect, { defaultOpen: true, items: [plain, { 'label': 'Other', 'value': 'other', 'data-track': 'other' }] }, [['plain', 'select-item'], ['other', 'select-item']]],
+    ['UCombobox', UCombobox, { defaultOpen: true, items: [plain] }, [['plain', 'combobox-item']]],
+    ['UListbox', UListbox, { items: [plain] }, [['plain', 'listbox-item']]],
+    ['UAutocomplete', UAutocomplete, { defaultOpen: true, defaultValue: '', items: [plain, link] }, [['plain', 'autocomplete-item'], ['link', 'autocomplete-item']]],
+    ['URadioGroup', URadioGroup, { items: [plain] }, [['plain', 'field']]],
+    ['UCheckboxGroup', UCheckboxGroup, { items: [plain] }, [['plain', 'field']]],
+    ['UAccordion', UAccordion, { items: [plain] }, [['plain', 'accordion-item']]],
+    ['UTree', UTree, { items: [plain, link] }, [['plain', 'tree-label'], ['link', 'tree-label']]],
+    ['UNavigationMenu', UNavigationMenu, { items: [plain, link, parent] }, [['plain', 'navigation-menu-link'], ['link', 'navigation-menu-link'], ['parent', 'navigation-menu-trigger']]],
+    ['UNavigationAccordion', UNavigationAccordion, { items: [plain, link, parent] }, [['plain', 'navigation-accordion-link'], ['link', 'navigation-accordion-link'], ['parent', 'accordion-trigger']]],
+    ['UBreadcrumb', UBreadcrumb, { items: [plain, link] }, [['plain', 'breadcrumb-link'], ['link', 'breadcrumb-link']]],
+    ['UCommand', UCommand, { items: [plain, link] }, [['plain', 'command-item'], ['link', 'command-item']]]
+  ])('%s', async (_, component: any, props: any, expected) => {
+    await mount(() => h(component, props), { body: true })
+    expect(slot('')).toEqual(expected)
+    expect(find('[data-track="plain"]')?.getAttribute('aria-keyshortcuts')).toBe('P')
   })
 
-  it.fails('USelect passes data-* from an item to its option', async () => {
-    await mount(() => h(USelect, { defaultOpen: true, items: [{ 'label': 'France', 'value': 'fr', 'data-testid': 'country-fr' }] as any }), { body: true })
-    expect(find('[data-testid="country-fr"]')).not.toBeNull()
+  it('UMenu', async () => {
+    await mount(() => h(UMenu, { defaultOpen: true, items: [plain, link] as any }, () => h('button', 'Open')), { body: true })
+    expect(slot('')).toEqual([['plain', 'menu-item'], ['link', 'menu-item']])
   })
 
-  it.fails('USelect passes attributes from `input` to its search field', async () => {
-    await mount(() => h(USelect, { defaultOpen: true, input: { 'data-testid': 'country-search' } as any, items: ['fr'] }), { body: true })
-    expect(find('[data-testid="country-search"]')).not.toBeNull()
+  it('UTriggerMenu', async () => {
+    const controller = createTriggerMenuController()
+    await mount(() => h(UTriggerMenu, { 'controller': controller, 'triggers': [{ char: '/', items: [plain] }], 'aria-label': 'Message' } as any), { body: true })
+    controller.focus()
+    controller.open({ trigger: '/' })
+    await vi.waitFor(() => expect(find('[data-track="plain"]')).not.toBeNull())
+    expect(slot('')).toEqual([['plain', 'trigger-menu-item']])
+  })
+})
+
+it('types aria-* and data-* on items and search fields', () => {
+  const menu: MenuItemData[] = [{ 'label': 'Export', 'data-track': 'export', 'aria-keyshortcuts': 'E' }]
+  const tabs: TabsItem[] = [{ 'label': 'Settings', 'data-tour': 'settings' }]
+  const select: SelectItemData[] = [{ 'label': 'France', 'value': 'fr', 'data-testid': 'country-fr' }]
+  const input: SelectInputProps = { 'placeholder': 'Search', 'data-testid': 'search', 'enterKeyHint': 'search' }
+  expect([menu, tabs, select, input]).toHaveLength(4)
+})
+
+describe('search field attributes', () => {
+  it.each([
+    ['USelect', USelect, { defaultOpen: true, input: { 'data-testid': 'search', 'enterKeyHint': 'search' }, items: ['fr'] }],
+    ['UCombobox', UCombobox, { defaultOpen: true, inputInContent: { 'data-testid': 'search', 'enterKeyHint': 'search' }, items: ['fr'] }],
+    ['UCommand', UCommand, { input: { 'data-testid': 'search', 'enterKeyHint': 'search' }, items: ['fr'] }]
+  ])('%s passes them to its search field', async (_, component: any, props: any) => {
+    await mount(() => h(component, props), { body: true })
+    const input = find('[data-testid="search"]')!
+    expect(input.tagName).toBe('INPUT')
+    expect(input.getAttribute('enterkeyhint')).toBe('search')
+    expect(input.getAttribute('icon')).toBeNull()
   })
 })

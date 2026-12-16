@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { VNode } from 'vue'
+import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { CheckboxGroupOptions, CheckboxGroupValueChangeReason } from '@ui-sdk/vue/checkbox'
@@ -17,7 +18,7 @@ type Checkbox = ComponentConfig<typeof checkboxTheme, AppConfig, 'checkbox'>
 /** The classes of each item's parts: the field around it (`item`), its checkbox and what the `checkbox` theme styles. */
 type CheckboxGroupItemUI = Partial<Pick<CheckboxGroup['slots'], 'item' | 'container' | 'checkbox' | 'indicator' | 'icon' | 'wrapper' | 'label' | 'description'>>
 
-interface CheckboxGroupItemBase {
+interface CheckboxGroupItemBase extends AriaDataAttributes {
   label?: string
   description?: string
   disabled?: boolean
@@ -107,6 +108,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { useModelValue } from '../utils/field'
+import { getItemAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
 import { usePartClasses } from '../utils/parts'
 import { field } from '@ui-sdk/core/field'
@@ -283,6 +285,7 @@ defineExpose({
       <Field
         v-for="item in normalizedItems"
         :key="item.value"
+        v-bind="getItemAttrs(item)"
         :disabled="item.disabled || disabled"
         :class="[item.ui?.item, item.class]"
       >

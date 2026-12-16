@@ -9,7 +9,7 @@ import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps, LinkPropsKeys } from './Link.vue'
-import type { DynamicSlots } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 import type { PartTag } from '../utils/parts'
 
@@ -17,7 +17,7 @@ type Tabs = ComponentConfig<typeof theme, AppConfig, 'tabs'>
 
 export type { TabsValueChangeReason, TabsChangeOptions, TabsDirection, TabsOrientation, TabsState, TabsIndicatorState, TabsListState, TabsPanelState, TabsTabIconState, TabsTabState, TabsIndicatorProps } from '@ui-sdk/vue/tabs'
 
-interface TabsItemBase extends Pick<LinkProps, LinkPropsKeys> {
+interface TabsItemBase extends Pick<LinkProps, LinkPropsKeys>, AriaDataAttributes {
   label?: string
   /**
    * @IconifyIcon
@@ -118,6 +118,7 @@ import { createTabsController, Tabs as Root, TabsList as List, TabsIndicator, Ta
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { omit } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { pickLinkProps, LinkSlot } from '../utils/link'
 import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
@@ -196,7 +197,7 @@ defineExpose({
         v-bind="item.to || item.href ? omit(pickLinkProps(item), ['as', 'type', 'disabled', 'onClick']) : {}"
         custom
       >
-        <TabsTab :value="item.value ?? String(index)" :disabled="item.disabled" :class="item.ui?.tab">
+        <TabsTab v-bind="getItemAttrs(item)" :value="item.value ?? String(index)" :disabled="item.disabled" :class="item.ui?.tab">
           <template v-if="href" #render="{ props: partProps, children }">
             <a v-bind="partProps" :href="href" :rel="rel" :target="target" @click="!isExternal && navigate?.($event)">
               <component :is="children" />

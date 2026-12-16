@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { VNode, StyleValue } from 'vue'
+import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
 import type { ListAnnouncement, ListHighlightDetails, MatchSegment, AutocompleteContentProps, AutocompleteStatusState, AutocompleteValueChangeDetails, AutocompleteOpenChangeReason, AutocompleteDismissReason, AutocompleteSubmitDetails, AutocompleteItemState, AutocompleteOptions } from '@ui-sdk/vue/autocomplete'
@@ -22,7 +23,7 @@ export type { AutocompleteValueChangeDetails, AutocompleteSubmitDetails, Autocom
  * A suggestion: UI SDK's `ListItem`, whose value is a string, with the fields Nuxt UI renders.
  * With `to` or `href` it is a link, which Enter and a click follow.
  */
-type AutocompleteItemBase = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & {
+type AutocompleteItemBase = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & AriaDataAttributes & {
   type?: 'item'
   /** Identifies the suggestion. Choosing it fills the input with its `label`. */
   value: string
@@ -225,6 +226,7 @@ import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omit, omitUnsafeAttrs } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { isFieldClick, useModelValue } from '../utils/field'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
@@ -570,6 +572,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
     <ULink v-if="item.to || item.href" v-slot="linkProps" v-bind="pickLinkProps(item)" custom>
       <AutocompleteItemPart
         unstyled
+        v-bind="getItemAttrs(item)"
         :value="item.value"
         :label="item.label"
         :keywords="item.keywords"
@@ -592,6 +595,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
     <AutocompleteItemPart
       v-else
       v-slot="{ state }"
+      v-bind="getItemAttrs(item)"
       :value="item.value"
       :label="item.label"
       :keywords="item.keywords"

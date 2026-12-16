@@ -11,7 +11,7 @@ import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
 import type { TooltipProps } from './Tooltip.vue'
-import type { DynamicSlots, MergeTypes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type NavigationMenu = ComponentConfig<typeof theme, AppConfig, 'navigationMenu'>
@@ -22,7 +22,7 @@ export type { NavigationMenuValueChangeReason, NavigationMenuChangeOptions, Navi
  * A link or a trigger: with `children` or a `#<slot>-content` slot it opens a panel, with `to` or `href` it is a link, with both it is a link and a trigger beside it.
  * `TMeta` adds custom fields, like `NavigationMenuLinkItem<{ id: number }>`. They reach the slots typed.
  */
-export type NavigationMenuLinkItem<TMeta extends object = {}> = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & {
+export type NavigationMenuLinkItem<TMeta extends object = {}> = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & AriaDataAttributes & {
   type?: 'link'
   /**
    * Identifies the item, for `v-model`. Defaults to its position, as a string.
@@ -194,6 +194,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useLocale } from '../composables/useLocale'
 import { useSidebar } from '../composables/useSidebar'
 import { pickLinkProps } from '../utils/link'
+import { getItemAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
 import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
@@ -399,7 +400,7 @@ defineExpose({
             :class="ui.childItem({ class: [props.ui?.childItem, item.ui?.childItem, child.ui?.childItem] })"
           >
             <template v-if="child.children?.length">
-              <Trigger :disabled="child.disabled" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, child.ui?.childLink, child.class], active: false })">
+              <Trigger v-bind="getItemAttrs(child)" :disabled="child.disabled" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, child.ui?.childLink, child.class], active: false })">
                 <UIcon v-if="child.icon" :name="child.icon" data-slot="navigation-menu-child-link-icon" :class="ui.childLinkIcon({ class: [props.ui?.childLinkIcon, item.ui?.childLinkIcon], active: false })" />
                 <span data-slot="navigation-menu-child-link-label" :class="ui.childLinkLabel({ class: [props.ui?.childLinkLabel, item.ui?.childLinkLabel], active: false })">{{ child.label }}</span>
                 <UIcon :name="appConfig.ui.icons.chevronRight" data-slot="navigation-menu-child-trailing-icon" :class="ui.childTrailingIcon({ class: [props.ui?.childTrailingIcon, item.ui?.childTrailingIcon] })" />
@@ -466,7 +467,7 @@ defineExpose({
           </Trigger>
 
           <MaybeTooltip v-else :tooltip="tooltipOf(item)">
-            <Trigger :disabled="item.disabled" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger, item.class], ...itemClass(item, linkActive || !!item.active) })">
+            <Trigger v-bind="getItemAttrs(item)" :disabled="item.disabled" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger, item.class], ...itemClass(item, linkActive || !!item.active) })">
               <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :chevron="true" />
             </Trigger>
           </MaybeTooltip>
@@ -479,7 +480,7 @@ defineExpose({
         <MaybeTooltip v-else-if="!isLink(item)" :tooltip="tooltipOf(item)">
           <Link :current="!!item.active" :close-on-select="item.closeOnSelect">
             <template #render="{ props: partProps }">
-              <ULinkBase data-slot="navigation-menu-link" v-bind="mergeProps(partProps, { as: item.as, disabled: item.disabled, onClick: (event: Event) => onLinkClick(item, event) })" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], ...itemClass(item, !!item.active) })">
+              <ULinkBase data-slot="navigation-menu-link" v-bind="mergeProps(getItemAttrs(item), partProps, { as: item.as, disabled: item.disabled, onClick: (event: Event) => onLinkClick(item, event) })" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], ...itemClass(item, !!item.active) })">
                 <ReuseLabelTemplate :item="item" :index="index" :active="!!item.active" :in-link="true" />
               </ULinkBase>
             </template>

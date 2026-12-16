@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { VNode } from 'vue'
+import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { RadioGroupOptions, RadioGroupValueChangeReason } from '@ui-sdk/vue/radio'
@@ -11,7 +12,7 @@ type RadioGroup = ComponentConfig<typeof theme, AppConfig, 'radioGroup'>
 
 export type { RadioGroupValueChangeReason, RadioGroupChangeOptions, RadioGroupState, RadioState, RadioIndicatorState } from '@ui-sdk/vue/radio'
 
-interface RadioGroupItemBase {
+interface RadioGroupItemBase extends AriaDataAttributes {
   label?: string
   description?: string
   disabled?: boolean
@@ -95,6 +96,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useModelValue } from '../utils/field'
+import { getItemAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
 import { usePartClasses } from '../utils/parts'
 import { field } from '@ui-sdk/core/field'
@@ -213,6 +215,7 @@ defineExpose({
       <Field
         v-for="item in normalizedItems"
         :key="item.value"
+        v-bind="getItemAttrs(item)"
         :disabled="item.disabled || disabled"
         :class="[item.ui?.item, item.class]"
       >

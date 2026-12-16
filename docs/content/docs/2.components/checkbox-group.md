@@ -71,6 +71,8 @@ You can also pass an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, container?: ClassNameValue, checkbox?: ClassNameValue, indicator?: ClassNameValue, icon?: ClassNameValue, wrapper?: ClassNameValue, label?: ClassNameValue, description?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 ::component-code
 ---
 ignore:

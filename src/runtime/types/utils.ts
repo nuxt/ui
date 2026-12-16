@@ -157,3 +157,9 @@ type _NonUnion<T, U> = U extends any
       ? unknown
       : never
   : never
+
+/** Any `aria-*` and `data-*` attribute, like the ones an item passes to the element of its row. */
+export type AriaDataAttributes = {
+  [key: `aria-${string}`]: unknown
+  [key: `data-${string}`]: unknown
+}

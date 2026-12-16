@@ -7,7 +7,7 @@ import theme from '../theme/menu'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
-import type { DynamicSlots, MergeTypes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Menu = ComponentConfig<typeof theme, AppConfig, 'menu'>
@@ -17,7 +17,7 @@ export type { MenuActionDetails, MenuCheckedChangeDetails, MenuValueChangeDetail
 /**
  * What Nuxt UI renders on a row, next to the fields of UI SDK's `MenuData`.
  */
-interface MenuRow {
+interface MenuRow extends AriaDataAttributes {
   'description'?: string
   /**
    * @IconifyIcon
@@ -265,6 +265,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
 import { pick } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { pickLinkProps } from '../utils/link'
 import { Slot, hasElement } from '../utils/primitive'
@@ -384,11 +385,6 @@ function kbds(shortcut: string) {
   return shortcut.split('+')
 }
 
-// `aria-*` and `data-*` set on an item go to its row. A link gets them through `pickLinkProps`.
-function rowAttrs(item: Record<string, any>) {
-  return Object.fromEntries(Object.entries(item).filter(([key]) => key.startsWith('aria-') || key.startsWith('data-')))
-}
-
 // A destructive item is an `error` one, unless it has a color of its own
 function colorOf(item: Record<string, any>): Menu['variants']['color'] {
   return item.color ?? (item.destructive ? 'error' : undefined)
@@ -499,7 +495,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
           v-for="(radio, radioIndex) in (entry.items as any[])"
           :key="radio.value"
           v-slot="{ state }"
-          v-bind="rowAttrs(radio)"
+          v-bind="getItemAttrs(radio)"
           :value="radio.value"
           :label="radio.label"
           :disabled="radio.disabled"
@@ -515,7 +511,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
       <MenuCheckboxItemPart
         v-else-if="entry.type === 'checkbox'"
         v-slot="{ state }"
-        v-bind="rowAttrs(entry)"
+        v-bind="getItemAttrs(entry)"
         :value="entry.value"
         :label="entry.label"
         :disabled="entry.disabled"
@@ -531,7 +527,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
       </MenuCheckboxItemPart>
 
       <MenuSub v-else-if="entry.type === 'submenu'" v-bind="subProps(entry)">
-        <MenuSubTrigger v-bind="rowAttrs(entry)" :disabled="entry.disabled" unstyled :class="ui.item({ class: [props.ui?.item, entry.ui?.item, entry.class], color: colorOf(entry), active: false })">
+        <MenuSubTrigger v-bind="getItemAttrs(entry)" :disabled="entry.disabled" unstyled :class="ui.item({ class: [props.ui?.item, entry.ui?.item, entry.class], color: colorOf(entry), active: false })">
           <ReuseItemTemplate :item="entry" :index="index" />
         </MenuSubTrigger>
 
@@ -568,7 +564,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
       <MenuItemPart
         v-else
         v-slot="{ state }"
-        v-bind="rowAttrs(entry)"
+        v-bind="getItemAttrs(entry)"
         :value="entry.value"
         :label="entry.label"
         :disabled="entry.disabled"

@@ -90,6 +90,8 @@ You can also pass an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemWrapper?: ClassNameValue, itemText?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemIndicator?: ClassNameValue, chip?: ClassNameValue, chipText?: ClassNameValue, chipRemove?: ClassNameValue, chipRemoveIcon?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 ::component-code
 ---
 ignore:
@@ -458,7 +460,7 @@ name: 'combobox-input-in-content-example'
 ---
 ::
 
-Pass an object to set the `placeholder`, the `icon` and the `label` of the input. With `multiple`, the button shows the labels of the values instead of chips. Use the `max-labels` prop to count the labels past a number, and the `get-more-label` prop to write that count, as on the [Select](/docs/components/select#multiple).
+Pass an object to set the `placeholder`, the `icon` and the `label` of the input. Its other attributes, like `data-testid` or `enterkeyhint`, go to the input. With `multiple`, the button shows the labels of the values instead of chips. Use the `max-labels` prop to count the labels past a number, and the `get-more-label` prop to write that count, as on the [Select](/docs/components/select#multiple).
 
 ::component-code
 ---

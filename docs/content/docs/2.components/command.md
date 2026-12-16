@@ -104,6 +104,8 @@ A command takes the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemWrapper?: ClassNameValue, itemText?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, shortcut?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. The command is then rendered as a link: :kbd{value="Enter"} follows it like a click.
 
 ::tip
@@ -199,7 +201,7 @@ class: '!p-0'
 
 ### Input
 
-Use the `input` prop to customize or hide the search field. Its `placeholder`, `icon` and `label` default to the [locale](/docs/getting-started/integrations/i18n/nuxt) and the search icon. Set `icon: false` to hide the icon.
+Use the `input` prop to customize or hide the search field. Its `placeholder`, `icon` and `label` default to the [locale](/docs/getting-started/integrations/i18n/nuxt) and the search icon. Set `icon: false` to hide the icon. Its other attributes, like `data-testid` or `enterkeyhint`, go to the field.
 
 ::component-code
 ---

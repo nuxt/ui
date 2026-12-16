@@ -443,7 +443,7 @@ slots:
 :u-button{label="Share" icon="i-lucide-share" color="neutral" variant="outline"}
 ::
 
-An item without a label, like an icon alone, needs an `aria-label`. The `aria-*` and `data-*` attributes of an item go to its row.
+An item without a label, like an icon alone, needs an `aria-label`. The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to its row, the element its `class` goes to.
 
 ::tip
 The content gets `data-has-icons` while one of its items has an icon, and each of those items `data-has-icon`. Use them in the `ui` prop to line up the text of the items that have none.

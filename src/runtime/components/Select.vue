@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { ComputedRef, VNode, StyleValue } from 'vue'
+import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
 import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectSelectAllState, SelectItemState, SelectTriggerState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectSharedOptions } from '@ui-sdk/vue/select'
@@ -12,7 +13,7 @@ import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { InputProps } from './Input.vue'
 import type { ModelModifiers, ApplyModifiers } from '../types/input'
-import type { ButtonHTMLAttributes } from '../types/html'
+import type { ButtonHTMLAttributes, InputHTMLAttributes } from '../types/html'
 import type { ComponentConfig } from '../types/tv'
 
 type Select = ComponentConfig<typeof theme, AppConfig, 'select'>
@@ -22,7 +23,7 @@ export type { SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChange
 /**
  * An item of the list: UI SDK's `ListItem` (`value`, `label`, `keywords`, `disabled`), with the fields Nuxt UI renders.
  */
-interface SelectItemBase<V = string> extends ListItem<V> {
+interface SelectItemBase<V = string> extends ListItem<V>, AriaDataAttributes {
   type?: 'item'
   description?: string
   /**
@@ -82,7 +83,7 @@ export interface SelectClearProps extends SelectClearPartProps, Partial<Omit<But
 /**
  * The search field, a part of the select styled by its theme.
  */
-export interface SelectInputProps {
+export interface SelectInputProps extends AriaDataAttributes, InputHTMLAttributes {
   placeholder?: string
   /**
    * @IconifyIcon
@@ -269,6 +270,7 @@ import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { looseToNumber, omit, omitUnsafeAttrs } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
@@ -580,6 +582,7 @@ defineExpose({
   <DefineItemTemplate v-slot="{ item, index, row }">
     <SelectItemPart
       v-slot="{ state }"
+      v-bind="getItemAttrs(item)"
       :value="item.value"
       :label="item.label"
       :disabled="item.disabled"
@@ -716,6 +719,7 @@ defineExpose({
               :placeholder="input.placeholder ?? t('select.filterPlaceholder')"
               :aria-label="input.label ?? input.placeholder ?? t('select.filterPlaceholder')"
               autocomplete="off"
+              v-bind="omit(input, ['placeholder', 'icon', 'label', 'class'])"
             />
             <UIcon v-if="input.icon" :name="input.icon" data-slot="select-input-icon" :class="ui.inputIcon({ class: props.ui?.inputIcon })" />
           </div>

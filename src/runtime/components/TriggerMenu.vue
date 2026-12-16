@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { VNode } from 'vue'
+import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, ListHighlightDetails } from '@ui-sdk/core'
 import type { ListFilter, TextEditorAdapter, TokenInsert, TriggerAfter, TriggerArgument, TriggerMatch, TriggerRule, TriggerMenuContentProps, TriggerMenuContentState, TriggerMenuDismissReason, TriggerMenuOpenChangeReason, TriggerMenuOptions, TriggerMenuQueryChangeReason, TriggerMenuSelectDetails } from '@ui-sdk/vue/trigger-menu'
@@ -18,7 +19,7 @@ export type { TriggerMenuSelectDetails, TriggerMenuOpenChangeReason, TriggerMenu
 /**
  * A suggestion: UI SDK's `TriggerMenuDataItem`, whose value is a string, with the fields Nuxt UI renders.
  */
-type TriggerMenuItemBase = {
+type TriggerMenuItemBase = AriaDataAttributes & {
   type?: 'item'
   /** Identifies the suggestion, and is what `onSelect` receives. */
   value: string
@@ -220,6 +221,7 @@ import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { omitUnsafeAttrs } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { isFieldClick } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
@@ -454,6 +456,7 @@ it holds is a reusable template. -->
   <DefineItemTemplate v-slot="{ item, index }">
     <TriggerMenuItemPart
       :value="item.value"
+      v-bind="getItemAttrs(item)"
       :label="item.label"
       :keywords="item.keywords"
       :disabled="item.disabled"

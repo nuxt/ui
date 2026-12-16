@@ -6,12 +6,12 @@ import theme from '../theme/breadcrumb'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
-import type { DynamicSlots } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Breadcrumb = ComponentConfig<typeof theme, AppConfig, 'breadcrumb'>
 
-export interface BreadcrumbItem extends Omit<LinkProps, 'raw' | 'custom' | 'ui'> {
+export interface BreadcrumbItem extends Omit<LinkProps, 'raw' | 'custom' | 'ui'>, AriaDataAttributes {
   label?: string
   /**
    * @IconifyIcon

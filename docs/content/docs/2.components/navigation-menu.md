@@ -125,6 +125,8 @@ Use the `items` prop as an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, link?: ClassNameValue, trigger?: ClassNameValue, linkIcon?: ClassNameValue, linkLeadingAvatar?: ClassNameValue, linkLeadingChip?: ClassNameValue, linkLabel?: ClassNameValue, linkLabelExternalIcon?: ClassNameValue, linkTrailing?: ClassNameValue, linkTrailingBadge?: ClassNameValue, linkTrailingIcon?: ClassNameValue, content?: ClassNameValue, childList?: ClassNameValue, childLabel?: ClassNameValue, childItem?: ClassNameValue, childLink?: ClassNameValue, childLinkIcon?: ClassNameValue, childLinkWrapper?: ClassNameValue, childLinkLabel?: ClassNameValue, childLinkLabelExternalIcon?: ClassNameValue, childLinkDescription?: ClassNameValue, childContent?: ClassNameValue, childTrailingIcon?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. The `description` of a child shows under its label in a horizontal menu.
 
 An item can also be a group, `{ type: 'group', label?: string, items: NavigationMenuLinkItem[] }`, or a separator, `{ type: 'separator' }`, like in a [Menu](/docs/components/menu).

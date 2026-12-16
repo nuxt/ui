@@ -9,7 +9,8 @@ import type { ButtonProps } from './Button.vue'
 import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps, LinkPropsKeys } from './Link.vue'
-import type { DynamicSlots, MergeTypes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
+import type { InputHTMLAttributes } from '../types/html'
 import type { ComponentConfig } from '../types/tv'
 
 type Command = ComponentConfig<typeof theme, AppConfig, 'command'>
@@ -20,7 +21,7 @@ export type { CommandActionDetails, CommandValueChangeDetails, CommandValueChang
  * A command: UI SDK's data command, with the fields Nuxt UI renders. With `to` or `href` it is a link.
  * `TMeta` adds custom fields, like `CommandActionItem<{ id: number }>`. They reach the item slots typed.
  */
-export type CommandActionItem<TMeta extends object = {}> = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & {
+export type CommandActionItem<TMeta extends object = {}> = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & AriaDataAttributes & {
   'type'?: 'item'
   /** The text of the command, which the search matches. */
   'label'?: string
@@ -89,7 +90,7 @@ type RowOf<I> = I extends string ? CommandActionItem
 /**
  * The search field, a part of the command styled by its theme.
  */
-export interface CommandInputProps {
+export interface CommandInputProps extends AriaDataAttributes, InputHTMLAttributes {
   placeholder?: string
   /**
    * Set to `false` to hide the icon.
@@ -232,6 +233,8 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { getAvatarSize, getItemSize } from '../utils/size'
+import { omit } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { getEstimateSize } from '../utils/virtualizer'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
@@ -389,11 +392,6 @@ function onPagesChange(pages: string[], details: ChangeDetails<CommandPagesChang
 // UI SDK's `mod+shift+n` as the keys `UKbd` draws, which takes the same names.
 function kbds(shortcut: string) {
   return shortcut.split('+')
-}
-
-// `aria-*` and `data-*` set on a command go to its row. A link gets them through `pickLinkProps`.
-function rowAttrs(item: Entry) {
-  return Object.fromEntries(Object.entries(item).filter(([key]) => key.startsWith('aria-') || key.startsWith('data-')))
 }
 
 // The slot of a row, or of one of its parts: the `slot` of the item names it, `item` otherwise
@@ -560,7 +558,7 @@ defineExpose({
     <CommandItemPart
       v-else
       v-slot="{ state }"
-      v-bind="rowAttrs(item)"
+      v-bind="getItemAttrs(item)"
       :value="item.value"
       :label="item.label"
       :keywords="item.keywords"
@@ -604,6 +602,7 @@ defineExpose({
         :placeholder="placeholderOf(command.page)"
         :aria-label="input.label ?? input.placeholder ?? t('command.filterPlaceholder')"
         autocomplete="off"
+        v-bind="omit(input, ['placeholder', 'icon', 'label', 'class'])"
       />
 
       <template v-if="command.page !== null && (!!props.back || !!slots.back)">

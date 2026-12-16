@@ -83,6 +83,8 @@ You can also pass an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemWrapper?: ClassNameValue, itemText?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemIndicator?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 ::component-code
 ---
 ignore:
@@ -283,7 +285,7 @@ props:
 ---
 ::
 
-You can pass an object with `placeholder`, `icon`, `label` and `class` to customize the field.
+You can pass an object with `placeholder`, `icon`, `label` and `class` to customize the field. Its other attributes, like `data-testid` or `enterkeyhint`, go to the field.
 
 ::component-code
 ---

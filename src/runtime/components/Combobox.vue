@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { ComputedRef, VNode, StyleValue } from 'vue'
+import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
 import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxStatusState, ComboboxValueProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxItemState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
@@ -22,7 +23,7 @@ export type { ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQuery
 /**
  * An item of the list: UI SDK's `ListItem`, with the fields Nuxt UI renders.
  */
-interface ComboboxItemBase<V = string> {
+interface ComboboxItemBase<V = string> extends AriaDataAttributes {
   type?: 'item'
   /** Identifies the item and is what choosing it reports. A string, or any value with `itemToValue`. */
   value: V
@@ -114,7 +115,7 @@ export interface ComboboxCreateProps {
 /**
  * The input, when it sits in the content.
  */
-export interface ComboboxInputProps {
+export interface ComboboxInputProps extends AriaDataAttributes, InputHTMLAttributes {
   placeholder?: string
   /**
    * @IconifyIcon
@@ -326,6 +327,7 @@ import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { looseToNumber, omit, omitUnsafeAttrs } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { isFieldClick, useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
@@ -719,6 +721,7 @@ group is reset inside it. -->
   <DefineItemTemplate v-slot="{ item, index, row }">
     <ComboboxItemPart
       v-slot="{ state }"
+      v-bind="getItemAttrs(item)"
       :value="item.value"
       :label="item.label"
       :keywords="item.keywords"
@@ -931,6 +934,7 @@ group is reset inside it. -->
               :leading="false"
               :trailing="false"
               :multiple="false"
+              v-bind="omit(input, ['placeholder', 'icon', 'label', 'class'])"
             />
             <UIcon v-if="input.icon" :name="input.icon" data-slot="combobox-input-icon" :class="ui.inputIcon({ class: props.ui?.inputIcon })" />
           </div>

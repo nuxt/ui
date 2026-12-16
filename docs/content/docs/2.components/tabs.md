@@ -52,6 +52,8 @@ Use the `items` prop as an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { tab?: ClassNameValue, tabIcon?: ClassNameValue, leadingAvatar?: ClassNameValue, label?: ClassNameValue, trailingBadge?: ClassNameValue, panel?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 You can pass any property from the [Link](/docs/components/link#api) component such as `to`, `target`, etc. to [render a tab as a link](#with-links).
 
 ::component-code

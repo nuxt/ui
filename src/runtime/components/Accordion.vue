@@ -6,7 +6,7 @@ import type { ChangeDetails } from '@ui-sdk/core'
 import type { AccordionOptions, AccordionItemProps, AccordionItemState, AccordionTriggerProps, AccordionPanelProps, AccordionValueChangeReason } from '@ui-sdk/vue/accordion'
 import theme from '../theme/accordion'
 import type { IconProps } from './Icon.vue'
-import type { DynamicSlots } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 import type { PartTag } from '../utils/parts'
 
@@ -17,7 +17,7 @@ export type { AccordionValueChangeReason, AccordionChangeOptions, AccordionState
 /**
  * An item of the accordion: the props of UI SDK's `AccordionItem`, with the fields Nuxt UI renders.
  */
-interface AccordionItemBase extends Omit<AccordionItemProps, 'value'> {
+interface AccordionItemBase extends Omit<AccordionItemProps, 'value'>, AriaDataAttributes {
   /**
    * Identifies the item: the accordion's value lists the open items' values. Defaults to the index, as a string.
    * Also the Vue `key` of the item, so a stable value keeps the state of a panel when items are added, removed or reordered.
@@ -105,6 +105,7 @@ import { Accordion as Root, AccordionItem as Item, AccordionHeader as Header, Ac
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { usePartsAs } from '../utils/parts'
+import { getItemAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
 import { useAccordionParts } from '../parts/accordion'
 import UIcon from './Icon.vue'
@@ -171,6 +172,7 @@ defineExpose({
       v-for="(item, index) in props.items"
       :key="item.value ?? index"
       v-slot="{ state }: { state: AccordionItemState }"
+      v-bind="getItemAttrs(item)"
       :value="item.value ?? String(index)"
       :disabled="item.disabled"
       :class="[item.ui?.item, item.class]"

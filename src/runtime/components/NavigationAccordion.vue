@@ -102,6 +102,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useLocale } from '../composables/useLocale'
 import { useSidebar } from '../composables/useSidebar'
 import { pickLinkProps } from '../utils/link'
+import { getItemAttrs } from '../utils/attributes'
 import { usePartsAs, usePartClasses } from '../utils/parts'
 import { tv } from '../utils/tv'
 import ULinkBase from './LinkBase.vue'
@@ -337,7 +338,7 @@ defineExpose({
           </template>
 
           <MaybeTooltip v-else :tooltip="tooltipOf(item)">
-            <Trigger :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger, item.class], active: !!item.active, disabled: !!item.disabled })" @click.capture="expandSidebar($event, value)">
+            <Trigger v-bind="getItemAttrs(item)" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger, item.class], active: !!item.active, disabled: !!item.disabled })" @click.capture="expandSidebar($event, value)">
               <ReuseLabelTemplate :item="item" :index="index" :active="!!item.active" :open="state.open" :chevron="true" />
             </Trigger>
           </MaybeTooltip>
@@ -350,7 +351,7 @@ defineExpose({
 
       <li v-else data-slot="navigation-accordion-item" :class="ui.item({ class: [props.ui?.item, item.ui?.item, level > 0 && ui.childItem({ class: [props.ui?.childItem, item.ui?.childItem] })] })">
         <MaybeTooltip :tooltip="tooltipOf(item)">
-          <ULinkBase v-bind="mergeProps(linkProps, { onClick: item.onSelect })" :disabled="item.disabled" :aria-current="linkActive || item.active ? 'page' : undefined" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], active: linkActive || !!item.active, disabled: !!item.disabled, level: level > 0 })">
+          <ULinkBase v-bind="mergeProps(getItemAttrs(item), linkProps, { onClick: item.onSelect })" :disabled="item.disabled" :aria-current="linkActive || item.active ? 'page' : undefined" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], active: linkActive || !!item.active, disabled: !!item.disabled, level: level > 0 })">
             <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :open="false" />
           </ULinkBase>
         </MaybeTooltip>

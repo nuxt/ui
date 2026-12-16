@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { ComputedRef, VNode } from 'vue'
+import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { ListItem, ListGroup, ListSeparator, ListHighlightDetails, ListboxSharedOptions, ListboxItemState, ListboxValueChangeReason } from '@ui-sdk/vue/listbox'
@@ -18,7 +19,7 @@ export type { ListboxValueChangeReason, ListboxChangeOptions, ListboxState, List
 /**
  * An item of the list: UI SDK's `ListItem` (`value`, `label`, `keywords`, `disabled`), with the fields Nuxt UI renders.
  */
-interface ListboxItemBase<V = string> extends ListItem<V> {
+interface ListboxItemBase<V = string> extends ListItem<V>, AriaDataAttributes {
   type?: 'item'
   description?: string
   /**
@@ -154,6 +155,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { looseToNumber, omitUnsafeAttrs } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
@@ -352,6 +354,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
   <DefineItemTemplate v-slot="{ item, index, row }">
     <ListboxItemPart
       v-slot="{ state }"
+      v-bind="getItemAttrs(item)"
       :value="item.value"
       :label="item.label"
       :disabled="item.disabled"

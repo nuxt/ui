@@ -94,6 +94,8 @@ Use the `items` prop as an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, header?: ClassNameValue, link?: ClassNameValue, trigger?: ClassNameValue, linkIcon?: ClassNameValue, linkLeadingAvatar?: ClassNameValue, linkLeadingChip?: ClassNameValue, linkLabel?: ClassNameValue, linkLabelExternalIcon?: ClassNameValue, linkTrailing?: ClassNameValue, linkTrailingBadge?: ClassNameValue, linkTrailingIcon?: ClassNameValue, panel?: ClassNameValue, childItem?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. An item can also be a group, `{ type: 'group', label?: string, items: NavigationAccordionLinkItem[] }`, or a separator, `{ type: 'separator' }`.
 
 ::note

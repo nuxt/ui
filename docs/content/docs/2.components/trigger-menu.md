@@ -95,6 +95,8 @@ Use `items` as an array of strings, or of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemWrapper?: ClassNameValue, itemLabel?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 An item with `type: 'group'` holds `items` under a `label`, and an item with `type: 'separator'` divides them.
 
 ### Editor

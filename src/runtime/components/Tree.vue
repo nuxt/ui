@@ -7,7 +7,7 @@ import type { TreeOptions, TreeItemData, TreeItemState, TreeMode, TreeController
 import theme from '../theme/tree'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps, LinkPropsKeys } from './Link.vue'
-import type { DynamicSlots } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Tree = ComponentConfig<typeof theme, AppConfig, 'tree'>
@@ -18,7 +18,7 @@ export type { TreeActionDetails, TreeValueChangeReason, TreeExpandedChangeReason
  * An item: UI SDK's `TreeItemData` (`value`, `label`, `children`, `disabled`), with the fields Nuxt UI renders.
  * With `to` or `href` it is a link.
  */
-interface TreeItemBase extends Omit<TreeItemData, 'children' | 'href'>, Pick<LinkProps, LinkPropsKeys> {
+interface TreeItemBase extends Omit<TreeItemData, 'children' | 'href'>, Pick<LinkProps, LinkPropsKeys>, AriaDataAttributes {
   /**
    * @IconifyIcon
    */
@@ -166,6 +166,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { pickLinkProps } from '../utils/link'
+import { getItemAttrs } from '../utils/attributes'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
 import { useTreeParts } from '../parts/tree'
@@ -371,7 +372,7 @@ defineExpose({
       @focusin="virtual && (focused = item.value)"
     >
       <ULink v-if="item.to || item.href" v-slot="linkProps" v-bind="pickLinkProps(item)" custom>
-        <TreeItemLabel :class="[item.ui?.label, item.class]">
+        <TreeItemLabel v-bind="getItemAttrs(item)" :class="[item.ui?.label, item.class]">
           <template #render="{ props: partProps, children }">
             <ULinkBase v-bind="mergeProps(partProps, linkProps)" :disabled="item.disabled">
               <component :is="children" />
@@ -382,7 +383,7 @@ defineExpose({
         </TreeItemLabel>
       </ULink>
 
-      <TreeItemLabel v-else :class="[item.ui?.label, item.class]">
+      <TreeItemLabel v-else v-bind="getItemAttrs(item)" :class="[item.ui?.label, item.class]">
         <ReuseRowTemplate :item="item" :index="index" :state="stateProps(state)" />
       </TreeItemLabel>
 
