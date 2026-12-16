@@ -240,6 +240,25 @@ app.use(ui)
     expect(result['nuxt.config.ts']!.reports.length).toBeGreaterThan(0)
   })
 
+  it('leaves a setting in place when a later spread in app.config may replace `ui`', () => {
+    const config = `export default defineNuxtConfig({
+  ui: {
+    theme: {
+      defaultVariants: { color: 'neutral' }
+    }
+  }
+})
+`
+    const appConfig = 'export default defineAppConfig({ ui: { button: {} }, ...base })\n'
+    const result = files({
+      'nuxt.config.ts': config,
+      'app/app.config.ts': appConfig
+    })
+    expect(result['app/app.config.ts']!.code).toBe(appConfig)
+    expect(result['nuxt.config.ts']!.code).toBe(config)
+    expect(result['nuxt.config.ts']!.reports.length).toBeGreaterThan(0)
+  })
+
   it('places colors after imports on one line, and skips files that don\'t parse', () => {
     const result = files({
       'app/assets/css/main.css': '  @import "tailwindcss"; @import "@nuxt/ui";\n',

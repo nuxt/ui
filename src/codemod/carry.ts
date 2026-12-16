@@ -147,6 +147,9 @@ function intoUi(ctx: Context, object: Node, entries: Carry[]): boolean {
   const ui = objectOption(ctx, object, 'ui')
   // A spread can already give `ui`: a new one would hide it
   if (!propertyNode(object, 'ui') && opaqueMembers(object).length) return false
+  // A spread after `ui` can replace it, and what was moved into it with it
+  const at = object.properties?.indexOf(propertyNode(object, 'ui')) ?? -1
+  if (at >= 0 && opaqueMembers(object).some(member => object.properties.indexOf(member) > at)) return false
   if (ui && entries.some(carry => propertyNode(ui.object, carry.key))) return false
   const lines = entries.map(carry => `${carry.key}: ${carry.value}`)
   if (ui) {
