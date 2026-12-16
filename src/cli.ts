@@ -10,6 +10,7 @@ import { GUIDE_URL, migrateFiles, migrations, prefixOf } from './codemod'
 
 const IGNORE = ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.git/**', '**/.output/**', '**/.nuxt/**', '**/.data/**', '**/.cache/**', '**/.vercel/**', '**/.netlify/**', '**/.wrangler/**', '**/.turbo/**', '**/.yarn/**']
 const EXTENSIONS = '{vue,js,jsx,ts,tsx,mjs,mts,cjs,cts,css,scss,sass,less,styl,pcss,postcss,md}'
+const CONFIG = /(?:^|[\\/])(?:nuxt|vite)\.config\.[cm]?[jt]s$/
 
 const HELP = `Usage: nuxt-ui migrate [paths...] [options]
 
@@ -98,11 +99,18 @@ async function run(argv: string[]) {
   // The rest of the app still sets the prefix and the fonts, from outside the paths or ignored by git:
   // its configs (the root ones and their layers count) and stylesheets are read, not written
   const context: { filename: string, code: string }[] = []
-  const taken = new Set(sources.map(source => source.filename))
+  const taken = new Set(read.map(source => source.filename))
   const others = (await glob([`**/{nuxt,vite}.config.{js,ts,mjs,mts,cjs,cts}`, `**/*.{css,scss,sass,less,styl,pcss,postcss}`], { cwd, ignore: IGNORE, absolute: true, dot: true })).filter(filename => !taken.has(filename))
+  const unreadable = read.filter(({ filename, code }) => typeof code !== 'string' && CONFIG.test(filename)).map(({ filename }) => filename)
   for (const filename of others) {
     const code = await readFile(filename, 'utf8').catch(() => undefined)
     if (code !== undefined) context.push({ filename, code })
+    else if (CONFIG.test(filename)) unreadable.push(filename)
+  }
+  // A config it can't read may set the prefix too
+  if (values.prefix === undefined && unreadable.length) {
+    consola.error(`${unreadable.map(filename => relative(cwd, filename)).join(', ')} can't be read, so neither can the component \`prefix\` of the module options: pass it with \`--prefix\`. Nothing was changed.`)
+    process.exit(1)
   }
   if (values.prefix === undefined && prefixOf([...sources, ...context]) === null) {
     // Reading components as `U` would migrate the wrong ones
@@ -189,12 +197,19 @@ run(process.argv.slice(2)).catch((error) => {
 function gitIgnored(cwd: string, files: string[]): Set<string> {
   if (!files.length) return new Set()
   // The repository root as a path from `cwd` (`../../`), so sibling paths such as `../shared` are listed too and keep the spelling of `cwd`
-  const inside = spawnSync('git', ['rev-parse', '--is-inside-work-tree', '--show-cdup'], { cwd, encoding: 'utf8' })
+  // Relative `GIT_DIR` and the like name paths from `cwd`: made absolute, they keep their meaning from the root
+  const env = { ...process.env }
+  for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY']) {
+    if (env[name]) env[name] = resolve(cwd, env[name])
+  }
+  const inside = spawnSync('git', ['rev-parse', '--is-inside-work-tree', '--show-cdup'], { cwd, env, encoding: 'utf8' })
+  // Without git, `stdout` is null
+  if (inside.status !== 0 || !inside.stdout) return new Set()
   const [worktree, cdup = ''] = inside.stdout.split('\n')
-  if (inside.status !== 0 || worktree?.trim() !== 'true') return new Set()
+  if (worktree?.trim() !== 'true') return new Set()
   const root = resolve(cwd, cdup.trim())
   // Untracked files and folders the ignore rules match, relative to the root: submodules aren't entered
-  const result = spawnSync('git', ['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory'], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
+  const result = spawnSync('git', ['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory'], { cwd: root, env, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
   if (result.status !== 0) throw new Error(`git could not list the files it ignores: ${result.stderr.trim() || `exit code ${result.status}`}. Nothing was changed.`)
   const entries = result.stdout.split('\0').filter(Boolean)
   const exact = new Set(entries.filter(entry => !entry.endsWith('/')).map(entry => resolve(root, entry)))
