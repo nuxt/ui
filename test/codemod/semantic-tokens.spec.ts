@@ -176,6 +176,10 @@ const read = getComputedStyle(document.body).getPropertyValue('--ui-border-muted
     expect(masked.code).toContain(`style="--ui-bg-inverted: white; --x: ';--ui-border-inverted: white;'"`)
     expect(masked.code).toContain(`style="--ui-bg-inverted: white; --ui-bg-inverted: white;"`)
     expect(masked.reports.map(report => report.line)).toEqual([2, 2, 3, 3])
+    expect(run(`<template>
+  <div style="--ui-bg-inverted\\ x: white; --ui-border-inverted: white" />
+</template>
+`).code).toContain(`style="--ui-bg-inverted\\ x: white; --ui-border-inverted: white"`)
   })
 
   it('renames `--font-heading` and `--ui-container`', () => {

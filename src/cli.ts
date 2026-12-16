@@ -87,12 +87,22 @@ async function run(argv: string[]) {
       consola.error(`${relative(cwd, resolve(filename))}: skipped, ${code.message}`)
     }
   }
-  if (values.prefix === undefined && prefixOf(sources) === null) {
+  // With paths, the rest of the app still sets the prefix and the fonts: its configs and stylesheets are read, not written
+  const context: { filename: string, code: string }[] = []
+  if (paths.length) {
+    const taken = new Set(sources.map(source => source.filename))
+    const others = (await glob([`**/{nuxt,vite}.config.{js,ts,mjs,mts,cjs,cts}`, `**/*.{css,scss,sass,less,styl,pcss,postcss}`], { cwd, ignore: IGNORE, absolute: true, dot: true })).filter(filename => !taken.has(filename))
+    for (const filename of others) {
+      const code = await readFile(filename, 'utf8').catch(() => undefined)
+      if (code !== undefined) context.push({ filename, code })
+    }
+  }
+  if (values.prefix === undefined && prefixOf([...sources, ...context]) === null) {
     // Reading components as `U` would migrate the wrong ones
     consola.error('The component `prefix` of the module options can\'t be read: pass it with `--prefix`. Nothing was changed.')
     process.exit(1)
   }
-  const results = migrateFiles(sources, { prefix: values.prefix, sections })
+  const results = migrateFiles(sources, { prefix: values.prefix, sections, context })
 
   // All or nothing: a setting moved out of one file must not be lost when writing the other fails
   const pending = [...results.entries()].filter(([index, result]) => !result.error && result.code !== sources[index]!.code)

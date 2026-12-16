@@ -426,6 +426,17 @@ export default defineNuxtConfig({
     expect(prefixOf([{ filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui()] })\n` }])).toBeUndefined()
     expect(prefixOf([{ filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nconst read = (ui: (value: string) => unknown, options: string) => ui(options)\nexport default defineConfig({ plugins: [ui({ prefix: 'N' })] })\n` }])).toBe('N')
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: {} })\n` }])).toBeUndefined()
+    // A config that doesn't parse may set it
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N' }\n` }])).toBeNull()
+    // Files outside the migrated ones still set the prefix and the fonts
+    const [only] = migrateFiles([{ filename: 'app/app.vue', code: `<template>\n  <NSlideover side="left" />\n  <h1 class="font-heading" />\n</template>\n` }], {
+      context: [
+        { filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N' } })\n` },
+        { filename: 'app/assets/main.css', code: `@theme { --font-heading: 'Outfit'; }\n` }
+      ]
+    })
+    expect(only!.code).toContain('side="start"')
+    expect(only!.code).toContain('font-display')
     // An unread prefix stops the run, unless one is given
     const dynamic = [{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N', ...shared } })\n` }, { filename: 'app/app.vue', code: `<template>\n  <NSlideover side="left" />\n</template>\n` }]
     expect(() => migrateFiles(dynamic)).toThrow('--prefix')

@@ -2,7 +2,7 @@ import type { Context, DirectiveNode, ElementNode, Node } from '../ast'
 import { componentName, expressionOf, expressions, keyName, propName, record, report, walk, walkElements } from '../ast'
 import { importedName, importsFrom } from '../imports'
 import type { Migration } from '..'
-import { migrateComponents } from '../components'
+import { inAttribute, migrateComponents } from '../components'
 
 const SECTION = 'tanstack-table-v9'
 
@@ -50,7 +50,8 @@ function mergeOptions(ctx: Context, element: ElementNode): string[] {
       if (!key) return fail(general)
       const entry = GETTERS[key]
       if (!entry && !/RowModel|Faceted/.test(key)) {
-        options.push(ctx.code.slice(member.start, member.end))
+        // Written in a `"` attribute, whatever quote the old one used
+        options.push(inAttribute(ctx.code.slice(member.start, member.end), '"'))
         continue
       }
       // Only the getter called as is: `getPaginationRowModel: getPaginationRowModel()`
@@ -202,8 +203,10 @@ function migrateTypes(ctx: Context, edits: ImportEdits) {
 
   for (const specifier of dropped) editOf(edits, [...locals.values()].find(entry => entry.specifier === specifier)!.statement).remove.add(specifier)
 
-  const ui = importsFrom(ctx, '@nuxt/ui').find((statement: Node) => statement.importKind === 'type' && statement.specifiers.length && statement.specifiers.every((specifier: Node) => specifier.type === 'ImportSpecifier'))
-  const have = new Set(ui?.specifiers.map((specifier: Node) => specifier.local.name) ?? [])
+  const imports = importsFrom(ctx, '@nuxt/ui')
+  const ui = imports.find((statement: Node) => statement.importKind === 'type' && statement.specifiers.length && statement.specifiers.every((specifier: Node) => specifier.type === 'ImportSpecifier'))
+  // Every `@nuxt/ui` import, `import { type TableRow }` included
+  const have = new Set(imports.flatMap((statement: Node) => statement.specifiers.map((specifier: Node) => specifier.local.name)))
   const missing = [...needed].filter(name => !have.has(name))
   if (!missing.length) return
   if (ui) {

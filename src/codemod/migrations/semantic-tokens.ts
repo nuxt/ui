@@ -37,7 +37,7 @@ const VARIABLES: ValueMap = {
 }
 
 /** Whole names only: `--ui-text` and not the start of `--ui-text-muted`. */
-const VARIABLE = /--ui-(?:text|bg|border)(?:-[a-z]+)?(?![\w-])/g
+const VARIABLE = /--ui-(?:text|bg|border)(?:-[a-z]+)?(?![\w\\-])/g
 
 /** Removed tokens that fold into another one: an override of both now sets the same variable twice. */
 const MERGED = new Set(['--ui-text-toned', '--ui-bg-muted', '--ui-bg-inverted', '--ui-border-muted', '--ui-border-inverted'])
@@ -81,7 +81,8 @@ function declarationsOf(text: Text): Declaration[] {
     blocks.push(stack.at(-1) ?? -1)
     if (masked[index] === '{') stack.push(index)
   }
-  return [...masked.matchAll(/(?<![\w-])(--ui-[a-z-]+)\s*:([^;{}]*);?/g)].map(match => ({
+  // `--ui-bg-inverted\ x` names another property: an escape continues the name
+  return [...masked.matchAll(/(?<![\w-])(--ui-[a-z-]+)\s*:([^;{}]*);?/g)].filter(match => text.value[match.index + match[1]!.length] !== '\\').map(match => ({
     name: match[1]!,
     value: text.value.slice(match.index + match[0].indexOf(':') + 1, match.index + match[0].length - (match[0].endsWith(';') ? 1 : 0)).trim(),
     start: text.start + match.index,

@@ -115,6 +115,8 @@ export interface MigrateOptions {
   fontDisplay?: boolean
   /** A file of the app declares `--font-heading`, set by `migrateFiles`. */
   fontHeading?: boolean
+  /** Files of the app outside the ones to migrate, read by `migrateFiles` for the prefix and the fonts only. */
+  context?: { filename: string, code: string }[]
 }
 
 export interface MigrateResult {
@@ -175,12 +177,14 @@ export interface FileResult extends Omit<MigrateResult, 'carry'> {
  * `theme.defaultVariants` from `nuxt.config.ts` to `app.config.ts`.
  */
 export function migrateFiles(files: { filename: string, code: string }[], options: MigrateOptions = {}): FileResult[] {
+  const app = [...files, ...options.context ?? []]
   options = {
     ...options,
-    prefix: options.prefix ?? resolvedPrefix(files),
+    context: undefined,
+    prefix: options.prefix ?? resolvedPrefix(app),
     // Read across the app: a second run must not take the v5 `font-heading` for the v4 one
-    fontDisplay: options.fontDisplay ?? declaredIn(files, '--font-display'),
-    fontHeading: options.fontHeading ?? declaredIn(files, '--font-heading')
+    fontDisplay: options.fontDisplay ?? declaredIn(app, '--font-display'),
+    fontHeading: options.fontHeading ?? declaredIn(app, '--font-heading')
   }
   // What no file takes stays where it was: the run starts over leaving it there
   const stay = new Map<string, Map<string, string>>()
@@ -255,7 +259,8 @@ export function prefixOf(files: { filename: string, code: string }[]): string | 
         return property.value.type === 'StringLiteral' ? property.value.value : null
       }
     } catch {
-      // A config that doesn't parse is reported by its own run
+      // A config that doesn't parse may set it: the run stops until `--prefix`
+      return null
     }
   }
   return undefined
