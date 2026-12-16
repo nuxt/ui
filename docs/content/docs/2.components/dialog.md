@@ -728,7 +728,7 @@ name: 'dialog-command-example'
 ::
 
 ::note
-This example uses `useLazyFetch` with `immediate: false` to only fetch data when the Dialog opens.
+This example uses `useAsyncOptions` and calls `reload()` when the Dialog opens, so it only loads the users once it is used.
 ::
 
 ## Parts
