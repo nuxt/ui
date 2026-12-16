@@ -6,7 +6,9 @@ const items = Array.from({ length: 100 }, (_, i) => ({ value: `item-${i}`, label
 
 const CYCLES = 5
 
-test('Select mount', async ({ bench }) => {
+// Under CodSpeed's simulator this runs well past the 60s timeout Vitest gives
+// benchmark projects, so it is disabled.
+test('Select mount', { timeout: 0 }, async ({ bench }) => {
   await bench(`closed, 100 items x${CYCLES}`, async () => {
     for (let i = 0; i < CYCLES; i++) {
       const wrapper = await mountSuspended(Select, { props: { items, defaultValue: 'item-3' } })
