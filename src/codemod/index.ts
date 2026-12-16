@@ -291,7 +291,10 @@ function nuxtPrefix(config: { filename: string, code: string }, configs: { filen
       if (/^layers\/[^/]+\/nuxt\.config\.[cm]?[jt]s$/.test(relative(dir, filename))) dirs.add(dirname(filename))
     }
   }
-  for (const path of localExtends(config)) dirs.add(join(dir, path))
+  const paths = localExtends(config)
+  // A layer named by a variable may set it
+  if (!paths) return null
+  for (const path of paths) dirs.add(join(dir, path))
   const prefixes: Prefix[] = []
   for (const layerDir of dirs) {
     const layer = configs.find(({ filename }) => dirname(filename) === layerDir && NUXT_CONFIG.test(filename))
@@ -344,8 +347,11 @@ function prefixIn({ filename, code }: { filename: string, code: string }): strin
   return undefined
 }
 
-/** The local paths in the `extends` of `nuxt.config`, `'./base'` or `['./base', { ... }]`: packages and remote sources set their own. */
-function localExtends({ filename, code }: { filename: string, code: string }): string[] {
+/**
+ * The local paths in the `extends` of `nuxt.config`, `'./base'` or `['./base', { ... }]`: packages and remote sources set their own.
+ * `null` when an entry isn't a string literal, so the layer it names can't be read.
+ */
+function localExtends({ filename, code }: { filename: string, code: string }): string[] | null {
   let config: Node | undefined
   try {
     config = exportedConfig(createContext(code, filename, 'U'), 'defineNuxtConfig')
@@ -354,9 +360,10 @@ function localExtends({ filename, code }: { filename: string, code: string }): s
     return []
   }
   const value = config && propertyNode(config, 'extends')?.value
-  const entries = value?.type === 'ArrayExpression' ? value.elements : [value]
-  return entries.map((entry: Node | null) => entry?.type === 'ArrayExpression' ? entry.elements[0] : entry)
-    .filter((entry: Node | null) => entry?.type === 'StringLiteral' && /^\.\.?(?:\/|$)/.test(entry.value))
+  if (!value) return []
+  const entries = (value.type === 'ArrayExpression' ? value.elements : [value]).map((entry: Node | null) => entry?.type === 'ArrayExpression' ? entry.elements[0] : entry)
+  if (entries.some((entry: Node | null) => entry && entry.type !== 'StringLiteral')) return null
+  return entries.filter((entry: Node | null) => entry?.type === 'StringLiteral' && /^\.\.?(?:\/|$)/.test(entry.value))
     .map((entry: Node) => entry.value.replace(/\/+$/, ''))
 }
 

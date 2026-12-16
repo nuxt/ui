@@ -466,6 +466,9 @@ export default defineNuxtConfig({
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const modules = ['@nuxt/ui']\nexport default defineNuxtConfig({ modules })\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/content', ...shared] })\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }])).toBeNull()
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/content'] })\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }])).toBe('V')
+    // A layer named by a variable may set it
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const base = './base'\nexport default defineNuxtConfig({ extends: [base] })\n` }])).toBeNull()
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const base = './base'\nexport default defineNuxtConfig({ extends: [base], ui: { prefix: 'N' } })\n` }])).toBe('N')
     // A computed key after it can set another one
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const key = 'prefix'\nexport default defineNuxtConfig({ ui: { prefix: 'N', [key]: 'Q' } })\n` }])).toBeNull()
     // A local layer whose config isn't read may set it; a package sets its own

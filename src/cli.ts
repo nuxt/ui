@@ -95,15 +95,14 @@ async function run(argv: string[]) {
       consola.error(`${relative(cwd, resolve(filename))}: skipped, ${code.message}`)
     }
   }
-  // With paths, the rest of the app still sets the prefix and the fonts: its configs (the root ones and their layers count) and stylesheets are read, not written
+  // The rest of the app still sets the prefix and the fonts, from outside the paths or ignored by git:
+  // its configs (the root ones and their layers count) and stylesheets are read, not written
   const context: { filename: string, code: string }[] = []
-  if (paths.length) {
-    const taken = new Set(sources.map(source => source.filename))
-    const others = (await glob([`**/{nuxt,vite}.config.{js,ts,mjs,mts,cjs,cts}`, `**/*.{css,scss,sass,less,styl,pcss,postcss}`], { cwd, ignore: IGNORE, absolute: true, dot: true })).filter(filename => !taken.has(filename))
-    for (const filename of others) {
-      const code = await readFile(filename, 'utf8').catch(() => undefined)
-      if (code !== undefined) context.push({ filename, code })
-    }
+  const taken = new Set(sources.map(source => source.filename))
+  const others = (await glob([`**/{nuxt,vite}.config.{js,ts,mjs,mts,cjs,cts}`, `**/*.{css,scss,sass,less,styl,pcss,postcss}`], { cwd, ignore: IGNORE, absolute: true, dot: true })).filter(filename => !taken.has(filename))
+  for (const filename of others) {
+    const code = await readFile(filename, 'utf8').catch(() => undefined)
+    if (code !== undefined) context.push({ filename, code })
   }
   if (values.prefix === undefined && prefixOf([...sources, ...context]) === null) {
     // Reading components as `U` would migrate the wrong ones
@@ -189,8 +188,13 @@ run(process.argv.slice(2)).catch((error) => {
 /** The files git ignores, none outside a repository or without git. */
 function gitIgnored(cwd: string, files: string[]): Set<string> {
   if (!files.length) return new Set()
-  const result = spawnSync('git', ['check-ignore', '--stdin', '-z'], { cwd, input: files.join('\0'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-  // 0: some are ignored, 1: none are, anything else: not a repository or no git
-  if (result.status !== 0) return new Set()
-  return new Set(result.stdout.split('\0').filter(Boolean).map(filename => resolve(cwd, filename)))
+  const inside = spawnSync('git', ['rev-parse', '--is-inside-work-tree'], { cwd, encoding: 'utf8' })
+  if (inside.status !== 0 || inside.stdout.trim() !== 'true') return new Set()
+  // Untracked files and folders the ignore rules match, relative to `cwd`: submodules aren't entered
+  const result = spawnSync('git', ['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory'], { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
+  if (result.status !== 0) throw new Error(`git could not list the files it ignores: ${result.stderr.trim() || `exit code ${result.status}`}. Nothing was changed.`)
+  const entries = result.stdout.split('\0').filter(Boolean)
+  const exact = new Set(entries.filter(entry => !entry.endsWith('/')).map(entry => resolve(cwd, entry)))
+  const folders = entries.filter(entry => entry.endsWith('/')).map(entry => `${resolve(cwd, entry)}/`)
+  return new Set(files.filter(filename => exact.has(filename) || folders.some(folder => filename.startsWith(folder))))
 }
