@@ -57,6 +57,19 @@ describe('Select parts', () => {
     expect(wrapper.find('[data-slot="select-trigger"]').attributes('data-placeholder')).toBeDefined()
   })
 
+  it('gives a kebab-case prop to the clear part, not to its button', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Select, { items }, () => [
+        h(SelectTrigger, { 'aria-label': 'Fruit' }, () => h(SelectValue)),
+        h(SelectClear, { 'keep-mounted': true })
+      ])
+    }))
+
+    const clear = wrapper.find('[data-slot="select-clear"]')
+    expect(clear.exists()).toBe(true)
+    expect(clear.attributes('keep-mounted')).toBeUndefined()
+  })
+
   it('renders one content, the app\'s, with the root given items', async () => {
     const wrapper = await mountSuspended(Composed, { props: { root: { defaultOpen: true } } })
 

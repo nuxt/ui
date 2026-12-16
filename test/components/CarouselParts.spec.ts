@@ -100,6 +100,16 @@ describe('Carousel parts', () => {
     expect(wrapper.find('[data-slot="carousel-item"]').classes()).toContain('basis-1/2')
   })
 
+  it('styles a part from a kebab-case variant, without an attribute', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Carousel, { 'aria-label': 'Photos' }, () => h(CarouselViewport, { 'auto-height': true }, () => h(CarouselContent)))
+    }))
+
+    const viewport = wrapper.find('[data-slot="carousel-viewport"]')
+    expect(viewport.classes()).toContain('h-(--carousel-page-height)')
+    expect(viewport.attributes('auto-height')).toBeUndefined()
+  })
+
   it('exports the parts without a class too', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(unstyled.Root, { 'aria-label': 'Photos' }, () => h(unstyled.Viewport, () => h(unstyled.Content, () => h(unstyled.Item, () => 'One'))))

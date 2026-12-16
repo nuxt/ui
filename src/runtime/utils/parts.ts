@@ -129,13 +129,15 @@ export function usePartClasses(primitives: readonly ThemedPrimitive[], ui: () =>
         if (attribute === 'unstyled') {
           continue
         }
-        if (variants.has(attribute)) {
+        // A template writes `auto-height`, the variant is `autoHeight`
+        const variant = camelize(attribute)
+        if (variants.has(variant)) {
           // An `undefined` variant keeps the component's own
           if (given[attribute] !== undefined) {
             overrides ??= {}
-            overrides[attribute] = given[attribute] === '' ? true : given[attribute]
+            overrides[variant] = given[attribute] === '' ? true : given[attribute]
           }
-          if (!attributes.has(attribute)) {
+          if (!attributes.has(variant)) {
             continue
           }
         }
@@ -422,10 +424,12 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
       const forwarded: Record<string, unknown> = {}
       const overrides: Record<string, unknown> = {}
       for (const attr in attrs) {
-        if (own.includes(attr)) {
+        // A template writes `auto-resize`, the variant is `autoResize`
+        const variant = camelize(attr)
+        if (own.includes(variant)) {
           // A boolean variant set from a value, like a link's `to`, is on when the value is
-          overrides[attr] = attrs[attr] === '' ? true : booleans.has(attr) ? !!attrs[attr] : attrs[attr]
-          if (options.attributes?.includes(attr as X)) {
+          overrides[variant] = attrs[attr] === '' ? true : booleans.has(variant) ? !!attrs[attr] : attrs[attr]
+          if (options.attributes?.includes(variant as X)) {
             forwarded[attr] = attrs[attr]
           }
         } else if (!as || attr !== 'as') {
@@ -558,8 +562,15 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
             const own: Record<string, unknown> = {}
             const rest: Record<string, unknown> = {}
             for (const attr in attrs) {
-              if (attr !== 'class') {
-                (attr in propsOf(component) || listeners.has(attr) ? own : rest)[attr] = attrs[attr]
+              if (attr === 'class') {
+                continue
+              }
+              // A template writes `keep-mounted`, the part's prop is `keepMounted`
+              const prop = camelize(attr)
+              if (prop in propsOf(component)) {
+                own[prop] = attrs[attr]
+              } else {
+                (listeners.has(attr) ? own : rest)[attr] = attrs[attr]
               }
             }
             // Outside its root, bound to a controller, a part keeps the button's look: UI SDK would give it the classes the root places it with
