@@ -188,13 +188,16 @@ run(process.argv.slice(2)).catch((error) => {
 /** The files git ignores, none outside a repository or without git. */
 function gitIgnored(cwd: string, files: string[]): Set<string> {
   if (!files.length) return new Set()
-  const inside = spawnSync('git', ['rev-parse', '--is-inside-work-tree'], { cwd, encoding: 'utf8' })
-  if (inside.status !== 0 || inside.stdout.trim() !== 'true') return new Set()
-  // Untracked files and folders the ignore rules match, relative to `cwd`: submodules aren't entered
-  const result = spawnSync('git', ['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory'], { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
+  // The repository root as a path from `cwd` (`../../`), so sibling paths such as `../shared` are listed too and keep the spelling of `cwd`
+  const inside = spawnSync('git', ['rev-parse', '--is-inside-work-tree', '--show-cdup'], { cwd, encoding: 'utf8' })
+  const [worktree, cdup = ''] = inside.stdout.split('\n')
+  if (inside.status !== 0 || worktree?.trim() !== 'true') return new Set()
+  const root = resolve(cwd, cdup.trim())
+  // Untracked files and folders the ignore rules match, relative to the root: submodules aren't entered
+  const result = spawnSync('git', ['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory'], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
   if (result.status !== 0) throw new Error(`git could not list the files it ignores: ${result.stderr.trim() || `exit code ${result.status}`}. Nothing was changed.`)
   const entries = result.stdout.split('\0').filter(Boolean)
-  const exact = new Set(entries.filter(entry => !entry.endsWith('/')).map(entry => resolve(cwd, entry)))
-  const folders = entries.filter(entry => entry.endsWith('/')).map(entry => `${resolve(cwd, entry)}/`)
+  const exact = new Set(entries.filter(entry => !entry.endsWith('/')).map(entry => resolve(root, entry)))
+  const folders = entries.filter(entry => entry.endsWith('/')).map(entry => `${resolve(root, entry)}/`)
   return new Set(files.filter(filename => exact.has(filename) || folders.some(folder => filename.startsWith(folder))))
 }
