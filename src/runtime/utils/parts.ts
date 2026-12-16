@@ -1,5 +1,5 @@
 import type { Component, ComputedRef, FunctionalComponent, HTMLAttributes, InjectionKey, Slots, VNode } from 'vue'
-import { Fragment, computed, defineComponent, h, inject, isVNode, mergeProps, provide } from 'vue'
+import { Fragment, camelize, computed, defineComponent, h, inject, isVNode, mergeProps, provide, toHandlerKey } from 'vue'
 import { createParts, providePartAttributes } from '@ui-sdk/vue/primitive'
 import type { ComponentThemeConfig, TVTheme, TVThemeCheck } from '../types/tv'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
@@ -349,6 +349,8 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
   const booleans = new Set(variants.filter(([, values]) => Object.keys(values).every(value => value === 'true' || value === 'false')).map(([variant]) => variant))
   const variantProps = Object.fromEntries(variants.map(([variant]) => [variant, { type: booleans.has(variant) ? Boolean : null, default: undefined }]))
   const propsOf = (part: Component) => (part as { props?: object }).props ?? {}
+  // The listeners of a part's events, like `onPressedChange` and `onUpdate:pressed` of a toggle
+  const listenersOf = (part: Component) => new Set(Object.keys((part as { emits?: object }).emits ?? {}).map(event => toHandlerKey(camelize(event))))
 
   const specOf = (part: string): [Component, string] => Array.isArray(parts[part]) ? parts[part] as unknown as [Component, string] : [parts[part] as Component, part]
 
@@ -536,6 +538,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
     const button = options.buttons?.[part]
 
     if (button) {
+      const listeners = listenersOf(component)
       result[part] = defineComponent({
         name: `${pascal(name)}${pascal(part)}`,
         inheritAttrs: false,
@@ -550,13 +553,13 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
               return h(component, hooked ? { ...attrs, unstyled: true } : attrs, slots)
             }
 
-            // A button of ours, bound to the part. It takes every attribute that isn't a prop of the part
-            // as a prop of its own: its `color` is not the theme's
+            // A button of ours, bound to the part. It takes every attribute that isn't a prop or a listener
+            // of the part as a prop of its own: its `color` is not the theme's
             const own: Record<string, unknown> = {}
             const rest: Record<string, unknown> = {}
             for (const attr in attrs) {
               if (attr !== 'class') {
-                (attr in propsOf(component) ? own : rest)[attr] = attrs[attr]
+                (attr in propsOf(component) || listeners.has(attr) ? own : rest)[attr] = attrs[attr]
               }
             }
             // Outside its root, bound to a controller, a part keeps the button's look: UI SDK would give it the classes the root places it with

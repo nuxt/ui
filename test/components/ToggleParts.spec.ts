@@ -1,6 +1,6 @@
-import { describe, it, expect, expectTypeOf } from 'vitest'
+import { describe, it, expect, expectTypeOf, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, ref } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import UToggleGroup from '../../src/runtime/components/ToggleGroup.vue'
 import UToggle from '../../src/runtime/components/Toggle.vue'
@@ -75,6 +75,19 @@ describe('Toggle parts', () => {
 
     await button.trigger('click')
     expect(button.attributes('aria-pressed')).toBe('true')
+  })
+
+  it('passes `v-model:pressed` and `@pressed-change` of a toggle outside a group to UI SDK', async () => {
+    const pressed = ref(false)
+    const onPressedChange = vi.fn()
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Toggle, { 'pressed': pressed.value, 'onUpdate:pressed': (value: boolean) => { pressed.value = value }, onPressedChange, 'label': 'Bold' })
+    }))
+
+    await wrapper.find('button').trigger('click')
+    expect(pressed.value).toBe(true)
+    expect(onPressedChange).toHaveBeenCalledWith(true, expect.anything())
+    expect(wrapper.find('button').attributes('aria-pressed')).toBe('true')
   })
 
   it('takes `ui` and `class` on the root, and a `class` on each part', async () => {
