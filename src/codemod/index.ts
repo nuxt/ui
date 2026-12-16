@@ -4,7 +4,7 @@ import { createContext, declares, isObject, opaqueMembers, reportIn } from './as
 import type { Carry } from './config'
 import type { Placed } from './carry'
 import { place } from './carry'
-import { carryKey, exportedConfig, finishObjects, moduleOptions, opaqueModuleOptions, propertyNode } from './config'
+import { carryKey, exportedConfig, finishObjects, moduleOptions, opaqueModuleOptions, propertyNode, registersModule } from './config'
 import optionalPeerDependencies from './migrations/optional-peer-dependencies'
 import themeShape from './migrations/theme-shape'
 import variantsEngine from './migrations/variants-engine'
@@ -256,15 +256,23 @@ export function prefixOf(files: { filename: string, code: string }[]): string | 
 
 const CONFIG = /(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/
 const NUXT_CONFIG = /(?:^|\/)nuxt\.config\.[cm]?[jt]s$/
-const USES_MODULE = /['"`]@nuxt\/ui(?:\/vite)?['"`]/
 /** The module's own `U`, set by no config. */
 const DEFAULT = Symbol('default')
 type Prefix = string | null | undefined | typeof DEFAULT
 
+/** The config registers the module, so it runs on the default when it sets no prefix. */
+function registers({ filename, code }: { filename: string, code: string }): boolean {
+  try {
+    return registersModule(createContext(code, filename, 'U'))
+  } catch {
+    return false
+  }
+}
+
 /** The prefix a Vite config sets, the default when it uses the plugin without one. */
 function vitePrefix(config: { filename: string, code: string }): Prefix {
   const own = prefixIn(config)
-  return own === undefined && USES_MODULE.test(config.code) ? DEFAULT : own
+  return own === undefined && registers(config) ? DEFAULT : own
 }
 
 /** The prefix a Nuxt config ends up with: its own, else the one of the layers it registers. */
@@ -290,7 +298,7 @@ function nuxtPrefix(config: { filename: string, code: string }, configs: { filen
   }
   const layered = agreed(prefixes, false)
   if (layered !== undefined) return layered
-  return USES_MODULE.test(config.code) ? DEFAULT : undefined
+  return registers(config) ? DEFAULT : undefined
 }
 
 /**
@@ -300,7 +308,8 @@ function nuxtPrefix(config: { filename: string, code: string }, configs: { filen
 function agreed(prefixes: Prefix[], strict: boolean): Prefix {
   if (prefixes.includes(null)) return null
   const set = new Set(prefixes.filter(prefix => typeof prefix === 'string'))
-  if (strict && set.size && prefixes.includes(DEFAULT)) return null
+  // The default is `U`: an explicit `U` agrees with it, another prefix doesn't
+  if (strict && prefixes.includes(DEFAULT) && [...set].some(prefix => prefix !== 'U')) return null
   if (set.size > 1) return null
   if (set.size) return set.values().next().value
   return prefixes.includes(DEFAULT) ? DEFAULT : undefined

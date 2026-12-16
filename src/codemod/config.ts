@@ -115,6 +115,18 @@ export function opaqueModuleOptions(ctx: Context): boolean {
   return pluginCalls(ctx).some(call => call.arguments[0] && !isObject(call.arguments[0]))
 }
 
+/** The config registers the module: `'@nuxt/ui'` in the `modules` of `nuxt.config`, or a call of its Vite plugin. */
+export function registersModule(ctx: Context): boolean {
+  if (pluginCalls(ctx).length) return true
+  if (!NUXT_CONFIG.test(ctx.filename)) return false
+  const modules = properties(exportedConfig(ctx, 'defineNuxtConfig')).find(([key]) => key === 'modules')?.[1]?.value
+  if (modules?.type !== 'ArrayExpression') return false
+  return modules.elements.some((element: Node | null) => {
+    const name = element?.type === 'ArrayExpression' ? element.elements[0] : element
+    return name?.type === 'StringLiteral' && name.value === '@nuxt/ui'
+  })
+}
+
 /** The value of `ui` in `defineNuxtConfig({ ui })`. */
 function nuxtUiOption(ctx: Context): Node | undefined {
   if (!NUXT_CONFIG.test(ctx.filename)) return
