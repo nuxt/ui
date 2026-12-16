@@ -350,7 +350,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
   const variantProps = Object.fromEntries(variants.map(([variant]) => [variant, { type: booleans.has(variant) ? Boolean : null, default: undefined }]))
   const propsOf = (part: Component) => (part as { props?: object }).props ?? {}
   // The listeners of a part's events, like `onPressedChange` and `onUpdate:pressed` of a toggle
-  const listenersOf = (part: Component) => new Set(Object.keys((part as { emits?: object }).emits ?? {}).map(event => toHandlerKey(camelize(event))))
+  const listenersOf = (part: Component) => new Set<string>(Object.keys((part as { emits?: object }).emits ?? {}).map(event => toHandlerKey(camelize(event))))
 
   const specOf = (part: string): [Component, string] => Array.isArray(parts[part]) ? parts[part] as unknown as [Component, string] : [parts[part] as Component, part]
 
