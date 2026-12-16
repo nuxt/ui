@@ -285,12 +285,12 @@ defineExpose({
       <Field
         v-for="item in normalizedItems"
         :key="item.value"
-        v-bind="getItemAttrs(item)"
+        v-bind="getItemAttrs(item, 'data')"
         :disabled="item.disabled || disabled"
         :class="[item.ui?.item, item.class]"
       >
         <div data-slot="checkbox-group-container" :class="checkboxUi.container({ class: [ui.container(), props.ui?.container, item.ui?.container] })">
-          <Checkbox :value="item.value" :disabled="item.disabled || disabled" :class="item.ui?.checkbox">
+          <Checkbox v-bind="getItemAttrs(item, 'aria')" :value="item.value" :disabled="item.disabled || disabled" :class="item.ui?.checkbox">
             <CheckboxIndicator v-if="props.indicator !== 'hidden'" :class="item.ui?.indicator">
               <UIcon :name="item.icon || props.icon || appConfig.ui.icons.check" data-slot="checkbox-group-icon" :class="checkboxUi.icon({ class: [ui.icon(), props.ui?.icon, item.ui?.icon] })" />
             </CheckboxIndicator>

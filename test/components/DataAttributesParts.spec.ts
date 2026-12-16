@@ -173,8 +173,6 @@ describe('item attributes', () => {
     ['UCombobox', UCombobox, { defaultOpen: true, items: [plain] }, [['plain', 'combobox-item']]],
     ['UListbox', UListbox, { items: [plain] }, [['plain', 'listbox-item']]],
     ['UAutocomplete', UAutocomplete, { defaultOpen: true, defaultValue: '', items: [plain, link] }, [['plain', 'autocomplete-item'], ['link', 'autocomplete-item']]],
-    ['URadioGroup', URadioGroup, { items: [plain] }, [['plain', 'field']]],
-    ['UCheckboxGroup', UCheckboxGroup, { items: [plain] }, [['plain', 'field']]],
     ['UAccordion', UAccordion, { items: [plain] }, [['plain', 'accordion-item']]],
     ['UTree', UTree, { items: [plain, link] }, [['plain', 'tree-label'], ['link', 'tree-label']]],
     ['UNavigationMenu', UNavigationMenu, { items: [plain, link, parent] }, [['plain', 'navigation-menu-link'], ['link', 'navigation-menu-link'], ['parent', 'navigation-menu-trigger']]],
@@ -185,6 +183,22 @@ describe('item attributes', () => {
     await mount(() => h(component, props), { body: true })
     expect(slot('')).toEqual(expected)
     expect(find('[data-track="plain"]')?.getAttribute('aria-keyshortcuts')).toBe('P')
+  })
+
+  // A radio or a checkbox is the control of its row: its `aria-*` name and describe it, its `data-*` stay on the row
+  it.each([
+    ['URadioGroup', URadioGroup, 'radio'],
+    ['UCheckboxGroup', UCheckboxGroup, 'checkbox']
+  ])('%s puts data-* on the row and aria-* on the control', async (_, component: any, role) => {
+    await mount(() => h(component, { items: [{ ...plain, 'aria-label': 'Plain option' }] }), { body: true })
+    const row = find('[data-track="plain"]')!
+    expect(row.dataset.slot).toBe('field')
+    expect(row.getAttribute('aria-keyshortcuts')).toBeNull()
+    expect(row.getAttribute('aria-label')).toBeNull()
+    const control = row.querySelector(`[role="${role}"]`)!
+    expect(control.getAttribute('aria-keyshortcuts')).toBe('P')
+    expect(control.getAttribute('aria-label')).toBe('Plain option')
+    expect(control.getAttribute('data-track')).toBeNull()
   })
 
   it('UMenu', async () => {

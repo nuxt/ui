@@ -215,12 +215,13 @@ defineExpose({
       <Field
         v-for="item in normalizedItems"
         :key="item.value"
-        v-bind="getItemAttrs(item)"
+        v-bind="getItemAttrs(item, 'data')"
         :disabled="item.disabled || disabled"
         :class="[item.ui?.item, item.class]"
       >
         <div data-slot="radio-group-container" :class="ui.container({ class: [props.ui?.container, item.ui?.container] })">
           <Radio
+            v-bind="getItemAttrs(item, 'aria')"
             :value="item.value"
             :disabled="item.disabled || disabled"
             :class="item.ui?.radio"
