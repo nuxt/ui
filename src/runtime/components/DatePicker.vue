@@ -235,7 +235,8 @@ function triggerLabel(value: unknown) {
 
 // The month a closed picker opens on, before the controller is connected: the month of the value, else today's
 function firstMonth(): string {
-  const value: string | readonly string[] | null | undefined = props.modelValue ?? props.defaultValue
+  // A bound `null` is a cleared value, not an unbound one
+  const value: string | readonly string[] | null | undefined = props.modelValue !== undefined ? props.modelValue : props.defaultValue
   const date = typeof value === 'string' ? value : value?.[0]
   return (date ?? props.today ?? todayDate(props.timeZone)).slice(0, 7)
 }

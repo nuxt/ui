@@ -116,6 +116,16 @@ describe('Textarea', () => {
       expect(details.reason).toBe('input-change')
     })
 
+    test('shows a bound null model empty, not defaultValue', async () => {
+      const wrapper = mount({
+        components: { UTextarea: Textarea },
+        data: () => ({ value: null }),
+        template: '<UTextarea v-model="value" default-value="ada" />'
+      })
+
+      expect(wrapper.find('textarea').element.value).toBe('')
+    })
+
     test('a form reset returns to defaultValue', async () => {
       const wrapper = mount({
         components: { UTextarea: Textarea },

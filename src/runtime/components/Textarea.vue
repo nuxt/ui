@@ -175,7 +175,8 @@ function toModel(text: string): ApplyModifiers<T, Mod> {
 
 // The text the textarea shows. The model follows it through the modifiers, and it
 // follows the model when the model changes to something else.
-const text = ref(toText(props.modelValue ?? props.defaultValue))
+// A bound `null` is an empty model: only an unbound one starts from `defaultValue`
+const text = ref(toText(props.modelValue !== undefined ? props.modelValue : props.defaultValue))
 
 watch(() => props.modelValue, (value) => {
   if (value !== toModel(text.value)) {

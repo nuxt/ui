@@ -113,6 +113,16 @@ describe('Input', () => {
       expect(details.reason).toBe('input-change')
     })
 
+    test('shows a bound null model empty, not defaultValue', async () => {
+      const wrapper = mount({
+        components: { UInput: Input },
+        data: () => ({ value: null }),
+        template: '<UInput v-model="value" default-value="ada" />'
+      })
+
+      expect(wrapper.find('input').element.value).toBe('')
+    })
+
     test('a form reset returns to defaultValue', async () => {
       const wrapper = mount({
         components: { UInput: Input },
