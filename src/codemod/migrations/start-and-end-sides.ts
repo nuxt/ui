@@ -428,12 +428,20 @@ function resizableSource(bindings: { start: number, end: number, source: Resizab
   return best?.source
 }
 
-/** The name a slot's `ui` prop is bound to: `ui` in `#toggle="{ ui }"`, `classes` in `#toggle="{ ui: classes }"`. */
+/** The name a slot's `ui` prop is bound to: `ui` in `#toggle="{ ui }"` or `{ 'ui': ui }`, `classes` in `#toggle="{ ui: classes }"`. */
 function slotUiName(prop: Node): string | undefined {
   const source = prop.exp?.content
-  if (prop.type !== 7 || prop.name !== 'slot' || typeof source !== 'string') return
-  const match = /[{,]\s*ui\s*(?::\s*([A-Z_$][\w$]*)\s*)?(?=[,}=])/i.exec(source)
-  return match ? match[1] ?? 'ui' : undefined
+  if (prop.type !== 7 || prop.name !== 'slot' || typeof source !== 'string' || !source.trim()) return
+  const fn = parseExpression(`(${source}) => 0`, 0)
+  const pattern = fn?.type === 'ArrowFunctionExpression' ? fn.params[0] : undefined
+  if (pattern?.type !== 'ObjectPattern') return
+  for (const property of pattern.properties) {
+    if (property.type !== 'ObjectProperty' || property.computed) continue
+    const key = property.key.type === 'Identifier' ? property.key.name : property.key.value
+    if (key !== 'ui') continue
+    const value = property.value.type === 'AssignmentPattern' ? property.value.left : property.value
+    return value.type === 'Identifier' ? value.name : undefined
+  }
 }
 
 /** The expressions under a template node. */

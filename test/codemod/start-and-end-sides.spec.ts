@@ -600,6 +600,9 @@ const options = { ui: { header: { left: 'font-bold' } } }
     <template #body="{ ui: classes }">
       <span :class="classes.toggle({ toggleSide: 'left' })" />
     </template>
+    <template #content="{ 'ui': quoted }">
+      <span :class="quoted.toggle({ toggleSide: 'left' })" />
+    </template>
   </UHeader>
   <span :class="ui.toggle({ toggleSide: 'right' })" />
 </template>
@@ -607,6 +610,7 @@ const options = { ui: { header: { left: 'font-bold' } } }
     expect(code).toContain(`ui.toggle({ toggleSide: 'end' })`)
     expect(code).toContain(`classes.toggle({ toggleSide: 'right' })`)
     expect(code).toContain(`classes.toggle({ toggleSide: 'start' })`)
+    expect(code).toContain(`quoted.toggle({ toggleSide: 'start' })`)
     expect(code).toContain(`<span :class="ui.toggle({ toggleSide: 'right' })" />`)
     expect(run(`const ui = { side: (options: { side: string }) => options.side === 'left' }
 const left = ui.side({ side: 'left' })

@@ -282,6 +282,14 @@ export default defineAppConfig({
     expect(code).toContain(`class: { base: ring }`)
     expect(code).toContain(`class: other }`)
     expect(reports.map(report => [report.line, report.section])).toEqual([[6, 'theme-shape'], [7, 'theme-shape']])
+
+    const shadowed = run(`const ring = 'ring'
+function makeUi(ring: { base: string }) {
+  return { ui: { button: { compoundVariants: [{ color: 'neutral', class: ring }] } } }
+}
+export default defineAppConfig(makeUi({ base: 'p-2' }))
+`, 'app.config.ts')
+    expect(shadowed.code).toContain(`class: ring }`)
   })
 
   it('migrates what it moves', () => {

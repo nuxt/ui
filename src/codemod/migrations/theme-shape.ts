@@ -39,9 +39,30 @@ function moveBase(ctx: Context, config: Node, slot: string) {
   record(ctx, SECTION)
 }
 
-/** A `const` of the file that holds a class string: `const ring = '...'`, used as `class: ring`. */
+/** Whether `target` sits in a function or a block of `root`, where a name can be bound again. */
+function inScope(root: Node, target: Node): boolean {
+  let found = false
+  const visit = (node: Node, scoped: boolean) => {
+    if (found || !node || typeof node !== 'object') return
+    if (Array.isArray(node)) return node.forEach(child => visit(child, scoped))
+    if (typeof node.type !== 'string') return
+    if (node === target) {
+      found = scoped
+      return
+    }
+    const inner = scoped || /Function|ObjectMethod|ClassMethod|BlockStatement|CatchClause|For(?:In|Of)?Statement/.test(node.type)
+    for (const key of Object.keys(node)) {
+      if (!['loc', 'start', 'end', 'extra', 'leadingComments', 'trailingComments', 'innerComments'].includes(key)) visit(node[key], inner)
+    }
+  }
+  visit(root, false)
+  return found
+}
+
+/** A top-level `const` of the file that holds a class string: `const ring = '...'`, used as `class: ring` outside any function or block. */
 function constClass(ctx: Context, node: Node): boolean | undefined {
   if (node?.type !== 'Identifier') return
+  if (ctx.scripts.some(script => inScope(script, node))) return false
   for (const script of ctx.scripts) {
     for (const statement of script.body ?? []) {
       const declaration = statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement
