@@ -240,7 +240,7 @@ app.use(ui)
     expect(result['nuxt.config.ts']!.reports.length).toBeGreaterThan(0)
   })
 
-  it('leaves a setting in place when a later spread in app.config may replace `ui`', () => {
+  it('leaves a setting in place when a later spread or `ui` in app.config may replace it', () => {
     const config = `export default defineNuxtConfig({
   ui: {
     theme: {
@@ -249,14 +249,19 @@ app.use(ui)
   }
 })
 `
-    const appConfig = 'export default defineAppConfig({ ui: { button: {} }, ...base })\n'
-    const result = files({
-      'nuxt.config.ts': config,
-      'app/app.config.ts': appConfig
-    })
-    expect(result['app/app.config.ts']!.code).toBe(appConfig)
-    expect(result['nuxt.config.ts']!.code).toBe(config)
-    expect(result['nuxt.config.ts']!.reports.length).toBeGreaterThan(0)
+    for (const appConfig of [
+      'export default defineAppConfig({ ui: { button: {} }, ...base })\n',
+      'export default defineAppConfig({ ui: { button: {} }, get ui() { return base } })\n',
+      'export default defineAppConfig({ ui: { button: {} }, ui: base })\n'
+    ]) {
+      const result = files({
+        'nuxt.config.ts': config,
+        'app/app.config.ts': appConfig
+      })
+      expect(result['app/app.config.ts']!.code).toBe(appConfig)
+      expect(result['nuxt.config.ts']!.code).toBe(config)
+      expect(result['nuxt.config.ts']!.reports.length).toBeGreaterThan(0)
+    }
   })
 
   it('places colors after imports on one line, and skips files that don\'t parse', () => {

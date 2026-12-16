@@ -147,6 +147,9 @@ function intoUi(ctx: Context, object: Node, entries: Carry[]): boolean {
   const ui = objectOption(ctx, object, 'ui')
   // A spread can already give `ui`: a new one would hide it
   if (!propertyNode(object, 'ui') && opaqueMembers(object).length) return false
+  // A second `ui`, a getter or a method one, decides what the app gets instead
+  const named = (object.properties ?? []).filter((member: Node) => !member.computed && (member.key?.name ?? member.key?.value) === 'ui')
+  if (named.length > 1 || named.some((member: Node) => member.type !== 'ObjectProperty')) return false
   // A spread after `ui` can replace it, and what was moved into it with it
   const at = object.properties?.indexOf(propertyNode(object, 'ui')) ?? -1
   if (at >= 0 && opaqueMembers(object).some(member => object.properties.indexOf(member) > at)) return false
