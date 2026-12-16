@@ -19,12 +19,12 @@ const locale = defineLocale<Messages>({
     // implement pairs
   }
 })
+
+provideLocale(locale)
 </script>
 
 <template>
-  <UApp :locale="locale">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
 </template>
 ```
 
@@ -77,7 +77,7 @@ Creates a new locale object with the provided options.
   ::
 ::
 
-**Returns:** A `Locale<M>` object that can be passed to the `locale` prop of the [App](/docs/components/app) component.
+**Returns:** A `Locale<M>` object that can be passed to `provideLocale`.
 
 ## Example
 
@@ -98,7 +98,7 @@ const locale = defineLocale<Messages>({
     modal: {
       close: 'Cerrar'
     },
-    commandPalette: {
+    command: {
       back: 'Atrás',
       close: 'Cerrar',
       noData: 'Sin datos',
@@ -108,12 +108,12 @@ const locale = defineLocale<Messages>({
     // ... other component messages
   }
 })
+
+provideLocale(locale)
 </script>
 
 <template>
-  <UApp :locale="locale">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
 </template>
 ```
 

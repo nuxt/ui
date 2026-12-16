@@ -5,17 +5,18 @@ import type { ComponentConfig, ComponentThemeConfig, TVTheme, VariantProps } fro
 import type { ThemeDefaultVariants } from '../../src/runtime/types/theme'
 import { colorVariant, defineTheme, extendTheme } from '../../src/runtime/utils/theme'
 import buttonTheme from '../../src/runtime/theme/button'
-import selectTheme from '../../src/runtime/theme/select'
+import textareaTheme from '../../src/runtime/theme/textarea'
 import navigationMenuTheme from '../../src/runtime/theme/navigation-menu'
 import stepsTheme from '../../src/runtime/theme/prose/steps'
 import pageCardTheme from '../../src/runtime/theme/page-card'
-import progressGroupTheme from '../../src/runtime/theme/progress-group'
+import meterGroupTheme from '../../src/runtime/theme/meter-group'
 
 // Cast to a permissive local signature: the strongly-typed `tv` is what
 // components rely on, whereas these tests exercise the engine at runtime with
 // inline themes and the `(defaults) => classes` replacer form.
 const tvt = tv as unknown as (theme: any, overrides?: any) => (props?: any) => {
   base: (props?: any) => string
+  root: (props?: any) => string
   label: (props?: any) => string
 }
 
@@ -649,7 +650,7 @@ describe('tv override layers', () => {
 describe('tv square', () => {
   // `square` has to come after what sets the horizontal padding in each theme
   it.each([
-    ['button', buttonTheme, 'base', {}],
+    ['button', buttonTheme, 'root', {}],
     ['navigation-menu, vertical', navigationMenuTheme, 'link', { orientation: 'vertical' }],
     ['navigation-menu, horizontal', navigationMenuTheme, 'link', { orientation: 'horizontal' }]
   ] as const)('reads the vertical padding on %s', (_, theme, slot, props) => {
@@ -805,7 +806,7 @@ describe('tv spec sharing', () => {
 // the base and the extension.
 describe('tv theme sources', () => {
   it('takes a theme source', () => {
-    expect(tv(buttonTheme)({ color: 'error' }).base()).toContain('[--ui-accent:var(--ui-error)]')
+    expect(tv(buttonTheme)({ color: 'error' }).root()).toContain('[--ui-accent:var(--ui-error)]')
     // with the color the tests declare, see `UIColors` above
     expectTypeOf(buttonTheme.defaultVariants.color).toEqualTypeOf<'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error' | 'neutral' | 'brand'>()
 
@@ -814,26 +815,26 @@ describe('tv theme sources', () => {
   })
 
   it('takes an extended theme source', () => {
-    const ui = tv(selectTheme)({ variant: 'soft', position: 'item-aligned' })
+    const ui = tv(textareaTheme)({ variant: 'soft', autoResize: true })
 
-    expect(ui.content()).toContain('origin-(--reka-select-content-transform-origin)')
+    expect(ui.root()).toContain('resize-none')
     expectTypeOf(ui.leadingIcon).toBeFunction()
-    expectTypeOf(selectTheme.defaultVariants.variant).toEqualTypeOf<'outline' | 'soft' | 'subtle' | 'ghost' | 'none'>()
+    expectTypeOf(textareaTheme.defaultVariants.variant).toEqualTypeOf<'outline' | 'soft' | 'subtle' | 'ghost' | 'none'>()
   })
 
   // Like `app.config.ui`
   it('adds an extension\'s classes to the base\'s, a callback replacing them', () => {
     const theme = extendTheme(buttonTheme, {
-      slots: { base: 'shadow-sm', label: () => 'truncate' },
-      variants: { variant: { soft: { base: 'ring' } } },
-      compoundVariants: [{ color: 'neutral', variant: 'solid', class: { base: 'shadow-none' } }],
+      slots: { root: 'shadow-sm', label: () => 'truncate' },
+      variants: { variant: { soft: { root: 'ring' } } },
+      compoundVariants: [{ color: 'neutral', variant: 'solid', class: { root: 'shadow-none' } }],
       defaultVariants: { variant: 'soft' }
     })
 
-    expect(theme.slots.base).toEqual([buttonTheme.slots.base, 'shadow-sm'])
+    expect(theme.slots.root).toEqual([buttonTheme.slots.root, 'shadow-sm'])
     expect(theme.slots.label).toBe('truncate')
-    expect(theme.variants.variant.soft.base).toEqual([buttonTheme.variants.variant.soft.base, 'ring'])
-    expect(theme.compoundVariants).toEqual([{ color: 'neutral', variant: 'solid', class: { base: 'shadow-none' } }])
+    expect(theme.variants.variant.soft.root).toEqual([buttonTheme.variants.variant.soft.root, 'ring'])
+    expect(theme.compoundVariants).toEqual([{ color: 'neutral', variant: 'solid', class: { root: 'shadow-none' } }])
     expect(theme.defaultVariants).toEqual({ ...buttonTheme.defaultVariants, variant: 'soft' })
   })
 
@@ -849,7 +850,7 @@ describe('tv theme sources', () => {
     const theme = extendTheme(buttonTheme, { variants: { variant: { solid: '' } } })
 
     expect(theme.variants.variant.solid).toEqual(buttonTheme.variants.variant.solid)
-    expectTypeOf(theme.variants.variant.solid).toHaveProperty('base')
+    expectTypeOf(theme.variants.variant.solid).toHaveProperty('root')
   })
 
   it('gives a callback an empty string for a slot the base doesn\'t have', () => {
@@ -874,8 +875,8 @@ describe('tv theme sources', () => {
   })
 
   it('matches a numeric variant key by its string form', () => {
-    expect(tv(stepsTheme)({ level: '4' }).base()).toContain('[&>h4]:[counter-increment:step]')
-    expect(tv(stepsTheme)({ level: 4 }).base()).toContain('[&>h4]:[counter-increment:step]')
+    expect(tv(stepsTheme)({ level: '4' }).root()).toContain('[&>h4]:[counter-increment:step]')
+    expect(tv(stepsTheme)({ level: 4 }).root()).toContain('[&>h4]:[counter-increment:step]')
   })
 })
 
@@ -893,14 +894,14 @@ describe('tv added colors', () => {
   it('scopes a color the theme doesn\'t list on the slots `primary` scopes', () => {
     const ui = tvt(buttonTheme)({ color: 'tertiary', variant: 'solid' })
 
-    expect(ui.base()).toBe(tvt(buttonTheme)({ color: 'primary', variant: 'solid' }).base().replace('[--ui-accent:var(--ui-primary)]', '[--ui-accent:var(--ui-tertiary)]'))
+    expect(ui.root()).toBe(tvt(buttonTheme)({ color: 'primary', variant: 'solid' }).root().replace('[--ui-accent:var(--ui-primary)]', '[--ui-accent:var(--ui-tertiary)]'))
     expect(ui.label()).toBe('truncate')
   })
 
   it('keeps the classes a color group puts next to the scope', () => {
-    const ui = tvt(progressGroupTheme)({ color: 'brand-dark' }) as Record<string, () => string>
+    const ui = tvt(meterGroupTheme)({ color: 'brand-dark' }) as Record<string, () => string>
 
-    expect(ui.indicator!()).toContain('[--ui-accent:var(--ui-brand-dark)] bg-accent')
+    expect(ui.meter!()).toContain('[--ui-accent:var(--ui-brand-dark)] bg-accent')
   })
 
   it('scopes the highlight and spotlight colors the same way', () => {
@@ -913,26 +914,26 @@ describe('tv added colors', () => {
   })
 
   it('ignores a value that can\'t name a color, like an unknown value of any other group', () => {
-    const none = tvt(buttonTheme)({ color: 'primary' }).base().replace('[--ui-accent:var(--ui-primary)] ', '')
+    const none = tvt(buttonTheme)({ color: 'primary' }).root().replace('[--ui-accent:var(--ui-primary)] ', '')
 
-    expect(tvt(buttonTheme)({ color: 'x)] bg-red-500 [--a:b' }).base()).toBe(none)
-    expect(tvt(buttonTheme)({ color: 'Tertiary' }).base()).toBe(none)
-    expect(tvt(buttonTheme)({ color: 1 }).base()).toBe(none)
+    expect(tvt(buttonTheme)({ color: 'x)] bg-red-500 [--a:b' }).root()).toBe(none)
+    expect(tvt(buttonTheme)({ color: 'Tertiary' }).root()).toBe(none)
+    expect(tvt(buttonTheme)({ color: 1 }).root()).toBe(none)
   })
 
   it('leaves a value the overrides add to the color group to them', () => {
-    const ui = tvt(buttonTheme, { variants: { color: { tertiary: { base: 'ring-2' } } } })({ color: 'tertiary' })
+    const ui = tvt(buttonTheme, { variants: { color: { tertiary: { root: 'ring-2' } } } })({ color: 'tertiary' })
 
-    expect(ui.base()).toContain('[--ui-accent:var(--ui-tertiary)]')
-    expect(ui.base()).toMatch(/ ring-2$/)
+    expect(ui.root()).toContain('[--ui-accent:var(--ui-tertiary)]')
+    expect(ui.root()).toMatch(/ ring-2$/)
   })
 
   it('takes one as the default color', () => {
-    expect(tvt(buttonTheme, { defaultVariants: { color: 'tertiary' } })().base()).toContain('[--ui-accent:var(--ui-tertiary)]')
+    expect(tvt(buttonTheme, { defaultVariants: { color: 'tertiary' } })().root()).toContain('[--ui-accent:var(--ui-tertiary)]')
   })
 
   it('keeps the scope when unstyled', () => {
-    expect(tvt(buttonTheme, { unstyled: true })({ color: 'tertiary' }).base()).toBe('[--ui-accent:var(--ui-tertiary)]')
+    expect(tvt(buttonTheme, { unstyled: true })({ color: 'tertiary' }).root()).toBe('[--ui-accent:var(--ui-tertiary)]')
   })
 
   it('types the colors an app declares on every color group, and nowhere else', () => {

@@ -32,7 +32,7 @@ const NAMESPACES: [string, string[]][] = [
 ]
 
 // The merger `tv()` resolves slot classes with, so a theme extending another
-// (SelectMenu on Select) reads as the classes that end up on the element
+// (Textarea on Input) reads as the classes that end up on the element
 const { mergeString } = createEngine(tables)
 
 // Tailwind's CSS functions, written like a variable inside an arbitrary value

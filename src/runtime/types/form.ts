@@ -56,7 +56,14 @@ export interface FormErrorWithId extends FormError {
   id?: string
 }
 
-export type FormSubmitEvent<T> = SubmitEvent & { data: T }
+export type FormSubmitEvent<T> = SubmitEvent & {
+  data: T
+  /**
+   * The values of the form controls, read when the form was submitted.
+   * Use it instead of `new FormData(event.target)`, which reads the controls `loadingAuto` has disabled.
+   */
+  formData: globalThis.FormData
+}
 
 export type FormValidationError = {
   errors: FormErrorWithId[]
@@ -72,6 +79,7 @@ export type FormChildAttachEvent<S extends FormSchema> = {
   formId: string | number
   validate: Form<any>['validate']
   clearDirty: () => void
+  reset: () => void
   name?: string
   api: Form<S>
 }
@@ -106,11 +114,7 @@ export interface FormFieldInjectedOptions<T> {
   eagerValidation?: boolean
   validateOnInputDelay?: number
   errorPattern?: RegExp
-  hint?: string
-  description?: string
-  help?: string
-  ariaId: string
-  labelId?: string
+  disabled?: boolean
 }
 
 export interface ValidateReturnSchema<T> {

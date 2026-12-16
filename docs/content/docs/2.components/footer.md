@@ -38,7 +38,7 @@ You can use the `FooterColumns` component to display a list of links inside the 
 
 Use the Footer component in your `app.vue` or in a layout:
 
-```vue [app.vue]{32-67}
+```vue [app.vue]{30-65}
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
@@ -58,54 +58,52 @@ const items: NavigationMenuItem[] = [{
 </script>
 
 <template>
-  <UApp>
-    <UHeader />
+  <UHeader />
 
-    <UMain>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+  <UMain>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UMain>
 
-    <USeparator icon="i-simple-icons-nuxtdotjs" type="dashed" class="h-px" />
+  <USeparator icon="i-simple-icons-nuxtdotjs" type="dashed" class="h-px" />
 
-    <UFooter>
-      <template #start>
-        <p class="text-muted text-sm">
-          Copyright © {{ new Date().getFullYear() }}
-        </p>
-      </template>
+  <UFooter>
+    <template #start>
+      <p class="text-muted text-sm">
+        Copyright © {{ new Date().getFullYear() }}
+      </p>
+    </template>
 
-      <UNavigationMenu :items="items" variant="link" />
+    <UNavigationMenu :items="items" variant="link" />
 
-      <template #end>
-        <UButton
-          icon="i-simple-icons-discord"
-          color="neutral"
-          variant="ghost"
-          to="https://go.nuxt.com/discord"
-          target="_blank"
-          aria-label="Discord"
-        />
-        <UButton
-          icon="i-simple-icons-x"
-          color="neutral"
-          variant="ghost"
-          to="https://go.nuxt.com/x"
-          target="_blank"
-          aria-label="X"
-        />
-        <UButton
-          icon="i-simple-icons-github"
-          color="neutral"
-          variant="ghost"
-          to="https://github.com/nuxt/nuxt"
-          target="_blank"
-          aria-label="GitHub"
-        />
-      </template>
-    </UFooter>
-  </UApp>
+    <template #end>
+      <UButton
+        icon="i-simple-icons-discord"
+        color="neutral"
+        variant="ghost"
+        to="https://go.nuxt.com/discord"
+        target="_blank"
+        aria-label="Discord"
+      />
+      <UButton
+        icon="i-simple-icons-x"
+        color="neutral"
+        variant="ghost"
+        to="https://go.nuxt.com/x"
+        target="_blank"
+        aria-label="X"
+      />
+      <UButton
+        icon="i-simple-icons-github"
+        color="neutral"
+        variant="ghost"
+        to="https://github.com/nuxt/nuxt"
+        target="_blank"
+        aria-label="GitHub"
+      />
+    </template>
+  </UFooter>
 </template>
 ```
 

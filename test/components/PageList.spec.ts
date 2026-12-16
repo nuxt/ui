@@ -24,14 +24,6 @@ describe('PageList', () => {
       }
     })
 
-    expect(await axe(wrapper.element, {
-      rules: {
-        // "Certain ARIA roles must contain particular children (aria-required-children)"
-        //
-        // Fix any of the following:
-        //  Required ARIA child role not present: listitem
-        'aria-required-children': { enabled: false }
-      }
-    })).toHaveNoViolations()
+    expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 })

@@ -25,7 +25,7 @@ export interface PageAsideSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
@@ -46,11 +46,11 @@ const ui = computed(() => tv(theme, overrides.value)())
   <Primitive :as="props.as" data-slot="page-aside" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <div data-slot="page-aside-container" :class="ui.container({ class: props.ui?.container })">
       <div v-if="!!slots.top" data-slot="page-aside-top" :class="ui.top({ class: props.ui?.top })">
-        <div data-slot="page-aside-topHeader" :class="ui.topHeader({ class: props.ui?.topHeader })" />
-        <div data-slot="page-aside-topBody" :class="ui.topBody({ class: props.ui?.topBody })">
+        <div data-slot="page-aside-top-header" :class="ui.topHeader({ class: props.ui?.topHeader })" />
+        <div data-slot="page-aside-top-body" :class="ui.topBody({ class: props.ui?.topBody })">
           <slot name="top" />
         </div>
-        <div data-slot="page-aside-topFooter" :class="ui.topFooter({ class: props.ui?.topFooter })" />
+        <div data-slot="page-aside-top-footer" :class="ui.topFooter({ class: props.ui?.topFooter })" />
       </div>
 
       <slot />

@@ -4,6 +4,7 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 const items: NavigationMenuItem[] = [
   {
     label: 'Guide',
+    value: 'guide',
     icon: 'i-lucide-book-open',
     children: [
       {
@@ -35,6 +36,7 @@ const items: NavigationMenuItem[] = [
   },
   {
     label: 'Composables',
+    value: 'composables',
     icon: 'i-lucide-database',
     children: [
       {
@@ -56,6 +58,7 @@ const items: NavigationMenuItem[] = [
   },
   {
     label: 'Components',
+    value: 'components',
     icon: 'i-lucide-box',
     children: [
       {
@@ -64,7 +67,7 @@ const items: NavigationMenuItem[] = [
         description: 'Use NuxtLink with superpowers.'
       },
       {
-        label: 'Modal',
+        label: 'Dialog',
         icon: 'i-lucide-file-text',
         description: 'Display a modal within your application.'
       },
@@ -92,17 +95,17 @@ const items: NavigationMenuItem[] = [
   }
 ]
 
-const active = ref()
+const active = ref<string | null>(null)
 
 defineShortcuts({
   1: () => {
-    active.value = 'item-0'
+    active.value = 'guide'
   },
   2: () => {
-    active.value = 'item-1'
+    active.value = 'composables'
   },
   3: () => {
-    active.value = 'item-2'
+    active.value = 'components'
   }
 })
 </script>

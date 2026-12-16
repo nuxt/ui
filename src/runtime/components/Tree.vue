@@ -1,43 +1,88 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { ComponentPublicInstance, VNode } from 'vue'
-import type { TreeRootProps, TreeRootEmits, TreeItemSelectEvent, TreeItemToggleEvent } from 'reka-ui'
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { TreeOptions, TreeItemData, TreeItemState, TreeMode, TreeController, TreeValueChangeReason, TreeExpandedChangeReason, TreeCheckedChangeReason, TreeAnnouncement, ListHighlightDetails } from '@ui-sdk/vue/tree'
 import theme from '../theme/tree'
 import type { IconProps } from './Icon.vue'
-import type { DynamicSlots, GetItemKeys } from '../types/utils'
+import type { LinkProps, LinkPropsKeys } from './Link.vue'
+import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Tree = ComponentConfig<typeof theme, AppConfig, 'tree'>
 
-export type TreeItem = {
+export type { TreeActionDetails, TreeValueChangeReason, TreeExpandedChangeReason, TreeCheckedChangeReason, TreeChangeOptions, TreeMode, TreeCheckStrategy, TreeCheckedState, TreeAnnouncement, TreeState, TreeItemState, TreeGroupState } from '@ui-sdk/vue/tree'
+
+/**
+ * An item: UI SDK's `TreeItemData` (`value`, `label`, `children`, `disabled`), with the fields Nuxt UI renders.
+ * With `to` or `href` it is a link.
+ */
+interface TreeItemBase extends Omit<TreeItemData, 'children' | 'href'>, Pick<LinkProps, LinkPropsKeys>, AriaDataAttributes {
   /**
    * @IconifyIcon
    */
   icon?: IconProps['name']
-  label?: string
-  value?: string | number
   /**
+   * The icon displayed at the end of the row. On a branch it replaces the chevron.
    * @IconifyIcon
    */
   trailingIcon?: IconProps['name']
-  defaultExpanded?: boolean
-  disabled?: boolean
+  /** Whether the children stay in the page, hidden, while the item is collapsed. Overrides the tree's. */
+  keepMounted?: boolean
+  /** Whether the children stay findable with `hidden="until-found"` while the item is collapsed. Overrides the tree's. */
+  hiddenUntilFound?: boolean
+  /** The name of a slot to render this item with, and `<slot>-leading`, `<slot>-label`, `<slot>-trailing`. */
   slot?: string
-  children?: TreeItem[]
-  onToggle?: (e: TreeItemToggleEvent<TreeItem>) => void
-  onSelect?: (e: TreeItemSelectEvent<TreeItem>) => void
   class?: any
-  ui?: Partial<Pick<Tree['slots'], 'item' | 'itemWithChildren' | 'link' | 'linkLeadingIcon' | 'linkLabel' | 'linkTrailing' | 'linkTrailingIcon' | 'listWithChildren'>>
-  [key: string]: any
+  ui?: Partial<Pick<Tree['slots'], 'item' | 'label' | 'checkbox' | 'itemIcon' | 'itemText' | 'itemTrailing' | 'itemTrailingIcon' | 'indicator' | 'group'>>
 }
 
-export interface TreeProps<T extends TreeItem[] = TreeItem[], M extends boolean = false> extends Pick<TreeRootProps<T>, 'expanded' | 'defaultExpanded' | 'selectionBehavior' | 'propagateSelect' | 'disabled' | 'bubbleSelect' | 'loop'> {
+/**
+ * An item with the custom fields `TMeta` adds, like `TreeItem<{ size: number }>`. They reach the item slots typed.
+ * `children` makes it a branch, and an empty array a branch whose children load with `loadChildren`.
+ */
+export type TreeItem<TMeta extends object = {}> = TreeItemBase & TMeta & {
+  children?: TreeItem<TMeta>[]
+}
+
+/** The selected value: one item's `value` or `null`, or a list with `mode: 'multiple'`. */
+export type TreeModelValue<M extends TreeMode = 'single'> = M extends 'multiple' ? string[] : string | null
+
+export interface TreeProps<T extends TreeItem = TreeItem, M extends TreeMode = 'single'> extends Omit<TreeOptions, 'items' | 'mode' | 'value' | 'defaultValue' | 'onValueChange' | 'onExpandedChange' | 'onCheckedChange' | 'onHighlight' | 'controller'> {
+  /** The items, each a `value` unique in the tree and a `label`, and `children` for a branch. */
+  items?: T[]
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'ul'
+   * How many items can be selected: one, several, or none, like a tree of links.
+   * @defaultValue 'single'
    */
-  as?: any | { root?: any, link?: any }
+  mode?: M
+  /** The selected value. Can be bound with `v-model`. `null` selects nothing, and with `mode: 'multiple'` it's a list. */
+  modelValue?: TreeModelValue<M>
+  /** The value selected at first, when uncontrolled. */
+  defaultValue?: TreeModelValue<M>
+  /** Drives the tree from anywhere: expand, collapse, select, check, reveal and focus. Create one with `createTreeController()`. */
+  controller?: TreeController
+  /**
+   * Render the items nested, each branch's children in its group, or as a flat list indented by their level.
+   * @defaultValue true
+   */
+  nested?: boolean
+  /**
+   * Render only the rows in view, for large trees. The rows are flat and share one height.
+   * @defaultValue false
+   */
+  virtualize?: boolean | {
+    /**
+     * Number of rows rendered past each edge.
+     * @defaultValue 4
+     */
+    overscan?: number
+    /**
+     * Height of each row, in pixels. Defaults to the row height of the `size`.
+     */
+    rowSize?: number
+  }
   /**
    * @defaultValue 'primary'
    */
@@ -46,361 +91,333 @@ export interface TreeProps<T extends TreeItem[] = TreeItem[], M extends boolean 
    * @defaultValue 'md'
    */
   size?: Tree['variants']['size']
-  /** This function is passed each item and should return a unique key for it. */
-  getKey?: (val: T[number]) => string
   /**
-   * The key used to identify the item.
-   * @defaultValue 'value'
-   */
-  valueKey?: GetItemKeys<T>
-  /**
-   * The key used to get the label from the item.
-   * @defaultValue 'label'
-   */
-  labelKey?: GetItemKeys<T>
-  /**
-   * The icon displayed on the right side of a parent node.
+   * The icon displayed on the right side of a branch.
    * @defaultValue appConfig.ui.icons.chevronDown
    * @IconifyIcon
    */
   trailingIcon?: IconProps['name']
   /**
-   * The icon displayed when a parent node is expanded.
+   * The icon displayed when a branch is expanded.
    * @defaultValue appConfig.ui.icons.folderOpen
    * @IconifyIcon
    */
   expandedIcon?: IconProps['name']
   /**
-   * The icon displayed when a parent node is collapsed.
+   * The icon displayed when a branch is collapsed.
    * @defaultValue appConfig.ui.icons.folder
    * @IconifyIcon
    */
   collapsedIcon?: IconProps['name']
-  items?: T
-  /** The controlled value of the Tree. Can be bind as `v-model`. */
-  modelValue?: M extends true ? T[number][] : T[number]
-  /** The value of the Tree when initially rendered. Use when you do not need to control the state of the Tree. */
-  defaultValue?: M extends true ? T[number][] : T[number]
-  /** Whether multiple options can be selected or not. */
-  multiple?: M & boolean
   /**
-   * Use nested DOM structure (children inside parents) vs flattened structure (all items at same level).
-   * When `virtualize` is enabled, this is automatically set to `false`.
-   * @defaultValue true
+   * The icon displayed while an item's action runs or a branch's children load.
+   * @defaultValue appConfig.ui.icons.loading
+   * @IconifyIcon
    */
-  nested?: boolean
+  loadingIcon?: IconProps['name']
   /**
-   * Enable virtualization for large lists.
-   * Note: when enabled, the tree structure is flattened like if `nested` was set to `false`.
-   * @defaultValue false
+   * The icon displayed when a checkbox is checked.
+   * @defaultValue appConfig.ui.icons.check
+   * @IconifyIcon
    */
-  virtualize?: boolean | {
-    /**
-     * Number of items rendered outside the visible area
-     * @defaultValue 12
-     */
-    overscan?: number
-    /**
-     * Estimated size (in px) of each item, or a function that returns the size for a given index
-     * @defaultValue 32
-     */
-    estimateSize?: number | ((index: number) => number)
-  }
-  onSelect?: (e: TreeItemSelectEvent<T[number]>, item: T[number]) => void
-  onToggle?: (e: TreeItemToggleEvent<T[number]>, item: T[number]) => void
+  checkedIcon?: IconProps['name']
+  /**
+   * The icon displayed when a checkbox is partly checked.
+   * @defaultValue appConfig.ui.icons.minus
+   * @IconifyIcon
+   */
+  indeterminateIcon?: IconProps['name']
   class?: any
   ui?: Tree['slots']
 }
 
-export type TreeEmits<T extends TreeItem[] = TreeItem[], M extends boolean = false> = TreeRootEmits<T[number], M>
+export interface TreeEmits<M extends TreeMode = 'single'> {
+  'update:modelValue': [value: TreeModelValue<M>]
+  'update:expanded': [expanded: string[]]
+  'update:checked': [checked: string[]]
+  /** Runs before `update:modelValue`. `details.reason` says why, and `details.cancel()` stops it. */
+  'valueChange': [value: TreeModelValue<M>, details: ChangeDetails<TreeValueChangeReason>]
+  /** Runs before `update:expanded`. `details.reason` says why, and `details.cancel()` stops it. */
+  'expandedChange': [expanded: string[], details: ChangeDetails<TreeExpandedChangeReason>]
+  /** Runs before `update:checked`. `details.reason` says why, and `details.cancel()` stops it. */
+  'checkedChange': [checked: string[], details: ChangeDetails<TreeCheckedChangeReason>]
+  /** Runs when the keyboard moves focus to an item, with its row among the items that show. */
+  'highlight': [value: string, details: ListHighlightDetails]
+}
 
-type SlotProps<T extends TreeItem> = (props: {
-  item: T
-  index: number
-  level: number
-  expanded: boolean
-  selected: boolean
-  indeterminate: boolean | undefined
-  handleSelect: () => void
-  handleToggle: () => void
-  ui: Tree['ui']
-}) => VNode[]
+type ItemSlotProps<T> = { item: T, index: number } & TreeItemState
 
-export type TreeSlots<
-  T extends TreeItem[] = TreeItem[]
-> = {
-  'item-wrapper'?: SlotProps<T[number]>
-  'item'?: SlotProps<T[number]>
-  'item-leading'?: SlotProps<T[number]>
-  'item-label'?: SlotProps<T[number]>
-  'item-trailing'?: SlotProps<T[number]>
-} & DynamicSlots<T[number], undefined, {
-  index: number
-  level: number
-  expanded: boolean
-  ui: Tree['ui']
-  selected: boolean
-  indeterminate: boolean | undefined
-  handleSelect: () => void
-  handleToggle: () => void
-}>
+export type TreeSlots<T extends TreeItem = TreeItem> = {
+  'item'?(props: ItemSlotProps<T> & { ui: Tree['ui'] }): VNode[]
+  'item-leading'?(props: ItemSlotProps<T> & { ui: Tree['ui'] }): VNode[]
+  'item-label'?(props: ItemSlotProps<T>): VNode[]
+  'item-trailing'?(props: ItemSlotProps<T> & { ui: Tree['ui'] }): VNode[]
+}
+& DynamicSlots<T, 'label', Omit<ItemSlotProps<T>, 'item'>>
+& DynamicSlots<T, 'leading' | 'trailing', Omit<ItemSlotProps<T>, 'item'> & { ui: Tree['ui'] }>
 
 </script>
 
-<script setup lang="ts" generic="T extends TreeItem[], M extends boolean = false">
-import { computed, toRef, useTemplateRef } from 'vue'
-import { TreeRoot, TreeItem, TreeVirtualizer } from 'reka-ui'
-import { useForwardProps } from '../composables/useForwardProps'
+<script setup lang="ts" generic="T extends TreeItem, M extends TreeMode = 'single'">
+import { computed, mergeProps, onMounted, ref, useTemplateRef } from 'vue'
+import { Tree as TreeRoot, TreeItem as TreeItemPart, TreeItemLabel, TreeItemIndicator, TreeItemCheckbox, TreeGroup, createTreeController, treeFromPaths, visibleTreeRows } from '@ui-sdk/vue/tree'
 import { createReusableTemplate } from '@vueuse/core'
-import { defu } from 'defu'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { get, resolveAs } from '../utils'
+import { useForwardProps } from '../composables/useForwardProps'
+import { useLocale } from '../composables/useLocale'
+import { pickLinkProps } from '../utils/link'
+import { getItemAttrs } from '../utils/attributes'
 import { getEstimateSize } from '../utils/virtualizer'
+import { useVirtualScroll } from '../composables/useVirtualScroll'
 import { tv } from '../utils/tv'
+import { useTreeParts } from '../parts/tree'
+import ULink from './Link.vue'
+import ULinkBase from './LinkBase.vue'
 import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<TreeProps<T, M>>(), {
-  valueKey: 'value',
-  labelKey: 'label',
-  nested: true,
-  virtualize: false
+  nested: true
 })
-const emits = defineEmits<TreeEmits<T, M>>()
+const emits = defineEmits<TreeEmits<M>>()
 const slots = defineSlots<TreeSlots<T>>()
 
 const props = useComponentProps<TreeProps<T, M>>('tree', _props, theme)
 
+const { t } = useLocale()
 const appConfig = useThemeConfig() as Tree['AppConfig']
 const overrides = useComponentOverrides((ui: Tree['AppConfig']['ui']) => ui.tree)
 
-const rootProps = useForwardProps(props, ['items', 'multiple', 'expanded', 'disabled', 'propagateSelect', 'bubbleSelect', 'loop'], emits)
+const rootProps = useForwardProps(props, ['mode', 'defaultValue', 'activation', 'expanded', 'defaultExpanded', 'expandOnPress', 'checkable', 'checked', 'defaultChecked', 'checkStrategy', 'onAction', 'loadChildren', 'current', 'disabled', 'focusableWhenDisabled', 'keepMounted', 'hiddenUntilFound', 'debug'])
 
-// eslint-disable-next-line vue/no-dupe-keys
-const as = computed(() => resolveAs(props.as, { root: 'ul', link: 'button' }))
+// The caller's controller or our own, exposed to drive the tree from a template ref. Read through a computed,
+// like Command's, so a controller passed later or swapped takes over
+const ownController = createTreeController()
+const treeController = computed(() => props.controller ?? ownController)
 
-// eslint-disable-next-line vue/no-dupe-keys
-const nested = computed(() => props.virtualize ? false : props.nested)
+// `paths` gives the items too: the tree renders them as it renders `items`.
+// UI SDK types them `TreeItemData`, whose `href` is a string, where ours takes the `to` and `href` of a link
+const treeItems = computed(() => (props.items ?? (props.paths ? treeFromPaths(props.paths) : [])) as T[])
 
-const flattenedPaddingFormula = computed(() => {
-  // The indent of each level is the `ms-*` of `listWithChildren` (the row padding and half its icon) + `ps-1.5`
-  const perLevel = '(var(--ui-control-px) + var(--ui-control-icon-size) / 2 + var(--spacing) * 1.5)'
-  // `--ui-control-px` is the padding of the row at its size
-  return (level: number) => `calc(var(--ui-control-px) + ${perLevel} * ${level - 1})`
-})
-
-const virtualizerProps = toRef(() => {
-  if (!props.virtualize) return false
-
-  return defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
-    estimateSize: getEstimateSize(props.items || [], props.size || 'md')
-  })
-})
-
-const [DefineTreeTemplate, ReuseTreeTemplate] = createReusableTemplate<{ items?: TreeItem[], level: number }, TreeSlots<T>>()
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: TreeItem, index: number, level: number }, TreeSlots<T>>({
-  props: {
-    item: {
-      type: Object,
-      required: true
-    },
-    index: {
-      type: Number,
-      required: true
-    },
-    level: {
-      type: Number,
-      required: true
-    }
+// Virtualized, the way UI SDK's docs window a tree: every item stays in `items`, only the rows in view render,
+// each placed from its row index, and `@highlight` scrolls the tree to the row
+const virtual = computed(() => {
+  if (!props.virtualize) {
+    return
+  }
+  const options = typeof props.virtualize === 'object' ? props.virtualize : {}
+  return {
+    overscan: options.overscan ?? 4,
+    row: options.rowSize ?? getEstimateSize([], props.size ?? 'md')(0)
   }
 })
+
+// eslint-disable-next-line vue/no-dupe-keys
+const nested = computed(() => !virtual.value && props.nested)
+
+// Flat, the rows are the items of the expanded branches. UI SDK holds the expanded branches while the tree is
+// uncontrolled, so they are mirrored here from `update:expanded`, and once mounted, with the ancestors of `current`.
+const uncontrolledExpanded = ref<string[]>(props.defaultExpanded ?? [])
+
+const expanded = computed(() => props.expanded ?? uncontrolledExpanded.value)
+const rows = computed(() => nested.value ? [] : visibleTreeRows(treeItems.value as unknown as TreeItemData[], expanded.value) as unknown as { item: T, level: number, index: number }[])
+
+onMounted(() => {
+  if (!nested.value) {
+    uncontrolledExpanded.value = treeController.value.getExpanded()
+  }
+})
+
+function onExpanded(value: string[]) {
+  uncontrolledExpanded.value = value
+  emits('update:expanded', value)
+}
+
+const focused = ref<string>()
+
+function visibleRows() {
+  const { overscan, row } = virtual.value!
+  // Before the tree is measured, like on the server, render a screen of rows
+  const height = scroll.value.height || row * 10
+  const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
+  const end = Math.min(rows.value.length, Math.ceil((scroll.value.top + height) / row) + overscan)
+  const visible = rows.value.slice(start, end)
+  // Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
+  const focusedRow = focused.value === undefined ? undefined : rows.value.find(row => row.item.value === focused.value)
+  if (focusedRow && (focusedRow.index < start || focusedRow.index >= end)) {
+    visible.push(focusedRow)
+  }
+  return visible
+}
+
+const rootRef = useTemplateRef('rootRef')
+// The rows in view, measured once the list renders and when it resizes
+const { scroll, onScroll } = useVirtualScroll(() => virtual.value ? rootRef.value?.$el as HTMLElement | undefined : undefined)
+
+function onHighlight(value: string, details: ListHighlightDetails) {
+  emits('highlight', value, details)
+
+  const el = rootRef.value?.$el as HTMLElement | undefined
+  if (!virtual.value || !el || details.index < 0) {
+    return
+  }
+  const { row } = virtual.value
+  const top = details.index * row
+  if (top < el.scrollTop) {
+    el.scrollTop = top
+  } else if (top + row > el.scrollTop + el.clientHeight) {
+    el.scrollTop = top + row - el.clientHeight
+  }
+}
+
+// What screen readers hear when a branch expands, collapses, starts loading or fails to load, from the locale
+function announce(change: TreeAnnouncement) {
+  if (props.announcement) {
+    return props.announcement(change)
+  }
+  return t(`tree.${change.type === 'load-failed' ? 'loadFailed' : change.type}`, { label: change.label })
+}
+
+// The state of a part reads its fields lazily, so `v-bind` would spread nothing: the slots get them copied
+function stateProps(state: TreeItemState): TreeItemState {
+  const { expanded, selected, checked, disabled, branch, level, current, loading, failed, pending } = state
+  return { expanded, selected, checked, disabled, branch, level, current, loading, failed, pending }
+}
+
+// The slot of a row, or of one of its parts: the `slot` of the item names it, `item` otherwise
+function slotName(item: { slot?: string }): 'item'
+function slotName(item: { slot?: string }, part: 'leading' | 'trailing'): 'item-leading'
+function slotName(item: { slot?: string }, part: 'label'): 'item-label'
+function slotName(item: { slot?: string }, part?: string) {
+  return [item.slot || 'item', part].filter(Boolean).join('-')
+}
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   color: props.color,
   size: props.size,
-  virtualize: !!props.virtualize
+  nested: nested.value,
+  virtualize: !!virtual.value
 }))
 
-const rootRef = useTemplateRef<ComponentPublicInstance>('rootRef')
+// The parts take the classes of their theme slot from here
+useTreeParts(ui, () => props.ui)
 
-function getItemLabel<Item extends T[number]>(item: Item): string {
-  return get(item, props.labelKey as string)
-}
-
-function getItemValueKey<Item extends T[number]>(item: Item): string | undefined {
-  const value = get(item, props.valueKey as string)
-
-  if (typeof value === 'string' || typeof value === 'number') {
-    return String(value)
+// `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
+const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ item: any, index: number, state: TreeItemState }>({
+  props: {
+    item: { type: Object, required: true },
+    index: { type: Number, required: true },
+    state: { type: Object, required: true }
   }
-}
-
-function getItemKey<Item extends T[number]>(item: Item): string {
-  return props.getKey?.(item) ?? getItemValueKey(item) ?? getItemLabel(item)
-}
-
-function getDefaultOpenedItems(item: T[number]): string[] {
-  const currentItem = item.defaultExpanded ? getItemKey(item) : null
-  const childItems = item.children?.flatMap((child: T[number]) => getDefaultOpenedItems(child)) ?? []
-
-  return [currentItem, ...childItems].filter(key => key !== null && key !== undefined) as string[]
-}
-
-const defaultExpanded = computed(() => props.defaultExpanded ?? props.items?.flatMap(item => getDefaultOpenedItems(item)))
+})
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, top?: number }>({
+  props: {
+    item: { type: Object, required: true },
+    index: { type: Number, required: true },
+    top: { type: Number, required: false }
+  }
+})
 
 defineExpose({
-  get $el() {
-    return rootRef.value?.$el as HTMLElement
-  }
+  /** The controller of the tree: `expand(value)`, `collapse(value)`, `expandAll()`, `setValue(value)`, `reveal(value)`, `focus()`... */
+  controller: treeController
 })
 </script>
 
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineItemTemplate v-slot="{ item, index, level }">
-    <li
-      role="presentation"
-      :data-slot="!!nested && level > 1 ? 'tree-itemWithChildren' : 'tree-item'"
-      :class="!!nested && level > 1 ? ui.itemWithChildren({ class: [props.ui?.itemWithChildren, item.ui?.itemWithChildren] }) : ui.item({ class: [props.ui?.item, item.ui?.item] })"
-    >
-      <TreeItem
-        v-slot="{ isExpanded, isSelected, isIndeterminate, handleSelect, handleToggle }"
-        :level="level"
-        :value="item"
-        :disabled="item.disabled"
-        as-child
-        @toggle="(item.onToggle ?? props.onToggle)?.($event, item)"
-        @select="(item.onSelect ?? props.onSelect)?.($event, item)"
-      >
-        <slot
-          :name="((item.slot ? `${item.slot}-wrapper` : 'item-wrapper') as keyof TreeSlots<T>)"
-          v-bind="{ index, level, expanded: isExpanded, selected: isSelected, indeterminate: isIndeterminate, handleSelect, handleToggle, ui }"
-          :item="(item as Extract<T[number], { slot: string; }>)"
-        >
-          <component
-            :is="as.link"
-            :type="as.link === 'button' ? 'button' : undefined"
-            :disabled="item.disabled || props.disabled"
-            data-slot="tree-link"
-            :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], selected: isSelected, disabled: item.disabled || props.disabled })"
-            :style="!nested && level > 1 ? { paddingInlineStart: flattenedPaddingFormula(level) } : undefined"
-          >
-            <slot
-              :name="((item.slot || 'item') as keyof TreeSlots<T>)"
-              v-bind="{ index, level, expanded: isExpanded, selected: isSelected, indeterminate: isIndeterminate, handleSelect, handleToggle, ui }"
-              :item="(item as Extract<T[number], { slot: string; }>)"
-            >
-              <slot
-                :name="((item.slot ? `${item.slot}-leading`: 'item-leading') as keyof TreeSlots<T>)"
-                v-bind="{ index, level, expanded: isExpanded, selected: isSelected, indeterminate: isIndeterminate, handleSelect, handleToggle, ui }"
-                :item="(item as Extract<T[number], { slot: string; }>)"
-              >
-                <UIcon
-                  v-if="item.icon"
-                  :name="item.icon"
-                  data-slot="tree-linkLeadingIcon"
-                  :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, item.ui?.linkLeadingIcon] })"
-                />
-                <UIcon
-                  v-else-if="item.children?.length"
-                  :name="isExpanded ? (props.expandedIcon ?? appConfig.ui.icons.folderOpen) : (props.collapsedIcon ?? appConfig.ui.icons.folder)"
-                  data-slot="tree-linkLeadingIcon"
-                  :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, item.ui?.linkLeadingIcon] })"
-                />
-              </slot>
+  <DefineRowTemplate v-slot="{ item, index, state }">
+    <slot :name="slotName(item)" :item="item" :index="index" v-bind="state" :ui="ui">
+      <TreeItemCheckbox v-if="props.checkable" :class="item.ui?.checkbox">
+        <UIcon v-if="state.checked" :name="state.checked === 'indeterminate' ? (props.indeterminateIcon || appConfig.ui.icons.minus) : (props.checkedIcon || appConfig.ui.icons.check)" />
+      </TreeItemCheckbox>
 
-              <span
-                v-if="getItemLabel(item) || !!slots[(item.slot ? `${item.slot}-label`: 'item-label') as keyof TreeSlots<T>]"
-                data-slot="tree-linkLabel"
-                :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })"
-              >
-                <slot
-                  :name="((item.slot ? `${item.slot}-label`: 'item-label') as keyof TreeSlots<T>)"
-                  v-bind="{ index, level, expanded: isExpanded, selected: isSelected, indeterminate: isIndeterminate, handleSelect, handleToggle, ui }"
-                  :item="(item as Extract<T[number], { slot: string; }>)"
-                >
-                  {{ getItemLabel(item) }}
-                </slot>
-              </span>
+      <slot :name="slotName(item, 'leading')" :item="item" :index="index" v-bind="state" :ui="ui">
+        <UIcon v-if="state.pending" :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="tree-item-icon" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon], loading: true })" />
+        <UIcon v-else-if="item.icon" :name="item.icon" data-slot="tree-item-icon" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })" />
+        <UIcon v-else-if="state.branch" :name="state.expanded ? (props.expandedIcon || appConfig.ui.icons.folderOpen) : (props.collapsedIcon || appConfig.ui.icons.folder)" data-slot="tree-item-icon" :class="ui.itemIcon({ class: [props.ui?.itemIcon, item.ui?.itemIcon] })" />
+      </slot>
 
-              <span
-                v-if="item.trailingIcon || item.children?.length || !!slots[(item.slot ? `${item.slot}-trailing`: 'item-trailing') as keyof TreeSlots<T>]"
-                data-slot="tree-linkTrailing"
-                :class="ui.linkTrailing({ class: [props.ui?.linkTrailing, item.ui?.linkTrailing] })"
-              >
-                <slot
-                  :name="((item.slot ? `${item.slot}-trailing`: 'item-trailing') as keyof TreeSlots<T>)"
-                  v-bind="{ index, level, expanded: isExpanded, selected: isSelected, indeterminate: isIndeterminate, handleSelect, handleToggle, ui }"
-                  :item="(item as Extract<T[number], { slot: string; }>)"
-                >
-                  <UIcon
-                    v-if="item.trailingIcon"
-                    :name="item.trailingIcon"
-                    data-slot="tree-linkTrailingIcon"
-                    :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon] })"
-                  />
-                  <UIcon
-                    v-else-if="item.children?.length"
-                    :name="props.trailingIcon ?? appConfig.ui.icons.chevronDown"
-                    data-slot="tree-linkTrailingIcon"
-                    :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon] })"
-                  />
-                </slot>
-              </span>
-            </slot>
-          </component>
+      <span v-if="item.label || !!slots[slotName(item, 'label')]" data-slot="tree-item-text" :class="ui.itemText({ class: [props.ui?.itemText, item.ui?.itemText] })">
+        <slot :name="slotName(item, 'label')" :item="item" :index="index" v-bind="state">
+          {{ item.label }}
         </slot>
+      </span>
 
-        <ul
-          v-if="nested && item.children?.length && isExpanded"
-          role="group"
-          data-slot="tree-listWithChildren"
-          :class="ui.listWithChildren({ class: [props.ui?.listWithChildren, item.ui?.listWithChildren] })"
-        >
-          <ReuseTreeTemplate :items="item.children" :level="level + 1" />
-        </ul>
-      </TreeItem>
-    </li>
+      <span v-if="state.branch || item.trailingIcon || !!slots[slotName(item, 'trailing')]" data-slot="tree-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
+        <slot :name="slotName(item, 'trailing')" :item="item" :index="index" v-bind="state" :ui="ui">
+          <TreeItemIndicator v-if="state.branch" :loading="state.loading" :class="item.ui?.indicator">
+            <UIcon :name="state.loading ? (props.loadingIcon || appConfig.ui.icons.loading) : state.failed ? appConfig.ui.icons.reload : (item.trailingIcon || props.trailingIcon || appConfig.ui.icons.chevronDown)" />
+          </TreeItemIndicator>
+          <UIcon v-else-if="item.trailingIcon" :name="item.trailingIcon" data-slot="tree-item-trailing-icon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })" />
+        </slot>
+      </span>
+    </slot>
+  </DefineRowTemplate>
+
+  <DefineItemTemplate v-slot="{ item, index, top }">
+    <TreeItemPart
+      v-slot="{ state }"
+      :value="item.value"
+      :label="item.label"
+      :disabled="item.disabled"
+      :branch="item.children !== undefined"
+      :style="top !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${top}px`, height: `${virtual.row}px` } : undefined"
+      :class="item.ui?.item"
+      @focusin="virtual && (focused = item.value)"
+    >
+      <ULink v-if="item.to || item.href" v-slot="linkProps" v-bind="pickLinkProps(item)" custom>
+        <TreeItemLabel v-bind="getItemAttrs(item)" :class="[item.ui?.label, item.class]">
+          <template #render="{ props: partProps, children }">
+            <ULinkBase v-bind="mergeProps(partProps, linkProps)" :disabled="item.disabled">
+              <component :is="children" />
+            </ULinkBase>
+          </template>
+
+          <ReuseRowTemplate :item="item" :index="index" :state="stateProps(state)" />
+        </TreeItemLabel>
+      </ULink>
+
+      <TreeItemLabel v-else v-bind="getItemAttrs(item)" :class="[item.ui?.label, item.class]">
+        <ReuseRowTemplate :item="item" :index="index" :state="stateProps(state)" />
+      </TreeItemLabel>
+
+      <TreeGroup v-if="nested && item.children" :keep-mounted="item.keepMounted" :hidden-until-found="item.hiddenUntilFound" :class="item.ui?.group">
+        <ReuseItemTemplate v-for="(child, childIndex) in (item.children as T[])" :key="child.value" :item="child" :index="childIndex" />
+      </TreeGroup>
+    </TreeItemPart>
   </DefineItemTemplate>
-
-  <DefineTreeTemplate v-slot="{ items, level }">
-    <ReuseItemTemplate v-for="(item, index) in items" :key="`${level}-${index}`" :item="item" :index="index" :level="level" />
-  </DefineTreeTemplate>
 
   <TreeRoot
     ref="rootRef"
-    v-slot="{ flattenItems }"
-    data-slot="tree"
-    v-bind="{ ...rootProps, ...$attrs }"
-    :as="as.root"
-    :model-value="props.modelValue"
-    :default-value="props.defaultValue"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
-    :get-key="getItemKey"
-    :default-expanded="defaultExpanded"
-    :selection-behavior="props.selectionBehavior"
+    v-bind="{ ...$attrs, ...rootProps }"
+    :items="(treeItems as unknown as TreeItemData[])"
+    :value="props.modelValue"
+    :controller="treeController"
+    :pending-announcement="props.pendingAnnouncement ?? t('tree.pending')"
+    :announcement="announce"
+    :class="props.class"
+    @update:model-value="emits('update:modelValue', $event as TreeModelValue<M>)"
+    @value-change="(value, details) => emits('valueChange', value as TreeModelValue<M>, details)"
+    @update:expanded="onExpanded"
+    @expanded-change="(value, details) => emits('expandedChange', value, details)"
+    @update:checked="emits('update:checked', $event)"
+    @checked-change="(value, details) => emits('checkedChange', value, details)"
+    @highlight="onHighlight"
+    @scroll="virtual && onScroll($event)"
   >
-    <TreeVirtualizer
-      v-if="!!props.virtualize"
-      v-slot="{ item, virtualItem }"
-      :text-content="item => getItemLabel(item.value)"
-      v-bind="virtualizerProps"
-    >
-      <ReuseItemTemplate :item="item.value" :index="virtualItem.index" :level="item.level" />
-    </TreeVirtualizer>
+    <div v-if="virtual" :style="{ position: 'relative', height: `${rows.length * virtual.row}px` }">
+      <ReuseItemTemplate v-for="{ item, index } in visibleRows()" :key="item.value" :item="item" :index="index" :top="index * virtual.row" />
+    </div>
 
     <template v-else-if="!nested">
-      <ReuseItemTemplate
-        v-for="(item, index) in flattenItems"
-        :key="item._id"
-        :item="item.value"
-        :index="index"
-        :level="item.level"
-      />
+      <ReuseItemTemplate v-for="{ item, index } in rows" :key="item.value" :item="item" :index="index" />
     </template>
 
-    <ReuseTreeTemplate v-else :items="props.items" :level="1" />
+    <template v-else>
+      <ReuseItemTemplate v-for="(item, index) in treeItems" :key="item.value" :item="item" :index="index" />
+    </template>
   </TreeRoot>
 </template>

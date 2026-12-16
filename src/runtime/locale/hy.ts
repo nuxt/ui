@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Փակել'
     },
+    alertDialog: {
+      cancel: 'Չեղարկել',
+      confirm: 'Շարունակել',
+      pending: 'Բեռնում'
+    },
     authForm: {
-      hidePassword: 'Թաքցնել գաղտնաբառը',
-      showPassword: 'Ցույց տալ գաղտնաբառը',
       submit: 'Շարունակել'
+    },
+    autocomplete: {
+      clear: 'Մաքրել',
+      loading: 'Բեռնում',
+      noData: 'Տվյալներ չկան',
+      noMatch: 'Համընկնումներ չեն գտնվել',
+      results: '{count} արդյունք',
+      trigger: 'Ցույց տալ տարբերակները'
     },
     banner: {
       close: 'Փակել'
     },
+    blogPost: {
+      link: 'Գրառման հղում'
+    },
     breadcrumb: {
       label: 'նավիգացիոն ուղի'
     },
+    button: {
+      pending: 'Բեռնում'
+    },
     calendar: {
-      label: 'Իրադարձության ամսաթիվ',
       monthPicker: 'Ամսի ընտրիչ',
       nextMonth: 'Հաջորդ ամիս',
       nextYear: 'Հաջորդ տարի',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'կարուսել',
       slide: 'սլայդ',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Տարբերակի հղում'
+    },
+    chart: {
+      label: 'Գծապատկեր'
     },
     chatAttachment: {
       uploading: 'Վերբեռնվում է',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Մտածեց',
       thoughtFor: 'Մտածեց {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Ընտրել բոլորը'
+    },
     colorMode: {
       dark: 'Մուգ',
+      label: 'Գունային ռեժիմ',
       light: 'Լուսավոր',
       switchToDark: 'Անցնել մուգ ռեժիմի',
       switchToLight: 'Անցնել լուսավոր ռեժիմի',
       system: 'Համակարգային'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Ալֆա',
+      blue: 'Կապույտ',
+      brightness: 'Պայծառություն',
+      chroma: 'Քրոմա',
+      chromaLightness: 'Քրոմա և լուսավորություն',
+      green: 'Կանաչ',
+      hue: 'Երանգ',
+      lightness: 'Լուսավորություն',
+      red: 'Կարմիր',
+      redGreen: 'Կարմիր և կանաչ',
+      saturation: 'Հագեցվածություն',
+      saturationBrightness: 'Հագեցվածություն և պայծառություն',
+      saturationLightness: 'Հագեցվածություն և լուսավորություն'
+    },
+    command: {
       back: 'Հետ',
       close: 'Փակել',
       filterPlaceholder: 'Մուտքագրեք հրաման կամ որոնեք…',
+      loading: 'Բեռնում',
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
-      results: 'Արդյունքներ'
+      pending: 'Բեռնում',
+      results: '{count} արդյունք'
     },
     contentSearch: {
       links: 'Հղումներ',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Որոնել…'
     },
-    contentToc: {
-      title: 'Այս էջում'
+    pageCard: {
+      link: 'Քարտի հղում'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Որոնում…',
-      noMatch: 'Համընկնումներ չեն գտնվել'
+    pageFeature: {
+      link: 'Գործառույթի հղում'
+    },
+    pageToc: {
+      title: 'Այս էջում'
     },
     dashboardSearch: {
       theme: 'Թեմա'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Բացել կողային վահանակը'
     },
     drawer: {
-      close: 'Փակել'
+      close: 'Փակել',
+      pending: 'Բեռնում',
+      resize: 'Փոխել չափը'
+    },
+    editorDragHandle: {
+      label: 'Քաշեք՝ տեղափոխելու համար'
     },
     editorEmojiMenu: {
       label: 'Էմոջիներ'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Վերադառնալ գլխավոր էջ'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ջնջել {filename}'
     },
     header: {
       close: 'Փակել ընտրացանկը',
       open: 'Բացել ընտրացանկը'
     },
-    inputDate: {
-      day: 'օր',
-      dayPeriod: 'AM/PM',
-      empty: 'Դատարկ',
-      era: 'դարաշրջան',
-      hour: 'ժամ',
-      minute: 'րոպե',
-      month: 'ամիս',
-      second: 'վայրկյան',
-      timeZoneName: 'ժամային գոտի',
-      year: 'տարի'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Մաքրել',
       create: 'Ստեղծել "{label}"',
+      filterPlaceholder: 'Որոնում…',
+      loading: 'Բեռնում',
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} արդյունք',
+      selectAll: 'Ընտրել բոլորը',
       trigger: 'Ցույց տալ տարբերակները'
     },
-    inputNumber: {
+    input: {
+      clear: 'Մաքրել'
+    },
+    numberInput: {
       decrement: 'Պակասեցնել',
       increment: 'Ավելացնել',
       roledescription: 'թվային դաշտ'
     },
-    inputRating: {
-      rate: 'Գնահատել {value}՝ {length}-ից'
+    rating: {
+      rate: 'Գնահատել {value}՝ {length}-ից',
+      rated: 'Գնահատված է {value}՝ {length}-ից'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'ժամ',
-      minute: 'րոպե',
-      second: 'վայրկյան',
-      timeZoneName: 'ժամային գոտի'
+    resizable: {
+      resize: 'Փոխել չափը'
+    },
+    menu: {
+      pending: 'Բեռնում'
+    },
+    navigationMenu: {
+      more: '{label}՝ ավելի շատ էջեր'
     },
     listbox: {
-      filterPlaceholder: 'Որոնում…',
-      noData: 'Տվյալներ չկան',
-      noMatch: 'Համընկնումներ չեն գտնվել'
+      noData: 'Տվյալներ չկան'
     },
-    modal: {
-      close: 'Փակել'
+    localeSelect: {
+      label: 'Լեզու'
+    },
+    dialog: {
+      close: 'Փակել',
+      pending: 'Բեռնում'
     },
     pagination: {
       first: 'Առաջին էջ',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Էջ {page}',
       prev: 'Նախորդ էջ'
     },
-    pinInput: {
-      input: 'PIN կոդ, նիշ {index}՝ {length}-ից'
+    passwordInput: {
+      show: 'Ցույց տալ գաղտնաբառը'
     },
     pricingTable: {
-      caption: 'Սակագնային պլանների համեմատություն'
+      caption: 'Սակագնային պլանների համեմատություն',
+      included: 'Ներառված է',
+      notIncluded: 'Ներառված չէ'
     },
     prose: {
+      card: {
+        link: 'Քարտի հղում'
+      },
       codeCollapse: {
         closeText: 'Ծալել',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'հատկությունները',
         openText: 'Ցույց տալ'
       },
+      field: {
+        required: 'պարտադիր'
+      },
       pre: {
         copy: 'Պատճենել կոդը սեղմատախտակին'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Փակել',
+      title: 'Նավիգացիա',
       toggle: 'Փոխարկել'
     },
-    selectMenu: {
-      create: 'Ստեղծել "{label}"',
+    select: {
+      clear: 'Մաքրել',
       filterPlaceholder: 'Որոնում…',
+      loading: 'Բեռնում',
+      more: '{count} more',
       noData: 'Տվյալներ չկան',
-      noMatch: 'Համընկնումներ չեն գտնվել'
+      noMatch: 'Համընկնումներ չեն գտնվել',
+      results: '{count} արդյունք',
+      selectAll: 'Ընտրել բոլորը'
     },
     skeleton: {
       label: 'բեռնում'
-    },
-    slideover: {
-      close: 'Փակել'
     },
     slider: {
       max: 'Առավելագույն',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Փակել'
     },
     toaster: {
-      label: 'Ծանուցում',
       viewport: 'Ծանուցումներ ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Բեռնում',
+      pending: 'Բեռնում'
+    },
+    triggerMenu: {
+      loading: 'Բեռնում',
+      noMatch: 'Համընկնումներ չեն գտնվել',
+      pending: 'Բեռնում',
+      results: '{count} արդյունք'
     }
   }
 })

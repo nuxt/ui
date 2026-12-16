@@ -31,8 +31,8 @@ export interface ProseTabsSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, watch, onMounted, ref, onBeforeUpdate } from 'vue'
-import { useState } from '#imports'
+import { computed, watch, onMounted, onBeforeUnmount, ref, onBeforeUpdate } from 'vue'
+import { createLocalStorage } from '@ui-sdk/core'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
 import { omit, omitObjectAttrs, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
@@ -81,25 +81,35 @@ function transformSlot(slot: any, index: number) {
   }
 }
 
+// Tabs with the same `sync` key show the same tab, on the page and in other browser tabs, and keep it on the next visit
+let unsubscribe: (() => void) | undefined
+
 onMounted(() => {
-  if (props.sync) {
-    const syncKey = `tabs-${props.sync}`
-    const syncValue = useState<string>(syncKey, () => localStorage.getItem(syncKey) as string)
-
-    watch(syncValue, () => {
-      if (!syncValue.value) return
-
-      model.value = syncValue.value
-    }, { immediate: true })
-
-    watch(model, () => {
-      if (!model.value) return
-
-      syncValue.value = model.value
-      localStorage.setItem(syncKey, model.value)
-    })
+  if (!props.sync) {
+    return
   }
+
+  const storage = createLocalStorage(`tabs-${props.sync}`)
+
+  const saved = storage.get()
+  if (saved) {
+    model.value = saved
+  }
+
+  unsubscribe = storage.subscribe((value) => {
+    if (value) {
+      model.value = value
+    }
+  })
+
+  watch(model, (value) => {
+    if (value) {
+      storage.set(value)
+    }
+  })
 })
+
+onBeforeUnmount(() => unsubscribe?.())
 
 async function onUpdateModelValue() {
   if (props.hash) {
@@ -116,16 +126,17 @@ onBeforeUpdate(() => rerenderCount.value++)
 <template>
   <UTabs
     v-model="model"
+    :default-value="props.defaultValue"
     color="primary"
     variant="link"
     :items="items"
     :class="props.class"
-    :unmount-on-hide="false"
+    keep-mounted
     :ui="transformUI(ui(), props.ui)"
     v-bind="omitObjectAttrs(omit($attrs, ['items']))"
     @update:model-value="onUpdateModelValue"
   >
-    <template #content="{ item }">
+    <template #panel="{ item }">
       <component :is="item.component" />
     </template>
   </UTabs>

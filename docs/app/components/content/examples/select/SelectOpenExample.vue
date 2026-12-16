@@ -9,5 +9,5 @@ defineShortcuts({
 </script>
 
 <template>
-  <USelect v-model="value" v-model:open="open" :items="items" class="w-48" />
+  <USelect v-model="value" v-model:open="open" :items="items" aria-label="Status" class="w-48" />
 </template>

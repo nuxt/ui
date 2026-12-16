@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const studioIcons = useStudioIcons()
 
-const value = ref<string[]>(['4', '3', '2'])
+const value = ref('432')
 </script>
 
 <template>
@@ -17,7 +17,7 @@ const value = ref<string[]>(['4', '3', '2'])
       </p>
     </div>
 
-    <UPinInput v-model="value" :length="6" otp :separator="3" />
+    <UOtpInput v-model="value" pattern="digits" auto-complete="one-time-code" :separator="3" aria-label="Verification code" />
 
     <p class="text-sm text-muted">
       Didn't get a code? <UButton variant="link" class="p-0" label="Resend" />

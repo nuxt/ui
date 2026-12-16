@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Tancar'
     },
+    alertDialog: {
+      cancel: 'Cancel·la',
+      confirm: 'Continuar',
+      pending: 'Carregant'
+    },
     authForm: {
-      hidePassword: 'Amagar contrasenya',
-      showPassword: 'Mostrar contrasenya',
       submit: 'Continuar'
+    },
+    autocomplete: {
+      clear: 'Esborra',
+      loading: 'Carregant',
+      noData: 'Sense dades',
+      noMatch: 'No hi ha dades coincidents',
+      results: '{count} resultats',
+      trigger: 'Mostrar les opcions'
     },
     banner: {
       close: 'Tancar'
     },
+    blogPost: {
+      link: 'Enllaç de l\'entrada'
+    },
     breadcrumb: {
       label: 'ruta de navegació'
     },
+    button: {
+      pending: 'Carregant'
+    },
     calendar: {
-      label: 'Data de l\'esdeveniment',
       monthPicker: 'Selector de mes',
       nextMonth: 'Mes següent',
       nextYear: 'Any següent',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'carrusel',
       slide: 'diapositiva',
       slideLabel: '{slide} de {total}'
+    },
+    changelogVersion: {
+      link: 'Enllaç de la versió'
+    },
+    chart: {
+      label: 'Gràfic'
     },
     chatAttachment: {
       uploading: 'S\'està pujant',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Ha pensat',
       thoughtFor: 'Ha pensat durant {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Selecciona-ho tot'
+    },
     colorMode: {
       dark: 'Fosc',
+      label: 'Mode de color',
       light: 'Clar',
       switchToDark: 'Canviar a mode fosc',
       switchToLight: 'Canviar a mode clar',
       system: 'Sistema'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blau',
+      brightness: 'Brillantor',
+      chroma: 'Croma',
+      chromaLightness: 'Croma i lluminositat',
+      green: 'Verd',
+      hue: 'To',
+      lightness: 'Lluminositat',
+      red: 'Vermell',
+      redGreen: 'Vermell i verd',
+      saturation: 'Saturació',
+      saturationBrightness: 'Saturació i brillantor',
+      saturationLightness: 'Saturació i lluminositat'
+    },
+    command: {
       back: 'Enrere',
       close: 'Tancar',
       filterPlaceholder: 'Escriu una ordre o cerca…',
+      loading: 'Carregant',
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
-      results: 'Resultats'
+      pending: 'Carregant',
+      results: '{count} resultats'
     },
     contentSearch: {
       links: 'Enllaços',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Cercar…'
     },
-    contentToc: {
-      title: 'En aquesta pàgina'
+    pageCard: {
+      link: 'Enllaç de la targeta'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Cercar…',
-      noMatch: 'No hi ha dades coincidents'
+    pageFeature: {
+      link: 'Enllaç de la funcionalitat'
+    },
+    pageToc: {
+      title: 'En aquesta pàgina'
     },
     dashboardSearch: {
       theme: 'Tema'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Obrir barra lateral'
     },
     drawer: {
-      close: 'Tancar'
+      close: 'Tancar',
+      pending: 'Carregant',
+      resize: 'Canvia la mida'
+    },
+    editorDragHandle: {
+      label: 'Arrossega per moure'
     },
     editorEmojiMenu: {
       label: 'Emojis'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tornar a l\'inici'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Eliminar {filename}'
     },
     header: {
       close: 'Tancar menú',
       open: 'Obrir menú'
     },
-    inputDate: {
-      day: 'dia',
-      dayPeriod: 'AM/PM',
-      empty: 'Buit',
-      era: 'era',
-      hour: 'hora',
-      minute: 'minut',
-      month: 'mes',
-      second: 'segon',
-      timeZoneName: 'zona horària',
-      year: 'any'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Esborra',
       create: 'Crear "{label}"',
+      filterPlaceholder: 'Cercar…',
+      loading: 'Carregant',
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} resultats',
+      selectAll: 'Selecciona-ho tot',
       trigger: 'Mostrar les opcions'
     },
-    inputNumber: {
+    input: {
+      clear: 'Esborra'
+    },
+    numberInput: {
       decrement: 'Decrementar',
       increment: 'Incrementar',
       roledescription: 'camp numèric'
     },
-    inputRating: {
-      rate: 'Valorar {value} de {length}'
+    rating: {
+      rate: 'Valorar {value} de {length}',
+      rated: 'Valorat amb {value} de {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'hora',
-      minute: 'minut',
-      second: 'segon',
-      timeZoneName: 'zona horària'
+    resizable: {
+      resize: 'Canvia la mida'
+    },
+    menu: {
+      pending: 'Carregant'
+    },
+    navigationMenu: {
+      more: 'Més pàgines de {label}'
     },
     listbox: {
-      filterPlaceholder: 'Cercar…',
-      noData: 'Sense dades',
-      noMatch: 'No hi ha dades coincidents'
+      noData: 'Sense dades'
     },
-    modal: {
-      close: 'Tancar'
+    localeSelect: {
+      label: 'Idioma'
+    },
+    dialog: {
+      close: 'Tancar',
+      pending: 'Carregant'
     },
     pagination: {
       first: 'Primera pàgina',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Pàgina {page}',
       prev: 'Pàgina anterior'
     },
-    pinInput: {
-      input: 'codi PIN, caràcter {index} de {length}'
+    passwordInput: {
+      show: 'Mostrar contrasenya'
     },
     pricingTable: {
-      caption: 'Comparació de plans de preu'
+      caption: 'Comparació de plans de preu',
+      included: 'Inclòs',
+      notIncluded: 'No inclòs'
     },
     prose: {
+      card: {
+        link: 'Enllaç de la targeta'
+      },
       codeCollapse: {
         closeText: 'Replegar',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'propietats',
         openText: 'Mostrar'
       },
+      field: {
+        required: 'obligatori'
+      },
       pre: {
         copy: 'Copiar codi al portapapers'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Tancar',
+      title: 'Navegació',
       toggle: 'Alternar'
     },
-    selectMenu: {
-      create: 'Crear "{label}"',
+    select: {
+      clear: 'Esborra',
       filterPlaceholder: 'Cercar…',
+      loading: 'Carregant',
+      more: '{count} more',
       noData: 'Sense dades',
-      noMatch: 'No hi ha dades coincidents'
+      noMatch: 'No hi ha dades coincidents',
+      results: '{count} resultats',
+      selectAll: 'Selecciona-ho tot'
     },
     skeleton: {
       label: 'carregant'
-    },
-    slideover: {
-      close: 'Tancar'
     },
     slider: {
       max: 'Màxim',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Tancar'
     },
     toaster: {
-      label: 'Notificació',
       viewport: 'Notificacions ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Carregant',
+      pending: 'Carregant'
+    },
+    triggerMenu: {
+      loading: 'Carregant',
+      noMatch: 'No hi ha dades coincidents',
+      pending: 'Carregant',
+      results: '{count} resultats'
     }
   }
 })

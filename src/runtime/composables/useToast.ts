@@ -1,20 +1,30 @@
-import type { Ref, InjectionKey } from 'vue'
-import { ref, nextTick, inject } from 'vue'
-import { useState, useAppConfig } from '#imports'
-import type { ToastProps, ToastEmits } from '../components/Toast.vue'
-import type { EmitsToProps } from '../types/utils'
+import type { App, ShallowRef } from 'vue'
+import type { Toaster, ToastData, ToastDismissDetails, ToastOptions } from '@ui-sdk/vue/toast'
+import { getCurrentInstance, hasInjectionContext, inject, shallowReactive, shallowRef, ssrContextKey } from 'vue'
+import { createOverlays } from '@ui-sdk/vue/overlays'
+import { createToaster } from '@ui-sdk/vue/toast'
+import type { ToastProps } from '../components/Toast.vue'
 
-export const toastMaxInjectionKey: InjectionKey<Ref<number | undefined>> = Symbol('nuxt-ui.toast-max')
+export type ToastPosition = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'
 
-export interface Toast extends Omit<ToastProps, 'defaultOpen'>, EmitsToProps<ToastEmits> {
-  id: string | number
-  onClick?: (toast: Toast) => void
-  /** @internal */
-  _duplicate?: number
-  /** @internal */
-  _updated?: boolean
-  /** @internal */
-  _animatedAt?: number
+export interface Toast extends ToastProps {
+  'id': string | number
+  /**
+   * Where the toast shows. Defaults to the `position` given to `useToast`, then to the one of `<UToaster>`.
+   */
+  'position'?: ToastPosition
+  /**
+   * Whether the user can dismiss the toast by swiping it or with the escape key. Its close button, its actions, the timer and `remove()` still close it.
+   * @defaultValue true
+   */
+  'dismissible'?: boolean
+  /** Anything else the toast needs, for your own rendering. `UToaster` leaves it alone. */
+  'data'?: unknown
+  'onClick'?: (toast: Toast) => void
+  /** Runs when the toast closes, with why. `details.cancel()` keeps it open. */
+  'onDismiss'?: (details: ToastDismissDetails) => void
+  /** Runs when the toast closes. */
+  'onUpdate:open'?: (open: boolean) => void
 }
 
 export type ToastPromiseState = string | Omit<Partial<Toast>, 'id'>
@@ -34,195 +44,193 @@ export interface ToastPromiseOptions<T> {
   error?: ToastPromiseState | ((error: unknown) => ToastPromiseState)
 }
 
-// Matches the pulse animation duration in the `toaster` theme.
-const ANIMATION_DURATION = 200
+export interface UseToastOptions {
+  /** Where the toasts of this composable show, unless a toast sets its own `position`. */
+  position?: ToastPosition
+}
 
-export function useToast() {
-  const toasts = useState<Toast[]>('toasts', () => [])
-  const max = inject(toastMaxInjectionKey, undefined)
-  const appConfig = useAppConfig()
+/**
+ * The toasts of a page: a UI SDK toaster per position, each shown by its own region in `<UToaster>`.
+ * Toasts without a position go to the `default` toaster, shown at the position of `<UToaster>`.
+ * @internal
+ */
+export interface ToastStore {
+  toasters: Map<ToastPosition | 'default', Toaster<any>>
+  toasts: ShallowRef<ToastData[]>
+  /** The defaults `<UToaster>` sets for every toast, and its position, where the `default` toaster shows. */
+  defaults: { duration?: number, position?: ToastPosition }
+  /** The toaster each toast went to, to update or remove it later. */
+  owners: Map<string, Toaster<any>>
+  toaster: (position?: ToastPosition) => Toaster<any>
+}
 
-  const running = ref(false)
-  const queue: Toast[] = []
+function createStore(): ToastStore {
+  // A registry of our own: a toast added before `<UToaster>` mounts its region waits there, never in UI SDK's shared one
+  const overlays = createOverlays()
+  const toasters = shallowReactive(new Map<ToastPosition | 'default', Toaster<any>>())
+  const toasts = shallowRef<ToastData[]>([])
+  const defaults = shallowReactive<ToastStore['defaults']>({})
+  const owners = new Map<string, Toaster<any>>()
 
-  const generateId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
-
-  function mergeDuplicate(index: number, toast: Toast) {
-    const existing = toasts.value[index] as Toast
-    const now = Date.now()
-    // Two pulses in the same tick cancel each other out, so skip it while the toast is still animating.
-    const animating = now - (existing._animatedAt || 0) < ANIMATION_DURATION
-
-    toasts.value[index] = {
-      ...existing,
-      ...toast,
-      _duplicate: animating ? existing._duplicate : (existing._duplicate || 0) + 1,
-      _animatedAt: animating ? existing._animatedAt : now
+  function sync() {
+    toasts.value = [...toasters.values()].flatMap(toaster => toaster.toasts())
+    // A toast that left its queue, dismissed or timed out, has no owner to update any more
+    const ids = new Set(toasts.value.map(toast => toast.id))
+    for (const id of owners.keys()) {
+      if (!ids.has(id)) {
+        owners.delete(id)
+      }
     }
   }
 
-  async function processQueue() {
-    if (running.value || queue.length === 0) {
-      return
+  function toaster(position?: ToastPosition) {
+    // The position of `<UToaster>` is the `default` toaster's: a second toaster there would stack over it
+    const key = !position || position === defaults.position ? 'default' : position
+    let toaster = toasters.get(key)
+    if (!toaster) {
+      toaster = createToaster({ overlays })
+      toasters.set(key, toaster)
+      toaster.subscribe(sync)
     }
+    return toaster
+  }
 
-    running.value = true
+  toaster()
 
-    while (queue.length > 0) {
-      await nextTick()
+  return { toasters, toasts, defaults, owners, toaster }
+}
 
-      // `promise()` can drop a queued toast while this waits for the next tick.
-      const toast = queue.shift()
-      if (!toast) {
-        break
-      }
+// The client shows one page, with its own toasts. The server renders a page per request, each with its own app
+let clientStore: ToastStore | undefined
+const serverStores = new WeakMap<App, ToastStore>()
 
-      const maxValue = max?.value ?? 5
-      if (maxValue <= 0) {
-        if (toasts.value.length) {
-          toasts.value = []
-        }
-        continue
-      }
+function onServer() {
+  return import.meta.server || import.meta.env?.SSR || (hasInjectionContext() && !!inject(ssrContextKey, null))
+}
 
-      // Dedupe at display time so duplicate ids merge no matter which `useToast()` instance queued them.
-      const existingIndex = toasts.value.findIndex((t: Toast) => t.id === toast.id)
-      if (existingIndex !== -1) {
-        mergeDuplicate(existingIndex, toast)
-        continue
-      }
+/**
+ * The toasts of the page. On the server, those of the app the caller renders in, so a request never sees another's,
+ * and outside of a component one that nothing renders, since there's no telling which request it is.
+ * @internal
+ */
+export function useToastStore(): ToastStore {
+  if (!onServer()) {
+    return clientStore ??= createStore()
+  }
 
-      toasts.value = [...toasts.value, { ...toast, _animatedAt: Date.now() }].slice(-maxValue)
-    }
+  const app = getCurrentInstance()?.appContext.app
+  if (!app) {
+    return createStore()
+  }
+  let store = serverStores.get(app)
+  if (!store) {
+    store = createStore()
+    serverStores.set(app, store)
+  }
+  return store
+}
 
-    running.value = false
+// The fields UI SDK's queue knows, the rest of a toast rides in its `data` for `UToast` to render
+function toOptions(toast: Partial<Toast>, defaults: ToastStore['defaults'], current?: ToastData<any>): ToastOptions<any> {
+  const { id, title, description, duration, type, priority, dismissible, position: _position, 'onUpdate:open': onUpdateOpen, onDismiss, ...data } = toast
+  // The `duration` of `<UToaster>` goes to a new toast, or to one whose type changes, like a loading toast that settles.
+  // A loading toast keeps UI SDK's, so it stays until it's updated, and an update without one keeps the toast's.
+  const fresh = !current || (type !== undefined && type !== current.type)
+  const time = duration ?? (fresh && (type ?? current?.type) !== 'loading' ? defaults.duration : undefined)
+  return {
+    ...(id !== undefined && { id: String(id) }),
+    ...(title !== undefined && { title: typeof title === 'function' ? title() : title }),
+    ...(description !== undefined && { description: typeof description === 'function' ? description() : description }),
+    ...(time !== undefined && { duration: time === 0 ? Infinity : time }),
+    ...(type !== undefined && { type }),
+    ...(priority !== undefined && { priority }),
+    ...(dismissible !== undefined && { dismissible }),
+    // Passing either key, even `undefined`, replaces the callback the toast had
+    ...(('onUpdate:open' in toast || 'onDismiss' in toast) && {
+      onDismiss: onUpdateOpen || onDismiss
+        ? (details: ToastDismissDetails) => {
+            onDismiss?.(details)
+            if (!details.canceled) {
+              onUpdateOpen?.(false)
+            }
+          }
+        : undefined
+    }),
+    // An update without a `type` keeps the one the toast has
+    data: { ...data, ...(type !== undefined && { type }) }
+  }
+}
+
+/**
+ * Shows toasts through the UI SDK toast queues of the page, which `<UToaster>` renders.
+ */
+export function useToast(options: UseToastOptions = {}) {
+  const { toasters, toasts, defaults, owners, toaster: toasterFor } = useToastStore()
+
+  function ownerOf(id: string | number) {
+    return owners.get(String(id)) ?? [...toasters.values()].find(toaster => toaster.toasts().some(item => item.id === String(id)))
   }
 
   function add(toast: Partial<Toast>): Toast {
-    const body = {
-      id: generateId(),
-      open: true,
-      ...toast
-    } as Toast
-
-    const existingIndex = toasts.value.findIndex((t: Toast) => t.id === body.id)
-    if (existingIndex !== -1) {
-      mergeDuplicate(existingIndex, body)
-
-      return body
-    }
-
-    queue.push(body)
-
-    processQueue()
-
-    return body
+    const toaster = toasterFor(toast.position ?? options.position)
+    const id = toaster(toOptions(toast, defaults))
+    owners.set(id, toaster)
+    return { ...toast, id } as Toast
   }
 
-  function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>) {
-    const index = toasts.value.findIndex((t: Toast) => t.id === id)
-    if (index !== -1) {
-      toasts.value[index] = {
-        ...toasts.value[index] as Toast,
-        ...toast,
-        duration: toast.duration,
-        open: true,
-        _updated: true
-      }
-
-      nextTick(() => {
-        const i = toasts.value.findIndex((t: Toast) => t.id === id)
-        if (i !== -1 && toasts.value[i]!._updated) {
-          toasts.value[i] = {
-            ...toasts.value[i] as Toast,
-            _updated: undefined
-          }
-        }
-      })
-    }
+  /** Returns whether the toast was still showing. */
+  function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>): boolean {
+    const toaster = ownerOf(id)
+    const current = toaster?.toasts().find(item => item.id === String(id))
+    const options = toOptions(toast, defaults, current)
+    return toaster?.update(String(id), { ...options, data: { ...(current?.data as object), ...(options.data as object) } }) ?? false
   }
 
   function remove(id: string | number) {
-    const index = toasts.value.findIndex((t: Toast) => t.id === id)
-    if (index !== -1 && toasts.value[index]!._updated) {
-      return
-    }
-
-    if (index !== -1) {
-      toasts.value[index] = {
-        ...toasts.value[index] as Toast,
-        open: false
-      }
-    }
-
-    setTimeout(() => {
-      toasts.value = toasts.value.filter((t: Toast) => t.id !== id)
-    }, 200)
+    ownerOf(id)?.dismiss(String(id))
+    owners.delete(String(id))
   }
 
   function clear() {
-    toasts.value = []
+    for (const toaster of toasters.values()) {
+      toaster.dismiss()
+    }
+    owners.clear()
   }
 
-  function promise<T>(promise: Promise<T>, options: ToastPromiseOptions<T>): Promise<T> {
+  function promise<T>(source: Promise<T> | (() => Promise<T>), options: ToastPromiseOptions<T>): Promise<T> {
+    const promise = typeof source === 'function' ? source() : source
     const loading = resolveState(options.loading)
-    const icon = loading.ui?.icon
-    const toast = add({
-      icon: appConfig.ui.icons.loading,
-      duration: 0,
-      ...loading,
-      ui: { ...loading.ui, icon: typeof icon === 'function' ? (defaults: string) => ['animate-spin', icon(defaults)] : ['animate-spin', icon] }
-    })
+    const { id } = add({ type: 'loading', duration: 0, ...loading })
 
-    function close() {
-      // The toast is still waiting in the queue when the promise settles in the same tick.
-      const index = queue.findIndex(t => t.id === toast.id)
-      if (index !== -1) {
-        queue.splice(index, 1)
-      } else {
-        remove(toast.id)
-      }
-    }
-
-    function settle(state: ToastPromiseOptions<T>['success' | 'error'], value: any) {
+    // The type comes from how the promise settled: `success` and `error` can be the same function
+    function settle(state: ToastPromiseOptions<T>['success' | 'error'], value: any, type: 'success' | 'error') {
       if (state === undefined) {
-        close()
+        remove(id)
         return
       }
-
-      let resolved: Partial<Toast>
-      try {
-        resolved = resolveState(typeof state === 'function' ? state(value) : state)
-      } catch (error) {
-        // Don't leave the loading toast open forever, the error still surfaces as an unhandled rejection.
-        close()
-        throw error
-      }
-
-      // Reset what the loading state set, a field the settled state doesn't pass would otherwise keep its loading value.
-      const reset = Object.fromEntries(Object.keys(loading).filter(key => key !== 'id' && key !== 'open').map(key => [key, undefined]))
-      const body = { ...reset, icon: undefined, duration: undefined, ui: loading.ui, ...resolved }
-
-      const queued = queue.find(t => t.id === toast.id)
-      if (queued) {
-        Object.assign(queued, body)
-        return
-      }
-
-      // Skip a toast that was dismissed while loading.
-      if (toasts.value.find(t => t.id === toast.id)?.open) {
-        update(toast.id, body)
-      }
+      const resolved = resolveState(typeof state === 'function' ? state(value) : state)
+      update(id, { icon: undefined, ...resolved, type: resolved.type ?? type })
     }
 
-    promise.then(value => settle(options.success, value), error => settle(options.error, error))
+    promise.then(value => settle(options.success, value, 'success'), (error) => {
+      settle(options.error, error, 'error')
+    })
 
     return promise
   }
 
+  // UI SDK's shortcuts, which set the type
+  const typed = (type: NonNullable<Toast['type']>) => (title: string, toast: Omit<Partial<Toast>, 'title' | 'type'> = {}) => add({ ...toast, title, type })
+
   return {
     toasts,
     add,
+    success: typed('success'),
+    info: typed('info'),
+    warning: typed('warning'),
+    error: typed('error'),
+    loading: typed('loading'),
     update,
     remove,
     clear,

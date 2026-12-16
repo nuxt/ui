@@ -62,7 +62,7 @@ props:
 
     Requirements:
     - Use `UForm` with a Zod schema for validation
-    - Add `UFormField` wrapping each input: name (`UInput`), email (`UInput` type email), role (`USelect` with options Admin, Editor, Viewer)
+    - Add `UField` wrapping each input: name (`UInput`), email (`UInput` type email), role (`USelect` with options Admin, Editor, Viewer)
     - Include a submit `UButton` with loading state
     - Display inline error messages below each field
     - On successful submit, show a `UToast` notification

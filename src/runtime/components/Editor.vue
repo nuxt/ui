@@ -88,7 +88,7 @@ export interface EditorSlots<H extends EditorCustomHandlers = EditorCustomHandle
 <script setup lang="ts" generic="T extends Content, H extends EditorCustomHandlers">
 import { computed, provide, useAttrs, watch } from 'vue'
 import { defu } from 'defu'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { mergeAttributes } from '@tiptap/core'
 import Code from '@tiptap/extension-code'
 import HorizontalRule from '@tiptap/extension-horizontal-rule'

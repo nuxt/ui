@@ -39,7 +39,7 @@ Use the `columns` prop as an array of objects with the following properties:
 
 Each column contains a `children` array of objects that define the links. Each link can have the following properties:
 
-- `label?: string`{lang="ts-type"}
+- `label: string`{lang="ts-type"}
 - `icon?: string`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, link?: ClassNameValue, linkLabel?: ClassNameValue, linkLabelExternalIcon?: ClassNameValue, linkLeadingIcon?: ClassNameValue }`{lang="ts-type"}

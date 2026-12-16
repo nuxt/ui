@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { TabsProps } from '../Tabs.vue'
 
-export interface ColorModeTabsProps extends Omit<TabsProps, 'items' | 'modelValue' | 'defaultValue' | 'content' | 'valueKey' | 'labelKey' | 'unmountOnHide' | 'color' | 'square'> {
+export interface ColorModeTabsProps extends Omit<TabsProps, 'items' | 'modelValue' | 'defaultValue' | 'panel' | 'keepMounted' | 'hiddenUntilFound' | 'color' | 'square'> {
   /**
    * @defaultValue 'neutral'
    */
@@ -27,7 +27,9 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<ColorModeTabsProps>(), {
   color: 'neutral',
-  square: true
+  square: true,
+  loop: undefined,
+  debug: undefined
 })
 
 const props = useComponentProps('tabs', _props)
@@ -59,8 +61,10 @@ const preference = computed({
   get() {
     return mounted.value ? colorMode.preference : 'system'
   },
-  set(value: string | number) {
-    colorMode.preference = String(value)
+  set(value: string | null) {
+    if (value) {
+      colorMode.preference = value
+    }
   }
 })
 </script>
@@ -69,9 +73,9 @@ const preference = computed({
   <UTabs
     v-if="!colorMode?.forced"
     v-model="preference"
-    v-bind="{ ...tabsProps, ...$attrs }"
+    v-bind="{ 'aria-label': t('colorMode.label'), ...tabsProps, ...$attrs }"
     :items="items"
     :ui="tabsUi"
-    :content="false"
+    :panel="false"
   />
 </template>

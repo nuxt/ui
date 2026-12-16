@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Slider parts > renders the DOM the app arranges 1`] = `
+"<div class="relative [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] [--ui-control-box:var(--ui-control-box-md)] w-full" data-slot="slider" role="group" data-orientation="horizontal"><output class="text-sm text-muted tabular-nums" data-slot="slider-value" role="status" for="ui-sdk-v-0-0-0-thumb-0 ui-sdk-v-0-0-0-thumb-1" aria-live="off" data-orientation="horizontal">20 – 80</output>
+  <div class="relative flex items-center select-none touch-none w-full h-(--ui-control-box)" data-slot="slider-control" data-orientation="horizontal" style="touch-action: none;">
+    <div class="relative bg-border-strong rounded-xs grow h-(--ui-control-thickness)" data-slot="slider-track" data-orientation="horizontal" style="position: relative;">
+      <div class="rounded-xs bg-accent" data-slot="slider-indicator" data-orientation="horizontal" style="position: absolute; inset-inline-start: 20%; width: 60%; top: 0px; bottom: 0px; --slider-indicator-start: 20%; --slider-indicator-size: 60%;"></div>
+      <div class="size-(--ui-control-box) rounded-lg bg-white ring ring-black/10 shadow-md transition-shadow duration-200 ease-out motion-reduce:transition-none not-has-focus-visible:not-data-disabled:hover:ring-(length:--ui-focus-width) not-has-focus-visible:not-data-disabled:hover:ring-accent-focus outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width)" data-slot="slider-thumb" data-orientation="horizontal" data-index="0" style="position: absolute; inset-inline: calc(20% - 50%) calc(50% - 20%); margin-inline: auto; justify-self: center; top: 50%; translate: 0 -50%; --slider-thumb-position: 20%;">
+        <!----><input aria-label="Minimum" data-slot="slider-thumb-input" role="slider" type="range" id="ui-sdk-v-0-0-0-thumb-0" min="0" max="80" step="1" aria-valuetext="20" aria-orientation="horizontal" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; border: 0px; opacity: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;" value="20">
+      </div>
+      <div class="size-(--ui-control-box) rounded-lg bg-white ring ring-black/10 shadow-md transition-shadow duration-200 ease-out motion-reduce:transition-none not-has-focus-visible:not-data-disabled:hover:ring-(length:--ui-focus-width) not-has-focus-visible:not-data-disabled:hover:ring-accent-focus outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width)" data-slot="slider-thumb" data-orientation="horizontal" data-index="1" style="position: absolute; inset-inline: calc(80% - 50%) calc(50% - 80%); margin-inline: auto; justify-self: center; top: 50%; translate: 0 -50%; --slider-thumb-position: 80%;">
+        <!----><input aria-label="Maximum" data-slot="slider-thumb-input" role="slider" type="range" id="ui-sdk-v-0-0-0-thumb-1" min="20" max="100" step="1" aria-valuetext="80" aria-orientation="horizontal" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; border: 0px; opacity: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;" value="80">
+      </div>
+    </div>
+  </div><input data-slot="slider-input" type="hidden" value="20/80">
+</div>"
+`;

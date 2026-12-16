@@ -39,12 +39,12 @@ describe('theme templates', () => {
 
   // Select's theme extends Input's, so its file alone doesn't hold all its classes
   it('lists the detected components\' classes inline, the ones they extend included', async () => {
-    const css = await themeContents({ componentDetection: true }, { detectedComponents: new Set(['Select']) })('ui.css')
+    const css = await themeContents({ componentDetection: true }, { detectedComponents: new Set(['Textarea']) })('ui.css')
     const classes = inlineClasses(css)
 
     expect(css).toContain(`@source not "${themeDir}";`)
-    expect(classes).toContain('origin-(--reka-select-content-transform-origin)')
-    expect(classes).toContain('focus:bg-soft')
+    expect(classes).toContain('resize-none')
+    expect(classes).toContain('outline-accent-focus')
     expect(classes).not.toContain('animate-pulse')
   })
 
@@ -80,9 +80,9 @@ describe('theme templates', () => {
   })
 
   it('lists the detected themes in dev for the runtime warning', async () => {
-    const contents = await themeContents({ componentDetection: true }, { detectedComponents: new Set(['Button', 'InputMenu']), dev: true })('ui/detected.ts')
+    const contents = await themeContents({ componentDetection: true }, { detectedComponents: new Set(['Button', 'Combobox']), dev: true })('ui/detected.ts')
 
-    expect(contents).toContain('["button","inputMenu"]')
+    expect(contents).toContain('["button","combobox"]')
     expect(contents).toContain('import.meta.hot.accept(')
   })
 

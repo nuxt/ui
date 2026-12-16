@@ -1,58 +1,50 @@
 <script lang="ts">
-import type { RadioGroupRootProps, RadioGroupRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
+import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { RadioGroupOptions, RadioGroupValueChangeReason } from '@ui-sdk/vue/radio'
 import theme from '../theme/radio-group'
 import type { IconProps } from './Icon.vue'
-import type { AcceptableValue, GetItemKeys, GetModelValue, GetModelValueEmits } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type RadioGroup = ComponentConfig<typeof theme, AppConfig, 'radioGroup'>
 
-export type RadioGroupValue = AcceptableValue
+export type { RadioGroupValueChangeReason, RadioGroupChangeOptions, RadioGroupState, RadioState, RadioIndicatorState } from '@ui-sdk/vue/radio'
 
-export type RadioGroupItem = RadioGroupValue | {
+interface RadioGroupItemBase extends AriaDataAttributes {
   label?: string
   description?: string
   disabled?: boolean
-  value?: RadioGroupValue
+  /** What the group's value becomes when this item is checked. Always a string, defaults to the index as a string. */
+  value?: string
   /**
    * The icon displayed above the label when `indicator` is `hidden`.
    * @IconifyIcon
    */
   icon?: IconProps['name']
   class?: any
-  ui?: Partial<Pick<RadioGroup['slots'], 'item' | 'container' | 'base' | 'indicator' | 'wrapper' | 'label' | 'icon' | 'description'>>
-  [key: string]: any
+  ui?: Partial<Pick<RadioGroup['slots'], 'item' | 'container' | 'radio' | 'indicator' | 'wrapper' | 'label' | 'icon' | 'description'>>
 }
 
-export interface RadioGroupProps<T extends RadioGroupItem[] = RadioGroupItem[], VK extends GetItemKeys<T> = 'value'> extends Pick<RadioGroupRootProps, 'disabled' | 'loop' | 'name' | 'required'> {
+/**
+ * A radio of the group, or its label as a string, which is also its value.
+ * An object item takes the custom fields `TMeta` adds, like `RadioGroupItem<{ price: string }>`. They reach the slots typed.
+ */
+export type RadioGroupItem<TMeta extends object = {}> = string | (RadioGroupItemBase & TMeta)
+
+export interface RadioGroupProps<T extends RadioGroupItem = RadioGroupItem> extends Omit<RadioGroupOptions, 'value' | 'defaultValue' | 'onValueChange'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
    */
   as?: any
   legend?: string
-  /**
-   * When `items` is an array of objects, select the field to use as the value.
-   * @defaultValue 'value'
-   */
-  valueKey?: VK
-  /**
-   * When `items` is an array of objects, select the field to use as the label.
-   * @defaultValue 'label'
-   */
-  labelKey?: GetItemKeys<T>
-  /**
-   * When `items` is an array of objects, select the field to use as the description.
-   * @defaultValue 'description'
-   */
-  descriptionKey?: GetItemKeys<T>
-  items?: T
-  /** The controlled value of the RadioGroup. Can be bind as `v-model`. */
-  modelValue?: GetModelValue<T, VK, false>
-  /** The value of the RadioGroup when initially rendered. Use when you do not need to control the state of the RadioGroup. */
-  defaultValue?: GetModelValue<T, VK, false>
+  items?: T[]
+  /** The checked item's value. Can be bound with `v-model`. `null` checks nothing. */
+  modelValue?: string | null
+  /** The item checked at first, when uncontrolled. A form reset returns to it. */
+  defaultValue?: string | null
   /**
    * @defaultValue 'md'
    */
@@ -68,7 +60,7 @@ export interface RadioGroupProps<T extends RadioGroupItem[] = RadioGroupItem[], 
   /** Highlight the ring color like a focus state. */
   highlight?: boolean
   /**
-   * The orientation the radio buttons are laid out.
+   * The orientation the radio buttons are laid out. Arrow keys move along both axes either way.
    * @defaultValue 'vertical'
    */
   orientation?: RadioGroup['variants']['orientation']
@@ -81,48 +73,59 @@ export interface RadioGroupProps<T extends RadioGroupItem[] = RadioGroupItem[], 
   ui?: RadioGroup['slots']
 }
 
-export type RadioGroupEmits<T extends RadioGroupItem[] = RadioGroupItem[], VK extends GetItemKeys<T> = 'value'> = Omit<RadioGroupRootEmits, 'update:modelValue'> & {
-  change: [event: Event]
-} & GetModelValueEmits<T, VK, false>
+export interface RadioGroupEmits {
+  'update:modelValue': [value: string | null]
+  'valueChange': [value: string | null, details: ChangeDetails<RadioGroupValueChangeReason>]
+  'change': [event: Event]
+}
 
-type NormalizeItem<T extends RadioGroupItem> = Exclude<T & { id: string }, RadioGroupValue>
+type SlotProps<T extends RadioGroupItem> = (props: { item: Exclude<T, string> & { value: string }, modelValue: string | null | undefined }) => VNode[]
 
-type SlotProps<T extends RadioGroupItem> = (props: { item: NormalizeItem<T>, modelValue: RadioGroupValue }) => VNode[]
-
-export interface RadioGroupSlots<T extends RadioGroupItem[] = RadioGroupItem[]> {
+export interface RadioGroupSlots<T extends RadioGroupItem = RadioGroupItem> {
   legend?(props?: {}): VNode[]
-  label?: SlotProps<T[number]>
-  description?: SlotProps<T[number]>
+  label?: SlotProps<T>
+  description?: SlotProps<T>
 }
 </script>
 
-<script setup lang="ts" generic="T extends RadioGroupItem[], VK extends GetItemKeys<T> = 'value'">
+<script setup lang="ts" generic="T extends RadioGroupItem">
 import { computed, useId } from 'vue'
-import { RadioGroupRoot, RadioGroupItem as RRadioGroupItem, RadioGroupIndicator, Label } from 'reka-ui'
+import { RadioGroup as RadioGroupRoot, Radio, RadioIndicator, createRadioGroupController } from '@ui-sdk/vue/radio'
+import { Field, FieldLabel, FieldDescription } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
-import { get } from '../utils'
+import { useModelValue } from '../utils/field'
+import { getItemAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
+import { usePartClasses } from '../utils/parts'
+import { field } from '@ui-sdk/core/field'
+import { radioGroup } from '@ui-sdk/core/radio'
 import UIcon from './Icon.vue'
 
-const _props = withDefaults(defineProps<RadioGroupProps<T, VK>>(), {
-  valueKey: 'value' as never,
-  labelKey: 'label',
-  descriptionKey: 'description',
+defineOptions({ inheritAttrs: false })
+
+const _props = withDefaults(defineProps<RadioGroupProps<T>>(), {
   orientation: 'vertical'
 })
-const emits = defineEmits<RadioGroupEmits<T, VK>>()
+const emits = defineEmits<RadioGroupEmits>()
 const slots = defineSlots<RadioGroupSlots<T>>()
 
-const props = useComponentProps<RadioGroupProps<T, VK>>('radioGroup', _props, theme)
+const props = useComponentProps<RadioGroupProps<T>>('radioGroup', _props, theme)
 
 const overrides = useComponentOverrides((ui: RadioGroup['AppConfig']['ui']) => ui.radioGroup)
 
-const rootProps = useForwardProps(props, ['as', 'loop', 'required'], emits)
+const rootProps = useForwardProps(props, ['readOnly', 'required', 'form', 'loop', 'debug'])
 
-const { emitFormChange, emitFormInput, color: formFieldColor, name, size: formFieldSize, highlight: formFieldHighlight, id: _id, disabled: formFieldDisabled, ariaAttrs } = useFormField<RadioGroupProps<T>>(_props, { bind: false })
-const id = _id.value ?? useId()
+const { emitFormChange, emitFormInput, color: formFieldColor, name, size: formFieldSize, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<RadioGroupProps<T>>(_props)
+
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => null)
+
+const legendId = useId()
+
+// The caller's controller or our own, exposed to check a radio from a template ref
+const controller = props.controller ?? createRadioGroupController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -138,120 +141,109 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: size.value,
   color: color.value,
   highlight: highlight.value,
-  disabled: disabled.value,
   required: props.required,
   orientation: props.orientation,
   variant: props.variant,
   indicator: props.indicator
 }))
 
-// `list` (and the default) renders the item as a plain wrapper with a `<Label>`
-// around the text, so clicking the text toggles the radio. Every other variant
-// renders the whole item as the `<Label>` and only needs a generic block wrapper
-// for the text — using `<p>` there made browsers close the tag as soon as a slot
-// put a block-level element inside it, which broke hydration (see #6033).
-const isListVariant = computed(() => !props.variant || props.variant === 'list')
+// The parts take the classes of their theme slot from here, each item's own `ui` on top
+usePartClasses([[radioGroup, { group: false, root: 'radio', input: false }], [field, { root: 'item', error: false, control: false }]], () => ui.value, () => props.ui)
 
-function normalizeItem(item: any) {
-  if (item === null) {
-    return {
-      id: `${id}:null`,
-      value: undefined,
-      label: undefined
-    }
+const normalizedItems = computed(() => (props.items ?? []).map((item, index) => {
+  if (typeof item === 'string') {
+    return { value: item, label: item } as Exclude<T, string> & { value: string }
   }
+  return { ...(item as RadioGroupItemBase), value: item.value ?? String(index) } as Exclude<T, string> & { value: string }
+}))
 
-  if (typeof item === 'string' || typeof item === 'number' || typeof item === 'bigint') {
-    return {
-      id: `${id}:${item}`,
-      value: String(item),
-      label: String(item)
-    }
-  }
-
-  const value = get(item, props.valueKey as string)
-  const label = get(item, props.labelKey as string)
-  const description = get(item, props.descriptionKey as string)
-
-  return {
-    ...(item),
-    value,
-    label,
-    description,
-    id: `${id}:${value}`
-  }
-}
-
-const normalizedItems = computed(() => {
-  if (!props.items) {
-    return []
-  }
-
-  return props.items.map(normalizeItem)
-})
-
-// Mirrors `Checkbox`'s `labelIcon`: with the indicator hidden the icon has no box to sit in,
-// so it renders above the label instead.
-function labelIcon(item: any) {
+// With the indicator hidden the icon has no box to sit in, so it renders above the label instead
+function labelIcon(item: { icon?: string }) {
   return props.indicator === 'hidden' ? item.icon : undefined
 }
 
-function onUpdate(value: any) {
+// The group is named by its legend, or by the label of the `UField` around it
+const ariaLabelledby = computed(() => (props.legend || !!slots.legend) ? legendId : undefined)
+
+function onValueChange(value: string | null, details: ChangeDetails<RadioGroupValueChangeReason>) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
+    return
+  }
+
+  emits('update:modelValue', value)
+
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
-  emitFormChange()
-  emitFormInput()
+  emits('change', new Event('change', { target: { value } }))
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormChange()
+    emitFormInput()
+  }
 }
+
+defineExpose({
+  /** The controller of the group: `getValue()`, `setValue(value)` and `focus()`. */
+  controller
+})
 </script>
 
 <template>
   <RadioGroupRoot
-    :id="id"
-    v-bind="rootProps"
-    :model-value="(props.modelValue as Exclude<RadioGroupItem, boolean> | Exclude<RadioGroupItem, boolean>[])"
-    :default-value="(props.defaultValue as Exclude<RadioGroupItem, boolean> | Exclude<RadioGroupItem, boolean>[])"
-    :orientation="props.orientation"
+    v-bind="{ 'aria-labelledby': ($attrs['aria-label'] ? undefined : ariaLabelledby), 'aria-orientation': props.orientation, ...rootProps, ...$attrs }"
+    :value="model"
+    :default-value="props.defaultValue"
     :name="name"
     :disabled="disabled"
-    data-slot="radio-group"
+    :controller="controller"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @update:model-value="onUpdate"
+    @value-change="onValueChange"
   >
-    <fieldset data-slot="radio-group-fieldset" :class="ui.fieldset({ class: props.ui?.fieldset })" v-bind="ariaAttrs">
-      <legend v-if="props.legend || !!slots.legend" data-slot="radio-group-legend" :class="ui.legend({ class: props.ui?.legend })">
+    <template v-if="props.as" #render="{ props: part, children }">
+      <component :is="props.as" v-bind="part">
+        <component :is="children" />
+      </component>
+    </template>
+
+    <fieldset data-slot="radio-group-fieldset" :class="ui.fieldset({ class: props.ui?.fieldset })">
+      <legend v-if="props.legend || !!slots.legend" :id="legendId" data-slot="radio-group-legend" :class="ui.legend({ class: props.ui?.legend })">
         <slot name="legend">
           {{ props.legend }}
         </slot>
       </legend>
 
-      <component :is="isListVariant ? 'div' : Label" v-for="item in normalizedItems" :key="item.value" data-slot="radio-group-item" :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class], disabled: item.disabled || disabled })">
+      <Field
+        v-for="item in normalizedItems"
+        :key="item.value"
+        v-bind="getItemAttrs(item, 'data')"
+        :disabled="item.disabled || disabled"
+        :class="[item.ui?.item, item.class]"
+      >
         <div data-slot="radio-group-container" :class="ui.container({ class: [props.ui?.container, item.ui?.container] })">
-          <RRadioGroupItem
-            :id="item.id"
+          <Radio
+            v-bind="getItemAttrs(item, 'aria')"
             :value="item.value"
             :disabled="item.disabled || disabled"
-            data-slot="radio-group-base"
-            :class="ui.base({ class: [props.ui?.base, item.ui?.base], disabled: item.disabled || disabled })"
+            :class="item.ui?.radio"
           >
-            <RadioGroupIndicator data-slot="radio-group-indicator" :class="ui.indicator({ class: [props.ui?.indicator, item.ui?.indicator] })" />
-          </RRadioGroupItem>
+            <RadioIndicator :class="item.ui?.indicator" />
+          </Radio>
         </div>
 
         <div v-if="labelIcon(item) || (item.label || !!slots.label) || (item.description || !!slots.description)" data-slot="radio-group-wrapper" :class="ui.wrapper({ class: [props.ui?.wrapper, item.ui?.wrapper] })">
-          <UIcon v-if="labelIcon(item)" :name="labelIcon(item)" data-slot="radio-group-icon" :class="ui.icon({ class: [props.ui?.icon, item.ui?.icon] })" />
-          <component :is="isListVariant ? Label : 'div'" v-if="item.label || !!slots.label" :for="isListVariant ? item.id : undefined" data-slot="radio-group-label" :class="ui.label({ class: [props.ui?.label, item.ui?.label], disabled: item.disabled || disabled })">
-            <slot name="label" :item="item" :model-value="(props.modelValue as RadioGroupValue)">
+          <UIcon v-if="labelIcon(item)" :name="labelIcon(item)!" data-slot="radio-group-icon" :class="ui.icon({ class: [props.ui?.icon, item.ui?.icon] })" />
+          <FieldLabel v-if="item.label || !!slots.label" :class="item.ui?.label">
+            <slot name="label" :item="item" :model-value="props.modelValue">
               {{ item.label }}
             </slot>
-          </component>
-          <p v-if="item.description || !!slots.description" data-slot="radio-group-description" :class="ui.description({ class: [props.ui?.description, item.ui?.description], disabled: item.disabled || disabled })">
-            <slot name="description" :item="item" :model-value="(props.modelValue as RadioGroupValue)">
+          </FieldLabel>
+          <FieldDescription v-if="item.description || !!slots.description" :class="item.ui?.description">
+            <slot name="description" :item="item" :model-value="props.modelValue">
               {{ item.description }}
             </slot>
-          </p>
+          </FieldDescription>
         </div>
-      </component>
+      </Field>
     </fieldset>
   </RadioGroupRoot>
 </template>

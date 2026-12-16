@@ -132,6 +132,26 @@ slots:
 :placeholder{class="h-8"}
 ::
 
+## Parts
+
+The Card renders its header, body and footer from its props and slots. To arrange the DOM yourself, import its parts from `@nuxt/ui/card`. Each one comes with the classes of the Card theme.
+
+::component-example
+---
+collapse: true
+name: 'card-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Card`{lang="ts-type"} | A `div`. Takes `variant`, `ui`, `class` and `as`. |
+| `CardHeader`{lang="ts-type"} | A `div`. |
+| `CardTitle`{lang="ts-type"} | A `div`. Takes `as`. |
+| `CardDescription`{lang="ts-type"} | A `div`. |
+| `CardBody`{lang="ts-type"} | A `div`. |
+| `CardFooter`{lang="ts-type"} | A `div`. |
+
 ## API
 
 ### Props

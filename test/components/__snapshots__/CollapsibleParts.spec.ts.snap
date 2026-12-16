@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Collapsible parts > renders the DOM the app arranges 1`] = `
+"<div data-slot="collapsible" data-open="">
+  <h3><button class="flex items-center w-full min-w-0 gap-1.5 font-medium text-sm text-start rounded-md outline-focus focus-visible:outline-(length:--ui-focus-width) data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity)" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="true" aria-controls="ui-sdk-v-0-0-0-panel" data-open="">Order #4189</button></h3>
+  <p class="summary">3 items</p>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;">Linen shirt</div>
+</div>"
+`;

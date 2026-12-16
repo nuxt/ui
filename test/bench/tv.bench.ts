@@ -26,7 +26,7 @@ const tableProps = {
 
 // What components pass as overrides: `app.config.ui.<c>` when the user set one,
 // and for Button its `active` variants folded in when `activeClass` is set.
-const buttonOverrides = { variants: { active: { true: { base: 'font-bold' }, false: { base: '' } } } }
+const buttonOverrides = { variants: { active: { true: { root: 'font-bold' }, false: { root: '' } } } }
 const tableOverrides = { slots: { td: 'p-1' } }
 const navigationMenuOverrides = { slots: { link: 'font-medium' } }
 
@@ -140,7 +140,7 @@ test('configured shapes', async ({ bench }) => {
   await bench('build + invoke: button', () => {
     for (let i = 0; i < ITERATIONS; i++) {
       const ui = tv(buttonTheme, buttonOverrides)(buttonProps)
-      ui.base()
+      ui.root()
       ui.label()
     }
   }).run()

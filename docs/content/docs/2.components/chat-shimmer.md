@@ -13,7 +13,7 @@ links:
 The ChatShimmer component renders an element with an animated shimmer gradient over text, commonly used to indicate streaming or loading states in chat interfaces.
 
 ::note
-This component is automatically used by the [`ChatTool`](/docs/components/chat-tool) and [`ChatReasoning`](/docs/components/chat-reasoning) components when streaming.
+This component is automatically used by the [`ChatTool`](/docs/components/chat-tool) and [`ChatReasoning`](/docs/components/chat-reasoning) components when streaming, and by the [`ChatAttachment`](/docs/components/chat-attachment) component while a file uploads.
 ::
 
 ::tip

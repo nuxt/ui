@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Κλείσιμο'
     },
+    alertDialog: {
+      cancel: 'Ακύρωση',
+      confirm: 'Συνέχεια',
+      pending: 'Φόρτωση'
+    },
     authForm: {
-      hidePassword: 'Απόκρυψη κωδικού',
-      showPassword: 'Εμφάνιση κωδικού',
       submit: 'Συνέχεια'
+    },
+    autocomplete: {
+      clear: 'Εκκαθάριση',
+      loading: 'Φόρτωση',
+      noData: 'Δεν υπάρχουν δεδομένα',
+      noMatch: 'Δεν βρέθηκαν δεδομένα',
+      results: '{count} αποτελέσματα',
+      trigger: 'Εμφάνιση επιλογών'
     },
     banner: {
       close: 'Κλείσιμο'
     },
+    blogPost: {
+      link: 'Σύνδεσμος ανάρτησης'
+    },
     breadcrumb: {
       label: 'διαδρομή πλοήγησης'
     },
+    button: {
+      pending: 'Φόρτωση'
+    },
     calendar: {
-      label: 'Ημερομηνία συμβάντος',
       monthPicker: 'Επιλογέας μήνα',
       nextMonth: 'Επόμενος μήνας',
       nextYear: 'Επόμενο έτος',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'καρουζέλ',
       slide: 'διαφάνεια',
       slideLabel: '{slide} από {total}'
+    },
+    changelogVersion: {
+      link: 'Σύνδεσμος έκδοσης'
+    },
+    chart: {
+      label: 'Γράφημα'
     },
     chatAttachment: {
       uploading: 'Μεταφόρτωση',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Σκέφτηκε',
       thoughtFor: 'Σκέφτηκε για {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Επιλογή όλων'
+    },
     colorMode: {
       dark: 'Σκοτεινό',
+      label: 'Λειτουργία χρωμάτων',
       light: 'Φωτεινό',
       switchToDark: 'Αλλαγή σε σκοτεινή λειτουργία',
       switchToLight: 'Αλλαγή σε φωτεινή λειτουργία',
       system: 'Σύστημα'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Άλφα',
+      blue: 'Μπλε',
+      brightness: 'Λαμπρότητα',
+      chroma: 'Χρώμα',
+      chromaLightness: 'Χρώμα και φωτεινότητα',
+      green: 'Πράσινο',
+      hue: 'Απόχρωση',
+      lightness: 'Φωτεινότητα',
+      red: 'Κόκκινο',
+      redGreen: 'Κόκκινο και πράσινο',
+      saturation: 'Κορεσμός',
+      saturationBrightness: 'Κορεσμός και λαμπρότητα',
+      saturationLightness: 'Κορεσμός και φωτεινότητα'
+    },
+    command: {
       back: 'Πίσω',
       close: 'Κλείσιμο',
       filterPlaceholder: 'Πληκτρολογήστε μια εντολή ή αναζητήστε…',
+      loading: 'Φόρτωση',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
-      results: 'Αποτελέσματα'
+      pending: 'Φόρτωση',
+      results: '{count} αποτελέσματα'
     },
     contentSearch: {
       links: 'Σύνδεσμοι',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Αναζήτηση…'
     },
-    contentToc: {
-      title: 'Σε αυτή τη σελίδα'
+    pageCard: {
+      link: 'Σύνδεσμος κάρτας'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Αναζήτηση…',
-      noMatch: 'Δεν βρέθηκαν δεδομένα'
+    pageFeature: {
+      link: 'Σύνδεσμος λειτουργίας'
+    },
+    pageToc: {
+      title: 'Σε αυτή τη σελίδα'
     },
     dashboardSearch: {
       theme: 'Θέμα'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Άνοιγμα πλευρικής μπάρας'
     },
     drawer: {
-      close: 'Κλείσιμο'
+      close: 'Κλείσιμο',
+      pending: 'Φόρτωση',
+      resize: 'Αλλαγή μεγέθους'
+    },
+    editorDragHandle: {
+      label: 'Σύρετε για μετακίνηση'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Επιστροφή στην αρχική'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Αφαίρεση {filename}'
     },
     header: {
       close: 'Κλείσιμο μενού',
       open: 'Άνοιγμα μενού'
     },
-    inputDate: {
-      day: 'ημέρα',
-      dayPeriod: 'πμ/μμ',
-      empty: 'Κενό',
-      era: 'περίοδος',
-      hour: 'ώρα',
-      minute: 'λεπτό',
-      month: 'μήνας',
-      second: 'δευτερόλεπτο',
-      timeZoneName: 'ζώνη ώρας',
-      year: 'έτος'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Εκκαθάριση',
       create: 'Δημιουργία "{label}"',
+      filterPlaceholder: 'Αναζήτηση…',
+      loading: 'Φόρτωση',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} αποτελέσματα',
+      selectAll: 'Επιλογή όλων',
       trigger: 'Εμφάνιση επιλογών'
     },
-    inputNumber: {
+    input: {
+      clear: 'Εκκαθάριση'
+    },
+    numberInput: {
       decrement: 'Μείωση',
       increment: 'Αύξηση',
       roledescription: 'αριθμητικό πεδίο'
     },
-    inputRating: {
-      rate: 'Βαθμολόγηση {value} από {length}'
+    rating: {
+      rate: 'Βαθμολόγηση {value} από {length}',
+      rated: 'Βαθμολογία {value} από {length}'
     },
-    inputTime: {
-      dayPeriod: 'πμ/μμ',
-      hour: 'ώρα',
-      minute: 'λεπτό',
-      second: 'δευτερόλεπτο',
-      timeZoneName: 'ζώνη ώρας'
+    resizable: {
+      resize: 'Αλλαγή μεγέθους'
+    },
+    menu: {
+      pending: 'Φόρτωση'
+    },
+    navigationMenu: {
+      more: 'Περισσότερες σελίδες: {label}'
     },
     listbox: {
-      filterPlaceholder: 'Αναζήτηση…',
-      noData: 'Δεν υπάρχουν δεδομένα',
-      noMatch: 'Δεν βρέθηκαν δεδομένα'
+      noData: 'Δεν υπάρχουν δεδομένα'
     },
-    modal: {
-      close: 'Κλείσιμο'
+    localeSelect: {
+      label: 'Γλώσσα'
+    },
+    dialog: {
+      close: 'Κλείσιμο',
+      pending: 'Φόρτωση'
     },
     pagination: {
       first: 'Πρώτη σελίδα',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Σελίδα {page}',
       prev: 'Προηγούμενη σελίδα'
     },
-    pinInput: {
-      input: 'κωδικός PIN, χαρακτήρας {index} από {length}'
+    passwordInput: {
+      show: 'Εμφάνιση κωδικού'
     },
     pricingTable: {
-      caption: 'Σύγκριση προγραμμάτων τιμολόγησης'
+      caption: 'Σύγκριση προγραμμάτων τιμολόγησης',
+      included: 'Περιλαμβάνεται',
+      notIncluded: 'Δεν περιλαμβάνεται'
     },
     prose: {
+      card: {
+        link: 'Σύνδεσμος κάρτας'
+      },
       codeCollapse: {
         closeText: 'Σύμπτυξη',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'ιδιοτήτων',
         openText: 'Εμφάνιση'
       },
+      field: {
+        required: 'απαιτείται'
+      },
       pre: {
         copy: 'Αντιγραφή κώδικα στο πρόχειρο'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Κλείσιμο',
+      title: 'Πλοήγηση',
       toggle: 'Εναλλαγή'
     },
-    selectMenu: {
-      create: 'Δημιουργία "{label}"',
+    select: {
+      clear: 'Εκκαθάριση',
       filterPlaceholder: 'Αναζήτηση…',
+      loading: 'Φόρτωση',
+      more: '{count} more',
       noData: 'Δεν υπάρχουν δεδομένα',
-      noMatch: 'Δεν βρέθηκαν δεδομένα'
+      noMatch: 'Δεν βρέθηκαν δεδομένα',
+      results: '{count} αποτελέσματα',
+      selectAll: 'Επιλογή όλων'
     },
     skeleton: {
       label: 'φόρτωση'
-    },
-    slideover: {
-      close: 'Κλείσιμο'
     },
     slider: {
       max: 'Μέγιστο',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Κλείσιμο'
     },
     toaster: {
-      label: 'Ειδοποίηση',
       viewport: 'Ειδοποιήσεις ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Φόρτωση',
+      pending: 'Φόρτωση'
+    },
+    triggerMenu: {
+      loading: 'Φόρτωση',
+      noMatch: 'Δεν βρέθηκαν δεδομένα',
+      pending: 'Φόρτωση',
+      results: '{count} αποτελέσματα'
     }
   }
 })

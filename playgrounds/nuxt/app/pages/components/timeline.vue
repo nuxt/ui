@@ -10,38 +10,49 @@ const color = ref(theme.defaultVariants.color)
 const size = ref(theme.defaultVariants.size)
 const orientation = ref('vertical' as keyof typeof theme.variants.orientation)
 const reverse = ref(false)
+const feed = ref(false)
 
-const items = [{
-  date: 'Mar 15, 2025',
+const steps = [{
+  time: 'Mar 15, 2025',
+  datetime: '2025-03-15',
   title: 'Project Kickoff',
   description: 'Kicked off the project with team alignment. Set up project milestones and allocated resources.',
   icon: 'i-lucide-rocket',
   value: 'kickoff'
 }, {
-  date: 'Mar 22, 2025',
+  time: 'Mar 22, 2025',
+  datetime: '2025-03-22',
   title: 'Design Phase',
   description: 'User research and design workshops. Created wireframes and prototypes for user testing',
   icon: 'i-lucide-palette',
   value: 'design'
 }, {
-  date: 'Mar 29, 2025',
+  time: 'Mar 29, 2025',
+  datetime: '2025-03-29',
   title: 'Development Sprint',
   description: 'Frontend and backend development. Implemented core features and integrated with APIs.',
   icon: 'i-lucide-code',
   value: 'development'
 }, {
-  date: 'Apr 5, 2025',
+  time: 'Apr 5, 2025',
+  datetime: '2025-04-05',
   title: 'Testing & Deployment',
   description: 'QA testing and performance optimization. Deployed the application to production.',
   icon: 'i-lucide-check-circle',
   value: 'deployment'
-}] satisfies TimelineItem[]
+}]
 
-const value = ref('kickoff')
+const current = ref('kickoff')
 
-function onSelect(_e: Event, item: TimelineItem) {
-  value.value = item.value as string
-}
+// The steps before the current one are complete, or the ones after it in reverse
+const items = computed<TimelineItem[]>(() => {
+  const index = steps.findIndex(step => step.value === current.value)
+
+  return steps.map((step, i) => ({
+    ...step,
+    status: i === index ? 'current' : (reverse.value ? i > index : i < index) ? 'complete' : 'upcoming'
+  }))
+})
 </script>
 
 <template>
@@ -49,18 +60,18 @@ function onSelect(_e: Event, item: TimelineItem) {
     <USelect v-model="color" :items="colors" placeholder="Color" />
     <USelect v-model="size" :items="sizes" placeholder="Size" />
     <USelect v-model="orientation" :items="orientations" placeholder="Orientation" />
-    <USelect v-model="value" :items="items.map(item => item.value)" placeholder="Value" />
+    <USelect v-model="current" :items="steps.map(step => step.value)" placeholder="Current" />
     <USwitch v-model="reverse" label="Reverse" />
+    <USwitch v-model="feed" label="Feed" />
   </Navbar>
 
   <UTimeline
-    v-model="value"
     :color="color"
     :orientation="orientation"
     :size="size"
     :items="items"
-    :reverse="reverse"
+    :feed="feed"
+    aria-label="Project"
     class="data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-96 min-h-0"
-    @select="onSelect"
   />
 </template>

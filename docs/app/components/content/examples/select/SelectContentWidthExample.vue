@@ -1,22 +1,21 @@
 <script setup lang="ts">
-const value = ref<string>()
+const value = ref<string | null>(null)
 
-const { data: users, execute } = await useLazyFetch('https://jsonplaceholder.typicode.com/users', {
-  key: 'typicode-users-email',
-  transform: (data: { id: number, name: string, email: string }[]) => {
-    return data?.map(user => ({
-      label: user.name,
-      email: user.email,
-      value: String(user.id),
-      avatar: { src: `https://i.pravatar.cc/120?img=${user.id}`, loading: 'lazy' as const }
-    }))
-  },
-  immediate: false
+const { state: users, reload } = useAsyncOptions(async (_query, { signal }) => {
+  const response = await fetch('https://jsonplaceholder.typicode.com/users', { signal })
+  const data: { id: number, name: string, email: string }[] = await response.json()
+
+  return data.map(user => ({
+    label: user.name,
+    email: user.email,
+    value: String(user.id),
+    avatar: { src: `https://i.pravatar.cc/120?img=${user.id}`, loading: 'lazy' as const }
+  }))
 })
 
-function onOpen() {
-  if (!users.value?.length) {
-    execute()
+function onOpen(open: boolean) {
+  if (open && !users.value.items.length) {
+    reload()
   }
 }
 </script>
@@ -24,9 +23,9 @@ function onOpen() {
 <template>
   <USelect
     v-model="value"
-    :items="users"
+    :items="users.items"
+    aria-label="User"
     placeholder="Select user"
-    value-key="value"
     :ui="{ content: 'min-w-fit' }"
     class="w-48"
     @update:open="onOpen"

@@ -15,7 +15,6 @@ const items: NavigationMenuItem[][] = [[{
 }, {
   label: 'Settings',
   icon: 'i-lucide-settings',
-  defaultOpen: true,
   children: [{
     label: 'General'
   }, {
@@ -54,7 +53,7 @@ const items: NavigationMenuItem[][] = [[{
       >
         <template v-if="!collapsed" #trailing>
           <div class="flex items-center gap-0.5 ms-auto">
-            <UKbd size="sm" value="meta" variant="subtle" />
+            <UKbd size="sm" value="mod" variant="subtle" />
             <UKbd size="sm" value="K" variant="subtle" />
           </div>
         </template>

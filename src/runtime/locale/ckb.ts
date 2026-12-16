@@ -9,19 +9,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'داخستن'
     },
+    alertDialog: {
+      cancel: 'هەڵوەشاندنەوە',
+      confirm: 'بەردەوام بە',
+      pending: 'بارکردن'
+    },
     authForm: {
-      hidePassword: 'شاردنەوەی تێپەڕەوشە',
-      showPassword: 'پیشاندانی تێپەڕەوشە',
       submit: 'بەردەوام بە'
+    },
+    autocomplete: {
+      clear: 'سڕینەوە',
+      loading: 'بارکردن',
+      noData: 'هیچ داتایەک نییە',
+      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
+      results: '{count} ئەنجام',
+      trigger: 'پیشاندانی هەڵبژاردەکان'
     },
     banner: {
       close: 'داخستن'
     },
+    blogPost: {
+      link: 'بەستەری بابەت'
+    },
     breadcrumb: {
       label: 'ڕێڕەوی پەڕەکان'
     },
+    button: {
+      pending: 'بارکردن'
+    },
     calendar: {
-      label: 'بەرواری ڕووداو',
       monthPicker: 'هەڵبژاردنی مانگ',
       nextMonth: 'مانگی داهاتوو',
       nextYear: 'ساڵی داهاتوو',
@@ -36,6 +52,12 @@ export default defineLocale<Messages>({
       roledescription: 'کارۆسێل',
       slide: 'سلاید',
       slideLabel: '{slide} لە {total}'
+    },
+    changelogVersion: {
+      link: 'بەستەری وەشان'
+    },
+    chart: {
+      label: 'هێڵکاری'
     },
     chatAttachment: {
       uploading: 'بارکردن',
@@ -61,20 +83,41 @@ export default defineLocale<Messages>({
       thought: 'بیری کردەوە',
       thoughtFor: 'بە ماوەی {duration} بیری کردەوە'
     },
+    checkboxGroup: {
+      selectAll: 'هەمووی دیاری بکە'
+    },
     colorMode: {
       dark: 'تاریک',
+      label: 'دۆخی ڕەنگ',
       light: 'ڕووناک',
       switchToDark: 'گۆڕین بۆ دۆخی تاریک',
       switchToLight: 'گۆڕین بۆ دۆخی ڕووناک',
       system: 'سیستەم'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'ئەلفا',
+      blue: 'شین',
+      brightness: 'درەوشانەوە',
+      chroma: 'کرۆما',
+      chromaLightness: 'کرۆما و ڕووناکی',
+      green: 'سەوز',
+      hue: 'ڕەنگ',
+      lightness: 'ڕووناکی',
+      red: 'سوور',
+      redGreen: 'سوور و سەوز',
+      saturation: 'تێری',
+      saturationBrightness: 'تێری و درەوشانەوە',
+      saturationLightness: 'تێری و ڕووناکی'
+    },
+    command: {
       back: 'گەڕانەوە',
       close: 'داخستن',
       filterPlaceholder: 'فەرمانێک بنووسە یان بگەڕێ…',
+      loading: 'بارکردن',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
-      results: 'ئەنجامەکان'
+      pending: 'بارکردن',
+      results: '{count} ئەنجام'
     },
     contentSearch: {
       links: 'بەستەرەکان',
@@ -84,12 +127,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'گەڕان…'
     },
-    contentToc: {
-      title: 'لەم پەڕەیەدا'
+    pageCard: {
+      link: 'بەستەری کارت'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'گەڕان…',
-      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
+    pageFeature: {
+      link: 'بەستەری تایبەتمەندی'
+    },
+    pageToc: {
+      title: 'لەم پەڕەیەدا'
     },
     dashboardSearch: {
       theme: 'ڕووکار'
@@ -106,7 +151,12 @@ export default defineLocale<Messages>({
       open: 'کردنەوەی لاتەنیشت'
     },
     drawer: {
-      close: 'داخستن'
+      close: 'داخستن',
+      pending: 'بارکردن',
+      resize: 'گۆڕینی قەبارە'
+    },
+    editorDragHandle: {
+      label: 'ڕایبکێشە بۆ گواستنەوە'
     },
     editorEmojiMenu: {
       label: 'ئیمۆجییەکان'
@@ -120,53 +170,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'گەڕانەوە بۆ سەرەتا'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} بسڕەوە'
     },
     header: {
       close: 'داخستنی پێڕست',
       open: 'کردنەوەی پێڕست'
     },
-    inputDate: {
-      day: 'ڕۆژ',
-      dayPeriod: 'AM/PM',
-      empty: 'بەتاڵ',
-      era: 'سەردەم',
-      hour: 'کاتژمێر',
-      minute: 'خولەک',
-      month: 'مانگ',
-      second: 'چرکە',
-      timeZoneName: 'ناوچەی کات',
-      year: 'ساڵ'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'سڕینەوە',
       create: 'زیادکردنی "{label}"',
+      filterPlaceholder: 'گەڕان…',
+      loading: 'بارکردن',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} ئەنجام',
+      selectAll: 'هەمووی دیاری بکە',
       trigger: 'پیشاندانی هەڵبژاردەکان'
     },
-    inputNumber: {
+    input: {
+      clear: 'سڕینەوە'
+    },
+    numberInput: {
       decrement: 'کەمکردنەوە',
       increment: 'زیادکردن',
       roledescription: 'خانەی ژمارە'
     },
-    inputRating: {
-      rate: 'هەڵسەنگاندن بە {value} لە {length}'
+    rating: {
+      rate: 'هەڵسەنگاندن بە {value} لە {length}',
+      rated: 'هەڵسەنگێنراوە بە {value} لە {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'کاتژمێر',
-      minute: 'خولەک',
-      second: 'چرکە',
-      timeZoneName: 'ناوچەی کات'
+    resizable: {
+      resize: 'گۆڕینی قەبارە'
+    },
+    menu: {
+      pending: 'بارکردن'
+    },
+    navigationMenu: {
+      more: 'لاپەڕەی زیاتری {label}'
     },
     listbox: {
-      filterPlaceholder: 'گەڕان…',
-      noData: 'هیچ داتایەک نییە',
-      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
+      noData: 'هیچ داتایەک نییە'
     },
-    modal: {
-      close: 'داخستن'
+    localeSelect: {
+      label: 'زمان'
+    },
+    dialog: {
+      close: 'داخستن',
+      pending: 'بارکردن'
     },
     pagination: {
       first: 'پەڕەی یەکەم',
@@ -176,13 +234,18 @@ export default defineLocale<Messages>({
       page: 'پەڕە {page}',
       prev: 'پەڕەی پێشوو'
     },
-    pinInput: {
-      input: 'کۆدی PIN، پیتی {index} لە {length}'
+    passwordInput: {
+      show: 'پیشاندانی تێپەڕەوشە'
     },
     pricingTable: {
-      caption: 'بەراورکردنی پلانی نرخدانان'
+      caption: 'بەراورکردنی پلانی نرخدانان',
+      included: 'لەخۆگرتووە',
+      notIncluded: 'لەخۆنەگرتووە'
     },
     prose: {
+      card: {
+        link: 'بەستەری کارت'
+      },
       codeCollapse: {
         closeText: 'داخستنی',
         label: '{text} {name}',
@@ -195,6 +258,9 @@ export default defineLocale<Messages>({
         name: 'تایبەتمەندییەکان',
         openText: 'پیشاندانی'
       },
+      field: {
+        required: 'پێویستە'
+      },
       pre: {
         copy: 'لەبەرگرتنەوەی کۆد'
       },
@@ -205,19 +271,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'داخستن',
+      title: 'ڕێنیشاندەر',
       toggle: 'گۆڕین'
     },
-    selectMenu: {
-      create: 'زیادکردنی "{label}"',
+    select: {
+      clear: 'سڕینەوە',
       filterPlaceholder: 'گەڕان…',
+      loading: 'بارکردن',
+      more: '{count} more',
       noData: 'هیچ داتایەک نییە',
-      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
+      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
+      results: '{count} ئەنجام',
+      selectAll: 'هەمووی دیاری بکە'
     },
     skeleton: {
       label: 'بارکردن'
-    },
-    slideover: {
-      close: 'داخستن'
     },
     slider: {
       max: 'زۆرترین',
@@ -236,8 +304,20 @@ export default defineLocale<Messages>({
       close: 'داخستن'
     },
     toaster: {
-      label: 'ئاگادارکردنەوە',
       viewport: 'ئاگادارکردنەوەکان ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'بارکردن',
+      pending: 'بارکردن'
+    },
+    triggerMenu: {
+      loading: 'بارکردن',
+      noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
+      pending: 'بارکردن',
+      results: '{count} ئەنجام'
     }
   }
 })

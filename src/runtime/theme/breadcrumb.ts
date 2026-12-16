@@ -11,7 +11,7 @@ export default defineTheme({
     linkLeadingAvatar: 'shrink-0',
     linkLabel: 'truncate',
     separator: 'flex',
-    separatorIcon: 'shrink-0 size-(--ui-control-icon-size-md) text-muted'
+    separatorIcon: 'shrink-0 size-(--ui-control-icon-size-md) text-muted rtl:-scale-x-100'
   },
   variants: {
     active: {

@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Хаах'
     },
+    alertDialog: {
+      cancel: 'Цуцлах',
+      confirm: 'Үргэлжлүүлэх',
+      pending: 'Ачаалж байна'
+    },
     authForm: {
-      hidePassword: 'Нууц үгийг нуух',
-      showPassword: 'Нууц үгийг харуулах',
       submit: 'Үргэлжлүүлэх'
+    },
+    autocomplete: {
+      clear: 'Цэвэрлэх',
+      loading: 'Ачаалж байна',
+      noData: 'Мэдээлэл байхгүй',
+      noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      results: '{count} үр дүн',
+      trigger: 'Сонголтуудыг харуулах'
     },
     banner: {
       close: 'Хаах'
     },
+    blogPost: {
+      link: 'Нийтлэлийн холбоос'
+    },
     breadcrumb: {
       label: 'навигацийн зам'
     },
+    button: {
+      pending: 'Ачаалж байна'
+    },
     calendar: {
-      label: 'Үйл явдлын огноо',
       monthPicker: 'Сар сонгогч',
       nextMonth: 'Дараа сар',
       nextYear: 'Дараа жил',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Хувилбарын холбоос'
+    },
+    chart: {
+      label: 'Диаграм'
     },
     chatAttachment: {
       uploading: 'Байршуулж байна',
@@ -60,21 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Бодсон',
       thoughtFor: '{duration} бодсон'
     },
+    checkboxGroup: {
+      selectAll: 'Бүгдийг сонгох'
+    },
     colorMode: {
       dark: 'Хар',
+      label: 'Өнгөний горим',
       light: 'Цагаан',
       switchToDark: 'Хар горимд шилжих',
       switchToLight: 'Цагаан горимд шилжих',
       system: 'Систем'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Цэнхэр',
+      brightness: 'Тод байдал',
+      chroma: 'Хрома',
+      chromaLightness: 'Хрома ба цайвар',
+      green: 'Ногоон',
+      hue: 'Өнгө аяс',
+      lightness: 'Цайвар',
+      red: 'Улаан',
+      redGreen: 'Улаан ба ногоон',
+      saturation: 'Ханалт',
+      saturationBrightness: 'Ханалт ба тод байдал',
+      saturationLightness: 'Ханалт ба цайвар'
+    },
+    command: {
       back: 'Буцах',
       close: 'Хаах',
       filterPlaceholder: 'Команд бичих эсвэл хайлт хийх…',
+      loading: 'Ачаалж байна',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
-
-      results: 'Үр дүн'
+      pending: 'Ачаалж байна',
+      results: '{count} үр дүн'
     },
     contentSearch: {
       links: 'Холбоосууд',
@@ -84,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Хайх…'
     },
-    contentToc: {
-      title: 'Энэ хуудсанд'
+    pageCard: {
+      link: 'Картын холбоос'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Хайх…',
-      noMatch: 'Тохирох мэдээлэл олдсонгүй'
+    pageFeature: {
+      link: 'Онцлогийн холбоос'
+    },
+    pageToc: {
+      title: 'Энэ хуудсанд'
     },
     dashboardSearch: {
       theme: 'Загвар'
@@ -106,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Хажуугийн самбарыг нээх'
     },
     drawer: {
-      close: 'Хаах'
+      close: 'Хаах',
+      pending: 'Ачаалж байна',
+      resize: 'Хэмжээ өөрчлөх'
+    },
+    editorDragHandle: {
+      label: 'Зөөхийн тулд чирнэ үү'
     },
     editorEmojiMenu: {
       label: 'Эможи'
@@ -120,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Нүүр хуудас руу буцах'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} устгах'
     },
     header: {
       close: 'Цэсийг хаах',
       open: 'Цэсийг нээх'
     },
-    inputDate: {
-      day: 'өдөр',
-      dayPeriod: 'AM/PM',
-      empty: 'Хоосон',
-      era: 'эрин',
-      hour: 'цаг',
-      minute: 'минут',
-      month: 'сар',
-      second: 'секунд',
-      timeZoneName: 'цагийн бүс',
-      year: 'жил'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Цэвэрлэх',
       create: '"{label}" үүсгэх',
+      filterPlaceholder: 'Хайх…',
+      loading: 'Ачаалж байна',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} үр дүн',
+      selectAll: 'Бүгдийг сонгох',
       trigger: 'Сонголтуудыг харуулах'
     },
-    inputNumber: {
+    input: {
+      clear: 'Цэвэрлэх'
+    },
+    numberInput: {
       decrement: 'Хасах',
       increment: 'Нэмэх',
       roledescription: 'тоон талбар'
     },
-    inputRating: {
-      rate: '{value}/{length} гэж үнэлэх'
+    rating: {
+      rate: '{value}/{length} гэж үнэлэх',
+      rated: '{value}/{length} гэж үнэлэгдсэн'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'цаг',
-      minute: 'минут',
-      second: 'секунд',
-      timeZoneName: 'цагийн бүс'
+    resizable: {
+      resize: 'Хэмжээ өөрчлөх'
+    },
+    menu: {
+      pending: 'Ачаалж байна'
+    },
+    navigationMenu: {
+      more: '{label}: бусад хуудас'
     },
     listbox: {
-      filterPlaceholder: 'Хайх…',
-      noData: 'Мэдээлэл байхгүй',
-      noMatch: 'Тохирох мэдээлэл олдсонгүй'
+      noData: 'Мэдээлэл байхгүй'
     },
-    modal: {
-      close: 'Хаах'
+    localeSelect: {
+      label: 'Хэл'
+    },
+    dialog: {
+      close: 'Хаах',
+      pending: 'Ачаалж байна'
     },
     pagination: {
       first: 'Эхний хуудас',
@@ -176,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Хуудас {page}',
       prev: 'Өмнөх хуудас'
     },
-    pinInput: {
-      input: 'PIN код, {length} тэмдэгтийн {index}-р тэмдэгт'
+    passwordInput: {
+      show: 'Нууц үгийг харуулах'
     },
     pricingTable: {
-      caption: 'Үнийн төлөвлөгөөний харьцуулалт'
+      caption: 'Үнийн төлөвлөгөөний харьцуулалт',
+      included: 'Багтсан',
+      notIncluded: 'Багтаагүй'
     },
     prose: {
+      card: {
+        link: 'Картын холбоос'
+      },
       codeCollapse: {
         closeText: 'хураах',
         label: '{name} {text}',
@@ -195,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'Шинж чанаруудыг',
         openText: 'харуулах'
       },
+      field: {
+        required: 'заавал'
+      },
       pre: {
         copy: 'Кодыг санах ойд хуулах'
       },
@@ -205,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Хаах',
+      title: 'Навигаци',
       toggle: 'Сэлгэх'
     },
-    selectMenu: {
-      create: '"{label}" үүсгэх',
+    select: {
+      clear: 'Цэвэрлэх',
       filterPlaceholder: 'Хайх…',
+      loading: 'Ачаалж байна',
+      more: '{count} more',
       noData: 'Мэдээлэл байхгүй',
-      noMatch: 'Тохирох мэдээлэл олдсонгүй'
+      noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      results: '{count} үр дүн',
+      selectAll: 'Бүгдийг сонгох'
     },
     skeleton: {
       label: 'ачаалж байна'
-    },
-    slideover: {
-      close: 'Хаах'
     },
     slider: {
       max: 'Хамгийн их',
@@ -236,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Хаах'
     },
     toaster: {
-      label: 'Мэдэгдэл',
       viewport: 'Мэдэгдлүүд ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Ачаалж байна',
+      pending: 'Ачаалж байна'
+    },
+    triggerMenu: {
+      loading: 'Ачаалж байна',
+      noMatch: 'Тохирох мэдээлэл олдсонгүй',
+      pending: 'Ачаалж байна',
+      results: '{count} үр дүн'
     }
   }
 })

@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Toggle parts > renders the DOM the app arranges 1`] = `
+"<div class="relative inline-flex items-center gap-1" aria-label="Alignment" data-slot="toggle-group" role="group" data-orientation="horizontal"><button data-slot="toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Left" tabindex="-1" aria-pressed="false" data-orientation="horizontal" type="button"><span class="iconify i-lucide:align-left shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <!--v-if-->
+    <!--v-if-->
+  </button>
+  <hr data-separator=""><button data-slot="toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-default bg-accent-soft hover:bg-accent-strong active:bg-accent-strong data-disabled:bg-accent-soft [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Center" tabindex="0" aria-pressed="true" data-pressed="" data-orientation="horizontal" type="button"><span class="iconify i-lucide:align-center shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <!--v-if-->
+    <!--v-if-->
+  </button><button data-slot="toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py)" aria-label="Right" tabindex="-1" aria-pressed="false" data-orientation="horizontal" type="button"><span class="iconify i-lucide:align-right shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <!--v-if-->
+    <!--v-if-->
+  </button>
+</div>"
+`;

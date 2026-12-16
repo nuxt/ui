@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, useTemplateRef } from 'vue'
-import { UFormField, UInput, UForm } from '#components'
+import { UField, UInput, UForm } from '#components'
 
 interface FormState {
   email?: string
@@ -14,10 +14,10 @@ const form = useTemplateRef('form')
 
 <template>
   <UForm ref="form" :state="state" v-bind="$attrs">
-    <UFormField id="emailField" name="email">
+    <UField id="emailField" name="email">
       <UInput id="email" v-model="state.email" type="email" required />
-    </UFormField>
-    <UFormField id="ageField" name="age">
+    </UField>
+    <UField id="ageField" name="age">
       <UInput
         id="age"
         v-model="state.age"
@@ -26,9 +26,9 @@ const form = useTemplateRef('form')
         max="100"
         required
       />
-    </UFormField>
-    <UFormField id="usernameField" name="username">
+    </UField>
+    <UField id="usernameField" name="username">
       <UInput id="username" v-model="state.username" minlength="3" maxlength="20" required />
-    </UFormField>
+    </UField>
   </UForm>
 </template>

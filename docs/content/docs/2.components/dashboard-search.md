@@ -1,10 +1,10 @@
 ---
 title: DashboardSearch
-description: 'A ready-to-use CommandPalette to add to your dashboard.'
+description: 'A ready-to-use Command to add to your dashboard.'
 category: dashboard
 links:
-  - label: CommandPalette
-    to: /docs/components/command-palette
+  - label: Command
+    to: /docs/components/command
     icon: i-simple-icons-nuxtdotjs
   - label: GitHub
     icon: i-simple-icons-github
@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The DashboardSearch component extends the [CommandPalette](/docs/components/command-palette) component, so you can pass any property such as `filter`, `back`, etc.
+The DashboardSearch component extends the [Command](/docs/components/command) component, so you can pass any property such as `items`, `input`, `back`, etc.
 
 Use it inside the default slot of the [DashboardGroup](/docs/components/dashboard-group) component:
 
@@ -32,20 +32,19 @@ Use it inside the default slot of the [DashboardGroup](/docs/components/dashboar
 ```
 
 ::tip
-You can open the CommandPalette by pressing :kbd{value="meta"} :kbd{value="K" class="ms-px"}, by using the [DashboardSearchButton](/docs/components/dashboard-search-button) component or by using a `v-model:open`{lang="ts"} directive.
+You can open the Command by pressing :kbd{value="mod"} :kbd{value="K" class="ms-px"}, by using the [DashboardSearchButton](/docs/components/dashboard-search-button) component or by using a `v-model:open`{lang="ts"} directive.
 ::
 
 ### Shortcut
 
-Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the ContentSearch component. Defaults to `meta_k` (:kbd{value="meta"} :kbd{value="K"}).
+Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the DashboardSearch component. Defaults to `mod+k` (:kbd{value="mod"} :kbd{value="K"}), where `mod` is Command on Apple platforms and Control elsewhere.
 
 ```vue [app.vue]{4}
 <template>
   <UDashboardSearch
-    v-model:search-term="searchTerm"
-    shortcut="meta_k"
-    :groups="groups"
-    :fuse="{ resultLimit: 42 }"
+    v-model:query="query"
+    shortcut="mod+k"
+    :items="items"
   />
 </template>
 ```
@@ -67,10 +66,9 @@ You can disable this behavior by setting the `color-mode` prop to `false`:
 ```vue [app.vue]{4}
 <template>
   <UDashboardSearch
-    v-model:search-term="searchTerm"
+    v-model:query="query"
     :color-mode="false"
-    :groups="groups"
-    :fuse="{ resultLimit: 42 }"
+    :items="items"
   />
 </template>
 ```
@@ -95,7 +93,7 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `commandPaletteRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommandPalette> \| null>`{lang="ts-type"} |
+| `commandRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommand> \| null>`{lang="ts-type"} |
 
 ## Theme
 

@@ -17,12 +17,12 @@ const form = useTemplateRef('form')
 <template>
   <UForm ref="form" :state="state">
     <UForm name="nested" :schema="nestedSchema" nested>
-      <UFormField id="firstField" name="first">
+      <UField id="firstField" name="first">
         <UInput id="first" v-model="state.nested.first" />
-      </UFormField>
-      <UFormField id="secondField" name="second">
+      </UField>
+      <UField id="secondField" name="second">
         <UInput id="second" v-model="state.nested.second" />
-      </UFormField>
+      </UField>
     </UForm>
   </UForm>
 </template>

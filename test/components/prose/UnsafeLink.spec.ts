@@ -37,7 +37,7 @@ describe('unsafe links from markdown', () => {
 
   it('keeps the copy icon when `copy` sets other options', async () => {
     const wrapper = await mountSuspended(Pre, { props: { copy: { color: 'primary' } }, slots: { default: () => 'b' } })
-    expect(wrapper.find('button [data-slot="button-leadingIcon"]').exists()).toBe(true)
+    expect(wrapper.find('button [data-slot="button-leading-icon"]').exists()).toBe(true)
   })
 
   it('keeps a safe link', async () => {

@@ -2,7 +2,7 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    base: 'lg:hidden'
+    root: 'lg:hidden'
   },
   variants: {
     side: {

@@ -26,6 +26,7 @@ function onSubmit() {
           :items="models"
           :icon="models.find(item => item.value === model)?.icon"
           placeholder="Select a model"
+          aria-label="Model"
           variant="ghost"
           size="sm"
           square

@@ -4,10 +4,10 @@ import { NodeViewWrapper } from '@tiptap/vue-3'
 
 const props = defineProps<NodeViewProps>()
 
-const file = ref<File | null>(null)
+const files = ref<File[]>([])
 const loading = ref(false)
 
-watch(file, async (newFile) => {
+watch(files, async ([newFile]) => {
   if (!newFile) return
 
   loading.value = true
@@ -44,8 +44,8 @@ watch(file, async (newFile) => {
 
 <template>
   <NodeViewWrapper>
-    <UFileUpload
-      v-model="file"
+    <UFileInput
+      v-model="files"
       accept="image/*"
       label="Upload an image"
       description="SVG, PNG, JPG or GIF (max. 2MB)"
@@ -59,6 +59,6 @@ watch(file, async (newFile) => {
           :ui="{ icon: [loading && 'animate-spin'] }"
         />
       </template>
-    </UFileUpload>
+    </UFileInput>
   </NodeViewWrapper>
 </template>

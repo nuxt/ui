@@ -12,18 +12,19 @@ const items = [
 <template>
   <UCarousel
     v-slot="{ item }"
+    aria-label="Photos"
     loop
     arrows
-    :autoplay="{ delay: 2000 }"
-    wheel-gestures
+    default-playing
+    :interval="2000"
     :prev="{ variant: 'solid' }"
     :next="{ variant: 'solid' }"
     :items="items"
     :ui="{
       item: 'basis-1/3 ps-0',
-      prev: 'sm:inset-s-8',
-      next: 'sm:inset-e-8',
-      container: 'ms-0'
+      viewport: 'ms-0',
+      previous: 'sm:inset-s-8',
+      next: 'sm:inset-e-8'
     }"
   >
     <img :src="item" width="320" height="320">

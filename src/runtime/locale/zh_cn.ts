@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: '关闭'
     },
+    alertDialog: {
+      cancel: '取消',
+      confirm: '继续',
+      pending: '加载中'
+    },
     authForm: {
-      hidePassword: '隐藏密码',
-      showPassword: '显示密码',
       submit: '继续'
+    },
+    autocomplete: {
+      clear: '清除',
+      loading: '加载中',
+      noData: '没有数据',
+      noMatch: '没有匹配的数据',
+      results: '{count} 个结果',
+      trigger: '显示选项'
     },
     banner: {
       close: '关闭'
     },
+    blogPost: {
+      link: '文章链接'
+    },
     breadcrumb: {
       label: '面包屑导航'
     },
+    button: {
+      pending: '加载中'
+    },
     calendar: {
-      label: '事件日期',
       monthPicker: '月份选择器',
       nextMonth: '下个月',
       nextYear: '下一年',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: '轮播',
       slide: '幻灯片',
       slideLabel: '第 {slide} 张，共 {total} 张'
+    },
+    changelogVersion: {
+      link: '版本链接'
+    },
+    chart: {
+      label: '图表'
     },
     chatAttachment: {
       uploading: '正在上传',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: '已思考',
       thoughtFor: '思考了 {duration}'
     },
+    checkboxGroup: {
+      selectAll: '全选'
+    },
     colorMode: {
       dark: '深色',
+      label: '颜色模式',
       light: '浅色',
       switchToDark: '切换到深色模式',
       switchToLight: '切换到浅色模式',
       system: '系统'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: '透明度',
+      blue: '蓝',
+      brightness: '明度',
+      chroma: '色度',
+      chromaLightness: '色度和亮度',
+      green: '绿',
+      hue: '色相',
+      lightness: '亮度',
+      red: '红',
+      redGreen: '红和绿',
+      saturation: '饱和度',
+      saturationBrightness: '饱和度和明度',
+      saturationLightness: '饱和度和亮度'
+    },
+    command: {
       back: '返回',
       close: '关闭',
       filterPlaceholder: '输入命令或搜索…',
+      loading: '加载中',
       noData: '没有数据',
       noMatch: '没有匹配的数据',
-      results: '搜索结果'
+      pending: '加载中',
+      results: '{count} 个结果'
     },
     contentSearch: {
       links: '链接',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: '搜索…'
     },
-    contentToc: {
-      title: '本页内容'
+    pageCard: {
+      link: '卡片链接'
     },
-    dropdownMenu: {
-      filterPlaceholder: '搜索…',
-      noMatch: '没有匹配的数据'
+    pageFeature: {
+      link: '功能链接'
+    },
+    pageToc: {
+      title: '本页内容'
     },
     dashboardSearch: {
       theme: '主题'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: '打开侧边栏'
     },
     drawer: {
-      close: '关闭'
+      close: '关闭',
+      pending: '加载中',
+      resize: '调整大小'
+    },
+    editorDragHandle: {
+      label: '拖动以移动'
     },
     editorEmojiMenu: {
       label: '表情符号'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: '返回首页'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '删除 {filename}'
     },
     header: {
       close: '关闭菜单',
       open: '打开菜单'
     },
-    inputDate: {
-      day: '日',
-      dayPeriod: '上午/下午',
-      empty: '空',
-      era: '纪元',
-      hour: '小时',
-      minute: '分钟',
-      month: '月',
-      second: '秒',
-      timeZoneName: '时区',
-      year: '年'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: '清除',
       create: '创建 "{label}"',
+      filterPlaceholder: '搜索…',
+      loading: '加载中',
       noData: '没有数据',
       noMatch: '没有匹配的数据',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} 个结果',
+      selectAll: '全选',
       trigger: '显示选项'
     },
-    inputNumber: {
+    input: {
+      clear: '清除'
+    },
+    numberInput: {
       decrement: '减少',
       increment: '增加',
       roledescription: '数字输入框'
     },
-    inputRating: {
-      rate: '评分 {value} 分，满分 {length} 分'
+    rating: {
+      rate: '评分 {value} 分，满分 {length} 分',
+      rated: '已评 {value} 分，满分 {length} 分'
     },
-    inputTime: {
-      dayPeriod: '上午/下午',
-      hour: '小时',
-      minute: '分钟',
-      second: '秒',
-      timeZoneName: '时区'
+    resizable: {
+      resize: '调整大小'
+    },
+    menu: {
+      pending: '加载中'
+    },
+    navigationMenu: {
+      more: '更多{label}页面'
     },
     listbox: {
-      filterPlaceholder: '搜索…',
-      noData: '没有数据',
-      noMatch: '没有匹配的数据'
+      noData: '没有数据'
     },
-    modal: {
-      close: '关闭'
+    localeSelect: {
+      label: '语言'
+    },
+    dialog: {
+      close: '关闭',
+      pending: '加载中'
     },
     pagination: {
       first: '第一页',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: '第 {page} 页',
       prev: '上一页'
     },
-    pinInput: {
-      input: 'PIN 码，第 {index} 位，共 {length} 位'
+    passwordInput: {
+      show: '显示密码'
     },
     pricingTable: {
-      caption: '价格方案比较'
+      caption: '价格方案比较',
+      included: '包含',
+      notIncluded: '不包含'
     },
     prose: {
+      card: {
+        link: '卡片链接'
+      },
       codeCollapse: {
         closeText: '收起',
         label: '{text}{name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: '属性',
         openText: '显示'
       },
+      field: {
+        required: '必填'
+      },
       pre: {
         copy: '复制代码到剪贴板'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: '关闭',
+      title: '导航',
       toggle: '切换'
     },
-    selectMenu: {
-      create: '创建 "{label}"',
+    select: {
+      clear: '清除',
       filterPlaceholder: '搜索…',
+      loading: '加载中',
+      more: '{count} more',
       noData: '没有数据',
-      noMatch: '没有匹配的数据'
+      noMatch: '没有匹配的数据',
+      results: '{count} 个结果',
+      selectAll: '全选'
     },
     skeleton: {
       label: '加载中'
-    },
-    slideover: {
-      close: '关闭'
     },
     slider: {
       max: '最大值',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: '关闭'
     },
     toaster: {
-      label: '通知',
       viewport: '通知（{hotkey}）'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: '加载中',
+      pending: '加载中'
+    },
+    triggerMenu: {
+      loading: '加载中',
+      noMatch: '没有匹配的数据',
+      pending: '加载中',
+      results: '{count} 个结果'
     }
   }
 })

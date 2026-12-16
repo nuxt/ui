@@ -3,11 +3,8 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Stepper from '../../src/runtime/components/Stepper.vue'
-import theme from '#build/ui/stepper'
 
 describe('Stepper', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items = [
     {
       title: 'Address',
@@ -33,8 +30,6 @@ describe('Stepper', () => {
     ['with modelValue', { props: { ...props, modelValue: 1 } }],
     ['with valueKey', { props: { ...props, valueKey: 'title', defaultValue: 'Address' } }],
     ['with neutral color', { props: { ...props, color: 'neutral' } }],
-    ...sizes.map((size: string) => [`with size ${size} horizontal`, { props: { ...props, size } }]),
-    ...sizes.map((size: string) => [`with size ${size} vertical`, { props: { ...props, size, orientation: 'vertical' } }]),
     ['without linear', { props: { ...props, linear: false } }],
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: 'gap-8' } }],

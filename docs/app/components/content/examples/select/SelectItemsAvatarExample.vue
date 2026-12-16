@@ -40,11 +40,11 @@ const items = ref([
   }
 ] satisfies SelectItem[])
 
-const value = ref(items.value[0]?.value)
+const value = ref('benjamincanac')
 
 const avatar = computed(() => items.value.find(item => item.value === value.value)?.avatar)
 </script>
 
 <template>
-  <USelect v-model="value" :items="items" value-key="value" :avatar="avatar" class="w-48" />
+  <USelect v-model="value" :items="items" aria-label="User" :avatar="avatar" class="w-48" />
 </template>

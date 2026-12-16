@@ -74,7 +74,7 @@ const ui = computed(() => tv(theme, overrides.value)({
         :icon="props.icon || appConfig.ui.icons.chevronDown"
         color="neutral"
         variant="outline"
-        :data-state="open ? 'open' : 'closed'"
+        :aria-expanded="open"
         :label="t('prose.codeCollapse.label', { text: open ? (props.closeText || t('prose.codeCollapse.closeText')) : (props.openText || t('prose.codeCollapse.openText')), name: props.name || t('prose.codeCollapse.name') })"
         :class="ui.trigger({ class: props.ui?.trigger })"
         :ui="{ leadingIcon: ui.triggerIcon({ class: props.ui?.triggerIcon }) }"

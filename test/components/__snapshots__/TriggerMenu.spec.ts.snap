@@ -1,0 +1,224 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TriggerMenu > renders with ariaLabel correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" data-slot="trigger-menu-input" aria-label="Message" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with autoResize correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed resize-none" rows="3" style="min-height: calc(3 * 1lh + 2 * var(--ui-control-py)); max-height: calc(4 * 1lh + 2 * var(--ui-control-py)); field-sizing: content;" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with avatar correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed ps-(--ui-control-gap)" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea><span data-slot="trigger-menu-leading" class="order-first flex items-center h-[calc(1lh+2*var(--ui-control-py))] ps-(--ui-control-px)"><span data-slot="trigger-menu-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-4 text-[0.5rem] shrink-0"><img class="size-full rounded-[inherit] object-cover" width="16" height="16" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+  <!--v-if--></span></span>
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with class correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)] w-full"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with default slot correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>Default slot
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with defaultValue correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value="Hello" data-filled=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with disabled correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" disabled="" data-slot="trigger-menu-input" data-disabled="" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with icon correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed ps-(--ui-control-gap)" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea><span data-slot="trigger-menu-leading" class="order-first flex items-center h-[calc(1lh+2*var(--ui-control-py))] ps-(--ui-control-px)"><span class="iconify i-lucide:at-sign shrink-0 text-faint size-(--ui-control-icon-size)" aria-hidden="true" data-slot="trigger-menu-leading-icon"></span></span>
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with id correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" data-slot="trigger-menu-input" id="id" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with leading slot correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed ps-(--ui-control-gap)" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea><span data-slot="trigger-menu-leading" class="order-first flex items-center h-[calc(1lh+2*var(--ui-control-py))] ps-(--ui-control-px)">Leading slot</span>
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with leadingIcon correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed ps-(--ui-control-gap)" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea><span data-slot="trigger-menu-leading" class="order-first flex items-center h-[calc(1lh+2*var(--ui-control-py))] ps-(--ui-control-px)"><span class="iconify i-lucide:arrow-left shrink-0 text-faint size-(--ui-control-icon-size)" aria-hidden="true" data-slot="trigger-menu-leading-icon"></span></span>
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with loading correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed ps-(--ui-control-gap)" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea><span data-slot="trigger-menu-leading" class="order-first flex items-center h-[calc(1lh+2*var(--ui-control-py))] ps-(--ui-control-px)"><span class="iconify i-lucide:loader-circle shrink-0 text-faint size-(--ui-control-icon-size) animate-spin" aria-hidden="true" data-slot="trigger-menu-leading-icon"></span></span>
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true">Loading</div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with loading trailing correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed pe-(--ui-control-gap)" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if--><span data-slot="trigger-menu-trailing" class="flex items-center h-[calc(1lh+2*var(--ui-control-py))] pe-(--ui-control-px)"><span class="iconify i-lucide:loader-circle shrink-0 text-faint size-(--ui-control-icon-size) animate-spin" aria-hidden="true" data-slot="trigger-menu-trailing-icon"></span></span>
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true">Loading</div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with modelValue correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value="Hello" data-filled=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with name correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" name="name" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with placeholder correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" placeholder="Type @ to mention someone" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with readOnly correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" readonly="" data-slot="trigger-menu-input" data-readonly="" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with required correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" required="" data-slot="trigger-menu-input" data-required="" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with rows correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="5" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with trailing slot correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed pe-(--ui-control-gap)" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if--><span data-slot="trigger-menu-trailing" class="flex items-center h-[calc(1lh+2*var(--ui-control-py))] pe-(--ui-control-px)">Trailing slot</span>
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with trailingIcon correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed pe-(--ui-control-gap)" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if--><span data-slot="trigger-menu-trailing" class="flex items-center h-[calc(1lh+2*var(--ui-control-py))] pe-(--ui-control-px)"><span class="iconify i-lucide:arrow-right shrink-0 text-faint size-(--ui-control-icon-size)" aria-hidden="true" data-slot="trigger-menu-trailing-icon"></span></span>
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with triggers correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;
+
+exports[`TriggerMenu > renders with ui correctly 1`] = `
+"<div data-slot="trigger-menu" class="relative inline-flex items-start rounded-md cursor-text has-[>[data-slot=trigger-menu-input]:disabled]:cursor-not-allowed has-[>[data-slot=trigger-menu-input]:disabled]:opacity-(--ui-disabled-opacity) transition-colors [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--leading)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>[data-slot=trigger-menu-input]:focus-visible]:outline-(length:--ui-focus-width) has-[>[data-slot=trigger-menu-input]:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]"><textarea class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) min-h-[calc(1lh+2*var(--ui-control-py))] disabled:cursor-not-allowed font-mono" rows="3" data-slot="trigger-menu-input" aria-autocomplete="list" aria-haspopup="listbox" data-closed="" value=""></textarea>
+  <!--v-if-->
+  <!--v-if-->
+  <!---->
+  <div class="sr-only" data-slot="trigger-menu-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!---->
+</div>"
+`;

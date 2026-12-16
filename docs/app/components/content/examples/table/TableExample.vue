@@ -7,7 +7,7 @@ import { useClipboard } from '@vueuse/core'
 const UButton = resolveComponent('UButton')
 const UCheckbox = resolveComponent('UCheckbox')
 const UBadge = resolveComponent('UBadge')
-const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UMenu = resolveComponent('UMenu')
 
 const toast = useToast()
 const { copy } = useClipboard()
@@ -230,24 +230,25 @@ const columns: TableColumn<Payment>[] = [{
   },
   cell: ({ row }) => {
     const items = [{
-      type: 'label',
-      label: 'Actions'
-    }, {
-      label: 'Copy payment ID',
-      onSelect() {
-        copy(row.original.id)
+      type: 'group',
+      label: 'Actions',
+      items: [{
+        label: 'Copy payment ID',
+        onSelect() {
+          copy(row.original.id)
 
-        toast.add({
-          title: 'Payment ID copied to clipboard!',
-          color: 'success',
-          icon: 'i-lucide-circle-check'
-        })
-      }
-    }, {
-      label: row.getIsExpanded() ? 'Collapse' : 'Expand',
-      onSelect() {
-        row.toggleExpanded()
-      }
+          toast.add({
+            title: 'Payment ID copied to clipboard!',
+            color: 'success',
+            icon: 'i-lucide-circle-check'
+          })
+        }
+      }, {
+        label: row.getIsExpanded() ? 'Collapse' : 'Expand',
+        onSelect() {
+          row.toggleExpanded()
+        }
+      }]
     }, {
       type: 'separator'
     }, {
@@ -256,7 +257,7 @@ const columns: TableColumn<Payment>[] = [{
       label: 'View payment details'
     }]
 
-    return h(UDropdownMenu, {
+    return h(UMenu, {
       'content': {
         align: 'end'
       },
@@ -290,16 +291,14 @@ function randomize() {
 
       <UButton color="neutral" label="Randomize" @click="randomize" />
 
-      <UDropdownMenu
+      <UMenu
         :items="table?.tableApi?.getAllColumns().filter(column => column.getCanHide()).map(column => ({
-          label: upperFirst(column.id),
           type: 'checkbox' as const,
+          value: column.id,
+          label: upperFirst(column.id),
           checked: column.getIsVisible(),
-          onUpdateChecked(checked: boolean) {
+          onCheckedChange(checked: boolean) {
             column.toggleVisibility(checked)
-          },
-          onSelect(e: Event) {
-            e.preventDefault()
           }
         }))"
         :content="{ align: 'end' }"
@@ -312,7 +311,7 @@ function randomize() {
           class="ms-auto"
           aria-label="Columns select dropdown"
         />
-      </UDropdownMenu>
+      </UMenu>
     </div>
 
     <UTable

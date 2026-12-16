@@ -5,7 +5,7 @@ import type { Column } from '@tanstack/vue-table'
 
 const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
-const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UMenu = resolveComponent('UMenu')
 
 type Payment = {
   id: string
@@ -104,33 +104,34 @@ const columns: TableColumn<Payment>[] = [{
 function getHeader(column: Column<TableFeatures, Payment>, label: string) {
   const isSorted = column.getIsSorted()
 
-  return h(UDropdownMenu, {
-    'content': {
-      align: 'start'
-    },
+  return h(UMenu, {
     'aria-label': `Sort ${label}`,
     'items': [{
-      label: 'Asc',
       type: 'checkbox',
+      value: 'asc',
+      label: 'Asc',
       icon: 'i-lucide-arrow-up-narrow-wide',
       checked: isSorted === 'asc',
-      onSelect: () => {
-        if (isSorted === 'asc') {
-          column.clearSorting()
-        } else {
+      closeOnSelect: true,
+      onCheckedChange: (checked: boolean) => {
+        if (checked) {
           column.toggleSorting(false)
+        } else {
+          column.clearSorting()
         }
       }
     }, {
+      type: 'checkbox',
+      value: 'desc',
       label: 'Desc',
       icon: 'i-lucide-arrow-down-wide-narrow',
-      type: 'checkbox',
       checked: isSorted === 'desc',
-      onSelect: () => {
-        if (isSorted === 'desc') {
-          column.clearSorting()
-        } else {
+      closeOnSelect: true,
+      onCheckedChange: (checked: boolean) => {
+        if (checked) {
           column.toggleSorting(true)
+        } else {
+          column.clearSorting()
         }
       }
     }]
@@ -139,7 +140,7 @@ function getHeader(column: Column<TableFeatures, Payment>, label: string) {
     'variant': 'ghost',
     label,
     'icon': isSorted ? (isSorted === 'asc' ? 'i-lucide-arrow-up-narrow-wide' : 'i-lucide-arrow-down-wide-narrow') : 'i-lucide-arrow-up-down',
-    'class': '-mx-2.5 data-[state=open]:bg-soft',
+    'class': '-mx-2.5 data-open:bg-soft',
     'aria-label': `Sort by ${label}`
   }))
 }

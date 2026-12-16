@@ -1,7 +1,5 @@
 import { defu } from 'defu'
-import { isEqual } from 'ohash/utils'
 import { withTrailingSlash, withLeadingSlash, joinURL } from 'ufo'
-import type { GetItemKeys } from '../types/utils'
 import { colorName, colors } from '../theme/color'
 
 export function pick<Data extends object, Keys extends keyof Data>(data: Data, keys: Keys[]): Pick<Data, Keys> {
@@ -76,30 +74,6 @@ export function looseToNumber(val: any): any {
   return Number.isNaN(n) ? val : n
 }
 
-export function compare<T>(value?: T, currentValue?: T, comparator?: string | ((a: T, b: T) => boolean)) {
-  if (value === undefined || currentValue === undefined) {
-    return false
-  }
-
-  if (value === null || currentValue === null) {
-    return value === currentValue
-  }
-
-  if (typeof value === 'string') {
-    return value === currentValue
-  }
-
-  if (typeof comparator === 'function') {
-    return comparator(value, currentValue)
-  }
-
-  if (typeof comparator === 'string') {
-    return get(value!, comparator) === get(currentValue!, comparator)
-  }
-
-  return isEqual(value, currentValue)
-}
-
 export function isEmpty(value: unknown): boolean {
   if (value == null) {
     return true
@@ -135,89 +109,6 @@ export function isEmpty(value: unknown): boolean {
   }
 
   return false
-}
-
-export function findItem<T extends Array<any>, V>(
-  items: T,
-  value: V | undefined | null,
-  options: {
-    valueKey?: GetItemKeys<T>
-    by?: string | ((a: any, b: any) => boolean)
-  } = {}
-): T[number] | undefined {
-  const { valueKey, by } = options
-
-  return items.find((item) => {
-    const itemValue = (typeof item === 'object' && item !== null && valueKey)
-      ? get(item, valueKey as string)
-      : item
-    return compare(itemValue, value, by)
-  })
-}
-
-export function getSelectedItem<T extends Array<any>>(
-  items: T,
-  value: unknown,
-  options: {
-    valueKey?: GetItemKeys<T>
-    by?: string | ((a: any, b: any) => boolean)
-    multiple?: boolean
-  } = {}
-): T[number] | T[number][] | undefined {
-  const { multiple, ...findOptions } = options
-
-  // Without `valueKey` the model value is the item itself, so keep it when `items` no longer contains it (e.g. async items).
-  const resolve = (v: unknown) => findItem(items, v, findOptions) ?? ((findOptions.valueKey || v == null) ? undefined : v)
-
-  if (multiple) {
-    return Array.isArray(value) ? value.map(resolve).filter(item => item !== undefined) : []
-  }
-
-  return resolve(value)
-}
-
-export function getDisplayValue<T extends Array<any>, V>(
-  items: T,
-  value: V | undefined | null,
-  options: {
-    valueKey?: GetItemKeys<T>
-    labelKey?: GetItemKeys<T>
-    by?: string | ((a: any, b: any) => boolean)
-  } = {}
-): string | undefined {
-  const { valueKey, labelKey, by } = options
-
-  const foundItem = findItem(items, value, { valueKey, by })
-
-  if (isEmpty(value) && foundItem) {
-    return labelKey ? get(foundItem as Record<string, any>, labelKey as string) : undefined
-  }
-
-  if (isEmpty(value)) {
-    return undefined
-  }
-
-  const source = foundItem ?? value
-
-  if (source === null || source === undefined) {
-    return undefined
-  }
-
-  if (typeof source === 'object') {
-    return labelKey ? get(source as Record<string, any>, labelKey as string) : undefined
-  }
-
-  return String(source)
-}
-
-export function isArrayOfArray<
-  A extends any[] | any[][]
->(item: A): item is A extends Array<infer T>
-  ? T extends any[]
-    ? T[]
-    : never
-  : never {
-  return Array.isArray(item[0])
 }
 
 export function getSlotChildrenText(children: any) {
@@ -346,3 +237,6 @@ export function resolveColor(color: string): string {
 }
 
 export * from './content'
+
+// Keeps the source of a change made after an `await`, like in a Button's click handler
+export { withSource } from '@ui-sdk/vue/observe'

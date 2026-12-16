@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Kapat'
     },
+    alertDialog: {
+      cancel: 'İptal',
+      confirm: 'Devam et',
+      pending: 'Yükleniyor'
+    },
     authForm: {
-      hidePassword: 'Şifreyi gizle',
-      showPassword: 'Şifreyi göster',
       submit: 'Devam et'
+    },
+    autocomplete: {
+      clear: 'Temizle',
+      loading: 'Yükleniyor',
+      noData: 'Veri yok',
+      noMatch: 'Eşleşen veri yok',
+      results: '{count} sonuç',
+      trigger: 'Seçenekleri göster'
     },
     banner: {
       close: 'Kapat'
     },
+    blogPost: {
+      link: 'Gönderi bağlantısı'
+    },
     breadcrumb: {
       label: 'içerik haritası'
     },
+    button: {
+      pending: 'Yükleniyor'
+    },
     calendar: {
-      label: 'Etkinlik tarihi',
       monthPicker: 'Ay seçici',
       nextMonth: 'Sonraki ay',
       nextYear: 'Sonraki yıl',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slayt',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Sürüm bağlantısı'
+    },
+    chart: {
+      label: 'Grafik'
     },
     chatAttachment: {
       uploading: 'Yükleniyor',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Düşündü',
       thoughtFor: '{duration} düşündü'
     },
+    checkboxGroup: {
+      selectAll: 'Tümünü seç'
+    },
     colorMode: {
       dark: 'Koyu',
+      label: 'Renk modu',
       light: 'Açık',
       switchToDark: 'Koyu moda geç',
       switchToLight: 'Açık moda geç',
       system: 'Sistem'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Mavi',
+      brightness: 'Parlaklık',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma ve açıklık',
+      green: 'Yeşil',
+      hue: 'Ton',
+      lightness: 'Açıklık',
+      red: 'Kırmızı',
+      redGreen: 'Kırmızı ve yeşil',
+      saturation: 'Doygunluk',
+      saturationBrightness: 'Doygunluk ve parlaklık',
+      saturationLightness: 'Doygunluk ve açıklık'
+    },
+    command: {
       back: 'Geri',
       close: 'Kapat',
       filterPlaceholder: 'Bir komut yazın veya arama yapın…',
+      loading: 'Yükleniyor',
       noData: 'Veri yok',
       noMatch: 'Eşleşen veri yok',
-      results: 'Sonuçlar'
+      pending: 'Yükleniyor',
+      results: '{count} sonuç'
     },
     contentSearch: {
       links: 'Bağlantılar',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Ara…'
     },
-    contentToc: {
-      title: 'Bu sayfada'
+    pageCard: {
+      link: 'Kart bağlantısı'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Ara…',
-      noMatch: 'Eşleşen veri yok'
+    pageFeature: {
+      link: 'Özellik bağlantısı'
+    },
+    pageToc: {
+      title: 'Bu sayfada'
     },
     dashboardSearch: {
       theme: 'Tema'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Kenar çubuğunu aç'
     },
     drawer: {
-      close: 'Kapat'
+      close: 'Kapat',
+      pending: 'Yükleniyor',
+      resize: 'Yeniden boyutlandır'
+    },
+    editorDragHandle: {
+      label: 'Taşımak için sürükleyin'
     },
     editorEmojiMenu: {
       label: 'Emojiler'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Ana sayfaya dön'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} kaldır'
     },
     header: {
       close: 'Menüyü kapat',
       open: 'Menüyü aç'
     },
-    inputDate: {
-      day: 'gün',
-      dayPeriod: 'ÖÖ/ÖS',
-      empty: 'Boş',
-      era: 'çağ',
-      hour: 'saat',
-      minute: 'dakika',
-      month: 'ay',
-      second: 'saniye',
-      timeZoneName: 'saat dilimi',
-      year: 'yıl'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Temizle',
       create: '"{label}" oluştur',
+      filterPlaceholder: 'Ara…',
+      loading: 'Yükleniyor',
       noData: 'Veri yok',
       noMatch: 'Eşleşen veri yok',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} sonuç',
+      selectAll: 'Tümünü seç',
       trigger: 'Seçenekleri göster'
     },
-    inputNumber: {
+    input: {
+      clear: 'Temizle'
+    },
+    numberInput: {
       decrement: 'Azalt',
       increment: 'Arttır',
       roledescription: 'sayı alanı'
     },
-    inputRating: {
-      rate: '{length} üzerinden {value} puan ver'
+    rating: {
+      rate: '{length} üzerinden {value} puan ver',
+      rated: '{length} üzerinden {value} puan aldı'
     },
-    inputTime: {
-      dayPeriod: 'ÖÖ/ÖS',
-      hour: 'saat',
-      minute: 'dakika',
-      second: 'saniye',
-      timeZoneName: 'saat dilimi'
+    resizable: {
+      resize: 'Yeniden boyutlandır'
+    },
+    menu: {
+      pending: 'Yükleniyor'
+    },
+    navigationMenu: {
+      more: 'Diğer {label} sayfaları'
     },
     listbox: {
-      filterPlaceholder: 'Ara…',
-      noData: 'Veri yok',
-      noMatch: 'Eşleşen veri yok'
+      noData: 'Veri yok'
     },
-    modal: {
-      close: 'Kapat'
+    localeSelect: {
+      label: 'Dil'
+    },
+    dialog: {
+      close: 'Kapat',
+      pending: 'Yükleniyor'
     },
     pagination: {
       first: 'İlk sayfa',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Sayfa {page}',
       prev: 'Önceki sayfa'
     },
-    pinInput: {
-      input: 'PIN kodu, {index}. karakter (toplam {length})'
+    passwordInput: {
+      show: 'Şifreyi göster'
     },
     pricingTable: {
-      caption: 'Fiyat planlarını karşılaştır'
+      caption: 'Fiyat planlarını karşılaştır',
+      included: 'Dahil',
+      notIncluded: 'Dahil değil'
     },
     prose: {
+      card: {
+        link: 'Kart bağlantısı'
+      },
       codeCollapse: {
         closeText: 'daralt',
         label: '{name} {text}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'Özellikleri',
         openText: 'göster'
       },
+      field: {
+        required: 'zorunlu'
+      },
       pre: {
         copy: 'Kodu panoya kopyala'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Kapat',
+      title: 'Gezinme',
       toggle: 'Aç/kapat'
     },
-    selectMenu: {
-      create: '"{label}" oluştur',
+    select: {
+      clear: 'Temizle',
       filterPlaceholder: 'Ara…',
+      loading: 'Yükleniyor',
+      more: '{count} more',
       noData: 'Veri yok',
-      noMatch: 'Eşleşen veri yok'
+      noMatch: 'Eşleşen veri yok',
+      results: '{count} sonuç',
+      selectAll: 'Tümünü seç'
     },
     skeleton: {
       label: 'yükleniyor'
-    },
-    slideover: {
-      close: 'Kapat'
     },
     slider: {
       max: 'Maksimum',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Kapat'
     },
     toaster: {
-      label: 'Bildirim',
       viewport: 'Bildirimler ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Yükleniyor',
+      pending: 'Yükleniyor'
+    },
+    triggerMenu: {
+      loading: 'Yükleniyor',
+      noMatch: 'Eşleşen veri yok',
+      pending: 'Yükleniyor',
+      results: '{count} sonuç'
     }
   }
 })

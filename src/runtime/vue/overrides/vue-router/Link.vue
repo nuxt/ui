@@ -65,7 +65,8 @@ export interface LinkSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { isEqual } from 'ohash/utils'
-import { useForwardProps, Slot } from 'reka-ui'
+import { useForwardAssignedProps } from '../../../composables/useForwardProps'
+import { Slot } from '../../../utils/primitive'
 import { hasProtocol } from 'ufo'
 import { useRoute, RouterLink } from 'vue-router'
 import { useComponentOverrides } from '../../../composables/useComponentProps'
@@ -88,7 +89,7 @@ const route = useRoute()
 
 const overrides = useComponentOverrides((ui: Link['AppConfig']['ui']) => ui.link)
 
-const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'ui', 'target', 'rel', 'noRel'])))
+const routerLinkProps = useForwardAssignedProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'ui', 'target', 'rel', 'noRel'])))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value))
@@ -165,7 +166,7 @@ function resolveLinkClass({ route, isActive, isExactActive }: any = {}) {
     return [props.class, active ? props.activeClass : props.inactiveClass]
   }
 
-  return ui.value({ active, disabled: props.disabled }).base({ class: [props.ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  return ui.value({ active, disabled: props.disabled }).root({ class: [props.ui?.root, props.class, active ? props.activeClass : props.inactiveClass] })
 }
 </script>
 

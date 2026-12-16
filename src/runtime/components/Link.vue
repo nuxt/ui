@@ -122,7 +122,8 @@ interface NuxtLinkDefaultSlotProps {
 <script setup lang="ts">
 import { computed, getCurrentInstance, mergeProps, onMounted, onBeforeUnmount } from 'vue'
 import { isEqual } from 'ohash/utils'
-import { useForwardProps, Slot } from 'reka-ui'
+import { useForwardAssignedProps } from '../composables/useForwardProps'
+import { Slot } from '../utils/primitive'
 import { hasProtocol } from 'ufo'
 import { useRoute, useNuxtApp, onNuxtReady } from '#imports'
 import { omit } from '../utils'
@@ -147,7 +148,7 @@ const route = useRoute()
 const overrides = useComponentOverrides((ui: Link['AppConfig']['ui']) => ui.link)
 const nuxtApp = useNuxtApp()
 
-const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'ui'])))
+const nuxtLinkProps = useForwardAssignedProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'ui'])))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value))
@@ -250,7 +251,7 @@ function resolveLinkClass({ route, isActive, isExactActive, prefetched }: any = 
     return [props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass]
   }
 
-  return ui.value({ active, disabled: props.disabled }).base({ class: [props.ui?.base, props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass] })
+  return ui.value({ active, disabled: props.disabled }).root({ class: [props.ui?.root, props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass] })
 }
 
 // Since Nuxt 4.5, NuxtLink no longer prefetches `custom` links itself and

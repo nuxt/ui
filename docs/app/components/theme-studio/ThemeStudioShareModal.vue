@@ -133,7 +133,7 @@ watch(open, async (isOpen) => {
 </script>
 
 <template>
-  <UModal
+  <UDialog
     v-model:open="open"
     title="Export theme"
     :ui="{ content: 'max-w-4xl', body: 'p-0 sm:p-0' }"
@@ -153,9 +153,9 @@ watch(open, async (isOpen) => {
         <div class="flex items-center gap-2">
           <UInput
             :model-value="link"
-            readonly
+            read-only
             class="flex-1 min-w-0"
-            :ui="{ base: 'font-mono text-xs py-2' }"
+            :ui="{ root: 'font-mono text-xs py-2' }"
             aria-label="Link to this theme"
             @focus="($event.target as HTMLInputElement).select()"
           />
@@ -179,11 +179,11 @@ watch(open, async (isOpen) => {
           <UTabs
             v-model="mode"
             :items="modes"
-            :content="false"
+            :panel="false"
             color="neutral"
             size="xs"
             class="w-32"
-            :ui="{ trigger: 'basis-0 px-1' }"
+            :ui="{ tab: 'basis-0 px-1' }"
             aria-label="Export as"
           />
         </div>
@@ -191,7 +191,7 @@ watch(open, async (isOpen) => {
         <div class="flex flex-wrap items-center gap-2">
           <!-- A theme is one file of its own, so its name stands where the
                app's file tabs are -->
-          <UFieldGroup v-if="asTheme">
+          <UButtonGroup v-if="asTheme">
             <UBadge color="neutral" variant="outline" size="lg" label="data-theme=" class="font-mono text-xs" />
 
             <UInput
@@ -201,9 +201,9 @@ watch(open, async (isOpen) => {
               :color="validName ? 'neutral' : 'error'"
               :highlight="!validName"
               class="w-36"
-              :ui="{ base: 'font-mono text-xs' }"
+              :ui="{ root: 'font-mono text-xs' }"
             />
-          </UFieldGroup>
+          </UButtonGroup>
 
           <template v-else>
             <UButton
@@ -228,7 +228,7 @@ watch(open, async (isOpen) => {
               label="Copy"
               color="neutral"
               variant="outline"
-              :ui="{ base: 'px-1.5 sm:px-2.5', label: 'hidden sm:inline-flex' }"
+              :ui="{ root: 'px-1.5 sm:px-2.5', label: 'hidden sm:inline-flex' }"
               :disabled="!pane.code"
               @click="copyFile"
             />
@@ -262,5 +262,5 @@ watch(open, async (isOpen) => {
         </ProsePre>
       </div>
     </template>
-  </UModal>
+  </UDialog>
 </template>

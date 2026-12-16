@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useAppConfig } from '#imports'
@@ -6,11 +6,9 @@ import Button from '../../../src/runtime/components/Button.vue'
 import Card from '../../../src/runtime/components/Card.vue'
 import ChatReasoning from '../../../src/runtime/components/ChatReasoning.vue'
 import ChatTool from '../../../src/runtime/components/ChatTool.vue'
-import ContextMenu from '../../../src/runtime/components/ContextMenu.vue'
-import DropdownMenu from '../../../src/runtime/components/DropdownMenu.vue'
+import Menu from '../../../src/runtime/components/Menu.vue'
 import Popover from '../../../src/runtime/components/Popover.vue'
 import Select from '../../../src/runtime/components/Select.vue'
-import SelectMenu from '../../../src/runtime/components/SelectMenu.vue'
 import Theme from '../../../src/runtime/components/Theme.vue'
 import A from '../../../src/runtime/components/prose/A.vue'
 import Badge from '../../../src/runtime/components/prose/Badge.vue'
@@ -39,11 +37,10 @@ describe('unsafe components from markdown', () => {
     ['ChatTool `as` fallthrough', ChatTool, { props: { text: 'Tool' }, attrs: { as: payload() } }],
     ['ChatReasoning `as` fallthrough', ChatReasoning, { props: { text: 'Thinking' }, attrs: { as: payload() } }],
     ['Select `as` fallthrough', Select, { props: { items: ['a'] }, attrs: { as: payload() } }],
-    ['SelectMenu `as` fallthrough', SelectMenu, { props: { items: ['a'] }, attrs: { as: payload() } }],
     ['Field forged VNode `as` fallthrough', Field, { attrs: { as: vnode() } }],
     ['Icon forged VNode `name`', Icon, { props: { name: vnode() } }],
     ['Icon element-like `template`', Icon, { props: { name: { template: { nodeType: 1, innerHTML: '<b>{{ 7 * 191 }}</b>' } } } }],
-    ['Popover `content.as`', Popover, { props: { open: true, portal: false, content: { as: payload() } }, slots: { content: () => 'Content' } }],
+    ['Popover `content.as`', Popover, { props: { open: true, content: { as: payload() } }, slots: { content: () => 'Content' } }],
     ['CodeTree `items` fallthrough', CodeTree, { attrs: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: payload() }] } }],
     ['CodeTree `items` fallthrough forged VNode', CodeTree, { attrs: { defaultValue: 'a.txt', items: [{ label: 'a.txt', component: vnode() }] } }],
     ['Accordion `items` fallthrough', ProseAccordion, { attrs: { items: [{ label: 'a', component: payload() }] }, slots: { default: () => h(ProseAccordionItem, { label: 'b' }, () => 'c') } }],
@@ -83,25 +80,17 @@ describe('unsafe components from markdown', () => {
     expect(wrapper.text()).toContain('c')
   })
 
-  // A submenu's `content` comes from the items, not through a prop the proxy
-  // checks. Reka UI renders a `div` for these too, so its fallback warning shows
-  // whether the value got past the menu.
-  it.each([
-    ['DropdownMenu', DropdownMenu, { open: true }, () => h('button', 'Open'), undefined],
-    ['ContextMenu', ContextMenu, {}, () => h('span', 'Right click'), 'span']
-  ])('drops an unsafe %s `items[].content.as`', async (name, component: any, props, trigger, target) => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    try {
-      // Reka warns once per string, so each menu gets its own
-      for (const as of [payload(), vnode(), 'iframe', `img src=x onerror=${name}`]) {
-        const wrapper = await mountSuspended(component, { props: { ...props, portal: false, items: [{ label: 'a', open: true, content: { as }, children: [{ label: 'b' }] }] }, slots: { default: trigger } })
-        if (target) await wrapper.find(target).trigger('click.right')
-        expect(wrapper.text()).toContain('b')
-        expect(wrapper.html()).not.toMatch(/1337|<(script|iframe)|onerror/)
-      }
-      expect(warn.mock.calls.filter(([message]) => String(message).startsWith('[Reka UI] Primitive'))).toEqual([])
-    } finally {
-      warn.mockRestore()
+  // A submenu's `content` comes from the items, not through a prop the proxy checks.
+  // UI SDK's parts render no `as`, so the value can only end up as a plain attribute.
+  it('renders nothing from an unsafe Menu `items[].content.as`', async () => {
+    for (const as of [payload(), vnode(), 'iframe', 'img src=x onerror=alert(1)']) {
+      const wrapper = await mountSuspended(Menu, { props: { open: true, items: [{ type: 'submenu', label: 'a', open: true, content: { as }, items: [{ label: 'b' }] }] }, slots: { default: () => h('button', 'Open') } })
+      expect(wrapper.text()).toContain('b')
+      expect(wrapper.html()).not.toContain('1337')
+
+      const container = document.createElement('div')
+      container.innerHTML = wrapper.html()
+      expect(container.querySelector('script, iframe, img, [onerror]')).toBeNull()
     }
   })
 

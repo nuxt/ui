@@ -9,7 +9,7 @@ export default defineTheme({
     toggle: '',
     handle: '',
     content: 'lg:hidden',
-    overlay: 'lg:hidden'
+    backdrop: 'lg:hidden'
   },
   variants: {
     menu: {

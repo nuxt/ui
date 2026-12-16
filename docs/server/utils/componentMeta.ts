@@ -47,7 +47,10 @@ export function compactProp(prop: any, defaultVariants?: Record<string, any>): C
       defaultValue = tag
     } else if (defaultVariants && prop.name in defaultVariants) {
       const variant = defaultVariants[prop.name]
-      defaultValue = typeof variant === 'string' ? `'${variant}'` : variant
+      // A variant can share its name with a prop of another type, like the `title` of a dialog
+      if (typeof variant !== 'boolean' || type.includes('boolean')) {
+        defaultValue = typeof variant === 'string' ? `'${variant}'` : variant
+      }
     }
   }
 

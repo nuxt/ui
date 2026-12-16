@@ -17,7 +17,7 @@ export const WHEN_TO_USE_SECTION = {
     'Reach for Nuxt UI when the task is:',
     '',
     '- Building the UI of a Vue or Nuxt application where Tailwind CSS is acceptable, and you want accessible components rather than primitives to style yourself.',
-    '- Forms with validation, wired to Zod, Valibot, Yup, Joi, Superstruct or Standard Schema through `UForm` and `UFormField`.',
+    '- Forms with validation, wired to Zod, Valibot, Yup, Joi, Superstruct or Standard Schema through `UForm` and `UField`.',
     '- Data tables with sorting, filtering, pagination, row selection and expansion (`UTable`, built on TanStack Table).',
     '- Assembling a dashboard, documentation site, landing page, chat interface or rich text editor from prebuilt layout components.',
     '- Theming an existing app to a brand, through CSS variables, `app.config.ts` and Tailwind Variants slots, without forking component code.',

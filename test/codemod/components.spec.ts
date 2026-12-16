@@ -107,7 +107,7 @@ table.value?.tableApi?.atoms.pagination.get()
   <UTable v-model:column-resizing="info" :options="{ enableMultiSort: true }" />
 </template>
 `)
-    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui', 'drawer-built-on-reka-ui', 'drawer-built-on-reka-ui'])
+    expect(sections(reports)).toEqual(['carousel', 'drawer', 'drawer'])
   })
 
   it('keeps slots another key already has, and runs twice the same', () => {
@@ -433,7 +433,7 @@ const x = tv({ base: '${'a '.repeat(150)}', extend: theme })
   <UCarousel :ui="{ container: 'gap-4' }" />
 </template>
 `)
-    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'carousel-built-on-reka-ui']])
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'carousel']])
   })
 
   it('reports the TanStack Table changes a find and replace can\'t apply', () => {
@@ -557,7 +557,7 @@ export const id = (row: Row<User>, column: TableRow<User>) => row.id
     const { reports } = run(`const load = () => import('@nuxt/ui/components/Drawer.vue')
 type Drawer = typeof import('@nuxt/ui/components/Drawer.vue').default
 `, 'drawer.ts')
-    expect(reports.map(report => [report.line, report.section])).toEqual([[1, 'drawer-built-on-reka-ui']])
+    expect(reports.map(report => [report.line, report.section])).toEqual([[1, 'drawer']])
   })
 
   it('upgrades TanStack Table in `package.json`', () => {
@@ -700,7 +700,7 @@ variants.tv({ extend: base })
   <UChangelogVersions :indicator="{ container }" />
 </template>
 `)
-    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui'])
+    expect(sections(reports)).toEqual(['carousel'])
     expect(run(code).code).toBe(code)
 
     const bound = run(`<template>

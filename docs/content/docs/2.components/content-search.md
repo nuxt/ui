@@ -1,11 +1,11 @@
 ---
 title: ContentSearch
-description: 'A ready-to-use CommandPalette to add to your documentation.'
+description: 'A ready-to-use Command to add to your documentation.'
 category: content
 framework: nuxt
 links:
-  - label: CommandPalette
-    to: /docs/components/command-palette
+  - label: Command
+    to: /docs/components/command
     icon: i-simple-icons-nuxtdotjs
   - label: GitHub
     icon: i-simple-icons-github
@@ -18,7 +18,7 @@ This component is only available when the `@nuxt/content` module is installed.
 
 ## Usage
 
-The ContentSearch component extends the [CommandPalette](/docs/components/command-palette) component with built-in [`@nuxt/content`](https://content.nuxt.com) search support, navigation grouping and color mode commands. It supports both client-side [Fuse.js](https://www.fusejs.io/) filtering and server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html). You can pass any CommandPalette property such as `filter`, `back`, etc.
+The ContentSearch component extends the [Command](/docs/components/command) component with built-in [`@nuxt/content`](https://content.nuxt.com) search support, navigation grouping and color mode commands. It searches in the browser or with server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html). You can pass any Command property such as `items`, `input`, `back`, etc.
 
 ::component-example
 ---
@@ -32,7 +32,7 @@ name: 'content-search-example'
 ::
 
 ::note
-You can open the CommandPalette by pressing :kbd{value="meta"} :kbd{value="K" class="ms-px"}, by using the [ContentSearchButton](/docs/components/content-search-button) component or by using the `useContentSearch` composable: `const { open } = useContentSearch()`{lang="ts"}.
+You can open the Command by pressing :kbd{value="mod"} :kbd{value="K" class="ms-px"}, by using the [ContentSearchButton](/docs/components/content-search-button) component or by using the `useContentSearch` composable: `const { open } = useContentSearch()`{lang="ts"}.
 ::
 
 ::tip
@@ -43,27 +43,25 @@ It is recommended to wrap the `ContentSearch` component in a [ClientOnly](https:
 
 Use the `navigation` prop with [`queryCollectionNavigation`](https://content.nuxt.com/docs/utils/query-collection-navigation) to group search results by section:
 
-```vue [app.vue] {2, 9}
+```vue [app.vue] {2, 8}
 <script setup lang="ts">
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('content'))
 </script>
 
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :navigation="navigation"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :navigation="navigation"
+    />
+  </ClientOnly>
 </template>
 ```
 
 ### Files
 
-Use the `files` prop with [`queryCollectionSearchSections`](https://content.nuxt.com/docs/utils/query-collection-search-sections) to load all search sections upfront and use client-side [Fuse.js](https://www.fusejs.io/) filtering:
+Use the `files` prop with [`queryCollectionSearchSections`](https://content.nuxt.com/docs/utils/query-collection-search-sections) to load all search sections upfront and search them in the browser:
 
-```vue [app.vue] {4-8, 16}
+```vue [app.vue] {4-8, 15}
 <script setup lang="ts">
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('content'))
 
@@ -75,31 +73,28 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
 </script>
 
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :navigation="navigation"
-        :files="files"
-        :fuse="{ resultLimit: 20, fuseOptions: { threshold: 0.2 } }"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :navigation="navigation"
+      :files="files"
+    />
+  </ClientOnly>
 </template>
 ```
 
-::tip
-Use the `fuse` prop to configure [useFuse](https://vueuse.org/integrations/useFuse) options passed to the underlying [CommandPalette](/docs/components/command-palette) such as `resultLimit` (default `12`) and `fuseOptions.threshold` (default `0.1`).
+::note
+The search matches the title of each page and section, and the titles of the sections it sits in. While the search is empty, the pages are listed without their sections.
 ::
 
 ### Search :badge{label="4.8+" class="align-text-top"}
 
-Use the `search` prop with [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection) for server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html) with highlighted snippets instead of client-side filtering:
+Use the `search` prop with [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection) for server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html) instead of searching in the browser:
 
 ::warning
 Requires `@nuxt/content` v3.14+.
 ::
 
-```vue [app.vue] {4-7, 24-25}
+```vue [app.vue] {4-7, 23-24}
 <script setup lang="ts">
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('content'))
 
@@ -119,39 +114,35 @@ watch(open, (value) => {
 </script>
 
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :navigation="navigation"
-        :search="search"
-        :search-status="status"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :navigation="navigation"
+      :search="search"
+      :search-status="status"
+    />
+  </ClientOnly>
 </template>
 ```
 
 ::tip
-Pass `search-status` so the component can automatically re-trigger the search once the index becomes ready. Use `search-delay` (default `100ms`) to control how long typing must pause before the search fires. The `fuse.resultLimit` option caps the total results returned across all groups (search results, links, theme, etc.).
+Pass `search-status` so the component can automatically re-trigger the search once the index becomes ready. Use `search-delay` (default `100ms`) to control how long typing must pause before the search fires.
 ::
 
 ::note
-When using the `search` prop, you don't need to pass `files`. The component calls the async search function on each keystroke instead of Fuse.js. Results are automatically mapped and grouped by navigation with highlighted snippets. Unlike the `files` approach which loads all search sections upfront and lets you browse navigation items before typing, the `search` prop only returns results after a query is entered.
+When using the `search` prop, you don't need to pass `files`. The component calls the async search function on each keystroke instead of searching in the browser. Results are automatically mapped, with the titles of the sections they sit in. Unlike the `files` approach which loads all search sections upfront and lets you browse navigation items before typing, the `search` prop only returns results after a query is entered.
 ::
 
 ### Shortcut
 
-Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the ContentSearch component. Defaults to `meta_k` (:kbd{value="meta"} :kbd{value="K"}).
+Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/composables/define-shortcuts) to open the ContentSearch component. Defaults to `mod+k` (:kbd{value="mod"} :kbd{value="K"}), where `mod` is Command on Apple platforms and Control elsewhere.
 
-```vue [app.vue]{5}
+```vue [app.vue]{4}
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        shortcut="meta_k"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      shortcut="mod+k"
+    />
+  </ClientOnly>
 </template>
 ```
 
@@ -159,7 +150,7 @@ Use the `shortcut` prop to change the shortcut used in [defineShortcuts](/docs/c
 
 Use the `links` prop to add a group of quick-access links at the top of the command palette:
 
-```vue [app.vue] {21}
+```vue [app.vue] {20}
 <script setup lang="ts">
 const links = [{
   label: 'Docs',
@@ -177,13 +168,11 @@ const links = [{
 </script>
 
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :links="links"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :links="links"
+    />
+  </ClientOnly>
 </template>
 ```
 
@@ -201,15 +190,13 @@ definePageMeta({
 
 You can disable this behavior by setting the `color-mode` prop to `false`:
 
-```vue [app.vue]{5}
+```vue [app.vue]{4}
 <template>
-  <UApp>
-    <ClientOnly>
-      <LazyUContentSearch
-        :color-mode="false"
-      />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyUContentSearch
+      :color-mode="false"
+    />
+  </ClientOnly>
 </template>
 ```
 
@@ -233,7 +220,7 @@ When accessing the component via a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `commandPaletteRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommandPalette> \| null>`{lang="ts-type"} |
+| `commandRef`{lang="ts-type"} | `Ref<InstanceType<typeof UCommand> \| null>`{lang="ts-type"} |
 
 ## Theme
 

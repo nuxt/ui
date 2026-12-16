@@ -23,9 +23,9 @@ function onFrameworkChange(newFramework: string) {
   <UTabs
     v-model="value"
     :items="frameworks"
-    :content="false"
+    :panel="false"
     color="neutral"
-    :ui="{ trigger: 'px-1 w-full' }"
+    :ui="{ tab: 'px-1 w-full' }"
     size="sm"
     @update:model-value="onFrameworkChange($event as string)"
   />

@@ -1,18 +1,16 @@
-import { defineComponent, h, nextTick, ref } from 'vue'
+import { defineComponent, h, nextTick, reactive, ref } from 'vue'
 import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Slider from '../../src/runtime/components/Slider.vue'
-import FormField from '../../src/runtime/components/FormField.vue'
-import theme from '#build/ui/slider'
-import { flushPromises, mount } from '@vue/test-utils'
+import Field from '../../src/runtime/components/Field.vue'
+import { createSliderController } from '../../src/runtime/composables/controllers'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
 
 describe('Slider', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   renderEach(Slider, [
     // Props
     ['with modelValue', { props: { modelValue: 10 } }],
@@ -20,25 +18,114 @@ describe('Slider', () => {
     ['with multiple thumbs', { props: { defaultValue: [0, 10] } }],
     ['with name', { props: { name: 'custom-name' } }],
     ['with disabled', { props: { disabled: true } }],
-    ['with inverted', { props: { inverted: true } }],
+    ['with readOnly', { props: { readOnly: true, defaultValue: 10 } }],
     ['with orientation vertical', { props: { orientation: 'vertical' } }],
     ['with min max step', { props: { min: 4, max: 12, step: 2 } }],
     ['with min steps between thumbs', { props: { defaultValue: [0, 30], minStepsBetweenThumbs: 30 } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
+    ['with thumbAlignment edge', { props: { defaultValue: 10, thumbAlignment: 'edge' } }],
+    ['with format', { props: { defaultValue: 0.25, min: 0, max: 1, step: 0.01, format: { style: 'percent' } } }],
     ['with color neutral', { props: { color: 'neutral', defaultValue: 10 } }],
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
     ['with ariaLabel and multiple thumbs', { props: { defaultValue: [0, 10] }, attrs: { 'aria-label': 'Aria label' } }],
-    ['with ariaValueText', { props: { modelValue: 10 }, attrs: { 'aria-valuetext': '10 milliseconds' } }],
-    ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'w-48' } }],
-    ['with ui', { props: { ui: { track: 'bg-soft' } } }]
+    ['with ui', { props: { ui: { control: 'h-8', track: 'bg-soft', indicator: 'bg-inverted' } } }],
+    // Slots
+    ['with thumb slot', { props: { defaultValue: [10, 20] }, slots: { thumb: ({ thumbValue }: { thumbValue: number }) => `${thumbValue}%` } }]
   ])
+
+  const thumbInput = (wrapper: { find: (selector: string) => any }) => wrapper.find('[data-slot="slider-thumb-input"]')
+
+  it('renders the parts of UI SDK', async () => {
+    const wrapper = await mountSuspended(Slider, { props: { defaultValue: [10, 90] } })
+
+    expect(wrapper.get('[data-slot="slider"]').attributes('role')).toBe('group')
+    expect(wrapper.findAll('[data-slot="slider-control"]')).toHaveLength(1)
+    expect(wrapper.findAll('[data-slot="slider-track"]')).toHaveLength(1)
+    expect(wrapper.findAll('[data-slot="slider-indicator"]')).toHaveLength(1)
+    expect(wrapper.findAll('[data-slot="slider-thumb"]')).toHaveLength(2)
+    expect(wrapper.findAll('input[type="range"]')).toHaveLength(2)
+  })
+
+  it('steps with the keyboard, by largeStep with Shift', async () => {
+    const wrapper = await mountSuspended(Slider, { props: { defaultValue: 50 } })
+
+    await thumbInput(wrapper).trigger('keydown', { key: 'ArrowRight' })
+    await thumbInput(wrapper).trigger('keydown', { key: 'ArrowUp', shiftKey: true })
+    await thumbInput(wrapper).trigger('keydown', { key: 'ArrowLeft' })
+    expect(wrapper.emitted('update:modelValue')).toEqual([[51], [61], [60]])
+    expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ reason: 'step-key', thumb: 0 })
+  })
+
+  it('keeps the shape of the value', async () => {
+    const wrapper = await mountSuspended(Slider, { props: { defaultValue: [10, 90] } })
+
+    await wrapper.findAll('[data-slot="slider-thumb-input"]')[1]!.trigger('keydown', { key: 'ArrowLeft' })
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[10, 89]]])
+    expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ thumb: 1 })
+  })
+
+  it('stays within its bounds', async () => {
+    const wrapper = await mountSuspended(Slider, { props: { defaultValue: 100 } })
+
+    await thumbInput(wrapper).trigger('keydown', { key: 'ArrowRight' })
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('formats the value for screen readers with format and locale', async () => {
+    const wrapper = await mountSuspended(Slider, { props: { defaultValue: 1234.5, max: 2000, step: 0.5, locale: 'de-DE' } })
+
+    expect(thumbInput(wrapper).attributes('aria-valuetext')).toBe('1.234,5')
+  })
+
+  it('keeps its value when the change is canceled', async () => {
+    const wrapper = await mountSuspended(Slider, {
+      props: { defaultValue: 50, onValueChange: (_value: unknown, details: { cancel: () => void }) => details.cancel() }
+    })
+
+    await thumbInput(wrapper).trigger('keydown', { key: 'ArrowRight' })
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect((thumbInput(wrapper).element as HTMLInputElement).value).toBe('50')
+  })
+
+  it('follows its modelValue', async () => {
+    const wrapper = await mountSuspended(Slider, { props: { modelValue: 10 } })
+
+    await wrapper.setProps({ modelValue: 40 })
+    expect((thumbInput(wrapper).element as HTMLInputElement).value).toBe('40')
+  })
+
+  it('is moved from a controller', async () => {
+    const controller = createSliderController()
+    const wrapper = await mountSuspended(Slider, { props: { defaultValue: 10, controller } })
+
+    controller.setValue(42)
+    await flushPromises()
+    expect(controller.getValue()).toBe(42)
+    expect(wrapper.emitted('update:modelValue')).toEqual([[42]])
+    expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ reason: 'imperative' })
+    expect(wrapper.vm.controller).toBe(controller)
+  })
+
+  it('submits its value under its name', async () => {
+    const wrapper = await mountSuspended(Slider, { props: { defaultValue: [20, 80], name: 'price' } })
+
+    const input = wrapper.get('[data-slot="slider-input"]')
+    expect(input.attributes('value')).toBe('20/80')
+  })
+
+  it('passes the state of each thumb to the thumb slot', async () => {
+    const wrapper = await mountSuspended(Slider, {
+      props: { defaultValue: [25, 75], disabled: true, orientation: 'vertical' },
+      slots: { thumb: ({ index, thumbValue, percent, disabled, orientation }: any) => `${index}:${thumbValue}:${percent}:${disabled}:${orientation}` }
+    })
+
+    expect(wrapper.findAll('[data-slot="slider-thumb"]').map(thumb => thumb.text())).toEqual(['0:25:25:true:vertical', '1:75:75:true:vertical'])
+  })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Slider, {
       props: {
         modelValue: 10
-
       }
     })
     expect(await axe(wrapper.element)).toHaveNoViolations()
@@ -71,7 +158,7 @@ describe('Slider', () => {
       expect(thumbs[0]!.attributes('aria-label')).toBe('Thumb')
     })
 
-    test('keeps Reka UI default labels for two thumbs', async () => {
+    test('labels two thumbs as the minimum and the maximum', async () => {
       const { thumbs } = await renderThumbs({ props: { modelValue: [0, 10] } })
 
       expect(thumbs.map(thumb => thumb.attributes('aria-label'))).toStrictEqual(['Minimum', 'Maximum'])
@@ -83,7 +170,7 @@ describe('Slider', () => {
       expect(thumbs.map(thumb => thumb.attributes('aria-label'))).toStrictEqual(['Value 1 of 3', 'Value 2 of 3', 'Value 3 of 3'])
     })
 
-    test('groups multiple thumbs under an aria-label instead of naming each of them', async () => {
+    test('names the group of a range from aria-label instead of naming each thumb with it', async () => {
       const { wrapper, thumbs } = await renderThumbs({ props: { modelValue: [10, 90] }, attrs: { 'aria-label': 'Price range' } })
 
       expect(thumbs.map(thumb => thumb.attributes('aria-label'))).toStrictEqual(['Minimum', 'Maximum'])
@@ -93,38 +180,7 @@ describe('Slider', () => {
       expect(root.attributes('role')).toBe('group')
     })
 
-    test('groups three or more thumbs under an aria-label instead of naming each of them', async () => {
-      const { wrapper, thumbs } = await renderThumbs({ props: { modelValue: [0, 10, 20] }, attrs: { 'aria-label': 'Levels' } })
-
-      expect(thumbs.map(thumb => thumb.attributes('aria-label'))).toStrictEqual(['Value 1 of 3', 'Value 2 of 3', 'Value 3 of 3'])
-
-      const root = wrapper.get('[data-slot="slider"]')
-      expect(root.attributes('aria-label')).toBe('Levels')
-      expect(root.attributes('role')).toBe('group')
-    })
-
-    test('does not group an unlabelled slider', async () => {
-      const { wrapper } = await renderThumbs({ props: { modelValue: [10, 90] } })
-
-      expect(wrapper.get('[data-slot="slider"]').attributes('role')).toBeUndefined()
-    })
-
-    test('forwards aria-valuetext to the thumb', async () => {
-      const { thumbs } = await renderThumbs({ props: { modelValue: 10 }, attrs: { 'aria-valuetext': '10 milliseconds' } })
-
-      expect(thumbs[0]!.attributes('aria-valuetext')).toBe('10 milliseconds')
-    })
-
-    test('forwards validity attributes to the thumb', async () => {
-      const { wrapper, thumbs } = await renderThumbs({ props: { modelValue: 10 }, attrs: { 'aria-invalid': 'true', 'aria-errormessage': 'volume-error' } })
-
-      expect(thumbs[0]!.attributes('aria-invalid')).toBe('true')
-      expect(thumbs[0]!.attributes('aria-errormessage')).toBe('volume-error')
-      expect(wrapper.get('[data-slot="slider"]').attributes('aria-invalid')).toBeUndefined()
-      expect(wrapper.get('[data-slot="slider"]').attributes('aria-errormessage')).toBeUndefined()
-    })
-
-    test('keeps non-aria attributes on the root', async () => {
+    test('keeps other attributes on the root', async () => {
       const { wrapper, thumbs } = await renderThumbs({ props: { modelValue: 10 }, attrs: { 'data-testid': 'slider' } })
 
       expect(wrapper.get('[data-slot="slider"]').attributes('data-testid')).toBe('slider')
@@ -148,77 +204,36 @@ describe('Slider', () => {
       expect(wrapper.get('[role="slider"]').attributes('aria-label')).toBe('Thumb')
     })
 
-    test('tracks aria attributes added after mounting without any', async () => {
-      const extra = ref<Record<string, string>>({})
-      const Parent = defineComponent({
-        setup: () => () => h(Slider, { modelValue: 10, ...extra.value })
-      })
-
-      const wrapper = await mountSuspended(Parent)
-      expect(wrapper.get('[role="slider"]').attributes('aria-label')).toBe('Thumb')
-
-      extra.value = { 'aria-label': 'Volume', 'data-testid': 'slider' }
-      await nextTick()
-      await nextTick()
-
-      expect(wrapper.get('[role="slider"]').attributes('aria-label')).toBe('Volume')
-      expect(wrapper.get('[data-slot="slider"]').attributes('data-testid')).toBe('slider')
-    })
-
-    test('keeps a caller role on a grouped slider', async () => {
-      const { wrapper } = await renderThumbs({ props: { modelValue: [10, 90] }, attrs: { 'role': 'application', 'aria-label': 'Price range' } })
-
-      expect(wrapper.get('[data-slot="slider"]').attributes('role')).toBe('application')
-    })
-
-    // The thumb carries both the caller's `aria-*` and the ones `useFormField` derives.
-    test('merges the form aria attributes with a caller label on the thumb', async () => {
-      const wrapper = await mountSuspended(FormField, {
-        props: { error: 'Error' },
-        slots: { default: () => h(Slider, { 'modelValue': 10, 'aria-label': 'Volume' }) }
+    test('is named by the label of a Field', async () => {
+      const wrapper = await mountSuspended(Field, {
+        props: { label: 'Volume', error: 'Error' },
+        slots: { default: () => h(Slider, { modelValue: 10 }) }
       })
 
       const thumb = wrapper.get('[role="slider"]')
-      expect(thumb.attributes('aria-label')).toBe('Volume')
+      const label = wrapper.get('label')
+      expect(label.attributes('for')).toBe(thumb.attributes('id'))
+      expect(thumb.attributes('aria-label')).toBeUndefined()
       expect(thumb.attributes('aria-invalid')).toBe('true')
-      expect(thumb.attributes('aria-describedby')).toMatch(/-error$/)
     })
   })
 
   describe('emits', () => {
     test('update:modelValue event', async () => {
-      const wrapper = mount(Slider)
+      const wrapper = await mountSuspended(Slider, { props: { modelValue: 25 } })
 
-      const input = wrapper.findComponent({ name: 'SliderRoot' })
-      input.vm.$emit('update:modelValue', 1)
-
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[1]] })
+      await thumbInput(wrapper).trigger('keydown', { key: 'End' })
+      expect(wrapper.emitted('update:modelValue')).toEqual([[100]])
     })
 
-    test('update:modelValue event with a single thumb', async () => {
-      const wrapper = mount(Slider, { props: { modelValue: 25 } })
+    test('change event on commit', async () => {
+      const wrapper = await mountSuspended(Slider, { props: { defaultValue: 25 } })
 
-      const input = wrapper.findComponent({ name: 'SliderRoot' })
-      input.vm.$emit('update:modelValue', [71])
+      await thumbInput(wrapper).trigger('keydown', { key: 'ArrowRight' })
+      expect(wrapper.emitted('change')).toBeUndefined()
 
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[71]] })
-    })
-
-    test('update:modelValue event with multiple thumbs', async () => {
-      const wrapper = mount(Slider, { props: { modelValue: [10, 90] } })
-
-      const input = wrapper.findComponent({ name: 'SliderRoot' })
-      input.vm.$emit('update:modelValue', [10, 71])
-
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[[10, 71]]] })
-    })
-
-    test('change event', async () => {
-      const wrapper = mount(Slider)
-
-      const input = wrapper.findComponent({ name: 'SliderRoot' })
-      input.vm.$emit('valueCommit')
-
+      await thumbInput(wrapper).trigger('keyup', { key: 'ArrowRight' })
+      expect(wrapper.emitted('valueCommit')).toEqual([[26, expect.objectContaining({ reason: 'step-key' })]])
       expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
     })
   })
@@ -226,6 +241,7 @@ describe('Slider', () => {
   describe('form integration', async () => {
     async function createForm(validateOn?: FormInputEvents[]) {
       const wrapper = await renderForm({
+        state: reactive({ value: 20 }),
         props: {
           validateOn,
           validateOnInputDelay: 0,
@@ -236,39 +252,39 @@ describe('Slider', () => {
           }
         },
         slotTemplate: `
-        <UFormField name="value">
+        <UField name="value">
           <USlider v-model="state.value" />
-        </UFormField>
+        </UField>
         `
       })
-      const input = wrapper.findComponent({ name: 'SliderRoot' })
       return {
         wrapper,
-        input
+        input: wrapper.find('[data-slot="slider-thumb-input"]')
       }
     }
 
     test('validate on change works', async () => {
       const { input, wrapper } = await createForm(['change'])
 
-      await input.setValue(10)
-      input.vm.$emit('valueCommit')
+      await input.trigger('keydown', { key: 'ArrowLeft' })
+      await input.trigger('keyup', { key: 'ArrowLeft' })
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.setValue(40)
-      input.vm.$emit('valueCommit')
+      await input.trigger('keydown', { key: 'ArrowRight' })
+      await input.trigger('keyup', { key: 'ArrowRight' })
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })
 
     test('validate on input works', async () => {
       const { input, wrapper } = await createForm(['input'])
-      await input.setValue(10)
+
+      await input.trigger('keydown', { key: 'ArrowLeft' })
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      await input.setValue(40)
+      await input.trigger('keydown', { key: 'ArrowRight' })
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })

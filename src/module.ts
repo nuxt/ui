@@ -15,6 +15,7 @@ import { generateI18nPlugin, getLocaleKeys } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
 import { findTailwindPrefix } from './utils/tailwind'
 import OptionalDepsPlugin from './plugins/optional-deps'
+import UISDKLayerPlugin from './plugins/ui-sdk-layer'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
@@ -80,7 +81,7 @@ export interface ModuleOptions {
    * - `string[]`: detect them and always include these, for components resolved from a dynamic name
    * - `false`: generate the theme CSS of every component
    * @defaultValue true
-   * @example ['Modal', 'DropdownMenu']
+   * @example ['Dialog', 'Menu']
    * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#componentdetection
    */
   componentDetection?: boolean | string[]
@@ -257,6 +258,11 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt.options.build.transpile.push('reka-ui')
     }
 
+    // Pre-bundle every `@ui-sdk/core` entry, so the app and `@ui-sdk/vue` share one copy of the core.
+    // A second copy hides components from the agent bridge. Copied from UI SDK's Nuxt module.
+    nuxt.options.vite.optimizeDeps ||= {}
+    nuxt.options.vite.optimizeDeps.include = [...(nuxt.options.vite.optimizeDeps.include || []), '@ui-sdk/core', '@ui-sdk/core/*']
+
     // Isolate root node from portaled components
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
     nuxt.options.app.rootAttrs.class = [nuxt.options.app.rootAttrs.class, `${options.tailwindPrefix ? options.tailwindPrefix + ':' : ''}isolate`].filter(Boolean).join(' ')
@@ -264,7 +270,8 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.hook('vite:extend', async ({ config }) => {
       const plugin = await import('@tailwindcss/vite').then(r => r.default)
       config.plugins ||= []
-      config.plugins.push(plugin())
+      // Before Tailwind CSS, which inlines the imports the layer plugin looks for
+      config.plugins.push(createUnplugin(UISDKLayerPlugin).vite(), plugin())
     })
     if (nuxt.options.builder !== '@nuxt/vite-builder') {
       nuxt.options.postcss.plugins['@tailwindcss/postcss'] = {}

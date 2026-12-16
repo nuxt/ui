@@ -54,13 +54,13 @@ const columns = [{
       <UContainer>
         <UFooterColumns :columns="columns">
           <template #end>
-            <UFormField name="email" label="Subscribe to our newsletter" size="lg">
+            <UField name="email" label="Subscribe to our newsletter" size="lg">
               <UInput type="email" class="w-full">
                 <template #trailing>
                   <UButton type="submit" size="xs" color="neutral" label="Subscribe" />
                 </template>
               </UInput>
-            </UFormField>
+            </UField>
           </template>
         </UFooterColumns>
       </UContainer>

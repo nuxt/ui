@@ -91,10 +91,10 @@ export interface ChatAttachmentEmits {
 
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
-import { Primitive, VisuallyHidden } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
+import { formatFileSize } from '@ui-sdk/vue/file-input'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 import UButton from './Button.vue'
@@ -110,7 +110,7 @@ const emits = defineEmits<ChatAttachmentEmits>()
 
 const props = useComponentProps('chatAttachment', _props, theme)
 
-const { t } = useLocale()
+const { t, code } = useLocale()
 const appConfig = useThemeConfig() as ChatAttachment['AppConfig']
 const overrides = useComponentOverrides((ui: ChatAttachment['AppConfig']['ui']) => ui.chatAttachment)
 
@@ -138,7 +138,7 @@ const fileDescription = computed(() => {
 
   const extension = fileName.value?.includes('.') ? fileName.value.split('.').pop()?.toUpperCase() : undefined
 
-  return [extension, formatFileSize(props.file?.size)].filter(Boolean).join(' · ')
+  return [extension, props.file ? formatFileSize(props.file.size, code.value) : undefined].filter(Boolean).join(' · ')
 })
 
 const leadingIcon = computed(() => {
@@ -168,7 +168,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   >
     <div data-slot="chat-attachment-leading" :class="ui.leading({ class: props.ui?.leading })">
       <img v-if="isImage" :src="previewUrl" :alt="fileName ?? ''" data-slot="chat-attachment-image" :class="ui.image({ class: props.ui?.image })">
-      <UIcon v-if="leadingIcon" :name="leadingIcon" data-slot="chat-attachment-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+      <UIcon v-if="leadingIcon" :name="leadingIcon" data-slot="chat-attachment-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
     </div>
 
     <div data-slot="chat-attachment-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
@@ -183,15 +183,15 @@ const ui = computed(() => tv(theme, overrides.value)({
         color="neutral"
         :variant="props.variant === 'thumbnail' ? 'solid' : 'ghost'"
         size="xs"
-        :aria-label="t('fileUpload.removeFile', { filename: fileName ?? '' })"
+        :aria-label="t('fileInput.removeFile', { filename: fileName ?? '' })"
         data-slot="chat-attachment-remove"
         :class="ui.remove({ class: props.ui?.remove })"
         @click="emits('remove', $event)"
       />
     </div>
 
-    <VisuallyHidden aria-live="polite">
+    <span aria-live="polite" class="sr-only">
       {{ props.status === 'idle' ? '' : t(`chatAttachment.${props.status}`) }}
-    </VisuallyHidden>
+    </span>
   </Primitive>
 </template>

@@ -1,0 +1,208 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Field > renders with as correctly 1`] = `
+"<section class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <!---->
+    <!--v-if-->
+  </div>
+</section>"
+`;
+
+exports[`Field > renders with class correctly 1`] = `
+"<div data-orientation="vertical" class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) relative" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with default slot correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">Default slot
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with description slot correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <p class="text-muted" data-slot="field-description" id="ui-sdk-v-0-0-0-description">Description slot</p>
+  </div>
+  <div data-slot="field-container" class="relative">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with error correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field" data-invalid="">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <div class="mt-2 text-error" data-slot="field-error" id="ui-sdk-v-0-0-0-error" data-invalid="">Username is already taken</div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with error slot correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with help correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <!---->
+    <div data-slot="field-help" id="ui-sdk-v-0-0-0-description" class="mt-2 text-muted">Username must be unique</div>
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with help slot correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <!---->
+    <div data-slot="field-help" id="ui-sdk-v-0-0-0-description" class="mt-2 text-muted">Help slot</div>
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with hint correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1">
+      <!--v-if--><span data-slot="field-hint" id="ui-sdk-v-0-0-0-description" class="text-muted">Use letters, numbers, and special characters</span>
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with hint slot correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1">
+      <!--v-if--><span data-slot="field-hint" id="ui-sdk-v-0-0-0-description" class="text-muted">Hint slot</span>
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with label and description correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
+      <!--v-if-->
+    </div>
+    <p class="text-muted" data-slot="field-description" id="ui-sdk-v-0-0-0-description">Enter your username</p>
+  </div>
+  <div data-slot="field-container" class="relative">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with label slot correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Label slot</label>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="relative">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with orientation horizontal correctly 1`] = `
+"<div class="flex text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) flex-row justify-between place-items-baseline gap-2" data-orientation="horizontal" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
+      <!--v-if-->
+    </div>
+    <p class="text-muted" data-slot="field-description" id="ui-sdk-v-0-0-0-description">Enter your username</p>
+  </div>
+  <div data-slot="field-container" class="relative">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with orientation vertical correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <div data-slot="field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Username</label>
+      <!--v-if-->
+    </div>
+    <p class="text-muted" data-slot="field-description" id="ui-sdk-v-0-0-0-description">Enter your username</p>
+  </div>
+  <div data-slot="field-container" class="relative">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`Field > renders with ui correctly 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-orientation="vertical" data-slot="field">
+  <div data-slot="field-wrapper" class="empty:hidden">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <div data-slot="field-container" class="">
+    <!---->
+    <!--v-if-->
+  </div>
+</div>"
+`;

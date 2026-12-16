@@ -204,20 +204,13 @@ function onSwatchOpenUpdate(shade: number, open: boolean) {
   if (hoveredShade.value === shade) hoveredShade.value = undefined
 }
 
-function onSwatchEscape(shade: number) {
-  if (stuckShade.value === shade) stuckShade.value = undefined
-}
-
-// A closing hover-popover returns focus to its trigger tile, Reka reads that
-// focusin as focus-outside on the newly-opened one and dismisses it (hover A→B
-// closed B). Keep the focus return only for keyboard flows.
-function onSwatchCloseAutoFocus(event: Event) {
-  // the whole editor sits in the Colors panel's popper wrapper, only a swatch
-  // detail popover (has a copy button) marks a keyboard flow
-  const wrapper = document.activeElement?.closest('[data-reka-popper-content-wrapper]')
-  if (!wrapper?.querySelector('[aria-label^="Copy oklch"]')) {
-    event.preventDefault()
-  }
+// Esc releases a stuck detail. Stuck means kept open: clicks and focus
+// elsewhere (curve drags, sliders) must not dismiss, only Esc, unstick or
+// another stick.
+function onSwatchOpenChange(shade: number, open: boolean, details: { reason: string, cancel: () => void }) {
+  if (open || stuckShade.value !== shade) return
+  if (details.reason === 'escape-key') stuckShade.value = undefined
+  else if (details.reason === 'outside-press' || details.reason === 'focus-out') details.cancel()
 }
 
 /**
@@ -453,7 +446,7 @@ function resetEffects() {
     <UTabs
       v-model="tab"
       :items="tabs"
-      :content="false"
+      :panel="false"
       size="sm"
       color="neutral"
     />
@@ -500,22 +493,18 @@ function resetEffects() {
 
       <UPopover
         :open="!!activeSwatch"
-        :reference="anchorEl"
         :content="{
+          anchor: anchorEl,
           side: 'bottom',
           sideOffset: 0,
-          onEscapeKeyDown: () => onSwatchEscape(swatchDetail.shade),
-          onCloseAutoFocus: onSwatchCloseAutoFocus,
           // hover-opened popovers must not steal focus; a stuck one takes
           // it so Tab lands on the copy button and colour inputs
-          onOpenAutoFocus: stuckShade === swatchDetail.shade ? undefined : (event: Event) => event.preventDefault(),
-          // stuck means kept-open: clicks elsewhere (curve drags, sliders)
-          // must not dismiss, only Esc, unstick or another stick
-          onInteractOutside: stuckShade === swatchDetail.shade ? (event: Event) => event.preventDefault() : undefined,
-          onFocusOutside: stuckShade === swatchDetail.shade ? (event: Event) => event.preventDefault() : undefined
+          initialFocus: stuckShade === swatchDetail.shade ? undefined : 'none',
+          finalFocus: 'none'
         }"
-        :ui="{ content: 'w-(--reka-popover-trigger-width)' }"
+        :ui="{ content: 'w-(--anchor-width)' }"
         @update:open="onSwatchOpenUpdate(swatchDetail.shade, $event)"
+        @open-change="(value, details) => onSwatchOpenChange(swatchDetail.shade, value, details)"
       >
         <template #content>
           <div
@@ -530,7 +519,7 @@ function resetEffects() {
               </span>
 
               <div class="flex items-center">
-                <UTooltip text="Copy oklch" ignore-non-keyboard-focus>
+                <UTooltip text="Copy oklch">
                   <UButton
                     size="xs"
                     color="neutral"
@@ -543,7 +532,7 @@ function resetEffects() {
                   />
                 </UTooltip>
 
-                <UTooltip :text="swatchDetail.pinned ? 'Unpin colour' : 'Pin this colour exactly'" ignore-non-keyboard-focus>
+                <UTooltip :text="swatchDetail.pinned ? 'Unpin colour' : 'Pin this colour exactly'">
                   <UButton
                     size="xs"
                     color="neutral"
@@ -569,7 +558,7 @@ function resetEffects() {
               autocomplete="off"
               spellcheck="false"
               aria-label="OKLCH value"
-              :ui="{ base: 'font-mono' }"
+              :ui="{ root: 'font-mono' }"
               @focus="stuckShade = swatchDetail.shade"
               @change="onColorCommit(swatchDetail.shade, 'oklch', $event)"
               @keydown.enter="($event.target as HTMLInputElement).blur()"
@@ -583,7 +572,7 @@ function resetEffects() {
                 spellcheck="false"
                 aria-label="Hex value"
                 class="w-18"
-                :ui="{ base: 'font-mono' }"
+                :ui="{ root: 'font-mono' }"
                 @focus="stuckShade = swatchDetail.shade"
                 @change="onColorCommit(swatchDetail.shade, 'hex', $event)"
                 @keydown.enter="($event.target as HTMLInputElement).blur()"
@@ -596,7 +585,7 @@ function resetEffects() {
                 spellcheck="false"
                 aria-label="RGB value"
                 class="flex-1"
-                :ui="{ base: 'font-mono' }"
+                :ui="{ root: 'font-mono' }"
                 @focus="stuckShade = swatchDetail.shade"
                 @change="onColorCommit(swatchDetail.shade, 'rgb', $event)"
                 @keydown.enter="($event.target as HTMLInputElement).blur()"

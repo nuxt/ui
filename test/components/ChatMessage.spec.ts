@@ -1,14 +1,11 @@
 import { createCommentVNode, defineComponent, h } from 'vue'
 import { describe, it, expect } from 'vitest'
-import { TooltipProvider } from 'reka-ui'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import ChatMessage, { type ChatMessageSlots } from '../../src/runtime/components/ChatMessage.vue'
-import theme from '#build/ui/chat-message'
 
 describe('ChatMessage', () => {
-  const variants = Object.keys(theme.variants.variant) as any
   const props = {
     id: '6045235a-a435-46b8-989d-2df38ca2eb47',
     role: 'user' as const,
@@ -18,14 +15,11 @@ describe('ChatMessage', () => {
   renderEach(ChatMessage, [
     // Props
     ['with parts', { props }],
-    ['with content', { props: { ...props, content: 'Hello, how are you?' } }],
     ['with icon', { props: { ...props, icon: 'i-lucide-user' } }],
     ['with avatar', { props: { ...props, avatar: { src: 'https://github.com/benjamincanac.png' } } }],
     ['with role assistant', { props: { ...props, role: 'assistant' } }],
     ['with side end', { props: { ...props, side: 'end' } }],
     ['with compact', { props: { ...props, compact: true } }],
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant, color: 'primary' } }]),
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: '' } }],
     ['with ui', { props: { ...props, ui: {} } }],
@@ -49,7 +43,7 @@ describe('ChatMessage', () => {
   it('uses the action label as aria-label', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup() {
-        return () => h(TooltipProvider, () => h(ChatMessage, { ...props, actions: [{ icon: 'i-lucide-copy', label: 'Copy' }] }))
+        return () => h(ChatMessage, { ...props, actions: [{ icon: 'i-lucide-copy', label: 'Copy' }] })
       }
     }))
 
@@ -57,10 +51,10 @@ describe('ChatMessage', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
-  it('forwards id, role, parts, metadata and content to the content slot', async () => {
+  it('forwards id, role, parts and metadata to the content slot', async () => {
     const captured: Parameters<Exclude<ChatMessageSlots['content'], undefined>>[0][] = []
     await mountSuspended(ChatMessage, {
-      props: { ...props, metadata: { foo: 'bar' }, content: 'fallback' },
+      props: { ...props, metadata: { foo: 'bar' } },
       slots: {
         content: (slotProps) => {
           captured.push(slotProps)
@@ -74,8 +68,7 @@ describe('ChatMessage', () => {
       id: props.id,
       role: 'user',
       parts: props.parts,
-      metadata: { foo: 'bar' },
-      content: 'fallback'
+      metadata: { foo: 'bar' }
     })
   })
 

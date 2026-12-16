@@ -1,15 +1,16 @@
 <script lang="ts">
 import type { SwitchProps } from '../../../components/Switch.vue'
 
-export interface ColorModeSwitchProps extends Omit<SwitchProps, 'checkedIcon' | 'uncheckedIcon' | 'modelValue'> {
+export interface ColorModeSwitchProps extends Omit<SwitchProps, 'checkedIcon' | 'uncheckedIcon' | 'modelValue' | 'defaultChecked'> {
 }
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useForwardProps } from 'reka-ui'
+import { computed, inject } from 'vue'
+import { useForwardAssignedProps } from '../../../composables/useForwardProps'
 import { useColorMode } from '#imports'
 import { useLocale } from '../../../composables/useLocale'
+import { formFieldInjectionKey } from '../../../composables/useFormField'
 import USwitch from '../../../components/Switch.vue'
 import { useThemeConfig } from '../../../composables/useComponentProps'
 
@@ -18,10 +19,12 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps<ColorModeSwitchProps>()
 
 const { t } = useLocale()
+// Named after dark mode, unless a Field around names it with its label
+const inField = !!inject(formFieldInjectionKey, undefined)
 const colorMode = useColorMode()
 const appConfig = useThemeConfig()
 
-const switchProps = useForwardProps(props)
+const switchProps = useForwardAssignedProps(props)
 
 const isDark = computed({
   get() {
@@ -40,7 +43,7 @@ const isDark = computed({
     :unchecked-icon="appConfig.ui.icons.light"
     v-bind="{
       ...switchProps,
-      'aria-label': isDark ? t('colorMode.switchToLight') : t('colorMode.switchToDark'),
+      'aria-label': inField ? undefined : t('colorMode.dark'),
       ...$attrs
     }"
   />

@@ -17,6 +17,8 @@ const { data: phoneCodes, status, execute } = await useLazyFetch<PhoneCode[]>('/
   immediate: false
 })
 
+const items = computed(() => (phoneCodes.value ?? []).map(code => ({ ...code, value: code.code, label: code.name, keywords: [code.code, code.dialCode] })))
+
 const country = computed(() => phoneCodes.value?.find(c => c.code === countryCode.value))
 const dialCode = computed(() => country.value?.dialCode || '+1')
 const mask = computed(() => country.value?.mask || '(###) ###-####')
@@ -33,24 +35,22 @@ watch(countryCode, () => {
 </script>
 
 <template>
-  <UFieldGroup>
-    <USelectMenu
+  <UButtonGroup>
+    <USelect
       v-model="countryCode"
-      :items="phoneCodes"
-      value-key="code"
-      :filter="{
+      :items="items"
+      :input="{
         placeholder: 'Search country...',
-        icon: 'i-lucide-search',
-        loading: status === 'pending'
+        icon: 'i-lucide-search'
       }"
-      :filter-fields="['name', 'code', 'dialCode']"
+      :status="status === 'pending' ? 'loading' : 'idle'"
       :content="{ align: 'start' }"
       :ui="{
         content: 'w-48',
-        placeholder: 'hidden',
         trailingIcon: 'size-4'
       }"
       trailing-icon="i-lucide-chevrons-up-down"
+      aria-label="Country code"
       @update:open="onOpen"
     >
       <span class="size-(--ui-control-icon-size) flex items-center text-lg">
@@ -66,17 +66,18 @@ watch(countryCode, () => {
       <template #item-label="{ item }">
         {{ item.name }} ({{ item.dialCode }})
       </template>
-    </USelectMenu>
+    </USelect>
 
     <UInput
       v-model="phone"
       v-maska="mask"
       :placeholder="mask.replaceAll('#', '_')"
       :ui="{ leading: 'text-muted' }"
+      aria-label="Phone number"
     >
       <template #leading>
         {{ dialCode }}
       </template>
     </UInput>
-  </UFieldGroup>
+  </UButtonGroup>
 </template>

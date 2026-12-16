@@ -2,12 +2,15 @@ import { computed, shallowRef, getCurrentInstance } from 'vue'
 import { createSharedComposable, useMounted } from '@vueuse/core'
 
 type KbdKeysSpecificMap = {
+  mod: string
   meta: string
   alt: string
   ctrl: string
 }
 
+// Key names follow UI SDK's shortcuts: `mod` is Command on Apple platforms and Control elsewhere.
 export const kbdKeysMap = {
+  mod: '',
   meta: '',
   ctrl: '',
   alt: '',
@@ -26,6 +29,10 @@ export const kbdKeysMap = {
   arrowright: '→',
   arrowdown: '↓',
   arrowleft: '←',
+  up: '↑',
+  right: '→',
+  down: '↓',
+  left: '←',
   pageup: '⇞',
   pagedown: '⇟',
   home: '↖',
@@ -36,7 +43,8 @@ export type KbdKey = keyof typeof kbdKeysMap
 export type KbdKeySpecific = keyof KbdKeysSpecificMap
 
 export const kbdKeysPlatformMap: Record<KbdKeySpecific, { macos: string, other: string }> = {
-  meta: { macos: kbdKeysMap.command, other: 'Ctrl' },
+  mod: { macos: kbdKeysMap.command, other: 'Ctrl' },
+  meta: { macos: kbdKeysMap.command, other: 'Meta' },
   ctrl: { macos: kbdKeysMap.control, other: 'Ctrl' },
   alt: { macos: kbdKeysMap.option, other: 'Alt' }
 }
@@ -66,7 +74,7 @@ export function useKbd() {
       return
     }
 
-    if (['meta', 'alt', 'ctrl'].includes(value)) {
+    if (Object.hasOwn(kbdKeysPlatformMap, value)) {
       return mounted.value ? kbdKeysPlatformMap[value as KbdKeySpecific][macOS.value ? 'macos' : 'other'] : ' '
     }
 

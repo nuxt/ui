@@ -5,7 +5,7 @@ import { ImageUpload } from './EditorImageUploadExtension'
 
 const value = ref(`# Image Upload
 
-This editor demonstrates how to create a custom TipTap extension with handlers. Click the image button in the toolbar to upload a file — it will show a custom [FileUpload](/docs/components/file-upload) interface before inserting the image.
+This editor demonstrates how to create a custom TipTap extension with handlers. Click the image button in the toolbar to upload a file — it will show a custom [FileInput](/docs/components/file-input) interface before inserting the image.
 
 Try uploading an image below:
 
@@ -20,15 +20,20 @@ const customHandlers = {
   }
 } satisfies EditorCustomHandlers
 
-const items = [[{
+const items = [{
   kind: 'imageUpload',
   icon: 'i-lucide-image',
   label: 'Add image',
   variant: 'soft'
-}], [{
+}, {
+  type: 'separator'
+}, {
   icon: 'i-lucide-heading',
-  content: {
-    align: 'start'
+  tooltip: { text: 'Headings' },
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'heading',
@@ -51,27 +56,34 @@ const items = [[{
     icon: 'i-lucide-heading-4',
     label: 'Heading 4'
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   kind: 'mark',
   mark: 'bold',
-  icon: 'i-lucide-bold'
+  icon: 'i-lucide-bold',
+  tooltip: { text: 'Bold' }
 }, {
   kind: 'mark',
   mark: 'italic',
-  icon: 'i-lucide-italic'
+  icon: 'i-lucide-italic',
+  tooltip: { text: 'Italic' }
 }, {
   kind: 'mark',
   mark: 'underline',
-  icon: 'i-lucide-underline'
+  icon: 'i-lucide-underline',
+  tooltip: { text: 'Underline' }
 }, {
   kind: 'mark',
   mark: 'strike',
-  icon: 'i-lucide-strikethrough'
+  icon: 'i-lucide-strikethrough',
+  tooltip: { text: 'Strikethrough' }
 }, {
   kind: 'mark',
   mark: 'code',
-  icon: 'i-lucide-code'
-}]] satisfies EditorToolbarItem<typeof customHandlers>[][]
+  icon: 'i-lucide-code',
+  tooltip: { text: 'Code' }
+}] satisfies EditorToolbarItem<typeof customHandlers>[]
 </script>
 
 <template>

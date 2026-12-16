@@ -12,10 +12,12 @@ const items = [
 <template>
   <UCarousel
     v-slot="{ item }"
+    aria-label="Photos"
     loop
     arrows
     dots
-    :autoplay="{ delay: 2000 }"
+    default-playing
+    :interval="2000"
     :items="items"
     :ui="{ item: 'basis-1/3' }"
   >

@@ -47,6 +47,6 @@ const value = ref('Value')
       :rows="1"
       v-bind="props"
     />
-    <UTextarea placeholder="Autoresize" autoresize :maxrows="5" :rows="1" v-bind="props" />
+    <UTextarea placeholder="Auto resize" auto-resize :maxrows="5" :rows="1" v-bind="props" />
   </Matrix>
 </template>

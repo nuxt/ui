@@ -52,7 +52,7 @@ const hasHeader = computed(() => !!(props.label || props.helpTo || showReset.val
     <div v-if="hasHeader" class="flex items-center gap-0.5" :class="[collapsible ? '-my-1' : '-mt-1']">
       <span class="flex-1 min-w-0 text-xs/7 font-semibold truncate text-strong">{{ label }}</span>
 
-      <UTooltip v-if="helpTo" text="Docs" ignore-non-keyboard-focus>
+      <UTooltip v-if="helpTo" text="Docs">
         <UButton
           :to="helpTo"
           size="sm"
@@ -63,7 +63,7 @@ const hasHeader = computed(() => !!(props.label || props.helpTo || showReset.val
         />
       </UTooltip>
 
-      <UTooltip v-if="showReset && dirty" text="Reset to preset" ignore-non-keyboard-focus>
+      <UTooltip v-if="showReset && dirty" text="Reset to preset">
         <UButton
           size="sm"
           color="primary"

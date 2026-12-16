@@ -369,6 +369,6 @@ Configure icons in your Vite config.
 | `dashboard` | DashboardGroup, DashboardSidebar, DashboardPanel, etc. |
 | `chat` | ChatMessages, ChatPrompt, ChatPalette, etc. |
 | `editor` | Editor, EditorToolbar, EditorSuggestionMenu, etc. |
-| `content` | ContentNavigation, ContentSearch, ContentToc, etc. |
+| `content` | ContentSearch, ContentToc, etc. |
 | `color-mode` | ColorModeButton, ColorModeSelect, etc. |
 | `i18n` | LocaleSelect |

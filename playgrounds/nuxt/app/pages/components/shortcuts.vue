@@ -6,21 +6,21 @@ const logs = ref<string[]>([])
 // Shortcuts to test the shift+punctuation fix
 const shortcutsList = [
   // The fix: these pairs should trigger independently
-  { key: 'meta_.', label: '⌘.' },
-  { key: 'meta_shift_.', label: '⌘⇧.' },
-  { key: 'meta_,', label: '⌘,' },
-  { key: 'meta_shift_,', label: '⌘⇧,' },
+  { key: 'mod+.', label: '⌘.' },
+  { key: 'mod+shift+.', label: '⌘⇧.' },
+  { key: 'mod+,', label: '⌘,' },
+  { key: 'mod+shift+,', label: '⌘⇧,' },
 
   // Alphabet keys (should also work)
-  { key: 'meta_k', label: '⌘K' },
-  { key: 'meta_shift_k', label: '⌘⇧K' },
+  { key: 'mod+k', label: '⌘K' },
+  { key: 'mod+shift+k', label: '⌘⇧K' },
 
   // Simple keys
   { key: 'a', label: 'A' },
-  { key: 'shift_a', label: '⇧A' },
+  { key: 'shift+a', label: '⇧A' },
 
-  // Chained shortcuts
-  { key: 'g-i', label: 'G→I' }
+  // Sequences
+  { key: 'g then i', label: 'G→I' }
 ]
 
 const shortcuts = computed<ShortcutsConfig>(() => {
@@ -45,7 +45,7 @@ defineShortcuts(shortcuts)
           Test shortcuts
         </h3>
 
-        <UInput placeholder="Input to test usingInput behavior" class="w-60" />
+        <UInput placeholder="Input to test allowInInput behavior" class="w-60" />
       </template>
 
       <div class="flex flex-wrap gap-2">

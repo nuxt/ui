@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
+import type { MenuItem, NavigationAccordionItem } from '@nuxt/ui'
 
 const open = ref(true)
 
@@ -26,48 +26,46 @@ const teams = ref([{
 }])
 const selectedTeam = ref(teams.value[0])
 
-const teamsItems = computed<DropdownMenuItem[][]>(() => {
-  return [teams.value.map((team, index) => ({
+const teamsItems = computed<MenuItem[]>(() => {
+  return [...teams.value.map((team, index) => ({
     ...team,
-    kbds: ['meta', String(index + 1)],
+    shortcut: `mod+${index + 1}`,
     onSelect() {
       selectedTeam.value = team
     }
-  })), [{
+  })), {
+    type: 'separator'
+  }, {
     label: 'Create team',
     icon: 'i-lucide-circle-plus'
-  }]]
+  }]
 })
 
-function getItems(state: 'collapsed' | 'expanded') {
-  return [{
-    label: 'Inbox',
-    icon: 'i-lucide-inbox',
-    badge: '4'
+const items: NavigationAccordionItem[] = [{
+  label: 'Inbox',
+  icon: 'i-lucide-inbox',
+  badge: '4'
+}, {
+  label: 'Issues',
+  icon: 'i-lucide-square-dot'
+}, {
+  label: 'Activity',
+  icon: 'i-lucide-square-activity'
+}, {
+  label: 'Settings',
+  icon: 'i-lucide-settings',
+  value: 'settings',
+  children: [{
+    label: 'General',
+    icon: 'i-lucide-house'
   }, {
-    label: 'Issues',
-    icon: 'i-lucide-square-dot'
+    label: 'Team',
+    icon: 'i-lucide-users'
   }, {
-    label: 'Activity',
-    icon: 'i-lucide-square-activity'
-  }, {
-    label: 'Settings',
-    icon: 'i-lucide-settings',
-    defaultOpen: true,
-    children: state === 'expanded'
-      ? [{
-          label: 'General',
-          icon: 'i-lucide-house'
-        }, {
-          label: 'Team',
-          icon: 'i-lucide-users'
-        }, {
-          label: 'Billing',
-          icon: 'i-lucide-credit-card'
-        }]
-      : []
-  }] satisfies NavigationMenuItem[]
-}
+    label: 'Billing',
+    icon: 'i-lucide-credit-card'
+  }]
+}]
 
 const user = ref({
   name: 'Benjamin Canac',
@@ -77,7 +75,7 @@ const user = ref({
   }
 })
 
-const userItems = computed<DropdownMenuItem[][]>(() => ([[{
+const userItems = computed<MenuItem[]>(() => [{
   label: 'Profile',
   icon: 'i-lucide-user'
 }, {
@@ -87,37 +85,32 @@ const userItems = computed<DropdownMenuItem[][]>(() => ([[{
   label: 'Settings',
   icon: 'i-lucide-settings',
   to: '/settings'
-}], [{
+}, {
+  type: 'separator'
+}, {
+  type: 'submenu',
   label: 'Appearance',
   icon: 'i-lucide-sun-moon',
-  children: [{
-    label: 'Light',
-    icon: 'i-lucide-sun',
-    type: 'checkbox',
-    checked: colorMode.value === 'light',
-    onUpdateChecked(checked: boolean) {
-      if (checked) {
-        colorMode.preference = 'light'
-      }
-    },
-    onSelect(e: Event) {
-      e.preventDefault()
-    }
-  }, {
-    label: 'Dark',
-    icon: 'i-lucide-moon',
-    type: 'checkbox',
-    checked: colorMode.value === 'dark',
-    onUpdateChecked(checked: boolean) {
-      if (checked) {
-        colorMode.preference = 'dark'
-      }
-    },
-    onSelect(e: Event) {
-      e.preventDefault()
+  items: [{
+    type: 'radio-group',
+    name: 'appearance',
+    value: colorMode.value,
+    items: [{
+      value: 'light',
+      label: 'Light',
+      icon: 'i-lucide-sun'
+    }, {
+      value: 'dark',
+      label: 'Dark',
+      icon: 'i-lucide-moon'
+    }],
+    onValueChange(value) {
+      colorMode.preference = value
     }
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   label: 'GitHub',
   icon: 'i-simple-icons-github',
   to: 'https://github.com/nuxt/ui',
@@ -125,9 +118,7 @@ const userItems = computed<DropdownMenuItem[][]>(() => ([[{
 }, {
   label: 'Log out',
   icon: 'i-lucide-log-out'
-}]]))
-
-defineShortcuts(extractShortcuts(teamsItems.value))
+}])
 </script>
 
 <template>
@@ -143,10 +134,10 @@ defineShortcuts(extractShortcuts(teamsItems.value))
       }"
     >
       <template #header>
-        <UDropdownMenu
+        <UMenu
           :items="teamsItems"
-          :content="{ align: 'start', collisionPadding: 12 }"
-          :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width) min-w-48' }"
+          :content="{ collisionPadding: 12 }"
+          :ui="{ content: 'w-(--anchor-width) min-w-48' }"
         >
           <UButton
             v-bind="selectedTeam"
@@ -154,29 +145,23 @@ defineShortcuts(extractShortcuts(teamsItems.value))
             color="neutral"
             variant="ghost"
             square
-            class="w-full data-[state=open]:bg-soft overflow-hidden"
+            class="w-full data-open:bg-soft overflow-hidden"
             :ui="{
               trailingIcon: 'text-faint ms-auto'
             }"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
 
-      <template #default="{ state }">
-        <UNavigationMenu
-          :key="state"
-          :items="getItems(state)"
-          orientation="vertical"
-          square
-          :ui="{ link: 'overflow-hidden' }"
-        />
+      <template #default>
+        <UNavigationAccordion :items="items" :default-value="['settings']" />
       </template>
 
       <template #footer>
-        <UDropdownMenu
+        <UMenu
           :items="userItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width) min-w-48' }"
+          :ui="{ content: 'w-(--anchor-width) min-w-48' }"
         >
           <UButton
             v-bind="user"
@@ -185,12 +170,12 @@ defineShortcuts(extractShortcuts(teamsItems.value))
             color="neutral"
             variant="ghost"
             square
-            class="w-full data-[state=open]:bg-soft overflow-hidden"
+            class="w-full data-open:bg-soft overflow-hidden"
             :ui="{
               trailingIcon: 'text-faint ms-auto'
             }"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </USidebar>
 

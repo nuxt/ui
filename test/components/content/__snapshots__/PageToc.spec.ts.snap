@@ -1,0 +1,775 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PageToc > renders with as correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<div data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageToc > renders with bottom slot correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div data-slot="page-toc-bottom" class="hidden lg:flex lg:flex-col lg:shrink-0 gap-6 mt-6">Bottom slot</div>
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with class correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)] lg:px-8">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with content slot correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->Content slot
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with default slot correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">Default slot</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">Default slot</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with highlight circuit variant correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <div data-slot="page-toc-indicator" class="absolute ms-2.5 inset-s-0 top-0 rtl:-scale-x-100" style="width: 0.75rem; height: 12.25rem; mask-image: url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%20196'%3E%3Cpath%20d%3D'M0.5%200%20L0.5%2028%20L0.5%2056%20L0.5%2084%20L0.5%20106%20L10.5%20118%20L10.5%20140%20L10.5%20168%20L10.5%20196'%20stroke%3D'black'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E&quot;);">
+        <div data-slot="page-toc-indicator-line" class="absolute inset-0 bg-border"></div>
+        <!--v-if-->
+      </div>
+      <ul data-slot="page-toc-list" class="min-w-0 ps-6.5">
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with highlight circuit variant neutral color correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <div data-slot="page-toc-indicator" class="absolute ms-2.5 inset-s-0 top-0 rtl:-scale-x-100" style="width: 0.75rem; height: 12.25rem; mask-image: url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%20196'%3E%3Cpath%20d%3D'M0.5%200%20L0.5%2028%20L0.5%2056%20L0.5%2084%20L0.5%20106%20L10.5%20118%20L10.5%20140%20L10.5%20168%20L10.5%20196'%20stroke%3D'black'%20stroke-width%3D'1'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E&quot;);">
+        <div data-slot="page-toc-indicator-line" class="absolute inset-0 bg-border"></div>
+        <!--v-if-->
+      </div>
+      <ul data-slot="page-toc-list" class="min-w-0 ps-6.5">
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px data-has-children:ms-0 data-has-children:ps-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with highlight correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <div data-slot="page-toc-indicator" class="absolute ms-2.5 transition-[top,height] duration-200 ease-out motion-reduce:transition-none top-(--indicator-position) h-(--indicator-size) w-px rounded-full">
+        <div data-slot="page-toc-indicator-line" class="hidden"></div>
+        <!--v-if-->
+      </div>
+      <ul data-slot="page-toc-list" class="min-w-0 ms-2.5 ps-4 border-s border-default">
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with highlight neutral color correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <div data-slot="page-toc-indicator" class="absolute ms-2.5 transition-[top,height] duration-200 ease-out motion-reduce:transition-none top-(--indicator-position) h-(--indicator-size) w-px rounded-full">
+        <div data-slot="page-toc-indicator-line" class="hidden"></div>
+        <!--v-if-->
+      </div>
+      <ul data-slot="page-toc-list" class="min-w-0 ms-2.5 ps-4 border-s border-default">
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with highlight straight variant correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <div data-slot="page-toc-indicator" class="absolute ms-2.5 transition-[top,height] duration-200 ease-out motion-reduce:transition-none top-(--indicator-position) h-(--indicator-size) w-px rounded-full">
+        <div data-slot="page-toc-indicator-line" class="hidden"></div>
+        <!--v-if-->
+      </div>
+      <ul data-slot="page-toc-list" class="min-w-0 ms-2.5 ps-4 border-s border-default">
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with highlight straight variant neutral color correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <div data-slot="page-toc-indicator" class="absolute ms-2.5 transition-[top,height] duration-200 ease-out motion-reduce:transition-none top-(--indicator-position) h-(--indicator-size) w-px rounded-full">
+        <div data-slot="page-toc-indicator-line" class="hidden"></div>
+        <!--v-if-->
+      </div>
+      <ul data-slot="page-toc-list" class="min-w-0 ms-2.5 ps-4 border-s border-default">
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0 -ms-px"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0 -ms-px"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with leading slot correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed="">Leading slot<span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex">Leading slot<span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with link slot correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent">Link slot</a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors">Link slot</a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with links correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with neutral color correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-neutral)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with title correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with top slot correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <div data-slot="page-toc-top" class="lg:shrink-0">Top slot</div><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with trailing slot correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center">Trailing slot</span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center">Trailing slot</span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with trailingIcon correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:plus size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:plus size-4 transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;
+
+exports[`PageToc > renders with ui correctly 1`] = `
+"<!-- eslint-disable-next-line vue/no-template-shadow -->
+<nav data-slot="page-toc" class="sticky top-(--ui-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur-sm -mx-(--ui-gutter) px-(--ui-gutter) lg:ms-0 flex flex-col overflow-y-auto max-h-[calc(100vh-var(--ui-header-height))] [--ui-accent:var(--ui-primary)]">
+  <div class="pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col lg:min-h-0" data-slot="collapsible" data-closed="">
+    <!--v-if--><button class="group text-sm font-semibold flex-1 flex items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 lg:hidden" data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="false" data-closed=""><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden size-6" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></button>
+    <!---->
+    <p data-slot="page-toc-trigger" class="group text-sm font-semibold flex-1 items-center gap-1.5 py-1.5 -mt-1.5 rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) lg:shrink-0 hidden lg:flex"><span data-slot="page-toc-title" class="truncate">On this page</span><span data-slot="page-toc-trailing" class="ms-auto inline-flex gap-1.5 items-center"><span class="iconify i-lucide:chevron-down transform transition-transform duration-200 ease-out motion-reduce:transition-none shrink-0 group-data-open:rotate-180 lg:hidden size-6" aria-hidden="true" data-slot="page-toc-trailing-icon"></span></span></p>
+    <div data-slot="page-toc-panel" class="relative h-(--collapsible-panel-height) data-starting-style:overflow-y-clip data-closed:overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none focus:outline-none lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-none lg:scroll-shadow-y hidden lg:flex" style="--list-height: 12.25rem;">
+      <!--v-if-->
+      <ul data-slot="page-toc-list" class="min-w-0">
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#installation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-accent"><span data-slot="page-toc-link-text" class="truncate">Installation</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#components" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Components</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" class="min-w-0"><a href="#typography" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Typography</span></a>
+          <!--v-if-->
+        </li>
+        <li data-slot="page-toc-item" data-has-children="" class="min-w-0"><a href="#utils" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">Utils</span></a>
+          <ul data-slot="page-toc-child-list" class="ms-3">
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#mapcontentnavigation" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">mapContentNavigation</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpageheadline" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageHeadline</span></a>
+              <!--v-if-->
+            </li>
+            <li data-slot="page-toc-item" class="min-w-0"><a href="#findpagebreadcrumb" data-slot="page-toc-link" class="group relative text-sm flex items-center rounded-sm outline-accent-focus focus-visible:outline-(length:--ui-focus-width) py-1 text-muted hover:text-default transition-colors"><span data-slot="page-toc-link-text" class="truncate">findPageBreadcrumb</span></a>
+              <!--v-if-->
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <!--v-if-->
+  </div>
+</nav>"
+`;

@@ -1,55 +1,77 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Collapsible > renders with as correctly 1`] = `
-"<section data-state="open" data-slot="collapsible">
+"<section data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </section>"
 `;
 
-exports[`Collapsible > renders with class correctly 1`] = `
-"<div data-state="open" data-slot="collapsible" class="flex flex-col gap-2 w-48">
+exports[`Collapsible > renders with as panel correctly 1`] = `
+"<div data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;"></div>
+  <section class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></section>
 </div>"
 `;
 
-exports[`Collapsible > renders with content slot correctly 1`] = `
-"<div data-state="open" data-slot="collapsible">
+exports[`Collapsible > renders with class correctly 1`] = `
+"<div class="flex flex-col gap-2 w-48" data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;">Content slot</div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;
 
 exports[`Collapsible > renders with default slot correctly 1`] = `
-"<div data-state="open" data-slot="collapsible">Default slot<div data-slot="collapsible-content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;"></div>
+"<div data-slot="collapsible" data-open=""><button data-slot="collapsible-trigger" id="ui-sdk-v-0-0-0-trigger" type="button" aria-expanded="true" aria-controls="ui-sdk-v-0-0-0-panel" data-open="">Default slot</button>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+</div>"
+`;
+
+exports[`Collapsible > renders with defaultOpen correctly 1`] = `
+"<div data-slot="collapsible" data-open="">
+  <!--v-if-->
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;
 
 exports[`Collapsible > renders with disabled correctly 1`] = `
-"<div data-state="open" data-disabled="" data-slot="collapsible">
+"<div data-slot="collapsible" data-open="" data-disabled="">
   <!--v-if-->
-  <div data-slot="collapsible-content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" data-disabled="" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" data-disabled="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+</div>"
+`;
+
+exports[`Collapsible > renders with hiddenUntilFound correctly 1`] = `
+"<div data-slot="collapsible" data-closed="">
+  <!--v-if-->
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" hidden="until-found" data-closed="" style="--collapsible-panel-height: 0px; --collapsible-panel-width: 0px;">Panel slot</div>
+</div>"
+`;
+
+exports[`Collapsible > renders with keepMounted correctly 1`] = `
+"<div data-slot="collapsible" data-closed="">
+  <!--v-if-->
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" hidden="" data-closed="" style="--collapsible-panel-height: 0px; --collapsible-panel-width: 0px;">Panel slot</div>
 </div>"
 `;
 
 exports[`Collapsible > renders with open correctly 1`] = `
-"<div data-state="open" data-slot="collapsible">
+"<div data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
+</div>"
+`;
+
+exports[`Collapsible > renders with panel slot correctly 1`] = `
+"<div data-slot="collapsible" data-open="">
+  <!--v-if-->
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;">Panel slot</div>
 </div>"
 `;
 
 exports[`Collapsible > renders with ui correctly 1`] = `
-"<div data-state="open" data-slot="collapsible">
+"<div data-slot="collapsible" data-open="">
   <!--v-if-->
-  <div data-slot="collapsible-content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden bg-soft" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;"></div>
-</div>"
-`;
-
-exports[`Collapsible > renders with unmountOnHide correctly 1`] = `
-"<div data-state="open" data-slot="collapsible">
-  <!--v-if-->
-  <div data-slot="collapsible-content" class="data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden" id="reka-collapsible-content-v-0-0-0" style="--reka-collapsible-content-height: 0px; --reka-collapsible-content-width: 0px; transition-duration: 0s; animation-name: none;"></div>
+  <div class="h-(--collapsible-panel-height) overflow-y-clip transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none bg-soft" data-slot="collapsible-panel" id="ui-sdk-v-0-0-0-panel" data-open="" style="--collapsible-panel-height: auto; --collapsible-panel-width: auto;"></div>
 </div>"
 `;

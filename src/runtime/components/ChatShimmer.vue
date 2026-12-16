@@ -32,7 +32,7 @@ export interface ChatShimmerProps {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
@@ -61,7 +61,7 @@ const spread = computed(() => props.text.length * props.spread)
       '--duration': `${props.duration}s`
     }"
     data-slot="chat-shimmer"
-    :class="ui.base({ class: [props.ui?.base, props.class] })"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
   >
     {{ props.text }}
   </Primitive>

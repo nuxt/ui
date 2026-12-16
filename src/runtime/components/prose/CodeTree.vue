@@ -6,12 +6,6 @@ import type { ComponentConfig } from '../../types/tv'
 
 type ProseCodeTree = ComponentConfig<typeof theme, AppConfig, 'codeTree', 'ui.prose'>
 
-type TreeNode = {
-  label: string
-  path: string
-  children?: TreeNode[]
-}
-
 type TreeItem = {
   label: string
   icon?: string
@@ -23,7 +17,7 @@ export interface ProseCodeTreeProps {
    * The selected path.
    * @example 'package.json'
    */
-  modelValue?: string
+  modelValue?: string | null
   /**
    * The default path to select.
    * @example 'package.json'
@@ -39,7 +33,7 @@ export interface ProseCodeTreeProps {
 }
 
 export interface ProseCodeTreeEmits {
-  'update:modelValue': [value: string | undefined]
+  'update:modelValue': [value: string | null]
 }
 
 export interface ProseCodeTreeSlots {
@@ -49,11 +43,15 @@ export interface ProseCodeTreeSlots {
 
 <script setup lang="ts">
 import { computed, watch, onBeforeUpdate, onMounted, ref } from 'vue'
-import { TreeRoot, TreeItem } from 'reka-ui'
+import { Tree, TreeItem as TreeItemPart, TreeItemLabel, TreeItemIndicator, TreeGroup, treeFromPaths } from '@ui-sdk/vue/tree'
+import type { TreeItemData, TreeItemState, TreeAnnouncement } from '@ui-sdk/vue/tree'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { omitObjectAttrs } from '../../utils'
+import { useLocale } from '../../composables/useLocale'
+import { omit, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+import { tree } from '@ui-sdk/core/tree'
+import { usePartClasses } from '../../utils/parts'
 import UCodeIcon from './CodeIcon.vue'
 import UIcon from '../Icon.vue'
 
@@ -65,35 +63,21 @@ const slots = defineSlots<ProseCodeTreeSlots>()
 
 const props = useComponentProps('prose.codeTree', _props, theme)
 
+const { t } = useLocale()
 const appConfig = useThemeConfig() as ProseCodeTree['AppConfig']
 const overrides = useComponentOverrides((ui: ProseCodeTree['AppConfig']['ui']) => ui.prose?.codeTree)
 
-const [DefineTreeTemplate, ReuseTreeTemplate] = createReusableTemplate<{ items: TreeNode[], level: number }>()
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: TreeItemData }>({
+  // Declared, or the item would fall through to the element as an attribute
+  props: { item: Object }
+})
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-const initialPath = props.modelValue ?? props.defaultValue
-const model = ref(initialPath ? { path: initialPath } : undefined)
+// The parts take the classes of their theme slot from here
+usePartClasses([[tree, { root: 'tree' }]], () => ui.value, () => props.ui)
 
-watch(model, (value) => {
-  if (value?.path !== props.modelValue) {
-    emits('update:modelValue', value?.path)
-  }
-})
-watch(() => props.modelValue, (value) => {
-  if (value === model.value?.path) return
-
-  model.value = value ? { path: value } : undefined
-  // Expand the tree to show the selected item, keeping paths already expanded
-  const next = [...expanded.value]
-  for (const path of getExpandedPaths(value)) {
-    if (!next.includes(path)) {
-      next.push(path)
-    }
-  }
-  expanded.value = next
-})
 const rerenderCount = ref(1)
 
 const flatItems = computed<TreeItem[]>(() => {
@@ -102,38 +86,13 @@ const flatItems = computed<TreeItem[]>(() => {
   return slots.default?.()?.flatMap(transformSlot).filter(Boolean) || []
 })
 
-const items = computed(() => buildTree(flatItems.value))
+// The files as a tree, folders first, each level in alphabetical order
+const items = computed(() => sortTree(treeFromPaths(flatItems.value.map(item => item.label))))
 
-function buildTree(items: { label: string }[]): TreeNode[] {
-  const map = new Map<string, TreeNode>()
-  const root: TreeNode[] = []
-
-  items.forEach((item) => {
-    const parts = item.label.split('/')
-    let path = ''
-
-    parts.forEach((part, i) => {
-      path = path ? `${path}/${part}` : part
-
-      if (!map.has(path)) {
-        const node = { label: part, path, ...(i < parts.length - 1 && { children: [] }) }
-        map.set(path, node)
-
-        if (i === 0) {
-          root.push(node)
-        } else {
-          map.get(parts.slice(0, i).join('/'))?.children?.push(node)
-        }
-      }
-    })
-  })
-
-  const sort = (nodes: TreeNode[]): TreeNode[] =>
-    nodes.sort((a, b) =>
-      !!a.children === !!b.children ? a.label.localeCompare(b.label) : b.children ? 1 : -1
-    ).map(n => ({ ...n, children: n.children && sort(n.children) }))
-
-  return sort(root)
+function sortTree(items: TreeItemData[]): TreeItemData[] {
+  return items
+    .map(item => item.children ? { ...item, children: sortTree(item.children) } : item)
+    .sort((a, b) => Number(!!b.children) - Number(!!a.children) || a.label.localeCompare(b.label))
 }
 
 function transformSlot(slot: any, index: number): TreeItem {
@@ -148,37 +107,43 @@ function transformSlot(slot: any, index: number): TreeItem {
   }
 }
 
-function getExpandedPaths(path?: string) {
-  if (props.expandAll) {
-    const allPaths = new Set<string>()
-    flatItems.value.forEach((item) => {
-      const parts = item.label.split('/')
-      for (let i = 1; i < parts.length; i++) {
-        allPaths.add(parts.slice(0, i).join('/'))
-      }
-    })
-    return Array.from(allPaths)
-  }
-
-  if (!path) {
-    return []
-  }
-
-  const parts = path.split('/')
+// The folders that hold a path
+function ancestors(path?: string | null) {
+  const parts = path?.split('/') ?? []
   return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'))
 }
 
-const expandedOverride = ref<string[] | null>(props.expandAll ? null : getExpandedPaths(model.value?.path))
-const expanded = computed<string[]>({
-  get: () => expandedOverride.value ?? getExpandedPaths(),
-  set: (value) => { expandedOverride.value = value }
+function folders(items: TreeItemData[]): string[] {
+  return items.flatMap(item => item.children ? [item.value, ...folders(item.children)] : [])
+}
+
+const selected = ref<string | null>(props.modelValue ?? props.defaultValue ?? null)
+
+// The expanded folders: every folder with `expandAll`, the folders of the selected file otherwise, until the tree changes them.
+// Read while rendering, not in setup, which would invoke the slot outside of the render function
+const expandedOverride = ref<string[] | null>(props.expandAll ? null : ancestors(selected.value))
+const expanded = computed(() => expandedOverride.value ?? folders(items.value))
+
+function onValue(value: string | null) {
+  selected.value = value
+  emits('update:modelValue', value)
+}
+
+// A path set from outside opens its folders, keeping the folders already open
+watch(() => props.modelValue, (value) => {
+  if (value === undefined || value === selected.value) {
+    return
+  }
+
+  selected.value = value
+  expandedOverride.value = [...new Set([...expanded.value, ...ancestors(value)])]
 })
 
 watch(() => props.expandAll, (value) => {
-  expandedOverride.value = value ? null : getExpandedPaths(model.value?.path)
+  expandedOverride.value = value ? null : ancestors(selected.value)
 })
 
-// Re-expand all when flatItems actually change and expandAll is true.
+// Re-expand all when the files change with `expandAll`.
 // Registered post-mount: `watch` evaluates its source eagerly, which would invoke the slot from setup.
 // By then `flatItems` is still cached from the first render, so the slot is not invoked from the hook either.
 onMounted(() => {
@@ -195,81 +160,70 @@ onMounted(() => {
   })
 })
 
+// A folder selected keeps the last file on screen
 let lastFile: TreeItem | undefined
 const currentFile = computed(() => {
-  const item = flatItems.value.find(item => model.value?.path === item.label)
+  const item = flatItems.value.find(item => selected.value === item.label)
   if (item?.component) {
     lastFile = item
   }
   return lastFile
 })
 
+// What screen readers hear when a folder expands or collapses, from the locale
+function announce(change: TreeAnnouncement) {
+  return t(`tree.${change.type === 'load-failed' ? 'loadFailed' : change.type}`, { label: change.label })
+}
+
 onBeforeUpdate(() => rerenderCount.value++)
 </script>
 
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineTreeTemplate v-slot="{ items, level }">
-    <li
-      v-for="(item, index) in items"
-      :key="`${level}-${index}`"
-      role="presentation"
-      :class="level > 1 ? ui.itemWithChildren({ class: props.ui?.itemWithChildren }) : ui.item({ class: props.ui?.item })"
-    >
-      <TreeItem
-        v-slot="{ isExpanded, isSelected }"
-        :level="level"
-        :value="item"
-        as-child
-      >
-        <button
-          type="button"
-          :class="ui.link({ class: props.ui?.link, active: isSelected })"
-        >
-          <UIcon
-            v-if="item.children?.length"
-            :name="isExpanded ? appConfig.ui.icons.folderOpen : appConfig.ui.icons.folder"
-            :class="ui.linkLeadingIcon({ class: props.ui?.linkLeadingIcon })"
-          />
-          <UCodeIcon
-            v-else
-            :filename="item.label"
-            :class="ui.linkLeadingIcon({ class: props.ui?.linkLeadingIcon })"
-          />
+  <DefineItemTemplate v-slot="{ item }">
+    <TreeItemPart :value="item.value">
+      <TreeItemLabel v-slot="{ state }: { state: TreeItemState }">
+        <UIcon
+          v-if="item.children"
+          :name="state.expanded ? appConfig.ui.icons.folderOpen : appConfig.ui.icons.folder"
+          :class="ui.itemIcon({ class: props.ui?.itemIcon })"
+        />
+        <UCodeIcon
+          v-else
+          :filename="item.label"
+          :class="ui.itemIcon({ class: props.ui?.itemIcon })"
+        />
 
-          <span :class="ui.linkLabel({ class: props.ui?.linkLabel })">
-            {{ item.label }}
-          </span>
+        <span :class="ui.itemText({ class: props.ui?.itemText })">
+          {{ item.label }}
+        </span>
 
-          <span v-if="item.children?.length" :class="ui.linkTrailing({ class: props.ui?.linkTrailing })">
-            <UIcon
-              :name="appConfig.ui.icons.chevronDown"
-              :class="ui.linkTrailingIcon({ class: props.ui?.linkTrailingIcon })"
-            />
-          </span>
-        </button>
+        <span v-if="item.children" :class="ui.itemTrailing({ class: props.ui?.itemTrailing })">
+          <TreeItemIndicator>
+            <UIcon :name="appConfig.ui.icons.chevronDown" />
+          </TreeItemIndicator>
+        </span>
+      </TreeItemLabel>
 
-        <ul
-          v-if="item.children?.length && isExpanded"
-          role="group"
-          :class="ui.listWithChildren({ class: props.ui?.listWithChildren })"
-        >
-          <ReuseTreeTemplate :items="item.children" :level="level + 1" />
-        </ul>
-      </TreeItem>
-    </li>
-  </DefineTreeTemplate>
+      <TreeGroup v-if="item.children">
+        <ReuseItemTemplate v-for="child in item.children" :key="child.value" :item="child" />
+      </TreeGroup>
+    </TreeItemPart>
+  </DefineItemTemplate>
 
-  <div v-bind="omitObjectAttrs($attrs)" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <TreeRoot
-      v-model="model"
-      v-model:expanded="expanded"
-      :class="ui.list({ class: props.ui?.list })"
+  <div v-bind="omit(omitObjectAttrs($attrs), ['aria-label', 'aria-labelledby'])" :class="ui.root({ class: [props.ui?.root, props.class] })">
+    <Tree
       :items="items"
-      :get-key="(item) => item.path"
+      :value="selected"
+      :expanded="expanded"
+      :announcement="announce"
+      :aria-label="($attrs['aria-label'] as string)"
+      :aria-labelledby="($attrs['aria-labelledby'] as string)"
+      @update:model-value="onValue($event as string | null)"
+      @update:expanded="expandedOverride = $event"
     >
-      <ReuseTreeTemplate :items="items" :level="1" />
-    </TreeRoot>
+      <ReuseItemTemplate v-for="item in items" :key="item.value" :item="item" />
+    </Tree>
 
     <div :class="ui.content({ class: props.ui?.content })">
       <component :is="currentFile?.component" />

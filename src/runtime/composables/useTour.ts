@@ -1,7 +1,8 @@
 import { ref, computed, toValue, nextTick, watch } from 'vue'
 import type { MaybeRefOrGetter, Ref, ComputedRef } from 'vue'
-import type { ReferenceElement } from 'reka-ui'
 
+/** An element, or a virtual one that only gives its box, like Floating UI's `VirtualElement`. */
+export type ReferenceElement = Element | { getBoundingClientRect: () => DOMRect, contextElement?: Element }
 export interface TourStep {
   /**
    * The element this step points to. Accepts:
@@ -46,7 +47,7 @@ export interface UseTourReturn {
   index: Ref<number>
   /** The current step object, or `undefined` when there are no steps. */
   current: ComputedRef<TourStep | undefined>
-  /** The resolved anchor for the current step, to pass to `<UPopover :reference>`. */
+  /** The resolved anchor for the current step, to pass to `<UPopover :content="{ anchor }">`. */
   reference: ComputedRef<ReferenceElement | undefined>
   /** Total number of steps. */
   total: ComputedRef<number>
@@ -78,7 +79,7 @@ export interface UseTourReturn {
  * ])
  * ```
  * ```vue
- * <UPopover :open="tour.open.value" :reference="tour.reference.value">
+ * <UPopover :open="tour.open.value" :content="{ anchor: tour.reference.value }">
  *   <template #content>…your content + buttons…</template>
  * </UPopover>
  * ```

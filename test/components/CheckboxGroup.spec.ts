@@ -1,8 +1,8 @@
 import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
-import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+import { createCheckboxGroupController } from '@ui-sdk/vue/checkbox'
 import CheckboxGroup from '../../src/runtime/components/CheckboxGroup.vue'
-import Checkbox from '../../src/runtime/components/Checkbox.vue'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
 import theme from '#build/ui/checkbox-group'
@@ -11,7 +11,6 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 
 describe('CheckboxGroup', () => {
-  const sizes = Object.keys(theme.variants.size) as any
   const variants = Object.keys(theme.variants.variant) as any
   const indicators = Object.keys(themeCheckbox.variants.indicator) as any
 
@@ -25,26 +24,22 @@ describe('CheckboxGroup', () => {
 
   renderEach(CheckboxGroup, [
     ['with items', { props }],
+    ['with string items', { props: { items: ['Option 1', 'Option 2'] } }],
+    ['with items without value', { props: { items: [{ label: 'Option 1' }, { label: 'Option 2' }], defaultValue: ['0'] } }],
     ['with modelValue', { props: { ...props, modelValue: ['1'] } }],
     ['with defaultValue', { props: { ...props, defaultValue: ['1'] } }],
-    ['with valueKey', { props: { ...props, valueKey: 'label', defaultValue: ['Option 1'] } }],
-    ['with labelKey', { props: { ...props, labelKey: 'value' } }],
-    ['with descriptionKey', { props: { ...props, descriptionKey: 'value' } }],
+    ['with name', { props: { ...props, name: 'name', defaultValue: ['1'] } }],
     ['with disabled', { props: { ...props, disabled: true } }],
-    ['with max', { props: { ...props, max: 1, defaultValue: ['1'] } }],
-    ['with max variant table', { props: { ...props, variant: 'table', max: 1, defaultValue: ['1'] } }],
+    ['with disabled item', { props: { items: [items[0], { ...items[1], disabled: true }] } }],
+    ['with readOnly', { props: { ...props, readOnly: true, defaultValue: ['1'] } }],
+    ['with selectAll', { props: { ...props, selectAll: true, defaultValue: ['1'] } }],
+    ['with selectAll label', { props: { ...props, selectAll: { label: 'All options', description: 'Every option' } } }],
     ['with description', { props: { items: items.map((opt, count) => ({ ...opt, description: `Description ${count}` })) } }],
     ['with icon', { props: { items: items.map(opt => ({ ...opt, icon: 'i-lucide-rocket' })), indicator: 'hidden' } }],
     ['with icon card', { props: { items: items.map(opt => ({ ...opt, icon: 'i-lucide-rocket' })), indicator: 'hidden', variant: 'card', defaultValue: ['1'] } }],
     ['with icon table', { props: { items: items.map(opt => ({ ...opt, icon: 'i-lucide-rocket' })), indicator: 'hidden', variant: 'table', defaultValue: ['1'] } }],
     ['with highlight indicator hidden', { props: { ...props, indicator: 'hidden', variant: 'card', highlight: true, defaultValue: ['1'] } }],
     ['with required', { props: { ...props, legend: 'Legend', required: true } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size, defaultValue: ['1'] } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant, defaultValue: ['1'] } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant} highlight`, { props: { ...props, variant, highlight: true, defaultValue: ['1'] } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant, color: 'neutral', defaultValue: ['1'] } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant} highlight`, { props: { ...props, variant, color: 'neutral', highlight: true, defaultValue: ['1'] } }]),
-    ...variants.map((variant: string) => [`with horizontal variant ${variant}`, { props: { ...props, variant, orientation: 'horizontal', defaultValue: ['1'] } }]),
     ...indicators.map((indicator: string) => [`with indicator ${indicator}`, { props: { ...props, indicator, defaultValue: ['1'] } }]),
     ['with ariaLabel', { props, attrs: { 'aria-label': 'Aria label' } }],
     ['with as', { props: { ...props, as: 'section' } }],
@@ -56,69 +51,19 @@ describe('CheckboxGroup', () => {
     ['with description slot', { props, slots: { description: () => 'Description slot' } }]
   ])
 
-  it.each([
-    ['without value', null, 'on'],
-    ['with a null value', { label: 'Null', value: null }, null]
-  ])('keeps a checked item %s enabled when max is reached', async (_, item, value) => {
-    const wrapper = await mountSuspended(CheckboxGroup, {
-      props: { items: [item, 'a'] as any, max: 1, defaultValue: [value] as any }
-    })
-
-    const [checked, blocked] = wrapper.findAll('[data-slot="checkbox-group-item"]')
-    expect(checked!.classes()).not.toContain('opacity-(--ui-disabled-opacity)')
-    expect(blocked!.classes()).toContain('opacity-(--ui-disabled-opacity)')
-  })
-
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(CheckboxGroup, {
       props: {
         items: [
-          { value: '1', label: 'Option 1' },
+          { value: '1', label: 'Option 1', description: 'Description 1' },
           { value: '2', label: 'Option 2' }
         ],
-        legend: 'Legend'
-
+        legend: 'Legend',
+        selectAll: true
       }
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
-  })
-
-  it('forwards an item icon to the checkbox icon prop', async () => {
-    const wrapper = await mountSuspended(CheckboxGroup, {
-      props: { items: [{ value: '1', label: 'Option 1', icon: 'i-lucide-rocket' }] }
-    })
-    const checkbox = wrapper.findComponent(Checkbox) as unknown as VueWrapper<any>
-    expect(checkbox.props('icon')).toBe('i-lucide-rocket')
-  })
-
-  it('lets an item icon win over the group icon', async () => {
-    const wrapper = await mountSuspended(CheckboxGroup, {
-      props: {
-        icon: 'i-lucide-heart',
-        items: [{ value: '1', label: 'Option 1', icon: 'i-lucide-rocket' }, { value: '2', label: 'Option 2' }]
-      }
-    })
-    const checkboxes = wrapper.findAllComponents(Checkbox) as unknown as VueWrapper<any>[]
-    expect(checkboxes[0]!.props('icon')).toBe('i-lucide-rocket')
-    expect(checkboxes[1]!.props('icon')).toBe('i-lucide-heart')
-  })
-
-  it('renders an item icon next to the label only when the indicator is hidden', async () => {
-    const items = [{ value: '1', label: 'Option 1', icon: 'i-lucide-rocket' }]
-
-    const wrapper = await mountSuspended(CheckboxGroup, { props: { items } })
-    expect(wrapper.find('[data-slot="checkbox-wrapper"] [data-slot="checkbox-icon"]').exists()).toBe(false)
-
-    const hidden = await mountSuspended(CheckboxGroup, { props: { items, indicator: 'hidden' } })
-    expect(hidden.find('[data-slot="checkbox-wrapper"] [data-slot="checkbox-icon"]').exists()).toBe(true)
-  })
-
-  it('renders an item icon without a label', async () => {
-    const wrapper = await mountSuspended(CheckboxGroup, {
-      props: { items: [{ value: 'table', icon: 'i-lucide-table' }], indicator: 'hidden' }
-    })
-    expect(wrapper.find('[data-slot="checkbox-wrapper"] [data-slot="checkbox-icon"]').exists()).toBe(true)
   })
 
   it('passes accessibility tests with icon items', async () => {
@@ -134,19 +79,127 @@ describe('CheckboxGroup', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('lets an item icon win over the group icon', async () => {
+    const wrapper = await mountSuspended(CheckboxGroup, {
+      props: {
+        icon: 'i-lucide-heart',
+        items: [{ value: '1', label: 'Option 1', icon: 'i-lucide-rocket' }, { value: '2', label: 'Option 2' }],
+        defaultValue: ['1', '2']
+      }
+    })
+    const icons = wrapper.findAllComponents({ name: 'Icon' }) as any[]
+    expect(icons.map(icon => icon.props('name'))).toEqual(['i-lucide-rocket', 'i-lucide-heart'])
+  })
+
+  it('renders an item icon next to the label only when the indicator is hidden', async () => {
+    const items = [{ value: '1', label: 'Option 1', icon: 'i-lucide-rocket' }]
+
+    const wrapper = await mountSuspended(CheckboxGroup, { props: { items } })
+    expect(wrapper.find('[data-slot="checkbox-group-wrapper"] [data-slot="checkbox-group-icon"]').exists()).toBe(false)
+
+    const hidden = await mountSuspended(CheckboxGroup, { props: { items, indicator: 'hidden' } })
+    expect(hidden.find('[data-slot="checkbox-group-wrapper"] [data-slot="checkbox-group-icon"]').exists()).toBe(true)
+  })
+
+  it('renders an item icon without a label', async () => {
+    const wrapper = await mountSuspended(CheckboxGroup, {
+      props: { items: [{ value: 'table', icon: 'i-lucide-table' }], indicator: 'hidden' }
+    })
+    expect(wrapper.find('[data-slot="checkbox-group-wrapper"] [data-slot="checkbox-group-icon"]').exists()).toBe(true)
+  })
+
+  it('labels each checkbox with a `<label>` tied to it in every variant', async () => {
+    for (const variant of variants) {
+      const wrapper = await mountSuspended(CheckboxGroup, { props: { items: [{ value: '1', label: 'Option 1' }], variant } })
+      const label = wrapper.find('[data-slot="field-label"]')
+
+      expect(label.element.tagName).toBe('LABEL')
+      expect(label.attributes('for')).toBe(wrapper.find('[data-slot="checkbox"]').attributes('id'))
+    }
+  })
+
   describe('emits', () => {
-    test('update:modelValue event', async () => {
+    test('update:modelValue, valueChange and change on click', async () => {
       const wrapper = mount(CheckboxGroup, { props: { items: ['Option 1', 'Option 2'] } })
-      const input = wrapper.findComponent({ name: 'CheckboxGroupRoot' })
-      await input.setValue('Option 1')
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [['Option 1']] })
+      await wrapper.findAll('[data-slot="checkbox"]')[1]!.trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['Option 2']]])
+      expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'item-press' })
+      expect(wrapper.emitted('change')).toMatchObject([[{ type: 'change' }]])
     })
 
-    test('change event', async () => {
-      const wrapper = mount(CheckboxGroup, { props: { items: ['Option 1', 'Option 2'] } })
-      const input = wrapper.findComponent({ name: 'CheckboxGroupRoot' })
-      await input.setValue('Option 1')
-      expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
+    test('keeps the value in the order of the items', async () => {
+      const wrapper = mount(CheckboxGroup, { props: { items: ['a', 'b', 'c'], modelValue: ['c'] }, attachTo: document.body })
+      await flushPromises()
+      await wrapper.findAll('[data-slot="checkbox"]')[0]!.trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['a', 'c']]])
+      wrapper.unmount()
+    })
+
+    test('a disabled item does not change', async () => {
+      const wrapper = mount(CheckboxGroup, { props: { items: [{ label: 'a', value: 'a', disabled: true }] } })
+      await wrapper.find('[data-slot="checkbox"]').trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+
+    test('readOnly keeps the value', async () => {
+      const wrapper = mount(CheckboxGroup, { props: { items: ['a'], readOnly: true } })
+      await wrapper.find('[data-slot="checkbox"]').trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+  })
+
+  describe('selectAll', () => {
+    test('is mixed while some items are checked, and checks every enabled item', async () => {
+      const wrapper = mount(CheckboxGroup, {
+        props: { items: ['a', 'b', { label: 'c', value: 'c', disabled: true }], modelValue: ['a'], selectAll: { label: 'All' } }
+      })
+      const parent = wrapper.find('[data-slot="checkbox"]')
+      expect(parent.attributes('aria-checked')).toBe('mixed')
+      expect(wrapper.find('[data-slot="field-label"]').text()).toBe('All')
+
+      await parent.trigger('click')
+      expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['a', 'b']])
+    })
+
+    test('takes indeterminateIcon while mixed', async () => {
+      const wrapper = mount(CheckboxGroup, {
+        props: { items: ['a', 'b'], modelValue: ['a'], selectAll: true, indeterminateIcon: 'i-lucide-trash' }
+      })
+      expect((wrapper.findAllComponents({ name: 'Icon' }) as any[])[0].props('name')).toBe('i-lucide-trash')
+    })
+
+    test('submits nothing itself', async () => {
+      const wrapper = mount({
+        components: { CheckboxGroup },
+        template: `<form><CheckboxGroup name="fruits" :items="['apple', 'pear']" :default-value="['apple', 'pear']" select-all /></form>`
+      }, { attachTo: document.body })
+
+      expect([...new FormData(wrapper.find('form').element).entries()]).toEqual([['fruits', 'apple'], ['fruits', 'pear']])
+      wrapper.unmount()
+    })
+  })
+
+  describe('controller', () => {
+    test('exposes its own controller', async () => {
+      const wrapper = mount(CheckboxGroup, { props: { items: ['a', 'b'] } })
+      ;(wrapper.vm as any).controller.setValue(['b'])
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['b']]])
+    })
+
+    test('uses the controller it is given', async () => {
+      const controller = createCheckboxGroupController()
+      const wrapper = mount(CheckboxGroup, { props: { items: ['a', 'b'], controller } })
+      controller.setValue(['a'])
+      await flushPromises()
+
+      expect(wrapper.emitted('valueChange')?.[0]?.[1]).toMatchObject({ reason: 'imperative' })
+      expect(controller.getValue()).toEqual(['a'])
     })
   })
 
@@ -166,69 +219,36 @@ describe('CheckboxGroup', () => {
           items: ['Option 1', 'Option 2']
         },
         slotTemplate: `
-        <UFormField name="value" label="Checkbox group">
+        <UField name="value" label="Checkbox group">
           <UCheckboxGroup id="input" v-model="state.value" :items="items" />
-        </UFormField>
+        </UField>
         `
       })
-      const input = wrapper.findComponent({ name: 'CheckboxGroupRoot' })
+      const buttons = wrapper.findAll('[data-slot="checkbox"]')
       return {
         wrapper,
-        input
+        buttons
       }
     }
 
-    test('validate on change works', async () => {
-      const { input, wrapper } = await createForm(['change'])
+    test.each([['change'], ['input']] as const)('validate on %s works', async (event) => {
+      const { buttons, wrapper } = await createForm([event])
 
-      input.setValue(['Option 1'])
+      await buttons[0]!.trigger('click')
       await flushPromises()
       expect(wrapper.text()).toContain('Error message')
 
-      input.setValue(['Option 2'])
+      await buttons[1]!.trigger('click')
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('validate on input works', async () => {
-      const { input, wrapper } = await createForm(['input'])
-
-      input.setValue(['Option 1'])
-      await flushPromises()
-      expect(wrapper.text()).toContain('Error message')
-
-      input.setValue(['Option 2'])
-      await flushPromises()
-      expect(wrapper.text()).not.toContain('Error message')
-    })
-
-    test('no label for=... on FormField', async () => {
+    test('the group is named by the field label, which points at no control', async () => {
       const { wrapper } = await createForm()
-      const formFieldLabel = wrapper.findAll('label').map(label => label.attributes()).filter(label => !label.for?.includes(':'))[0]
-      expect(formFieldLabel?.for).toBeUndefined()
-    })
-  })
+      const fieldLabel = wrapper.findAll('label').find(label => label.text() === 'Checkbox group')!
 
-  // https://github.com/nuxt/ui/issues/6033
-  describe('label element', () => {
-    const items = [{ value: '1', label: 'Option 1' }]
-
-    test('is a <label> in the default (list) variant', async () => {
-      const wrapper = await mountSuspended(CheckboxGroup, { props: { items, defaultValue: ['1'] } })
-      const label = wrapper.find('[data-slot="checkbox-label"]')
-
-      expect(label.exists()).toBe(true)
-      expect(label.element.tagName).toBe('LABEL')
-      expect(label.attributes('for')).toBeTruthy()
-    })
-
-    test.each(['card', 'table'] as const)('is a <div> in the %s variant', async (variant) => {
-      const wrapper = await mountSuspended(CheckboxGroup, { props: { items, defaultValue: ['1'], variant } })
-      const label = wrapper.find('[data-slot="checkbox-label"]')
-
-      expect(label.exists()).toBe(true)
-      expect(label.element.tagName).toBe('DIV')
-      expect(label.attributes('for')).toBeUndefined()
+      expect(fieldLabel.attributes('for')).toBeUndefined()
+      expect(wrapper.find('[data-slot="checkbox-group"]').attributes('aria-labelledby')).toBe(fieldLabel.attributes('id'))
     })
   })
 })

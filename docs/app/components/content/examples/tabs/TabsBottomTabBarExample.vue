@@ -24,10 +24,10 @@ const items: TabsItem[] = [
 <template>
   <UTabs
     :items="items"
-    :content="false"
+    :panel="false"
     :ui="{
       list: 'justify-around w-full',
-      trigger: 'grow flex-col gap-1 py-1',
+      tab: 'grow flex-col gap-1 py-1',
       label: 'text-[10px]/3'
     }"
     class="w-full"

@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { ListboxItem } from '@nuxt/ui'
-
-const items: ListboxItem[] = [
+const items = [
   { label: 'France', icon: 'i-lucide-map-pin', value: 'FR' },
   { label: 'Germany', icon: 'i-lucide-map-pin', value: 'DE' },
   { label: 'Italy', icon: 'i-lucide-map-pin', value: 'IT' },
@@ -12,42 +10,36 @@ const items: ListboxItem[] = [
   { label: 'Portugal', icon: 'i-lucide-map-pin', value: 'PT' }
 ]
 
-const targetItems = ref<ListboxItem[]>([])
-const sourceSelection = ref<ListboxItem[]>([])
-const targetSelection = ref<ListboxItem[]>([])
+const target = ref<string[]>([])
+const sourceSelection = ref<string[]>([])
+const targetSelection = ref<string[]>([])
 
-const sourceItems = computed(() => items.filter(item => !targetItems.value.some(t => t.value === item.value)))
+const sourceItems = computed(() => items.filter(item => !target.value.includes(item.value)))
+const targetItems = computed(() => items.filter(item => target.value.includes(item.value)))
 
 function transferSelected() {
-  targetItems.value = [...targetItems.value, ...sourceSelection.value]
+  target.value = [...target.value, ...sourceSelection.value]
   sourceSelection.value = []
 }
 
 function removeSelected() {
-  targetItems.value = targetItems.value.filter(item => !targetSelection.value.some(t => t.value === item.value))
+  target.value = target.value.filter(value => !targetSelection.value.includes(value))
   targetSelection.value = []
 }
 </script>
 
 <template>
   <div class="flex items-stretch gap-4 w-full">
-    <div class="flex flex-col flex-1 gap-1">
-      <span class="text-sm font-medium text-strong">Available</span>
-
-      <UListbox
-        v-model="sourceSelection"
-        :items="sourceItems"
-        multiple
-        filter
-        class="size-full"
-      />
-    </div>
+    <UField label="Available" class="flex-1">
+      <UListbox v-model="sourceSelection" :items="sourceItems" multiple class="w-full h-60" />
+    </UField>
 
     <div class="flex flex-col items-center justify-center gap-1">
       <UButton
         icon="i-lucide-chevron-right"
         color="neutral"
         variant="outline"
+        aria-label="Add the selected countries"
         :disabled="!sourceSelection.length"
         @click="transferSelected"
       />
@@ -55,21 +47,14 @@ function removeSelected() {
         icon="i-lucide-chevron-left"
         color="neutral"
         variant="outline"
+        aria-label="Remove the selected countries"
         :disabled="!targetSelection.length"
         @click="removeSelected"
       />
     </div>
 
-    <div class="flex flex-col flex-1 gap-1">
-      <span class="text-sm font-medium text-strong">Selected</span>
-
-      <UListbox
-        v-model="targetSelection"
-        :items="targetItems"
-        multiple
-        filter
-        class="size-full"
-      />
-    </div>
+    <UField label="Selected" class="flex-1">
+      <UListbox v-model="targetSelection" :items="targetItems" multiple class="w-full h-60" />
+    </UField>
   </div>
 </template>

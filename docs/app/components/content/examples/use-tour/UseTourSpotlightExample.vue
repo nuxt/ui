@@ -69,8 +69,7 @@ const tour = useTour([
 
     <UPopover
       :open="tour.open.value"
-      :reference="tour.reference.value"
-      :content="{ side: tour.current.value?.side, sideOffset: 16 }"
+      :content="{ anchor: tour.reference.value, side: tour.current.value?.side, sideOffset: 16 }"
       :dismissible="false"
       :ui="{ content: 'z-50' }"
       arrow

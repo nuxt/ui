@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Закрыць'
     },
+    alertDialog: {
+      cancel: 'Скасаваць',
+      confirm: 'Працягнуць',
+      pending: 'Загрузка'
+    },
     authForm: {
-      hidePassword: 'Схаваць пароль',
-      showPassword: 'Паказаць пароль',
       submit: 'Працягнуць'
+    },
+    autocomplete: {
+      clear: 'Ачысціць',
+      loading: 'Загрузка',
+      noData: 'Няма даных',
+      noMatch: 'Супадзенняў не знойдзена',
+      results: 'Вынікаў: {count}',
+      trigger: 'Паказаць варыянты'
     },
     banner: {
       close: 'Закрыць'
     },
+    blogPost: {
+      link: 'Спасылка на допіс'
+    },
     breadcrumb: {
       label: 'навігацыйны ланцужок'
     },
+    button: {
+      pending: 'Загрузка'
+    },
     calendar: {
-      label: 'Дата падзеі',
       monthPicker: 'Выбар месяца',
       nextMonth: 'Наступны месяц',
       nextYear: 'Наступны год',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} з {total}'
+    },
+    changelogVersion: {
+      link: 'Спасылка на версію'
+    },
+    chart: {
+      label: 'Дыяграма'
     },
     chatAttachment: {
       uploading: 'Запампоўваецца',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Падумаў',
       thoughtFor: 'Думаў {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Выбраць усё'
+    },
     colorMode: {
       dark: 'Цёмная',
+      label: 'Каляровая схема',
       light: 'Светлая',
       switchToDark: 'Пераключыцца на цёмны рэжым',
       switchToLight: 'Пераключыцца на светлы рэжым',
       system: 'Сістэмная'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Сіні',
+      brightness: 'Яркасць',
+      chroma: 'Хрома',
+      chromaLightness: 'Хрома і светласць',
+      green: 'Зялёны',
+      hue: 'Адценне',
+      lightness: 'Светласць',
+      red: 'Чырвоны',
+      redGreen: 'Чырвоны і зялёны',
+      saturation: 'Насычанасць',
+      saturationBrightness: 'Насычанасць і яркасць',
+      saturationLightness: 'Насычанасць і светласць'
+    },
+    command: {
       back: 'Назад',
       close: 'Закрыць',
       filterPlaceholder: 'Увядзіце каманду або выканайце пошук…',
+      loading: 'Загрузка',
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
-      results: 'Вынікі'
+      pending: 'Загрузка',
+      results: 'Вынікаў: {count}'
     },
     contentSearch: {
       links: 'Спасылкі',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Пошук…'
     },
-    contentToc: {
-      title: 'На гэтай старонцы'
+    pageCard: {
+      link: 'Спасылка на картку'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Пошук…',
-      noMatch: 'Супадзенняў не знойдзена'
+    pageFeature: {
+      link: 'Спасылка на функцыю'
+    },
+    pageToc: {
+      title: 'На гэтай старонцы'
     },
     dashboardSearch: {
       theme: 'Тэма'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Адкрыць бакавую панэль'
     },
     drawer: {
-      close: 'Закрыць'
+      close: 'Закрыць',
+      pending: 'Загрузка',
+      resize: 'Змяніць памер'
+    },
+    editorDragHandle: {
+      label: 'Перацягніце, каб перамясціць'
     },
     editorEmojiMenu: {
       label: 'Эмодзі'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Вярнуцца на галоўную'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Выдаліць {filename}'
     },
     header: {
       close: 'Закрыць меню',
       open: 'Адкрыць меню'
     },
-    inputDate: {
-      day: 'дзень',
-      dayPeriod: 'AM/PM',
-      empty: 'Пуста',
-      era: 'эра',
-      hour: 'гадзіна',
-      minute: 'хвіліна',
-      month: 'месяц',
-      second: 'секунда',
-      timeZoneName: 'часавы пояс',
-      year: 'год'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Ачысціць',
       create: 'Стварыць "{label}"',
+      filterPlaceholder: 'Пошук…',
+      loading: 'Загрузка',
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Вынікаў: {count}',
+      selectAll: 'Выбраць усё',
       trigger: 'Паказаць варыянты'
     },
-    inputNumber: {
+    input: {
+      clear: 'Ачысціць'
+    },
+    numberInput: {
       decrement: 'Паменшыць',
       increment: 'Павялічыць',
       roledescription: 'лікавае поле'
     },
-    inputRating: {
-      rate: 'Ацаніць на {value} з {length}'
+    rating: {
+      rate: 'Ацаніць на {value} з {length}',
+      rated: 'Ацэнена на {value} з {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'гадзіна',
-      minute: 'хвіліна',
-      second: 'секунда',
-      timeZoneName: 'часавы пояс'
+    resizable: {
+      resize: 'Змяніць памер'
+    },
+    menu: {
+      pending: 'Загрузка'
+    },
+    navigationMenu: {
+      more: 'Больш старонак {label}'
     },
     listbox: {
-      filterPlaceholder: 'Пошук…',
-      noData: 'Няма даных',
-      noMatch: 'Супадзенняў не знойдзена'
+      noData: 'Няма даных'
     },
-    modal: {
-      close: 'Закрыць'
+    localeSelect: {
+      label: 'Мова'
+    },
+    dialog: {
+      close: 'Закрыць',
+      pending: 'Загрузка'
     },
     pagination: {
       first: 'Першая старонка',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Старонка {page}',
       prev: 'Папярэдняя старонка'
     },
-    pinInput: {
-      input: 'PIN-код, сімвал {index} з {length}'
+    passwordInput: {
+      show: 'Паказаць пароль'
     },
     pricingTable: {
-      caption: 'Параўнанне тарыфных планаў'
+      caption: 'Параўнанне тарыфных планаў',
+      included: 'Уключана',
+      notIncluded: 'Не ўключана'
     },
     prose: {
+      card: {
+        link: 'Спасылка на картку'
+      },
       codeCollapse: {
         closeText: 'Згарнуць',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'уласцівасці',
         openText: 'Паказаць'
       },
+      field: {
+        required: 'абавязкова'
+      },
       pre: {
         copy: 'Скапіяваць код у буфер абмену'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Закрыць',
+      title: 'Навігацыя',
       toggle: 'Пераключыць'
     },
-    selectMenu: {
-      create: 'Стварыць "{label}"',
+    select: {
+      clear: 'Ачысціць',
       filterPlaceholder: 'Пошук…',
+      loading: 'Загрузка',
+      more: '{count} more',
       noData: 'Няма даных',
-      noMatch: 'Супадзенняў не знойдзена'
+      noMatch: 'Супадзенняў не знойдзена',
+      results: 'Вынікаў: {count}',
+      selectAll: 'Выбраць усё'
     },
     skeleton: {
       label: 'загрузка'
-    },
-    slideover: {
-      close: 'Закрыць'
     },
     slider: {
       max: 'Максімум',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Закрыць'
     },
     toaster: {
-      label: 'Апавяшчэнне',
       viewport: 'Апавяшчэнні ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Загрузка',
+      pending: 'Загрузка'
+    },
+    triggerMenu: {
+      loading: 'Загрузка',
+      noMatch: 'Супадзенняў не знойдзена',
+      pending: 'Загрузка',
+      results: 'Вынікаў: {count}'
     }
   }
 })

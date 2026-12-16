@@ -41,7 +41,7 @@ function scrollToItem(index: number) {
       />
     </UScrollArea>
 
-    <UFieldGroup size="sm" class="px-4 py-3 border-t border-default w-full">
+    <UButtonGroup size="sm" class="px-4 py-3 border-t border-default w-full">
       <UButton icon="i-lucide-arrow-up-to-line" color="neutral" variant="outline" @click="scrollToTop">
         Top
       </UButton>
@@ -51,6 +51,6 @@ function scrollToItem(index: number) {
       <UButton icon="i-lucide-navigation" color="neutral" variant="outline" @click="scrollToItem(targetIndex || 500)">
         Go to {{ targetIndex || 500 }}
       </UButton>
-    </UFieldGroup>
+    </UButtonGroup>
   </div>
 </template>

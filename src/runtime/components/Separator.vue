@@ -1,20 +1,23 @@
 <script lang="ts">
-import type { SeparatorProps as _SeparatorProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { SeparatorOptions } from '@ui-sdk/vue/separator'
 import theme from '../theme/separator'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
 import type { ComponentConfig } from '../types/tv'
+import type { PartTag } from '../utils/parts'
 
 type Separator = ComponentConfig<typeof theme, AppConfig, 'separator'>
 
-export interface SeparatorProps extends Pick<_SeparatorProps, 'decorative'> {
+export type { SeparatorOrientation, SeparatorState } from '@ui-sdk/vue/separator'
+
+export interface SeparatorProps extends Omit<SeparatorOptions, 'orientation'> {
   /**
-   * The element or component this component should render as.
+   * The element the separator renders as.
    * @defaultValue 'div'
    */
-  as?: any
+  as?: PartTag
   /** Display a label on the separator. */
   label?: string
   /**
@@ -37,7 +40,7 @@ export interface SeparatorProps extends Pick<_SeparatorProps, 'decorative'> {
    */
   type?: Separator['variants']['type']
   /**
-   * The orientation of the separator.
+   * Which way the line runs. A vertical separator divides items in a row.
    * @defaultValue 'horizontal'
    */
   orientation?: Separator['variants']['orientation']
@@ -56,12 +59,14 @@ export interface SeparatorSlots {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { Separator } from 'reka-ui'
+import { computed, useAttrs } from 'vue'
+import { Separator as Root } from '@ui-sdk/vue/separator'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
+import { isUnsafeAs } from '../utils'
 import { tv } from '../utils/tv'
+import { useSeparatorParts } from '../parts/separator'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 
@@ -77,7 +82,12 @@ const props = useComponentProps('separator', _props, theme)
 
 const overrides = useComponentOverrides((ui: Separator['AppConfig']['ui']) => ui.separator)
 
-const rootProps = useForwardProps(props, ['as', 'decorative', 'orientation'])
+const rootProps = useForwardProps(props, ['decorative', 'orientation', 'debug'])
+
+const tag = computed(() => props.as && !isUnsafeAs(props.as) ? props.as : 'div')
+
+// UI SDK's part sets its own `data-slot`: the one a caller gives the separator wins, like the `auth-form-separator` of an AuthForm
+const attrs = useAttrs()
 
 const [DefineContainer, ReuseContainer] = createReusableTemplate()
 
@@ -91,6 +101,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   position: props.position,
   type: props.type
 }))
+
+// The parts take the classes of their theme slot from here
+useSeparatorParts(ui, () => props.ui)
 </script>
 
 <template>
@@ -104,17 +117,21 @@ const ui = computed(() => tv(theme, overrides.value)({
     </div>
   </DefineContainer>
 
-  <Separator data-slot="separator" v-bind="{ ...rootProps, ...$attrs }" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <ReuseContainer v-if="hasContent && props.position === 'start'" />
+  <Root v-bind="rootProps" :class="props.class">
+    <template #render="{ props: part }">
+      <component :is="tag" data-slot="separator" v-bind="{ ...attrs, ...part, 'data-slot': attrs['data-slot'] ?? 'separator' }">
+        <ReuseContainer v-if="hasContent && props.position === 'start'" />
 
-    <div data-slot="separator-border" :class="ui.border({ class: props.ui?.border })" />
+        <div data-slot="separator-border" :class="ui.border({ class: props.ui?.border })" />
 
-    <template v-if="hasContent && props.position === 'center'">
-      <ReuseContainer />
+        <template v-if="hasContent && props.position === 'center'">
+          <ReuseContainer />
 
-      <div data-slot="separator-border" :class="ui.border({ class: props.ui?.border })" />
+          <div data-slot="separator-border" :class="ui.border({ class: props.ui?.border })" />
+        </template>
+
+        <ReuseContainer v-if="hasContent && props.position === 'end'" />
+      </component>
     </template>
-
-    <ReuseContainer v-if="hasContent && props.position === 'end'" />
-  </Separator>
+  </Root>
 </template>

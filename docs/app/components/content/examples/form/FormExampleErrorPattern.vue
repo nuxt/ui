@@ -23,13 +23,13 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
 <template>
   <UForm :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
-    <UFormField label="Email" name="email">
+    <UField label="Email" name="email">
       <UInput v-model="state.email" />
-    </UFormField>
+    </UField>
 
-    <UFormField label="Tags" name="tags" :error-pattern="/^tags\..+/">
-      <UInputTags v-model="state.tags" />
-    </UFormField>
+    <UField label="Tags" name="tags" :error-pattern="/^tags\..+/">
+      <UCombobox v-model="state.tags" multiple allow-custom-value placeholder="Add a tag..." />
+    </UField>
 
     <UButton type="submit">
       Submit

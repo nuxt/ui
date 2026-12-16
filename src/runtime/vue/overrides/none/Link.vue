@@ -73,7 +73,7 @@ export interface LinkSlots {
 
 <script setup lang="ts">
 import { computed, inject } from 'vue'
-import { Slot } from 'reka-ui'
+import { Slot } from '../../../utils/primitive'
 import { hasProtocol } from 'ufo'
 import { useComponentOverrides } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
@@ -129,7 +129,7 @@ const linkClass = computed(() => {
     return [props.class, active ? props.activeClass : props.inactiveClass]
   }
 
-  return ui.value({ active, disabled: props.disabled }).base({ class: [props.ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  return ui.value({ active, disabled: props.disabled }).root({ class: [props.ui?.root, props.class, active ? props.activeClass : props.inactiveClass] })
 })
 
 const rel = computed(() => {

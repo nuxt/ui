@@ -67,8 +67,9 @@ export interface BannerEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, onMounted, useId } from 'vue'
-import { Primitive } from 'reka-ui'
+import { computed, ref, onMounted, onBeforeUnmount, useId } from 'vue'
+import { createLocalStorage } from '@ui-sdk/core'
+import { Primitive } from '../utils/primitive'
 import { useHead } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -108,12 +109,32 @@ const id = computed(() => {
 const isVisible = ref(true)
 const hasPersistence = computed(() => !!props.id)
 
-onMounted(() => {
-  if (hasPersistence.value && typeof localStorage !== 'undefined') {
-    const isClosed = localStorage.getItem(id.value) === 'true'
-    isVisible.value = !isClosed
+// The script in the head hides a dismissed banner before hydration, through a CSS variable kept in sync here
+function setDismissed(dismissed: boolean) {
+  isVisible.value = !dismissed
+  if (dismissed) {
+    document.documentElement.style.setProperty(`--${id.value}-display`, 'none')
+  } else {
+    document.documentElement.style.removeProperty(`--${id.value}-display`)
   }
+}
+
+let storage: ReturnType<typeof createLocalStorage> | undefined
+let unsubscribe: (() => void) | undefined
+
+onMounted(() => {
+  if (!hasPersistence.value) {
+    return
+  }
+
+  storage = createLocalStorage(id.value)
+  setDismissed(storage.get() === 'true')
+
+  // A dismissal in another tab, or by a banner with the same `id`, reaches this one too
+  unsubscribe = storage.subscribe(value => setDismissed(value === 'true'))
 })
+
+onBeforeUnmount(() => unsubscribe?.())
 
 useHead(() => {
   if (!hasPersistence.value) return {}
@@ -142,10 +163,7 @@ useHead(() => {
 })
 
 function onClose() {
-  if (hasPersistence.value) {
-    localStorage.setItem(id.value, 'true')
-    document.documentElement.style.setProperty(`--${id.value}-display`, 'none')
-  }
+  storage?.set('true')
   isVisible.value = false
   emits('close')
 }

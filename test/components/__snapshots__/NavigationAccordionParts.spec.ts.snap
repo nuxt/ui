@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NavigationAccordion parts > renders the DOM the app arranges 1`] = `
+"<nav aria-label="Docs">
+  <ul class="flex flex-col" data-slot="accordion">
+    <li class="min-w-0 data-open:mb-1.5 group-data-[collapsible=icon]/sidebar:mb-0" data-slot="accordion-item" data-closed="" data-index="0">
+      <div class="flex items-center min-w-0" data-slot="accordion-header" data-closed=""><button class="group relative w-full flex items-center gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) text-start before:absolute before:z-[-1] before:rounded-md before:inset-y-px before:inset-x-0 focus:outline-none focus-visible:outline-none focus-visible:before:outline-(length:--ui-focus-width) before:outline-accent-focus font-semibold group-data-[collapsible=icon]/sidebar:px-(--ui-control-py) [--ui-accent:var(--ui-primary)] [--ui-highlight:var(--ui-primary)] text-muted data-open:text-strong hover:text-strong hover:before:bg-tint transition-colors before:transition-colors" data-slot="accordion-trigger" id="ui-sdk-v-0-0-0-trigger-docs" type="button" aria-expanded="false" data-closed=""><span data-slot="navigation-accordion-link-label" class="truncate group-data-[collapsible=icon]/sidebar:sr-only">Docs</span></button></div>
+      <!---->
+    </li>
+  </ul>
+</nav>"
+`;

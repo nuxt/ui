@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sulje'
     },
+    alertDialog: {
+      cancel: 'Peruuta',
+      confirm: 'Jatka',
+      pending: 'Ladataan'
+    },
     authForm: {
-      hidePassword: 'Piilota salasana',
-      showPassword: 'Näytä salasana',
       submit: 'Jatka'
+    },
+    autocomplete: {
+      clear: 'Tyhjennä',
+      loading: 'Ladataan',
+      noData: 'Ei tietoja',
+      noMatch: 'Ei vastaavia tietoja',
+      results: '{count} tulosta',
+      trigger: 'Näytä vaihtoehdot'
     },
     banner: {
       close: 'Sulje'
     },
+    blogPost: {
+      link: 'Julkaisun linkki'
+    },
     breadcrumb: {
       label: 'murupolku'
     },
+    button: {
+      pending: 'Ladataan'
+    },
     calendar: {
-      label: 'Tapahtuman päivämäärä',
       monthPicker: 'Kuukausivalitsin',
       nextMonth: 'Seuraava kuukausi',
       nextYear: 'Seuraava vuosi',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karuselli',
       slide: 'dia',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Version linkki'
+    },
+    chart: {
+      label: 'Kaavio'
     },
     chatAttachment: {
       uploading: 'Ladataan',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Ajatteli',
       thoughtFor: 'Ajatteli {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Valitse kaikki'
+    },
     colorMode: {
       dark: 'Tumma',
+      label: 'Väritila',
       light: 'Vaalea',
       switchToDark: 'Vaihda tummaan tilaan',
       switchToLight: 'Vaihda vaaleaan tilaan',
       system: 'Järjestelmä'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Sininen',
+      brightness: 'Kirkkaus',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma ja vaaleus',
+      green: 'Vihreä',
+      hue: 'Sävy',
+      lightness: 'Vaaleus',
+      red: 'Punainen',
+      redGreen: 'Punainen ja vihreä',
+      saturation: 'Kylläisyys',
+      saturationBrightness: 'Kylläisyys ja kirkkaus',
+      saturationLightness: 'Kylläisyys ja vaaleus'
+    },
+    command: {
       back: 'Takaisin',
       close: 'Sulje',
       filterPlaceholder: 'Kirjoita komento tai hae…',
+      loading: 'Ladataan',
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
-      results: 'Tulokset'
+      pending: 'Ladataan',
+      results: '{count} tulosta'
     },
     contentSearch: {
       links: 'Linkit',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Hae…'
     },
-    contentToc: {
-      title: 'Tällä sivulla'
+    pageCard: {
+      link: 'Kortin linkki'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Hae…',
-      noMatch: 'Ei vastaavia tietoja'
+    pageFeature: {
+      link: 'Ominaisuuden linkki'
+    },
+    pageToc: {
+      title: 'Tällä sivulla'
     },
     dashboardSearch: {
       theme: 'Teema'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Avaa sivupalkki'
     },
     drawer: {
-      close: 'Sulje'
+      close: 'Sulje',
+      pending: 'Ladataan',
+      resize: 'Muuta kokoa'
+    },
+    editorDragHandle: {
+      label: 'Siirrä vetämällä'
     },
     editorEmojiMenu: {
       label: 'Emojit'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Takaisin etusivulle'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Poista {filename}'
     },
     header: {
       close: 'Sulje valikko',
       open: 'Avaa valikko'
     },
-    inputDate: {
-      day: 'päivä',
-      dayPeriod: 'AM/PM',
-      empty: 'Tyhjä',
-      era: 'aikakausi',
-      hour: 'tunti',
-      minute: 'minuutti',
-      month: 'kuukausi',
-      second: 'sekunti',
-      timeZoneName: 'aikavyöhyke',
-      year: 'vuosi'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Tyhjennä',
       create: 'Luo "{label}"',
+      filterPlaceholder: 'Hae…',
+      loading: 'Ladataan',
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} tulosta',
+      selectAll: 'Valitse kaikki',
       trigger: 'Näytä vaihtoehdot'
     },
-    inputNumber: {
+    input: {
+      clear: 'Tyhjennä'
+    },
+    numberInput: {
       decrement: 'Vähennä',
       increment: 'Kasvata',
       roledescription: 'numerokenttä'
     },
-    inputRating: {
-      rate: 'Anna arvosana {value}/{length}'
+    rating: {
+      rate: 'Anna arvosana {value}/{length}',
+      rated: 'Arvosana {value}/{length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'tunti',
-      minute: 'minuutti',
-      second: 'sekunti',
-      timeZoneName: 'aikavyöhyke'
+    resizable: {
+      resize: 'Muuta kokoa'
+    },
+    menu: {
+      pending: 'Ladataan'
+    },
+    navigationMenu: {
+      more: 'Lisää sivuja: {label}'
     },
     listbox: {
-      filterPlaceholder: 'Hae…',
-      noData: 'Ei tietoja',
-      noMatch: 'Ei vastaavia tietoja'
+      noData: 'Ei tietoja'
     },
-    modal: {
-      close: 'Sulje'
+    localeSelect: {
+      label: 'Kieli'
+    },
+    dialog: {
+      close: 'Sulje',
+      pending: 'Ladataan'
     },
     pagination: {
       first: 'Ensimmäinen sivu',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Sivu {page}',
       prev: 'Edellinen sivu'
     },
-    pinInput: {
-      input: 'PIN-koodi, merkki {index}/{length}'
+    passwordInput: {
+      show: 'Näytä salasana'
     },
     pricingTable: {
-      caption: 'Hinnoittelupakettien vertailu'
+      caption: 'Hinnoittelupakettien vertailu',
+      included: 'Sisältyy',
+      notIncluded: 'Ei sisälly'
     },
     prose: {
+      card: {
+        link: 'Kortin linkki'
+      },
       codeCollapse: {
         closeText: 'Supista',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'ominaisuudet',
         openText: 'Näytä'
       },
+      field: {
+        required: 'pakollinen'
+      },
       pre: {
         copy: 'Kopioi koodi leikepöydälle'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Sulje',
+      title: 'Navigointi',
       toggle: 'Vaihda'
     },
-    selectMenu: {
-      create: 'Luo "{label}"',
+    select: {
+      clear: 'Tyhjennä',
       filterPlaceholder: 'Hae…',
+      loading: 'Ladataan',
+      more: '{count} more',
       noData: 'Ei tietoja',
-      noMatch: 'Ei vastaavia tietoja'
+      noMatch: 'Ei vastaavia tietoja',
+      results: '{count} tulosta',
+      selectAll: 'Valitse kaikki'
     },
     skeleton: {
       label: 'ladataan'
-    },
-    slideover: {
-      close: 'Sulje'
     },
     slider: {
       max: 'Maksimi',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Sulje'
     },
     toaster: {
-      label: 'Ilmoitus',
       viewport: 'Ilmoitukset ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Ladataan',
+      pending: 'Ladataan'
+    },
+    triggerMenu: {
+      loading: 'Ladataan',
+      noMatch: 'Ei vastaavia tietoja',
+      pending: 'Ladataan',
+      results: '{count} tulosta'
     }
   }
 })

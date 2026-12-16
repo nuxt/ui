@@ -14,7 +14,7 @@ export default defineTheme({
         root: 'flex items-center'
       },
       vertical: {
-        root: 'flex flex-col'
+        root: 'flex flex-col items-start'
       }
     },
     to: {

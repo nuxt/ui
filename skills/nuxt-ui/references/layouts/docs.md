@@ -13,17 +13,18 @@ Build documentation sites with sidebar navigation, table of contents, and surrou
 ## Component tree
 
 ```
-UApp
+app.vue
 ├── UHeader
 ├── UMain
 │   └── NuxtLayout (docs)
 │       └── UPage
-│           ├── #start → UPageAside → UContentNavigation
+│           ├── #start → UPageAside → UNavigationAccordion
 │           └── NuxtPage
 │               ├── UPageHeader
-│               ├── UPageBody → ContentRenderer + UContentSurround
-│               └── #end → UContentToc
-└── UFooter
+│               ├── UPageBody → ContentRenderer + UPageSurround
+│               └── #end → UPageToc
+├── UFooter
+└── UContentSearch
 ```
 
 ## App shell
@@ -46,30 +47,28 @@ const items = computed<NavigationMenuItem[]>(() => [{
 </script>
 
 <template>
-  <UApp>
-    <UHeader>
-      <template #title>
-        <Logo class="h-6 w-auto" />
-      </template>
+  <UHeader>
+    <template #title>
+      <Logo class="h-6 w-auto" />
+    </template>
 
-      <UNavigationMenu :items="items" />
+    <UNavigationMenu :items="items" />
 
-      <template #end>
-        <UContentSearchButton />
-        <UColorModeButton />
-      </template>
-    </UHeader>
+    <template #end>
+      <UContentSearchButton />
+      <UColorModeButton />
+    </template>
+  </UHeader>
 
-    <UMain>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+  <UMain>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UMain>
 
-    <UFooter />
+  <UFooter />
 
-    <UContentSearch :navigation="navigation" />
-  </UApp>
+  <UContentSearch :navigation="navigation" />
 </template>
 ```
 
@@ -78,6 +77,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 ```vue [layouts/docs.vue]
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/ui'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
@@ -86,7 +86,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UContentNavigation :navigation="navigation" />
+        <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
       </UPageAside>
     </template>
 
@@ -121,11 +121,11 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
 
       <USeparator />
 
-      <UContentSurround :surround="surround" />
+      <UPageSurround :surround="surround" />
     </UPageBody>
 
     <template #end>
-      <UContentToc :links="page.body.toc.links" />
+      <UPageToc :links="page.body.toc.links" />
     </template>
   </UPage>
 </template>
@@ -145,8 +145,8 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 
 - `UPage` — multi-column grid with `#start`, `#default`, `#end` slots
 - `UPageAside` — sticky sidebar wrapper (visible from `lg` breakpoint)
-- `UContentNavigation` — sidebar navigation tree from Nuxt Content
-- `UContentToc` — table of contents from page headings
-- `UContentSurround` — prev/next links
+- `UNavigationAccordion` — sidebar navigation tree, fed by `mapContentNavigation(navigation)` from Nuxt Content
+- `UPageToc` — table of contents from page headings
+- `UPageSurround` — prev/next links
 - `UContentSearch` / `UContentSearchButton` — search command palette
 - `UPageAnchors` — simpler alternative to full TOC

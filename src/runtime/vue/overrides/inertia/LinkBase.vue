@@ -15,7 +15,7 @@ export interface LinkBaseProps {
 </script>
 
 <script setup lang="ts">
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../../../utils/primitive'
 import { Link as InertiaLink } from '@inertiajs/vue3'
 import { isUnsafeAs } from '../../../utils'
 

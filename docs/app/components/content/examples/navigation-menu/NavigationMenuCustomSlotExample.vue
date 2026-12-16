@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NavigationMenuItem, DropdownMenuItem } from '@nuxt/ui'
+import type { NavigationMenuItem, MenuItem } from '@nuxt/ui'
 
 const items = [
   {
@@ -23,9 +23,6 @@ const items = [
     slot: 'more' as const,
     as: 'span',
     class: 'p-0',
-    content: {
-      align: 'start' as const
-    },
     items: [
       {
         label: 'Composables',
@@ -37,7 +34,7 @@ const items = [
         icon: 'i-lucide-box',
         to: '/docs/components'
       }
-    ] satisfies DropdownMenuItem[]
+    ] satisfies MenuItem[]
   },
   {
     label: 'GitHub',
@@ -52,9 +49,9 @@ const items = [
 <template>
   <UNavigationMenu :items="items" class="w-full justify-center">
     <template #more="{ item }">
-      <UDropdownMenu :content="item.content" :items="item.items">
-        <UButton icon="i-lucide-ellipsis" color="neutral" variant="link" />
-      </UDropdownMenu>
+      <UMenu :items="item.items">
+        <UButton icon="i-lucide-ellipsis" color="neutral" variant="link" aria-label="More pages" />
+      </UMenu>
     </template>
 
     <template #github-trailing>

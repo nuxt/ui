@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Бастан'
     },
+    alertDialog: {
+      cancel: 'Бекор кардан',
+      confirm: 'Идома додан',
+      pending: 'Боргирӣ'
+    },
     authForm: {
-      hidePassword: 'Пинҳон кардани парол',
-      showPassword: 'Намоиши парол',
       submit: 'Идома додан'
+    },
+    autocomplete: {
+      clear: 'Тоза кардан',
+      loading: 'Боргирӣ',
+      noData: 'Маълумот нест',
+      noMatch: 'Маълумоти мувофиқ ёфт нашуд',
+      results: '{count} натиҷа',
+      trigger: 'Нишон додани имконот'
     },
     banner: {
       close: 'Бастан'
     },
+    blogPost: {
+      link: 'Пайванди навишта'
+    },
     breadcrumb: {
       label: 'занҷираи навигатсия'
     },
+    button: {
+      pending: 'Боргирӣ'
+    },
     calendar: {
-      label: 'Санаи чорабинӣ',
       monthPicker: 'Интихоби моҳ',
       nextMonth: 'Моҳи оянда',
       nextYear: 'Соли оянда',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусел',
       slide: 'слайд',
       slideLabel: '{slide} аз {total}'
+    },
+    changelogVersion: {
+      link: 'Пайванди версия'
+    },
+    chart: {
+      label: 'Диаграмма'
     },
     chatAttachment: {
       uploading: 'Боргузорӣ',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Фикр кард',
       thoughtFor: '{duration} фикр кард'
     },
+    checkboxGroup: {
+      selectAll: 'Интихоби ҳама'
+    },
     colorMode: {
       dark: 'Торик',
+      label: 'Реҷаи ранг',
       light: 'Рӯшно',
       switchToDark: 'Гузариш ба ҳолати торик',
       switchToLight: 'Гузариш ба ҳолати рӯшно',
       system: 'Система'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Алфа',
+      blue: 'Кабуд',
+      brightness: 'Дурахшонӣ',
+      chroma: 'Хрома',
+      chromaLightness: 'Хрома ва равшанӣ',
+      green: 'Сабз',
+      hue: 'Тобиш',
+      lightness: 'Равшанӣ',
+      red: 'Сурх',
+      redGreen: 'Сурх ва сабз',
+      saturation: 'Серӣ',
+      saturationBrightness: 'Серӣ ва дурахшонӣ',
+      saturationLightness: 'Серӣ ва равшанӣ'
+    },
+    command: {
       back: 'Бозгашт',
       close: 'Бастан',
       filterPlaceholder: 'Фармонро нависед ё ҷустуҷӯ кунед…',
+      loading: 'Боргирӣ',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
-      results: 'Натиҷаҳо'
+      pending: 'Боргирӣ',
+      results: '{count} натиҷа'
     },
     contentSearch: {
       links: 'Пайвандҳо',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Ҷустуҷӯ…'
     },
-    contentToc: {
-      title: 'Мундариҷа'
+    pageCard: {
+      link: 'Пайванди корт'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Ҷустуҷӯ…',
-      noMatch: 'Маълумоти мувофиқ ёфт нашуд'
+    pageFeature: {
+      link: 'Пайванди хусусият'
+    },
+    pageToc: {
+      title: 'Мундариҷа'
     },
     dashboardSearch: {
       theme: 'Мавзӯъ'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Кушодан'
     },
     drawer: {
-      close: 'Бастан'
+      close: 'Бастан',
+      pending: 'Боргирӣ',
+      resize: 'Тағйири андоза'
+    },
+    editorDragHandle: {
+      label: 'Барои кӯчонидан кашед'
     },
     editorEmojiMenu: {
       label: 'Эмодзиҳо'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Бозгашт ба саҳифаи асосӣ'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Хориҷ кардани {filename}'
     },
     header: {
       close: 'Пӯшидан',
       open: 'Кушодан'
     },
-    inputDate: {
-      day: 'рӯз',
-      dayPeriod: 'AM/PM',
-      empty: 'Холӣ',
-      era: 'давра',
-      hour: 'соат',
-      minute: 'дақиқа',
-      month: 'моҳ',
-      second: 'сония',
-      timeZoneName: 'минтақаи вақт',
-      year: 'сол'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Тоза кардан',
       create: 'Сохтани "{label}"',
+      filterPlaceholder: 'Ҷустуҷӯ…',
+      loading: 'Боргирӣ',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} натиҷа',
+      selectAll: 'Интихоби ҳама',
       trigger: 'Нишон додани имконот'
     },
-    inputNumber: {
+    input: {
+      clear: 'Тоза кардан'
+    },
+    numberInput: {
       decrement: 'Кам кардан',
       increment: 'Зиёд кардан',
       roledescription: 'майдони рақамӣ'
     },
-    inputRating: {
-      rate: '{value} аз {length} баҳо додан'
+    rating: {
+      rate: '{value} аз {length} баҳо додан',
+      rated: '{value} аз {length} баҳо дода шудааст'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'соат',
-      minute: 'дақиқа',
-      second: 'сония',
-      timeZoneName: 'минтақаи вақт'
+    resizable: {
+      resize: 'Тағйири андоза'
+    },
+    menu: {
+      pending: 'Боргирӣ'
+    },
+    navigationMenu: {
+      more: 'Саҳифаҳои бештари {label}'
     },
     listbox: {
-      filterPlaceholder: 'Ҷустуҷӯ…',
-      noData: 'Маълумот нест',
-      noMatch: 'Маълумоти мувофиқ ёфт нашуд'
+      noData: 'Маълумот нест'
     },
-    modal: {
-      close: 'Бастан'
+    localeSelect: {
+      label: 'Забон'
+    },
+    dialog: {
+      close: 'Бастан',
+      pending: 'Боргирӣ'
     },
     pagination: {
       first: 'Саҳифаи аввал',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Саҳифаи {page}',
       prev: 'Саҳифаи қаблӣ'
     },
-    pinInput: {
-      input: 'рамзи PIN, аломати {index} аз {length}'
+    passwordInput: {
+      show: 'Намоиши парол'
     },
     pricingTable: {
-      caption: 'Ҷадвали нархҳо'
+      caption: 'Ҷадвали нархҳо',
+      included: 'Дохил аст',
+      notIncluded: 'Дохил нест'
     },
     prose: {
+      card: {
+        link: 'Пайванди корт'
+      },
       codeCollapse: {
         closeText: 'кам кардан',
         label: '{name} {text}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'Хусусиятҳоро',
         openText: 'намоиш додан'
       },
+      field: {
+        required: 'ҳатмӣ'
+      },
       pre: {
         copy: 'Нусха бардоштан'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Бастан',
+      title: 'Навигатсия',
       toggle: 'Кушодан/бастан'
     },
-    selectMenu: {
-      create: 'Сохтани "{label}"',
+    select: {
+      clear: 'Тоза кардан',
       filterPlaceholder: 'Ҷустуҷӯ…',
+      loading: 'Боргирӣ',
+      more: '{count} more',
       noData: 'Маълумот нест',
-      noMatch: 'Маълумоти мувофиқ ёфт нашуд'
+      noMatch: 'Маълумоти мувофиқ ёфт нашуд',
+      results: '{count} натиҷа',
+      selectAll: 'Интихоби ҳама'
     },
     skeleton: {
       label: 'боргирӣ'
-    },
-    slideover: {
-      close: 'Бастан'
     },
     slider: {
       max: 'Ҳадди аксар',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Бастан'
     },
     toaster: {
-      label: 'Огоҳинома',
       viewport: 'Огоҳиномаҳо ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Боргирӣ',
+      pending: 'Боргирӣ'
+    },
+    triggerMenu: {
+      loading: 'Боргирӣ',
+      noMatch: 'Маълумоти мувофиқ ёфт нашуд',
+      pending: 'Боргирӣ',
+      results: '{count} натиҷа'
     }
   }
 })

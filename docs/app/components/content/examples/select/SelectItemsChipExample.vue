@@ -25,11 +25,11 @@ const items = ref([
   }
 ] satisfies SelectItem[])
 
-const value = ref(items.value[0]?.value)
+const value = ref('bug')
 </script>
 
 <template>
-  <USelect v-model="value" :items="items" value-key="value" class="w-48">
+  <USelect v-model="value" :items="items" aria-label="Label" class="w-48">
     <template #leading="{ item, ui }">
       <UChip
         v-if="item"

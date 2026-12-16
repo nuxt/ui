@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'បិទ'
     },
+    alertDialog: {
+      cancel: 'បោះបង់',
+      confirm: 'បន្ត',
+      pending: 'កំពុងផ្ទុក'
+    },
     authForm: {
-      hidePassword: 'លាក់ពាក្យសម្ងាត់',
-      showPassword: 'បង្ហាញពាក្យសម្ងាត់',
       submit: 'បន្ត'
+    },
+    autocomplete: {
+      clear: 'សម្អាត',
+      loading: 'កំពុងផ្ទុក',
+      noData: 'មិនមានទិន្នន័យ',
+      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
+      results: 'លទ្ធផល {count}',
+      trigger: 'បង្ហាញជម្រើស'
     },
     banner: {
       close: 'បិទ'
     },
+    blogPost: {
+      link: 'តំណប្រកាស'
+    },
     breadcrumb: {
       label: 'ផ្លូវរុករក'
     },
+    button: {
+      pending: 'កំពុងផ្ទុក'
+    },
     calendar: {
-      label: 'កាលបរិច្ឆេទព្រឹត្តិការណ៍',
       monthPicker: 'ឧបករណ៍ជ្រើសរើសខែ',
       nextMonth: 'ខែបន្ទាប់',
       nextYear: 'ឆ្នាំបន្ទាប់',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'ការ៉ូសែល',
       slide: 'ស្លាយ',
       slideLabel: '{slide} នៃ {total}'
+    },
+    changelogVersion: {
+      link: 'តំណកំណែ'
+    },
+    chart: {
+      label: 'គំនូសតាង'
     },
     chatAttachment: {
       uploading: 'កំពុងផ្ទុកឡើង',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'គិតរួចហើយ',
       thoughtFor: 'គិតរយៈពេល {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'ជ្រើសរើសទាំងអស់'
+    },
     colorMode: {
       dark: 'ងងឹត',
+      label: 'របៀបពណ៌',
       light: 'ភ្លឺ',
       switchToDark: 'ប្តូរទៅរបៀបងងឹត',
       switchToLight: 'ប្តូរទៅរបៀបភ្លឺ',
       system: 'ប្រព័ន្ធ'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'អាល់ហ្វា',
+      blue: 'ខៀវ',
+      brightness: 'ភាពភ្លឺ',
+      chroma: 'ក្រូម៉ា',
+      chromaLightness: 'ក្រូម៉ា និងពន្លឺ',
+      green: 'បៃតង',
+      hue: 'ពណ៌',
+      lightness: 'ពន្លឺ',
+      red: 'ក្រហម',
+      redGreen: 'ក្រហម និងបៃតង',
+      saturation: 'កម្រិតពណ៌',
+      saturationBrightness: 'កម្រិតពណ៌ និងភាពភ្លឺ',
+      saturationLightness: 'កម្រិតពណ៌ និងពន្លឺ'
+    },
+    command: {
       back: 'ត្រឡប់',
       close: 'បិទ',
       filterPlaceholder: 'វាយពាក្យបញ្ជា ឬស្វែងរក…',
+      loading: 'កំពុងផ្ទុក',
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
-      results: 'លទ្ធផល'
+      pending: 'កំពុងផ្ទុក',
+      results: 'លទ្ធផល {count}'
     },
     contentSearch: {
       links: 'តំណភ្ជាប់',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'ស្វែងរក…'
     },
-    contentToc: {
-      title: 'នៅលើទំព័រនេះ'
+    pageCard: {
+      link: 'តំណកាត'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ស្វែងរក…',
-      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
+    pageFeature: {
+      link: 'តំណមុខងារ'
+    },
+    pageToc: {
+      title: 'នៅលើទំព័រនេះ'
     },
     dashboardSearch: {
       theme: 'រូបរាង'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'បើកបារចំហៀង'
     },
     drawer: {
-      close: 'បិទ'
+      close: 'បិទ',
+      pending: 'កំពុងផ្ទុក',
+      resize: 'ប្តូរទំហំ'
+    },
+    editorDragHandle: {
+      label: 'អូសដើម្បីផ្លាស់ទី'
     },
     editorEmojiMenu: {
       label: 'អេម៉ូជិ'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'ត្រឡប់ទៅទំព័រដើម'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'លុប {filename}'
     },
     header: {
       close: 'បិទម៉ឺនុយ',
       open: 'បើកម៉ឺនុយ'
     },
-    inputDate: {
-      day: 'ថ្ងៃ',
-      dayPeriod: 'AM/PM',
-      empty: 'ទទេ',
-      era: 'សករាជ',
-      hour: 'ម៉ោង',
-      minute: 'នាទី',
-      month: 'ខែ',
-      second: 'វិនាទី',
-      timeZoneName: 'ល្វែងម៉ោង',
-      year: 'ឆ្នាំ'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'សម្អាត',
       create: 'បង្កើត "{label}"',
+      filterPlaceholder: 'ស្វែងរក…',
+      loading: 'កំពុងផ្ទុក',
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'លទ្ធផល {count}',
+      selectAll: 'ជ្រើសរើសទាំងអស់',
       trigger: 'បង្ហាញជម្រើស'
     },
-    inputNumber: {
+    input: {
+      clear: 'សម្អាត'
+    },
+    numberInput: {
       decrement: 'បន្ថយ',
       increment: 'បង្កើន',
       roledescription: 'វាលលេខ'
     },
-    inputRating: {
-      rate: 'វាយតម្លៃ {value} ក្នុងចំណោម {length}'
+    rating: {
+      rate: 'វាយតម្លៃ {value} ក្នុងចំណោម {length}',
+      rated: 'បានវាយតម្លៃ {value} ក្នុងចំណោម {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'ម៉ោង',
-      minute: 'នាទី',
-      second: 'វិនាទី',
-      timeZoneName: 'ល្វែងម៉ោង'
+    resizable: {
+      resize: 'ប្តូរទំហំ'
+    },
+    menu: {
+      pending: 'កំពុងផ្ទុក'
+    },
+    navigationMenu: {
+      more: 'ទំព័រ {label} ច្រើនទៀត'
     },
     listbox: {
-      filterPlaceholder: 'ស្វែងរក…',
-      noData: 'មិនមានទិន្នន័យ',
-      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
+      noData: 'មិនមានទិន្នន័យ'
     },
-    modal: {
-      close: 'បិទ'
+    localeSelect: {
+      label: 'ភាសា'
+    },
+    dialog: {
+      close: 'បិទ',
+      pending: 'កំពុងផ្ទុក'
     },
     pagination: {
       first: 'ទំព័រដំបូង',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'ទំព័រ {page}',
       prev: 'ទំព័រមុន'
     },
-    pinInput: {
-      input: 'លេខកូដ PIN តួអក្សរទី {index} នៃ {length}'
+    passwordInput: {
+      show: 'បង្ហាញពាក្យសម្ងាត់'
     },
     pricingTable: {
-      caption: 'ការប្រៀបធៀបគម្រោងតម្លៃ'
+      caption: 'ការប្រៀបធៀបគម្រោងតម្លៃ',
+      included: 'រួមបញ្ចូល',
+      notIncluded: 'មិនរួមបញ្ចូល'
     },
     prose: {
+      card: {
+        link: 'តំណកាត'
+      },
       codeCollapse: {
         closeText: 'បង្រួម',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'លក្ខណៈសម្បត្តិ',
         openText: 'បង្ហាញ'
       },
+      field: {
+        required: 'ចាំបាច់'
+      },
       pre: {
         copy: 'ចម្លងកូដទៅក្ដារតម្បៀតខ្ទាស់'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'បិទ',
+      title: 'ការរុករក',
       toggle: 'បិទ/បើក'
     },
-    selectMenu: {
-      create: 'បង្កើត "{label}"',
+    select: {
+      clear: 'សម្អាត',
       filterPlaceholder: 'ស្វែងរក…',
+      loading: 'កំពុងផ្ទុក',
+      more: '{count} more',
       noData: 'មិនមានទិន្នន័យ',
-      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
+      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
+      results: 'លទ្ធផល {count}',
+      selectAll: 'ជ្រើសរើសទាំងអស់'
     },
     skeleton: {
       label: 'កំពុងផ្ទុក'
-    },
-    slideover: {
-      close: 'បិទ'
     },
     slider: {
       max: 'អតិបរមា',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'បិទ'
     },
     toaster: {
-      label: 'ការជូនដំណឹង',
       viewport: 'ការជូនដំណឹង ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'កំពុងផ្ទុក',
+      pending: 'កំពុងផ្ទុក'
+    },
+    triggerMenu: {
+      loading: 'កំពុងផ្ទុក',
+      noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
+      pending: 'កំពុងផ្ទុក',
+      results: 'លទ្ធផល {count}'
     }
   }
 })

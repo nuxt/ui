@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import tailwindColors from 'tailwindcss/colors'
 
 // Switches a palette at runtime by writing the alias's shades on the root element
@@ -27,46 +27,44 @@ function chipColor(palette: string, shade: 400 | 500) {
 const colors = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose']
 const neutrals = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'taupe', 'mauve', 'mist', 'olive']
 
-const items = computed<DropdownMenuItem[]>(() => [{
+const items = computed<MenuItem<{ chip?: string }>[]>(() => [{
+  type: 'submenu',
   label: 'Primary',
   chip: primary.value,
-  children: colors.map(color => ({
-    label: color,
-    chip: color,
-    checked: primary.value === color,
-    type: 'checkbox',
-    onSelect: (e) => {
-      e.preventDefault()
-
+  items: [{
+    type: 'radio-group',
+    name: 'primary',
+    value: primary.value,
+    items: colors.map(color => ({ value: color, label: color, chip: color })),
+    onValueChange(color) {
       primary.value = color
       setAlias('primary', color)
     }
-  }))
+  }]
 }, {
+  type: 'submenu',
   label: 'Neutral',
   chip: neutral.value,
-  children: neutrals.map(color => ({
-    label: color,
-    chip: color,
-    type: 'checkbox',
-    checked: neutral.value === color,
-    onSelect: (e) => {
-      e.preventDefault()
-
+  items: [{
+    type: 'radio-group',
+    name: 'neutral',
+    value: neutral.value,
+    items: neutrals.map(color => ({ value: color, label: color, chip: color })),
+    onValueChange(color) {
       neutral.value = color
       setAlias('neutral', color)
     }
-  }))
+  }]
 }])
 </script>
 
 <template>
-  <UDropdownMenu :items="items" :content="{ side: 'right', align: 'start' }">
+  <UMenu :items="items" :content="{ side: 'right', align: 'start' }">
     <UButton
       icon="i-lucide-swatch-book"
       color="neutral"
       variant="ghost"
-      class="data-[state=open]:bg-soft"
+      class="data-open:bg-soft"
       aria-label="Switch theme"
     />
 
@@ -75,11 +73,11 @@ const items = computed<DropdownMenuItem[]>(() => [{
         <span
           class="rounded-full ring ring-bg bg-(--chip-light) dark:bg-(--chip-dark) size-2"
           :style="{
-            '--chip-light': chipColor((item as any).chip, 500),
-            '--chip-dark': chipColor((item as any).chip, 400)
+            '--chip-light': chipColor(item.chip, 500),
+            '--chip-dark': chipColor(item.chip, 400)
           }"
         />
       </div>
     </template>
-  </UDropdownMenu>
+  </UMenu>
 </template>

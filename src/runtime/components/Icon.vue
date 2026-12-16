@@ -11,13 +11,13 @@ export interface IconProps {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useForwardProps } from 'reka-ui'
+import { useForwardAssignedProps } from '../composables/useForwardProps'
 import NuxtIcon from '@nuxt/icon/runtime/components/index.js'
 import { isUnsafeComponent } from '../utils'
 
 const props = defineProps<IconProps>()
 
-const iconProps = useForwardProps(computed(() => ({ mode: props.mode, size: props.size, customize: props.customize })))
+const iconProps = useForwardAssignedProps(computed(() => ({ mode: props.mode, size: props.size, customize: props.customize })))
 </script>
 
 <template>

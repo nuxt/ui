@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 
 const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
@@ -29,130 +29,113 @@ const effort = ref('High')
 
 const activeModel = computed(() => [...models, ...legacyModels].find(m => m.value === model.value))
 
-const modelItems = computed<DropdownMenuItem[][]>(() => [
-  models.map(m => ({
-    label: m.label,
-    description: m.description,
-    type: 'checkbox',
-    checked: model.value === m.value,
-    onUpdateChecked() {
-      model.value = m.value
+const modelItems = computed<MenuItem[]>(() => [{
+  type: 'radio-group',
+  name: 'model',
+  value: model.value,
+  items: models,
+  onValueChange(value) {
+    model.value = value
+  }
+}, {
+  type: 'separator'
+}, {
+  type: 'submenu',
+  label: 'Legacy models',
+  icon: studioIcons.clock,
+  items: [{
+    type: 'radio-group',
+    name: 'legacy-model',
+    value: model.value,
+    items: legacyModels,
+    onValueChange(value) {
+      model.value = value
     }
-  })),
-  [
-    {
-      label: 'Legacy models',
-      icon: studioIcons.clock,
-      children: legacyModels.map(m => ({
-        label: m.label,
-        type: 'checkbox',
-        checked: model.value === m.value,
-        onUpdateChecked() {
-          model.value = m.value
-        }
-      }))
-    },
-    {
-      label: 'Effort',
-      icon: studioIcons.zap,
-      slot: 'effort',
-      children: efforts.map(e => ({
-        label: e,
-        type: 'checkbox',
-        checked: effort.value === e,
-        onUpdateChecked() {
-          effort.value = e
-        }
-      }))
+  }]
+}, {
+  type: 'submenu',
+  label: 'Effort',
+  icon: studioIcons.zap,
+  slot: 'effort',
+  items: [{
+    type: 'radio-group',
+    name: 'effort',
+    value: effort.value,
+    items: efforts.map(e => ({ value: e, label: e })),
+    onValueChange(value) {
+      effort.value = value
     }
-  ]
-])
+  }]
+}])
 
-const items = computed<DropdownMenuItem[][]>(() => [
-  [
-    { label: 'Add files or photos', icon: studioIcons.paperclip, kbds: ['meta', 'U'], onSelect: () => prompt.value?.open() },
-    {
-      label: 'Add to project',
-      icon: appConfig.ui.icons.folder,
-      children: [
-        { label: 'New project', icon: appConfig.ui.icons.plus },
-        { label: 'Nuxt UI', icon: appConfig.ui.icons.folder }
-      ]
-    }
-  ],
-  [
-    {
-      label: 'Skills',
-      icon: studioIcons.shapes,
-      children: [
-        { label: 'Canvas design', icon: studioIcons.palette },
-        { label: 'Slides', icon: studioIcons.presentation },
-        { label: 'PDF', icon: appConfig.ui.icons.file }
-      ]
-    },
-    {
-      label: 'Connectors',
-      icon: studioIcons.grid,
-      children: [
-        [
-          { label: 'Add connector', icon: appConfig.ui.icons.plus },
-          { label: 'Manage connectors', icon: studioIcons.briefcase }
-        ],
-        [
-          {
-            label: 'AWS Marketplace',
-            icon: 'i-simple-icons-amazon',
-            slot: 'switch',
-            checked: awsMarketplace.value,
-            onSelect(e: Event) {
-              e.preventDefault()
-              awsMarketplace.value = !awsMarketplace.value
-            }
-          },
-          {
-            label: 'Claude in Chrome',
-            icon: 'i-simple-icons-googlechrome',
-            slot: 'switch',
-            checked: claudeInChrome.value,
-            onSelect(e: Event) {
-              e.preventDefault()
-              claudeInChrome.value = !claudeInChrome.value
-            }
-          }
-        ],
-        [
-          { label: 'Tool access', icon: appConfig.ui.icons.search }
-        ]
-      ]
-    },
-    { label: 'Add plugins…', icon: studioIcons.plug }
-  ],
-  [
-    { label: 'Ask Vercel',
-      icon: 'i-simple-icons-vercel',
-      onSelect(e: Event) {
-        e.preventDefault()
-      }
-    },
-    {
-      label: 'Research', icon: studioIcons.activity,
-      onSelect(e: Event) {
-        e.preventDefault()
-      }
-    },
-    {
-      label: 'Web search',
-      icon: studioIcons.globe,
-      type: 'checkbox',
-      checked: webSearch.value,
-      onUpdateChecked(checked: boolean) {
-        webSearch.value = checked
+const items = computed<MenuItem[]>(() => [
+  { label: 'Add files or photos', icon: studioIcons.paperclip, shortcut: 'mod+u', onSelect: () => { prompt.value?.open() } },
+  {
+    type: 'submenu',
+    label: 'Add to project',
+    icon: appConfig.ui.icons.folder,
+    items: [
+      { label: 'New project', icon: appConfig.ui.icons.plus },
+      { label: 'Nuxt UI', icon: appConfig.ui.icons.folder }
+    ]
+  },
+  { type: 'separator' },
+  {
+    type: 'submenu',
+    label: 'Skills',
+    icon: studioIcons.shapes,
+    items: [
+      { label: 'Canvas design', icon: studioIcons.palette },
+      { label: 'Slides', icon: studioIcons.presentation },
+      { label: 'PDF', icon: appConfig.ui.icons.file }
+    ]
+  },
+  {
+    type: 'submenu',
+    label: 'Connectors',
+    icon: studioIcons.grid,
+    items: [
+      { label: 'Add connector', icon: appConfig.ui.icons.plus },
+      { label: 'Manage connectors', icon: studioIcons.briefcase },
+      { type: 'separator' },
+      {
+        type: 'checkbox',
+        value: 'aws-marketplace',
+        label: 'AWS Marketplace',
+        icon: 'i-simple-icons-amazon',
+        checked: awsMarketplace.value,
+        onCheckedChange(checked) {
+          awsMarketplace.value = checked
+        }
       },
-      onSelect(e: Event) {
-        e.preventDefault()
-      }
+      {
+        type: 'checkbox',
+        value: 'claude-in-chrome',
+        label: 'Claude in Chrome',
+        icon: 'i-simple-icons-googlechrome',
+        checked: claudeInChrome.value,
+        onCheckedChange(checked) {
+          claudeInChrome.value = checked
+        }
+      },
+      { type: 'separator' },
+      { label: 'Tool access', icon: appConfig.ui.icons.search }
+    ]
+  },
+  { label: 'Add plugins…', icon: studioIcons.plug },
+  { type: 'separator' },
+  { label: 'Ask Vercel', icon: 'i-simple-icons-vercel', closeOnSelect: false },
+  { label: 'Research', icon: studioIcons.activity, closeOnSelect: false },
+  {
+    type: 'checkbox',
+    value: 'web-search',
+    label: 'Web search',
+    icon: studioIcons.globe,
+    checked: webSearch.value,
+    onCheckedChange(checked) {
+      webSearch.value = checked
     }
-  ]
+  }
 ])
 
 function onSubmit() {
@@ -169,7 +152,7 @@ function onSubmit() {
     v-model:files="files"
     variant="naked"
     :rows="3"
-    autoresize
+    auto-resize
     :autofocus="false"
     placeholder="Paste a doc, an email, or a question to get started"
     :ui="{ root: 'rounded-none p-2.5 before:backdrop-blur-none', body: 'p-1.5', base: 'p-0' }"
@@ -178,7 +161,7 @@ function onSubmit() {
     <template #footer>
       <div class="flex items-center justify-between gap-1.5 w-full">
         <div class="flex items-center gap-1">
-          <UDropdownMenu :items="items" :content="{ align: 'start', side: 'top' }" :modal="false">
+          <UMenu :items="items" :item-shortcuts="false" :content="{ side: 'top' }">
             <template #default="{ open }">
               <UButton
                 :icon="appConfig.ui.icons.plus"
@@ -188,20 +171,16 @@ function onSubmit() {
                 :class="[open && 'bg-soft']"
               />
             </template>
+          </UMenu>
 
-            <template #switch-trailing="{ item }">
-              <USwitch :model-value="(item as DropdownMenuItem).checked" tabindex="-1" />
-            </template>
-          </UDropdownMenu>
-
-          <UDropdownMenu :items="modelItems" :content="{ align: 'start', side: 'top' }" :modal="false">
+          <UMenu :items="modelItems" :content="{ side: 'top' }">
             <template #default="{ open }">
               <UButton
                 color="neutral"
                 variant="ghost"
                 :trailing-icon="appConfig.ui.icons.chevronDown"
                 :class="['group', open && 'bg-soft']"
-                :ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+                :ui="{ trailingIcon: 'group-data-open:rotate-180 transition-transform duration-200' }"
               >
                 {{ activeModel?.label }} <span class="text-muted">{{ effort }}</span>
               </UButton>
@@ -211,7 +190,7 @@ function onSubmit() {
               <span class="text-muted">{{ effort }}</span>
               <UIcon :name="appConfig.ui.icons.chevronRight" :class="ui.itemTrailingIcon()" />
             </template>
-          </UDropdownMenu>
+          </UMenu>
         </div>
 
         <div class="flex items-center gap-1">

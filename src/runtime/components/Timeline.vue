@@ -2,33 +2,52 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { TimelineOptions, TimelineStatus } from '@ui-sdk/vue/timeline'
 import theme from '../theme/timeline'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
-import type { DynamicSlots, GetItemKeys } from '../types/utils'
+import type { DynamicSlots } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
+import type { PartTag } from '../utils/parts'
 
 type Timeline = ComponentConfig<typeof theme, AppConfig, 'timeline'>
 
-export interface TimelineItem {
-  date?: string
+export type { TimelineStatus, TimelineOrientation, TimelineState, TimelineItemState, TimelineMarkerState, TimelineConnectorState, TimelineTimeState, TimelineTitleState, TimelineDescriptionState } from '@ui-sdk/vue/timeline'
+
+interface TimelineItemBase {
+  /** When the event happened, as people read it. */
+  time?: string
+  /** When the event happened, machine readable, like `2025-03-15`. Set on the `<time>` element. */
+  datetime?: string
+  /** What happened. It names the event for screen readers. */
   title?: string
   description?: string
+  /**
+   * @IconifyIcon
+   */
   icon?: IconProps['name']
   avatar?: AvatarProps
-  value?: string | number
+  /** Names the event for the controller's `focus()`. Also the Vue `key` of the item. */
+  value?: string
+  /** Where the event stands in a process. The `current` one is announced as the current step and takes the tab stop first. */
+  status?: TimelineStatus
   slot?: string
   class?: any
-  ui?: Partial<Pick<Timeline['slots'], 'item' | 'container' | 'indicator' | 'separator' | 'wrapper' | 'date' | 'title' | 'description'>>
-  [key: string]: any
+  ui?: Partial<Pick<Timeline['slots'], 'item' | 'container' | 'marker' | 'connector' | 'wrapper' | 'time' | 'title' | 'description'>>
 }
 
-export interface TimelineProps<T extends TimelineItem = TimelineItem> {
+/**
+ * An event, with the custom fields `TMeta` adds, like `TimelineItem<{ author: string }>`.
+ * They reach the slots typed.
+ */
+export type TimelineItem<TMeta extends object = {}> = TimelineItemBase & TMeta
+
+export interface TimelineProps<T extends TimelineItem = TimelineItem> extends Omit<TimelineOptions, 'orientation'> {
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
+   * The element each part should render as. A single value is the root.
+   * @defaultValue { root: 'div', title: 'div' }
    */
-  as?: any
+  as?: PartTag | { root?: PartTag, title?: PartTag }
   items: T[]
   /**
    * @defaultValue 'md'
@@ -39,145 +58,118 @@ export interface TimelineProps<T extends TimelineItem = TimelineItem> {
    */
   color?: Timeline['variants']['color']
   /**
-   * The orientation of the Timeline.
+   * Which way the events run, and which arrow keys move between them.
    * @defaultValue 'vertical'
    */
   orientation?: Timeline['variants']['orientation']
-  /**
-   * The key used to get the value from the item.
-   * @defaultValue 'value'
-   */
-  valueKey?: GetItemKeys<T>
-  defaultValue?: string | number
-  reverse?: boolean
   class?: any
   ui?: Timeline['slots']
 }
 
-type SlotProps<T extends TimelineItem> = (props: { item: T }) => VNode[]
-
-export interface TimelineEmits<T extends TimelineItem = TimelineItem> {
-  select: [event: Event, item: T]
-}
+type SlotProps<T extends TimelineItem> = (props: { item: T, index: number }) => VNode[]
 
 export type TimelineSlots<T extends TimelineItem = TimelineItem> = {
-  indicator?: SlotProps<T>
+  marker?: SlotProps<T>
   wrapper?: SlotProps<T>
-  date?: SlotProps<T>
+  time?: SlotProps<T>
   title?: SlotProps<T>
   description?: SlotProps<T>
-} & DynamicSlots<T, 'indicator' | 'wrapper' | 'date' | 'title' | 'description', { item: T }>
+} & DynamicSlots<T, 'marker' | 'wrapper' | 'time' | 'title' | 'description', { index: number }>
 
 </script>
 
 <script setup lang="ts" generic="T extends TimelineItem">
 import { computed } from 'vue'
-import { Primitive, Separator } from 'reka-ui'
+import { timeline } from '@ui-sdk/core/timeline'
+import { createTimelineController, Timeline as Root, TimelineItem as Item, TimelineMarker, TimelineConnector, TimelineTime, TimelineTitle as Title, TimelineDescription } from '@ui-sdk/vue/timeline'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
+import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
-import { get } from '../utils'
+import { useTimelineParts } from '../parts/timeline'
 import UAvatar from './Avatar.vue'
 
 const _props = withDefaults(defineProps<TimelineProps<T>>(), {
-  orientation: 'vertical',
-  valueKey: 'value'
+  orientation: 'vertical'
 })
-const emits = defineEmits<TimelineEmits<T>>()
 const slots = defineSlots<TimelineSlots<T>>()
 
 const props = useComponentProps<TimelineProps<T>>('timeline', _props, theme)
 
-const modelValue = defineModel<string | number>()
-
 const overrides = useComponentOverrides((ui: Timeline['AppConfig']['ui']) => ui.timeline)
+
+const rootProps = useForwardProps(props, ['orientation', 'loop', 'feed', 'busy', 'debug'])
+
+const { root: TimelineRoot, title: TimelineTitle } = usePartsAs(timeline, () => props.as, { root: ['div', Root], title: ['div', Title] })
+
+// The caller's controller or our own, exposed to focus an event from a template ref
+const controller = props.controller ?? createTimelineController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation,
   size: props.size,
-  color: props.color,
-  reverse: props.reverse
+  color: props.color
 }))
 
-const currentStepIndex = computed(() => {
-  const value = modelValue.value ?? props.defaultValue
+// The parts take the classes of their theme slot from here
+useTimelineParts(ui, () => props.ui)
 
-  if (typeof value === 'string') {
-    return props.items.findIndex(item => get(item, props.valueKey as string) === value) ?? -1
-  }
+function slotName(item: T, name: 'marker' | 'wrapper' | 'time' | 'title' | 'description') {
+  return (item.slot ? `${item.slot}-${name}` : name) as keyof TimelineSlots<T>
+}
 
-  if (props.reverse) {
-    return value != null ? props.items.length - 1 - value : -1
-  } else {
-    return value ?? -1
-  }
+defineExpose({
+  /** The controller of the timeline: `focus(value?)`. */
+  controller
 })
-
-function getItemState(index: number): 'active' | 'completed' | undefined {
-  if (currentStepIndex.value === -1) return undefined
-  if (index === currentStepIndex.value) return 'active'
-
-  if (props.reverse) {
-    return index > currentStepIndex.value ? 'completed' : undefined
-  } else {
-    return index < currentStepIndex.value ? 'completed' : undefined
-  }
-}
-
-function onSelect(event: Event, item: T) {
-  emits('select', event, item)
-}
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="timeline" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div
+  <TimelineRoot v-bind="rootProps" :controller="controller" :class="props.class">
+    <Item
       v-for="(item, index) in props.items"
-      :key="index"
-      data-slot="timeline-item"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
-      :data-state="getItemState(index)"
-      @click="onSelect($event, item)"
+      :key="item.value ?? index"
+      :value="item.value"
+      :status="item.status"
+      :class="[item.ui?.item, item.class]"
     >
       <div data-slot="timeline-container" :class="ui.container({ class: [props.ui?.container, item.ui?.container] })">
-        <UAvatar
-          :size="props.size"
-          :icon="item.icon"
-          v-bind="typeof item.avatar === 'object' ? item.avatar : {}"
-          data-slot="timeline-indicator"
-          :class="ui.indicator({ class: [props.ui?.indicator, item.ui?.indicator] })"
-          :ui="{ icon: 'text-inherit', fallback: 'text-inherit' }"
-        >
-          <slot :name="((item.slot ? `${item.slot}-indicator` : 'indicator') as keyof TimelineSlots<T>)" :item="(item as Extract<T, { slot: string; }>)" />
-        </UAvatar>
+        <TimelineMarker :class="item.ui?.marker">
+          <template #render="{ props: partProps }">
+            <UAvatar
+              :size="props.size"
+              :icon="item.icon"
+              v-bind="{ ...item.avatar, ...partProps }"
+              :ui="{ icon: 'text-inherit', fallback: 'text-inherit' }"
+            >
+              <slot :name="slotName(item, 'marker')" :item="(item as Extract<T, { slot: string; }>)" :index="index" />
+            </UAvatar>
+          </template>
+        </TimelineMarker>
 
-        <Separator
-          v-if="index < props.items.length - 1"
-          data-slot="timeline-separator"
-          :class="ui.separator({ class: [props.ui?.separator, item.ui?.separator] })"
-          :orientation="props.orientation"
-        />
+        <TimelineConnector v-if="index < props.items.length - 1" :class="item.ui?.connector" />
       </div>
 
       <div data-slot="timeline-wrapper" :class="ui.wrapper({ class: [props.ui?.wrapper, item.ui?.wrapper] })">
-        <slot :name="((item.slot ? `${item.slot}-wrapper` : 'wrapper') as keyof TimelineSlots<T>)" :item="(item as Extract<T, { slot: string; }>)">
-          <div v-if="item.date || !!slots[(item.slot ? `${item.slot}-date` : 'date') as keyof TimelineSlots<T>]" data-slot="timeline-date" :class="ui.date({ class: [props.ui?.date, item.ui?.date] })">
-            <slot :name="((item.slot ? `${item.slot}-date` : 'date') as keyof TimelineSlots<T>)" :item="(item as Extract<T, { slot: string; }>)">
-              {{ item.date }}
+        <slot :name="slotName(item, 'wrapper')" :item="(item as Extract<T, { slot: string; }>)" :index="index">
+          <TimelineTime v-if="item.time || !!slots[slotName(item, 'time')]" :datetime="item.datetime" :class="item.ui?.time">
+            <slot :name="slotName(item, 'time')" :item="(item as Extract<T, { slot: string; }>)" :index="index">
+              {{ item.time }}
             </slot>
-          </div>
-          <div v-if="item.title || !!slots[(item.slot ? `${item.slot}-title` : 'title') as keyof TimelineSlots<T>]" data-slot="timeline-title" :class="ui.title({ class: [props.ui?.title, item.ui?.title] })">
-            <slot :name="((item.slot ? `${item.slot}-title` : 'title') as keyof TimelineSlots<T>)" :item="(item as Extract<T, { slot: string; }>)">
+          </TimelineTime>
+          <TimelineTitle v-if="item.title || !!slots[slotName(item, 'title')]" :class="item.ui?.title">
+            <slot :name="slotName(item, 'title')" :item="(item as Extract<T, { slot: string; }>)" :index="index">
               {{ item.title }}
             </slot>
-          </div>
-          <div v-if="item.description || !!slots[(item.slot ? `${item.slot}-description` : 'description') as keyof TimelineSlots<T>]" data-slot="timeline-description" :class="ui.description({ class: [props.ui?.description, item.ui?.description] })">
-            <slot :name="((item.slot ? `${item.slot}-description` : 'description') as keyof TimelineSlots<T>)" :item="(item as Extract<T, { slot: string; }>)">
+          </TimelineTitle>
+          <TimelineDescription v-if="item.description || !!slots[slotName(item, 'description')]" :class="item.ui?.description">
+            <slot :name="slotName(item, 'description')" :item="(item as Extract<T, { slot: string; }>)" :index="index">
               {{ item.description }}
             </slot>
-          </div>
+          </TimelineDescription>
         </slot>
       </div>
-    </div>
-  </Primitive>
+    </Item>
+  </TimelineRoot>
 </template>

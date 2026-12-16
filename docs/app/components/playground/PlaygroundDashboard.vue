@@ -1,19 +1,16 @@
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 
 const toast = useToast()
 const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
 
-const items = computed<DropdownMenuItem[][]>(() => [
-  [
-    { label: 'View report', icon: appConfig.ui.icons.eye, onSelect: () => toast.add({ title: 'View report' }) },
-    { label: 'Export as CSV', icon: studioIcons.download, onSelect: () => toast.add({ title: 'Exporting…' }) },
-    { label: 'Refresh', icon: appConfig.ui.icons.reload, onSelect: () => toast.add({ title: 'Refreshed' }) }
-  ],
-  [
-    { label: 'Delete', icon: studioIcons.trash, color: 'error', onSelect: () => toast.add({ title: 'Deleted', color: 'error' }) }
-  ]
+const items = computed<MenuItem[]>(() => [
+  { label: 'View report', icon: appConfig.ui.icons.eye, onSelect: () => toast.add({ title: 'View report' }) },
+  { label: 'Export as CSV', icon: studioIcons.download, onSelect: () => toast.add({ title: 'Exporting…' }) },
+  { label: 'Refresh', icon: appConfig.ui.icons.reload, onSelect: () => toast.add({ title: 'Refreshed' }) },
+  { type: 'separator' },
+  { label: 'Delete', icon: studioIcons.trash, color: 'error', onSelect: () => toast.add({ title: 'Deleted', color: 'error' }) }
 ])
 
 const progress = ref(75)
@@ -36,7 +33,7 @@ const progress = ref(75)
           +12.5%
         </UBadge>
 
-        <UDropdownMenu :items="items" :ui="{ content: 'w-44' }">
+        <UMenu :items="items" :ui="{ content: 'w-44' }">
           <UButton
             :icon="appConfig.ui.icons.ellipsis"
             color="neutral"
@@ -45,7 +42,7 @@ const progress = ref(75)
             square
             aria-label="Actions"
           />
-        </UDropdownMenu>
+        </UMenu>
       </div>
     </div>
 
@@ -54,7 +51,7 @@ const progress = ref(75)
         <span class="text-muted">Monthly goal</span>
         <span class="font-medium text-strong">{{ progress }}%</span>
       </div>
-      <UProgress v-model="progress" />
+      <UProgress :value="progress" aria-label="Progress" />
     </div>
 
     <USeparator />

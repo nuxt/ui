@@ -338,7 +338,7 @@ props:
 
 ### With row actions
 
-You can add a new column that renders a [DropdownMenu](/docs/components/dropdown-menu) component inside the `cell` to render row actions.
+You can add a new column that renders a [Menu](/docs/components/menu) component inside the `cell` to render row actions.
 
 ::component-example
 ---
@@ -350,6 +350,10 @@ highlights:
   - 140
 class: '!p-0'
 ---
+::
+
+::tip{to="/docs/components/menu#with-triggers-outside-the-menu"}
+On a long table, one Menu with a `controller` can serve every row: each row opens it with its own `payload`.
 ::
 
 ### With expandable rows
@@ -381,7 +385,7 @@ The expanded and selected states are keyed by row id, which is the row index by 
 ::
 
 ::tip
-You could also add this action to the [`DropdownMenu`](/docs/components/dropdown-menu) component inside the `actions` column.
+You could also add this action to the [`Menu`](/docs/components/menu) component inside the `actions` column.
 ::
 
 ### With grouped rows
@@ -485,7 +489,7 @@ Clickable rows get `tabindex="0"` to be reachable with the keyboard. In a long t
 
 ### With row context menu event
 
-You can add a `@contextmenu` listener to make rows right clickable and wrap the Table in a [ContextMenu](/docs/components/context-menu) component to display row actions for example.
+You can add a `@contextmenu` listener to make rows right clickable and put the Table in the `#context` slot of a [Menu](/docs/components/menu) component to display row actions for example.
 
 ::note
 The handler function receives the `Event` and `TableRow` instance as the first and second arguments respectively.
@@ -505,7 +509,7 @@ class: '!p-0'
 
 ### With cell selection
 
-You can select cells like in a spreadsheet with the TanStack Table [Cell Selection APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/cell-selection) by registering `cellSelectionFeature` through the `features` prop. Click or drag to select a range, shift-click to extend it and :kbd{value="meta"} click to add another one. The arrow keys move the selection and extend it with :kbd{value="shift"}, :kbd{value="meta"} :kbd{value="A"} selects every cell and :kbd{value="escape"} collapses the selection.
+You can select cells like in a spreadsheet with the TanStack Table [Cell Selection APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/cell-selection) by registering `cellSelectionFeature` through the `features` prop. Click or drag to select a range, shift-click to extend it and :kbd{value="mod"} click to add another one. The arrow keys move the selection and extend it with :kbd{value="shift"}, :kbd{value="mod"} :kbd{value="A"} selects every cell and :kbd{value="escape"} collapses the selection.
 
 ::component-example
 ---
@@ -665,7 +669,7 @@ You can use the `column-sizing` prop to control the sizes of the columns (can be
 
 ### With column visibility
 
-You can use a [DropdownMenu](/docs/components/dropdown-menu) component to toggle the visibility of the columns using the TanStack Table [Column Visibility APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/column-visibility).
+You can use a [Menu](/docs/components/menu) component to toggle the visibility of the columns using the TanStack Table [Column Visibility APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/column-visibility).
 
 ::component-example
 ---
@@ -917,6 +921,31 @@ name: 'table-slots-example'
 class: '!p-0'
 ---
 ::
+
+## Parts
+
+The Table renders its rows and columns with TanStack Table. To build a static table, or one around your own TanStack table, import its parts from `@nuxt/ui/table`. Each one comes with the classes of the Table theme.
+
+::component-example
+---
+collapse: true
+name: 'table-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Table`{lang="ts-type"} | A `div`, the scrolling container. Takes `sticky`, `loading`, `loadingColor`, `loadingAnimation`, `externalScroll`, `ui` and `class`. |
+| `TableBase`{lang="ts-type"} | A `table`. |
+| `TableCaption`{lang="ts-type"} | A `caption`. |
+| `TableThead`{lang="ts-type"} | A `thead`. |
+| `TableTbody`{lang="ts-type"} | A `tbody`. |
+| `TableTfoot`{lang="ts-type"} | A `tfoot`. |
+| `TableTr`{lang="ts-type"} | A `tr`. |
+| `TableTh`{lang="ts-type"} | A `th`. Takes `pinned`. |
+| `TableTd`{lang="ts-type"} | A `td`. Takes `pinned`. |
+| `TableEmpty`{lang="ts-type"} | A `td`, for a row with no data. |
+| `TableLoading`{lang="ts-type"} | A `td`, for a row while loading. |
 
 ## API
 

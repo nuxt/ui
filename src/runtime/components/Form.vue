@@ -128,12 +128,12 @@ const state = computed(() => {
 provide(formBusInjectionKey, bus)
 provide(formStateInjectionKey, state)
 
-const nestedForms = ref<Map<string | number, { validate: typeof _validate, clearDirty: () => void, name?: string, api: Form<any> }>>(new Map())
+const nestedForms = ref<Map<string | number, { validate: typeof _validate, clearDirty: () => void, reset: () => void, name?: string, api: Form<any> }>>(new Map())
 
 onMounted(async () => {
   if (parentBus) {
     await nextTick()
-    parentBus.emit({ type: 'attach', validate: _validate, clearDirty, formId, name: props.name, api })
+    parentBus.emit({ type: 'attach', validate: _validate, clearDirty, reset, formId, name: props.name, api })
   }
 })
 
@@ -147,7 +147,7 @@ onUnmounted(() => {
 onMounted(async () => {
   bus.on(async (event) => {
     if (event.type === 'attach') {
-      nestedForms.value.set(event.formId, { validate: event.validate, clearDirty: event.clearDirty, name: event.name, api: event.api as any })
+      nestedForms.value.set(event.formId, { validate: event.validate, clearDirty: event.clearDirty, reset: event.reset, name: event.name, api: event.api as any })
       return
     }
 
@@ -200,9 +200,11 @@ const dirtyFields: Set<keyof I> = reactive(new Set<keyof I>())
 const touchedFields: Set<keyof I> = reactive(new Set<keyof I>())
 const blurredFields: Set<keyof I> = reactive(new Set<keyof I>())
 
-// Bumped on every full validation (submit, `validate()`, a parent validating its nested forms):
-// input typed and field validations started before it are stale.
+// Bumped on every full validation (submit, `validate()`, a parent validating its nested forms) and reset:
+// input typed and validations started before it are stale.
 let epoch = 0
+// Bumped on every reset: a submit whose validation was still running submits nothing
+let resets = 0
 const inputEpochs = new Map<keyof I, number>()
 const validationRuns = new Map<keyof I, number>()
 const dirtyEpochs = new Map<keyof I, number>()
@@ -215,6 +217,29 @@ function clearDirty() {
   for (const form of nestedForms.value.values()) {
     form.clearDirty()
   }
+}
+
+// A native reset puts the fields back as they were: no errors, nothing dirty, touched or blurred.
+// The controls skip the form events of the reset, and validations still running are stale.
+function reset() {
+  epoch++
+  resets++
+  api.clear()
+  dirtyFields.clear()
+  touchedFields.clear()
+  blurredFields.clear()
+  for (const form of nestedForms.value.values()) {
+    form.reset()
+  }
+}
+
+// Like UI SDK's controls, once the event is over: a listener can still cancel the reset
+function onReset(event: Event) {
+  setTimeout(() => {
+    if (!event.defaultPrevented) {
+      reset()
+    }
+  })
 }
 
 function resolveErrorIds(errs: FormError[]): FormErrorWithId[] {
@@ -246,7 +271,7 @@ async function _validate<T extends boolean>(opts: ValidateOpts<false, T>): Promi
 async function _validate<T extends boolean>(opts: ValidateOpts<true, T>): Promise<FormData<S, T> | false>
 async function _validate<T extends boolean>(opts: ValidateOpts<boolean, boolean> = { silent: false, nested: false, transform: false }): Promise<FormData<S, T> | false> {
   const names = opts.name && !Array.isArray(opts.name) ? [opts.name] : opts.name as (keyof O)[]
-  if (!names) epoch++
+  const start = names ? epoch : ++epoch
 
   // Validate nested forms if needed
   let nestedResults: any[] = []
@@ -277,7 +302,8 @@ async function _validate<T extends boolean>(opts: ValidateOpts<boolean, boolean>
     const matchesNames = nameMatcher(names)
     failedErrors = allErrors.filter(matchesNames)
     errors.value = [...errors.value.filter(error => !matchesNames(error)), ...failedErrors]
-  } else {
+  } else if (epoch === start) {
+    // A reset or a newer full validation ran meanwhile: the errors are theirs
     errors.value = allErrors
   }
 
@@ -308,23 +334,35 @@ const loading = ref(false)
 provide(formLoadingInjectionKey, readonly(loading))
 
 async function onSubmitWrapper(payload: Event) {
-  loading.value = !!props.loadingAuto
-
   const event = payload as FormSubmitEvent<FormData<S, T>>
+  // Read the controls before `loadingAuto` disables them, a disabled control is left out of a `FormData`
+  event.formData = formRef.value instanceof HTMLFormElement
+    ? new FormData(formRef.value, (payload as SubmitEvent).submitter)
+    : new FormData()
+
+  loading.value = !!props.loadingAuto
+  const start = resets
 
   try {
     event.data = await _validate({ nested: true, transform: props.transform })
+    // Reset while it validated: what it would submit is gone
+    if (resets !== start) return
     await props.onSubmit?.(event)
     clearDirty()
   } catch (error) {
     if (!(error instanceof FormValidationException)) {
       throw error
     }
+    if (resets !== start) return
 
     const errorEvent: FormErrorEvent = {
       ...event,
       errors: error.errors
     }
+
+    // Enable the fields again first, so a listener can focus the first one in error
+    loading.value = false
+    await nextTick()
     emits('error', errorEvent)
   } finally {
     loading.value = false
@@ -505,6 +543,7 @@ defineExpose(api)
     data-slot="form"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
     @submit.prevent="onSubmitWrapper"
+    @reset="onReset"
   >
     <slot :errors="errors" :loading="loading" />
   </component>

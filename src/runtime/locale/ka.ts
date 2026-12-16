@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'დახურვა'
     },
+    alertDialog: {
+      cancel: 'გაუქმება',
+      confirm: 'გაგრძელება',
+      pending: 'Იტვირთება'
+    },
     authForm: {
-      hidePassword: 'პაროლის დამალვა',
-      showPassword: 'პაროლის ჩვენება',
       submit: 'გაგრძელება'
+    },
+    autocomplete: {
+      clear: 'გასუფთავება',
+      loading: 'Იტვირთება',
+      noData: 'მონაცემები არ არის',
+      noMatch: 'შესატყვისი მონაცემები არ არის',
+      results: '{count} შედეგი',
+      trigger: 'ვარიანტების ჩვენება'
     },
     banner: {
       close: 'დახურვა'
     },
+    blogPost: {
+      link: 'პოსტის ბმული'
+    },
     breadcrumb: {
       label: 'ნავიგაციის ბილიკი'
     },
+    button: {
+      pending: 'Იტვირთება'
+    },
     calendar: {
-      label: 'მოვლენის თარიღი',
       monthPicker: 'თვის ამრჩევი',
       nextMonth: 'შემდეგი თვე',
       nextYear: 'შემდეგი წელი',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'კარუსელი',
       slide: 'სლაიდი',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'ვერსიის ბმული'
+    },
+    chart: {
+      label: 'დიაგრამა'
     },
     chatAttachment: {
       uploading: 'იტვირთება',
@@ -60,21 +82,41 @@ export default defineLocale<Messages>({
       thought: 'იფიქრა',
       thoughtFor: '{duration} ფიქრობდა'
     },
+    checkboxGroup: {
+      selectAll: 'ყველას მონიშვნა'
+    },
     colorMode: {
       dark: 'ბნელი',
+      label: 'ფერის რეჟიმი',
       light: 'ნათელი',
       switchToDark: 'ბნელ რეჟიმზე გადასვლა',
       switchToLight: 'ნათელ რეჟიმზე გადასვლა',
       system: 'სისტემური'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'ალფა',
+      blue: 'ლურჯი',
+      brightness: 'სიკაშკაშე',
+      chroma: 'ქრომა',
+      chromaLightness: 'ქრომა და სიღია',
+      green: 'მწვანე',
+      hue: 'ელფერი',
+      lightness: 'სიღია',
+      red: 'წითელი',
+      redGreen: 'წითელი და მწვანე',
+      saturation: 'გაჯერება',
+      saturationBrightness: 'გაჯერება და სიკაშკაშე',
+      saturationLightness: 'გაჯერება და სიღია'
+    },
+    command: {
       back: 'უკან',
       close: 'დახურვა',
       filterPlaceholder: 'ჩაწერეთ ბრძანება ან მოძებნეთ…',
+      loading: 'Იტვირთება',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
-
-      results: 'შედეგები'
+      pending: 'Იტვირთება',
+      results: '{count} შედეგი'
     },
     contentSearch: {
       links: 'ბმულები',
@@ -84,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'ძიება…'
     },
-    contentToc: {
-      title: 'ამ გვერდზე'
+    pageCard: {
+      link: 'ბარათის ბმული'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ძიება…',
-      noMatch: 'შესატყვისი მონაცემები არ არის'
+    pageFeature: {
+      link: 'ფუნქციის ბმული'
+    },
+    pageToc: {
+      title: 'ამ გვერდზე'
     },
     dashboardSearch: {
       theme: 'თემა'
@@ -106,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'გვერდითი ზოლის გახსნა'
     },
     drawer: {
-      close: 'დახურვა'
+      close: 'დახურვა',
+      pending: 'Იტვირთება',
+      resize: 'ზომის შეცვლა'
+    },
+    editorDragHandle: {
+      label: 'გადაიტანეთ გადასაადგილებლად'
     },
     editorEmojiMenu: {
       label: 'ემოჯები'
@@ -122,53 +171,61 @@ export default defineLocale<Messages>({
       // If any Georgian prefers literal translation, please submit patch.
       clear: 'მთავარზე დაბრუნება'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename}-ის წაშლა'
     },
     header: {
       close: 'მენიუს დახურვა',
       open: 'მენიუს გახსნა'
     },
-    inputDate: {
-      day: 'დღე',
-      dayPeriod: 'AM/PM',
-      empty: 'ცარიელი',
-      era: 'ეპოქა',
-      hour: 'საათი',
-      minute: 'წუთი',
-      month: 'თვე',
-      second: 'წამი',
-      timeZoneName: 'სასაათო სარტყელი',
-      year: 'წელი'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'გასუფთავება',
       create: 'დაამატე "{label}"',
+      filterPlaceholder: 'ძიება…',
+      loading: 'Იტვირთება',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} შედეგი',
+      selectAll: 'ყველას მონიშვნა',
       trigger: 'ვარიანტების ჩვენება'
     },
-    inputNumber: {
+    input: {
+      clear: 'გასუფთავება'
+    },
+    numberInput: {
       decrement: 'დაკლება',
       increment: 'დამატება',
       roledescription: 'რიცხვითი ველი'
     },
-    inputRating: {
-      rate: 'შეფასება {value} {length}-დან'
+    rating: {
+      rate: 'შეფასება {value} {length}-დან',
+      rated: 'შეფასებულია {value} {length}-დან'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'საათი',
-      minute: 'წუთი',
-      second: 'წამი',
-      timeZoneName: 'სასაათო სარტყელი'
+    resizable: {
+      resize: 'ზომის შეცვლა'
+    },
+    menu: {
+      pending: 'Იტვირთება'
+    },
+    navigationMenu: {
+      more: '{label} — მეტი გვერდი'
     },
     listbox: {
-      filterPlaceholder: 'ძიება…',
-      noData: 'მონაცემები არ არის',
-      noMatch: 'შესატყვისი მონაცემები არ არის'
+      noData: 'მონაცემები არ არის'
     },
-    modal: {
-      close: 'დახურვა'
+    localeSelect: {
+      label: 'ენა'
+    },
+    dialog: {
+      close: 'დახურვა',
+      pending: 'Იტვირთება'
     },
     pagination: {
       first: 'პირველი გვერდი',
@@ -178,13 +235,18 @@ export default defineLocale<Messages>({
       page: 'გვერდი {page}',
       prev: 'წინა გვერდი'
     },
-    pinInput: {
-      input: 'PIN კოდი, სიმბოლო {index} {length}-დან'
+    passwordInput: {
+      show: 'პაროლის ჩვენება'
     },
     pricingTable: {
-      caption: 'ფასის გეგმების შედარება'
+      caption: 'ფასის გეგმების შედარება',
+      included: 'შედის',
+      notIncluded: 'არ შედის'
     },
     prose: {
+      card: {
+        link: 'ბარათის ბმული'
+      },
       codeCollapse: {
         closeText: 'ჩაკეცვა',
         label: '{name} {text}',
@@ -197,6 +259,9 @@ export default defineLocale<Messages>({
         name: 'თვისებების',
         openText: 'ჩვენება'
       },
+      field: {
+        required: 'სავალდებულო'
+      },
       pre: {
         copy: 'კოდის კოპირება ბუფერში'
       },
@@ -207,19 +272,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'დახურვა',
+      title: 'ნავიგაცია',
       toggle: 'გადართვა'
     },
-    selectMenu: {
-      create: 'დაამატე "{label}"', // "Create" translates as "შექმნა", but since we are simply adding new choice, creating sounds wrong, thus I chose to use "დაამატე", meaning "add".
+    select: {
+      clear: 'გასუფთავება',
       filterPlaceholder: 'ძიება…',
+      loading: 'Იტვირთება',
+      more: '{count} more',
       noData: 'მონაცემები არ არის',
-      noMatch: 'შესატყვისი მონაცემები არ არის'
+      noMatch: 'შესატყვისი მონაცემები არ არის',
+      results: '{count} შედეგი',
+      selectAll: 'ყველას მონიშვნა'
     },
     skeleton: {
       label: 'იტვირთება'
-    },
-    slideover: {
-      close: 'დახურვა'
     },
     slider: {
       max: 'მაქსიმუმი',
@@ -238,8 +305,20 @@ export default defineLocale<Messages>({
       close: 'დახურვა'
     },
     toaster: {
-      label: 'შეტყობინება',
       viewport: 'შეტყობინებები ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Იტვირთება',
+      pending: 'Იტვირთება'
+    },
+    triggerMenu: {
+      loading: 'Იტვირთება',
+      noMatch: 'შესატყვისი მონაცემები არ არის',
+      pending: 'Იტვირთება',
+      results: '{count} შედეგი'
     }
   }
 })

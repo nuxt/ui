@@ -45,7 +45,7 @@ export interface ContentSearchButtonProps extends Omit<ButtonProps, LinkPropsKey
   /**
    * The keyboard keys to display in the button.
    * `{ variant: 'subtle' }`{lang="ts-type"}
-   * @defaultValue ['meta', 'k']
+   * @defaultValue ['mod', 'k']
    */
   kbds?: KbdProps['value'][] | KbdProps[]
   ui?: ContentSearchButton['slots'] & ButtonProps['ui']
@@ -58,7 +58,7 @@ import { computed, toRef } from 'vue'
 import { defu } from 'defu'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { useFieldGroup } from '../../composables/useFieldGroup'
+import { useButtonGroup } from '../../composables/useButtonGroup'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useContentSearch } from '../../composables/useContentSearch'
 import { useLocale } from '../../composables/useLocale'
@@ -75,21 +75,21 @@ const _props = withDefaults(defineProps<ContentSearchButtonProps>(), {
   color: 'neutral',
   collapsed: true,
   tooltip: false,
-  kbds: () => ['meta', 'k']
+  kbds: () => ['mod', 'k']
 })
 const slots = defineSlots<ButtonSlots>()
 
 const props = useComponentProps('contentSearchButton', _props, theme)
-const { size: fieldGroupSize } = useFieldGroup<ContentSearchButtonProps>(_props)
-// The kbds follow the size the button renders at, a wrapping FieldGroup included
-const kbdSize = computed(() => getItemSize(fieldGroupSize.value ?? props.size))
+const { size: buttonGroupSize } = useButtonGroup<ContentSearchButtonProps>(_props)
+// The kbds follow the size the button renders at, a wrapping ButtonGroup included
+const kbdSize = computed(() => getItemSize(buttonGroupSize.value ?? props.size))
 
 const [DefineButtonTemplate, ReuseButtonTemplate] = createReusableTemplate()
 
 const getProxySlots = () => omit(slots, ['trailing'])
 
 const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'label', 'variant', 'collapsed', 'tooltip', 'kbds', 'class', 'ui'))
-const tooltipProps = toRef(() => defu(typeof props.tooltip === 'boolean' ? {} : props.tooltip, { delayDuration: 0, content: { side: 'right' } }) as TooltipProps)
+const tooltipProps = toRef(() => defu(typeof props.tooltip === 'boolean' ? {} : props.tooltip, { delay: 0, content: { side: 'right' } }) as TooltipProps)
 
 const { t } = useLocale()
 const { open } = useContentSearch()
@@ -117,7 +117,7 @@ const ui = computed(() => tv(theme, overrides.value)({
         } : {}),
         ...$attrs
       }"
-      :class="ui.base({ class: [props.ui?.base, props.class] })"
+      :class="ui.root({ class: [props.ui?.root, props.class] })"
       :ui="transformUI(ui, props.ui)"
       @click="open = true"
     >
@@ -125,9 +125,9 @@ const ui = computed(() => tv(theme, overrides.value)({
         <slot :name="name" v-bind="slotData" />
       </template>
 
-      <template #trailing="{ ui: uiProxy }">
+      <template #trailing="{ ui: uiProxy, state }">
         <span data-slot="content-search-button-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
-          <slot name="trailing" :ui="uiProxy">
+          <slot name="trailing" :ui="uiProxy" :state="state">
             <template v-if="props.kbds?.length">
               <UKbd v-for="(kbd, index) in props.kbds" :key="index" variant="subtle" :size="kbdSize" v-bind="typeof kbd === 'string' ? { value: kbd } : kbd" />
             </template>

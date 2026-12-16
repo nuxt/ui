@@ -26,12 +26,14 @@ export interface ProseCodeGroupSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, watch, onMounted, ref, onBeforeUpdate } from 'vue'
-import { TabsRoot, TabsList, TabsIndicator, TabsTrigger, TabsContent } from 'reka-ui'
-import { useState } from '#imports'
+import { computed, watch, onMounted, onBeforeUnmount, ref, onBeforeUpdate } from 'vue'
+import { createLocalStorage } from '@ui-sdk/core'
+import { Tabs, TabsList, TabsIndicator, TabsTab, TabsPanel } from '@ui-sdk/vue/tabs'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
-import { omitObjectAttrs, omitUnsafeAttrs } from '../../utils'
+import { omit, omitObjectAttrs, omitUnsafeAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
+import { tabs } from '@ui-sdk/core/tabs'
+import { usePartClasses } from '../../utils/parts'
 import UCodeIcon from './CodeIcon.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -49,6 +51,9 @@ const overrides = useComponentOverrides((ui: ProseCodeGroup['AppConfig']['ui']) 
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
+
+// The parts take the classes of their theme slot from here
+usePartClasses([tabs], () => ui.value, () => props.ui)
 
 const rerenderCount = ref(1)
 
@@ -75,43 +80,61 @@ function transformSlot(slot: any, index: number) {
   }
 }
 
+// The tabs stay controlled: a value synced after mount would otherwise switch them from uncontrolled
+const value = computed(() => model.value ?? props.defaultValue)
+
+// Every code group with the same `sync` key shows the same tab, on the page and in other tabs, and keeps it on the next visit
+let unsubscribe: (() => void) | undefined
+
 onMounted(() => {
-  if (props.sync) {
-    const syncKey = `code-group-${props.sync}`
-    const syncValue = useState<string>(syncKey, () => localStorage.getItem(syncKey) as string)
-
-    watch(syncValue, () => {
-      if (!syncValue.value) return
-
-      model.value = syncValue.value
-    }, { immediate: true })
-
-    watch(model, () => {
-      if (!model.value) return
-
-      syncValue.value = model.value
-      localStorage.setItem(syncKey, model.value)
-    })
+  if (!props.sync) {
+    return
   }
+
+  const storage = createLocalStorage(`code-group-${props.sync}`)
+
+  const saved = storage.get()
+  if (saved) {
+    model.value = saved
+  }
+
+  unsubscribe = storage.subscribe((value) => {
+    if (value) {
+      model.value = value
+    }
+  })
+
+  watch(model, (value) => {
+    if (value) {
+      storage.set(value)
+    }
+  })
 })
+
+onBeforeUnmount(() => unsubscribe?.())
 
 onBeforeUpdate(() => rerenderCount.value++)
 </script>
 
 <template>
-  <TabsRoot v-model="model" :default-value="props.defaultValue" :unmount-on-hide="false" :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitUnsafeAttrs(omitObjectAttrs($attrs))">
-    <TabsList :class="ui.list({ class: props.ui?.list })">
-      <TabsIndicator :class="ui.indicator({ class: props.ui?.indicator })" />
+  <Tabs
+    :value="value"
+    :class="props.class"
+    v-bind="omit(omitUnsafeAttrs(omitObjectAttrs($attrs)), ['aria-label', 'aria-labelledby'])"
+    @update:value="model = $event ?? undefined"
+  >
+    <TabsList :aria-label="($attrs['aria-label'] as string)" :aria-labelledby="($attrs['aria-labelledby'] as string)">
+      <TabsIndicator />
 
-      <TabsTrigger v-for="(item, index) of items" :key="index" :value="String(index)" :class="ui.trigger({ class: props.ui?.trigger })">
-        <UCodeIcon :icon="item.icon" :filename="item.label" :class="ui.triggerIcon({ class: props.ui?.triggerIcon })" />
+      <TabsTab v-for="(item, index) of items" :key="index" :value="String(index)">
+        <UCodeIcon :icon="item.icon" :filename="item.label" :class="ui.tabIcon({ class: props.ui?.tabIcon })" />
 
-        <span :class="ui.triggerLabel({ class: props.ui?.triggerLabel })">{{ item.label }}</span>
-      </TabsTrigger>
+        <span :class="ui.label({ class: props.ui?.label })">{{ item.label }}</span>
+      </TabsTab>
     </TabsList>
 
-    <TabsContent v-for="(item, index) of items" :key="index" :value="String(index)" as-child>
-      <component :is="item.component" hide-header tabindex="-1" />
-    </TabsContent>
-  </TabsRoot>
+    <TabsPanel v-for="(item, index) of items" :key="index" :value="String(index)" keep-mounted>
+      <component :is="item.component" hide-header />
+    </TabsPanel>
+  </Tabs>
 </template>

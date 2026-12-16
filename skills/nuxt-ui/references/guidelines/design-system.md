@@ -143,7 +143,7 @@ Most components accept a `variant` prop. Choose based on visual weight:
 Override theme **slots** on a single instance — wins over global config and variants.
 
 ```vue
-<UButton :ui="{ base: 'font-bold', trailingIcon: 'size-3 rotate-90' }" />
+<UButton :ui="{ root: 'font-bold', trailingIcon: 'size-3 rotate-90' }" />
 <UCard :ui="{ header: 'bg-tint', body: 'p-8' }" />
 ```
 
@@ -154,7 +154,7 @@ Rules for `ui` overrides:
 
 ### `class` prop
 
-Override the **root** (or `base`) slot only — simpler than `ui` for single-slot changes.
+Override the **root** slot only — simpler than `ui` for single-slot changes.
 
 ```vue
 <UButton class="font-bold" />
@@ -178,13 +178,13 @@ export default defineAppConfig({
   ui: {
     button: {
       slots: {
-        base: 'font-bold'
+        root: 'font-bold'
       },
       compoundVariants: [{
         color: 'neutral',
         variant: 'outline',
         class: {
-          base: 'ring-default hover:bg-strong'
+          root: 'ring-default hover:bg-strong'
         }
       }],
       defaultVariants: {
@@ -226,7 +226,7 @@ export default defineAppConfig({
 Override theme for a section of the component tree without affecting the rest of the app. Renders no DOM element — uses `provide`/`inject`:
 
 ```vue
-<UTheme :ui="{ button: { base: 'rounded-full' } }">
+<UTheme :ui="{ button: { root: 'rounded-full' } }">
   <UButton label="Rounded" />
   <UButton label="Also rounded" />
 </UTheme>

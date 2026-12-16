@@ -24,7 +24,7 @@ export interface ChatPaletteSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive, Slot } from 'reka-ui'
+import { Primitive, Slot } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 

@@ -1,8 +1,8 @@
 import { ref } from 'vue'
 import type { ContentNavigationItem } from '../types/content'
 import { createSharedComposable } from '@vueuse/core'
-import { sanitizeSnippet } from '../utils/search'
 import type { ContentSearchFile, ContentSearchItem, ContentSearchLink, ContentSearchResult } from '../components/content/ContentSearch.vue'
+import type { CommandItem } from '../components/Command.vue'
 import { useRootThemeContext } from './useComponentProps'
 
 function _useContentSearch() {
@@ -19,13 +19,15 @@ function _useContentSearch() {
     ancestors: ContentNavigationItem[] = []
   ): ContentSearchItem {
     // Top-level section title is omitted — items render under their section's group label.
-    const prefix = [...new Set([...ancestors.map(a => a.title), ...file.titles].filter(Boolean))]
+    const titles = [...new Set([...ancestors.map(a => a.title), ...file.titles].filter(Boolean))]
     const ancestorIcon = ancestors.findLast(a => a.icon)?.icon
 
     return {
-      prefix: prefix?.length ? (prefix.join(' > ') + ' >') : undefined,
+      // Sections of different pages share titles, the path tells them apart
+      value: file.id,
       label: file.id === link.path ? link.title : file.title,
-      suffix: file.content,
+      description: titles.length ? titles.join(' > ') : undefined,
+      keywords: titles,
       to: file.id,
       icon: (link.icon || ancestorIcon || (file.level > 1 ? config.value.icons.hash : config.value.icons.file)) as string,
       level: file.level
@@ -77,15 +79,12 @@ function _useContentSearch() {
   function mapLinks(links: ContentSearchLink[]): ContentSearchItem[] {
     return links.flatMap(link => [{
       ...link,
-      suffix: link.description,
-      description: undefined,
       icon: link.icon || config.value.icons.file,
       children: undefined
     } as ContentSearchItem, ...(link.children?.map(child => ({
       ...child,
-      prefix: link.label ? link.label + ' >' : undefined,
-      suffix: child.description,
-      description: undefined,
+      value: [link.label, child.label].filter(Boolean).join(' > '),
+      keywords: link.label ? [link.label] : undefined,
       icon: child.icon || link.icon || config.value.icons.file
     } as ContentSearchItem)) || [])])
   }
@@ -130,17 +129,14 @@ function _useContentSearch() {
       // index-page results still show their section title (results are flat
       // here — no group label like `mapFile`).
       const sectionChain = ancestors.length ? ancestors : (link ? [link] : [])
-      const prefixParts = [...new Set([...sectionChain.map(s => s.title), ...result.titles].filter(Boolean))]
-      const prefix = prefixParts.length ? (prefixParts.join(' > ') + ' >') : undefined
+      const titles = [...new Set([...sectionChain.map(s => s.title), ...result.titles].filter(Boolean))]
 
       const ancestorIcon = ancestors.findLast(a => a.icon)?.icon
 
       acc.push({
+        value: result.id,
         label: result.title,
-        labelHtml: result.snippets?.title ? sanitizeSnippet(result.snippets.title) : undefined,
-        prefix,
-        description: result.content,
-        descriptionHtml: result.snippets?.content ? sanitizeSnippet(result.snippets.content) : undefined,
+        description: titles.length ? titles.join(' > ') : undefined,
         to: result.id,
         icon: (link?.icon || ancestorIcon || (result.level > 1 ? config.value.icons.hash : config.value.icons.file)) as string,
         level: result.level
@@ -151,13 +147,12 @@ function _useContentSearch() {
   }
 
   /**
-   * Post-filter function to filter only first level items when no query
+   * Keep only the pages of navigation groups, not their sections: what `emptyItems` lists while the search is empty
    */
-  function postFilter(query: string, items: ContentSearchItem[]): ContentSearchItem[] {
-    if (!query) {
-      return items?.filter(item => item.level === 1)
-    }
-    return items
+  function firstLevel(groups: CommandItem<{ level?: number }>[]): CommandItem<{ level?: number }>[] {
+    return groups.map(group => typeof group === 'object' && group.type === 'group'
+      ? { ...group, items: group.items.filter(item => typeof item === 'object' && 'level' in item && item.level === 1) }
+      : group)
   }
 
   return {
@@ -166,7 +161,7 @@ function _useContentSearch() {
     mapNavigationItems,
     mapLinks,
     mapSearchResults,
-    postFilter
+    firstLevel
   }
 }
 

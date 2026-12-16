@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TableColumn, DropdownMenuItem } from '@nuxt/ui'
+import type { TableColumn, MenuItem } from '@nuxt/ui'
 import { useClipboard } from '@vueuse/core'
 
 interface User {
@@ -67,30 +67,29 @@ const columns: TableColumn<User>[] = [{
   id: 'action'
 }]
 
-function getDropdownActions(user: User): DropdownMenuItem[][] {
-  return [
-    [{
-      label: 'Copy user ID',
-      icon: 'i-lucide-copy',
-      onSelect: () => {
-        copy(user.id.toString())
+function getActions(user: User): MenuItem[] {
+  return [{
+    label: 'Copy user ID',
+    icon: 'i-lucide-copy',
+    onSelect: () => {
+      copy(user.id.toString())
 
-        toast.add({
-          title: 'User ID copied to clipboard!',
-          color: 'success',
-          icon: 'i-lucide-circle-check'
-        })
-      }
-    }],
-    [{
-      label: 'Edit',
-      icon: 'i-lucide-edit'
-    }, {
-      label: 'Delete',
-      icon: 'i-lucide-trash',
-      color: 'error'
-    }]
-  ]
+      toast.add({
+        title: 'User ID copied to clipboard!',
+        color: 'success',
+        icon: 'i-lucide-circle-check'
+      })
+    }
+  }, {
+    type: 'separator'
+  }, {
+    label: 'Edit',
+    icon: 'i-lucide-edit'
+  }, {
+    label: 'Delete',
+    icon: 'i-lucide-trash',
+    color: 'error'
+  }]
 }
 </script>
 
@@ -110,9 +109,9 @@ function getDropdownActions(user: User): DropdownMenuItem[][] {
       </div>
     </template>
     <template #action-cell="{ row }">
-      <UDropdownMenu :items="getDropdownActions(row.original)">
+      <UMenu :items="getActions(row.original)">
         <UButton icon="i-lucide-ellipsis-vertical" color="neutral" variant="ghost" aria-label="Actions" />
-      </UDropdownMenu>
+      </UMenu>
     </template>
   </UTable>
 </template>

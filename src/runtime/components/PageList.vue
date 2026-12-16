@@ -24,7 +24,7 @@ export interface PageListSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 
@@ -42,7 +42,7 @@ const ui = computed(() => tv(theme, overrides.value)({ divide: props.divide }))
 </script>
 
 <template>
-  <Primitive :as="props.as" role="list" data-slot="page-list" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <Primitive :as="props.as" data-slot="page-list" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot />
   </Primitive>
 </template>

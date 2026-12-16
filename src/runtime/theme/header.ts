@@ -10,7 +10,7 @@ export default defineTheme({
     title: 'shrink-0 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-bold)) text-xl text-strong flex items-end gap-1.5',
     toggle: 'lg:hidden',
     content: 'lg:hidden',
-    overlay: 'lg:hidden',
+    backdrop: 'lg:hidden',
     header: 'px-(--ui-gutter) h-(--ui-header-height) shrink-0 flex items-center justify-between gap-3',
     body: 'p-(--ui-gutter) overflow-y-auto'
   },

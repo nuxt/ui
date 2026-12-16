@@ -1,45 +1,24 @@
 import { defineTheme } from '../utils/theme'
 
+// The stack, the way UI SDK's toast styling lays it out: the region is as tall as the front toast,
+// or the whole stack once expanded, and each toast moves by its `--toast-index` and `--toast-offset`.
+// `--dir` is the way the stack grows, up from the bottom and down from the top.
 export default defineTheme({
   slots: {
-    viewport: 'fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none',
-    base: 'pointer-events-auto absolute inset-x-0 z-(--index) transform-(--transform) motion-reduce:starting:opacity-0 min-h-[calc(var(--height)*1px)] max-h-[calc(var(--height)*1px)] data-[collapsed=true]:data-[front=false]:min-h-(--front-height) data-[collapsed=true]:data-[front=false]:max-h-(--front-height) data-[collapsed=true]:data-[front=false]:*:opacity-0 data-[visible=false]:shadow-none data-[visible=false]:pointer-events-none *:transition-opacity *:duration-400 *:ease-[ease] data-[state=closed]:animate-[toast-closed_200ms_var(--ease-out)] data-[state=closed]:data-[collapsed=true]:data-[front=false]:animate-[toast-collapsed-closed_200ms_var(--ease-out)] motion-safe:data-[state=open]:data-[pulsing=odd]:animate-[toast-pulse-a_200ms_var(--ease-out)] motion-safe:data-[state=open]:data-[pulsing=even]:animate-[toast-pulse-b_200ms_var(--ease-out)] data-[swipe=move]:transition-none transition-[transform,translate,min-height,max-height,opacity] duration-400 ease-[ease] data-[collapsed=false]:duration-200 data-[collapsed=false]:ease-out data-[collapsed=false]:*:duration-200 data-[collapsed=false]:*:ease-out motion-reduce:transition-opacity'
+    region: 'm-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none',
+    toast: 'pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity'
   },
   variants: {
-    position: {
-      'top-start': {
-        viewport: 'inset-s-4 top-4',
-        base: 'top-0 starting:transform-[translateY(-100%)]'
+    side: {
+      top: {
+        toast: 'top-0 [--dir:1]'
       },
-      'top-center': {
-        viewport: 'left-1/2 transform -translate-x-1/2 top-4',
-        base: 'top-0 starting:transform-[translateY(-100%)]'
-      },
-      'top-end': {
-        viewport: 'inset-e-4 top-4',
-        base: 'top-0 starting:transform-[translateY(-100%)]'
-      },
-      'bottom-start': {
-        viewport: 'inset-s-4 bottom-4',
-        base: 'bottom-0 starting:transform-[translateY(100%)]'
-      },
-      'bottom-center': {
-        viewport: 'left-1/2 transform -translate-x-1/2 bottom-4',
-        base: 'bottom-0 starting:transform-[translateY(100%)]'
-      },
-      'bottom-end': {
-        viewport: 'inset-e-4 bottom-4',
-        base: 'bottom-0 starting:transform-[translateY(100%)]'
+      bottom: {
+        toast: 'bottom-0 [--dir:-1]'
       }
-    },
-    swipeDirection: {
-      up: { base: 'data-[swipe=end]:animate-[toast-slide-up_200ms_var(--ease-out)] data-[swipe=move]:translate-y-(--reka-toast-swipe-move-y) data-[swipe=end]:translate-y-(--reka-toast-swipe-end-y) data-[swipe=cancel]:translate-y-0' },
-      right: { base: 'data-[swipe=end]:animate-[toast-slide-right_200ms_var(--ease-out)] data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=end]:translate-x-(--reka-toast-swipe-end-x) data-[swipe=cancel]:translate-x-0' },
-      down: { base: 'data-[swipe=end]:animate-[toast-slide-down_200ms_var(--ease-out)] data-[swipe=move]:translate-y-(--reka-toast-swipe-move-y) data-[swipe=end]:translate-y-(--reka-toast-swipe-end-y) data-[swipe=cancel]:translate-y-0' },
-      left: { base: 'data-[swipe=end]:animate-[toast-slide-left_200ms_var(--ease-out)] data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=end]:translate-x-(--reka-toast-swipe-end-x) data-[swipe=cancel]:translate-x-0' }
     }
   },
   defaultVariants: {
-    position: 'bottom-end'
+    side: 'bottom'
   }
 })

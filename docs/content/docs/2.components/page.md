@@ -1,5 +1,5 @@
 ---
-description: 'A grid layout for your pages with left and right columns.'
+description: 'A grid layout for your pages with start and end columns.'
 category: page
 links:
   - label: GitHub
@@ -9,7 +9,7 @@ links:
 
 ## Usage
 
-The Page component helps you create layouts with optional left and right columns. It's perfect for building documentation sites and other content-focused pages.
+The Page component helps you create layouts with optional start and end columns. It's perfect for building documentation sites and other content-focused pages.
 
 ```vue {2,6}
 <template>
@@ -35,9 +35,10 @@ While these examples use [Nuxt Content](https://content.nuxt.com), the component
 
 Use the Page component in a layout with the `start` slot to display a navigation:
 
-```vue [layouts/docs.vue] {9-13}
+```vue [layouts/docs.vue] {10-14}
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/ui'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
@@ -46,7 +47,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UContentNavigation :navigation="navigation" />
+        <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
       </UPageAside>
     </template>
 
@@ -56,7 +57,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 ```
 
 ::note
-In this example, we use the `ContentNavigation` component to display the navigation injected in `app.vue`.
+In this example, we use the `NavigationAccordion` component to display the navigation injected in `app.vue`.
 ::
 
 ### Within a page
@@ -89,18 +90,18 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
 
       <USeparator />
 
-      <UContentSurround :surround="surround" />
+      <UPageSurround :surround="surround" />
     </UPageBody>
 
     <template #end>
-      <UContentToc :links="page.body.toc.links" />
+      <UPageToc :links="page.body.toc.links" />
     </template>
   </UPage>
 </template>
 ```
 
 ::note
-In this example, we use the `ContentToc` component to display the table of contents.
+In this example, we use the `PageToc` component to display the table of contents.
 ::
 
 ## API

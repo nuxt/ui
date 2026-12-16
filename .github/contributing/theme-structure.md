@@ -71,11 +71,11 @@ Write the default in the unit of the Tailwind scale it replaces, so an app that 
 
 The box of a field is its outermost element, and what it holds is in its flow. A `div` at the root is `root` and a native element is `base`. Nothing floats over the input, so a theme never reserves a padding for an icon: the `leading` and the `trailing` take the room of their content.
 
-- Input, Textarea, InputNumber, InputMenu and InputTags wrap a native element. `root` is the box and has no padding. `base` is the native element with the padding of the size, and the `leading` and the `trailing` bring their own. Next to one of them, the padding of the input on that side is the gap. This way the input covers the box wherever there is no `leading` or `trailing`, and a click or a text selection starts on it.
-- The box follows the state of its direct child: `has-[>:focus-visible]`, `has-[>:disabled]`. A button in the `leading` or the `trailing` is one level down and doesn't light it. InputTags and InputMenu use `has-[input:focus-visible]:` instead, since their input can be two levels down.
+- Input, Textarea, InputNumber and InputMenu wrap a native element. `root` is the box and has no padding. `base` is the native element with the padding of the size, and the `leading` and the `trailing` bring their own. Next to one of them, the padding of the input on that side is the gap. This way the input covers the box wherever there is no `leading` or `trailing`, and a click or a text selection starts on it.
+- The box follows the state of its direct child: `has-[>:focus-visible]`, `has-[>:disabled]`. A button in the `leading` or the `trailing` is one level down and doesn't light it. InputMenu uses `has-[input:focus-visible]:` instead, since its input can be two levels down.
 - Select, SelectMenu, InputDate and InputTime are the box themselves, with the padding and the gap of the size. On Select and SelectMenu the box is a `<button>`, so it is `base`. On InputDate and InputTime it is a `div` around the segments, so it is `root`. Each has its own theme: SelectMenu extends Select and InputTime extends InputDate.
 - The `leading` comes after the native element in the DOM and is placed with `order-first`, so the input keeps the first tab stop. It starts with an invisible character (`before:content-['x'] before:w-0 before:invisible`): an inline box sits on a line of text by its first item, and this gives the `leading` the baseline of the text instead of the bottom of an icon.
-- A field whose content wraps (InputTags, InputMenu with `multiple`) puts it in a `tags` container, which takes the padding of the size in place of the input, so the `leading` and the `trailing` stay centered on the box.
+- A field whose content wraps (InputMenu with `multiple`) puts it in a `tags` container, which takes the padding of the size in place of the input, so the `leading` and the `trailing` stay centered on the box.
 
 ## Static Theme
 
@@ -153,13 +153,13 @@ For a second color on the same element, use `highlightColorVariant` (sets `--ui-
 Import shared variants from other themes:
 
 ```ts
-import { fieldGroupVariant } from './field-group'
+import { buttonGroupVariant } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: { ... },
   variants: {
-    ...fieldGroupVariant,
+    ...buttonGroupVariant,
     // Additional variants
   }
 })
@@ -202,7 +202,7 @@ The full list with values is in `src/runtime/css/tokens.css` and the [CSS Variab
 
 ## Logical Properties (RTL)
 
-Components must work in RTL by default. Reka's `dir` is already wired through `UApp`, so the theme only needs to stay direction-agnostic: always use CSS **logical** properties, never physical ones.
+Components must work in RTL by default. `provideLocale` writes `dir` on `<html>`, where UI SDK and Reka read it, so the theme only needs to stay direction-agnostic: always use CSS **logical** properties, never physical ones.
 
 | Physical (avoid) | Logical (use) |
 |---|---|
@@ -282,7 +282,7 @@ compoundVariants: [
 | Slot | Usage |
 |------|-------|
 | `root` | Outermost element, or the wrapper around `base` when there is one |
-| `base` | The element the component stands for: the box of a control (anything that can sit in a `FieldGroup`: Button, Badge, the `<input>` of Input, the trigger of Select) or the HTML element of a prose component (`<p>`, `<h1>`, `<pre>`). Wrapped in a `root` when it needs one, outermost otherwise. Not used on other components |
+| `base` | The element the component stands for: the box of a control (anything that can sit in a `ButtonGroup`: Button, Badge, the `<input>` of Input, the trigger of Select) or the HTML element of a prose component (`<p>`, `<h1>`, `<pre>`). Wrapped in a `root` when it needs one, outermost otherwise. Not used on other components |
 | `leading` / `trailing` | Icon/content containers |
 | `leadingIcon` / `trailingIcon` | Icon elements |
 | `label` | Text label |

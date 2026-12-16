@@ -7,11 +7,10 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { aggregationFn_sum, cellSelectionFeature, filterFn_includesString, sortFn_text, cellSpanningFeature, columnGroupingFeature, columnOrderingFeature, createGroupedRowModel, rowAggregationFeature, stockFeatures } from '@tanstack/vue-table'
 import { upperFirst } from 'scule'
 import { renderEach } from '../component-render'
-import { UCheckbox, UButton, UBadge, UDropdownMenu } from '#components'
+import { UCheckbox, UButton, UBadge, UMenu } from '#components'
 import Table from '../../src/runtime/components/Table.vue'
 import type { TableColumn, TableRow } from '../../src/runtime/components/Table.vue'
 import type { Virtualizer } from '@tanstack/vue-virtual'
-import theme from '#build/ui/table'
 
 async function triggerKeydown(element: Element, init: KeyboardEventInit) {
   const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init })
@@ -21,9 +20,6 @@ async function triggerKeydown(element: Element, init: KeyboardEventInit) {
 }
 
 describe('Table', () => {
-  const loadingColors = Object.keys(theme.variants.loadingColor) as any
-  const loadingAnimations = Object.keys(theme.variants.loadingAnimation) as any
-
   const data = [{
     id: 'm5gr84i9',
     amount: 316,
@@ -53,14 +49,14 @@ describe('Table', () => {
 
   const columns: TableColumn<typeof data[number]>[] = [{
     id: 'select',
-    header: ({ table }) => h(UCheckbox<boolean>, {
+    header: ({ table }) => h(UCheckbox, {
       'modelValue': table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
-      'onUpdate:modelValue': value => table.toggleAllPageRowsSelected(!!value),
+      'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
       'label': 'Select all'
     }),
-    cell: ({ row }) => h(UCheckbox<boolean>, {
+    cell: ({ row }) => h(UCheckbox, {
       'modelValue': row.getIsSelected(),
-      'onUpdate:modelValue': value => row.toggleSelected(!!value),
+      'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
       'aria-label': 'Select row'
     }),
     enableSorting: false,
@@ -146,12 +142,13 @@ describe('Table', () => {
     },
     cell: ({ row }) => {
       const items = [{
-        type: 'label',
-        label: 'Actions'
-      }, {
-        label: 'Copy payment ID'
-      }, {
-        label: row.getIsExpanded() ? 'Collapse' : 'Expand'
+        type: 'group',
+        label: 'Actions',
+        items: [{
+          label: 'Copy payment ID'
+        }, {
+          label: row.getIsExpanded() ? 'Collapse' : 'Expand'
+        }]
       }, {
         type: 'separator'
       }, {
@@ -160,7 +157,7 @@ describe('Table', () => {
         label: 'View payment details'
       }]
 
-      return h<any>(UDropdownMenu, {
+      return h<any>(UMenu, {
         content: {
           align: 'end'
         },
@@ -186,8 +183,6 @@ describe('Table', () => {
     ['with sticky', { props: { ...props, sticky: true } }],
     ['with loading', { props: { ...props, loading: true } }],
     ['with loading without data', { props: { columns, loading: true } }],
-    ...loadingColors.map((loadingColor: string) => [`with loading color ${loadingColor}`, { props: { ...props, loading: true, loadingColor } }]),
-    ...loadingAnimations.map((loadingAnimation: string) => [`with loading animation ${loadingAnimation}`, { props: { ...props, loading: true, loadingAnimation } }]),
     ['with meta prop', { props: { ...props, meta: { class: { tr: 'custom-row-class' }, style: { tr: { backgroundColor: 'lightgray' } } } } }],
     ['with meta field on columns', { props: { ...props, columns: columns.map(c => ({ ...c, meta: { class: { th: 'custom-heading-class', td: 'custom-cell-class' }, style: { th: { backgroundColor: 'black' }, td: { backgroundColor: 'lightgray' } } } })) } }],
     ['with virtualize', { props: { ...props, virtualize: true } }],
@@ -208,7 +203,7 @@ describe('Table', () => {
     ['with caption slot', { props, slots: { caption: () => 'Caption slot' } }],
     ['with body-top slot', { props, slots: { 'body-top': () => 'Body top slot' } }],
     ['with body-bottom slot', { props, slots: { 'body-bottom': () => 'Body bottom slot' } }]
-  ])
+  ] as any[])
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Table, {
@@ -364,6 +359,74 @@ describe('Table', () => {
     expect(spaceEvent.defaultPrevented).toBe(false)
 
     expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it('does not call select from a control whose content re-renders on click', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        ...props,
+        columns: [{
+          id: 'toggle',
+          header: 'Toggle',
+          // Like a checkbox's indicator, the clicked element leaves the DOM before the click reaches the row.
+          cell: () => h('button', { type: 'button', onClick: (e: MouseEvent) => (e.currentTarget as Element).replaceChildren() }, [h('span', 'Icon')])
+        }] as any,
+        onSelect
+      }
+    })
+
+    // Browsers fix the path when the event fires, happy-dom builds it when it is read.
+    const span = wrapper.find('tbody tr button span').element
+    const path: EventTarget[] = []
+    for (let node: Node | null = span; node; node = node.parentNode) {
+      path.push(node)
+    }
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+    Object.defineProperty(event, 'composedPath', { value: () => path })
+    span.dispatchEvent(event)
+    await flushPromises()
+
+    expect(span.isConnected).toBe(false)
+    expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it('does not call select or contextmenu from a popup in the row', async () => {
+    const onSelect = vi.fn()
+    const onContextmenu = vi.fn()
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        ...props,
+        columns: [{
+          id: 'actions',
+          header: 'Actions',
+          cell: () => h('div', { popover: 'manual' }, [h('div', { role: 'menuitem' }, 'Edit')])
+        }] as any,
+        onSelect,
+        onContextmenu
+      }
+    })
+
+    const item = wrapper.find('tbody tr [role="menuitem"]')
+    await item.trigger('click')
+    await item.trigger('contextmenu')
+    expect(onSelect).not.toHaveBeenCalled()
+    expect(onContextmenu).not.toHaveBeenCalled()
+
+    await wrapper.find('tbody tr td').trigger('click')
+    await wrapper.find('tbody tr td').trigger('contextmenu')
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onContextmenu).toHaveBeenCalledTimes(1)
+  })
+
+  it('calls select on the rows of a table inside a popup', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h('div', { popover: 'manual' }, [h(Table as any, { ...props, onSelect })])
+    }))
+
+    await wrapper.find('tbody tr td').trigger('click')
+    expect(onSelect).toHaveBeenCalledTimes(1)
   })
 
   it('sets aria-sort on sortable th elements', async () => {

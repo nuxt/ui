@@ -1,6 +1,12 @@
 import type { ComputedRef, MaybeRef } from 'vue'
-import { computed, unref } from 'vue'
-import { useEmitAsProps } from 'reka-ui'
+import { camelize, computed, getCurrentInstance, toHandlerKey, unref } from 'vue'
+
+// Maps each event the component declares to an `onXxx` handler that re-emits it
+function emitsAsProps(emit: (event: string, ...args: any[]) => void) {
+  const events = getCurrentInstance()?.type.emits
+  const names = Array.isArray(events) ? events : Object.keys(events ?? {})
+  return Object.fromEntries(names.map(event => [toHandlerKey(camelize(event)), (...args: any[]) => emit(event, ...args)]))
+}
 
 /**
  * Proxy-aware replacement for reka-ui's `useForwardProps` / `useForwardPropsEmits`.
@@ -31,10 +37,7 @@ export function useForwardProps(
 ): ComputedRef<Record<PropertyKey, any>> {
   const keys = Array.isArray(keysOrEmits) ? keysOrEmits : undefined
   const emit = keys ? emits : keysOrEmits as typeof emits
-  // reka-ui 2.10.0 tightened `useEmitAsProps` to require an `Emit<Name, Fn>` inferred
-  // from a concrete `defineEmits` signature; our generic proxy emit doesn't satisfy it,
-  // so cast at the call site (this is a runtime-transparent name → `onXxx` prop mapping).
-  const emitAsProps = emit ? useEmitAsProps(emit as Parameters<typeof useEmitAsProps>[0]) : {}
+  const emitAsProps = emit ? emitsAsProps(emit) : {}
   return computed(() => {
     const src = unref(source) as Record<PropertyKey, any>
     const out: Record<PropertyKey, any> = { ...emitAsProps }
@@ -50,5 +53,25 @@ export function useForwardProps(
       }
     }
     return out
+  })
+}
+
+/**
+ * Forwards only the props the caller passed or that declare a default, adapted from
+ * Reka UI's `useForwardProps` (MIT). An absent Boolean prop that Vue casts to `false`
+ * stays out, so the wrapped component keeps its own default.
+ */
+export function useForwardAssignedProps<T extends Record<string, any>>(props: MaybeRef<T>): ComputedRef<Partial<T>> {
+  const vm = getCurrentInstance()
+  const declared = (vm?.type.props ?? {}) as Record<string, { default?: unknown } | undefined>
+  const defaults = Object.keys(declared).filter(key => declared[key]?.default !== undefined)
+  return computed(() => {
+    const source = unref(props) as Record<string, any>
+    const keys = new Set([...defaults, ...Object.keys(vm?.vnode.props ?? {}).map(key => camelize(key))])
+    const out: Record<string, any> = {}
+    for (const key of keys) {
+      if (source[key] !== undefined) out[key] = source[key]
+    }
+    return out as Partial<T>
   })
 }

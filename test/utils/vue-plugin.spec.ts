@@ -15,9 +15,9 @@ describe('Vue plugin `ui` option', () => {
   it('merges the theme over the build config', () => {
     const { icons } = (useAppConfig() as Record<string, any>).ui
 
-    const appConfig = appConfigOf({ ui: { button: { slots: { base: 'rounded-full' } } } })
+    const appConfig = appConfigOf({ ui: { button: { slots: { root: 'rounded-full' } } } })
 
-    expect(appConfig.ui.button).toEqual({ slots: { base: 'rounded-full' } })
+    expect(appConfig.ui.button).toEqual({ slots: { root: 'rounded-full' } })
     expect(appConfig.ui.icons).toEqual(icons)
   })
 
@@ -46,7 +46,7 @@ describe('Vue plugin `ui` option', () => {
 // Components read the Vue stub of `useAppConfig` in the `vue` project only
 describe.runIf(useImportsAppConfig === useAppConfig)('Vue plugin `ui` option in components', () => {
   it('styles the components of its own app', () => {
-    const themed = mount(Button, { global: { plugins: [[appConfigPlugin, { ui: { button: { slots: { base: 'probe-theme' } } } }]] } })
+    const themed = mount(Button, { global: { plugins: [[appConfigPlugin, { ui: { button: { slots: { root: 'probe-theme' } } } }]] } })
     const plain = mount(Button)
 
     expect(themed.classes()).toContain('probe-theme')

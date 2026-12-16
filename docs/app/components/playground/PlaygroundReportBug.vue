@@ -18,7 +18,7 @@ const title = ref('')
 const severity = ref('medium')
 const component = ref('dashboard')
 const steps = ref('')
-const file = ref<File | null>(null)
+const files = ref<File[]>([])
 </script>
 
 <template>
@@ -33,35 +33,35 @@ const file = ref<File | null>(null)
         </p>
       </div>
 
-      <UFormField label="Title">
+      <UField label="Title">
         <UInput v-model="title" placeholder="Brief description of the issue" class="w-full" />
-      </UFormField>
+      </UField>
 
       <div class="grid grid-cols-2 gap-3">
-        <UFormField label="Severity">
-          <USelect v-model="severity" :items="severities" :content="{ position: 'item-aligned' }" class="w-full" />
-        </UFormField>
-        <UFormField label="Component">
-          <USelect v-model="component" :items="components" :content="{ position: 'item-aligned' }" class="w-full" />
-        </UFormField>
+        <UField label="Severity">
+          <USelect v-model="severity" :items="severities" :content="{ alignItemWithTrigger: true }" class="w-full" />
+        </UField>
+        <UField label="Component">
+          <USelect v-model="component" :items="components" :content="{ alignItemWithTrigger: true }" class="w-full" />
+        </UField>
       </div>
 
-      <UFormField label="Steps to reproduce">
+      <UField label="Steps to reproduce">
         <UTextarea v-model="steps" :rows="3" placeholder="1. Go to… 2. Click on… 3. See error" class="w-full" />
-      </UFormField>
+      </UField>
     </div>
 
     <div class="flex items-center justify-between border-t border-default px-4 py-3">
-      <UFileUpload v-slot="{ open }" v-model="file" class="min-w-0">
+      <UFileInput v-slot="{ open }" v-model="files" class="min-w-0">
         <UButton
-          :label="file?.name ?? 'Attach file'"
+          :label="files[0]?.name ?? 'Attach file'"
           :icon="studioIcons.paperclip"
           color="neutral"
           variant="soft"
           class="max-w-full"
           @click="open()"
         />
-      </UFileUpload>
+      </UFileInput>
       <UButton label="Submit bug" variant="subtle" @click="toast.add({ title: 'Bug reported' })" />
     </div>
   </div>

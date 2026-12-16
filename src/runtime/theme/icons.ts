@@ -3,6 +3,7 @@ export default {
   arrowLeft: 'i-lucide-arrow-left',
   arrowRight: 'i-lucide-arrow-right',
   arrowUp: 'i-lucide-arrow-up',
+  calendar: 'i-lucide-calendar',
   caution: 'i-lucide-circle-alert',
   check: 'i-lucide-check',
   chevronDoubleLeft: 'i-lucide-chevrons-left',

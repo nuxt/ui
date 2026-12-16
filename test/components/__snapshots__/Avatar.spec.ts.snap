@@ -1,67 +1,76 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Avatar > renders with alt correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
+exports[`Avatar > renders with alt correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span aria-hidden="true">BC</span><span class="sr-only">Benjamin Canac</span></span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with alt starting a word with an emoji correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">B👋</span></span>"`;
+exports[`Avatar > renders with alt starting a word with an emoji correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span aria-hidden="true">B👋</span><span class="sr-only">Benjamin 👋</span></span>
+<!--v-if--></span>"
+`;
 
 exports[`Avatar > renders with as (object) correctly 1`] = `
-"<section data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base">
-  <p src="https://github.com/benjamincanac.png" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></p>
+"<section data-slot="avatar" data-loading-status="loading" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base">
+  <p class="size-full rounded-[inherit] object-cover" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="loading" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></p><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="loading">&nbsp;</span>
+  <!--v-if-->
 </section>"
 `;
 
-exports[`Avatar > renders with as (partial object) correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><p src="https://github.com/benjamincanac.png" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></p></span>"`;
+exports[`Avatar > renders with as (partial object) correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="loading" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><p class="size-full rounded-[inherit] object-cover" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="loading" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></p><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="loading">&nbsp;</span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with as correctly 1`] = `"<section data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">&nbsp;</span></section>"`;
+exports[`Avatar > renders with as correctly 1`] = `
+"<section data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base">
+  <!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle">&nbsp;</span>
+  <!--v-if-->
+</section>"
+`;
 
-exports[`Avatar > renders with chip correctly 1`] = `"<span data-slot="avatar" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">&nbsp;</span><span data-slot="chip-base" class="rounded-full ring ring-bg flex items-center justify-center text-accent-contrast font-medium whitespace-nowrap bg-accent [--ui-accent:var(--ui-primary)] h-2 min-w-2 text-[0.5rem] top-0 inset-e-0 absolute">1</span></span>"`;
+exports[`Avatar > renders with chip (boolean) correctly 1`] = `"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span aria-hidden="true">BC</span><span class="sr-only">Benjamin Canac</span></span><span data-slot="avatar-chip" class="relative items-center justify-center shrink-0 contents"><span data-slot="chip-base" class="rounded-full ring ring-bg flex items-center justify-center text-accent-contrast font-medium whitespace-nowrap bg-accent [--ui-accent:var(--ui-primary)] h-2 min-w-2 text-[0.5rem] top-0 inset-e-0 absolute"></span></span></span>"`;
 
-exports[`Avatar > renders with class correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle [--ui-accent:var(--ui-neutral)] size-8 text-base bg-default"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">&nbsp;</span></span>"`;
+exports[`Avatar > renders with chip correctly 1`] = `"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle">&nbsp;</span><span data-slot="avatar-chip" class="relative items-center justify-center shrink-0 contents"><span data-slot="chip-base" class="rounded-full ring ring-bg flex items-center justify-center text-accent-contrast font-medium whitespace-nowrap bg-accent [--ui-accent:var(--ui-primary)] h-2 min-w-2 text-[0.5rem] top-0 inset-e-0 absolute">1</span></span></span>"`;
 
-exports[`Avatar > renders with color error correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-error)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
+exports[`Avatar > renders with class correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle [--ui-accent:var(--ui-neutral)] size-8 text-base bg-default"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle">&nbsp;</span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with color info correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-info)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
+exports[`Avatar > renders with custom size correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="error" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base size-100"><img class="size-full rounded-[inherit] object-cover" width="400" height="400" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with color neutral correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
+exports[`Avatar > renders with default slot correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle">🇫🇷</span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with color primary correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-primary)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
+exports[`Avatar > renders with delay correctly 1`] = `"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><!----><!--v-if--></span>"`;
 
-exports[`Avatar > renders with color secondary correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-secondary)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
+exports[`Avatar > renders with icon correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:image shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with color success correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-success)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
+exports[`Avatar > renders with image attributes correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="error" aria-label="Profile" id="avatar" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><img class="size-full rounded-[inherit] object-cover" alt="Benjamin Canac" width="32" height="32" loading="lazy" referrerpolicy="no-referrer" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">BC</span><span class="sr-only">Benjamin Canac</span></span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with color warning correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-warning)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">BC</span></span>"`;
+exports[`Avatar > renders with src correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="error" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><img class="size-full rounded-[inherit] object-cover" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with custom size correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base size-100"><img src="https://github.com/benjamincanac.png" width="400" height="400" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
+exports[`Avatar > renders with text correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle">+1</span>
+<!--v-if--></span>"
+`;
 
-exports[`Avatar > renders with default slot correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base">🇫🇷</span>"`;
-
-exports[`Avatar > renders with icon correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span class="iconify i-lucide:image shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>"`;
-
-exports[`Avatar > renders with size 2xl correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-11 text-[1.375rem]"><img src="https://github.com/benjamincanac.png" width="44" height="44" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size 2xs correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-5 text-[0.625rem]"><img src="https://github.com/benjamincanac.png" width="20" height="20" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size 3xl correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-12 text-2xl"><img src="https://github.com/benjamincanac.png" width="48" height="48" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size 3xs correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-4 text-[0.5rem]"><img src="https://github.com/benjamincanac.png" width="16" height="16" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size 4xl correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-13 text-[1.625rem]"><img src="https://github.com/benjamincanac.png" width="52" height="52" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size 4xs correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-3.5 text-[0.4375rem]"><img src="https://github.com/benjamincanac.png" width="14" height="14" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size lg correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-9 text-lg"><img src="https://github.com/benjamincanac.png" width="36" height="36" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size md correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><img src="https://github.com/benjamincanac.png" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size sm correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-7 text-sm"><img src="https://github.com/benjamincanac.png" width="28" height="28" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size xl correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-10 text-xl"><img src="https://github.com/benjamincanac.png" width="40" height="40" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with size xs correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-6 text-xs"><img src="https://github.com/benjamincanac.png" width="24" height="24" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with src correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><img src="https://github.com/benjamincanac.png" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>"`;
-
-exports[`Avatar > renders with text correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="font-medium truncate text-accent-muted">+1</span></span>"`;
-
-exports[`Avatar > renders with ui correctly 1`] = `"<span data-slot="avatar" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><span data-slot="avatar-fallback" class="truncate text-accent-muted font-bold">&nbsp;</span></span>"`;
+exports[`Avatar > renders with ui correctly 1`] = `
+"<span data-slot="avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base"><!--v-if--><span class="truncate text-accent-muted font-bold" data-slot="avatar-fallback" data-loading-status="idle">&nbsp;</span>
+<!--v-if--></span>"
+`;

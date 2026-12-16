@@ -67,7 +67,7 @@ export interface PageSectionSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { resolveAs } from '../utils'
@@ -110,7 +110,7 @@ const ui = computed(() => tv(theme, overrides.value)({
           <slot name="header">
             <div v-if="props.icon || !!slots.leading" data-slot="page-section-leading" :class="ui.leading({ class: props.ui?.leading })">
               <slot name="leading" :ui="ui">
-                <UIcon v-if="props.icon" :name="props.icon" data-slot="page-section-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+                <UIcon v-if="props.icon" :name="props.icon" data-slot="page-section-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
               </slot>
             </div>
 

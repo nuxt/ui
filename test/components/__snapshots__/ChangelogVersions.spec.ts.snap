@@ -11,7 +11,7 @@ exports[`ChangelogVersions > renders with as correctly 1`] = `
     <article data-slot="changelog-version" class="relative">
       <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="changelog-version-date" class="text-sm/6 text-default truncate">Dec 13, 2024</time>
         <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-          <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+          <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
         </div>
       </div>
       <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -23,13 +23,14 @@ exports[`ChangelogVersions > renders with as correctly 1`] = `
             <!--v-if-->Title 1
           </h2>
           <div data-slot="changelog-version-description" class="text-base text-pretty text-muted mt-1">Description 1</div>
-          <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
+          <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
             <!--v-if-->
           </div>
         </div>
         <div data-slot="changelog-version-footer" class="border-t border-default pt-5 flex items-center justify-between mt-5">
           <div data-slot="changelog-version-authors" class="flex flex-wrap gap-x-4 gap-y-1.5">
-            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="benjamincanac" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">b</span><span class="sr-only">benjamincanac</span></span>
+              <!--v-if--></span>
               <div data-slot="user-wrapper" class="">
                 <!--v-if-->
                 <p data-slot="user-name" class="font-medium text-strong text-sm">benjamincanac</p>
@@ -55,7 +56,7 @@ exports[`ChangelogVersions > renders with class correctly 1`] = `
     <article data-slot="changelog-version" class="relative">
       <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="changelog-version-date" class="text-sm/6 text-default truncate">Dec 13, 2024</time>
         <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-          <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+          <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
         </div>
       </div>
       <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -67,13 +68,14 @@ exports[`ChangelogVersions > renders with class correctly 1`] = `
             <!--v-if-->Title 1
           </h2>
           <div data-slot="changelog-version-description" class="text-base text-pretty text-muted mt-1">Description 1</div>
-          <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
+          <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
             <!--v-if-->
           </div>
         </div>
         <div data-slot="changelog-version-footer" class="border-t border-default pt-5 flex items-center justify-between mt-5">
           <div data-slot="changelog-version-authors" class="flex flex-wrap gap-x-4 gap-y-1.5">
-            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="benjamincanac" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">b</span><span class="sr-only">benjamincanac</span></span>
+              <!--v-if--></span>
               <div data-slot="user-wrapper" class="">
                 <!--v-if-->
                 <p data-slot="user-name" class="font-medium text-strong text-sm">benjamincanac</p>
@@ -106,7 +108,7 @@ exports[`ChangelogVersions > renders with indicator slot correctly 1`] = `
     <article data-slot="changelog-version" class="relative">
       <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="changelog-version-date" class="text-sm/6 text-default truncate">Dec 13, 2024</time>
         <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-          <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+          <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
         </div>
       </div>
       <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -118,13 +120,14 @@ exports[`ChangelogVersions > renders with indicator slot correctly 1`] = `
             <!--v-if-->Title 1
           </h2>
           <div data-slot="changelog-version-description" class="text-base text-pretty text-muted mt-1">Description 1</div>
-          <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
+          <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
             <!--v-if-->
           </div>
         </div>
         <div data-slot="changelog-version-footer" class="border-t border-default pt-5 flex items-center justify-between mt-5">
           <div data-slot="changelog-version-authors" class="flex flex-wrap gap-x-4 gap-y-1.5">
-            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="benjamincanac" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">b</span><span class="sr-only">benjamincanac</span></span>
+              <!--v-if--></span>
               <div data-slot="user-wrapper" class="">
                 <!--v-if-->
                 <p data-slot="user-name" class="font-medium text-strong text-sm">benjamincanac</p>
@@ -150,7 +153,7 @@ exports[`ChangelogVersions > renders with ui correctly 1`] = `
     <article data-slot="changelog-version" class="relative">
       <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="changelog-version-date" class="text-sm/6 text-default truncate">Dec 13, 2024</time>
         <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-          <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+          <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
         </div>
       </div>
       <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -162,13 +165,14 @@ exports[`ChangelogVersions > renders with ui correctly 1`] = `
             <!--v-if-->Title 1
           </h2>
           <div data-slot="changelog-version-description" class="text-base text-pretty text-muted mt-1">Description 1</div>
-          <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
+          <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
             <!--v-if-->
           </div>
         </div>
         <div data-slot="changelog-version-footer" class="border-t border-default pt-5 flex items-center justify-between mt-5">
           <div data-slot="changelog-version-authors" class="flex flex-wrap gap-x-4 gap-y-1.5">
-            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="benjamincanac" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">b</span><span class="sr-only">benjamincanac</span></span>
+              <!--v-if--></span>
               <div data-slot="user-wrapper" class="">
                 <!--v-if-->
                 <p data-slot="user-name" class="font-medium text-strong text-sm">benjamincanac</p>
@@ -194,7 +198,7 @@ exports[`ChangelogVersions > renders with versions correctly 1`] = `
     <article data-slot="changelog-version" class="relative">
       <div data-slot="changelog-version-indicator" class="absolute inset-s-0 top-0 w-32 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="changelog-version-date" class="text-sm/6 text-default truncate">Dec 13, 2024</time>
         <div data-slot="changelog-version-dot" class="size-4 rounded-full bg-default ring ring-default flex items-center justify-center my-1">
-          <div data-slot="changelog-version-dotInner" class="size-2 rounded-full bg-primary"></div>
+          <div data-slot="changelog-version-dot-inner" class="size-2 rounded-full bg-primary"></div>
         </div>
       </div>
       <div data-slot="changelog-version-container" class="flex flex-col mx-auto max-w-2xl">
@@ -206,13 +210,14 @@ exports[`ChangelogVersions > renders with versions correctly 1`] = `
             <!--v-if-->Title 1
           </h2>
           <div data-slot="changelog-version-description" class="text-base text-pretty text-muted mt-1">Description 1</div>
-          <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
+          <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
             <!--v-if-->
           </div>
         </div>
         <div data-slot="changelog-version-footer" class="border-t border-default pt-5 flex items-center justify-between mt-5">
           <div data-slot="changelog-version-authors" class="flex flex-wrap gap-x-4 gap-y-1.5">
-            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="benjamincanac" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">b</span><span class="sr-only">benjamincanac</span></span>
+              <!--v-if--></span>
               <div data-slot="user-wrapper" class="">
                 <!--v-if-->
                 <p data-slot="user-name" class="font-medium text-strong text-sm">benjamincanac</p>
@@ -244,13 +249,14 @@ exports[`ChangelogVersions > renders without indicator correctly 1`] = `
             <!--v-if-->Title 1
           </h2>
           <div data-slot="changelog-version-description" class="text-base text-pretty text-muted mt-1">Description 1</div>
-          <div data-slot="changelog-version-imageWrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
+          <div data-slot="changelog-version-image-wrapper" class="relative overflow-hidden rounded-lg aspect-video mt-5 group/changelog-version-image"><img alt="Image alt" src="https://picsum.photos/640/360" data-slot="changelog-version-image" class="object-cover object-top size-full">
             <!--v-if-->
           </div>
         </div>
         <div data-slot="changelog-version-footer" class="border-t border-default pt-5 flex items-center justify-between mt-5">
           <div data-slot="changelog-version-authors" class="flex flex-wrap gap-x-4 gap-y-1.5">
-            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+            <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="benjamincanac" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">b</span><span class="sr-only">benjamincanac</span></span>
+              <!--v-if--></span>
               <div data-slot="user-wrapper" class="">
                 <!--v-if-->
                 <p data-slot="user-name" class="font-medium text-strong text-sm">benjamincanac</p>

@@ -1,15 +1,17 @@
 <script lang="ts">
-import type { AppConfig } from '@nuxt/schema'
-import theme from '../theme/editor-mention-menu'
-import type { EditorMenuOptions } from '../composables/useEditorMenu'
+import type { Editor } from '@tiptap/vue-3'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { ListFilter, TriggerBoundary, TriggerMenuQueryChangeReason } from '@ui-sdk/vue/trigger-menu'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
-import type { ComponentConfig } from '../types/tv'
-
-type EditorMentionMenu = ComponentConfig<typeof theme, AppConfig, 'editorMentionMenu'>
+import type { TriggerMenuProps, TriggerMenuGroup, TriggerMenuSeparator } from './TriggerMenu.vue'
 
 export interface EditorMentionMenuItem {
   label: string
+  /** The id the mention stands for. Defaults to its label. */
+  id?: string | number
+  /** More words the query matches. */
+  keywords?: string[]
   description?: string
   /**
    * @IconifyIcon
@@ -21,114 +23,98 @@ export interface EditorMentionMenuItem {
   [key: string]: any
 }
 
-export interface EditorMentionMenuProps<T extends EditorMentionMenuItem = EditorMentionMenuItem> extends Partial<Pick<EditorMenuOptions<T>, 'editor' | 'char' | 'pluginKey' | 'filterFields' | 'limit' | 'options' | 'suggestion' | 'appendTo' | 'ignoreFilter'>> {
+export type EditorMentionMenuGroup<T extends EditorMentionMenuItem = EditorMentionMenuItem> = Omit<TriggerMenuGroup, 'items'> & {
+  items: T[]
+}
+
+export interface EditorMentionMenuProps<T extends EditorMentionMenuItem = EditorMentionMenuItem> extends Pick<TriggerMenuProps, 'content' | 'size' | 'autoHighlight' | 'loop' | 'container' | 'loading' | 'class' | 'ui'> {
+  editor?: Editor
   /**
-   * @defaultValue 'md'
+   * The text that opens the menu.
+   * @defaultValue '@'
    */
-  size?: EditorMentionMenu['variants']['size']
-  items?: T[] | T[][]
-  class?: any
-  ui?: EditorMentionMenu['slots']
+  char?: string
+  /**
+   * Where the trigger may start: `'start'` of the text, of a `'line'`, of a `'word'`, or `'anywhere'`, mid-word too.
+   * @defaultValue 'word'
+   */
+  boundary?: TriggerBoundary
+  /**
+   * Whether the query may contain spaces, or up to how many words, like `@Benjamin Canac`.
+   * @defaultValue false
+   */
+  spaces?: boolean | number
+  /** The people, or anything to mention, `{ type: 'group' }` and `{ type: 'separator' }`. */
+  items?: Array<T | EditorMentionMenuGroup<T> | TriggerMenuSeparator>
+  /**
+   * How typing narrows the items: `'contains'`, `'startsWith'`, a function, or `false` for items a server already filtered.
+   * @defaultValue 'contains'
+   */
+  filter?: ListFilter<string>
+}
+
+export interface EditorMentionMenuEmits {
+  /** Runs when the text after the trigger changes, to load the items that match it. */
+  queryChange: [query: string, details: ChangeDetails<TriggerMenuQueryChangeReason> & { trigger: string, argument?: string }]
 }
 </script>
 
 <script setup lang="ts" generic="T extends EditorMentionMenuItem">
-import { computed, h, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
+import { computed, toRef } from 'vue'
 import { useEditorMenu } from '../composables/useEditorMenu'
+import { useForwardAssignedProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { tv } from '../utils/tv'
-import { getAvatarSize } from '../utils/size'
-import UIcon from './Icon.vue'
-import UAvatar from './Avatar.vue'
+import UTriggerMenu from './TriggerMenu.vue'
 
-defineOptions({ inheritAttrs: false })
-
-const _props = withDefaults(defineProps<EditorMentionMenuProps<T>>(), {
-  pluginKey: 'mentionMenu',
+const props = withDefaults(defineProps<EditorMentionMenuProps<T>>(), {
   char: '@'
 })
-
-const props = useComponentProps('editorMentionMenu', _props, theme)
-
-const searchTerm = defineModel<string>('searchTerm', { default: '' })
+const emits = defineEmits<EditorMentionMenuEmits>()
 
 const { t } = useLocale()
-const overrides = useComponentOverrides((ui: EditorMentionMenu['AppConfig']['ui']) => ui.editorMentionMenu)
 
-// eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, overrides.value)({
-  size: props.size
-}))
+const adapter = useEditorMenu(toRef(() => props.editor))
 
-let menu: ReturnType<typeof useEditorMenu> | null = null
+// Only the options set on the menu, so an absent `autoHighlight` or `loop` keeps UI SDK's default
+const rootProps = useForwardAssignedProps(computed(() => ({ content: props.content, size: props.size, autoHighlight: props.autoHighlight, loop: props.loop, container: props.container, loading: props.loading })))
+// Vue casts an absent `filter` or `spaces` to `false`, which would turn the filter off
+const triggerProps = useForwardAssignedProps(computed(() => ({ filter: props.filter, spaces: props.spaces })))
 
-onMounted(async () => {
-  await nextTick()
+// An item is its id, or its label when it has none
+function toItem(item: EditorMentionMenuItem) {
+  return { ...item, value: String(item.id ?? item.label) }
+}
 
-  if (!props.editor || props.editor.isDestroyed) {
-    return
+function toEntry(item: T | EditorMentionMenuGroup<T> | TriggerMenuSeparator) {
+  if (item.type === 'group') {
+    return { ...item, items: (item as EditorMentionMenuGroup<T>).items.map(toItem) }
   }
-
-  menu = useEditorMenu({
-    editor: props.editor,
-    char: props.char,
-    pluginKey: props.pluginKey,
-    items: toRef(() => props.items),
-    filterFields: props.filterFields,
-    ignoreFilter: props.ignoreFilter,
-    limit: props.limit,
-    options: props.options,
-    suggestion: props.suggestion,
-    appendTo: props.appendTo,
-    searchTerm,
-    label: toRef(() => t('editorMentionMenu.label')),
-    ui,
-    onSelect: (editor, range, item) => {
-      // Delete the trigger character and query text, then insert the mention
-      editor
-        .chain()
-        .focus()
-        .deleteRange(range)
-        .insertContent({
-          type: 'mention',
-          attrs: {
-            ...item,
-            mentionSuggestionChar: props.char
-          }
-        })
-        .run()
-    },
-    renderItem: (item, styles) => [
-      item.avatar
-        ? h(UAvatar, { size: getAvatarSize(props.size), ...item.avatar, class: styles.value.itemLeadingAvatar() })
-        : item.icon
-          ? h(UIcon, { name: item.icon, class: styles.value.itemLeadingIcon() })
-          : null,
-      h('span', { class: styles.value.itemWrapper() }, [
-        h('span', { class: styles.value.itemLabel() }, item.label),
-        item.description
-          ? h('span', { class: styles.value.itemDescription() }, item.description)
-          : null
-      ])
-    ]
-  })
-
-  props.editor.registerPlugin(menu.plugin)
-})
-
-onBeforeUnmount(() => {
-  if (menu) {
-    menu.destroy()
-    menu = null
+  if (item.type === 'separator') {
+    return item
   }
+  return toItem(item as T)
+}
 
-  if (props.editor && !props.editor.isDestroyed) {
-    props.editor.unregisterPlugin(props.pluginKey)
-  }
-})
+// A mention node: Tiptap's Mention extension reads its `id`, its `label` and the trigger that made it
+const triggers = computed(() => [{
+  char: props.char,
+  boundary: props.boundary,
+  type: 'mention',
+  ...triggerProps.value,
+  items: (props.items ?? []).map(toEntry),
+  insert: (item: { value: string, label: string }) => ({ type: 'mention', value: item.value, label: item.label, data: { mentionSuggestionChar: props.char } })
+}])
 </script>
 
 <template>
-  <div />
+  <UTriggerMenu
+    v-if="adapter"
+    :editor="adapter"
+    :triggers="triggers"
+    v-bind="rootProps"
+    :aria-label="t('editorMentionMenu.label')"
+    :class="props.class"
+    :ui="props.ui"
+    @query-change="(query, details) => emits('queryChange', query, details)"
+  />
 </template>

@@ -2,19 +2,35 @@ export type Messages = {
   alert: {
     close: string
   }
+  alertDialog: {
+    cancel: string
+    confirm: string
+    pending: string
+  }
   authForm: {
-    hidePassword: string
-    showPassword: string
     submit: string
+  }
+  autocomplete: {
+    clear: string
+    loading: string
+    noData: string
+    noMatch: string
+    results: string
+    trigger: string
   }
   banner: {
     close: string
   }
+  blogPost: {
+    link: string
+  }
   breadcrumb: {
     label: string
   }
+  button: {
+    pending: string
+  }
   calendar: {
-    label: string
     monthPicker: string
     nextMonth: string
     nextYear: string
@@ -29,6 +45,12 @@ export type Messages = {
     roledescription: string
     slide: string
     slideLabel: string
+  }
+  changelogVersion: {
+    link: string
+  }
+  chart: {
+    label: string
   }
   chatAttachment: {
     uploading: string
@@ -49,19 +71,40 @@ export type Messages = {
     reload: string
     stop: string
   }
+  checkboxGroup: {
+    selectAll: string
+  }
   colorMode: {
     dark: string
+    label: string
     light: string
     switchToDark: string
     switchToLight: string
     system: string
   }
-  commandPalette: {
+  colorPicker: {
+    alpha: string
+    blue: string
+    brightness: string
+    chroma: string
+    chromaLightness: string
+    green: string
+    hue: string
+    lightness: string
+    red: string
+    redGreen: string
+    saturation: string
+    saturationBrightness: string
+    saturationLightness: string
+  }
+  command: {
     back: string
     close: string
     filterPlaceholder: string
+    loading: string
     noData: string
     noMatch: string
+    pending: string
     results: string
   }
   contentSearch: {
@@ -74,12 +117,14 @@ export type Messages = {
   contentSearchButton: {
     label: string
   }
-  contentToc: {
-    title: string
+  pageCard: {
+    link: string
   }
-  dropdownMenu: {
-    filterPlaceholder: string
-    noMatch: string
+  pageFeature: {
+    link: string
+  }
+  pageToc: {
+    title: string
   }
   dashboardSearch: {
     description?: string
@@ -103,6 +148,11 @@ export type Messages = {
   }
   drawer: {
     close: string
+    pending: string
+    resize: string
+  }
+  editorDragHandle: {
+    label: string
   }
   editorEmojiMenu: {
     label: string
@@ -116,7 +166,7 @@ export type Messages = {
   error: {
     clear: string
   }
-  fileUpload: {
+  fileInput: {
     removeFile: string
   }
   header: {
@@ -125,46 +175,54 @@ export type Messages = {
     open: string
     title?: string
   }
-  inputDate: {
-    day: string
-    dayPeriod: string
-    empty: string
-    era: string
-    hour: string
-    minute: string
-    month: string
-    second: string
-    timeZoneName: string
-    year: string
+  datePicker: {
+    clear: string
+    trigger: string
+    triggerRange: string
   }
-  inputMenu: {
+  combobox: {
+    clear: string
     create: string
+    filterPlaceholder: string
+    loading: string
     noData: string
     noMatch: string
+    remove: string
+    removed: string
+    results: string
+    selectAll: string
     trigger: string
   }
-  inputNumber: {
+  input: {
+    clear: string
+  }
+  numberInput: {
     decrement: string
     increment: string
     roledescription: string
   }
-  inputRating: {
+  rating: {
     rate: string
+    rated: string
   }
-  inputTime: {
-    dayPeriod: string
-    hour: string
-    minute: string
-    second: string
-    timeZoneName: string
+  resizable: {
+    resize: string
+  }
+  menu: {
+    pending: string
+  }
+  navigationMenu: {
+    more: string
   }
   listbox: {
-    filterPlaceholder: string
     noData: string
-    noMatch: string
   }
-  modal: {
+  localeSelect: {
+    label: string
+  }
+  dialog: {
     close: string
+    pending: string
   }
   pagination: {
     first: string
@@ -174,13 +232,18 @@ export type Messages = {
     page: string
     prev: string
   }
-  pinInput: {
-    input: string
+  passwordInput: {
+    show: string
   }
   pricingTable: {
     caption: string
+    included: string
+    notIncluded: string
   }
   prose: {
+    card: {
+      link: string
+    }
     codeCollapse: {
       closeText: string
       label: string
@@ -192,6 +255,9 @@ export type Messages = {
       label: string
       name: string
       openText: string
+    }
+    field: {
+      required: string
     }
     pre: {
       copy: string
@@ -208,19 +274,21 @@ export type Messages = {
   }
   sidebar: {
     close: string
+    title: string
     toggle: string
   }
-  selectMenu: {
-    create: string
+  select: {
+    clear: string
     filterPlaceholder: string
+    loading: string
+    more: string
     noData: string
     noMatch: string
+    results: string
+    selectAll: string
   }
   skeleton: {
     label: string
-  }
-  slideover: {
-    close: string
   }
   slider: {
     max: string
@@ -239,8 +307,20 @@ export type Messages = {
     close: string
   }
   toaster: {
-    label: string
     viewport: string
+  }
+  tree: {
+    collapsed: string
+    expanded: string
+    loadFailed: string
+    loading: string
+    pending: string
+  }
+  triggerMenu: {
+    loading: string
+    noMatch: string
+    pending: string
+    results: string
   }
 }
 

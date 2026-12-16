@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Lukk'
     },
+    alertDialog: {
+      cancel: 'Avbryt',
+      confirm: 'Fortsett',
+      pending: 'Laster inn'
+    },
     authForm: {
-      hidePassword: 'Skjul passord',
-      showPassword: 'Vis passord',
       submit: 'Fortsett'
+    },
+    autocomplete: {
+      clear: 'Tøm',
+      loading: 'Laster inn',
+      noData: 'Ingen data',
+      noMatch: 'Ingen samsvarende data',
+      results: '{count} resultater',
+      trigger: 'Vis alternativer'
     },
     banner: {
       close: 'Lukk'
     },
+    blogPost: {
+      link: 'Lenke til innlegg'
+    },
     breadcrumb: {
       label: 'brødsmulesti'
     },
+    button: {
+      pending: 'Laster inn'
+    },
     calendar: {
-      label: 'Hendelsesdato',
       monthPicker: 'Månedsvelger',
       nextMonth: 'Neste måned',
       nextYear: 'Neste år',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusell',
       slide: 'lysbilde',
       slideLabel: '{slide} av {total}'
+    },
+    changelogVersion: {
+      link: 'Lenke til versjon'
+    },
+    chart: {
+      label: 'Diagram'
     },
     chatAttachment: {
       uploading: 'Laster opp',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Tenkte',
       thoughtFor: 'Tenkte i {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Velg alle'
+    },
     colorMode: {
       dark: 'Mørk',
+      label: 'Fargemodus',
       light: 'Lys',
       switchToDark: 'Bytt til mørk modus',
       switchToLight: 'Bytt til lys modus',
       system: 'System'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blå',
+      brightness: 'Lysstyrke',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma og lyshet',
+      green: 'Grønn',
+      hue: 'Fargetone',
+      lightness: 'Lyshet',
+      red: 'Rød',
+      redGreen: 'Rød og grønn',
+      saturation: 'Metning',
+      saturationBrightness: 'Metning og lysstyrke',
+      saturationLightness: 'Metning og lyshet'
+    },
+    command: {
       back: 'Tilbake',
       close: 'Lukk',
       filterPlaceholder: 'Skriv inn en kommando eller søk…',
+      loading: 'Laster inn',
       noData: 'Ingen data',
       noMatch: 'Ingen samsvarende data',
-      results: 'Resultater'
+      pending: 'Laster inn',
+      results: '{count} resultater'
     },
     contentSearch: {
       links: 'Lenker',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Søk…'
     },
-    contentToc: {
-      title: 'På denne siden'
+    pageCard: {
+      link: 'Lenke til kort'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Søk…',
-      noMatch: 'Ingen samsvarende data'
+    pageFeature: {
+      link: 'Lenke til funksjon'
+    },
+    pageToc: {
+      title: 'På denne siden'
     },
     dashboardSearch: {
       theme: 'Tema'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Åpne sidepanel'
     },
     drawer: {
-      close: 'Lukk'
+      close: 'Lukk',
+      pending: 'Laster inn',
+      resize: 'Endre størrelse'
+    },
+    editorDragHandle: {
+      label: 'Dra for å flytte'
     },
     editorEmojiMenu: {
       label: 'Emojier'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tilbake til forsiden'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Fjern {filename}'
     },
     header: {
       close: 'Lukk meny',
       open: 'Åpne meny'
     },
-    inputDate: {
-      day: 'dag',
-      dayPeriod: 'AM/PM',
-      empty: 'Tom',
-      era: 'tidsalder',
-      hour: 'time',
-      minute: 'minutt',
-      month: 'måned',
-      second: 'sekund',
-      timeZoneName: 'tidssone',
-      year: 'år'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Tøm',
       create: 'Opprett "{label}"',
+      filterPlaceholder: 'Søk…',
+      loading: 'Laster inn',
       noData: 'Ingen data',
       noMatch: 'Ingen samsvarende data',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} resultater',
+      selectAll: 'Velg alle',
       trigger: 'Vis alternativer'
     },
-    inputNumber: {
+    input: {
+      clear: 'Tøm'
+    },
+    numberInput: {
       decrement: 'Reduser',
       increment: 'Øk',
       roledescription: 'tallfelt'
     },
-    inputRating: {
-      rate: 'Gi {value} av {length}'
+    rating: {
+      rate: 'Gi {value} av {length}',
+      rated: 'Vurdert {value} av {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'time',
-      minute: 'minutt',
-      second: 'sekund',
-      timeZoneName: 'tidssone'
+    resizable: {
+      resize: 'Endre størrelse'
+    },
+    menu: {
+      pending: 'Laster inn'
+    },
+    navigationMenu: {
+      more: 'Flere sider under {label}'
     },
     listbox: {
-      filterPlaceholder: 'Søk…',
-      noData: 'Ingen data',
-      noMatch: 'Ingen samsvarende data'
+      noData: 'Ingen data'
     },
-    modal: {
-      close: 'Lukk'
+    localeSelect: {
+      label: 'Språk'
+    },
+    dialog: {
+      close: 'Lukk',
+      pending: 'Laster inn'
     },
     pagination: {
       first: 'Første side',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Side {page}',
       prev: 'Forrige side'
     },
-    pinInput: {
-      input: 'PIN-kode, tegn {index} av {length}'
+    passwordInput: {
+      show: 'Vis passord'
     },
     pricingTable: {
-      caption: 'Sammenligning av prisplaner'
+      caption: 'Sammenligning av prisplaner',
+      included: 'Inkludert',
+      notIncluded: 'Ikke inkludert'
     },
     prose: {
+      card: {
+        link: 'Lenke til kort'
+      },
       codeCollapse: {
         closeText: 'Skjul',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'egenskaper',
         openText: 'Vis'
       },
+      field: {
+        required: 'påkrevd'
+      },
       pre: {
         copy: 'Kopier kode til utklippstavle'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Lukk',
+      title: 'Navigasjon',
       toggle: 'Veksle'
     },
-    selectMenu: {
-      create: 'Opprett "{label}"',
+    select: {
+      clear: 'Tøm',
       filterPlaceholder: 'Søk…',
+      loading: 'Laster inn',
+      more: '{count} more',
       noData: 'Ingen data',
-      noMatch: 'Ingen samsvarende data'
+      noMatch: 'Ingen samsvarende data',
+      results: '{count} resultater',
+      selectAll: 'Velg alle'
     },
     skeleton: {
       label: 'laster inn'
-    },
-    slideover: {
-      close: 'Lukk'
     },
     slider: {
       max: 'Maksimum',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Lukk'
     },
     toaster: {
-      label: 'Varsel',
       viewport: 'Varsler ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Laster inn',
+      pending: 'Laster inn'
+    },
+    triggerMenu: {
+      loading: 'Laster inn',
+      noMatch: 'Ingen samsvarende data',
+      pending: 'Laster inn',
+      results: '{count} resultater'
     }
   }
 })

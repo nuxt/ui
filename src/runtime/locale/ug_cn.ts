@@ -9,19 +9,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'تاقاش'
     },
+    alertDialog: {
+      cancel: 'بىكار قىلىش',
+      confirm: 'دەۋام قىلىش',
+      pending: 'يۈكلىنىۋاتىدۇ'
+    },
     authForm: {
-      hidePassword: 'پارولنى يوشۇرۇش',
-      showPassword: 'پارولنى كۆرسىتىش',
       submit: 'دەۋام قىلىش'
+    },
+    autocomplete: {
+      clear: 'تازىلاش',
+      loading: 'يۈكلىنىۋاتىدۇ',
+      noData: 'سانلىق مەلۇمات يوق',
+      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
+      results: '{count} نەتىجە',
+      trigger: 'تاللانمىلارنى كۆرسىتىش'
     },
     banner: {
       close: 'تاقاش'
     },
+    blogPost: {
+      link: 'يازما ئۇلانمىسى'
+    },
     breadcrumb: {
       label: 'يېتەكلەش يولى'
     },
+    button: {
+      pending: 'يۈكلىنىۋاتىدۇ'
+    },
     calendar: {
-      label: 'پائالىيەت چېسلاسى',
       monthPicker: 'ئاي تاللىغۇچ',
       nextMonth: 'كېلەر ئاي',
       nextYear: 'كېلەر يىل',
@@ -36,6 +52,12 @@ export default defineLocale<Messages>({
       roledescription: 'ئايلانما كۆرسەتكۈچ',
       slide: 'سلايد',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'نەشر ئۇلانمىسى'
+    },
+    chart: {
+      label: 'دىئاگرامما'
     },
     chatAttachment: {
       uploading: 'يۈكلەۋاتىدۇ',
@@ -61,20 +83,41 @@ export default defineLocale<Messages>({
       thought: 'ئويلاندى',
       thoughtFor: '{duration} ئويلاندى'
     },
+    checkboxGroup: {
+      selectAll: 'ھەممىنى تاللاش'
+    },
     colorMode: {
       dark: 'قاراڭغۇ',
+      label: 'رەڭ ھالىتى',
       light: 'يورۇق',
       switchToDark: 'قاراڭغۇ ھالەتكە ئالماشتۇرۇش',
       switchToLight: 'يورۇق ھالەتكە ئالماشتۇرۇش',
       system: 'سىستېما'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'ئالفا',
+      blue: 'كۆك',
+      brightness: 'پارلاقلىق',
+      chroma: 'خروما',
+      chromaLightness: 'خروما ۋە يورۇقلۇق',
+      green: 'يېشىل',
+      hue: 'رەڭ تۈسى',
+      lightness: 'يورۇقلۇق',
+      red: 'قىزىل',
+      redGreen: 'قىزىل ۋە يېشىل',
+      saturation: 'تويۇنۇش',
+      saturationBrightness: 'تويۇنۇش ۋە پارلاقلىق',
+      saturationLightness: 'تويۇنۇش ۋە يورۇقلۇق'
+    },
+    command: {
       back: 'قايتىش',
       close: 'تاقاش',
       filterPlaceholder: 'بۇيرۇق كىرگۈزۈڭ ياكى ئىزدەڭ…',
+      loading: 'يۈكلىنىۋاتىدۇ',
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
-      results: 'نەتىجىلەر'
+      pending: 'يۈكلىنىۋاتىدۇ',
+      results: '{count} نەتىجە'
     },
     contentSearch: {
       links: 'ئۇلانمىلار',
@@ -84,12 +127,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'ئىزدەش…'
     },
-    contentToc: {
-      title: 'مەزمۇن'
+    pageCard: {
+      link: 'كارتا ئۇلانمىسى'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ئىزدەش…',
-      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
+    pageFeature: {
+      link: 'ئىقتىدار ئۇلانمىسى'
+    },
+    pageToc: {
+      title: 'مەزمۇن'
     },
     dashboardSearch: {
       theme: 'تېما'
@@ -106,7 +151,12 @@ export default defineLocale<Messages>({
       open: 'ئېچىش'
     },
     drawer: {
-      close: 'تاقاش'
+      close: 'تاقاش',
+      pending: 'يۈكلىنىۋاتىدۇ',
+      resize: 'چوڭلۇقىنى ئۆزگەرتىش'
+    },
+    editorDragHandle: {
+      label: 'يۆتكەش ئۈچۈن سۆرەڭ'
     },
     editorEmojiMenu: {
       label: 'ئىموجىلار'
@@ -120,53 +170,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'باش بەتكە قايتىش'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} نى ئۆچۈرۈش'
     },
     header: {
       close: 'تاقاش',
       open: 'ئېچىش'
     },
-    inputDate: {
-      day: 'كۈن',
-      dayPeriod: 'AM/PM',
-      empty: 'بوش',
-      era: 'دەۋر',
-      hour: 'سائەت',
-      minute: 'مىنۇت',
-      month: 'ئاي',
-      second: 'سېكۇنت',
-      timeZoneName: 'ۋاقىت رايونى',
-      year: 'يىل'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'تازىلاش',
       create: '"{label}" نى قۇرۇش',
+      filterPlaceholder: 'ئىزدەش…',
+      loading: 'يۈكلىنىۋاتىدۇ',
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} نەتىجە',
+      selectAll: 'ھەممىنى تاللاش',
       trigger: 'تاللانمىلارنى كۆرسىتىش'
     },
-    inputNumber: {
+    input: {
+      clear: 'تازىلاش'
+    },
+    numberInput: {
       decrement: 'ئازايتىش',
       increment: 'كۆپەيتىش',
       roledescription: 'سان بۆلىكى'
     },
-    inputRating: {
-      rate: '{value} نومۇر بېرىش، جەمئىي {length}'
+    rating: {
+      rate: '{value} نومۇر بېرىش، جەمئىي {length}',
+      rated: '{value} نومۇر بېرىلگەن، جەمئىي {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'سائەت',
-      minute: 'مىنۇت',
-      second: 'سېكۇنت',
-      timeZoneName: 'ۋاقىت رايونى'
+    resizable: {
+      resize: 'چوڭلۇقىنى ئۆزگەرتىش'
+    },
+    menu: {
+      pending: 'يۈكلىنىۋاتىدۇ'
+    },
+    navigationMenu: {
+      more: '{label} نىڭ تېخىمۇ كۆپ بەتلىرى'
     },
     listbox: {
-      filterPlaceholder: 'ئىزدەش…',
-      noData: 'سانلىق مەلۇمات يوق',
-      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
+      noData: 'سانلىق مەلۇمات يوق'
     },
-    modal: {
-      close: 'تاقاش'
+    localeSelect: {
+      label: 'تىل'
+    },
+    dialog: {
+      close: 'تاقاش',
+      pending: 'يۈكلىنىۋاتىدۇ'
     },
     pagination: {
       first: 'بىرىنچى بەت',
@@ -176,13 +234,18 @@ export default defineLocale<Messages>({
       page: '{page}-بەت',
       prev: 'ئالدىنقى بەت'
     },
-    pinInput: {
-      input: 'PIN كودى، {index}-ھەرپ، جەمئىي {length}'
+    passwordInput: {
+      show: 'پارولنى كۆرسىتىش'
     },
     pricingTable: {
-      caption: 'باھا جەدۋىلى'
+      caption: 'باھا جەدۋىلى',
+      included: 'ئۆز ئىچىگە ئالىدۇ',
+      notIncluded: 'ئۆز ئىچىگە ئالمايدۇ'
     },
     prose: {
+      card: {
+        link: 'كارتا ئۇلانمىسى'
+      },
       codeCollapse: {
         closeText: 'تارايتىش',
         label: '{name} {text}',
@@ -195,6 +258,9 @@ export default defineLocale<Messages>({
         name: 'خاسلىقلارنى',
         openText: 'كۆرسىتىش'
       },
+      field: {
+        required: 'زۆرۈر'
+      },
       pre: {
         copy: 'كۆچۈرۈش'
       },
@@ -205,19 +271,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'تاقاش',
+      title: 'يول باشلاش',
       toggle: 'ئالماشتۇرۇش'
     },
-    selectMenu: {
-      create: '"{label}" نى قۇرۇش',
+    select: {
+      clear: 'تازىلاش',
       filterPlaceholder: 'ئىزدەش…',
+      loading: 'يۈكلىنىۋاتىدۇ',
+      more: '{count} more',
       noData: 'سانلىق مەلۇمات يوق',
-      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
+      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
+      results: '{count} نەتىجە',
+      selectAll: 'ھەممىنى تاللاش'
     },
     skeleton: {
       label: 'يۈكلىنىۋاتىدۇ'
-    },
-    slideover: {
-      close: 'تاقاش'
     },
     slider: {
       max: 'ئەڭ چوڭ',
@@ -236,8 +304,20 @@ export default defineLocale<Messages>({
       close: 'تاقاش'
     },
     toaster: {
-      label: 'ئۇقتۇرۇش',
       viewport: 'ئۇقتۇرۇشلار ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'يۈكلىنىۋاتىدۇ',
+      pending: 'يۈكلىنىۋاتىدۇ'
+    },
+    triggerMenu: {
+      loading: 'يۈكلىنىۋاتىدۇ',
+      noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
+      pending: 'يۈكلىنىۋاتىدۇ',
+      results: '{count} نەتىجە'
     }
   }
 })

@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`User parts > renders the DOM the app arranges 1`] = `
+"<div data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="Benjamin" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">B</span><span class="sr-only">Benjamin</span></span>
+  <!--v-if--></span>
+  <div data-slot="user-wrapper">
+    <p data-slot="user-name" class="font-medium text-strong text-sm">Benjamin</p>
+    <p data-slot="user-description" class="text-muted text-xs">Maintainer</p>
+  </div>
+</div>"
+`;

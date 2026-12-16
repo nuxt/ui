@@ -1,0 +1,154 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Resizable > renders with as correctly 1`] = `
+"<section class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</section>"
+`;
+
+exports[`Resizable > renders with as object correctly 1`] = `
+"<section class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <aside class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</aside>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <aside class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</aside>
+  <!--v-if-->
+</section>"
+`;
+
+exports[`Resizable > renders with autoSaveId correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with class correctly 1`] = `
+"<div class="size-full overflow-hidden h-96" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with defaultLayout correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" data-slot="resizable-panel" id="v-0-0-1" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" data-slot="resizable-panel" id="v-0-0-3" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with disabled correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" data-disabled="" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-disabled="true" aria-orientation="vertical" data-orientation="horizontal" data-disabled="" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with handle correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize sidebar" data-slot="resizable-handle" role="separator" aria-disabled="true" aria-orientation="vertical" data-orientation="horizontal" data-disabled="" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with id correctly 1`] = `
+"<div class="size-full overflow-hidden" id="layout" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with index fallback slots correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" data-slot="resizable-panel" id="v-0-0-1" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">First</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" data-slot="resizable-panel" id="v-0-0-3" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Second</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with item class and ui correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden p-4 bg-elevated" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div aria-label="Resize" class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px bg-primary" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with items correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with layout correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with orientation vertical correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="vertical" style="display: flex; flex-direction: column;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="vertical" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none h-2 before:my-auto before:h-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="horizontal" data-orientation="vertical" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="vertical" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with resize-handle slot correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;">Handle</div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with sizes in pixels correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" data-slot="resizable-panel" id="v-0-0-1" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 200px);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" data-slot="resizable-panel" id="v-0-0-3" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with step correctly 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Resizable > renders with ui correctly 1`] = `
+"<div class="size-full overflow-hidden gap-2" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden p-2" id="sidebar" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Sidebar</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none w-2 before:mx-auto before:w-px bg-primary" aria-label="Resize" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden p-2" id="main" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Main</div>
+  <!--v-if-->
+</div>"
+`;

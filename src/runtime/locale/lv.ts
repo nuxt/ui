@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Aizvērt'
     },
+    alertDialog: {
+      cancel: 'Atcelt',
+      confirm: 'Turpināt',
+      pending: 'Ielādē'
+    },
     authForm: {
-      hidePassword: 'Paslēpt paroli',
-      showPassword: 'Rādīt paroli',
       submit: 'Turpināt'
+    },
+    autocomplete: {
+      clear: 'Notīrīt',
+      loading: 'Ielādē',
+      noData: 'Nav datu',
+      noMatch: 'Nav atbilstošu datu',
+      results: 'Rezultāti: {count}',
+      trigger: 'Rādīt opcijas'
     },
     banner: {
       close: 'Aizvērt'
     },
+    blogPost: {
+      link: 'Ieraksta saite'
+    },
     breadcrumb: {
       label: 'navigācijas ceļš'
     },
+    button: {
+      pending: 'Ielādē'
+    },
     calendar: {
-      label: 'Notikuma datums',
       monthPicker: 'Mēneša atlasītājs',
       nextMonth: 'Nākamais mēnesis',
       nextYear: 'Nākamais gads',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karuselis',
       slide: 'slaids',
       slideLabel: '{slide} no {total}'
+    },
+    changelogVersion: {
+      link: 'Versijas saite'
+    },
+    chart: {
+      label: 'Diagramma'
     },
     chatAttachment: {
       uploading: 'Augšupielādē',
@@ -55,20 +77,41 @@ export default defineLocale<Messages>({
       reload: 'Mēģināt vēlreiz',
       stop: 'Apturēt ģenerēšanu'
     },
+    checkboxGroup: {
+      selectAll: 'Atlasīt visu'
+    },
     colorMode: {
       dark: 'Tumšs',
+      label: 'Krāsu režīms',
       light: 'Gaišs',
       switchToDark: 'Pārslēgt uz tumšo režīmu',
       switchToLight: 'Pārslēgt uz gaišo režīmu',
       system: 'Sistēmas'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Zils',
+      brightness: 'Spilgtums',
+      chroma: 'Hroma',
+      chromaLightness: 'Hroma un gaišums',
+      green: 'Zaļš',
+      hue: 'Nokrāsa',
+      lightness: 'Gaišums',
+      red: 'Sarkans',
+      redGreen: 'Sarkans un zaļš',
+      saturation: 'Piesātinājums',
+      saturationBrightness: 'Piesātinājums un spilgtums',
+      saturationLightness: 'Piesātinājums un gaišums'
+    },
+    command: {
       back: 'Atpakaļ',
       close: 'Aizvērt',
       filterPlaceholder: 'Ievadi komandu vai meklē…',
+      loading: 'Ielādē',
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
-      results: 'Rezultāti'
+      pending: 'Ielādē',
+      results: 'Rezultāti: {count}'
     },
     contentSearch: {
       links: 'Saites',
@@ -78,12 +121,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Meklēt…'
     },
-    contentToc: {
-      title: 'Šajā lapā'
+    pageCard: {
+      link: 'Kartītes saite'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Meklēt…',
-      noMatch: 'Nav atbilstošu datu'
+    pageFeature: {
+      link: 'Funkcijas saite'
+    },
+    pageToc: {
+      title: 'Šajā lapā'
     },
     dashboardSearch: {
       theme: 'Tēma'
@@ -100,7 +145,12 @@ export default defineLocale<Messages>({
       open: 'Atvērt sānjoslu'
     },
     drawer: {
-      close: 'Aizvērt'
+      close: 'Aizvērt',
+      pending: 'Ielādē',
+      resize: 'Mainīt izmēru'
+    },
+    editorDragHandle: {
+      label: 'Velciet, lai pārvietotu'
     },
     editorEmojiMenu: {
       label: 'Emocijzīmes'
@@ -114,53 +164,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Atpakaļ uz sākumlapu'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Noņemt {filename}'
     },
     header: {
       close: 'Aizvērt izvēlni',
       open: 'Atvērt izvēlni'
     },
-    inputDate: {
-      day: 'diena',
-      dayPeriod: 'AM/PM',
-      empty: 'Tukšs',
-      era: 'ēra',
-      hour: 'stunda',
-      minute: 'minūte',
-      month: 'mēnesis',
-      second: 'sekunde',
-      timeZoneName: 'laika josla',
-      year: 'gads'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Notīrīt',
       create: 'Izveidot "{label}"',
+      filterPlaceholder: 'Meklēt…',
+      loading: 'Ielādē',
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: 'Rezultāti: {count}',
+      selectAll: 'Atlasīt visu',
       trigger: 'Rādīt opcijas'
     },
-    inputNumber: {
+    input: {
+      clear: 'Notīrīt'
+    },
+    numberInput: {
       decrement: 'Samazināt',
       increment: 'Palielināt',
       roledescription: 'skaitļu lauks'
     },
-    inputRating: {
-      rate: 'Novērtēt ar {value} no {length}'
+    rating: {
+      rate: 'Novērtēt ar {value} no {length}',
+      rated: 'Novērtēts ar {value} no {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'stunda',
-      minute: 'minūte',
-      second: 'sekunde',
-      timeZoneName: 'laika josla'
+    resizable: {
+      resize: 'Mainīt izmēru'
+    },
+    menu: {
+      pending: 'Ielādē'
+    },
+    navigationMenu: {
+      more: 'Vairāk lapu: {label}'
     },
     listbox: {
-      filterPlaceholder: 'Meklēt…',
-      noData: 'Nav datu',
-      noMatch: 'Nav atbilstošu datu'
+      noData: 'Nav datu'
     },
-    modal: {
-      close: 'Aizvērt'
+    localeSelect: {
+      label: 'Valoda'
+    },
+    dialog: {
+      close: 'Aizvērt',
+      pending: 'Ielādē'
     },
     pagination: {
       first: 'Pirmā lapa',
@@ -170,13 +228,18 @@ export default defineLocale<Messages>({
       page: 'Lapa {page}',
       prev: 'Iepriekšējā lapa'
     },
-    pinInput: {
-      input: 'PIN kods, rakstzīme {index} no {length}'
+    passwordInput: {
+      show: 'Rādīt paroli'
     },
     pricingTable: {
-      caption: 'Cenu plānu salīdzinājums'
+      caption: 'Cenu plānu salīdzinājums',
+      included: 'Iekļauts',
+      notIncluded: 'Nav iekļauts'
     },
     prose: {
+      card: {
+        link: 'Kartītes saite'
+      },
       codeCollapse: {
         closeText: 'Sakļaut',
         label: '{text} {name}',
@@ -188,6 +251,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'īpašības',
         openText: 'Rādīt'
+      },
+      field: {
+        required: 'obligāts'
       },
       pre: {
         copy: 'Kopēt kodu'
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Aizvērt',
+      title: 'Navigācija',
       toggle: 'Pārslēgt'
     },
-    selectMenu: {
-      create: 'Izveidot "{label}"',
+    select: {
+      clear: 'Notīrīt',
       filterPlaceholder: 'Meklēt…',
+      loading: 'Ielādē',
+      more: '{count} more',
       noData: 'Nav datu',
-      noMatch: 'Nav atbilstošu datu'
+      noMatch: 'Nav atbilstošu datu',
+      results: 'Rezultāti: {count}',
+      selectAll: 'Atlasīt visu'
     },
     skeleton: {
       label: 'ielādē'
-    },
-    slideover: {
-      close: 'Aizvērt'
     },
     slider: {
       max: 'Maksimums',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Aizvērt'
     },
     toaster: {
-      label: 'Paziņojums',
       viewport: 'Paziņojumi ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Ielādē',
+      pending: 'Ielādē'
+    },
+    triggerMenu: {
+      loading: 'Ielādē',
+      noMatch: 'Nav atbilstošu datu',
+      pending: 'Ielādē',
+      results: 'Rezultāti: {count}'
     }
   }
 })

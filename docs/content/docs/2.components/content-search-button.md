@@ -51,7 +51,7 @@ props:
 
 ### Kbds
 
-Use the `kbds` prop to display keyboard keys in the button. Defaults to `['meta', 'K']`{lang="ts-type"} to match the default shortcut of the [ContentSearch](/docs/components/content-search#shortcut) component.
+Use the `kbds` prop to display keyboard keys in the button. Defaults to `['mod', 'K']`{lang="ts-type"} to match the default shortcut of the [ContentSearch](/docs/components/content-search#shortcut) component.
 
 ::component-code{prefix="content"}
 ---

@@ -28,7 +28,6 @@ describe('Breadcrumb', () => {
   renderEach(Breadcrumb<typeof items[number]>, [
     // Props
     ['with items', { props }],
-    ['with labelKey', { props: { ...props, labelKey: 'icon' } }],
     ['with separatorIcon', { props: { ...props, separatorIcon: 'i-lucide-minus' } }],
     ['with color neutral', { props: { ...props, color: 'neutral' } }],
     ['with as', { props: { ...props, as: 'div' } }],

@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Card parts > renders the DOM the app arranges 1`] = `
+"<div data-slot="card" class="rounded-lg overflow-hidden bg-default ring ring-default divide-y divide-default">
+  <div data-slot="card-header" class="px-(--ui-gutter) py-4">
+    <div data-slot="card-title" class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div>
+    <div data-slot="card-description" class="mt-1 text-muted text-sm">Description</div><button>Edit</button>
+  </div>
+  <div data-slot="card-body" class="p-(--ui-gutter)">Body</div>
+  <div data-slot="card-footer" class="px-(--ui-gutter) py-4">Footer</div>
+</div>"
+`;

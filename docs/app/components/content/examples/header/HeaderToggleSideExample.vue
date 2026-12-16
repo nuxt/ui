@@ -37,7 +37,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
     <template #end>
       <UColorModeButton />
 
-      <UTooltip text="Open on GitHub" :kbds="['meta', 'G']">
+      <UTooltip text="Open on GitHub" :kbds="['mod', 'G']">
         <UButton
           color="neutral"
           variant="ghost"

@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Tutup'
     },
+    alertDialog: {
+      cancel: 'Batal',
+      confirm: 'Lanjutkan',
+      pending: 'Memuat'
+    },
     authForm: {
-      hidePassword: 'Sembunyikan kata sandi',
-      showPassword: 'Tampilkan kata sandi',
       submit: 'Lanjutkan'
+    },
+    autocomplete: {
+      clear: 'Hapus',
+      loading: 'Memuat',
+      noData: 'Tidak ada data',
+      noMatch: 'Tidak ada data yang cocok',
+      results: '{count} hasil',
+      trigger: 'Tampilkan opsi'
     },
     banner: {
       close: 'Tutup'
     },
+    blogPost: {
+      link: 'Tautan postingan'
+    },
     breadcrumb: {
       label: 'jejak navigasi'
     },
+    button: {
+      pending: 'Memuat'
+    },
     calendar: {
-      label: 'Tanggal acara',
       monthPicker: 'Pemilih bulan',
       nextMonth: 'Bulan berikutnya',
       nextYear: 'Tahun berikutnya',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'korsel',
       slide: 'slide',
       slideLabel: '{slide} dari {total}'
+    },
+    changelogVersion: {
+      link: 'Tautan versi'
+    },
+    chart: {
+      label: 'Grafik'
     },
     chatAttachment: {
       uploading: 'Mengunggah',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Telah berpikir',
       thoughtFor: 'Berpikir selama {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Pilih semua'
+    },
     colorMode: {
       dark: 'Gelap',
+      label: 'Mode warna',
       light: 'Terang',
       switchToDark: 'Beralih ke mode gelap',
       switchToLight: 'Beralih ke mode terang',
       system: 'Sistem'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Biru',
+      brightness: 'Kecerahan',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma dan kecerahan',
+      green: 'Hijau',
+      hue: 'Rona',
+      lightness: 'Terang',
+      red: 'Merah',
+      redGreen: 'Merah dan hijau',
+      saturation: 'Saturasi',
+      saturationBrightness: 'Saturasi dan kecerahan',
+      saturationLightness: 'Saturasi dan terang'
+    },
+    command: {
       back: 'Kembali',
       close: 'Tutup',
       filterPlaceholder: 'Ketik perintah atau cari…',
+      loading: 'Memuat',
       noData: 'Tidak ada data',
       noMatch: 'Tidak ada data yang cocok',
-      results: 'Hasil'
+      pending: 'Memuat',
+      results: '{count} hasil'
     },
     contentSearch: {
       links: 'Tautan',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Cari…'
     },
-    contentToc: {
-      title: 'Pada halaman ini'
+    pageCard: {
+      link: 'Tautan kartu'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Cari…',
-      noMatch: 'Tidak ada data yang cocok'
+    pageFeature: {
+      link: 'Tautan fitur'
+    },
+    pageToc: {
+      title: 'Pada halaman ini'
     },
     dashboardSearch: {
       theme: 'Tema'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Buka sidebar'
     },
     drawer: {
-      close: 'Tutup'
+      close: 'Tutup',
+      pending: 'Memuat',
+      resize: 'Ubah ukuran'
+    },
+    editorDragHandle: {
+      label: 'Seret untuk memindahkan'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Kembali ke beranda'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Hapus {filename}'
     },
     header: {
       close: 'Tutup menu',
       open: 'Buka menu'
     },
-    inputDate: {
-      day: 'hari',
-      dayPeriod: 'AM/PM',
-      empty: 'Kosong',
-      era: 'era',
-      hour: 'jam',
-      minute: 'menit',
-      month: 'bulan',
-      second: 'detik',
-      timeZoneName: 'zona waktu',
-      year: 'tahun'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Hapus',
       create: 'Buat "{label}"',
+      filterPlaceholder: 'Cari…',
+      loading: 'Memuat',
       noData: 'Tidak ada data',
       noMatch: 'Tidak ada data yang cocok',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} hasil',
+      selectAll: 'Pilih semua',
       trigger: 'Tampilkan opsi'
     },
-    inputNumber: {
+    input: {
+      clear: 'Hapus'
+    },
+    numberInput: {
       decrement: 'Kurangi',
       increment: 'Tambah',
       roledescription: 'bidang angka'
     },
-    inputRating: {
-      rate: 'Beri nilai {value} dari {length}'
+    rating: {
+      rate: 'Beri nilai {value} dari {length}',
+      rated: 'Dinilai {value} dari {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'jam',
-      minute: 'menit',
-      second: 'detik',
-      timeZoneName: 'zona waktu'
+    resizable: {
+      resize: 'Ubah ukuran'
+    },
+    menu: {
+      pending: 'Memuat'
+    },
+    navigationMenu: {
+      more: 'Halaman {label} lainnya'
     },
     listbox: {
-      filterPlaceholder: 'Cari…',
-      noData: 'Tidak ada data',
-      noMatch: 'Tidak ada data yang cocok'
+      noData: 'Tidak ada data'
     },
-    modal: {
-      close: 'Tutup'
+    localeSelect: {
+      label: 'Bahasa'
+    },
+    dialog: {
+      close: 'Tutup',
+      pending: 'Memuat'
     },
     pagination: {
       first: 'Halaman pertama',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Halaman {page}',
       prev: 'Halaman sebelumnya'
     },
-    pinInput: {
-      input: 'kode PIN, karakter {index} dari {length}'
+    passwordInput: {
+      show: 'Tampilkan kata sandi'
     },
     pricingTable: {
-      caption: 'Perbandingan Harga'
+      caption: 'Perbandingan Harga',
+      included: 'Termasuk',
+      notIncluded: 'Tidak termasuk'
     },
     prose: {
+      card: {
+        link: 'Tautan kartu'
+      },
       codeCollapse: {
         closeText: 'Ciutkan',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'properti',
         openText: 'Tampilkan'
       },
+      field: {
+        required: 'wajib'
+      },
       pre: {
         copy: 'Salin kode ke clipboard'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Tutup',
+      title: 'Navigasi',
       toggle: 'Alihkan'
     },
-    selectMenu: {
-      create: 'Buat "{label}"',
+    select: {
+      clear: 'Hapus',
       filterPlaceholder: 'Cari…',
+      loading: 'Memuat',
+      more: '{count} more',
       noData: 'Tidak ada data',
-      noMatch: 'Tidak ada data yang cocok'
+      noMatch: 'Tidak ada data yang cocok',
+      results: '{count} hasil',
+      selectAll: 'Pilih semua'
     },
     skeleton: {
       label: 'memuat'
-    },
-    slideover: {
-      close: 'Tutup'
     },
     slider: {
       max: 'Maksimum',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Tutup'
     },
     toaster: {
-      label: 'Notifikasi',
       viewport: 'Notifikasi ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Memuat',
+      pending: 'Memuat'
+    },
+    triggerMenu: {
+      loading: 'Memuat',
+      noMatch: 'Tidak ada data yang cocok',
+      pending: 'Memuat',
+      results: '{count} hasil'
     }
   }
 })

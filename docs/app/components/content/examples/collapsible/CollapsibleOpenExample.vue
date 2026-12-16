@@ -16,7 +16,7 @@ defineShortcuts({
       block
     />
 
-    <template #content>
+    <template #panel>
       <Placeholder class="h-48" />
     </template>
   </UCollapsible>

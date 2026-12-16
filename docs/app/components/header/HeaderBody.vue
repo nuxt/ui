@@ -6,6 +6,9 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 const route = useRoute()
 const { mobileLinks } = useHeader()
 const { navigationByCategory } = useNavigation(navigation!)
+
+const sections = computed(() => mapNavigationSections(navigationByCategory.value))
+const openSections = computed(() => sections.value.map((_, index) => String(index)))
 </script>
 
 <template>
@@ -18,6 +21,13 @@ const { navigationByCategory } = useNavigation(navigation!)
       <FrameworkTabs />
     </div>
 
-    <UContentNavigation :navigation="navigationByCategory" highlight :ui="{ linkTrailingBadge: 'font-semibold uppercase' }" />
+    <UNavigationAccordion
+      :items="sections"
+      :default-value="openSections"
+      multiple
+      highlight
+      class="-mx-2.5 -mt-1.5"
+      :ui="{ linkTrailingBadge: 'font-semibold uppercase' }"
+    />
   </template>
 </template>

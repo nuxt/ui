@@ -139,6 +139,25 @@ slots:
 ---
 ::
 
+## Parts
+
+The Badge renders its icons, avatar and label from its props. To arrange the DOM yourself, import its parts from `@nuxt/ui/badge`. Each one comes with the classes of the Badge theme.
+
+::component-example
+---
+collapse: true
+name: 'badge-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Badge`{lang="ts-type"} | A `span`. Takes `color`, `variant`, `size`, `square`, `ui`, `class` and `as`. Like the Badge, it takes its size from a [ButtonGroup](/docs/components/button-group) around it. |
+| `BadgeLabel`{lang="ts-type"} | A `span`. |
+| `BadgeLeadingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `BadgeLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `BadgeTrailingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+
 ## API
 
 ### Props

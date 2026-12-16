@@ -285,6 +285,28 @@ props:
 ---
 ::
 
+## Parts
+
+The Alert renders its icon, title, description, actions and close button from its props. To arrange the DOM yourself, import its parts from `@nuxt/ui/alert`. Each one comes with the classes of the Alert theme.
+
+::component-example
+---
+collapse: true
+name: 'alert-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Alert`{lang="ts-type"} | A `div`. Takes `color`, `variant`, `orientation`, `title`, `ui`, `class` and `as`. Set `title` when the alert has a title, `UAlert` sets it from its content. |
+| `AlertIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `AlertAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `AlertWrapper`{lang="ts-type"} | A `div` around the title and the description. |
+| `AlertTitle`{lang="ts-type"} | A `div`. |
+| `AlertDescription`{lang="ts-type"} | A `div`. |
+| `AlertActions`{lang="ts-type"} | A `div`. Takes `orientation`. |
+| `AlertClose`{lang="ts-type"} | A [Button](/docs/components/button) with the close icon and label of the Alert. Listen to its `click` to hide the alert. |
+
 ## API
 
 ### Props

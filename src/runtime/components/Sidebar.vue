@@ -1,20 +1,19 @@
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { Component, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/sidebar'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
 import type { IconProps } from './Icon.vue'
-import type { ModalProps } from './Modal.vue'
-import type { SlideoverProps } from './Slideover.vue'
+import type { DialogProps } from './Dialog.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type Sidebar = ComponentConfig<typeof theme, AppConfig, 'sidebar'>
 
 type SidebarState = 'expanded' | 'collapsed'
-type SidebarMode = 'modal' | 'slideover' | 'drawer'
-type SidebarMenu<T> = T extends 'modal' ? ModalProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
+type SidebarMode = 'dialog' | 'drawer'
+type SidebarMenu<T> = T extends 'dialog' ? DialogProps : T extends 'drawer' ? DrawerProps : never
 
 export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   /**
@@ -41,7 +40,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    */
   side?: Sidebar['variants']['side']
   /**
-   * The title displayed in the sidebar header.
+   * The title displayed in the sidebar header. It also names the menu on mobile, which falls back to the `sidebar.title` locale key.
    */
   title?: string
   /**
@@ -79,7 +78,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   breakpoint?: Sidebar['variants']['breakpoint']
   /**
    * The mode of the sidebar menu on mobile.
-   * @defaultValue 'slideover'
+   * @defaultValue 'drawer'
    */
   mode?: T
   /**
@@ -104,12 +103,13 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onMounted, ref, toRef, watch } from 'vue'
-import { Primitive } from 'reka-ui'
+import { computed, onMounted, provide, ref, toRef, watch } from 'vue'
+import { Primitive } from '../utils/primitive'
 import { defu } from 'defu'
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { sidebarInjectionKey } from '../composables/useSidebar'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { tv } from '../utils/tv'
@@ -126,7 +126,7 @@ const _props = withDefaults(defineProps<SidebarProps<T>>(), {
   transition: true,
   rail: false,
   breakpoint: 'lg',
-  mode: 'slideover' as never
+  mode: 'drawer' as never
 })
 const slots = defineSlots<SidebarSlots>()
 
@@ -195,6 +195,15 @@ const overrides = useComponentOverrides((ui: Sidebar['AppConfig']['ui']) => ui.s
 
 const state = computed<SidebarState>(() => open.value ? 'expanded' : 'collapsed')
 
+// What it holds, like a NavigationAccordion, follows the sidebar: icons only while it is collapsed to them
+provide(sidebarInjectionKey, {
+  state,
+  iconOnly: computed(() => !isMobile.value && state.value === 'collapsed' && props.collapsible === 'icon'),
+  setOpen: (value: boolean) => {
+    open.value = value
+  }
+})
+
 // Close button only works when collapsible is not 'none'
 const canClose = computed(() => (props.close && props.collapsible !== 'none') || isMobile.value)
 
@@ -215,24 +224,21 @@ const ui = computed(() => tv(theme, overrides.value)({
   transition: props.transition
 }))
 
-const { slideover: USlideover, modal: UModal, drawer: UDrawer } = lazyOverlays
+const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 
-const Menu = computed(() => ({
-  slideover: USlideover,
-  modal: UModal,
-  drawer: UDrawer
-})[props.mode as SidebarMode])
+const Menu = computed(() => (props.mode === 'dialog' ? UDialog : UDrawer) as Component)
 
+// The menu is a dialog, so it needs a name even when the sidebar has no title
 const menuProps = toRef(() => defu(props.menu, {
-  title: props.title,
+  title: props.title || t('sidebar.title'),
   description: props.description,
   close: props.close,
   closeIcon: props.closeIcon
-}, props.mode === 'modal' ? { } : props.mode === 'slideover' ? { side: props.side, inset: props.variant === 'inset' } : {}) as SidebarMenu<T>)
+}, props.mode === 'dialog' ? { } : { side: props.side, inset: props.variant === 'inset', size: 'sm' }) as SidebarMenu<T>)
 
-const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as ModalProps | undefined)?.unmountOnHide === false, async () => {
+const renderMenu = useLazyOverlay(() => openMobile.value || !!props.menu?.content?.keepMounted, async () => {
   if (isMobile.value) {
-    await loadOverlay(props.mode as SidebarMode)
+    await loadOverlay(props.mode === 'dialog' ? 'dialog' : 'drawer')
   }
 })
 </script>

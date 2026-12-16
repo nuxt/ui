@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Close'
     },
+    alertDialog: {
+      cancel: 'Cancel',
+      confirm: 'Continue',
+      pending: 'Loading'
+    },
     authForm: {
-      hidePassword: 'Hide password',
-      showPassword: 'Show password',
       submit: 'Continue'
+    },
+    autocomplete: {
+      clear: 'Clear',
+      loading: 'Loading',
+      noData: 'No data',
+      noMatch: 'No matching data',
+      results: '{count} results',
+      trigger: 'Show options'
     },
     banner: {
       close: 'Close'
     },
+    blogPost: {
+      link: 'Post link'
+    },
     breadcrumb: {
       label: 'breadcrumb'
     },
+    button: {
+      pending: 'Loading'
+    },
     calendar: {
-      label: 'Event date',
       monthPicker: 'Month picker',
       nextMonth: 'Next month',
       nextYear: 'Next year',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'carousel',
       slide: 'slide',
       slideLabel: '{slide} of {total}'
+    },
+    changelogVersion: {
+      link: 'Version link'
+    },
+    chart: {
+      label: 'Chart'
     },
     chatAttachment: {
       uploading: 'Uploading',
@@ -55,20 +77,41 @@ export default defineLocale<Messages>({
       reload: 'Retry',
       stop: 'Stop generating'
     },
+    checkboxGroup: {
+      selectAll: 'Select all'
+    },
     colorMode: {
       dark: 'Dark',
+      label: 'Color mode',
       light: 'Light',
       switchToDark: 'Switch to dark mode',
       switchToLight: 'Switch to light mode',
       system: 'System'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alpha',
+      blue: 'Blue',
+      brightness: 'Brightness',
+      chroma: 'Chroma',
+      chromaLightness: 'Chroma and lightness',
+      green: 'Green',
+      hue: 'Hue',
+      lightness: 'Lightness',
+      red: 'Red',
+      redGreen: 'Red and green',
+      saturation: 'Saturation',
+      saturationBrightness: 'Saturation and brightness',
+      saturationLightness: 'Saturation and lightness'
+    },
+    command: {
       back: 'Back',
       close: 'Close',
       filterPlaceholder: 'Type a command or search…',
+      loading: 'Loading',
       noData: 'No data',
       noMatch: 'No matching data',
-      results: 'Results'
+      pending: 'Loading',
+      results: '{count} results'
     },
     contentSearch: {
       links: 'Links',
@@ -78,12 +121,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Search…'
     },
-    contentToc: {
-      title: 'On this page'
+    pageCard: {
+      link: 'Card link'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Search…',
-      noMatch: 'No matching data'
+    pageFeature: {
+      link: 'Feature link'
+    },
+    pageToc: {
+      title: 'On this page'
     },
     dashboardSearch: {
       theme: 'Theme'
@@ -100,7 +145,12 @@ export default defineLocale<Messages>({
       open: 'Open sidebar'
     },
     drawer: {
-      close: 'Close'
+      close: 'Close',
+      pending: 'Loading',
+      resize: 'Resize'
+    },
+    editorDragHandle: {
+      label: 'Drag to move'
     },
     editorEmojiMenu: {
       label: 'Emojis'
@@ -114,53 +164,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Back to home'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Remove {filename}'
     },
     header: {
       close: 'Close menu',
       open: 'Open menu'
     },
-    inputDate: {
-      day: 'day',
-      dayPeriod: 'AM/PM',
-      empty: 'Empty',
-      era: 'era',
-      hour: 'hour',
-      minute: 'minute',
-      month: 'month',
-      second: 'second',
-      timeZoneName: 'timezone',
-      year: 'year'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Clear',
       create: 'Create "{label}"',
+      filterPlaceholder: 'Search…',
+      loading: 'Loading',
       noData: 'No data',
       noMatch: 'No matching data',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} results',
+      selectAll: 'Select all',
       trigger: 'Show options'
     },
-    inputNumber: {
+    input: {
+      clear: 'Clear'
+    },
+    numberInput: {
       decrement: 'Decrement',
       increment: 'Increment',
       roledescription: 'number field'
     },
-    inputRating: {
-      rate: 'Rate {value} out of {length}'
+    rating: {
+      rate: 'Rate {value} out of {length}',
+      rated: 'Rated {value} out of {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'hour',
-      minute: 'minute',
-      second: 'second',
-      timeZoneName: 'timezone'
+    resizable: {
+      resize: 'Resize'
+    },
+    menu: {
+      pending: 'Loading'
+    },
+    navigationMenu: {
+      more: 'More {label} pages'
     },
     listbox: {
-      filterPlaceholder: 'Search…',
-      noData: 'No data',
-      noMatch: 'No matching data'
+      noData: 'No data'
     },
-    modal: {
-      close: 'Close'
+    localeSelect: {
+      label: 'Language'
+    },
+    dialog: {
+      close: 'Close',
+      pending: 'Loading'
     },
     pagination: {
       first: 'First page',
@@ -170,13 +228,18 @@ export default defineLocale<Messages>({
       page: 'Page {page}',
       prev: 'Previous page'
     },
-    pinInput: {
-      input: 'pin input {index} of {length}'
+    passwordInput: {
+      show: 'Show password'
     },
     pricingTable: {
-      caption: 'Pricing plan comparison'
+      caption: 'Pricing plan comparison',
+      included: 'Included',
+      notIncluded: 'Not included'
     },
     prose: {
+      card: {
+        link: 'Card link'
+      },
       codeCollapse: {
         closeText: 'Collapse',
         label: '{text} {name}',
@@ -188,6 +251,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'properties',
         openText: 'Show'
+      },
+      field: {
+        required: 'required'
       },
       pre: {
         copy: 'Copy code to clipboard'
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Close',
+      title: 'Navigation',
       toggle: 'Toggle'
     },
-    selectMenu: {
-      create: 'Create "{label}"',
+    select: {
+      clear: 'Clear',
       filterPlaceholder: 'Search…',
+      loading: 'Loading',
+      more: '{count} more',
       noData: 'No data',
-      noMatch: 'No matching data'
+      noMatch: 'No matching data',
+      results: '{count} results',
+      selectAll: 'Select all'
     },
     skeleton: {
       label: 'loading'
-    },
-    slideover: {
-      close: 'Close'
     },
     slider: {
       max: 'Maximum',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Close'
     },
     toaster: {
-      label: 'Notification',
       viewport: 'Notifications ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Loading',
+      pending: 'Loading'
+    },
+    triggerMenu: {
+      loading: 'Loading',
+      noMatch: 'No matching data',
+      pending: 'Loading',
+      results: '{count} results'
     }
   }
 })

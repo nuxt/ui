@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { upperFirst } from 'scule'
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { AvatarProps, MenuCheckboxItem, MenuItem, MenuSubmenu } from '@nuxt/ui'
 import type { ThemeDoc } from '../../utils/theme/engine/types'
 import { DEFAULT_PRESET_ID } from '../../utils/theme/engine/types'
 import { studioIcons as stockIcons } from '../../utils/theme/icons'
-import { keepPanels, paletteLabel, paletteShade, themeChipStyle, loadFontPreviews, PRESET_ICONS, FONTS } from '../../utils/theme/studio'
+import { keepPanelsOpen, paletteLabel, paletteShade, themeChipStyle, loadFontPreviews, PRESET_ICONS, FONTS } from '../../utils/theme/studio'
 
 /**
  * The header's theme menu: the applied preset up top with the presets a
  * submenu away, then the theme's headline settings (primary, neutral, font,
- * icons, radius) as rows with a submenu each, color mode as an inline
- * segmented control, and the full studio at the bottom. The header drops this on /theme, where the
+ * icons, radius) as rows with a submenu each, the full studio, and color mode
+ * as an inline segmented control at the bottom. The header drops this on /theme, where the
  * studio's own toolbar covers it.
  *
  * Hovering an option previews it on the page, picking it applies it. The menu
@@ -82,7 +82,7 @@ const triggerIcon = computed(() => {
 const swatch = (palette: string) => paletteShade(palette, 500)
 
 /** A theme as a chip avatar: its icon in its primary, on that primary's tint. */
-function chip(id: string | undefined, doc: ThemeDoc): DropdownMenuItem['avatar'] {
+function chip(id: string | undefined, doc: ThemeDoc): AvatarProps {
   return {
     icon: presetIcon(id),
     class: 'bg-(image:--chip-bg-light) dark:bg-(image:--chip-bg-dark)',
@@ -111,19 +111,23 @@ function action(key: string): (() => void) | undefined {
   }
 }
 
+/** What the rows carry for the slots, on top of the menu's own fields. */
+type Row = { preview?: string, dot?: string, current?: string, dirty?: boolean }
+
 /**
  * An option that previews on hover. Its key rides the row's `data-preview`
  * marker, see the focus listener below. Picking it keeps the menu open, so
- * several settings can be changed in a row.
+ * several settings can be changed in a row. Picking the applied one runs
+ * the change again.
  */
-function option(key: string, item: DropdownMenuItem): DropdownMenuItem {
+function option(key: string, item: Omit<MenuCheckboxItem<Row>, 'type' | 'value'>): MenuCheckboxItem<Row> {
   return {
     slot: 'option',
     ...item,
     preview: key,
     type: 'checkbox',
-    onSelect: (event: Event) => {
-      event.preventDefault()
+    value: key,
+    onCheckedChange: () => {
       const apply = action(key)
       if (apply) commit(apply)
     }
@@ -134,7 +138,7 @@ function option(key: string, item: DropdownMenuItem): DropdownMenuItem {
  * The menu's width (ui.content) reaches every submenu too, this hands the
  * submenus their own size back.
  */
-const submenu = { content: { class: 'w-auto max-w-36' } }
+const submenu = 'w-auto max-w-36'
 
 /**
  * A setting row: its value and swatch ride the trailing slot, its options the
@@ -142,12 +146,12 @@ const submenu = { content: { class: 'w-auto max-w-36' } }
  * its width (the menu's label wrapper is flex-1, it would give way first),
  * a long value ("Saturated mauve") is the part that truncates.
  */
-function setting(row: { label: string, icon: string, value: string, dot?: string, dirty?: boolean, children: NonNullable<DropdownMenuItem['children']> }): DropdownMenuItem {
-  return { ...row, ...submenu, slot: 'setting', ui: { itemWrapper: 'flex-none', itemTrailing: 'min-w-0' } }
+function setting(row: { label: string, icon: string, current: string, dot?: string, dirty?: boolean, items: MenuItem<Row>[] }): MenuSubmenu<Row> {
+  return { ...row, type: 'submenu', slot: 'setting', ui: { itemWrapper: 'flex-none', itemTrailing: 'min-w-0', content: submenu } }
 }
 
 /** A font as a menu option, previewing its own face through the `font` slot. */
-function fontOption(name: string): DropdownMenuItem {
+function fontOption(name: string) {
   return option(`font:${name}`, {
     label: name,
     slot: 'font',
@@ -160,107 +164,101 @@ function fontOption(name: string): DropdownMenuItem {
  * the studio's font picker lays it out. A face picked through the picker's
  * search isn't in the shortlist, it sits on top so its check stays visible.
  */
-const fontGroups = computed<DropdownMenuItem[][]>(() => [
-  ...(FONTS.some(entry => entry.name === view.value.font) ? [] : [[fontOption(view.value.font)]]),
-  ...(['Sans', 'Serif', 'Mono'] as const).map(category => [
-    { label: category, type: 'label' as const },
-    ...FONTS.filter(entry => entry.category === category).map(entry => fontOption(entry.name))
-  ])
-])
+const fontGroups = computed<MenuItem<Row>[]>(() => [
+  ...(FONTS.some(entry => entry.name === view.value.font) ? [] : [fontOption(view.value.font)]),
+  ...(['Sans', 'Serif', 'Mono'] as const).map(category => ({
+    type: 'group' as const,
+    label: category,
+    items: FONTS.filter(entry => entry.category === category).map(entry => fontOption(entry.name))
+  }))
+].flatMap((entry, index) => index ? [{ type: 'separator' as const }, entry] : [entry]))
 
-const items = computed<DropdownMenuItem[][]>(() => [[{
-  ...submenu,
+const items = computed<MenuItem<Row>[]>(() => [{
+  type: 'submenu',
   label: view.value.preset?.name ?? 'Custom',
   avatar: chip(view.value.preset?.id, view.value.doc),
   // edits on top of a preset keep its name (it stays the baseline), the name
   // goes primary like a changed value does
-  ui: { itemLabel: `font-semibold ${view.value.preset && view.value.modified ? 'text-primary' : 'text-strong'}` },
+  ui: { itemLabel: `font-semibold ${view.value.preset && view.value.modified ? 'text-primary' : 'text-strong'}`, content: submenu },
   // picking the current preset again reapplies it, dropping the edits on top
-  children: presets.map(entry => option(`preset:${entry.id}`, {
+  items: presets.map(entry => option(`preset:${entry.id}`, {
     label: entry.name,
     checked: entry.id === view.value.preset?.id,
     avatar: chip(entry.id, entry.doc)
   }))
-}], [
-  setting({
-    label: 'Primary',
-    dirty: view.value.primaryDirty,
-    icon: studioIcons.brush,
-    value: upperFirst(paletteLabel(view.value.primary)),
-    // the live var only for a custom ramp, which has no held swatch
-    dot: view.value.primary === 'custom' ? 'var(--ui-primary)' : swatch(view.value.primary),
-    children: primaryColors.map(color => option(`primary:${color}`, {
-      label: upperFirst(paletteLabel(color)),
-      slot: 'color',
-      dot: swatch(color),
-      checked: view.value.primary === color
-    }))
-  }),
-  setting({
-    label: 'Neutral',
-    dirty: view.value.neutralDirty,
-    icon: studioIcons.contrast,
-    value: upperFirst(paletteLabel(view.value.neutral)),
-    dot: swatch(view.value.neutralChip),
-    children: neutralColors.map(color => option(`neutral:${color}`, {
-      label: upperFirst(paletteLabel(color)),
-      slot: 'color',
-      dot: swatch(color),
-      checked: view.value.neutral === color
-    }))
-  }),
-  setting({
-    label: 'Font',
-    dirty: view.value.fontDirty,
-    icon: studioIcons.text,
-    value: view.value.font,
-    children: fontGroups.value
-  }),
-  setting({
-    label: 'Icons',
-    dirty: view.value.iconsDirty,
-    icon: studioIcons.shapes,
-    value: icons.find(pack => pack.value === view.value.icon)?.label ?? view.value.icon,
-    // no preview: a pack swap re-renders every icon on the page
-    children: icons.map(pack => ({
-      label: pack.label,
-      icon: pack.icon,
-      type: 'checkbox' as const,
-      checked: view.value.icon === pack.value,
-      // through commit all the same, a preview still ending must not restore over it
-      onSelect: (event: Event) => {
-        event.preventDefault()
-        commit(() => (icon.value = pack.value))
-      }
-    }))
-  }),
-  setting({
-    label: 'Radius',
-    dirty: view.value.radiusDirty,
-    icon: studioIcons.radius,
-    value: `${view.value.radius}rem`,
-    children: radiuses.map(value => option(`radius:${value}`, {
-      label: `${value}rem`,
-      checked: view.value.radius === value
-    }))
-  })
-], [{
-  // a label, not an item: the segmented control inside takes the clicks
-  type: 'label',
-  slot: 'color-mode',
-  label: upperFirst(mode.value),
-  icon: appConfig.ui.icons[mode.value],
-  // a row, not a group label: item size and weight
-  ui: { label: 'font-normal text-sm text-default' }
-}], [{
+}, {
+  type: 'separator'
+},
+setting({
+  label: 'Primary',
+  dirty: view.value.primaryDirty,
+  icon: studioIcons.brush,
+  current: upperFirst(paletteLabel(view.value.primary)),
+  // the live var only for a custom ramp, which has no held swatch
+  dot: view.value.primary === 'custom' ? 'var(--ui-primary)' : swatch(view.value.primary),
+  items: primaryColors.map(color => option(`primary:${color}`, {
+    label: upperFirst(paletteLabel(color)),
+    slot: 'color',
+    dot: swatch(color),
+    checked: view.value.primary === color
+  }))
+}),
+setting({
+  label: 'Neutral',
+  dirty: view.value.neutralDirty,
+  icon: studioIcons.contrast,
+  current: upperFirst(paletteLabel(view.value.neutral)),
+  dot: swatch(view.value.neutralChip),
+  items: neutralColors.map(color => option(`neutral:${color}`, {
+    label: upperFirst(paletteLabel(color)),
+    slot: 'color',
+    dot: swatch(color),
+    checked: view.value.neutral === color
+  }))
+}),
+setting({
+  label: 'Font',
+  dirty: view.value.fontDirty,
+  icon: studioIcons.text,
+  current: view.value.font,
+  items: fontGroups.value
+}),
+setting({
+  label: 'Icons',
+  dirty: view.value.iconsDirty,
+  icon: studioIcons.shapes,
+  current: icons.find(pack => pack.value === view.value.icon)?.label ?? view.value.icon,
+  // no preview: a pack swap re-renders every icon on the page
+  items: icons.map(pack => ({
+    type: 'checkbox' as const,
+    value: pack.value,
+    label: pack.label,
+    icon: pack.icon,
+    checked: view.value.icon === pack.value,
+    // through commit all the same, a preview still ending must not restore over it
+    onCheckedChange: () => commit(() => (icon.value = pack.value))
+  }))
+}),
+setting({
+  label: 'Radius',
+  dirty: view.value.radiusDirty,
+  icon: studioIcons.radius,
+  current: `${view.value.radius}rem`,
+  items: radiuses.map(value => option(`radius:${value}`, {
+    label: `${value}rem`,
+    checked: view.value.radius === value
+  }))
+}), {
+  type: 'separator'
+}, {
   label: 'Edit theme',
   icon: studioIcons.options,
   slot: 'link',
   to: '/theme'
-}]])
+}])
 
 function asRow(item: unknown) {
-  return item as { label: string, icon?: string, value?: string, dot?: string, dirty?: boolean, preview?: string }
+  return item as { label: string, icon?: string } & Row
 }
 
 const open = ref(false)
@@ -295,13 +293,14 @@ function isApplied(key: string) {
 </script>
 
 <template>
-  <UDropdownMenu
+  <UMenu
     v-model:open="open"
     :items="items"
-    :content="{ align: 'start', alignOffset: -4, onInteractOutside: keepPanels }"
-    :ui="{ content: 'w-52 min-w-36 max-h-98', label: 'text-xs' }"
+    :content="{ alignOffset: -4 }"
+    :ui="{ content: 'w-52 min-w-36 max-h-98', groupLabel: 'text-xs' }"
+    @open-change="keepPanelsOpen"
   >
-    <UTooltip :text="view.name" ignore-non-keyboard-focus>
+    <UTooltip :text="view.name">
       <UButton
         :icon="triggerIcon"
         color="neutral"
@@ -314,7 +313,7 @@ function isApplied(key: string) {
     <template #setting-trailing="{ item }">
       <span class="flex items-center gap-1.5 min-w-0" :class="asRow(item).dirty ? 'text-primary' : 'text-muted'">
         <span v-if="asRow(item).dot" class="size-2 shrink-0 rounded-full" :style="{ backgroundColor: asRow(item).dot }" />
-        <span class="truncate">{{ asRow(item).value }}</span>
+        <span class="truncate">{{ asRow(item).current }}</span>
       </span>
 
       <UIcon :name="appConfig.ui.icons.chevronRight" class="size-(--ui-control-icon-size) shrink-0 text-faint" />
@@ -327,15 +326,18 @@ function isApplied(key: string) {
       </span>
     </template>
 
-    <template #color-mode="{ item }">
-      <UIcon :name="asRow(item).icon" class="size-(--ui-control-icon-size) shrink-0 text-faint" />
-      {{ asRow(item).label }}
-      <UColorModeTabs
-        size="sm"
-        :ui="{ list: 'bg-tint' }"
-        aria-label="Color mode"
-        class="ms-auto -my-1"
-      />
+    <!-- under the items, not one of them: the segmented control inside takes the clicks -->
+    <template #content-bottom="{ sub }">
+      <div v-if="!sub" class="flex items-center gap-(--ui-control-gap) border-t border-default px-(--ui-control-px) py-[calc(var(--ui-control-py)+(--spacing(1)))] text-sm">
+        <UIcon :name="appConfig.ui.icons[mode]" class="size-(--ui-control-icon-size) shrink-0 text-faint" />
+        {{ upperFirst(mode) }}
+        <UColorModeTabs
+          size="sm"
+          :ui="{ list: 'bg-tint' }"
+          aria-label="Color mode"
+          class="ms-auto -my-1"
+        />
+      </div>
     </template>
 
     <!-- its own slot: the menu only draws a trailing icon for submenus, and
@@ -356,5 +358,5 @@ function isApplied(key: string) {
     <template #color-label="{ item }">
       <span :data-preview="asRow(item).preview">{{ asRow(item).label }}</span>
     </template>
-  </UDropdownMenu>
+  </UMenu>
 </template>

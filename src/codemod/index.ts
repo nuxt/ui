@@ -19,8 +19,8 @@ import fixedProp from './migrations/fixed-prop'
 import filterProp from './migrations/filter-prop'
 import rotatingChevrons from './migrations/rotating-chevrons'
 import tanstackTableV9 from './migrations/tanstack-table-v9'
-import drawerBuiltOnRekaUi from './migrations/drawer-built-on-reka-ui'
-import carouselBuiltOnRekaUi from './migrations/carousel-built-on-reka-ui'
+import carousel from './migrations/carousel'
+import drawer from './migrations/drawer'
 import useScrollShadowComposable from './migrations/usescrollshadow-composable'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
@@ -96,8 +96,8 @@ export const migrations: Migration[] = [
   motionVDependency,
   tanstackTableV9,
   startAndEndSides,
-  drawerBuiltOnRekaUi,
-  carouselBuiltOnRekaUi,
+  carousel,
+  drawer,
   useScrollShadowComposable,
   proseAttributes,
   proseCalloutsAndCodeBlocks

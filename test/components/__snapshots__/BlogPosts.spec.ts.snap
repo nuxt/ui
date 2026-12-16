@@ -12,7 +12,8 @@ exports[`BlogPosts > renders with as correctly 1`] = `
       <h2 data-slot="blog-post-title" class="text-xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</h2>
       <div data-slot="blog-post-description" class="mt-1 text-base text-pretty text-muted">Description</div>
       <div data-slot="blog-post-authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-        <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://i.pravatar.cc/120?img=1" alt="Author" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+        <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="Author" width="32" height="32" src="https://i.pravatar.cc/120?img=1" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">A</span><span class="sr-only">Author</span></span>
+          <!--v-if--></span>
           <div data-slot="user-wrapper" class="">
             <!--v-if-->
             <p data-slot="user-name" class="font-medium text-strong text-sm">Author</p>
@@ -38,7 +39,8 @@ exports[`BlogPosts > renders with class correctly 1`] = `
       <h2 data-slot="blog-post-title" class="text-xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</h2>
       <div data-slot="blog-post-description" class="mt-1 text-base text-pretty text-muted">Description</div>
       <div data-slot="blog-post-authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-        <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://i.pravatar.cc/120?img=1" alt="Author" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+        <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="Author" width="32" height="32" src="https://i.pravatar.cc/120?img=1" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">A</span><span class="sr-only">Author</span></span>
+          <!--v-if--></span>
           <div data-slot="user-wrapper" class="">
             <!--v-if-->
             <p data-slot="user-name" class="font-medium text-strong text-sm">Author</p>
@@ -66,7 +68,8 @@ exports[`BlogPosts > renders with orientation vertical correctly 1`] = `
       <h2 data-slot="blog-post-title" class="text-xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</h2>
       <div data-slot="blog-post-description" class="mt-1 text-base text-pretty text-muted">Description</div>
       <div data-slot="blog-post-authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-        <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://i.pravatar.cc/120?img=1" alt="Author" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+        <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="Author" width="32" height="32" src="https://i.pravatar.cc/120?img=1" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">A</span><span class="sr-only">Author</span></span>
+          <!--v-if--></span>
           <div data-slot="user-wrapper" class="">
             <!--v-if-->
             <p data-slot="user-name" class="font-medium text-strong text-sm">Author</p>
@@ -92,7 +95,8 @@ exports[`BlogPosts > renders with posts correctly 1`] = `
       <h2 data-slot="blog-post-title" class="text-xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</h2>
       <div data-slot="blog-post-description" class="mt-1 text-base text-pretty text-muted">Description</div>
       <div data-slot="blog-post-authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-        <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://i.pravatar.cc/120?img=1" alt="Author" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+        <div data-orientation="horizontal" data-slot="user" class="relative group/user flex items-center gap-2"><span data-slot="user-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="Author" width="32" height="32" src="https://i.pravatar.cc/120?img=1" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span aria-hidden="true">A</span><span class="sr-only">Author</span></span>
+          <!--v-if--></span>
           <div data-slot="user-wrapper" class="">
             <!--v-if-->
             <p data-slot="user-name" class="font-medium text-strong text-sm">Author</p>

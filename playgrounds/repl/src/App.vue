@@ -26,7 +26,6 @@ const builtinImportMap = computed(() => ({
     'zod': 'https://esm.sh/zod@4?external=vue',
     '@vueuse/core': 'https://esm.sh/@vueuse/core?external=vue',
     '@tanstack/vue-table': 'https://esm.sh/@tanstack/vue-table?external=vue',
-    '@internationalized/date': 'https://esm.sh/@internationalized/date',
     'scule': 'https://esm.sh/scule'
   }
 }))
@@ -91,43 +90,43 @@ const state = reactive<Partial<Schema>>({
       <UForm :schema="schema" :state="state" class="space-y-6">
         <UPageCard title="Payment method" description="All transactions are secure and encrypted" variant="naked" />
 
-        <UFormField name="name" label="Name" required>
-          <UInput v-model="state.name" placeholder="John Doe" class="w-full" />
-        </UFormField>
+        <UField name="name" label="Name">
+          <UInput v-model="state.name" placeholder="John Doe" class="w-full" required />
+        </UField>
 
         <div class="grid grid-cols-3 gap-4">
-          <UFormField name="cardNumber" label="Card number" help="Enter your 16-digit number." required class="col-span-2">
-            <UInput v-model="state.cardNumber" placeholder="1234 5678 9012 3456" class="w-full" />
-          </UFormField>
+          <UField name="cardNumber" label="Card number" help="Enter your 16-digit number." class="col-span-2">
+            <UInput v-model="state.cardNumber" placeholder="1234 5678 9012 3456" class="w-full" required />
+          </UField>
 
-          <UFormField name="cvv" label="CVV" required>
-            <UInput v-model="state.cvv" placeholder="123" class="w-full" />
-          </UFormField>
+          <UField name="cvv" label="CVV">
+            <UInput v-model="state.cvv" placeholder="123" class="w-full" required />
+          </UField>
         </div>
 
         <div class="grid grid-cols-2 gap-4">
-          <UFormField name="month" label="Month" required>
-            <USelect v-model="state.month" :items="months" placeholder="MM" value-key="value" class="w-full" />
-          </UFormField>
+          <UField name="month" label="Month">
+            <USelect v-model="state.month" :items="months" placeholder="MM" value-key="value" class="w-full" required />
+          </UField>
 
-          <UFormField name="year" label="Year" required>
-            <USelect v-model="state.year" :items="years" placeholder="YYYY" value-key="value" class="w-full" />
-          </UFormField>
+          <UField name="year" label="Year">
+            <USelect v-model="state.year" :items="years" placeholder="YYYY" value-key="value" class="w-full" required />
+          </UField>
         </div>
 
         <USeparator />
 
         <UPageCard title="Billing address" description="The billing address associated with your payment method" variant="naked" />
 
-        <UFormField name="sameAsShipping">
+        <UField name="sameAsShipping">
           <UCheckbox v-model="state.sameAsShipping" label="Same as shipping address" color="neutral" />
-        </UFormField>
+        </UField>
 
         <USeparator />
 
-        <UFormField name="comments" label="Comments">
+        <UField name="comments" label="Comments">
           <UTextarea v-model="state.comments" placeholder="Add any additional comments" :rows="3" class="w-full" />
-        </UFormField>
+        </UField>
 
         <div class="flex gap-3">
           <UButton type="submit" color="neutral" label="Submit" />
@@ -184,60 +183,60 @@ const previewOptions = {
   ].join(''),
   customCode: {
     importCode: `import ui, { ${composables.join(', ')} } from '@nuxt/ui'\nimport { h } from 'vue'\n${composables.map(name => `window.${name} = ${name}`).join('\n')}`,
-    useCode: `app.use(ui)\napp.component('Placeholder', { template: '<div class="relative overflow-hidden rounded-sm border border-dashed border-strong opacity-75 px-4 flex items-center justify-center"><svg class="absolute inset-0 size-full stroke-neutral/10" fill="none"><defs><pattern id="placeholder-pattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-3 13 15-5M-5 5l18-18M-1 21 17 3" /></pattern></defs><rect stroke="none" fill="url(#placeholder-pattern)" width="100%" height="100%" /></svg><slot /></div>' })\nconst _Root = app._component\nconst _UApp = app.component('UApp')\nconst _origMount = app.mount\napp.mount = function(el) {\n  const wrapper = _createApp({ render() { return h(_UApp, null, { default: () => h(_Root) }) } })\n  Object.assign(wrapper._context.components, app._context.components)\n  Object.assign(wrapper._context.directives, app._context.directives)\n  Object.assign(wrapper._context.provides, app._context.provides)\n  wrapper.config.errorHandler = e => console.error(e)\n  wrapper.mount(el)\n  window.__app__ = wrapper\n}`
+    useCode: `app.use(ui)\napp.component('Placeholder', { template: '<div class="relative overflow-hidden rounded-sm border border-dashed border-strong opacity-75 px-4 flex items-center justify-center"><svg class="absolute inset-0 size-full stroke-neutral/10" fill="none"><defs><pattern id="placeholder-pattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-3 13 15-5M-5 5l18-18M-1 21 17 3" /></pattern></defs><rect stroke="none" fill="url(#placeholder-pattern)" width="100%" height="100%" /></svg><slot /></div>' })\nconst _Root = app._component\nconst _UToaster = app.component('UToaster')\nconst _origMount = app.mount\napp.mount = function(el) {\n  const wrapper = _createApp({ render() { return [h(_Root), h(_UToaster)] } })\n  Object.assign(wrapper._context.components, app._context.components)\n  Object.assign(wrapper._context.directives, app._context.directives)\n  Object.assign(wrapper._context.provides, app._context.provides)\n  wrapper.config.errorHandler = e => console.error(e)\n  wrapper.mount(el)\n  window.__app__ = wrapper\n}`
   }
 }
 </script>
 
 <template>
-  <UApp>
-    <div class="h-dvh flex flex-col">
-      <UHeader title="Nuxt UI Playground" :ui="{ container: 'max-w-none' }">
-        <template #start>
-          <Logo class="w-auto h-6 shrink-0 text-strong" />
-        </template>
+  <div class="h-dvh flex flex-col">
+    <UHeader title="Nuxt UI Playground" :ui="{ container: 'max-w-none' }">
+      <template #start>
+        <Logo class="w-auto h-6 shrink-0 text-strong" />
+      </template>
 
-        <template #end>
-          <UTooltip :text="copied ? 'Copied!' : 'Share'" :disabled="!hasChanged">
-            <UButton
-              color="neutral"
-              variant="ghost"
-              :icon="copied ? 'i-lucide-circle-check' : 'i-lucide-share'"
-              :disabled="!hasChanged"
-              aria-label="Share"
-              @click="share"
-            />
-          </UTooltip>
+      <template #end>
+        <UTooltip :text="copied ? 'Copied!' : 'Share'" :disabled="!hasChanged">
+          <UButton
+            color="neutral"
+            variant="ghost"
+            :icon="copied ? 'i-lucide-circle-check' : 'i-lucide-share'"
+            :disabled="!hasChanged"
+            aria-label="Share"
+            @click="share"
+          />
+        </UTooltip>
 
-          <UColorModeButton />
+        <UColorModeButton />
 
-          <UTooltip text="Open on GitHub">
-            <UButton
-              color="neutral"
-              variant="ghost"
-              to="https://github.com/nuxt/ui"
-              target="_blank"
-              icon="i-simple-icons:github"
-              aria-label="GitHub"
-            />
-          </UTooltip>
-        </template>
-      </UHeader>
+        <UTooltip text="Open on GitHub">
+          <UButton
+            color="neutral"
+            variant="ghost"
+            to="https://github.com/nuxt/ui"
+            target="_blank"
+            icon="i-simple-icons:github"
+            aria-label="GitHub"
+          />
+        </UTooltip>
+      </template>
+    </UHeader>
 
-      <Repl
-        :store="store"
-        :editor="CodeMirror"
-        :theme="theme"
-        preview-theme
-        :show-compile-output="false"
-        :show-ts-config="false"
-        :show-import-map="false"
-        :clear-console="false"
-        :preview-options="previewOptions"
-        class="flex-1"
-      />
-    </div>
-  </UApp>
+    <Repl
+      :store="store"
+      :editor="CodeMirror"
+      :theme="theme"
+      preview-theme
+      :show-compile-output="false"
+      :show-ts-config="false"
+      :show-import-map="false"
+      :clear-console="false"
+      :preview-options="previewOptions"
+      class="flex-1"
+    />
+  </div>
+
+  <UToaster />
 </template>
 
 <style>

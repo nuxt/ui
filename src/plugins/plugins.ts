@@ -61,7 +61,10 @@ ${proseImports.map(c => `    app.component('${c.name}', ${c.name})`).join('\n')}
           // Opt-out Nuxt UI from Vite's pre-bundling,
           // as we need Vite's pipeline to resolve imports like `#imports`
           optimizeDeps: {
-            exclude: ['@nuxt/ui']
+            exclude: ['@nuxt/ui'],
+            // Pre-bundle every `@ui-sdk/core` entry, so the app and `@ui-sdk/vue` share one copy of the core.
+            // A second copy hides components from the agent bridge. Copied from UI SDK's Nuxt module.
+            include: ['@ui-sdk/core', '@ui-sdk/core/*']
           }
         }
       }

@@ -1,6 +1,6 @@
-import type { Component } from 'vue'
-import { reactive, markRaw, shallowReactive } from 'vue'
-import { createSharedComposable } from '@vueuse/core'
+import type { AppContext, Component } from 'vue'
+import { reactive, markRaw, shallowReactive, computed, createVNode, defineComponent, getCurrentInstance, h, render } from 'vue'
+import { createSharedComposable, tryOnScopeDispose } from '@vueuse/core'
 import type { ComponentProps, ComponentEmit } from 'vue-component-type-helpers'
 
 type CloseEventArgTypeSimple<T> = T extends (event: 'close', arg_0: infer Arg, ...args: any[]) => void ? Arg : never
@@ -62,8 +62,74 @@ type OpenedOverlay<T extends Component> = Omit<OverlayInstance<T>, 'open' | 'clo
   result: Promise<CloseEventArgType<ComponentEmit<T>>>
 } & Promise<CloseEventArgType<ComponentEmit<T>>>
 
+// Overlays render themselves: the components they open (Dialog, Drawer...) show in the browser's top layer,
+// so they only need a place in the DOM to mount from, never a portal target or a z-index. One root per app,
+// rendered with the app's context so plugins, `app.provide()` and the components registered on the app reach them.
+// Returns what removes it again.
+function mountRoot(overlays: Overlay[], appContext: AppContext, onClose: (id: symbol, value?: any) => void, onUnmount: (id: symbol) => void): () => void {
+  const OverlayRoot = defineComponent({
+    name: 'OverlayRoot',
+    setup() {
+      const mounted = computed(() => overlays.filter(overlay => overlay.isMounted))
+
+      return () => mounted.value.map(overlay => h(overlay.component as Component, {
+        'key': overlay.id,
+        ...overlay.props,
+        'open': overlay.isOpen,
+        'onUpdate:open': (open: boolean) => {
+          overlay.isOpen = open
+        },
+        'onClose': (value: any) => onClose(overlay.id, value),
+        'onAfter:leave': () => {
+          onClose(overlay.id)
+          onUnmount(overlay.id)
+        },
+        'onOpenChangeComplete': (open: boolean) => {
+          if (!open) {
+            onClose(overlay.id)
+            onUnmount(overlay.id)
+          }
+        }
+      }))
+    }
+  })
+
+  const container = document.createElement('div')
+  container.style.display = 'contents'
+  container.setAttribute('data-slot', 'overlay-root')
+  document.body.appendChild(container)
+
+  const vnode = createVNode(OverlayRoot)
+  vnode.appContext = appContext
+  render(vnode, container)
+
+  return () => {
+    render(null, container)
+    container.remove()
+  }
+}
+
 function _useOverlay() {
   const overlays = shallowReactive<Overlay[]>([])
+
+  // The app context of the component that first used the composable, the root mounts on the first overlay
+  let appContext = getCurrentInstance()?.appContext
+  let disposeRoot: (() => void) | undefined
+  function ensureRoot() {
+    appContext ??= getCurrentInstance()?.appContext
+    // Not `import.meta.client`: the Vue integration replaces it with `true`, on the server too
+    if (disposeRoot || !appContext || typeof document === 'undefined') {
+      return
+    }
+    disposeRoot = mountRoot(overlays, appContext, close, unmount)
+  }
+
+  // The state goes once nothing uses it, like when the app unmounts: its root goes with it,
+  // or the next `useOverlay()` would mount a second one next to it
+  tryOnScopeDispose(() => {
+    disposeRoot?.()
+    disposeRoot = undefined
+  })
 
   const create = <T extends Component>(component: T, _options?: OverlayOptions<ComponentProps<T>>): OverlayInstance<T> => {
     const { props, defaultOpen, destroyOnClose } = _options || {}
@@ -80,6 +146,7 @@ function _useOverlay() {
     })
 
     overlays.push(options)
+    ensureRoot()
 
     return {
       ...options,

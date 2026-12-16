@@ -10,7 +10,7 @@ const shortcuts = [{
   keys: ['O']
 }, {
   label: 'Search',
-  keys: ['meta', 'K']
+  keys: ['mod', 'K']
 }, {
   label: 'Close',
   keys: ['escape']
@@ -18,7 +18,7 @@ const shortcuts = [{
 </script>
 
 <template>
-  <UDrawer v-model:open="open" title="Keyboard shortcuts" description="Press O anywhere on the page to toggle this drawer." :ui="{ container: 'max-w-xl mx-auto' }">
+  <UDrawer v-model:open="open" title="Keyboard shortcuts" description="Press O anywhere on the page to toggle this drawer." :ui="{ content: 'max-w-xl mx-auto' }">
     <UButton label="Open" color="neutral" variant="subtle" />
 
     <template #body>

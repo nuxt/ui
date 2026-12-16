@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { NavigationMenuItem, SidebarProps } from '@nuxt/ui'
+import type { NavigationAccordionItem, SidebarProps } from '@nuxt/ui'
 
 // Ignore the props for the example
 defineProps<Pick<SidebarProps, 'variant' | 'collapsible' | 'side'>>()
 
 const open = ref(true)
 
-const items: NavigationMenuItem[] = [{
+const items: NavigationAccordionItem[] = [{
   label: 'Home',
   icon: 'i-lucide-house',
   active: true
@@ -41,12 +41,7 @@ const items: NavigationMenuItem[] = [{
         <UIcon name="i-logos-nuxt-icon" class="size-8" />
       </template>
 
-      <UNavigationMenu
-        :items="items"
-        orientation="vertical"
-        square
-        :ui="{ link: 'overflow-hidden' }"
-      />
+      <UNavigationAccordion :items="items" />
     </USidebar>
 
     <div class="flex-1 flex flex-col overflow-hidden lg:peer-data-[variant=floating]:my-4 peer-data-[variant=inset]:m-4 lg:peer-data-[variant=inset]:not-peer-data-[collapsible=offcanvas]:ms-0 peer-data-[variant=inset]:rounded-xl peer-data-[variant=inset]:shadow-sm peer-data-[variant=inset]:ring peer-data-[variant=inset]:ring-default bg-default">

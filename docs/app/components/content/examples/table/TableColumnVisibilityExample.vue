@@ -104,16 +104,14 @@ const columnVisibility = ref({
 <template>
   <div class="flex flex-col flex-1 w-full">
     <div class="flex justify-end px-4 py-3.5 border-b border-default">
-      <UDropdownMenu
+      <UMenu
         :items="table?.tableApi?.getAllColumns().filter(column => column.getCanHide()).map(column => ({
-          label: upperFirst(column.id),
           type: 'checkbox' as const,
+          value: column.id,
+          label: upperFirst(column.id),
           checked: column.getIsVisible(),
-          onUpdateChecked(checked: boolean) {
+          onCheckedChange(checked: boolean) {
             column.toggleVisibility(checked)
-          },
-          onSelect(e: Event) {
-            e.preventDefault()
           }
         }))"
         :content="{ align: 'end' }"
@@ -124,7 +122,7 @@ const columnVisibility = ref({
           variant="outline"
           trailing-icon="i-lucide-chevron-down"
         />
-      </UDropdownMenu>
+      </UMenu>
     </div>
 
     <UTable

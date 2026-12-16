@@ -10,7 +10,7 @@ const open = ref(false)
     close
     :dismissible="false"
     :modal="false"
-    :ui="{ container: 'max-w-xl mx-auto' }"
+    :ui="{ content: 'max-w-xl mx-auto', footer: 'justify-end' }"
   >
     <UButton label="Open" color="neutral" variant="subtle" />
 
@@ -22,7 +22,7 @@ const open = ref(false)
     </template>
 
     <template #footer>
-      <UButton label="Accept" color="neutral" class="justify-center" @click="open = false" />
+      <UButton label="Accept" color="neutral" @click="open = false" />
     </template>
   </UDrawer>
 </template>

@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Затвори'
     },
+    alertDialog: {
+      cancel: 'Отказ',
+      confirm: 'Продължи',
+      pending: 'Зареждане'
+    },
     authForm: {
-      hidePassword: 'Скрий паролата',
-      showPassword: 'Покажи паролата',
       submit: 'Продължи'
+    },
+    autocomplete: {
+      clear: 'Изчистване',
+      loading: 'Зареждане',
+      noData: 'Няма данни',
+      noMatch: 'Няма съвпадения',
+      results: '{count} резултата',
+      trigger: 'Показване на опциите'
     },
     banner: {
       close: 'Затвори'
     },
+    blogPost: {
+      link: 'Връзка към публикацията'
+    },
     breadcrumb: {
       label: 'навигационна пътека'
     },
+    button: {
+      pending: 'Зареждане'
+    },
     calendar: {
-      label: 'Дата на събитието',
       monthPicker: 'Избор на месец',
       nextMonth: 'Следващ месец',
       nextYear: 'Следваща година',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусел',
       slide: 'слайд',
       slideLabel: '{slide} от {total}'
+    },
+    changelogVersion: {
+      link: 'Връзка към версията'
+    },
+    chart: {
+      label: 'Диаграма'
     },
     chatAttachment: {
       uploading: 'Качване',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Помисли',
       thoughtFor: 'Мислил {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Избери всички'
+    },
     colorMode: {
       dark: 'Тъмно',
+      label: 'Цветови режим',
       light: 'Светло',
       switchToDark: 'Превключи към тъмен режим',
       switchToLight: 'Превключи към светъл режим',
       system: 'Система'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Алфа',
+      blue: 'Синьо',
+      brightness: 'Яркост',
+      chroma: 'Хрома',
+      chromaLightness: 'Хрома и светлота',
+      green: 'Зелено',
+      hue: 'Оттенък',
+      lightness: 'Светлота',
+      red: 'Червено',
+      redGreen: 'Червено и зелено',
+      saturation: 'Наситеност',
+      saturationBrightness: 'Наситеност и яркост',
+      saturationLightness: 'Наситеност и светлота'
+    },
+    command: {
       back: 'Назад',
       close: 'Затвори',
       filterPlaceholder: 'Въведете команда или потърсете…',
+      loading: 'Зареждане',
       noData: 'Няма данни',
       noMatch: 'Няма съвпадения',
-      results: 'Резултати'
+      pending: 'Зареждане',
+      results: '{count} резултата'
     },
     contentSearch: {
       links: 'Връзки',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Търсене…'
     },
-    contentToc: {
-      title: 'Съдържание'
+    pageCard: {
+      link: 'Връзка към картата'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Потърсете…',
-      noMatch: 'Няма съвпадения'
+    pageFeature: {
+      link: 'Връзка към функцията'
+    },
+    pageToc: {
+      title: 'Съдържание'
     },
     dashboardSearch: {
       theme: 'Тема'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Отвори страничната лента'
     },
     drawer: {
-      close: 'Затвори'
+      close: 'Затвори',
+      pending: 'Зареждане',
+      resize: 'Преоразмеряване'
+    },
+    editorDragHandle: {
+      label: 'Плъзнете, за да преместите'
     },
     editorEmojiMenu: {
       label: 'Емоджита'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Към началната страница'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Премахни {filename}'
     },
     header: {
       close: 'Затвори менюто',
       open: 'Отвори менюто'
     },
-    inputDate: {
-      day: 'ден',
-      dayPeriod: 'AM/PM',
-      empty: 'Празно',
-      era: 'ера',
-      hour: 'час',
-      minute: 'минута',
-      month: 'месец',
-      second: 'секунда',
-      timeZoneName: 'часова зона',
-      year: 'година'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Изчистване',
       create: 'Създайте "{label}"',
+      filterPlaceholder: 'Потърсете…',
+      loading: 'Зареждане',
       noData: 'Няма данни',
       noMatch: 'Няма съвпадения',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} резултата',
+      selectAll: 'Избери всички',
       trigger: 'Показване на опциите'
     },
-    inputNumber: {
+    input: {
+      clear: 'Изчистване'
+    },
+    numberInput: {
       decrement: 'Намаляване',
       increment: 'Увеличаване',
       roledescription: 'числово поле'
     },
-    inputRating: {
-      rate: 'Оценка {value} от {length}'
+    rating: {
+      rate: 'Оценка {value} от {length}',
+      rated: 'Оценено с {value} от {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'час',
-      minute: 'минута',
-      second: 'секунда',
-      timeZoneName: 'часова зона'
+    resizable: {
+      resize: 'Преоразмеряване'
+    },
+    menu: {
+      pending: 'Зареждане'
+    },
+    navigationMenu: {
+      more: 'Още страници в {label}'
     },
     listbox: {
-      filterPlaceholder: 'Потърсете…',
-      noData: 'Няма данни',
-      noMatch: 'Няма съвпадения'
+      noData: 'Няма данни'
     },
-    modal: {
-      close: 'Затвори'
+    localeSelect: {
+      label: 'Език'
+    },
+    dialog: {
+      close: 'Затвори',
+      pending: 'Зареждане'
     },
     pagination: {
       first: 'Първа страница',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Страница {page}',
       prev: 'Предишна страница'
     },
-    pinInput: {
-      input: 'ПИН код, символ {index} от {length}'
+    passwordInput: {
+      show: 'Покажи паролата'
     },
     pricingTable: {
-      caption: 'Ценова таблица'
+      caption: 'Ценова таблица',
+      included: 'Включено',
+      notIncluded: 'Не е включено'
     },
     prose: {
+      card: {
+        link: 'Връзка към картата'
+      },
       codeCollapse: {
         closeText: 'Сгъни',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'свойства',
         openText: 'Покажи'
       },
+      field: {
+        required: 'задължително'
+      },
       pre: {
         copy: 'Копирай кода в клипборда'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Затвори',
+      title: 'Навигация',
       toggle: 'Превключване'
     },
-    selectMenu: {
-      create: 'Създайте "{label}"',
+    select: {
+      clear: 'Изчистване',
       filterPlaceholder: 'Потърсете…',
+      loading: 'Зареждане',
+      more: '{count} more',
       noData: 'Няма данни',
-      noMatch: 'Няма съвпадения'
+      noMatch: 'Няма съвпадения',
+      results: '{count} резултата',
+      selectAll: 'Избери всички'
     },
     skeleton: {
       label: 'зареждане'
-    },
-    slideover: {
-      close: 'Затвори'
     },
     slider: {
       max: 'Максимум',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Затвори'
     },
     toaster: {
-      label: 'Известие',
       viewport: 'Известия ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Зареждане',
+      pending: 'Зареждане'
+    },
+    triggerMenu: {
+      loading: 'Зареждане',
+      noMatch: 'Няма съвпадения',
+      pending: 'Зареждане',
+      results: '{count} резултата'
     }
   }
 })

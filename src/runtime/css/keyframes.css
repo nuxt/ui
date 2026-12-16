@@ -1,51 +1,3 @@
-@keyframes accordion-up {
-  from {
-    height: var(--reka-accordion-content-height);
-    overflow: hidden;
-  }
-
-  to {
-    height: 0;
-    overflow: hidden;
-  }
-}
-
-@keyframes accordion-down {
-  from {
-    height: 0;
-    overflow: hidden;
-  }
-
-  to {
-    height: var(--reka-accordion-content-height);
-    overflow: hidden;
-  }
-}
-
-@keyframes collapsible-up {
-  from {
-    height: var(--reka-collapsible-content-height);
-    overflow: hidden;
-  }
-
-  to {
-    height: 0;
-    overflow: hidden;
-  }
-}
-
-@keyframes collapsible-down {
-  from {
-    height: 0;
-    overflow: hidden;
-  }
-
-  to {
-    height: var(--reka-collapsible-content-height);
-    overflow: hidden;
-  }
-}
-
 @keyframes toast-slide-up {
   from {
     transform: translateX(0) translateY(var(--translate));
@@ -146,6 +98,12 @@
   initial-value: 0;
 }
 
+@keyframes toast-progress {
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes changelog-versions-progress {
   from {
     --ui-changelog-versions-progress: 0;
@@ -230,91 +188,6 @@
   to {
     opacity: 0;
     transform: scale(0.95);
-  }
-}
-
-/*
- * `--initial-transform` lets a component travel further than its own size, so an
- * inset panel clears the gap between its edge and the viewport instead of peeking
- * through it while closed. Defaults to 100% for panels flush against the edge.
- */
-@keyframes slide-in-from-top {
-  from {
-    transform: translateY(calc(var(--initial-transform, 100%) * -1));
-  }
-
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes slide-out-to-top {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(calc(var(--initial-transform, 100%) * -1));
-  }
-}
-
-@keyframes slide-in-from-right {
-  from {
-    transform: translateX(var(--initial-transform, 100%));
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes slide-out-to-right {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(var(--initial-transform, 100%));
-  }
-}
-
-@keyframes slide-in-from-bottom {
-  from {
-    transform: translateY(var(--initial-transform, 100%));
-  }
-
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes slide-out-to-bottom {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(var(--initial-transform, 100%));
-  }
-}
-
-@keyframes slide-in-from-left {
-  from {
-    transform: translateX(calc(var(--initial-transform, 100%) * -1));
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes slide-out-to-left {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(var(--initial-transform, 100%) * -1));
   }
 }
 
@@ -796,5 +669,11 @@
 
   @keyframes toast-collapsed-closed {
     to { opacity: 0; }
+  }
+
+  /* The fake caret of an empty OtpInput slot */
+  @keyframes caret-blink {
+    0%, 70%, 100% { opacity: 1; }
+    20%, 50% { opacity: 0; }
   }
 }

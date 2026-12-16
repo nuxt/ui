@@ -2,7 +2,7 @@
 import { SHADE_LADDER, SURFACE_GROUPS, TINT_ROLES } from '../../../utils/theme/engine'
 import type { WritableComputedRef } from 'vue'
 import type { TintRole } from '../../../utils/theme/engine/extras'
-import { keepPanels, paletteShade, toolbarPanelClass } from '../../../utils/theme/studio'
+import { keepPanelsOpen, paletteShade, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The background, text and border shades the page takes from the neutral
@@ -75,7 +75,7 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       label="Surfaces"
       :icon="studioIcons.layers"

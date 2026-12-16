@@ -1,36 +1,36 @@
 <script setup lang="ts">
 import type { TreeItem } from '@nuxt/ui'
 
-const items = [
+const items: TreeItem[] = [
   {
+    value: 'app',
     label: 'app/',
-    id: 'app',
     children: [
       {
+        value: 'app/composables',
         label: 'composables/',
-        id: 'app/composables',
         children: [
-          { label: 'useAuth.ts', icon: 'i-vscode-icons-file-type-typescript' },
-          { label: 'useUser.ts', icon: 'i-vscode-icons-file-type-typescript' }
+          { value: 'app/composables/useAuth.ts', label: 'useAuth.ts', icon: 'i-vscode-icons-file-type-typescript' },
+          { value: 'app/composables/useUser.ts', label: 'useUser.ts', icon: 'i-vscode-icons-file-type-typescript' }
         ]
       },
       {
+        value: 'app/components',
         label: 'components/',
-        id: 'app/components',
         children: [
-          { label: 'Card.vue', icon: 'i-vscode-icons-file-type-vue' },
-          { label: 'Button.vue', icon: 'i-vscode-icons-file-type-vue' }
+          { value: 'app/components/Card.vue', label: 'Card.vue', icon: 'i-vscode-icons-file-type-vue' },
+          { value: 'app/components/Button.vue', label: 'Button.vue', icon: 'i-vscode-icons-file-type-vue' }
         ]
       }
     ]
   },
-  { label: 'app.vue', id: 'app.vue', icon: 'i-vscode-icons-file-type-vue' },
-  { label: 'nuxt.config.ts', id: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt' }
-] satisfies TreeItem[]
+  { value: 'app.vue', label: 'app.vue', icon: 'i-vscode-icons-file-type-vue' },
+  { value: 'nuxt.config.ts', label: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt' }
+]
 
 const expanded = ref(['app', 'app/composables'])
 </script>
 
 <template>
-  <UTree v-model:expanded="expanded" :items="items" value-key="id" />
+  <UTree v-model:expanded="expanded" :items="items" aria-label="Files" />
 </template>

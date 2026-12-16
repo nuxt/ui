@@ -18,7 +18,7 @@ type ThemeSlotOverrides<T> = T extends { slots: infer S extends Record<string, a
   : { [K in keyof T]?: T[K] extends any[] ? SlotClass : T[K] extends Record<string, any> ? ThemeSlotOverrides<T[K]> : SlotClass }
 
 /**
- * Flat slot-class override shape: `{ button: { base: '...' }, modal: {...} }`.
+ * Flat slot-class override shape: `{ button: { root: '...' }, modal: {...} }`.
  * Powers the `:ui` prop on `<UTheme>`, which remains the recommended way to
  * scope class overrides without touching component prop defaults.
  */
@@ -28,7 +28,7 @@ export type ThemeUI = {
 
 /**
  * Per-component variant values, the `variants` of `app.config.ui.<c>`:
- * `{ button: { variant: { soft: { base: 'rounded-full' } } } }`. Powers the
+ * `{ button: { variant: { soft: { root: 'rounded-full' } } } }`. Powers the
  * `:variants` prop on `<UTheme>`.
  */
 export type ThemeVariants = {
@@ -72,7 +72,9 @@ interface ThemeGlobalDefaults {
 export interface ThemeDefaults extends ThemeGlobalDefaults {
   accordion?: Partial<ComponentTypes.AccordionProps>
   alert?: Partial<ComponentTypes.AlertProps>
+  alertDialog?: Partial<ComponentTypes.AlertDialogProps>
   authForm?: Partial<ComponentTypes.AuthFormProps>
+  autocomplete?: Partial<ComponentTypes.AutocompleteProps>
   avatar?: Partial<ComponentTypes.AvatarProps>
   avatarGroup?: Partial<ComponentTypes.AvatarGroupProps>
   badge?: Partial<ComponentTypes.BadgeProps>
@@ -101,14 +103,12 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   chip?: Partial<ComponentTypes.ChipProps>
   collapsible?: Partial<ComponentTypes.CollapsibleProps>
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
-  commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
+  command?: Partial<ComponentTypes.CommandProps>
   container?: Partial<ComponentTypes.ContainerProps>
-  contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
   contentSearch?: Partial<ComponentTypes.ContentSearchProps>
   contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
-  contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
-  contentToc?: Partial<ComponentTypes.ContentTocProps>
-  contextMenu?: Partial<ComponentTypes.ContextMenuProps>
+  pageSurround?: Partial<ComponentTypes.PageSurroundProps>
+  pageToc?: Partial<ComponentTypes.PageTocProps>
   dashboardGroup?: Partial<ComponentTypes.DashboardGroupProps>
   dashboardNavbar?: Partial<ComponentTypes.DashboardNavbarProps>
   dashboardPanel?: Partial<ComponentTypes.DashboardPanelProps>
@@ -120,37 +120,38 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   dashboardSidebarToggle?: Partial<ComponentTypes.DashboardSidebarToggleProps>
   dashboardToolbar?: Partial<ComponentTypes.DashboardToolbarProps>
   drawer?: Partial<ComponentTypes.DrawerProps>
-  dropdownMenu?: Partial<ComponentTypes.DropdownMenuProps>
   editor?: Partial<ComponentTypes.EditorProps>
   editorDragHandle?: Partial<ComponentTypes.EditorDragHandleProps>
-  editorEmojiMenu?: Partial<ComponentTypes.EditorEmojiMenuProps>
-  editorMentionMenu?: Partial<ComponentTypes.EditorMentionMenuProps>
-  editorSuggestionMenu?: Partial<ComponentTypes.EditorSuggestionMenuProps>
   editorToolbar?: Partial<ComponentTypes.EditorToolbarProps>
   empty?: Partial<ComponentTypes.EmptyProps>
   error?: Partial<ComponentTypes.ErrorProps>
-  fieldGroup?: Partial<ComponentTypes.FieldGroupProps>
-  fileUpload?: Partial<ComponentTypes.FileUploadProps>
+  buttonGroup?: Partial<ComponentTypes.ButtonGroupProps>
+  fileInput?: Partial<ComponentTypes.FileInputProps>
   footer?: Partial<ComponentTypes.FooterProps>
   footerColumns?: Partial<ComponentTypes.FooterColumnsProps>
   // TODO: `FormProps` carries three generics for state, schema, and fields —
   // none of which are themable defaults. Loosened to `any` so this entry stays
   // assignable from any concrete `Form` instance.
   form?: Partial<ComponentTypes.FormProps<any, any, any>>
-  formField?: Partial<ComponentTypes.FormFieldProps>
+  field?: Partial<ComponentTypes.FieldProps>
   header?: Partial<ComponentTypes.HeaderProps>
+  hoverCard?: Partial<ComponentTypes.HoverCardProps>
   input?: Partial<ComponentTypes.InputProps>
-  inputDate?: Partial<ComponentTypes.InputDateProps>
-  inputMenu?: Partial<ComponentTypes.InputMenuProps>
-  inputNumber?: Partial<ComponentTypes.InputNumberProps>
-  inputRating?: Partial<ComponentTypes.InputRatingProps>
-  inputTags?: Partial<ComponentTypes.InputTagsProps>
-  inputTime?: Partial<ComponentTypes.InputTimeProps>
+  dateInput?: Partial<ComponentTypes.DateInputProps>
+  datePicker?: Partial<ComponentTypes.DatePickerProps>
+  combobox?: Partial<ComponentTypes.ComboboxProps>
+  numberInput?: Partial<ComponentTypes.NumberInputProps>
+  rating?: Partial<ComponentTypes.RatingProps>
+  timeInput?: Partial<ComponentTypes.TimeInputProps>
   kbd?: Partial<ComponentTypes.KbdProps>
   listbox?: Partial<ComponentTypes.ListboxProps>
   main?: Partial<ComponentTypes.MainProps>
   marquee?: Partial<ComponentTypes.MarqueeProps>
-  modal?: Partial<ComponentTypes.ModalProps>
+  menu?: Partial<ComponentTypes.MenuProps>
+  meter?: Partial<ComponentTypes.MeterProps>
+  meterGroup?: Partial<ComponentTypes.MeterGroupProps>
+  dialog?: Partial<ComponentTypes.DialogProps>
+  navigationAccordion?: Partial<ComponentTypes.NavigationAccordionProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
   pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
@@ -168,13 +169,13 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pagination?: Partial<ComponentTypes.PaginationProps>
-  pinInput?: Partial<ComponentTypes.PinInputProps>
+  otpInput?: Partial<ComponentTypes.OtpInputProps>
+  passwordInput?: Partial<ComponentTypes.PasswordInputProps>
   popover?: Partial<ComponentTypes.PopoverProps>
   pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
   pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
   pricingTable?: Partial<ComponentTypes.PricingTableProps>
   progress?: Partial<ComponentTypes.ProgressProps>
-  progressGroup?: Partial<ComponentTypes.ProgressGroupProps>
   /**
    * Prose components that expose overridable props, under a `prose` namespace
    * (mirrors `app.config.ui.prose` and `useComponentProps('prose.<tag>', …)`).
@@ -207,15 +208,14 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
     th?: Partial<ComponentTypes.ProseThProps>
   }
   radioGroup?: Partial<ComponentTypes.RadioGroupProps>
+  resizable?: Partial<ComponentTypes.ResizableProps>
   scrollArea?: Partial<ComponentTypes.ScrollAreaProps>
+  segmentedControl?: Partial<ComponentTypes.SegmentedControlProps>
   select?: Partial<ComponentTypes.SelectProps>
-  selectMenu?: Partial<ComponentTypes.SelectMenuProps>
   separator?: Partial<ComponentTypes.SeparatorProps>
   sidebar?: Partial<ComponentTypes.SidebarProps>
   skeleton?: Partial<ComponentTypes.SkeletonProps>
-  slideover?: Partial<ComponentTypes.SlideoverProps>
   slider?: Partial<ComponentTypes.SliderProps>
-  splitter?: Partial<ComponentTypes.SplitterProps>
   stepper?: Partial<ComponentTypes.StepperProps>
   switch?: Partial<ComponentTypes.SwitchProps>
   table?: Partial<ComponentTypes.TableProps>
@@ -226,8 +226,10 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   toaster?: Partial<ComponentTypes.ToasterProps>
   toggle?: Partial<ComponentTypes.ToggleProps>
   toggleGroup?: Partial<ComponentTypes.ToggleGroupProps>
+  toolbar?: Partial<ComponentTypes.ToolbarProps>
   tooltip?: Partial<ComponentTypes.TooltipProps>
   tree?: Partial<ComponentTypes.TreeProps>
+  triggerMenu?: Partial<ComponentTypes.TriggerMenuProps>
   user?: Partial<ComponentTypes.UserProps>
 }
 

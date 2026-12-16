@@ -1,8 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Banner from '../../src/runtime/components/Banner.vue'
+import { nextTick } from 'vue'
 
 describe('Banner', () => {
   const props = { id: 'banner' }
@@ -58,5 +59,60 @@ describe('Banner', () => {
     })
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
+  })
+
+  describe('dismissal', () => {
+    // `v-show` hides the root with an inline `display: none`
+    const hidden = (wrapper: { attributes: (name: string) => string | undefined }) => !!wrapper.attributes('style')?.includes('display: none')
+
+    afterEach(() => {
+      localStorage.clear()
+      document.documentElement.style.removeProperty('--banner-dismiss-display')
+    })
+
+    it('stays hidden once closed', async () => {
+      localStorage.setItem('banner-dismiss', 'true')
+      const wrapper = await mountSuspended(Banner, { props: { id: 'dismiss', title: 'Title', close: true } })
+      await nextTick()
+
+      expect(hidden(wrapper)).toBe(true)
+
+      wrapper.unmount()
+    })
+
+    it('hides every banner with the same id', async () => {
+      const first = await mountSuspended(Banner, { props: { id: 'dismiss', title: 'First', close: true } })
+      const second = await mountSuspended(Banner, { props: { id: 'dismiss', title: 'Second', close: true } })
+
+      await first.find('[data-slot="banner-close"]').trigger('click')
+
+      expect(localStorage.getItem('banner-dismiss')).toBe('true')
+      expect(hidden(first)).toBe(true)
+      expect(hidden(second)).toBe(true)
+
+      first.unmount()
+      second.unmount()
+    })
+
+    it('follows a dismissal from another tab', async () => {
+      const wrapper = await mountSuspended(Banner, { props: { id: 'dismiss', title: 'Title', close: true } })
+      expect(hidden(wrapper)).toBe(false)
+
+      localStorage.setItem('banner-dismiss', 'true')
+      window.dispatchEvent(new StorageEvent('storage', { key: 'banner-dismiss', newValue: 'true', storageArea: localStorage }))
+      await nextTick()
+
+      expect(hidden(wrapper)).toBe(true)
+      expect(document.documentElement.style.getPropertyValue('--banner-dismiss-display')).toBe('none')
+
+      localStorage.removeItem('banner-dismiss')
+      window.dispatchEvent(new StorageEvent('storage', { key: 'banner-dismiss', newValue: null, storageArea: localStorage }))
+      await nextTick()
+
+      expect(hidden(wrapper)).toBe(false)
+      expect(document.documentElement.style.getPropertyValue('--banner-dismiss-display')).toBe('')
+
+      wrapper.unmount()
+    })
   })
 })

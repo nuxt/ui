@@ -33,7 +33,14 @@ function onConfirm() {
 </script>
 
 <template>
-  <UDrawer v-model:open="open" title="Pick a delivery time" description="We'll prepare your order as soon as possible." side="end">
+  <UDrawer
+    v-model:open="open"
+    title="Pick a delivery time"
+    description="We'll prepare your order as soon as possible."
+    side="end"
+    close
+    :ui="{ footer: 'justify-end' }"
+  >
     <UButton label="Open" color="neutral" variant="subtle" />
 
     <template #body>
@@ -41,8 +48,8 @@ function onConfirm() {
     </template>
 
     <template #footer>
-      <UButton label="Confirm delivery time" color="neutral" class="justify-center" @click="onConfirm" />
-      <UButton label="Cancel" color="neutral" variant="outline" class="justify-center" @click="open = false" />
+      <UButton label="Cancel" color="neutral" variant="outline" @click="open = false" />
+      <UButton label="Confirm delivery time" color="neutral" @click="onConfirm" />
     </template>
   </UDrawer>
 </template>

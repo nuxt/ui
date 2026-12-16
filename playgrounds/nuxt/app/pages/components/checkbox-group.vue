@@ -32,6 +32,11 @@ const itemsWithDescription = [
   { value: '2', label: 'Option 2', description: 'Description 2' },
   { value: '3', label: 'Option 3', description: 'Description 3' }
 ]
+const itemsWithDisabled = [
+  { value: '1', label: 'Option 1' },
+  { value: '2', label: 'Option 2', disabled: true },
+  { value: '3', label: 'Option 3' }
+]
 const itemsWithIcon = [
   { value: '1', label: 'System', icon: 'i-lucide-monitor' },
   { value: '2', label: 'Light', icon: 'i-lucide-sun' },
@@ -54,7 +59,10 @@ const itemsWithIcon = [
     <UCheckboxGroup :items="itemsWithDescription" :orientation="orientation" v-bind="props" />
     <UCheckboxGroup :items="itemsWithIcon" :orientation="orientation" v-bind="props" />
     <UCheckboxGroup :items="items" disabled :orientation="orientation" v-bind="props" />
+    <UCheckboxGroup :items="itemsWithDisabled" :orientation="orientation" v-bind="props" />
+    <UCheckboxGroup :items="items" :default-value="['1']" read-only :orientation="orientation" v-bind="props" />
     <UCheckboxGroup :items="items" legend="Legend" :orientation="orientation" v-bind="props" />
+    <UCheckboxGroup :items="items" :default-value="['1']" select-all :orientation="orientation" v-bind="props" />
     <UCheckboxGroup :items="items" legend="Legend" required :orientation="orientation" v-bind="props" />
     <UCheckboxGroup :items="items" :orientation="orientation" v-bind="props">
       <template #legend>

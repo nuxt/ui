@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Field parts > renders the DOM the app arranges 1`] = `
+"<div class="flex flex-col gap-1 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field" data-required=""><label class="block font-medium text-default data-required:after:content-['*'/''] data-required:after:ms-0.5 data-required:after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control" data-required="">Username</label>
+  <div class="relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[>:disabled]:cursor-not-allowed has-[>:disabled]:opacity-(--ui-disabled-opacity) transition-colors has-[>[data-invalid]]:ring has-[>[data-invalid]]:ring-inset has-[>[data-invalid]]:ring-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] text-[calc(var(--ui-control-text-md)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-md--line-height)+var(--ui-control-text-step,0px))] bg-default ring ring-inset ring-strong outline-accent-focus has-[>:focus-visible]:outline-(length:--ui-focus-width) has-[>:focus-visible]:ring-accent [--ui-accent:var(--ui-primary)]" data-slot="input-group"><input class="w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed" name="username" type="text" autocomplete="off" required="" data-slot="input" data-required="" id="ui-sdk-v-0-0-0-control" aria-labelledby="ui-sdk-v-0-0-0-label" aria-describedby="ui-sdk-v-0-0-0-description" value="">
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!---->
+  <p class="text-muted" data-slot="field-description" id="ui-sdk-v-0-0-0-description" data-required="">Lowercase letters and numbers.</p>
+</div>"
+`;

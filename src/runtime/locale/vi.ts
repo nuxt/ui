@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Đóng'
     },
+    alertDialog: {
+      cancel: 'Hủy',
+      confirm: 'Tiếp tục',
+      pending: 'Đang tải'
+    },
     authForm: {
-      hidePassword: 'Ẩn mật khẩu',
-      showPassword: 'Hiển thị mật khẩu',
       submit: 'Tiếp tục'
+    },
+    autocomplete: {
+      clear: 'Xóa',
+      loading: 'Đang tải',
+      noData: 'Không có dữ liệu',
+      noMatch: 'Không có kết quả phù hợp',
+      results: '{count} kết quả',
+      trigger: 'Hiển thị tùy chọn'
     },
     banner: {
       close: 'Đóng'
     },
+    blogPost: {
+      link: 'Liên kết bài viết'
+    },
     breadcrumb: {
       label: 'đường dẫn điều hướng'
     },
+    button: {
+      pending: 'Đang tải'
+    },
     calendar: {
-      label: 'Ngày sự kiện',
       monthPicker: 'Bộ chọn tháng',
       nextMonth: 'Tháng sau',
       nextYear: 'Năm sau',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'băng chuyền',
       slide: 'slide',
       slideLabel: '{slide} trên {total}'
+    },
+    changelogVersion: {
+      link: 'Liên kết phiên bản'
+    },
+    chart: {
+      label: 'Biểu đồ'
     },
     chatAttachment: {
       uploading: 'Đang tải lên',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Đã suy nghĩ',
       thoughtFor: 'Đã suy nghĩ {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Chọn tất cả'
+    },
     colorMode: {
       dark: 'Tối',
+      label: 'Chế độ màu',
       light: 'Sáng',
       switchToDark: 'Chuyển sang chế độ tối',
       switchToLight: 'Chuyển sang chế độ sáng',
       system: 'Hệ thống'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alpha',
+      blue: 'Xanh lam',
+      brightness: 'Độ chói',
+      chroma: 'Sắc độ',
+      chromaLightness: 'Sắc độ và độ sáng',
+      green: 'Xanh lục',
+      hue: 'Sắc màu',
+      lightness: 'Độ sáng',
+      red: 'Đỏ',
+      redGreen: 'Đỏ và xanh lục',
+      saturation: 'Độ bão hòa',
+      saturationBrightness: 'Độ bão hòa và độ chói',
+      saturationLightness: 'Độ bão hòa và độ sáng'
+    },
+    command: {
       back: 'Quay lại',
       close: 'Đóng',
       filterPlaceholder: 'Nhập lệnh hoặc tìm kiếm…',
+      loading: 'Đang tải',
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
-      results: 'Kết quả'
+      pending: 'Đang tải',
+      results: '{count} kết quả'
     },
     contentSearch: {
       links: 'Liên kết',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Tìm kiếm…'
     },
-    contentToc: {
-      title: 'Trong trang này'
+    pageCard: {
+      link: 'Liên kết thẻ'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Tìm kiếm…',
-      noMatch: 'Không có kết quả phù hợp'
+    pageFeature: {
+      link: 'Liên kết tính năng'
+    },
+    pageToc: {
+      title: 'Trong trang này'
     },
     dashboardSearch: {
       theme: 'Chủ đề'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Mở thanh bên'
     },
     drawer: {
-      close: 'Đóng'
+      close: 'Đóng',
+      pending: 'Đang tải',
+      resize: 'Đổi kích thước'
+    },
+    editorDragHandle: {
+      label: 'Kéo để di chuyển'
     },
     editorEmojiMenu: {
       label: 'Biểu tượng cảm xúc'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Quay lại trang chủ'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Xóa {filename}'
     },
     header: {
       close: 'Đóng menu',
       open: 'Mở menu'
     },
-    inputDate: {
-      day: 'ngày',
-      dayPeriod: 'SA/CH',
-      empty: 'Trống',
-      era: 'kỷ nguyên',
-      hour: 'giờ',
-      minute: 'phút',
-      month: 'tháng',
-      second: 'giây',
-      timeZoneName: 'múi giờ',
-      year: 'năm'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Xóa',
       create: 'Tạo "{label}"',
+      filterPlaceholder: 'Tìm kiếm…',
+      loading: 'Đang tải',
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} kết quả',
+      selectAll: 'Chọn tất cả',
       trigger: 'Hiển thị tùy chọn'
     },
-    inputNumber: {
+    input: {
+      clear: 'Xóa'
+    },
+    numberInput: {
       decrement: 'Giảm',
       increment: 'Tăng',
       roledescription: 'trường số'
     },
-    inputRating: {
-      rate: 'Đánh giá {value} trên {length}'
+    rating: {
+      rate: 'Đánh giá {value} trên {length}',
+      rated: 'Được đánh giá {value} trên {length}'
     },
-    inputTime: {
-      dayPeriod: 'SA/CH',
-      hour: 'giờ',
-      minute: 'phút',
-      second: 'giây',
-      timeZoneName: 'múi giờ'
+    resizable: {
+      resize: 'Đổi kích thước'
+    },
+    menu: {
+      pending: 'Đang tải'
+    },
+    navigationMenu: {
+      more: 'Thêm trang {label}'
     },
     listbox: {
-      filterPlaceholder: 'Tìm kiếm…',
-      noData: 'Không có dữ liệu',
-      noMatch: 'Không có kết quả phù hợp'
+      noData: 'Không có dữ liệu'
     },
-    modal: {
-      close: 'Đóng'
+    localeSelect: {
+      label: 'Ngôn ngữ'
+    },
+    dialog: {
+      close: 'Đóng',
+      pending: 'Đang tải'
     },
     pagination: {
       first: 'Trang đầu tiên',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Trang {page}',
       prev: 'Trang trước'
     },
-    pinInput: {
-      input: 'mã PIN, ký tự {index} trên {length}'
+    passwordInput: {
+      show: 'Hiển thị mật khẩu'
     },
     pricingTable: {
-      caption: 'So sánh các gói giá'
+      caption: 'So sánh các gói giá',
+      included: 'Đã bao gồm',
+      notIncluded: 'Không bao gồm'
     },
     prose: {
+      card: {
+        link: 'Liên kết thẻ'
+      },
       codeCollapse: {
         closeText: 'Thu gọn',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'thuộc tính',
         openText: 'Hiển thị'
       },
+      field: {
+        required: 'bắt buộc'
+      },
       pre: {
         copy: 'Sao chép mã vào bộ nhớ tạm'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Đóng',
+      title: 'Điều hướng',
       toggle: 'Mở/đóng'
     },
-    selectMenu: {
-      create: 'Tạo "{label}"',
+    select: {
+      clear: 'Xóa',
       filterPlaceholder: 'Tìm kiếm…',
+      loading: 'Đang tải',
+      more: '{count} more',
       noData: 'Không có dữ liệu',
-      noMatch: 'Không có kết quả phù hợp'
+      noMatch: 'Không có kết quả phù hợp',
+      results: '{count} kết quả',
+      selectAll: 'Chọn tất cả'
     },
     skeleton: {
       label: 'đang tải'
-    },
-    slideover: {
-      close: 'Đóng'
     },
     slider: {
       max: 'Tối đa',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Đóng'
     },
     toaster: {
-      label: 'Thông báo',
       viewport: 'Thông báo ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Đang tải',
+      pending: 'Đang tải'
+    },
+    triggerMenu: {
+      loading: 'Đang tải',
+      noMatch: 'Không có kết quả phù hợp',
+      pending: 'Đang tải',
+      results: '{count} kết quả'
     }
   }
 })

@@ -40,7 +40,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
   <ThemeStudioSection :label="title" :help-to="helpTo" :section-key="sectionKey">
     <template #actions>
       <UPopover v-model:open="shadeEditor" :content="editorContent" :ui="{ content: editorPanel }">
-        <UTooltip text="Adjust shades" ignore-non-keyboard-focus>
+        <UTooltip text="Adjust shades">
           <UButton
             :icon="studioIcons.options"
             color="neutral"
@@ -73,7 +73,6 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
             <UTooltip
               v-if="readable"
               text="The lightest shade with 4.5:1 contrast on the page and on soft fills, in light mode"
-              ignore-non-keyboard-focus
             >
               <UButton
                 :label="readableApplied ? `AA text on ${readable}` : `Use AA text (${readable})`"
@@ -91,7 +90,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
       </UPopover>
 
       <UPopover v-model:open="paletteEditor" :content="editorContent" :ui="{ content: editorPanel }">
-        <UTooltip text="Edit palette" ignore-non-keyboard-focus>
+        <UTooltip text="Edit palette">
           <UButton
             :icon="studioIcons.curve"
             color="neutral"

@@ -24,7 +24,6 @@ catalog:
   "@iconify-json/simple-icons": ^1.2.104
   "@iconify-json/vscode-icons": ^1.2.101
   "@iconify/vue": ^5.0.5
-  "@internationalized/date": ^3.12.4
   "@internationalized/number": ^3.6.9
   "@nuxt/content": ^3.17.0
   "@nuxt/eslint-config": ^1.17.0
@@ -72,6 +71,8 @@ catalog:
   "@tiptap/suggestion": ^3.33.0
   "@tiptap/vue-3": ^3.33.0
   "@types/sortablejs": ^1.15.9
+  "@ui-sdk/core": 0.1.0-beta.25
+  "@ui-sdk/vue": 0.1.0-beta.25
   "@unhead/vue": ^3.5.4
   "@vercel/analytics": ^2.0.1
   "@vercel/speed-insights": ^2.1.1
@@ -87,13 +88,11 @@ catalog:
   capture-website: ^5.1.0
   citty: ^0.2.2
   cn: ^0.4.0
-  colortranslator: ^5.0.0
   consola: ^3.4.2
   defu: ^6.1.7
   eslint: ^10.16.0
   eslint-plugin-better-tailwindcss: ^4.11.0
   fflate: ^0.8.3
-  fuse.js: ^7.5.0
   happy-dom: ^20.14.6
   hookable: ^6.1.2
   jiti: ^2.7.0
@@ -180,3 +179,5 @@ minimumReleaseAgeExclude:
   - "@comark/vue@0.9.1"
   - comark@0.9.1
   - "@nuxtjs/mdc@0.23.3"
+  - "@ui-sdk/core@0.1.0-beta.25"
+  - "@ui-sdk/vue@0.1.0-beta.25"

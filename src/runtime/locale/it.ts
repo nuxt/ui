@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Chiudi'
     },
+    alertDialog: {
+      cancel: 'Annulla',
+      confirm: 'Continua',
+      pending: 'Caricamento'
+    },
     authForm: {
-      hidePassword: 'Nascondi password',
-      showPassword: 'Mostra password',
       submit: 'Continua'
+    },
+    autocomplete: {
+      clear: 'Cancella',
+      loading: 'Caricamento',
+      noData: 'Nessun dato',
+      noMatch: 'Nessun dato corrispondente',
+      results: '{count} risultati',
+      trigger: 'Mostra opzioni'
     },
     banner: {
       close: 'Chiudi'
     },
+    blogPost: {
+      link: 'Link al post'
+    },
     breadcrumb: {
       label: 'percorso di navigazione'
     },
+    button: {
+      pending: 'Caricamento'
+    },
     calendar: {
-      label: 'Data dell\'evento',
       monthPicker: 'Selettore del mese',
       nextMonth: 'Mese successivo',
       nextYear: 'Anno successivo',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'carosello',
       slide: 'diapositiva',
       slideLabel: '{slide} di {total}'
+    },
+    changelogVersion: {
+      link: 'Link alla versione'
+    },
+    chart: {
+      label: 'Grafico'
     },
     chatAttachment: {
       uploading: 'Caricamento',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Ha pensato',
       thoughtFor: 'Ha pensato per {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Seleziona tutto'
+    },
     colorMode: {
       dark: 'Scuro',
+      label: 'Modalità colore',
       light: 'Chiaro',
       switchToDark: 'Passa alla modalità scura',
       switchToLight: 'Passa alla modalità chiara',
       system: 'Sistema'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blu',
+      brightness: 'Luminosità',
+      chroma: 'Croma',
+      chromaLightness: 'Croma e luminosità',
+      green: 'Verde',
+      hue: 'Tonalità',
+      lightness: 'Chiarezza',
+      red: 'Rosso',
+      redGreen: 'Rosso e verde',
+      saturation: 'Saturazione',
+      saturationBrightness: 'Saturazione e luminosità',
+      saturationLightness: 'Saturazione e chiarezza'
+    },
+    command: {
       back: 'Indietro',
       close: 'Chiudi',
       filterPlaceholder: 'Digita un comando o cerca…',
+      loading: 'Caricamento',
       noData: 'Nessun dato',
       noMatch: 'Nessun dato corrispondente',
-      results: 'Risultati'
+      pending: 'Caricamento',
+      results: '{count} risultati'
     },
     contentSearch: {
       links: 'Collegamenti',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Cerca…'
     },
-    contentToc: {
-      title: 'In questa pagina'
+    pageCard: {
+      link: 'Link alla scheda'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Cerca…',
-      noMatch: 'Nessun dato corrispondente'
+    pageFeature: {
+      link: 'Link alla funzionalità'
+    },
+    pageToc: {
+      title: 'In questa pagina'
     },
     dashboardSearch: {
       theme: 'Tema'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Apri barra laterale'
     },
     drawer: {
-      close: 'Chiudi'
+      close: 'Chiudi',
+      pending: 'Caricamento',
+      resize: 'Ridimensiona'
+    },
+    editorDragHandle: {
+      label: 'Trascina per spostare'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Torna alla home'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Rimuovi {filename}'
     },
     header: {
       close: 'Chiudi menu',
       open: 'Apri menu'
     },
-    inputDate: {
-      day: 'giorno',
-      dayPeriod: 'AM/PM',
-      empty: 'Vuoto',
-      era: 'era',
-      hour: 'ora',
-      minute: 'minuto',
-      month: 'mese',
-      second: 'secondo',
-      timeZoneName: 'fuso orario',
-      year: 'anno'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Cancella',
       create: 'Crea "{label}"',
+      filterPlaceholder: 'Cerca…',
+      loading: 'Caricamento',
       noData: 'Nessun dato',
       noMatch: 'Nessun dato corrispondente',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} risultati',
+      selectAll: 'Seleziona tutto',
       trigger: 'Mostra opzioni'
     },
-    inputNumber: {
+    input: {
+      clear: 'Cancella'
+    },
+    numberInput: {
       decrement: 'Diminuisci',
       increment: 'Aumenta',
       roledescription: 'campo numerico'
     },
-    inputRating: {
-      rate: 'Valuta {value} su {length}'
+    rating: {
+      rate: 'Valuta {value} su {length}',
+      rated: 'Valutato {value} su {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'ora',
-      minute: 'minuto',
-      second: 'secondo',
-      timeZoneName: 'fuso orario'
+    resizable: {
+      resize: 'Ridimensiona'
+    },
+    menu: {
+      pending: 'Caricamento'
+    },
+    navigationMenu: {
+      more: 'Altre pagine di {label}'
     },
     listbox: {
-      filterPlaceholder: 'Cerca…',
-      noData: 'Nessun dato',
-      noMatch: 'Nessun dato corrispondente'
+      noData: 'Nessun dato'
     },
-    modal: {
-      close: 'Chiudi'
+    localeSelect: {
+      label: 'Lingua'
+    },
+    dialog: {
+      close: 'Chiudi',
+      pending: 'Caricamento'
     },
     pagination: {
       first: 'Prima pagina',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: 'Pagina {page}',
       prev: 'Pagina precedente'
     },
-    pinInput: {
-      input: 'codice PIN, carattere {index} di {length}'
+    passwordInput: {
+      show: 'Mostra password'
     },
     pricingTable: {
-      caption: 'Confronto dei piani di prezzo'
+      caption: 'Confronto dei piani di prezzo',
+      included: 'Incluso',
+      notIncluded: 'Non incluso'
     },
     prose: {
+      card: {
+        link: 'Link alla scheda'
+      },
       codeCollapse: {
         closeText: 'Comprimi',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'proprietà',
         openText: 'Mostra'
       },
+      field: {
+        required: 'obbligatorio'
+      },
       pre: {
         copy: 'Copia codice negli appunti'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Chiudi',
+      title: 'Navigazione',
       toggle: 'Alterna'
     },
-    selectMenu: {
-      create: 'Crea "{label}"',
+    select: {
+      clear: 'Cancella',
       filterPlaceholder: 'Cerca…',
+      loading: 'Caricamento',
+      more: '{count} more',
       noData: 'Nessun dato',
-      noMatch: 'Nessun dato corrispondente'
+      noMatch: 'Nessun dato corrispondente',
+      results: '{count} risultati',
+      selectAll: 'Seleziona tutto'
     },
     skeleton: {
       label: 'caricamento'
-    },
-    slideover: {
-      close: 'Chiudi'
     },
     slider: {
       max: 'Massimo',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Chiudi'
     },
     toaster: {
-      label: 'Notifica',
       viewport: 'Notifiche ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Caricamento',
+      pending: 'Caricamento'
+    },
+    triggerMenu: {
+      loading: 'Caricamento',
+      noMatch: 'Nessun dato corrispondente',
+      pending: 'Caricamento',
+      results: '{count} risultati'
     }
   }
 })

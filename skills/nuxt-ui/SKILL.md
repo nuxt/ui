@@ -5,7 +5,7 @@ description: Build UIs with @nuxt/ui v5, 125+ accessible Vue components with Tai
 
 # Nuxt UI
 
-Vue component library built on [Reka UI](https://reka-ui.com/) + [Tailwind CSS](https://tailwindcss.com/). Works with Nuxt, Vue (Vite), Laravel (Vite + Inertia), and AdonisJS (Vite + Inertia).
+Vue component library built on [UI SDK](https://ui-sdk.dev) + [Tailwind CSS](https://tailwindcss.com/). Works with Nuxt, Vue (Vite), Laravel (Vite + Inertia), and AdonisJS (Vite + Inertia).
 
 ## MCP Server
 
@@ -24,7 +24,7 @@ When you need to know **what a component accepts** or **how its API works**, use
 
 ## Core rules (always apply)
 
-1. **Always wrap the app in `UApp`** — required for toasts, tooltips, and programmatic overlays. Accepts a `locale` prop for i18n.
+1. **No app wrapper** — add `<UToaster />` once in the root component if you use toasts. Tooltips and programmatic overlays need nothing. Set the language with `provideLocale(fr)`.
 2. **Always use semantic colors** — `text-default`, `bg-soft`, `border-default`, etc. Never use raw Tailwind palette colors like `text-gray-500`.
 3. **Look up the theme before customizing a component** — call the MCP `get-component-theme` tool for its slots, variants, default classes and CSS variables. Without the MCP, read `node_modules/@nuxt/ui/dist/runtime/theme/<component>.js` (`prose/` and `content/` for those components). A theme that extends another (`extendTheme(input, {...})` in Select) only holds its own changes, read the one it extends too.
 4. **Override priority** (highest wins): `class` prop → `ui` prop → nearest `<UTheme>` → `app.config.ui` → theme. Every override applies after the whole theme, compound variants included.
@@ -38,7 +38,7 @@ Based on the task, load the relevant reference files **before writing any code**
 
 **Guidelines** — design decisions and conventions:
 - [design-system](references/guidelines/design-system.md) — semantic colors, theming, brand customization, variants, the `ui` prop
-- [component-selection](references/guidelines/component-selection.md) — decision matrices: when to use Modal vs Slideover, Select vs SelectMenu, Toast vs Alert, etc.
+- [component-selection](references/guidelines/component-selection.md) — decision matrices: when to use Dialog vs Drawer, Select vs Combobox, Toast vs Alert, etc.
 - [conventions](references/guidelines/conventions.md) — coding patterns, slot naming, items arrays, composables, keyboard shortcuts
 - [forms](references/guidelines/forms.md) — form validation, field layout, error handling, Standard Schema
 
@@ -52,7 +52,7 @@ Based on the task, load the relevant reference files **before writing any code**
 **Recipes** — complete patterns for common tasks:
 - [data-tables](references/recipes/data-tables.md) — tables with filters, pagination, sorting, selection
 - [auth](references/recipes/auth.md) — login, signup, forgot password forms
-- [overlays](references/recipes/overlays.md) — modals, slideovers, drawers, command palette
+- [overlays](references/recipes/overlays.md) — dialogs, alert dialogs, drawers, command palette
 - [navigation](references/recipes/navigation.md) — headers, sidebars, breadcrumbs, tabs
 
 **Quick reference:**
@@ -69,7 +69,7 @@ Based on the task, load the relevant reference files **before writing any code**
 | Display data in a table | conventions, component-selection, data-tables |
 | Customize theme / brand colors | design-system |
 | Add a chat interface | conventions, chat |
-| Add a modal, slideover, or drawer | conventions, component-selection, overlays |
+| Add a dialog or drawer | conventions, component-selection, overlays |
 | Build site navigation | conventions, component-selection, navigation |
 | Build a documentation site | conventions, docs |
 | Render markdown | component-selection, components, docs |
@@ -101,9 +101,9 @@ export default defineNuxtConfig({
 ```vue
 <!-- app.vue -->
 <template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
+
+  <UToaster />
 </template>
 ```
 
@@ -155,9 +155,9 @@ app.mount('#app')
 ```vue
 <!-- src/App.vue -->
 <template>
-  <UApp>
-    <RouterView />
-  </UApp>
+  <RouterView />
+
+  <UToaster />
 </template>
 ```
 

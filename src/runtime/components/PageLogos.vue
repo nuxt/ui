@@ -32,7 +32,7 @@ export interface PageLogosSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { resolveAs } from '../utils'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'

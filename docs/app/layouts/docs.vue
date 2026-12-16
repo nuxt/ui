@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { useFilter } from '@nuxt/ui/composables'
 import type { ContentNavigationItem } from '@nuxt/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 const route = useRoute()
-const { scoreItem } = useFilter()
 const { navigationByCategory } = useNavigation(navigation!)
 
 const filteredNavigation = computed(() => {
@@ -15,7 +13,7 @@ const filteredNavigation = computed(() => {
 
   return navigationByCategory.value.map(item => ({
     ...item,
-    children: item.children?.filter(child => scoreItem(child, cleanedSearchTerm.value, ['title', 'description']) !== null)
+    children: item.children?.filter(child => [child.title, child.description].some(value => typeof value === 'string' && value.toLowerCase().includes(cleanedSearchTerm.value.toLowerCase())))
   })).filter(item => item.children && item.children.length > 0)
 })
 
@@ -37,11 +35,8 @@ watch(() => route.path, () => {
 const input = useTemplateRef('input')
 
 defineShortcuts({
-  '/': {
-    usingInput: false,
-    handler: () => {
-      input.value?.inputRef?.focus()
-    }
+  '/': () => {
+    input.value?.inputRef?.focus()
   }
 })
 </script>
@@ -60,11 +55,11 @@ defineShortcuts({
               </UInput>
             </template>
 
-            <UContentNavigation
+            <UNavigationAccordion
               :key="navigationKey"
-              :collapsible="false"
-              :navigation="filteredNavigation"
+              :items="mapNavigationGroups(filteredNavigation)"
               highlight
+              class="-mx-2.5 -mt-1.5"
               :ui="{
                 linkTrailingBadge: 'font-semibold uppercase'
               }"

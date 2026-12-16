@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-const { title = 'Test Modal', description = 'Test Description' } = defineProps<{
+const { title = 'Test Dialog', description = 'Test Description' } = defineProps<{
   title?: string
   description?: string
 }>()

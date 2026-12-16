@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { keepPanelsOpen, toolbarPanelClass } from '../../../utils/theme/studio'
 
 /**
  * The toolbar's pick-one controls (preset, icons): the shared trigger
@@ -31,7 +31,7 @@ const open = defineModel<boolean>('open', { default: false })
 
 const attrs = useAttrs()
 
-/** The selected row picked again, which Reka reports as a toggle off. */
+/** The selected row picked again, which the deselectable listbox reports as `null`. */
 const emit = defineEmits<{
   'reselect': [value: string | number]
   'update:modelValue': [value: string | number]
@@ -49,15 +49,15 @@ const applied = useHeldDuringPreview(() => props.modelValue)
 
 const triggerLabel = computed(() => props.items.find(item => item.value === applied.value)?.label ?? props.placeholder)
 
-// Reka toggles the selected row off with `undefined`; a pick-one control
-// keeps its value and just closes, but still reports the re-pick, which the
-// preset control turns into a re-apply.
+// The listbox is deselectable so a press on the selected row reports `null`;
+// a pick-one control keeps its value and just closes, but still reports the
+// re-pick, which the preset control turns into a re-apply.
 const selected = computed({
-  get: () => applied.value,
-  set: (value: string | number | undefined) => {
+  get: () => applied.value ?? null,
+  set: (value: string | number | null) => {
     const current = applied.value
     commit(() => {
-      if (value !== undefined) update(value)
+      if (value !== null) update(value)
       else if (current !== undefined) emit('reselect', current)
     })
     open.value = false
@@ -66,10 +66,9 @@ const selected = computed({
 
 // The applied row previews nothing: a preset previewed over its own edits
 // would drop them.
-function onHighlight(payload?: { value: unknown }) {
+function onHighlight(value: string | number | null) {
   if (!props.preview) return
-  const value = payload?.value as string | number | undefined
-  show(value === undefined || value === applied.value ? undefined : () => update(value))
+  show(value === null || value === applied.value ? undefined : () => update(value))
 }
 
 watch(open, (isOpen) => {
@@ -78,7 +77,7 @@ watch(open, (isOpen) => {
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content: toolbarPanelClass(vertical) }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content: toolbarPanelClass(vertical) }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       :label="triggerLabel"
       :icon="icon"
@@ -91,17 +90,18 @@ watch(open, (isOpen) => {
     <template #content>
       <!-- the popover already frames the panel, the listbox only fills it;
            the wrapper tells a hover from the listbox's own highlight on open,
-           in the capture phase so the move that highlights a row arms it -->
+           in the capture phase so the move that highlights a row arms it.
+           With virtual-focus, a hover moves the highlight like the keys do -->
       <div class="contents" @pointermove.capture="onPointermove" @keydown.capture="onKeydown">
         <UListbox
           v-model="selected"
           :items="items"
-          value-key="value"
-          highlight-on-hover
+          virtual-focus
+          deselectable
           :aria-label="(attrs['aria-label'] as string | undefined)"
-          :ui="{ root: 'ring-0 has-focus-visible:outline-0', content: 'max-h-106' }"
+          :ui="{ root: 'ring-0 focus-visible:outline-0 max-h-106' }"
           @highlight="onHighlight"
-          @leave="onHighlight()"
+          @pointerleave="onHighlight(null)"
         >
           <template v-for="(_, name) in $slots" :key="name" #[name]="scope">
             <slot :name="name" v-bind="scope ?? {}" />

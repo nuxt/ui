@@ -22,16 +22,16 @@ const state = reactive({
 </script>
 
 <template>
-  <UTabs :items="items" :ui="{ root: 'w-full max-w-sm items-start', list: 'w-auto' }">
+  <UTabs :items="items" aria-label="Settings" :ui="{ root: 'w-full max-w-sm items-start', list: 'w-auto' }">
     <template #account>
       <UForm :state="state">
         <UCard title="Account" description="Make changes to your account here. Click save when you're done." :ui="{ body: 'flex flex-col gap-4' }">
-          <UFormField label="Name" name="name">
+          <UField label="Name" name="name">
             <UInput v-model="state.name" class="w-full" />
-          </UFormField>
-          <UFormField label="Username" name="username">
+          </UField>
+          <UField label="Username" name="username">
             <UInput v-model="state.username" class="w-full" />
-          </UFormField>
+          </UField>
 
           <template #footer>
             <UButton type="submit" label="Save changes" />
@@ -43,15 +43,15 @@ const state = reactive({
     <template #password>
       <UForm :state="state">
         <UCard title="Password" description="Change your password here. After saving, you'll be logged out." :ui="{ body: 'flex flex-col gap-4' }">
-          <UFormField label="Current Password" name="current" required>
+          <UField label="Current Password" name="current">
             <UInput v-model="state.currentPassword" type="password" required class="w-full" />
-          </UFormField>
-          <UFormField label="New Password" name="new" required>
+          </UField>
+          <UField label="New Password" name="new">
             <UInput v-model="state.newPassword" type="password" required class="w-full" />
-          </UFormField>
-          <UFormField label="Confirm Password" name="confirm" required>
+          </UField>
+          <UField label="Confirm Password" name="confirm">
             <UInput v-model="state.confirmPassword" type="password" required class="w-full" />
-          </UFormField>
+          </UField>
 
           <template #footer>
             <UButton type="submit" label="Save password" />

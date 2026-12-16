@@ -6,9 +6,9 @@
       select: { size: 'lg' }
     }"
     :ui="{
-      button: { base: 'rounded-full' },
-      input: { root: 'rounded-full' },
-      select: { base: 'rounded-full' }
+      button: { root: 'rounded-full' },
+      input: { group: 'rounded-full' },
+      select: { trigger: 'rounded-full' }
     }"
   >
     <div class="flex items-center gap-2">

@@ -24,32 +24,32 @@ const fieldUi = computed(() => (props.vertical
     class="relative"
     :class="vertical ? 'flex flex-col gap-3' : 'flex items-center gap-x-1.5 min-w-0 overflow-x-auto scroll-shadow-x p-1 -m-1 scrollbar-none [&::-webkit-scrollbar]:hidden'"
   >
-    <UFormField label="Preset" :ui="fieldUi">
+    <UField label="Preset" :ui="fieldUi">
       <ThemeStudioToolbarPreset :vertical="vertical" />
-    </UFormField>
+    </UField>
 
-    <UFormField label="Colors" :ui="fieldUi">
+    <UField label="Colors" :ui="fieldUi">
       <ThemeStudioToolbarColors :vertical="vertical" />
-    </UFormField>
+    </UField>
 
-    <UFormField label="Surfaces" :ui="fieldUi">
+    <UField label="Surfaces" :ui="fieldUi">
       <ThemeStudioToolbarSurfaces :vertical="vertical" />
-    </UFormField>
+    </UField>
 
-    <UFormField label="Text" :ui="fieldUi">
+    <UField label="Text" :ui="fieldUi">
       <ThemeStudioToolbarFont :vertical="vertical" />
-    </UFormField>
+    </UField>
 
-    <UFormField label="Icons" :ui="fieldUi">
+    <UField label="Icons" :ui="fieldUi">
       <ThemeStudioToolbarIcons :vertical="vertical" />
-    </UFormField>
+    </UField>
 
-    <UFormField label="Variables" :ui="fieldUi">
+    <UField label="Variables" :ui="fieldUi">
       <ThemeStudioToolbarLayout :vertical="vertical" />
-    </UFormField>
+    </UField>
 
-    <UFormField label="Defaults" :ui="fieldUi">
+    <UField label="Defaults" :ui="fieldUi">
       <ThemeStudioToolbarDefaults :vertical="vertical" />
-    </UFormField>
+    </UField>
   </div>
 </template>

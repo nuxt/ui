@@ -5,7 +5,7 @@ description: 'A composable to build guided tours by re-anchoring a single Popove
 
 ## Usage
 
-Use the auto-imported `useTour` composable to drive a guided tour with a single [Popover](/docs/components/popover) whose anchor moves between steps. The composable owns the step state and resolves each step's `target` into a `reference` you bind to `<UPopover>`, while you keep full control over the content and navigation.
+Use the auto-imported `useTour` composable to drive a guided tour with a single [Popover](/docs/components/popover) whose anchor moves between steps. The composable owns the step state and resolves each step's `target` into a `reference` you pass to the `content.anchor` of `<UPopover>`, while you keep full control over the content and navigation.
 
 ::component-example
 ---
@@ -30,7 +30,7 @@ const tour = useTour([
 <template>
   <UButton @click="tour.start()">Start tour</UButton>
 
-  <UPopover :open="tour.open.value" :reference="tour.reference.value" :dismissible="false">
+  <UPopover :open="tour.open.value" :content="{ anchor: tour.reference.value }" :dismissible="false">
     <template #content>
       <!-- your content + buttons -->
       <UButton :disabled="!tour.hasPrev.value" @click="tour.prev()">Back</UButton>
@@ -40,7 +40,7 @@ const tour = useTour([
 </template>
 ```
 
-- Built on the Popover's reactive `reference` prop, so the popover smoothly repositions when the active step changes.
+- Built on the Popover's reactive `content.anchor`, so the popover smoothly repositions when the active step changes.
 - The active target is scrolled into view automatically when a step becomes active.
 - Since you render the content yourself, there is no extra theme or locale to maintain.
 
@@ -108,7 +108,7 @@ const tour = useTour([
   ::
 
   ::field{name="reference" type="ComputedRef<ReferenceElement | undefined>"}
-  The resolved anchor for the current step, to pass to `<UPopover :reference>`.
+  The resolved anchor for the current step, to pass to `<UPopover :content="{ anchor }">`.
   ::
 
   ::field{name="total" type="ComputedRef<number>"}

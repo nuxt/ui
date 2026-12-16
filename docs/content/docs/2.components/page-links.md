@@ -106,7 +106,7 @@ While these examples use [Nuxt Content](https://content.nuxt.com), the component
 
 ### Within a page
 
-Use the PageLinks component in the `bottom` slot of the ContentToc component to display a list of links below the table of contents.
+Use the PageLinks component in the `bottom` slot of the PageToc component to display a list of links below the table of contents.
 
 ```vue [pages/\[...slug\\].vue]{48-52}
 <script setup lang="ts">
@@ -152,17 +152,17 @@ const links = computed<PageLink[]>(() => [{
 
       <USeparator />
 
-      <UContentSurround :surround="surround" />
+      <UPageSurround :surround="surround" />
     </UPageBody>
 
     <template #end>
-      <UContentToc :links="page.body.toc.links">
+      <UPageToc :links="page.body.toc.links">
         <template #bottom>
           <USeparator type="dashed" />
 
           <UPageLinks title="Community" :links="links" />
         </template>
-      </UContentToc>
+      </UPageToc>
     </template>
   </UPage>
 </template>

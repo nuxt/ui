@@ -9,19 +9,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'بند کریں'
     },
+    alertDialog: {
+      cancel: 'منسوخ کریں',
+      confirm: 'جاری رکھیں',
+      pending: 'لوڈ ہو رہا ہے'
+    },
     authForm: {
-      hidePassword: 'پاس ورڈ چھپائیں',
-      showPassword: 'پاس ورڈ دکھائیں',
       submit: 'جاری رکھیں'
+    },
+    autocomplete: {
+      clear: 'صاف کریں',
+      loading: 'لوڈ ہو رہا ہے',
+      noData: 'کوئی ڈیٹا نہیں',
+      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
+      results: '{count} نتائج',
+      trigger: 'اختیارات دکھائیں'
     },
     banner: {
       close: 'بند کریں'
     },
+    blogPost: {
+      link: 'پوسٹ کا لنک'
+    },
     breadcrumb: {
       label: 'نیویگیشن کا راستہ'
     },
+    button: {
+      pending: 'لوڈ ہو رہا ہے'
+    },
     calendar: {
-      label: 'تقریب کی تاریخ',
       monthPicker: 'مہینے کا انتخاب',
       nextMonth: 'اگلا مہینہ',
       nextYear: 'اگلا سال',
@@ -36,6 +52,12 @@ export default defineLocale<Messages>({
       roledescription: 'کیروسل',
       slide: 'سلائیڈ',
       slideLabel: '{total} میں سے {slide}'
+    },
+    changelogVersion: {
+      link: 'ورژن کا لنک'
+    },
+    chart: {
+      label: 'چارٹ'
     },
     chatAttachment: {
       uploading: 'اپ لوڈ ہو رہا ہے',
@@ -61,20 +83,41 @@ export default defineLocale<Messages>({
       thought: 'سوچا',
       thoughtFor: '{duration} سوچا'
     },
+    checkboxGroup: {
+      selectAll: 'سب منتخب کریں'
+    },
     colorMode: {
       dark: 'تاریک',
+      label: 'رنگ موڈ',
       light: 'روشن',
       switchToDark: 'تاریک موڈ میں تبدیل کریں',
       switchToLight: 'روشن موڈ میں تبدیل کریں',
       system: 'سسٹم'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'الفا',
+      blue: 'نیلا',
+      brightness: 'چمک',
+      chroma: 'کروما',
+      chromaLightness: 'کروما اور ہلکا پن',
+      green: 'سبز',
+      hue: 'رنگت',
+      lightness: 'ہلکا پن',
+      red: 'سرخ',
+      redGreen: 'سرخ اور سبز',
+      saturation: 'سیچوریشن',
+      saturationBrightness: 'سیچوریشن اور چمک',
+      saturationLightness: 'سیچوریشن اور ہلکا پن'
+    },
+    command: {
       back: 'واپس',
       close: 'بند کریں',
       filterPlaceholder: 'کمانڈ ٹائپ کریں یا تلاش کریں…',
+      loading: 'لوڈ ہو رہا ہے',
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
-      results: 'نتائج'
+      pending: 'لوڈ ہو رہا ہے',
+      results: '{count} نتائج'
     },
     contentSearch: {
       links: 'لنکس',
@@ -84,12 +127,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'تلاش کریں…'
     },
-    contentToc: {
-      title: 'اس صفحے پر'
+    pageCard: {
+      link: 'کارڈ کا لنک'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'تلاش کریں…',
-      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
+    pageFeature: {
+      link: 'فیچر کا لنک'
+    },
+    pageToc: {
+      title: 'اس صفحے پر'
     },
     dashboardSearch: {
       theme: 'تھیم'
@@ -106,7 +151,12 @@ export default defineLocale<Messages>({
       open: 'سائیڈ بار کھولیں'
     },
     drawer: {
-      close: 'بند کریں'
+      close: 'بند کریں',
+      pending: 'لوڈ ہو رہا ہے',
+      resize: 'سائز تبدیل کریں'
+    },
+    editorDragHandle: {
+      label: 'منتقل کرنے کے لیے گھسیٹیں'
     },
     editorEmojiMenu: {
       label: 'ایموجیز'
@@ -120,53 +170,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'ہوم پیج پر واپس جائیں'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} ہٹائیں'
     },
     header: {
       close: 'مینو بند کریں',
       open: 'مینو کھولیں'
     },
-    inputDate: {
-      day: 'دن',
-      dayPeriod: 'AM/PM',
-      empty: 'خالی',
-      era: 'دور',
-      hour: 'گھنٹہ',
-      minute: 'منٹ',
-      month: 'مہینہ',
-      second: 'سیکنڈ',
-      timeZoneName: 'ٹائم زون',
-      year: 'سال'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'صاف کریں',
       create: '"{label}" بنائیں',
+      filterPlaceholder: 'تلاش کریں…',
+      loading: 'لوڈ ہو رہا ہے',
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} نتائج',
+      selectAll: 'سب منتخب کریں',
       trigger: 'اختیارات دکھائیں'
     },
-    inputNumber: {
+    input: {
+      clear: 'صاف کریں'
+    },
+    numberInput: {
       decrement: 'کمی',
       increment: 'اضافہ',
       roledescription: 'عددی فیلڈ'
     },
-    inputRating: {
-      rate: '{length} میں سے {value} کی درجہ بندی کریں'
+    rating: {
+      rate: '{length} میں سے {value} کی درجہ بندی کریں',
+      rated: '{length} میں سے {value} کی درجہ بندی'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'گھنٹہ',
-      minute: 'منٹ',
-      second: 'سیکنڈ',
-      timeZoneName: 'ٹائم زون'
+    resizable: {
+      resize: 'سائز تبدیل کریں'
+    },
+    menu: {
+      pending: 'لوڈ ہو رہا ہے'
+    },
+    navigationMenu: {
+      more: '{label} کے مزید صفحات'
     },
     listbox: {
-      filterPlaceholder: 'تلاش کریں…',
-      noData: 'کوئی ڈیٹا نہیں',
-      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
+      noData: 'کوئی ڈیٹا نہیں'
     },
-    modal: {
-      close: 'بند کریں'
+    localeSelect: {
+      label: 'زبان'
+    },
+    dialog: {
+      close: 'بند کریں',
+      pending: 'لوڈ ہو رہا ہے'
     },
     pagination: {
       first: 'پہلا صفحہ',
@@ -176,13 +234,18 @@ export default defineLocale<Messages>({
       page: 'صفحہ {page}',
       prev: 'پچھلا صفحہ'
     },
-    pinInput: {
-      input: 'PIN کوڈ، {length} میں سے حرف {index}'
+    passwordInput: {
+      show: 'پاس ورڈ دکھائیں'
     },
     pricingTable: {
-      caption: 'قیمت کے پلانز کا موازنہ'
+      caption: 'قیمت کے پلانز کا موازنہ',
+      included: 'شامل',
+      notIncluded: 'شامل نہیں'
     },
     prose: {
+      card: {
+        link: 'کارڈ کا لنک'
+      },
       codeCollapse: {
         closeText: 'سکیڑیں',
         label: '{name} {text}',
@@ -195,6 +258,9 @@ export default defineLocale<Messages>({
         name: 'خصوصیات',
         openText: 'دکھائیں'
       },
+      field: {
+        required: 'لازمی'
+      },
       pre: {
         copy: 'کوڈ کاپی کریں'
       },
@@ -205,19 +271,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'بند کریں',
+      title: 'نیویگیشن',
       toggle: 'ٹوگل کریں'
     },
-    selectMenu: {
-      create: '"{label}" بنائیں',
+    select: {
+      clear: 'صاف کریں',
       filterPlaceholder: 'تلاش کریں…',
+      loading: 'لوڈ ہو رہا ہے',
+      more: '{count} more',
       noData: 'کوئی ڈیٹا نہیں',
-      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
+      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
+      results: '{count} نتائج',
+      selectAll: 'سب منتخب کریں'
     },
     skeleton: {
       label: 'لوڈ ہو رہا ہے'
-    },
-    slideover: {
-      close: 'بند کریں'
     },
     slider: {
       max: 'زیادہ سے زیادہ',
@@ -236,8 +304,20 @@ export default defineLocale<Messages>({
       close: 'بند کریں'
     },
     toaster: {
-      label: 'اطلاع',
       viewport: 'اطلاعات ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'لوڈ ہو رہا ہے',
+      pending: 'لوڈ ہو رہا ہے'
+    },
+    triggerMenu: {
+      loading: 'لوڈ ہو رہا ہے',
+      noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
+      pending: 'لوڈ ہو رہا ہے',
+      results: '{count} نتائج'
     }
   }
 })

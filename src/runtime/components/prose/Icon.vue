@@ -32,5 +32,5 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <UIcon :name="props.name" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)" />
+  <UIcon :name="props.name" :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)" />
 </template>

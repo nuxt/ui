@@ -1,65 +1,20 @@
-<!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { MaybeRefOrGetter } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ColorPickerOptions, ColorPickerState, ColorPickerValueChangeDetails, ColorPickerValueCommitDetails } from '@ui-sdk/vue/color-picker'
 import theme from '../theme/color-picker'
-import type { HSLObject } from 'colortranslator'
 import type { ComponentConfig } from '../types/tv'
 
 type ColorPicker = ComponentConfig<typeof theme, AppConfig, 'colorPicker'>
 
-type HSVColor = {
-  h: number
-  s: number
-  v: number
-}
+export type { ColorPickerValueChangeDetails, ColorPickerValueCommitDetails, ColorPickerValueChangeReason, ColorPickerChangeOptions, ColorPickerSpace, ColorChannel, ColorPickerState, ColorPickerSliderState, ColorPickerSwatchItemState } from '@ui-sdk/vue/color-picker'
 
-function HSLtoHSV(hsl: HSLObject): HSVColor {
-  const x = hsl.S * (hsl.L < 50 ? hsl.L : 100 - hsl.L)
-  const v = hsl.L + (x / 100)
-
-  return {
-    h: hsl.H,
-    s: hsl.L === 0 ? hsl.S : 2 * x / v,
-    v
-  }
-}
-
-function HSVtoHSL(hsv: HSVColor): HSLObject {
-  const x = (200 - hsv.s) * hsv.v / 100
-
-  return {
-    H: hsv.h,
-    S: x === 0 || x === 200 ? 0 : Math.round(hsv.s * hsv.v / (x <= 100 ? x : 200 - x)),
-    L: x / 2
-  }
-}
-
-export type ColorPickerProps = {
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
-  /**
-   * Throttle time in ms for the color picker
-   * @defaultValue 50
-   */
-  throttle?: number
-  /**
-   * Disable the color picker
-   */
-  disabled?: boolean
-  /**
-   * The default value of the color picker
-   * @defaultValue '#FFFFFF'
-   */
+export interface ColorPickerProps extends Omit<ColorPickerOptions, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit'> {
+  /** The value at first, when uncontrolled, as a CSS color. A form reset returns to it. Black when not set. */
   defaultValue?: string
-  /**
-   * Format of the color
-   * @defaultValue 'hex'
-   */
-  format?: 'hex' | 'rgb' | 'hsl' | 'cmyk' | 'lab'
+  /** The value, as a CSS color like `#0ea5e9` or `oklch(0.62 0.19 259)`. Can be bound with `v-model`. */
+  modelValue?: string
+  /** Show a slider for the alpha channel next to the hue slider. */
+  alpha?: boolean
   /**
    * @defaultValue 'md'
    */
@@ -68,249 +23,159 @@ export type ColorPickerProps = {
   ui?: ColorPicker['slots']
 }
 
+export interface ColorPickerEmits {
+  'update:modelValue': [value: string]
+  'valueChange': [value: string, details: ColorPickerValueChangeDetails]
+  'valueCommit': [value: string, details: ColorPickerValueCommitDetails]
+  'change': [event: Event]
+}
 </script>
 
 <script setup lang="ts">
-import { ref, nextTick, computed, toValue } from 'vue'
-import { Primitive } from 'reka-ui'
-import { useEventListener, useElementBounding, watchThrottled, watchPausable } from '@vueuse/core'
-import { isClient } from '@vueuse/shared'
-import { ColorTranslator } from 'colortranslator'
+import { computed } from 'vue'
+import { ColorPicker as ColorPickerRoot, ColorPickerArea, ColorPickerAreaCanvas, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerSliderThumb, createColorPickerController } from '@ui-sdk/vue/color-picker'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
+import { useFormField } from '../composables/useFormField'
+import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
+import { useColorPickerParts } from '../parts/color-picker'
 
-const _props = withDefaults(defineProps<ColorPickerProps>(), {
-  format: 'hex',
-  throttle: 50,
-  defaultValue: '#FFFFFF'
-})
+defineOptions({ inheritAttrs: false })
 
-const props = useComponentProps('colorPicker', _props, theme)
+const _props = defineProps<ColorPickerProps>()
+const emits = defineEmits<ColorPickerEmits>()
 
-const modelValue = defineModel<string>(undefined)
+const props = useComponentProps<ColorPickerProps>('colorPicker', _props, theme)
 
 const overrides = useComponentOverrides((ui: ColorPicker['AppConfig']['ui']) => ui.colorPicker)
 
+const rootProps = useForwardProps(props, ['defaultValue', 'space', 'format', 'gamut', 'readOnly', 'required', 'form', 'debug'])
+
+const { emitFormChange, emitFormInput, size: formFieldSize, name, disabled: formFieldDisabled } = useFormField<ColorPickerProps>(_props)
+
+// The caller's controller or our own, exposed to set the color from a template ref
+const controller = props.controller ?? createColorPickerController()
+
+// eslint-disable-next-line vue/no-dupe-keys
+const size = computed(() => formFieldSize.value ?? props.size)
+
+const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
-  size: props.size
+  space: props.space,
+  size: size.value
 }))
 
-const pickedColor = computed<HSVColor>({
-  get() {
-    try {
-      const color = new ColorTranslator(modelValue.value || props.defaultValue)
+// The parts take the classes of their theme slot from here
+useColorPickerParts(ui, () => props.ui)
 
-      return HSLtoHSV(color.HSLObject)
-    } catch (_) {
-      return { h: 0, s: 0, v: 100 }
-    }
-  },
-  set(value) {
-    const color = new ColorTranslator(HSVtoHSL(value), {
-      labUnit: 'percent',
-      cmykUnit: 'percent',
-      cmykFunction: 'cmyk'
-    })
+const { t, code } = useLocale()
 
-    switch (props.format) {
-      case 'rgb':
-        modelValue.value = color.RGB
-        break
-      case 'hsl':
-        modelValue.value = color.HSL
-        break
-      case 'cmyk':
-        modelValue.value = color.CMYK
-        break
-      case 'lab':
-        modelValue.value = color.CIELab
-        break
-      case 'hex':
-      default:
-        modelValue.value = color.HEX
-    }
-  }
-})
-
-function useColorDraggable(targetElement: MaybeRefOrGetter<HTMLElement | null>,
-  containerElement: MaybeRefOrGetter<HTMLElement | null>,
-  axis: 'x' | 'y' | 'both' = 'both',
-  initialPosition = { x: 0, y: 0 },
-  disabled?: MaybeRefOrGetter<boolean | undefined>
-) {
-  const position = ref<{ x: number, y: number }>(initialPosition)
-  const pressedDelta = ref<{ x: number, y: number }>()
-  const targetRect = useElementBounding(targetElement)
-  const containerRect = useElementBounding(containerElement)
-
-  function start(event: PointerEvent) {
-    if (toValue(disabled)) return event.preventDefault()
-
-    const container = toValue(containerElement)
-
-    pressedDelta.value = {
-      x: event.clientX - (container ? event.clientX - containerRect.left.value + container.scrollLeft : targetRect.left.value),
-      y: event.clientY - (container ? event.clientY - containerRect.top.value + container.scrollTop : targetRect.top.value)
-    }
-
-    move(event)
-  }
-
-  function move(event: PointerEvent) {
-    if (!pressedDelta.value) return
-
-    const container = toValue(containerElement)
-    let { x, y } = position.value
-
-    if (container && (axis === 'x' || axis === 'both')) {
-      x = Math.min(Math.max(0, (event.clientX - pressedDelta.value.x) / container.scrollWidth * 100), 100)
-    }
-
-    if (container && (axis === 'y' || axis === 'both')) {
-      y = Math.min(Math.max(0, (event.clientY - pressedDelta.value.y) / container.scrollHeight * 100), 100)
-    }
-
-    position.value = { x, y }
-  }
-
-  function end() {
-    if (!pressedDelta.value) {
-      return
-    }
-
-    pressedDelta.value = undefined
-  }
-
-  if (isClient) {
-    useEventListener(containerElement, 'pointerdown', start)
-    useEventListener(window, 'pointermove', move)
-    useEventListener(window, 'pointerup', end)
-  }
-
+// UI SDK names the thumbs in English, by the channels they move: the area's two, and the slider's hue, or blue in `srgb`
+const labels = computed(() => {
+  const space = props.space ?? 'hsv'
   return {
-    position
-  }
-}
-
-function normalizeHue(hue: number, dir: 'left' | 'right' = 'left'): number {
-  if (dir === 'right') {
-    return (hue * 100) / 360
-  }
-
-  return (hue / 100) * 360
-}
-
-function normalizeBrightness(brightness: number): number {
-  return 100 - brightness
-}
-
-const selectorRef = ref<HTMLDivElement | null>(null)
-const selectorThumbRef = ref<HTMLDivElement | null>(null)
-const trackRef = ref<HTMLDivElement | null>(null)
-const trackThumbRef = ref<HTMLDivElement | null>(null)
-
-// eslint-disable-next-line vue/no-dupe-keys
-const disabled = computed(() => props.disabled)
-
-const { position: selectorThumbPosition } = useColorDraggable(selectorThumbRef, selectorRef, 'both', {
-  x: pickedColor.value.s,
-  y: normalizeBrightness(pickedColor.value.v)
-}, disabled)
-
-const { position: trackThumbPosition } = useColorDraggable(trackThumbRef, trackRef, 'y', {
-  x: 0,
-  y: normalizeHue(pickedColor.value.h, 'right')
-}, disabled)
-
-const { pause: pauseWatchColor, resume: resumeWatchColor } = watchPausable(pickedColor, (hsb) => {
-  selectorThumbPosition.value = {
-    x: hsb.s,
-    y: normalizeBrightness(hsb.v)
-  }
-  trackThumbPosition.value = {
-    x: 0,
-    y: normalizeHue(hsb.h, 'right')
+    area: t({ hsv: 'colorPicker.saturationBrightness', hsl: 'colorPicker.saturationLightness', srgb: 'colorPicker.redGreen', oklch: 'colorPicker.chromaLightness' }[space]),
+    slider: t(space === 'srgb' ? 'colorPicker.blue' : 'colorPicker.hue'),
+    alpha: t('colorPicker.alpha')
   }
 })
 
-watchThrottled([selectorThumbPosition, trackThumbPosition], () => {
-  pauseWatchColor()
+// UI SDK reads the values of the thumbs in English too, like "Saturation 50%, Brightness 30%" or "120 degrees".
+// The same channels, read in the locale: the coordinate of the color, its scale, its unit and its decimals.
+type Channel = [index: number, scale: number, unit: 'degree' | 'percent' | undefined, digits: number]
+type ChannelName = 'saturation' | 'brightness' | 'lightness' | 'chroma' | 'red' | 'green'
 
-  pickedColor.value = {
-    h: normalizeHue(trackThumbPosition.value.y),
-    s: selectorThumbPosition.value.x,
-    v: normalizeBrightness(selectorThumbPosition.value.y)
+const hue: Channel = [0, 1, 'degree', 0]
+const percent = (index: number): Channel => [index, 1, 'percent', 0]
+const byte = (index: number): Channel => [index, 255, undefined, 0]
+const CHANNELS: Record<NonNullable<ColorPickerProps['space']>, { area: [[ChannelName, Channel], [ChannelName, Channel]], slider: Channel }> = {
+  hsv: { area: [['saturation', percent(1)], ['brightness', percent(2)]], slider: hue },
+  hsl: { area: [['saturation', percent(1)], ['lightness', percent(2)]], slider: hue },
+  srgb: { area: [['red', byte(0)], ['green', byte(1)]], slider: byte(2) },
+  oklch: { area: [['chroma', [1, 1, undefined, 3]], ['lightness', [0, 100, 'percent', 1]]], slider: [2, 1, 'degree', 0] }
+}
+
+const formatters = computed(() => {
+  const cache = new Map<string, Intl.NumberFormat>()
+  return (unit: Channel[2], digits: number) => {
+    const key = `${unit}-${digits}`
+    if (!cache.has(key)) {
+      cache.set(key, new Intl.NumberFormat(code.value, { maximumFractionDigits: digits, ...(unit && { style: 'unit', unit, unitDisplay: unit === 'degree' ? 'long' : 'short' }) }))
+    }
+    return cache.get(key)!
+  }
+})
+
+function read(color: ColorPickerState['color'], [index, scale, unit, digits]: Channel) {
+  const coord = index === 3 ? color.alpha : color.coords[index]
+  return formatters.value(unit, digits).format((Number.isFinite(coord) ? coord as number : 0) * scale)
+}
+
+function valueText(color: ColorPickerState['color'], thumb: 'area' | 'slider' | 'alpha') {
+  const { area: [[x, xChannel], [y, yChannel]], slider } = CHANNELS[props.space ?? 'hsv']
+  if (thumb === 'area') {
+    return `${t(`colorPicker.${x}`)} ${read(color, xChannel)}, ${t(`colorPicker.${y}`)} ${read(color, yChannel)}`
+  }
+  return read(color, thumb === 'slider' ? slider : [3, 100, 'percent', 0])
+}
+
+// No gradient draws the area of these spaces, so a canvas paints it
+const canvas = computed(() => props.space === 'oklch' || props.space === 'srgb')
+
+function onValueChange(value: string, details: ColorPickerValueChangeDetails) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
+    return
   }
 
-  nextTick(resumeWatchColor)
-}, { throttle: () => props.throttle })
+  emits('update:modelValue', value)
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormInput()
+  }
+}
 
-const trackThumbColor = computed(() => new ColorTranslator(HSVtoHSL({
-  h: normalizeHue(trackThumbPosition.value.y),
-  s: 100,
-  v: 100
-})).HEX)
+function onValueCommit(value: string, details: ColorPickerValueCommitDetails) {
+  emits('valueCommit', value, details)
 
-const selectorStyle = computed(() => ({
-  backgroundColor: trackThumbColor.value
-}))
+  // @ts-expect-error - 'target' does not exist in type 'EventInit'
+  emits('change', new Event('change', { target: { value } }))
+  emitFormChange()
+}
 
-const selectorThumbStyle = computed(() => ({
-  backgroundColor: new ColorTranslator(modelValue.value || props.defaultValue).HEX,
-  left: `${selectorThumbPosition.value.x}%`,
-  top: `${selectorThumbPosition.value.y}%`
-}))
-
-const trackThumbStyle = computed(() => ({
-  backgroundColor: trackThumbColor.value,
-  top: `${trackThumbPosition.value.y}%`
-}))
+defineExpose({
+  /** The controller of the picker: `getValue()`, `setValue(value)` and `focus()`. */
+  controller
+})
 </script>
 
 <template>
-  <Primitive :as="props.as" data-slot="color-picker" :class="ui.root({ class: [props.ui?.root, props.class] })" :data-disabled="disabled ? true : undefined">
-    <div data-slot="color-picker-picker" :class="ui.picker({ class: props.ui?.picker })">
-      <div
-        ref="selectorRef"
-        data-slot="color-picker-selector"
-        :class="ui.selector({ class: props.ui?.selector })"
-        :style="selectorStyle"
-      >
-        <div data-slot="color-picker-selectorBackground" :class="ui.selectorBackground({ class: props.ui?.selectorBackground })" data-color-picker-background>
-          <div
-            ref="selectorThumbRef"
-            data-slot="color-picker-selectorThumb"
-            :class="ui.selectorThumb({ class: props.ui?.selectorThumb })"
-            :style="selectorThumbStyle"
-            :data-disabled="disabled ? true : undefined"
-          />
-        </div>
-      </div>
-      <div
-        ref="trackRef"
-        data-slot="color-picker-track"
-        :class="ui.track({ class: props.ui?.track })"
-        data-color-picker-track
-      >
-        <div
-          ref="trackThumbRef"
-          data-slot="color-picker-trackThumb"
-          :class="ui.trackThumb({ class: props.ui?.trackThumb })"
-          :style="trackThumbStyle"
-          :data-disabled="disabled ? true : undefined"
-        />
-      </div>
-    </div>
-  </Primitive>
+  <ColorPickerRoot
+    v-bind="{ ...rootProps, ...$attrs }"
+    :value="props.modelValue"
+    :name="name"
+    :disabled="disabled"
+    :controller="controller"
+    :class="props.class"
+    @value-change="onValueChange"
+    @value-commit="onValueCommit"
+  >
+    <template #default="{ state }">
+      <ColorPickerArea>
+        <ColorPickerAreaCanvas v-if="canvas" />
+        <ColorPickerAreaThumb :aria-label="labels.area" :aria-valuetext="valueText(state.color, 'area')" />
+      </ColorPickerArea>
+
+      <ColorPickerSlider orientation="vertical">
+        <ColorPickerSliderThumb :aria-label="labels.slider" :aria-valuetext="valueText(state.color, 'slider')" />
+      </ColorPickerSlider>
+
+      <ColorPickerSlider v-if="props.alpha" channel="alpha" orientation="vertical">
+        <ColorPickerSliderThumb :aria-label="labels.alpha" :aria-valuetext="valueText(state.color, 'alpha')" />
+      </ColorPickerSlider>
+    </template>
+  </ColorPickerRoot>
 </template>
-
-<style scoped>
-[data-color-picker-background] {
-  background-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, #fff 0%, rgba(255, 255, 255, 0) 100%);
-}
-
-[data-color-picker-track] {
-  background-image: linear-gradient(0deg, red 0, #f0f 17%, #00f 33%, #0ff 50%, #0f0 67%, #ff0 83%, red);
-}
-</style>

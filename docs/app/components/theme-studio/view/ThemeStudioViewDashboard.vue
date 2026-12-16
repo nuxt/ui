@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
-import { CalendarDate, DateFormatter } from '@internationalized/date'
-import type { DropdownMenuItem, NavigationMenuItem, TableColumn } from '@nuxt/ui'
+import { addDays, addMonths, addYears, formatDate, formatDateRange } from '@nuxt/ui/calendar'
+import type { MenuItem, NavigationMenuItem, TableColumn } from '@nuxt/ui'
 import type { RowSelectionState } from '@tanstack/vue-table'
 
 const UAvatar = resolveComponent('UAvatar')
 const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
 const UCheckbox = resolveComponent('UCheckbox')
-const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UMenu = resolveComponent('UMenu')
 
 const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
@@ -24,12 +24,11 @@ const teams = [
 ]
 const selectedTeam = ref(teams[0]!)
 
-const teamItems = computed<DropdownMenuItem[][]>(() => [
-  teams.map(team => ({ ...team, onSelect: () => { selectedTeam.value = team } })),
-  [
-    { label: 'Create team', icon: appConfig.ui.icons.plus },
-    { label: 'Manage teams', icon: studioIcons.settings }
-  ]
+const teamItems = computed<MenuItem[]>(() => [
+  ...teams.map(team => ({ ...team, onSelect: () => { selectedTeam.value = team } })),
+  { type: 'separator' },
+  { label: 'Create team', icon: appConfig.ui.icons.plus },
+  { label: 'Manage teams', icon: studioIcons.settings }
 ])
 
 const links = computed<NavigationMenuItem[][]>(() => [[{
@@ -51,8 +50,6 @@ const links = computed<NavigationMenuItem[][]>(() => [[{
 }, {
   label: 'Settings',
   icon: studioIcons.settings,
-  defaultOpen: true,
-  type: 'trigger',
   active: page.value === 'settings',
   children: [{
     label: 'General',
@@ -89,31 +86,33 @@ const user = {
   avatar: { src: 'https://github.com/benjamincanac.png', alt: 'Benjamin Canac' }
 }
 
-const userItems = computed<DropdownMenuItem[][]>(() => [[
-  { type: 'label', label: user.name },
-  { label: 'Profile', icon: studioIcons.user },
-  { label: 'Billing', icon: studioIcons.creditCard },
-  { label: 'Settings', icon: studioIcons.settings }
-], [
-  { label: 'Log out', icon: studioIcons.logout }
-]])
+const userItems = computed<MenuItem[]>(() => [{
+  type: 'group',
+  label: user.name,
+  items: [
+    { label: 'Profile', icon: studioIcons.user },
+    { label: 'Billing', icon: studioIcons.creditCard },
+    { label: 'Settings', icon: studioIcons.settings }
+  ]
+},
+{ type: 'separator' },
+{ label: 'Log out', icon: studioIcons.logout }
+])
 
-const newItems = computed<DropdownMenuItem[][]>(() => [[
+const newItems = computed<MenuItem[]>(() => [
   { label: 'New mail', icon: studioIcons.send },
   { label: 'New customer', icon: studioIcons.userPlus }
-]])
+])
 
 // lowercase like the template, capitalized back through the select's `ui`
 const periodItems = ['daily', 'weekly', 'monthly']
 
 /**
- * The template's HomeDateRangePicker, over CalendarDate directly since nothing
- * downstream wants a `Date`. The reference day is fixed rather than `today()`:
- * the studio renders on the server too, and a live date risks a hydration
- * mismatch across timezones.
+ * The template's HomeDateRangePicker, over ISO dates. The reference day is fixed
+ * rather than `todayDate()`: the studio renders on the server too, and a live
+ * date risks a hydration mismatch across timezones.
  */
-const dateFormatter = new DateFormatter('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
-const referenceDate = new CalendarDate(2026, 7, 6)
+const referenceDate = '2026-07-06'
 
 const dateRanges = [
   { label: 'Last 7 days', days: 7 },
@@ -127,27 +126,23 @@ const dateRanges = [
 type DateRangePreset = (typeof dateRanges)[number]
 
 function rangeStart(range: DateRangePreset) {
-  return referenceDate.subtract({ days: range.days, months: range.months, years: range.years })
+  return addYears(addMonths(addDays(referenceDate, -(range.days ?? 0)), -(range.months ?? 0)), -(range.years ?? 0))
 }
 
-// shallowRef, not ref: a deep ref unwraps the CalendarDate instances and they
-// stop matching the calendar's DateValue.
-const selectedDateRange = shallowRef({ start: rangeStart(dateRanges[1]!), end: referenceDate })
+const selectedDateRange = ref<[string, string] | null>([rangeStart(dateRanges[1]!), referenceDate])
 
 const dateRangeLabel = computed(() => {
-  const { start, end } = selectedDateRange.value
-  if (!start) return 'Pick a date'
-  if (!end) return dateFormatter.format(start.toDate('UTC'))
-  return `${dateFormatter.format(start.toDate('UTC'))} - ${dateFormatter.format(end.toDate('UTC'))}`
+  if (!selectedDateRange.value) return 'Pick a date'
+  const [start, end] = selectedDateRange.value
+  return start === end ? formatDate(start, 'en-US', { dateStyle: 'medium' }) : formatDateRange(start, end, 'en-US', { dateStyle: 'medium' })
 })
 
 function isDateRangeSelected(range: DateRangePreset) {
-  const { start, end } = selectedDateRange.value
-  return !!start && !!end && start.compare(rangeStart(range)) === 0 && end.compare(referenceDate) === 0
+  return selectedDateRange.value?.[0] === rangeStart(range) && selectedDateRange.value[1] === referenceDate
 }
 
 function selectDateRange(range: DateRangePreset) {
-  selectedDateRange.value = { start: rangeStart(range), end: referenceDate }
+  selectedDateRange.value = [rangeStart(range), referenceDate]
 }
 const period = ref('daily')
 
@@ -297,12 +292,12 @@ watch(filteredMails, () => {
   }
 })
 
-const mailDropdownItems = computed<DropdownMenuItem[][]>(() => [[
+const mailMenuItems = computed<MenuItem[]>(() => [
   { label: 'Mark as unread', icon: appConfig.ui.icons.success },
-  { label: 'Mark as important', icon: appConfig.ui.icons.warning }
-], [
+  { label: 'Mark as important', icon: appConfig.ui.icons.warning },
+  { type: 'separator' },
   { label: 'Star thread', icon: appConfig.ui.icons.star }
-]])
+])
 
 const reply = ref('')
 
@@ -348,9 +343,8 @@ const customerStatusItems = [
   { label: 'Bounced', value: 'bounced' }
 ]
 
-const customerRowItems = computed<DropdownMenuItem[]>(() => [
-  { type: 'label', label: 'Actions' },
-  { label: 'Copy customer ID', icon: appConfig.ui.icons.copy },
+const customerRowItems = computed<MenuItem[]>(() => [
+  { type: 'group', label: 'Actions', items: [{ label: 'Copy customer ID', icon: appConfig.ui.icons.copy }] },
   { type: 'separator' },
   { label: 'View customer details', icon: studioIcons.list },
   { type: 'separator' },
@@ -414,7 +408,7 @@ const customerColumns: TableColumn<Customer>[] = [{
   id: 'actions',
   cell: () => {
     return h('div', { class: 'text-right' }, h(
-      UDropdownMenu,
+      UMenu,
       { content: { align: 'end' }, items: customerRowItems.value },
       () => h(UButton, { icon: appConfig.ui.icons.ellipsis, color: 'neutral', variant: 'ghost', class: 'ml-auto' })
     ))
@@ -423,7 +417,7 @@ const customerColumns: TableColumn<Customer>[] = [{
 
 // Settings, mirrors app/pages/settings.vue + settings/index.vue + settings/notifications.vue,
 // trimmed to two sections without zod/UForm validation.
-const settingsLinks = computed<NavigationMenuItem[][]>(() => [[{
+const settingsLinks = computed<NavigationMenuItem[]>(() => [{
   label: 'General',
   icon: studioIcons.user,
   active: settingsSection.value === 'general',
@@ -438,10 +432,14 @@ const settingsLinks = computed<NavigationMenuItem[][]>(() => [[{
   icon: studioIcons.shield,
   active: settingsSection.value === 'security',
   onSelect: () => { settingsSection.value = 'security' }
-}], [{
-  label: 'Documentation',
-  icon: studioIcons.bookOpen
-}]])
+}, {
+  type: 'group',
+  class: 'ms-auto',
+  items: [{
+    label: 'Documentation',
+    icon: studioIcons.bookOpen
+  }]
+}])
 
 const profile = reactive({
   name: 'Benjamin Canac',
@@ -484,16 +482,14 @@ const notificationSections = [{
 // the template's Display menu, over real column visibility
 const customerColumnVisibility = ref<Record<string, boolean>>({})
 
-const customerDisplayItems = computed<DropdownMenuItem[]>(() =>
+const customerDisplayItems = computed<MenuItem[]>(() =>
   (['email', 'location', 'status'] as const).map(column => ({
-    label: column,
     type: 'checkbox' as const,
+    value: column,
+    label: column,
     checked: customerColumnVisibility.value[column] !== false,
-    onUpdateChecked(checked: boolean) {
+    onCheckedChange(checked: boolean) {
       customerColumnVisibility.value = { ...customerColumnVisibility.value, [column]: checked }
-    },
-    onSelect(event: Event) {
-      event.preventDefault()
     }
   }))
 )
@@ -534,10 +530,10 @@ const pageTitles: Record<Page, string> = {
       :ui="{ root: 'flex min-h-0', footer: 'border-t border-default' }"
     >
       <template #header="{ collapsed }">
-        <UDropdownMenu
+        <UMenu
           :items="teamItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: collapsed ? 'w-40' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+          :ui="{ content: collapsed ? 'w-40' : 'w-(--anchor-width)' }"
         >
           <UButton
             v-bind="{
@@ -549,11 +545,11 @@ const pageTitles: Record<Page, string> = {
             variant="ghost"
             block
             :square="collapsed"
-            class="data-[state=open]:bg-soft"
+            class="data-open:bg-soft"
             :class="[!collapsed && 'py-2']"
             :ui="{ trailingIcon: 'text-faint' }"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
 
       <template #default="{ collapsed }">
@@ -564,7 +560,6 @@ const pageTitles: Record<Page, string> = {
           :items="links[0]"
           orientation="vertical"
           tooltip
-          popover
         />
 
         <UNavigationMenu
@@ -577,10 +572,10 @@ const pageTitles: Record<Page, string> = {
       </template>
 
       <template #footer="{ collapsed }">
-        <UDropdownMenu
+        <UMenu
           :items="userItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+          :ui="{ content: collapsed ? 'w-48' : 'w-(--anchor-width)' }"
         >
           <UButton
             v-bind="{
@@ -592,10 +587,10 @@ const pageTitles: Record<Page, string> = {
             variant="ghost"
             block
             :square="collapsed"
-            class="data-[state=open]:bg-soft"
+            class="data-open:bg-soft"
             :ui="{ trailingIcon: 'text-faint' }"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </UDashboardSidebar>
 
@@ -621,7 +616,7 @@ const pageTitles: Record<Page, string> = {
             <UTabs
               v-model="selectedMailTab"
               :items="mailTabItems"
-              :content="false"
+              :panel="false"
             />
           </template>
         </UDashboardNavbar>
@@ -680,9 +675,9 @@ const pageTitles: Record<Page, string> = {
               <UButton :icon="studioIcons.reply" color="neutral" variant="ghost" aria-label="Reply" />
             </UTooltip>
 
-            <UDropdownMenu :items="mailDropdownItems">
+            <UMenu :items="mailMenuItems">
               <UButton :icon="appConfig.ui.icons.ellipsis" color="neutral" variant="ghost" aria-label="More actions" />
-            </UDropdownMenu>
+            </UMenu>
           </template>
         </UDashboardNavbar>
 
@@ -726,11 +721,11 @@ const pageTitles: Record<Page, string> = {
                 v-model="reply"
                 color="neutral"
                 variant="none"
-                autoresize
+                auto-resize
                 placeholder="Write your reply..."
                 :rows="4"
                 class="w-full"
-                :ui="{ base: 'p-0 resize-none' }"
+                :ui="{ root: 'p-0 resize-none' }"
               />
 
               <div class="flex items-center justify-between">
@@ -773,9 +768,9 @@ const pageTitles: Record<Page, string> = {
               label="New customer"
               :icon="appConfig.ui.icons.plus"
             />
-            <UDropdownMenu v-else :items="newItems">
+            <UMenu v-else :items="newItems">
               <UButton :icon="appConfig.ui.icons.plus" class="rounded-full" aria-label="New" />
-            </UDropdownMenu>
+            </UMenu>
           </template>
         </UDashboardNavbar>
 
@@ -814,7 +809,7 @@ const pageTitles: Record<Page, string> = {
                     />
                   </div>
 
-                  <UCalendar v-model="selectedDateRange" class="p-2" :number-of-months="2" range />
+                  <UCalendar v-model="selectedDateRange" class="p-2" mode="range" :months="2" />
                 </div>
               </template>
             </UPopover>
@@ -823,17 +818,17 @@ const pageTitles: Record<Page, string> = {
               v-model="period"
               :items="periodItems"
               variant="ghost"
-              class="data-[state=open]:bg-soft"
               :ui="{
+                trigger: 'aria-expanded:bg-soft',
                 value: 'capitalize',
-                itemLabel: 'capitalize'
+                itemText: 'capitalize'
               }"
             />
           </template>
         </UDashboardToolbar>
 
         <UDashboardToolbar v-else-if="page === 'settings'">
-          <UNavigationMenu :items="settingsLinks" highlight class="-mx-1 flex-1" />
+          <UNavigationMenu :items="settingsLinks" highlight class="-mx-1 flex-1" :ui="{ list: 'flex-1' }" />
         </UDashboardToolbar>
       </template>
 
@@ -948,14 +943,14 @@ const pageTitles: Record<Page, string> = {
                 class="min-w-28"
               />
 
-              <UDropdownMenu :items="customerDisplayItems" :content="{ align: 'end' }" :ui="{ itemLabel: 'capitalize' }">
+              <UMenu :items="customerDisplayItems" :content="{ align: 'end' }" :ui="{ itemLabel: 'capitalize' }">
                 <UButton
                   label="Display"
                   color="neutral"
                   variant="outline"
                   :trailing-icon="studioIcons.options"
                 />
-              </UDropdownMenu>
+              </UMenu>
             </div>
           </div>
 
@@ -981,7 +976,7 @@ const pageTitles: Record<Page, string> = {
 
             <UPagination
               v-model:page="customerPage"
-              :items-per-page="5"
+              :page-size="5"
               :total="displayedCustomers.length"
             />
           </div>
@@ -1002,26 +997,25 @@ const pageTitles: Record<Page, string> = {
               <template v-for="(field, index) in profileFields" :key="field.name">
                 <USeparator v-if="index > 0" />
 
-                <UFormField
+                <UField
                   :name="field.name"
                   :label="field.label"
                   :description="field.description"
-                  required
                   class="flex max-sm:flex-col justify-between items-start gap-4"
                 >
-                  <UInput v-model="profile[field.name]" autocomplete="off" />
-                </UFormField>
+                  <UInput v-model="profile[field.name]" autocomplete="off" required />
+                </UField>
               </template>
               <USeparator />
-              <UFormField
+              <UField
                 name="bio"
                 label="Bio"
                 description="Brief description for your profile."
                 class="flex max-sm:flex-col justify-between items-start gap-4"
                 :ui="{ container: 'w-full' }"
               >
-                <UTextarea v-model="profile.bio" :rows="4" autoresize class="w-full" />
-              </UFormField>
+                <UTextarea v-model="profile.bio" :rows="4" auto-resize class="w-full" />
+              </UField>
             </UPageCard>
           </template>
 
@@ -1035,7 +1029,7 @@ const pageTitles: Record<Page, string> = {
               />
 
               <UPageCard variant="subtle" :ui="{ container: 'divide-y divide-default' }">
-                <UFormField
+                <UField
                   v-for="field in section.fields"
                   :key="field.name"
                   :name="field.name"
@@ -1044,7 +1038,7 @@ const pageTitles: Record<Page, string> = {
                   class="flex items-center justify-between not-last:pb-4 gap-2"
                 >
                   <USwitch v-model="notificationsState[field.name]" />
-                </UFormField>
+                </UField>
               </UPageCard>
             </div>
           </template>

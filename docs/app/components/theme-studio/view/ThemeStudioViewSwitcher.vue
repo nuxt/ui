@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PopoverProps, TabsItem } from '@nuxt/ui'
-import { keepPanels } from '../../../utils/theme/studio'
+import { keepPanelsOpen } from '../../../utils/theme/studio'
 
 /**
  * The view switcher. On the desktop bar: Components as a plain tab, the
@@ -19,6 +19,8 @@ const props = withDefaults(defineProps<{
 })
 
 const open = defineModel<boolean>('open', { default: false })
+
+const tabsRef = useTemplateRef<{ $el: HTMLElement }>('tabsRef')
 
 const { view, views } = useThemeStudioView()
 const studioIcons = useStudioIcons()
@@ -53,8 +55,8 @@ const tabs = computed<TabsItem[]>(() => [
 // takes it: the view (and so the tabs) stays where it is until a pick.
 const tab = computed({
   get: () => (activeTemplate.value ? 'templates' : view.value),
-  set: (value: string | number) => {
-    if (value !== 'templates') view.value = value as View
+  set: (value: string | null) => {
+    if (value && value !== 'templates') view.value = value as View
   }
 })
 
@@ -71,8 +73,7 @@ function onTabsClick(event: MouseEvent) {
   open.value = triggers.indexOf(trigger) === tabs.value.length - 1 ? !open.value : false
 }
 
-// Reka's single-select listbox toggles the selected item OFF on a second
-// click and emits undefined; a re-click on the current template just closes.
+// A press on the current template keeps the value, the click closes the panel.
 function select(value: unknown) {
   if (value) view.value = value as View
   open.value = false
@@ -84,10 +85,8 @@ function select(value: unknown) {
  * option has keyboard focus: neither belongs around a grid of tiles.
  */
 const gridUi = {
-  root: 'ring-0 rounded-none overflow-visible has-focus-visible:outline-0',
-  content: 'max-h-none overflow-visible',
-  group: 'p-0 grid grid-cols-4 gap-0',
-  item: 'flex-col p-2 rounded-lg ring-inset before:rounded-lg gap-2 data-[state=checked]:before:bg-tint',
+  root: 'ring-0 rounded-none p-0 max-h-none overflow-visible has-focus-visible:outline-0 grid grid-cols-4 gap-0',
+  item: 'flex-col p-2 rounded-lg ring-inset before:rounded-lg gap-2 data-selected:before:bg-tint',
   itemDescription: 'whitespace-normal line-clamp-2 text-xs p-0',
   itemTrailing: 'hidden'
 }
@@ -107,60 +106,59 @@ const gridUi = {
   <!-- The tabs are the anchor, not the trigger: only the templates tab opens
        the panel, and a click on the tabs while it is open must not dismiss it
        (the tab's own handler decides). -->
-  <UPopover
-    v-else
-    v-model:open="open"
-    :content="{ onInteractOutside: keepPanels, ...props.content }"
-    :ui="{ content: 'w-158 max-w-[calc(100vw-2rem)] p-1.5 max-h-[70vh] overflow-y-auto' }"
-  >
-    <template #anchor>
-      <UTabs
-        v-model="tab"
-        :items="tabs"
-        :content="false"
-        color="neutral"
-        :ui="{
-          root: 'w-72',
-          trigger: 'w-1/2'
-        }"
-        data-keep-panels
-        aria-label="View"
-        v-bind="$attrs"
-        @click="onTabsClick"
-      >
-        <template #trailing="{ item }">
-          <UIcon
-            v-if="item.value === 'templates'"
-            :name="appConfig.ui.icons.chevronDown"
-            :class="['size-4 shrink-0 transition-transform duration-200', open && 'rotate-180']"
-          />
-        </template>
-      </UTabs>
-    </template>
+  <template v-else>
+    <UTabs
+      ref="tabsRef"
+      v-model="tab"
+      :items="tabs"
+      :panel="false"
+      color="neutral"
+      :ui="{
+        root: 'w-72',
+        tab: 'w-1/2'
+      }"
+      data-keep-panels
+      aria-label="View"
+      v-bind="$attrs"
+      @click="onTabsClick"
+    >
+      <template #trailing="{ item }">
+        <UIcon
+          v-if="item.value === 'templates'"
+          :name="appConfig.ui.icons.chevronDown"
+          :class="['size-4 shrink-0 transition-transform duration-200', open && 'rotate-180']"
+        />
+      </template>
+    </UTabs>
 
-    <template #content>
-      <UListbox
-        :model-value="view"
-        :items="templates"
-        value-key="value"
-        highlight-on-hover
-        orientation="vertical"
-        :ui="gridUi"
-        aria-label="Templates"
-        @update:model-value="select"
-      >
-        <template #item-leading="{ item }">
-          <UColorModeImage
-            :light="`${item.image}-light.png`"
-            :dark="`${item.image}-dark.png`"
-            :alt="`${item.label} preview`"
-            width="654"
-            height="368"
-            loading="lazy"
-            class="w-full aspect-video rounded-sm ring ring-default"
-          />
-        </template>
-      </UListbox>
-    </template>
-  </UPopover>
+    <UPopover
+      v-model:open="open"
+      :content="{ anchor: tabsRef?.$el, ...props.content }"
+      :ui="{ content: 'w-158 max-w-[calc(100vw-2rem)] p-1.5 max-h-[70vh] overflow-y-auto' }"
+      @open-change="keepPanelsOpen"
+    >
+      <template #content>
+        <UListbox
+          :model-value="view"
+          :items="templates"
+          :ui="gridUi"
+          aria-label="Templates"
+          @update:model-value="select"
+          @click="open = false"
+        >
+          <template #item-leading="{ item }">
+            <UColorModeImage
+              :light="`${item.image}-light.png`"
+              :dark="`${item.image}-dark.png`"
+              :alt="`${item.label} preview`"
+              width="654"
+              height="368"
+              loading="lazy"
+              class="w-full aspect-video rounded-sm ring ring-default"
+            />
+          </template>
+        </UListbox>
+      </template>
+    </UPopover>
+  </template>
 </template>

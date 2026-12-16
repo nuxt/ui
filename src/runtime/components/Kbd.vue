@@ -37,7 +37,7 @@ export interface KbdSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useHead } from '#imports'
 import { useKbd, kbdKeysPlatformMap } from '../composables/useKbd'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
@@ -76,7 +76,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 </script>
 
 <template>
-  <Primitive :as="props.as" data-slot="kbd" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <Primitive :as="props.as" data-slot="kbd" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot>
       <template v-if="platformKey">
         <span :class="prefix('hidden in-[.ui-macos]:inline')">{{ platformKey.macos }}</span>

@@ -54,6 +54,182 @@
       "types": "./dist/runtime/composables/*.d.ts",
       "import": "./dist/runtime/composables/*.js"
     },
+    "./agent": {
+      "types": "./dist/runtime/composables/agent.d.ts",
+      "import": "./dist/runtime/composables/agent.js"
+    },
+    "./accordion": {
+      "types": "./dist/runtime/parts/accordion.d.ts",
+      "import": "./dist/runtime/parts/accordion.js"
+    },
+    "./alert": {
+      "types": "./dist/runtime/parts/alert.d.ts",
+      "import": "./dist/runtime/parts/alert.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/runtime/parts/alert-dialog.d.ts",
+      "import": "./dist/runtime/parts/alert-dialog.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/runtime/parts/autocomplete.d.ts",
+      "import": "./dist/runtime/parts/autocomplete.js"
+    },
+    "./avatar": {
+      "types": "./dist/runtime/parts/avatar.d.ts",
+      "import": "./dist/runtime/parts/avatar.js"
+    },
+    "./badge": {
+      "types": "./dist/runtime/parts/badge.d.ts",
+      "import": "./dist/runtime/parts/badge.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/runtime/parts/breadcrumb.d.ts",
+      "import": "./dist/runtime/parts/breadcrumb.js"
+    },
+    "./button": {
+      "types": "./dist/runtime/parts/button.d.ts",
+      "import": "./dist/runtime/parts/button.js"
+    },
+    "./card": {
+      "types": "./dist/runtime/parts/card.d.ts",
+      "import": "./dist/runtime/parts/card.js"
+    },
+    "./carousel": {
+      "types": "./dist/runtime/parts/carousel.d.ts",
+      "import": "./dist/runtime/parts/carousel.js"
+    },
+    "./collapsible": {
+      "types": "./dist/runtime/parts/collapsible.d.ts",
+      "import": "./dist/runtime/parts/collapsible.js"
+    },
+    "./combobox": {
+      "types": "./dist/runtime/parts/combobox.d.ts",
+      "import": "./dist/runtime/parts/combobox.js"
+    },
+    "./command": {
+      "types": "./dist/runtime/parts/command.d.ts",
+      "import": "./dist/runtime/parts/command.js"
+    },
+    "./dialog": {
+      "types": "./dist/runtime/parts/dialog.d.ts",
+      "import": "./dist/runtime/parts/dialog.js"
+    },
+    "./drawer": {
+      "types": "./dist/runtime/parts/drawer.d.ts",
+      "import": "./dist/runtime/parts/drawer.js"
+    },
+    "./empty": {
+      "types": "./dist/runtime/parts/empty.d.ts",
+      "import": "./dist/runtime/parts/empty.js"
+    },
+    "./field": {
+      "types": "./dist/runtime/parts/field.d.ts",
+      "import": "./dist/runtime/parts/field.js"
+    },
+    "./file-input": {
+      "types": "./dist/runtime/parts/file-input.d.ts",
+      "import": "./dist/runtime/parts/file-input.js"
+    },
+    "./input": {
+      "types": "./dist/runtime/parts/input.d.ts",
+      "import": "./dist/runtime/parts/input.js"
+    },
+    "./listbox": {
+      "types": "./dist/runtime/parts/listbox.d.ts",
+      "import": "./dist/runtime/parts/listbox.js"
+    },
+    "./menu": {
+      "types": "./dist/runtime/parts/menu.d.ts",
+      "import": "./dist/runtime/parts/menu.js"
+    },
+    "./navigation-accordion": {
+      "types": "./dist/runtime/parts/navigation-accordion.d.ts",
+      "import": "./dist/runtime/parts/navigation-accordion.js"
+    },
+    "./navigation-menu": {
+      "types": "./dist/runtime/parts/navigation-menu.d.ts",
+      "import": "./dist/runtime/parts/navigation-menu.js"
+    },
+    "./number-input": {
+      "types": "./dist/runtime/parts/number-input.d.ts",
+      "import": "./dist/runtime/parts/number-input.js"
+    },
+    "./otp-input": {
+      "types": "./dist/runtime/parts/otp-input.d.ts",
+      "import": "./dist/runtime/parts/otp-input.js"
+    },
+    "./pagination": {
+      "types": "./dist/runtime/parts/pagination.d.ts",
+      "import": "./dist/runtime/parts/pagination.js"
+    },
+    "./password-input": {
+      "types": "./dist/runtime/parts/password-input.d.ts",
+      "import": "./dist/runtime/parts/password-input.js"
+    },
+    "./popover": {
+      "types": "./dist/runtime/parts/popover.d.ts",
+      "import": "./dist/runtime/parts/popover.js"
+    },
+    "./progress": {
+      "types": "./dist/runtime/parts/progress.d.ts",
+      "import": "./dist/runtime/parts/progress.js"
+    },
+    "./switch": {
+      "types": "./dist/runtime/parts/switch.d.ts",
+      "import": "./dist/runtime/parts/switch.js"
+    },
+    "./radio-group": {
+      "types": "./dist/runtime/parts/radio-group.d.ts",
+      "import": "./dist/runtime/parts/radio-group.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/runtime/parts/checkbox-group.d.ts",
+      "import": "./dist/runtime/parts/checkbox-group.js"
+    },
+    "./checkbox": {
+      "types": "./dist/runtime/parts/checkbox.d.ts",
+      "import": "./dist/runtime/parts/checkbox.js"
+    },
+    "./meter": {
+      "types": "./dist/runtime/parts/meter.d.ts",
+      "import": "./dist/runtime/parts/meter.js"
+    },
+    "./select": {
+      "types": "./dist/runtime/parts/select.d.ts",
+      "import": "./dist/runtime/parts/select.js"
+    },
+    "./table": {
+      "types": "./dist/runtime/parts/table.d.ts",
+      "import": "./dist/runtime/parts/table.js"
+    },
+    "./tabs": {
+      "types": "./dist/runtime/parts/tabs.d.ts",
+      "import": "./dist/runtime/parts/tabs.js"
+    },
+    "./textarea": {
+      "types": "./dist/runtime/parts/textarea.d.ts",
+      "import": "./dist/runtime/parts/textarea.js"
+    },
+    "./toast": {
+      "types": "./dist/runtime/parts/toast.d.ts",
+      "import": "./dist/runtime/parts/toast.js"
+    },
+    "./toggle": {
+      "types": "./dist/runtime/parts/toggle.d.ts",
+      "import": "./dist/runtime/parts/toggle.js"
+    },
+    "./toolbar": {
+      "types": "./dist/runtime/parts/toolbar.d.ts",
+      "import": "./dist/runtime/parts/toolbar.js"
+    },
+    "./tooltip": {
+      "types": "./dist/runtime/parts/tooltip.d.ts",
+      "import": "./dist/runtime/parts/tooltip.js"
+    },
+    "./tree": {
+      "types": "./dist/runtime/parts/tree.d.ts",
+      "import": "./dist/runtime/parts/tree.js"
+    },
     "./utils": {
       "types": "./dist/runtime/utils/index.d.ts",
       "import": "./dist/runtime/utils/index.js"
@@ -65,6 +241,62 @@
     "./locale": {
       "types": "./dist/runtime/locale/index.d.ts",
       "import": "./dist/runtime/locale/index.js"
+    },
+    "./calendar": {
+      "types": "./dist/runtime/parts/calendar.d.ts",
+      "import": "./dist/runtime/parts/calendar.js"
+    },
+    "./color-picker": {
+      "types": "./dist/runtime/parts/color-picker.d.ts",
+      "import": "./dist/runtime/parts/color-picker.js"
+    },
+    "./date-input": {
+      "types": "./dist/runtime/parts/date-input.d.ts",
+      "import": "./dist/runtime/parts/date-input.js"
+    },
+    "./date-picker": {
+      "types": "./dist/runtime/parts/date-picker.d.ts",
+      "import": "./dist/runtime/parts/date-picker.js"
+    },
+    "./hover-card": {
+      "types": "./dist/runtime/parts/hover-card.d.ts",
+      "import": "./dist/runtime/parts/hover-card.js"
+    },
+    "./rating": {
+      "types": "./dist/runtime/parts/rating.d.ts",
+      "import": "./dist/runtime/parts/rating.js"
+    },
+    "./resizable": {
+      "types": "./dist/runtime/parts/resizable.d.ts",
+      "import": "./dist/runtime/parts/resizable.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/runtime/parts/segmented-control.d.ts",
+      "import": "./dist/runtime/parts/segmented-control.js"
+    },
+    "./separator": {
+      "types": "./dist/runtime/parts/separator.d.ts",
+      "import": "./dist/runtime/parts/separator.js"
+    },
+    "./slider": {
+      "types": "./dist/runtime/parts/slider.d.ts",
+      "import": "./dist/runtime/parts/slider.js"
+    },
+    "./time-input": {
+      "types": "./dist/runtime/parts/time-input.d.ts",
+      "import": "./dist/runtime/parts/time-input.js"
+    },
+    "./timeline": {
+      "types": "./dist/runtime/parts/timeline.d.ts",
+      "import": "./dist/runtime/parts/timeline.js"
+    },
+    "./trigger-menu": {
+      "types": "./dist/runtime/parts/trigger-menu.d.ts",
+      "import": "./dist/runtime/parts/trigger-menu.js"
+    },
+    "./user": {
+      "types": "./dist/runtime/parts/user.d.ts",
+      "import": "./dist/runtime/parts/user.js"
     }
   },
   "typesVersions": {
@@ -102,6 +334,138 @@
       "composables/*": [
         "./dist/runtime/composables/*.d.ts"
       ],
+      "agent": [
+        "./dist/runtime/composables/agent.d.ts"
+      ],
+      "accordion": [
+        "./dist/runtime/parts/accordion.d.ts"
+      ],
+      "alert": [
+        "./dist/runtime/parts/alert.d.ts"
+      ],
+      "alert-dialog": [
+        "./dist/runtime/parts/alert-dialog.d.ts"
+      ],
+      "autocomplete": [
+        "./dist/runtime/parts/autocomplete.d.ts"
+      ],
+      "avatar": [
+        "./dist/runtime/parts/avatar.d.ts"
+      ],
+      "badge": [
+        "./dist/runtime/parts/badge.d.ts"
+      ],
+      "breadcrumb": [
+        "./dist/runtime/parts/breadcrumb.d.ts"
+      ],
+      "button": [
+        "./dist/runtime/parts/button.d.ts"
+      ],
+      "card": [
+        "./dist/runtime/parts/card.d.ts"
+      ],
+      "carousel": [
+        "./dist/runtime/parts/carousel.d.ts"
+      ],
+      "collapsible": [
+        "./dist/runtime/parts/collapsible.d.ts"
+      ],
+      "combobox": [
+        "./dist/runtime/parts/combobox.d.ts"
+      ],
+      "command": [
+        "./dist/runtime/parts/command.d.ts"
+      ],
+      "dialog": [
+        "./dist/runtime/parts/dialog.d.ts"
+      ],
+      "drawer": [
+        "./dist/runtime/parts/drawer.d.ts"
+      ],
+      "empty": [
+        "./dist/runtime/parts/empty.d.ts"
+      ],
+      "field": [
+        "./dist/runtime/parts/field.d.ts"
+      ],
+      "file-input": [
+        "./dist/runtime/parts/file-input.d.ts"
+      ],
+      "input": [
+        "./dist/runtime/parts/input.d.ts"
+      ],
+      "listbox": [
+        "./dist/runtime/parts/listbox.d.ts"
+      ],
+      "menu": [
+        "./dist/runtime/parts/menu.d.ts"
+      ],
+      "navigation-accordion": [
+        "./dist/runtime/parts/navigation-accordion.d.ts"
+      ],
+      "navigation-menu": [
+        "./dist/runtime/parts/navigation-menu.d.ts"
+      ],
+      "number-input": [
+        "./dist/runtime/parts/number-input.d.ts"
+      ],
+      "otp-input": [
+        "./dist/runtime/parts/otp-input.d.ts"
+      ],
+      "pagination": [
+        "./dist/runtime/parts/pagination.d.ts"
+      ],
+      "password-input": [
+        "./dist/runtime/parts/password-input.d.ts"
+      ],
+      "popover": [
+        "./dist/runtime/parts/popover.d.ts"
+      ],
+      "progress": [
+        "./dist/runtime/parts/progress.d.ts"
+      ],
+      "switch": [
+        "./dist/runtime/parts/switch.d.ts"
+      ],
+      "radio-group": [
+        "./dist/runtime/parts/radio-group.d.ts"
+      ],
+      "checkbox-group": [
+        "./dist/runtime/parts/checkbox-group.d.ts"
+      ],
+      "checkbox": [
+        "./dist/runtime/parts/checkbox.d.ts"
+      ],
+      "meter": [
+        "./dist/runtime/parts/meter.d.ts"
+      ],
+      "select": [
+        "./dist/runtime/parts/select.d.ts"
+      ],
+      "table": [
+        "./dist/runtime/parts/table.d.ts"
+      ],
+      "tabs": [
+        "./dist/runtime/parts/tabs.d.ts"
+      ],
+      "textarea": [
+        "./dist/runtime/parts/textarea.d.ts"
+      ],
+      "toast": [
+        "./dist/runtime/parts/toast.d.ts"
+      ],
+      "toggle": [
+        "./dist/runtime/parts/toggle.d.ts"
+      ],
+      "toolbar": [
+        "./dist/runtime/parts/toolbar.d.ts"
+      ],
+      "tooltip": [
+        "./dist/runtime/parts/tooltip.d.ts"
+      ],
+      "tree": [
+        "./dist/runtime/parts/tree.d.ts"
+      ],
       "utils": [
         "./dist/runtime/utils/index.d.ts"
       ],
@@ -110,6 +474,48 @@
       ],
       "locale": [
         "./dist/runtime/locale/index.d.ts"
+      ],
+      "calendar": [
+        "./dist/runtime/parts/calendar.d.ts"
+      ],
+      "color-picker": [
+        "./dist/runtime/parts/color-picker.d.ts"
+      ],
+      "date-input": [
+        "./dist/runtime/parts/date-input.d.ts"
+      ],
+      "date-picker": [
+        "./dist/runtime/parts/date-picker.d.ts"
+      ],
+      "hover-card": [
+        "./dist/runtime/parts/hover-card.d.ts"
+      ],
+      "rating": [
+        "./dist/runtime/parts/rating.d.ts"
+      ],
+      "resizable": [
+        "./dist/runtime/parts/resizable.d.ts"
+      ],
+      "segmented-control": [
+        "./dist/runtime/parts/segmented-control.d.ts"
+      ],
+      "separator": [
+        "./dist/runtime/parts/separator.d.ts"
+      ],
+      "slider": [
+        "./dist/runtime/parts/slider.d.ts"
+      ],
+      "time-input": [
+        "./dist/runtime/parts/time-input.d.ts"
+      ],
+      "timeline": [
+        "./dist/runtime/parts/timeline.d.ts"
+      ],
+      "trigger-menu": [
+        "./dist/runtime/parts/trigger-menu.d.ts"
+      ],
+      "user": [
+        "./dist/runtime/parts/user.d.ts"
       ]
     }
   },
@@ -131,7 +537,7 @@
     "vue-plugin.d.ts"
   ],
   "scripts": {
-    "build": "nuxt-module-build build",
+    "build": "NODE_OPTIONS=--max-old-space-size=8192 nuxt-module-build build",
     "prepack": "nuxt-module-build prepare && pnpm build",
     "dev": "nuxt dev playgrounds/nuxt",
     "dev:build": "nuxt build playgrounds/nuxt",
@@ -156,7 +562,6 @@
   "dependencies": {
     "@floating-ui/dom": "catalog:",
     "@iconify/vue": "catalog:",
-    "@internationalized/date": "catalog:",
     "@internationalized/number": "catalog:",
     "@nuxt/fonts": "catalog:",
     "@nuxt/icon": "catalog:",
@@ -167,15 +572,14 @@
     "@tailwindcss/postcss": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/vue-virtual": "catalog:",
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/vue": "catalog:",
     "@unhead/vue": "catalog:",
     "@vueuse/core": "catalog:",
-    "@vueuse/integrations": "catalog:",
     "@vueuse/shared": "catalog:",
     "cn": "catalog:",
-    "colortranslator": "catalog:",
     "consola": "catalog:",
     "defu": "catalog:",
-    "fuse.js": "catalog:",
     "hookable": "catalog:",
     "knitwork": "catalog:",
     "magic-string": "catalog:",
@@ -236,7 +640,6 @@
   },
   "peerDependencies": {
     "@inertiajs/vue3": "^2.0.7 || ^3",
-    "@internationalized/date": "^3",
     "@internationalized/number": "^3",
     "@tanstack/charts": "^1",
     "@tanstack/table-core": "^9",
@@ -270,9 +673,6 @@
   },
   "peerDependenciesMeta": {
     "@inertiajs/vue3": {
-      "optional": true
-    },
-    "@internationalized/date": {
       "optional": true
     },
     "@internationalized/number": {

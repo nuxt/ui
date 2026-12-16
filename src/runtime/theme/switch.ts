@@ -1,93 +1,103 @@
 import { colorVariant } from './color'
 import { defineTheme } from '../utils/theme'
+import { focusCard, coverCard } from './checkbox'
 
 export default defineTheme({
   slots: {
-    root: 'relative flex items-start',
-    base: 'group/switch inline-flex items-center shrink-0 rounded-xl border-2 border-transparent focus-visible:outline-(length:--ui-focus-width) data-[state=unchecked]:bg-border-strong transition-[background] duration-200 ease-out data-[state=checked]:bg-accent outline-accent-focus',
+    field: 'relative flex items-start data-disabled:opacity-(--ui-disabled-opacity)',
+    root: 'group/switch inline-flex items-center shrink-0 rounded-xl border-2 border-transparent data-unchecked:bg-border-strong transition-[background] duration-200 ease-out data-checked:bg-accent data-disabled:cursor-not-allowed',
     container: 'flex items-center',
     thumb: 'group relative pointer-events-none rounded-lg bg-default shadow-lg ring-0 transition-[margin,width] duration-200 ease-out motion-reduce:transition-none flex items-center justify-center',
-    icon: 'absolute shrink-0 group-data-[state=unchecked]:text-faint opacity-0 size-10/12 transition-[color,opacity] duration-200 ease-out group-data-[state=checked]:text-accent',
+    icon: 'absolute shrink-0 group-data-unchecked:text-faint opacity-0 size-10/12 transition-[color,opacity] duration-200 ease-out group-data-checked:text-accent',
     wrapper: 'ms-2',
-    label: 'block font-medium text-default',
-    description: 'text-muted'
+    label: 'block font-medium text-default data-disabled:cursor-not-allowed',
+    description: 'text-muted data-disabled:cursor-not-allowed'
   },
   variants: {
-    color: colorVariant({ root: '' }),
+    color: colorVariant({ field: '' }),
+    variant: {
+      list: {
+        root: 'outline-accent-focus focus-visible:outline-(length:--ui-focus-width)'
+      },
+      card: {
+        field: `data-disabled:cursor-not-allowed px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:border-accent-strong has-data-checked:bg-accent-soft`,
+        root: 'focus-visible:outline-none',
+        label: coverCard
+      }
+    },
     // The label and the description wrap, so they read the reading line of the size
     size: {
       xs: {
-        root: '[--ui-control-box:var(--ui-control-box-xs)]',
-        base: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
+        field: '[--ui-control-box:var(--ui-control-box-xs)] [--ui-control-px:--spacing(2.5)] [--ui-control-py:--spacing(2.5)]',
+        root: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
         container: 'h-(--ui-control-text-xs--leading)',
-        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(0.5)))] data-[state=checked]:ms-(--ui-control-box) data-[state=checked]:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(0.5)))]',
+        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(0.5)))] data-checked:ms-(--ui-control-box) data-checked:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(0.5)))]',
         wrapper: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--leading)'
       },
       sm: {
-        root: '[--ui-control-box:var(--ui-control-box-sm)]',
-        base: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
+        field: '[--ui-control-box:var(--ui-control-box-sm)] [--ui-control-px:--spacing(3)] [--ui-control-py:--spacing(3)]',
+        root: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
         container: 'h-(--ui-control-text-sm--leading)',
-        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(0.5)))] data-[state=checked]:ms-(--ui-control-box) data-[state=checked]:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(0.5)))]',
+        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(0.5)))] data-checked:ms-(--ui-control-box) data-checked:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(0.5)))]',
         wrapper: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--leading)'
       },
       md: {
-        root: '[--ui-control-box:var(--ui-control-box-md)]',
-        base: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
+        field: '[--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)]',
+        root: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
         container: 'h-(--ui-control-text-md--leading)',
-        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(1)))] data-[state=checked]:ms-(--ui-control-box) data-[state=checked]:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(1)))]',
+        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(1)))] data-checked:ms-(--ui-control-box) data-checked:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(1)))]',
         wrapper: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)'
       },
       lg: {
-        root: '[--ui-control-box:var(--ui-control-box-lg)]',
-        base: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
+        field: '[--ui-control-box:var(--ui-control-box-lg)] [--ui-control-px:--spacing(4)] [--ui-control-py:--spacing(4)]',
+        root: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
         container: 'h-(--ui-control-text-lg--leading)',
-        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(1)))] data-[state=checked]:ms-(--ui-control-box) data-[state=checked]:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(1)))]',
+        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(1)))] data-checked:ms-(--ui-control-box) data-checked:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(1)))]',
         wrapper: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--leading)'
       },
       xl: {
-        root: '[--ui-control-box:var(--ui-control-box-xl)]',
-        base: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
+        field: '[--ui-control-box:var(--ui-control-box-xl)] [--ui-control-px:--spacing(4.5)] [--ui-control-py:--spacing(4.5)]',
+        root: 'w-[calc(var(--ui-control-box)*2+(--spacing(1)))]',
         container: 'h-(--ui-control-text-xl--leading)',
-        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(1)))] data-[state=checked]:ms-(--ui-control-box) data-[state=checked]:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(1)))]',
+        thumb: 'size-(--ui-control-box) group-active/switch:w-[calc(var(--ui-control-box)+(--spacing(1)))] data-checked:ms-(--ui-control-box) data-checked:group-active/switch:ms-[calc(var(--ui-control-box)-(--spacing(1)))]',
         wrapper: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--leading)'
       }
     },
     checked: {
       true: {
-        icon: 'group-data-[state=checked]:opacity-100'
+        icon: 'group-data-checked:opacity-100'
       }
     },
     unchecked: {
       true: {
-        icon: 'group-data-[state=unchecked]:opacity-100'
-      }
-    },
-    loading: {
-      true: {
-        icon: 'animate-spin'
+        icon: 'group-data-unchecked:opacity-100'
       }
     },
     highlight: {
       true: {
-        base: 'ring ring-accent'
-      }
+        root: 'ring ring-accent'
+      },
+      false: ''
     },
     required: {
       true: {
-        label: `after:content-['*'] after:ms-0.5 after:text-error`
-      }
-    },
-    disabled: {
-      true: {
-        root: 'opacity-(--ui-disabled-opacity)',
-        base: 'cursor-not-allowed',
-        label: 'cursor-not-allowed',
-        description: 'cursor-not-allowed'
+        label: `after:content-['*'/''] after:ms-0.5 after:text-error`
       }
     }
   },
+  compoundVariants: [
+    {
+      variant: 'card',
+      highlight: false,
+      class: {
+        field: 'hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:border-strong'
+      }
+    }
+  ],
   defaultVariants: {
     color: 'primary',
-    size: 'md'
+    size: 'md',
+    variant: 'list',
+    highlight: false
   }
 })

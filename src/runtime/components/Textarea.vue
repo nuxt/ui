@@ -1,6 +1,8 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { InputGroupState, InputValueChangeReason, TextareaOptions } from '@ui-sdk/vue/textarea'
 import theme from '../theme/textarea'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
 import type { TextareaHTMLAttributes } from '../types/html'
@@ -9,9 +11,11 @@ import type { ComponentConfig } from '../types/tv'
 
 type Textarea = ComponentConfig<typeof theme, AppConfig, 'textarea'>
 
+export type { TextareaSubmitDetails, TextareaState } from '@ui-sdk/vue/textarea'
+
 type TextareaValue = string | number | null
 
-export interface TextareaProps<T extends TextareaValue = TextareaValue, Mod extends ModelModifiers = ModelModifiers> extends UseComponentIconsProps, /** @vue-ignore */ Omit<TextareaHTMLAttributes, 'name' | 'placeholder' | 'required' | 'autofocus' | 'disabled' | 'rows'> {
+export interface TextareaProps<T extends TextareaValue = TextareaValue, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends Omit<TextareaOptions, 'value' | 'defaultValue' | 'onValueChange'>, UseComponentIconsProps, /** @vue-ignore */ Omit<TextareaHTMLAttributes, 'name' | 'placeholder' | 'required' | 'autofocus' | 'disabled' | 'readonly' | 'rows' | 'onSubmit'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -34,15 +38,20 @@ export interface TextareaProps<T extends TextareaValue = TextareaValue, Mod exte
    */
   size?: Textarea['variants']['size']
   required?: boolean
+  readOnly?: boolean
   autofocus?: boolean
   autofocusDelay?: number
-  autoresize?: boolean
-  autoresizeDelay?: number
   disabled?: boolean
+  /**
+   * The number of rows, and the least it shrinks to with `autoResize`.
+   * @defaultValue 3
+   */
   rows?: number
+  /** The most rows it grows to with `autoResize`, past which it scrolls. */
   maxrows?: number
   /** Highlight the ring color like a focus state. */
   highlight?: boolean
+  /** The value at first, when uncontrolled. A form reset returns to it. */
   defaultValue?: ApplyModifiers<T, Mod>
   modelValue?: ApplyModifiers<T, Mod>
   modelModifiers?: Mod
@@ -50,30 +59,33 @@ export interface TextareaProps<T extends TextareaValue = TextareaValue, Mod exte
   ui?: Textarea['slots']
 }
 
-export interface TextareaEmits<T extends TextareaValue = TextareaValue, Mod extends ModelModifiers = ModelModifiers> {
+export interface TextareaEmits<T extends TextareaValue = TextareaValue, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> {
   'update:modelValue': [value: ApplyModifiers<T, Mod>]
+  'valueChange': [value: string, details: ChangeDetails<InputValueChangeReason>]
   'blur': [event: FocusEvent]
   'change': [event: Event]
 }
 
+type SlotProps = (props: { ui: Textarea['ui'], state: InputGroupState }) => VNode[]
+
 export interface TextareaSlots {
-  leading?(props: { ui: Textarea['ui'] }): VNode[]
-  default?(props: { ui: Textarea['ui'] }): VNode[]
-  trailing?(props: { ui: Textarea['ui'] }): VNode[]
+  leading?: SlotProps
+  default?: SlotProps
+  trailing?: SlotProps
 }
 </script>
 
-<script setup lang="ts" generic="T extends TextareaValue, Mod extends ModelModifiers = ModelModifiers">
-import { useTemplateRef, computed, onMounted, onScopeDispose, nextTick, watch } from 'vue'
-import { Primitive } from 'reka-ui'
-import { useVModel } from '@vueuse/core'
+<script setup lang="ts" generic="T extends TextareaValue, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
+import { ref, toRef, watch, computed, useTemplateRef, onMounted, onScopeDispose } from 'vue'
+import { InputGroup } from '@ui-sdk/vue/input'
+import { Textarea as TextareaRoot, createInputController } from '@ui-sdk/vue/textarea'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { isEmpty, looseToNumber } from '../utils'
-import { isFieldClick } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize } from '../utils/size'
+import { useTextareaParts } from '../parts/textarea'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 
@@ -81,21 +93,19 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<TextareaProps<T, Mod>>(), {
   rows: 3,
-  maxrows: 0,
-  autofocusDelay: 0,
-  autoresizeDelay: 0
+  autofocusDelay: 0
 })
 const emits = defineEmits<TextareaEmits<T, Mod>>()
 const slots = defineSlots<TextareaSlots>()
 
 const props = useComponentProps<TextareaProps<T, Mod>>('textarea', _props, theme)
 
-// eslint-disable-next-line vue/no-dupe-keys
-const modelValue = useVModel<TextareaProps<T, Mod>, 'modelValue', 'update:modelValue'>(props, 'modelValue', emits, { defaultValue: props.defaultValue })
-
 const overrides = useComponentOverrides((ui: Textarea['AppConfig']['ui']) => ui.textarea)
 
-const { emitFormFocus, emitFormBlur, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<TextareaProps<T>>(_props, { deferInputValidation: true })
+const { emitFormFocus, emitFormBlur, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<TextareaProps<T>>(_props, { deferInputValidation: true })
+
+// The caller's controller or our own, exposed to set, clear and focus the textarea from a template ref
+const controller = props.controller ?? createInputController()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -116,17 +126,35 @@ const ui = computed(() => tv(theme, overrides.value)({
   size: size.value,
   loading: props.loading,
   highlight: highlight.value,
-  autoresize: props.autoresize,
+  autoResize: props.autoResize,
   leading: isLeading.value || !!props.avatar || !!slots.leading,
   trailing: isTrailing.value || !!slots.trailing
 }))
 
-const textareaRef = useTemplateRef('textareaRef')
+// The parts take the classes of their theme slot from here
+useTextareaParts(ui, () => props.ui)
 
-// Custom function to handle the v-model properties
-function updateInput(value: string | null | undefined) {
-  if (props.modelModifiers?.trim && (typeof value === 'string' || value === null || value === undefined)) {
-    value = value?.trim() ?? null
+// UI SDK sizes the textarea to its text: `rows` and `maxrows` bound it, as UI SDK asks, in lines of its own text
+const bounds = computed(() => props.autoResize
+  ? {
+      minHeight: `calc(${props.rows} * 1lh + 2 * var(--ui-control-py))`,
+      maxHeight: props.maxrows ? `calc(${props.maxrows} * 1lh + 2 * var(--ui-control-py))` : undefined
+    }
+  : undefined)
+
+// The attributes the textarea only gets when they're set, so the Field around it gives its own
+const textareaAttrs = computed(() => Object.fromEntries(Object.entries({ id: props.id, name: name.value, disabled: disabled.value }).filter(([, value]) => value !== undefined)))
+
+function toText(value: unknown) {
+  return value === null || value === undefined ? '' : String(value)
+}
+
+// The modifiers, applied to the text as `v-model` on a native textarea does
+function toModel(text: string): ApplyModifiers<T, Mod> {
+  let value: unknown = text
+
+  if (props.modelModifiers?.trim) {
+    value = text.trim()
   }
 
   if (props.modelModifiers?.number) {
@@ -142,28 +170,42 @@ function updateInput(value: string | null | undefined) {
     value = undefined
   }
 
-  modelValue.value = value as ApplyModifiers<T, Mod>
-  emitFormInput()
+  return value as ApplyModifiers<T, Mod>
 }
 
-function onInput(event: Event) {
-  autoResize()
+// The text the textarea shows. The model follows it through the modifiers, and it
+// follows the model when the model changes to something else.
+// A bound `null` is an empty model: only an unbound one starts from `defaultValue`
+const text = ref(toText(props.modelValue !== undefined ? props.modelValue : props.defaultValue))
 
-  if (!props.modelModifiers?.lazy) {
-    updateInput((event.target as HTMLInputElement).value)
+watch(() => props.modelValue, (value) => {
+  if (value !== toModel(text.value)) {
+    text.value = toText(value)
+  }
+})
+
+function onValueChange(value: string, details: ChangeDetails<InputValueChangeReason>) {
+  emits('valueChange', value, details)
+  if (details.canceled) {
+    return
+  }
+
+  text.value = value
+  emits('update:modelValue', toModel(value))
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormInput()
+  }
+  // A value set from code, by an agent for one, is committed: no blur or Enter follows
+  if (details.reason === 'imperative') {
+    emitFormChange()
   }
 }
 
 function onChange(event: Event) {
-  const value = (event.target as HTMLInputElement).value
-
-  if (props.modelModifiers?.lazy) {
-    updateInput(value)
-  }
-
-  // Update trimmed textarea so that it has same behavior as native textarea https://github.com/vuejs/core/blob/5ea8a8a4fab4e19a71e123e4d27d051f5e927172/packages/runtime-dom/src/directives/vModel.ts#L63
+  // The text is trimmed once it's committed, as `v-model.trim` does on a native textarea
   if (props.modelModifiers?.trim) {
-    (event.target as HTMLInputElement).value = value.trim()
+    text.value = text.value.trim()
   }
 
   emitFormChange()
@@ -175,105 +217,75 @@ function onBlur(event: FocusEvent) {
   emits('blur', event)
 }
 
+const textareaRef = useTemplateRef<{ $el: HTMLTextAreaElement }>('textareaRef')
+
 function autoFocus() {
   if (props.autofocus) {
-    textareaRef.value?.focus()
+    controller.focus()
   }
 }
-
-// The box looks like the textarea, so a click on an icon or on plain leading or
-// trailing content goes to the textarea. A control in there keeps its own click.
-function onRootClick(event: MouseEvent) {
-  if (isFieldClick(event)) {
-    textareaRef.value?.focus()
-  }
-}
-
-function autoResize() {
-  if (props.autoresize && textareaRef.value) {
-    textareaRef.value.rows = props.rows!
-    const overflow = textareaRef.value.style.overflow
-    textareaRef.value.style.overflow = 'hidden'
-
-    const styles = window.getComputedStyle(textareaRef.value)
-    const paddingTop = Number.parseFloat(styles.paddingTop)
-    const paddingBottom = Number.parseFloat(styles.paddingBottom)
-    const padding = paddingTop + paddingBottom
-    const lineHeight = Number.parseFloat(styles.lineHeight)
-    const { scrollHeight } = textareaRef.value
-    // The padding can be fractional with `--ui-control-text-step`, round to whole rows
-    const newRows = Math.round((scrollHeight - padding) / lineHeight)
-
-    if (newRows > props.rows!) {
-      textareaRef.value.rows = props.maxrows ? Math.min(newRows, props.maxrows) : newRows
-    }
-
-    textareaRef.value.style.overflow = overflow
-  }
-}
-
-watch(modelValue, () => {
-  nextTick(autoResize)
-})
 
 let autofocusTimeoutId: ReturnType<typeof setTimeout> | undefined
-let autoresizeTimeoutId: ReturnType<typeof setTimeout> | undefined
 
 onMounted(() => {
   autofocusTimeoutId = setTimeout(() => {
     autoFocus()
   }, props.autofocusDelay)
-
-  autoresizeTimeoutId = setTimeout(async () => {
-    await nextTick()
-    autoResize()
-  }, props.autoresizeDelay)
 })
 
-onScopeDispose(() => {
-  clearTimeout(autofocusTimeoutId)
-  clearTimeout(autoresizeTimeoutId)
-})
+onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
 defineExpose({
-  textareaRef,
-  autoResize
+  textareaRef: toRef(() => textareaRef.value?.$el),
+  /** The controller of the textarea: `getValue()`, `setValue(value)`, `clear()` and `focus()`. */
+  controller
 })
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'textarea'" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="onRootClick">
-    <textarea
-      :id="id"
-      ref="textareaRef"
-      :value="modelValue"
-      :name="name"
-      :rows="props.rows"
-      :placeholder="props.placeholder"
-      :class="ui.base({ class: props.ui?.base })"
-      :disabled="disabled"
-      :required="props.required"
-      v-bind="{ ...$attrs, ...ariaAttrs }"
-      data-slot="textarea-base"
-      @input="onInput"
-      @blur="onBlur"
-      @change="onChange"
-      @focus="emitFormFocus"
-    />
+  <InputGroup :debug="props.debug" :class="props.class">
+    <template v-if="props.as" #render="{ props: group, children }">
+      <component :is="props.as" v-bind="group">
+        <component :is="children" />
+      </component>
+    </template>
 
-    <slot :ui="ui" />
+    <template #default="{ state }">
+      <TextareaRoot
+        ref="textareaRef"
+        :value="text"
+        :default-value="toText(props.defaultValue)"
+        :rows="props.rows"
+        :placeholder="props.placeholder"
+        :read-only="props.readOnly"
+        :required="props.required"
+        :auto-resize="props.autoResize"
+        :submit-shortcut="props.submitShortcut"
+        :on-submit="props.onSubmit"
+        :controller="controller"
+        :debug="props.debug"
+        :style="bounds"
+        v-bind="{ ...$attrs, ...textareaAttrs }"
+        @value-change="onValueChange"
+        @change="onChange"
+        @blur="onBlur"
+        @focus="emitFormFocus"
+      />
 
-    <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="textarea-leading" :class="ui.leading({ class: props.ui?.leading })">
-      <slot name="leading" :ui="ui">
-        <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="textarea-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
-        <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="textarea-leadingAvatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
-      </slot>
-    </span>
+      <slot :ui="ui" :state="state" />
 
-    <span v-if="isTrailing || !!slots.trailing" data-slot="textarea-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
-      <slot name="trailing" :ui="ui">
-        <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="textarea-trailingIcon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
-      </slot>
-    </span>
-  </Primitive>
+      <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="textarea-leading" :class="ui.leading({ class: props.ui?.leading })">
+        <slot name="leading" :ui="ui" :state="state">
+          <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="textarea-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+          <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="textarea-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
+        </slot>
+      </span>
+
+      <span v-if="isTrailing || !!slots.trailing" data-slot="textarea-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
+        <slot name="trailing" :ui="ui" :state="state">
+          <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="textarea-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
+        </slot>
+      </span>
+    </template>
+  </InputGroup>
 </template>

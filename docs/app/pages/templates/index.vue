@@ -95,10 +95,9 @@ if (import.meta.server) {
               </div>
 
               <div class="flex flex-wrap items-center gap-2 md:col-start-2 xl:col-start-3 xl:row-start-1">
-                <UDropdownMenu
+                <UMenu
                   :items="template.open_links"
-                  :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width) min-w-auto' }"
-                  :modal="false"
+                  :ui="{ content: 'w-(--anchor-width) min-w-auto' }"
                   class="group"
                 >
                   <UButton
@@ -107,9 +106,9 @@ if (import.meta.server) {
                     :icon="studioIcons.link"
                     :trailing-icon="appConfig.ui.icons.chevronDown"
                     label="Open on"
-                    :ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+                    :ui="{ trailingIcon: 'group-data-open:rotate-180 transition-transform duration-200' }"
                   />
-                </UDropdownMenu>
+                </UMenu>
 
                 <UButton
                   v-if="template.guide"

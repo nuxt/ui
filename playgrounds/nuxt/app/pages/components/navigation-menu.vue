@@ -22,10 +22,7 @@ const collapsed = ref(false)
 const arrow = ref(false)
 
 const items = [
-  [{
-    label: 'Link',
-    type: 'label' as const
-  }, {
+  {
     label: 'Documentation',
     icon: 'i-lucide-book-open',
     badge: 10,
@@ -51,19 +48,17 @@ const items = [
     label: 'Components',
     icon: 'i-lucide-box',
     to: '/components/navigation-menu',
-    type: 'trigger',
     active: true,
-    defaultOpen: true,
     children: [{
       label: 'Link',
       icon: 'i-lucide-link',
       description: 'Use NuxtLink with superpowers.',
       to: '/components/link'
     }, {
-      label: 'Modal',
+      label: 'Dialog',
       icon: 'i-lucide-square',
       description: 'Display a modal dialog overlay for important content.',
-      to: '/components/modal'
+      to: '/components/dialog'
     }, {
       label: 'NavigationMenu',
       icon: 'i-lucide-list',
@@ -87,20 +82,22 @@ const items = [
       to: '/components/progress'
     }]
   }, {
+    type: 'separator' as const
+  }, {
     label: 'GitHub',
     icon: 'i-simple-icons-github',
     to: 'https://github.com/nuxt/ui',
     target: '_blank',
     tooltip: {
       text: 'Open on GitHub',
-      kbds: ['meta', 'G']
+      kbds: ['mod', 'G']
     }
   }, {
     label: 'Help',
     icon: 'i-lucide-circle-help',
     disabled: true
-  }]
-] satisfies NavigationMenuItem[][]
+  }
+] satisfies NavigationMenuItem[]
 </script>
 
 <template>
@@ -119,8 +116,6 @@ const items = [
   <Matrix v-slot="props" :attrs="attrs" :class="orientation === 'horizontal' ? 'flex-col' : ''">
     <UNavigationMenu
       :arrow="arrow"
-      tooltip
-      popover
       :collapsed="collapsed"
       :items="items"
       :orientation="orientation"

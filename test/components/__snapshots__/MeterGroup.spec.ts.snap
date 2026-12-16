@@ -1,0 +1,407 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MeterGroup > renders with as correctly 1`] = `
+"<section data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</section>"
+`;
+
+exports[`MeterGroup > renders with class correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] flex flex-col w-48">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with color correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-neutral)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-neutral)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with custom color correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none h-full w-(--meter-value) transition-[width]" style="background-color: #8b5cf6; --meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none h-full w-(--meter-value) transition-[width]" style="background-color: var(--color-green-400); --meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full size-2" style="background-color: #8b5cf6;"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full size-2" style="background-color: var(--color-green-400);"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with format correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="24 GB"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="8 GB"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="12 GB"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="42 GB"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">24 GB</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">8 GB</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">12 GB</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">42 GB</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with invalid max correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 100%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="100%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 100%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="100%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 100%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="100%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 100%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="100%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">100%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">100%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">100%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">100%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with item class correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0 font-bold"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-primary)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with item slot correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Custom slot</li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with item slot correctly 2`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Item slot</li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Item slot</li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Item slot</li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Item slot</li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with item ui correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-primary)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate font-bold">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with item-label slot correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Label slot</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Label slot</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Label slot</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Label slot</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with item-leading slot correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Leading slot<span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Leading slot<span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Leading slot<span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0">Leading slot<span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with item-trailing slot correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" class="ms-auto shrink-0 text-faint">Trailing slot</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" class="ms-auto shrink-0 text-faint">Trailing slot</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" class="ms-auto shrink-0 text-faint">Trailing slot</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" class="ms-auto shrink-0 text-faint">Trailing slot</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with items correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 24%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24" aria-valuetext="24%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 8%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" aria-valuetext="8%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 12%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" aria-valuetext="12%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 42%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-valuetext="42%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">24%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">8%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">12%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">42%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with max correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with orientation horizontal correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <div data-slot="meter-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67%</div>
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with orientation vertical correctly 1`] = `
+"<div data-orientation="vertical" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] h-full flex flex-row">
+  <div data-slot="meter-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-col justify-end h-(--percent) min-h-fit transition-[height]" style="--percent: 67%;">67%</div>
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong h-full w-(--ui-control-thickness) flex-col">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent w-full h-(--meter-value) transition-[height]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent w-full h-(--meter-value) transition-[height]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent w-full h-(--meter-value) transition-[height]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent w-full h-(--meter-value) transition-[height]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with status correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <div data-slot="meter-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">67%</div>
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with status slot correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <div data-slot="meter-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 67%;">Status slot</div>
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with ui correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs w-full h-(--ui-control-thickness) flex-row bg-default">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-neutral)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-error)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+    <div aria-label="Documents" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-warning)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 9.375%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="12" aria-valuetext="9%"></div>
+    <div aria-label="Multimedia" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-success)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 32.8125%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="42" aria-valuetext="33%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:cog shrink-0 [--ui-accent:var(--ui-neutral)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">19%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span class="iconify i-lucide:app-window shrink-0 [--ui-accent:var(--ui-error)] text-accent size-4" aria-hidden="true" data-slot="meter-group-item-leading-icon"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">6%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-warning)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Documents</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">9%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-success)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Multimedia</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">33%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with value out of bounds correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 0%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="0" aria-valuetext="0%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 100%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="128" aria-valuetext="100%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-primary)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">0%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-primary)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">100%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders with values above max correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <div data-slot="meter-group-status" class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]" style="--percent: 100%;">100%</div>
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div aria-label="System" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="96" aria-valuetext="75%"></div>
+    <div aria-label="Apps" class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 50%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="64" aria-valuetext="50%"></div>
+  </div>
+  <ul data-slot="meter-group-list" class="flex flex-col gap-1 text-sm">
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-primary)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">System</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">75%</span></li>
+    <li data-slot="meter-group-item" class="flex items-center gap-1.5 min-w-0"><span data-slot="meter-group-item-leading-dot" class="shrink-0 rounded-full [--ui-accent:var(--ui-primary)] bg-accent size-2"></span><span data-slot="meter-group-item-label" class="truncate">Apps</span><span data-slot="meter-group-item-trailing" aria-hidden="true" class="ms-auto shrink-0 text-faint">50%</span></li>
+  </ul>
+</div>"
+`;
+
+exports[`MeterGroup > renders without items correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+  </div>
+  <!--v-if-->
+</div>"
+`;
+
+exports[`MeterGroup > renders without labels correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="meter-group" class="gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col">
+  <!--v-if-->
+  <div data-slot="meter-group-track" class="flex overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness) flex-row">
+    <!-- A meter alone, no track or indicator: its size along the bar is its share, from \`--meter-value\` -->
+    <div class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 18.75%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="24" aria-valuetext="19%"></div>
+    <div class="duration-200 ease-out motion-reduce:transition-none [--ui-accent:var(--ui-primary)] bg-accent h-full w-(--meter-value) transition-[width]" style="--meter-value: 6.25%;" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="128" aria-valuenow="8" aria-valuetext="6%"></div>
+  </div>
+  <!--v-if-->
+</div>"
+`;

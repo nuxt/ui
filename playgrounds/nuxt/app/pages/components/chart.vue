@@ -40,7 +40,7 @@ const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: '
     <USwitch v-if="isCartesian" v-model="xAxis" label="X axis" />
     <USwitch v-if="isCartesian" v-model="yAxis" label="Y axis" />
     <USwitch v-model="legend" label="Legend" />
-    <UInputNumber v-if="type === 'donut'" v-model="thickness" :min="4" :max="100" class="w-28" />
+    <UNumberInput v-if="type === 'donut'" v-model="thickness" :min="4" :max="100" class="w-28" />
   </Navbar>
 
   <div class="grid gap-8 w-full max-w-3xl">

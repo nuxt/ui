@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import theme from '#build/ui/toaster'
-
-const positions = Object.keys(theme.variants.position)
+const positions = ['top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end']
 const appConfig = useAppConfig()
 </script>
 
 <template>
   <div>
-    <UFormField
+    <UField
       label="toaster.position"
       size="sm"
       :ui="{
@@ -17,14 +15,13 @@ const appConfig = useAppConfig()
       }"
       class="inline-flex ring ring-strong rounded-sm"
     >
-      <USelectMenu
+      <USelect
         v-model="appConfig.toaster.position"
         :items="positions"
         color="neutral"
         variant="soft"
         class="rounded-sm rounded-l-none min-w-12"
-        :filter="false"
       />
-    </UFormField>
+    </UField>
   </div>
 </template>

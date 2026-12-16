@@ -523,6 +523,20 @@ describe('Form', () => {
       expect([...form.dirtyFields]).toEqual(['password'])
     })
 
+    it('passes the values of the controls it disables on submit', async () => {
+      let formData: FormData | undefined
+      const wrapper: any = await renderForm({
+        fixture: 'FormBasic',
+        props: { onSubmit: (event: any) => { formData = event.formData } }
+      })
+
+      await type(wrapper, '#email', 'bob@dylan.com')
+      await wrapper.find('form').trigger('submit')
+      await flushPromises()
+
+      expect(formData?.get('email')).toBe('bob@dylan.com')
+    })
+
     it('drops an older validation that finishes last', async () => {
       const validate = async ({ email }: any) => {
         await wait(email === 'bad' ? 40 : 0)
@@ -815,6 +829,171 @@ describe('Form', () => {
     expect(wrapper.html()).toContain('Error on field1')
     expect(wrapper.html()).toContain('Error on field2')
     expect(wrapper.html()).toContain('General error')
+  })
+
+  it('hides the errors and forgets the fields on a native reset', async () => {
+    const state = reactive<{ email?: string, plan?: string | null, tos?: boolean }>({ email: 'bad', plan: 'pro', tos: false })
+    const wrapper: any = await renderForm({
+      state,
+      props: {
+        validateOnInputDelay: 0,
+        schema: z.object({
+          email: z.email('Invalid email'),
+          // The reset values fail, so a control validating on reset shows an error
+          plan: z.literal('pro', 'Choose Pro'),
+          tos: z.literal(false, 'Leave it off')
+        })
+      },
+      slotTemplate: `
+        <UField name="email" label="Email">
+          <UInput id="email" v-model="state.email" />
+        </UField>
+        <UField name="plan" label="Plan">
+          <URadioGroup v-model="state.plan" default-value="free" :items="[{ label: 'Pro', value: 'pro' }, { label: 'Free', value: 'free' }]" />
+        </UField>
+        <UField name="tos">
+          <UCheckbox v-model="state.tos" default-checked label="Terms" />
+        </UField>
+        <button type="reset">Reset</button>
+      `
+    })
+    const form = wrapper.vm
+    // UI SDK hears the reset on the document
+    document.body.appendChild(wrapper.element)
+
+    await wrapper.find('#email').setValue('still bad')
+    await wrapper.find('#email').trigger('blur')
+    await form.submit()
+    await flushPromises()
+    expect(wrapper.text()).toContain('Invalid email')
+    expect(form.dirty).toBe(true)
+
+    ;(wrapper.element as HTMLFormElement).reset()
+    await new Promise(resolve => setTimeout(resolve, 10))
+    await flushPromises()
+
+    expect(state).toEqual({ email: '', plan: 'free', tos: true })
+    expect(form.errors).toEqual([])
+    expect(wrapper.text()).not.toContain('Invalid email')
+    expect(wrapper.text()).not.toContain('Choose Pro')
+    expect(wrapper.text()).not.toContain('Leave it off')
+    expect(form.dirty).toBe(false)
+    expect(form.touchedFields.size).toBe(0)
+    expect(form.blurredFields.size).toBe(0)
+
+    wrapper.unmount()
+  })
+
+  it('keeps a reset over a validation that started before it', async () => {
+    let release!: () => void
+    const wrapper: any = await renderForm({
+      props: {
+        validate: () => new Promise(resolve => release = () => resolve([{ name: 'email', message: 'Required' }]))
+      },
+      slotTemplate: `<UField name="email"><UInput id="email" /></UField>`
+    })
+    document.body.appendChild(wrapper.element)
+
+    const validation = wrapper.vm.validate({ silent: true })
+    ;(wrapper.element as HTMLFormElement).reset()
+    await new Promise(resolve => setTimeout(resolve, 10))
+    release()
+    await validation
+    await flushPromises()
+
+    expect(wrapper.vm.errors).toEqual([])
+    wrapper.unmount()
+  })
+
+  it('submits nothing when reset while the submit validates', async () => {
+    let release!: (errors: any[]) => void
+    const onSubmit = vi.fn()
+    const onError = vi.fn()
+    const wrapper: any = await renderForm({
+      props: {
+        validate: () => new Promise(resolve => release = resolve),
+        onSubmit,
+        onError
+      },
+      slotTemplate: `<UField name="email"><UInput id="email" /></UField>`
+    })
+    document.body.appendChild(wrapper.element)
+
+    for (const errors of [[], [{ name: 'email', message: 'Required' }]]) {
+      const submit = wrapper.vm.submit()
+      ;(wrapper.element as HTMLFormElement).reset()
+      await new Promise(resolve => setTimeout(resolve, 10))
+      release(errors)
+      await submit
+      await flushPromises()
+    }
+
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onError).not.toHaveBeenCalled()
+    expect(wrapper.vm.errors).toEqual([])
+    wrapper.unmount()
+  })
+
+  it('keeps its errors and fields when a listener cancels the reset', async () => {
+    const wrapper: any = await renderForm({
+      props: { validate: () => [{ name: 'email', message: 'Required' }] },
+      slotTemplate: `<UField name="email"><UInput id="email" /></UField>`
+    })
+    document.body.appendChild(wrapper.element)
+
+    await wrapper.find('#email').setValue('typed')
+    await wrapper.vm.validate({ silent: true })
+    expect(wrapper.vm.dirty).toBe(true)
+
+    wrapper.element.addEventListener('reset', (event: Event) => event.preventDefault())
+    ;(wrapper.element as HTMLFormElement).reset()
+    await new Promise(resolve => setTimeout(resolve, 10))
+    await flushPromises()
+
+    expect(wrapper.vm.errors).toHaveLength(1)
+    expect(wrapper.vm.dirty).toBe(true)
+    expect((wrapper.find('#email').element as HTMLInputElement).value).toBe('typed')
+    wrapper.unmount()
+  })
+
+  it('empties the bound controls when the state goes back to undefined', async () => {
+    const items = [{ label: 'One', value: 'one' }, { label: 'Two', value: 'two' }]
+    const filled = () => ({ select: 'two', radio: 'two', number: 4, checkbox: true, group: ['two'], rating: 3, otp: '12', password: 'secret' })
+    const state = reactive<Record<string, any>>(filled())
+    const wrapper: any = await renderForm({
+      state,
+      slotVars: { items },
+      slotTemplate: `
+        <USelect v-model="state.select" :items="items" aria-label="Select" />
+        <URadioGroup v-model="state.radio" :items="items" legend="Radio" />
+        <UNumberInput v-model="state.number" aria-label="Number" />
+        <UCheckbox v-model="state.checkbox" label="Checkbox" />
+        <UCheckboxGroup v-model="state.group" :items="items" legend="Group" />
+        <URating v-model="state.rating" aria-label="Rating" />
+        <UOtpInput v-model="state.otp" aria-label="Code" />
+        <UPasswordInput v-model="state.password" aria-label="Password" />
+      `
+    })
+    await flushPromises()
+
+    const value = (selector: string) => (wrapper.find(selector).element as HTMLInputElement).value
+    const shown = () => ({
+      select: wrapper.find('[data-slot="select-value"]').text(),
+      radio: wrapper.findAll('[data-slot="radio-group"] [role="radio"][aria-checked="true"]').length,
+      number: value('[data-slot="number-input-control"]'),
+      checkbox: wrapper.find('[role="checkbox"]').attributes('aria-checked'),
+      group: wrapper.findAll('[data-slot="checkbox-group"] [role="checkbox"][aria-checked="true"]').length,
+      rating: wrapper.findAll('[data-slot="rating"] [data-checked]').length,
+      otp: value('[data-slot="otp-input-control"]'),
+      password: value('[data-slot="password-input-control"]')
+    })
+    const before = shown()
+
+    Object.assign(state, Object.fromEntries(Object.keys(filled()).map(key => [key, undefined])))
+    await flushPromises()
+
+    expect(before).not.toEqual(shown())
+    expect(shown()).toMatchObject({ select: '', radio: 0, number: '', checkbox: 'false', group: 0, rating: 0, otp: '', password: '' })
   })
 
   describe('state type', () => {

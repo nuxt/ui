@@ -31,14 +31,14 @@ import {
 // form, chat), never as bare triggers.
 const tiles = [
   { name: 'input', component: PlaygroundInput },
-  { name: 'command-palette', component: PlaygroundCommandPalette },
+  { name: 'command', component: PlaygroundCommandPalette },
   { name: 'calendar', component: PlaygroundCalendar },
   { name: 'notifications', component: PlaygroundNotifications },
   { name: 'transactions', component: PlaygroundTransactions },
   { name: 'transfer-funds', component: PlaygroundTransferFunds },
   { name: 'invite-team', component: PlaygroundInviteTeam },
   { name: 'analytics', component: PlaygroundAnalytics },
-  { name: 'pin-input', component: PlaygroundPinInput },
+  { name: 'otp-input', component: PlaygroundPinInput },
   { name: 'dashboard', component: PlaygroundDashboard },
   { name: 'report-bug', component: PlaygroundReportBug },
   { name: 'goal', component: PlaygroundGoal },

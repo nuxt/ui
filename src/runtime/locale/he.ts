@@ -9,19 +9,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'סגור'
     },
+    alertDialog: {
+      cancel: 'ביטול',
+      confirm: 'המשך',
+      pending: 'טוען'
+    },
     authForm: {
-      hidePassword: 'הסתר סיסמה',
-      showPassword: 'הצג סיסמה',
       submit: 'המשך'
+    },
+    autocomplete: {
+      clear: 'ניקוי',
+      loading: 'טוען',
+      noData: 'אין נתונים',
+      noMatch: 'לא נמצאה התאמה',
+      results: '{count} תוצאות',
+      trigger: 'הצגת אפשרויות'
     },
     banner: {
       close: 'סגור'
     },
+    blogPost: {
+      link: 'קישור לפוסט'
+    },
     breadcrumb: {
       label: 'פירורי לחם'
     },
+    button: {
+      pending: 'טוען'
+    },
     calendar: {
-      label: 'תאריך האירוע',
       monthPicker: 'בורר חודש',
       nextMonth: 'החודש הבא',
       nextYear: 'השנה הבאה',
@@ -36,6 +52,12 @@ export default defineLocale<Messages>({
       roledescription: 'קרוסלה',
       slide: 'שקופית',
       slideLabel: '{slide} מתוך {total}'
+    },
+    changelogVersion: {
+      link: 'קישור לגרסה'
+    },
+    chart: {
+      label: 'תרשים'
     },
     chatAttachment: {
       uploading: 'מעלה',
@@ -61,20 +83,41 @@ export default defineLocale<Messages>({
       thought: 'חשב',
       thoughtFor: 'חשב במשך {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'בחר הכול'
+    },
     colorMode: {
       dark: 'כהה',
+      label: 'מצב צבע',
       light: 'בהיר',
       switchToDark: 'עבור למצב כהה',
       switchToLight: 'עבור למצב בהיר',
       system: 'מערכת'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'אלפא',
+      blue: 'כחול',
+      brightness: 'עוצמת אור',
+      chroma: 'כרומה',
+      chromaLightness: 'כרומה ובהירות',
+      green: 'ירוק',
+      hue: 'גוון',
+      lightness: 'בהירות',
+      red: 'אדום',
+      redGreen: 'אדום וירוק',
+      saturation: 'רוויה',
+      saturationBrightness: 'רוויה ועוצמת אור',
+      saturationLightness: 'רוויה ובהירות'
+    },
+    command: {
       back: 'חזור',
       close: 'סגור',
       filterPlaceholder: 'הקלד פקודה או חפש…',
+      loading: 'טוען',
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
-      results: 'תוצאות'
+      pending: 'טוען',
+      results: '{count} תוצאות'
     },
     contentSearch: {
       links: 'קישורים',
@@ -84,12 +127,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'חיפוש…'
     },
-    contentToc: {
-      title: 'בדף זה'
+    pageCard: {
+      link: 'קישור לכרטיס'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'חפש…',
-      noMatch: 'לא נמצאה התאמה'
+    pageFeature: {
+      link: 'קישור לתכונה'
+    },
+    pageToc: {
+      title: 'בדף זה'
     },
     dashboardSearch: {
       theme: 'ערכת נושא'
@@ -106,7 +151,12 @@ export default defineLocale<Messages>({
       open: 'פתח סרגל צד'
     },
     drawer: {
-      close: 'סגור'
+      close: 'סגור',
+      pending: 'טוען',
+      resize: 'שינוי גודל'
+    },
+    editorDragHandle: {
+      label: 'גרור כדי להזיז'
     },
     editorEmojiMenu: {
       label: 'אמוג׳י'
@@ -120,53 +170,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'חזרה לדף הבית'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'הסר {filename}'
     },
     header: {
       close: 'סגור תפריט',
       open: 'פתח תפריט'
     },
-    inputDate: {
-      day: 'יום',
-      dayPeriod: 'לפנה״צ/אחה״צ',
-      empty: 'ריק',
-      era: 'תקופה',
-      hour: 'שעה',
-      minute: 'דקה',
-      month: 'חודש',
-      second: 'שנייה',
-      timeZoneName: 'אזור זמן',
-      year: 'שנה'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'ניקוי',
       create: 'צור "{label}"',
+      filterPlaceholder: 'חפש…',
+      loading: 'טוען',
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} תוצאות',
+      selectAll: 'בחר הכול',
       trigger: 'הצגת אפשרויות'
     },
-    inputNumber: {
+    input: {
+      clear: 'ניקוי'
+    },
+    numberInput: {
       decrement: 'הפחת',
       increment: 'הוסף',
       roledescription: 'שדה מספרי'
     },
-    inputRating: {
-      rate: 'דירוג {value} מתוך {length}'
+    rating: {
+      rate: 'דירוג {value} מתוך {length}',
+      rated: 'דורג {value} מתוך {length}'
     },
-    inputTime: {
-      dayPeriod: 'לפנה״צ/אחה״צ',
-      hour: 'שעה',
-      minute: 'דקה',
-      second: 'שנייה',
-      timeZoneName: 'אזור זמן'
+    resizable: {
+      resize: 'שינוי גודל'
+    },
+    menu: {
+      pending: 'טוען'
+    },
+    navigationMenu: {
+      more: 'עוד דפים של {label}'
     },
     listbox: {
-      filterPlaceholder: 'חפש…',
-      noData: 'אין נתונים',
-      noMatch: 'לא נמצאה התאמה'
+      noData: 'אין נתונים'
     },
-    modal: {
-      close: 'סגור'
+    localeSelect: {
+      label: 'שפה'
+    },
+    dialog: {
+      close: 'סגור',
+      pending: 'טוען'
     },
     pagination: {
       first: 'עמוד ראשון',
@@ -176,13 +234,18 @@ export default defineLocale<Messages>({
       page: 'עמוד {page}',
       prev: 'העמוד הקודם'
     },
-    pinInput: {
-      input: 'קוד PIN, תו {index} מתוך {length}'
+    passwordInput: {
+      show: 'הצג סיסמה'
     },
     pricingTable: {
-      caption: 'השוואת תוכניות מחיר'
+      caption: 'השוואת תוכניות מחיר',
+      included: 'כלול',
+      notIncluded: 'לא כלול'
     },
     prose: {
+      card: {
+        link: 'קישור לכרטיס'
+      },
       codeCollapse: {
         closeText: 'כווץ',
         label: '{text} {name}',
@@ -195,6 +258,9 @@ export default defineLocale<Messages>({
         name: 'מאפיינים',
         openText: 'הצג'
       },
+      field: {
+        required: 'חובה'
+      },
       pre: {
         copy: 'העתק קוד ללוח'
       },
@@ -205,19 +271,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'סגור',
+      title: 'ניווט',
       toggle: 'פתיחה/סגירה'
     },
-    selectMenu: {
-      create: 'צור "{label}"',
+    select: {
+      clear: 'ניקוי',
       filterPlaceholder: 'חפש…',
+      loading: 'טוען',
+      more: '{count} more',
       noData: 'אין נתונים',
-      noMatch: 'לא נמצאה התאמה'
+      noMatch: 'לא נמצאה התאמה',
+      results: '{count} תוצאות',
+      selectAll: 'בחר הכול'
     },
     skeleton: {
       label: 'טוען'
-    },
-    slideover: {
-      close: 'סגור'
     },
     slider: {
       max: 'מקסימום',
@@ -236,8 +304,20 @@ export default defineLocale<Messages>({
       close: 'סגור'
     },
     toaster: {
-      label: 'התראה',
       viewport: 'התראות ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'טוען',
+      pending: 'טוען'
+    },
+    triggerMenu: {
+      loading: 'טוען',
+      noMatch: 'לא נמצאה התאמה',
+      pending: 'טוען',
+      results: '{count} תוצאות'
     }
   }
 })

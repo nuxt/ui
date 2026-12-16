@@ -9,7 +9,7 @@ links:
 
 ## Usage
 
-The Sidebar component is a standalone, fixed sidebar that pushes the page content. On desktop, it renders inline and can be collapsed; on mobile, it opens a [Modal](/docs/components/modal), [Slideover](/docs/components/slideover) or [Drawer](/docs/components/drawer) component.
+The Sidebar component is a standalone, fixed sidebar that pushes the page content. On desktop, it renders inline and can be collapsed; on mobile, it opens a [Dialog](/docs/components/dialog) or [Drawer](/docs/components/drawer) component.
 
 ::tip{to="/docs/components/dashboard-sidebar"}
 **Sidebar vs DashboardSidebar**: This component is a simple, standalone sidebar you can drop anywhere (chat panel, settings, navigation). If you need drag-to-resize, state persistence and integration with [DashboardGroup](/docs/components/dashboard-group), use [DashboardSidebar](/docs/components/dashboard-sidebar) instead.
@@ -86,6 +86,10 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 You can access the `state` in the slot props to customize the content of the sidebar when it is collapsed.
 ::
 
+::tip{to="/docs/components/navigation-accordion#within-a-sidebar"}
+A [NavigationAccordion](/docs/components/navigation-accordion) or a vertical [NavigationMenu](/docs/components/navigation-menu#within-a-sidebar) inside the Sidebar follows the `icon` collapsed state on its own, from the `data-collapsible` attribute of the Sidebar: icons with a tooltip.
+::
+
 ### Side
 
 Use the `side` prop to change the side of the sidebar. Defaults to `start`.
@@ -109,7 +113,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 
 ### Title
 
-Use the `title` prop to set the title of the sidebar header.
+Use the `title` prop to set the title of the sidebar header. On mobile, it also names the menu for screen readers. Without one, the menu is named `Navigation`, from the `sidebar.title` locale key.
 
 ::component-code
 ---
@@ -293,7 +297,7 @@ The values follow the default Tailwind CSS breakpoints. Custom `--breakpoint-*` 
 
 ### Mode
 
-Use the `mode` prop to change the mode of the sidebar menu on mobile. Defaults to `slideover`.
+Use the `mode` prop to change the mode of the sidebar menu on mobile. Defaults to `drawer`, from the side of the sidebar.
 
 ::component-example
 ---
@@ -306,10 +310,9 @@ name: 'sidebar-mode-example'
 options:
   - name: 'mode'
     label: 'mode'
-    default: 'slideover'
+    default: 'drawer'
     items:
-      - modal
-      - slideover
+      - dialog
       - drawer
 props:
   class: 'w-full'

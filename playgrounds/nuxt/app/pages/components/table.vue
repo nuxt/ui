@@ -10,7 +10,7 @@ import { useClipboard, refDebounced } from '@vueuse/core'
 const UButton = resolveComponent('UButton')
 const UCheckbox = resolveComponent('UCheckbox')
 const UBadge = resolveComponent('UBadge')
-const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UMenu = resolveComponent('UMenu')
 
 const toast = useToast()
 const { copy } = useClipboard()
@@ -57,24 +57,25 @@ const data = useState<Payment[]>('data', () => Array.from({ length: 1000 }, (_, 
 
 function getRowItems(row: TableRow<Payment>) {
   return [{
-    type: 'label' as const,
-    label: 'Actions'
-  }, {
-    label: 'Copy payment ID',
-    onSelect() {
-      copy(row.original.id)
+    type: 'group' as const,
+    label: 'Actions',
+    items: [{
+      label: 'Copy payment ID',
+      onSelect() {
+        copy(row.original.id)
 
-      toast.add({
-        title: 'Payment ID copied to clipboard!',
-        color: 'success',
-        icon: 'i-lucide-circle-check'
-      })
-    }
-  }, {
-    label: row.getIsExpanded() ? 'Collapse' : 'Expand',
-    onSelect() {
-      row.toggleExpanded()
-    }
+        toast.add({
+          title: 'Payment ID copied to clipboard!',
+          color: 'success',
+          icon: 'i-lucide-circle-check'
+        })
+      }
+    }, {
+      label: row.getIsExpanded() ? 'Collapse' : 'Expand',
+      onSelect() {
+        row.toggleExpanded()
+      }
+    }]
   }, {
     type: 'separator' as const
   }, {
@@ -222,7 +223,7 @@ const columns: TableColumn<Payment>[] = [{
     }
   },
   cell: ({ row }) => {
-    return h(UDropdownMenu, {
+    return h(UMenu, {
       'content': {
         align: 'end'
       },
@@ -268,15 +269,13 @@ const features = computed(() => ({
 }))
 function optionItem(label: string, model: Ref<boolean>, disabled = false) {
   return {
-    label,
     type: 'checkbox' as const,
+    value: label,
+    label,
     checked: model.value,
     disabled,
-    onUpdateChecked(checked: boolean) {
+    onCheckedChange(checked: boolean) {
       model.value = checked
-    },
-    onSelect(e: Event) {
-      e.preventDefault()
     }
   }
 }
@@ -350,9 +349,9 @@ onMounted(() => {
 
 <template>
   <Navbar>
-    <UDropdownMenu :items="optionItems" :content="{ align: 'start' }">
+    <UMenu :items="optionItems">
       <UButton label="Options" color="neutral" variant="outline" trailing-icon="i-lucide-chevron-down" />
-    </UDropdownMenu>
+    </UMenu>
 
     <UInput
       :model-value="(table?.tableApi?.getColumn('email')?.getFilterValue() as string)"
@@ -364,16 +363,14 @@ onMounted(() => {
     <UButton color="neutral" label="Randomize" @click="randomize" />
     <UButton color="neutral" label="Add element" @click="addElement" />
 
-    <UDropdownMenu
+    <UMenu
       :items="table?.tableApi?.getAllColumns().filter(column => column.getCanHide()).map(column => ({
-        label: upperFirst(column.id),
         type: 'checkbox' as const,
+        value: column.id,
+        label: upperFirst(column.id),
         checked: column.getIsVisible(),
-        onUpdateChecked(checked: boolean) {
-          table?.tableApi?.getColumn(column.id)?.toggleVisibility(!!checked)
-        },
-        onSelect(e: Event) {
-          e.preventDefault()
+        onCheckedChange(checked: boolean) {
+          table?.tableApi?.getColumn(column.id)?.toggleVisibility(checked)
         }
       }))"
       :content="{ align: 'end' }"
@@ -385,45 +382,47 @@ onMounted(() => {
         trailing-icon="i-lucide-chevron-down"
         class="ms-auto"
       />
-    </UDropdownMenu>
+    </UMenu>
   </Navbar>
 
   <div class="flex flex-col flex-1 gap-4 w-full max-h-[calc(100vh-7rem)]">
-    <UContextMenu :items="contextmenuItems">
-      <UTable
-        ref="table"
-        :key="tableKey"
-        v-model:row-pinning="rowPinning"
-        v-model:column-pinning="columnPinning"
-        v-model:row-selection="rowSelection"
-        v-model:cell-selection="cellSelection"
-        v-model:pagination="pagination"
-        :data="data"
-        :columns="columns"
-        :get-row-id="(row: Payment) => row.id"
-        :loading="loading"
-        :virtualize="virtualize"
-        :features="features"
-        :default-column="{ enableResizing: resizable }"
-        :options="{ columnResizeMode: resizeOnEnd ? 'onEnd' : 'onChange' }"
-        :ui="resizable ? { base: 'table-fixed', td: 'truncate' } : undefined"
-        sticky
-        class="border border-default rounded-sm"
-        :on-select="cellSelectable ? undefined : onSelect"
-        @contextmenu="onContextmenu"
-        @pointermove="(ev: PointerEvent) => {
-          popoverAnchor.x = ev.clientX
-          popoverAnchor.y = ev.clientY
-        }"
-        @hover="onHover"
-      >
-        <template #expanded="{ row }">
-          <pre>{{ row.original }}</pre>
-        </template>
-      </UTable>
-    </UContextMenu>
+    <UMenu :items="contextmenuItems">
+      <template #context>
+        <UTable
+          ref="table"
+          :key="tableKey"
+          v-model:row-pinning="rowPinning"
+          v-model:column-pinning="columnPinning"
+          v-model:row-selection="rowSelection"
+          v-model:cell-selection="cellSelection"
+          v-model:pagination="pagination"
+          :data="data"
+          :columns="columns"
+          :get-row-id="(row: Payment) => row.id"
+          :loading="loading"
+          :virtualize="virtualize"
+          :features="features"
+          :default-column="{ enableResizing: resizable }"
+          :options="{ columnResizeMode: resizeOnEnd ? 'onEnd' : 'onChange' }"
+          :ui="resizable ? { base: 'table-fixed', td: 'truncate' } : undefined"
+          sticky
+          class="border border-default rounded-sm"
+          :on-select="cellSelectable ? undefined : onSelect"
+          @contextmenu="onContextmenu"
+          @pointermove="(ev: PointerEvent) => {
+            popoverAnchor.x = ev.clientX
+            popoverAnchor.y = ev.clientY
+          }"
+          @hover="onHover"
+        >
+          <template #expanded="{ row }">
+            <pre>{{ row.original }}</pre>
+          </template>
+        </UTable>
+      </template>
+    </UMenu>
 
-    <UPopover :content="{ side: 'top', sideOffset: 16, updatePositionStrategy: 'always' }" :open="popoverOpenDebounced" :reference="reference">
+    <UPopover :content="{ side: 'top', sideOffset: 16, anchor: reference }" :open="popoverOpenDebounced">
       <template #content>
         <div class="p-4">
           {{ popoverRow?.original?.id }}
@@ -444,7 +443,7 @@ onMounted(() => {
         <UPagination
           :disabled="!!virtualize"
           :page="pagination.pageIndex + 1"
-          :items-per-page="pagination.pageSize"
+          :page-size="pagination.pageSize"
           :total="table?.tableApi?.getFilteredRowModel().rows.length || 0"
           @update:page="(p: number) => table?.tableApi?.setPageIndex(p - 1)"
         />

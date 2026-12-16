@@ -2,7 +2,7 @@
   <UTheme
     :ui="{
       button: {
-        base: 'rounded-full'
+        root: 'rounded-full'
       }
     }"
   >
@@ -15,7 +15,7 @@
       <UTheme
         :ui="{
           button: {
-            base: 'font-black uppercase'
+            root: 'font-black uppercase'
           }
         }"
       >

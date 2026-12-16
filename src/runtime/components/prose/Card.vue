@@ -31,6 +31,7 @@ export interface ProseCardSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
+import { useLocale } from '../../composables/useLocale'
 import { isUnsafeLink, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
@@ -42,6 +43,8 @@ const _props = defineProps<ProseCardProps>()
 const slots = defineSlots<ProseCardSlots>()
 
 const props = useComponentProps('prose.card', _props, theme)
+
+const { t } = useLocale()
 
 const appConfig = useThemeConfig() as ProseCard['AppConfig']
 const overrides = useComponentOverrides((ui: ProseCard['AppConfig']['ui']) => ui.prose?.card)
@@ -59,11 +62,11 @@ const ui = computed(() => tv(theme, overrides.value)({
 // eslint-disable-next-line vue/no-dupe-keys
 const target = computed(() => props.target || (!!to.value && typeof to.value === 'string' && to.value.startsWith('http') ? '_blank' : undefined))
 
-const ariaLabel = computed(() => (props.title || 'Card link').trim())
+const ariaLabel = computed(() => (props.title || t('prose.card.link')).trim())
 </script>
 
 <template>
-  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <ULink
       v-if="to"
       :aria-label="ariaLabel"

@@ -12,22 +12,23 @@ const input = ref('')
 
 const { messages, status, sendMessage, regenerate } = useChat()
 
-const groups = computed(() => [{
-  id: 'ai',
-  ignoreFilter: true,
+// The label holds the query, so the search always keeps it
+const items = computed(() => [{
+  type: 'group' as const,
   items: [{
-    label: searchTerm.value ? `Ask AI for “${searchTerm.value}”` : 'Ask AI',
+    value: 'ask-ai',
+    label: query.value ? `Ask AI for “${query.value}”` : 'Ask AI',
     icon: 'i-lucide-bot',
     onSelect: (e: any) => {
       e.preventDefault()
 
       ai.value = true
 
-      if (searchTerm.value) {
+      if (query.value) {
         messages.value = [...messages.value, {
           id: '1',
           role: 'user',
-          parts: [{ type: 'text', text: searchTerm.value }]
+          parts: [{ type: 'text', text: query.value }]
         }]
 
         regenerate()
@@ -37,7 +38,7 @@ const groups = computed(() => [{
 }])
 
 const ai = ref(false)
-const searchTerm = ref('')
+const query = ref('')
 
 function onSubmit() {
   if (!input.value.trim()) return
@@ -55,23 +56,23 @@ function onClose(e: Event) {
 
 const ui = {
   prose: {
-    p: { base: 'my-2 leading-6' },
-    li: { base: 'my-0.5 leading-6' },
-    ul: { base: 'my-2' },
-    ol: { base: 'my-2' },
-    h1: { base: 'text-xl my-2' },
-    h2: { base: 'text-lg my-2' },
-    h3: { base: 'text-base my-2' },
-    h4: { base: 'text-sm my-2' },
+    p: { root: 'my-2 leading-6' },
+    li: { root: 'my-0.5 leading-6' },
+    ul: { root: 'my-2' },
+    ol: { root: 'my-2' },
+    h1: { root: 'text-xl my-2' },
+    h2: { root: 'text-lg my-2' },
+    h3: { root: 'text-base my-2' },
+    h4: { root: 'text-sm my-2' },
     pre: { root: 'my-2' },
     table: { root: 'my-2' },
-    hr: { base: 'my-2' }
+    hr: { root: 'my-2' }
   }
 }
 </script>
 
 <template>
-  <UContentSearch v-model:search-term="searchTerm" open :groups="groups">
+  <UContentSearch v-model:query="query" open :items="items">
     <template v-if="ai" #content>
       <UTheme :ui="ui">
         <UChatPalette>

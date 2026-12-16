@@ -1,18 +1,12 @@
 import { describe, it, expect, vi, afterAll, test } from 'vitest'
 import { axe } from 'vitest-axe'
-import { nextTick } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { CalendarDate } from '@internationalized/date'
 import { renderEach } from '../component-render'
 import Calendar from '../../src/runtime/components/Calendar.vue'
-import theme from '#build/ui/calendar'
+import { createCalendarController } from '../../src/runtime/composables/controllers'
 
 describe('Calendar', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-  const date = new Date('2025-01-01')
-
-  vi.setSystemTime(date)
+  vi.setSystemTime(new Date('2025-01-01T12:00:00'))
 
   afterAll(() => {
     vi.useRealTimers()
@@ -20,213 +14,158 @@ describe('Calendar', () => {
 
   renderEach(Calendar, [
     // Props
-    ['with modelValue', { props: { modelValue: new CalendarDate(2025, 1, 1) } }],
-    ['with default value', { props: { defaultValue: new CalendarDate(2025, 1, 1) } }],
-    ['with range', { props: { range: true } }],
-    ['with range and modelValue', { props: { range: true, modelValue: { start: new CalendarDate(2025, 1, 1), end: new CalendarDate(2025, 1, 2) } } }],
-    ['with range and defaultValue', { props: { range: true, defaultValue: { start: new CalendarDate(2025, 1, 1), end: new CalendarDate(2025, 1, 2) } } }],
-    ['with multiple', { props: { multiple: true } }],
+    ['with modelValue', { props: { modelValue: '2025-01-01' } }],
+    ['with default value', { props: { defaultValue: '2025-01-01' } }],
+    ['with mode range', { props: { mode: 'range' } }],
+    ['with mode range and modelValue', { props: { mode: 'range', modelValue: ['2025-01-01', '2025-01-02'] } }],
+    ['with mode range and defaultValue', { props: { mode: 'range', defaultValue: ['2025-01-01', '2025-01-02'] } }],
+    ['with mode multiple', { props: { mode: 'multiple', modelValue: ['2025-01-01', '2025-01-08'] } }],
+    ['with month', { props: { month: '2025-06' } }],
     ['with disabled', { props: { disabled: true } }],
-    ['with readonly', { props: { readonly: true } }],
-    ['with isDateDisabled', { props: { isDateDisabled: () => true } }],
-    ['with isDateUnavailable', { props: { isDateUnavailable: () => true } }],
+    ['with readOnly', { props: { readOnly: true } }],
+    ['with unavailable', { props: { unavailable: { weekday: [0, 6] } } }],
+    ['with min and max', { props: { min: '2025-01-10', max: '2025-01-20' } }],
     ['with weekStartsOn', { props: { weekStartsOn: 1 } }],
-    ['with weekdayFormat', { props: { weekdayFormat: 'short' } }],
-    ['with numberOfMonths', { props: { numberOfMonths: 2 } }],
+    ['with weekdayFormat', { props: { weekdayFormat: 'narrow' } }],
+    ['with monthFormat', { props: { monthFormat: 'short' } }],
+    ['with months', { props: { months: 2 } }],
+    ['with fixedWeeks', { props: { fixedWeeks: true } }],
+    ['without showOutsideDays', { props: { showOutsideDays: false } }],
     ['with nextYear', { props: { nextYear: { size: 'lg', color: 'primary' } } }],
     ['with nextMonth', { props: { nextMonth: { size: 'lg', color: 'primary' } } }],
     ['with prevYear', { props: { prevYear: { size: 'lg', color: 'primary' } } }],
     ['with prevMonth', { props: { prevMonth: { size: 'lg', color: 'primary' } } }],
     ['with weekNumbers', { props: { weekNumbers: true } }],
-    ['with type month', { props: { type: 'month' } }],
-    ['with type month and modelValue', { props: { type: 'month', modelValue: new CalendarDate(2025, 6, 1) } }],
-    ['with type month and range', { props: { type: 'month', range: true, modelValue: { start: new CalendarDate(2025, 2, 1), end: new CalendarDate(2025, 6, 1) } } }],
-    ['with type month and isMonthDisabled', { props: { type: 'month', isMonthDisabled: () => true } }],
-    ['with type month and isMonthUnavailable', { props: { type: 'month', isMonthUnavailable: () => true } }],
-    ['with type year', { props: { type: 'year' } }],
-    ['with type year and modelValue', { props: { type: 'year', modelValue: new CalendarDate(2025, 1, 1) } }],
-    ['with type year and range', { props: { type: 'year', range: true, modelValue: { start: new CalendarDate(2024, 1, 1), end: new CalendarDate(2027, 1, 1) } } }],
-    ['with type year and isYearDisabled', { props: { type: 'year', isYearDisabled: () => true } }],
-    ['with type year and isYearUnavailable', { props: { type: 'year', isYearUnavailable: () => true } }],
-    ['with type year and yearsPerPage', { props: { type: 'year', yearsPerPage: 20 } }],
-    ['without fixedWeeks', { props: { fixedWeeks: false } }],
+    ['with monthSelect', { props: { monthSelect: true } }],
+    ['with monthSelect and yearSelect', { props: { monthSelect: true, yearSelect: true } }],
     ['without monthControls', { props: { monthControls: false } }],
     ['without yearControls', { props: { yearControls: false } }],
-    ['without viewControl', { props: { viewControl: false } }],
-    ['with viewControl', { props: { viewControl: { color: 'primary', variant: 'soft' } } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { variant, defaultValue: new CalendarDate(2025, 1, 15) } }]),
     ['with color neutral', { props: { color: 'neutral' } }],
-    ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'max-w-sm' } }],
-    ['with ui', { props: { ui: { header: 'gap-4' } } }],
+    ['with ui', { props: { ui: { header: 'gap-4', day: 'rounded-md' } } }],
     // Slots
-    ['with heading slot', { slots: { heading: () => 'Heading' } }],
-    ['with day slot', { slots: { day: ({ day }) => day.day } }],
-    ['with week-day slot', { slots: { 'week-day': ({ day }) => day } }],
-    ['with month-cell slot', { props: { type: 'month' }, slots: { 'month-cell': ({ month }) => month.month } }],
-    ['with year-cell slot', { props: { type: 'year' }, slots: { 'year-cell': ({ year }) => year.year } }]
+    ['with heading slot', { slots: { heading: ({ label }: { label: string }) => `Heading ${label}` } }],
+    ['with day slot', { slots: { day: ({ date }: { date: string }) => date.slice(8) } }],
+    ['with weekday slot', { slots: { weekday: ({ name }: { name: string }) => name } }]
   ])
 
   describe('emits', () => {
-    test('update:modelValue event', async () => {
-      const wrapper = await mountSuspended(Calendar)
-      const date = new CalendarDate(2025, 1, 1)
+    test('update:modelValue and valueChange on a day press', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { month: '2025-01' } })
 
-      await wrapper.setValue(date)
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[date]] })
+      await wrapper.get('[data-value="2025-01-15"]').trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['2025-01-15']])
+      expect(wrapper.emitted('valueChange')![0]![0]).toBe('2025-01-15')
+      expect((wrapper.emitted('valueChange')![0]![1] as any).reason).toBe('item-press')
     })
 
-    test('update:modelValue event range', async () => {
-      const wrapper = await mountSuspended(Calendar, { props: { range: true } })
-      const date = { start: new CalendarDate(2025, 1, 1), end: new CalendarDate(2025, 1, 2) }
+    test('update:modelValue with both ends of a range', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { mode: 'range', month: '2025-01' } })
 
-      await wrapper.setValue(date)
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[date]] })
-    })
-  })
+      await wrapper.get('[data-value="2025-01-10"]').trigger('click')
+      expect(wrapper.emitted('anchorChange')![0]![0]).toBe('2025-01-10')
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 
-  describe('aria', () => {
-    test('labels the month and year views of the date calendar', async () => {
-      const wrapper = await mountSuspended(Calendar)
-
-      await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      expect(wrapper.get('[data-slot="calendar"]').attributes('aria-label')).toMatch(/^Month picker, /)
-
-      await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      expect(wrapper.get('[data-slot="calendar"]').attributes('aria-label')).toMatch(/^Year picker, /)
-    })
-  })
-
-  describe('views', () => {
-    test('keeps an uncontrolled selection after cycling through the views', async () => {
-      const wrapper = await mountSuspended(Calendar, { props: { placeholder: new CalendarDate(2025, 1, 1) } })
-
-      await wrapper.find('[data-reka-calendar-cell-trigger][data-value="2025-01-15"]').trigger('click')
-      for (let i = 0; i < 3; i++) {
-        await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      }
-
-      expect(wrapper.find('[data-reka-calendar-cell-trigger][data-selected]').attributes('data-value')).toBe('2025-01-15')
+      await wrapper.get('[data-value="2025-01-20"]').trigger('click')
+      expect(wrapper.emitted('update:modelValue')).toEqual([[['2025-01-10', '2025-01-20']]])
     })
 
-    test('does not bring back a selection cleared by the parent after cycling through the views', async () => {
-      const wrapper = await mountSuspended(Calendar, { props: { 'placeholder': new CalendarDate(2025, 1, 1), 'onUpdate:modelValue': (value: any) => wrapper.setProps({ modelValue: value }) } })
+    test('a canceled valueChange keeps the value', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { month: '2025-01', onValueChange: (_: unknown, details: { cancel: () => void }) => details.cancel() } })
 
-      await wrapper.find('[data-reka-calendar-cell-trigger][data-value="2025-01-15"]').trigger('click')
-      await wrapper.setProps({ modelValue: undefined })
-      for (let i = 0; i < 3; i++) {
-        await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      }
-
-      expect(wrapper.find('[data-reka-calendar-cell-trigger][data-selected]').exists()).toBe(false)
-    })
-
-    test('heading button cycles through day, month and year views', async () => {
-      const wrapper = await mountSuspended(Calendar)
-
-      expect(wrapper.find('[data-reka-calendar-cell-trigger]').exists()).toBe(true)
-
-      await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      expect(wrapper.find('[data-reka-month-picker-cell-trigger]').exists()).toBe(true)
-
-      await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      expect(wrapper.find('[data-reka-year-picker-cell-trigger]').exists()).toBe(true)
-
-      await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      expect(wrapper.find('[data-reka-calendar-cell-trigger]').exists()).toBe(true)
-    })
-
-    test('drill-down selection updates placeholder without emitting update:modelValue', async () => {
-      const wrapper = await mountSuspended(Calendar)
-
-      await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      await wrapper.find('[data-reka-month-picker-cell-trigger][data-value="2025-06-01"]').trigger('click')
+      await wrapper.get('[data-value="2025-01-15"]').trigger('click')
 
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-      expect(wrapper.find('[data-reka-calendar-cell-trigger]').exists()).toBe(true)
-
-      const placeholders = wrapper.emitted('update:placeholder') as [CalendarDate][] | undefined
-      expect(placeholders).toBeTruthy()
-      const placeholder = placeholders!.at(-1)![0]
-      expect(placeholder.year).toBe(2025)
-      expect(placeholder.month).toBe(6)
+      expect(wrapper.find('[data-selected]').exists()).toBe(false)
     })
 
-    test('does not forward day-only props to month and year pickers', async () => {
-      const wrapper = await mountSuspended(Calendar, { props: { type: 'month', numberOfMonths: 2, weekdayFormat: 'short' } })
+    test('update:month on the next month button', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { defaultMonth: '2025-01' } })
 
-      const root = wrapper.find('[data-slot="calendar"]')
-      expect(root.attributes('fixedweeks')).toBeUndefined()
-      expect(root.attributes('numberofmonths')).toBeUndefined()
-      expect(root.attributes('weekdayformat')).toBeUndefined()
+      await wrapper.get('[data-slot="calendar-next"]').trigger('click')
+
+      expect(wrapper.emitted('update:month')).toEqual([['2025-02']])
+      expect(wrapper.get('[data-slot="calendar-heading"]').text()).toBe('February 2025')
     })
 
-    test('does not forward month and year props to the day calendar', async () => {
-      const wrapper = await mountSuspended(Calendar, { props: { isMonthDisabled: () => true, isYearDisabled: () => true } })
+    test('a month button runs its onClick and still turns the month', async () => {
+      const onClick = vi.fn()
+      const wrapper = await mountSuspended(Calendar, { props: { defaultMonth: '2025-01', nextMonth: { onClick }, prevMonth: { onClick } } })
 
-      const root = wrapper.find('[data-slot="calendar"]')
-      expect(root.attributes('ismonthdisabled')).toBeUndefined()
-      expect(root.attributes('isyeardisabled')).toBeUndefined()
+      await wrapper.get('[data-slot="calendar-next"]').trigger('click')
+      await wrapper.get('[data-slot="calendar-next"]').trigger('click')
+      await wrapper.get('[data-slot="calendar-previous"]').trigger('click')
+
+      expect(onClick).toHaveBeenCalledTimes(3)
+      expect(wrapper.emitted('update:month')).toEqual([['2025-02'], ['2025-03'], ['2025-02']])
     })
   })
 
-  describe('focus', () => {
-    test('leaves focus moved outside by a listener', async () => {
-      const input = document.createElement('input')
-      document.body.appendChild(input)
-      const wrapper = await mountSuspended(Calendar, { props: { 'placeholder': new CalendarDate(2025, 6, 15), 'onUpdate:placeholder': () => nextTick(() => input.focus()) }, attachTo: document.body })
+  describe('year controls', () => {
+    test('turn a year', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { defaultMonth: '2025-03' } })
 
-      await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      const month = wrapper.find('[data-reka-month-picker-cell-trigger][data-value="2025-03-01"]')
-      ;(month.element as HTMLElement).focus()
-      await month.trigger('click')
-      await nextTick()
+      await wrapper.get('[data-slot="calendar-next-year"]').trigger('click')
+      expect(wrapper.emitted('update:month')).toEqual([['2026-03']])
+      expect((wrapper.emitted('monthChange')![0]![1] as any).reason).toBe('next-press')
 
-      expect(document.activeElement).toBe(input)
-
-      wrapper.unmount()
-      input.remove()
+      await wrapper.get('[data-slot="calendar-prev-year"]').trigger('click')
+      expect(wrapper.emitted('update:month')!.at(-1)).toEqual(['2025-03'])
     })
 
-    test('keeps focus on the heading when switching views', async () => {
-      const wrapper = await mountSuspended(Calendar, { attachTo: document.body })
+    test('stop at the months of min and max', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { defaultMonth: '2025-03', min: '2024-06-15', max: '2025-08-01' } })
 
-      const heading = wrapper.find('[data-slot="calendar-heading"] button')
-      ;(heading.element as HTMLElement).focus()
-      await heading.trigger('click')
-      await nextTick()
+      await wrapper.get('[data-slot="calendar-prev-year"]').trigger('click')
+      expect(wrapper.emitted('update:month')).toEqual([['2024-06']])
+      expect(wrapper.get('[data-slot="calendar-prev-year"]').attributes('disabled')).toBeDefined()
 
-      expect(document.activeElement).toBe(wrapper.find('[data-slot="calendar-heading"] button').element)
-
-      wrapper.unmount()
+      await wrapper.get('[data-slot="calendar-next-year"]').trigger('click')
+      expect(wrapper.emitted('update:month')!.at(-1)).toEqual(['2025-06'])
+      await wrapper.get('[data-slot="calendar-next-year"]').trigger('click')
+      expect(wrapper.emitted('update:month')!.at(-1)).toEqual(['2025-08'])
+      expect(wrapper.get('[data-slot="calendar-next-year"]').attributes('disabled')).toBeDefined()
     })
+  })
 
-    test('focuses the tab stop after drilling down', async () => {
-      const wrapper = await mountSuspended(Calendar, { props: { placeholder: new CalendarDate(2025, 6, 15) }, attachTo: document.body })
+  test('numbers each week after the ISO week of its Thursday', async () => {
+    const wrapper = await mountSuspended(Calendar, { props: { month: '2025-01', weekNumbers: true } })
 
-      for (let i = 0; i < 2; i++) {
-        await wrapper.find('[data-slot="calendar-heading"] button').trigger('click')
-      }
-      const year = wrapper.find('[data-reka-year-picker-cell-trigger][data-value^="2027"]')
-      ;(year.element as HTMLElement).focus()
-      await year.trigger('click')
-      await nextTick()
+    expect(wrapper.findAll('[data-slot="calendar-week-number"]').map(cell => cell.text())).toEqual(['1', '2', '3', '4', '5'])
+  })
 
-      expect(document.activeElement?.getAttribute('data-value')).toBe('2027-06-01')
-      expect(document.activeElement?.getAttribute('tabindex')).toBe('0')
+  test('names the buttons and the selects in the locale', async () => {
+    const wrapper = await mountSuspended(Calendar, { props: { monthSelect: true, yearSelect: true } })
 
-      wrapper.unmount()
-    })
+    expect(wrapper.get('[data-slot="calendar-previous"]').attributes('aria-label')).toBe('Previous month')
+    expect(wrapper.get('[data-slot="calendar-next"]').attributes('aria-label')).toBe('Next month')
+    expect(wrapper.get('[data-slot="calendar-prev-year"]').attributes('aria-label')).toBe('Previous year')
+    expect(wrapper.get('[data-slot="calendar-month-select"]').attributes('aria-label')).toBe('Month picker')
+    expect(wrapper.get('[data-slot="calendar-year-select"]').attributes('aria-label')).toBe('Year picker')
+  })
+
+  test('drives the calendar from a controller', async () => {
+    const controller = createCalendarController()
+    const wrapper = await mountSuspended(Calendar, { props: { controller, defaultMonth: '2025-01' } })
+
+    controller.setMonth('2025-07')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.get('[data-slot="calendar-heading"]').text()).toBe('July 2025')
+
+    controller.setValue('2025-07-04')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('update:modelValue')).toEqual([['2025-07-04']])
+    expect((wrapper.vm as any).controller).toBe(controller)
   })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Calendar, {
       props: {
-        modelValue: new CalendarDate(2025, 1, 1),
-        range: true,
-        multiple: true,
-        numberOfMonths: 2
+        mode: 'range',
+        modelValue: ['2025-01-01', '2025-01-05'],
+        months: 2,
+        weekNumbers: true
       }
     })
 

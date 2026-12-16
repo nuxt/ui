@@ -47,7 +47,7 @@ props:
 Use the `items` prop as an array of objects with the following properties:
 
 - `title?: string`{lang="ts-type"}
-- `description?: AvatarProps`{lang="ts-type"}
+- `description?: string`{lang="ts-type"}
 - `content?: string`{lang="ts-type"}
 - `icon?: string`{lang="ts-type"}
 - `value?: string | number`{lang="ts-type"}

@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Itxi'
     },
+    alertDialog: {
+      cancel: 'Utzi',
+      confirm: 'Jarraitu',
+      pending: 'Kargatzen'
+    },
     authForm: {
-      hidePassword: 'Pasahitza ezkutatu',
-      showPassword: 'Pasahitza erakutsi',
       submit: 'Jarraitu'
+    },
+    autocomplete: {
+      clear: 'Garbitu',
+      loading: 'Kargatzen',
+      noData: 'Daturik gabe',
+      noMatch: 'Ez da datu bat ere aurkitu',
+      results: '{count} emaitza',
+      trigger: 'Erakutsi aukerak'
     },
     banner: {
       close: 'Itxi'
     },
+    blogPost: {
+      link: 'Argitalpenaren esteka'
+    },
     breadcrumb: {
       label: 'nabigazio-bidea'
     },
+    button: {
+      pending: 'Kargatzen'
+    },
     calendar: {
-      label: 'Gertaeraren data',
       monthPicker: 'Hilabete-hautatzailea',
       nextMonth: 'Hurrengo hilabetea',
       nextYear: 'Hurrengo urtea',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karrusela',
       slide: 'diapositiba',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Bertsioaren esteka'
+    },
+    chart: {
+      label: 'Grafikoa'
     },
     chatAttachment: {
       uploading: 'Igotzen',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: 'Pentsatu du',
       thoughtFor: '{duration} pentsatu du'
     },
+    checkboxGroup: {
+      selectAll: 'Hautatu dena'
+    },
     colorMode: {
       dark: 'Iluna',
+      label: 'Kolore modua',
       light: 'Argia',
       switchToDark: 'Aldatu ilunera',
       switchToLight: 'Aldatu argira',
       system: 'Sistema'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Urdina',
+      brightness: 'Distira',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma eta argitasuna',
+      green: 'Berdea',
+      hue: 'Ñabardura',
+      lightness: 'Argitasuna',
+      red: 'Gorria',
+      redGreen: 'Gorria eta berdea',
+      saturation: 'Saturazioa',
+      saturationBrightness: 'Saturazioa eta distira',
+      saturationLightness: 'Saturazioa eta argitasuna'
+    },
+    command: {
       back: 'Atzera',
       close: 'Itxi',
       filterPlaceholder: 'Idatzi komando bat edo bilatu…',
+      loading: 'Kargatzen',
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
-      results: 'Emaitzak'
+      pending: 'Kargatzen',
+      results: '{count} emaitza'
     },
     contentSearch: {
       links: 'Estekak',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: 'Bilatu…'
     },
-    contentToc: {
-      title: 'Orri honetan'
+    pageCard: {
+      link: 'Txartelaren esteka'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Bilatu…',
-      noMatch: 'Ez da datu bat ere aurkitu'
+    pageFeature: {
+      link: 'Ezaugarriaren esteka'
+    },
+    pageToc: {
+      title: 'Orri honetan'
     },
     dashboardSearch: {
       theme: 'Gaia'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'Alboko barra zabaldu'
     },
     drawer: {
-      close: 'Itxi'
+      close: 'Itxi',
+      pending: 'Kargatzen',
+      resize: 'Aldatu tamaina'
+    },
+    editorDragHandle: {
+      label: 'Arrastatu mugitzeko'
     },
     editorEmojiMenu: {
       label: 'Emojiak'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Hasierara itzuli'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ezabatu {filename}'
     },
     header: {
       close: 'Menua itxi',
       open: 'Menua zabaldu'
     },
-    inputDate: {
-      day: 'eguna',
-      dayPeriod: 'AM/PM',
-      empty: 'Hutsik',
-      era: 'aroa',
-      hour: 'ordua',
-      minute: 'minutua',
-      month: 'hilabetea',
-      second: 'segundoa',
-      timeZoneName: 'ordu-zona',
-      year: 'urtea'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Garbitu',
       create: 'Sortu {label}',
+      filterPlaceholder: 'Bilatu…',
+      loading: 'Kargatzen',
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} emaitza',
+      selectAll: 'Hautatu dena',
       trigger: 'Erakutsi aukerak'
     },
-    inputNumber: {
+    input: {
+      clear: 'Garbitu'
+    },
+    numberInput: {
       decrement: 'Murriztu',
       increment: 'Handitu',
       roledescription: 'zenbaki-eremua'
     },
-    inputRating: {
-      rate: 'Baloratu {length}(e)tik {value}'
+    rating: {
+      rate: 'Baloratu {length}(e)tik {value}',
+      rated: '{length}(e)tik {value} baloratua'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'ordua',
-      minute: 'minutua',
-      second: 'segundoa',
-      timeZoneName: 'ordu-zona'
+    resizable: {
+      resize: 'Aldatu tamaina'
+    },
+    menu: {
+      pending: 'Kargatzen'
+    },
+    navigationMenu: {
+      more: '{label}: orri gehiago'
     },
     listbox: {
-      filterPlaceholder: 'Bilatu…',
-      noData: 'Daturik gabe',
-      noMatch: 'Ez da datu bat ere aurkitu'
+      noData: 'Daturik gabe'
     },
-    modal: {
-      close: 'Itxi'
+    localeSelect: {
+      label: 'Hizkuntza'
+    },
+    dialog: {
+      close: 'Itxi',
+      pending: 'Kargatzen'
     },
     pagination: {
       first: 'Lehen orria',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: '{page}. orria',
       prev: 'Aurreko orria'
     },
-    pinInput: {
-      input: 'PIN kodea, {length}(e)tik {index}. karakterea'
+    passwordInput: {
+      show: 'Pasahitza erakutsi'
     },
     pricingTable: {
-      caption: 'Prezio-planen alderaketa'
+      caption: 'Prezio-planen alderaketa',
+      included: 'Barne',
+      notIncluded: 'Ez dago barne'
     },
     prose: {
+      card: {
+        link: 'Txartelaren esteka'
+      },
       codeCollapse: {
         closeText: 'Tolestu',
         label: '{text} {name}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'propietateak',
         openText: 'Erakutsi'
       },
+      field: {
+        required: 'derrigorrezkoa'
+      },
       pre: {
         copy: 'Kopiatu kodea arbelera'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Itxi',
+      title: 'Nabigazioa',
       toggle: 'Txandakatu'
     },
-    selectMenu: {
-      create: 'Sortu {label}',
+    select: {
+      clear: 'Garbitu',
       filterPlaceholder: 'Bilatu…',
+      loading: 'Kargatzen',
+      more: '{count} more',
       noData: 'Daturik gabe',
-      noMatch: 'Ez da datu bat ere aurkitu'
+      noMatch: 'Ez da datu bat ere aurkitu',
+      results: '{count} emaitza',
+      selectAll: 'Hautatu dena'
     },
     skeleton: {
       label: 'kargatzen'
-    },
-    slideover: {
-      close: 'Itxi'
     },
     slider: {
       max: 'Maximoa',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: 'Itxi'
     },
     toaster: {
-      label: 'Jakinarazpena',
       viewport: 'Jakinarazpenak ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: 'Kargatzen',
+      pending: 'Kargatzen'
+    },
+    triggerMenu: {
+      loading: 'Kargatzen',
+      noMatch: 'Ez da datu bat ere aurkitu',
+      pending: 'Kargatzen',
+      results: '{count} emaitza'
     }
   }
 })

@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: '閉じる'
     },
+    alertDialog: {
+      cancel: 'キャンセル',
+      confirm: '続ける',
+      pending: '読み込み中'
+    },
     authForm: {
-      hidePassword: 'パスワードを隠す',
-      showPassword: 'パスワードを表示',
       submit: '続ける'
+    },
+    autocomplete: {
+      clear: 'クリア',
+      loading: '読み込み中',
+      noData: 'データがありません',
+      noMatch: '一致するデータがありません',
+      results: '{count} 件の結果',
+      trigger: 'オプションを表示'
     },
     banner: {
       close: '閉じる'
     },
+    blogPost: {
+      link: '投稿へのリンク'
+    },
     breadcrumb: {
       label: 'パンくずリスト'
     },
+    button: {
+      pending: '読み込み中'
+    },
     calendar: {
-      label: 'イベントの日付',
       monthPicker: '月の選択',
       nextMonth: '翌月',
       nextYear: '翌年',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'カルーセル',
       slide: 'スライド',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'バージョンへのリンク'
+    },
+    chart: {
+      label: 'チャート'
     },
     chatAttachment: {
       uploading: 'アップロード中',
@@ -60,20 +82,41 @@ export default defineLocale<Messages>({
       thought: '考えました',
       thoughtFor: '{duration}考えました'
     },
+    checkboxGroup: {
+      selectAll: 'すべて選択'
+    },
     colorMode: {
       dark: 'ダーク',
+      label: 'カラーモード',
       light: 'ライト',
       switchToDark: 'ダークモードに切り替え',
       switchToLight: 'ライトモードに切り替え',
       system: 'システム'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'アルファ',
+      blue: '青',
+      brightness: '明度',
+      chroma: 'クロマ',
+      chromaLightness: 'クロマと輝度',
+      green: '緑',
+      hue: '色相',
+      lightness: '輝度',
+      red: '赤',
+      redGreen: '赤と緑',
+      saturation: '彩度',
+      saturationBrightness: '彩度と明度',
+      saturationLightness: '彩度と輝度'
+    },
+    command: {
       back: '戻る',
       close: '閉じる',
       filterPlaceholder: 'コマンドを入力するか検索…',
+      loading: '読み込み中',
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
-      results: '検索結果'
+      pending: '読み込み中',
+      results: '{count} 件の結果'
     },
     contentSearch: {
       links: 'リンク',
@@ -83,12 +126,14 @@ export default defineLocale<Messages>({
     contentSearchButton: {
       label: '検索…'
     },
-    contentToc: {
-      title: 'このページ内'
+    pageCard: {
+      link: 'カードへのリンク'
     },
-    dropdownMenu: {
-      filterPlaceholder: '検索…',
-      noMatch: '一致するデータがありません'
+    pageFeature: {
+      link: '機能へのリンク'
+    },
+    pageToc: {
+      title: 'このページ内'
     },
     dashboardSearch: {
       theme: 'テーマ'
@@ -105,7 +150,12 @@ export default defineLocale<Messages>({
       open: 'サイドバーを開く'
     },
     drawer: {
-      close: '閉じる'
+      close: '閉じる',
+      pending: '読み込み中',
+      resize: 'サイズを変更'
+    },
+    editorDragHandle: {
+      label: 'ドラッグして移動'
     },
     editorEmojiMenu: {
       label: '絵文字'
@@ -119,53 +169,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'ホームに戻る'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename}を削除'
     },
     header: {
       close: 'メニューを閉じる',
       open: 'メニューを開く'
     },
-    inputDate: {
-      day: '日',
-      dayPeriod: '午前/午後',
-      empty: '未入力',
-      era: '時代',
-      hour: '時',
-      minute: '分',
-      month: '月',
-      second: '秒',
-      timeZoneName: 'タイムゾーン',
-      year: '年'
+    datePicker: {
+      clear: 'Clear date',
+      trigger: 'Choose date',
+      triggerRange: 'Choose dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'クリア',
       create: '"{label}"を作成',
+      filterPlaceholder: '検索…',
+      loading: '読み込み中',
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
+      remove: 'Remove {label}',
+      removed: '{label} removed',
+      results: '{count} 件の結果',
+      selectAll: 'すべて選択',
       trigger: 'オプションを表示'
     },
-    inputNumber: {
+    input: {
+      clear: 'クリア'
+    },
+    numberInput: {
       decrement: '減らす',
       increment: '増やす',
       roledescription: '数値フィールド'
     },
-    inputRating: {
-      rate: '{length}段階中{value}で評価'
+    rating: {
+      rate: '{length}段階中{value}で評価',
+      rated: '{length}段階中{value}の評価'
     },
-    inputTime: {
-      dayPeriod: '午前/午後',
-      hour: '時',
-      minute: '分',
-      second: '秒',
-      timeZoneName: 'タイムゾーン'
+    resizable: {
+      resize: 'サイズを変更'
+    },
+    menu: {
+      pending: '読み込み中'
+    },
+    navigationMenu: {
+      more: '{label} のその他のページ'
     },
     listbox: {
-      filterPlaceholder: '検索…',
-      noData: 'データがありません',
-      noMatch: '一致するデータがありません'
+      noData: 'データがありません'
     },
-    modal: {
-      close: '閉じる'
+    localeSelect: {
+      label: '言語'
+    },
+    dialog: {
+      close: '閉じる',
+      pending: '読み込み中'
     },
     pagination: {
       first: '最初のページ',
@@ -175,13 +233,18 @@ export default defineLocale<Messages>({
       page: '{page}ページ',
       prev: '前のページ'
     },
-    pinInput: {
-      input: 'PINコード、{length}文字中{index}文字目'
+    passwordInput: {
+      show: 'パスワードを表示'
     },
     pricingTable: {
-      caption: '価格プランの比較'
+      caption: '価格プランの比較',
+      included: '含まれる',
+      notIncluded: '含まれない'
     },
     prose: {
+      card: {
+        link: 'カードへのリンク'
+      },
       codeCollapse: {
         closeText: '折りたたむ',
         label: '{name}を{text}',
@@ -194,6 +257,9 @@ export default defineLocale<Messages>({
         name: 'プロパティ',
         openText: '表示'
       },
+      field: {
+        required: '必須'
+      },
       pre: {
         copy: 'コードをクリップボードにコピー'
       },
@@ -204,19 +270,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: '閉じる',
+      title: 'ナビゲーション',
       toggle: '切り替え'
     },
-    selectMenu: {
-      create: '"{label}"を作成',
+    select: {
+      clear: 'クリア',
       filterPlaceholder: '検索…',
+      loading: '読み込み中',
+      more: '{count} more',
       noData: 'データがありません',
-      noMatch: '一致するデータがありません'
+      noMatch: '一致するデータがありません',
+      results: '{count} 件の結果',
+      selectAll: 'すべて選択'
     },
     skeleton: {
       label: '読み込み中'
-    },
-    slideover: {
-      close: '閉じる'
     },
     slider: {
       max: '最大',
@@ -235,8 +303,20 @@ export default defineLocale<Messages>({
       close: '閉じる'
     },
     toaster: {
-      label: '通知',
       viewport: '通知 ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Collapsed',
+      expanded: 'Expanded',
+      loadFailed: 'Couldn\'t load {label}.',
+      loading: '読み込み中',
+      pending: '読み込み中'
+    },
+    triggerMenu: {
+      loading: '読み込み中',
+      noMatch: '一致するデータがありません',
+      pending: '読み込み中',
+      results: '{count} 件の結果'
     }
   }
 })

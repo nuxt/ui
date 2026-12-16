@@ -40,7 +40,7 @@ const pills = computed(() => presets.map(preset => ({
 
 <template>
   <div class="flex flex-wrap items-center gap-px px-1" role="group" aria-label="Theme preset">
-    <UTooltip v-for="pill in pills" :key="pill.id" :text="pill.label" :delay-duration="0">
+    <UTooltip v-for="pill in pills" :key="pill.id" :text="pill.label" :delay="0">
       <UButton
         :avatar="pill.avatar"
         color="neutral"

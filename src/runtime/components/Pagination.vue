@@ -1,7 +1,10 @@
 <script lang="ts">
-import type { PaginationRootProps, PaginationRootEmits } from 'reka-ui'
-import type { VNode } from 'vue'
+import type { Component, PropType, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { PaginationOptions, PaginationPageChangeReason, PaginationLinkState, PaginationStepState } from '@ui-sdk/vue/pagination'
+// Above the component's theme, which names its `data-slot` values for the lint rule
+import buttonTheme from '../theme/button'
 import theme from '../theme/pagination'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
@@ -9,38 +12,39 @@ import type { ComponentConfig } from '../types/tv'
 
 type Pagination = ComponentConfig<typeof theme, AppConfig, 'pagination'>
 
-export interface PaginationProps extends Partial<Pick<PaginationRootProps, 'defaultPage' | 'disabled' | 'itemsPerPage' | 'page' | 'showEdges' | 'siblingCount' | 'total'>> {
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
+export type { PaginationPageChangeReason, PaginationChangeOptions, PaginationState, PaginationLinkState, PaginationStepState } from '@ui-sdk/vue/pagination'
+
+export interface PaginationProps extends Omit<PaginationOptions, 'onPageChange'> {
   /**
    * The icon to use for the first page control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronDoubleLeft
    * @IconifyIcon
    */
   firstIcon?: IconProps['name']
   /**
    * The icon to use for the previous page control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronLeft
    * @IconifyIcon
    */
   prevIcon?: IconProps['name']
   /**
    * The icon to use for the next page control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronRight
    * @IconifyIcon
    */
   nextIcon?: IconProps['name']
   /**
    * The icon to use for the last page control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronDoubleRight
    * @IconifyIcon
    */
   lastIcon?: IconProps['name']
   /**
-   * The icon to use for the ellipsis control.
+   * The icon to use for the ellipsis.
    * @defaultValue appConfig.ui.icons.ellipsis
    * @IconifyIcon
    */
@@ -56,12 +60,12 @@ export interface PaginationProps extends Partial<Pick<PaginationRootProps, 'defa
    */
   variant?: ButtonProps['variant']
   /**
-   * The color of the active pagination control.
+   * The color of the current page.
    * @defaultValue 'primary'
    */
   activeColor?: ButtonProps['color']
   /**
-   * The variant of the active pagination control.
+   * The variant of the current page.
    * @defaultValue 'solid'
    */
   activeVariant?: ButtonProps['variant']
@@ -71,134 +75,160 @@ export interface PaginationProps extends Partial<Pick<PaginationRootProps, 'defa
    */
   showControls?: boolean
   size?: ButtonProps['size']
-  /**
-   * A function to render page controls as links.
-   * @param page The page number to navigate to.
-   */
-  to?: (page: number) => ButtonProps['to']
   class?: any
   ui?: Pagination['slots']
 }
 
-export interface PaginationEmits extends PaginationRootEmits {}
+export interface PaginationEmits {
+  'update:page': [page: number]
+  'pageChange': [page: number, details: ChangeDetails<PaginationPageChangeReason>]
+}
 
 export interface PaginationSlots {
-  first?(props?: {}): VNode[]
-  prev?(props?: {}): VNode[]
-  next?(props?: {}): VNode[]
-  last?(props?: {}): VNode[]
+  first?(props: PaginationStepState): VNode[]
+  previous?(props: PaginationStepState): VNode[]
+  link?(props: PaginationLinkState): VNode[]
   ellipsis?(props: { ui: Pagination['ui'] }): VNode[]
-  item?(props: {
-    page: number
-    pageCount: number
-    item: {
-      type: 'ellipsis'
-    } | {
-      type: 'page'
-      value: number
-    }
-    index: number
-  }): VNode[]
+  next?(props: PaginationStepState): VNode[]
+  last?(props: PaginationStepState): VNode[]
 }
 </script>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PaginationRoot, PaginationList, PaginationListItem, PaginationFirst, PaginationPrev, PaginationEllipsis, PaginationNext, PaginationLast } from 'reka-ui'
+import { createReusableTemplate } from '@vueuse/core'
+import { createPaginationController, Pagination as PaginationRoot, PaginationList, PaginationItem, PaginationLink, PaginationEllipsis, PaginationFirst, PaginationPrevious, PaginationNext, PaginationLast } from '@ui-sdk/vue/pagination'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { Slot, hasElement } from '../utils/primitive'
 import { tv } from '../utils/tv'
+import { usePaginationParts } from '../parts/pagination'
 import UButton from './Button.vue'
+import UIcon from './Icon.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<PaginationProps>(), {
   color: 'neutral',
   variant: 'outline',
   activeColor: 'primary',
   activeVariant: 'solid',
-  showControls: true,
-  showEdges: false,
-  itemsPerPage: 10,
-  siblingCount: 2,
-  total: 0
+  showControls: true
 })
 const emits = defineEmits<PaginationEmits>()
 const slots = defineSlots<PaginationSlots>()
 
 const props = useComponentProps('pagination', _props, theme)
 
-const { dir, t } = useLocale()
+const { t } = useLocale()
 const appConfig = useThemeConfig() as Pagination['AppConfig']
 const overrides = useComponentOverrides((ui: Pagination['AppConfig']['ui']) => ui.pagination)
+const buttonOverrides = useComponentOverrides((ui: Pagination['AppConfig']['ui']) => ui.button)
 
-const rootProps = useForwardProps(props, ['as', 'defaultPage', 'disabled', 'itemsPerPage', 'page', 'showEdges', 'siblingCount', 'total'], emits)
+const rootProps = useForwardProps(props, ['page', 'defaultPage', 'pageCount', 'total', 'pageSize', 'siblings', 'boundaries', 'getHref', 'disabled', 'debug'], emits)
 
-// eslint-disable-next-line vue/no-dupe-keys
-const firstIcon = computed(() => props.firstIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronDoubleRight : appConfig.ui.icons.chevronDoubleLeft))
-// eslint-disable-next-line vue/no-dupe-keys
-const prevIcon = computed(() => props.prevIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronRight : appConfig.ui.icons.chevronLeft))
-// eslint-disable-next-line vue/no-dupe-keys
-const nextIcon = computed(() => props.nextIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight))
-// eslint-disable-next-line vue/no-dupe-keys
-const lastIcon = computed(() => props.lastIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronDoubleLeft : appConfig.ui.icons.chevronDoubleRight))
+// The caller's controller or our own, exposed to page it from a template ref
+// Read through a computed, like Tree's, so a controller passed later or swapped takes over
+const ownController = createPaginationController()
+const controller = computed(() => props.controller ?? ownController)
+
+type Step = 'first' | 'previous' | 'next' | 'last'
+
+const steps = computed<Record<Step, { part: Component, icon: string, label: string }>>(() => ({
+  first: { part: PaginationFirst, icon: props.firstIcon || appConfig.ui.icons.chevronDoubleLeft, label: t('pagination.first') },
+  previous: { part: PaginationPrevious, icon: props.prevIcon || appConfig.ui.icons.chevronLeft, label: t('pagination.prev') },
+  next: { part: PaginationNext, icon: props.nextIcon || appConfig.ui.icons.chevronRight, label: t('pagination.next') },
+  last: { part: PaginationLast, icon: props.lastIcon || appConfig.ui.icons.chevronDoubleRight, label: t('pagination.last') }
+}))
+
+// A slot that renders text only gets the part's own element around it
+const [DefineStep, ReuseStep] = createReusableTemplate<{ name: Step }>({ props: { name: String as PropType<Step> } })
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
+
+// The parts take the classes of their theme slot from here
+usePaginationParts(ui, () => props.ui, ['ellipsis'])
+
+// The ellipsis is no button, it looks like the controls around it
+const buttonUi = computed(() => tv(buttonTheme, buttonOverrides.value)({
+  color: props.color,
+  variant: props.variant,
+  size: props.size,
+  square: true,
+  leading: true
+}))
+
+defineExpose({
+  /** The controller of the pagination: `setPage(page)`, `next()`, `previous()`, `first()`, `last()`, `getPage()` and `getPageCount()`. */
+  controller
+})
 </script>
 
 <template>
-  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" :aria-label="(props.as ?? 'nav') === 'nav' && !$attrs['aria-labelledby'] ? t('pagination.label') : undefined" data-slot="pagination" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <PaginationList v-slot="{ items }" data-slot="pagination-list" :class="ui.list({ class: props.ui?.list })">
-      <PaginationFirst v-if="props.showControls || !!slots.first" as-child :aria-label="t('pagination.first')" data-slot="pagination-first" :class="ui.first({ class: props.ui?.first })">
-        <slot name="first">
-          <UButton :color="props.color" :variant="props.variant" :size="props.size" :icon="firstIcon" :to="props.to?.(1)" />
-        </slot>
-      </PaginationFirst>
-      <PaginationPrev v-if="props.showControls || !!slots.prev" as-child :aria-label="t('pagination.prev')" data-slot="pagination-prev" :class="ui.prev({ class: props.ui?.prev })">
-        <slot name="prev">
-          <UButton :color="props.color" :variant="props.variant" :size="props.size" :icon="prevIcon" :to="page > 1 ? props.to?.(page - 1) : undefined" />
-        </slot>
-      </PaginationPrev>
+  <DefineStep v-slot="{ name }">
+    <PaginationItem v-if="props.showControls || !!slots[name]">
+      <component :is="steps[name].part">
+        <template #render="{ props: partProps, state }: { props: Record<string, any>, state: PaginationStepState }">
+          <component :is="hasElement(slots[name]({ page: state.page, disabled: state.disabled })) ? Slot : partProps.href ? 'a' : 'button'" v-if="slots[name]" v-bind="partProps">
+            <slot :name="name" :page="state.page" :disabled="state.disabled" />
+          </component>
+          <UButton
+            v-else
+            v-bind="partProps"
+            :color="props.color"
+            :variant="props.variant"
+            :size="props.size"
+            :icon="steps[name].icon"
+            :aria-label="steps[name].label"
+          />
+        </template>
+      </component>
+    </PaginationItem>
+  </DefineStep>
 
-      <template v-for="(item, index) in items" :key="index">
-        <PaginationListItem
-          v-if="item.type === 'page'"
-          as-child
-          :value="item.value"
-          :aria-label="t('pagination.page', { page: item.value })"
-          data-slot="pagination-item"
-          :class="ui.item({ class: props.ui?.item })"
-        >
-          <slot name="item" v-bind="{ item, index, page, pageCount }">
+  <PaginationRoot
+    v-bind="{ 'aria-label': $attrs['aria-labelledby'] ? undefined : t('pagination.label'), ...$attrs, ...rootProps }"
+    :controller="controller"
+    :class="props.class"
+  >
+    <PaginationList v-slot="{ state }">
+      <ReuseStep name="first" />
+      <ReuseStep name="previous" />
+
+      <PaginationItem v-for="item in state.items" :key="item">
+        <PaginationLink v-if="typeof item === 'number'" :page="item">
+          <template #render="{ props: partProps, state: link }: { props: Record<string, any>, state: PaginationLinkState }">
+            <component :is="hasElement(slots.link({ page: link.page, current: link.current })) ? Slot : partProps.href ? 'a' : 'button'" v-if="slots.link" v-bind="partProps">
+              <slot name="link" :page="link.page" :current="link.current" />
+            </component>
             <UButton
-              :color="page === item.value ? props.activeColor : props.color"
-              :variant="page === item.value ? props.activeVariant : props.variant"
+              v-else
+              v-bind="partProps"
+              :color="props.color"
+              :variant="props.variant"
+              :active-color="props.activeColor"
+              :active-variant="props.activeVariant"
+              :active="link.current"
               :size="props.size"
-              :label="String(item.value)"
-              :ui="{ label: ui.label() }"
-              :to="props.to?.(item.value)"
+              :label="String(link.page)"
+              :aria-label="t('pagination.page', { page: link.page })"
+              :ui="{ label: ui.label({ class: props.ui?.label }) }"
               square
             />
-          </slot>
-        </PaginationListItem>
+          </template>
+        </PaginationLink>
 
-        <PaginationEllipsis v-else as-child data-slot="pagination-ellipsis" :class="ui.ellipsis({ class: props.ui?.ellipsis })">
+        <PaginationEllipsis v-else data-slot="pagination-ellipsis" :class="ui.ellipsis({ class: [buttonUi.root(), props.ui?.ellipsis] })">
           <slot name="ellipsis" :ui="ui">
-            <UButton as="div" :color="props.color" :variant="props.variant" :size="props.size" :icon="props.ellipsisIcon || appConfig.ui.icons.ellipsis" />
+            <UIcon :name="props.ellipsisIcon || appConfig.ui.icons.ellipsis" data-slot="pagination-ellipsis-icon" :class="ui.ellipsisIcon({ class: [buttonUi.leadingIcon(), props.ui?.ellipsisIcon] })" />
           </slot>
         </PaginationEllipsis>
-      </template>
+      </PaginationItem>
 
-      <PaginationNext v-if="props.showControls || !!slots.next" as-child :aria-label="t('pagination.next')" data-slot="pagination-next" :class="ui.next({ class: props.ui?.next })">
-        <slot name="next">
-          <UButton :color="props.color" :variant="props.variant" :size="props.size" :icon="nextIcon" :to="page < pageCount ? props.to?.(page + 1) : undefined" />
-        </slot>
-      </PaginationNext>
-      <PaginationLast v-if="props.showControls || !!slots.last" as-child :aria-label="t('pagination.last')" data-slot="pagination-last" :class="ui.last({ class: props.ui?.last })">
-        <slot name="last">
-          <UButton :color="props.color" :variant="props.variant" :size="props.size" :icon="lastIcon" :to="props.to?.(pageCount)" />
-        </slot>
-      </PaginationLast>
+      <ReuseStep name="next" />
+      <ReuseStep name="last" />
     </PaginationList>
   </PaginationRoot>
 </template>

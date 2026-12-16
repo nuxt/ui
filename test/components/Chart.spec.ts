@@ -1,5 +1,4 @@
 import { defineComponent, ref } from 'vue'
-import { TooltipProvider } from 'reka-ui'
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -8,6 +7,7 @@ import { renderEach } from '../component-render'
 import { defineChart } from '@tanstack/charts'
 import theme from '#build/ui/chart'
 import ar from '../../src/runtime/locale/ar'
+import fr from '../../src/runtime/locale/fr'
 
 describe('Chart', () => {
   const types = Object.keys(theme.variants.type) as any
@@ -21,7 +21,7 @@ describe('Chart', () => {
     index: 'month',
     categories: ['desktop', 'mobile'],
     ariaLabel: 'Visitors',
-    // `UTooltip` needs the `TooltipProvider` from `UApp`, covered on its own below.
+    // The tooltip is covered on its own below.
     tooltip: false
   }
 
@@ -36,6 +36,18 @@ describe('Chart', () => {
     const x = (key: string) => Number(wrapper.find(`[data-ts-key="${key}"]`).attributes('x'))
     expect(x('x-tick-label:string:3:Jan')).toBeGreaterThan(x('x-tick-label:string:3:Feb'))
     expect(Number(wrapper.find('[data-ts-key="y-axis"]').attributes('x1'))).toBeGreaterThan(x('x-tick-label:string:3:Feb'))
+
+    wrapper.unmount()
+  })
+
+  // Unmounted after: `useLocale` is shared on the client
+  it('names a chart without series from the locale', async () => {
+    const wrapper = await mountSuspended(Chart, {
+      props: { data: props.data, index: 'month', categories: [], tooltip: false },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+
+    expect(wrapper.find('[role="img"]').attributes('aria-label')).toBe('Graphique')
 
     wrapper.unmount()
   })
@@ -69,11 +81,11 @@ describe('Chart', () => {
     ['with ui', { props: { ...props, ui: { base: 'rounded-md' } } }]
   ])
 
-  it('renders with a tooltip inside a tooltip provider', async () => {
+  it('renders with a tooltip', async () => {
     const wrapper = await mountSuspended(defineComponent({
-      components: { TooltipProvider, Chart },
+      components: { Chart },
       setup: () => ({ props: { ...props, tooltip: true } }),
-      template: '<TooltipProvider><Chart v-bind="props" /></TooltipProvider>'
+      template: '<Chart v-bind="props" />'
     }))
 
     expect(wrapper.find('svg.ts-chart').exists()).toBe(true)

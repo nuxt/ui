@@ -2,20 +2,20 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    base: 'outline-focus focus-visible:outline-(length:--ui-focus-width) rounded-md'
+    root: 'outline-focus focus-visible:outline-(length:--ui-focus-width) rounded-md'
   },
   variants: {
     active: {
-      true: { base: 'text-primary' },
-      false: { base: 'text-muted' }
+      true: { root: 'text-primary' },
+      false: { root: 'text-muted' }
     },
     disabled: {
-      true: { base: 'cursor-not-allowed opacity-(--ui-disabled-opacity)' }
+      true: { root: 'cursor-not-allowed opacity-(--ui-disabled-opacity)' }
     }
   },
   compoundVariants: [{
     active: false,
     disabled: false,
-    class: { base: 'hover:text-default transition-colors' }
+    class: { root: 'hover:text-default transition-colors' }
   }]
 })
