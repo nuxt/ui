@@ -321,9 +321,13 @@ const loading = ref(false)
 provide(formLoadingInjectionKey, readonly(loading))
 
 async function onSubmitWrapper(payload: Event) {
-  loading.value = !!props.loadingAuto
-
   const event = payload as FormSubmitEvent<FormData<S, T>>
+  // Read the controls before `loadingAuto` disables them, a disabled control is left out of a `FormData`
+  event.formData = formRef.value instanceof HTMLFormElement
+    ? new FormData(formRef.value, (payload as SubmitEvent).submitter)
+    : new FormData()
+
+  loading.value = !!props.loadingAuto
 
   try {
     event.data = await _validate({ nested: true, transform: props.transform })

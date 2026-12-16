@@ -523,6 +523,20 @@ describe('Form', () => {
       expect([...form.dirtyFields]).toEqual(['password'])
     })
 
+    it('passes the values of the controls it disables on submit', async () => {
+      let formData: FormData | undefined
+      const wrapper: any = await renderForm({
+        fixture: 'FormBasic',
+        props: { onSubmit: (event: any) => { formData = event.formData } }
+      })
+
+      await type(wrapper, '#email', 'bob@dylan.com')
+      await wrapper.find('form').trigger('submit')
+      await flushPromises()
+
+      expect(formData?.get('email')).toBe('bob@dylan.com')
+    })
+
     it('drops an older validation that finishes last', async () => {
       const validate = async ({ email }: any) => {
         await wait(email === 'bad' ? 40 : 0)

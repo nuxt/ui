@@ -173,6 +173,10 @@ props:
 ---
 ::
 
+### Form data
+
+The `@submit` event has a `formData` with the values of the named controls. Read it instead of `new FormData(event.target)`: with `loading-auto`, the controls are disabled during the submit, and a disabled control is left out of a `FormData`.
+
 ### Reset
 
 A button with `type="reset"` resets the form. Each control goes back to its `default-value`, or `default-checked` on a Checkbox or a Switch. The errors are cleared, and `dirtyFields`, `touchedFields` and `blurredFields` are emptied. A reset doesn't validate.

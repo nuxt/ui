@@ -56,7 +56,14 @@ export interface FormErrorWithId extends FormError {
   id?: string
 }
 
-export type FormSubmitEvent<T> = SubmitEvent & { data: T }
+export type FormSubmitEvent<T> = SubmitEvent & {
+  data: T
+  /**
+   * The values of the form controls, read when the form was submitted.
+   * Use it instead of `new FormData(event.target)`, which reads the controls `loadingAuto` has disabled.
+   */
+  formData: globalThis.FormData
+}
 
 export type FormValidationError = {
   errors: FormErrorWithId[]
