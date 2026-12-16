@@ -98,7 +98,7 @@ table.value?.tableApi?.getState().pagination
 `)
     expect(code).toBe(`<script setup lang="ts">
 carousel.value?.emblaApi?.scrollTo(2)
-table.value?.tableApi?.getState().pagination
+table.value?.tableApi?.atoms.pagination.get()
 </script>
 
 <template>
@@ -107,7 +107,7 @@ table.value?.tableApi?.getState().pagination
   <UTable v-model:column-resizing="info" :options="{ enableMultiSort: true }" />
 </template>
 `)
-    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui', 'tanstack-table-v9', 'drawer-built-on-reka-ui', 'drawer-built-on-reka-ui'])
+    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui', 'drawer-built-on-reka-ui', 'drawer-built-on-reka-ui'])
   })
 
   it('keeps slots another key already has, and runs twice the same', () => {
@@ -406,12 +406,19 @@ const x = tv({ base: '${'a '.repeat(150)}', extend: theme })
   <UCommandPalette :filter="{ variant: x === 'y' ? 'none' : 'outline', placeholder: 'Say &quot;hi&quot;' }" />
 </template>
 `)
-    const { reports } = run(`<template>
+    expect(run(`<template>
   <p>{{ table.tableApi.getState().pagination }}</p>
+  <UPagination :page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1" />
   <button @click="close(); table.tableApi.getState()" />
+  <p>{{ other.getState().pagination }}</p>
+</template>
+`).code).toBe(`<template>
+  <p>{{ table.tableApi.atoms.pagination.get() }}</p>
+  <UPagination :page="(table?.tableApi?.atoms.pagination.get().pageIndex || 0) + 1" />
+  <button @click="close(); table.tableApi.store.state" />
+  <p>{{ other.getState().pagination }}</p>
 </template>
 `)
-    expect(sections(reports)).toEqual(['tanstack-table-v9', 'tanstack-table-v9'])
   })
 
   it('reports a Carousel `container` transition with `auto-height`', () => {

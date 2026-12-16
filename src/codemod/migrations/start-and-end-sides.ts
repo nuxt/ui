@@ -436,7 +436,7 @@ function reportDynamic(ctx: Context, element: ElementNode) {
     if (!name || !['side', 'direction', 'position', 'toggleSide'].includes(name)) continue
     // Drawer's `direction` is renamed whatever its value
     if (name === 'direction') {
-      report(ctx, SECTION, prop.loc.start.offset, 'If this renders a Nuxt UI Drawer, `direction` is now `side`, with `start` and `end` for `left` and `right`.')
+      report(ctx, SECTION, prop.loc.start.offset, 'If this renders a Nuxt UI Drawer, `direction` is now `side`, with `start` and `end` for `left` and `right`. `handle` now defaults to `false` and `inset` to `true`, add `handle :inset="false"` for the v4 look.')
       continue
     }
     // A static value or a constant string without a side is fine, an expression may hold one

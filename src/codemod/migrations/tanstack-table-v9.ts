@@ -240,12 +240,18 @@ function run(ctx: Context) {
   })
 
   for (const script of expressions(ctx)) {
-    walk(script, (node) => {
+    walk(script, (node, parent) => {
       if (!/^(?:Optional)?CallExpression$/.test(node.type) || !/^(?:Optional)?MemberExpression$/.test(node.callee.type) || node.callee.computed) return
       const name = node.callee.property.name
       const first = node.arguments[0]
-      if (name === 'getState' && !node.arguments.length && /tableApi/.test(ctx.code.slice(node.callee.object.start, node.callee.object.end))) {
-        report(ctx, SECTION, node.start, '`tableApi.getState()` is removed, read `tableApi.atoms.<state>.get()` or `tableApi.store.state`')
+      if (name === 'getState' && !node.arguments.length && ctx.code.slice(node.callee.object.start, node.callee.object.end).replace(/[?!]$/, '').endsWith('tableApi')) {
+        // `tableApi.getState().pagination` reads the atom, `tableApi.getState()` the whole store
+        if (/^(?:Optional)?MemberExpression$/.test(parent?.type) && parent.object === node && !parent.computed && !parent.optional && parent.property.type === 'Identifier') {
+          ctx.s.overwrite(node.callee.property.start, parent.property.end, `atoms.${parent.property.name}.get()`)
+        } else {
+          ctx.s.overwrite(node.callee.property.start, node.end, 'store.state')
+        }
+        record(ctx, SECTION)
       } else if (name === 'getIsSomeRowsSelected' || name === 'getIsSomePageRowsSelected') {
         report(ctx, SECTION, node.start, `\`${name}()\` is also true when all rows are selected now. Test \`getIsAll…\` first`)
       } else if (name === 'pin' && first?.type === 'StringLiteral' && ['left', 'right'].includes(first.value)) {
