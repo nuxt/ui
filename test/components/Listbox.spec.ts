@@ -143,6 +143,21 @@ describe('Listbox', () => {
       vi.unstubAllGlobals()
     })
 
+    test('windows a horizontal list along its width', async () => {
+      const wrapper = mountList({ props: { items: many, orientation: 'horizontal', virtualize: { rowSize: 100, overscan: 0 } } })
+      await flushPromises()
+      const list = wrapper.find('[role="listbox"]')
+
+      Object.defineProperties(list.element, { scrollLeft: { value: 1000 }, clientWidth: { value: 300 } })
+      await list.trigger('scroll')
+
+      const options = wrapper.findAll('[role="option"]')
+      expect(options.map(option => option.text())).toEqual(['Item 11', 'Item 12', 'Item 13'])
+      expect((options[0]!.element as HTMLElement).style.insetInlineStart).toBe('1000px')
+      expect((options[0]!.element as HTMLElement).style.width).toBe('100px')
+      wrapper.unmount()
+    })
+
     test('keeps the focused row rendered once it is scrolled out of view', async () => {
       const wrapper = mountList({ props: { items: many, virtualize: { rowSize: 32 } } })
       await flushPromises()
@@ -163,6 +178,7 @@ describe('Listbox', () => {
       await flushPromises()
       const list = wrapper.find('[role="listbox"]')
       Object.defineProperty(list.element, 'clientHeight', { value: 320 })
+      Object.defineProperty(list.element, 'scrollHeight', { value: 1000 * 32 })
 
       const option = wrapper.findAll('[role="option"]')[0]!
       ;(option.element as HTMLElement).focus()

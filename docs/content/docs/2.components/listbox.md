@@ -680,7 +680,7 @@ Set the `keep-in-view` prop to `false` when something else scrolls the list.
 
 ### With virtualization
 
-Use the `virtualize` prop to render only the rows in view, for large lists. Every item stays in `items`, so the keyboard and typing know them all.
+Use the `virtualize` prop to render only the rows in view, for large lists. Every item stays in `items`, so the keyboard and typing know them all. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the list as it renders, scrolls and resizes.
 
 ::component-example
 ---
@@ -689,7 +689,7 @@ name: 'listbox-virtualize-example'
 ::
 
 ::warning
-Rows share one height, groups are flattened and only a vertical list is windowed. You can pass an object with `rowSize` to set the height in pixels, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge.
+Groups are flattened, and in a vertical list rows share one height. You can pass an object with `rowSize` to set that height in pixels, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge. With `orientation` set to `horizontal`, each row takes the width of its label, unless `rowSize` sets one.
 ::
 
 ### With a controller

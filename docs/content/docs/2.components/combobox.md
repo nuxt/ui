@@ -1283,7 +1283,7 @@ This example uses `useAsyncOptions`, which passes the `page` to load and appends
 
 ### With virtualization
 
-Use the `virtualize` prop to render only the rows in view, for large lists, as a boolean or an object with options like `{ rowSize: 32, overscan: 4 }`. Typing still filters every item, and the keyboard moves through all of them.
+Use the `virtualize` prop to render only the rows in view, for large lists, as a boolean or an object with options like `{ rowSize: 32, overscan: 4 }`. Typing still filters every item, and the keyboard moves through all of them. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the list as it renders, scrolls and resizes.
 
 ::warning
 When enabled, the rows share one height and all groups are flattened into a single list.

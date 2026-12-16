@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { VNode, CSSProperties } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { TreeOptions, TreeItemData, TreeItemState, TreeMode, TreeController, TreeValueChangeReason, TreeExpandedChangeReason, TreeCheckedChangeReason, TreeAnnouncement, ListHighlightDetails } from '@ui-sdk/vue/tree'
@@ -168,7 +168,7 @@ import { useLocale } from '../composables/useLocale'
 import { pickLinkProps } from '../utils/link'
 import { getItemAttrs } from '../utils/attributes'
 import { getEstimateSize } from '../utils/virtualizer'
-import { useVirtualScroll } from '../composables/useVirtualScroll'
+import { useVirtualizer } from '../composables/useVirtualizer'
 import { tv } from '../utils/tv'
 import { useTreeParts } from '../parts/tree'
 import ULink from './Link.vue'
@@ -200,7 +200,9 @@ const treeController = computed(() => props.controller ?? ownController)
 // UI SDK types them `TreeItemData`, whose `href` is a string, where ours takes the `to` and `href` of a link
 const treeItems = computed(() => (props.items ?? (props.paths ? treeFromPaths(props.paths) : [])) as T[])
 
-// Virtualized, the way UI SDK's docs window a tree: every item stays in `items`, only the rows in view render,
+const focused = ref<string>()
+
+// Virtualized through UI SDK's `createVirtualizer`: every item stays in `items`, only the rows in view render,
 // each placed from its row index, and `@highlight` scrolls the tree to the row
 const virtual = computed(() => {
   if (!props.virtualize) {
@@ -209,7 +211,7 @@ const virtual = computed(() => {
   const options = typeof props.virtualize === 'object' ? props.virtualize : {}
   return {
     overscan: options.overscan ?? 4,
-    row: options.rowSize ?? getEstimateSize([], props.size ?? 'md')(0)
+    size: options.rowSize ?? getEstimateSize([], props.size ?? 'md')(0)
   }
 })
 
@@ -234,40 +236,16 @@ function onExpanded(value: string[]) {
   emits('update:expanded', value)
 }
 
-const focused = ref<string>()
-
-function visibleRows() {
-  const { overscan, row } = virtual.value!
-  // Before the tree is measured, like on the server, render a screen of rows
-  const height = scroll.value.height || row * 10
-  const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
-  const end = Math.min(rows.value.length, Math.ceil((scroll.value.top + height) / row) + overscan)
-  const visible = rows.value.slice(start, end)
-  // Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
-  const focusedRow = focused.value === undefined ? undefined : rows.value.find(row => row.item.value === focused.value)
-  if (focusedRow && (focusedRow.index < start || focusedRow.index >= end)) {
-    visible.push(focusedRow)
-  }
-  return visible
-}
-
 const rootRef = useTemplateRef('rootRef')
-// The rows in view, measured once the list renders and when it resizes
-const { scroll, onScroll } = useVirtualScroll(() => virtual.value ? rootRef.value?.$el as HTMLElement | undefined : undefined)
+// Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
+const focusedRow = computed(() => focused.value === undefined ? -1 : rows.value.findIndex(row => row.item.value === focused.value))
+const { VirtualRows, scrollToIndex } = useVirtualizer(() => virtual.value && { ...virtual.value, keep: focusedRow.value }, () => virtual.value ? rootRef.value?.$el as HTMLElement | undefined : undefined)
 
 function onHighlight(value: string, details: ListHighlightDetails) {
   emits('highlight', value, details)
 
-  const el = rootRef.value?.$el as HTMLElement | undefined
-  if (!virtual.value || !el || details.index < 0) {
-    return
-  }
-  const { row } = virtual.value
-  const top = details.index * row
-  if (top < el.scrollTop) {
-    el.scrollTop = top
-  } else if (top + row > el.scrollTop + el.clientHeight) {
-    el.scrollTop = top + row - el.clientHeight
+  if (virtual.value) {
+    scrollToIndex(details.index)
   }
 }
 
@@ -312,11 +290,11 @@ const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ item: any
     state: { type: Object, required: true }
   }
 })
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, top?: number }>({
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, rowStyle?: CSSProperties }>({
   props: {
     item: { type: Object, required: true },
     index: { type: Number, required: true },
-    top: { type: Number, required: false }
+    rowStyle: { type: Object, required: false }
   }
 })
 
@@ -357,14 +335,14 @@ defineExpose({
     </slot>
   </DefineRowTemplate>
 
-  <DefineItemTemplate v-slot="{ item, index, top }">
+  <DefineItemTemplate v-slot="{ item, index, rowStyle }">
     <TreeItemPart
       v-slot="{ state }"
       :value="item.value"
       :label="item.label"
       :disabled="item.disabled"
       :branch="item.children !== undefined"
-      :style="top !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${top}px`, height: `${virtual.row}px` } : undefined"
+      :style="rowStyle"
       :class="item.ui?.item"
       @focusin="virtual && (focused = item.value)"
     >
@@ -406,11 +384,10 @@ defineExpose({
     @update:checked="emits('update:checked', $event)"
     @checked-change="(value, details) => emits('checkedChange', value, details)"
     @highlight="onHighlight"
-    @scroll="virtual && onScroll($event)"
   >
-    <div v-if="virtual" :style="{ position: 'relative', height: `${rows.length * virtual.row}px` }">
-      <ReuseItemTemplate v-for="{ item, index } in visibleRows()" :key="item.value" :item="item" :index="index" :top="index * virtual.row" />
-    </div>
+    <VirtualRows v-if="virtual" v-slot="{ item: row, style }" :rows="rows">
+      <ReuseItemTemplate :key="row.item.value" :item="row.item" :index="row.index" :row-style="style" />
+    </VirtualRows>
 
     <template v-else-if="!nested">
       <ReuseItemTemplate v-for="{ item, index } in rows" :key="item.value" :item="item" :index="index" />

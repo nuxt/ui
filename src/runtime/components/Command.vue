@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { VNode, CSSProperties } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { ActionDetails, ChangeDetails, TextChangeDetails } from '@ui-sdk/core'
 import type { CommandOptions, CommandController, CommandData, CommandActionDetails, CommandValueChangeDetails, CommandQueryChangeReason, CommandPagesChangeReason, CommandStatusState, ListAnnouncement, MatchSegment } from '@ui-sdk/vue/command'
@@ -236,7 +236,7 @@ import { getAvatarSize, getItemSize } from '../utils/size'
 import { omit } from '../utils'
 import { getItemAttrs } from '../utils/attributes'
 import { getEstimateSize } from '../utils/virtualizer'
-import { useVirtualScroll } from '../composables/useVirtualScroll'
+import { useVirtualizer } from '../composables/useVirtualizer'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
 import { useCommandParts } from '../parts/command'
@@ -404,8 +404,8 @@ function slotName(item: { slot?: string }, part?: string) {
   return [item.slot || 'item', part].filter(Boolean).join('-')
 }
 
-// Virtualized, the way UI SDK's docs window a list: every command stays in `items`, only the rows in view render,
-// each with its `index` and its place from it, and `@value-change` scrolls the list to the row.
+// Virtualized through UI SDK's `createVirtualizer`: every command stays in `items`, only the rows in view render,
+// each with its `index`, and `@value-change` scrolls the list to the row.
 // A virtualized list renders one row per command: groups are flattened.
 const virtual = computed(() => {
   if (!props.virtualize) {
@@ -415,34 +415,16 @@ const virtual = computed(() => {
   const described = !!slots['item-description'] || flatten(entries.value).some(item => item.description)
   return {
     overscan: options.overscan ?? 4,
-    row: options.rowSize ?? getEstimateSize([], props.size ?? 'md', undefined, described)(0)
+    size: options.rowSize ?? getEstimateSize([], props.size ?? 'md', undefined, described)(0)
   }
 })
 
 const listRef = useTemplateRef('listRef')
-// The rows in view, measured once the list renders and when it resizes
-const { scroll, onScroll } = useVirtualScroll(() => virtual.value ? listRef.value?.$el as HTMLElement | undefined : undefined)
-
-function visibleRows(rows: Entry[]) {
-  const { overscan, row } = virtual.value!
-  // Before the list is measured, like on the server, render a screen of rows
-  const height = scroll.value.height || row * 10
-  const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
-  const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)
-  return rows.slice(start, end).map((item, offset) => ({ item, index: start + offset }))
-}
+const { VirtualRows, scrollToIndex } = useVirtualizer(() => virtual.value, () => virtual.value ? listRef.value?.$el as HTMLElement | undefined : undefined)
 
 function scrollTo(index: number) {
-  const el = listRef.value?.$el as HTMLElement | undefined
-  if (!virtual.value || !el || index < 0) {
-    return
-  }
-  const { row } = virtual.value
-  const top = index * row
-  if (top < el.scrollTop) {
-    el.scrollTop = top
-  } else if (top + row > el.scrollTop + el.clientHeight) {
-    el.scrollTop = top + row - el.clientHeight
+  if (virtual.value) {
+    scrollToIndex(index)
   }
 }
 
@@ -458,11 +440,12 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
     error: null
   }
 })
-const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ item: any, index: number, row?: number }>({
+const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ item: any, index: number, row?: number, rowStyle?: CSSProperties }>({
   props: {
     item: { type: Object, required: true },
     index: { type: Number, required: true },
-    row: { type: Number, required: false }
+    row: { type: Number, required: false },
+    rowStyle: { type: Object, required: false }
   }
 })
 
@@ -519,7 +502,7 @@ defineExpose({
     </slot>
   </DefineItemTemplate>
 
-  <DefineRowTemplate v-slot="{ item, index, row }">
+  <DefineRowTemplate v-slot="{ item, index, row, rowStyle }">
     <ULink v-if="item.to || item.href" v-slot="{ active, ...linkProps }" v-bind="pickLinkProps(item)" custom>
       <CommandItemPart
         unstyled
@@ -535,7 +518,7 @@ defineExpose({
           <ULinkBase
             data-slot="command-item"
             v-bind="mergeProps(linkProps, itemProps)"
-            :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
+            :style="rowStyle"
             :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class], active })"
           >
             <ReuseItemTemplate
@@ -563,7 +546,7 @@ defineExpose({
       :shortcut="item.shortcut"
       :index="row"
       :on-select="(event: Event, details: ActionDetails) => onSelect(item, event, details)"
-      :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
+      :style="rowStyle"
       :class="[item.ui?.item, item.class]"
       :active="false"
     >
@@ -645,10 +628,10 @@ defineExpose({
       </slot>
     </CommandEmpty>
 
-    <CommandList ref="listRef" v-slot="{ state }" @scroll="onScroll">
-      <div v-if="virtual" :style="{ position: 'relative', height: `${flatten(state.items as Entry[]).length * virtual.row}px` }">
-        <ReuseRowTemplate v-for="{ item, index } in visibleRows(flatten(state.items as Entry[]))" :key="item.value" :item="item" :index="index" :row="index" />
-      </div>
+    <CommandList ref="listRef" v-slot="{ state }">
+      <VirtualRows v-if="virtual" v-slot="{ item, row, style }" :rows="flatten(state.items as Entry[])">
+        <ReuseRowTemplate :key="item.value" :item="item" :index="row.index" :row="row.index" :row-style="style" />
+      </VirtualRows>
 
       <template v-for="(entry, index) in (state.items as Entry[])" v-else :key="entry.type === 'group' ? `group-${entry.label ?? index}` : entry.type === 'separator' ? `separator-${index}` : entry.value">
         <CommandSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />

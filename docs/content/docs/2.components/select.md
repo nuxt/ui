@@ -1129,7 +1129,7 @@ Without the slot, the matches are wrapped in a `<mark>` you can style from the `
 
 ### With virtualization
 
-Use the `virtualize` prop to render only the rows in view, for large lists. Every item stays in `items`, so the search and the keyboard know them all.
+Use the `virtualize` prop to render only the rows in view, for large lists. Every item stays in `items`, so the search and the keyboard know them all. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the list as it renders, scrolls and resizes.
 
 ::component-example
 ---

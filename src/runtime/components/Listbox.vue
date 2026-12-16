@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { ComputedRef, VNode } from 'vue'
+import type { ComputedRef, CSSProperties, VNode } from 'vue'
 import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
@@ -96,7 +96,7 @@ export interface ListboxProps<T extends readonly ListboxItem<any>[] = ListboxIte
    */
   selectedIcon?: IconProps['name']
   /**
-   * Render only the rows in view, for large lists. Rows share one height and groups are flattened.
+   * Render only the rows in view, for large lists. Groups are flattened. In a vertical list rows share one height.
    * @defaultValue false
    */
   virtualize?: boolean | {
@@ -106,7 +106,8 @@ export interface ListboxProps<T extends readonly ListboxItem<any>[] = ListboxIte
      */
     overscan?: number
     /**
-     * Height of each row, in pixels. Defaults to the item height of the `size`.
+     * Height of each row, in pixels, or its width when `orientation` is `horizontal`.
+     * Defaults to the item height of the `size`. A horizontal list without it measures each row.
      */
     rowSize?: number
   }
@@ -160,7 +161,7 @@ import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
-import { useVirtualScroll } from '../composables/useVirtualScroll'
+import { useVirtualizer } from '../composables/useVirtualizer'
 import { useListboxParts } from '../parts/listbox'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
@@ -263,8 +264,10 @@ function onValueChange(next: any, details: ChangeDetails<ListboxValueChangeReaso
   }
 }
 
-// Virtualized, the way UI SDK's docs window a list: every item stays in `items`, only the rows in view render,
-// each with its `index` and its place from it, and `@highlight` scrolls the list to the row.
+const focused = ref(-1)
+
+// Virtualized through UI SDK's `createVirtualizer`: every item stays in `items`, only the rows in view render,
+// each with its `index`, and `@highlight` scrolls the list to the row.
 // A virtualized list renders one row per item: groups are flattened.
 const virtual = computed(() => {
   if (!props.virtualize) {
@@ -272,38 +275,27 @@ const virtual = computed(() => {
   }
   const options = typeof props.virtualize === 'object' ? props.virtualize : {}
   const described = !!slots['item-description'] || flatten(entries.value).some(item => item.description)
+  const height = getEstimateSize([], size.value ?? 'md', undefined, described)(0)
+  const horizontal = props.orientation === 'horizontal'
   return {
     overscan: options.overscan ?? 4,
-    row: options.rowSize ?? getEstimateSize([], size.value ?? 'md', undefined, described)(0)
+    size: options.rowSize ?? height,
+    horizontal,
+    // Side by side, the rows take the width of their label unless `rowSize` sets it
+    measure: horizontal && !options.rowSize,
+    height,
+    keep: focused.value
   }
 })
-
-const focused = ref(-1)
 
 // The row that holds the focus, from the position UI SDK writes on it
 function onFocusin(event: FocusEvent) {
   focused.value = Number((event.target as HTMLElement).closest('[aria-posinset]')?.getAttribute('aria-posinset') ?? 0) - 1
 }
 
-function visibleRows(rows: Item[]) {
-  const { overscan, row } = virtual.value!
-  // Before the list is measured, like on the server, render a screen of rows
-  const height = scroll.value.height || row * 10
-  const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
-  const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)
-  const indexes = Array.from({ length: Math.max(0, end - start) }, (_, offset) => start + offset)
-  // Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
-  if (focused.value >= 0 && focused.value < start) {
-    indexes.unshift(focused.value)
-  } else if (focused.value >= end && focused.value < rows.length) {
-    indexes.push(focused.value)
-  }
-  return indexes.map(index => ({ item: rows[index]!, index }))
-}
-
 const rootRef = useTemplateRef('rootRef')
-// The rows in view, measured once the list renders and when it resizes
-const { scroll, onScroll } = useVirtualScroll(() => virtual.value ? listElement() : undefined)
+// Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
+const { VirtualRows, scrollToIndex, vMeasure } = useVirtualizer(() => virtual.value, () => virtual.value ? listElement() : undefined)
 
 // UI SDK's root renders the list and its hidden inputs, so `$el` is the fragment's start anchor: the list follows it
 function listElement() {
@@ -317,17 +309,8 @@ function listElement() {
 function onHighlight(value: any, details: ListHighlightDetails) {
   emits('highlight', value, details)
 
-  const el = listElement()
-  if (!virtual.value || !el || details.index < 0) {
-    return
-  }
-  const { row } = virtual.value
-  // The list's padding sits above the first row
-  const top = details.index * row + el.clientTop + Number.parseFloat(getComputedStyle(el).paddingTop || '0')
-  if (top < el.scrollTop) {
-    el.scrollTop = top
-  } else if (top + row > el.scrollTop + el.clientHeight) {
-    el.scrollTop = top + row - el.clientHeight
+  if (virtual.value) {
+    scrollToIndex(details.index)
   }
 }
 
@@ -337,26 +320,28 @@ const rootAttrs = computed(() => ({
 }))
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number }>({
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number, rowStyle?: CSSProperties }>({
   props: {
     item: { type: Object, required: true },
     index: { type: Number, required: true },
-    row: { type: Number, required: false }
+    row: { type: Number, required: false },
+    rowStyle: { type: Object, required: false }
   }
 })
 </script>
 
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineItemTemplate v-slot="{ item, index, row }">
+  <DefineItemTemplate v-slot="{ item, index, row, rowStyle }">
     <ListboxItemPart
       v-slot="{ state }"
+      v-measure="row"
       v-bind="getItemAttrs(item)"
       :value="item.value"
       :label="item.label"
       :disabled="item.disabled"
       :index="row"
-      :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
+      :style="rowStyle"
       :class="[item.ui?.item, item.class]"
     >
       <slot name="item" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
@@ -412,12 +397,11 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: a
     :class="props.class"
     @value-change="onValueChange"
     @highlight="onHighlight"
-    @scroll="onScroll"
     @focusin="onFocusin"
   >
-    <div v-if="virtual && entries.length" :style="{ position: 'relative', flexShrink: 0, height: `${flatten(entries).length * virtual.row}px` }">
-      <ReuseItemTemplate v-for="{ item, index } in visibleRows(flatten(entries))" :key="keyOf(item.value)" :item="item" :index="index" :row="index" />
-    </div>
+    <VirtualRows v-if="virtual && entries.length" v-slot="{ item, row, style }" :rows="flatten(entries)">
+      <ReuseItemTemplate :key="keyOf(item.value)" :item="item" :index="row.index" :row="row.index" :row-style="style" />
+    </VirtualRows>
 
     <template v-for="(entry, index) in entries" v-else :key="index">
       <ListboxSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />

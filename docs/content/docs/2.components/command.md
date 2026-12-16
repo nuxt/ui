@@ -618,7 +618,7 @@ Use the `loading` property of a command to show the loading icon yourself.
 
 ### With virtualization
 
-Use the `virtualize` prop to render only the commands in view, for large lists. Every command shares one row height and groups are flattened. Pass an object to set the `overscan` and the `rowSize` in pixels.
+Use the `virtualize` prop to render only the commands in view, for large lists. Every command shares one row height and groups are flattened. Pass an object to set the `overscan` and the `rowSize` in pixels. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the list as it renders, scrolls and resizes.
 
 ::component-example
 ---

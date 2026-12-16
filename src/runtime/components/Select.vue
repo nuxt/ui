@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { ComputedRef, VNode, StyleValue } from 'vue'
+import type { ComputedRef, CSSProperties, VNode, StyleValue } from 'vue'
 import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
@@ -275,7 +275,7 @@ import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
-import { useVirtualScroll } from '../composables/useVirtualScroll'
+import { useVirtualizer } from '../composables/useVirtualizer'
 import { useSelectParts } from '../parts/select'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
@@ -482,8 +482,10 @@ function announce(change: ListAnnouncement) {
   return change.count ? t('select.results', { count: change.count }) : t('select.noMatch', { searchTerm: change.query })
 }
 
-// Virtualized, the way UI SDK's docs window a list: every item stays in `items`, only the rows in view render,
-// each with its `index` and its place from it, and `@highlight` scrolls the list to the row.
+const focused = ref(-1)
+
+// Virtualized through UI SDK's `createVirtualizer`: every item stays in `items`, only the rows in view render,
+// each with its `index`, and `@highlight` scrolls the list to the row.
 // A virtualized list renders one row per item: groups are flattened, and there is no select all option.
 const virtual = computed(() => {
   if (!props.virtualize) {
@@ -493,46 +495,22 @@ const virtual = computed(() => {
   const described = !!slots['item-description'] || flatten(items.value).some(item => item.description)
   return {
     overscan: options.overscan ?? 4,
-    row: options.rowSize ?? getEstimateSize([], size.value ?? 'md', undefined, described)(0)
+    size: options.rowSize ?? getEstimateSize([], size.value ?? 'md', undefined, described)(0),
+    // Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
+    keep: focused.value
   }
 })
-
-const focused = ref(-1)
 
 // The row that holds the focus, from the position UI SDK writes on it
 function onFocusin(event: FocusEvent) {
   focused.value = Number((event.target as HTMLElement).closest('[aria-posinset]')?.getAttribute('aria-posinset') ?? 0) - 1
 }
 
-function visibleRows(rows: Item[]) {
-  const { overscan, row } = virtual.value!
-  // Before the list is measured, like on the server, render a screen of rows
-  const height = scroll.value.height || row * 10
-  const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
-  const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)
-  const indexes = Array.from({ length: Math.max(0, end - start) }, (_, offset) => start + offset)
-  // Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
-  if (focused.value >= 0 && focused.value < start) {
-    indexes.unshift(focused.value)
-  } else if (focused.value >= end && focused.value < rows.length) {
-    indexes.push(focused.value)
-  }
-  return indexes.map(index => ({ item: rows[index]!, index }))
-}
-
 function onHighlight(value: any, details: ListHighlightDetails) {
   emits('highlight', value, details)
 
-  const el = listRef.value?.$el as HTMLElement | undefined
-  if (!virtual.value || !el || details.index < 0) {
-    return
-  }
-  const { row } = virtual.value
-  const top = details.index * row
-  if (top < el.scrollTop) {
-    el.scrollTop = top
-  } else if (top + row > el.scrollTop + el.clientHeight) {
-    el.scrollTop = top + row - el.clientHeight
+  if (virtual.value) {
+    scrollToIndex(details.index)
   }
 }
 
@@ -545,18 +523,18 @@ const triggerAttrs = computed(() => ({
 // and renders a bare content of its own when it doesn't find it. So the button group is reset inside it.
 // Without content, UI SDK's `SelectItemText` renders the label and marks what the search matched: it only gets content with the `item-label` slot.
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number }>({
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number, rowStyle?: CSSProperties }>({
   props: {
     item: { type: Object, required: true },
     index: { type: Number, required: true },
-    row: { type: Number, required: false }
+    row: { type: Number, required: false },
+    rowStyle: { type: Object, required: false }
   }
 })
 
 const triggerRef = useTemplateRef('triggerRef')
 const listRef = useTemplateRef('listRef')
-// The rows in view, measured once the list renders and when it resizes
-const { scroll, onScroll } = useVirtualScroll(() => virtual.value ? listRef.value?.$el as HTMLElement | undefined : undefined)
+const { VirtualRows, scrollToIndex } = useVirtualizer(() => virtual.value, () => virtual.value ? listRef.value?.$el as HTMLElement | undefined : undefined)
 
 let autofocusTimeoutId: ReturnType<typeof setTimeout> | undefined
 onMounted(() => {
@@ -576,7 +554,7 @@ defineExpose({
 
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineItemTemplate v-slot="{ item, index, row }">
+  <DefineItemTemplate v-slot="{ item, index, row, rowStyle }">
     <SelectItemPart
       v-slot="{ state }"
       v-bind="getItemAttrs(item)"
@@ -584,7 +562,7 @@ defineExpose({
       :label="item.label"
       :disabled="item.disabled"
       :index="row"
-      :style="row !== undefined && virtual ? { position: 'absolute', insetInline: 0, top: `${row * virtual.row}px`, height: `${virtual.row}px` } : undefined"
+      :style="rowStyle"
       :class="[item.ui?.item, item.class]"
     >
       <slot name="item" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
@@ -727,7 +705,7 @@ defineExpose({
             </slot>
           </SelectEmpty>
 
-          <SelectList ref="listRef" v-slot="{ state }" @scroll="onScroll" @focusin="onFocusin">
+          <SelectList ref="listRef" v-slot="{ state }" @focusin="onFocusin">
             <template v-if="props.multiple && !!props.selectAll && !virtual">
               <SelectSelectAll v-slot="{ state: selectAllState }" :class="selectAll.class">
                 <slot name="select-all" :state="selectAllState" :ui="ui">
@@ -741,9 +719,9 @@ defineExpose({
               <SelectSeparatorPart />
             </template>
 
-            <div v-if="virtual" :style="{ position: 'relative', height: `${flatten(state.items as Entry[]).length * virtual.row}px` }">
-              <ReuseItemTemplate v-for="{ item, index } in visibleRows(flatten(state.items as Entry[]))" :key="keyOf(item.value)" :item="item" :index="index" :row="index" />
-            </div>
+            <VirtualRows v-if="virtual" v-slot="{ item, row, style }" :rows="flatten(state.items as Entry[])">
+              <ReuseItemTemplate :key="keyOf(item.value)" :item="item" :index="row.index" :row="row.index" :row-style="style" />
+            </VirtualRows>
 
             <template v-for="(entry, index) in (state.items as Entry[])" v-else :key="index">
               <SelectSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />

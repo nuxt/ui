@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { VNode, StyleValue } from 'vue'
+import type { VNode, StyleValue, CSSProperties } from 'vue'
 import type { AriaDataAttributes } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
@@ -232,7 +232,7 @@ import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { getEstimateSize } from '../utils/virtualizer'
-import { useVirtualScroll } from '../composables/useVirtualScroll'
+import { useVirtualizer } from '../composables/useVirtualizer'
 import { useAutocompleteParts } from '../parts/autocomplete'
 import UIcon from './Icon.vue'
 import UButton from './Button.vue'
@@ -348,7 +348,7 @@ const isOpen = computed(() => props.open ?? opened.value)
 
 const box = computed(() => ({ modelValue: model.value ?? text.value, open: isOpen.value, ui: ui.value }))
 
-// Virtualized, the way UI SDK's docs window a list: every item stays in `items`, only the rows
+// Virtualized through UI SDK's `createVirtualizer`: every item stays in `items`, only the rows
 // in view render, each with its `index`, and `@highlight` scrolls the list to the row.
 // A virtualized list renders one row per item, groups flattened.
 const virtualRows = computed(() => {
@@ -359,31 +359,13 @@ const virtualRows = computed(() => {
   const described = !!slots['item-description'] || flatten(items.value).some(item => item.description)
   return {
     overscan: options.overscan ?? 4,
-    row: options.rowSize ?? getEstimateSize([], size.value ?? 'md', undefined, described)(0)
+    size: options.rowSize ?? getEstimateSize([], size.value ?? 'md', undefined, described)(0)
   }
 })
 
-function windowed(entries: unknown) {
-  const rows = flatten(entries)
-  const { overscan, row } = virtualRows.value!
-  // Before the list is measured, like on the server, render a screen of rows
-  const height = scroll.value.height || row * 10
-  const start = Math.max(0, Math.floor(scroll.value.top / row) - overscan)
-  const end = Math.min(rows.length, Math.ceil((scroll.value.top + height) / row) + overscan)
-  return rows.slice(start, end).map((item, offset) => ({ item, index: start + offset }))
-}
-
 function onHighlight(index: number) {
-  const el = listRef.value?.$el as HTMLElement | undefined
-  if (!virtualRows.value || !el || index < 0) {
-    return
-  }
-  const { row } = virtualRows.value
-  const top = index * row
-  if (top < el.scrollTop) {
-    el.scrollTop = top
-  } else if (top + row > el.scrollTop + el.clientHeight) {
-    el.scrollTop = top + row - el.clientHeight
+  if (virtualRows.value) {
+    scrollToIndex(index)
   }
 }
 
@@ -456,11 +438,12 @@ const inputAttrs = computed(() => ({
 }))
 
 // `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number }>({
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number, rowStyle?: CSSProperties }>({
   props: {
     item: { type: Object, required: true },
     index: { type: Number, required: true },
-    row: { type: Number, required: false }
+    row: { type: Number, required: false },
+    rowStyle: { type: Object, required: false }
   }
 })
 const [DefineItemContentTemplate, ReuseItemContentTemplate] = createReusableTemplate<{ item: any, index: number, state: AutocompleteItemState }>({
@@ -474,8 +457,7 @@ const [DefineItemContentTemplate, ReuseItemContentTemplate] = createReusableTemp
 const rootRef = useTemplateRef<HTMLElement>('rootRef')
 const triggerRef = useTemplateRef('triggerRef')
 const listRef = useTemplateRef('listRef')
-// The rows in view, measured once the list renders and when it resizes
-const { scroll, onScroll } = useVirtualScroll(() => virtualRows.value ? listRef.value?.$el as HTMLElement | undefined : undefined)
+const { VirtualRows, scrollToIndex } = useVirtualizer(() => virtualRows.value, () => virtualRows.value ? listRef.value?.$el as HTMLElement | undefined : undefined)
 
 // The suggestions are as wide as the box and open against it, whatever the box holds
 // The tip of the arrow sticks out of the content by half the diagonal of its square, 7px for the 10px one of the theme:
@@ -484,11 +466,6 @@ const contentProps = toRef(() => {
   const content = defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8, anchor: rootRef.value }) as AutocompleteContentProps
   return props.arrow ? { ...content, sideOffset: (content.sideOffset ?? 0) + 7 } : content
 })
-
-// The style of a row of a virtualized list
-function rowStyle(row: number | undefined) {
-  return row !== undefined && virtualRows.value ? { position: 'absolute', insetInline: 0, top: `${row * virtualRows.value.row}px`, height: `${virtualRows.value.row}px` } : undefined
-}
 
 // The box looks like the input, so a click on its padding, on an icon or on plain leading content goes to the input.
 // A control in there keeps its own click, and so does the list, which renders inside the box.
@@ -564,7 +541,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
     </slot>
   </DefineItemContentTemplate>
 
-  <DefineItemTemplate v-slot="{ item, index, row }">
+  <DefineItemTemplate v-slot="{ item, index, row, rowStyle }">
     <ULink v-if="item.to || item.href" v-slot="linkProps" v-bind="pickLinkProps(item)" custom>
       <AutocompleteItemPart
         unstyled
@@ -579,7 +556,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
           <ULinkBase
             data-slot="autocomplete-item"
             v-bind="mergeProps(linkProps, itemProps)"
-            :style="rowStyle(row)"
+            :style="rowStyle"
             :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
           >
             <ReuseItemContentTemplate :item="item" :index="index" :state="state" />
@@ -597,7 +574,7 @@ and renders a bare content of its own when it doesn't find it. So the button gro
       :keywords="item.keywords"
       :disabled="item.disabled"
       :index="row"
-      :style="rowStyle(row)"
+      :style="rowStyle"
       :class="[item.ui?.item, item.class]"
     >
       <ReuseItemContentTemplate :item="item" :index="index" :state="state" />
@@ -672,10 +649,10 @@ and renders a bare content of its own when it doesn't find it. So the button gro
             </slot>
           </AutocompleteEmpty>
 
-          <AutocompleteList ref="listRef" v-slot="{ state }" @scroll="onScroll">
-            <div v-if="virtualRows" :style="{ position: 'relative', height: `${flatten(state.items).length * virtualRows.row}px` }">
-              <ReuseItemTemplate v-for="{ item, index } in windowed(state.items)" :key="item.value" :item="item" :index="index" :row="index" />
-            </div>
+          <AutocompleteList ref="listRef" v-slot="{ state }">
+            <VirtualRows v-if="virtualRows" v-slot="{ item, row, style }" :rows="flatten(state.items)">
+              <ReuseItemTemplate :key="item.value" :item="item" :index="row.index" :row="row.index" :row-style="style" />
+            </VirtualRows>
 
             <template v-for="(entry, index) in visible(state.items)" v-else :key="index">
               <AutocompleteSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
