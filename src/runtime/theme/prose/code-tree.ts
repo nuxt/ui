@@ -2,7 +2,7 @@ import { defineTheme } from '../../utils/theme'
 
 export default defineTheme({
   slots: {
-    root: 'relative lg:h-112.5 my-5 grid lg:grid-cols-3 border border-default dark:border-strong rounded-md',
+    root: 'relative lg:h-112.5 my-(--ui-prose-flow) grid lg:grid-cols-3 border border-default dark:border-strong rounded-md',
     list: 'isolate relative p-2 border-b lg:border-b-0 lg:border-e border-default dark:border-strong overflow-y-auto',
     item: '',
     listWithChildren: 'ms-4.5 border-s border-default',

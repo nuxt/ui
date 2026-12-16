@@ -2,7 +2,7 @@ import { defineTheme } from '../../utils/theme'
 
 export default defineTheme({
   slots: {
-    root: 'my-5',
+    root: 'my-(--ui-prose-flow)',
     container: 'flex items-center gap-3 font-mono text-sm',
     name: 'font-semibold text-primary',
     wrapper: 'flex-1 flex items-center gap-1.5 text-xs',

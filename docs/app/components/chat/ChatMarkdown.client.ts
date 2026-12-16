@@ -9,5 +9,5 @@ export default defineMarkdownComponent({
     shiki(SHIKI_OPTIONS),
     security({ blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form'] })
   ],
-  class: '*:first:mt-0 *:last:mb-0'
+  class: 'text-sm [--ui-prose-flow:0.5rem] [--ui-prose-leading:1.7] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0'
 })
