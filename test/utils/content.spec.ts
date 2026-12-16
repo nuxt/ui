@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest'
-import type { ContentNavigationItem } from '@nuxt/content'
+import { describe, it, expect, expectTypeOf } from 'vitest'
+import type { ContentNavigationItem as NuxtContentNavigationItem, TocLink as NuxtContentTocLink } from '@nuxt/content'
+import type { ContentNavigationItem, TocLink } from '../../src/runtime/types/content'
 import { mapContentNavigation } from '../../src/runtime/utils/content'
 
 describe('mapContentNavigation', () => {
@@ -39,5 +40,12 @@ describe('mapContentNavigation', () => {
     const [, composables] = mapContentNavigation(navigation, { deep: 0 })
 
     expect(composables).toMatchObject({ to: '/docs/composables', children: [] })
+  })
+})
+
+describe('content types', () => {
+  it('match the `@nuxt/content` types', () => {
+    expectTypeOf<ContentNavigationItem>().toEqualTypeOf<NuxtContentNavigationItem>()
+    expectTypeOf<TocLink>().toEqualTypeOf<NuxtContentTocLink>()
   })
 })

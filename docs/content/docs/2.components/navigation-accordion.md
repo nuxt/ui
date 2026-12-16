@@ -589,7 +589,7 @@ Use the [`mapContentNavigation`](/docs/getting-started/integrations/content#mapc
 
 ```vue [layouts/docs.vue]
 <script setup lang="ts">
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '@nuxt/ui'
 import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')

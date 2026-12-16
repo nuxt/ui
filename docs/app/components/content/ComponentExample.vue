@@ -192,8 +192,8 @@ const urlSearchParams = computed(() => {
   <div ref="el" class="my-5" :style="{ '--ui-header-height': '4rem' }">
     <template v-if="preview">
       <div ref="wrapperContainer" class="relative group/component">
-        <div class="border border-default relative z-1" :class="[{ 'border-b-0 rounded-t-md': props.source, 'rounded-md': !props.source, 'overflow-hidden': props.overflowHidden }]">
-          <div v-if="props.options?.length || !!slots.options" class="flex gap-4 p-4 border-b border-default">
+        <div class="border border-default dark:border-strong relative z-1" :class="[{ 'border-b-0 rounded-t-md': props.source, 'rounded-md': !props.source, 'overflow-hidden': props.overflowHidden }]">
+          <div v-if="props.options?.length || !!slots.options" class="flex gap-4 p-4 border-b border-default dark:border-strong">
             <slot name="options" />
 
             <UField
@@ -204,7 +204,7 @@ const urlSearchParams = computed(() => {
               size="sm"
               class="inline-flex ring ring-strong rounded-sm"
               :ui="{
-                wrapper: 'bg-tint rounded-l-sm flex border-r border-strong',
+                wrapper: 'bg-tint bg-clip-padding rounded-l-sm flex border-r border-strong',
                 label: 'text-muted px-2 py-1.5',
                 container: 'mt-0'
               }"

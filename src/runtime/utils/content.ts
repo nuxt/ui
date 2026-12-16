@@ -1,4 +1,4 @@
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '../types/content'
 
 type MapContentNavigationItemOptions = { labelAttribute?: string, deep?: number }
 

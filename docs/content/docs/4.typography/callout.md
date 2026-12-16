@@ -1,6 +1,6 @@
 ---
 title: ProseCallout
-description: 'Highlight important information with eye-catching colored boxes and icons.'
+description: 'Highlight important information in a box with a colored icon.'
 category: components
 navigation.title: Callout
 links:
@@ -46,7 +46,7 @@ This is a `callout` with an icon.
 
 ### Color
 
-Use the `color` prop to change the color of the callout.
+Use the `color` prop to change the color of the callout icon.
 
 ::component-code{slug="callout" prose}
 ---

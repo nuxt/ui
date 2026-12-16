@@ -1,7 +1,7 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
 import type { Component, VNode } from 'vue'
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '../../types/content'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../../theme/content/content-search'
 import type { ButtonProps } from '../Button.vue'

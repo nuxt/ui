@@ -8,15 +8,16 @@ Nuxt UI is a component library built on [Reka UI](https://reka-ui.com/) and [Tai
 
 ## v5 Branch
 
-This is the `v5` branch, where breaking changes land. Non-breaking work targets `v4`, and `v5` is rebased on top of `v4` regularly. The rebase rewrites the history of `v5`, so a branch opened against it has to be rebased after each sync. Releases from this branch are betas published under the `next` npm tag.
+This is the `v5` branch, where breaking changes land. Non-breaking work targets `v4`, and `v5` is rebased on top of `v4` regularly. The rebase rewrites the history of `v5`, so a branch opened against it has to be rebased after each sync. Releases from this branch are alphas, then betas once the API is frozen, published under the `next` npm tag.
 
-Every breaking change must keep three places in sync in the same PR:
+Every breaking change must keep four places in sync in the same PR:
 
 - **Migration guide**: add a section under "Changes from v4" in [docs/content/docs/1.getting-started/3.migration.md](docs/content/docs/1.getting-started/3.migration.md) with a `diff` showing the before and after. If part of the change can't be applied by a find-and-replace (call-site dependent, a semantics flip, user CSS selectors, non-literal `:ui` objects), say so in the section: the codemod and the `migrate-nuxt-ui-v4-to-v5` skill are both derived from this file.
+- **Codemod**: when part of the section is mechanical, add a migration in `src/codemod/migrations/<section-anchor>.ts` (run by `npx @nuxt/ui migrate`) with tests in `test/codemod/`. It rewrites what the `diff` shows and reports what the section says a find-and-replace can't apply.
 - **Tracking issue**: link the PR in the checklist of [nuxt/ui#6918](https://github.com/nuxt/ui/issues/6918).
 - **Roadmap**: tick the matching item in the [v5 roadmap discussion](https://github.com/nuxt/ui/discussions/6610), or add it if it was not planned.
 
-The docs of this branch go live with the first beta, so the `Soon` badge convention below does not apply here. Don't add one to a docs heading, and drop it when a `v4` docs change that carries one lands on `v5`.
+The docs of this branch go live with the first alpha, so the `Soon` badge convention below does not apply here. Don't add one to a docs heading, and drop it when a `v4` docs change that carries one lands on `v5`.
 
 ## Project Structure
 
@@ -28,6 +29,8 @@ src/
 │   ├── theme/          # Variants themes (kebab-case.ts)
 │   ├── types/          # TypeScript types
 │   └── utils/          # Utility functions
+├── codemod/            # `npx @nuxt/ui migrate`, one migration per migration guide section
+├── cli.ts              # The `nuxt-ui` bin
 └── module.ts
 test/
 ├── bundle/             # Bundle size fixtures (`pnpm run size`)
@@ -54,20 +57,6 @@ pnpm run typecheck    # Type checking
 pnpm run test         # Run tests
 pnpm run size         # Build test/bundle apps and print their JS/CSS sizes
 ```
-
-## CLI for Scaffolding
-
-Use the CLI to create new components:
-
-```bash
-pnpm cli make component <name> [options]
-```
-
-Options:
-- `--primitive` - Primitive component (uses Reka UI Primitive)
-- `--prose` - Prose/typography component
-- `--content` - Content component
-- `--template` - Generate specific template only (`playground`, `docs`, `test`, `theme`, `component`)
 
 ## Key Conventions
 
@@ -114,17 +103,16 @@ Copy this checklist and track progress when creating a new component:
 ```
 Component: [name]
 Progress:
-- [ ] 1. Scaffold with CLI: pnpm cli make component <name>
-- [ ] 2. Implement component in src/runtime/components/
-- [ ] 3. Create theme in src/runtime/theme/
-- [ ] 4. Export types from src/runtime/types/index.ts
-- [ ] 5. Register in ThemeDefaults interface (src/runtime/types/theme.ts)
-- [ ] 6. Write tests in test/components/
-- [ ] 7. Create docs in docs/content/docs/2.components/
-- [ ] 8. Add playground page
-- [ ] 9. Run pnpm run lint
-- [ ] 10. Run pnpm run typecheck
-- [ ] 11. Run pnpm run test
+- [ ] 1. Implement component in src/runtime/components/
+- [ ] 2. Create theme in src/runtime/theme/ and export it from its index.ts
+- [ ] 3. Export types from src/runtime/types/index.ts
+- [ ] 4. Register in ThemeDefaults interface (src/runtime/types/theme.ts)
+- [ ] 5. Write tests in test/components/
+- [ ] 6. Create docs in docs/content/docs/2.components/
+- [ ] 7. Add playground page
+- [ ] 8. Run pnpm run lint
+- [ ] 9. Run pnpm run typecheck
+- [ ] 10. Run pnpm run test
 ```
 
 ### PR Review Checklist

@@ -40,7 +40,7 @@ Use the PageAside component in a layout to display the navigation:
 
 ```vue [layouts/docs.vue]{10-14}
 <script setup lang="ts">
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '@nuxt/ui'
 import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')

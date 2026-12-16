@@ -1,0 +1,714 @@
+import { describe, expect, it } from 'vitest'
+import { migrate, migrateFiles } from '../../src/codemod'
+
+const run = (code: string, filename = 'app.vue') => migrate(code, filename)
+const sections = (reports: { section: string }[]) => reports.map(report => report.section)
+
+describe('components', () => {
+  it('moves the filter props into `filter`', () => {
+    const { code, reports } = run(`<template>
+  <USelectMenu :search-input="false" :ui="{ input: 'border-b-0' }" />
+  <UCommandPalette placeholder="Search..." icon="i-lucide-box" :autofocus="false" />
+  <UCommandPalette :input="{ variant: 'none' }" placeholder="Go" />
+  <UDashboardSearch :input="false" />
+  <UListbox filter autofocus />
+  <UListbox :items="items" autofocus :autofocus-delay="100" />
+  <UTheme :ui="{ dropdownMenu: { input: 'h-8' } }" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <USelectMenu :filter="false" :ui="{ filter: 'border-b-0' }" />
+  <UCommandPalette :filter="{ placeholder: 'Search...', icon: 'i-lucide-box', autofocus: false }" />
+  <UCommandPalette :filter="{ variant: 'none', placeholder: 'Go' }" />
+  <UDashboardSearch :filter="false" />
+  <UListbox :filter="{ autofocus: true }" />
+  <UListbox :items="items" />
+  <UTheme :ui="{ dropdownMenu: { filter: 'h-8' } }" />
+</template>
+`)
+    expect(reports).toEqual([])
+  })
+
+  it('renames filter locale keys', () => {
+    expect(run(`export default defineLocale({
+  name: 'Mine',
+  code: 'mi',
+  messages: {
+    commandPalette: { placeholder: 'Type…', back: 'Back' },
+    selectMenu: { search: 'Search…' }
+  }
+})
+`, 'locale.ts').code).toContain(`commandPalette: { filterPlaceholder: 'Type…', back: 'Back' },
+    selectMenu: { filterPlaceholder: 'Search…' }`)
+  })
+
+  it('replaces `fixed` with the text step variable', () => {
+    const { code, reports } = run(`<template>
+  <UInput fixed />
+  <UInput class="w-full" fixed />
+  <USelect :fixed="false" />
+  <UTextarea :fixed="isFixed" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UInput class="[--ui-control-text-step:0.125rem]" />
+  <UInput class="w-full [--ui-control-text-step:0.125rem]" />
+  <USelect />
+  <UTextarea :fixed="isFixed" />
+</template>
+`)
+    expect(sections(reports)).toEqual(['fixed-prop'])
+  })
+
+  it('renames slots: root, fields and chevrons', () => {
+    const { code, reports } = run(`<template>
+  <UContainer :ui="{ base: 'max-w-5xl' }" />
+  <UInputTags :ui="{ base: 'rounded-full', input: 'placeholder:text-muted' }" />
+  <UInputDate :ui="{ base: 'rounded-full' }" />
+  <UInput :ui="{ base: 'rounded-full' }" />
+  <USelect :ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }" />
+  <UProgress size="2xs" />
+  <UProgress size="2xl" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UContainer :ui="{ root: 'max-w-5xl' }" />
+  <UInputTags :ui="{ root: 'rounded-full', base: 'placeholder:text-muted' }" />
+  <UInputDate :ui="{ root: 'rounded-full' }" />
+  <UInput :ui="{ base: 'rounded-full' }" />
+  <USelect :ui="{ trailingIcon: 'transition-transform duration-200' }" />
+  <UProgress size="xs" />
+  <UProgress size="2xl" />
+</template>
+`)
+    expect(sections(reports)).toEqual(['fields', 'track-thickness'])
+  })
+
+  it('migrates Drawer, Carousel and Table props', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+carousel.value?.emblaApi?.scrollTo(2)
+table.value?.tableApi?.getState().pagination
+</script>
+
+<template>
+  <UDrawer direction="right" nested should-scale-background v-model:active-snap-point="snap" @close="onClose" />
+  <UCarousel :start-index="2" :watch-drag="false" :duration="30" @select="onSelect" />
+  <UTable v-model:column-sizing-info="info" :sorting-options="{ enableMultiSort: true }" />
+</template>
+`)
+    expect(code).toBe(`<script setup lang="ts">
+carousel.value?.emblaApi?.scrollTo(2)
+table.value?.tableApi?.atoms.pagination.get()
+</script>
+
+<template>
+  <UDrawer side="end" v-model:snap-point="snap" @close="onClose" />
+  <UCarousel :default-value="2" :draggable="false" @update:model-value="onSelect" />
+  <UTable v-model:column-resizing="info" :options="{ enableMultiSort: true }" />
+</template>
+`)
+    expect(sections(reports)).toEqual(['carousel', 'drawer', 'drawer'])
+  })
+
+  it('keeps slots another key already has, and runs twice the same', () => {
+    const source = `<template>
+  <UInputTags :ui="{ root: 'w-full', base: 'rounded-full' }" />
+  <UEditorToolbar :ui="{ base: 'gap-2', root: 'shadow' }" />
+  <USelect :ui="{ trailingIcon: 'text-dimmed group-data-[state=open]:rotate-180' }" />
+</template>
+`
+    const once = run(source)
+    expect(once.code).toBe(`<template>
+  <UInputTags :ui="{ root: 'w-full', base: 'rounded-full' }" />
+  <UEditorToolbar :ui="{ root: 'gap-2', menu: 'shadow' }" />
+  <USelect :ui="{ trailingIcon: 'text-faint' }" />
+</template>
+`)
+    expect(once.reports.map(report => report.message)).toContain('`base` in `ui` on UInputTags: `root` is already set, merge `base` into it if it\'s the v4 `base`')
+    expect(run(once.code).code).toBe(once.code)
+  })
+
+  it('migrates Drawer snap points, defaults and vaul selectors, and Carousel `playOnInit`', () => {
+    const { code, reports } = run(`<template>
+  <div data-vaul-drawer-wrapper>
+    <UDrawer :snap-points="[0.4, 1]" />
+    <UDrawer handle :snap-points="points" />
+    <UCarousel :autoplay="{ playOnInit: false }" />
+    <UCarousel :autoplay="{ delay: 2000, playOnInit: false }" />
+  </div>
+</template>
+
+<style>
+[data-vaul-drawer-direction=bottom] { color: red; }
+</style>
+`)
+    expect(code).toBe(`<template>
+  <div data-vaul-drawer-wrapper>
+    <UDrawer :snap-points="[0.4, 1]" :default-snap-point="0.4" />
+    <UDrawer handle :snap-points="points" />
+    <UCarousel autoplay :default-playing="false" />
+    <UCarousel :autoplay="{ delay: 2000 }" :default-playing="false" />
+  </div>
+</template>
+
+<style>
+[data-vaul-drawer-direction=bottom] { color: red; }
+</style>
+`)
+    expect(reports.map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`data-vaul-drawer-wrapper`'],
+      [3, 'UDrawer:'],
+      [4, 'UDrawer:'],
+      [4, '`snap-points`'],
+      [11, '`data-vaul-drawer-direction`']
+    ])
+  })
+
+  it('reports child sizes', () => {
+    const { reports } = run(`<template>
+  <UButton :avatar="{ src: '/a.png' }" :ui="{ leadingAvatarSize: 'xs' }" />
+</template>
+`)
+    expect(sections(reports)).toEqual(['child-sizes'])
+  })
+})
+
+describe('theme', () => {
+  it('names slots in the app config', () => {
+    const { code } = run(`export default defineAppConfig({
+  ui: {
+    container: {
+      base: 'max-w-5xl'
+    },
+    pageGrid: {
+      slots: {
+        base: 'gap-4'
+      }
+    },
+    prose: {
+      p: {
+        base: 'leading-7'
+      }
+    },
+    button: {
+      variants: {
+        size: {
+          md: 'text-base'
+        }
+      },
+      compoundVariants: [{
+        color: 'neutral',
+        variant: 'outline',
+        class: 'ring-default hover:bg-accented'
+      }]
+    },
+    tv: {
+      twMerge: false,
+      twMergeConfig: { prefix: 'tw' }
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toBe(`export default defineAppConfig({
+  ui: {
+    container: {
+      slots: { root: 'max-w-5xl' }
+    },
+    pageGrid: {
+      slots: {
+        root: 'gap-4'
+      }
+    },
+    prose: {
+      p: {
+        slots: { base: 'leading-7' }
+      }
+    },
+    button: {
+      variants: {
+        size: {
+          md: { base: 'text-base' }
+        }
+      },
+      compoundVariants: [{
+        color: 'neutral',
+        variant: 'outline',
+        class: { base: 'ring-default hover:bg-strong' }
+      }]
+    },
+    tv: {
+      merge: false,
+      prefix: 'tw'
+    }
+  }
+})
+`)
+  })
+
+  it('names the box slot of fields whose `base` moved', () => {
+    const { code, reports } = run(`export default defineAppConfig({
+  ui: {
+    inputTags: { variants: { size: { md: 'rounded-full' } } },
+    inputDate: { compoundVariants: [{ color: 'primary', class: 'ring-primary' }] },
+    editorToolbar: { variants: { layout: { fixed: 'gap-2' } } },
+    input: { variants: { variant: { outline: 'ring-default' } } }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toBe(`export default defineAppConfig({
+  ui: {
+    inputTags: { variants: { size: { md: { root: 'rounded-full' } } } },
+    inputDate: { compoundVariants: [{ color: 'primary', class: { root: 'ring-primary' } }] },
+    editorToolbar: { variants: { layout: { fixed: { root: 'gap-2' } } } },
+    input: { variants: { variant: { outline: { base: 'ring-default' } } } }
+  }
+})
+`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[6, 'fields']])
+  })
+
+  it('names the slot of classes held in a `const`, and reports the names it can\'t read', () => {
+    const { code, reports } = run(`const ring = 'ring ring-default'
+let other = 'gap-2'
+export default defineAppConfig({
+  ui: {
+    button: {
+      variants: { size: { md: sizes.md } },
+      compoundVariants: [{ color: 'neutral', class: ring }, { color: 'primary', class: other }]
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`class: { base: ring }`)
+    expect(code).toContain(`class: other }`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[6, 'theme-shape'], [7, 'theme-shape']])
+
+    const shadowed = run(`const ring = 'ring'
+function makeUi(ring: { base: string }) {
+  return { ui: { button: { compoundVariants: [{ color: 'neutral', class: ring }] } } }
+}
+export default defineAppConfig(makeUi({ base: 'p-2' }))
+`, 'app.config.ts')
+    expect(shadowed.code).toContain(`class: ring }`)
+  })
+
+  it('migrates what it moves', () => {
+    const result = migrateFiles([
+      { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'
+export default { plugins: [ui({ ui: { card: { slots: { root: 'bg-elevated' } } } })] }
+` },
+      { filename: 'src/main.ts', code: `import ui from '@nuxt/ui/vue-plugin'
+app.use(ui)
+` }
+    ])
+    expect(result[1]!.code).toContain(`root: 'bg-soft'`)
+    expect(result[0]!.code).toBe(`import ui from '@nuxt/ui/vite'
+export default { plugins: [ui({})] }
+`)
+  })
+})
+
+describe('scripts', () => {
+  it('knows which one-word components no theme has as a slot', async () => {
+    const { readdirSync } = await import('node:fs')
+    const { kebabCase } = await import('scule')
+    const { COMPONENT_ONLY } = await import('../../src/codemod/migrations/data-slot-attributes')
+    const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose'), await import('../../src/runtime/theme/content')]
+    const slots = new Set(themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))))
+    const names = readdirSync('src/runtime/components').filter(file => file.endsWith('.vue')).map(file => kebabCase(file.slice(0, -4))).filter(name => /^[a-z]+$/.test(name))
+    expect([...COMPONENT_ONLY]).toEqual(names.filter(name => !slots.has(name)))
+  })
+
+  it('flags the install note where Table or Editor is used', () => {
+    const notes = (code: string, filename = 'app.vue') => run(code, filename).notes
+    expect(notes(`<template>\n  <UTable :data="data" />\n</template>\n`)).toEqual(['optional-peer-dependencies'])
+    expect(notes(`const UEditor = resolveComponent('UEditor')\n`, 'a.ts')).toEqual(['optional-peer-dependencies'])
+    expect(notes(`import { getPaginationRowModel } from '@tanstack/table-core'\n`, 'a.ts')).toEqual(['optional-peer-dependencies'])
+    expect(notes(`<template>\n  <UButton />\n</template>\n`)).toEqual([])
+  })
+
+  it('rewrites imports', () => {
+    const { code, reports } = run(`import { useEditorMenu, useToast } from '@nuxt/ui/composables'
+import { mergeClasses } from '@nuxt/ui/utils'
+import type { ClassValue, TVConfig } from 'tailwind-variants'
+import { provideThemeContext } from '@nuxt/ui/composables'
+import { tv } from 'tailwind-variants'
+
+const classes = mergeClasses(appConfig.ui.myComponent?.base, props.class)
+const { style } = useScrollShadow(el)
+document.querySelector('[data-slot="header"]')
+document.querySelector('[data-slot="card"]')
+`, 'a.ts')
+    expect(code).toBe(`import { useToast } from '@nuxt/ui/composables'
+import { useEditorMenu } from '@nuxt/ui/composables/useEditorMenu'
+import type { ClassValue, TVMergeConfig as TVConfig } from '@nuxt/ui'
+import { provideThemeContext } from '@nuxt/ui/composables'
+import { tv } from 'tailwind-variants'
+
+const classes = [appConfig.ui.myComponent?.base, props.class]
+const { style } = useScrollShadow(el)
+document.querySelector('[data-slot="header"]')
+document.querySelector('[data-slot="card"]')
+`)
+    expect(sections(reports)).toEqual(['theme-context', 'usescrollshadow-composable', 'data-slot-attributes'])
+  })
+})
+
+describe('edge cases', () => {
+  it('keeps shorthand binds and quotes valid', () => {
+    expect(run(`<template>
+  <UCarousel :start-index />
+  <UCommandPalette placeholder='Say "hello"' />
+</template>
+`).code).toBe(`<template>
+  <UCarousel :default-value="startIndex" />
+  <UCommandPalette :filter="{ placeholder: 'Say &quot;hello&quot;' }" />
+</template>
+`)
+  })
+
+  it('reports `mergeClasses` it can\'t rewrite, and keeps its import', () => {
+    const source = `<script setup lang="ts">
+import { mergeClasses } from '@nuxt/ui/utils'
+</script>
+
+<template>
+  <div :class="mergeClasses('a', 'b')" />
+</template>
+`
+    const { code, reports } = run(source)
+    expect(code).toBe(source)
+    expect(sections(reports)).toEqual(['mergeclasses-utility'])
+  })
+
+  it('reads values earlier migrations changed, and finds `extend` and types however written', () => {
+    expect(run(`export default defineAppConfig({
+  ui: { container: { base: 'bg-elevated', slots: {} } }
+})
+`, 'app.config.ts').code).toBe(`export default defineAppConfig({
+  ui: { container: { slots: { root: 'bg-soft' } } }
+})
+`)
+    const { code, reports } = run(`import { ClassValue, tv } from 'tailwind-variants'
+const x = tv({ base: '${'a '.repeat(150)}', extend: theme })
+`, 'a.ts')
+    expect(code.split('\n').slice(0, 2)).toEqual([`import { tv } from 'tailwind-variants'`, `import type { ClassValue } from '@nuxt/ui'`])
+    expect(sections(reports)).toEqual(['variants-engine'])
+  })
+
+  it('keeps modifiers and expression quotes, and reads listeners and interpolations', () => {
+    expect(run(`<template>
+  <UCarousel :start-index.camel />
+  <UCommandPalette :input="{ variant: x === 'y' ? 'none' : 'outline' }" placeholder='Say "hi"' />
+</template>
+`).code).toBe(`<template>
+  <UCarousel :default-value.camel="startIndex" />
+  <UCommandPalette :filter="{ variant: x === 'y' ? 'none' : 'outline', placeholder: 'Say &quot;hi&quot;' }" />
+</template>
+`)
+    expect(run(`<template>
+  <p>{{ table.tableApi.getState().pagination }}</p>
+  <UPagination :page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1" />
+  <button @click="close(); table.tableApi.getState()" />
+  <p>{{ other.getState().pagination }}</p>
+  <p>{{ table.tableApi.getState().columnSizingInfo.isResizingColumn }}</p>
+  <p>{{ (table.tableApi.getState()).pagination }}</p>
+  <p>{{ table.tableApi.getState()?.columnSizingInfo }}</p>
+</template>
+`).code).toBe(`<template>
+  <p>{{ table.tableApi.atoms.pagination.get() }}</p>
+  <UPagination :page="(table?.tableApi?.atoms.pagination.get().pageIndex || 0) + 1" />
+  <button @click="close(); table.tableApi.store.state" />
+  <p>{{ other.getState().pagination }}</p>
+  <p>{{ table.tableApi.atoms.columnResizing.get().isResizingColumn }}</p>
+  <p>{{ (table.tableApi.store.state).pagination }}</p>
+  <p>{{ table.tableApi.store.state?.columnResizing }}</p>
+</template>
+`)
+  })
+
+  it('reports a Carousel `container` transition with `auto-height`', () => {
+    const { reports } = run(`<template>
+  <UCarousel auto-height :ui="{ container: 'transition-[height]' }" />
+  <UCarousel :ui="{ container: 'gap-4' }" />
+</template>
+`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'carousel']])
+  })
+
+  it('reports the TanStack Table changes a find and replace can\'t apply', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const columns = [{
+  id: 'select',
+  header: ({ table }) => h(UCheckbox, { modelValue: table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected() }),
+  meta: { rowspan: { td: span } }
+}]
+</script>
+
+<template>
+  <UTable :columns="columns" :ui="{ td: 'data-[pinned=left]:shadow-md' }" />
+</template>
+
+<style>
+td[data-pinned="right"] { color: red }
+</style>
+`)
+    expect(code).toContain(`data-[pinned=left]`)
+    expect(reports.map(report => [report.line, report.message.split(':')[0]])).toEqual([
+      [4, '`getIsSomePageRowsSelected()` is also true when all rows are selected now. Test `getIsAll…` first'],
+      [5, '`meta.rowspan` is removed'],
+      [10, 'Pinning uses `start` and `end`'],
+      [14, 'Pinning uses `start` and `end`']
+    ])
+  })
+
+  it('merges the Table options props into `options` and `features`', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import { getPaginationRowModel, getSortedRowModel } from '@tanstack/table-core'
+import type { Row } from '@tanstack/table-core'
+</script>
+
+<template>
+  <UTable
+    v-model:pagination="pagination"
+    :pagination-options="{
+      getPaginationRowModel: getPaginationRowModel()
+    }"
+    :sorting-options="{ enableMultiSort: true, getSortedRowModel: getSortedRowModel() }"
+    :data="data"
+  />
+  <UTable :grouping-options="{ getGroupedRowModel: getGroupedRowModel() }" :faceted-options="faceted" />
+</template>
+`)
+    expect(code).toBe(`<script setup lang="ts">
+import { rowPaginationFeature, createPaginatedRowModel } from '@tanstack/table-core'
+import type { Row } from '@tanstack/table-core'
+</script>
+
+<template>
+  <UTable
+    v-model:pagination="pagination"
+    :features="{ rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }" :options="{ enableMultiSort: true }"
+    :data="data"
+  />
+  <UTable :grouping-options="{ getGroupedRowModel: getGroupedRowModel() }" :faceted-options="faceted" />
+</template>
+`)
+    expect(reports.map(report => report.line)).toEqual([15, 15])
+    expect(run(`<template>
+  <UTable :sorting-options='{ sortingFns: { "mySort": fn } }' />
+</template>
+`).code).toContain(`:options="{ sortingFns: { &quot;mySort&quot;: fn } }"`)
+  })
+
+  it('gives the TanStack types their features', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { TableColumn } from '@nuxt/ui'
+import { getPaginationRowModel, type Row } from '@tanstack/table-core'
+import type { Column, Cell } from '@tanstack/vue-table'
+
+function items(row: Row<User>): Row<User>[] { return [row] }
+function header(column: Column<User>) {}
+const keep = (cell: Cell<TableFeatures, User, unknown>) => cell
+</script>
+
+<template>
+  <UTable :pagination-options="{ getPaginationRowModel: getPaginationRowModel() }" />
+</template>
+`)
+    expect(code).toBe(`<script setup lang="ts">
+import type { TableColumn, TableRow, TableFeatures } from '@nuxt/ui'
+import { rowPaginationFeature, createPaginatedRowModel } from '@tanstack/table-core'
+import type { Column, Cell } from '@tanstack/vue-table'
+
+function items(row: TableRow<User>): TableRow<User>[] { return [row] }
+function header(column: Column<TableFeatures, User>) {}
+const keep = (cell: Cell<TableFeatures, User, unknown>) => cell
+</script>
+
+<template>
+  <UTable :features="{ rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }" />
+</template>
+`)
+    expect(reports).toEqual([])
+    expect(run(`import type { TableColumn } from '@nuxt/ui'
+import { type TableRow } from '@nuxt/ui'
+import type { Row } from '@tanstack/vue-table'
+export const id = (row: Row<User>): TableRow<User> => row
+`, 'a.ts').code).toBe(`import type { TableColumn } from '@nuxt/ui'
+import { type TableRow } from '@nuxt/ui'
+export const id = (row: TableRow<User>): TableRow<User> => row
+`)
+    expect(run(`import type { Row } from '@tanstack/vue-table'
+export const id = (row: Row<User>) => row.id
+`, 'a.ts').code).toBe(`import type { TableRow } from '@nuxt/ui'
+export const id = (row: TableRow<User>) => row.id
+`)
+    // `TableRow` already names another export here: reported, not rewritten
+    const aliased = run(`import type { TableColumn as TableRow } from '@nuxt/ui'
+import type { Row } from '@tanstack/vue-table'
+export const id = (row: Row<User>, column: TableRow<User>) => row.id
+`, 'a.ts')
+    expect(aliased.code).toContain('(row: Row<User>, column: TableRow<User>)')
+    expect(aliased.reports.map(report => report.message)).toEqual([expect.stringContaining('Its name is already taken in this file')])
+  })
+
+  it('reports Drawers imported from their file', () => {
+    const { reports } = run(`const load = () => import('@nuxt/ui/components/Drawer.vue')
+type Drawer = typeof import('@nuxt/ui/components/Drawer.vue').default
+`, 'drawer.ts')
+    expect(reports.map(report => [report.line, report.section])).toEqual([[1, 'drawer']])
+  })
+
+  it('upgrades TanStack Table in `package.json`', () => {
+    const { code, reports } = run(`{
+  "dependencies": {
+    "@tanstack/table-core": "^8.21.3",
+    "@tanstack/vue-table": "8.x",
+    "@tanstack/vue-query": "^5.0.0"
+  },
+  "devDependencies": { "@tanstack/vue-table": "latest" }
+}
+`, 'package.json')
+    expect(code).toContain(`"@tanstack/table-core": "^9.0.0"`)
+    expect(code).toContain(`"@tanstack/vue-table": "^9.0.0"`)
+    expect(code).toContain(`"@tanstack/vue-query": "^5.0.0"`)
+    expect(reports.map(report => report.message)).toEqual([
+      '`@tanstack/table-core` is now `^9.0.0`: install again.',
+      '`@tanstack/vue-table` is now `^9.0.0`: install again.',
+      'Upgrade `@tanstack/vue-table` to `^9`.'
+    ])
+  })
+
+  it('leaves every `mergeClasses` import when one can\'t be rewritten', () => {
+    const source = `<script setup lang="ts">
+import { mergeClasses as a } from '@nuxt/ui/utils'
+import { mergeClasses as b } from '@nuxt/ui/utils'
+const x = a('p-2', 'p-4')
+const fn = b
+</script>
+`
+    const { code, reports } = run(source)
+    expect(code).toBe(source)
+    expect(sections(reports)).toEqual(['mergeclasses-utility'])
+  })
+
+  it('reports what it can\'t read: bound sizes, `trailingIcon` values, namespaces', () => {
+    const { reports } = run(`<template>
+  <USlider :size="sliderSize" />
+  <USlider :size="big ? 'xl' : 'md'" />
+  <USlider :size="compact ? 'md' : sliderSize" />
+  <USlider :size />
+  <USelect :ui="{ trailingIcon: iconClasses }" />
+</template>
+`)
+    expect(sections(reports)).toEqual([...Array(6).fill('track-thickness'), 'rotating-chevrons'])
+    expect(sections(run(`import type * as UI from '@nuxt/ui/composables'
+import * as C from '@nuxt/ui/composables'
+import * as variants from 'tailwind-variants'
+type T = UI.ThemeContext
+C['provideThemeContext']({})
+const { injectThemeContext } = C
+variants.tv({ extend: base })
+`, 'a.ts').reports)).toEqual(['theme-context', 'theme-context', 'theme-context', 'variants-engine'])
+  })
+
+  it('reports thickness changes, defaults included', () => {
+    const { code, reports } = run(`<template>
+  <UProgress />
+  <UProgress size="sm" />
+  <USlider size="xs" />
+  <USeparator size="lg" />
+  <USeparator />
+  <UProgress v-bind="attrs" />
+  <UTheme :props="{ progress: { size: '2xs' } }" />
+</template>
+`)
+    expect(code).toContain(`:props="{ progress: { size: 'xs' } }"`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'track-thickness'], [3, 'track-thickness'], [4, 'track-thickness'], [5, 'track-thickness']])
+    expect(reports[1]!.message).toContain('`md` keeps 4px')
+    expect(sections(run(`export default defineAppConfig({ ui: { progress: { defaultVariants: { size: 'md' } } } })\n`, 'app.config.ts').reports)).toEqual(['track-thickness'])
+  })
+
+  it('reports classes on a callout\'s base', () => {
+    const { reports } = run(`<template>
+  <ProseCallout color="warning" :ui="{ base: 'bg-warning/10' }" />
+  <ProseNote :ui="{ icon: 'size-5' }" />
+  <ProseTip :ui="ui" />
+</template>
+`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'prose-callouts-and-code-blocks'], [4, 'prose-callouts-and-code-blocks']])
+    expect(sections(run(`export default defineAppConfig({ ui: { prose: { callout: { variants: { color: { warning: { base: 'bg-warning/10' } } } } } } })\n`, 'app.config.ts').reports)).toEqual(['prose-callouts-and-code-blocks'])
+    expect(run(`export default defineAppConfig({ ui: { prose: { pre: { slots: { base: 'p-4' } } } } })\n`, 'app.config.ts').reports).toEqual([])
+    const markdown = run(`::warning{:ui='{"base":"bg-warning/10"}'}\nA\n::\n\n::tip{:ui='{"icon":"text-base"}'}\nB\n::\n\n::note{:ui="ui"}\nC\n::\n`, 'content/callouts.md')
+    expect(markdown.reports.map(report => [report.line, report.section])).toEqual([[1, 'prose-callouts-and-code-blocks'], [9, 'prose-callouts-and-code-blocks']])
+  })
+
+  it('migrates prose attributes in templates and Markdown', () => {
+    expect(run(`<template>
+  <ProseField name="id" as="li" />
+  <ProseCodeTree :items="items" />
+</template>
+`).code).toBe(`<template>
+  <ProseField name="id" />
+  <ProseCodeTree :items="items" />
+</template>
+`)
+    const { code, reports } = run(`::field{name="id" as="li"}\n::\n\n::code-tree{:items="items"}\n::\n`, 'content/index.md')
+    expect(code).toBe(`::field{name="id"}\n::\n\n::code-tree{:items="items"}\n::\n`)
+    expect(sections(reports)).toEqual(['prose-attributes'])
+    const docs = 'Use `::field{as="li"}` here.\n\n```diff\n-::field{name="id" as="li"}\n+::field{name="id"}\n```\n\n~~~md\n::code-tree{:items="items"}\n~~~\n'
+    expect(run('::field{name="render as=li" as="div"}\n::\n', 'content/a.md').code).toBe('::field{name="render as=li"}\n::\n')
+    const spans = '``a ` ::field{as="li"}`` and ::field{as="li"}\n::\n'
+    expect(run(spans, 'content/b.md').code).toBe('``a ` ::field{as="li"}`` and ::field{}\n::\n')
+    expect(run('::field{name="a}b" as="li"}\n::\n', 'content/c.md').code).toBe('::field{name="a}b"}\n::\n')
+    expect(run(':field{:title="a\\"b" as="li"}\n', 'content/f.md').code).toBe(':field{:title="a\\"b"}\n')
+    expect(run('::field{title="C:\\" as="li"}\n::\n', 'content/g.md').code).toBe('::field{title="C:\\"}\n::\n')
+    expect(run('\\` :field{as="li"} `\n', 'content/d.md').code).toBe('\\` :field{} `\n')
+    expect(run('\\:field{as="li"} and :field{:as="\'li\'"}\n', 'content/h.md').code).toBe('\\:field{as="li"} and :field{}\n')
+    expect(run(`::field{title=":field{as='li'}" as="div"}\n::\n`, 'content/i.md').code).toBe(`::field{title=":field{as='li'}"}\n::\n`)
+    expect(run(`::card{title=":field{as='li'}"}\n::\n`, 'content/k.md').code).toBe(`::card{title=":field{as='li'}"}\n::\n`)
+    expect(run('Before :card{ :field{as="li"}\n', 'content/l.md').code).toBe('Before :card{ :field{}\n')
+    expect(run(`:card{title="C:\\" desc=":field{as='li'}"}\n`, 'content/m.md').code).toBe(`:card{title="C:\\" desc=":field{as='li'}"}\n`)
+    expect(run(':field{name=a{b as=li}\n', 'content/n.md').code).toBe(':field{name=a{b}\n')
+    expect(run(':field{x={ as=}\n', 'content/o.md').code).toBe(':field{x={ as=}\n')
+    expect(run(':field{x={ as=li}\n', 'content/p.md').code).toBe(':field{x={}\n')
+    expect(run(':field{name="id"as="li"} :field{x=a"b" as="li"}\n', 'content/q.md').code).toBe(':field{name="id"as="li"} :field{x=a"b" as="li"}\n')
+    expect(run(':field{name = "id" as="li"} :field{.wide#f as = li}\n', 'content/r.md').code).toBe(':field{name = "id"} :field{.wide#f}\n')
+    expect(run(`::card{as= title=":field{as='li'}"}\n::\n`, 'content/s.md').code).toBe(`::card{as= title=":field{as='li'}"}\n::\n`)
+    expect(run('(:field{as=li}) _:field{as=li}_\n', 'content/t.md').code).toBe('(:field{}) _:field{}_\n')
+    // Only ASCII spaces and line endings separate MDC attributes, and an escaped CRLF is one character
+    expect(run(':field{.wide\u00A0label as=li} a\u00A0:field{as=li}\n', 'content/u.md').code).toBe(':field{.wide\u00A0label} a\u00A0:field{as=li}\n')
+    expect(run(':field{:title="a\\\r\nb" as=li}\n', 'content/v.md').code).toBe(':field{:title="a\\\r\nb"}\n')
+    expect(run('---\ntitle: \':field{as="li"}\'\n---\n\n:field{as="li"}\n', 'content/j.md').code).toBe('---\ntitle: \':field{as="li"}\'\n---\n\n:field{}\n')
+    expect(run('`orphan\r\n \r\n:field{as="li"}\r\n`\r\n', 'content/e.md').code).toBe('`orphan\r\n \r\n:field{}\r\n`\r\n')
+    const fenced = run(docs, 'content/guide.md')
+    expect(fenced.code).toBe(docs)
+    expect(fenced.reports).toEqual([])
+  })
+
+  it('copies `itemLeadingAvatar` to `leadingAvatar`, reports bound `start-index` and drops motion options', () => {
+    const { code, reports } = run(`<template>
+  <USelect :avatar="avatar" :ui="{ itemLeadingAvatar: 'rounded-sm' }" />
+  <UCarousel :start-index="current" />
+  <UChangelogVersions :indicator="{ container, offset: ['start start', 'end end'] }" :indicator-motion="{ damping: 20 }" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <USelect :avatar="avatar" :ui="{ leadingAvatar: 'rounded-sm', itemLeadingAvatar: 'rounded-sm' }" />
+  <UCarousel :default-value="current" />
+  <UChangelogVersions :indicator="{ container }" />
+</template>
+`)
+    expect(sections(reports)).toEqual(['carousel'])
+    expect(run(code).code).toBe(code)
+
+    const bound = run(`<template>
+  <USelect :avatar="avatar" :ui="selectUi" />
+  <UInput :ui="{ root: () => 'w-full', base() { return 'x' } }" />
+  <UChangelogVersions :indicator="false" />
+</template>
+`)
+    expect(sections(bound.reports)).toEqual(['fields', 'rotating-chevrons', 'accent-color', 'accent-color'])
+  })
+})

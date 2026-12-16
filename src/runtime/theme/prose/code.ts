@@ -3,7 +3,7 @@ import { defineTheme } from '../../utils/theme'
 
 export default defineTheme({
   slots: {
-    root: 'px-1.5 py-0.5 text-sm font-mono font-medium rounded-md inline-block border border-accent-default bg-accent-tint text-accent'
+    root: 'px-1 py-px text-sm font-mono font-medium rounded-sm inline-block border border-transparent bg-accent-soft text-accent'
   },
   variants: {
     color: colorVariant({ root: '' })

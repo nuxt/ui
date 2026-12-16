@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { CollapsibleOptions, CollapsibleOpenChangeReason } from '@ui-sdk/vue/collapsible'
-import type { TocLink } from '@nuxt/content'
+import type { TocLink } from '../../types/content'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../../theme/content/page-toc'
 import type { IconProps } from '../Icon.vue'

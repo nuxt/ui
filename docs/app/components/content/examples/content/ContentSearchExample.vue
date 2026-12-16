@@ -17,7 +17,7 @@ const query = ref('')
     <LazyUContentSearch
       v-model:query="query"
       open
-      :autofocus="false"
+      :filter="{ autofocus: false }"
       :files="files"
       :navigation="navigation"
     />

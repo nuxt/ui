@@ -37,7 +37,7 @@ Use the Page component in a layout with the `start` slot to display a navigation
 
 ```vue [layouts/docs.vue] {10-14}
 <script setup lang="ts">
-import type { ContentNavigationItem } from '@nuxt/content'
+import type { ContentNavigationItem } from '@nuxt/ui'
 import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')

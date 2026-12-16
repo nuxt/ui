@@ -39,4 +39,21 @@ describe('Callout', () => {
     expect(wrapper.classes()).toContain(`[&>[data-slot=${icon}]+p]:inline`)
     expect(wrapper.classes()).toContain(`[&>[data-slot=${icon}]+[data-slot=${externalIcon}]+p]:inline`)
   })
+
+  it('keeps a neutral surface and colors the icon', async () => {
+    const wrapper = await mountSuspended(Callout, {
+      props: { color: 'warning', icon: 'i-lucide-triangle-alert' }
+    })
+    expect(wrapper.classes()).toContain('[--ui-accent:var(--ui-neutral)]')
+    expect(wrapper.classes()).not.toContain('[--ui-accent:var(--ui-warning)]')
+    expect(wrapper.find('[data-slot="prose-callout-icon"]').classes()).toContain('[--ui-accent:var(--ui-warning)]')
+  })
+
+  it('takes a color scope on `root` over the neutral one', async () => {
+    const wrapper = await mountSuspended(Callout, {
+      props: { color: 'warning', ui: { root: '[--ui-accent:var(--ui-warning)]' } }
+    })
+    expect(wrapper.classes()).toContain('[--ui-accent:var(--ui-warning)]')
+    expect(wrapper.classes()).not.toContain('[--ui-accent:var(--ui-neutral)]')
+  })
 })
