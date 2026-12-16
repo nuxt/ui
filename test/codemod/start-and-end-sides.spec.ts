@@ -594,10 +594,14 @@ const options = { ui: { header: { left: 'font-bold' } } }
   <component :is="drawer" direction="right" />
   <component :is="panel" :side="dir" />
   <component :is="chip" position="top" />
+  <component :is="drawer" direction="top" />
+  <component :is="panel" :side="\`\${dir}\`" />
+  <component :is="chip" :position="\`top\`" />
 </template>
 `)
     expect(code).toContain(`direction="right"`)
-    expect(reports.map(report => report.line)).toEqual([2, 3])
+    expect(reports.map(report => report.line)).toEqual([2, 3, 5, 6])
+    expect(reports[0]!.message).toContain('`direction` is now `side`')
   })
 
   it('maps side variants in slot function calls', () => {
@@ -614,6 +618,9 @@ const options = { ui: { header: { left: 'font-bold' } } }
     <template #content="{ 'ui': quoted }">
       <span :class="quoted.toggle({ toggleSide: 'left' })" />
     </template>
+    <template #left="{ ui: defaulted } = {}">
+      <span :class="defaulted.toggle({ toggleSide: 'left' })" />
+    </template>
   </UHeader>
   <span :class="ui.toggle({ toggleSide: 'right' })" />
 </template>
@@ -622,6 +629,7 @@ const options = { ui: { header: { left: 'font-bold' } } }
     expect(code).toContain(`classes.toggle({ toggleSide: 'right' })`)
     expect(code).toContain(`classes.toggle({ toggleSide: 'start' })`)
     expect(code).toContain(`quoted.toggle({ toggleSide: 'start' })`)
+    expect(code).toContain(`defaulted.toggle({ toggleSide: 'start' })`)
     expect(code).toContain(`<span :class="ui.toggle({ toggleSide: 'right' })" />`)
     expect(run(`const ui = { side: (options: { side: string }) => options.side === 'left' }
 const left = ui.side({ side: 'left' })

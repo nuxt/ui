@@ -119,6 +119,23 @@ const tone = \`bg-\${color}\`
     expect(code).toContain(`class="bg-neutral [--ui-border-inverted:white]"`)
     expect(code).toContain(`var(--ui-neutral)`)
     expect(reports.map(report => report.message.split('.')[0])).toEqual(['`--ui-border-inverted` is removed'])
+
+    const bound = run(`<template>
+  <UFooter :class="['bg-inverted [--ui-border-inverted:white]']" :style="{ '--ui-bg-muted': 'red', color: 'var(--ui-bg-muted)' }" />
+</template>
+
+<script setup lang="ts">
+const footer = 'dark:[--ui-text-toned:white]'
+document.body.style.setProperty('--ui-border-muted', 'red')
+const read = getComputedStyle(document.body).getPropertyValue('--ui-border-muted')
+</script>
+`)
+    expect(bound.code).toContain(`'bg-neutral [--ui-border-inverted:white]'`)
+    expect(bound.code).toContain(`{ '--ui-bg-muted': 'red', color: 'var(--ui-bg-tint)' }`)
+    expect(bound.code).toContain(`'dark:[--ui-text-toned:white]'`)
+    expect(bound.code).toContain(`setProperty('--ui-border-muted', 'red')`)
+    expect(bound.code).toContain(`getPropertyValue('--ui-border-default')`)
+    expect(bound.reports.map(report => report.message.split(' ')[0])).toEqual(['`--ui-border-inverted`', '`--ui-bg-muted`', '`--ui-text-toned`', '`--ui-border-muted`'])
   })
 
   it('renames `--font-heading` and `--ui-container`', () => {

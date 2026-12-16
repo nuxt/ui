@@ -88,10 +88,12 @@ function migrateClasses(ctx: Context) {
     for (const { name, start } of variables(text, VARIABLE)) {
       const to = VARIABLES[name]
       if (!to) continue
-      // A declaration, not a `var()` read: in stylesheets, `style` attributes and arbitrary properties like `[--ui-bg:white]`
-      const declares = text.kind === 'css' || text.kind === 'attribute' || (text.kind === 'class' && text.value[start - text.start - 1] === '[')
+      // A declaration, not a `var()` read: in stylesheets, `style` attributes, arbitrary properties like `[--ui-bg:white]`
+      // in classes and strings, and `:style` keys like `{ '--ui-bg': 'white' }`
+      const declares = text.kind === 'css' || text.kind === 'attribute' || ((text.kind === 'class' || text.kind === 'string') && text.value[start - text.start - 1] === '[')
       const declaration = declares ? text.value.slice(start - text.start + name.length).match(/^\s*:([^;}\]]*)/) : undefined
-      if (declaration && MERGED.has(name)) {
+      const key = text.sets && text.value === name
+      if ((declaration || key) && MERGED.has(name)) {
         // Two v4 tokens share the v5 one: moving the override would also change the other
         report(ctx, SECTION, start, `\`${name}\` is removed. Its v5 variable \`${to}\` also sets ${SHARED[name]}: move this override to \`${to}\` only if both should change.`)
         continue

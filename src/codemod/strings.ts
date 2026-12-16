@@ -13,6 +13,8 @@ export interface Text {
   kind: 'class' | 'string' | 'attribute' | 'css'
   value: string
   start: number
+  /** A string that names the property it sets: an object key like `{ '--ui-bg': 'white' }` or `setProperty('--ui-bg', …)`. */
+  sets?: boolean
 }
 
 const CLASS_ATTRIBUTE = /^(?:class|[\w-]+-class|\w+Class)$/
@@ -25,7 +27,9 @@ export function texts(ctx: Context): Text[] {
       // `import x from '...'` and `import('...')` name modules
       if (parent?.source === child || (parent?.type === 'CallExpression' && (parent.callee.type === 'Import' || parent.callee.name === 'require'))) return
       if (child.type === 'StringLiteral') {
-        out.push({ kind: 'string', value: ctx.code.slice(child.start + 1, child.end - 1), start: child.start + 1 })
+        const sets = (parent?.type === 'ObjectProperty' && parent.key === child)
+          || (parent?.type === 'CallExpression' && parent.arguments[0] === child && parent.callee.property?.name === 'setProperty')
+        out.push({ kind: 'string', value: ctx.code.slice(child.start + 1, child.end - 1), start: child.start + 1, ...(sets && { sets }) })
       } else if (child.type === 'TemplateElement' && ctx.code.slice(child.start, child.end) === child.value.raw) {
         out.push({ kind: 'string', value: child.value.raw, start: child.start })
       }

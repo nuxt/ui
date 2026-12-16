@@ -434,12 +434,23 @@ function reportDynamic(ctx: Context, element: ElementNode) {
   for (const prop of element.props) {
     const name = propName(prop)
     if (!name || !['side', 'direction', 'position', 'toggleSide'].includes(name)) continue
-    // A static value or a quoted literal without a side is fine, an expression may hold one
-    const value = prop.type === 6 ? prop.value?.content ?? '' : prop.exp?.type === 4 ? prop.exp.content.trim() : ''
-    const literal = prop.type === 6 || /^(['"`])[^'"`]*\1$/.test(value)
-    if (literal && !/left|right/.test(value)) continue
-    report(ctx, SECTION, prop.loc.start.offset, `If this renders a Nuxt UI Drawer, Slideover, Chip, Toaster or Sidebar, sides are now \`start\` and \`end\`${name === 'direction' ? ' and Drawer\'s `direction` is `side`' : ''}.`)
+    // Drawer's `direction` is renamed whatever its value
+    if (name === 'direction') {
+      report(ctx, SECTION, prop.loc.start.offset, 'If this renders a Nuxt UI Drawer, `direction` is now `side`, with `start` and `end` for `left` and `right`.')
+      continue
+    }
+    // A static value or a constant string without a side is fine, an expression may hold one
+    const expression = prop.type === 7 ? expressionOf(prop) : undefined
+    const constant = prop.type === 6 ? prop.value?.content ?? '' : constantString(expression)
+    if (constant !== undefined && !/left|right/.test(constant)) continue
+    report(ctx, SECTION, prop.loc.start.offset, 'If this renders a Nuxt UI Slideover, Chip, Toaster or Sidebar, sides are now `start` and `end`.')
   }
+}
+
+/** The value of a string literal or a template literal without `${}`, `undefined` for anything else. */
+function constantString(node: Node | undefined): string | undefined {
+  if (node?.type === 'StringLiteral') return node.value
+  if (node?.type === 'TemplateLiteral' && !node.expressions.length) return node.quasis.map((quasi: Node) => quasi.value.cooked).join('')
 }
 
 /** The name a slot's `ui` prop is bound to: `ui` in `#toggle="{ ui }"` or `{ 'ui': ui }`, `classes` in `#toggle="{ ui: classes }"`. */
@@ -447,7 +458,9 @@ function slotUiName(prop: Node): string | undefined {
   const source = prop.exp?.content
   if (prop.type !== 7 || prop.name !== 'slot' || typeof source !== 'string' || !source.trim()) return
   const fn = parseExpression(`(${source}) => 0`, 0)
-  const pattern = fn?.type === 'ArrowFunctionExpression' ? fn.params[0] : undefined
+  // `#toggle="{ ui } = {}"` defaults the whole parameter
+  const param = fn?.type === 'ArrowFunctionExpression' ? fn.params[0] : undefined
+  const pattern = param?.type === 'AssignmentPattern' ? param.left : param
   if (pattern?.type !== 'ObjectPattern') return
   for (const property of pattern.properties) {
     if (property.type !== 'ObjectProperty' || property.computed) continue
