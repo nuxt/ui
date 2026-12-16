@@ -54,6 +54,10 @@
       "types": "./dist/runtime/composables/*.d.ts",
       "import": "./dist/runtime/composables/*.js"
     },
+    "./agent": {
+      "types": "./dist/runtime/composables/agent.d.ts",
+      "import": "./dist/runtime/composables/agent.js"
+    },
     "./accordion": {
       "types": "./dist/runtime/parts/accordion.d.ts",
       "import": "./dist/runtime/parts/accordion.js"
@@ -329,6 +333,9 @@
       ],
       "composables/*": [
         "./dist/runtime/composables/*.d.ts"
+      ],
+      "agent": [
+        "./dist/runtime/composables/agent.d.ts"
       ],
       "accordion": [
         "./dist/runtime/parts/accordion.d.ts"

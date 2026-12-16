@@ -1,3 +1,4 @@
+export * from './agent'
 export * from './controllers'
 export * from './useAsyncOptions'
 // Lifts an overlay of another package, like a chat widget, above an open modal and keeps it usable

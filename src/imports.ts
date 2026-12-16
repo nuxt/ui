@@ -1,6 +1,7 @@
 // Keep in sync with the actual named exports from each composable file.
 // Used by both the Nuxt module (`addImports`) and Vite plugin (`unplugin-auto-import`).
 export const publicComposables: Record<string, string[]> = {
+  agent: ['agentTools', 'createAgent', 'createHistory', 'describeEntry', 'elementOf', 'observe', 'registerTools', 'stageChanges', 'withSource'],
   controllers: [
     'createAccordionController',
     'createAlertDialogController',

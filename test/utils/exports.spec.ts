@@ -34,6 +34,7 @@ import * as drawerParts from '../../src/runtime/parts/drawer'
 import * as fileInputParts from '../../src/runtime/parts/file-input'
 import * as triggerMenuParts from '../../src/runtime/parts/trigger-menu'
 import * as composables from '../../src/runtime/composables'
+import * as agent from '../../src/runtime/composables/agent'
 import type { PopoverController as ComposablesPopoverController, TimelineController as ComposablesTimelineController } from '../../src/runtime/composables/controllers'
 
 describe('type exports', () => {
@@ -81,5 +82,21 @@ describe('helper exports', () => {
 
   it('re-exports `bindPersistentLayer` from `@nuxt/ui/composables`', () => {
     expect(composables.bindPersistentLayer).toBeTypeOf('function')
+  })
+
+  it('re-exports the agent bridge from `@nuxt/ui/agent` and `@nuxt/ui/composables`', () => {
+    expect(agent.createAgent).toBeTypeOf('function')
+    expect(agent.registerTools).toBeTypeOf('function')
+    expect(agent.agentTools.map(tool => tool.name)).toEqual(['act', 'query', 'snapshot'])
+    expect(composables.createAgent).toBe(agent.createAgent)
+    expect(composables.registerTools).toBe(agent.registerTools)
+    expect(composables.agentTools).toBe(agent.agentTools)
+  })
+
+  it('re-exports the observe and history helpers from `@nuxt/ui/agent`', () => {
+    for (const name of ['observe', 'elementOf', 'withSource', 'createHistory', 'describeEntry', 'stageChanges'] as const) {
+      expect(agent[name], name).toBeTypeOf('function')
+      expect(composables[name], name).toBe(agent[name])
+    }
   })
 })

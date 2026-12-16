@@ -27,7 +27,8 @@ describe('auto-imports', () => {
     const module = await import(`../../src/runtime/composables/${file}.ts`)
 
     for (const name of names) {
-      expect(module[name], name).toBeTypeOf('function')
+      // `agentTools` is the list of tool definitions, every other name a function
+      expect(module[name], name).toBeTypeOf(name === 'agentTools' ? 'object' : 'function')
     }
   })
 
