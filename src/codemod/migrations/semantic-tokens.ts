@@ -41,6 +41,15 @@ const VARIABLE = /--ui-(?:text|bg|border)(?:-[a-z]+)?(?![\w-])/g
 /** Removed tokens that fold into another one: an override of both now sets the same variable twice. */
 const MERGED = new Set(['--ui-text-toned', '--ui-bg-muted', '--ui-bg-inverted', '--ui-border-muted', '--ui-border-inverted'])
 
+/** What else the v5 variable of a merged token sets. */
+const SHARED: Record<string, string> = {
+  '--ui-text-toned': 'the default text',
+  '--ui-bg-muted': 'the v4 `bg-elevated/50` surfaces',
+  '--ui-bg-inverted': 'neutral borders, rings and fills like the Input focus ring',
+  '--ui-border-muted': 'the default borders',
+  '--ui-border-inverted': '`bg-neutral` surfaces (v4 `bg-inverted`) and neutral fills'
+}
+
 /** Tokens that are translucent in v5: an override with a plain color makes them opaque. */
 const TRANSLUCENT = new Set(['--ui-bg-elevated', '--ui-bg-accented', '--ui-border', '--ui-border-accented'])
 
@@ -79,16 +88,18 @@ function migrateClasses(ctx: Context) {
     for (const { name, start } of variables(text, VARIABLE)) {
       const to = VARIABLES[name]
       if (!to) continue
+      // A declaration, not a `var()` read: in stylesheets, `style` attributes and arbitrary properties like `[--ui-bg:white]`
+      const declares = text.kind === 'css' || text.kind === 'attribute' || (text.kind === 'class' && text.value[start - text.start - 1] === '[')
+      const declaration = declares ? text.value.slice(start - text.start + name.length).match(/^\s*:([^;}\]]*)/) : undefined
+      if (declaration && MERGED.has(name)) {
+        // Two v4 tokens share the v5 one: moving the override would also change the other
+        report(ctx, SECTION, start, `\`${name}\` is removed. Its v5 variable \`${to}\` also sets ${SHARED[name]}: move this override to \`${to}\` only if both should change.`)
+        continue
+      }
       ctx.s.overwrite(start, start + name.length, to)
       record(ctx, SECTION)
-      // Stylesheets and `style` attributes declare, other strings read
-      if (text.kind !== 'css' && text.kind !== 'attribute') continue
-      // A declaration, not a `var()` read
-      const declaration = text.value.slice(start - text.start + name.length).match(/^\s*:([^;}]*)/)
       if (!declaration) continue
-      if (MERGED.has(name)) {
-        report(ctx, SECTION, start, `\`${name}\` is removed, its override now sets \`${to}\`. Check that the rule doesn't set it twice.`)
-      } else if (TRANSLUCENT.has(name) && !/transparent|color-mix|\/\s*[\d.]+%?\s*\)/.test(declaration[1]!)) {
+      if (TRANSLUCENT.has(name) && !/transparent|color-mix|\/\s*[\d.]+%?\s*\)/.test(declaration[1]!)) {
         report(ctx, SECTION, start, `\`${to}\` is translucent in v5, a plain color makes it opaque. Mix it with \`transparent\` to keep it translucent.`)
       }
     }

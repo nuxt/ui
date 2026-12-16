@@ -297,8 +297,8 @@ export function finishObjects(ctx: Context) {
 
     if (!left.length) {
       if (!appended.length) {
-        // `{ a }` emptied inline reads `{}`, a multiline object keeps its lines
-        if (!multiline && all.length) s.overwrite(object.start, object.end, '{}')
+        // An emptied object reads `{}`, a multiline one keeps its lines when they hold comments
+        if (all.length && (!multiline || !between(code, object, all).trim())) s.overwrite(object.start, object.end, '{}')
         continue
       }
       const indent = indentAt(code, object.start)
@@ -324,6 +324,17 @@ export function finishObjects(ctx: Context) {
     }
   }
   ctx.objects.clear()
+}
+
+/** The text of an object outside its properties and the commas between them: comments, if any. */
+function between(code: string, object: Node, properties: Node[]): string {
+  let text = ''
+  let index = object.start + 1
+  for (const property of properties) {
+    text += code.slice(index, property.start)
+    index = property.end
+  }
+  return (text + code.slice(index, object.end - 1)).replace(/,/g, '')
 }
 
 /** A key as written in an object literal. */

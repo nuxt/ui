@@ -428,6 +428,20 @@ function resizableSource(bindings: { start: number, end: number, source: Resizab
   return best?.source
 }
 
+/** Side props on `<component :is>`, which may render a Nuxt UI component the codemod can't name: `<component :is="drawer" direction="right">`. */
+function reportDynamic(ctx: Context, element: ElementNode) {
+  if (element.tag !== 'component') return
+  for (const prop of element.props) {
+    const name = propName(prop)
+    if (!name || !['side', 'direction', 'position', 'toggleSide'].includes(name)) continue
+    // A static value or a quoted literal without a side is fine, an expression may hold one
+    const value = prop.type === 6 ? prop.value?.content ?? '' : prop.exp?.type === 4 ? prop.exp.content.trim() : ''
+    const literal = prop.type === 6 || /^(['"`])[^'"`]*\1$/.test(value)
+    if (literal && !/left|right/.test(value)) continue
+    report(ctx, SECTION, prop.loc.start.offset, `If this renders a Nuxt UI Drawer, Slideover, Chip, Toaster or Sidebar, sides are now \`start\` and \`end\`${name === 'direction' ? ' and Drawer\'s `direction` is `side`' : ''}.`)
+  }
+}
+
 /** The name a slot's `ui` prop is bound to: `ui` in `#toggle="{ ui }"` or `{ 'ui': ui }`, `classes` in `#toggle="{ ui: classes }"`. */
 function slotUiName(prop: Node): string | undefined {
   const source = prop.exp?.content
@@ -556,6 +570,7 @@ export default {
     }
     if (ctx.template) {
       walkElements(ctx.template, element => migrateSlotCalls(ctx, element))
+      walkElements(ctx.template, element => reportDynamic(ctx, element))
     }
     // A `ui` object in a script can feed `<UTheme v-bind>`, which takes slots directly
     let usesTheme = false

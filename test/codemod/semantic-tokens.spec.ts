@@ -90,7 +90,7 @@ const tone = \`bg-\${color}\`
   --ui-text-muted: var(--ui-color-neutral-500);
   --ui-border-strong: var(--ui-color-neutral-300);
   --ui-bg-soft: color-mix(in oklab, var(--ui-color-neutral-400) 12%, transparent);
-  --ui-border-default: var(--ui-color-neutral-200);
+  --ui-border-muted: var(--ui-color-neutral-200);
 }
 
 .card {
@@ -109,6 +109,16 @@ const tone = \`bg-\${color}\`
       [10, '`--ui-border-muted`'],
       [18, 'The']
     ])
+  })
+
+  it('reports overrides of merged tokens without moving them', () => {
+    const { code, reports } = run(`<template>
+  <UFooter class="bg-inverted [--ui-border-inverted:white]" :style="{ color: 'var(--ui-bg-inverted)' }" />
+</template>
+`)
+    expect(code).toContain(`class="bg-neutral [--ui-border-inverted:white]"`)
+    expect(code).toContain(`var(--ui-neutral)`)
+    expect(reports.map(report => report.message.split('.')[0])).toEqual(['`--ui-border-inverted` is removed'])
   })
 
   it('renames `--font-heading` and `--ui-container`', () => {

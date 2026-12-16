@@ -21,7 +21,7 @@ function run(ctx: Context) {
     if (ui) owners.push({ options, ui, vite })
   }
 
-  for (const { options, ui, vite } of owners) {
+  for (const { options, ui } of owners) {
     const colors = propertyNode(ui.object, 'colors')
     if (!colors || ctx.removed.has(colors)) continue
     const entries = properties(colors.value)
@@ -37,8 +37,8 @@ function run(ctx: Context) {
     }
     for (const carry of carried) carryOut(ctx, carry)
     removeProperty(ctx, ui.object, colors)
-    // The Vite plugin has no `ui` option left, `app.config.ts` keeps its `ui`
-    if (vite && !remaining(ctx, ui.object).length) removeProperty(ctx, options, ui.property)
+    // A `ui` left empty goes, in the Vite plugin options and in `app.config.ts`
+    if (!remaining(ctx, ui.object).length) removeProperty(ctx, options, ui.property)
     record(ctx, SECTION)
   }
 

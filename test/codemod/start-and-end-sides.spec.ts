@@ -589,6 +589,17 @@ const options = { ui: { header: { left: 'font-bold' } } }
     expect(code).toContain(`{ ui: { header: { start: 'font-bold' } } }`)
   })
 
+  it('reports side props on dynamic components', () => {
+    const { code, reports } = run(`<template>
+  <component :is="drawer" direction="right" />
+  <component :is="panel" :side="dir" />
+  <component :is="chip" position="top" />
+</template>
+`)
+    expect(code).toContain(`direction="right"`)
+    expect(reports.map(report => report.line)).toEqual([2, 3])
+  })
+
   it('maps side variants in slot function calls', () => {
     const { code, reports } = run(`<template>
   <UHeader>

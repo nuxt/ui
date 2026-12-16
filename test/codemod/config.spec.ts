@@ -49,6 +49,24 @@ describe('config', () => {
     expect(reports.map(report => report.section)).toEqual(['themeprefix-option', 'themetransitions-option', 'themecolors-option', 'experimentalcomponentdetection-option'])
   })
 
+  it('removes the `ui` key `ui.colors` leaves empty', () => {
+    const result = files({
+      'app/app.config.ts': `export default defineAppConfig({
+  ui: {
+    colors: {
+      primary: 'green'
+    }
+  }
+})
+`,
+      'app/assets/css/main.css': `@import "tailwindcss";
+@import "@nuxt/ui";
+`
+    })
+    expect(result['app/app.config.ts']!.code).toBe(`export default defineAppConfig({})
+`)
+  })
+
   it('moves `ui.colors` to the stylesheet that imports `@nuxt/ui`', () => {
     const result = files({
       'nuxt.config.ts': `export default defineNuxtConfig({
@@ -92,8 +110,7 @@ updateAppConfig({ ui: { colors: { primary: 'blue' } } })
     })
 
     expect(result['nuxt.config.ts']!.code).toBe(`export default defineNuxtConfig({
-  ui: {
-  }
+  ui: {}
 })
 `)
     expect(result['app/app.config.ts']!.code).toBe(`export default defineAppConfig({
