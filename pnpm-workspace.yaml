@@ -1,6 +1,5 @@
 packages:
   - ./
-  - cli
   - docs
   - playgrounds/nuxt
   - playgrounds/vue

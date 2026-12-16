@@ -17,7 +17,7 @@ const searchTerm = ref('')
     <LazyUContentSearch
       v-model:search-term="searchTerm"
       open
-      :autofocus="false"
+      :filter="{ autofocus: false }"
       :files="files"
       :navigation="navigation"
       :fuse="{ resultLimit: 42 }"

@@ -390,9 +390,6 @@ catalogs:
     capture-website:
       specifier: ^5.1.0
       version: 5.1.0
-    citty:
-      specifier: ^0.2.2
-      version: 0.2.2
     cn:
       specifier: ^0.4.0
       version: 0.4.0
@@ -822,21 +819,6 @@ importers:
       vue-tsc:
         specifier: 'catalog:'
         version: 3.3.11(typescript@6.0.3)
-
-  cli:
-    dependencies:
-      citty:
-        specifier: 'catalog:'
-        version: 0.2.2
-      consola:
-        specifier: 'catalog:'
-        version: 3.4.2
-      pathe:
-        specifier: 'catalog:'
-        version: 2.0.3
-      scule:
-        specifier: 'catalog:'
-        version: 1.3.0
 
   docs:
     dependencies:
