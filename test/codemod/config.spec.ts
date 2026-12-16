@@ -444,6 +444,10 @@ export default defineNuxtConfig({
     // An explicit `U` agrees with the default, a commented-out registration doesn't count
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/ui'] })\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'U' })] })\n` }])).toBe('U')
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `// modules: ['@nuxt/ui']\nexport default defineNuxtConfig({})\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }])).toBe('V')
+    // Modules held in a variable may register it on the default
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const modules = ['@nuxt/ui']\nexport default defineNuxtConfig({ modules })\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }])).toBeNull()
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/content', ...shared] })\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }])).toBeNull()
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/content'] })\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }])).toBe('V')
     // A computed key after it can set another one
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const key = 'prefix'\nexport default defineNuxtConfig({ ui: { prefix: 'N', [key]: 'Q' } })\n` }])).toBeNull()
     // A local layer whose config isn't read may set it; a package sets its own

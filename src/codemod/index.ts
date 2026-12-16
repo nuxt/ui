@@ -260,10 +260,13 @@ const NUXT_CONFIG = /(?:^|\/)nuxt\.config\.[cm]?[jt]s$/
 const DEFAULT = Symbol('default')
 type Prefix = string | null | undefined | typeof DEFAULT
 
-/** The config registers the module, so it runs on the default when it sets no prefix. */
+/**
+ * The config registers the module, so it runs on the default when it sets no prefix. A registration
+ * held in a variable may be there too: it counts, so a root config that sets another prefix stops the run.
+ */
 function registers({ filename, code }: { filename: string, code: string }): boolean {
   try {
-    return registersModule(createContext(code, filename, 'U'))
+    return registersModule(createContext(code, filename, 'U')) !== false
   } catch {
     return false
   }
