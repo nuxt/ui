@@ -85,6 +85,12 @@ function getMatchedComponent(match: RegExpMatchArray): string | undefined {
  */
 const PARTS_IMPORT_PATTERN = /from\s+['"](\.\.\/parts\/[a-z][a-z0-9-]*)['"]/g
 
+/**
+ * A theme a component styles itself with, like the `checkbox` theme CheckboxGroup gives its items
+ * without rendering a Checkbox: its classes have to reach the CSS like a component's.
+ */
+const OWN_THEME_IMPORT_PATTERN = /from\s+['"](?:\.\.\/)+theme\/(?:content\/)?((?:prose\/)?[a-z][a-z0-9-]*)(?:\.[mc]?[jt]s)?['"]/g
+
 async function withParts(componentFile: string, content: string): Promise<string> {
   let source = content
   for (const match of content.matchAll(PARTS_IMPORT_PATTERN)) {
@@ -123,6 +129,10 @@ async function buildComponentDependencyGraph(componentDir: string): Promise<Map<
   // The pattern also matches ordinary identifiers (`URL` -> `RL`), so an edge
   // only counts when it points at a real component file.
   const componentNames = new Set(componentFiles.map(nameOf))
+  const byThemeFile = new Map([
+    ...componentFiles.map(file => [kebabCase(nameOf(file)), nameOf(file)] as const),
+    ...proseFiles.map(file => [`prose/${kebabCase(nameOf(file))}`, `Prose${nameOf(file)}`] as const)
+  ])
 
   for (const componentFile of [...componentFiles, ...proseFiles]) {
     try {
@@ -134,6 +144,13 @@ async function buildComponentDependencyGraph(componentDir: string): Promise<Map<
       for (const match of matches) {
         const depName = getMatchedComponent(match)
         if (depName && depName !== componentName && componentNames.has(depName)) {
+          dependencies.add(depName)
+        }
+      }
+
+      for (const match of content.matchAll(OWN_THEME_IMPORT_PATTERN)) {
+        const depName = byThemeFile.get(match[1]!)
+        if (depName && depName !== componentName) {
           dependencies.add(depName)
         }
       }

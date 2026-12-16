@@ -51,6 +51,14 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     expect(detected!.size).toBeLessThan(10)
   })
 
+  it('resolves the themes a component styles itself with', async () => {
+    // CheckboxGroup styles its items with the `checkbox` theme and renders no Checkbox
+    const detected = await detectUsedComponents([fixtureUsing('<UCheckboxGroup :items="[]" />')], 'U', componentDir)
+
+    expect(detected).toContain('CheckboxGroup')
+    expect(detected).toContain('Checkbox')
+  })
+
   it('resolves the lazy loaded overlays of menu components', async () => {
     for (const component of ['Header', 'DashboardSidebar', 'Sidebar']) {
       const detected = await detectUsedComponents([fixtureUsing(`<U${component} />`)], 'U', componentDir)
