@@ -594,15 +594,24 @@ const options = { ui: { header: { left: 'font-bold' } } }
   <UHeader>
     <template #toggle="{ open, toggle, ui }">
       <UButton :class="ui.toggle({ toggleSide: 'right' })" :aria-expanded="open" @click="toggle" />
-      <span :class="ui.other({ side: dir })" />
+      <span :class="ui.toggle({ toggleSide: dir })" />
       <span :class="classes.toggle({ toggleSide: 'right' })" />
     </template>
+    <template #body="{ ui: classes }">
+      <span :class="classes.toggle({ toggleSide: 'left' })" />
+    </template>
   </UHeader>
+  <span :class="ui.toggle({ toggleSide: 'right' })" />
 </template>
 `)
     expect(code).toContain(`ui.toggle({ toggleSide: 'end' })`)
     expect(code).toContain(`classes.toggle({ toggleSide: 'right' })`)
-    expect(reports.map(report => report.message)).toEqual(['`side` in `ui.other()`: values that name a side are now `start`, `end`. Check what this expression evaluates to.'])
+    expect(code).toContain(`classes.toggle({ toggleSide: 'start' })`)
+    expect(code).toContain(`<span :class="ui.toggle({ toggleSide: 'right' })" />`)
+    expect(run(`const ui = { side: (options: { side: string }) => options.side === 'left' }
+const left = ui.side({ side: 'left' })
+`, 'a.ts').code).toContain(`ui.side({ side: 'left' })`)
+    expect(reports.map(report => report.message)).toEqual(['`toggleSide` in `ui.toggle()`: values that name a side are now `start`, `end`. Check what this expression evaluates to.'])
   })
 
   it('refuses non-HTML templates', () => {

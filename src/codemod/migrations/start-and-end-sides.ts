@@ -1,6 +1,6 @@
 import { camelCase, pascalCase } from 'scule'
-import type { Context, ElementNode, Node, ValueMap } from '../ast'
-import { attributeValue, componentName, configObjects, expressionOf, expressions, isObject, mapValue, nameRange, opaqueMembers, properties, property, propName, record, renameKeys, report, stringsIn, walk, walkElements } from '../ast'
+import type { Context, ElementNode, Node, TemplateChildNode, ValueMap } from '../ast'
+import { attributeValue, componentName, configObjects, expressionOf, isObject, mapValue, nameRange, opaqueMembers, parseExpression, properties, property, propName, record, renameKeys, report, stringsIn, walk, walkElements } from '../ast'
 import type { Migration } from '..'
 
 const SECTION = 'start-and-end-sides'
@@ -428,20 +428,54 @@ function resizableSource(bindings: { start: number, end: number, source: Resizab
   return best?.source
 }
 
-/** The side variants a slot function takes, by name: `toggleSide`, `side`, `position`. */
-const SLOT_VARIANTS: Record<string, ValueMap> = Object.assign({}, ...Object.values(PROPS))
+/** The name a slot's `ui` prop is bound to: `ui` in `#toggle="{ ui }"`, `classes` in `#toggle="{ ui: classes }"`. */
+function slotUiName(prop: Node): string | undefined {
+  const source = prop.exp?.content
+  if (prop.type !== 7 || prop.name !== 'slot' || typeof source !== 'string') return
+  const match = /[{,]\s*ui\s*(?::\s*([A-Z_$][\w$]*)\s*)?(?=[,}=])/i.exec(source)
+  return match ? match[1] ?? 'ui' : undefined
+}
 
-/** `ui.toggle({ toggleSide: 'right' })` in a slot that exposes the component's slot functions. */
-function migrateSlotCalls(ctx: Context, expression: Node) {
-  walk(expression, (node) => {
-    if (node.type !== 'CallExpression' || node.callee.type !== 'MemberExpression' || node.callee.object.type !== 'Identifier' || node.callee.object.name !== 'ui') return
-    const [options] = node.arguments
-    if (!isObject(options)) return
-    for (const [key, entry] of properties(options)) {
-      const map = SLOT_VARIANTS[key]
-      if (map) mapLiteral(ctx, entry.value, map, `\`${key}\` in \`ui.${node.callee.property?.name}()\``)
+/** The expressions under a template node. */
+function expressionsIn(node: TemplateChildNode, out: Node[] = []): Node[] {
+  if (node.type === 1) {
+    for (const prop of node.props) {
+      const expression = prop.type === 7 && prop.name !== 'slot' ? expressionOf(prop) : undefined
+      if (expression) out.push(expression)
     }
-  })
+  } else if (node.type === 5 && node.content.type === 4 && node.content.loc.source === node.content.content) {
+    const expression = parseExpression(node.content.content, node.content.loc.start.offset)
+    if (expression) out.push(expression)
+  }
+  if ('children' in node && Array.isArray(node.children)) {
+    for (const child of node.children as TemplateChildNode[]) expressionsIn(child, out)
+  }
+  return out
+}
+
+/** `ui.toggle({ toggleSide: 'right' })` in the slot of a component whose `ui` it binds: `<UHeader><template #toggle="{ ui }">`. */
+function migrateSlotCalls(ctx: Context, element: ElementNode) {
+  const component = componentName(element.tag, ctx.prefix)
+  if (!component || !PROPS[component]) return
+  const variants = PROPS[component]!
+  const slots = [element, ...element.children.filter((child): child is ElementNode => child.type === 1 && child.tag === 'template')]
+  for (const slot of slots) {
+    for (const prop of slot.props) {
+      const name = slotUiName(prop)
+      if (!name) continue
+      for (const expression of slot.children.flatMap(child => expressionsIn(child))) {
+        walk(expression, (node) => {
+          if (node.type !== 'CallExpression' || node.callee.type !== 'MemberExpression' || node.callee.object.type !== 'Identifier' || node.callee.object.name !== name) return
+          const [options] = node.arguments
+          if (!isObject(options)) return
+          for (const [key, entry] of properties(options)) {
+            const map = variants[key]
+            if (map) mapLiteral(ctx, entry.value, map, `\`${key}\` in \`${name}.${node.callee.property?.name}()\``)
+          }
+        })
+      }
+    }
+  }
 }
 
 /** `h(USlideover, { side })`, `overlay.create(USlideover, { props: { side } })`, `useResizable(id, { side })` and JSX. */
@@ -512,8 +546,8 @@ export default {
     for (const script of ctx.scripts) {
       migrateScript(ctx, script)
     }
-    for (const expression of expressions(ctx)) {
-      migrateSlotCalls(ctx, expression)
+    if (ctx.template) {
+      walkElements(ctx.template, element => migrateSlotCalls(ctx, element))
     }
     // A `ui` object in a script can feed `<UTheme v-bind>`, which takes slots directly
     let usesTheme = false

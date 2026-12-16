@@ -39,6 +39,31 @@ function moveBase(ctx: Context, config: Node, slot: string) {
   record(ctx, SECTION)
 }
 
+/** A `const` of the file that holds a class string: `const ring = '...'`, used as `class: ring`. */
+function constClass(ctx: Context, node: Node): boolean | undefined {
+  if (node?.type !== 'Identifier') return
+  for (const script of ctx.scripts) {
+    for (const statement of script.body ?? []) {
+      const declaration = statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement
+      if (declaration?.type !== 'VariableDeclaration') continue
+      for (const declarator of declaration.declarations) {
+        if (declarator.id?.type === 'Identifier' && declarator.id.name === node.name) return declaration.kind === 'const' && isClass(declarator.init) && declarator.init.type !== 'ArrayExpression'
+      }
+    }
+  }
+  return false
+}
+
+/** A class to wrap: a literal, or a `const` holding one. A name it can't read is reported. */
+function wrappable(ctx: Context, node: Node, slot: string): boolean {
+  if (isClass(node)) return true
+  if (!node || node.type === 'ObjectExpression' || node.type === 'NullLiteral') return false
+  if (constClass(ctx, node)) return true
+  const source = ctx.code.slice(node.start, node.end)
+  report(ctx, SECTION, node.start, `If \`${source}\` holds a class string, it now names its slot: \`{ ${slot}: ${source} }\``)
+  return false
+}
+
 /** `'...'` becomes `{ <slot>: '...' }`, around the value, which earlier migrations may have edited. */
 function wrap(ctx: Context, value: Node, slot: string) {
   ctx.s.prependRight(value.start, `{ ${slot}: `)
@@ -49,7 +74,7 @@ function wrap(ctx: Context, value: Node, slot: string) {
 function nameSlots(ctx: Context, config: Node, slot: string, notice?: string) {
   for (const [, variant] of properties(property(config, 'variants'))) {
     for (const [, value] of properties(variant.value)) {
-      if (isClass(value.value)) {
+      if (wrappable(ctx, value.value, slot)) {
         wrap(ctx, value.value, slot)
         record(ctx, SECTION)
         if (notice) report(ctx, 'fields', value.value.start, notice)
@@ -59,7 +84,7 @@ function nameSlots(ctx: Context, config: Node, slot: string, notice?: string) {
   const compounds = property(config, 'compoundVariants')
   for (const compound of compounds?.type === 'ArrayExpression' ? compounds.elements : []) {
     const name = propertyNode(compound, 'class') ?? propertyNode(compound, 'className')
-    if (!name || !isClass(name.value)) continue
+    if (!name || !wrappable(ctx, name.value, slot)) continue
     if (keyName(name) === 'className') ctx.s.overwrite(name.key.start, name.key.end, 'class')
     wrap(ctx, name.value, slot)
     record(ctx, SECTION)

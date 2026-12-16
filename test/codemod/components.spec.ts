@@ -267,6 +267,23 @@ describe('theme', () => {
     expect(reports.map(report => [report.line, report.section])).toEqual([[6, 'fields']])
   })
 
+  it('names the slot of classes held in a `const`, and reports the names it can\'t read', () => {
+    const { code, reports } = run(`const ring = 'ring ring-default'
+let other = 'gap-2'
+export default defineAppConfig({
+  ui: {
+    button: {
+      variants: { size: { md: sizes.md } },
+      compoundVariants: [{ color: 'neutral', class: ring }, { color: 'primary', class: other }]
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`class: { base: ring }`)
+    expect(code).toContain(`class: other }`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[6, 'theme-shape'], [7, 'theme-shape']])
+  })
+
   it('migrates what it moves', () => {
     const result = migrateFiles([
       { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'
