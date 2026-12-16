@@ -222,6 +222,24 @@ app.use(ui)
     ])
   })
 
+  it('leaves a setting in place when a spread in app.config may already give `ui`', () => {
+    const config = `export default defineNuxtConfig({
+  ui: {
+    theme: {
+      defaultVariants: { color: 'neutral' }
+    }
+  }
+})
+`
+    const result = files({
+      'nuxt.config.ts': config,
+      'app/app.config.ts': 'export default defineAppConfig({ ...base })\n'
+    })
+    expect(result['app/app.config.ts']!.code).toBe('export default defineAppConfig({ ...base })\n')
+    expect(result['nuxt.config.ts']!.code).toBe(config)
+    expect(result['nuxt.config.ts']!.reports.length).toBeGreaterThan(0)
+  })
+
   it('places colors after imports on one line, and skips files that don\'t parse', () => {
     const result = files({
       'app/assets/css/main.css': '  @import "tailwindcss"; @import "@nuxt/ui";\n',

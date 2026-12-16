@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from 'node:child_process'
 import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
@@ -52,6 +53,8 @@ async function run(argv: string[]) {
   }
 
   const cwd = process.cwd()
+  // Files named one by one are migrated even when git ignores them
+  const named = new Set<string>()
   const patterns = (await Promise.all((paths.length ? paths : ['.']).map(async (path) => {
     // A path that exists is taken literally: `(auth)` and `[...slug].vue` aren't patterns
     const stats = await stat(resolve(cwd, path)).catch(() => undefined)
@@ -62,10 +65,15 @@ async function run(argv: string[]) {
     }
     const literal = escapePath(path.replace(/\/$/, ''))
     // `package.json` for the dependencies the guide upgrades, like TanStack Table
+    if (!stats.isDirectory()) named.add(resolve(cwd, path))
     return stats.isDirectory() ? [`${literal}/**/*.${EXTENSIONS}`, `${literal}/**/package.json`] : [literal]
   }))).flat()
   // `dot`: `.vitepress` and `.storybook` hold components too
-  const files = await glob(patterns, { cwd, ignore: IGNORE, absolute: true, dot: true })
+  const found = await glob(patterns, { cwd, ignore: IGNORE, absolute: true, dot: true })
+  // What git ignores isn't in the commit to go back to: generated or local files stay as they are
+  const ignored = gitIgnored(cwd, found.filter(filename => !named.has(filename)))
+  const files = found.filter(filename => !ignored.has(filename))
+  if (ignored.size) consola.info(`${ignored.size} files ignored by git were skipped. Name one to migrate it anyway.`)
 
   let changed = 0
   let reported = 0
@@ -177,3 +185,12 @@ run(process.argv.slice(2)).catch((error) => {
   consola.error(String(error.code).startsWith('ERR_PARSE_ARGS') ? error.message : error)
   process.exit(1)
 })
+
+/** The files git ignores, none outside a repository or without git. */
+function gitIgnored(cwd: string, files: string[]): Set<string> {
+  if (!files.length) return new Set()
+  const result = spawnSync('git', ['check-ignore', '--stdin', '-z'], { cwd, input: files.join('\0'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  // 0: some are ignored, 1: none are, anything else: not a repository or no git
+  if (result.status !== 0) return new Set()
+  return new Set(result.stdout.split('\0').filter(Boolean).map(filename => resolve(cwd, filename)))
+}

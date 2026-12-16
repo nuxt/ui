@@ -1,5 +1,5 @@
 import type { Context, Node, Report } from './ast'
-import { createContext, isObject, record, STYLE, walk } from './ast'
+import { createContext, isObject, opaqueMembers, record, STYLE, walk } from './ast'
 import type { Carry } from './config'
 import { addColor, APP_CONFIG, appendProperties, exportedConfig, finishObjects, importedNames, indentAt, objectOption, propertyNode } from './config'
 
@@ -145,6 +145,8 @@ export function place(files: Placed[]): Unplaced[] {
 /** Adds the keys to an object's `ui` object, writing `ui` when it has none. */
 function intoUi(ctx: Context, object: Node, entries: Carry[]): boolean {
   const ui = objectOption(ctx, object, 'ui')
+  // A spread can already give `ui`: a new one would hide it
+  if (!propertyNode(object, 'ui') && opaqueMembers(object).length) return false
   if (ui && entries.some(carry => propertyNode(ui.object, carry.key))) return false
   const lines = entries.map(carry => `${carry.key}: ${carry.value}`)
   if (ui) {
