@@ -238,8 +238,9 @@ function declaredIn(files: { filename: string, code: string }[], property: strin
 /**
  * The component prefix the module options of the app set: `undefined` when none does,
  * `null` when one does with a value that isn't a string literal, which only `--prefix` can give.
- * The app's root configs win, then the Nuxt layers they register: `extends` with a local path and `layers/*`.
- * Configs that disagree, or a local layer whose config isn't among the files, also give `null`.
+ * Each root config gives its own, a Nuxt one falling back on the layers it registers (`extends` with a local path,
+ * read through, and `layers/*`), then on `U` when it uses the module. Root configs that disagree, layers that do,
+ * or a local layer whose config isn't among the files, also give `null`.
  */
 export function prefixOf(files: { filename: string, code: string }[]): string | null | undefined {
   const configs = files.filter(({ filename }) => CONFIG.test(filename)).map(file => ({ ...file, filename: normalize(file.filename) }))
@@ -247,34 +248,62 @@ export function prefixOf(files: { filename: string, code: string }[]): string | 
   // The app's own config is the one nearest the root: `examples/demo/nuxt.config.ts` or a test's `vite.config.ts` is another app
   const top = Math.min(...configs.map(({ filename }) => filename.split('/').length))
   const root = configs.filter(({ filename }) => filename.split('/').length === top)
-  const own = agreed(root.map(prefixIn))
-  if (own !== undefined) return own
-  const dirs = new Set<string>()
-  for (const { filename, code } of root) {
-    if (!/nuxt\.config\.[cm]?[jt]s$/.test(filename)) continue
-    const dir = dirname(filename)
-    for (const config of configs) {
-      if (/^layers\/[^/]+\/nuxt\.config\.[cm]?[jt]s$/.test(relative(dir, config.filename))) dirs.add(dirname(config.filename))
-    }
-    try {
-      for (const path of localExtends(createContext(code, filename, 'U'))) dirs.add(join(dir, path))
-    } catch {
-      // Already read by `prefixIn`: it can't be parsed
-    }
-  }
-  const layers = [...dirs].map(dir => configs.find(({ filename }) => dirname(filename) === dir && /nuxt\.config\.[cm]?[jt]s$/.test(filename)))
-  // A layer outside the files may set it
-  if (layers.some(layer => !layer)) return null
-  return agreed(layers.map(layer => prefixIn(layer!)))
+  const seen = new Set<string>()
+  // A root config on the default `U` disagrees with one that sets another
+  const prefix = agreed(root.map(config => NUXT_CONFIG.test(config.filename) ? nuxtPrefix(config, configs, seen, true) : vitePrefix(config)), true)
+  return prefix === DEFAULT ? undefined : prefix
 }
 
 const CONFIG = /(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/
+const NUXT_CONFIG = /(?:^|\/)nuxt\.config\.[cm]?[jt]s$/
+const USES_MODULE = /['"`]@nuxt\/ui(?:\/vite)?['"`]/
+/** The module's own `U`, set by no config. */
+const DEFAULT = Symbol('default')
+type Prefix = string | null | undefined | typeof DEFAULT
 
-/** One prefix for all: `null` when one can't be read or two differ. */
-function agreed(prefixes: (string | null | undefined)[]): string | null | undefined {
+/** The prefix a Vite config sets, the default when it uses the plugin without one. */
+function vitePrefix(config: { filename: string, code: string }): Prefix {
+  const own = prefixIn(config)
+  return own === undefined && USES_MODULE.test(config.code) ? DEFAULT : own
+}
+
+/** The prefix a Nuxt config ends up with: its own, else the one of the layers it registers. */
+function nuxtPrefix(config: { filename: string, code: string }, configs: { filename: string, code: string }[], seen: Set<string>, root: boolean): Prefix {
+  seen.add(config.filename)
+  const own = prefixIn(config)
+  if (own !== undefined) return own
+  const dir = dirname(config.filename)
+  const dirs = new Set<string>()
+  // Nuxt registers the `layers/*` of the app only
+  if (root) {
+    for (const { filename } of configs) {
+      if (/^layers\/[^/]+\/nuxt\.config\.[cm]?[jt]s$/.test(relative(dir, filename))) dirs.add(dirname(filename))
+    }
+  }
+  for (const path of localExtends(config)) dirs.add(join(dir, path))
+  const prefixes: Prefix[] = []
+  for (const layerDir of dirs) {
+    const layer = configs.find(({ filename }) => dirname(filename) === layerDir && NUXT_CONFIG.test(filename))
+    // A layer outside the files may set it
+    if (!layer) return null
+    if (!seen.has(layer.filename)) prefixes.push(nuxtPrefix(layer, configs, seen, false))
+  }
+  const layered = agreed(prefixes, false)
+  if (layered !== undefined) return layered
+  return USES_MODULE.test(config.code) ? DEFAULT : undefined
+}
+
+/**
+ * One prefix for all: `null` when one can't be read or two differ. Among layers, one that leaves it to
+ * the default doesn't override another's, so `strict` alone counts the default as a value.
+ */
+function agreed(prefixes: Prefix[], strict: boolean): Prefix {
   if (prefixes.includes(null)) return null
-  const set = new Set(prefixes.filter(prefix => prefix !== undefined))
-  return set.size > 1 ? null : set.values().next().value
+  const set = new Set(prefixes.filter(prefix => typeof prefix === 'string'))
+  if (strict && set.size && prefixes.includes(DEFAULT)) return null
+  if (set.size > 1) return null
+  if (set.size) return set.values().next().value
+  return prefixes.includes(DEFAULT) ? DEFAULT : undefined
 }
 
 /** The prefix one config sets. */
@@ -291,9 +320,9 @@ function prefixIn({ filename, code }: { filename: string, code: string }): strin
       // A spread or a computed key can set it from elsewhere
       if (!property?.value && opaqueMembers(object).length) return null
       if (!property?.value) continue
-      // A spread after the key can set another one
+      // A spread or a computed key after it can set another one
       const later = object.properties.slice(object.properties.indexOf(property) + 1)
-      if (later.some((member: Node) => member.type === 'SpreadElement')) return null
+      if (later.some((member: Node) => member.type === 'SpreadElement' || member.computed)) return null
       return property.value.type === 'StringLiteral' ? property.value.value : null
     }
   } catch {
@@ -304,8 +333,14 @@ function prefixIn({ filename, code }: { filename: string, code: string }): strin
 }
 
 /** The local paths in the `extends` of `nuxt.config`, `'./base'` or `['./base', { ... }]`: packages and remote sources set their own. */
-function localExtends(ctx: Context): string[] {
-  const config = exportedConfig(ctx, 'defineNuxtConfig')
+function localExtends({ filename, code }: { filename: string, code: string }): string[] {
+  let config: Node | undefined
+  try {
+    config = exportedConfig(createContext(code, filename, 'U'), 'defineNuxtConfig')
+  } catch {
+    // `prefixIn` already gave `null` for it
+    return []
+  }
   const value = config && propertyNode(config, 'extends')?.value
   const entries = value?.type === 'ArrayExpression' ? value.elements : [value]
   return entries.map((entry: Node | null) => entry?.type === 'ArrayExpression' ? entry.elements[0] : entry)

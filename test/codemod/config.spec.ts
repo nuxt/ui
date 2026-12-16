@@ -436,6 +436,13 @@ export default defineNuxtConfig({
     expect(prefixOf([{ ...root, code: `export default defineNuxtConfig({ extends: [['./base', { install: true }]], ui: { prefix: 'N' } })\n` }, base])).toBe('N')
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({})\n` }, { filename: 'layers/base/nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'L' } })\n` }])).toBe('L')
     expect(prefixOf([root, base, { filename: 'layers/other/nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'O' } })\n` }])).toBeNull()
+    // Layers of layers are read too, and the app's `U` disagrees with a root Vite config's
+    expect(prefixOf([root, { ...base, code: `export default defineNuxtConfig({ extends: ['../shared'] })\n` }, { filename: 'shared/nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'S' } })\n` }])).toBe('S')
+    expect(prefixOf([root, { ...base, code: `export default defineNuxtConfig({ extends: ['../shared'] })\n` }])).toBeNull()
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/ui'] })\n` }, { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }])).toBeNull()
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/ui'] })\n` }, { filename: 'layers/base/nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/ui'] })\n` }, { filename: 'layers/other/nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'O' } })\n` }])).toBe('O')
+    // A computed key after it can set another one
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `const key = 'prefix'\nexport default defineNuxtConfig({ ui: { prefix: 'N', [key]: 'Q' } })\n` }])).toBeNull()
     // A local layer whose config isn't read may set it; a package sets its own
     expect(prefixOf([{ ...root, code: `export default defineNuxtConfig({ extends: '../shared' })\n` }])).toBeNull()
     expect(prefixOf([{ ...root, code: `export default defineNuxtConfig({ extends: ['@acme/layer', 'github:acme/layer'] })\n` }])).toBeUndefined()
