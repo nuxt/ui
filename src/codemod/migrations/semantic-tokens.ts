@@ -71,7 +71,8 @@ export function renameUtility(utility: string): string | undefined {
 interface Declaration { name: string, value: string, start: number, end: number, block: number }
 
 function declarationsOf(text: Text): Declaration[] {
-  const masked = text.kind === 'css' ? maskCss(text.value) : text.value
+  // Strings and comments hold no declarations, in a `style` attribute too
+  const masked = maskCss(text.value)
   // The offset of the `{` each character sits in, -1 at the top level and in a `style` attribute
   const blocks: number[] = []
   const stack: number[] = []
@@ -101,7 +102,8 @@ function safeMerges(text: Text): Map<number, 'rename' | 'remove'> {
     if (!MERGED.has(declaration.name)) continue
     const to = VARIABLES[declaration.name]
     const others = declarations.filter(other => other !== declaration && other.block === declaration.block && (other.name === to || VARIABLES[other.name] === to))
-    if (!others.length || others.some(other => other.name === to || other.value !== declaration.value)) continue
+    // The other v4 token must be there: a repeated `--ui-bg-inverted` alone doesn't make a pair
+    if (!others.some(other => other.name !== declaration.name) || others.some(other => other.name === to || other.value !== declaration.value)) continue
     const first = [declaration, ...others].sort((a, b) => a.start - b.start)[0]!
     plan.set(declaration.start, first === declaration && others.every(other => MERGED.has(other.name)) ? 'rename' : 'remove')
   }
