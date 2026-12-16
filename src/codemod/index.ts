@@ -1,3 +1,4 @@
+import { dirname, join, normalize, relative } from 'pathe'
 import type { Context, Node, Report } from './ast'
 import { createContext, declares, isObject, opaqueMembers, reportIn } from './ast'
 import type { Carry } from './config'
@@ -237,37 +238,79 @@ function declaredIn(files: { filename: string, code: string }[], property: strin
 /**
  * The component prefix the module options of the app set: `undefined` when none does,
  * `null` when one does with a value that isn't a string literal, which only `--prefix` can give.
+ * The app's root configs win, then the Nuxt layers they register: `extends` with a local path and `layers/*`.
+ * Configs that disagree, or a local layer whose config isn't among the files, also give `null`.
  */
 export function prefixOf(files: { filename: string, code: string }[]): string | null | undefined {
-  const configs = files.filter(({ filename }) => /(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/.test(filename))
+  const configs = files.filter(({ filename }) => CONFIG.test(filename)).map(file => ({ ...file, filename: normalize(file.filename) }))
+  if (!configs.length) return undefined
   // The app's own config is the one nearest the root: `examples/demo/nuxt.config.ts` or a test's `vite.config.ts` is another app
-  const depth = (filename: string) => filename.split(/[/\\]/).length
-  const top = Math.min(...configs.map(({ filename }) => depth(filename)))
-  for (const { filename, code } of configs) {
-    if (depth(filename) !== top) continue
+  const top = Math.min(...configs.map(({ filename }) => filename.split('/').length))
+  const root = configs.filter(({ filename }) => filename.split('/').length === top)
+  const own = agreed(root.map(prefixIn))
+  if (own !== undefined) return own
+  const dirs = new Set<string>()
+  for (const { filename, code } of root) {
+    if (!/nuxt\.config\.[cm]?[jt]s$/.test(filename)) continue
+    const dir = dirname(filename)
+    for (const config of configs) {
+      if (/^layers\/[^/]+\/nuxt\.config\.[cm]?[jt]s$/.test(relative(dir, config.filename))) dirs.add(dirname(config.filename))
+    }
     try {
-      const ctx = createContext(code, filename, 'U')
-      // Inline options of `modules: [['@nuxt/ui', { ... }]]` win over the `ui` key
-      const inline = inlineOptions(ctx)
-      // Options held in a variable (`ui: shared`, `['@nuxt/ui', options]`) can set it too
-      if (inline.some(options => !isObject(options)) || opaqueModuleOptions(ctx)) return null
-      const objects = [...inline, ...moduleOptions(ctx).map(({ object }) => object)]
-      for (const object of objects) {
-        const property = propertyNode(object, 'prefix')
-        // A spread or a computed key can set it from elsewhere
-        if (!property?.value && opaqueMembers(object).length) return null
-        if (!property?.value) continue
-        // A spread after the key can set another one
-        const later = object.properties.slice(object.properties.indexOf(property) + 1)
-        if (later.some((member: Node) => member.type === 'SpreadElement')) return null
-        return property.value.type === 'StringLiteral' ? property.value.value : null
-      }
+      for (const path of localExtends(createContext(code, filename, 'U'))) dirs.add(join(dir, path))
     } catch {
-      // A config that doesn't parse may set it: the run stops until `--prefix`
-      return null
+      // Already read by `prefixIn`: it can't be parsed
     }
   }
+  const layers = [...dirs].map(dir => configs.find(({ filename }) => dirname(filename) === dir && /nuxt\.config\.[cm]?[jt]s$/.test(filename)))
+  // A layer outside the files may set it
+  if (layers.some(layer => !layer)) return null
+  return agreed(layers.map(layer => prefixIn(layer!)))
+}
+
+const CONFIG = /(?:^|[/\\])(?:nuxt|vite)\.config\.[cm]?[jt]s$/
+
+/** One prefix for all: `null` when one can't be read or two differ. */
+function agreed(prefixes: (string | null | undefined)[]): string | null | undefined {
+  if (prefixes.includes(null)) return null
+  const set = new Set(prefixes.filter(prefix => prefix !== undefined))
+  return set.size > 1 ? null : set.values().next().value
+}
+
+/** The prefix one config sets. */
+function prefixIn({ filename, code }: { filename: string, code: string }): string | null | undefined {
+  try {
+    const ctx = createContext(code, filename, 'U')
+    // Inline options of `modules: [['@nuxt/ui', { ... }]]` win over the `ui` key
+    const inline = inlineOptions(ctx)
+    // Options held in a variable (`ui: shared`, `['@nuxt/ui', options]`) can set it too
+    if (inline.some(options => !isObject(options)) || opaqueModuleOptions(ctx)) return null
+    const objects = [...inline, ...moduleOptions(ctx).map(({ object }) => object)]
+    for (const object of objects) {
+      const property = propertyNode(object, 'prefix')
+      // A spread or a computed key can set it from elsewhere
+      if (!property?.value && opaqueMembers(object).length) return null
+      if (!property?.value) continue
+      // A spread after the key can set another one
+      const later = object.properties.slice(object.properties.indexOf(property) + 1)
+      if (later.some((member: Node) => member.type === 'SpreadElement')) return null
+      return property.value.type === 'StringLiteral' ? property.value.value : null
+    }
+  } catch {
+    // A config that doesn't parse may set it: the run stops until `--prefix`
+    return null
+  }
   return undefined
+}
+
+/** The local paths in the `extends` of `nuxt.config`, `'./base'` or `['./base', { ... }]`: packages and remote sources set their own. */
+function localExtends(ctx: Context): string[] {
+  const config = exportedConfig(ctx, 'defineNuxtConfig')
+  const value = config && propertyNode(config, 'extends')?.value
+  const entries = value?.type === 'ArrayExpression' ? value.elements : [value]
+  return entries.map((entry: Node | null) => entry?.type === 'ArrayExpression' ? entry.elements[0] : entry)
+    .filter((entry: Node | null) => entry?.type === 'StringLiteral' && /^\.\.?(?:\/|$)/.test(entry.value))
+    .map((entry: Node) => entry.value.replace(/\/+$/, ''))
 }
 
 /** The options of `['@nuxt/ui', { ... }]` in the `modules` of `nuxt.config`, object literals or not. */

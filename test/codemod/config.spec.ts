@@ -427,6 +427,18 @@ export default defineNuxtConfig({
     // A nested app's config doesn't set the prefix of the app at the root
     expect(prefixOf([{ filename: 'examples/demo/nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'X' } })\n` }, { filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ modules: ['@nuxt/ui'] })\n` }])).toBeUndefined()
     expect(prefixOf([{ filename: 'test/vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'T' })] })\n` }, { filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N' } })\n` }])).toBe('N')
+    // Root configs that disagree need `--prefix`
+    expect(prefixOf([{ filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nexport default defineConfig({ plugins: [ui({ prefix: 'V' })] })\n` }, { filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'N' } })\n` }])).toBeNull()
+    // The layers the app registers set it when the root doesn't
+    const root = { filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ extends: ['./base/'] })\n` }
+    const base = { filename: 'base/nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'B' } })\n` }
+    expect(prefixOf([root, base])).toBe('B')
+    expect(prefixOf([{ ...root, code: `export default defineNuxtConfig({ extends: [['./base', { install: true }]], ui: { prefix: 'N' } })\n` }, base])).toBe('N')
+    expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({})\n` }, { filename: 'layers/base/nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'L' } })\n` }])).toBe('L')
+    expect(prefixOf([root, base, { filename: 'layers/other/nuxt.config.ts', code: `export default defineNuxtConfig({ ui: { prefix: 'O' } })\n` }])).toBeNull()
+    // A local layer whose config isn't read may set it; a package sets its own
+    expect(prefixOf([{ ...root, code: `export default defineNuxtConfig({ extends: '../shared' })\n` }])).toBeNull()
+    expect(prefixOf([{ ...root, code: `export default defineNuxtConfig({ extends: ['@acme/layer', 'github:acme/layer'] })\n` }])).toBeUndefined()
     expect(prefixOf([{ filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'\nconst read = (ui: (value: string) => unknown, options: string) => ui(options)\nexport default defineConfig({ plugins: [ui({ prefix: 'N' })] })\n` }])).toBe('N')
     expect(prefixOf([{ filename: 'nuxt.config.ts', code: `export default defineNuxtConfig({ ui: {} })\n` }])).toBeUndefined()
     // A config that doesn't parse may set it
