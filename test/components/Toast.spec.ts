@@ -72,6 +72,16 @@ describe('Toast', () => {
     await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-region"]').attributes('aria-label')).toBe('Alerts'))
   })
 
+  it('stacks a toast at the Toaster position with the toasts that have none', async () => {
+    const wrapper = await mountSuspended(Toaster, { props: { position: 'top-start' } })
+    useToast().add({ title: 'Default', duration: 0 })
+    useToast().add({ title: 'Placed', duration: 0, position: 'top-start' })
+
+    await vi.waitFor(() => expect(wrapper.findAll('[data-slot="toast"]')).toHaveLength(2))
+    const filled = wrapper.findAll('[data-slot="toast-region"]').filter(region => region.find('[data-slot="toast"]').exists())
+    expect(filled).toHaveLength(1)
+  })
+
   it.each(['vertical', 'horizontal'] as const)('keeps the toast open when an action has closeOnClick false with orientation %s', async (orientation) => {
     const wrapper = await mountSuspended(ToastWrapper, {
       props: { title: 'Toast', orientation, actions: [{ label: 'Keep', closeOnClick: false }, { label: 'Close' }] }

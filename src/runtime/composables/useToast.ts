@@ -57,8 +57,8 @@ export interface UseToastOptions {
 export interface ToastStore {
   toasters: Map<ToastPosition | 'default', Toaster<any>>
   toasts: ShallowRef<ToastData[]>
-  /** The defaults `<UToaster>` sets for every toast. */
-  defaults: { duration?: number }
+  /** The defaults `<UToaster>` sets for every toast, and its position, where the `default` toaster shows. */
+  defaults: { duration?: number, position?: ToastPosition }
   /** The toaster each toast went to, to update or remove it later. */
   owners: Map<string, Toaster<any>>
   toaster: (position?: ToastPosition) => Toaster<any>
@@ -69,13 +69,23 @@ function createStore(): ToastStore {
   const overlays = createOverlays()
   const toasters = shallowReactive(new Map<ToastPosition | 'default', Toaster<any>>())
   const toasts = shallowRef<ToastData[]>([])
+  const defaults = shallowReactive<ToastStore['defaults']>({})
+  const owners = new Map<string, Toaster<any>>()
 
   function sync() {
     toasts.value = [...toasters.values()].flatMap(toaster => toaster.toasts())
+    // A toast that left its queue, dismissed or timed out, has no owner to update any more
+    const ids = new Set(toasts.value.map(toast => toast.id))
+    for (const id of owners.keys()) {
+      if (!ids.has(id)) {
+        owners.delete(id)
+      }
+    }
   }
 
   function toaster(position?: ToastPosition) {
-    const key = position ?? 'default'
+    // The position of `<UToaster>` is the `default` toaster's: a second toaster there would stack over it
+    const key = !position || position === defaults.position ? 'default' : position
     let toaster = toasters.get(key)
     if (!toaster) {
       toaster = createToaster({ overlays })
@@ -87,7 +97,7 @@ function createStore(): ToastStore {
 
   toaster()
 
-  return { toasters, toasts, defaults: shallowReactive<ToastStore['defaults']>({}), owners: new Map(), toaster }
+  return { toasters, toasts, defaults, owners, toaster }
 }
 
 // The client shows one page, with its own toasts. The server renders a page per request, each with its own app
@@ -193,18 +203,18 @@ export function useToast(options: UseToastOptions = {}) {
     const loading = resolveState(options.loading)
     const { id } = add({ type: 'loading', duration: 0, ...loading })
 
-    function settle(state: ToastPromiseOptions<T>['success' | 'error'], value: any) {
+    // The type comes from how the promise settled: `success` and `error` can be the same function
+    function settle(state: ToastPromiseOptions<T>['success' | 'error'], value: any, type: 'success' | 'error') {
       if (state === undefined) {
         remove(id)
         return
       }
       const resolved = resolveState(typeof state === 'function' ? state(value) : state)
-      const type = state === options.error ? 'error' : 'success'
       update(id, { icon: undefined, ...resolved, type: resolved.type ?? type })
     }
 
-    promise.then(value => settle(options.success, value), (error) => {
-      settle(options.error, error)
+    promise.then(value => settle(options.success, value, 'success'), (error) => {
+      settle(options.error, error, 'error')
     })
 
     return promise

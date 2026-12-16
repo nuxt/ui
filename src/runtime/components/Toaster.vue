@@ -86,6 +86,7 @@ const { toasters, defaults } = useToastStore()
 
 watchEffect(() => {
   defaults.duration = props.duration
+  defaults.position = props.position
 })
 const overrides = useComponentOverrides((ui: Toaster['AppConfig']['ui']) => ui.toaster)
 

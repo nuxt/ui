@@ -75,6 +75,18 @@ describe('useToast', () => {
       top.remove(own.id)
       top.clear()
     })
+
+    it('queues a toast at the position of the Toaster on the default toaster', () => {
+      const { toasters, defaults } = useToastStore()
+      defaults.position = 'top-center'
+
+      const { id } = toast.add({ title: 'Here', position: 'top-center' })
+
+      expect(find(id)).toBeTruthy()
+      expect(toasters.get('top-center')?.toasts().some(item => item.id === id)).toBeFalsy()
+
+      defaults.position = undefined
+    })
   })
 
   describe('update', () => {
@@ -144,6 +156,17 @@ describe('useToast', () => {
       expect(uiToast.toasts().some(item => item.id === String(id))).toBe(false)
     })
 
+    it('forgets a toast once it leaves its queue', async () => {
+      const { owners, toasters } = useToastStore()
+      const id = String(toast.add({ title: 'Gone' }).id)
+      expect(owners.has(id)).toBe(true)
+
+      toasters.get('default')!.dismiss(id)
+      await vi.waitFor(() => expect(find(id)).toBeUndefined())
+
+      expect(owners.has(id)).toBe(false)
+    })
+
     it('gives each app its own toasts, like each request on the server', async () => {
       const render = (title: string) => {
         const app = createSSRApp(defineComponent({
@@ -176,6 +199,17 @@ describe('useToast', () => {
 
       expect(find(loading!.id)?.title).toBe('Saved file')
       expect(find(loading!.id)?.duration).not.toBe(Infinity)
+    })
+
+    it('types the toast from how the promise settled, with one formatter for both', async () => {
+      const format = (value: unknown) => `Done: ${value}`
+
+      await toast.promise(Promise.resolve('ok'), { loading: 'Resolving', success: format, error: format })
+      expect(queue().find(item => item.title === 'Done: ok')?.type).toBe('success')
+
+      await toast.promise(Promise.reject('no'), { loading: 'Rejecting', success: format, error: format }).catch(() => {})
+      await Promise.resolve()
+      expect(queue().find(item => item.title === 'Done: no')?.type).toBe('error')
     })
 
     it('takes a function that returns the promise, and calls it once', async () => {
