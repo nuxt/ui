@@ -484,6 +484,43 @@ import type { Row } from '@tanstack/table-core'
     expect(reports.map(report => report.line)).toEqual([15, 15])
   })
 
+  it('gives the TanStack types their features', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { TableColumn } from '@nuxt/ui'
+import { getPaginationRowModel, type Row } from '@tanstack/table-core'
+import type { Column, Cell } from '@tanstack/vue-table'
+
+function items(row: Row<User>): Row<User>[] { return [row] }
+function header(column: Column<User>) {}
+const keep = (cell: Cell<TableFeatures, User, unknown>) => cell
+</script>
+
+<template>
+  <UTable :pagination-options="{ getPaginationRowModel: getPaginationRowModel() }" />
+</template>
+`)
+    expect(code).toBe(`<script setup lang="ts">
+import type { TableColumn, TableRow, TableFeatures } from '@nuxt/ui'
+import { rowPaginationFeature, createPaginatedRowModel } from '@tanstack/table-core'
+import type { Column, Cell } from '@tanstack/vue-table'
+
+function items(row: TableRow<User>): TableRow<User>[] { return [row] }
+function header(column: Column<TableFeatures, User>) {}
+const keep = (cell: Cell<TableFeatures, User, unknown>) => cell
+</script>
+
+<template>
+  <UTable :features="{ rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }" />
+</template>
+`)
+    expect(reports).toEqual([])
+    expect(run(`import type { Row } from '@tanstack/vue-table'
+export const id = (row: Row<User>) => row.id
+`, 'a.ts').code).toBe(`import type { TableRow } from '@nuxt/ui'
+export const id = (row: TableRow<User>) => row.id
+`)
+  })
+
   it('upgrades TanStack Table in `package.json`', () => {
     const { code, reports } = run(`{
   "dependencies": {
