@@ -484,6 +484,26 @@ import type { Row } from '@tanstack/table-core'
     expect(reports.map(report => report.line)).toEqual([15, 15])
   })
 
+  it('upgrades TanStack Table in `package.json`', () => {
+    const { code, reports } = run(`{
+  "dependencies": {
+    "@tanstack/table-core": "^8.21.3",
+    "@tanstack/vue-table": "8.x",
+    "@tanstack/vue-query": "^5.0.0"
+  },
+  "devDependencies": { "@tanstack/vue-table": "latest" }
+}
+`, 'package.json')
+    expect(code).toContain(`"@tanstack/table-core": "^9.0.0"`)
+    expect(code).toContain(`"@tanstack/vue-table": "^9.0.0"`)
+    expect(code).toContain(`"@tanstack/vue-query": "^5.0.0"`)
+    expect(reports.map(report => report.message)).toEqual([
+      '`@tanstack/table-core` is now `^9.0.0`: install again.',
+      '`@tanstack/vue-table` is now `^9.0.0`: install again.',
+      'Upgrade `@tanstack/vue-table` to `^9`.'
+    ])
+  })
+
   it('leaves every `mergeClasses` import when one can\'t be rewritten', () => {
     const source = `<script setup lang="ts">
 import { mergeClasses as a } from '@nuxt/ui/utils'

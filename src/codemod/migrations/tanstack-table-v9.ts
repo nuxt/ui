@@ -117,8 +117,24 @@ function swapImports(ctx: Context, moved: string[]) {
   }
 }
 
+/** `"@tanstack/vue-table": "^8.21.3"` in a `package.json` becomes `"^9.0.0"`. */
+function bumpVersions(ctx: Context) {
+  for (const match of ctx.code.matchAll(/"(@tanstack\/(?:vue-table|table-core))"\s*:\s*"([^"]*)"/g)) {
+    const [, name, version] = match
+    const start = match.index + match[0].lastIndexOf(`"${version}"`) + 1
+    if (/^[~^]?8(?:\.[\dx*]+){0,2}$/.test(version!)) {
+      ctx.s.overwrite(start, start + version!.length, '^9.0.0')
+      record(ctx, SECTION)
+      report(ctx, SECTION, start, `\`${name}\` is now \`^9.0.0\`: install again.`)
+    } else if (!/^[~^]?9(?:\.|$)/.test(version!)) {
+      report(ctx, SECTION, start, `Upgrade \`${name}\` to \`^9\`${version!.startsWith('catalog:') ? ' in your pnpm catalog' : ''}.`)
+    }
+  }
+}
+
 /** `column-sizing-info` becomes `column-resizing`, the options props merge into `options` and `features`. The rest of the Table changes are reported. */
 function run(ctx: Context) {
+  if (/(?:^|[/\\])package\.json$/.test(ctx.filename)) return bumpVersions(ctx)
   if (ctx.template) {
     const moved: string[] = []
     walkElements(ctx.template, (element) => {

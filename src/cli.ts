@@ -52,7 +52,7 @@ async function run(argv: string[]) {
   }
 
   const cwd = process.cwd()
-  const patterns = await Promise.all((paths.length ? paths : ['.']).map(async (path) => {
+  const patterns = (await Promise.all((paths.length ? paths : ['.']).map(async (path) => {
     // A path that exists is taken literally: `(auth)` and `[...slug].vue` aren't patterns
     const stats = await stat(resolve(cwd, path)).catch(() => undefined)
     if (!stats) {
@@ -61,8 +61,9 @@ async function run(argv: string[]) {
       process.exit(1)
     }
     const literal = escapePath(path.replace(/\/$/, ''))
-    return stats.isDirectory() ? `${literal}/**/*.${EXTENSIONS}` : literal
-  }))
+    // `package.json` for the dependencies the guide upgrades, like TanStack Table
+    return stats.isDirectory() ? [`${literal}/**/*.${EXTENSIONS}`, `${literal}/**/package.json`] : [literal]
+  }))).flat()
   // `dot`: `.vitepress` and `.storybook` hold components too
   const files = await glob(patterns, { cwd, ignore: IGNORE, absolute: true, dot: true })
 
