@@ -1,24 +1,138 @@
-import type { Context } from '../ast'
-import { expressions, report, walk } from '../ast'
+import type { Context, DirectiveNode, ElementNode, Node } from '../ast'
+import { componentName, expressionOf, expressions, keyName, propName, record, report, walk, walkElements } from '../ast'
+import { importedName, importsFrom } from '../imports'
 import type { Migration } from '..'
-import type { PropRule } from '../components'
 import { migrateComponents } from '../components'
 
 const SECTION = 'tanstack-table-v9'
 
 const OPTIONS = ['globalFilterOptions', 'columnFiltersOptions', 'columnPinningOptions', 'columnSizingOptions', 'visibilityOptions', 'sortingOptions', 'groupingOptions', 'expandedOptions', 'rowSelectionOptions', 'rowPinningOptions', 'paginationOptions', 'facetedOptions']
 
+/** The row model getters of the options props and what registers them in `features`. Those of the default features go. */
+const GETTERS: Record<string, string[]> = {
+  getPaginationRowModel: ['rowPaginationFeature', 'paginatedRowModel: createPaginatedRowModel()'],
+  getGroupedRowModel: ['columnGroupingFeature', 'rowAggregationFeature', 'groupedRowModel: createGroupedRowModel()'],
+  getFacetedRowModel: ['columnFacetingFeature', 'facetedRowModel: createFacetedRowModel()'],
+  getFacetedUniqueValues: ['columnFacetingFeature', 'facetedUniqueValues: createFacetedUniqueValues()'],
+  getFacetedMinMaxValues: ['columnFacetingFeature', 'facetedMinMaxValues: createFacetedMinMaxValues()'],
+  getCoreRowModel: [],
+  getSortedRowModel: [],
+  getFilteredRowModel: [],
+  getExpandedRowModel: []
+}
+
+const TANSTACK = /^@tanstack\/(?:vue-table|table-core)$/
+
 const PINNED = /data-\[pinned=(left|right)\]|\[data-pinned=["']?(left|right)["']?\]/g
 
-/** `column-sizing-info` becomes `column-resizing`. The rest of the Table changes are reported. */
+/**
+ * The options props of a Table merged into `options`, their row model getters into `features`:
+ * `:pagination-options="{ getPaginationRowModel: getPaginationRowModel() }"` gives
+ * `:features="{ rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }"`. Returns the getters it moved.
+ */
+function mergeOptions(ctx: Context, element: ElementNode): string[] {
+  const props = element.props.filter((prop): prop is DirectiveNode => prop.type === 7 && OPTIONS.includes(propName(prop) ?? ''))
+  if (!props.length) return []
+  const fail = (message: string) => {
+    for (const prop of props) report(ctx, SECTION, prop.loc.start.offset, `\`${prop.rawName ?? prop.loc.source.split('=')[0]}\` ${message}`)
+    return []
+  }
+  const general = 'is merged into `options`, and its row model getters move to `features`.'
+  if (element.props.some(prop => ['options', 'features'].includes(propName(prop) ?? ''))) return fail(general)
+  const features: string[] = []
+  const options: string[] = []
+  const getters: string[] = []
+  for (const prop of props) {
+    const object = expressionOf(prop)
+    if (object?.type !== 'ObjectExpression') return fail(general)
+    for (const member of object.properties) {
+      const key = keyName(member)
+      if (!key) return fail(general)
+      const entry = GETTERS[key]
+      if (!entry && !/RowModel|Faceted/.test(key)) {
+        options.push(ctx.code.slice(member.start, member.end))
+        continue
+      }
+      // Only the getter called as is: `getPaginationRowModel: getPaginationRowModel()`
+      const value = member.value
+      if (!entry || value?.type !== 'CallExpression' || value.arguments.length || value.callee.type !== 'Identifier' || value.callee.name !== key) return fail(general)
+      for (const feature of entry) if (!features.includes(feature)) features.push(feature)
+      getters.push(key)
+    }
+  }
+  const out = [
+    ...(features.length ? [`:features="{ ${features.join(', ')} }"`] : []),
+    ...(options.length ? [`:options="{ ${options.join(', ')} }"`] : [])
+  ].join(' ')
+  const [first, ...rest] = props
+  ctx.s.overwrite(first!.loc.start.offset, first!.loc.end.offset, out)
+  for (const prop of rest) {
+    // With the whitespace before it
+    let start = prop.loc.start.offset
+    while (/\s/.test(ctx.code[start - 1]!)) start--
+    ctx.s.remove(start, prop.loc.end.offset)
+  }
+  // An empty result removes the attribute, and the whitespace before it
+  if (!out) {
+    let start = first!.loc.start.offset
+    while (/\s/.test(ctx.code[start - 1]!)) start--
+    ctx.s.remove(start, first!.loc.start.offset)
+  }
+  record(ctx, SECTION, props.length)
+  return getters
+}
+
+/** The imports of the getters moved to `features` swapped for what registers them, where nothing else reads them. */
+function swapImports(ctx: Context, moved: string[]) {
+  if (!moved.length) return
+  const statements = importsFrom(ctx, TANSTACK).filter((statement: Node) => statement.importKind !== 'type')
+  const imported = new Map<string, { statement: Node, specifier: Node }>()
+  for (const statement of statements) {
+    for (const specifier of statement.specifiers) {
+      const name = importedName(specifier)
+      if (name && specifier.importKind !== 'type') imported.set(name, { statement, specifier })
+    }
+  }
+  const needed = [...new Set(moved.flatMap(getter => GETTERS[getter]!.map(feature => feature.match(/(?:: )?(\w+)(?:\(\))?$/)![1]!)))]
+  const unused = [...new Set(moved)].filter((getter) => {
+    const local = imported.get(getter)?.specifier.local.name
+    // Every other read of the getter was one of the moved calls: `getX: getX()` holds it twice
+    return local === getter && [...ctx.code.matchAll(new RegExp(`(?<![\\w$.])${getter}(?![\\w$])`, 'g'))].length === 1 + 2 * moved.filter(name => name === getter).length
+  })
+  const missing = needed.filter(name => !imported.has(name))
+  const statement = (unused[0] && imported.get(unused[0])!.statement) ?? statements[0]
+  if (!statement || statement.specifiers.some((specifier: Node) => specifier.type !== 'ImportSpecifier')) {
+    if (missing.length) report(ctx, SECTION, (statement ?? ctx.scripts[0])?.start ?? 0, `Import ${missing.map(name => `\`${name}\``).join(', ')} from \`@tanstack/vue-table\`.`)
+    return
+  }
+  const kept = statement.specifiers
+    .filter((specifier: Node) => !unused.includes(importedName(specifier)!) || imported.get(importedName(specifier)!)?.statement !== statement)
+    .map((specifier: Node) => ctx.code.slice(specifier.start, specifier.end))
+  const first = statement.specifiers[0]
+  const last = statement.specifiers.at(-1)
+  ctx.s.overwrite(first.start, last.end, [...kept, ...missing].join(', '))
+  for (const getter of unused) {
+    const other = imported.get(getter)!
+    if (other.statement !== statement) report(ctx, SECTION, other.specifier.start, `\`${getter}\` isn't read anymore, remove its import.`)
+  }
+}
+
+/** `column-sizing-info` becomes `column-resizing`, the options props merge into `options` and `features`. The rest of the Table changes are reported. */
 function run(ctx: Context) {
+  if (ctx.template) {
+    const moved: string[] = []
+    walkElements(ctx.template, (element) => {
+      if (componentName(element.tag, ctx.prefix) === 'Table') moved.push(...mergeOptions(ctx, element))
+    })
+    swapImports(ctx, moved)
+  }
+
   migrateComponents(ctx, SECTION, {
     Table: {
       props: {
         columnSizingInfo: { to: 'columnResizing' },
         onStateChange: { report: 'removed, use `v-model`.' },
-        columnPinning: { report: 'pinning uses `start` and `end`, not `left` and `right`.' },
-        ...Object.fromEntries(OPTIONS.map(name => [name, { report: 'merged into `options`. Row model getters move to `features`.' } satisfies PropRule]))
+        columnPinning: { report: 'pinning uses `start` and `end`, not `left` and `right`.' }
       },
       events: { stateChange: { report: 'removed, use `v-model`.' } }
     }

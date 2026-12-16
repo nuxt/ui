@@ -104,10 +104,10 @@ table.value?.tableApi?.getState().pagination
 <template>
   <UDrawer side="end" v-model:snap-point="snap" @close="onClose" />
   <UCarousel :default-value="2" :draggable="false" @update:model-value="onSelect" />
-  <UTable v-model:column-resizing="info" :sorting-options="{ enableMultiSort: true }" />
+  <UTable v-model:column-resizing="info" :options="{ enableMultiSort: true }" />
 </template>
 `)
-    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui', 'tanstack-table-v9', 'drawer-built-on-reka-ui', 'drawer-built-on-reka-ui', 'tanstack-table-v9'])
+    expect(sections(reports)).toEqual(['carousel-built-on-reka-ui', 'tanstack-table-v9', 'drawer-built-on-reka-ui', 'drawer-built-on-reka-ui'])
   })
 
   it('keeps slots another key already has, and runs twice the same', () => {
@@ -447,6 +447,41 @@ td[data-pinned="right"] { color: red }
       [10, 'Pinning uses `start` and `end`'],
       [14, 'Pinning uses `start` and `end`']
     ])
+  })
+
+  it('merges the Table options props into `options` and `features`', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import { getPaginationRowModel, getSortedRowModel } from '@tanstack/table-core'
+import type { Row } from '@tanstack/table-core'
+</script>
+
+<template>
+  <UTable
+    v-model:pagination="pagination"
+    :pagination-options="{
+      getPaginationRowModel: getPaginationRowModel()
+    }"
+    :sorting-options="{ enableMultiSort: true, getSortedRowModel: getSortedRowModel() }"
+    :data="data"
+  />
+  <UTable :grouping-options="{ getGroupedRowModel: getGroupedRowModel() }" :faceted-options="faceted" />
+</template>
+`)
+    expect(code).toBe(`<script setup lang="ts">
+import { rowPaginationFeature, createPaginatedRowModel } from '@tanstack/table-core'
+import type { Row } from '@tanstack/table-core'
+</script>
+
+<template>
+  <UTable
+    v-model:pagination="pagination"
+    :features="{ rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }" :options="{ enableMultiSort: true }"
+    :data="data"
+  />
+  <UTable :grouping-options="{ getGroupedRowModel: getGroupedRowModel() }" :faceted-options="faceted" />
+</template>
+`)
+    expect(reports.map(report => report.line)).toEqual([15, 15])
   })
 
   it('leaves every `mergeClasses` import when one can\'t be rewritten', () => {
