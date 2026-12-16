@@ -225,7 +225,7 @@ A Toggle doesn't submit a value with a form. Use a [Checkbox](/docs/components/c
 
 The Toggle is a [Button](/docs/components/button) bound to the [UI SDK Toggle](https://ui-sdk.dev/docs/vue/components/toggle), so it has no parts of its own to arrange. To group toggles, use the [ToggleGroup](/docs/components/toggle-group) or its parts from `@nuxt/ui/toggle`, which also exports `ToggleIcon` and `unstyled`, UI SDK's parts without a class.
 
-A `Toggle` part goes inside a `ToggleGroup`. Give it an `icon` like a Button, or put an icon of your own in a `ToggleIcon` and set `square`. With `mirror`, the icon flips in right-to-left text.
+A `Toggle` part works inside a `ToggleGroup` or on its own. Give it an `icon` like a Button, or put an icon of your own in a `ToggleIcon` and set `square`. With `mirror`, the icon flips in right-to-left text.
 
 ::component-example
 ---

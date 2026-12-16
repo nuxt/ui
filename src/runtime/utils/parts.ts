@@ -302,6 +302,11 @@ export interface StyledPartsOptions<A extends string = string, B extends Record<
    * a submenu's trigger is a `trigger`, like the menu's own, and takes the classes of an item.
    */
   wrapped?: readonly string[]
+  /**
+   * The button parts UI SDK lets stand without their root, like a toggle outside a group.
+   * Outside it, such a part resolves the theme with its defaults and gives the parts inside it their classes.
+   */
+  standalone?: readonly string[]
 }
 
 const contexts = new Map<string, { key: InjectionKey<ComputedRef<ThemeSlots>>, variantsKey: InjectionKey<ComputedRef<Record<string, unknown>>> }>()
@@ -394,6 +399,12 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
 
   function useSlots(part: string, slot = part, attrs?: Record<string, unknown>) {
     const ui = inject(key, undefined)
+    if (!ui && options.standalone?.includes(part)) {
+      const overrides = useComponentOverrides(config => get(config, name))
+      const alone = computed(() => tv(theme, overrides.value)({}) as unknown as ThemeSlots)
+      use(alone)
+      return alone
+    }
     if (!ui && slot in (theme.slots ?? {}) && !attrs?.controller) {
       throw new Error(`<${pascal(name)}${pascal(part)}> must be used inside <${pascal(name)}>.`)
     }

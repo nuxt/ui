@@ -63,6 +63,20 @@ describe('Toggle parts', () => {
     expect(buttons.map(button => button.attributes('aria-pressed'))).toEqual(['true', 'false', 'true'])
   })
 
+  it('renders a toggle outside a group like UToggle, with its icon', async () => {
+    const alone = await mountSuspended(defineComponent({
+      setup: () => () => h(Toggle, { 'square': true, 'aria-label': 'Star' }, () => h(ToggleIcon, () => '*'))
+    }))
+    const toggle = await mountSuspended(UToggle, { props: { 'square': true, 'aria-label': 'Star' } as any })
+    const button = alone.find('button[data-slot="toggle"]')
+
+    expect(button.classes().sort()).toEqual(toggle.find('button').classes().sort())
+    expect(alone.find('[data-slot="toggle-icon"]').classes()).toEqual(['inline-flex', 'shrink-0', 'size-(--ui-control-icon-size)', '*:size-full'])
+
+    await button.trigger('click')
+    expect(button.attributes('aria-pressed')).toBe('true')
+  })
+
   it('takes `ui` and `class` on the root, and a `class` on each part', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup: () => () => h(ToggleGroup, { 'class': 'w-96', 'ui': { toggle: 'rounded-full' }, 'aria-label': 'Marks' }, () => h(Toggle, { value: 'bold', label: 'Bold', class: 'px-6' }))

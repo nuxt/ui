@@ -30,14 +30,15 @@ const parts: Parts = styledParts('toggleGroup', theme, {
   buttons: {
     toggle: [UButton, toggleDefaults]
   },
-  primitives: [[toggleGroup, { group: 'root' }], [toggle, { root: 'toggle' }]]
+  primitives: [[toggleGroup, { group: 'root' }], [toggle, { root: 'toggle' }]],
+  standalone: ['toggle']
 })
 
 /**
  * The parts of ToggleGroup with the classes of its theme, to arrange its DOM yourself.
  * `ToggleGroup` is UI SDK's group and takes the variants (`orientation`, `buttonGroup`), `ui` and `class`.
- * `Toggle` is UI SDK's toggle bound to a Button and takes its props. It goes inside a `ToggleGroup`:
- * on its own, `UToggle` is the same button. With a `#render` slot it is bound to what you render.
+ * `Toggle` is UI SDK's toggle bound to a Button and takes its props, inside a `ToggleGroup` or on its own.
+ * With a `#render` slot it is bound to what you render.
  * `ToggleIcon` is sized like the icon of the Button.
  */
 export const ToggleGroup: Parts['root'] = parts.root
