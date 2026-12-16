@@ -155,6 +155,13 @@ describe('Input', () => {
       expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual(['bob'])
     })
 
+    test('hides the browser\'s clear button of a search input only with `clear`', () => {
+      const native = '[&::-webkit-search-cancel-button]:appearance-none'
+
+      expect(mount(Input, { props: { type: 'search' } }).find('input').classes()).not.toContain(native)
+      expect(mount(Input, { props: { type: 'search', clear: true } }).find('input').classes()).toContain(native)
+    })
+
     test('clears with the clear button', async () => {
       const wrapper = mount(Input, { props: { 'clear': true, 'modelValue': 'bob', 'onUpdate:modelValue': (value: any) => wrapper.setProps({ modelValue: value }) }, attachTo: document.body })
       await flushPromises()

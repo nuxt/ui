@@ -44,7 +44,7 @@ Use the `type` prop to change the input type. Defaults to `text`.
 
 Some types have been implemented in their own components such as [Checkbox](/docs/components/checkbox), [Radio](/docs/components/radio-group), [NumberInput](/docs/components/number-input) etc. and others have been styled like `file` for example.
 
-A `search` input hides the browser's own clear button. Use the [`clear`](#clear) prop to show one.
+With the [`clear`](#clear) prop, a `search` input shows our clear button in place of the browser's own. Without it, the browser's button stays.
 
 ::component-code
 ---

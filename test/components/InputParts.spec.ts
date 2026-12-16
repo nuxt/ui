@@ -12,7 +12,7 @@ describe('Input parts', () => {
   // A text prefix in the leading, which `UInput` only takes through a slot
   const Composed = defineComponent({
     props: { root: { type: Object, default: () => ({}) } },
-    setup: props => () => h(InputGroup, { leading: true, trailing: true, ...props.root }, () => [
+    setup: props => () => h(InputGroup, { leading: true, trailing: true, clear: true, ...props.root }, () => [
       h(Input, { 'defaultValue': 'hollis', 'aria-label': 'Username' }),
       h(InputLeading, () => h('span', { 'data-prefix': '' }, '@')),
       h(InputTrailing, () => h(InputClear))
