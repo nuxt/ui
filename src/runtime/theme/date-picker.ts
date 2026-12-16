@@ -8,7 +8,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     // Takes the look of a form error while its input has UI SDK's `data-invalid`
-    root: 'relative inline-flex items-center rounded-md cursor-text has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-(--ui-disabled-opacity) transition-colors has-[>[data-invalid]]:ring has-[>[data-invalid]]:ring-inset has-[>[data-invalid]]:ring-error',
+    root: 'relative inline-flex items-center rounded-md cursor-text has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-(--ui-disabled-opacity) transition-colors has-[>[data-invalid]]:ring has-[>[data-invalid]]:ring-inset has-[>[data-invalid]]:ring-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)]',
     input: 'w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed aria-invalid:text-error',
     // Between the two inputs of a range, which bring their own padding
     separatorIcon: 'shrink-0 text-muted',

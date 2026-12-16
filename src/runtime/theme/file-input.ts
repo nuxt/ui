@@ -6,7 +6,7 @@ export default defineTheme({
     root: 'relative flex flex-col',
     // The box: the drop zone, or a plain box without `dropzone`. The trigger covers it, so its focus shows on the box
     // Takes the look of a form error while its trigger has UI SDK's `data-invalid`
-    dropzone: 'relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error',
+    dropzone: 'relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)]',
     // A button stretched over the box, so a click anywhere in it opens the picker. Its name is the label, read by screen readers only
     trigger: 'absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed',
     wrapper: 'flex flex-col items-center justify-center text-center',

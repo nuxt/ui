@@ -13,7 +13,7 @@ const button = 'me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(
 export default defineTheme({
   slots: {
     // Takes the look of a form error while its input has UI SDK's `data-invalid`
-    root: 'group/autocomplete relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-(--ui-disabled-opacity) transition-colors has-[>[data-invalid]]:ring has-[>[data-invalid]]:ring-inset has-[>[data-invalid]]:ring-error',
+    root: 'group/autocomplete relative inline-flex items-center rounded-md cursor-text has-[>:autofill]:bg-accent-soft has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-(--ui-disabled-opacity) transition-colors has-[>[data-invalid]]:ring has-[>[data-invalid]]:ring-inset has-[>[data-invalid]]:ring-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)]',
     // The browser paints its autofill tint on the input alone: `bg-clip-text` keeps it behind the glyphs.
     // With `type="search"`, the clear button stands for the browser's own
     input: 'w-full min-w-0 flex-1 self-stretch border-0 appearance-none bg-transparent bg-clip-text text-strong outline-none placeholder:text-faint px-(--ui-control-px) py-(--ui-control-py) disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:appearance-none',

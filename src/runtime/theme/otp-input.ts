@@ -11,7 +11,7 @@ export default defineTheme({
     root: 'group/otp-input relative inline-flex items-center gap-1.5 [&>input:disabled]:cursor-not-allowed',
     group: 'flex items-center gap-1.5',
     // Takes the look of a form error while the input has UI SDK's `data-invalid`
-    slot: `relative flex items-center justify-center rounded-md text-strong not-data-filled:text-faint data-disabled:opacity-(--ui-disabled-opacity) transition-colors data-fake-caret:after:absolute data-fake-caret:after:inset-y-1/4 data-fake-caret:after:w-px data-fake-caret:after:bg-(--ui-text-strong) data-fake-caret:after:content-[''] data-fake-caret:after:animate-[caret-blink_1s_step-end_infinite] motion-reduce:data-fake-caret:after:animate-none in-[[data-slot=otp-input]:has(>[data-invalid])]:ring in-[[data-slot=otp-input]:has(>[data-invalid])]:ring-inset in-[[data-slot=otp-input]:has(>[data-invalid])]:ring-error`,
+    slot: `relative flex items-center justify-center rounded-md text-strong not-data-filled:text-faint data-disabled:opacity-(--ui-disabled-opacity) transition-colors data-fake-caret:after:absolute data-fake-caret:after:inset-y-1/4 data-fake-caret:after:w-px data-fake-caret:after:bg-(--ui-text-strong) data-fake-caret:after:content-[''] data-fake-caret:after:animate-[caret-blink_1s_step-end_infinite] motion-reduce:data-fake-caret:after:animate-none in-[[data-slot=otp-input]:has(>[data-invalid])]:ring in-[[data-slot=otp-input]:has(>[data-invalid])]:ring-inset in-[[data-slot=otp-input]:has(>[data-invalid])]:ring-error in-[[data-slot=otp-input]:has(>[data-invalid])]:[--ui-accent:var(--ui-error)]`,
     separator: 'text-faint flex items-center justify-center data-disabled:opacity-(--ui-disabled-opacity)'
   },
   variants: {
