@@ -41,7 +41,12 @@ function moveIntoFilter(ctx: Context, component: string, attributes: Attribute[]
 
   const filter = attributes.find(attribute => attribute.kind !== 'on' && ['filter', 'input'].includes(attribute.name))
   let rewritten: Node | undefined
-  if (!filter) {
+  if (!filter && component === 'Listbox') {
+    // Without `filter`, v4 rendered no input: an object would turn one on
+    for (const attribute of moved) removeAttribute(ctx, attribute)
+    record(ctx, SECTION, moved.length)
+    return
+  } else if (!filter) {
     // In place of the first, so the attributes keep their lines
     const [first, ...rest] = moved
     ctx.s.overwrite(first!.prop.loc.start.offset, first!.prop.loc.end.offset, `:filter="${inAttribute(`{ ${entries.join(', ')} }`, '"')}"`)

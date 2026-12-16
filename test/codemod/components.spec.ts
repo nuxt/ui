@@ -12,6 +12,7 @@ describe('components', () => {
   <UCommandPalette :input="{ variant: 'none' }" placeholder="Go" />
   <UDashboardSearch :input="false" />
   <UListbox filter autofocus />
+  <UListbox :items="items" autofocus :autofocus-delay="100" />
   <UTheme :ui="{ dropdownMenu: { input: 'h-8' } }" />
 </template>
 `)
@@ -21,6 +22,7 @@ describe('components', () => {
   <UCommandPalette :filter="{ variant: 'none', placeholder: 'Go' }" />
   <UDashboardSearch :filter="false" />
   <UListbox :filter="{ autofocus: true }" />
+  <UListbox :items="items" />
   <UTheme :ui="{ dropdownMenu: { filter: 'h-8' } }" />
 </template>
 `)
@@ -243,6 +245,28 @@ describe('theme', () => {
 `)
   })
 
+  it('names the box slot of fields whose `base` moved', () => {
+    const { code, reports } = run(`export default defineAppConfig({
+  ui: {
+    inputTags: { variants: { size: { md: 'rounded-full' } } },
+    inputDate: { compoundVariants: [{ color: 'primary', class: 'ring-primary' }] },
+    editorToolbar: { variants: { layout: { fixed: 'gap-2' } } },
+    input: { variants: { variant: { outline: 'ring-default' } } }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toBe(`export default defineAppConfig({
+  ui: {
+    inputTags: { variants: { size: { md: { root: 'rounded-full' } } } },
+    inputDate: { compoundVariants: [{ color: 'primary', class: { root: 'ring-primary' } }] },
+    editorToolbar: { variants: { layout: { fixed: { root: 'gap-2' } } } },
+    input: { variants: { variant: { outline: { base: 'ring-default' } } } }
+  }
+})
+`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[6, 'fields']])
+  })
+
   it('migrates what it moves', () => {
     const result = migrateFiles([
       { filename: 'vite.config.ts', code: `import ui from '@nuxt/ui/vite'
@@ -268,6 +292,14 @@ describe('scripts', () => {
     const slots = new Set(themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))))
     const names = readdirSync('src/runtime/components').filter(file => file.endsWith('.vue')).map(file => kebabCase(file.slice(0, -4))).filter(name => /^[a-z]+$/.test(name))
     expect([...COMPONENT_ONLY]).toEqual(names.filter(name => !slots.has(name)))
+  })
+
+  it('flags the install note where Table or Editor is used', () => {
+    const notes = (code: string, filename = 'app.vue') => run(code, filename).notes
+    expect(notes(`<template>\n  <UTable :data="data" />\n</template>\n`)).toEqual(['optional-peer-dependencies'])
+    expect(notes(`const UEditor = resolveComponent('UEditor')\n`, 'a.ts')).toEqual(['optional-peer-dependencies'])
+    expect(notes(`import { getPaginationRowModel } from '@tanstack/table-core'\n`, 'a.ts')).toEqual(['optional-peer-dependencies'])
+    expect(notes(`<template>\n  <UButton />\n</template>\n`)).toEqual([])
   })
 
   it('rewrites imports', () => {
@@ -355,6 +387,41 @@ const x = tv({ base: '${'a '.repeat(150)}', extend: theme })
 </template>
 `)
     expect(sections(reports)).toEqual(['tanstack-table-v9', 'tanstack-table-v9'])
+  })
+
+  it('reports a Carousel `container` transition with `auto-height`', () => {
+    const { reports } = run(`<template>
+  <UCarousel auto-height :ui="{ container: 'transition-[height]' }" />
+  <UCarousel :ui="{ container: 'gap-4' }" />
+</template>
+`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'carousel-built-on-reka-ui']])
+  })
+
+  it('reports the TanStack Table changes a find and replace can\'t apply', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const columns = [{
+  id: 'select',
+  header: ({ table }) => h(UCheckbox, { modelValue: table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected() }),
+  meta: { rowspan: { td: span } }
+}]
+</script>
+
+<template>
+  <UTable :columns="columns" :ui="{ td: 'data-[pinned=left]:shadow-md' }" />
+</template>
+
+<style>
+td[data-pinned="right"] { color: red }
+</style>
+`)
+    expect(code).toContain(`data-[pinned=left]`)
+    expect(reports.map(report => [report.line, report.message.split(':')[0]])).toEqual([
+      [4, '`getIsSomePageRowsSelected()` is also true when all rows are selected now. Test `getIsAll…` first'],
+      [5, '`meta.rowspan` is removed'],
+      [10, 'Pinning uses `start` and `end`'],
+      [14, 'Pinning uses `start` and `end`']
+    ])
   })
 
   it('leaves every `mergeClasses` import when one can\'t be rewritten', () => {

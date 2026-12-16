@@ -1,14 +1,20 @@
 import { camelCase, pascalCase } from 'scule'
 import type { Context, Node } from '../ast'
-import { configObjects, isObject, keyName, properties, property, record } from '../ast'
+import { configObjects, isObject, keyName, properties, property, record, report } from '../ast'
 import type { Migration } from '..'
 import { appendProperties, objectOption, propertyNode, removeProperty, sourceAt } from '../config'
 import { ROOT_COMPONENTS } from './root-slot'
+import { BOX } from './fields'
 
 const SECTION = 'theme-shape'
 
 /** Single-element components whose top-level `base` moves under `slots`. */
 const SINGLE = ['BlogPosts', 'ChatShimmer', 'Container', 'DashboardGroup', 'DashboardResizeHandle', 'DashboardSidebarCollapse', 'DashboardSidebarToggle', 'FieldGroup', 'Form', 'Kbd', 'Link', 'Main', 'PageBody', 'PageColumns', 'PageGrid', 'PageList', 'PricingPlans', 'Skeleton']
+/** Components whose v4 `base` is `root` now: a plain class still styles the box. */
+const BASE_TO_ROOT = ['InputTags', 'InputDate', 'InputTime', 'EditorToolbar']
+/** Fields whose v4 `base`, the box, is the native element now. */
+const BOX_FIELDS = ['Input', 'Textarea', 'InputNumber', 'InputMenu']
+
 const PROSE = ['a', 'accordion-item', 'badge', 'blockquote', 'card-group', 'code', 'em', 'field-group', 'hr', 'icon', 'kbd', 'li', 'ol', 'p', 'steps', 'strong', 'tabs-item', 'tbody', 'td', 'th', 'thead', 'tr', 'ul'].map(name => camelCase(name))
 
 function isClass(node: Node): boolean {
@@ -39,13 +45,14 @@ function wrap(ctx: Context, value: Node, slot: string) {
   ctx.s.appendLeft(value.end, ' }')
 }
 
-/** A plain class in `variants` or a `compoundVariants` `class` names its slot. */
-function nameSlots(ctx: Context, config: Node, slot: string) {
+/** A plain class in `variants` or a `compoundVariants` `class` names its slot. `notice` is reported on each. */
+function nameSlots(ctx: Context, config: Node, slot: string, notice?: string) {
   for (const [, variant] of properties(property(config, 'variants'))) {
     for (const [, value] of properties(variant.value)) {
       if (isClass(value.value)) {
         wrap(ctx, value.value, slot)
         record(ctx, SECTION)
+        if (notice) report(ctx, 'fields', value.value.start, notice)
       }
     }
   }
@@ -56,6 +63,7 @@ function nameSlots(ctx: Context, config: Node, slot: string) {
     if (keyName(name) === 'className') ctx.s.overwrite(name.key.start, name.key.end, 'class')
     wrap(ctx, name.value, slot)
     record(ctx, SECTION)
+    if (notice) report(ctx, 'fields', name.value.start, notice)
   }
 }
 
@@ -74,9 +82,9 @@ function run(ctx: Context) {
         continue
       }
       const component = pascalCase(key)
-      const slot = ROOT_COMPONENTS.includes(component) ? 'root' : 'base'
+      const slot = ROOT_COMPONENTS.includes(component) || BASE_TO_ROOT.includes(component) ? 'root' : 'base'
       if (SINGLE.includes(component)) moveBase(ctx, config, slot)
-      nameSlots(ctx, config, slot)
+      nameSlots(ctx, config, slot, BOX_FIELDS.includes(component) ? `A plain class on ${ctx.prefix}${component} styled \`base\`: ${BOX}` : undefined)
     }
   }
 }

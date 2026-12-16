@@ -290,7 +290,7 @@ app.use(ui, {
     const code = `/// <reference types="vite/client" />
 const a = { ...b ?? c }
 `
-    expect(run(code, 'src/vite-env.d.ts')).toEqual({ code, carry: [], changes: [], reports: [] })
+    expect(run(code, 'src/vite-env.d.ts')).toEqual({ code, carry: [], changes: [], notes: [], reports: [] })
   })
 
   it('maps lazy components', () => {
@@ -587,6 +587,22 @@ const options = { ui: { header: { left: 'font-bold' } } }
 </template>
 `)
     expect(code).toContain(`{ ui: { header: { start: 'font-bold' } } }`)
+  })
+
+  it('maps side variants in slot function calls', () => {
+    const { code, reports } = run(`<template>
+  <UHeader>
+    <template #toggle="{ open, toggle, ui }">
+      <UButton :class="ui.toggle({ toggleSide: 'right' })" :aria-expanded="open" @click="toggle" />
+      <span :class="ui.other({ side: dir })" />
+      <span :class="classes.toggle({ toggleSide: 'right' })" />
+    </template>
+  </UHeader>
+</template>
+`)
+    expect(code).toContain(`ui.toggle({ toggleSide: 'end' })`)
+    expect(code).toContain(`classes.toggle({ toggleSide: 'right' })`)
+    expect(reports.map(report => report.message)).toEqual(['`side` in `ui.other()`: values that name a side are now `start`, `end`. Check what this expression evaluates to.'])
   })
 
   it('refuses non-HTML templates', () => {

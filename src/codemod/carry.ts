@@ -10,6 +10,7 @@ export interface Placed {
   original: string
   code: string
   changes: [section: string, count: number][]
+  notes: string[]
   reports: Report[]
   carry: Carry[]
   /** Set when the file can't be parsed: nothing is written into it. */

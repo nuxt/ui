@@ -121,6 +121,8 @@ export interface MigrateResult {
   code: string
   /** Changes applied, by section. */
   changes: [section: string, count: number][]
+  /** Sections whose note applies, though the file changed nothing for them. */
+  notes: string[]
   /** What's left to migrate by hand. */
   reports: Report[]
   /** Settings that move to another file, which `migrateFiles` writes there. */
@@ -131,6 +133,7 @@ export interface MigrateResult {
 export function migrate(code: string, filename: string, options: MigrateOptions = {}): MigrateResult {
   const selected = migrations.filter(migration => !options.sections?.length || options.sections.includes(migration.section))
   const changes = new Map<string, number>()
+  const notes = new Set<string>()
   const reports: Report[] = []
   const carry: Carry[] = []
   let output = code
@@ -145,6 +148,7 @@ export function migrate(code: string, filename: string, options: MigrateOptions 
     for (const migration of phase) migration.run(ctx)
     finishObjects(ctx)
     for (const [section, count] of ctx.changes) changes.set(section, (changes.get(section) ?? 0) + count)
+    for (const section of ctx.notes) notes.add(section)
     reports.push(...ctx.reports)
     for (const entry of ctx.carry) carry.push({ ...entry, at: reportIn(ctx.code, entry.section, entry.offset, '') })
     if (ctx.s.hasChanged()) output = ctx.s.toString()
@@ -153,6 +157,7 @@ export function migrate(code: string, filename: string, options: MigrateOptions 
   return {
     code: output,
     changes: [...changes],
+    notes: [...notes],
     reports: reports.sort((a, b) => a.line - b.line || a.column - b.column),
     carry
   }
@@ -186,7 +191,7 @@ export function migrateFiles(files: { filename: string, code: string }[], option
       try {
         return { filename, original: code, ...migrate(code, filename, { ...options, stay: stay.get(filename) }) }
       } catch (error) {
-        return { filename, original: code, code, changes: [], reports: [], carry: [], error: error as Error }
+        return { filename, original: code, code, changes: [], notes: [], reports: [], carry: [], error: error as Error }
       }
     })
     const unplaced = place(placed)
@@ -196,10 +201,11 @@ export function migrateFiles(files: { filename: string, code: string }[], option
       stay.get(carry.filename)!.set(carryKey(carry), message)
     }
   }
-  return placed.map(({ filename, code, changes, reports, error }) => ({
+  return placed.map(({ filename, code, changes, notes, reports, error }) => ({
     filename,
     code,
     changes,
+    notes,
     reports: reports.sort((a, b) => a.line - b.line || a.column - b.column),
     ...(error && { error })
   }))

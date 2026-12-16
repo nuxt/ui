@@ -6,7 +6,7 @@ import { attributesOf, migrateComponents, walkComponents } from '../components'
 
 const SECTION = 'fields'
 
-const BOX = 'the box is now `root` and `base` the native element. Move ring, background, radius, border and shadow to `class` or `root`, keep padding, text and `placeholder:` here.'
+export const BOX = 'the box is now `root` and `base` the native element. Move ring, background, radius, border and shadow to `class` or `root`, keep padding, text and `placeholder:` here.'
 
 const RULES: Record<string, ComponentRule> = {
   Input: { slotReports: { base: BOX } },

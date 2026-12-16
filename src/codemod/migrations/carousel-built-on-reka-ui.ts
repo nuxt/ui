@@ -33,6 +33,12 @@ function run(ctx: Context) {
     if (start && start.expression?.type !== 'NumericLiteral') {
       report(ctx, SECTION, start.prop.loc.start.offset, `\`start-index\` on ${ctx.prefix}${component} is now \`default-value\`, which only sets the first snap: use \`v-model\` or \`scrollTo\` if this value changes after mount`)
     }
+    // The `auto-height` height is on `viewport` now
+    const ui = attributes.find(attribute => attribute.name === 'ui' && attribute.kind === 'bind')
+    const container = ui?.expression?.type === 'ObjectExpression' ? propertyNode(ui.expression, 'container') : undefined
+    if (container && attributes.some(attribute => attribute.name === 'autoHeight')) {
+      report(ctx, SECTION, container.start, `With \`auto-height\` on ${ctx.prefix}${component}, the height is on \`viewport\` now: move its transition classes from \`container\` to \`viewport\``)
+    }
     const autoplay = attributes.find(attribute => attribute.name === 'autoplay' && attribute.kind === 'bind')
     const option = autoplay?.expression?.type === 'ObjectExpression' ? propertyNode(autoplay.expression, 'playOnInit') : undefined
     if (!autoplay || !option) return

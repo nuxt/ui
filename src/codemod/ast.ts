@@ -43,6 +43,8 @@ export interface Context {
   s: MagicString
   /** Edits made, by section. */
   changes: Map<string, number>
+  /** Sections whose note applies to the app, though this file changed nothing for them. */
+  notes: Set<string>
   reports: Report[]
   /** Object properties removed so far, so the next migration sees what's left. */
   removed: WeakSet<Node>
@@ -67,7 +69,7 @@ export const STYLE = /\.(?:css|scss|sass|less|styl|pcss|postcss)$/
 
 /** Parses a file. Throws on a syntax error. */
 export function createContext(code: string, filename: string, prefix: string): Context {
-  const ctx: Context = { filename, code, prefix, scripts: [], styles: [], s: new MagicString(code), changes: new Map(), reports: [], removed: new WeakSet(), replaced: new WeakSet(), dead: new WeakSet(), objects: new Map(), carry: [] }
+  const ctx: Context = { filename, code, prefix, scripts: [], styles: [], s: new MagicString(code), changes: new Map(), notes: new Set(), reports: [], removed: new WeakSet(), replaced: new WeakSet(), dead: new WeakSet(), objects: new Map(), carry: [] }
 
   if (filename.endsWith('.vue')) {
     const { descriptor, errors } = parseSFC(code, { filename })

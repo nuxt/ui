@@ -1,6 +1,6 @@
 import { camelCase, pascalCase } from 'scule'
 import type { Context, ElementNode, Node, ValueMap } from '../ast'
-import { attributeValue, componentName, configObjects, expressionOf, isObject, mapValue, nameRange, opaqueMembers, properties, property, propName, record, renameKeys, report, stringsIn, walk, walkElements } from '../ast'
+import { attributeValue, componentName, configObjects, expressionOf, expressions, isObject, mapValue, nameRange, opaqueMembers, properties, property, propName, record, renameKeys, report, stringsIn, walk, walkElements } from '../ast'
 import type { Migration } from '..'
 
 const SECTION = 'start-and-end-sides'
@@ -428,6 +428,22 @@ function resizableSource(bindings: { start: number, end: number, source: Resizab
   return best?.source
 }
 
+/** The side variants a slot function takes, by name: `toggleSide`, `side`, `position`. */
+const SLOT_VARIANTS: Record<string, ValueMap> = Object.assign({}, ...Object.values(PROPS))
+
+/** `ui.toggle({ toggleSide: 'right' })` in a slot that exposes the component's slot functions. */
+function migrateSlotCalls(ctx: Context, expression: Node) {
+  walk(expression, (node) => {
+    if (node.type !== 'CallExpression' || node.callee.type !== 'MemberExpression' || node.callee.object.type !== 'Identifier' || node.callee.object.name !== 'ui') return
+    const [options] = node.arguments
+    if (!isObject(options)) return
+    for (const [key, entry] of properties(options)) {
+      const map = SLOT_VARIANTS[key]
+      if (map) mapLiteral(ctx, entry.value, map, `\`${key}\` in \`ui.${node.callee.property?.name}()\``)
+    }
+  })
+}
+
 /** `h(USlideover, { side })`, `overlay.create(USlideover, { props: { side } })`, `useResizable(id, { side })` and JSX. */
 function migrateScript(ctx: Context, script: Node) {
   let bindings: ReturnType<typeof resizableBindings> | undefined
@@ -495,6 +511,9 @@ export default {
     }
     for (const script of ctx.scripts) {
       migrateScript(ctx, script)
+    }
+    for (const expression of expressions(ctx)) {
+      migrateSlotCalls(ctx, expression)
     }
     // A `ui` object in a script can feed `<UTheme v-bind>`, which takes slots directly
     let usesTheme = false

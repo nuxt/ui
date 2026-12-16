@@ -19,7 +19,7 @@ A file it can't parse is skipped and the exit code is 1.
 
 Options:
   --dry              List the files it would change without writing them
-  --section <list>   Only run these sections of the guide, comma separated:
+  --section <list>   Only run these sections of the guide, comma separated or repeated:
                      ${migrations.map(migration => migration.section).join(', ')}
   --prefix <prefix>  The component prefix (default: read from the module options, else U)
   -h, --help         Show this help
@@ -32,7 +32,7 @@ async function run(argv: string[]) {
     allowPositionals: true,
     options: {
       dry: { type: 'boolean' },
-      section: { type: 'string' },
+      section: { type: 'string', multiple: true },
       prefix: { type: 'string' },
       help: { type: 'boolean', short: 'h' }
     }
@@ -44,7 +44,7 @@ async function run(argv: string[]) {
     process.exit(values.help ? 0 : 1)
   }
 
-  const sections = values.section?.split(',').map(section => section.trim()).filter(Boolean)
+  const sections = values.section?.flatMap(value => value.split(',')).map(section => section.trim()).filter(Boolean)
   const unknown = sections?.filter(section => !migrations.some(migration => migration.section === section))
   if (unknown?.length) {
     consola.error(`Unknown section: ${unknown.join(', ')}`)
@@ -132,6 +132,7 @@ async function run(argv: string[]) {
       continue
     }
 
+    for (const section of result.notes) applied.add(section)
     if (result.code !== sources[index]!.code) {
       changed++
       for (const [section] of result.changes) applied.add(section)
