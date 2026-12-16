@@ -246,6 +246,16 @@ describe('Command', () => {
 
       expect(wrapper.find('[data-slot="command-empty"]').text()).toBe('Nothing for zzz')
     })
+
+    it('leaves out a group without commands and the empty text while loading', async () => {
+      const wrapper = await mountSuspended(Command, { props: { items: [{ type: 'group', label: 'Users', items: [] }], filter: false, loading: true } })
+
+      expect(wrapper.find('[data-slot="command-group-label"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="command-empty"]').text()).toBe('')
+
+      await wrapper.setProps({ loading: false })
+      expect(wrapper.find('[data-slot="command-empty"]').text()).toBe('No data')
+    })
   })
 
   describe('actions', () => {

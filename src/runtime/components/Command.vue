@@ -289,13 +289,15 @@ type Entry = Record<string, any>
 
 // A string is its own value and label, and a command without a `value` reports its label:
 // every command is an object from here on, in the template, in the slots and for UI SDK, which reads the pages and the shortcuts from it
+// A group without commands is left out, so its label doesn't show over an empty list, like one that a search empties
 function toEntries(entries: readonly CommandItem<any>[] | undefined): Entry[] | undefined {
-  return entries?.map((entry) => {
+  return entries?.flatMap((entry) => {
     if (typeof entry === 'string') {
       return { value: entry, label: entry }
     }
     if (entry.type === 'group') {
-      return { ...entry, items: toEntries(entry.items) }
+      const items = toEntries(entry.items)
+      return items?.length ? { ...entry, items } : []
     }
     if (entry.type === 'separator') {
       return entry
@@ -641,7 +643,9 @@ defineExpose({
 
     <CommandEmpty v-slot="{ state }">
       <slot name="empty" :query="state.query" :loading="state.loading">
-        {{ state.query ? t('command.noMatch', { searchTerm: state.query }) : t('command.noData') }}
+        <template v-if="!state.loading">
+          {{ state.query ? t('command.noMatch', { searchTerm: state.query }) : t('command.noData') }}
+        </template>
       </slot>
     </CommandEmpty>
 
