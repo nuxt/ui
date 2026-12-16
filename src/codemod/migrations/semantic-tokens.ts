@@ -1,6 +1,7 @@
 import type { Context, ValueMap } from '../ast'
 import { maskCss, record, report } from '../ast'
 import type { Migration } from '..'
+import type { Text } from '../strings'
 import { classTokens, texts, utilityOf, variables } from '../strings'
 
 const SECTION = 'semantic-tokens'
@@ -66,6 +67,58 @@ export function renameUtility(utility: string): string | undefined {
   return `${prefix}-${to}${opacity}`
 }
 
+/** A variable declaration of a stylesheet or a `style` attribute, with the rule it sits in. */
+interface Declaration { name: string, value: string, start: number, end: number, block: number }
+
+function declarationsOf(text: Text): Declaration[] {
+  const masked = text.kind === 'css' ? maskCss(text.value) : text.value
+  // The offset of the `{` each character sits in, -1 at the top level and in a `style` attribute
+  const blocks: number[] = []
+  const stack: number[] = []
+  for (let index = 0; index < masked.length; index++) {
+    if (masked[index] === '}') stack.pop()
+    blocks.push(stack.at(-1) ?? -1)
+    if (masked[index] === '{') stack.push(index)
+  }
+  return [...masked.matchAll(/(?<![\w-])(--ui-[a-z-]+)\s*:([^;{}]*);?/g)].map(match => ({
+    name: match[1]!,
+    value: text.value.slice(match.index + match[0].indexOf(':') + 1, match.index + match[0].length - (match[0].endsWith(';') ? 1 : 0)).trim(),
+    start: text.start + match.index,
+    end: text.start + match.index + match[0].length,
+    block: blocks[match.index]!
+  }))
+}
+
+/**
+ * Merged tokens a rule sets to the same value as the other token of their v5 variable, like `--ui-bg-inverted` and
+ * `--ui-border-inverted` both set to `var(--ui-color-neutral-950)`: the first declaration of the rule is renamed, the others go.
+ */
+function safeMerges(text: Text): Map<number, 'rename' | 'remove'> {
+  const plan = new Map<number, 'rename' | 'remove'>()
+  if (text.kind !== 'css' && text.kind !== 'attribute') return plan
+  const declarations = declarationsOf(text)
+  for (const declaration of declarations) {
+    if (!MERGED.has(declaration.name)) continue
+    const to = VARIABLES[declaration.name]
+    const others = declarations.filter(other => other !== declaration && other.block === declaration.block && (other.name === to || VARIABLES[other.name] === to))
+    if (!others.length || others.some(other => other.name === to || other.value !== declaration.value)) continue
+    const first = [declaration, ...others].sort((a, b) => a.start - b.start)[0]!
+    plan.set(declaration.start, first === declaration && others.every(other => MERGED.has(other.name)) ? 'rename' : 'remove')
+  }
+  return plan
+}
+
+/** A declaration with its line when it stands alone on it. */
+function lineOf(ctx: Context, declaration: Declaration): [number, number] {
+  let start = declaration.start
+  while (start > 0 && (ctx.code[start - 1] === ' ' || ctx.code[start - 1] === '\t')) start--
+  if (start > 0 && ctx.code[start - 1] !== '\n') return [declaration.start, declaration.end]
+  let end = declaration.end
+  while (ctx.code[end] === ' ' || ctx.code[end] === '\t') end++
+  if (ctx.code[end] === '\r') end++
+  return ctx.code[end] === '\n' ? [start, end + 1] : [declaration.start, declaration.end]
+}
+
 function migrateClasses(ctx: Context) {
   for (const text of texts(ctx)) {
     for (const { token, start } of classTokens(text)) {
@@ -85,15 +138,25 @@ function migrateClasses(ctx: Context) {
       }
     }
 
+    const merges = safeMerges(text)
+    const declarations = merges.size ? declarationsOf(text) : []
+    const removed: [number, number][] = []
     for (const { name, start } of variables(text, VARIABLE)) {
       const to = VARIABLES[name]
-      if (!to) continue
+      if (!to || removed.some(([from, end]) => start >= from && start < end)) continue
+      if (merges.get(start) === 'remove') {
+        const range = lineOf(ctx, declarations.find(declaration => declaration.start === start)!)
+        ctx.s.remove(...range)
+        removed.push(range)
+        record(ctx, SECTION)
+        continue
+      }
       // A declaration, not a `var()` read: in stylesheets, `style` attributes, arbitrary properties like `[--ui-bg:white]`
       // in classes and strings, and `:style` keys like `{ '--ui-bg': 'white' }`
       const declares = text.kind === 'css' || text.kind === 'attribute' || ((text.kind === 'class' || text.kind === 'string') && text.value[start - text.start - 1] === '[')
       const declaration = declares ? text.value.slice(start - text.start + name.length).match(/^\s*:([^;}\]]*)/) : undefined
       const key = text.sets && text.value === name
-      if ((declaration || key) && MERGED.has(name)) {
+      if ((declaration || key) && MERGED.has(name) && !merges.has(start)) {
         // Two v4 tokens share the v5 one: moving the override would also change the other
         report(ctx, SECTION, start, `\`${name}\` is removed. Its v5 variable \`${to}\` also sets ${SHARED[name]}: move this override to \`${to}\` only if both should change.`)
         continue

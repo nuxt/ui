@@ -138,6 +138,38 @@ const read = getComputedStyle(document.body).getPropertyValue('--ui-border-muted
     expect(bound.reports.map(report => report.message.split(' ')[0])).toEqual(['`--ui-border-inverted`', '`--ui-bg-muted`', '`--ui-text-toned`', '`--ui-border-muted`'])
   })
 
+  it('moves merged tokens a rule sets to the same value as the other one', () => {
+    const { code, reports } = run(`:root {
+  --ui-bg-inverted: var(--ui-color-neutral-950);
+  --ui-border: #ededed;
+  --ui-border-muted: #ededed;
+  --ui-text: var(--ui-color-neutral-950);
+  --ui-text-toned: #393c41;
+  --ui-border-inverted: var(--ui-color-neutral-950);
+}
+
+.dark {
+  --ui-bg-inverted: white;
+}
+`, 'main.css')
+    expect(code).toBe(`:root {
+  --ui-neutral: var(--ui-color-neutral-950);
+  --ui-border-default: #ededed;
+  --ui-text-default: var(--ui-color-neutral-950);
+  --ui-text-toned: #393c41;
+}
+
+.dark {
+  --ui-bg-inverted: white;
+}
+`)
+    expect(reports.map(report => report.message.split(' ')[0])).toEqual(['`--ui-border-default`', '`--ui-text-toned`', '`--ui-bg-inverted`'])
+    expect(run(`<template>
+  <div style="--ui-bg-inverted: black; --ui-border-inverted: black" />
+</template>
+`).code).toContain(`style="--ui-neutral: black; "`)
+  })
+
   it('renames `--font-heading` and `--ui-container`', () => {
     const { code } = run(`@theme {
   --font-heading: 'Outfit', sans-serif;
