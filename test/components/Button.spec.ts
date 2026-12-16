@@ -5,6 +5,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Button from '../../src/runtime/components/Button.vue'
+import LinkBase from '../../src/runtime/components/LinkBase.vue'
 import { UForm } from '#components'
 
 describe('Button', () => {
@@ -145,6 +146,14 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled()
     expect(button.attributes()).toMatchObject({ 'aria-disabled': 'true', 'data-disabled': '' })
     expect(button.attributes('disabled')).toBeUndefined()
+  })
+
+  test('renders its link through LinkBase', async () => {
+    // The router's own link: Inertia swaps LinkBase for its Link, a plain `<a>` would reload the page
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', to: '/link' } })
+
+    expect(wrapper.findComponent(LinkBase).exists()).toBe(true)
+    expect(wrapper.find('a').attributes('data-slot')).toBe('button')
   })
 
   test('does not navigate when a link is disabled', async () => {

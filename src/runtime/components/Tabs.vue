@@ -112,7 +112,7 @@ export type TabsSlots<T extends TabsItem = TabsItem> = {
 </script>
 
 <script setup lang="ts" generic="T extends TabsItem">
-import { computed } from 'vue'
+import { computed, mergeProps } from 'vue'
 import { tabs } from '@ui-sdk/core/tabs'
 import { createTabsController, Tabs as Root, TabsList as List, TabsIndicator, TabsTab, TabsTabIcon, TabsPanel as Panel } from '@ui-sdk/vue/tabs'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -128,6 +128,7 @@ import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UBadge from './Badge.vue'
 import ULink from './Link.vue'
+import ULinkBase from './LinkBase.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -193,15 +194,15 @@ defineExpose({
         :is="item.to || item.href ? ULink : LinkSlot"
         v-for="(item, index) of props.items"
         :key="item.value ?? index"
-        v-slot="{ href, navigate, rel, target, isExternal }"
+        v-slot="{ href, navigate, rel, target, isExternal, ...link }"
         v-bind="item.to || item.href ? omit(pickLinkProps(item), ['as', 'type', 'disabled', 'onClick']) : {}"
         custom
       >
         <TabsTab v-bind="getItemAttrs(item)" :value="item.value ?? String(index)" :disabled="item.disabled" :class="item.ui?.tab">
           <template v-if="href" #render="{ props: partProps, children }">
-            <a v-bind="partProps" :href="href" :rel="rel" :target="target" @click="!isExternal && navigate?.($event)">
+            <ULinkBase v-bind="mergeProps(omit(link, ['as', 'type', 'disabled', 'active']), partProps, { href, rel, target, navigate, isExternal })">
               <component :is="children" />
-            </a>
+            </ULinkBase>
           </template>
 
           <template #default="{ state }">

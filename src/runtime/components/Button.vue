@@ -68,6 +68,7 @@ import { useButtonParts } from '../parts/button'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import ULink from './Link.vue'
+import ULinkBase from './LinkBase.vue'
 
 // The attributes land on the button, through UI SDK's part, and not on the link around it
 defineOptions({ inheritAttrs: false })
@@ -83,7 +84,8 @@ const overrides = useComponentOverrides((ui: Button['AppConfig']['ui']) => ui.bu
 const { orientation, size: buttonSize } = useButtonGroup<ButtonProps>(_props)
 
 // Without `to` or `href`, `LinkSlot` stands in for the Link and these are never read.
-// The element binds the part's props before `navigate`, so a disabled or pending button stops the router
+// With them, the element is `ULinkBase`, the router's own link (Inertia's too): it runs the part's `onClick`
+// before `navigate`, so a disabled or pending button stops the router, and a disabled one keeps its `href` like UI SDK's link buttons
 const isLink = computed(() => !!(props.to ?? props.href))
 const linkProps = useForwardProps(props, linkPropKeys)
 
@@ -168,14 +170,10 @@ useButtonParts(ui, () => props.ui)
     >
       <template #render="{ props: part, state }">
         <component
-          :is="href ? 'a' : tag"
+          :is="href ? ULinkBase : tag"
           data-slot="button"
           :class="part.class"
-          v-bind="bindings(link, part)"
-          :href="href"
-          :rel="rel"
-          :target="target"
-          @click="!isExternal && navigate?.($event)"
+          v-bind="href ? { ...bindings(link, part), href, rel, target, navigate, isExternal } : bindings(link, part)"
         >
           <slot name="leading" :ui="ui" :state="state">
             <UIcon v-if="loadingSide(state.pending) === 'leading'" :name="loadingIcon" data-slot="button-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon, active, loading: true })" />

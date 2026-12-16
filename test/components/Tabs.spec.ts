@@ -6,6 +6,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import type { TabsController } from '@ui-sdk/vue/tabs'
 import Tabs from '../../src/runtime/components/Tabs.vue'
+import LinkBase from '../../src/runtime/components/LinkBase.vue'
 import type { TabsItem, TabsProps, TabsEmits } from '../../src/runtime/components/Tabs.vue'
 
 describe('Tabs', () => {
@@ -280,6 +281,8 @@ describe('Tabs', () => {
       // A disabled tab stays a focusable link, UI SDK cancels its navigation
       expect(tabs[1]!.attributes('href')).toContain('#activity')
       expect(tabs[1]!.attributes('aria-disabled')).toBe('true')
+      // The router's own link: Inertia swaps LinkBase for its Link, a plain `<a>` would reload the page
+      expect(wrapper.findAllComponents(LinkBase)).toHaveLength(2)
     })
   })
 
