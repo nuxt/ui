@@ -884,6 +884,78 @@ describe('Form', () => {
     wrapper.unmount()
   })
 
+  it('keeps a reset over a validation that started before it', async () => {
+    let release!: () => void
+    const wrapper: any = await renderForm({
+      props: {
+        validate: () => new Promise(resolve => release = () => resolve([{ name: 'email', message: 'Required' }]))
+      },
+      slotTemplate: `<UField name="email"><UInput id="email" /></UField>`
+    })
+    document.body.appendChild(wrapper.element)
+
+    const validation = wrapper.vm.validate({ silent: true })
+    ;(wrapper.element as HTMLFormElement).reset()
+    await new Promise(resolve => setTimeout(resolve, 10))
+    release()
+    await validation
+    await flushPromises()
+
+    expect(wrapper.vm.errors).toEqual([])
+    wrapper.unmount()
+  })
+
+  it('submits nothing when reset while the submit validates', async () => {
+    let release!: (errors: any[]) => void
+    const onSubmit = vi.fn()
+    const onError = vi.fn()
+    const wrapper: any = await renderForm({
+      props: {
+        validate: () => new Promise(resolve => release = resolve),
+        onSubmit,
+        onError
+      },
+      slotTemplate: `<UField name="email"><UInput id="email" /></UField>`
+    })
+    document.body.appendChild(wrapper.element)
+
+    for (const errors of [[], [{ name: 'email', message: 'Required' }]]) {
+      const submit = wrapper.vm.submit()
+      ;(wrapper.element as HTMLFormElement).reset()
+      await new Promise(resolve => setTimeout(resolve, 10))
+      release(errors)
+      await submit
+      await flushPromises()
+    }
+
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onError).not.toHaveBeenCalled()
+    expect(wrapper.vm.errors).toEqual([])
+    wrapper.unmount()
+  })
+
+  it('keeps its errors and fields when a listener cancels the reset', async () => {
+    const wrapper: any = await renderForm({
+      props: { validate: () => [{ name: 'email', message: 'Required' }] },
+      slotTemplate: `<UField name="email"><UInput id="email" /></UField>`
+    })
+    document.body.appendChild(wrapper.element)
+
+    await wrapper.find('#email').setValue('typed')
+    await wrapper.vm.validate({ silent: true })
+    expect(wrapper.vm.dirty).toBe(true)
+
+    wrapper.element.addEventListener('reset', (event: Event) => event.preventDefault())
+    ;(wrapper.element as HTMLFormElement).reset()
+    await new Promise(resolve => setTimeout(resolve, 10))
+    await flushPromises()
+
+    expect(wrapper.vm.errors).toHaveLength(1)
+    expect(wrapper.vm.dirty).toBe(true)
+    expect((wrapper.find('#email').element as HTMLInputElement).value).toBe('typed')
+    wrapper.unmount()
+  })
+
   it('empties the bound controls when the state goes back to undefined', async () => {
     const items = [{ label: 'One', value: 'one' }, { label: 'Two', value: 'two' }]
     const filled = () => ({ select: 'two', radio: 'two', number: 4, checkbox: true, group: ['two'], rating: 3, otp: '12', password: 'secret' })
