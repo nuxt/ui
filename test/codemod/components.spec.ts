@@ -528,6 +528,13 @@ export const id = (row: TableRow<User>) => row.id
 `)
   })
 
+  it('reports Drawers imported from their file', () => {
+    const { reports } = run(`const load = () => import('@nuxt/ui/components/Drawer.vue')
+type Drawer = typeof import('@nuxt/ui/components/Drawer.vue').default
+`, 'drawer.ts')
+    expect(reports.map(report => [report.line, report.section])).toEqual([[1, 'drawer-built-on-reka-ui']])
+  })
+
   it('upgrades TanStack Table in `package.json`', () => {
     const { code, reports } = run(`{
   "dependencies": {

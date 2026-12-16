@@ -1,5 +1,5 @@
 import type { Context } from '../ast'
-import { record, report, walkElements } from '../ast'
+import { record, report, walk, walkElements } from '../ast'
 import type { Migration } from '..'
 import type { PropRule } from '../components'
 import { attributesOf, migrateComponents, sameCase, walkComponents } from '../components'
@@ -52,6 +52,17 @@ function run(ctx: Context) {
       report(ctx, SECTION, element.loc.start.offset, `${label}: \`inset\` now defaults to \`true\`, add \`:inset="false"\` for the v4 look`)
     }
   })
+
+  // A Drawer imported from its file, rendered with `<component :is>` where its props can't be read
+  for (const script of ctx.scripts) {
+    walk(script, (node, parent) => {
+      // Not `typeof import('…')`: the type renders nothing
+      if (parent?.type === 'TSImportType' || parent?.type === 'TSLiteralType') return
+      if (node.type === 'StringLiteral' && /^@nuxt\/ui\/components\/Drawer\.vue$/.test(node.value)) {
+        report(ctx, SECTION, node.start, 'Drawers rendered from this import: `handle` now defaults to `false` and `inset` to `true`, add `handle :inset="false"` for the v4 look, and `direction` is now `side`')
+      }
+    })
+  }
 
   // vaul-vue's attributes and selectors
   if (ctx.template) {
