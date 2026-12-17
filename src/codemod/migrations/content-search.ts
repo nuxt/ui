@@ -56,6 +56,11 @@ function run(ctx: Context) {
     report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed with its component, target the markup that replaces it`)
   }
 
+  // The v4 search modal was `data-slot="modal"`, which no slot has anymore: the selector would match every Modal root
+  for (const match of ctx.code.matchAll(/(?:\[\s*data-slot\s*|data-\[slot)=\s*\\?["']?modal\b/g)) {
+    report(ctx, SECTION, match.index, '`data-slot="modal"` was the ContentSearch modal, which is removed, target the Modal that replaces it')
+  }
+
   // A name of the library, not one of the app's own components
   const component = new RegExp(`^(?:Lazy)?${ctx.prefix}(?:${COMPONENTS.join('|')})$|@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
   for (const expression of expressions(ctx)) {

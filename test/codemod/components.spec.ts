@@ -785,7 +785,7 @@ import type { ContentSearchLink as Link, ButtonProps } from '@nuxt/ui'
   <LazyUContentSearch :navigation="navigation" />
   <UContentNavigation />
   <UTheme :ui="{ contentSearch: { modal: 'h-96' } }" />
-  <div class="[&_[data-slot=content-search-modal]]:p-0" />
+  <div class="[&_[data-slot=content-search-modal]]:p-0 [&_[data-slot=modal]]:p-0" />
 </template>
 `)
     expect(code).toContain('<LazyUContentSearch')
@@ -796,7 +796,8 @@ import type { ContentSearchLink as Link, ButtonProps } from '@nuxt/ui'
       [8, 'UContentSearchButton'],
       [9, 'UContentSearch'],
       [11, '`contentSearch`'],
-      [12, '`data-slot="content-search-modal"`']
+      [12, '`data-slot="content-search-modal"`'],
+      [12, '`data-slot="modal"`']
     ])
 
     const locale = run(`export default defineLocale({
