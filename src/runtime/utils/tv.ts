@@ -116,6 +116,10 @@ export function loadConfigCompiler(): Promise<void> {
   configCompilerLoading ??= import('cn/config').then(({ createCn }) => {
     configCompiler = createCn
     configCompilerLoaded.value = true
+  }, (error) => {
+    // A failed chunk request is retried on the next call rather than kept
+    configCompilerLoading = undefined
+    throw error
   })
   return configCompilerLoading
 }
@@ -883,8 +887,9 @@ export function engineFor(config?: TVMergeConfig, prefix?: string): Engine {
     return defaultEngine
   }
   if (needsConfigCompiler(config) && !configCompilerLoaded.value) {
-    // Read in the component's computed overrides, so they re-resolve once it's loaded
-    loadConfigCompiler()
+    // Read in the component's computed overrides, so they re-resolve once it's loaded.
+    // Until then the defaults merge, and a failed load is retried on the next render
+    loadConfigCompiler().catch(() => {})
     return createEngine(config, prefix)
   }
   const configKey = config ? contentKey(config) : ''
