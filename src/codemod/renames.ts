@@ -31,6 +31,17 @@ function references(script: Node, name: string): Node[] {
 /** Renames a local name across the scripts and template expressions of a file: `:is="UContentToc"`. */
 export function renameReferences(ctx: Context, from: string, to: string): number {
   let count = 0
+  // `export { ContentTocProps }` keeps its public name: `export { PageTocProps as ContentTocProps }`
+  for (const script of ctx.scripts) {
+    for (const statement of script.body) {
+      if (statement.type !== 'ExportNamedDeclaration' || statement.source) continue
+      for (const specifier of statement.specifiers) {
+        if (specifier.type !== 'ExportSpecifier' || specifier.local.name !== from) continue
+        ctx.s.overwrite(specifier.local.start, specifier.local.end, specifier.exported.start === specifier.local.start ? `${to} as ${from}` : to)
+        count++
+      }
+    }
+  }
   for (const script of expressions(ctx)) {
     // A shorthand `{ UContentToc }` holds the key and the value at the same range
     const seen = new Set<number>()
@@ -79,13 +90,40 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
 
   // App config and Vue plugin `ui` objects
   for (const ui of configObjects(ctx)) {
-    if (!properties(ui).some(([, property]) => isObject(property.value))) continue
+    if (!properties(ui).some(([key, property]) => isObject(property.value) || (key && keyed[key]))) continue
     record(ctx, section, renameKeys(ctx, ui, keyed, collide('`ui`')))
   }
 
   // Locale namespaces
   for (const messages of localeMessages(ctx)) {
     record(ctx, section, renameKeys(ctx, messages, keyed, collide('the locale messages')))
+  }
+
+  /** Renames the types `statement` imports or re-exports, a re-export keeping its public name. */
+  function renameTypes(statement: Node) {
+    for (const specifier of statement.specifiers) {
+      const exported = specifier.type === 'ExportSpecifier'
+      const name = exported ? specifier.local.name ?? specifier.local.value : importedName(specifier)
+      if (!name) continue
+      const owner = Object.keys(renames).filter(component => name.startsWith(component) && /^[A-Z]|^$/.test(name.slice(component.length)))
+        .sort((a, b) => b.length - a.length)[0]
+      if (!owner) continue
+      const to = renames[owner]!.types?.[name]
+      if (to === name) continue
+      if (!to) {
+        report(ctx, section, specifier.start, `\`${name}\`: ${prefix}${owner} is now ${prefix}${renames[owner]!.to}, use its types`)
+        continue
+      }
+      if (exported) {
+        ctx.s.overwrite(specifier.local.start, specifier.local.end, specifier.exported.start === specifier.local.start ? `${to} as ${name}` : to)
+        record(ctx, section)
+        continue
+      }
+      ctx.s.overwrite(specifier.imported.start, specifier.imported.end, to)
+      // `{ ContentTocProps }` is both the imported and the local name
+      if (specifier.local.start === specifier.imported.start) renameReferences(ctx, name, to)
+      record(ctx, section)
+    }
   }
 
   for (const script of ctx.scripts) {
@@ -129,23 +167,14 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
         continue
       }
       if (!SOURCE.test(from) && !file) continue
-      for (const specifier of statement.specifiers) {
-        const name = importedName(specifier)
-        if (!name) continue
-        const owner = Object.keys(renames).filter(component => name.startsWith(component) && /^[A-Z]|^$/.test(name.slice(component.length)))
-          .sort((a, b) => b.length - a.length)[0]
-        if (!owner) continue
-        const to = renames[owner]!.types?.[name]
-        if (to === name) continue
-        if (!to) {
-          report(ctx, section, specifier.start, `\`${name}\`: ${prefix}${owner} is now ${prefix}${renames[owner]!.to}, use its types`)
-          continue
-        }
-        ctx.s.overwrite(specifier.imported.start, specifier.imported.end, to)
-        // `{ ContentTocProps }` is both the imported and the local name
-        if (specifier.local.start === specifier.imported.start) renameReferences(ctx, name, to)
-        record(ctx, section)
-      }
+      renameTypes(statement)
+    }
+  }
+
+  // `export type { ContentTocLink } from '@nuxt/ui'` keeps its public name
+  for (const script of ctx.scripts) {
+    for (const statement of script.body) {
+      if (statement.type === 'ExportNamedDeclaration' && typeof statement.source?.value === 'string' && SOURCE.test(statement.source.value)) renameTypes(statement)
     }
   }
 

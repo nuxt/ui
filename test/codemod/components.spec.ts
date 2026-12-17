@@ -1000,5 +1000,27 @@ import type { ContentTocProps } from '#ui/components/content/ContentToc.vue'
     expect(file.code).toContain(`import UPageToc from '@nuxt/ui/components/PageToc.vue'`)
     expect(file.code).toContain(`import type { PageTocProps } from '#ui/components/PageToc.vue'`)
     expect(file.code).toContain('<UPageToc />')
+
+    const barrel = run(`export type { ContentTocLink, ContentSurroundProps as SurroundProps } from '@nuxt/ui'
+import type { ContentTocProps } from '@nuxt/ui'
+export type { ContentTocProps }
+`, 'types.ts')
+    expect(barrel.code).toBe(`export type { PageTocLink as ContentTocLink, PageSurroundProps as SurroundProps } from '@nuxt/ui'
+import type { PageTocProps } from '@nuxt/ui'
+export type { PageTocProps as ContentTocProps }
+`)
+    expect(run(barrel.code, 'types.ts').code).toBe(barrel.code)
+
+    const bound = run(`export default defineAppConfig({
+  ui: { contentToc: tocTheme }
+})
+`, 'app.config.ts')
+    expect(bound.code).toContain('ui: { pageToc: tocTheme }')
+
+    const extended = run(`export default extendLocale(en, {
+  messages: { contentToc: { title: 'Contents' } }
+})
+`, 'locale.ts')
+    expect(extended.code).toContain(`messages: { pageToc: { title: 'Contents' } }`)
   })
 })
