@@ -90,10 +90,14 @@ function cleanOverride(value: unknown, depth: number): unknown {
   return result
 }
 
+// Components read `defaultVariants` as the default of any prop, so a link or the AI
+// only sets the props a theme is about, to a variant name.
+const DEFAULT_VARIANT_PROPS = new Set(['color', 'size', 'variant'])
+const VARIANT_NAME = /^[\w-]{1,30}$/
+
 /**
  * A component override from a link or the AI is theme data: class strings in `slots`,
- * `variants` and `compoundVariants`, and plain values in `defaultVariants`, which
- * components read as prop defaults.
+ * `variants` and `compoundVariants`, and the `color`, `size` and `variant` it defaults to.
  */
 export function sanitizeComponentOverride(input: unknown): Record<string, any> {
   const result = cleanOverride(input, 0)
@@ -101,7 +105,7 @@ export function sanitizeComponentOverride(input: unknown): Record<string, any> {
 
   const override = result as Record<string, any>
   if (override.defaultVariants && typeof override.defaultVariants === 'object') {
-    override.defaultVariants = Object.fromEntries(Object.entries(override.defaultVariants).filter(([, value]) => typeof value !== 'object'))
+    override.defaultVariants = Object.fromEntries(Object.entries(override.defaultVariants).filter(([key, value]) => DEFAULT_VARIANT_PROPS.has(key) && typeof value === 'string' && VARIANT_NAME.test(value)))
   }
   return override
 }
