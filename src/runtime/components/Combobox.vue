@@ -210,7 +210,7 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
    */
   inputInContent?: boolean | ComboboxInputProps
   /**
-   * Render only the rows in view, for large lists. Rows share one height and groups are flattened.
+   * Render only the rows in view, for large lists. Rows aren't measured and groups are flattened.
    * @defaultValue false
    */
   virtualize?: boolean | {
@@ -220,9 +220,11 @@ export interface ComboboxProps<T extends readonly ComboboxItem<any>[] = Combobox
      */
     overscan?: number
     /**
-     * Height of each row, in pixels. Defaults to the item height of the `size`.
+     * Size of a row, in pixels, from its index. Rows aren't measured, they take this height.
+     * Defaults to the item height of the `size`.
+     * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
      */
-    rowSize?: number
+    estimate?: (index: number) => number
   }
   /**
    * @defaultValue 'primary'
@@ -510,7 +512,7 @@ const virtualRows = computed(() => {
   const described = !!slots['item-description'] || flatten(items.value).some(item => item.description)
   return {
     overscan: options.overscan ?? 4,
-    size: options.rowSize ?? getEstimateSize([], size.value ?? 'md', undefined, described)(0)
+    estimate: options.estimate ?? (() => getEstimateSize([], size.value ?? 'md', undefined, described)(0))
   }
 })
 

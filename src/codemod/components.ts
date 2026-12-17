@@ -145,8 +145,10 @@ export interface PropRule {
    * `''` for the bare attribute, `':false'` for `:x="false"`.
    */
   replace?: Record<string, string>
-  /** Keys renamed in an object literal value: `{ estimateSize: 'rowSize' }` on `virtualize`. */
+  /** Keys renamed in an object literal value: `{ left: 'start' }`. */
   keys?: ValueMap
+  /** Runs on an object literal value, like `migrateEstimate` on `virtualize`. */
+  object?: (ctx: Context, section: string, label: string, object: Node) => void
   /** Reported where `negate` or `replace` can't apply: a bound value, or a value `replace` doesn't list. */
   otherwise?: string
 }
@@ -255,6 +257,9 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
       }
       if (prop.keys && isObject(attribute.expression)) {
         record(ctx, section, renameKeys(ctx, attribute.expression, prop.keys))
+      }
+      if (prop.object && isObject(attribute.expression)) {
+        prop.object(ctx, section, label, attribute.expression)
       }
       if (prop.values) {
         if (attribute.kind === 'static' && attribute.value && prop.values[attribute.value.value]) {

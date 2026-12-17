@@ -69,7 +69,7 @@ export interface TreeProps<T extends TreeItem = TreeItem, M extends TreeMode = '
    */
   nested?: boolean
   /**
-   * Render only the rows in view, for large trees. The rows are flat and share one height.
+   * Render only the rows in view, for large trees. The rows are flat and aren't measured.
    * @defaultValue false
    */
   virtualize?: boolean | {
@@ -79,9 +79,11 @@ export interface TreeProps<T extends TreeItem = TreeItem, M extends TreeMode = '
      */
     overscan?: number
     /**
-     * Height of each row, in pixels. Defaults to the row height of the `size`.
+     * Size of a row, in pixels, from its index. Rows aren't measured, they take this height.
+     * Defaults to the row height of the `size`.
+     * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
      */
-    rowSize?: number
+    estimate?: (index: number) => number
   }
   /**
    * @defaultValue 'primary'
@@ -211,7 +213,7 @@ const virtual = computed(() => {
   const options = typeof props.virtualize === 'object' ? props.virtualize : {}
   return {
     overscan: options.overscan ?? 4,
-    size: options.rowSize ?? getEstimateSize([], props.size ?? 'md')(0)
+    estimate: options.estimate ?? (() => getEstimateSize([], props.size ?? 'md')(0))
   }
 })
 

@@ -885,7 +885,7 @@ describe('Combobox', () => {
 
     test('sits at the bottom of a virtualized list, even with position top', async () => {
       const many = Array.from({ length: 100 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
-      const wrapper = mountOpen({ props: { items: many, virtualize: { rowSize: 32 }, create: { position: 'top' } } })
+      const wrapper = mountOpen({ props: { items: many, virtualize: { estimate: () => 32 }, create: { position: 'top' } } })
       await flushPromises()
 
       await wrapper.find(input).setValue('Item')
@@ -1115,7 +1115,7 @@ describe('Combobox', () => {
   describe('virtualize', () => {
     test('renders a window of the rows and gives each its position', async () => {
       const many = Array.from({ length: 1000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
-      const wrapper = mountOpen({ props: { items: many, virtualize: { rowSize: 32 } } })
+      const wrapper = mountOpen({ props: { items: many, virtualize: { estimate: () => 32 } } })
       await flushPromises()
 
       const rows = wrapper.findAll('[data-slot="combobox-item"]')

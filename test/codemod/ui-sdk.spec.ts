@@ -233,7 +233,7 @@ const groups = computed<SelectItem[][]>(() => props.groups)
     expect(reports.filter(report => report.section === 'items').map(report => report.line)).toEqual([4])
   })
 
-  it('keeps the `virtualize` options of Table that UI SDK takes', () => {
+  it('keeps the `virtualize` options of Table that UI SDK takes, `estimateSize` as `estimate`', () => {
     const { code, reports } = migrate(`<template>
   <UTable :data="data" :virtualize="{ estimateSize: 65, overscan: 12, measureElement, getItemKey, onChange }" />
   <UTable :data="data" :virtualize="options" />
@@ -241,12 +241,29 @@ const groups = computed<SelectItem[][]>(() => props.groups)
 </template>
 `, 'app/pages/table.vue')
     expect(code).toBe(`<template>
-  <UTable :data="data" :virtualize="{ estimateSize: 65, overscan: 12 }" />
+  <UTable :data="data" :virtualize="{ estimate: () => 65, overscan: 12 }" />
   <UTable :data="data" :virtualize="options" />
   <UTable :data="data" :virtualize="true" />
 </template>
 `)
     expect(reports.filter(report => report.section === 'table').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('renames `virtualize.estimateSize` to UI SDK\'s `estimate` on the lists, a number in a function', () => {
+    const { code, reports } = migrate(`<template>
+  <USelectMenu :items="items" :virtualize="{ estimateSize: 32, overscan: 4 }" />
+  <UInputMenu :items="items" :virtualize="{ estimateSize: (index) => index ? 32 : 48 }" />
+  <UCommandPalette :groups="groups" :virtualize="{ estimateSize: rowHeight }" />
+  <UTree :items="items" :virtualize="{ estimateSize }" />
+  <UTable :data="data" :virtualize="{ estimateSize: getHeight }" />
+</template>
+`, 'app/pages/lists.vue')
+    expect(code).toContain('<USelect :items="items" :virtualize="{ estimate: () => 32, overscan: 4 }" input />')
+    expect(code).toContain(':virtualize="{ estimate: (index) => index ? 32 : 48 }"')
+    expect(code).toContain(':virtualize="{ estimate: rowHeight }"')
+    expect(code).toContain('<UTree :items="items" :virtualize="{ estimate: estimateSize }" />')
+    expect(code).toContain('<UTable :data="data" :virtualize="{ estimate: getHeight }" />')
+    expect(reports.filter(report => report.message.includes('`virtualize.estimate`')).map(report => report.line)).toEqual([4, 5, 6])
   })
 
   it('renames theme imports of renamed components, and reports merged and removed ones', () => {

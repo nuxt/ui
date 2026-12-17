@@ -129,10 +129,10 @@ export interface TableProps<T extends TableData = TableData> extends TableOption
      */
     overscan?: number
     /**
-     * Estimated height (in px) of each row before it's measured, or a function that returns it for a given index.
-     * @defaultValue 65
+     * Estimated height of a row, in pixels, from its index, until the row is measured.
+     * @defaultValue () => 65
      */
-    estimateSize?: number | ((index: number) => number)
+    estimate?: (index: number) => number
     /**
      * Virtualize against an external scroll element instead of the table's own root.
      * Pair with `scrollMargin` set to the table's offset from the scroll element's start.
@@ -520,7 +520,7 @@ const bottomRows = computed(() => tableApi.getBottomRows())
 const centerRows = computed(() => topRows.value.length || bottomRows.value.length ? tableApi.getCenterRows() : rows.value)
 
 const virtualizeOptions = toRef(() => defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
-  estimateSize: 65 as number | ((index: number) => number),
+  estimate: (() => 65) as (index: number) => number,
   overscan: 12,
   scrollMargin: 0
 }))
@@ -537,10 +537,7 @@ const virtualizer = props.virtualize
   ? createVirtualizer({
       count: () => bodyRows.value.length,
       key: index => `${bodyRows.value[index]!.row.id}${bodyRows.value[index]!.expanded ? ':expanded' : ''}`,
-      estimate: (index) => {
-        const estimate = virtualizeOptions.value.estimateSize
-        return typeof estimate === 'function' ? estimate(bodyRows.value[index]!.index) : estimate
-      },
+      estimate: index => virtualizeOptions.value.estimate(bodyRows.value[index]!.index),
       get overscan() {
         return virtualizeOptions.value.overscan
       },

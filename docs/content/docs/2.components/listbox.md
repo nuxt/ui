@@ -689,7 +689,7 @@ name: 'listbox-virtualize-example'
 ::
 
 ::warning
-Groups are flattened, and in a vertical list rows share one height. You can pass an object with `rowSize` to set that height in pixels, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge. With `orientation` set to `horizontal`, each row takes the width of its label, unless `rowSize` sets one.
+Groups are flattened, and in a vertical list rows aren't measured. You can pass an object with an `estimate` function that gives the height of a row in pixels from its index, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge. With `orientation` set to `horizontal`, each row takes the width of its label, unless `estimate` sets one.
 ::
 
 ### With a controller

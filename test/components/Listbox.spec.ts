@@ -100,7 +100,7 @@ describe('Listbox', () => {
     const many = Array.from({ length: 1000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
 
     test('renders a window of the rows and gives each its position', async () => {
-      const wrapper = mountList({ props: { items: many, virtualize: { rowSize: 32 } } })
+      const wrapper = mountList({ props: { items: many, virtualize: { estimate: () => 32 } } })
       await flushPromises()
 
       const options = wrapper.findAll('[role="option"]')
@@ -130,7 +130,7 @@ describe('Listbox', () => {
         await flushPromises()
       }
 
-      const wrapper = mountList({ props: { items: many, virtualize: { rowSize: 32, overscan: 0 } } })
+      const wrapper = mountList({ props: { items: many, virtualize: { estimate: () => 32, overscan: 0 } } })
       await flushPromises()
 
       await resize(640)
@@ -144,7 +144,7 @@ describe('Listbox', () => {
     })
 
     test('windows a horizontal list along its width', async () => {
-      const wrapper = mountList({ props: { items: many, orientation: 'horizontal', virtualize: { rowSize: 100, overscan: 0 } } })
+      const wrapper = mountList({ props: { items: many, orientation: 'horizontal', virtualize: { estimate: () => 100, overscan: 0 } } })
       await flushPromises()
       const list = wrapper.find('[role="listbox"]')
 
@@ -159,7 +159,7 @@ describe('Listbox', () => {
     })
 
     test('keeps the focused row rendered once it is scrolled out of view', async () => {
-      const wrapper = mountList({ props: { items: many, virtualize: { rowSize: 32 } } })
+      const wrapper = mountList({ props: { items: many, virtualize: { estimate: () => 32 } } })
       await flushPromises()
       const list = wrapper.find('[role="listbox"]')
 
@@ -174,7 +174,7 @@ describe('Listbox', () => {
     })
 
     test('scrolls the list to the row the keyboard moves to', async () => {
-      const wrapper = mountList({ props: { items: many, virtualize: { rowSize: 32 } } })
+      const wrapper = mountList({ props: { items: many, virtualize: { estimate: () => 32 } } })
       await flushPromises()
       const list = wrapper.find('[role="listbox"]')
       Object.defineProperty(list.element, 'clientHeight', { value: 320 })

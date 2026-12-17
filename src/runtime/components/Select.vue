@@ -162,7 +162,7 @@ export interface SelectProps<T extends readonly SelectItem<any>[] = SelectItem<a
    */
   valueIcon?: boolean
   /**
-   * Render only the rows in view, for large lists. Rows share one height and groups are flattened.
+   * Render only the rows in view, for large lists. Rows aren't measured and groups are flattened.
    * @defaultValue false
    */
   virtualize?: boolean | {
@@ -172,9 +172,11 @@ export interface SelectProps<T extends readonly SelectItem<any>[] = SelectItem<a
      */
     overscan?: number
     /**
-     * Height of each row, in pixels. Defaults to the item height of the `size`.
+     * Size of a row, in pixels, from its index. Rows aren't measured, they take this height.
+     * Defaults to the item height of the `size`.
+     * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
      */
-    rowSize?: number
+    estimate?: (index: number) => number
   }
   /**
    * @defaultValue 'primary'
@@ -495,7 +497,7 @@ const virtual = computed(() => {
   const described = !!slots['item-description'] || flatten(items.value).some(item => item.description)
   return {
     overscan: options.overscan ?? 4,
-    size: options.rowSize ?? getEstimateSize([], size.value ?? 'md', undefined, described)(0),
+    estimate: options.estimate ?? (() => getEstimateSize([], size.value ?? 'md', undefined, described)(0)),
     // Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
     keep: focused.value
   }

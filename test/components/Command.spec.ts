@@ -89,7 +89,7 @@ describe('Command', () => {
     ['with closeIcon', { props: { ...props, close: true, closeIcon: 'i-lucide-trash' } }],
     ['with backIcon', { props: { ...props, pages: ['Theme'], backIcon: 'i-lucide-undo' } }],
     ['without back', { props: { ...props, pages: ['Theme'], back: false } }],
-    ['with virtualize', { props: { ...props, virtualize: { rowSize: 32 } } }],
+    ['with virtualize', { props: { ...props, virtualize: { estimate: () => 32 } } }],
     ['with class', { props: { ...props, class: 'divide-y' } }],
     ['with ui', { props: { ...props, ui: { inputGroup: 'mx-0' } } }],
     // Slots
@@ -426,7 +426,7 @@ describe('Command', () => {
     const many = Array.from({ length: 1000 }, (_, index) => ({ label: `Item ${index + 1}` }))
 
     test('renders a window of the rows and gives each its position', async () => {
-      const wrapper = await mountSuspended(Command, { props: { items: many, virtualize: { rowSize: 32 } } })
+      const wrapper = await mountSuspended(Command, { props: { items: many, virtualize: { estimate: () => 32 } } })
 
       const options = wrapper.findAll('[role="option"]')
       expect(options.length).toBeGreaterThan(0)
@@ -436,7 +436,7 @@ describe('Command', () => {
     })
 
     test('renders the rows in view once the list is scrolled', async () => {
-      const wrapper = await mountSuspended(Command, { props: { items: many, virtualize: { rowSize: 32 } } })
+      const wrapper = await mountSuspended(Command, { props: { items: many, virtualize: { estimate: () => 32 } } })
       const list = wrapper.find('[data-slot="command-list"]')
 
       Object.defineProperties(list.element, { scrollTop: { value: 16000 }, clientHeight: { value: 320 } })

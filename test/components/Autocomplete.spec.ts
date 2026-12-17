@@ -685,7 +685,7 @@ describe('Autocomplete', () => {
   describe('virtualize', () => {
     test('renders a window of the rows and gives each its position', async () => {
       const many = Array.from({ length: 1000 }, (_, index) => ({ label: `Item ${index + 1}`, value: `item-${index + 1}` }))
-      const wrapper = mountOpen({ props: { items: many, virtualize: { rowSize: 32 } } })
+      const wrapper = mountOpen({ props: { items: many, virtualize: { estimate: () => 32 } } })
       await flushPromises()
 
       const rows = wrapper.findAll('[data-slot="autocomplete-item"]')

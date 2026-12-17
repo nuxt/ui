@@ -3,6 +3,7 @@ import type { Migration } from '..'
 import type { PropRule } from '../components'
 import { migrateComponents, migrateExposed } from '../components'
 import { isAutocomplete } from './renamed-components'
+import { migrateEstimate } from '../virtualize'
 
 const SECTION = 'combobox'
 
@@ -17,7 +18,7 @@ function run(ctx: Context) {
         searchTerm: { to: 'query' },
         createItem: { to: 'create' },
         deleteIcon: { to: 'removeIcon' },
-        virtualize: { keys: { estimateSize: 'rowSize' } },
+        virtualize: { object: migrateEstimate },
         ...remove(['openOnClick', 'openOnFocus', 'type', 'as', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'highlightOnHover'])
       },
       events: { clear: { report: 'removed, `@value-change` gives the reason of a clear' }, removeTag: { report: 'removed, `@value-change` gives the reason of a removal' } },

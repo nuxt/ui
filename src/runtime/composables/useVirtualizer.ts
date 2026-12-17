@@ -4,8 +4,8 @@ import { createVirtualizer } from '@ui-sdk/core'
 import type { Virtualizer, VirtualItem } from '@ui-sdk/core'
 
 export interface VirtualizerConfig {
-  /** Size of a row along the list, in pixels. With `measure`, only a guess until the row renders. */
-  size: number
+  /** Size of a row along the list, in pixels, from its index. With `measure`, only a guess until the row renders. */
+  estimate: (index: number) => number
   /** Number of rows rendered past each edge. */
   overscan: number
   /** Whether the list scrolls sideways. */
@@ -36,7 +36,7 @@ export function useVirtualizer(config: () => VirtualizerConfig | undefined, scro
       let padding = 0
       const virtual = createVirtualizer({
         count: () => props.rows.length,
-        estimate: () => config()?.size ?? 0,
+        estimate: index => config()?.estimate(index) ?? 0,
         get overscan() {
           return config()?.overscan
         },
@@ -70,11 +70,11 @@ export function useVirtualizer(config: () => VirtualizerConfig | undefined, scro
         onCleanup(virtual.connect(el))
       }, { immediate: true, flush: 'post' })
 
-      // New rows, a new size or a new kept row lay the list out again
+      // New rows, a new estimate or a new kept row lay the list out again
       watch(() => {
         const value = config()
         // Rows of one size only move when their count changes: templates hand a new array on each render
-        return [value?.measure ? props.rows : props.rows.length, value?.size, value?.overscan, value?.horizontal, value?.keep]
+        return [value?.measure ? props.rows : props.rows.length, value?.estimate, value?.overscan, value?.horizontal, value?.keep]
       }, () => {
         virtual.refresh()
         sync()

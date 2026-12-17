@@ -1,6 +1,7 @@
 import type { Context } from '../ast'
 import type { Migration } from '..'
 import { migrateComponents } from '../components'
+import { migrateEstimate } from '../virtualize'
 
 const SECTION = 'listbox'
 
@@ -10,7 +11,7 @@ function run(ctx: Context) {
     Listbox: {
       props: {
         selectionBehavior: { replace: { replace: 'activation="automatic"', toggle: '' }, otherwise: 'removed: with `multiple`, `replace` is `activation="automatic"`' },
-        virtualize: { keys: { estimateSize: 'rowSize' } },
+        virtualize: { object: migrateEstimate },
         filterFields: { remove: true },
         ignoreFilter: { remove: true },
         highlightOnHover: { remove: true },

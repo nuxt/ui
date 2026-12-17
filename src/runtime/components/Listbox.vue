@@ -106,10 +106,11 @@ export interface ListboxProps<T extends readonly ListboxItem<any>[] = ListboxIte
      */
     overscan?: number
     /**
-     * Height of each row, in pixels, or its width when `orientation` is `horizontal`.
+     * Size of a row, in pixels, from its index: its height, or its width when `orientation` is `horizontal`.
      * Defaults to the item height of the `size`. A horizontal list without it measures each row.
+     * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
      */
-    rowSize?: number
+    estimate?: (index: number) => number
   }
   /**
    * @defaultValue 'primary'
@@ -279,10 +280,10 @@ const virtual = computed(() => {
   const horizontal = props.orientation === 'horizontal'
   return {
     overscan: options.overscan ?? 4,
-    size: options.rowSize ?? height,
+    estimate: options.estimate ?? (() => height),
     horizontal,
-    // Side by side, the rows take the width of their label unless `rowSize` sets it
-    measure: horizontal && !options.rowSize,
+    // Side by side, the rows take the width of their label unless `estimate` sets it
+    measure: horizontal && !options.estimate,
     height,
     keep: focused.value
   }

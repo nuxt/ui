@@ -1138,7 +1138,7 @@ name: 'select-virtualize-example'
 ::
 
 ::warning
-Rows share one height and groups are flattened. You can pass an object with `rowSize` to set the height in pixels, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge.
+Rows aren't measured and groups are flattened. You can pass an object with an `estimate` function that gives the height of a row in pixels from its index, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge.
 ::
 
 ### Control open state

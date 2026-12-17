@@ -2,6 +2,7 @@ import type { Context } from '../ast'
 import type { Migration } from '..'
 import type { ComponentRule, PropRule } from '../components'
 import { migrateComponents, migrateExposed } from '../components'
+import { migrateEstimate } from '../virtualize'
 
 const SECTION = 'command'
 
@@ -18,7 +19,7 @@ const RULES: Record<string, ComponentRule> = {
       groups: { to: 'items', report: GROUPS },
       searchTerm: { to: 'query' },
       modelValue: { report: 'Command holds no selection: `v-model` is the highlighted command, listen to `@action` or the item\'s `onSelect`' },
-      virtualize: { keys: { estimateSize: 'rowSize' } },
+      virtualize: { object: migrateEstimate },
       ...remove(['multiple', 'by', 'selectedIcon', 'selectionBehavior', 'searchDelay', 'preserveGroupOrder', 'childrenIcon', 'highlightOnHover', 'as'])
     },
     templateSlotReports: { 'group-label': 'removed' },
