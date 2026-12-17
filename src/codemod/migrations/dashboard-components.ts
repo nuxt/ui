@@ -43,7 +43,7 @@ function run(ctx: Context) {
   const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && /^(?:@nuxt\/ui|#components)$/.test(statement.source?.value)))
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
-      const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.local.name ?? specifier.local.value
+      const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
       if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
     }
   }

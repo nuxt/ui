@@ -737,7 +737,7 @@ const page = 'DashboardSearch'
 import DashboardPanel from '~/components/DashboardPanel.vue'
 import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
 import { DashboardCard, UDashboardNavbar } from '#components'
-export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'
+export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI from '@nuxt/ui'
 </script>
 
 <template>
