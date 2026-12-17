@@ -49,11 +49,11 @@ function run(ctx: Context) {
       if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
     }
   }
-  // `import type * as UI from '@nuxt/ui'` then `UI.DashboardPanelProps`
+  // `import type * as UI from '@nuxt/ui'` then `UI.DashboardPanelProps`, or `:is="UI.UDashboardPanel"` in the template
   const { namespaces } = localNames(ctx, /^(?:@nuxt\/ui|#components)$/, [])
   if (namespaces.size) {
-    for (const script of ctx.scripts) {
-      walk(script, (node: Node) => {
+    for (const expression of expressions(ctx)) {
+      walk(expression, (node: Node) => {
         const name = namespaceMember(node, namespaces)
         if (name && exported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
       })
