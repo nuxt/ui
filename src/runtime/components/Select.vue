@@ -495,9 +495,11 @@ const virtual = computed(() => {
   }
   const options = optionsOf(props.virtualize)
   const described = !!slots['item-description'] || flatten(items.value).some(item => item.description)
+  // Read here, not in `estimate`, so a new `size` lays the rows out again
+  const height = getEstimateSize([], size.value ?? 'md', undefined, described)(0)
   return {
     overscan: options.overscan ?? 4,
-    estimate: options.estimate ?? (() => getEstimateSize([], size.value ?? 'md', undefined, described)(0)),
+    estimate: options.estimate ?? (() => height),
     // Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
     keep: focused.value
   }

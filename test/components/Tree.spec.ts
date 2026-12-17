@@ -328,6 +328,16 @@ describe('Tree', () => {
       expect(rendered[1]!.attributes('aria-setsize')).toBe('200')
     })
 
+    it('lays the virtualized rows out again when the size changes', async () => {
+      const many = Array.from({ length: 200 }, (_, index) => ({ value: `file-${index}`, label: `file-${index}` }))
+      const wrapper = await mountSuspended(Tree, { props: { items: many, virtualize: true, size: 'xs' } })
+      expect(wrapper.findAll<HTMLElement>('[role="treeitem"]')[1]!.element.style.height).toBe('24px')
+
+      await wrapper.setProps({ size: 'xl' })
+      await flushPromises()
+      expect(wrapper.findAll<HTMLElement>('[role="treeitem"]')[1]!.element.style.height).toBe('40px')
+    })
+
     it('renders an item with to or href as a link inside its treeitem', async () => {
       const wrapper = await mountSuspended(Tree, {
         props: { mode: 'none', current: 'overview', items: [{ value: 'overview', label: 'Overview', href: '#overview' }, { value: 'plain', label: 'Plain' }] }

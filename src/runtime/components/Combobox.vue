@@ -510,9 +510,11 @@ const virtualRows = computed(() => {
   }
   const options = typeof props.virtualize === 'object' ? props.virtualize : {}
   const described = !!slots['item-description'] || flatten(items.value).some(item => item.description)
+  // Read here, not in `estimate`, so a new `size` lays the rows out again
+  const height = getEstimateSize([], size.value ?? 'md', undefined, described)(0)
   return {
     overscan: options.overscan ?? 4,
-    estimate: options.estimate ?? (() => getEstimateSize([], size.value ?? 'md', undefined, described)(0))
+    estimate: options.estimate ?? (() => height)
   }
 })
 
