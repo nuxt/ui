@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { migrate, migrateFiles } from '../../src/codemod'
 
-const run = (code: string, filename = 'app.vue') => migrate(code, filename)
+const run = (code: string, filename = 'app.vue', options = {}) => migrate(code, filename, options)
 const sections = (reports: { section: string }[]) => reports.map(report => report.section)
 
 describe('components', () => {
@@ -809,5 +809,21 @@ import type { ContentSearchLink as Link, ButtonProps } from '@nuxt/ui'
 })
 `, 'locale.ts')
     expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'content-search']])
+
+    const edge = run(`<script setup lang="ts">
+import { useContentSearch as useSearch } from '@nuxt/ui/composables'
+import { XContentSearch as Search } from '#components'
+useSearch()
+</script>
+
+<template>
+  <div class="data-[slot=content-search-modal]:p-0 [&_[data-slot=modal-content]]:p-0 data-[slot=modal-overlay]:bg-default" />
+</template>
+`, 'app.vue', { prefix: 'X' })
+    expect(edge.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`useContentSearch`'],
+      [3, '`XContentSearch`'],
+      [8, '`data-slot="content-search-modal"`']
+    ])
   })
 })

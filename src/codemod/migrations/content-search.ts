@@ -38,26 +38,27 @@ function run(ctx: Context) {
     }
   }
 
-  // The components from `#components` and their types from `@nuxt/ui`, aliases included
-  for (const statement of importsFrom(ctx, /^(?:@nuxt\/ui|#components)$/)) {
+  // The components from `#components`, their types from `@nuxt/ui` and the composable, aliases included
+  const imported = new RegExp(`^(?:(?:Lazy)?${ctx.prefix})?ContentSearch|^useContentSearch$`)
+  for (const statement of importsFrom(ctx, /^(?:@nuxt\/ui(?:\/composables(?:\/useContentSearch(?:\.js)?)?|\/runtime\/composables\/useContentSearch(?:\.js)?)?|#components|#imports)$/)) {
     for (const specifier of statement.specifiers) {
       const name = importedName(specifier)
-      if (name && /^(?:Lazy)?U?ContentSearch/.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
+      if (name && imported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
     }
   }
 
-  // The composable, auto-imported or not
+  // The composable, auto-imported
   for (const match of ctx.code.matchAll(/\buseContentSearch\s*\(/g)) {
     report(ctx, SECTION, match.index, '`useContentSearch` is removed, share the open state of the search with a ref of the app')
   }
 
   // Selectors that target the removed parts, in templates, scripts and styles
-  for (const match of ctx.code.matchAll(/data-slot\s*=\s*["']?(content-search[\w-]*)/g)) {
+  for (const match of ctx.code.matchAll(/(?:data-slot\s*=\s*\\?["']?|data-\[slot=)(content-search[\w-]*)/g)) {
     report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed with its component, target the markup that replaces it`)
   }
 
   // The v4 search modal was `data-slot="modal"`, which no slot has anymore: the selector would match every Modal root
-  for (const match of ctx.code.matchAll(/(?:\[\s*data-slot\s*|data-\[slot)=\s*\\?["']?modal\b/g)) {
+  for (const match of ctx.code.matchAll(/(?:\[\s*data-slot\s*|data-\[slot)=\s*\\?["']?modal(?![\w-])/g)) {
     report(ctx, SECTION, match.index, '`data-slot="modal"` was the ContentSearch modal, which is removed, target the Modal that replaces it')
   }
 
