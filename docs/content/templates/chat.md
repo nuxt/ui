@@ -429,7 +429,7 @@ async function createChat() {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col justify-center gap-6 py-8">
         <h1 class="text-3xl sm:text-4xl text-strong font-bold">
@@ -567,7 +567,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
@@ -750,7 +750,7 @@ async function createChat() {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <header class="shrink-0">
       <ChatsHistory />
     </header>
@@ -840,7 +840,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <header class="shrink-0">
       <ChatsHistory />
     </header>
@@ -1019,7 +1019,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <header class="shrink-0">
       <ChatsHistory />
     </header>
@@ -1373,7 +1373,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <header class="shrink-0">
       <ChatsHistory />
     </header>
@@ -1543,7 +1543,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <header class="shrink-0">
       <ChatsHistory />
     </header>
@@ -1739,7 +1739,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <header class="shrink-0">
       <ChatsHistory />
     </header>

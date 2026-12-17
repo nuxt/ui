@@ -98,6 +98,10 @@ const content = ref({
 Combine with the dashboard layout for a multi-document editor:
 
 ```vue [layouts/editor.vue]
+<script setup lang="ts">
+const { isSidebarOpen } = useDashboard()
+</script>
+
 <template>
   <div class="flex h-svh overflow-hidden">
     <USidebar v-model:open="isSidebarOpen" collapsible="icon">

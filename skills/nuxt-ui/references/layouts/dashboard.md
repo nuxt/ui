@@ -188,7 +188,7 @@ definePageMeta({ layout: 'dashboard' })
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="relative flex flex-col flex-1 min-w-0">
     <AppNavbar title="Home">
       <template #end>
         <UButton icon="i-lucide-plus" label="New" />

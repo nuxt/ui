@@ -39,23 +39,23 @@ cd nuxt-dashboard
 
 ### Installing dependencies
 
-Install Nuxt UI and Tailwind CSS:
+Install Nuxt UI, Tailwind CSS and [VueUse](https://vueuse.org):
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @nuxt/ui tailwindcss
+pnpm add @nuxt/ui tailwindcss @vueuse/core
 ```
 
 ```bash [yarn]
-yarn add @nuxt/ui tailwindcss
+yarn add @nuxt/ui tailwindcss @vueuse/core
 ```
 
 ```bash [npm]
-npm install @nuxt/ui tailwindcss
+npm install @nuxt/ui tailwindcss @vueuse/core
 ```
 
 ```bash [bun]
-bun add @nuxt/ui tailwindcss
+bun add @nuxt/ui tailwindcss @vueuse/core
 ```
 ::
 
@@ -2150,29 +2150,29 @@ The Table documentation has an example for each of these features, like row acti
 
 The inbox displays two panels side by side: a resizable list of mails, and the selected mail next to it. On mobile, the mail opens in a slideover instead.
 
-### Installing VueUse
+### Installing the VueUse module
 
-[VueUse](https://vueuse.org) provides the breakpoints of the inbox, and a few utilities used in the next section:
+VueUse provides the breakpoints of the inbox, and a few utilities used in the next section. Install its Nuxt module:
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @vueuse/core @vueuse/nuxt
+pnpm add @vueuse/nuxt
 ```
 
 ```bash [yarn]
-yarn add @vueuse/core @vueuse/nuxt
+yarn add @vueuse/nuxt
 ```
 
 ```bash [npm]
-npm install @vueuse/core @vueuse/nuxt
+npm install @vueuse/nuxt
 ```
 
 ```bash [bun]
-bun add @vueuse/core @vueuse/nuxt
+bun add @vueuse/nuxt
 ```
 ::
 
-Register its module to auto-import its composables:
+Register it to auto-import its composables:
 
 ::code-tree-intersection
 ```ts [nuxt.config.ts] {2-5}

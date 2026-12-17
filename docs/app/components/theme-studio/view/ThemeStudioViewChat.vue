@@ -192,7 +192,16 @@ const activeModel = computed(() => models.find(m => m.value === model.value))
         <!-- Transparent and absolute, so the messages scroll under a blur.
              Rounded like the panel: a backdrop filter paints its own square
              corners past the parent's overflow clip. -->
-        <div class="absolute top-0 inset-x-0 z-10 h-(--ui-header-height) flex items-center justify-between gap-1.5 px-4 rounded-t-lg backdrop-blur-sm">
+        <div class="absolute top-0 inset-x-0 z-10 h-(--ui-header-height) flex items-center gap-1.5 px-4 rounded-t-lg backdrop-blur-sm">
+          <UButton
+            :icon="appConfig.ui.icons.menu"
+            color="neutral"
+            variant="ghost"
+            aria-label="Open menu"
+            class="lg:hidden"
+            @click="sidebarOpen = true"
+          />
+
           <UDropdownMenu :items="chatActions" :content="{ align: 'start' }">
             <UButton
               label="Building a dashboard with Nuxt UI"
@@ -205,7 +214,14 @@ const activeModel = computed(() => models.find(m => m.value === model.value))
           </UDropdownMenu>
 
           <UTooltip text="Share chat">
-            <UButton :icon="studioIcons.share" color="neutral" variant="ghost" square aria-label="Share chat" />
+            <UButton
+              :icon="studioIcons.share"
+              color="neutral"
+              variant="ghost"
+              square
+              aria-label="Share chat"
+              class="ms-auto"
+            />
           </UTooltip>
         </div>
 
