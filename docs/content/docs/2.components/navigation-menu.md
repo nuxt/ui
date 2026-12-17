@@ -901,7 +901,7 @@ props:
 ---
 ::
 
-### Viewport :badge{label="4.12+" class="align-text-top"}
+### Viewport :badge{label="4.12+" class="align-middle"}
 
 Use the `viewport` prop to control how the NavigationMenu viewport is rendered, like its `align` for example.
 
@@ -1321,7 +1321,7 @@ props:
 You can use the `#content` slot to customize the content of the popover in the `vertical` orientation.
 ::
 
-### With chip in items :badge{label="4.5+" class="align-text-top"}
+### With chip in items :badge{label="4.5+" class="align-middle"}
 
 Use the `chip` property to display a [Chip](/docs/components/chip) around the icon of the items, you can pass any of its props.
 
