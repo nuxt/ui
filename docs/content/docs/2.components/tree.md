@@ -73,7 +73,7 @@ Use the `items` prop as an array of objects with the following properties:
 - `ui?: { item?: ClassNameValue, itemWithChildren?: ClassNameValue, link?: ClassNameValue, linkLeadingIcon?: ClassNameValue, linkLabel?: ClassNameValue, linkTrailing?: ClassNameValue, linkTrailingIcon?: ClassNameValue, listWithChildren?: ClassNameValue }`{lang="ts-type"}
 
 ::note
-A unique identifier is required for each item. By default, the component uses the `value` property and falls back to the label when no value is provided. A fallback label must not match the identifier of another item, including its `value`. Use the `valueKey` prop to specify a different property, or `getKey` to compute a unique identifier. The `labelKey` prop changes which property is displayed as the label, so it only affects the identifier of items that fall back to their label.
+Each item needs a unique identifier. The Tree uses its `value`, or its label when it has none, so a label must not match the identifier of another item. Use the `valueKey` prop to read another property, or `getKey` to compute it.
 ::
 
 ::component-code
@@ -488,7 +488,7 @@ This lets you expand or collapse a parent item without selecting it.
 
 You can control the expanded items by using the `default-expanded` prop or the `v-model:expanded` directive.
 
-`default-expanded` and `v-model:expanded` both contain string item keys. The Tree uses `getKey(item)` when provided, otherwise it uses the string form of `item[valueKey]` (`item.value` by default), falling back to the label.
+They hold item keys as strings: `getKey(item)`, or `item[valueKey]` falling back to the label.
 
 ::component-example
 ---

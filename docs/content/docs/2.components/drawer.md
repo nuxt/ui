@@ -205,7 +205,7 @@ slots:
 Use the `handle` prop to render a grab handle on the Drawer. Defaults to `false`.
 
 ::note
-The handle is decorative, the whole content is draggable without it, so it's most useful as a hint on touch devices.
+The handle is only a visual hint, the whole content drags without it.
 ::
 
 ::component-code

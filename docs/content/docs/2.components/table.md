@@ -20,7 +20,7 @@ links:
 
 The Table component is built on top of [TanStack Table v9](https://tanstack.com/table/v9) and is powered by the [useTable](https://tanstack.com/table/v9/docs/framework/vue/reference/functions/useTable) composable to provide a flexible and fully type-safe API.
 
-It renders your data as rows and columns and supports sorting, filtering, pagination, row and cell selection, expansion, grouping, pinning, resizing and virtualization, so you can build everything from a simple data table to a fully featured data grid.
+It supports sorting, filtering, pagination, row and cell selection, expansion, grouping, pinning, resizing and virtualization.
 
 TanStack Table is an optional peer dependency. Install it first, with `@tanstack/table-core` that the Table types import:
 
@@ -623,7 +623,7 @@ In this example, we use a function to define the column header but you can also 
 You can update a column `header` to render a [Button](/docs/components/button) component inside the `header` to toggle the pinning state using the TanStack Table [Column Pinning APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/column-pinning).
 
 ::note
-A pinned column will become sticky on the `start` or `end` side of the table, which follows the text direction. When using column pinning, you should define explicit `size` values for your columns. A column that sets a `size` renders at that width, so the offsets of multiple pinned columns line up.
+A pinned column sticks to the `start` or `end` side of the table, which follows the text direction. Give pinned columns a `size` so their offsets line up.
 ::
 
 ::component-example
