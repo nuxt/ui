@@ -7,6 +7,9 @@ const runtimeDir = join(process.cwd(), 'src/runtime')
 // `src/unplugin` resolves `runtimeDir` from `import.meta.url`, which is not a file url under happy-dom.
 vi.mock('../../src/unplugin', () => ({ runtimeDir: join(process.cwd(), 'src/runtime') }))
 
+const autoImport = vi.hoisted(() => ({ options: undefined as any }))
+vi.mock('unplugin-vue-components', () => ({ default: { raw: (options: any) => (autoImport.options = options, {}) } }))
+
 function resolveId(id: string, importer?: string, options: Record<string, any> = {}) {
   const [plugin] = ComponentImportPlugin({ prefix: 'U', components: false, ...options } as any, { framework: 'vite' } as any)
   return (plugin!.resolveId as any).call({}, id, importer)
@@ -31,12 +34,22 @@ describe('nuxt:ui:components', () => {
   })
 
   it('resolves relative imports inside the components directory by path', () => {
-    expect(resolveId('../Icon.vue', join(runtimeDir, 'components/prose/Icon.vue'))).toBe(join(runtimeDir, 'vue/components/Icon.vue'))
-    expect(resolveId('./Icon.vue', join(runtimeDir, 'components/prose/index.ts'))).toBeUndefined()
+    expect(resolveId('../Icon.vue', join(runtimeDir, 'components/prose/index.ts'))).toBe(join(runtimeDir, 'vue/components/Icon.vue'))
+    expect(resolveId('./Card.vue', join(runtimeDir, 'components/prose/index.ts'))).toBeUndefined()
   })
 
   it('leaves other package imports alone', () => {
     expect(resolveId('@nuxt/ui/components/Button.vue', '/app/src/App.tsx')).toBeUndefined()
     expect(resolveId('@nuxt/ui/components/prose/Icon.vue', '/app/src/App.tsx')).toBeUndefined()
+  })
+
+  it('auto-imports `ProseBadge`, `ProseIcon` and `ProseKbd` as the components themselves', () => {
+    ComponentImportPlugin({ prefix: 'U', prose: true } as any, { framework: 'vite' } as any)
+    const [resolve] = autoImport.options.resolvers
+
+    expect(resolve('ProseBadge')).toEqual({ name: 'default', from: join(runtimeDir, 'components/Badge.vue') })
+    expect(resolve('ProseIcon')).toEqual({ name: 'default', from: join(runtimeDir, 'vue/components/Icon.vue') })
+    expect(resolve('ProseKbd')).toEqual({ name: 'default', from: join(runtimeDir, 'components/Kbd.vue') })
+    expect(resolve('ProseCard')).toEqual({ name: 'default', from: join(runtimeDir, 'components/prose/Card.vue') })
   })
 })
