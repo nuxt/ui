@@ -663,6 +663,21 @@ variants.tv({ extend: base })
     expect(markdown.reports.map(report => [report.line, report.section])).toEqual([[1, 'prose-callouts-and-code-blocks'], [9, 'prose-callouts-and-code-blocks']])
   })
 
+  it('reports renderers and theme keys that relied on global prose', () => {
+    const { reports } = run(`<template>
+  <Markdown :value="value" />
+  <Markdown :value="value" :components="proseComponents" />
+  <MarkdownDocument :value="doc" />
+  <MDC :value="value" />
+  <ContentRenderer :value="page" />
+</template>
+`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'prose-registration'], [4, 'prose-registration'], [5, 'prose-registration']])
+    const config = run(`export default defineAppConfig({ ui: { prose: { badge: { slots: { base: 'rounded-full' } }, kbd: {}, a: {} } } })\n`, 'app.config.ts').reports
+    expect(config.map(report => report.section)).toEqual(['prose-registration', 'prose-registration'])
+    expect(config[0]!.message).toContain('`UBadge`')
+  })
+
   it('migrates prose attributes in templates and Markdown', () => {
     expect(run(`<template>
   <ProseField name="id" as="li" />
