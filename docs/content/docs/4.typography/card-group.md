@@ -1,6 +1,6 @@
 ---
 title: ProseCardGroup
-description: 'Organize multiple cards in responsive grid layouts for better content presentation.'
+description: 'Display cards in a grid in your content.'
 category: components
 navigation.title: CardGroup
 links:
