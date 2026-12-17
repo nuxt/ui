@@ -84,6 +84,7 @@ A CommandPalette in a Modal, fed by the full-text search of `@nuxt/content`:
 ```vue [components/AppSearch.vue]
 <script setup lang="ts">
 import type { CommandPaletteGroup } from '@nuxt/ui'
+import { computedAsync, refDebounced } from '@vueuse/core'
 
 const open = useState('search', () => false)
 const searchTerm = ref('')
@@ -96,7 +97,7 @@ watch(open, value => value && status.value === 'idle' && init(), { immediate: tr
 // Reads `status`, so a query typed while the index loads runs again once it's ready
 const results = computedAsync(async () => {
   if (!term.value || status.value !== 'ready') return []
-  return search(term.value, { limit: 20, snippet: { columns: ['content'], around: 20 } })
+  return search(term.value, { limit: 12, snippet: { columns: ['content'], around: 20 } })
 }, [])
 
 const groups = computed<CommandPaletteGroup[]>(() => [{
