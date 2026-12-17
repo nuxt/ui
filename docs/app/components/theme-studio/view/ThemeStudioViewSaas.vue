@@ -369,14 +369,14 @@ onMounted(() => {
       title="Everything You Need to Ship"
       description="Stop building from scratch. Focus on your unique features while Nuxt UI handles the foundations with battle-tested components and patterns."
     >
-      <UPageGrid>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         <UPageCard
           v-for="feature in features"
           :key="feature.title"
           v-bind="feature"
           spotlight
         />
-      </UPageGrid>
+      </div>
     </UPageSection>
 
     <UPageSection
@@ -384,7 +384,7 @@ onMounted(() => {
       title="Join Thousands Building with Nuxt UI"
       description="See why developers choose Nuxt UI to ship their SaaS applications faster and with more confidence."
     >
-      <UPageColumns class="lg:columns-2 xl:columns-3">
+      <div class="columns-1 md:columns-2 xl:columns-3 gap-8 space-y-8 *:break-inside-avoid-column *:will-change-transform">
         <UPageCard
           v-for="testimonial in testimonials"
           :key="testimonial.user.name"
@@ -400,7 +400,7 @@ onMounted(() => {
             />
           </template>
         </UPageCard>
-      </UPageColumns>
+      </div>
     </UPageSection>
 
     <USeparator />
