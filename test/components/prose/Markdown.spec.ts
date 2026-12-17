@@ -76,10 +76,7 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
   })
 })
 
-// `ProseBadge`, `ProseIcon` and `ProseKbd` are the components themselves, which take object props
-const wrappers = Object.entries(proseComponents).filter(([name]) => !['ProseBadge', 'ProseIcon', 'ProseKbd'].includes(name))
-
-describe.each(wrappers)('%s', (_, component: any) => {
+describe.each(Object.entries(proseComponents))('%s', (_, component: any) => {
   it('drops object and array attributes', async () => {
     const wrapper = await mountSuspended(component, {
       props: { src: '/b.svg', alt: 'b', name: 'b', label: 'b', filename: 'b.ts' },
@@ -90,6 +87,17 @@ describe.each(wrappers)('%s', (_, component: any) => {
 
     expect(html).not.toMatch(/data-probe|a\.png|\[object Object\]|<img src="?x/)
   })
+})
+
+// Markdown binds objects as attributes, a badge `avatar` would reach the avatar's element
+it.each([
+  ['image', { src: 'a.png', as: { img: 'span' }, innerHTML: '<b>1337</b>' }],
+  ['fallback', { text: 'a', innerHTML: '<b>1337</b>' }]
+])('ProseBadge drops an `avatar` in its %s branch', async (_, avatar) => {
+  const wrapper = await mountSuspended(proseComponents.ProseBadge, { attrs: { avatar }, slots: { default: () => 'b' } })
+
+  expect(wrapper.html()).toContain('b')
+  expect(wrapper.html()).not.toContain('1337')
 })
 
 it('keeps listeners Vue merges into an array', async () => {
