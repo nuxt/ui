@@ -171,7 +171,8 @@ watch(isMobile, (mobile) => {
     desktopOpen.value = modelOpen.value
     modelOpen.value = false
   } else {
-    // Restore desktop state
+    // Close the menu left open on mobile and restore desktop state
+    openMobile.value = false
     modelOpen.value = desktopOpen.value
   }
 }, { immediate: true })

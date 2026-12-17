@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
 import Sidebar from '../../src/runtime/components/Sidebar.vue'
 import Slideover from '../../src/runtime/components/Slideover.vue'
 import { renderEach } from '../component-render'
@@ -52,6 +53,32 @@ describe('Sidebar', () => {
     await vi.dynamicImportSettled()
 
     expect(wrapper.find('[role="dialog"]').text()).toContain('Default slot')
+  })
+
+  it('closes the mobile menu left open on the other side of the breakpoint', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'open': false,
+        'breakpoint': 'sm' as const,
+        'menu': { portal: false },
+        'onUpdate:open': (open: boolean) => wrapper.setProps({ open })
+      },
+      slots: { default: () => 'Default slot' }
+    })
+
+    // Collapsed on desktop, then the menu is opened on mobile
+    await wrapper.setProps({ breakpoint: '2xl' })
+    await wrapper.setProps({ open: true })
+    await vi.dynamicImportSettled()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+
+    // Back to desktop, then to mobile again
+    await wrapper.setProps({ breakpoint: 'sm' })
+    await wrapper.setProps({ breakpoint: '2xl' })
+    await flushPromises()
+
+    expect(wrapper.props('open')).toBe(false)
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
   })
 
   it('passes accessibility tests', async () => {
