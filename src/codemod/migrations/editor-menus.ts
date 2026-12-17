@@ -1,4 +1,5 @@
 import type { Context } from '../ast'
+import { report } from '../ast'
 import type { Migration } from '..'
 import type { ComponentRule } from '../components'
 import { migrateComponents } from '../components'
@@ -34,6 +35,14 @@ const RULES: Record<string, ComponentRule> = {
 function run(ctx: Context) {
   // Their app config keys go: `triggerMenu` styles them, reported by `merged-and-removed-components`
   migrateComponents(ctx, SECTION, RULES, undefined, { config: false })
+  // Their themes go too
+  for (const script of ctx.scripts) {
+    for (const statement of script.body) {
+      if (statement.type === 'ImportDeclaration' && /^#build\/ui\/editor-(?:emoji|mention|suggestion)-menu(?:\.[cm]?[jt]s)?$/.test(statement.source.value)) {
+        report(ctx, SECTION, statement.source.start, `\`${statement.source.value}\` is removed, the editor menus use \`#build/ui/trigger-menu\``)
+      }
+    }
+  }
 }
 
 export default {

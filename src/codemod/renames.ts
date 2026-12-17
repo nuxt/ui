@@ -49,6 +49,10 @@ export function renameReferences(ctx: Context, from: string, to: string): number
 const SOURCE = /^@nuxt\/ui(?:\/|$)/
 const COMPONENTS_SOURCE = /^(?:#components|#imports)$/
 const FILE = /^(@nuxt\/ui\/(?:runtime\/)?components\/)([A-Za-z]+)(\.vue)$/
+/** A theme the module writes: `#build/ui/modal`, `#build/ui/content/content-toc`. */
+export const THEME = /^#build\/ui\/((?:content\/)?[a-z-]+)(\.[cm]?[jt]s)?$/
+/** v5 themes written under `content/`. */
+const CONTENT_THEMES = new Set(['PageSurround', 'PageToc'])
 
 /**
  * Renames v4 components everywhere a file names them: tags, `#components` and file imports,
@@ -109,6 +113,20 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
       if (file && renames[file[2]!]) {
         setString(ctx, statement.source, `${file[1]}${renames[file[2]!]!.to}${file[3]}`)
         record(ctx, section)
+        continue
+      }
+      // `import theme from '#build/ui/modal'`
+      const theme = typeof from === 'string' ? THEME.exec(from) : null
+      const themed = theme && Object.keys(renames).find(component => [kebabCase(component), `content/${kebabCase(component)}`].includes(theme[1]!))
+      if (themed) {
+        const rename = renames[themed]!
+        const path = `#build/ui/${CONTENT_THEMES.has(rename.to) ? 'content/' : ''}${kebabCase(rename.to)}`
+        if (rename.keys === false) {
+          report(ctx, section, statement.source.start, `\`${from}\`: ${prefix}${themed} is now ${prefix}${rename.to}, import \`${path}\` and check it against its section`)
+        } else {
+          setString(ctx, statement.source, `${path}${theme[2] ?? ''}`)
+          record(ctx, section)
+        }
         continue
       }
       // `import { UModal, LazyUModal } from '#components'`

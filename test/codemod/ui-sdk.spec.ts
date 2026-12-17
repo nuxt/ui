@@ -249,6 +249,29 @@ const groups = computed<SelectItem[][]>(() => props.groups)
     expect(reports.filter(report => report.section === 'table').map(report => report.line)).toEqual([2, 3])
   })
 
+  it('renames theme imports of renamed components, and reports merged and removed ones', () => {
+    const { code, reports } = migrate(`import modal from '#build/ui/modal'
+import toc from '#build/ui/content/content-toc'
+import navigation from '#build/ui/content/content-navigation'
+import pin from '#build/ui/pin-input.ts'
+import dropdownMenu from '#build/ui/dropdown-menu'
+import emojiMenu from '#build/ui/editor-emoji-menu'
+import button from '#build/ui/button'
+`, 'app/theme.ts')
+    expect(code).toBe(`import modal from '#build/ui/dialog'
+import toc from '#build/ui/content/page-toc'
+import navigation from '#build/ui/navigation-accordion'
+import pin from '#build/ui/otp-input.ts'
+import dropdownMenu from '#build/ui/dropdown-menu'
+import emojiMenu from '#build/ui/editor-emoji-menu'
+import button from '#build/ui/button'
+`)
+    expect(reports.map(report => [report.section, report.line, report.message])).toEqual([
+      ['merged-and-removed-components', 5, '`#build/ui/dropdown-menu`: UDropdownMenu is now UMenu, import `#build/ui/menu` and check it against its section'],
+      ['editor-menus', 6, '`#build/ui/editor-emoji-menu` is removed, the editor menus use `#build/ui/trigger-menu`']
+    ])
+  })
+
   it('counts Carousel pages from 1 in `@select` handlers', () => {
     const { code, reports } = run(`<template>
   <UCarousel :items="items" @select="i => current = i" />
