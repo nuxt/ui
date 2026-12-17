@@ -832,6 +832,12 @@ const Grid = resolveComponent('XPageGrid')
       [12, '`data-slot="page-columns"`'],
       [13, '`data-slot="page-list"`']
     ])
+
+    const list = run(`<template>
+  <UPageList divide />
+</template>
+`)
+    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('`role="list"`')
   })
 
   it('reports the removed ContentSearch components, their composable and theme keys', () => {
