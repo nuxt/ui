@@ -116,15 +116,12 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UPageCTA` | Call to action block |
 | `UPageHeader` | Page title and description |
 | `UPageBody` | Main content area |
-| `UPageGrid` | Card grid layout |
-| `UPageColumns` | Multi-column layout |
 | `UPageCard` | Content card for grids |
 | `UPageFeature` | Feature item |
 | `UPageLogos` | Logo cloud |
 | `UPageAside` | Sticky sidebar wrapper |
 | `UPageAnchors` | Simple anchor links |
 | `UPageLinks` | Related resource links |
-| `UPageList` | List layout for page items |
 
 ## Blog & Changelog
 

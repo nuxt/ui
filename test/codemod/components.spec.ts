@@ -177,7 +177,7 @@ describe('theme', () => {
     container: {
       base: 'max-w-5xl'
     },
-    pageGrid: {
+    pageBody: {
       slots: {
         base: 'gap-4'
       }
@@ -211,7 +211,7 @@ describe('theme', () => {
     container: {
       slots: { root: 'max-w-5xl' }
     },
-    pageGrid: {
+    pageBody: {
       slots: {
         root: 'gap-4'
       }
@@ -788,6 +788,36 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
 })
 `, 'app.config.ts')
     expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
+  })
+
+  it('reports the removed page grids and lists', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { PageGridProps } from '@nuxt/ui'
+import { XPageList as List } from '#components'
+const Grid = resolveComponent('XPageGrid')
+</script>
+
+<template>
+  <XPageGrid class="gap-4" />
+  <XPageColumns />
+  <XPageCard />
+  <XTheme :ui="{ pageList: { root: 'gap-2' } }" />
+  <div class="[&_[data-slot=page-grid]]:gap-2 data-[slot=page-columns]:gap-2 [&_[data-slot=page-grids]]:gap-2" />
+  <div class="data-[slot='page-list']:gap-2" />
+</template>
+`, 'app.vue', { prefix: 'X' })
+    expect(code).toContain('<XPageGrid class="gap-4" />')
+    expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageGridProps`'],
+      [3, '`XPageList`'],
+      [4, '`XPageGrid`'],
+      [8, 'XPageGrid'],
+      [9, 'XPageColumns'],
+      [11, '`pageList`'],
+      [12, '`data-slot="page-grid"`'],
+      [12, '`data-slot="page-columns"`'],
+      [13, '`data-slot="page-list"`']
+    ])
   })
 
   it('reports the removed ContentSearch components, their composable and theme keys', () => {

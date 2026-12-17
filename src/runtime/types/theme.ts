@@ -144,13 +144,10 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageBody?: Partial<ComponentTypes.PageBodyProps>
   pageCTA?: Partial<ComponentTypes.PageCTAProps>
   pageCard?: Partial<ComponentTypes.PageCardProps>
-  pageColumns?: Partial<ComponentTypes.PageColumnsProps>
   pageFeature?: Partial<ComponentTypes.PageFeatureProps>
-  pageGrid?: Partial<ComponentTypes.PageGridProps>
   pageHeader?: Partial<ComponentTypes.PageHeaderProps>
   pageHero?: Partial<ComponentTypes.PageHeroProps>
   pageLinks?: Partial<ComponentTypes.PageLinksProps>
-  pageList?: Partial<ComponentTypes.PageListProps>
   pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pageSurround?: Partial<ComponentTypes.PageSurroundProps>

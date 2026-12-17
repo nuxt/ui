@@ -25,6 +25,7 @@ import useScrollShadowComposable from './migrations/usescrollshadow-composable'
 import dashboardComponents from './migrations/dashboard-components'
 import contentSearch from './migrations/content-search'
 import renamedComponents from './migrations/renamed-components'
+import pageGridsAndLists from './migrations/page-grids-and-lists'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
 import accentColor from './migrations/accent-color'
@@ -107,6 +108,7 @@ export const migrations: Migration[] = [
   useScrollShadowComposable,
   dashboardComponents,
   contentSearch,
+  pageGridsAndLists,
   proseAttributes,
   proseCalloutsAndCodeBlocks
 ]
