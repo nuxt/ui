@@ -1,4 +1,4 @@
-import { computed, isReactive } from 'vue'
+import { computed, isReactive, shallowRef } from 'vue'
 import type { ComputedRef } from 'vue'
 import { createEngine as createMerger } from 'cn/engine'
 import tables from 'cn/tables'
@@ -6,6 +6,7 @@ import { isEmpty } from './index'
 import { unstyledTheme } from './unstyled'
 import { applyPrefix } from './prefix'
 import { colorName } from '../theme/color'
+import type { ConfigExtension } from 'cn/config'
 import type { ClassValue, SlotClassReplacer, TVMergeConfig, TV } from '../types/tv'
 
 /**
@@ -92,6 +93,37 @@ const mergerCache = new WeakMap<TVMergeConfig, Merger | null>()
 /** Every class string is pre-joined by `cx`, so the engine's string path is the one we want. */
 const defaultMerger: Merger = /* @__PURE__ */ createMerger(tables).mergeString
 
+type ConfigCompiler = (extension: ConfigExtension) => Merger
+
+let configCompiler: ConfigCompiler | undefined
+let configCompilerLoading: Promise<void> | undefined
+
+/** Flips once `cn/config` is loaded, so the components that render before it re-resolve. */
+const configCompilerLoaded = /* @__PURE__ */ shallowRef(false)
+
+/** Whether a merge config extends or overrides the default class groups, which needs `cn/config`. */
+function needsConfigCompiler(config: TVMergeConfig | undefined): boolean {
+  return !!(config && config.merge !== false && (config.extend || config.override))
+}
+
+/**
+ * Loads `cn/config`, the compiler for `extend` and `override`, so apps that
+ * don't set them don't ship it. The Nuxt plugin awaits it before the first
+ * render when `app.config.ui.tv` needs it.
+ * @internal
+ */
+export function loadConfigCompiler(): Promise<void> {
+  configCompilerLoading ??= import('cn/config').then(({ createCn }) => {
+    configCompiler = createCn
+    configCompilerLoaded.value = true
+  }, (error) => {
+    // A failed chunk request is retried on the next call rather than kept
+    configCompilerLoading = undefined
+    throw error
+  })
+  return configCompilerLoading
+}
+
 /**
  * The merger for a config. `app.config.ui.tv` is read once per config object:
  * each engine gets its own copy (see `engineFor`), since the slot caches hold
@@ -106,6 +138,12 @@ function getMerger(config: TVMergeConfig | undefined): Merger | null {
   if (merger === undefined) {
     if (config.merge === false) {
       merger = null
+    } else if (needsConfigCompiler(config)) {
+      // Until `cn/config` is loaded the defaults merge, and the engine built on them isn't kept
+      if (!configCompiler) {
+        return defaultMerger
+      }
+      merger = configCompiler({ extend: config.extend, override: config.override, prefix: config.prefix, cacheSize: config.cacheSize })
     } else if (config.prefix === undefined && config.cacheSize === undefined) {
       merger = defaultMerger
     } else {
@@ -671,8 +709,9 @@ let nextFunctionId = 0
 
 /**
  * How deep the key walk goes before it bails. An overrides entry is slot classes,
- * variants and compounds, and a merge config is flat, so nothing valid comes
- * close; past it, `BAIL` trades the shared entry for a fresh one.
+ * variants and compounds, and a merge config's `extend` class group reaches a
+ * `fromTheme` marker at depth 6, so nothing common comes close; past it, `BAIL`
+ * trades the shared entry for a fresh one.
  */
 const KEY_DEPTH_LIMIT = 8
 
@@ -846,6 +885,13 @@ const engines = new Generations<Engine>(ENGINES_LIMIT)
 export function engineFor(config?: TVMergeConfig, prefix?: string): Engine {
   if (!config && !prefix) {
     return defaultEngine
+  }
+  if (needsConfigCompiler(config) && !configCompilerLoaded.value) {
+    // Read in the component's computed overrides, so they re-resolve once it's loaded.
+    // Until then the defaults merge. A failed load is retried by the next lookup, like
+    // a component mounting, and on Nuxt it fails the plugin like any missing chunk
+    loadConfigCompiler().catch(() => {})
+    return createEngine(config, prefix)
   }
   const configKey = config ? contentKey(config) : ''
   if (configKey === BAIL) {

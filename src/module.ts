@@ -264,6 +264,24 @@ export default defineNuxtModule<ModuleOptions>({
 
     addBuildPlugin(createUnplugin(() => OptionalDepsPlugin(resolve('./runtime'))))
 
+    // Loads `cn/config` before the first render when `app.config.ui.tv` sets `extend` or `override`
+    addPluginTemplate({
+      filename: 'ui-tv.mjs',
+      getContents: () => `import { defineNuxtPlugin, useAppConfig } from '#imports'
+import { loadConfigCompiler } from ${JSON.stringify(resolve('./runtime/utils/tv'))}
+
+export default defineNuxtPlugin({
+  name: 'nuxt-ui:tv',
+  async setup() {
+    const tv = useAppConfig().ui?.tv
+    if (tv && tv.merge !== false && (tv.extend || tv.override)) {
+      await loadConfigCompiler()
+    }
+  }
+})
+`
+    })
+
     if (hasNuxtModule('@nuxtjs/i18n')) {
       addPluginTemplate({
         filename: 'ui-i18n.mjs',

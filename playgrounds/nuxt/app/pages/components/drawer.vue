@@ -4,7 +4,7 @@ import theme from '#build/ui/drawer'
 const sides = Object.keys(theme.variants.side)
 
 const open = ref(false)
-const inset = ref(true)
+const inset = ref(false)
 const handle = ref(true)
 const side = ref<any>('bottom')
 
