@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Mbyll'
     },
-    authForm: {
-      hidePassword: 'Fshih fjalëkalimin',
-      showPassword: 'Shfaq fjalëkalimin',
-      submit: 'Vazhdo'
-    },
     banner: {
       close: 'Mbyll'
     },

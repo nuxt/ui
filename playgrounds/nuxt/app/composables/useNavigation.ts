@@ -3,7 +3,6 @@ import { upperName } from '../utils'
 const components = [
   'accordion',
   'alert',
-  'auth-form',
   'avatar',
   'badge',
   'banner',

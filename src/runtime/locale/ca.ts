@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Tancar'
     },
-    authForm: {
-      hidePassword: 'Amagar contrasenya',
-      showPassword: 'Mostrar contrasenya',
-      submit: 'Continuar'
-    },
     banner: {
       close: 'Tancar'
     },

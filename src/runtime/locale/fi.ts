@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sulje'
     },
-    authForm: {
-      hidePassword: 'Piilota salasana',
-      showPassword: 'Näytä salasana',
-      submit: 'Jatka'
-    },
     banner: {
       close: 'Sulje'
     },

@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Bağla'
     },
-    authForm: {
-      hidePassword: 'Şifrəni gizlət',
-      showPassword: 'Şifrəni göstər',
-      submit: 'Davam et'
-    },
     banner: {
       close: 'Bağla'
     },

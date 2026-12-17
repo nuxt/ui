@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Zoumaachen'
     },
-    authForm: {
-      hidePassword: 'Passwuert verstoppen',
-      showPassword: 'Passwuert uweisen',
-      submit: 'Fortschécken'
-    },
     banner: {
       close: 'Zoumaachen'
     },

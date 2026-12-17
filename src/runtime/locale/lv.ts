@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Aizvērt'
     },
-    authForm: {
-      hidePassword: 'Paslēpt paroli',
-      showPassword: 'Rādīt paroli',
-      submit: 'Turpināt'
-    },
     banner: {
       close: 'Aizvērt'
     },

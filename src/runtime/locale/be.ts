@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Закрыць'
     },
-    authForm: {
-      hidePassword: 'Схаваць пароль',
-      showPassword: 'Паказаць пароль',
-      submit: 'Працягнуць'
-    },
     banner: {
       close: 'Закрыць'
     },

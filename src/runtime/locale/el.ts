@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Κλείσιμο'
     },
-    authForm: {
-      hidePassword: 'Απόκρυψη κωδικού',
-      showPassword: 'Εμφάνιση κωδικού',
-      submit: 'Συνέχεια'
-    },
     banner: {
       close: 'Κλείσιμο'
     },

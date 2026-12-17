@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Жабу'
     },
-    authForm: {
-      hidePassword: 'Құпия сөзді жасыру',
-      showPassword: 'Құпия сөзді көрсету',
-      submit: 'Жалғастыру'
-    },
     banner: {
       close: 'Жабу'
     },

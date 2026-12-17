@@ -9,11 +9,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'تاقاش'
     },
-    authForm: {
-      hidePassword: 'پارولنى يوشۇرۇش',
-      showPassword: 'پارولنى كۆرسىتىش',
-      submit: 'دەۋام قىلىش'
-    },
     banner: {
       close: 'تاقاش'
     },

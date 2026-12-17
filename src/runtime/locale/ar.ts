@@ -9,11 +9,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'إغلاق'
     },
-    authForm: {
-      hidePassword: 'إخفاء كلمة المرور',
-      showPassword: 'إظهار كلمة المرور',
-      submit: 'متابعة'
-    },
     banner: {
       close: 'إغلاق'
     },

@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'বন্ধ করুন'
     },
-    authForm: {
-      hidePassword: 'পাসওয়ার্ড লুকান',
-      showPassword: 'পাসওয়ার্ড দেখান',
-      submit: 'চালিয়ে যান'
-    },
     banner: {
       close: 'বন্ধ করুন'
     },

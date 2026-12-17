@@ -134,6 +134,8 @@ export default defineNuxtConfig({
     '/docs/components/button-group': { redirect: { to: '/docs/components/field-group', statusCode: 301 }, prerender: false },
     '/docs/components/page-accordion': { redirect: { to: '/docs/components/accordion', statusCode: 301 }, prerender: false },
     '/docs/components/page-marquee': { redirect: { to: '/docs/components/marquee', statusCode: 301 }, prerender: false },
+    '/docs/components/auth-form': { redirect: { to: '/docs/components/form#login-form', statusCode: 301 }, prerender: false },
+    '/raw/docs/components/auth-form.md': { redirect: { to: '/raw/docs/components/form.md', statusCode: 301 }, prerender: false },
     '/docs/components/page-links': { redirect: { to: '/docs/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/docs/components/page-anchors': { redirect: { to: '/docs/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/raw/docs/components/page-links.md': { redirect: { to: '/raw/docs/components/navigation-menu.md', statusCode: 301 }, prerender: false },

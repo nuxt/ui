@@ -60,7 +60,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 | File upload | `UFileUpload` | Button or drop area variants |
 
 ### Rules
-- Use `UAuthForm` for login/signup pages — handles fields, social providers, validation, and layout out of the box
+- Build login/signup pages with `UForm` + `UFormField`, provider buttons and a `USeparator` above the form
 - Use `USelect` for short, known lists (country, status, role)
 - Use `USelectMenu` when the list is long or needs search
 - Use `UInputMenu` when the user might want to type a value that's not in the list

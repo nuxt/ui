@@ -790,6 +790,38 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
     expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
   })
 
+  it('reports the removed AuthForm, its types and keys', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { AuthFormField, FormSubmitEvent } from '@nuxt/ui'
+const Auth = resolveComponent('UAuthForm')
+</script>
+
+<template>
+  <UAuthForm :fields="fields" />
+  <UForm :state="state" />
+  <UTheme :ui="{ authForm: { root: 'gap-2' } }" />
+  <div class="[&_[data-slot=auth-form-providers]]:gap-2 [&_[data-slot=auth-formula]]:gap-2" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'auth-form').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`AuthFormField`'],
+      [3, '`UAuthForm`'],
+      [7, 'UAuthForm'],
+      [9, '`authForm`'],
+      [10, '`data-slot="auth-form-providers"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    authForm: { submit: 'Go' },
+    alert: { close: 'Close' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'auth-form']])
+  })
+
   it('reports the removed page links and anchors', () => {
     const { reports } = run(`<script setup lang="ts">
 import type { PageLink, LinkProps } from '@nuxt/ui'

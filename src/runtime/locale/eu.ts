@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Itxi'
     },
-    authForm: {
-      hidePassword: 'Pasahitza ezkutatu',
-      showPassword: 'Pasahitza erakutsi',
-      submit: 'Jarraitu'
-    },
     banner: {
       close: 'Itxi'
     },

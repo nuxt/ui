@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Tutup'
     },
-    authForm: {
-      hidePassword: 'Sembunyikan kata sandi',
-      showPassword: 'Tampilkan kata sandi',
-      submit: 'Lanjutkan'
-    },
     banner: {
       close: 'Tutup'
     },

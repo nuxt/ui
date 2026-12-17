@@ -8,11 +8,6 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Փակել'
     },
-    authForm: {
-      hidePassword: 'Թաքցնել գաղտնաբառը',
-      showPassword: 'Ցույց տալ գաղտնաբառը',
-      submit: 'Շարունակել'
-    },
     banner: {
       close: 'Փակել'
     },

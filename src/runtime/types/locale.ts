@@ -2,11 +2,6 @@ export type Messages = {
   alert: {
     close: string
   }
-  authForm: {
-    hidePassword: string
-    showPassword: string
-    submit: string
-  }
   banner: {
     close: string
   }
