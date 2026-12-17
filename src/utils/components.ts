@@ -311,7 +311,7 @@ export async function detectUsedComponents(
   }
 
   // Markdown can render any prose component, so using one brings them all
-  if (usesProse || [...detectedComponents].some(component => component.startsWith('Prose'))) {
+  if (usesProse || [...detectedComponents].some(component => component.startsWith('Prose') && dependencyGraph.has(component))) {
     for (const component of dependencyGraph.keys()) {
       if (component.startsWith('Prose')) {
         detectedComponents.add(component)
