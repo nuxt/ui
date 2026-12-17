@@ -723,6 +723,8 @@ const Search = resolveComponent('UDashboardSearch')
 const page = 'DashboardSearch'
 import DashboardPanel from '~/components/DashboardPanel.vue'
 import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
+import { DashboardCard, UDashboardNavbar } from '#components'
+export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'
 </script>
 
 <template>
@@ -744,13 +746,15 @@ import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
       [3, 'The'],
       [4, '`UDashboardSearch`'],
       [7, '`DashboardPanelProps`'],
-      [11, 'UDashboardGroup'],
-      [12, 'UDashboardSidebar'],
-      [13, 'UDashboardPanel'],
-      [16, '`dashboardNavbar`'],
-      [16, '`dashboardSidebar`'],
-      [17, '`data-slot="dashboard-panel"`'],
-      [21, '`data-slot="dashboard-sidebar"`']
+      [8, '`UDashboardNavbar`'],
+      [9, '`DashboardSidebarSlots`'],
+      [13, 'UDashboardGroup'],
+      [14, 'UDashboardSidebar'],
+      [15, 'UDashboardPanel'],
+      [18, '`dashboardNavbar`'],
+      [18, '`dashboardSidebar`'],
+      [19, '`data-slot="dashboard-panel"`'],
+      [23, '`data-slot="dashboard-sidebar"`']
     ])
 
     const locale = run(`export default defineLocale({
