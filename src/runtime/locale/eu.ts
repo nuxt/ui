@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Ez da datu bat ere aurkitu',
       results: 'Emaitzak'
     },
-    contentSearch: {
-      links: 'Estekak',
-      search: 'Emaitzak',
-      theme: 'Gaia'
-    },
-    contentSearchButton: {
-      label: 'Bilatu…'
-    },
     contentToc: {
       title: 'Orri honetan'
     },
     dropdownMenu: {
       filterPlaceholder: 'Bilatu…',
       noMatch: 'Ez da datu bat ere aurkitu'
-    },
-    dashboardSearch: {
-      theme: 'Gaia'
-    },
-    dashboardSearchButton: {
-      label: 'Bilatu…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Alboko barra tolestu',
-      expand: 'Alboko barra zabaldu'
-    },
-    dashboardSidebarToggle: {
-      close: 'Alboko barra itxi',
-      open: 'Alboko barra zabaldu'
     },
     drawer: {
       close: 'Itxi'

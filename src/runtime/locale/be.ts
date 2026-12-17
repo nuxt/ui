@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Супадзенняў не знойдзена',
       results: 'Вынікі'
     },
-    contentSearch: {
-      links: 'Спасылкі',
-      search: 'Вынікі',
-      theme: 'Тэма'
-    },
-    contentSearchButton: {
-      label: 'Пошук…'
-    },
     contentToc: {
       title: 'На гэтай старонцы'
     },
     dropdownMenu: {
       filterPlaceholder: 'Пошук…',
       noMatch: 'Супадзенняў не знойдзена'
-    },
-    dashboardSearch: {
-      theme: 'Тэма'
-    },
-    dashboardSearchButton: {
-      label: 'Пошук…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Згарнуць бакавую панэль',
-      expand: 'Разгарнуць бакавую панэль'
-    },
-    dashboardSidebarToggle: {
-      close: 'Закрыць бакавую панэль',
-      open: 'Адкрыць бакавую панэль'
     },
     drawer: {
       close: 'Закрыць'

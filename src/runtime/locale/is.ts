@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Engin gögn fundust',
       results: 'Niðurstöður'
     },
-    contentSearch: {
-      links: 'Tenglar',
-      search: 'Niðurstöður',
-      theme: 'Þema'
-    },
-    contentSearchButton: {
-      label: 'Leita…'
-    },
     contentToc: {
       title: 'Á þessari síðu'
     },
     dropdownMenu: {
       filterPlaceholder: 'Leita…',
       noMatch: 'Engin gögn fundust'
-    },
-    dashboardSearch: {
-      theme: 'Þema'
-    },
-    dashboardSearchButton: {
-      label: 'Leita…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Fella hliðarstiku saman',
-      expand: 'Stækka hliðarstiku'
-    },
-    dashboardSidebarToggle: {
-      close: 'Loka hliðarstiku',
-      open: 'Opna hliðarstiku'
     },
     drawer: {
       close: 'Loka'

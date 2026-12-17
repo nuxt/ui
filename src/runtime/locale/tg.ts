@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
       results: 'Натиҷаҳо'
     },
-    contentSearch: {
-      links: 'Пайвандҳо',
-      search: 'Натиҷаҳо',
-      theme: 'Мавзӯъ'
-    },
-    contentSearchButton: {
-      label: 'Ҷустуҷӯ…'
-    },
     contentToc: {
       title: 'Мундариҷа'
     },
     dropdownMenu: {
       filterPlaceholder: 'Ҷустуҷӯ…',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд'
-    },
-    dashboardSearch: {
-      theme: 'Мавзӯъ'
-    },
-    dashboardSearchButton: {
-      label: 'Ҷустуҷӯ…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Кам кардан',
-      expand: 'Васеъ кардан'
-    },
-    dashboardSidebarToggle: {
-      close: 'Пӯшидан',
-      open: 'Кушодан'
     },
     drawer: {
       close: 'Бастан'

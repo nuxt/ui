@@ -13,7 +13,7 @@ links:
 
 Use the `prompt` component to display a pre-built AI prompt that users can copy to their clipboard or open directly in their IDE.
 
-### Prompt :badge{label="4.12+" class="align-text-top"}
+### Prompt :badge{label="4.12+" class="align-middle"}
 
 Use the `prompt` prop to set the text that gets copied. The `description` prop is shown as the visible label.
 
@@ -30,7 +30,7 @@ props:
     You are a Nuxt UI expert. Help me build a dashboard layout with a collapsible sidebar and a sticky top navbar.
 
     Requirements:
-    - Use `UDashboardPanel`, `UDashboardSidebar`, and `UDashboardNavbar`
+    - Use `USidebar` with `collapsible="icon"` beside a scrolling page column
     - Use semantic color tokens like `bg-soft` and `text-muted` for theming
     - The sidebar should include navigation links with icons using `UNavigationMenu`
     - The navbar should display a breadcrumb, a search button, and a user dropdown menu

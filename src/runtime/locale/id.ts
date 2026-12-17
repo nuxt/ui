@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Tidak ada data yang cocok',
       results: 'Hasil'
     },
-    contentSearch: {
-      links: 'Tautan',
-      search: 'Hasil',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Cari…'
-    },
     contentToc: {
       title: 'Pada halaman ini'
     },
     dropdownMenu: {
       filterPlaceholder: 'Cari…',
       noMatch: 'Tidak ada data yang cocok'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Cari…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Ciutkan sidebar',
-      expand: 'Perluas sidebar'
-    },
-    dashboardSidebarToggle: {
-      close: 'Tutup sidebar',
-      open: 'Buka sidebar'
     },
     drawer: {
       close: 'Tutup'

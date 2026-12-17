@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Збігів не знайдено',
       results: 'Результати'
     },
-    contentSearch: {
-      links: 'Посилання',
-      search: 'Результати',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Пошук…'
-    },
     contentToc: {
       title: 'На цій сторінці'
     },
     dropdownMenu: {
       filterPlaceholder: 'Пошук…',
       noMatch: 'Збігів не знайдено'
-    },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Пошук…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Згорнути бічну панель',
-      expand: 'Розгорнути бічну панель'
-    },
-    dashboardSidebarToggle: {
-      close: 'Закрити бічну панель',
-      open: 'Відкрити бічну панель'
     },
     drawer: {
       close: 'Закрити'

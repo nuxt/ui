@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Uyğun məlumat tapılmadı',
       results: 'Nəticələr'
     },
-    contentSearch: {
-      links: 'Bağlantılar',
-      search: 'Nəticələr',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Axtar…'
-    },
     contentToc: {
       title: 'Bu səhifədə'
     },
     dropdownMenu: {
       filterPlaceholder: 'Axtar…',
       noMatch: 'Uyğun məlumat tapılmadı'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Axtar…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Yan paneli daralt',
-      expand: 'Yan paneli genişlət'
-    },
-    dashboardSidebarToggle: {
-      close: 'Yan paneli bağla',
-      open: 'Yan paneli aç'
     },
     drawer: {
       close: 'Bağla'

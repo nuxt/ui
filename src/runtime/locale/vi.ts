@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Không có kết quả phù hợp',
       results: 'Kết quả'
     },
-    contentSearch: {
-      links: 'Liên kết',
-      search: 'Kết quả',
-      theme: 'Chủ đề'
-    },
-    contentSearchButton: {
-      label: 'Tìm kiếm…'
-    },
     contentToc: {
       title: 'Trong trang này'
     },
     dropdownMenu: {
       filterPlaceholder: 'Tìm kiếm…',
       noMatch: 'Không có kết quả phù hợp'
-    },
-    dashboardSearch: {
-      theme: 'Chủ đề'
-    },
-    dashboardSearchButton: {
-      label: 'Tìm kiếm…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Thu gọn thanh bên',
-      expand: 'Mở rộng thanh bên'
-    },
-    dashboardSidebarToggle: {
-      close: 'Đóng thanh bên',
-      open: 'Mở thanh bên'
     },
     drawer: {
       close: 'Đóng'

@@ -64,42 +64,12 @@ export type Messages = {
     noMatch: string
     results: string
   }
-  contentSearch: {
-    description?: string
-    links: string
-    search: string
-    theme: string
-    title?: string
-  }
-  contentSearchButton: {
-    label: string
-  }
   contentToc: {
     title: string
   }
   dropdownMenu: {
     filterPlaceholder: string
     noMatch: string
-  }
-  dashboardSearch: {
-    description?: string
-    theme: string
-    title?: string
-  }
-  dashboardSearchButton: {
-    label: string
-  }
-  dashboardSidebar?: {
-    description?: string
-    title?: string
-  }
-  dashboardSidebarCollapse: {
-    collapse: string
-    expand: string
-  }
-  dashboardSidebarToggle: {
-    close: string
-    open: string
   }
   drawer: {
     close: string

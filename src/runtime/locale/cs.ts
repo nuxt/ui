@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Žádná shoda',
       results: 'Výsledky'
     },
-    contentSearch: {
-      links: 'Odkazy',
-      search: 'Výsledky',
-      theme: 'Barevný režim'
-    },
-    contentSearchButton: {
-      label: 'Hledat…'
-    },
     contentToc: {
       title: 'Na této stránce'
     },
     dropdownMenu: {
       filterPlaceholder: 'Hledat…',
       noMatch: 'Žádná shoda'
-    },
-    dashboardSearch: {
-      theme: 'Barevný režim'
-    },
-    dashboardSearchButton: {
-      label: 'Hledat…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sbalit postranní panel',
-      expand: 'Rozbalit postranní panel'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zavřít postranní panel',
-      open: 'Otevřít postranní panel'
     },
     drawer: {
       close: 'Zavřít'

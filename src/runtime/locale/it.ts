@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Nessun dato corrispondente',
       results: 'Risultati'
     },
-    contentSearch: {
-      links: 'Collegamenti',
-      search: 'Risultati',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Cerca…'
-    },
     contentToc: {
       title: 'In questa pagina'
     },
     dropdownMenu: {
       filterPlaceholder: 'Cerca…',
       noMatch: 'Nessun dato corrispondente'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Cerca…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Comprimi barra laterale',
-      expand: 'Espandi barra laterale'
-    },
-    dashboardSidebarToggle: {
-      close: 'Chiudi barra laterale',
-      open: 'Apri barra laterale'
     },
     drawer: {
       close: 'Chiudi'

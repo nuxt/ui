@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
       results: 'نتائج'
     },
-    contentSearch: {
-      links: 'لنکس',
-      search: 'نتائج',
-      theme: 'تھیم'
-    },
-    contentSearchButton: {
-      label: 'تلاش کریں…'
-    },
     contentToc: {
       title: 'اس صفحے پر'
     },
     dropdownMenu: {
       filterPlaceholder: 'تلاش کریں…',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
-    },
-    dashboardSearch: {
-      theme: 'تھیم'
-    },
-    dashboardSearchButton: {
-      label: 'تلاش کریں…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'سائیڈ بار کو سکیڑیں',
-      expand: 'سائیڈ بار کو پھیلائیں'
-    },
-    dashboardSidebarToggle: {
-      close: 'سائیڈ بار بند کریں',
-      open: 'سائیڈ بار کھولیں'
     },
     drawer: {
       close: 'بند کریں'

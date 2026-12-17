@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
 
       results: 'Жыйынтыктар'
     },
-    contentSearch: {
-      links: 'Шилтемелер',
-      search: 'Жыйынтыктар',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Издөө…'
-    },
     contentToc: {
       title: 'Бул бетте'
     },
     dropdownMenu: {
       filterPlaceholder: 'Издөө…',
       noMatch: 'Эч нерсе табылган жок'
-    },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Издөө…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Каптал тилкесин жыйноо',
-      expand: 'Каптал тилкесин кеңейтүү'
-    },
-    dashboardSidebarToggle: {
-      close: 'Каптал тилкесин жабуу',
-      open: 'Каптал тилкесин ачуу'
     },
     drawer: {
       close: 'Жабуу'

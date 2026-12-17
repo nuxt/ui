@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
       results: 'نەتىجىلەر'
     },
-    contentSearch: {
-      links: 'ئۇلانمىلار',
-      search: 'نەتىجىلەر',
-      theme: 'تېما'
-    },
-    contentSearchButton: {
-      label: 'ئىزدەش…'
-    },
     contentToc: {
       title: 'مەزمۇن'
     },
     dropdownMenu: {
       filterPlaceholder: 'ئىزدەش…',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
-    },
-    dashboardSearch: {
-      theme: 'تېما'
-    },
-    dashboardSearchButton: {
-      label: 'ئىزدەش…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'تارايتىش',
-      expand: 'كېڭەيتىش'
-    },
-    dashboardSidebarToggle: {
-      close: 'تاقاش',
-      open: 'ئېچىش'
     },
     drawer: {
       close: 'تاقاش'

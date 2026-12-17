@@ -16,7 +16,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 - Use `UModal` for destructive confirmations ("Are you sure you want to delete?")
 - Use `USlideover` for detail views in dashboards (email preview, user profile)
 - Use `UDrawer` for mobile navigation or action sheets
-- Use `UDashboardSidebar` with `mode="drawer"` for a drawer-based mobile menu; `UModal` and `USlideover` don't expose a `mode` prop
+- Use `USidebar` with `mode="drawer"` for a drawer-based mobile menu; `UModal` and `USlideover` don't expose a `mode` prop
 - For programmatic overlays, use `useOverlay()` instead of `v-model:open`
 - Never put interactive content (buttons, links) inside `UTooltip`
 
@@ -111,7 +111,7 @@ When rendering Markdown (for instance with Comark), **prefer Prose components** 
 | Marketing page section | `UPageSection` | Full-width section with headline, title, features |
 | Page hero | `UPageHero` | Title + description + links + optional media |
 | Call to action | `UPageCTA` | Highlighted section with action links |
-| Feature grid | `UPageGrid` + `UPageCard` | Multi-column card grid |
+| Feature grid | `UPageCard` in a `grid` element | Multi-column card grid |
 | Centered content wrapper | `UContainer` | Max-width container |
 | Collapsible section | `UCollapsible` | Animated expand/collapse |
 | Accordion (multiple collapsibles) | `UAccordion` | FAQ, grouped collapsible content |
@@ -121,4 +121,4 @@ When rendering Markdown (for instance with Comark), **prefer Prose components** 
 - Don't overuse `UCard` — plain content with spacing is often better than wrapping everything in cards
 - Use `UPageCard` instead of `UCard` when you need icon, badge, highlight, or links — it's designed for feature grids and landing pages
 - Use `UPageSection` for marketing/landing page sections, not for app UI
-- Use `UContainer` inside `UDashboardPanel` body for consistent content width
+- Use `UContainer` inside the scrolling body of a dashboard page for consistent content width

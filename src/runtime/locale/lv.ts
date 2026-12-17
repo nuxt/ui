@@ -70,34 +70,12 @@ export default defineLocale<Messages>({
       noMatch: 'Nav atbilstošu datu',
       results: 'Rezultāti'
     },
-    contentSearch: {
-      links: 'Saites',
-      search: 'Rezultāti',
-      theme: 'Tēma'
-    },
-    contentSearchButton: {
-      label: 'Meklēt…'
-    },
     contentToc: {
       title: 'Šajā lapā'
     },
     dropdownMenu: {
       filterPlaceholder: 'Meklēt…',
       noMatch: 'Nav atbilstošu datu'
-    },
-    dashboardSearch: {
-      theme: 'Tēma'
-    },
-    dashboardSearchButton: {
-      label: 'Meklēt…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sakļaut sānjoslu',
-      expand: 'Izvērst sānjoslu'
-    },
-    dashboardSidebarToggle: {
-      close: 'Aizvērt sānjoslu',
-      open: 'Atvērt sānjoslu'
     },
     drawer: {
       close: 'Aizvērt'

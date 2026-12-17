@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
       noMatch: 'לא נמצאה התאמה',
       results: 'תוצאות'
     },
-    contentSearch: {
-      links: 'קישורים',
-      search: 'תוצאות',
-      theme: 'ערכת נושא'
-    },
-    contentSearchButton: {
-      label: 'חיפוש…'
-    },
     contentToc: {
       title: 'בדף זה'
     },
     dropdownMenu: {
       filterPlaceholder: 'חפש…',
       noMatch: 'לא נמצאה התאמה'
-    },
-    dashboardSearch: {
-      theme: 'ערכת נושא'
-    },
-    dashboardSearchButton: {
-      label: 'חיפוש…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'כווץ סרגל צד',
-      expand: 'הרחב סרגל צד'
-    },
-    dashboardSidebarToggle: {
-      close: 'סגור סרגל צד',
-      open: 'פתח סרגל צד'
     },
     drawer: {
       close: 'סגור'

@@ -103,9 +103,9 @@ Nuxt UI requires wrapping your app with `UApp` for modals, toasts, and overlays 
 ```vue [app/app.vue] {2,6}
 <template>
   <UApp>
-    <UDashboardGroup unit="rem">
+    <div class="flex h-svh overflow-hidden">
       <NuxtPage />
-    </UDashboardGroup>
+    </div>
   </UApp>
 </template>
 ```
@@ -429,8 +429,8 @@ async function createChat() {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #body>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col justify-center gap-6 py-8">
         <h1 class="text-3xl sm:text-4xl text-strong font-bold">
           How can I help you today?
@@ -446,8 +446,8 @@ async function createChat() {
           <UChatPromptSubmit color="neutral" />
         </UChatPrompt>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -567,8 +567,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #body>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -612,8 +612,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -750,11 +750,11 @@ async function createChat() {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col justify-center gap-6 py-8">
         <h1 class="text-3xl sm:text-4xl text-strong font-bold">
           How can I help you today?
@@ -770,8 +770,8 @@ async function createChat() {
           <UChatPromptSubmit color="neutral" />
         </UChatPrompt>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -840,11 +840,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -888,8 +888,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1019,11 +1019,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -1071,8 +1071,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1373,11 +1373,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -1436,8 +1436,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1446,7 +1446,7 @@ onMounted(() => {
 
 The [`UChatTool`](/docs/components/chat-tool) component shows the tool name and a shimmer while it runs. The `isToolStreaming` utility from `@nuxt/ui/utils/ai` detects if a tool call is still running. When a tool waits for approval, the `actions` prop displays the approve and deny buttons, which answer with `addToolApprovalResponse`. The `sendAutomaticallyWhen` option then sends the responses back to the server so the conversation continues.
 
-## Queuing messages :badge{label="4.13+" class="align-text-top"}
+## Queuing messages :badge{label="4.13+" class="align-middle"}
 
 The AI SDK doesn't queue messages: calling `sendMessage` during a response starts a second request next to the current one. With `status`, `UChatPrompt` ignores submits while the chat is `submitted` or `streaming`. Bind `v-model:queue` to keep them instead, then send the next one once the chat is `ready` again:
 
@@ -1543,11 +1543,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -1608,8 +1608,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1618,7 +1618,7 @@ onMounted(() => {
 
 The prompt lists the queued messages in a panel above it, where users can send one now, put it back in the prompt to edit it, or remove it. Picking one to send now emits `send` with that message at the front of the queue, so `onSend` stops the current response and the `status` watcher sends it. A response waiting for a tool approval is `ready` too, so the prompt gets the `submitted` status until the user answers, which keeps new messages in the queue, and `sendNext` waits as well. After an `error`, the queue waits until the user sends a new message or reloads the failed response.
 
-## Attaching files :badge{label="4.13+" class="align-text-top"}
+## Attaching files :badge{label="4.13+" class="align-middle"}
 
 Bind `v-model:files` on the prompt to let users attach images and PDFs. They can paste them, drop them on the prompt or pick them with the button in the `#footer` slot:
 
@@ -1739,11 +1739,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -1823,8 +1823,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 

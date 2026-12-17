@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { migrate, migrateFiles } from '../../src/codemod'
 
-const run = (code: string, filename = 'app.vue') => migrate(code, filename)
+const run = (code: string, filename = 'app.vue', options = {}) => migrate(code, filename, options)
 const sections = (reports: { section: string }[]) => reports.map(report => report.section)
 
 describe('components', () => {
@@ -10,7 +10,6 @@ describe('components', () => {
   <USelectMenu :search-input="false" :ui="{ input: 'border-b-0' }" />
   <UCommandPalette placeholder="Search..." icon="i-lucide-box" :autofocus="false" />
   <UCommandPalette :input="{ variant: 'none' }" placeholder="Go" />
-  <UDashboardSearch :input="false" />
   <UListbox filter autofocus />
   <UListbox :items="items" autofocus :autofocus-delay="100" />
   <UTheme :ui="{ dropdownMenu: { input: 'h-8' } }" />
@@ -20,7 +19,6 @@ describe('components', () => {
   <USelectMenu :filter="false" :ui="{ filter: 'border-b-0' }" />
   <UCommandPalette :filter="{ placeholder: 'Search...', icon: 'i-lucide-box', autofocus: false }" />
   <UCommandPalette :filter="{ variant: 'none', placeholder: 'Go' }" />
-  <UDashboardSearch :filter="false" />
   <UListbox :filter="{ autofocus: true }" />
   <UListbox :items="items" />
   <UTheme :ui="{ dropdownMenu: { filter: 'h-8' } }" />
@@ -158,7 +156,6 @@ table.value?.tableApi?.atoms.pagination.get()
     expect(reports.map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [2, '`data-vaul-drawer-wrapper`'],
       [3, 'UDrawer:'],
-      [4, 'UDrawer:'],
       [4, '`snap-points`'],
       [11, '`data-vaul-drawer-direction`']
     ])
@@ -180,7 +177,7 @@ describe('theme', () => {
     container: {
       base: 'max-w-5xl'
     },
-    pageGrid: {
+    pageBody: {
       slots: {
         base: 'gap-4'
       }
@@ -214,7 +211,7 @@ describe('theme', () => {
     container: {
       slots: { root: 'max-w-5xl' }
     },
-    pageGrid: {
+    pageBody: {
       slots: {
         root: 'gap-4'
       }
@@ -744,5 +741,151 @@ variants.tv({ extend: base })
 </template>
 `)
     expect(sections(bound.reports)).toEqual(['fields', 'rotating-chevrons', 'accent-color', 'accent-color'])
+  })
+
+  it('reports the removed Dashboard components, their theme keys and hooks', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const nuxtApp = useNuxtApp()
+nuxtApp.hooks.hook('dashboard:sidebar:collapse', value => console.log(value))
+const Search = resolveComponent('UDashboardSearch')
+const page = 'DashboardSearch'
+import DashboardPanel from '~/components/DashboardPanel.vue'
+import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
+import { DashboardCard, UDashboardNavbar } from '#components'
+export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI from '@nuxt/ui'
+</script>
+
+<template>
+  <UDashboardGroup>
+    <UDashboardSidebar collapsible />
+    <LazyUDashboardPanel />
+  </UDashboardGroup>
+  <USidebar />
+  <UTheme :ui="{ dashboardNavbar: { root: 'h-12' } }" :props="{ dashboardSidebar: { collapsible: true } }" />
+  <div class="[&_[data-slot=dashboard-panel]]:p-0" />
+</template>
+
+<style>
+[data-slot = "dashboard-sidebar"] { width: 20rem; }
+</style>
+`)
+    expect(code).toContain('<UDashboardGroup>')
+    expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [3, 'The'],
+      [4, '`UDashboardSearch`'],
+      [7, '`DashboardPanelProps`'],
+      [8, '`UDashboardNavbar`'],
+      [9, '`DashboardSidebarSlots`'],
+      [13, 'UDashboardGroup'],
+      [14, 'UDashboardSidebar'],
+      [15, 'UDashboardPanel'],
+      [18, '`dashboardNavbar`'],
+      [18, '`dashboardSidebar`'],
+      [19, '`data-slot="dashboard-panel"`'],
+      [23, '`data-slot="dashboard-sidebar"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    dashboardSidebarCollapse: { collapse: 'Fold' },
+    sidebar: { close: 'Close' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'dashboard-components']])
+
+    const config = run(`export default defineAppConfig({
+  ui: {
+    dashboardSidebar: { root: 'w-64' },
+    sidebar: { root: 'w-64' }
+  }
+})
+`, 'app.config.ts')
+    expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
+  })
+
+  it('reports the removed page grids and lists', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { PageGridProps } from '@nuxt/ui'
+import { XPageList as List } from '#components'
+const Grid = resolveComponent('XPageGrid')
+</script>
+
+<template>
+  <XPageGrid class="gap-4" />
+  <XPageColumns />
+  <XPageCard />
+  <XTheme :ui="{ pageList: { root: 'gap-2' } }" />
+  <div class="[&_[data-slot=page-grid]]:gap-2 data-[slot=page-columns]:gap-2 [&_[data-slot=page-grids]]:gap-2" />
+  <div class="data-[slot='page-list']:gap-2" />
+</template>
+`, 'app.vue', { prefix: 'X' })
+    expect(code).toContain('<XPageGrid class="gap-4" />')
+    expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageGridProps`'],
+      [3, '`XPageList`'],
+      [4, '`XPageGrid`'],
+      [8, 'XPageGrid'],
+      [9, 'XPageColumns'],
+      [11, '`pageList`'],
+      [12, '`data-slot="page-grid"`'],
+      [12, '`data-slot="page-columns"`'],
+      [13, '`data-slot="page-list"`']
+    ])
+  })
+
+  it('reports the removed ContentSearch components, their composable and theme keys', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const { open } = useContentSearch()
+const Search = resolveComponent('UContentSearch')
+import type { ContentSearchLink as Link, ButtonProps } from '@nuxt/ui'
+</script>
+
+<template>
+  <UContentSearchButton />
+  <LazyUContentSearch :navigation="navigation" />
+  <UContentNavigation />
+  <UTheme :ui="{ contentSearch: { modal: 'h-96' } }" />
+  <div class="[&_[data-slot=content-search-modal]]:p-0 [&_[data-slot=modal]]:p-0" />
+</template>
+`)
+    expect(code).toContain('<LazyUContentSearch')
+    expect(reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`useContentSearch`'],
+      [3, '`UContentSearch`'],
+      [4, '`ContentSearchLink`'],
+      [8, 'UContentSearchButton'],
+      [9, 'UContentSearch'],
+      [11, '`contentSearch`'],
+      [12, '`data-slot="content-search-modal"`'],
+      [12, '`data-slot="modal"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    contentSearchButton: { label: 'Find' },
+    contentToc: { title: 'On this page' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'content-search']])
+
+    const edge = run(`<script setup lang="ts">
+import { useContentSearch as useSearch } from '@nuxt/ui/composables'
+import { XContentSearch as Search } from '#components'
+useSearch()
+</script>
+
+<template>
+  <div class="data-[slot=content-search-modal]:p-0 [&_[data-slot=modal-content]]:p-0 data-[slot=modal-overlay]:bg-default" />
+</template>
+`, 'app.vue', { prefix: 'X' })
+    expect(edge.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`useContentSearch`'],
+      [3, '`XContentSearch`'],
+      [8, '`data-slot="content-search-modal"`']
+    ])
   })
 })

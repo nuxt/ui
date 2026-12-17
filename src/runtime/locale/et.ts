@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Pole vastavaid andmeid',
       results: 'Tulemused'
     },
-    contentSearch: {
-      links: 'Lingid',
-      search: 'Tulemused',
-      theme: 'Teema'
-    },
-    contentSearchButton: {
-      label: 'Otsi…'
-    },
     contentToc: {
       title: 'Sellel lehel'
     },
     dropdownMenu: {
       filterPlaceholder: 'Otsi…',
       noMatch: 'Pole vastavaid andmeid'
-    },
-    dashboardSearch: {
-      theme: 'Teema'
-    },
-    dashboardSearchButton: {
-      label: 'Otsi…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Ahenda külgriba',
-      expand: 'Laienda külgriba'
-    },
-    dashboardSidebarToggle: {
-      close: 'Sulge külgriba',
-      open: 'Ava külgriba'
     },
     drawer: {
       close: 'Sulge'

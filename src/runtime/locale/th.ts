@@ -70,34 +70,12 @@ export default defineLocale<Messages>({
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
       results: 'ผลลัพธ์'
     },
-    contentSearch: {
-      links: 'ลิงก์',
-      search: 'ผลลัพธ์',
-      theme: 'ธีม'
-    },
-    contentSearchButton: {
-      label: 'ค้นหา…'
-    },
     contentToc: {
       title: 'ในหน้านี้'
     },
     dropdownMenu: {
       filterPlaceholder: 'ค้นหา…',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
-    },
-    dashboardSearch: {
-      theme: 'ธีม'
-    },
-    dashboardSearchButton: {
-      label: 'ค้นหา…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'ย่อแถบด้านข้าง',
-      expand: 'ขยายแถบด้านข้าง'
-    },
-    dashboardSidebarToggle: {
-      close: 'ปิดแถบด้านข้าง',
-      open: 'เปิดแถบด้านข้าง'
     },
     drawer: {
       close: 'ปิด'

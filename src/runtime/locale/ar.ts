@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
       noMatch: 'لا توجد نتائج مطابقة',
       results: 'النتائج'
     },
-    contentSearch: {
-      links: 'الروابط',
-      search: 'النتائج',
-      theme: 'السمة'
-    },
-    contentSearchButton: {
-      label: 'بحث…'
-    },
     contentToc: {
       title: 'في هذه الصفحة'
     },
     dropdownMenu: {
       filterPlaceholder: 'بحث…',
       noMatch: 'لا توجد نتائج مطابقة'
-    },
-    dashboardSearch: {
-      theme: 'السمة'
-    },
-    dashboardSearchButton: {
-      label: 'بحث…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'طي الشريط الجانبي',
-      expand: 'توسيع الشريط الجانبي'
-    },
-    dashboardSidebarToggle: {
-      close: 'إغلاق الشريط الجانبي',
-      open: 'فتح الشريط الجانبي'
     },
     drawer: {
       close: 'إغلاق'

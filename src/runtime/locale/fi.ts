@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Ei vastaavia tietoja',
       results: 'Tulokset'
     },
-    contentSearch: {
-      links: 'Linkit',
-      search: 'Tulokset',
-      theme: 'Teema'
-    },
-    contentSearchButton: {
-      label: 'Hae…'
-    },
     contentToc: {
       title: 'Tällä sivulla'
     },
     dropdownMenu: {
       filterPlaceholder: 'Hae…',
       noMatch: 'Ei vastaavia tietoja'
-    },
-    dashboardSearch: {
-      theme: 'Teema'
-    },
-    dashboardSearchButton: {
-      label: 'Hae…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Supista sivupalkki',
-      expand: 'Laajenna sivupalkki'
-    },
-    dashboardSidebarToggle: {
-      close: 'Sulje sivupalkki',
-      open: 'Avaa sivupalkki'
     },
     drawer: {
       close: 'Sulje'

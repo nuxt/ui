@@ -366,9 +366,8 @@ Configure icons in your Vite config.
 | `layout` | Container, etc. |
 | `data` | Table, Tree, etc. |
 | `page` | PageHero, PageSection, PageCard, etc. |
-| `dashboard` | DashboardGroup, DashboardSidebar, DashboardPanel, etc. |
 | `chat` | ChatMessages, ChatPrompt, ChatPalette, etc. |
 | `editor` | Editor, EditorToolbar, EditorSuggestionMenu, etc. |
-| `content` | ContentNavigation, ContentSearch, ContentToc, etc. |
+| `content` | ContentNavigation, ContentSurround, ContentToc, etc. |
 | `color-mode` | ColorModeButton, ColorModeSelect, etc. |
 | `i18n` | LocaleSelect |

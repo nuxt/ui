@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Ingen matchende data',
       results: 'Resultater'
     },
-    contentSearch: {
-      links: 'Links',
-      search: 'Resultater',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Søg…'
-    },
     contentToc: {
       title: 'På denne side'
     },
     dropdownMenu: {
       filterPlaceholder: 'Søg…',
       noMatch: 'Ingen matchende data'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Søg…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sammenfold sidemenu',
-      expand: 'Udvid sidemenu'
-    },
-    dashboardSidebarToggle: {
-      close: 'Luk sidemenu',
-      open: 'Åbn sidemenu'
     },
     drawer: {
       close: 'Luk'

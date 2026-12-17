@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Δεν βρέθηκαν δεδομένα',
       results: 'Αποτελέσματα'
     },
-    contentSearch: {
-      links: 'Σύνδεσμοι',
-      search: 'Αποτελέσματα',
-      theme: 'Θέμα'
-    },
-    contentSearchButton: {
-      label: 'Αναζήτηση…'
-    },
     contentToc: {
       title: 'Σε αυτή τη σελίδα'
     },
     dropdownMenu: {
       filterPlaceholder: 'Αναζήτηση…',
       noMatch: 'Δεν βρέθηκαν δεδομένα'
-    },
-    dashboardSearch: {
-      theme: 'Θέμα'
-    },
-    dashboardSearchButton: {
-      label: 'Αναζήτηση…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Σύμπτυξη πλευρικής μπάρας',
-      expand: 'Επέκταση πλευρικής μπάρας'
-    },
-    dashboardSidebarToggle: {
-      close: 'Κλείσιμο πλευρικής μπάρας',
-      open: 'Άνοιγμα πλευρικής μπάρας'
     },
     drawer: {
       close: 'Κλείσιμο'

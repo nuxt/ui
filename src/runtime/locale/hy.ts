@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Համընկնումներ չեն գտնվել',
       results: 'Արդյունքներ'
     },
-    contentSearch: {
-      links: 'Հղումներ',
-      search: 'Արդյունքներ',
-      theme: 'Թեմա'
-    },
-    contentSearchButton: {
-      label: 'Որոնել…'
-    },
     contentToc: {
       title: 'Այս էջում'
     },
     dropdownMenu: {
       filterPlaceholder: 'Որոնում…',
       noMatch: 'Համընկնումներ չեն գտնվել'
-    },
-    dashboardSearch: {
-      theme: 'Թեմա'
-    },
-    dashboardSearchButton: {
-      label: 'Որոնել…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Ծալել կողային վահանակը',
-      expand: 'Ընդլայնել կողային վահանակը'
-    },
-    dashboardSidebarToggle: {
-      close: 'Փակել կողային վահանակը',
-      open: 'Բացել կողային վահանակը'
     },
     drawer: {
       close: 'Փակել'

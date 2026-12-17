@@ -15,6 +15,7 @@ const studioIcons = useStudioIcons()
 
 type Page = 'home' | 'inbox' | 'customers' | 'settings'
 const page = ref<Page>('home')
+const sidebarOpen = ref(true)
 const settingsSection = ref<'general' | 'notifications' | 'security'>('general')
 
 const teams = [
@@ -521,46 +522,56 @@ const pageTitles: Record<Page, string> = {
 </script>
 
 <template>
-  <!-- UDashboardGroup is `fixed inset-0` by default: contain it in the preview pane instead. -->
-  <UDashboardGroup
-    unit="rem"
-    :persistent="false"
-    class="relative inset-auto size-full"
-  >
-    <UDashboardSidebar
-      collapsible
-      resizable
-      class="bg-soft/25"
-      :ui="{ root: 'flex min-h-0', footer: 'border-t border-default' }"
+  <!-- The sidebar container is `fixed` by default: contain it in the preview pane instead. -->
+  <div class="relative flex size-full overflow-hidden">
+    <USidebar
+      v-model:open="sidebarOpen"
+      collapsible="icon"
+      :ui="{ container: 'absolute h-full bg-soft/25' }"
     >
-      <template #header="{ collapsed }">
+      <template #header="{ state }">
         <UDropdownMenu
           :items="teamItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: collapsed ? 'w-40' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+          :ui="{ content: state === 'collapsed' ? 'w-40' : 'w-(--reka-dropdown-menu-trigger-width)' }"
         >
           <UButton
             v-bind="{
               ...selectedTeam,
-              label: collapsed ? undefined : selectedTeam.label,
-              trailingIcon: collapsed ? undefined : studioIcons.sort
+              label: state === 'collapsed' ? undefined : selectedTeam.label,
+              trailingIcon: state === 'collapsed' ? undefined : studioIcons.sort
             }"
             color="neutral"
             variant="ghost"
             block
-            :square="collapsed"
+            :square="state === 'collapsed'"
             class="data-[state=open]:bg-soft"
-            :class="[!collapsed && 'py-2']"
+            :class="[state === 'expanded' && 'py-2']"
             :ui="{ trailingIcon: 'text-faint' }"
           />
         </UDropdownMenu>
       </template>
 
-      <template #default="{ collapsed }">
-        <UDashboardSearchButton :collapsed="collapsed" class="bg-transparent ring-default" />
+      <template #default="{ state }">
+        <UButton
+          :icon="appConfig.ui.icons.search"
+          :label="state === 'collapsed' ? undefined : 'Search...'"
+          color="neutral"
+          :variant="state === 'collapsed' ? 'ghost' : 'outline'"
+          :square="state === 'collapsed'"
+          aria-label="Search"
+          class="bg-transparent ring-default"
+        >
+          <template v-if="state === 'expanded'" #trailing>
+            <div class="flex items-center gap-0.5 ms-auto">
+              <UKbd value="meta" variant="subtle" />
+              <UKbd value="k" variant="subtle" />
+            </div>
+          </template>
+        </UButton>
 
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="links[0]"
           orientation="vertical"
           tooltip
@@ -568,7 +579,7 @@ const pageTitles: Record<Page, string> = {
         />
 
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="links[1]"
           orientation="vertical"
           tooltip
@@ -576,55 +587,53 @@ const pageTitles: Record<Page, string> = {
         />
       </template>
 
-      <template #footer="{ collapsed }">
+      <template #footer="{ state }">
         <UDropdownMenu
           :items="userItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+          :ui="{ content: state === 'collapsed' ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
         >
           <UButton
             v-bind="{
               ...user,
-              label: collapsed ? undefined : user.name,
-              trailingIcon: collapsed ? undefined : studioIcons.sort
+              label: state === 'collapsed' ? undefined : user.name,
+              trailingIcon: state === 'collapsed' ? undefined : studioIcons.sort
             }"
             color="neutral"
             variant="ghost"
             block
-            :square="collapsed"
+            :square="state === 'collapsed'"
             class="data-[state=open]:bg-soft"
             :ui="{ trailingIcon: 'text-faint' }"
           />
         </UDropdownMenu>
       </template>
-    </UDashboardSidebar>
+    </USidebar>
 
     <!-- Inbox replicates the template's split list / mail panes, so it swaps the whole panel. -->
     <template v-if="page === 'inbox'">
-      <UDashboardPanel
-        id="theme-studio-inbox-list"
-        resizable
-        :default-size="25"
-        :min-size="25"
-        :max-size="45"
-        class="min-h-0"
-      >
-        <UDashboardNavbar title="Inbox">
-          <template #leading>
-            <UDashboardSidebarCollapse />
-          </template>
-          <template #trailing>
-            <UBadge :label="String(filteredMails.length)" variant="subtle" />
-          </template>
-
-          <template #end>
-            <UTabs
-              v-model="selectedMailTab"
-              :items="mailTabItems"
-              :content="false"
+      <div class="flex flex-col min-w-0 min-h-0 w-2/5 shrink-0 border-e border-default">
+        <div class="h-(--ui-header-height) shrink-0 flex items-center justify-between gap-1.5 px-(--ui-gutter) border-b border-default">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <UButton
+              :icon="sidebarOpen ? appConfig.ui.icons.panelClose : appConfig.ui.icons.panelOpen"
+              color="neutral"
+              variant="ghost"
+              aria-label="Toggle sidebar"
+              @click="sidebarOpen = !sidebarOpen"
             />
-          </template>
-        </UDashboardNavbar>
+            <h1 class="font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">
+              Inbox
+            </h1>
+            <UBadge :label="String(filteredMails.length)" variant="subtle" />
+          </div>
+
+          <UTabs
+            v-model="selectedMailTab"
+            :items="mailTabItems"
+            :content="false"
+          />
+        </div>
 
         <div class="overflow-y-auto divide-y divide-default">
           <div v-for="mail in filteredMails" :key="mail.id">
@@ -656,11 +665,11 @@ const pageTitles: Record<Page, string> = {
             </div>
           </div>
         </div>
-      </UDashboardPanel>
+      </div>
 
-      <UDashboardPanel v-if="selectedMail" id="theme-studio-inbox-mail" class="min-h-0">
-        <UDashboardNavbar :title="selectedMail.subject" :toggle="false">
-          <template #leading>
+      <div v-if="selectedMail" class="flex flex-col flex-1 min-w-0 min-h-0">
+        <div class="h-(--ui-header-height) shrink-0 flex items-center justify-between gap-1.5 px-(--ui-gutter) border-b border-default">
+          <div class="flex items-center gap-1.5 min-w-0">
             <UButton
               :icon="appConfig.ui.icons.close"
               color="neutral"
@@ -669,9 +678,12 @@ const pageTitles: Record<Page, string> = {
               aria-label="Close mail"
               @click="selectedMail = null"
             />
-          </template>
+            <h1 class="font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">
+              {{ selectedMail.subject }}
+            </h1>
+          </div>
 
-          <template #end>
+          <div class="flex items-center shrink-0 gap-1.5">
             <UTooltip text="Archive">
               <UButton :icon="studioIcons.inbox" color="neutral" variant="ghost" aria-label="Archive" />
             </UTooltip>
@@ -683,8 +695,8 @@ const pageTitles: Record<Page, string> = {
             <UDropdownMenu :items="mailDropdownItems">
               <UButton :icon="appConfig.ui.icons.ellipsis" color="neutral" variant="ghost" aria-label="More actions" />
             </UDropdownMenu>
-          </template>
-        </UDashboardNavbar>
+          </div>
+        </div>
 
         <div class="flex flex-col sm:flex-row justify-between gap-1 p-4 sm:px-6 border-b border-default">
           <div class="flex items-start gap-4 sm:my-1.5">
@@ -746,104 +758,111 @@ const pageTitles: Record<Page, string> = {
             </form>
           </UCard>
         </div>
-      </UDashboardPanel>
+      </div>
       <div v-else class="flex-1 hidden lg:flex items-center justify-center">
         <UIcon :name="studioIcons.inbox" class="size-32 text-faint" />
       </div>
     </template>
 
-    <UDashboardPanel v-else class="min-h-0">
-      <template #header>
-        <UDashboardNavbar :title="pageTitles[page]" :ui="{ end: 'gap-3' }">
-          <template #leading>
-            <UDashboardSidebarCollapse />
-          </template>
+    <div v-else class="flex flex-col flex-1 min-w-0 min-h-0">
+      <div class="h-(--ui-header-height) shrink-0 flex items-center justify-between gap-1.5 px-(--ui-gutter) border-b border-default">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <UButton
+            :icon="sidebarOpen ? appConfig.ui.icons.panelClose : appConfig.ui.icons.panelOpen"
+            color="neutral"
+            variant="ghost"
+            aria-label="Toggle sidebar"
+            @click="sidebarOpen = !sidebarOpen"
+          />
+          <h1 class="font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">
+            {{ pageTitles[page] }}
+          </h1>
+        </div>
 
-          <template #end>
-            <UTooltip text="Notifications" :kbds="['n']">
-              <UButton color="neutral" variant="ghost" square aria-label="Notifications">
-                <UChip color="error" inset>
-                  <UIcon :name="studioIcons.bell" class="size-(--ui-control-icon-size) shrink-0" />
-                </UChip>
-              </UButton>
-            </UTooltip>
+        <div class="flex items-center shrink-0 gap-3">
+          <UTooltip text="Notifications" :kbds="['n']">
+            <UButton color="neutral" variant="ghost" square aria-label="Notifications">
+              <UChip color="error" inset>
+                <UIcon :name="studioIcons.bell" class="size-(--ui-control-icon-size) shrink-0" />
+              </UChip>
+            </UButton>
+          </UTooltip>
 
+          <UButton
+            v-if="page === 'customers'"
+            label="New customer"
+            :icon="appConfig.ui.icons.plus"
+          />
+          <UDropdownMenu v-else :items="newItems">
+            <UButton :icon="appConfig.ui.icons.plus" class="rounded-full" aria-label="New" />
+          </UDropdownMenu>
+        </div>
+      </div>
+
+      <div v-if="page === 'home'" class="shrink-0 flex items-center justify-between gap-1.5 overflow-x-auto min-h-12.25 px-(--ui-gutter) border-b border-default">
+        <div class="flex items-center gap-1.5">
+          <UPopover :content="{ align: 'start' }">
             <UButton
-              v-if="page === 'customers'"
-              label="New customer"
-              :icon="appConfig.ui.icons.plus"
-            />
-            <UDropdownMenu v-else :items="newItems">
-              <UButton :icon="appConfig.ui.icons.plus" class="rounded-full" aria-label="New" />
-            </UDropdownMenu>
-          </template>
-        </UDashboardNavbar>
-
-        <UDashboardToolbar v-if="page === 'home'">
-          <template #start>
-            <UPopover :content="{ align: 'start' }">
-              <UButton
-                color="neutral"
-                variant="ghost"
-                :icon="studioIcons.calendar"
-                class="-ms-1 group data-[state=open]:bg-soft"
-              >
-                <span class="truncate">{{ dateRangeLabel }}</span>
-
-                <template #trailing>
-                  <UIcon
-                    :name="appConfig.ui.icons.chevronDown"
-                    class="shrink-0 text-faint size-(--ui-control-icon-size) group-data-[state=open]:rotate-180 transition-transform duration-200"
-                  />
-                </template>
-              </UButton>
-
-              <template #content>
-                <div class="flex items-stretch sm:divide-x divide-default">
-                  <div class="hidden sm:flex flex-col justify-center">
-                    <UButton
-                      v-for="range in dateRanges"
-                      :key="range.label"
-                      :label="range.label"
-                      color="neutral"
-                      variant="ghost"
-                      class="rounded-none px-4"
-                      :class="isDateRangeSelected(range) ? 'bg-soft' : 'hover:bg-tint'"
-                      truncate
-                      @click="selectDateRange(range)"
-                    />
-                  </div>
-
-                  <UCalendar v-model="selectedDateRange" class="p-2" :number-of-months="2" range />
-                </div>
-              </template>
-            </UPopover>
-
-            <USelect
-              v-model="period"
-              :items="periodItems"
+              color="neutral"
               variant="ghost"
-              class="data-[state=open]:bg-soft"
-              :ui="{
-                value: 'capitalize',
-                itemLabel: 'capitalize'
-              }"
-            />
-          </template>
-        </UDashboardToolbar>
+              :icon="studioIcons.calendar"
+              class="-ms-1 group data-[state=open]:bg-soft"
+            >
+              <span class="truncate">{{ dateRangeLabel }}</span>
 
-        <UDashboardToolbar v-else-if="page === 'settings'">
-          <UNavigationMenu :items="settingsLinks" highlight class="-mx-1 flex-1" />
-        </UDashboardToolbar>
-      </template>
+              <template #trailing>
+                <UIcon
+                  :name="appConfig.ui.icons.chevronDown"
+                  class="shrink-0 text-faint size-(--ui-control-icon-size) group-data-[state=open]:rotate-180 transition-transform duration-200"
+                />
+              </template>
+            </UButton>
 
-      <template #body>
+            <template #content>
+              <div class="flex items-stretch sm:divide-x divide-default">
+                <div class="hidden sm:flex flex-col justify-center">
+                  <UButton
+                    v-for="range in dateRanges"
+                    :key="range.label"
+                    :label="range.label"
+                    color="neutral"
+                    variant="ghost"
+                    class="rounded-none px-4"
+                    :class="isDateRangeSelected(range) ? 'bg-soft' : 'hover:bg-tint'"
+                    truncate
+                    @click="selectDateRange(range)"
+                  />
+                </div>
+
+                <UCalendar v-model="selectedDateRange" class="p-2" :number-of-months="2" range />
+              </div>
+            </template>
+          </UPopover>
+
+          <USelect
+            v-model="period"
+            :items="periodItems"
+            variant="ghost"
+            class="data-[state=open]:bg-soft"
+            :ui="{
+              value: 'capitalize',
+              itemLabel: 'capitalize'
+            }"
+          />
+        </div>
+      </div>
+
+      <div v-else-if="page === 'settings'" class="shrink-0 flex items-center justify-between gap-1.5 overflow-x-auto min-h-12.25 px-(--ui-gutter) border-b border-default">
+        <UNavigationMenu :items="settingsLinks" highlight class="-mx-1 flex-1" />
+      </div>
+
+      <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-(--ui-gutter)">
         <!-- The preview pane is far narrower than the real template's page,
              two-up until xl, and the joined-border look only when four fit. -->
         <!-- shrink-0 everywhere: the panel body is a scrollable flex column,
              and a shrinking child gets crushed into its own overflow-hidden -->
         <template v-if="page === 'home'">
-          <UPageGrid class="shrink-0 grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-px">
+          <div class="grid shrink-0 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 xl:gap-px">
             <UPageCard
               v-for="stat in stats"
               :key="stat.title"
@@ -868,7 +887,7 @@ const pageTitles: Record<Page, string> = {
                 </UBadge>
               </div>
             </UPageCard>
-          </UPageGrid>
+          </div>
 
           <UCard class="shrink-0" :ui="{ body: 'px-0! pt-0! pb-3!' }">
             <template #header>
@@ -1084,7 +1103,7 @@ const pageTitles: Record<Page, string> = {
             </UPageCard>
           </template>
         </div>
-      </template>
-    </UDashboardPanel>
-  </UDashboardGroup>
+      </div>
+    </div>
+  </div>
 </template>

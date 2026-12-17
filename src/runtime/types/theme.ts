@@ -104,21 +104,9 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
   container?: Partial<ComponentTypes.ContainerProps>
   contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
-  contentSearch?: Partial<ComponentTypes.ContentSearchProps>
-  contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
   contentToc?: Partial<ComponentTypes.ContentTocProps>
   contextMenu?: Partial<ComponentTypes.ContextMenuProps>
-  dashboardGroup?: Partial<ComponentTypes.DashboardGroupProps>
-  dashboardNavbar?: Partial<ComponentTypes.DashboardNavbarProps>
-  dashboardPanel?: Partial<ComponentTypes.DashboardPanelProps>
-  dashboardResizeHandle?: Partial<ComponentTypes.DashboardResizeHandleProps>
-  dashboardSearch?: Partial<ComponentTypes.DashboardSearchProps>
-  dashboardSearchButton?: Partial<ComponentTypes.DashboardSearchButtonProps>
-  dashboardSidebar?: Partial<ComponentTypes.DashboardSidebarProps>
-  dashboardSidebarCollapse?: Partial<ComponentTypes.DashboardSidebarCollapseProps>
-  dashboardSidebarToggle?: Partial<ComponentTypes.DashboardSidebarToggleProps>
-  dashboardToolbar?: Partial<ComponentTypes.DashboardToolbarProps>
   drawer?: Partial<ComponentTypes.DrawerProps>
   dropdownMenu?: Partial<ComponentTypes.DropdownMenuProps>
   editor?: Partial<ComponentTypes.EditorProps>
@@ -158,13 +146,10 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageBody?: Partial<ComponentTypes.PageBodyProps>
   pageCTA?: Partial<ComponentTypes.PageCTAProps>
   pageCard?: Partial<ComponentTypes.PageCardProps>
-  pageColumns?: Partial<ComponentTypes.PageColumnsProps>
   pageFeature?: Partial<ComponentTypes.PageFeatureProps>
-  pageGrid?: Partial<ComponentTypes.PageGridProps>
   pageHeader?: Partial<ComponentTypes.PageHeaderProps>
   pageHero?: Partial<ComponentTypes.PageHeroProps>
   pageLinks?: Partial<ComponentTypes.PageLinksProps>
-  pageList?: Partial<ComponentTypes.PageListProps>
   pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pagination?: Partial<ComponentTypes.PaginationProps>

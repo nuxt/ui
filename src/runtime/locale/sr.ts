@@ -70,34 +70,12 @@ export default defineLocale<Messages>({
       noMatch: 'Нема одговарајућих података',
       results: 'Резултати'
     },
-    contentSearch: {
-      links: 'Линкови',
-      search: 'Резултати',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Претражи…'
-    },
     contentToc: {
       title: 'На овој страници'
     },
     dropdownMenu: {
       filterPlaceholder: 'Претражи…',
       noMatch: 'Нема одговарајућих података'
-    },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Претражи…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Скупи бочну траку',
-      expand: 'Прошири бочну траку'
-    },
-    dashboardSidebarToggle: {
-      close: 'Затвори бочну траку',
-      open: 'Отвори бочну траку'
     },
     drawer: {
       close: 'Затвори'

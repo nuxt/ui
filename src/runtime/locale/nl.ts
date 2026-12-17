@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Geen overeenkomende gegevens',
       results: 'Resultaten'
     },
-    contentSearch: {
-      links: 'Links',
-      search: 'Resultaten',
-      theme: 'Thema'
-    },
-    contentSearchButton: {
-      label: 'Zoeken…'
-    },
     contentToc: {
       title: 'Op deze pagina'
     },
     dropdownMenu: {
       filterPlaceholder: 'Zoeken…',
       noMatch: 'Geen overeenkomende gegevens'
-    },
-    dashboardSearch: {
-      theme: 'Thema'
-    },
-    dashboardSearchButton: {
-      label: 'Zoeken…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Zijbalk invouwen',
-      expand: 'Zijbalk uitvouwen'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zijbalk sluiten',
-      open: 'Zijbalk openen'
     },
     drawer: {
       close: 'Sluiten'

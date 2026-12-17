@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
 
       results: 'შედეგები'
     },
-    contentSearch: {
-      links: 'ბმულები',
-      search: 'შედეგები',
-      theme: 'თემა'
-    },
-    contentSearchButton: {
-      label: 'ძიება…'
-    },
     contentToc: {
       title: 'ამ გვერდზე'
     },
     dropdownMenu: {
       filterPlaceholder: 'ძიება…',
       noMatch: 'შესატყვისი მონაცემები არ არის'
-    },
-    dashboardSearch: {
-      theme: 'თემა'
-    },
-    dashboardSearchButton: {
-      label: 'ძიება…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'გვერდითი ზოლის ჩაკეცვა',
-      expand: 'გვერდითი ზოლის გაშლა'
-    },
-    dashboardSidebarToggle: {
-      close: 'გვერდითი ზოლის დახურვა',
-      open: 'გვერდითი ზოლის გახსნა'
     },
     drawer: {
       close: 'დახურვა'

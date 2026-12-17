@@ -70,34 +70,12 @@ export default defineLocale<Messages>({
       noMatch: 'No matching data',
       results: 'Results'
     },
-    contentSearch: {
-      links: 'Links',
-      search: 'Results',
-      theme: 'Theme'
-    },
-    contentSearchButton: {
-      label: 'Search…'
-    },
     contentToc: {
       title: 'On this page'
     },
     dropdownMenu: {
       filterPlaceholder: 'Search…',
       noMatch: 'No matching data'
-    },
-    dashboardSearch: {
-      theme: 'Theme'
-    },
-    dashboardSearchButton: {
-      label: 'Search…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Collapse sidebar',
-      expand: 'Expand sidebar'
-    },
-    dashboardSidebarToggle: {
-      close: 'Close sidebar',
-      open: 'Open sidebar'
     },
     drawer: {
       close: 'Close'

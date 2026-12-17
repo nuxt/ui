@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
       results: 'ئەنجامەکان'
     },
-    contentSearch: {
-      links: 'بەستەرەکان',
-      search: 'ئەنجامەکان',
-      theme: 'ڕووکار'
-    },
-    contentSearchButton: {
-      label: 'گەڕان…'
-    },
     contentToc: {
       title: 'لەم پەڕەیەدا'
     },
     dropdownMenu: {
       filterPlaceholder: 'گەڕان…',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
-    },
-    dashboardSearch: {
-      theme: 'ڕووکار'
-    },
-    dashboardSearchButton: {
-      label: 'گەڕان…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'داخستنی لای تەنیشت',
-      expand: 'فراوانکردنی لای تەنیشت'
-    },
-    dashboardSidebarToggle: {
-      close: 'داخستنی لاتەنیشت',
-      open: 'کردنەوەی لاتەنیشت'
     },
     drawer: {
       close: 'داخستن'

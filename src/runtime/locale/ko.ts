@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: '일치하는 데이터가 없습니다.',
       results: '결과'
     },
-    contentSearch: {
-      links: '링크',
-      search: '결과',
-      theme: '테마'
-    },
-    contentSearchButton: {
-      label: '검색…'
-    },
     contentToc: {
       title: '이 페이지에서'
     },
     dropdownMenu: {
       filterPlaceholder: '검색…',
       noMatch: '일치하는 데이터가 없습니다.'
-    },
-    dashboardSearch: {
-      theme: '테마'
-    },
-    dashboardSearchButton: {
-      label: '검색…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: '사이드바 축소',
-      expand: '사이드바 확장'
-    },
-    dashboardSidebarToggle: {
-      close: '사이드바 닫기',
-      open: '사이드바 열기'
     },
     drawer: {
       close: '닫기'

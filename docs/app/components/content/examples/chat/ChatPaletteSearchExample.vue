@@ -1,0 +1,95 @@
+<script setup lang="ts">
+import { isTextUIPart } from 'ai'
+import { useChat } from '@ai-sdk/vue'
+import { isPartStreaming } from '@nuxt/ui/utils/ai'
+import { Markdown } from '@comark/vue'
+import shiki from '@comark/vue/plugins/shiki'
+import security from '@comark/vue/plugins/security'
+import * as proseComponents from '@nuxt/ui/components/prose'
+
+const plugins = [shiki(), security({ blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form'] })]
+
+const input = ref('')
+
+const { messages, status, sendMessage, regenerate } = useChat()
+
+const groups = computed(() => [{
+  id: 'ai',
+  ignoreFilter: true,
+  items: [{
+    label: searchTerm.value ? `Ask AI for “${searchTerm.value}”` : 'Ask AI',
+    icon: 'i-lucide-bot',
+    onSelect: (e: any) => {
+      e.preventDefault()
+
+      ai.value = true
+
+      if (searchTerm.value) {
+        messages.value = [...messages.value, {
+          id: '1',
+          role: 'user',
+          parts: [{ type: 'text', text: searchTerm.value }]
+        }]
+
+        regenerate()
+      }
+    }
+  }]
+}])
+
+const ai = ref(false)
+const searchTerm = ref('')
+
+function onSubmit() {
+  if (!input.value.trim()) return
+
+  sendMessage({ text: input.value })
+
+  input.value = ''
+}
+
+function onClose(e: Event) {
+  e.preventDefault()
+
+  ai.value = false
+}
+</script>
+
+<template>
+  <UModal open title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
+    <template #content>
+      <UChatPalette v-if="ai">
+        <UChatMessages
+          :messages="messages"
+          :status="status"
+          :user="{ side: 'start', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
+          :assistant="{ icon: 'i-lucide-bot' }"
+        >
+          <template #part="{ part, message, streaming }">
+            <Markdown
+              v-if="isTextUIPart(part) && message.role === 'assistant'"
+              :value="part.text"
+              :components="proseComponents"
+              :streaming="isPartStreaming(part, streaming)"
+              :plugins="plugins"
+              class="[--ui-prose-flow:0.5rem] [--ui-prose-leading:1.5] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0"
+            />
+          </template>
+        </UChatMessages>
+
+        <template #prompt>
+          <UChatPrompt
+            v-model="input"
+            icon="i-lucide-search"
+            variant="naked"
+            :status="status"
+            @submit="onSubmit"
+            @close="onClose"
+          />
+        </template>
+      </UChatPalette>
+
+      <UCommandPalette v-else v-model:search-term="searchTerm" :groups="groups" />
+    </template>
+  </UModal>
+</template>

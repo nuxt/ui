@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: '一致するデータがありません',
       results: '検索結果'
     },
-    contentSearch: {
-      links: 'リンク',
-      search: '検索結果',
-      theme: 'テーマ'
-    },
-    contentSearchButton: {
-      label: '検索…'
-    },
     contentToc: {
       title: 'このページ内'
     },
     dropdownMenu: {
       filterPlaceholder: '検索…',
       noMatch: '一致するデータがありません'
-    },
-    dashboardSearch: {
-      theme: 'テーマ'
-    },
-    dashboardSearchButton: {
-      label: '検索…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'サイドバーを折りたたむ',
-      expand: 'サイドバーを展開'
-    },
-    dashboardSidebarToggle: {
-      close: 'サイドバーを閉じる',
-      open: 'サイドバーを開く'
     },
     drawer: {
       close: '閉じる'

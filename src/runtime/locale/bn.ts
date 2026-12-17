@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'কোনো মিল পাওয়া যায়নি',
       results: 'ফলাফল'
     },
-    contentSearch: {
-      links: 'লিংকসমূহ',
-      search: 'ফলাফল',
-      theme: 'থিম'
-    },
-    contentSearchButton: {
-      label: 'অনুসন্ধান করুন…'
-    },
     contentToc: {
       title: 'এই পৃষ্ঠায়'
     },
     dropdownMenu: {
       filterPlaceholder: 'অনুসন্ধান করুন…',
       noMatch: 'কোনো মিল পাওয়া যায়নি'
-    },
-    dashboardSearch: {
-      theme: 'থিম'
-    },
-    dashboardSearchButton: {
-      label: 'অনুসন্ধান করুন…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'সাইডবার সংকুচিত করুন',
-      expand: 'সাইডবার প্রসারিত করুন'
-    },
-    dashboardSidebarToggle: {
-      close: 'সাইডবার বন্ধ করুন',
-      open: 'সাইডবার খুলুন'
     },
     drawer: {
       close: 'বন্ধ করুন'

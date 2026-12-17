@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { inset = true } = defineProps<{
+const { inset = false } = defineProps<{
   inset?: boolean
 }>()
 

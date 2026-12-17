@@ -6,18 +6,16 @@ import { attributesOf, inAttribute, localeMessages, migrateComponents, quoteOf, 
 
 const SECTION = 'filter-prop'
 
-const SEARCHES = ['CommandPalette', 'DashboardSearch', 'ContentSearch']
-
 const RULES: Record<string, ComponentRule> = {
   SelectMenu: { props: { searchInput: { to: 'filter' } }, slots: { input: 'filter' } },
-  ...Object.fromEntries(SEARCHES.map(component => [component, { props: { input: { to: 'filter' } }, slots: { input: 'filter' } }])),
+  CommandPalette: { props: { input: { to: 'filter' } }, slots: { input: 'filter' } },
   DropdownMenu: { slots: { input: 'filter' } },
   Listbox: { slots: { input: 'filter' } }
 }
 
 /** Props that move into `filter`. */
 const MOVED: Record<string, string[]> = {
-  ...Object.fromEntries(SEARCHES.map(component => [component, ['placeholder', 'icon', 'trailingIcon', 'autofocus']])),
+  CommandPalette: ['placeholder', 'icon', 'trailingIcon', 'autofocus'],
   Listbox: ['autofocus', 'autofocusDelay']
 }
 

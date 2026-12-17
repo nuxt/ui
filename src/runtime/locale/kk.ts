@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Сәйкес келетін деректер жоқ',
       results: 'Нәтижелер'
     },
-    contentSearch: {
-      links: 'Сілтемелер',
-      search: 'Нәтижелер',
-      theme: 'Тақырып'
-    },
-    contentSearchButton: {
-      label: 'Іздеу…'
-    },
     contentToc: {
       title: 'Мазмұны'
     },
     dropdownMenu: {
       filterPlaceholder: 'Іздеу…',
       noMatch: 'Сәйкес келетін деректер жоқ'
-    },
-    dashboardSearch: {
-      theme: 'Тақырып'
-    },
-    dashboardSearchButton: {
-      label: 'Іздеу…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Жию',
-      expand: 'Кеңейту'
-    },
-    dashboardSidebarToggle: {
-      close: 'Жабу',
-      open: 'Ашу'
     },
     drawer: {
       close: 'Жабу'

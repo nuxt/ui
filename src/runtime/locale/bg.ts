@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Няма съвпадения',
       results: 'Резултати'
     },
-    contentSearch: {
-      links: 'Връзки',
-      search: 'Резултати',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Търсене…'
-    },
     contentToc: {
       title: 'Съдържание'
     },
     dropdownMenu: {
       filterPlaceholder: 'Потърсете…',
       noMatch: 'Няма съвпадения'
-    },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Търсене…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Свий страничната лента',
-      expand: 'Разгъни страничната лента'
-    },
-    dashboardSidebarToggle: {
-      close: 'Затвори страничната лента',
-      open: 'Отвори страничната лента'
     },
     drawer: {
       close: 'Затвори'

@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Совпадений не найдено',
       results: 'Результаты'
     },
-    contentSearch: {
-      links: 'Ссылки',
-      search: 'Результаты',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Поиск…'
-    },
     contentToc: {
       title: 'На этой странице'
     },
     dropdownMenu: {
       filterPlaceholder: 'Поиск…',
       noMatch: 'Совпадений не найдено'
-    },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Поиск…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Свернуть боковую панель',
-      expand: 'Развернуть боковую панель'
-    },
-    dashboardSidebarToggle: {
-      close: 'Закрыть боковую панель',
-      open: 'Открыть боковую панель'
     },
     drawer: {
       close: 'Закрыть'

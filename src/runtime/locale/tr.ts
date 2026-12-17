@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Eşleşen veri yok',
       results: 'Sonuçlar'
     },
-    contentSearch: {
-      links: 'Bağlantılar',
-      search: 'Sonuçlar',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Ara…'
-    },
     contentToc: {
       title: 'Bu sayfada'
     },
     dropdownMenu: {
       filterPlaceholder: 'Ara…',
       noMatch: 'Eşleşen veri yok'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Ara…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Kenar çubuğunu daralt',
-      expand: 'Kenar çubuğunu genişlet'
-    },
-    dashboardSidebarToggle: {
-      close: 'Kenar çubuğunu kapat',
-      open: 'Kenar çubuğunu aç'
     },
     drawer: {
       close: 'Kapat'

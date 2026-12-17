@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Ni ujemanj',
       results: 'Rezultati'
     },
-    contentSearch: {
-      links: 'Povezave',
-      search: 'Rezultati',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Išči…'
-    },
     contentToc: {
       title: 'Na tej strani'
     },
     dropdownMenu: {
       filterPlaceholder: 'Išči…',
       noMatch: 'Ni ujemanj'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Išči…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Strni stransko vrstico',
-      expand: 'Razširi stransko vrstico'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zapri stransko vrstico',
-      open: 'Odpri stransko vrstico'
     },
     drawer: {
       close: 'Zapri'

@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Nėra atitinkančių duomenų',
       results: 'Rezultatai'
     },
-    contentSearch: {
-      links: 'Nuorodos',
-      search: 'Rezultatai',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Ieškoti…'
-    },
     contentToc: {
       title: 'Šiame puslapyje'
     },
     dropdownMenu: {
       filterPlaceholder: 'Ieškoti…',
       noMatch: 'Nėra atitinkančių duomenų'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Ieškoti…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Suskleisti šoninę juostą',
-      expand: 'Išplėsti šoninę juostą'
-    },
-    dashboardSidebarToggle: {
-      close: 'Uždaryti šoninę juostą',
-      open: 'Atidaryti šoninę juostą'
     },
     drawer: {
       close: 'Uždaryti'

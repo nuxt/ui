@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'No hi ha dades coincidents',
       results: 'Resultats'
     },
-    contentSearch: {
-      links: 'Enllaços',
-      search: 'Resultats',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Cercar…'
-    },
     contentToc: {
       title: 'En aquesta pàgina'
     },
     dropdownMenu: {
       filterPlaceholder: 'Cercar…',
       noMatch: 'No hi ha dades coincidents'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Cercar…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Contraure barra lateral',
-      expand: 'Expandir barra lateral'
-    },
-    dashboardSidebarToggle: {
-      close: 'Tancar barra lateral',
-      open: 'Obrir barra lateral'
     },
     drawer: {
       close: 'Tancar'

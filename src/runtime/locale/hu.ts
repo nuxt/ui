@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Nincs találat',
       results: 'Eredmények'
     },
-    contentSearch: {
-      links: 'Linkek',
-      search: 'Eredmények',
-      theme: 'Téma'
-    },
-    contentSearchButton: {
-      label: 'Keresés…'
-    },
     contentToc: {
       title: 'Ezen az oldalon'
     },
     dropdownMenu: {
       filterPlaceholder: 'Keresés…',
       noMatch: 'Nincs találat'
-    },
-    dashboardSearch: {
-      theme: 'Téma'
-    },
-    dashboardSearchButton: {
-      label: 'Keresés…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Oldalsáv összecsukása',
-      expand: 'Oldalsáv kinyitása'
-    },
-    dashboardSidebarToggle: {
-      close: 'Oldalsáv bezárása',
-      open: 'Oldalsáv megnyitása'
     },
     drawer: {
       close: 'Bezárás'

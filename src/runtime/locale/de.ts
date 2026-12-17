@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Nichts gefunden',
       results: 'Ergebnisse'
     },
-    contentSearch: {
-      links: 'Links',
-      search: 'Ergebnisse',
-      theme: 'Design'
-    },
-    contentSearchButton: {
-      label: 'Suchen…'
-    },
     contentToc: {
       title: 'Auf dieser Seite'
     },
     dropdownMenu: {
       filterPlaceholder: 'Suchen…',
       noMatch: 'Nichts gefunden'
-    },
-    dashboardSearch: {
-      theme: 'Design'
-    },
-    dashboardSearchButton: {
-      label: 'Suchen…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Seitenleiste einklappen',
-      expand: 'Seitenleiste erweitern'
-    },
-    dashboardSidebarToggle: {
-      close: 'Seitenleiste schließen',
-      open: 'Seitenleiste öffnen'
     },
     drawer: {
       close: 'Schließen'

@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Brak pasujących danych',
       results: 'Wyniki'
     },
-    contentSearch: {
-      links: 'Linki',
-      search: 'Wyniki',
-      theme: 'Motyw'
-    },
-    contentSearchButton: {
-      label: 'Szukaj…'
-    },
     contentToc: {
       title: 'Na tej stronie'
     },
     dropdownMenu: {
       filterPlaceholder: 'Szukaj…',
       noMatch: 'Brak pasujących danych'
-    },
-    dashboardSearch: {
-      theme: 'Motyw'
-    },
-    dashboardSearchButton: {
-      label: 'Szukaj…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Zwiń pasek boczny',
-      expand: 'Rozwiń pasek boczny'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zamknij pasek boczny',
-      open: 'Otwórz pasek boczny'
     },
     drawer: {
       close: 'Zamknij'

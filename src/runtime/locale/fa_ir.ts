@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
       noMatch: 'داده‌ای یافت نشد',
       results: 'نتایج'
     },
-    contentSearch: {
-      links: 'پیوندها',
-      search: 'نتایج',
-      theme: 'تم'
-    },
-    contentSearchButton: {
-      label: 'جستجو…'
-    },
     contentToc: {
       title: 'در این صفحه'
     },
     dropdownMenu: {
       filterPlaceholder: 'جستجو…',
       noMatch: 'داده‌ای یافت نشد'
-    },
-    dashboardSearch: {
-      theme: 'تم'
-    },
-    dashboardSearchButton: {
-      label: 'جستجو…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'جمع کردن نوار کناری',
-      expand: 'گسترش نوار کناری'
-    },
-    dashboardSidebarToggle: {
-      close: 'بستن نوار کناری',
-      open: 'باز کردن نوار کناری'
     },
     drawer: {
       close: 'بستن'

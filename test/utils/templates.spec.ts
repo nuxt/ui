@@ -104,7 +104,7 @@ describe('theme templates', () => {
     const contents = await themeContents({ componentDetection: true }, { dev: true })('ui/detected.ts')
 
     expect(contents).toContain('"button"')
-    expect(contents).toContain('"dashboardSidebar"')
+    expect(contents).toContain('"sidebar"')
   })
 
   it('leaves the detected themes out of the build and without detection', async () => {

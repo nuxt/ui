@@ -76,34 +76,12 @@ export default defineLocale<Messages>({
 
       results: 'Resultados'
     },
-    contentSearch: {
-      links: 'Links',
-      search: 'Resultados',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Pesquisar…'
-    },
     contentToc: {
       title: 'Nesta página'
     },
     dropdownMenu: {
       filterPlaceholder: 'Pesquisar…',
       noMatch: 'Nenhum dado correspondente'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Pesquisar…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Recolher barra lateral',
-      expand: 'Expandir barra lateral'
-    },
-    dashboardSidebarToggle: {
-      close: 'Fechar barra lateral',
-      open: 'Abrir barra lateral'
     },
     drawer: {
       close: 'Fechar'

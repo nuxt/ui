@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Keng entspriechend Donnéeën',
       results: 'Resultater'
     },
-    contentSearch: {
-      links: 'Linken',
-      search: 'Resultater',
-      theme: 'Thema'
-    },
-    contentSearchButton: {
-      label: 'Sichen…'
-    },
     contentToc: {
       title: 'Op dëser Säit'
     },
     dropdownMenu: {
       filterPlaceholder: 'Sichen…',
       noMatch: 'Keng entspriechend Donnéeën'
-    },
-    dashboardSearch: {
-      theme: 'Thema'
-    },
-    dashboardSearchButton: {
-      label: 'Sichen…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sidebar zouklappen',
-      expand: 'Sidebar opklappen'
-    },
-    dashboardSidebarToggle: {
-      close: 'Sidebar zoumaachen',
-      open: 'Sidebar opmaachen'
     },
     drawer: {
       close: 'Zoumaachen'

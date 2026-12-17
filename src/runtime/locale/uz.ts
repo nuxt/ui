@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Mos keluvchi natija topilmadi',
       results: 'Natijalar'
     },
-    contentSearch: {
-      links: 'Havolalar',
-      search: 'Natijalar',
-      theme: 'Mavzu'
-    },
-    contentSearchButton: {
-      label: 'Qidirish…'
-    },
     contentToc: {
       title: 'Ushbu sahifada'
     },
     dropdownMenu: {
       filterPlaceholder: 'Qidirish…',
       noMatch: 'Mos keluvchi natija topilmadi'
-    },
-    dashboardSearch: {
-      theme: 'Mavzu'
-    },
-    dashboardSearchButton: {
-      label: 'Qidirish…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Yon panelni yigʻish',
-      expand: 'Yon panelni kengaytirish'
-    },
-    dashboardSidebarToggle: {
-      close: 'Yon panelni yopish',
-      open: 'Yon panelni ochish'
     },
     drawer: {
       close: 'Yopish'

@@ -45,9 +45,9 @@ name: 'chat-palette-modal-example'
 ---
 ::
 
-### Within ContentSearch
+### Within a search
 
-You can use the ChatPalette component conditionally inside [ContentSearch](/docs/components/content-search)'s content to display a chatbot interface when a user selects an item.
+You can swap a [CommandPalette](/docs/components/command-palette) for the ChatPalette inside the same [Modal](/docs/components/modal) to display a chatbot interface when a user selects an item.
 
 ::component-example
 ---
@@ -56,7 +56,7 @@ iframe:
   height: 500px;
 iframeMobile: true
 overflowHidden: true
-name: 'chat-palette-content-search-example'
+name: 'chat-palette-search-example'
 ---
 ::
 

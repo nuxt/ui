@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
       results: 'លទ្ធផល'
     },
-    contentSearch: {
-      links: 'តំណភ្ជាប់',
-      search: 'លទ្ធផល',
-      theme: 'រូបរាង'
-    },
-    contentSearchButton: {
-      label: 'ស្វែងរក…'
-    },
     contentToc: {
       title: 'នៅលើទំព័រនេះ'
     },
     dropdownMenu: {
       filterPlaceholder: 'ស្វែងរក…',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
-    },
-    dashboardSearch: {
-      theme: 'រូបរាង'
-    },
-    dashboardSearchButton: {
-      label: 'ស្វែងរក…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'បង្រួមបារចំហៀង',
-      expand: 'ពង្រីកបារចំហៀង'
-    },
-    dashboardSidebarToggle: {
-      close: 'បិទបារចំហៀង',
-      open: 'បើកបារចំហៀង'
     },
     drawer: {
       close: 'បិទ'

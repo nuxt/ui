@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Nuk ka të dhëna që përputhen',
       results: 'Rezultatet'
     },
-    contentSearch: {
-      links: 'Lidhje',
-      search: 'Rezultatet',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Kërko…'
-    },
     contentToc: {
       title: 'Në këtë faqe'
     },
     dropdownMenu: {
       filterPlaceholder: 'Kërko…',
       noMatch: 'Nuk ka të dhëna që përputhen'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Kërko…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Palos panelin anësor',
-      expand: 'Zgjero panelin anësor'
-    },
-    dashboardSidebarToggle: {
-      close: 'Mbyll panelin anësor',
-      open: 'Hap panelin anësor'
     },
     drawer: {
       close: 'Mbyll'

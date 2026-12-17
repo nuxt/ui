@@ -333,7 +333,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.searc
 :::
 ::
 
-### Size :badge{label="4.4+" class="align-text-top"}
+### Size :badge{label="4.4+" class="align-middle"}
 
 Use the `size` prop to change the size of the CommandPalette.
 
@@ -998,7 +998,7 @@ props:
 ---
 ::
 
-### With virtualization :badge{label="4.1+" class="align-text-top"}
+### With virtualization :badge{label="4.1+" class="align-middle"}
 
 Use the `virtualize` prop to enable virtualization for large lists as a boolean or an object with options like `{ estimateSize: 32, overscan: 12 }`.
 
@@ -1047,6 +1047,38 @@ props:
 
 ::note
 This example uses `useLazyFetch` with `immediate: false` to only fetch data when the Modal opens.
+::
+
+### As a content search
+
+You can build a documentation search on top of [`@nuxt/content`](https://content.nuxt.com) with a CommandPalette inside a [Modal](/docs/components/modal). Its full-text search returns sections with highlighted snippets: render each snippet through a slot rather than `v-html`, so the page content stays text.
+
+::component-example
+---
+collapse: true
+name: 'command-palette-content-search-example'
+---
+::
+
+::note
+This example uses [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection) with `immediate: false` to only load the search index when the Modal opens. Any async function that returns the same results works, such as the `search` of `useNuxtContentWorker` on `@nuxt/content` v4.
+::
+
+::tip
+Open it from anywhere with a [`defineShortcuts`](/docs/composables/define-shortcuts) on `meta_k`, and keep `open` in a [`useState`](https://nuxt.com/docs/api/composables/use-state) when the button lives in another component:
+
+```ts
+const open = useState('search', () => false)
+
+defineShortcuts({
+  meta_k: {
+    usingInput: true,
+    handler: () => {
+      open.value = !open.value
+    }
+  }
+})
+```
 ::
 
 ### Within a Drawer

@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Nu există date corespunzătoare',
       results: 'Rezultate'
     },
-    contentSearch: {
-      links: 'Linkuri',
-      search: 'Rezultate',
-      theme: 'Temă'
-    },
-    contentSearchButton: {
-      label: 'Caută…'
-    },
     contentToc: {
       title: 'Pe această pagină'
     },
     dropdownMenu: {
       filterPlaceholder: 'Caută…',
       noMatch: 'Nu există date corespunzătoare'
-    },
-    dashboardSearch: {
-      theme: 'Temă'
-    },
-    dashboardSearchButton: {
-      label: 'Caută…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Restrânge bara laterală',
-      expand: 'Extinde bara laterală'
-    },
-    dashboardSidebarToggle: {
-      close: 'Închide bara laterală',
-      open: 'Deschide bara laterală'
     },
     drawer: {
       close: 'Închide'

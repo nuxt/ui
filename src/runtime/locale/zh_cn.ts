@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: '没有匹配的数据',
       results: '搜索结果'
     },
-    contentSearch: {
-      links: '链接',
-      search: '搜索结果',
-      theme: '主题'
-    },
-    contentSearchButton: {
-      label: '搜索…'
-    },
     contentToc: {
       title: '本页内容'
     },
     dropdownMenu: {
       filterPlaceholder: '搜索…',
       noMatch: '没有匹配的数据'
-    },
-    dashboardSearch: {
-      theme: '主题'
-    },
-    dashboardSearchButton: {
-      label: '搜索…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: '收起侧边栏',
-      expand: '展开侧边栏'
-    },
-    dashboardSidebarToggle: {
-      close: '关闭侧边栏',
-      open: '打开侧边栏'
     },
     drawer: {
       close: '关闭'

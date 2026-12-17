@@ -2,10 +2,10 @@ import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { join, relative } from 'pathe'
 import { defu } from 'defu'
-import { createResolver, defineNuxtModule, addComponent, addComponentsDir, addImports, addImportsDir, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, addComponent, addComponentsDir, addImports, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import { IconUsageScanner } from '@nuxt/icon/utils'
 import { createUnplugin } from 'unplugin'
-import type { HookResult, ModuleDependencies } from '@nuxt/schema'
+import type { ModuleDependencies } from '@nuxt/schema'
 import type { NuxtUIESLintOptions } from './utils/eslint'
 import { addTemplates } from './templates'
 import { publicComposables } from './imports'
@@ -97,14 +97,6 @@ async function hasOwnESLintSetup(dirs: string[]) {
     }
   }
   return false
-}
-
-declare module '#app' {
-  interface RuntimeNuxtHooks {
-    'dashboard:search:toggle': () => HookResult
-    'dashboard:sidebar:toggle': () => HookResult
-    'dashboard:sidebar:collapse': (value: boolean) => HookResult
-  }
 }
 
 export default defineNuxtModule<ModuleOptions>({
@@ -280,9 +272,6 @@ export default defineNuxtPlugin({
         pathPrefix: false,
         prefix: options.prefix
       })
-    } else {
-      // Stub `useColorMode` composable used in `DashboardSearch` and `ContentSearch` components
-      addImportsDir(resolve('./runtime/composables/color-mode'))
     }
 
     addComponentsDir({

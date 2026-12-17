@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: '沒有相符的資料',
       results: '搜尋結果'
     },
-    contentSearch: {
-      links: '連結',
-      search: '搜尋結果',
-      theme: '主題'
-    },
-    contentSearchButton: {
-      label: '搜尋…'
-    },
     contentToc: {
       title: '本頁內容'
     },
     dropdownMenu: {
       filterPlaceholder: '搜尋…',
       noMatch: '沒有相符的資料'
-    },
-    dashboardSearch: {
-      theme: '主題'
-    },
-    dashboardSearchButton: {
-      label: '搜尋…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: '收起側邊欄',
-      expand: '展開側邊欄'
-    },
-    dashboardSidebarToggle: {
-      close: '關閉側邊欄',
-      open: '開啟側邊欄'
     },
     drawer: {
       close: '關閉'

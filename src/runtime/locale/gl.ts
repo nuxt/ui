@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Non hai datos coincidentes',
       results: 'Resultados'
     },
-    contentSearch: {
-      links: 'Ligazóns',
-      search: 'Resultados',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Buscar…'
-    },
     contentToc: {
       title: 'Nesta páxina'
     },
     dropdownMenu: {
       filterPlaceholder: 'Buscar…',
       noMatch: 'Non hai datos coincidentes'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Buscar…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Contraer barra lateral',
-      expand: 'Despregar barra lateral'
-    },
-    dashboardSidebarToggle: {
-      close: 'Pechar barra lateral',
-      open: 'Abrir barra lateral'
     },
     drawer: {
       close: 'Pechar'

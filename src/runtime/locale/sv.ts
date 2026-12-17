@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'Inga matchande data',
       results: 'Resultat'
     },
-    contentSearch: {
-      links: 'Länkar',
-      search: 'Resultat',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Sök…'
-    },
     contentToc: {
       title: 'På denna sida'
     },
     dropdownMenu: {
       filterPlaceholder: 'Sök…',
       noMatch: 'Inga matchande data'
-    },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Sök…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Minimera sidofältet',
-      expand: 'Expandera sidofältet'
-    },
-    dashboardSidebarToggle: {
-      close: 'Stäng sidofältet',
-      open: 'Öppna sidofältet'
     },
     drawer: {
       close: 'Stäng'

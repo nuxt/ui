@@ -12,7 +12,7 @@ watch(chatOpen, (value) => {
 // ⌘I lives here rather than in Chat.vue: the chat only mounts once it has been
 // opened, so a binding inside it would never exist on the fresh load where the
 // command palette still advertises the shortcut.
-const { open: searchOpen } = useContentSearch()
+const searchOpen = useSearchOpen()
 
 defineShortcuts({
   meta_i: {

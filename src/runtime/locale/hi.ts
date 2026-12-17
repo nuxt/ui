@@ -75,34 +75,12 @@ export default defineLocale<Messages>({
       noMatch: 'कोई मेल खाता डेटा नहीं',
       results: 'परिणाम'
     },
-    contentSearch: {
-      links: 'लिंक्स',
-      search: 'परिणाम',
-      theme: 'थीम'
-    },
-    contentSearchButton: {
-      label: 'खोजें…'
-    },
     contentToc: {
       title: 'इस पृष्ठ पर'
     },
     dropdownMenu: {
       filterPlaceholder: 'खोजें…',
       noMatch: 'कोई मेल खाता डेटा नहीं'
-    },
-    dashboardSearch: {
-      theme: 'थीम'
-    },
-    dashboardSearchButton: {
-      label: 'खोजें…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'साइडबार संकुचित करें',
-      expand: 'साइडबार विस्तारित करें'
-    },
-    dashboardSidebarToggle: {
-      close: 'साइडबार बंद करें',
-      open: 'साइडबार खोलें'
     },
     drawer: {
       close: 'बंद करें'
