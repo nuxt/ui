@@ -1,6 +1,6 @@
 import { describe, it, expect, expectTypeOf, vi } from 'vitest'
 import { reactive } from 'vue'
-import { tv, ComponentOverrides, engineFor } from '../../src/runtime/utils/tv'
+import { tv, ComponentOverrides, engineFor, loadConfigCompiler } from '../../src/runtime/utils/tv'
 import type { ComponentConfig, ComponentThemeConfig, TVTheme, VariantProps } from '../../src/runtime/types/tv'
 import type { ThemeDefaultVariants } from '../../src/runtime/types/theme'
 import { colorVariant, defineTheme, extendTheme } from '../../src/runtime/utils/theme'
@@ -1005,6 +1005,26 @@ describe('tv merger config', () => {
 
   it('still merges with `cacheSize: 0`', () => {
     expect(tvt(theme, withConfig({ cacheSize: 0 }))().base({ class: 'px-4' })).toBe('py-1 px-4')
+  })
+
+  it('merges custom class groups with `extend` once `cn/config` is loaded', async () => {
+    const textTheme = { slots: { base: 'text-sm' } }
+    const extend = { classGroups: { 'font-size': [{ text: ['hero'] }] } }
+
+    // Until it loads, `text-hero` reads as a color and both classes stay
+    expect(tvt(textTheme, withConfig({ extend }))().base({ class: 'text-hero' })).toBe('text-sm text-hero')
+
+    await loadConfigCompiler()
+    expect(tvt(textTheme, withConfig({ extend }))().base({ class: 'text-hero' })).toBe('text-hero')
+    expect(engineFor({ extend } as any)).toBe(engineFor({ extend } as any))
+  })
+
+  it('replaces class groups with `override`', async () => {
+    await loadConfigCompiler()
+    const override = { classGroups: { 'font-size': [{ text: ['hero'] }] } }
+
+    // `text-sm` is no longer a font size, so it doesn't conflict with `text-hero`
+    expect(tvt({ slots: { base: 'text-sm' } }, withConfig({ override }))().base({ class: 'text-hero' })).toBe('text-sm text-hero')
   })
 
   // A valid merge config is flat, so nothing reaches the key walk's depth limit.
