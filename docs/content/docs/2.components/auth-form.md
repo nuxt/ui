@@ -385,7 +385,7 @@ This component also supports all native `<form>` HTML attributes.
 
 ### Expose
 
-You can access the typed component instance (exposing formRef and state) using [`useTemplateRef`](https://vuejs.org/api/composition-api-helpers.html#usetemplateref). For example, in a separate form (for example a "reset" form) you can do:
+You can access the typed component instance (exposing formRef and state) using [`useTemplateRef`](https://vuejs.org/api/composition-api-helpers.html#usetemplateref). For example, in a separate form like a reset form, you can do:
 
 ```vue
 <script setup lang="ts">

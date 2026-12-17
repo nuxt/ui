@@ -249,7 +249,7 @@ The component supports various slot types for maximum customization flexibility:
 | **Generic slots** | `#tier-title`, `#section-title`, etc. | Apply to all items | `#feature-value` |
 
 ::note
-When no `id` is provided, the slot name is auto-generated from the title (like "Premium Features!" becomes `#section-premium-features-title`).
+When no `id` is provided, the slot name is auto-generated from the title ("Premium Features!" becomes `#section-premium-features-title`).
 ::
 
 ## API

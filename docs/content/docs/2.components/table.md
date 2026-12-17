@@ -822,7 +822,7 @@ This example uses `useLazyFetch` with `server: false` to fetch data on the clien
 
 ### With drag and drop
 
-You can use the [`useSortable`](https://vueuse.org/integrations/useSortable/) composable from [`@vueuse/integrations`](https://vueuse.org/integrations/README.html) to enable drag and drop functionality on the Table. This integration wraps [Sortable.js](https://sortablejs.github.io/Sortable/) to provide a seamless drag and drop experience.
+You can use the [`useSortable`](https://vueuse.org/integrations/useSortable/) composable from [`@vueuse/integrations`](https://vueuse.org/integrations/README.html) to enable drag and drop functionality on the Table. This integration wraps [Sortable.js](https://sortablejs.github.io/Sortable/) for drag and drop.
 
 ::note
 Since the table ref doesn't expose the tbody element, add a unique class to it with the `:ui` prop to target it with `useSortable` (like `:ui="{ tbody: 'my-table-tbody' }"`).

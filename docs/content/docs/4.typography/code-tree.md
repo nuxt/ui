@@ -251,7 +251,7 @@ Look at the [Nuxt 4 documentation](https://nuxt.com/docs/getting-started/introdu
 
 ## Setup
 
-Install the dependencies:
+Make sure to install the dependencies:
 
 ```bash
 # npm

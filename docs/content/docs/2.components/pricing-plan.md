@@ -141,7 +141,7 @@ props:
 
 ### Discount
 
-Use the `discount` prop to set a discounted price that will be displayed alongside the original price (which will be shown with a strikethrough).
+Use the `discount` prop to set a discounted price, displayed next to the original price with a strikethrough.
 
 ::component-code
 ---
