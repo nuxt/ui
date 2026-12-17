@@ -13,8 +13,10 @@ type Primitive = Parameters<typeof createParts>[0]
 /** Any HTML element, by its tag name. */
 export type PartTag = keyof HTMLElementTagNameMap
 
-// One part per primitive, part and element, shared by every instance
+// One part per primitive, part and element, shared by every instance. `as` can come from data,
+// so each primitive keeps the parts it used last and builds an evicted one again when asked.
 const cache = new WeakMap<object, Map<string, Component>>()
+const CACHE_SIZE = 32
 
 /**
  * The parts of a UI SDK primitive, each rendered as the element `as` asks for.
@@ -51,11 +53,16 @@ function partAs(primitive: Primitive, key: string, tag: string): Component {
   // `groupLabel` is the `group-label` slot of the primitive and the `GroupLabel` part
   const slot = key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
   const id = `${slot}:${tag}`
-  if (!built.has(id)) {
+  let part = built.get(id)
+  if (part) {
+    built.delete(id)
+  } else {
     const name = slot.replace(/(^|-)(\w)/g, (_, _dash, letter: string) => letter.toUpperCase())
-    built.set(id, (createParts(primitive, { [slot]: tag } as never) as Record<string, Component>)[name]!)
+    part = (createParts(primitive, { [slot]: tag } as never) as Record<string, Component>)[name]!
+    if (built.size >= CACHE_SIZE) built.delete(built.keys().next().value!)
   }
-  return built.get(id)!
+  built.set(id, part)
+  return part
 }
 
 /**
