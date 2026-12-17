@@ -20,6 +20,7 @@ const colorMode = useColorMode()
 const fuse = {
   resultLimit: 20,
   fuseOptions: {
+    includeMatches: true,
     useTokenSearch: false,
     threshold: 0
   }
@@ -56,7 +57,7 @@ const results = computedAsync(async () => {
 }, [])
 
 // The page of a result and its sections in the navigation, which only lists the current framework
-function findPage(path: string, nodes: ContentNavigationItem[] = props.navigation || [], ancestors: ContentNavigationItem[] = []): { page: ContentNavigationItem, ancestors: ContentNavigationItem[] } | undefined {
+function findPage(path: string, nodes: ContentNavigationItem[] = props.navigation || [], ancestors: ContentNavigationItem[] = []): { page?: ContentNavigationItem, ancestors: ContentNavigationItem[] } | undefined {
   for (const node of nodes) {
     if (node.path === path) return { page: node, ancestors }
     const found = node.children?.length ? findPage(path, node.children, [...ancestors, node]) : undefined
@@ -65,17 +66,18 @@ function findPage(path: string, nodes: ContentNavigationItem[] = props.navigatio
 }
 
 const resultItems = computed<CommandPaletteItem[]>(() => results.value.flatMap((result) => {
-  const found = findPage(result.id.split('#')[0]!)
+  // Without navigation, keep every result
+  const found = props.navigation?.length ? findPage(result.id.split('#')[0]!) : { page: undefined, ancestors: [] }
   if (!found) return []
 
-  const sections = found.ancestors.length ? found.ancestors : [found.page]
+  const sections = found.ancestors.length ? found.ancestors : (found.page ? [found.page] : [])
   const prefix = [...new Set([...sections.map(section => section.title), ...result.titles].filter(Boolean))]
 
   return [{
     label: result.title,
     prefix: prefix.length ? `${prefix.join(' > ')} >` : undefined,
     description: result.snippets?.content || result.content,
-    icon: (found.page.icon || found.ancestors.findLast(section => section.icon)?.icon || (result.level > 1 ? appConfig.ui.icons.hash : appConfig.ui.icons.file)) as string,
+    icon: (found.page?.icon || found.ancestors.findLast(section => section.icon)?.icon || (result.level > 1 ? appConfig.ui.icons.hash : appConfig.ui.icons.file)) as string,
     to: result.id
   }]
 }))
@@ -94,7 +96,8 @@ const themeGroup = computed<CommandPaletteGroup>(() => ({
 }))
 
 const allGroups = computed<CommandPaletteGroup[]>(() => [
-  { id: 'links', label: 'Links', items: links.value },
+  // Link descriptions sit inline, after the label
+  { id: 'links', label: 'Links', items: links.value.map(link => ({ ...link, suffix: link.description, description: undefined })) },
   ...(searchTerm.value ? [{ id: 'search', label: 'Results', slot: 'result' as const, ignoreFilter: true, items: resultItems.value }] : []),
   ...groups.value,
   themeGroup.value
@@ -118,7 +121,7 @@ defineShortcuts({
 </script>
 
 <template>
-  <UModal
+  <LazyUModal
     v-if="opened"
     v-model:open="open"
     title="Search"
@@ -127,7 +130,7 @@ defineShortcuts({
     :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }"
   >
     <template #content>
-      <UCommandPalette
+      <LazyUCommandPalette
         v-model:search-term="searchTerm"
         :groups="allGroups"
         :fuse="fuse"
@@ -138,14 +141,14 @@ defineShortcuts({
       >
         <!-- Snippets wrap matches in `<mark>` around unescaped text: render them as text -->
         <template #result-description="{ item }">
-          <template v-for="(part, index) in item.description?.split(/<\/?mark>/)" :key="index">
+          <template v-for="(part, index) in (item.description as string).split(/<\/?mark>/)" :key="index">
             <mark v-if="index % 2">{{ part }}</mark>
             <template v-else>
               {{ part }}
             </template>
           </template>
         </template>
-      </UCommandPalette>
+      </LazyUCommandPalette>
     </template>
-  </UModal>
+  </LazyUModal>
 </template>
