@@ -31,7 +31,10 @@ function run(ctx: Context) {
         if (attribute.kind === 'bind' && ['ui', 'props'].includes(attribute.name)) themeKeys(attribute.expression)
       }
     } else if (COMPONENTS.includes(component)) {
-      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, use a \`div\` with \`${CLASSES[component]}\``)
+      const advice = component === 'PageList'
+        ? `a \`div\` with \`role="list"\` and \`${CLASSES[component]}\`, plus the separator classes from the migration guide when \`divide\` is set`
+        : `a \`div\` with \`${CLASSES[component]}\``
+      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, use ${advice}`)
     }
   })
 
