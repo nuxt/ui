@@ -51,7 +51,7 @@ const surround: PageSurroundLink[] = [{
   description: 'Headings, lists, links and everything Markdown supports.'
 }]
 
-// Right column: UPageToc is content-coupled and router-driven, so the
+// Right column: UPageToc is router-driven, so the
 // same sticky layout is hand-rolled with faked active states.
 const tocLinks = [
   { label: 'Writing content', active: true },

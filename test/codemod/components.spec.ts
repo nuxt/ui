@@ -941,5 +941,18 @@ const links: PageTocLink[] = []
 })
 `, 'locale.ts')
     expect(locale.code).toContain(`pageToc: { title: 'Sur cette page' }`)
+
+    const file = run(`<script setup lang="ts">
+import UContentToc from '@nuxt/ui/components/content/ContentToc.vue'
+import type { ContentTocProps } from '#ui/components/content/ContentToc.vue'
+</script>
+
+<template>
+  <UContentToc />
+</template>
+`)
+    expect(file.code).toContain(`import UPageToc from '@nuxt/ui/components/PageToc.vue'`)
+    expect(file.code).toContain(`import type { PageTocProps } from '#ui/components/PageToc.vue'`)
+    expect(file.code).toContain('<UPageToc />')
   })
 })

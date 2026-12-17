@@ -24,7 +24,7 @@ props:
 
 Use the `title` prop to change the title of the Table of Contents.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -66,7 +66,7 @@ props:
 
 Use the `color` prop to change the color of the links.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -108,7 +108,7 @@ props:
 
 Use the `highlight` prop to display a highlighted border for the active item.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -150,7 +150,7 @@ props:
 
 Use the `highlight-color` prop to change the color of the highlight. It defaults to the `color` prop.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -194,7 +194,7 @@ props:
 
 Use the `highlight-variant` prop to change the style of the highlight. Defaults to `straight`.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -313,4 +313,4 @@ if (!page.value) {
 
 ## Changelog
 
-:component-changelog{prefix="content"}
+:component-changelog

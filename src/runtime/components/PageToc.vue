@@ -72,7 +72,7 @@ export interface PageTocSlots<T extends PageTocLink = PageTocLink> {
 </script>
 
 <script setup lang="ts" generic="T extends PageTocLink">
-import { computed, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
+import { computed, onMounted, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRouter, useNuxtApp } from '#imports'
@@ -248,6 +248,10 @@ function refreshHeadings() {
   const headings = Array.from(document.querySelectorAll(selector))
   updateHeadings(headings)
 }
+
+// The page hooks only fire in Nuxt
+onMounted(() => nextTick(refreshHeadings))
+watch(() => props.links, () => nextTick(refreshHeadings))
 
 const offLoadingEnd = nuxtApp.hooks.hook('page:loading:end', refreshHeadings)
 const offTransitionFinish = nuxtApp.hooks.hook('page:transition:finish', refreshHeadings)

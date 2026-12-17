@@ -24,7 +24,7 @@ props:
 
 Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon).
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -100,4 +100,4 @@ if (!page.value) {
 
 ## Changelog
 
-:component-changelog{prefix="content"}
+:component-changelog

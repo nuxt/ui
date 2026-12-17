@@ -60,6 +60,17 @@ describe('config', () => {
   }
 })
 `, 'nuxt.config.ts').code).not.toContain('content')
+
+    const mdc = migrate(`export default defineNuxtConfig({
+  ui: {
+    mdc: false,
+    content: true
+  }
+})
+`, 'nuxt.config.ts')
+    expect(mdc.code.match(/prose/g)).toHaveLength(1)
+    expect(mdc.code).not.toContain('content')
+    expect(mdc.reports.map(report => report.section)).toContain('content-option')
   })
 
   it('removes `theme` once empty, and reports what it can\'t move', () => {

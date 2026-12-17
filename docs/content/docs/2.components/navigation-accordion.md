@@ -26,7 +26,7 @@ props:
 
 Set the `type` prop to `single` to only allow one item to be open at a time. Defaults to `multiple`.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -69,7 +69,7 @@ props:
 
 Use the `color` prop to change the color of the navigation links.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -108,7 +108,7 @@ props:
 
 Use the `variant` prop to change the variant of the navigation links.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -153,7 +153,7 @@ Use the `highlight` prop to display a highlighted border for the active link.
 
 Use the `highlight-color` prop to change the color of the border. It defaults to the `color` prop.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -195,7 +195,7 @@ props:
 
 Use the `trailing-icon` prop to customize the trailing [Icon](/docs/components/icon) of items that have children. Defaults to `i-lucide-chevron-down`.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -300,4 +300,4 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 ## Changelog
 
-:component-changelog{prefix="content"}
+:component-changelog

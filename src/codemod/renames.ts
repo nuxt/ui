@@ -47,7 +47,7 @@ export function renameReferences(ctx: Context, from: string, to: string): number
 const SOURCE = /^@nuxt\/ui(?:\/|$)/
 const COMPONENTS_SOURCE = /^(?:#components|#imports)$/
 /** `@nuxt/ui/components/content/ContentToc.vue`: the v4 content components lived under `content/`. */
-const FILE = /^(@nuxt\/ui\/(?:runtime\/)?components\/)(?:content\/)?([A-Za-z]+)(\.vue)$/
+const FILE = /^((?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/)(?:content\/)?([A-Za-z]+)(\.vue)$/
 /** A theme the module writes or ships: `#build/ui/content/content-toc`, `@nuxt/ui/runtime/theme/content/content-toc`. */
 const THEME = /^(#build\/ui\/|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?theme\/)((?:content\/)?[a-z-]+)(\.[cm]?[jt]s)?$/
 
@@ -95,9 +95,16 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
       // `@nuxt/ui/components/content/ContentToc.vue`
       const file = typeof from === 'string' ? FILE.exec(from) : null
       if (file && renames[file[2]!]) {
-        setString(ctx, statement.source, `${file[1]}${renames[file[2]!]!.to}${file[3]}`)
+        const rename = renames[file[2]!]!
+        setString(ctx, statement.source, `${file[1]}${rename.to}${file[3]}`)
         record(ctx, section)
-        continue
+        // `import UContentToc from '…'` names the tag the template renames
+        for (const specifier of statement.specifiers) {
+          if (specifier.type === 'ImportDefaultSpecifier' && specifier.local.name === `${prefix}${file[2]}`) {
+            ctx.s.overwrite(specifier.local.start, specifier.local.end, `${prefix}${rename.to}`)
+            renameReferences(ctx, specifier.local.name, `${prefix}${rename.to}`)
+          }
+        }
       }
       // `import theme from '#build/ui/content/content-toc'`
       const theme = typeof from === 'string' ? THEME.exec(from) : null
@@ -121,7 +128,7 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
         }
         continue
       }
-      if (!SOURCE.test(from)) continue
+      if (!SOURCE.test(from) && !file) continue
       for (const specifier of statement.specifiers) {
         const name = importedName(specifier)
         if (!name) continue
