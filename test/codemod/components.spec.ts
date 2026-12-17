@@ -156,7 +156,6 @@ table.value?.tableApi?.atoms.pagination.get()
     expect(reports.map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [2, '`data-vaul-drawer-wrapper`'],
       [3, 'UDrawer:'],
-      [4, 'UDrawer:'],
       [4, '`snap-points`'],
       [11, '`data-vaul-drawer-direction`']
     ])
@@ -241,6 +240,20 @@ describe('theme', () => {
   }
 })
 `)
+  })
+
+  it('moves `extend` out of `twMergeConfig`', () => {
+    const { code, reports } = run(`export default defineAppConfig({
+  ui: {
+    tv: {
+      twMergeConfig: { extend: { classGroups: { 'font-size': [{ text: ['hero'] }] } } }
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`extend: { classGroups: { 'font-size': [{ text: ['hero'] }] } }`)
+    expect(code).not.toContain('twMergeConfig')
+    expect(reports).toEqual([])
   })
 
   it('names the box slot of fields whose `base` moved', () => {
@@ -723,6 +736,8 @@ const Search = resolveComponent('UDashboardSearch')
 const page = 'DashboardSearch'
 import DashboardPanel from '~/components/DashboardPanel.vue'
 import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
+import { DashboardCard, UDashboardNavbar } from '#components'
+export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI from '@nuxt/ui'
 </script>
 
 <template>
@@ -744,13 +759,15 @@ import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
       [3, 'The'],
       [4, '`UDashboardSearch`'],
       [7, '`DashboardPanelProps`'],
-      [11, 'UDashboardGroup'],
-      [12, 'UDashboardSidebar'],
-      [13, 'UDashboardPanel'],
-      [16, '`dashboardNavbar`'],
-      [16, '`dashboardSidebar`'],
-      [17, '`data-slot="dashboard-panel"`'],
-      [21, '`data-slot="dashboard-sidebar"`']
+      [8, '`UDashboardNavbar`'],
+      [9, '`DashboardSidebarSlots`'],
+      [13, 'UDashboardGroup'],
+      [14, 'UDashboardSidebar'],
+      [15, 'UDashboardPanel'],
+      [18, '`dashboardNavbar`'],
+      [18, '`dashboardSidebar`'],
+      [19, '`data-slot="dashboard-panel"`'],
+      [23, '`data-slot="dashboard-sidebar"`']
     ])
 
     const locale = run(`export default defineLocale({

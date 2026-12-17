@@ -58,7 +58,7 @@ This component uses the `@internationalized/date` package for locale-aware forma
 :::
 ::
 
-### Type :badge{label="4.9+" class="align-text-top"}
+### Type :badge{label="4.9+" class="align-middle"}
 
 Use the `type` prop to change what the calendar selects. Defaults to `date`.
 
@@ -235,7 +235,7 @@ props:
 ---
 ::
 
-### View Control :badge{label="4.9+" class="align-text-top"}
+### View Control :badge{label="4.9+" class="align-middle"}
 
 Use the `view-control` prop to make the heading a button that switches between the day, month and year views. Defaults to `true`.
 
@@ -265,7 +265,7 @@ props:
 ---
 ::
 
-### Years Per Page :badge{label="4.12+" class="align-text-top"}
+### Years Per Page :badge{label="4.12+" class="align-middle"}
 
 Use the `years-per-page` prop to change the number of years displayed in the year view. Defaults to `12`.
 
@@ -290,7 +290,7 @@ props:
 ---
 ::
 
-### Week Numbers :badge{label="4.4+" class="align-text-top"}
+### Week Numbers :badge{label="4.4+" class="align-middle"}
 
 Use the `week-numbers` prop to display week numbers in the calendar.
 

@@ -15,7 +15,7 @@ describe('Drawer', () => {
     ['with title', { props: { ...props, title: 'Title' } }],
     ['with description', { props: { ...props, title: 'Title', description: 'Description' } }],
     ...sides.map((side: string) => [`with side ${side}`, { props: { ...props, side, title: 'Title', description: 'Description' } }]),
-    ...sides.map((side: string) => [`with side ${side} without inset`, { props: { ...props, side, inset: false, title: 'Title', description: 'Description' } }]),
+    ...sides.map((side: string) => [`with side ${side} with inset`, { props: { ...props, side, inset: true, title: 'Title', description: 'Description' } }]),
     ['with handle', { props: { ...props, handle: true, title: 'Title', description: 'Description' } }],
     ['without overlay', { props: { ...props, overlay: false, title: 'Title', description: 'Description' } }],
     ['with close', { props: { ...props, close: true, title: 'Title', description: 'Description' } }],
@@ -53,12 +53,12 @@ describe('Drawer', () => {
       return wrapper.find('[data-slot="drawer-content"]').classes()
     }
 
-    const insetSnap = await classes({ snapPoints: [0.4, 1] })
+    const insetSnap = await classes({ snapPoints: [0.4, 1], inset: true })
     expect(insetSnap).toContain('after:content-[\'\']')
     expect(insetSnap).not.toContain('after:content-none')
     expect(insetSnap.some(c => c.startsWith('[--snap-clip:'))).toBe(true)
 
-    expect(await classes({})).toContain('after:content-none')
+    expect(await classes({ inset: true })).toContain('after:content-none')
     expect((await classes({ snapPoints: [0.4, 1], inset: false })).some(c => c.startsWith('[clip-path:'))).toBe(false)
   })
 

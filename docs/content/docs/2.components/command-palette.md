@@ -333,7 +333,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.searc
 :::
 ::
 
-### Size :badge{label="4.4+" class="align-text-top"}
+### Size :badge{label="4.4+" class="align-middle"}
 
 Use the `size` prop to change the size of the CommandPalette.
 
@@ -998,7 +998,7 @@ props:
 ---
 ::
 
-### With virtualization :badge{label="4.1+" class="align-text-top"}
+### With virtualization :badge{label="4.1+" class="align-middle"}
 
 Use the `virtualize` prop to enable virtualization for large lists as a boolean or an object with options like `{ estimateSize: 32, overscan: 12 }`.
 

@@ -1,4 +1,5 @@
 import type { AppConfig } from '@nuxt/schema'
+import type { ConfigExtension } from 'cn/config'
 import type { ComponentOverrides } from '../utils/tv'
 import type { Color } from '../theme/color'
 
@@ -31,6 +32,16 @@ export type TVMergeConfig = {
    * @defaultValue 8192
    */
   cacheSize?: number
+  /**
+   * Class groups, theme scales and conflicts added to the defaults, as `cn/config` takes them.
+   * Setting `extend` or `override` loads `cn/config` on demand.
+   * @example { classGroups: { 'font-size': [{ text: ['hero'] }] } }
+   */
+  extend?: ConfigExtension['extend']
+  /**
+   * Class groups, theme scales and conflicts that replace the defaults, as `cn/config` takes them.
+   */
+  override?: ConfigExtension['override']
 }
 
 /**

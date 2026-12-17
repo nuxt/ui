@@ -2,7 +2,7 @@ import type { Context, Node } from '../ast'
 import { configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, localeMessages, walkComponents } from '../components'
-import { importedName, importsFrom } from '../imports'
+import { importedName } from '../imports'
 
 const SECTION = 'dashboard-components'
 
@@ -38,11 +38,13 @@ function run(ctx: Context) {
     }
   }
 
-  // The components from `#components` and their types from `@nuxt/ui`, aliases included
-  for (const statement of importsFrom(ctx, /^(?:@nuxt\/ui|#components)$/)) {
+  // The components from `#components` and their types from `@nuxt/ui`, imported or re-exported, aliases included
+  const exported = new RegExp(`^(?:(?:Lazy)?${ctx.prefix}(?:${COMPONENTS.join('|')})|(?:${COMPONENTS.join('|')})(?:Props|Emits|Slots))$`)
+  const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && /^(?:@nuxt\/ui|#components)$/.test(statement.source?.value)))
+  for (const statement of statements) {
     for (const specifier of statement.specifiers) {
-      const name = importedName(specifier)
-      if (name && /^(?:Lazy)?U?Dashboard[A-Z]/.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
+      const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
+      if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
     }
   }
 
