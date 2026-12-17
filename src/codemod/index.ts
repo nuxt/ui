@@ -32,7 +32,7 @@ import eslintOption from './migrations/eslint-option'
 import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
 import headingFont from './migrations/heading-font'
 import inertiaOption from './migrations/inertia-option'
-import mdcOption from './migrations/mdc-option'
+import mdcAndProseOptions from './migrations/mdc-and-prose-options'
 import semanticTokens from './migrations/semantic-tokens'
 import startAndEndSides from './migrations/start-and-end-sides'
 import stylesheetPaths from './migrations/stylesheet-paths'
@@ -76,7 +76,7 @@ export const migrations: Migration[] = [
   themePrefixOption,
   inertiaOption,
   experimentalComponentDetectionOption,
-  mdcOption,
+  mdcAndProseOptions,
   eslintOption,
   accentColor,
   semanticTokens,

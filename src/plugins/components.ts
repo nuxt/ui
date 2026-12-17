@@ -127,9 +127,7 @@ export default function ComponentImportPlugin(options: NuxtUIOptions & { prefix:
     [...colorModeIgnore, 'content/*.vue', 'prose/**/*.vue']
   )
 
-  const proseComponents = options.prose
-    ? createComponentSource(join(runtimeDir, 'components/prose'), 'Prose')
-    : undefined
+  const proseComponents = createComponentSource(join(runtimeDir, 'components/prose'), 'Prose')
 
   const allSources: (ComponentSource | undefined)[] = [routerOverrides[routerMode], unpluginComponents, defaultComponents, proseComponents]
   const filteredSources = allSources.filter((s): s is ComponentSource => !!s)
@@ -153,7 +151,7 @@ export default function ComponentImportPlugin(options: NuxtUIOptions & { prefix:
     resolvers: [
       (componentName) => {
         // `ProseBadge`, `ProseIcon` and `ProseKbd` are the components themselves
-        if (proseComponents && PROSE_ALIASES.includes(componentName)) {
+        if (PROSE_ALIASES.includes(componentName)) {
           componentName = componentName.replace(/^Prose/, options.prefix)
         }
         for (const source of filteredSources) {

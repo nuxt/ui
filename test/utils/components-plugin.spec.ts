@@ -44,7 +44,7 @@ describe('nuxt:ui:components', () => {
   })
 
   it('auto-imports `ProseBadge`, `ProseIcon` and `ProseKbd` as the components themselves', () => {
-    ComponentImportPlugin({ prefix: 'U', prose: true } as any, { framework: 'vite' } as any)
+    ComponentImportPlugin({ prefix: 'U' } as any, { framework: 'vite' } as any)
     const [resolve] = autoImport.options.resolvers
 
     expect(resolve('ProseBadge')).toEqual({ name: 'default', from: join(runtimeDir, 'components/Badge.vue') })
