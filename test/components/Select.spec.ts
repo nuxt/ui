@@ -119,7 +119,7 @@ describe('Select', () => {
     })
 
     expect(wrapper.find('[data-slot="select-trailing"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="select-trailingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="select-trailing-icon"]').exists()).toBe(false)
   })
 
   describe('`item` slot prop', () => {

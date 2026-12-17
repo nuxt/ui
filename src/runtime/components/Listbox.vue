@@ -332,38 +332,38 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
     >
       <slot name="item" :item="(item as NestedItem<T>)" :index="index" :ui="ui">
         <slot name="item-leading" :item="(item as NestedItem<T>)" :index="index" :ui="ui">
-          <UIcon v-if="item.icon" :name="item.icon" data-slot="listbox-itemLeadingIcon" :class="ui.itemLeadingIcon({ class: [props.ui?.itemLeadingIcon, item.ui?.itemLeadingIcon] })" />
-          <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="listbox-itemLeadingAvatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
+          <UIcon v-if="item.icon" :name="item.icon" data-slot="listbox-item-leading-icon" :class="ui.itemLeadingIcon({ class: [props.ui?.itemLeadingIcon, item.ui?.itemLeadingIcon] })" />
+          <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="listbox-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
           <UChip
             v-else-if="item.chip"
             :size="itemSize"
             inset
             standalone
             v-bind="item.chip"
-            data-slot="listbox-itemLeadingChip"
+            data-slot="listbox-item-leading-chip"
             :class="ui.itemLeadingChip({ class: [props.ui?.itemLeadingChip, item.ui?.itemLeadingChip] })"
           />
         </slot>
 
-        <span v-if="get(item, props.labelKey as string) || get(item, props.descriptionKey as string) || !!slots['item-label'] || !!slots['item-description']" data-slot="listbox-itemWrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-          <span v-if="get(item, props.labelKey as string) || !!slots['item-label']" data-slot="listbox-itemLabel" :class="ui.itemLabel({ class: [props.ui?.itemLabel, item.ui?.itemLabel] })">
+        <span v-if="get(item, props.labelKey as string) || get(item, props.descriptionKey as string) || !!slots['item-label'] || !!slots['item-description']" data-slot="listbox-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
+          <span v-if="get(item, props.labelKey as string) || !!slots['item-label']" data-slot="listbox-item-label" :class="ui.itemLabel({ class: [props.ui?.itemLabel, item.ui?.itemLabel] })">
             <slot name="item-label" :item="(item as NestedItem<T>)" :index="index">
               {{ get(item, props.labelKey as string) }}
             </slot>
           </span>
 
-          <span v-if="get(item, props.descriptionKey as string) || !!slots['item-description']" data-slot="listbox-itemDescription" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
+          <span v-if="get(item, props.descriptionKey as string) || !!slots['item-description']" data-slot="listbox-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
             <slot name="item-description" :item="(item as NestedItem<T>)" :index="index">
               {{ get(item, props.descriptionKey as string) }}
             </slot>
           </span>
         </span>
 
-        <span data-slot="listbox-itemTrailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
+        <span data-slot="listbox-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
           <slot name="item-trailing" :item="(item as NestedItem<T>)" :index="index" :ui="ui" />
 
           <ListboxItemIndicator as-child>
-            <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" data-slot="listbox-itemTrailingIcon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })" />
+            <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" data-slot="listbox-item-trailing-icon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })" />
           </ListboxItemIndicator>
         </span>
       </slot>
@@ -417,7 +417,7 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
     <div v-else data-slot="listbox-content" :class="ui.content({ class: props.ui?.content })">
       <div v-if="props.loading" data-slot="listbox-loading" :class="ui.loading({ class: props.ui?.loading })">
         <slot name="loading">
-          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="listbox-loadingIcon" :class="ui.loadingIcon({ class: props.ui?.loadingIcon })" />
+          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="listbox-loading-icon" :class="ui.loadingIcon({ class: props.ui?.loadingIcon })" />
         </slot>
       </div>
       <div v-else data-slot="listbox-empty" :class="ui.empty({ class: props.ui?.empty })">

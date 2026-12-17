@@ -131,7 +131,7 @@ describe('NavigationMenu', () => {
     const link = wrapper.find('[data-slot="navigation-menu-link"]')
     expect(wrapper.findAll(`[id="${link.attributes('id')}"]`)).toHaveLength(1)
 
-    await wrapper.find('[data-slot="navigation-menu-linkTrailing"]').trigger('click')
+    await wrapper.find('[data-slot="navigation-menu-link-trailing"]').trigger('click')
     expect(wrapper.find('[data-slot="navigation-menu-link"]').attributes('data-state')).toBe('open')
   })
 
@@ -145,7 +145,7 @@ describe('NavigationMenu', () => {
 
     expect(wrapper.find('[data-slot="navigation-menu-link"]').element.tagName).toBe('A')
 
-    await wrapper.find('[data-slot="navigation-menu-linkTrailing"]').trigger('click')
+    await wrapper.find('[data-slot="navigation-menu-link-trailing"]').trigger('click')
     expect(wrapper.find('[data-slot="navigation-menu-content"]').attributes('data-state')).toBe('open')
   })
 
@@ -165,7 +165,7 @@ describe('NavigationMenu', () => {
       }
     })
 
-    const nested = wrapper.findAll('[data-slot="navigation-menu-childItem"] [data-slot="navigation-menu-link"]').find(link => link.text().includes('Nested'))
+    const nested = wrapper.findAll('[data-slot="navigation-menu-child-item"] [data-slot="navigation-menu-link"]').find(link => link.text().includes('Nested'))
     await nested!.trigger('click')
 
     expect(nested!.attributes('data-state')).toBe('open')
@@ -183,7 +183,7 @@ describe('NavigationMenu', () => {
     let event: Event | undefined
     wrapper.element.addEventListener('click', (e: Event) => event = e)
 
-    await wrapper.find('[data-slot="navigation-menu-linkTrailing"]').trigger('click')
+    await wrapper.find('[data-slot="navigation-menu-link-trailing"]').trigger('click')
 
     expect(event?.defaultPrevented).toBe(true)
     expect(wrapper.find('[data-slot="navigation-menu-link"]').attributes('data-state')).toBe('open')

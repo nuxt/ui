@@ -168,7 +168,7 @@ const ui = computed(() => tv(theme, overrides.value)({
   >
     <div data-slot="chat-attachment-leading" :class="ui.leading({ class: props.ui?.leading })">
       <img v-if="isImage" :src="previewUrl" :alt="fileName ?? ''" data-slot="chat-attachment-image" :class="ui.image({ class: props.ui?.image })">
-      <UIcon v-if="leadingIcon" :name="leadingIcon" data-slot="chat-attachment-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+      <UIcon v-if="leadingIcon" :name="leadingIcon" data-slot="chat-attachment-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
     </div>
 
     <div data-slot="chat-attachment-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">

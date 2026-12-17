@@ -149,10 +149,10 @@ describe('CommandPalette', () => {
 
   it('hides the filter icon when icon is false', async () => {
     const withIcon = await mountSuspended(CommandPalette, { props })
-    expect(withIcon.find('[data-slot="input-leadingIcon"]').exists()).toBe(true)
+    expect(withIcon.find('[data-slot="input-leading-icon"]').exists()).toBe(true)
 
     const withoutIcon = await mountSuspended(CommandPalette, { props: { ...props, filter: { icon: false } } })
-    expect(withoutIcon.find('[data-slot="input-leadingIcon"]').exists()).toBe(false)
+    expect(withoutIcon.find('[data-slot="input-leading-icon"]').exists()).toBe(false)
   })
 
   it('passes accessibility tests', async () => {
@@ -192,7 +192,7 @@ describe('CommandPalette', () => {
   it('does not filter any group when ignoreFilter is set', async () => {
     const wrapper = await mountSuspended(CommandPalette, { props: { ...props, searchTerm: 'zzz', ignoreFilter: true } })
 
-    const labels = wrapper.findAll('[data-slot="command-palette-itemLabelBase"]').map(label => label.text())
+    const labels = wrapper.findAll('[data-slot="command-palette-item-label-base"]').map(label => label.text())
     expect(labels).toEqual(groups.flatMap(group => group.items.map(item => item.label)))
     expect(wrapper.find('[data-slot="command-palette-empty"]').exists()).toBe(false)
   })
@@ -206,7 +206,7 @@ describe('CommandPalette', () => {
       }
     })
 
-    const labels = wrapper.findAll('[data-slot="command-palette-itemLabelBase"]').map(label => label.text())
+    const labels = wrapper.findAll('[data-slot="command-palette-item-label-base"]').map(label => label.text())
     expect(labels).toEqual(['Add new folder', 'bug', 'feature', 'enhancement', 'benjamincanac'])
   })
 
@@ -221,7 +221,7 @@ describe('CommandPalette', () => {
     const labels = async (searchTerm: string) => {
       await input.setValue(searchTerm)
       await new Promise(resolve => setTimeout(resolve, 30))
-      return wrapper.findAll('[data-slot="command-palette-itemLabelBase"]').map(label => label.text())
+      return wrapper.findAll('[data-slot="command-palette-item-label-base"]').map(label => label.text())
     }
 
     expect(await labels('apple')).toEqual(['Fruits', 'Vegetables'])

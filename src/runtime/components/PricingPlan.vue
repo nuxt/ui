@@ -153,7 +153,7 @@ const features = computed(() => props.features?.map(feature => typeof feature ==
 
 <template>
   <DefinePriceTemplate>
-    <div v-if="props.discount || props.price || !!slots.discount || !!slots.price || props.billingCycle || props.billingPeriod || !!slots.billing" data-slot="pricing-plan-priceWrapper" :class="ui.priceWrapper({ class: props.ui?.priceWrapper })">
+    <div v-if="props.discount || props.price || !!slots.discount || !!slots.price || props.billingCycle || props.billingPeriod || !!slots.billing" data-slot="pricing-plan-price-wrapper" :class="ui.priceWrapper({ class: props.ui?.priceWrapper })">
       <div v-if="(props.discount && props.price) || !!slots.discount" data-slot="pricing-plan-discount" :class="ui.discount({ class: props.ui?.discount })">
         <slot name="discount">
           {{ props.price }}
@@ -168,11 +168,11 @@ const features = computed(() => props.features?.map(feature => typeof feature ==
 
       <div v-if="props.billingCycle || props.billingPeriod || !!slots.billing" data-slot="pricing-plan-billing" :class="ui.billing({ class: props.ui?.billing })">
         <slot name="billing" :ui="ui">
-          <span data-slot="pricing-plan-billingPeriod" :class="ui.billingPeriod({ class: props.ui?.billingPeriod })">
+          <span data-slot="pricing-plan-billing-period" :class="ui.billingPeriod({ class: props.ui?.billingPeriod })">
             {{ props.billingPeriod || '&nbsp;' }}
           </span>
 
-          <span v-if="props.billingCycle" data-slot="pricing-plan-billingCycle" :class="ui.billingCycle({ class: props.ui?.billingCycle })">
+          <span v-if="props.billingCycle" data-slot="pricing-plan-billing-cycle" :class="ui.billingCycle({ class: props.ui?.billingCycle })">
             {{ props.billingCycle }}
           </span>
         </slot>
@@ -187,7 +187,7 @@ const features = computed(() => props.features?.map(feature => typeof feature ==
 
     <div data-slot="pricing-plan-body" :class="ui.body({ class: props.ui?.body })">
       <slot name="body">
-        <div data-slot="pricing-plan-titleWrapper" :class="ui.titleWrapper({ class: props.ui?.titleWrapper })">
+        <div data-slot="pricing-plan-title-wrapper" :class="ui.titleWrapper({ class: props.ui?.titleWrapper })">
           <Primitive v-if="props.title || !!slots.title" :as="as.title" data-slot="pricing-plan-title" :class="ui.title({ class: props.ui?.title })">
             <slot name="title">
               {{ props.title }}
@@ -217,9 +217,9 @@ const features = computed(() => props.features?.map(feature => typeof feature ==
         <ul v-if="features?.length || !!slots.features" data-slot="pricing-plan-features" :class="ui.features({ class: props.ui?.features })">
           <slot name="features">
             <li v-for="(feature, index) in features" :key="index" data-slot="pricing-plan-feature" :class="ui.feature({ class: props.ui?.feature })">
-              <UIcon :name="feature.icon || appConfig.ui.icons.success" data-slot="pricing-plan-featureIcon" :class="ui.featureIcon({ class: props.ui?.featureIcon })" />
+              <UIcon :name="feature.icon || appConfig.ui.icons.success" data-slot="pricing-plan-feature-icon" :class="ui.featureIcon({ class: props.ui?.featureIcon })" />
 
-              <span data-slot="pricing-plan-featureTitle" :class="ui.featureTitle({ class: props.ui?.featureTitle })">{{ feature.title }}</span>
+              <span data-slot="pricing-plan-feature-title" :class="ui.featureTitle({ class: props.ui?.featureTitle })">{{ feature.title }}</span>
             </li>
           </slot>
         </ul>

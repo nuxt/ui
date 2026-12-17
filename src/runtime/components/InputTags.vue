@@ -198,17 +198,17 @@ defineExpose({
         data-slot="input-tags-item"
         :class="ui.item({ class: [props.ui?.item] })"
       >
-        <TagsInputItemText data-slot="input-tags-itemText" :class="ui.itemText({ class: [props.ui?.itemText] })">
+        <TagsInputItemText data-slot="input-tags-item-text" :class="ui.itemText({ class: [props.ui?.itemText] })">
           <slot v-if="!!slots['item-text']" name="item-text" :item="(item as T)" :index="index" :ui="ui" />
         </TagsInputItemText>
 
         <TagsInputItemDelete
-          data-slot="input-tags-itemDelete"
+          data-slot="input-tags-item-delete"
           :class="ui.itemDelete({ class: [props.ui?.itemDelete] })"
           :disabled="disabled"
         >
           <slot name="item-delete" :item="(item as T)" :index="index" :ui="ui">
-            <UIcon :name="props.deleteIcon || appConfig.ui.icons.close" data-slot="input-tags-itemDeleteIcon" :class="ui.itemDeleteIcon({ class: [props.ui?.itemDeleteIcon] })" />
+            <UIcon :name="props.deleteIcon || appConfig.ui.icons.close" data-slot="input-tags-item-delete-icon" :class="ui.itemDeleteIcon({ class: [props.ui?.itemDeleteIcon] })" />
           </slot>
         </TagsInputItemDelete>
       </TagsInputItem>
@@ -229,14 +229,14 @@ defineExpose({
 
     <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="input-tags-leading" :class="ui.leading({ class: props.ui?.leading })">
       <slot name="leading" :ui="ui">
-        <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="input-tags-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
-        <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="input-tags-leadingAvatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
+        <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="input-tags-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
+        <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="input-tags-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />
       </slot>
     </span>
 
     <span v-if="isTrailing || !!slots.trailing" data-slot="input-tags-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
       <slot name="trailing" :ui="ui">
-        <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="input-tags-trailingIcon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
+        <UIcon v-if="trailingIconName" :name="trailingIconName" data-slot="input-tags-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, loading: props.loading && !isLeading })" />
       </slot>
     </span>
   </TagsInputRoot>

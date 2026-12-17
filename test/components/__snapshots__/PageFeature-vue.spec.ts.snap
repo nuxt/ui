@@ -24,7 +24,7 @@ exports[`PageFeature > renders with as object correctly 1`] = `
 
 exports[`PageFeature > renders with class correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="page-feature" class="relative flex items-start gap-2.5 rounded-xl">
-  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leadingIcon" class="size-5 shrink-0 text-primary"></svg></div>
+  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leading-icon" class="size-5 shrink-0 text-primary"></svg></div>
   <div data-slot="page-feature-wrapper" class="">
     <!--v-if-->
     <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
@@ -35,7 +35,7 @@ exports[`PageFeature > renders with class correctly 1`] = `
 
 exports[`PageFeature > renders with default slot correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leadingIcon" class="size-5 shrink-0 text-primary"></svg></div>
+  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leading-icon" class="size-5 shrink-0 text-primary"></svg></div>
   <div data-slot="page-feature-wrapper" class="">
     <!--v-if-->Default slot
   </div>
@@ -55,7 +55,7 @@ exports[`PageFeature > renders with description correctly 1`] = `
 
 exports[`PageFeature > renders with description slot correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leadingIcon" class="size-5 shrink-0 text-primary"></svg></div>
+  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leading-icon" class="size-5 shrink-0 text-primary"></svg></div>
   <div data-slot="page-feature-wrapper" class="">
     <!--v-if-->
     <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
@@ -66,7 +66,7 @@ exports[`PageFeature > renders with description slot correctly 1`] = `
 
 exports[`PageFeature > renders with icon correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leadingIcon" class="size-5 shrink-0 text-primary"></svg></div>
+  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leading-icon" class="size-5 shrink-0 text-primary"></svg></div>
   <div data-slot="page-feature-wrapper" class="">
     <!--v-if-->
     <!--v-if-->
@@ -88,7 +88,7 @@ exports[`PageFeature > renders with leading slot correctly 1`] = `
 
 exports[`PageFeature > renders with orientation horizontal correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leadingIcon" class="size-5 shrink-0 text-primary"></svg></div>
+  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leading-icon" class="size-5 shrink-0 text-primary"></svg></div>
   <div data-slot="page-feature-wrapper" class="">
     <!--v-if-->
     <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
@@ -99,7 +99,7 @@ exports[`PageFeature > renders with orientation horizontal correctly 1`] = `
 
 exports[`PageFeature > renders with orientation vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="page-feature" class="relative rounded-sm">
-  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center mb-2.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leadingIcon" class="size-5 shrink-0 text-primary"></svg></div>
+  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center mb-2.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leading-icon" class="size-5 shrink-0 text-primary"></svg></div>
   <div data-slot="page-feature-wrapper" class="">
     <!--v-if-->
     <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
@@ -121,7 +121,7 @@ exports[`PageFeature > renders with title correctly 1`] = `
 
 exports[`PageFeature > renders with title slot correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leadingIcon" class="size-5 shrink-0 text-primary"></svg></div>
+  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leading-icon" class="size-5 shrink-0 text-primary"></svg></div>
   <div data-slot="page-feature-wrapper" class="">
     <!--v-if-->
     <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title slot</div>
@@ -142,7 +142,7 @@ exports[`PageFeature > renders with to correctly 1`] = `
 
 exports[`PageFeature > renders with ui correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leadingIcon" class="size-5 shrink-0 text-primary"></svg></div>
+  <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="page-feature-leading-icon" class="size-5 shrink-0 text-primary"></svg></div>
   <div data-slot="page-feature-wrapper" class="">
     <!--v-if-->
     <div data-slot="page-feature-title" class="text-base text-pretty font-heading text-strong font-bold">Title</div>

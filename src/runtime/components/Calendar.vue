@@ -375,7 +375,7 @@ const ui = computed(() => tv(theme, overrides.value)({
             v-bind="(typeof props.viewControl === 'object' ? props.viewControl : {})"
             @click="cycleView"
           />
-          <span v-else data-slot="calendar-headingLabel" :class="ui.headingLabel({ class: props.ui?.headingLabel })">{{ headingValue }}</span>
+          <span v-else data-slot="calendar-heading-label" :class="ui.headingLabel({ class: props.ui?.headingLabel })">{{ headingValue }}</span>
         </slot>
       </Picker.Heading>
       <Picker.Next v-if="view !== 'day' || props.monthControls" :aria-label="nextLabel" as-child>
@@ -393,11 +393,11 @@ const ui = computed(() => tv(theme, overrides.value)({
         :class="ui.grid({ class: props.ui?.grid })"
       >
         <Picker.GridHead v-if="'GridHead' in Picker">
-          <Picker.GridRow data-slot="calendar-gridWeekDaysRow" :class="ui.gridWeekDaysRow({ class: props.ui?.gridWeekDaysRow })">
+          <Picker.GridRow data-slot="calendar-grid-week-days-row" :class="ui.gridWeekDaysRow({ class: props.ui?.gridWeekDaysRow })">
             <Picker.HeadCell
               v-for="day in weekDays"
               :key="day"
-              data-slot="calendar-headCell"
+              data-slot="calendar-head-cell"
               :class="ui.headCell({ class: props.ui?.headCell })"
             >
               <slot name="week-day" :day="day">
@@ -406,17 +406,17 @@ const ui = computed(() => tv(theme, overrides.value)({
             </Picker.HeadCell>
           </Picker.GridRow>
         </Picker.GridHead>
-        <Picker.GridBody data-slot="calendar-gridBody" :class="ui.gridBody({ class: props.ui?.gridBody })">
+        <Picker.GridBody data-slot="calendar-grid-body" :class="ui.gridBody({ class: props.ui?.gridBody })">
           <Picker.GridRow
             v-for="(row, index) in month.rows"
             :key="`row-${index}`"
-            data-slot="calendar-gridRow"
+            data-slot="calendar-grid-row"
             :class="ui.gridRow({ class: props.ui?.gridRow })"
           >
             <td
               v-if="view === 'day' && props.weekNumbers && row[0]"
               role="gridcell"
-              data-slot="calendar-cellWeek"
+              data-slot="calendar-cell-week"
               :class="ui.cellWeek({ class: props.ui?.cellWeek })"
             >
               {{ getWeekNumber(row[0], props.locale ?? locale.code) }}
@@ -431,7 +431,7 @@ const ui = computed(() => tv(theme, overrides.value)({
               <Picker.CellTrigger
                 v-slot="cell"
                 v-bind="cellProps(cellDate, month.value)"
-                data-slot="calendar-cellTrigger"
+                data-slot="calendar-cell-trigger"
                 :class="ui.cellTrigger({ class: props.ui?.cellTrigger })"
               >
                 <slot v-if="view === 'day'" name="day" :day="cellDate">

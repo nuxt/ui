@@ -122,7 +122,7 @@ const ui = computed(() => tv(theme, overrides.value)({
       <AccordionHeader as="div" data-slot="accordion-header" :class="ui.header({ class: [props.ui?.header, item.ui?.header] })">
         <AccordionTrigger data-slot="accordion-trigger" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger], disabled: item.disabled })">
           <slot name="leading" :item="item" :index="index" :open="open" :ui="ui">
-            <UIcon v-if="item.icon" :name="item.icon" data-slot="accordion-leadingIcon" :class="ui.leadingIcon({ class: [props.ui?.leadingIcon, item?.ui?.leadingIcon] })" />
+            <UIcon v-if="item.icon" :name="item.icon" data-slot="accordion-leading-icon" :class="ui.leadingIcon({ class: [props.ui?.leadingIcon, item?.ui?.leadingIcon] })" />
           </slot>
 
           <span v-if="get(item, props.labelKey as string) || !!slots.default" data-slot="accordion-label" :class="ui.label({ class: [props.ui?.label, item.ui?.label] })">
@@ -130,7 +130,7 @@ const ui = computed(() => tv(theme, overrides.value)({
           </span>
 
           <slot name="trailing" :item="item" :index="index" :open="open" :ui="ui">
-            <UIcon :name="item.trailingIcon || props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="accordion-trailingIcon" :class="ui.trailingIcon({ class: [props.ui?.trailingIcon, item.ui?.trailingIcon] })" />
+            <UIcon :name="item.trailingIcon || props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="accordion-trailing-icon" :class="ui.trailingIcon({ class: [props.ui?.trailingIcon, item.ui?.trailingIcon] })" />
           </slot>
         </AccordionTrigger>
       </AccordionHeader>
