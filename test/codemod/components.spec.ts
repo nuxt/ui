@@ -735,7 +735,7 @@ import DashboardPanel from '~/components/DashboardPanel.vue'
 </template>
 
 <style>
-[data-slot="dashboard-sidebar"] { width: 20rem; }
+[data-slot = "dashboard-sidebar"] { width: 20rem; }
 </style>
 `)
     expect(code).toContain('<UDashboardGroup>')
