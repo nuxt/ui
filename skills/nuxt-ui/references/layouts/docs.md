@@ -213,4 +213,3 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 - `UContentToc` — table of contents from page headings
 - `UContentSurround` — prev/next links
 - `UModal` + `UCommandPalette` — search
-- `UPageAnchors` — simpler alternative to full TOC

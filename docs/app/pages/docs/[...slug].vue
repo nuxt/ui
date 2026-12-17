@@ -193,7 +193,7 @@ const links = computed(() => [{
         <template #bottom>
           <USeparator v-if="page.body?.toc?.links?.length" type="dashed" />
 
-          <UPageLinks :links="links" />
+          <DocsLinks :links="links" />
 
           <template v-if="!isDev">
             <USeparator type="dashed" />

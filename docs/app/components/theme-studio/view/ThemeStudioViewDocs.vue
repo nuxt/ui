@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
-import type { ContentNavigationLink, ContentSurroundLink, PageLink } from '@nuxt/ui'
+import type { ContentNavigationLink, ContentSurroundLink } from '@nuxt/ui'
+import type { DocsLink } from '../../docs/DocsLinks.vue'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki()]
@@ -65,7 +66,7 @@ const tocLinks = [
   }
 ]
 
-const communityLinks = computed<PageLink[]>(() => [
+const communityLinks = computed<DocsLink[]>(() => [
   { label: 'Edit this page', icon: appConfig.ui.icons.external },
   { label: 'Open as Markdown', icon: 'i-simple-icons:markdown' },
   { label: 'Star on GitHub', icon: appConfig.ui.icons.star },
@@ -282,7 +283,7 @@ export default defineAppConfig({
 
               <USeparator type="dashed" />
 
-              <UPageLinks title="Community" :links="communityLinks" />
+              <DocsLinks title="Community" :links="communityLinks" />
             </div>
           </template>
         </UPage>

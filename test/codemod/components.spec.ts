@@ -790,6 +790,31 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
     expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
   })
 
+  it('reports the removed page links and anchors', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { PageLink, LinkProps } from '@nuxt/ui'
+const Links = resolveComponent('UPageAnchors')
+</script>
+
+<template>
+  <UPageLinks title="Community" :links="links" />
+  <UPageAnchors :links="links" />
+  <UNavigationMenu orientation="vertical" />
+  <UTheme :ui="{ pageLinks: { link: 'gap-2' } }" />
+  <div class="[&_[data-slot=page-links-link]]:gap-2 data-[slot='page-anchors']:gap-2 [&_[data-slot=page-linkset]]:gap-2" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageLink`'],
+      [3, '`UPageAnchors`'],
+      [7, 'UPageLinks'],
+      [8, 'UPageAnchors'],
+      [10, '`pageLinks`'],
+      [11, '`data-slot="page-links-link"`'],
+      [11, '`data-slot="page-anchors"`']
+    ])
+  })
+
   it('reports the removed page grids and lists', () => {
     const { code, reports } = run(`<script setup lang="ts">
 import type { PageGridProps } from '@nuxt/ui'

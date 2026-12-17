@@ -365,7 +365,7 @@ function clearMessages() {
       >
         <template v-if="!chatMessages.length" #default>
           <div class="flex flex-col gap-6">
-            <UPageLinks
+            <DocsLinks
               v-for="category in suggestions"
               :key="category.category"
               :title="category.category"
