@@ -802,6 +802,7 @@ const Links = resolveComponent('UPageAnchors')
   <UNavigationMenu orientation="vertical" />
   <UTheme :ui="{ pageLinks: { link: 'gap-2' } }" />
   <div class="[&_[data-slot=page-links-link]]:gap-2 data-[slot='page-anchors']:gap-2 [&_[data-slot=page-linkset]]:gap-2" />
+  <div class="[&_[data-slot^=page-links]]:gap-2" />
 </template>
 `)
     expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
@@ -811,7 +812,8 @@ const Links = resolveComponent('UPageAnchors')
       [8, 'UPageAnchors'],
       [10, '`pageLinks`'],
       [11, '`data-slot="page-links-link"`'],
-      [11, '`data-slot="page-anchors"`']
+      [11, '`data-slot="page-anchors"`'],
+      [12, '`data-slot="page-links"`']
     ])
   })
 

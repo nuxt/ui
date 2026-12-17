@@ -19,7 +19,7 @@ function linkProps({ label: _label, icon: _icon, ...props }: DocsLink) {
 </script>
 
 <template>
-  <nav class="flex flex-col gap-3">
+  <div class="flex flex-col gap-3">
     <p v-if="title" class="text-sm font-semibold">
       {{ title }}
     </p>
@@ -35,5 +35,5 @@ function linkProps({ label: _label, icon: _icon, ...props }: DocsLink) {
         </ULink>
       </li>
     </ul>
-  </nav>
+  </div>
 </template>
