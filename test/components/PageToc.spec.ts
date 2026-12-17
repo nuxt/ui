@@ -1,19 +1,16 @@
-import { describe } from 'vitest'
-import { mockNuxtImport } from '@nuxt/test-utils/runtime'
-import ContentToc from '../../../src/runtime/components/content/ContentToc.vue'
-import { renderEach } from '../../component-render'
-import theme from '#build/ui/content/content-toc'
+import { describe, vi } from 'vitest'
+import PageToc from '../../src/runtime/components/PageToc.vue'
+import { renderEach } from '../component-render'
+import theme from '#build/ui/page-toc'
 
-describe('ContentToc', () => {
-  mockNuxtImport('useScrollspy', () => {
-    return () => {
-      return {
-        activeHeadings: ['installation'],
-        updateHeadings: () => {}
-      }
-    }
+vi.mock('../../src/runtime/composables/useScrollspy', () => ({
+  useScrollspy: () => ({
+    activeHeadings: ['installation'],
+    updateHeadings: () => {}
   })
+}))
 
+describe('PageToc', () => {
   const links = [{
     id: 'installation',
     depth: 2,
@@ -49,7 +46,7 @@ describe('ContentToc', () => {
 
   const props = { links }
 
-  renderEach(ContentToc, [
+  renderEach(PageToc, [
     // Props
     ['with links', { props }],
     ['with title', { props: { ...props, title: 'On this page' } }],

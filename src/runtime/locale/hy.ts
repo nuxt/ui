@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Համընկնումներ չեն գտնվել',
       results: 'Արդյունքներ'
     },
-    contentToc: {
-      title: 'Այս էջում'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Որոնում…',
       noMatch: 'Համընկնումներ չեն գտնվել'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Փակել'
+    },
+    pageToc: {
+      title: 'Այս էջում'
     },
     pagination: {
       first: 'Առաջին էջ',

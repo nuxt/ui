@@ -2,16 +2,16 @@
 import type { AccordionRootProps, AccordionRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ContentNavigationItem } from '../../types/content'
-import theme from '../../theme/content/content-navigation'
-import type { BadgeProps } from '../Badge.vue'
-import type { IconProps } from '../Icon.vue'
-import type { LinkProps } from '../Link.vue'
-import type { ComponentConfig } from '../../types/tv'
+import type { ContentNavigationItem } from '../types/content'
+import theme from '../theme/navigation-accordion'
+import type { BadgeProps } from './Badge.vue'
+import type { IconProps } from './Icon.vue'
+import type { LinkProps } from './Link.vue'
+import type { ComponentConfig } from '../types/tv'
 
-type ContentNavigation = ComponentConfig<typeof theme, AppConfig, 'contentNavigation'>
+type NavigationAccordion = ComponentConfig<typeof theme, AppConfig, 'navigationAccordion'>
 
-export interface ContentNavigationLink extends ContentNavigationItem {
+export interface NavigationAccordionLink extends ContentNavigationItem {
   /**
    * @IconifyIcon
    */
@@ -27,14 +27,14 @@ export interface ContentNavigationLink extends ContentNavigationItem {
    */
   trailingIcon?: IconProps['name']
   disabled?: boolean
-  children?: ContentNavigationLink[]
+  children?: NavigationAccordionLink[]
   defaultOpen?: boolean
   active?: boolean
   class?: any
-  ui?: Partial<Pick<ContentNavigation['slots'], 'link' | 'linkLeadingIcon' | 'linkTitle' | 'linkTrailing' | 'linkTrailingIcon' | 'linkTrailingBadge' | 'linkTrailingIcon' | 'linkTitleExternalIcon' | 'trigger' | 'content' | 'item' | 'itemWithChildren'>>
+  ui?: Partial<Pick<NavigationAccordion['slots'], 'link' | 'linkLeadingIcon' | 'linkTitle' | 'linkTrailing' | 'linkTrailingIcon' | 'linkTrailingBadge' | 'linkTrailingIcon' | 'linkTitleExternalIcon' | 'trigger' | 'content' | 'item' | 'itemWithChildren'>>
 }
 
-export interface ContentNavigationProps<T extends ContentNavigationLink = ContentNavigationLink> extends Pick<AccordionRootProps, 'disabled' | 'type' | 'unmountOnHide'> {
+export interface NavigationAccordionProps<T extends NavigationAccordionLink = NavigationAccordionLink> extends Pick<AccordionRootProps, 'disabled' | 'type' | 'unmountOnHide'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'nav'
@@ -55,11 +55,11 @@ export interface ContentNavigationProps<T extends ContentNavigationLink = Conten
   /**
    * @defaultValue 'primary'
    */
-  color?: ContentNavigation['variants']['color']
+  color?: NavigationAccordion['variants']['color']
   /**
    * @defaultValue 'pill'
    */
-  variant?: ContentNavigation['variants']['variant']
+  variant?: NavigationAccordion['variants']['variant']
   /**
    * Display a line next to the active link.
    * @defaultValue false
@@ -68,7 +68,7 @@ export interface ContentNavigationProps<T extends ContentNavigationLink = Conten
   /**
    * @defaultValue 'primary'
    */
-  highlightColor?: ContentNavigation['variants']['highlightColor']
+  highlightColor?: NavigationAccordion['variants']['highlightColor']
   /**
    * When type is "single", prevents closing the open item when clicking its trigger.
    * When type is "multiple", disables the collapsible behavior.
@@ -78,14 +78,14 @@ export interface ContentNavigationProps<T extends ContentNavigationLink = Conten
   level?: number
   navigation?: T[]
   class?: any
-  ui?: ContentNavigation['slots']
+  ui?: NavigationAccordion['slots']
 }
 
-export interface ContentNavigationEmits extends AccordionRootEmits {}
+export interface NavigationAccordionEmits extends AccordionRootEmits {}
 
-type SlotProps<T> = (props: { link: T, active: boolean, ui: ContentNavigation['ui'] }) => VNode[]
+type SlotProps<T> = (props: { link: T, active: boolean, ui: NavigationAccordion['ui'] }) => VNode[]
 
-export interface ContentNavigationSlots<T extends ContentNavigationLink = ContentNavigationLink> {
+export interface NavigationAccordionSlots<T extends NavigationAccordionLink = NavigationAccordionLink> {
   'link'?: SlotProps<T>
   'link-leading'?: SlotProps<T>
   'link-title'?: SlotProps<T>
@@ -93,25 +93,25 @@ export interface ContentNavigationSlots<T extends ContentNavigationLink = Conten
 }
 </script>
 
-<script setup lang="ts" generic="T extends ContentNavigationLink">
+<script setup lang="ts" generic="T extends NavigationAccordionLink">
 import { computed } from 'vue'
 import { Primitive, AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
-import { useForwardProps } from '../../composables/useForwardProps'
+import { useForwardProps } from '../composables/useForwardProps'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRoute } from '#imports'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { pickLinkProps } from '../../utils/link'
-import { tv } from '../../utils/tv'
-import { mapContentNavigationItem } from '../../utils/content'
-import UContentNavigation from './ContentNavigation.vue'
-import ULink from '../Link.vue'
-import ULinkBase from '../LinkBase.vue'
-import UBadge from '../Badge.vue'
-import UIcon from '../Icon.vue'
+import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { pickLinkProps } from '../utils/link'
+import { tv } from '../utils/tv'
+import { mapContentNavigationItem } from '../utils/content'
+import UNavigationAccordion from './NavigationAccordion.vue'
+import ULink from './Link.vue'
+import ULinkBase from './LinkBase.vue'
+import UBadge from './Badge.vue'
+import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<ContentNavigationProps<T>>(), {
+const _props = withDefaults(defineProps<NavigationAccordionProps<T>>(), {
   as: 'nav',
   defaultOpen: undefined,
   level: 0,
@@ -120,18 +120,18 @@ const _props = withDefaults(defineProps<ContentNavigationProps<T>>(), {
   highlight: false,
   unmountOnHide: true
 })
-const emits = defineEmits<ContentNavigationEmits>()
-const slots = defineSlots<ContentNavigationSlots<T>>()
+const emits = defineEmits<NavigationAccordionEmits>()
+const slots = defineSlots<NavigationAccordionSlots<T>>()
 
-const props = useComponentProps<ContentNavigationProps<T>>('contentNavigation', _props, theme)
+const props = useComponentProps<NavigationAccordionProps<T>>('navigationAccordion', _props, theme)
 
 const rootProps = useForwardProps(props, ['collapsible', 'type', 'unmountOnHide'], emits)
 
 const route = useRoute()
-const appConfig = useThemeConfig() as ContentNavigation['AppConfig']
-const overrides = useComponentOverrides((ui: ContentNavigation['AppConfig']['ui']) => ui.contentNavigation)
+const appConfig = useThemeConfig() as NavigationAccordion['AppConfig']
+const overrides = useComponentOverrides((ui: NavigationAccordion['AppConfig']['ui']) => ui.navigationAccordion)
 
-const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link: ContentNavigationLink, active: boolean }>()
+const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link: NavigationAccordionLink, active: boolean }>()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
@@ -143,7 +143,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 const disabled = computed(() => props.disabled || (props.type === 'multiple' && props.collapsible === false))
 
-function isRouteInTree(link: ContentNavigationLink, routePath: string): boolean {
+function isRouteInTree(link: NavigationAccordionLink, routePath: string): boolean {
   if (link.children?.length) {
     return link.children.some(child => isRouteInTree(child, routePath))
   }
@@ -175,18 +175,18 @@ const defaultValue = computed(() => {
   <DefineLinkTemplate v-slot="{ link, active }">
     <slot name="link" :link="(link as T)" :active="active" :ui="ui">
       <slot name="link-leading" :link="(link as T)" :active="active" :ui="ui">
-        <UIcon v-if="link.icon" :name="link.icon" data-slot="content-navigation-link-leading-icon" :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, link.ui?.linkLeadingIcon], active })" />
+        <UIcon v-if="link.icon" :name="link.icon" data-slot="navigation-accordion-link-leading-icon" :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, link.ui?.linkLeadingIcon], active })" />
       </slot>
 
-      <span v-if="link.title || !!slots['link-title']" data-slot="content-navigation-link-title" :class="ui.linkTitle({ class: [props.ui?.linkTitle, link.ui?.linkTitle], active })">
+      <span v-if="link.title || !!slots['link-title']" data-slot="navigation-accordion-link-title" :class="ui.linkTitle({ class: [props.ui?.linkTitle, link.ui?.linkTitle], active })">
         <slot name="link-title" :link="(link as T)" :active="active" :ui="ui">
           {{ link.title }}
         </slot>
 
-        <UIcon v-if="link.target === '_blank'" :name="appConfig.ui.icons.external" data-slot="content-navigation-link-title-external-icon" :class="ui.linkTitleExternalIcon({ class: [props.ui?.linkTitleExternalIcon, link.ui?.linkTitleExternalIcon], active })" />
+        <UIcon v-if="link.target === '_blank'" :name="appConfig.ui.icons.external" data-slot="navigation-accordion-link-title-external-icon" :class="ui.linkTitleExternalIcon({ class: [props.ui?.linkTitleExternalIcon, link.ui?.linkTitleExternalIcon], active })" />
       </span>
 
-      <span v-if="(link.badge || link.badge === 0) || (link.children?.length && !disabled) || link.trailingIcon || !!slots['link-trailing']" data-slot="content-navigation-link-trailing" :class="ui.linkTrailing({ class: [props.ui?.linkTrailing, link.ui?.linkTrailing] })">
+      <span v-if="(link.badge || link.badge === 0) || (link.children?.length && !disabled) || link.trailingIcon || !!slots['link-trailing']" data-slot="navigation-accordion-link-trailing" :class="ui.linkTrailing({ class: [props.ui?.linkTrailing, link.ui?.linkTrailing] })">
         <slot name="link-trailing" :link="(link as T)" :active="active" :ui="ui">
           <UBadge
             v-if="link.badge || link.badge === 0"
@@ -194,21 +194,21 @@ const defaultValue = computed(() => {
             variant="outline"
             size="sm"
             v-bind="(typeof link.badge === 'string' || typeof link.badge === 'number') ? { label: link.badge } : link.badge"
-            data-slot="content-navigation-link-trailing-badge"
+            data-slot="navigation-accordion-link-trailing-badge"
             :class="ui.linkTrailingBadge({ class: props.ui?.linkTrailingBadge })"
           />
-          <UIcon v-if="link.children?.length && !disabled" :name="link.trailingIcon || props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="content-navigation-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, link.ui?.linkTrailingIcon] })" />
-          <UIcon v-else-if="link.trailingIcon" :name="link.trailingIcon" data-slot="content-navigation-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, link.ui?.linkTrailingIcon] })" />
+          <UIcon v-if="link.children?.length && !disabled" :name="link.trailingIcon || props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="navigation-accordion-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, link.ui?.linkTrailingIcon] })" />
+          <UIcon v-else-if="link.trailingIcon" :name="link.trailingIcon" data-slot="navigation-accordion-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, link.ui?.linkTrailingIcon] })" />
         </slot>
       </span>
     </slot>
   </DefineLinkTemplate>
 
-  <Primitive :as="props.as" data-slot="content-navigation" v-bind="$attrs" :as-child="props.level! > 0" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <Primitive :as="props.as" data-slot="navigation-accordion" v-bind="$attrs" :as-child="props.level! > 0" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <AccordionRoot
       as="ul"
       :disabled="disabled"
-      :data-slot="props.level! > 0 ? 'content-navigation-list-with-children' : 'content-navigation-list'"
+      :data-slot="props.level! > 0 ? 'navigation-accordion-list-with-children' : 'navigation-accordion-list'"
       v-bind="rootProps"
       :model-value="disabled ? defaultValue : undefined"
       :default-value="disabled ? undefined : defaultValue"
@@ -219,13 +219,13 @@ const defaultValue = computed(() => {
           v-if="link.children?.length"
           as="li"
           :disabled="!!link.disabled"
-          data-slot="content-navigation-item-with-children"
+          data-slot="navigation-accordion-item-with-children"
           :class="ui.itemWithChildren({ class: [props.ui?.itemWithChildren, link.ui?.itemWithChildren], level: props.level! > 0 })"
           :value="String(index)"
         >
           <AccordionTrigger
             as="button"
-            data-slot="content-navigation-link"
+            data-slot="navigation-accordion-link"
             :class="[
               ui.link({ class: [props.ui?.link, link.ui?.link, link.class], active: link.active, disabled: !!link.disabled || disabled }),
               ui.trigger({ class: [props.ui?.trigger, link.ui?.trigger], disabled: !!link.disabled || disabled })
@@ -234,8 +234,8 @@ const defaultValue = computed(() => {
             <ReuseLinkTemplate :link="link" :active="link.active || false" />
           </AccordionTrigger>
 
-          <AccordionContent data-slot="content-navigation-content" :class="ui.content({ class: [props.ui?.content, link.ui?.content] })">
-            <UContentNavigation
+          <AccordionContent data-slot="navigation-accordion-content" :class="ui.content({ class: [props.ui?.content, link.ui?.content] })">
+            <UNavigationAccordion
               v-bind="rootProps"
               :navigation="link.children"
               :default-open="props.defaultOpen"
@@ -250,13 +250,13 @@ const defaultValue = computed(() => {
               <template v-for="(_, name) in slots" #[name]="slotData">
                 <slot :name="name" v-bind="{ ...slotData, link: slotData.link as T }" />
               </template>
-            </UContentNavigation>
+            </UNavigationAccordion>
           </AccordionContent>
         </AccordionItem>
 
-        <li v-else data-slot="content-navigation-item" :class="ui.item({ class: [props.ui?.item, link.ui?.item], level: props.level! > 0 })">
+        <li v-else data-slot="navigation-accordion-item" :class="ui.item({ class: [props.ui?.item, link.ui?.item], level: props.level! > 0 })">
           <ULink v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(mapContentNavigationItem(link))" custom>
-            <ULinkBase v-bind="slotProps" data-slot="content-navigation-link" :class="ui.link({ class: [props.ui?.link, link.ui?.link, link.class], active, disabled: !!link.disabled, level: props.level! > 0 })">
+            <ULinkBase v-bind="slotProps" data-slot="navigation-accordion-link" :class="ui.link({ class: [props.ui?.link, link.ui?.link, link.class], active, disabled: !!link.disabled, level: props.level! > 0 })">
               <ReuseLinkTemplate :link="link" :active="active" />
             </ULinkBase>
           </ULink>

@@ -239,7 +239,7 @@ The same `?? props.X` pattern applies to `useAvatarGroup` (`size`) and any other
 
 Every element styled by a slot carries `data-slot="<component>-<slot>"`, except the outermost one, which carries the component name alone: `data-slot="card"`, `data-slot="card-header"`, `data-slot="button-leading-icon"`. Each value is unique across the library, so a stylesheet can target one part of one component.
 
-- `<component>` is the theme path in kebab-case, read from the `../theme/<path>` import: `page-hero`, `prose-h1`, and `content-toc` for `../../theme/content/content-toc`. `ContextMenuContent` imports `context-menu`, so its markers say `context-menu-…`.
+- `<component>` is the theme path in kebab-case, read from the `../theme/<path>` import: `page-hero`, `prose-h1`, and `page-toc` for `../theme/page-toc`. `ContextMenuContent` imports `context-menu`, so its markers say `context-menu-…`.
 - `<slot>` is the theme slot key in kebab case: `leadingIcon` is `leading-icon`. The `ui` keys stay camelCase.
 - The outermost element is the `root` slot, or the `base` that `class` lands on when there is no `root` (Button, Select). Overlays have neither, their teleported content is `modal-content` like any other part.
 - Prose components emit no marker: one on every `<p>` and `<li>` of a rendered document is weight nobody selects on.

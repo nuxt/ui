@@ -97,6 +97,29 @@ export function walkComponents(ctx: Context, enter: (element: ElementNode, compo
   })
 }
 
+/** The ranges of a component's tag names: `UContentToc` in `<UContentToc>` and in `</UContentToc>`. */
+export function tagRanges(element: ElementNode): [number, number][] {
+  const start = element.loc.start.offset + 1
+  const ranges: [number, number][] = [[start, start + element.tag.length]]
+  if (!element.isSelfClosing) {
+    const index = element.loc.source.lastIndexOf(`</${element.tag}`)
+    if (index > 0) ranges.push([element.loc.start.offset + index + 2, element.loc.start.offset + index + 2 + element.tag.length])
+  }
+  return ranges
+}
+
+/** The tag of a renamed component, written like `tag`: `LazyUContentToc` gives `LazyUPageToc`, `u-content-toc` gives `u-page-toc`. */
+export function renamedTag(tag: string, from: string, to: string): string {
+  if (tag.endsWith(from)) return tag.slice(0, -from.length) + to
+  return tag.slice(0, -kebabCase(from).length) + kebabCase(to)
+}
+
+/** Renames a component's tags. */
+export function renameTag(ctx: Context, element: ElementNode, from: string, to: string) {
+  const tag = renamedTag(element.tag, from, to)
+  for (const [start, end] of tagRanges(element)) ctx.s.overwrite(start, end, tag)
+}
+
 export interface PropRule {
   /** The new name. A `v-model:` and an `update:` listener follow it. */
   to?: string

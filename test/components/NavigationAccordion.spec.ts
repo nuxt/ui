@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import ContentNavigation from '../../../src/runtime/components/content/ContentNavigation.vue'
-import { renderEach } from '../../component-render'
-import theme from '#build/ui/content/content-navigation'
+import NavigationAccordion from '../../src/runtime/components/NavigationAccordion.vue'
+import { renderEach } from '../component-render'
+import theme from '#build/ui/navigation-accordion'
 
-describe('ContentNavigation', () => {
+describe('NavigationAccordion', () => {
   const variants = Object.keys(theme.variants.variant) as any
 
   const navigation = [{
@@ -33,23 +33,23 @@ describe('ContentNavigation', () => {
     path: '/components',
     disabled: true,
     children: [{
-      title: 'ContentNavigation',
-      path: '/components/content-navigation'
+      title: 'NavigationAccordion',
+      path: '/components/navigation-accordion'
     }, {
       title: 'ContentSearch',
       path: '/components/content-search'
     }, {
-      title: 'ContentSurround',
-      path: '/components/content-surround'
+      title: 'PageSurround',
+      path: '/components/page-surround'
     }, {
-      title: 'ContentToc',
-      path: '/components/content-toc'
+      title: 'PageToc',
+      path: '/components/page-toc'
     }]
   }]
 
   const props = { navigation }
 
-  renderEach(ContentNavigation<typeof navigation[number]>, [
+  renderEach(NavigationAccordion<typeof navigation[number]>, [
     // Props
     ['with navigation', { props }],
     ['with defaultOpen', { props, defaultOpen: true }],
@@ -83,15 +83,15 @@ describe('ContentNavigation', () => {
       { title: 'Delta', path: '/delta', icon: 'i-lucide-cog' }
     ]
 
-    const wrapper = await mountSuspended(ContentNavigation, { props: { navigation: navA } })
+    const wrapper = await mountSuspended(NavigationAccordion, { props: { navigation: navA } })
 
-    const before = wrapper.find('[data-slot="content-navigation-link-leading-icon"]').element
+    const before = wrapper.find('[data-slot="navigation-accordion-link-leading-icon"]').element
     expect(before).toBeTruthy()
 
     await wrapper.setProps({ navigation: navB })
     await wrapper.vm.$nextTick()
 
-    const after = wrapper.find('[data-slot="content-navigation-link-leading-icon"]').element
+    const after = wrapper.find('[data-slot="navigation-accordion-link-leading-icon"]').element
     expect(after).toBeTruthy()
 
     // Different DOM node => the item was remounted rather than patched in place.

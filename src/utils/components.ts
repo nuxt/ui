@@ -57,7 +57,7 @@ const IMPORT_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/(prose\/)?(
  * `import theme from '#build/ui/button'`, `#ui/theme/button` or
  * `@nuxt/ui/runtime/theme/button`.
  */
-const THEME_IMPORT_PATTERN = /(?:#build\/ui|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?theme)\/(prose\/)?(?:content\/)?([a-z][a-z0-9-]*)(?![\w-])/g
+const THEME_IMPORT_PATTERN = /(?:#build\/ui|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?theme)\/(prose\/)?([a-z][a-z0-9-]*)(?![\w-])/g
 
 /**
  * The component name a pattern match refers to, normalised to prefix-less

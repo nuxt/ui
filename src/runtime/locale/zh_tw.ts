@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: '沒有相符的資料',
       results: '搜尋結果'
     },
-    contentToc: {
-      title: '本頁內容'
-    },
     dropdownMenu: {
       filterPlaceholder: '搜尋…',
       noMatch: '沒有相符的資料'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: '關閉'
+    },
+    pageToc: {
+      title: '本頁內容'
     },
     pagination: {
       first: '第一頁',

@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Δεν βρέθηκαν δεδομένα',
       results: 'Αποτελέσματα'
     },
-    contentToc: {
-      title: 'Σε αυτή τη σελίδα'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Αναζήτηση…',
       noMatch: 'Δεν βρέθηκαν δεδομένα'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Κλείσιμο'
+    },
+    pageToc: {
+      title: 'Σε αυτή τη σελίδα'
     },
     pagination: {
       first: 'Πρώτη σελίδα',

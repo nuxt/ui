@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
       results: 'نتائج'
     },
-    contentToc: {
-      title: 'اس صفحے پر'
-    },
     dropdownMenu: {
       filterPlaceholder: 'تلاش کریں…',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
@@ -145,6 +142,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'بند کریں'
+    },
+    pageToc: {
+      title: 'اس صفحے پر'
     },
     pagination: {
       first: 'پہلا صفحہ',

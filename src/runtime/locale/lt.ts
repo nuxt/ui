@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nėra atitinkančių duomenų',
       results: 'Rezultatai'
     },
-    contentToc: {
-      title: 'Šiame puslapyje'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Ieškoti…',
       noMatch: 'Nėra atitinkančių duomenų'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Uždaryti'
+    },
+    pageToc: {
+      title: 'Šiame puslapyje'
     },
     pagination: {
       first: 'Pirmas puslapis',

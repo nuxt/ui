@@ -5,5 +5,5 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
 
 <template>
-  <UContentNavigation :navigation="navigation" highlight />
+  <UNavigationAccordion :navigation="navigation" highlight />
 </template>

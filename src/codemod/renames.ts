@@ -1,0 +1,170 @@
+import { camelCase, kebabCase } from 'scule'
+import type { Context, ElementNode, Node } from './ast'
+import { componentName, configObjects, isObject, isString, properties, record, renameKeys, report, setString, walk } from './ast'
+import { attributesOf, localeMessages, renameTag, walkComponents } from './components'
+import { importedName } from './imports'
+import { texts } from './strings'
+
+/** A v4 component renamed in v5. */
+export interface ComponentRename {
+  /** The v5 component. */
+  to: string
+  /** Exported types renamed with it, `ContentTocProps` to `PageTocProps`. Others named after the component are reported. */
+  types?: Record<string, string>
+}
+
+/** The identifiers of a script that read `name`: references, not object keys or member names. */
+function references(script: Node, name: string): Node[] {
+  const out: Node[] = []
+  walk(script, (node, parent) => {
+    if (node.type !== 'Identifier' || node.name !== name) return
+    if ((parent?.type === 'MemberExpression' || parent?.type === 'OptionalMemberExpression') && parent.property === node && !parent.computed) return
+    if ((parent?.type === 'ObjectProperty' || parent?.type === 'ObjectMethod' || parent?.type === 'ClassProperty') && parent.key === node && !parent.computed && !parent.shorthand) return
+    if (parent?.type === 'TSPropertySignature' && parent.key === node) return
+    if (parent?.type === 'ImportSpecifier' || parent?.type === 'ExportSpecifier') return
+    if (parent?.type === 'TSQualifiedName' && parent.right === node) return
+    out.push(node)
+  })
+  return out
+}
+
+/** Renames a local name across the scripts of a file. */
+export function renameReferences(ctx: Context, from: string, to: string): number {
+  let count = 0
+  for (const script of ctx.scripts) {
+    // A shorthand `{ UContentToc }` holds the key and the value at the same range
+    const seen = new Set<number>()
+    for (const node of references(script, from)) {
+      if (seen.has(node.start)) continue
+      seen.add(node.start)
+      ctx.s.overwrite(node.start, node.end, to)
+      count++
+    }
+  }
+  return count
+}
+
+const SOURCE = /^@nuxt\/ui(?:\/|$)/
+const COMPONENTS_SOURCE = /^(?:#components|#imports)$/
+/** `@nuxt/ui/components/content/ContentToc.vue`: the v4 content components lived under `content/`. */
+const FILE = /^(@nuxt\/ui\/(?:runtime\/)?components\/)(?:content\/)?([A-Za-z]+)(\.vue)$/
+/** A theme the module writes or ships: `#build/ui/content/content-toc`, `@nuxt/ui/runtime/theme/content/content-toc`. */
+const THEME = /^(#build\/ui\/|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?theme\/)((?:content\/)?[a-z-]+)(\.[cm]?[jt]s)?$/
+
+/**
+ * Renames v4 components everywhere a file names them: tags, `#components` and file imports,
+ * `resolveComponent`, exported types, theme imports, the `app.config.ts` key, `<UTheme>` keys,
+ * locale namespaces and the prefix of `data-slot` selectors.
+ */
+export function renameComponents(ctx: Context, section: string, renames: Record<string, ComponentRename>, skip?: (element: ElementNode, component: string) => boolean) {
+  const prefix = ctx.prefix
+
+  walkComponents(ctx, (element, component) => {
+    const rename = renames[component]
+    if (!rename || skip?.(element, component)) return
+    renameTag(ctx, element, component, rename.to)
+    record(ctx, section)
+  })
+
+  // `<UTheme :ui="{ contentToc }" :props="{ contentToc }">`
+  const keyed = Object.fromEntries(Object.entries(renames).map(([from, rename]) => [camelCase(from), camelCase(rename.to)]))
+  const collide = (where: string) => (property: Node, key: string, to: string) => report(ctx, section, property.start, `\`${key}\` in ${where}: \`${to}\` is already set, merge \`${key}\` into it`)
+  walkComponents(ctx, (element, component) => {
+    if (component !== 'Theme') return
+    for (const attribute of attributesOf(element)) {
+      if (attribute.kind !== 'bind' || !['ui', 'props'].includes(attribute.name) || !isObject(attribute.expression)) continue
+      record(ctx, section, renameKeys(ctx, attribute.expression, keyed, collide(`\`${attribute.name}\` on ${prefix}Theme`)))
+    }
+  })
+
+  // App config and Vue plugin `ui` objects
+  for (const ui of configObjects(ctx)) {
+    if (!properties(ui).some(([, property]) => isObject(property.value))) continue
+    record(ctx, section, renameKeys(ctx, ui, keyed, collide('`ui`')))
+  }
+
+  // Locale namespaces
+  for (const messages of localeMessages(ctx)) {
+    record(ctx, section, renameKeys(ctx, messages, keyed, collide('the locale messages')))
+  }
+
+  for (const script of ctx.scripts) {
+    for (const statement of script.body) {
+      if (statement.type !== 'ImportDeclaration') continue
+      const from = statement.source.value
+      // `@nuxt/ui/components/content/ContentToc.vue`
+      const file = typeof from === 'string' ? FILE.exec(from) : null
+      if (file && renames[file[2]!]) {
+        setString(ctx, statement.source, `${file[1]}${renames[file[2]!]!.to}${file[3]}`)
+        record(ctx, section)
+        continue
+      }
+      // `import theme from '#build/ui/content/content-toc'`
+      const theme = typeof from === 'string' ? THEME.exec(from) : null
+      const themed = theme && Object.keys(renames).find(component => [kebabCase(component), `content/${kebabCase(component)}`].includes(theme[2]!))
+      if (themed) {
+        setString(ctx, statement.source, `${theme[1]}${kebabCase(renames[themed]!.to)}${theme[3] ?? ''}`)
+        record(ctx, section)
+        continue
+      }
+      // `import { UContentToc, LazyUContentToc } from '#components'`
+      if (COMPONENTS_SOURCE.test(from)) {
+        for (const specifier of statement.specifiers) {
+          const name = importedName(specifier)
+          const component = name && componentName(name, prefix)
+          const rename = component && renames[component]
+          if (!rename || !name) continue
+          const to = name.slice(0, -component.length) + rename.to
+          ctx.s.overwrite(specifier.imported.start, specifier.imported.end, to)
+          if (specifier.local.name === name && specifier.local.start === specifier.imported.start) renameReferences(ctx, name, to)
+          record(ctx, section)
+        }
+        continue
+      }
+      if (!SOURCE.test(from)) continue
+      for (const specifier of statement.specifiers) {
+        const name = importedName(specifier)
+        if (!name) continue
+        const owner = Object.keys(renames).filter(component => name.startsWith(component) && /^[A-Z]|^$/.test(name.slice(component.length)))
+          .sort((a, b) => b.length - a.length)[0]
+        if (!owner) continue
+        const to = renames[owner]!.types?.[name]
+        if (to === name) continue
+        if (!to) {
+          report(ctx, section, specifier.start, `\`${name}\`: ${prefix}${owner} is now ${prefix}${renames[owner]!.to}, use its types`)
+          continue
+        }
+        ctx.s.overwrite(specifier.imported.start, specifier.imported.end, to)
+        // `{ ContentTocProps }` is both the imported and the local name
+        if (specifier.local.start === specifier.imported.start) renameReferences(ctx, name, to)
+        record(ctx, section)
+      }
+    }
+  }
+
+  // `resolveComponent('UContentToc')`
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      if (node.type !== 'CallExpression' || node.callee.type !== 'Identifier' || node.callee.name !== 'resolveComponent' || !isString(node.arguments[0])) return
+      const name = node.arguments[0].value
+      const component = componentName(name, prefix)
+      const rename = component && renames[component]
+      if (!rename) return
+      setString(ctx, node.arguments[0], name.slice(0, -component.length) + rename.to)
+      record(ctx, section)
+    })
+  }
+
+  // `[data-slot="content-toc-link"]`: the prefix follows the component, the slot names stay
+  const prefixes = Object.keys(renames).map(component => kebabCase(component)).sort((a, b) => b.length - a.length)
+  const selector = new RegExp(`((?:\\[\\s*data-slot\\s*|data-\\[slot)\\s*[~|^$*]?=\\s*\\\\?["']?)(${prefixes.join('|')})(?![a-z])`, 'g')
+  for (const text of texts(ctx)) {
+    if (text.kind === 'attribute') continue
+    for (const match of text.value.matchAll(selector)) {
+      const component = Object.keys(renames).find(name => kebabCase(name) === match[2])!
+      const start = text.start + match.index + match[1]!.length
+      ctx.s.overwrite(start, start + match[2]!.length, kebabCase(renames[component]!.to))
+      record(ctx, section)
+    }
+  }
+}

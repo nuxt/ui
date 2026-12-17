@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'No hi ha dades coincidents',
       results: 'Resultats'
     },
-    contentToc: {
-      title: 'En aquesta pàgina'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Cercar…',
       noMatch: 'No hi ha dades coincidents'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Tancar'
+    },
+    pageToc: {
+      title: 'En aquesta pàgina'
     },
     pagination: {
       first: 'Primera pàgina',

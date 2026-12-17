@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
 
       results: 'Үр дүн'
     },
-    contentToc: {
-      title: 'Энэ хуудсанд'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Хайх…',
       noMatch: 'Тохирох мэдээлэл олдсонгүй'
@@ -145,6 +142,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Хаах'
+    },
+    pageToc: {
+      title: 'Энэ хуудсанд'
     },
     pagination: {
       first: 'Эхний хуудас',

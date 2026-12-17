@@ -33,7 +33,6 @@ describe('theme templates', () => {
     const css = await themeContents({})('ui.css')
 
     expect(css).toContain(`@source not "${themeDir}/prose";`)
-    expect(css).toContain(`@source not "${themeDir}/content";`)
     expect(css).not.toContain('@source inline(')
   })
 
@@ -54,8 +53,8 @@ describe('theme templates', () => {
       return getTemplates(options as any, getDefaultConfig(options.tailwindPrefix), undefined, resolve).some(template => template.filename === 'ui/prose/index.ts')
     }
 
-    expect(hasProse({ content: true })).toBe(true)
-    expect(hasProse({ content: true, prose: false })).toBe(false)
+    expect(hasProse({ prose: true })).toBe(true)
+    expect(hasProse({ prose: false })).toBe(false)
   })
 
   // The inline list is computed once from the imported themes, so an edit to a
@@ -66,7 +65,6 @@ describe('theme templates', () => {
     expect(css).not.toContain(`@source not "${themeDir}";`)
     expect(css).not.toContain('@source inline(')
     expect(css).toContain(`@source not "${themeDir}/prose";`)
-    expect(css).toContain(`@source not "${themeDir}/content";`)
   })
 
   // Scanning the theme files only finds unprefixed candidates

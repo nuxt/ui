@@ -24,6 +24,7 @@ import carouselBuiltOnRekaUi from './migrations/carousel-built-on-reka-ui'
 import useScrollShadowComposable from './migrations/usescrollshadow-composable'
 import dashboardComponents from './migrations/dashboard-components'
 import contentSearch from './migrations/content-search'
+import renamedComponents from './migrations/renamed-components'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
 import accentColor from './migrations/accent-color'
@@ -34,6 +35,7 @@ import experimentalComponentDetectionOption from './migrations/experimentalcompo
 import headingFont from './migrations/heading-font'
 import inertiaOption from './migrations/inertia-option'
 import mdcOption from './migrations/mdc-option'
+import contentOption from './migrations/content-option'
 import semanticTokens from './migrations/semantic-tokens'
 import startAndEndSides from './migrations/start-and-end-sides'
 import stylesheetPaths from './migrations/stylesheet-paths'
@@ -78,7 +80,9 @@ export const migrations: Migration[] = [
   inertiaOption,
   experimentalComponentDetectionOption,
   mdcOption,
+  contentOption,
   eslintOption,
+  renamedComponents,
   accentColor,
   semanticTokens,
   headingFont,

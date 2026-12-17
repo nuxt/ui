@@ -58,13 +58,6 @@ export interface ModuleOptions {
   prose?: boolean
 
   /**
-   * Force the import of content & prose components (unless `prose` is `false`) even if `@nuxt/content` is not installed
-   * @defaultValue false
-   * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#content
-   */
-  content?: boolean
-
-  /**
    * Add the `@nuxt/ui/eslint` config to the one `@nuxt/eslint` generates, with
    * your stylesheet as its entry point. On when `@nuxt/eslint` and
    * `eslint-plugin-better-tailwindcss` are both installed, `false` turns it off.
@@ -295,7 +288,7 @@ export default defineNuxtPlugin({
       })
     }
 
-    if (options.prose !== false && (options.prose || options.content || hasNuxtModule('@nuxtjs/mdc') || hasNuxtModule('@nuxt/content'))) {
+    if (options.prose !== false && (options.prose || hasNuxtModule('@nuxtjs/mdc') || hasNuxtModule('@nuxt/content'))) {
       addComponentsDir({
         path: resolve('./runtime/components/prose'),
         pathPrefix: false,
@@ -303,14 +296,6 @@ export default defineNuxtPlugin({
         // Skip the `index` barrel
         extensions: ['vue'],
         global: true
-      })
-    }
-
-    if (options.content || hasNuxtModule('@nuxt/content')) {
-      addComponentsDir({
-        path: resolve('./runtime/components/content'),
-        pathPrefix: false,
-        prefix: options.prefix
       })
     }
 
@@ -326,7 +311,7 @@ export default defineNuxtPlugin({
       path: resolve('./runtime/components'),
       pathPrefix: false,
       prefix: options.prefix,
-      ignore: ['color-mode/**', 'content/**', 'prose/**']
+      ignore: ['color-mode/**', 'prose/**']
     })
 
     addImports(

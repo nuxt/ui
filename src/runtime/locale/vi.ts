@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Không có kết quả phù hợp',
       results: 'Kết quả'
     },
-    contentToc: {
-      title: 'Trong trang này'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Tìm kiếm…',
       noMatch: 'Không có kết quả phù hợp'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Đóng'
+    },
+    pageToc: {
+      title: 'Trong trang này'
     },
     pagination: {
       first: 'Trang đầu tiên',

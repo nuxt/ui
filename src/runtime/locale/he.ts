@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'לא נמצאה התאמה',
       results: 'תוצאות'
     },
-    contentToc: {
-      title: 'בדף זה'
-    },
     dropdownMenu: {
       filterPlaceholder: 'חפש…',
       noMatch: 'לא נמצאה התאמה'
@@ -145,6 +142,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'סגור'
+    },
+    pageToc: {
+      title: 'בדף זה'
     },
     pagination: {
       first: 'עמוד ראשון',

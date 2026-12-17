@@ -1,20 +1,20 @@
 <script lang="ts">
 import type { CollapsibleRootProps, CollapsibleRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
-import type { TocLink } from '../../types/content'
+import type { TocLink } from '../types/content'
 import type { AppConfig } from '@nuxt/schema'
-import theme from '../../theme/content/content-toc'
-import type { IconProps } from '../Icon.vue'
-import type { ComponentConfig } from '../../types/tv'
+import theme from '../theme/page-toc'
+import type { IconProps } from './Icon.vue'
+import type { ComponentConfig } from '../types/tv'
 
-type ContentToc = ComponentConfig<typeof theme, AppConfig, 'contentToc'>
+type PageToc = ComponentConfig<typeof theme, AppConfig, 'pageToc'>
 
-export type ContentTocLink = TocLink & {
+export type PageTocLink = TocLink & {
   class?: any
-  ui?: Partial<Pick<ContentToc['slots'], 'item' | 'itemWithChildren' | 'link' | 'linkText'>>
+  ui?: Partial<Pick<PageToc['slots'], 'item' | 'itemWithChildren' | 'link' | 'linkText'>>
 }
 
-export interface ContentTocProps<T extends ContentTocLink = ContentTocLink> extends Pick<CollapsibleRootProps, 'defaultOpen' | 'open'> {
+export interface PageTocProps<T extends PageTocLink = PageTocLink> extends Pick<CollapsibleRootProps, 'defaultOpen' | 'open'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'nav'
@@ -28,13 +28,13 @@ export interface ContentTocProps<T extends ContentTocLink = ContentTocLink> exte
   trailingIcon?: IconProps['name']
   /**
    * The title of the table of contents.
-   * @defaultValue t('contentToc.title')
+   * @defaultValue t('pageToc.title')
    */
   title?: string
   /**
    * @defaultValue 'primary'
    */
-  color?: ContentToc['variants']['color']
+  color?: PageToc['variants']['color']
   /**
    * Display a line next to the active link.
    * @defaultValue false
@@ -43,27 +43,27 @@ export interface ContentTocProps<T extends ContentTocLink = ContentTocLink> exte
   /**
    * @defaultValue 'primary'
    */
-  highlightColor?: ContentToc['variants']['highlightColor']
+  highlightColor?: PageToc['variants']['highlightColor']
   /**
    * The variant of the highlight indicator.
    * @defaultValue 'straight'
    */
-  highlightVariant?: ContentToc['variants']['highlightVariant']
+  highlightVariant?: PageToc['variants']['highlightVariant']
   links?: T[]
   class?: any
-  ui?: ContentToc['slots']
+  ui?: PageToc['slots']
 }
 
-export type ContentTocEmits = CollapsibleRootEmits & {
+export type PageTocEmits = CollapsibleRootEmits & {
   move: [id: string]
 }
 
 type SlotProps<T> = (props: { link: T }) => VNode[]
 
-export interface ContentTocSlots<T extends ContentTocLink = ContentTocLink> {
-  leading?(props: { open: boolean, ui: ContentToc['ui'] }): VNode[]
+export interface PageTocSlots<T extends PageTocLink = PageTocLink> {
+  leading?(props: { open: boolean, ui: PageToc['ui'] }): VNode[]
   default?(props: { open: boolean }): VNode[]
-  trailing?(props: { open: boolean, ui: ContentToc['ui'] }): VNode[]
+  trailing?(props: { open: boolean, ui: PageToc['ui'] }): VNode[]
   content?(props: { links: T[] }): VNode[]
   link?: SlotProps<T>
   top?(props: { links?: T[] }): VNode[]
@@ -71,35 +71,35 @@ export interface ContentTocSlots<T extends ContentTocLink = ContentTocLink> {
 }
 </script>
 
-<script setup lang="ts" generic="T extends ContentTocLink">
+<script setup lang="ts" generic="T extends PageTocLink">
 import { computed, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRouter, useNuxtApp } from '#imports'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { useForwardProps } from '../../composables/useForwardProps'
-import { useScrollspy } from '../../composables/useScrollspy'
-import { useLocale } from '../../composables/useLocale'
-import { usePrefix } from '../../composables/usePrefix'
-import { tv } from '../../utils/tv'
-import UIcon from '../Icon.vue'
+import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
+import { useScrollspy } from '../composables/useScrollspy'
+import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
+import { tv } from '../utils/tv'
+import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<ContentTocProps<T>>(), {
+const _props = withDefaults(defineProps<PageTocProps<T>>(), {
   as: 'nav'
 })
-const emits = defineEmits<ContentTocEmits>()
-const slots = defineSlots<ContentTocSlots<T>>()
+const emits = defineEmits<PageTocEmits>()
+const slots = defineSlots<PageTocSlots<T>>()
 
-const props = useComponentProps<ContentTocProps<T>>('contentToc', _props, theme)
+const props = useComponentProps<PageTocProps<T>>('pageToc', _props, theme)
 
 const rootProps = useForwardProps(props, ['as', 'open', 'defaultOpen'], emits)
 
 const { t } = useLocale()
 const router = useRouter()
-const appConfig = useThemeConfig() as ContentToc['AppConfig']
-const overrides = useComponentOverrides((ui: ContentToc['AppConfig']['ui']) => ui.contentToc)
+const appConfig = useThemeConfig() as PageToc['AppConfig']
+const overrides = useComponentOverrides((ui: PageToc['AppConfig']['ui']) => ui.pageToc)
 const { activeHeadings, updateHeadings } = useScrollspy()
 const prefix = usePrefix()
 
@@ -176,7 +176,7 @@ watch(activeIndex, (index) => {
   }
 
   nextTick(() => {
-    const link = container.querySelectorAll<HTMLElement>('a[data-slot="content-toc-link"]')[index]
+    const link = container.querySelectorAll<HTMLElement>('a[data-slot="page-toc-link"]')[index]
     if (!link) {
       return
     }
@@ -261,11 +261,11 @@ onUnmounted(() => {
 <template>
   <!-- eslint-disable-next-line vue/no-template-shadow -->
   <DefineListTemplate v-slot="{ links, level }">
-    <ul :data-slot="level > 0 ? 'content-toc-list-with-children' : 'content-toc-list'" :class="level > 0 ? ui.listWithChildren({ class: props.ui?.listWithChildren }) : ui.list({ class: props.ui?.list })">
-      <li v-for="(link, index) in links" :key="index" :data-slot="link.children && link.children.length > 0 ? 'content-toc-item-with-children' : 'content-toc-item'" :class="link.children && link.children.length > 0 ? ui.itemWithChildren({ class: [props.ui?.itemWithChildren, link.ui?.itemWithChildren] }) : ui.item({ class: [props.ui?.item, link.ui?.item] })">
-        <a :href="`#${link.id}`" data-slot="content-toc-link" :class="ui.link({ class: [props.ui?.link, link.ui?.link, link.class], active: activeHeadings.includes(link.id) })" @click.prevent="scrollToHeading(link.id)">
+    <ul :data-slot="level > 0 ? 'page-toc-list-with-children' : 'page-toc-list'" :class="level > 0 ? ui.listWithChildren({ class: props.ui?.listWithChildren }) : ui.list({ class: props.ui?.list })">
+      <li v-for="(link, index) in links" :key="index" :data-slot="link.children && link.children.length > 0 ? 'page-toc-item-with-children' : 'page-toc-item'" :class="link.children && link.children.length > 0 ? ui.itemWithChildren({ class: [props.ui?.itemWithChildren, link.ui?.itemWithChildren] }) : ui.item({ class: [props.ui?.item, link.ui?.item] })">
+        <a :href="`#${link.id}`" data-slot="page-toc-link" :class="ui.link({ class: [props.ui?.link, link.ui?.link, link.class], active: activeHeadings.includes(link.id) })" @click.prevent="scrollToHeading(link.id)">
           <slot name="link" :link="link">
-            <span data-slot="content-toc-link-text" :class="ui.linkText({ class: [props.ui?.linkText, link.ui?.linkText] })">
+            <span data-slot="page-toc-link-text" :class="ui.linkText({ class: [props.ui?.linkText, link.ui?.linkText] })">
               {{ link.text }}
             </span>
           </slot>
@@ -279,21 +279,21 @@ onUnmounted(() => {
   <DefineTriggerTemplate v-slot="{ open }">
     <slot name="leading" :open="open" :ui="ui" />
 
-    <span data-slot="content-toc-title" :class="ui.title({ class: props.ui?.title })">
-      <slot :open="open">{{ props.title || t('contentToc.title') }}</slot>
+    <span data-slot="page-toc-title" :class="ui.title({ class: props.ui?.title })">
+      <slot :open="open">{{ props.title || t('pageToc.title') }}</slot>
     </span>
 
-    <span data-slot="content-toc-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
+    <span data-slot="page-toc-trailing" :class="ui.trailing({ class: props.ui?.trailing })">
       <slot name="trailing" :open="open" :ui="ui">
-        <UIcon :name="props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="content-toc-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon })" />
+        <UIcon :name="props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="page-toc-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon })" />
       </slot>
     </span>
   </DefineTriggerTemplate>
 
   <DefineContentTemplate>
-    <div v-if="props.highlight" data-slot="content-toc-indicator" :class="ui.indicator({ class: props.ui?.indicator })" :style="{ ...indicatorStyle, ...(circuitMaskStyle || {}) }">
-      <div data-slot="content-toc-indicator-line" :class="ui.indicatorLine({ class: props.ui?.indicatorLine })" />
-      <div v-if="indicatorStyle" data-slot="content-toc-indicator-active" :class="ui.indicatorActive({ class: props.ui?.indicatorActive })" />
+    <div v-if="props.highlight" data-slot="page-toc-indicator" :class="ui.indicator({ class: props.ui?.indicator })" :style="{ ...indicatorStyle, ...(circuitMaskStyle || {}) }">
+      <div data-slot="page-toc-indicator-line" :class="ui.indicatorLine({ class: props.ui?.indicatorLine })" />
+      <div v-if="indicatorStyle" data-slot="page-toc-indicator-active" :class="ui.indicatorActive({ class: props.ui?.indicatorActive })" />
     </div>
 
     <slot name="content" :links="props.links!">
@@ -301,31 +301,31 @@ onUnmounted(() => {
     </slot>
   </DefineContentTemplate>
 
-  <CollapsibleRoot v-slot="{ open }" data-slot="content-toc" v-bind="{ ...rootProps, ...$attrs }" :default-open="props.defaultOpen" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div data-slot="content-toc-container" :class="ui.container({ class: props.ui?.container })">
-      <div v-if="!!slots.top" data-slot="content-toc-top" :class="ui.top({ class: props.ui?.top })">
+  <CollapsibleRoot v-slot="{ open }" data-slot="page-toc" v-bind="{ ...rootProps, ...$attrs }" :default-open="props.defaultOpen" :class="ui.root({ class: [props.ui?.root, props.class] })">
+    <div data-slot="page-toc-container" :class="ui.container({ class: props.ui?.container })">
+      <div v-if="!!slots.top" data-slot="page-toc-top" :class="ui.top({ class: props.ui?.top })">
         <slot name="top" :links="props.links" />
       </div>
 
       <template v-if="props.links?.length">
-        <CollapsibleTrigger data-slot="content-toc-trigger" :class="ui.trigger({ class: [props.ui?.trigger, prefix('lg:hidden')] })">
+        <CollapsibleTrigger data-slot="page-toc-trigger" :class="ui.trigger({ class: [props.ui?.trigger, prefix('lg:hidden')] })">
           <ReuseTriggerTemplate :open="open" />
         </CollapsibleTrigger>
 
-        <CollapsibleContent data-slot="content-toc-content" :class="ui.content({ class: [props.ui?.content, prefix('lg:hidden')] })">
+        <CollapsibleContent data-slot="page-toc-content" :class="ui.content({ class: [props.ui?.content, prefix('lg:hidden')] })">
           <ReuseContentTemplate />
         </CollapsibleContent>
 
-        <p data-slot="content-toc-trigger" :class="ui.trigger({ class: [props.ui?.trigger, prefix('hidden lg:flex')] })">
+        <p data-slot="page-toc-trigger" :class="ui.trigger({ class: [props.ui?.trigger, prefix('hidden lg:flex')] })">
           <ReuseTriggerTemplate :open="open" />
         </p>
 
-        <div ref="contentRef" data-slot="content-toc-content" :class="ui.content({ class: [props.ui?.content, prefix('hidden lg:flex')] })" :style="listStyle">
+        <div ref="contentRef" data-slot="page-toc-content" :class="ui.content({ class: [props.ui?.content, prefix('hidden lg:flex')] })" :style="listStyle">
           <ReuseContentTemplate />
         </div>
       </template>
 
-      <div v-if="!!slots.bottom" data-slot="content-toc-bottom" :class="ui.bottom({ class: props.ui?.bottom, body: !!slots.top || !!props.links?.length })">
+      <div v-if="!!slots.bottom" data-slot="page-toc-bottom" :class="ui.bottom({ class: props.ui?.bottom, body: !!slots.top || !!props.links?.length })">
         <slot name="bottom" :links="props.links" />
       </div>
     </div>

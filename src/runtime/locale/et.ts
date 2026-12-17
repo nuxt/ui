@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Pole vastavaid andmeid',
       results: 'Tulemused'
     },
-    contentToc: {
-      title: 'Sellel lehel'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Otsi…',
       noMatch: 'Pole vastavaid andmeid'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Sulge'
+    },
+    pageToc: {
+      title: 'Sellel lehel'
     },
     pagination: {
       first: 'Esimene lehekülg',

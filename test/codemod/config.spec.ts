@@ -37,6 +37,31 @@ describe('config', () => {
     expect(reports.map(report => report.section)).toEqual(['mdc-option'])
   })
 
+  it('replaces the `content` option with `prose`', () => {
+    expect(migrate(`export default defineNuxtConfig({
+  ui: {
+    content: true
+  }
+})
+`, 'nuxt.config.ts').code).toContain('    prose: true\n')
+    const kept = migrate(`export default defineNuxtConfig({
+  ui: {
+    prose: false,
+    content: true
+  }
+})
+`, 'nuxt.config.ts').code
+    expect(kept).toContain('prose: false')
+    expect(kept).not.toContain('content')
+    expect(migrate(`export default defineNuxtConfig({
+  ui: {
+    colorMode: false,
+    content: false
+  }
+})
+`, 'nuxt.config.ts').code).not.toContain('content')
+  })
+
   it('removes `theme` once empty, and reports what it can\'t move', () => {
     const { code, reports } = migrate(`export default defineNuxtConfig({
   ui: { theme: { transitions: false, colors }, mdc: false, eslint: false, experimental: { componentDetection: ['Modal'], other: true } }

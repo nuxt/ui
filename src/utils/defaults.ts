@@ -17,6 +17,5 @@ export const defaultOptions = {
   tailwindPrefix: undefined,
   componentDetection: true,
   prose: undefined,
-  content: false,
   eslint: undefined
 }

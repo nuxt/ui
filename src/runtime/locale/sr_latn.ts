@@ -70,9 +70,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nema odgovarajućih podataka',
       results: 'Rezultati'
     },
-    contentToc: {
-      title: 'Na ovoj stranici'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Pretraži…',
       noMatch: 'Nema odgovarajućih podataka'
@@ -139,6 +136,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Zatvori'
+    },
+    pageToc: {
+      title: 'Na ovoj stranici'
     },
     pagination: {
       first: 'Prva stranica',
