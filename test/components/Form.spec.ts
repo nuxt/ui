@@ -835,6 +835,44 @@ describe('Form', () => {
     expect(wrapper.vm.errors).toEqual([])
   })
 
+  it('keeps errors of a remaining radio group field with the same name', async () => {
+    const showFirst = ref(true)
+    const wrapper: any = await renderForm({
+      slotVars: { showFirst },
+      slotTemplate: `
+        <UFormField v-if="showFirst" name="value">
+          <URadioGroup v-model="state.value" :items="['a', 'b']" />
+        </UFormField>
+        <UFormField name="value">
+          <URadioGroup v-model="state.value" :items="['a', 'b']" />
+        </UFormField>
+      `
+    })
+    showFirst.value = false
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.vm.errors.length).toBe(1)
+  })
+
+  it('keeps errors of a remaining form field with the same name', async () => {
+    const showSecond = ref(true)
+    const wrapper: any = await renderForm({
+      slotVars: { showSecond },
+      slotTemplate: `
+        <UFormField name="email">
+          <UInput v-model="state.email" />
+        </UFormField>
+        <UFormField v-if="showSecond" name="email">
+          <UInput v-model="state.email" />
+        </UFormField>
+      `
+    })
+    showSecond.value = false
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'email', message: 'Error on email' }])
+    expect(wrapper.vm.errors.length).toBe(1)
+  })
+
   describe('state type', () => {
     function defineFormProps<S extends z.ZodType<object, object>>(props: FormProps<S>) {
       return props
