@@ -212,7 +212,7 @@ props:
 ---
 ::
 
-### With scroll container :badge{label="4.4+" class="align-text-top"}
+### With scroll container :badge{label="4.4+" class="align-middle"}
 
 Pass an object with a `container` to the `indicator` prop to track the scroll of the container the component sits in. By default, the indicator tracks the scroll of the page.
 

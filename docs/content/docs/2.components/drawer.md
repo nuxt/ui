@@ -85,7 +85,7 @@ slots:
 :placeholder{class="h-48"}
 ::
 
-### Close :badge{label="4.10+" class="align-text-top"}
+### Close :badge{label="4.10+" class="align-middle"}
 
 Use the `close` prop to display a close button in the Drawer. Defaults to `false`.
 
@@ -120,7 +120,7 @@ slots:
 :placeholder{class="h-48"}
 ::
 
-### Close Icon :badge{label="4.10+" class="align-text-top"}
+### Close Icon :badge{label="4.10+" class="align-middle"}
 
 Use the `close-icon` prop to customize the close button [Icon](/docs/components/icon). Defaults to `i-lucide-x`.
 
@@ -176,14 +176,14 @@ slots:
 
 ### Inset
 
-Use the `inset` prop to control whether the Drawer floats away from the edges. Defaults to `true`.
+Use the `inset` prop to inset the Drawer from the edges.
 
 ::component-code
 ---
 prettier: true
 props:
   side: 'end'
-  inset: false
+  inset: true
 slots:
   default: |
 
@@ -241,7 +241,7 @@ name: 'drawer-snap-points-example'
 options:
   - name: 'inset'
     label: 'inset'
-    default: true
+    default: false
     items:
       - true
       - false

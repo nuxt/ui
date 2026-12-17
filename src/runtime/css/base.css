@@ -181,7 +181,7 @@
        element prose sits in, so `text-sm` on a wrapper shrinks it all */
     --ui-prose-flow: --spacing(5);
     --ui-prose-leading: 1.75;
-    --ui-prose-scale-ratio: 1.2;
+    --ui-prose-scale-ratio: 1.125;
 
     /* The control scale of Button, the fields, the menus and the other controls,
        and the box of Checkbox, RadioGroup and the Switch and Slider thumbs. The

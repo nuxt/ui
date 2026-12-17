@@ -192,7 +192,7 @@ slots:
 :placeholder{class="h-full min-h-48"}
 ::
 
-### Inset :badge{label="4.3+" class="align-text-top"}
+### Inset :badge{label="4.3+" class="align-middle"}
 
 Use the `inset` prop to inset the Slideover from the edges.
 
@@ -346,7 +346,7 @@ slots:
 :placeholder{class="h-full"}
 ::
 
-### Unmount :badge{label="4.10+" class="align-text-top"}
+### Unmount :badge{label="4.10+" class="align-middle"}
 
 Use the `unmount-on-hide` prop to prevent the Slideover's content from being unmounted when it is closed. Defaults to `true`.
 

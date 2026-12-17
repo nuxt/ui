@@ -95,7 +95,7 @@ options:
 ---
 ::
 
-### Shadow :badge{label="4.9+" class="align-text-top"}
+### Shadow :badge{label="4.9+" class="align-middle"}
 
 Use the `shadow` prop to display fade shadows on the scrollable edges, indicating that more content is available in the scroll direction. The fade automatically follows the `orientation` and only appears when the content overflows.
 
@@ -157,7 +157,7 @@ class: '!p-0'
 ---
 ::
 
-### With external scroll element :badge{label="4.10+" class="align-text-top"}
+### With external scroll element :badge{label="4.10+" class="align-middle"}
 
 Pass a `getScrollElement` function in the `virtualize` prop to virtualize against an ancestor scroll container instead of the component's own viewport. Set `scrollMargin` to the list's offset from the scroll element's start (for example the height of the content above it).
 

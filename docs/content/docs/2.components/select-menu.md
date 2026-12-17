@@ -570,7 +570,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.check
 :::
 ::
 
-### Clear :badge{label="4.4+" class="align-text-top"}
+### Clear :badge{label="4.4+" class="align-middle"}
 
 Use the `clear` prop to display a clear button when a value is selected.
 
@@ -600,7 +600,7 @@ props:
 ---
 ::
 
-### Clear Icon :badge{label="4.4+" class="align-text-top"}
+### Clear Icon :badge{label="4.4+" class="align-middle"}
 
 Use the `clear-icon` prop to customize the clear button [Icon](/docs/components/icon). Defaults to `i-lucide-x`.
 
@@ -940,7 +940,7 @@ name: 'select-menu-filter-fields-example'
 This example uses `useLazyFetch` with `immediate: false` to only fetch data when the menu opens, avoiding unnecessary API calls on page load.
 ::
 
-### With virtualization :badge{label="4.1+" class="align-text-top"}
+### With virtualization :badge{label="4.1+" class="align-middle"}
 
 Use the `virtualize` prop to enable virtualization for large lists as a boolean or an object with options like `{ estimateSize: 32, overscan: 12 }`.
 
@@ -955,7 +955,7 @@ name: 'select-menu-virtualize-example'
 ---
 ::
 
-### With infinite scroll :badge{label="4.4+" class="align-text-top"}
+### With infinite scroll :badge{label="4.4+" class="align-middle"}
 
 You can use the [`useInfiniteScroll`](https://vueuse.org/core/useInfiniteScroll/) composable to load more data as the user scrolls.
 

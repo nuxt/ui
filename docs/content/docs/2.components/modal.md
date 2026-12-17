@@ -290,7 +290,7 @@ slots:
 :placeholder{class="h-48"}
 ::
 
-### Scrollable :badge{label="4.2+" class="align-text-top"}
+### Scrollable :badge{label="4.2+" class="align-middle"}
 
 Use the `scrollable` prop to make the Modal's content scrollable within the overlay.
 
@@ -356,7 +356,7 @@ slots:
 :placeholder{class="h-full"}
 ::
 
-### Unmount :badge{label="4.10+" class="align-text-top"}
+### Unmount :badge{label="4.10+" class="align-middle"}
 
 Use the `unmount-on-hide` prop to prevent the Modal's content from being unmounted when it is closed. Defaults to `true`.
 

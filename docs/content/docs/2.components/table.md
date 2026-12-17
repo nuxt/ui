@@ -410,7 +410,7 @@ class: '!p-0'
 ---
 ::
 
-### With row pinning :badge{label="4.6+" class="align-text-top"}
+### With row pinning :badge{label="4.6+" class="align-middle"}
 
 You can add a column that renders a [Button](/docs/components/button) component inside the `cell` to toggle the pinning state of a row using the TanStack Table [Row Pinning APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/row-pinning). Pinned rows will stay at the top or bottom of the table regardless of sorting or filtering.
 
@@ -840,7 +840,7 @@ class: '!p-0'
 ---
 ::
 
-### With virtualization :badge{label="4.1+" class="align-text-top"}
+### With virtualization :badge{label="4.1+" class="align-middle"}
 
 Use the `virtualize` prop to enable virtualization for large datasets as a boolean or an object with options like `{ estimateSize: 65, overscan: 12 }`. You can also pass other [TanStack Virtual options](https://tanstack.com/virtual/v3/docs/api/virtualizer#optional-options) to customize the virtualization behavior. The `sticky` prop works in combination with `virtualize` to keep the header or footer visible while scrolling through large datasets.
 
@@ -866,7 +866,7 @@ A height constraint is required on the table for virtualization to work properly
 Rows are measured as they render, so `estimateSize` only needs to be a close guess. Rows can have variable heights, and you can pass a custom `measureElement` to control how each one is measured (the height of its expanded row is added to it).
 ::
 
-### With external scroll element :badge{label="4.10+" class="align-text-top"}
+### With external scroll element :badge{label="4.10+" class="align-middle"}
 
 Pass a `getScrollElement` function in the `virtualize` prop to virtualize against an ancestor scroll container instead of the table's own root. Set `scrollMargin` to the table's offset from the scroll element's start (for example the height of the content above it), so a header and the table body share a single scrollbar.
 

@@ -292,7 +292,7 @@ By default, the toast timeout pauses while the viewport is hovered or focused, o
 </template>
 ```
 
-### Change global max :badge{label="4.1+" class="align-text-top"}
+### Change global max :badge{label="4.1+" class="align-middle"}
 
 Change the `toaster.max` prop on the [App](/docs/components/app#props) component to change the max number of toasts displayed at once.
 
@@ -350,7 +350,7 @@ name: 'toast-example'
 ::
 
 
-### Deduplicated toasts :badge{label="4.5+" class="align-text-top"}
+### Deduplicated toasts :badge{label="4.5+" class="align-middle"}
 
 When calling `toast.add` with an `id` that already exists, the existing toast will pulse instead of creating a duplicate.
 
@@ -372,7 +372,7 @@ name: 'toast-callback-example'
 ---
 ::
 
-### With promise :badge{label="4.13+" class="align-text-top"}
+### With promise :badge{label="4.13+" class="align-middle"}
 
 Use `toast.promise` to display a loading toast that updates when the promise resolves or rejects.
 

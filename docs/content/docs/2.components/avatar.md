@@ -111,7 +111,7 @@ props:
 The `alt` prop is passed to the `img` element as the `alt` attribute.
 ::
 
-### Color :badge{label="4.8+" class="align-text-top"}
+### Color :badge{label="4.8+" class="align-middle"}
 
 Use the `color` prop to change the color of the Avatar.
 
