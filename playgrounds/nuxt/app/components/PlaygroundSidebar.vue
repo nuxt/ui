@@ -1,12 +1,21 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
+import { useRoute } from '#imports'
 
 defineProps<{
   items: NavigationMenuItem[]
   components: NavigationMenuItem[]
 }>()
 
+const route = useRoute()
 const { open, searchOpen } = usePlaygroundSidebar()
+
+// Below the sidebar's `lg` breakpoint `open` is the menu, close it on navigation
+watch(() => route.fullPath, () => {
+  if (!window.matchMedia('(min-width: 64rem)').matches) {
+    open.value = false
+  }
+})
 </script>
 
 <template>
@@ -15,7 +24,7 @@ const { open, searchOpen } = usePlaygroundSidebar()
     collapsible="icon"
     :ui="{ container: 'bg-soft/25' }"
   >
-    <template #header="{ state }">
+    <template #header="{ state, close }">
       <ULink to="/" raw class="text-strong inline-flex" aria-label="Home">
         <Logo class="h-5 w-auto" :collapsed="state === 'collapsed'" />
       </ULink>
@@ -24,6 +33,15 @@ const { open, searchOpen } = usePlaygroundSidebar()
         <ThemeDropdown />
 
         <UColorModeButton />
+
+        <UButton
+          icon="i-lucide-x"
+          color="neutral"
+          variant="ghost"
+          aria-label="Close menu"
+          class="lg:hidden"
+          @click="close"
+        />
       </div>
     </template>
 
