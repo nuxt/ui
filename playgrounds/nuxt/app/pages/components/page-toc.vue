@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 import theme from '#build/ui/page-toc'
 
@@ -124,7 +125,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   </Navbar>
 
   <div class="w-full flex flex-col lg:grid lg:grid-cols-10 lg:gap-10">
-    <Markdown :value="value" class="lg:col-span-8 max-w-xl mx-auto text-muted" />
+    <Markdown :value="value" :components="proseComponents" class="lg:col-span-8 max-w-xl mx-auto text-muted" />
 
     <UPageToc
       :links="links"

@@ -29,48 +29,25 @@ describe('config', () => {
   css: ['~/assets/css/main.css'],
   ui: {
     tailwindPrefix: 'tw',
-    componentDetection: true,
-    prose: true
+    componentDetection: true
   }
 })
 `)
-    expect(reports.map(report => report.section)).toEqual(['mdc-option'])
+    expect(reports.map(report => report.section)).toEqual(['mdc-and-prose-options'])
   })
 
-  it('replaces the `content` option with `prose`', () => {
-    expect(migrate(`export default defineNuxtConfig({
-  ui: {
-    content: true
-  }
-})
-`, 'nuxt.config.ts').code).toContain('    prose: true\n')
-    const kept = migrate(`export default defineNuxtConfig({
-  ui: {
-    prose: false,
-    content: true
-  }
-})
-`, 'nuxt.config.ts').code
-    expect(kept).toContain('prose: false')
-    expect(kept).not.toContain('content')
-    expect(migrate(`export default defineNuxtConfig({
+  it('removes the `content` option', () => {
+    for (const value of ['true', 'false']) {
+      const { code } = migrate(`export default defineNuxtConfig({
   ui: {
     colorMode: false,
-    content: false
-  }
-})
-`, 'nuxt.config.ts').code).not.toContain('content')
-
-    const mdc = migrate(`export default defineNuxtConfig({
-  ui: {
-    mdc: false,
-    content: true
+    content: ${value}
   }
 })
 `, 'nuxt.config.ts')
-    expect(mdc.code.match(/prose/g)).toHaveLength(1)
-    expect(mdc.code).not.toContain('content')
-    expect(mdc.reports.map(report => report.section)).toContain('content-option')
+      expect(code).toContain('colorMode: false')
+      expect(code).not.toContain('content')
+    }
   })
 
   it('removes `theme` once empty, and reports what it can\'t move', () => {
@@ -79,7 +56,7 @@ describe('config', () => {
 })
 `, 'nuxt.config.ts')
     expect(code).toBe(`export default defineNuxtConfig({
-  ui: { theme: { colors }, prose: false, eslint: false, componentDetection: ['Modal'], experimental: { other: true } }
+  ui: { theme: { colors }, eslint: false, componentDetection: ['Modal'], experimental: { other: true } }
 })
 `)
     expect(reports.map(report => report.section)).toEqual(['themeprefix-option', 'themetransitions-option', 'themecolors-option', 'experimentalcomponentdetection-option'])

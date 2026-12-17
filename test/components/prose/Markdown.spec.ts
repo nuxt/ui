@@ -4,18 +4,12 @@ import { kebabCase } from 'scule'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { parseMarkdown as parseComark } from '@comark/vue/parse'
 import { MarkdownDocument } from '@comark/vue'
-import { parseMarkdown as parseMDC } from '@nuxtjs/mdc/runtime'
-import MDCRenderer from '@nuxtjs/mdc/runtime/components/MDCRenderer.vue'
 import * as proseComponents from '../../../src/runtime/components/prose'
 
-// `ProseTabs` answers to `::tabs` in both renderers, like the module registers it
+// `ProseTabs` answers to `::tabs`, like the renderers resolve it
 const components: Record<string, any> = Object.fromEntries(Object.entries(proseComponents).flatMap(([name, component]) => [[name, component], [kebabCase(name.replace(/^Prose/, ''))!, component]]))
 
 const renderers = {
-  async MDC(markdown: string) {
-    const { body, data } = await parseMDC(markdown)
-    return mountSuspended(defineComponent({ render: () => h(MDCRenderer, { body, data, components }) }))
-  },
   async Comark(markdown: string) {
     const value = await parseComark(markdown)
     return mountSuspended(defineComponent({ render: () => h(MarkdownDocument, { value, components }) }))
@@ -39,7 +33,7 @@ const documents = (payload: string) => ({
   'CodeTree `items`': `::code-tree{default-value="b.ts" :items='[{"label":"a.ts","component":${payload}}]'}\n\`\`\`ts [b.ts]\nc\n\`\`\`\n::`,
   'Field `as`': `::field{name="b" :as='${payload}'}\nc\n::`,
   'FieldGroup `as`': `::field-group{:as='${payload}'}\n:::field{name="b"}\nc\n:::\n::`,
-  'Badge `avatar`': `:badge[b]{:avatar='{"src":"a.png","as":${payload}}'}`,
+  'Badge `avatar`': `:badge[b]{:avatar='{"text":"a","as":${payload}}'}`,
   'Callout `items`': `::callout{:items='[{"component":${payload}}]'}\nb\n::`
 })
 
@@ -82,7 +76,10 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
   })
 })
 
-describe.each(Object.entries(proseComponents))('%s', (_, component: any) => {
+// `ProseBadge`, `ProseIcon` and `ProseKbd` are the components themselves, which take object props
+const wrappers = Object.entries(proseComponents).filter(([name]) => !['ProseBadge', 'ProseIcon', 'ProseKbd'].includes(name))
+
+describe.each(wrappers)('%s', (_, component: any) => {
   it('drops object and array attributes', async () => {
     const wrapper = await mountSuspended(component, {
       props: { src: '/b.svg', alt: 'b', name: 'b', label: 'b', filename: 'b.ts' },

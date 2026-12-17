@@ -6,12 +6,12 @@ navigation.title: Icon
 links:
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/prose/Icon.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Icon.vue
 ---
 
 ## Usage
 
-Use the `icon` component to display an [Icon](/docs/components/icon) in your content.
+Use the `icon` component to display an [Icon](/docs/components/icon) in your content. It renders the `Icon` component, so every [Icon prop](/docs/components/icon#api) works.
 
 ::code-preview
 :icon{name="i-simple-icons-nuxtdotjs"}
@@ -23,17 +23,3 @@ Use the `icon` component to display an [Icon](/docs/components/icon) in your con
 ```
 
 ::
-
-## API
-
-### Props
-
-:component-props{prose}
-
-## Theme
-
-:component-theme{prose}
-
-## Changelog
-
-:component-changelog{prefix="prose"}

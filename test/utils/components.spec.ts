@@ -225,8 +225,18 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
 
     const withProse = await detectUsedComponents([dir], 'U', componentDir, undefined, { prose: true })
     expect(withProse).toContain('Tabs')
-    expect([...withProse!].some(component => component.startsWith('Prose'))).toBe(false)
+    expect(withProse).toContain('ProseCallout')
     expect(await detectUsedComponents([dir], 'U', componentDir)).not.toContain('Tabs')
+  })
+
+  it.each([
+    ['the prose barrel', '<Markdown :components="proseComponents" /><script setup>import * as proseComponents from \'@nuxt/ui/components/prose\'</script>'],
+    ['a prose component', '<ProseCallout>Heads up</ProseCallout>']
+  ])('turns prose on from %s', async (_, code) => {
+    const detected = await detectUsedComponents([fixtureUsing(code)], 'U', componentDir)
+
+    expect(detected).toContain('ProseCallout')
+    expect(detected).toContain('Tabs')
   })
 
   it('detects the MDC syntax of Markdown content', async () => {

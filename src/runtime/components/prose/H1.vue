@@ -38,7 +38,7 @@ defineSlots<ProseH1Slots>()
 const props = useComponentProps('prose.h1', _props, theme)
 
 const overrides = useComponentOverrides((ui: ProseH1['AppConfig']['ui']) => ui.prose?.h1)
-// NOTE: the `mdc.headings.anchorLinks` fallback is deprecated, remove in v5 in favor of the `anchor` prop.
+// `@nuxt/content` sets `mdc.headings.anchorLinks` from its `renderer.anchorLinks`
 const { headings } = useRuntimeConfig().public?.mdc || {}
 
 // eslint-disable-next-line vue/no-dupe-keys

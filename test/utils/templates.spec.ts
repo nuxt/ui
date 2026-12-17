@@ -23,16 +23,16 @@ function inlineClasses(css: string) {
 
 describe('theme templates', () => {
   it('re-exports the package themes from `#build/ui`', async () => {
-    const contents = themeContents({ prose: true })
+    const contents = themeContents({})
 
     expect(await contents('ui/button.ts')).toBe(`export { default } from "${themeDir}/button"\n`)
     expect(await contents('ui/prose/p.ts')).toBe(`export { default } from "${themeDir}/prose/p"\n`)
   })
 
-  it('leaves the prose and content themes out when they are off', async () => {
+  it('keeps the prose themes and leaves the content ones out when nothing is detected', async () => {
     const css = await themeContents({})('ui.css')
 
-    expect(css).toContain(`@source not "${themeDir}/prose";`)
+    expect(css).not.toContain(`@source not "${themeDir}/prose";`)
     expect(css).not.toContain('@source inline(')
   })
 
@@ -47,14 +47,11 @@ describe('theme templates', () => {
     expect(classes).not.toContain('animate-pulse')
   })
 
-  it('skips prose themes with `prose: false`', () => {
-    const hasProse = (overrides: Record<string, any>) => {
-      const options = { ...defaultOptions, ...overrides }
-      return getTemplates(options as any, getDefaultConfig(options.tailwindPrefix), undefined, resolve).some(template => template.filename === 'ui/prose/index.ts')
-    }
+  it('lists the prose classes once a prose component is detected', async () => {
+    const classes = async (detectedComponents: string[]) => inlineClasses(await themeContents({ componentDetection: true }, { detectedComponents: new Set(detectedComponents) })('ui.css'))
 
-    expect(hasProse({ prose: true })).toBe(true)
-    expect(hasProse({ prose: false })).toBe(false)
+    expect(await classes(['Select'])).not.toContain('my-(--ui-prose-flow)')
+    expect(await classes(['Select', 'ProseA'])).toContain('my-(--ui-prose-flow)')
   })
 
   // The inline list is computed once from the imported themes, so an edit to a
