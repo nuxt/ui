@@ -73,7 +73,7 @@ slots:
 :u-avatar{src="https://github.com/atinux.png" alt="Sébastien Chopin" loading="lazy"}
 ::
 
-### Color :badge{label="4.8+" class="align-text-top"}
+### Color :badge{label="4.8+" class="align-middle"}
 
 Use the `color` prop to change the color of all the avatars.
 
