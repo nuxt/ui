@@ -720,6 +720,8 @@ variants.tv({ extend: base })
 const nuxtApp = useNuxtApp()
 nuxtApp.hooks.hook('dashboard:sidebar:collapse', value => console.log(value))
 const Search = resolveComponent('UDashboardSearch')
+const page = 'DashboardSearch'
+import DashboardPanel from '~/components/DashboardPanel.vue'
 </script>
 
 <template>
@@ -728,16 +730,36 @@ const Search = resolveComponent('UDashboardSearch')
     <LazyUDashboardPanel />
   </UDashboardGroup>
   <USidebar />
+  <UTheme :ui="{ dashboardNavbar: { root: 'h-12' } }" :props="{ dashboardSidebar: { collapsible: true } }" />
+  <div class="[&_[data-slot=dashboard-panel]]:p-0" />
 </template>
+
+<style>
+[data-slot="dashboard-sidebar"] { width: 20rem; }
+</style>
 `)
     expect(code).toContain('<UDashboardGroup>')
     expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [3, 'The'],
       [4, '`UDashboardSearch`'],
-      [8, 'UDashboardGroup'],
-      [9, 'UDashboardSidebar'],
-      [10, 'UDashboardPanel']
+      [10, 'UDashboardGroup'],
+      [11, 'UDashboardSidebar'],
+      [12, 'UDashboardPanel'],
+      [15, '`dashboardNavbar`'],
+      [15, '`dashboardSidebar`'],
+      [16, '`data-slot="dashboard-panel"`'],
+      [20, '`data-slot="dashboard-sidebar"`']
     ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    dashboardSidebarCollapse: { collapse: 'Fold' },
+    sidebar: { close: 'Close' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'dashboard-components']])
 
     const config = run(`export default defineAppConfig({
   ui: {

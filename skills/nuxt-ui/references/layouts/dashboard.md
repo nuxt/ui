@@ -134,7 +134,12 @@ const groups = [{ id: 'links', label: 'Go to', items }]
 
     <UModal v-model:open="isSearchOpen" title="Search">
       <template #content>
-        <UCommandPalette :groups="groups" close @update:open="isSearchOpen = $event" />
+        <UCommandPalette
+          :groups="groups"
+          close
+          @update:model-value="isSearchOpen = false"
+          @update:open="isSearchOpen = $event"
+        />
       </template>
     </UModal>
   </div>
@@ -163,7 +168,7 @@ const { isSidebarOpen } = useDashboard()
         @click="isSidebarOpen = !isSidebarOpen"
       />
 
-      <h1 v-if="title" class="font-semibold text-highlighted truncate">
+      <h1 v-if="title" class="font-semibold text-strong truncate">
         {{ title }}
       </h1>
     </div>
@@ -215,7 +220,7 @@ definePageMeta({ layout: 'dashboard' })
 | `side` | `'start'` | `'start'` or `'end'` |
 | `breakpoint` | `'lg'` | Below it, the sidebar renders as a menu |
 
-Every slot receives `{ state, open, close }`: `state` is `'expanded'` or `'collapsed'`, `close()` closes the mobile menu. A custom `#header` replaces the default close button of the menu, so add your own with `close`. The width is set by `--sidebar-width` and `--sidebar-width-icon`.
+The `header`, `default` and `footer` slots receive `{ state, open, close }`: `state` is `'expanded'` or `'collapsed'`, `close()` closes the mobile menu. A custom `#header` replaces the default close button of the menu, so add your own with `close`. The width is set by `--sidebar-width` and `--sidebar-width-icon`.
 
 ### UNavigationMenu in sidebar
 
