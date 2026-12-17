@@ -528,20 +528,20 @@ const chartDefinition = computed(() => (props.definition ?? generatedDefinition.
     >
       <template #content>
         <slot v-if="primaryPoint" name="tooltip" v-bind="tooltipContent" :points="tooltipPoints" :primary-point="primaryPoint">
-          <p v-if="tooltipContent.title" data-slot="chart-tooltipTitle" :class="ui.tooltipTitle({ class: props.ui?.tooltipTitle })">
+          <p v-if="tooltipContent.title" data-slot="chart-tooltip-title" :class="ui.tooltipTitle({ class: props.ui?.tooltipTitle })">
             {{ tooltipContent.title }}
           </p>
 
           <div
             v-for="(row, rowIndex) in tooltipContent.rows"
             :key="rowIndex"
-            data-slot="chart-tooltipRow"
+            data-slot="chart-tooltip-row"
             :data-active="row.active === true"
             :class="ui.tooltipRow({ class: props.ui?.tooltipRow })"
           >
-            <span data-slot="chart-tooltipIndicator" :class="ui.tooltipIndicator({ class: props.ui?.tooltipIndicator })" :style="{ backgroundColor: row.color }" />
-            <span data-slot="chart-tooltipLabel" :class="ui.tooltipLabel({ class: props.ui?.tooltipLabel })">{{ row.label }}</span>
-            <span data-slot="chart-tooltipValue" :class="ui.tooltipValue({ class: props.ui?.tooltipValue })">{{ row.value }}</span>
+            <span data-slot="chart-tooltip-indicator" :class="ui.tooltipIndicator({ class: props.ui?.tooltipIndicator })" :style="{ backgroundColor: row.color }" />
+            <span data-slot="chart-tooltip-label" :class="ui.tooltipLabel({ class: props.ui?.tooltipLabel })">{{ row.label }}</span>
+            <span data-slot="chart-tooltip-value" :class="ui.tooltipValue({ class: props.ui?.tooltipValue })">{{ row.value }}</span>
           </div>
         </slot>
       </template>

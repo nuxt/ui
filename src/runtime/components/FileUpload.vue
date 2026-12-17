@@ -337,19 +337,19 @@ defineExpose({
                   :size="size"
                   v-bind="getFileAvatar(file)"
                   :src="getFilePreview(file)"
-                  data-slot="file-upload-fileLeadingAvatar"
+                  data-slot="file-upload-file-leading-avatar"
                   :class="ui.fileLeadingAvatar({ class: props.ui?.fileLeadingAvatar })"
                 />
               </slot>
 
-              <div data-slot="file-upload-fileWrapper" :class="ui.fileWrapper({ class: props.ui?.fileWrapper })">
-                <span data-slot="file-upload-fileName" :class="ui.fileName({ class: props.ui?.fileName })">
+              <div data-slot="file-upload-file-wrapper" :class="ui.fileWrapper({ class: props.ui?.fileWrapper })">
+                <span data-slot="file-upload-file-name" :class="ui.fileName({ class: props.ui?.fileName })">
                   <slot name="file-name" :file="file" :index="index">
                     {{ file.name }}
                   </slot>
                 </span>
 
-                <span data-slot="file-upload-fileSize" :class="ui.fileSize({ class: props.ui?.fileSize })">
+                <span data-slot="file-upload-file-size" :class="ui.fileSize({ class: props.ui?.fileSize })">
                   <slot name="file-size" :file="file" :index="index">
                     {{ formatFileSize(file.size) }}
                   </slot>
@@ -372,7 +372,7 @@ defineExpose({
                   }"
                   :aria-label="t('fileUpload.removeFile', { filename: file.name })"
                   :trailing-icon="props.fileDeleteIcon || appConfig.ui.icons.close"
-                  data-slot="file-upload-fileTrailingButton"
+                  data-slot="file-upload-file-trailing-button"
                   :class="ui.fileTrailingButton({ class: props.ui?.fileTrailingButton })"
                   @click.stop.prevent="removeFile(index)"
                 />

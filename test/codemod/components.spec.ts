@@ -352,6 +352,11 @@ document.querySelector('[data-slot="card"]')
 `)
     expect(sections(reports)).toEqual(['theme-context', 'usescrollshadow-composable', 'data-slot-attributes'])
   })
+
+  it('suggests a kebab case `data-slot` for a camelCase slot', () => {
+    const { reports } = run(`document.querySelector('[data-slot="leadingIcon"]')\n`, 'a.ts')
+    expect(reports.map(report => report.message)).toEqual(['`data-slot="leadingIcon"` is now `<component>-leading-icon`, or the component name on its outermost element'])
+  })
 })
 
 describe('edge cases', () => {

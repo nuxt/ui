@@ -427,7 +427,7 @@ defineExpose({
               variant="outline"
               :aria-label="t('chatMessages.autoScroll')"
               v-bind="(typeof props.autoScroll === 'object' ? props.autoScroll : {})"
-              data-slot="chat-messages-autoScroll"
+              data-slot="chat-messages-auto-scroll"
               :class="ui.autoScroll({ class: props.ui?.autoScroll })"
               @click="onAutoScrollClick"
             />

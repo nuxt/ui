@@ -130,7 +130,7 @@ describe('SelectMenu', () => {
     })
 
     expect(wrapper.find('[data-slot="select-menu-trailing"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="select-menu-trailingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="select-menu-trailing-icon"]').exists()).toBe(false)
   })
 
   describe('unmountOnHide false', () => {
@@ -216,7 +216,7 @@ describe('SelectMenu', () => {
 
       for (let i = 0; i < 2; i++) {
         await wrapper.setProps({ open: true })
-        await vi.waitFor(() => expect(wrapper.find('[data-slot="select-menu-focusScope"]').element.contains(document.activeElement)).toBe(true))
+        await vi.waitFor(() => expect(wrapper.find('[data-slot="select-menu-focus-scope"]').element.contains(document.activeElement)).toBe(true))
 
         await wrapper.setProps({ open: false })
         await flushPromises()
@@ -420,7 +420,7 @@ describe('SelectMenu', () => {
 
     test('resets the search term when clearing', async () => {
       const wrapper = mount(SelectMenu, { props: { items: ['Option 1', 'Option 2'], modelValue: 'Option 1', clear: true, searchTerm: 'Option', resetSearchTermOnBlur: false } })
-      await wrapper.find('[data-slot="select-menu-trailingClear"]').trigger('click')
+      await wrapper.find('[data-slot="select-menu-trailing-clear"]').trigger('click')
 
       expect(wrapper.emitted('update:searchTerm')).toEqual([['']])
     })
@@ -462,13 +462,13 @@ describe('SelectMenu', () => {
     it('does not render the clear button when disabled', () => {
       const wrapper = mount(SelectMenu, { props: { items, modelValue: items[0]!, clear: true, disabled: true } })
 
-      expect(wrapper.find('[data-slot="select-menu-trailingClear"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="select-menu-trailing-clear"]').exists()).toBe(false)
     })
 
     it('renders the clear button when not disabled', () => {
       const wrapper = mount(SelectMenu, { props: { items, modelValue: items[0]!, clear: true } })
 
-      expect(wrapper.find('[data-slot="select-menu-trailingClear"]').exists()).toBe(true)
+      expect(wrapper.find('[data-slot="select-menu-trailing-clear"]').exists()).toBe(true)
     })
   })
 
@@ -520,7 +520,7 @@ describe('SelectMenu', () => {
 
       const input = wrapper.find('[data-slot="select-menu-filter"] input')
       expect(document.activeElement).not.toBe(input.element)
-      expect(wrapper.find('[data-slot="select-menu-focusScope"]').element.contains(document.activeElement)).toBe(true)
+      expect(wrapper.find('[data-slot="select-menu-focus-scope"]').element.contains(document.activeElement)).toBe(true)
 
       wrapper.unmount()
     })
@@ -531,7 +531,7 @@ describe('SelectMenu', () => {
       await flushPromises()
       await new Promise(resolve => setTimeout(resolve))
 
-      const focusScope = wrapper.find('[data-slot="select-menu-focusScope"]')
+      const focusScope = wrapper.find('[data-slot="select-menu-focus-scope"]')
       const options = wrapper.findAll('[role="option"]')
       expect(options[0]!.attributes('data-highlighted')).toBeDefined()
 

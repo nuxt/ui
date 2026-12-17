@@ -179,13 +179,13 @@ const chevronIconName = computed(() => props.chevronIcon || appConfig.ui.icons?.
           <UIcon
             v-if="resolvedIcon"
             :name="resolvedIcon"
-            data-slot="chat-tool-leadingIcon"
+            data-slot="chat-tool-leading-icon"
             :class="ui.leadingIcon({ class: props.ui?.leadingIcon, alone: !(hasContent() && props.chevron === 'leading') })"
           />
           <UIcon
             v-if="hasContent() && props.chevron === 'leading'"
             :name="chevronIconName"
-            data-slot="chat-tool-chevronIcon"
+            data-slot="chat-tool-chevron-icon"
             :class="ui.chevronIcon({ class: props.ui?.chevronIcon, alone: !resolvedIcon })"
           />
         </span>
@@ -199,7 +199,7 @@ const chevronIconName = computed(() => props.chevronIcon || appConfig.ui.icons?.
         <UIcon
           v-if="hasContent() && props.chevron === 'trailing'"
           :name="chevronIconName"
-          data-slot="chat-tool-trailingIcon"
+          data-slot="chat-tool-trailing-icon"
           :class="ui.trailingIcon({ class: props.ui?.trailingIcon })"
         />
       </button>

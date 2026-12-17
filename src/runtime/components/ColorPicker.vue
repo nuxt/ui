@@ -277,10 +277,10 @@ const trackThumbStyle = computed(() => ({
         :class="ui.selector({ class: props.ui?.selector })"
         :style="selectorStyle"
       >
-        <div data-slot="color-picker-selectorBackground" :class="ui.selectorBackground({ class: props.ui?.selectorBackground })" data-color-picker-background>
+        <div data-slot="color-picker-selector-background" :class="ui.selectorBackground({ class: props.ui?.selectorBackground })" data-color-picker-background>
           <div
             ref="selectorThumbRef"
-            data-slot="color-picker-selectorThumb"
+            data-slot="color-picker-selector-thumb"
             :class="ui.selectorThumb({ class: props.ui?.selectorThumb })"
             :style="selectorThumbStyle"
             :data-disabled="disabled ? true : undefined"
@@ -295,7 +295,7 @@ const trackThumbStyle = computed(() => ({
       >
         <div
           ref="trackThumbRef"
-          data-slot="color-picker-trackThumb"
+          data-slot="color-picker-track-thumb"
           :class="ui.trackThumb({ class: props.ui?.trackThumb })"
           :style="trackThumbStyle"
           :data-disabled="disabled ? true : undefined"

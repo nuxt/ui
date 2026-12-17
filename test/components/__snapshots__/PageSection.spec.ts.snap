@@ -106,7 +106,7 @@ exports[`PageSection > renders with features and description correctly 1`] = `
       <div data-slot="page-section-body" class="mt-16">
         <ul data-slot="page-section-features" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <li data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leadingIcon"></span></div>
+            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leading-icon"></span></div>
             <div data-slot="page-feature-wrapper" class="">
               <!--v-if-->
               <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
@@ -135,7 +135,7 @@ exports[`PageSection > renders with features and title correctly 1`] = `
       <div data-slot="page-section-body" class="mt-16">
         <ul data-slot="page-section-features" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <li data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leadingIcon"></span></div>
+            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leading-icon"></span></div>
             <div data-slot="page-feature-wrapper" class="">
               <!--v-if-->
               <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
@@ -159,7 +159,7 @@ exports[`PageSection > renders with features correctly 1`] = `
       <div data-slot="page-section-body" class="mt-8">
         <ul data-slot="page-section-features" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <li data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leadingIcon"></span></div>
+            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leading-icon"></span></div>
             <div data-slot="page-feature-wrapper" class="">
               <!--v-if-->
               <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
@@ -257,7 +257,7 @@ exports[`PageSection > renders with icon correctly 1`] = `
   <div data-slot="page-section-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex flex-col lg:grid py-16 sm:py-24 lg:py-32 gap-8 sm:gap-16">
     <div data-slot="page-section-wrapper" class="">
       <div data-slot="page-section-header" class="">
-        <div data-slot="page-section-leading" class="flex items-center mb-6 justify-center"><span class="iconify i-lucide:house size-10 shrink-0 text-primary" aria-hidden="true" data-slot="page-section-leadingIcon"></span></div>
+        <div data-slot="page-section-leading" class="flex items-center mb-6 justify-center"><span class="iconify i-lucide:house size-10 shrink-0 text-primary" aria-hidden="true" data-slot="page-section-leading-icon"></span></div>
         <!--v-if-->
         <!--v-if-->
         <!--v-if-->
@@ -296,7 +296,7 @@ exports[`PageSection > renders with links and features correctly 1`] = `
       <div data-slot="page-section-body" class="mt-8">
         <ul data-slot="page-section-features" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <li data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leadingIcon"></span></div>
+            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leading-icon"></span></div>
             <div data-slot="page-feature-wrapper" class="">
               <!--v-if-->
               <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
@@ -367,7 +367,7 @@ exports[`PageSection > renders with orientation horizontal features correctly 1`
       <div data-slot="page-section-body" class="mt-8">
         <ul data-slot="page-section-features" class="grid gap-4">
           <li data-orientation="horizontal" data-slot="page-feature" class="relative rounded-sm flex items-start gap-2.5">
-            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leadingIcon"></span></div>
+            <div data-slot="page-feature-leading" class="inline-flex items-center justify-center p-0.5"><span class="iconify i-lucide:check size-5 shrink-0 text-primary" aria-hidden="true" data-slot="page-feature-leading-icon"></span></div>
             <div data-slot="page-feature-wrapper" class="">
               <!--v-if-->
               <div data-slot="page-feature-title" class="text-base text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong">Title</div>
