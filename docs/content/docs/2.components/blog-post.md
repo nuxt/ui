@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The BlogPost component provides a flexible way to display an `<article>` element with customizable content including title, description, image, etc.
+The BlogPost component provides a flexible way to display an `<article>` element with content like a title, a description and an image.
 
 ::code-preview
 
@@ -152,7 +152,7 @@ Use the `image` prop to display an image in the BlogPost.
 ::framework-only
 #nuxt
 :::note
-If [`@nuxt/image`](/docs/getting-started/integrations/image) is installed, the `<NuxtImg>` component will be used instead of the native `img` tag.
+If [`@nuxt/image`](/docs/getting-started/integrations/image) is installed, the `<NuxtImg>` component is used instead of the native `img` tag.
 :::
 ::
 
@@ -185,7 +185,7 @@ Use the `authors` prop to display a list of [User](/docs/components/user) in the
 - `size?: UserProps['size']`{lang="ts-type"}
 - `orientation?: UserProps['orientation']`{lang="ts-type"}
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
 ---
@@ -262,7 +262,7 @@ props:
 
 ### Link
 
-You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component such as `to`, `target`, `rel`, etc.
+You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
 ::component-code
 ---

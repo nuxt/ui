@@ -327,7 +327,7 @@ props:
 
 Use the `slot` property to customize a specific item.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-body`{lang="ts-type"}

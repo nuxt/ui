@@ -174,7 +174,7 @@ The `#leading`, `#default` and `#trailing` slots receive the selected item as `i
 
 ### Multiple
 
-Use the `multiple` prop to allow multiple selections, the selected items will be separated by a comma in the trigger.
+Use the `multiple` prop to allow multiple selections, the selected items are separated by a comma in the trigger.
 
 ::component-code
 ---
@@ -644,7 +644,7 @@ props:
 
 ### With items type
 
-You can use the `type` property with `separator` to display a separator between items or `label` to display a label.
+Use the `type` property with `separator` to display a separator between items or `label` to display a label.
 
 ::component-code
 ---
@@ -682,7 +682,7 @@ props:
 
 ### With icon in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
+Use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
 
 ::component-example
 ---
@@ -701,7 +701,7 @@ You can also use the `#leading` slot and its `item` prop to display the selected
 
 ### With avatar in items
 
-You can use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
+Use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
 
 ::component-example
 ---
@@ -720,7 +720,7 @@ You can also use the `#leading` slot and its `item` prop to display the selected
 
 ### With chip in items
 
-You can use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
+Use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
 
 ::component-example
 ---
@@ -829,7 +829,7 @@ This component also supports all native `<button>` HTML attributes.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

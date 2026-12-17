@@ -29,7 +29,7 @@ const locale = extendLocale(en, {
 ```
 
 This is useful when you want to:
-- Create a regional variant of a language (e.g. `en-AU` from `en`)
+- Create a regional variant of a language (like `en-AU` from `en`)
 - Override specific translations without redefining the entire locale
 - Customize component labels for your application
 
@@ -71,7 +71,7 @@ Extends an existing locale with the provided options, deeply merging the message
         ::
 
         ::field{name="code" type="string"}
-        Override the ISO code of the locale (e.g. `'en-GB'`, `'fr-CA'`).
+        Override the ISO code of the locale (like `'en-GB'`, `'fr-CA'`).
         ::
 
         ::field{name="dir" type="'ltr' | 'rtl'"}

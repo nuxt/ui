@@ -173,7 +173,7 @@ The `#leading`, `#default` and `#trailing` slots receive the selected item as `i
 
 ### Multiple
 
-Use the `multiple` prop to allow multiple selections, the selected items will be displayed as tags.
+Use the `multiple` prop to allow multiple selections, the selected items are displayed as tags.
 
 ::component-code
 ---
@@ -736,7 +736,7 @@ props:
 
 ### With items type
 
-You can use the `type` property with `separator` to display a separator between items or `label` to display a label.
+Use the `type` property with `separator` to display a separator between items or `label` to display a label.
 
 ::component-code
 ---
@@ -775,7 +775,7 @@ When using `label` items as group headings, pass an array of arrays so a label g
 
 ### With icon in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
+Use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
 
 ::component-example
 ---
@@ -790,7 +790,7 @@ You can also use the `#leading` slot to display the selected icon.
 
 ### With avatar in items
 
-You can use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
+Use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
 
 ::component-example
 ---
@@ -805,7 +805,7 @@ You can also use the `#leading` slot to display the selected avatar.
 
 ### With chip in items
 
-You can use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
+Use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
 
 ::component-example
 ---
@@ -854,7 +854,7 @@ name: 'input-menu-search-term-example'
 
 ### With floating label :badge{label="4.12+" class="align-text-top"}
 
-You can use the `#default` slot to add a floating label to the InputMenu.
+Use the `#default` slot to add a floating label to the InputMenu.
 
 ::component-example
 ---
@@ -878,7 +878,7 @@ The create option shows when no match is found by default. Set it to `always` to
 ::
 
 ::tip{to="#emits"}
-Use the `@create` event to handle the creation of the item. You will receive the event and the item as arguments.
+Use the `@create` event to handle the creation of the item. It receives the event and the item as arguments.
 ::
 
 ### With fetched items
@@ -1023,7 +1023,7 @@ This component also supports all native `<input>` HTML attributes.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

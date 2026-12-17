@@ -27,7 +27,7 @@ props:
 ::
 
 ::note
-You can pass any property from the HTML `<img>` element such as `alt`, `loading`, etc.
+You can pass any property from the HTML `<img>` element, like `alt` or `loading`.
 ::
 
 ::framework-only

@@ -48,7 +48,7 @@ name: 'theme-props-example'
 ::
 
 ::tip
-Explicit props on a component (e.g. `<UButton color="primary" />`) always win over `<UTheme :props>`. Theme defaults only apply when the prop wasn't passed explicitly.
+Explicit props on a component (like `<UButton color="primary" />`) always win over `<UTheme :props>`. Theme defaults only apply when the prop wasn't passed explicitly.
 ::
 
 ### Default variants
@@ -193,7 +193,7 @@ name: 'theme-form-example'
 
 ### Prose components
 
-Use the `prose` namespace to theme typography components. Keys are nested under `prose` (e.g. `prose.p`, `prose.code`).
+Use the `prose` namespace to theme typography components. Keys are nested under `prose` (like `prose.p`, `prose.code`).
 
 ::component-example
 ---

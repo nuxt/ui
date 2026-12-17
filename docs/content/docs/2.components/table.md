@@ -373,7 +373,7 @@ class: '!p-0'
 ::
 
 ::tip
-You can use the `expanded` prop to control the expandable state of the rows (can be bound with `v-model`).
+Use the `expanded` prop to control the expandable state of the rows (can be bound with `v-model`).
 ::
 
 ::note
@@ -386,7 +386,7 @@ You could also add this action to the [`DropdownMenu`](/docs/components/dropdown
 
 ### With grouped rows
 
-You can group rows based on a given column value and show/hide sub rows via some button added to the cell using the TanStack Table [Grouping APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/grouping).
+You can group rows based on a given column value and show or hide sub rows with a button added to the cell using the TanStack Table [Grouping APIs](https://tanstack.com/table/v9/docs/framework/vue/guide/grouping).
 
 #### Important parts
 
@@ -394,7 +394,7 @@ You can group rows based on a given column value and show/hide sub rows via some
 * Add `features` prop with `columnGroupingFeature`, `rowAggregationFeature`, and `groupedRowModel: createGroupedRowModel()`, all imported from `@tanstack/vue-table`.
 * Add `options` prop for the grouping options like `groupedColumnMode`. Set `autoResetExpanded: false` there to keep groups open when the data changes.
 * Optionally add `initial-state` prop like `{ expanded: true }` to show the groups expanded.
-* Expand rows via `row.toggleExpanded()` method on any cell of the row. Keep in mind, it also toggles `#expanded` slot.
+* Expand rows with the `row.toggleExpanded()` method on any cell of the row. Keep in mind, it also toggles `#expanded` slot.
 * Use `aggregationFn` on column definition to define how to aggregate the rows.
 * Use `aggregatedCell` on column definition to render the aggregated value on grouped rows. Without it, TanStack Table renders the formatted value.
 
@@ -428,7 +428,7 @@ highlights:
 ::
 
 ::tip
-You can use the `row-pinning` prop to control the pinning state of the rows (can be bound with `v-model`).
+Use the `row-pinning` prop to control the pinning state of the rows (can be bound with `v-model`).
 ::
 
 ### With row selection
@@ -448,7 +448,7 @@ class: '!p-0'
 ::
 
 ::tip
-You can use the `row-selection` prop to control the selection state of the rows (can be bound with `v-model`).
+Use the `row-selection` prop to control the selection state of the rows (can be bound with `v-model`).
 ::
 
 ::note
@@ -519,7 +519,7 @@ highlights:
 ::
 
 ::tip
-You can use the `cell-selection` prop to control the selected ranges (can be bound with `v-model`).
+Use the `cell-selection` prop to control the selected ranges (can be bound with `v-model`).
 ::
 
 ### With row hover event
@@ -597,7 +597,7 @@ class: '!p-0'
 ::
 
 ::tip
-You can use the `sorting` prop to control the sorting state of the columns (can be bound with `v-model`).
+Use the `sorting` prop to control the sorting state of the columns (can be bound with `v-model`).
 ::
 
 You can also create a reusable component to make any column header sortable.
@@ -640,7 +640,7 @@ class: '!p-0 overflow-clip'
 ::
 
 ::tip
-You can use the `column-pinning` prop to control the pinning state of the columns (can be bound with `v-model`).
+Use the `column-pinning` prop to control the pinning state of the columns (can be bound with `v-model`).
 ::
 
 ### With column resizing
@@ -660,7 +660,7 @@ highlights:
 ::
 
 ::tip
-You can use the `column-sizing` prop to control the sizes of the columns (can be bound with `v-model`). Double-click a handle to reset its column.
+Use the `column-sizing` prop to control the sizes of the columns (can be bound with `v-model`). Double-click a handle to reset its column.
 ::
 
 ### With column visibility
@@ -680,7 +680,7 @@ class: '!p-0'
 ::
 
 ::tip
-You can use the `column-visibility` prop to control the visibility state of the columns (can be bound with `v-model`).
+Use the `column-visibility` prop to control the visibility state of the columns (can be bound with `v-model`).
 ::
 
 ### With column ordering
@@ -699,7 +699,7 @@ highlights:
 ::
 
 ::tip
-You can use the `column-order` prop to control the order of the columns (can be bound with `v-model`).
+Use the `column-order` prop to control the order of the columns (can be bound with `v-model`).
 ::
 
 ### With column filters
@@ -719,7 +719,7 @@ class: '!p-0'
 ::
 
 ::tip
-You can use the `column-filters` prop to control the filters state of the columns (can be bound with `v-model`).
+Use the `column-filters` prop to control the filters state of the columns (can be bound with `v-model`).
 ::
 
 ### With global filter
@@ -738,7 +738,7 @@ highlights:
 ::
 
 ::tip
-You can use the `global-filter` prop to control the global filter state (can be bound with `v-model`).
+Use the `global-filter` prop to control the global filter state (can be bound with `v-model`).
 ::
 
 ### With column faceting
@@ -776,7 +776,7 @@ highlights:
 ::
 
 ::tip
-You can use the `pagination` prop to control the pagination state (can be bound with `v-model`).
+Use the `pagination` prop to control the pagination state (can be bound with `v-model`).
 ::
 
 ### With fetched data
@@ -825,7 +825,7 @@ This example uses `useLazyFetch` with `server: false` to fetch data on the clien
 You can use the [`useSortable`](https://vueuse.org/integrations/useSortable/) composable from [`@vueuse/integrations`](https://vueuse.org/integrations/README.html) to enable drag and drop functionality on the Table. This integration wraps [Sortable.js](https://sortablejs.github.io/Sortable/) to provide a seamless drag and drop experience.
 
 ::note
-Since the table ref doesn't expose the tbody element, add a unique class to it via the `:ui` prop to target it with `useSortable` (e.g. `:ui="{ tbody: 'my-table-tbody' }"`).
+Since the table ref doesn't expose the tbody element, add a unique class to it with the `:ui` prop to target it with `useSortable` (like `:ui="{ tbody: 'my-table-tbody' }"`).
 ::
 
 ::component-example
@@ -859,7 +859,7 @@ class: '!p-0'
 ::
 
 ::note
-A height constraint is required on the table for virtualization to work properly (e.g. `class="h-[400px]"`).
+A height constraint is required on the table for virtualization to work properly (like `class="h-[400px]"`).
 ::
 
 ::tip
@@ -868,7 +868,7 @@ Rows are measured as they render, so `estimateSize` only needs to be a close gue
 
 ### With external scroll element :badge{label="4.10+" class="align-text-top"}
 
-Pass a `getScrollElement` function in the `virtualize` prop to virtualize against an ancestor scroll container instead of the table's own root. Set `scrollMargin` to the table's offset from the scroll element's start (e.g. the height of the content above it), so a header and the table body share a single scrollbar.
+Pass a `getScrollElement` function in the `virtualize` prop to virtualize against an ancestor scroll container instead of the table's own root. Set `scrollMargin` to the table's offset from the scroll element's start (for example the height of the content above it), so a header and the table body share a single scrollbar.
 
 ::component-example
 ---
@@ -886,7 +886,7 @@ In this mode the table root's `overflow` is `visible` and the external container
 
 ### With tree data
 
-You can use the `get-sub-rows` prop to display hierarchical (tree) data in the table.
+Use the `get-sub-rows` prop to display hierarchical (tree) data in the table.
 For example, if your data objects have a `children` array, set `:get-sub-rows="row => row.children"` to enable expandable rows.
 
 ::component-example
@@ -946,7 +946,7 @@ const table = useTemplateRef('table')
 </template>
 ```
 
-This will give you access to the following:
+This gives you access to the following:
 
 | Name | Type |
 | ---- | ---- |

@@ -16,7 +16,7 @@ The EditorDragHandle component provides drag-and-drop functionality for reorderi
 It must be used inside an [Editor](/docs/components/editor) component's default slot to have access to the editor instance.
 ::
 
-It extends the [Button](/docs/components/button) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+It extends the [Button](/docs/components/button) component, so you can pass any property, like `color`, `variant` or `size`.
 
 ::component-example
 ---

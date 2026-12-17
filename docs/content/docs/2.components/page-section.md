@@ -120,7 +120,7 @@ Use the `features` prop to display a list of [PageFeature](/docs/components/page
 - `icon?: string`{lang="ts-type"}
 - `orientation?: 'horizontal' | 'vertical'`{lang="ts-type"}
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
 ---

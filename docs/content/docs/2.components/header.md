@@ -120,7 +120,7 @@ Use the `mode` prop to change the mode of the header menu. Defaults to `modal`.
 Use the `body` slot to fill the menu body (under the header) or the `content` slot to fill the entire menu.
 
 ::tip{to="#props"}
-You can use the `menu` prop to customize the menu of the header, it will adapt depending on the mode you choose.
+Use the `menu` prop to customize the menu of the header. It adapts to the mode you choose.
 ::
 
 ::component-example

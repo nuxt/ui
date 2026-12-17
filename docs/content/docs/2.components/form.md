@@ -106,7 +106,7 @@ Errors are matched to the corresponding [FormField](/docs/components/form-field)
 Nested fields are matched using dot notation. A schema like `{ user: z.object({ email: z.string() }) }`{lang="ts"} will be applied to `<FormField name="user.email">`{lang="vue"}.
 
 ::warning
-Errors on array items include the index in their name (e.g. `tags.0`, `tags.1`) and won't match `<FormField name="tags">`{lang="vue"} by `name` alone. Use the `error-pattern` prop with a regular expression like `/^tags\..+/`{lang="ts"} to capture them. This is especially useful for components like [InputTags](/docs/components/input-tags).
+Errors on array items include the index in their name (like `tags.0`, `tags.1`) and won't match `<FormField name="tags">`{lang="vue"} by `name` alone. Use the `error-pattern` prop with a regular expression like `/^tags\..+/`{lang="ts"} to capture them. This is especially useful for components like [InputTags](/docs/components/input-tags).
 ::
 
 ::component-example
@@ -245,7 +245,7 @@ const form = useTemplateRef('form')
 </template>
 ```
 
-This will give you access to the following:
+This gives you access to the following:
 
 | Name | Type |
 | ---- | ---- |

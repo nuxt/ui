@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ColorModeSwitch component extends the [Switch](/docs/components/switch) component, so you can pass any property such as `color`, `size`, etc.
+The ColorModeSwitch component extends the [Switch](/docs/components/switch) component, so you can pass any property, like `color` or `size`.
 
 :component-code{prefix="color-mode"}
 

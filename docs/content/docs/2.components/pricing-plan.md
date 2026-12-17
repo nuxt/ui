@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The PricingPlan component provides a flexible way to display a pricing plan with customizable content including title, description, price, features, etc.
+The PricingPlan component provides a flexible way to display a pricing plan with content like a title, a description, a price and features.
 
 ::code-preview
 

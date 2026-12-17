@@ -22,7 +22,7 @@ The ContentSearchButton component is used to open the [ContentSearch](/docs/comp
 
 :component-code{prefix="content"}
 
-It extends the [Button](/docs/components/button) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+It extends the [Button](/docs/components/button) component, so you can pass any property, like `color`, `variant` or `size`.
 
 ::component-code{prefix="content"}
 ---
