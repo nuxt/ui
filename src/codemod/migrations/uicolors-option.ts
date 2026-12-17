@@ -1,5 +1,5 @@
 import type { Context, Node } from '../ast'
-import { isString, keyName, opaqueMembers, properties, record, report, walk } from '../ast'
+import { expressions, isString, keyName, opaqueMembers, properties, record, report, walk } from '../ast'
 import type { Migration } from '..'
 import { addColor, APP_CONFIG, carryKey, carryOut, exportedConfig, moduleOptions, objectOption, propertyNode, remaining, removeProperty } from '../config'
 
@@ -42,8 +42,8 @@ function run(ctx: Context) {
     record(ctx, SECTION)
   }
 
-  // Colors set at runtime
-  for (const script of ctx.scripts) {
+  // Colors read or set at runtime, in scripts and templates
+  for (const script of expressions(ctx)) {
     walk(script, (node) => {
       const member = (n: Node) => /^(?:Optional)?MemberExpression$/.test(n?.type) && !n.computed
       if (member(node) && node.property.name === 'colors' && member(node.object) && node.object.property.name === 'ui') {

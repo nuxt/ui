@@ -1,0 +1,290 @@
+import { describe, expect, it } from 'vitest'
+import { migrate } from '../../src/codemod'
+
+const run = (code: string, filename = 'app.vue') => migrate(code, filename)
+
+describe('ui sdk', () => {
+  it('unwraps UApp, renames and merges components', () => {
+    const { code, reports } = run(`<template>
+  <UApp :toaster="{ position: 'top-right' }" :locale="fr">
+    <UModal v-model:open="open" title="Hi">
+      <UButton label="Open" />
+    </UModal>
+    <USlideover title="Panel" />
+    <USelectMenu v-model="value" :items="items" />
+    <UInputTags v-model="tags" :max="5" />
+    <UContextMenu :items="items">
+      <div>Right click</div>
+    </UContextMenu>
+    <UDropdownMenu :items="items" />
+  </UApp>
+</template>
+<script setup lang="ts">
+import type { ModalProps } from '@nuxt/ui'
+</script>
+`)
+    expect(code).toBe(`<template>
+  <UDialog v-model:open="open" title="Hi">
+    <UButton label="Open" />
+  </UDialog>
+  <UDrawer title="Panel" side="end" :inset="false" size="sm" close />
+  <USelect v-model="value" :items="items" input />
+  <UCombobox v-model="tags" :max-selected="5" multiple allow-custom-value />
+  <UMenu :items="items">
+    <template #context>
+      <div>Right click</div>
+    </template>
+  </UMenu>
+  <UMenu :items="items" />
+  <UToaster position="top-end" />
+</template>
+<script setup lang="ts">
+import type { DialogProps } from '@nuxt/ui'
+</script>
+`)
+    expect(reports.map(report => report.section)).toEqual(['app-component'])
+  })
+
+  it('migrates component props and slots', () => {
+    const { code } = run(`<template>
+  <UAccordion type="multiple" :unmount-on-hide="false" :items="items">
+    <template #content="{ item }">{{ item.label }}</template>
+  </UAccordion>
+  <UTabs :items="items" :content="false" activation-mode="manual" />
+  <UNavigationMenu orientation="vertical" :items="links" />
+  <UHeader mode="slideover" />
+  <UTooltip text="Copy" :delay-duration="0" disable-closing-trigger />
+  <UProgress v-model="value" size="xl" />
+  <UFieldGroup><UButton /></UFieldGroup>
+  <UCarousel :items="items" :start-index="1" />
+  <UToggle default-value name="x" :ui="{ base: 'p-2' }" />
+  <UToggleGroup v-model="v" type="multiple" roving-focus :items="items" :ui="{ item: 'p-1' }" />
+  <UToggleGroup v-model="w" type="single" :items="items" />
+</template>
+<script setup lang="ts">
+const group = useFieldGroup()
+defineShortcuts({ meta_k: () => open.value = true })
+</script>
+`)
+    expect(code).toBe(`<template>
+  <UAccordion multiple keep-mounted :items="items">
+    <template #panel="{ item }">{{ item.label }}</template>
+  </UAccordion>
+  <UTabs :items="items" :panel="false" activation="manual" />
+  <UNavigationAccordion :items="links" />
+  <UHeader mode="drawer" />
+  <UTooltip text="Copy" :delay="0" :close-on-press="false" />
+  <UProgress :value="value" size="xl" />
+  <UButtonGroup><UButton /></UButtonGroup>
+  <UCarousel :items="items" :default-page="2" />
+  <UToggle default-pressed :ui="{ root: 'p-2' }" />
+  <UToggleGroup v-model="v" multiple :items="items" :ui="{ toggle: 'p-1' }" />
+  <UToggleGroup v-model="w" :items="items" />
+</template>
+<script setup lang="ts">
+const group = useButtonGroup()
+defineShortcuts({ 'mod+k': () => open.value = true })
+</script>
+`)
+  })
+
+  it('renames theme slots in the app config', () => {
+    const { code, reports } = run(`export default defineAppConfig({
+  ui: {
+    toggle: { base: 'p-2' },
+    calendar: { slots: { headingLabel: 'a', cell: 'b', cellTrigger: 'c' } },
+    prose: {
+      codeGroup: { slots: { trigger: 'a', triggerIcon: 'b' } },
+      codeTree: { slots: { list: 'x', linkLabel: 'y' }, variants: { active: { true: { link: 'z' } } } },
+      img: { slots: { overlay: 'o' } }
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toBe(`export default defineAppConfig({
+  ui: {
+    toggle: { slots: { root: 'p-2' } },
+    calendar: { slots: { heading: 'a', day: 'b', cellTrigger: 'c' } },
+    prose: {
+      codeGroup: { slots: { tab: 'a', tabIcon: 'b' } },
+      codeTree: { slots: { tree: 'x', itemText: 'y' }, variants: { active: { true: { link: 'z' } } } },
+      img: { slots: { backdrop: 'o' } }
+    }
+  }
+})
+`)
+    expect(reports.map(report => report.section)).toEqual(['calendar-dateinput-and-timeinput', 'prose-components'])
+  })
+
+  it('migrates the prose accordion in Markdown', () => {
+    const { code } = run(`::accordion{type="single"}
+::
+
+::accordion{type="multiple" class="x"}
+::
+`, 'content/index.md')
+    expect(code).toBe(`::accordion{:multiple="false"}
+::
+
+::accordion{class="x"}
+::
+`)
+  })
+
+  it('notes the removed dependencies', () => {
+    expect(run(`import Fuse from 'fuse.js'\n`, 'search.ts').notes).toEqual(['removed-dependencies'])
+    expect(run(`import { useFuse } from '@vueuse/integrations/useFuse'\n`, 'search.ts').notes).toEqual(['removed-dependencies'])
+  })
+  it('migrates what the templates use', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { DropdownMenuItem, NavigationMenuItem, EditorToolbarItem } from '@nuxt/ui'
+import { mapEditorItems } from '@nuxt/ui/utils/editor'
+
+const links = [[{ label: 'Home', to: '/', defaultOpen: true }], [{ label: 'Docs', to: '/docs' }]] satisfies NavigationMenuItem[][]
+const groups = computed(() => [{
+  id: 'links',
+  label: 'Go to',
+  items: links.flat()
+}])
+const menu = (): DropdownMenuItem[][] => [[{ label: 'Copy' }], [{
+  label: 'Theme',
+  children: [{ label: 'Dark', type: 'checkbox', onUpdateChecked: (v: boolean) => {} }]
+}]]
+const rows = (editor: Editor) => mapEditorItems(editor, [[{ kind: 'duplicate', label: 'Duplicate' }], [{ kind: 'delete', label: 'Delete' }]]) as DropdownMenuItem[][]
+const toolbar = computed(() => [[{ icon: 'i-lucide-heading', content: { align: 'start' }, items: [[{ type: 'label', label: 'Headings' }, { kind: 'heading', level: 1 }]] }]] satisfies EditorToolbarItem[][])
+</script>
+
+<template>
+  <USlideover
+    v-model:open="open"
+    title="Panel"
+  />
+  <UNavigationMenu :collapsed="collapsed" :items="links[0]" orientation="vertical" popover />
+  <UContentNavigation :navigation="navigation" />
+  <UCommandPalette :groups="groups" />
+  <UButton class="group"><UIcon name="i-lucide-chevron-down" class="group-data-[state=open]:rotate-180" /></UButton>
+  <div :class="appConfig.ui.colors.primary" />
+</template>
+`)
+    expect(code).toBe(`<script setup lang="ts">
+import type { MenuItem, NavigationMenuItem, EditorToolbarItem } from '@nuxt/ui'
+import { mapEditorItems } from '@nuxt/ui/utils/editor'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
+
+const links = [[{ label: 'Home', to: '/' }], [{ label: 'Docs', to: '/docs' }]] satisfies NavigationMenuItem[][]
+const groups = computed(() => [{
+  type: 'group',
+  label: 'Go to',
+  items: links.flat()
+}])
+const menu = (): MenuItem[] => [{ label: 'Copy' }, { type: 'separator' }, {
+  label: 'Theme',
+  type: 'submenu',
+  items: [{ label: 'Dark', type: 'checkbox', onCheckedChange: (v: boolean) => {} }]
+}]
+const rows = (editor: Editor) => mapEditorItems(editor, [{ kind: 'duplicate', label: 'Duplicate' }, { type: 'separator' }, { kind: 'delete', label: 'Delete' }]) as MenuItem[]
+const toolbar = computed(() => [{ icon: 'i-lucide-heading', menu: { content: { align: 'start' } }, items: [{ type: 'group', label: 'Headings', items: [{ kind: 'heading', level: 1 }] }] }] satisfies EditorToolbarItem[])
+</script>
+
+<template>
+  <UDrawer
+    v-model:open="open"
+    title="Panel"
+    side="end"
+    :inset="false"
+    size="sm"
+    close
+  />
+  <UNavigationMenu :collapsed="collapsed" :items="links[0]" orientation="vertical" />
+  <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
+  <UCommand :items="groups" />
+  <UButton class="group"><UIcon name="i-lucide-chevron-down" class="group-data-open:rotate-180" /></UButton>
+  <div :class="appConfig.ui.colors.primary" />
+</template>
+`)
+    expect(reports.map(report => report.section)).toEqual(['items', 'navigationmenu-and-navigationaccordion', 'command', 'uicolors-option'])
+  })
+
+  it('flattens nested item arrays and turns labels into groups', () => {
+    const { code, reports } = migrate(`<script setup lang="ts">
+import type { SelectItem } from '@nuxt/ui'
+const items: SelectItem[][] = [[{ type: 'label', label: 'Fruits' }, { label: 'Apple' }], [{ label: 'Carrot' }]]
+const groups = computed<SelectItem[][]>(() => props.groups)
+</script>
+
+<template>
+  <UDropdownMenu :items="[[{ label: 'Edit' }], [{ label: 'Delete' }]]" />
+  <USelect :items="items" />
+  <USelect :items="groups" />
+</template>
+`, 'app/components/Lists.vue')
+    expect(code).toBe(`<script setup lang="ts">
+import type { SelectItem } from '@nuxt/ui'
+const items: SelectItem[] = [{ type: 'group', label: 'Fruits', items: [{ label: 'Apple' }] }, { type: 'separator' }, { label: 'Carrot' }]
+const groups = computed<SelectItem[][]>(() => props.groups)
+</script>
+
+<template>
+  <UMenu :items="[{ label: 'Edit' }, { type: 'separator' }, { label: 'Delete' }]" />
+  <USelect :items="items" />
+  <USelect :items="groups" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'items').map(report => report.line)).toEqual([4])
+  })
+
+  it('keeps the `virtualize` options of Table that UI SDK takes', () => {
+    const { code, reports } = migrate(`<template>
+  <UTable :data="data" :virtualize="{ estimateSize: 65, overscan: 12, measureElement, getItemKey, onChange }" />
+  <UTable :data="data" :virtualize="options" />
+  <UTable :data="data" :virtualize="true" />
+</template>
+`, 'app/pages/table.vue')
+    expect(code).toBe(`<template>
+  <UTable :data="data" :virtualize="{ estimateSize: 65, overscan: 12 }" />
+  <UTable :data="data" :virtualize="options" />
+  <UTable :data="data" :virtualize="true" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'table').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('counts Carousel pages from 1 in `@select` handlers', () => {
+    const { code, reports } = run(`<template>
+  <UCarousel :items="items" @select="i => current = i" />
+  <UCarousel :items="items" @select="(index) => { current = index; log(index.toFixed()) }" />
+  <UCarousel :items="items" @select="current = $event" />
+  <UCarousel :items="items" @select="onSelect" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UCarousel :items="items" @update:page="page => current = page - 1" />
+  <UCarousel :items="items" @update:page="(page) => { current = page - 1; log((page - 1).toFixed()) }" />
+  <UCarousel :items="items" @update:page="current = $event - 1" />
+  <UCarousel :items="items" @update:page="onSelect" />
+</template>
+`)
+    expect(reports.map(report => report.line)).toEqual([5])
+  })
+  it('moves `required` to the control of a field, and keeps row fields as rows', () => {
+    const { code, reports } = run(`<template>
+  <UFormField label="Name" required class="flex justify-between gap-4">
+    <UInput v-model="name" />
+  </UFormField>
+  <UFormField label="Avatar" required>
+    <div><UInput /></div>
+  </UFormField>
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UField label="Name" class="flex justify-between gap-4 flex-row">
+    <UInput v-model="name" required />
+  </UField>
+  <UField label="Avatar" required>
+    <div><UInput /></div>
+  </UField>
+</template>
+`)
+    expect(reports.map(report => report.line)).toEqual([5])
+  })
+})

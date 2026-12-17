@@ -8,7 +8,7 @@ const SECTION = 'prose-callouts-and-code-blocks'
 
 const CALLOUTS = /^(?:Lazy)?Prose(?:Callout|Note|Tip|Warning|Caution)$|^(?:lazy-)?prose-(?:callout|note|tip|warning|caution)$/
 
-const MESSAGE = 'A callout\'s surface stays neutral, `color` only tints the icon: check the classes on `base` that expect its color'
+const MESSAGE = 'A callout\'s surface stays neutral, `color` only tints the icon: check the classes on `base`, now `root`, that expect its color'
 
 /** The first `base` key in a theme or `ui` object, at any depth. */
 function baseKey(object: Node): Node | undefined {

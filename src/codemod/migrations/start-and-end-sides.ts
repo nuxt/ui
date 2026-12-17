@@ -35,7 +35,6 @@ const RENAMED: Record<string, ValueMap> = {
 
 /** Props that take an object holding a side. */
 const NESTED: Record<string, Record<string, Record<string, ValueMap>>> = {
-  App: { toaster: { position: POSITION } },
   ChatMessages: { user: { side: SIDE }, assistant: { side: SIDE } },
   Avatar: { chip: { position: POSITION } },
   User: { chip: { position: POSITION } },

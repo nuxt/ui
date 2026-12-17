@@ -6,42 +6,93 @@ import type { Placed } from './carry'
 import { place } from './carry'
 import { carryKey, exportedConfig, finishObjects, moduleOptions, opaqueModuleOptions, propertyNode, registersModule } from './config'
 import optionalPeerDependencies from './migrations/optional-peer-dependencies'
+import stylesheetPaths from './migrations/stylesheet-paths'
+import vuePluginUiOption from './migrations/vue-plugin-ui-option'
+import themeColorsOption from './migrations/themecolors-option'
+import uiColorsOption from './migrations/uicolors-option'
+import themeTransitionsOption from './migrations/themetransitions-option'
+import themeDefaultVariantsOption from './migrations/themedefaultvariants-option'
+import themeUnstyledOption from './migrations/themeunstyled-option'
+import themePrefixOption from './migrations/themeprefix-option'
+import inertiaOption from './migrations/inertia-option'
+import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
+import mdcOption from './migrations/mdc-option'
+import eslintOption from './migrations/eslint-option'
+import appComponent from './migrations/app-component'
+import renamedComponents from './migrations/renamed-components'
+import mergedAndRemovedComponents from './migrations/merged-and-removed-components'
+import accentColor from './migrations/accent-color'
+import semanticTokens from './migrations/semantic-tokens'
+import headingFont from './migrations/heading-font'
+import containerWidth from './migrations/container-width'
 import themeShape from './migrations/theme-shape'
 import variantsEngine from './migrations/variants-engine'
 import mergeClassesUtility from './migrations/mergeclasses-utility'
 import themeContext from './migrations/theme-context'
 import rootSlot from './migrations/root-slot'
 import dataSlotAttributes from './migrations/data-slot-attributes'
+import stateAttributes from './migrations/state-attributes'
 import childSizes from './migrations/child-sizes'
 import trackThickness from './migrations/track-thickness'
 import fields from './migrations/fields'
 import fixedProp from './migrations/fixed-prop'
+import searchField from './migrations/search-field'
 import filterProp from './migrations/filter-prop'
 import rotatingChevrons from './migrations/rotating-chevrons'
+import motionVDependency from './migrations/motion-v-dependency'
 import tanstackTableV9 from './migrations/tanstack-table-v9'
+import startAndEndSides from './migrations/start-and-end-sides'
+import popups from './migrations/popups'
+import items from './migrations/items'
+import accordion from './migrations/accordion'
+import autocomplete from './migrations/autocomplete'
+import calendarDateInputAndTimeInput from './migrations/calendar-dateinput-and-timeinput'
 import carousel from './migrations/carousel'
+import chatComponents from './migrations/chat-components'
+import checkboxCheckboxGroupRadioGroupAndSwitch from './migrations/checkbox-checkboxgroup-radiogroup-and-switch'
+import collapsible from './migrations/collapsible'
+import colorpicker from './migrations/colorpicker'
+import combobox from './migrations/combobox'
+import command from './migrations/command'
+import dialog from './migrations/dialog'
 import drawer from './migrations/drawer'
+import editorMenus from './migrations/editor-menus'
+import error from './migrations/error'
+import field from './migrations/field'
+import fileinput from './migrations/fileinput'
+import inputAndTextarea from './migrations/input-and-textarea'
+import listbox from './migrations/listbox'
+import menu from './migrations/menu'
+import navigationMenuAndNavigationAccordion from './migrations/navigationmenu-and-navigationaccordion'
+import numberinput from './migrations/numberinput'
+import otpInputAndPasswordInput from './migrations/otpinput-and-passwordinput'
+import pagetoc from './migrations/pagetoc'
+import pagination from './migrations/pagination'
+import popover from './migrations/popover'
+import buttongroup from './migrations/buttongroup'
+import progressAndMeterGroup from './migrations/progress-and-metergroup'
+import rating from './migrations/rating'
+import resizable from './migrations/resizable'
+import select from './migrations/select'
+import slider from './migrations/slider'
+import table from './migrations/table'
+import tabs from './migrations/tabs'
+import timeline from './migrations/timeline'
+import toggleAndToggleGroup from './migrations/toggle-and-togglegroup'
+import proseComponents from './migrations/prose-components'
+import removedDependencies from './migrations/removed-dependencies'
+import toast from './migrations/toast'
+import tooltip from './migrations/tooltip'
+import tree from './migrations/tree'
 import useScrollShadowComposable from './migrations/usescrollshadow-composable'
+import defineShortcutsComposable from './migrations/defineshortcuts-composable'
+import kbdKeys from './migrations/kbd-keys'
+import extractShortcutsUtility from './migrations/extractshortcuts-utility'
+import usePortalComposable from './migrations/useportal-composable'
+import useFilterComposable from './migrations/usefilter-composable'
+import itemUtilities from './migrations/item-utilities'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
-import accentColor from './migrations/accent-color'
-import motionVDependency from './migrations/motion-v-dependency'
-import containerWidth from './migrations/container-width'
-import eslintOption from './migrations/eslint-option'
-import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
-import headingFont from './migrations/heading-font'
-import inertiaOption from './migrations/inertia-option'
-import mdcOption from './migrations/mdc-option'
-import semanticTokens from './migrations/semantic-tokens'
-import startAndEndSides from './migrations/start-and-end-sides'
-import stylesheetPaths from './migrations/stylesheet-paths'
-import themeColorsOption from './migrations/themecolors-option'
-import themeDefaultVariantsOption from './migrations/themedefaultvariants-option'
-import themePrefixOption from './migrations/themeprefix-option'
-import themeTransitionsOption from './migrations/themetransitions-option'
-import themeUnstyledOption from './migrations/themeunstyled-option'
-import uiColorsOption from './migrations/uicolors-option'
-import vuePluginUiOption from './migrations/vue-plugin-ui-option'
 
 export type { Carry, Report }
 
@@ -65,6 +116,7 @@ export interface Migration {
 /** In the order of "Changes from v4" in the migration guide. */
 export const migrations: Migration[] = [
   optionalPeerDependencies,
+  removedDependencies,
   stylesheetPaths,
   vuePluginUiOption,
   themeColorsOption,
@@ -77,6 +129,9 @@ export const migrations: Migration[] = [
   experimentalComponentDetectionOption,
   mdcOption,
   eslintOption,
+  appComponent,
+  renamedComponents,
+  mergedAndRemovedComponents,
   accentColor,
   semanticTokens,
   headingFont,
@@ -87,18 +142,65 @@ export const migrations: Migration[] = [
   themeContext,
   rootSlot,
   dataSlotAttributes,
+  stateAttributes,
   childSizes,
   trackThickness,
   fields,
   fixedProp,
+  searchField,
   filterProp,
   rotatingChevrons,
   motionVDependency,
   tanstackTableV9,
   startAndEndSides,
+  popups,
+  items,
+  accordion,
+  autocomplete,
+  calendarDateInputAndTimeInput,
   carousel,
+  chatComponents,
+  checkboxCheckboxGroupRadioGroupAndSwitch,
+  collapsible,
+  colorpicker,
+  combobox,
+  command,
+  dialog,
   drawer,
+  editorMenus,
+  error,
+  field,
+  fileinput,
+  inputAndTextarea,
+  listbox,
+  menu,
+  navigationMenuAndNavigationAccordion,
+  numberinput,
+  otpInputAndPasswordInput,
+  pagetoc,
+  pagination,
+  popover,
+  buttongroup,
+  progressAndMeterGroup,
+  proseComponents,
+  rating,
+  resizable,
+  select,
+  slider,
+  table,
+  tabs,
+  timeline,
+  toast,
+  toggleAndToggleGroup,
+  tooltip,
+  tree,
   useScrollShadowComposable,
+  defineShortcutsComposable,
+  kbdKeys,
+  extractShortcutsUtility,
+  usePortalComposable,
+  useFilterComposable,
+  itemUtilities,
   proseAttributes,
   proseCalloutsAndCodeBlocks
 ]

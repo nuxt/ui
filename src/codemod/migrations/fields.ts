@@ -6,20 +6,21 @@ import { attributesOf, migrateComponents, walkComponents } from '../components'
 
 const SECTION = 'fields'
 
-export const BOX = 'the box is now `root` and `base` the native element. Move ring, background, radius, border and shadow to `class` or `root`, keep padding, text and `placeholder:` here.'
+export const BOX = 'this was the native element and its box: the box is now `group`. Keep padding, text and `placeholder:` here, move ring, background, radius, border and shadow to `class` or `group`.'
+const NATIVE = (slot: string) => `this was the native element and its box: it is now \`${slot}\`, the box is \`root\`. Keep padding, text and \`placeholder:\` here, move ring, background, radius, border and shadow to \`class\` or \`root\`.`
 
+/** The box and native element slots of the fields. Combobox, NumberInput and Select rename theirs in their sections. */
 const RULES: Record<string, ComponentRule> = {
-  Input: { slotReports: { base: BOX } },
-  Textarea: { slotReports: { base: BOX } },
-  InputNumber: { slotReports: { base: BOX } },
-  InputMenu: { slots: { tagsInput: 'base' }, slotReports: { base: BOX } },
-  InputTags: { slots: { base: 'root', input: 'base' } },
-  InputDate: { slots: { base: 'root' } },
-  InputTime: { slots: { base: 'root' } },
-  Select: { slotReports: { empty: 'Select no longer has an `empty` slot, remove it.' } }
+  Input: { slots: { root: 'group', base: 'root' }, slotReports: { base: BOX } },
+  Textarea: { slots: { root: 'group', base: 'root' }, slotReports: { base: BOX } },
+  InputNumber: { slotReports: { base: BOX.replace('`group`', '`group`, and the native element `control`') } },
+  InputMenu: { slotReports: { base: NATIVE('input') } },
+  InputTags: { slotReports: { base: 'this was the box, `root` on UCombobox. The native element is `input`.' } },
+  InputDate: { slots: { base: 'root' }, slotReports: { separatorIcon: 'removed with the `range` mode' } },
+  InputTime: { slots: { base: 'root' }, slotReports: { separatorIcon: 'removed with the `range` mode' } }
 }
 
-/** InputTags, InputDate and InputTime boxes are `root`. The box of other fields is reported: what moves depends on the class. */
+/** Input, Textarea, DateInput and TimeInput slots move to the box. The other boxes are reported: what moves depends on the class. */
 function run(ctx: Context) {
   migrateComponents(ctx, SECTION, RULES)
 

@@ -2,64 +2,87 @@ import type { Context } from '../ast'
 import { record, report, walk, walkElements } from '../ast'
 import type { Migration } from '..'
 import type { PropRule } from '../components'
-import { attributesOf, migrateComponents, sameCase, walkComponents } from '../components'
+import { addAttributes, attributesOf, migrateComponents, walkComponents } from '../components'
 import { texts } from '../strings'
+import { OVERLAY } from './dialog'
 
 const SECTION = 'drawer'
 
 const REMOVED = ['nested', 'shouldScaleBackground', 'setBackgroundColorOnScale', 'closeThreshold', 'scrollLockTimeout', 'fixed', 'noBodyStyles', 'handleOnly', 'preventScrollRestoration']
-const EVENTS = 'removed, use `update:open`, `after:enter` or `after:leave`.'
-const SNAP = ['snapPoint', 'activeSnapPoint', 'defaultSnapPoint']
+const EVENTS = 'removed, use `update:open` or `@open-change-complete`'
 const VAUL = /data-vaul-[\w-]*/g
-const VAUL_MESSAGE = (name: string) => `\`${name}\` is gone with vaul-vue: drop \`data-vaul-drawer-wrapper\`, move selectors to the \`drawer-*\` \`data-slot\` attributes or \`data-state\`, \`data-swipe-direction\` and \`data-swiping\``
+const VAUL_MESSAGE = (name: string) => `\`${name}\` is gone with vaul-vue: drop \`data-vaul-drawer-wrapper\`, move selectors to the \`drawer-*\` \`data-slot\` attributes or the state attributes`
 
-/** Drawer props and events that changed with Reka UI. `direction` is renamed by `start-and-end-sides`. */
+/** `mode` of the components that open their menu in an overlay. */
+const MODES = ['Header', 'Sidebar', 'DashboardSidebar']
+
+/** Drawer is built on UI SDK's: `active-snap-point` is `snap-point`, the vaul props go, the v4 look is kept. `direction` is renamed by `start-and-end-sides`. */
 function run(ctx: Context) {
   migrateComponents(ctx, SECTION, {
     Drawer: {
       props: {
+        ...OVERLAY.props,
         activeSnapPoint: { to: 'snapPoint' },
         ...Object.fromEntries(REMOVED.map(name => [name, { remove: true } satisfies PropRule]))
       },
-      events: { drag: { report: EVENTS }, release: { report: EVENTS }, close: { report: EVENTS }, animationEnd: { report: EVENTS } }
-    }
+      events: { ...OVERLAY.events, drag: { report: EVENTS }, release: { report: EVENTS }, close: { report: EVENTS }, animationEnd: { report: EVENTS } },
+      slots: OVERLAY.slots,
+      slotReports: { container: 'removed, move its classes to `content`' }
+    },
+    Slideover: OVERLAY,
+    Header: { slots: { overlay: 'backdrop' } },
+    DashboardSidebar: { slots: { overlay: 'backdrop' } }
   })
 
   walkComponents(ctx, (element, component) => {
-    if (component !== 'Drawer') return
     const attributes = attributesOf(element).filter(attribute => attribute.kind !== 'on')
     const label = `${ctx.prefix}${component}`
 
-    // Without a snap point it opens at full height: keep the first one
-    const points = attributes.find(attribute => attribute.name === 'snapPoints' && attribute.kind === 'bind')
-    if (points && !attributes.some(attribute => SNAP.includes(attribute.name))) {
-      const first = points.expression?.type === 'ArrayExpression' ? points.expression.elements[0] : undefined
-      if (first && ['NumericLiteral', 'StringLiteral'].includes(first.type) && !ctx.code.slice(first.start, first.end).includes('"')) {
-        const written = ctx.code.slice(...points.range)
-        ctx.s.appendLeft(points.prop.loc.end.offset, ` :${sameCase(written, 'defaultSnapPoint')}="${ctx.code.slice(first.start, first.end)}"`)
+    if (component === 'Drawer') {
+      // `inset` now defaults to `true`, and the handle no longer shows from the sides
+      const added: string[] = []
+      if (!attributes.some(attribute => attribute.name === 'inset')) added.push(':inset="false"')
+      const direction = attributes.find(attribute => attribute.name === 'direction')
+      const sided = direction?.kind === 'static' && ['left', 'right'].includes(direction.value?.value ?? '')
+      if (sided && !attributes.some(attribute => attribute.name === 'handle')) added.unshift('handle')
+      if (direction && direction.kind !== 'static' && !attributes.some(attribute => attribute.name === 'handle')) {
+        report(ctx, SECTION, direction.prop.loc.start.offset, `\`direction\` on ${label}: the handle no longer shows from the \`start\` and the \`end\`, add \`handle\` where it gives \`left\` or \`right\``)
+      }
+      if (added.length) {
+        addAttributes(ctx, element, added)
         record(ctx, SECTION)
-      } else {
-        report(ctx, SECTION, points.prop.loc.start.offset, `\`snap-points\` on ${label}: it now opens at full height, set \`default-snap-point\` to the first snap point`)
       }
     }
 
-    const unset = ['handle', 'inset'].filter(name => !attributes.some(attribute => attribute.name === name))
-    if (unset.length === 2) {
-      report(ctx, SECTION, element.loc.start.offset, `${label}: \`handle\` now defaults to \`false\` and \`inset\` to \`true\`, add \`handle :inset="false"\` for the v4 look`)
-    } else if (unset[0] === 'handle') {
-      report(ctx, SECTION, element.loc.start.offset, `${label}: \`handle\` now defaults to \`false\`, add \`handle\` for the v4 look`)
-    } else if (unset[0] === 'inset') {
-      report(ctx, SECTION, element.loc.start.offset, `${label}: \`inset\` now defaults to \`true\`, add \`:inset="false"\` for the v4 look`)
+    // `mode="modal"` is `dialog`, `slideover` is `drawer`, and the old bottom sheet `drawer` keeps its side through `menu`
+    if (MODES.includes(component)) {
+      const mode = attributes.find(attribute => attribute.name === 'mode')
+      if (!mode) return
+      if (mode.kind !== 'static') {
+        report(ctx, SECTION, mode.prop.loc.start.offset, `\`mode\` on ${label}: \`modal\` is \`dialog\` and \`slideover\` is \`drawer\` now, and an old \`drawer\` keeps its bottom sheet with \`:menu="{ side: 'bottom', inset: true }"\``)
+        return
+      }
+      const value = mode.value?.value
+      if (value === 'modal' || value === 'slideover') {
+        ctx.s.overwrite(mode.value!.start, mode.value!.end, value === 'modal' ? 'dialog' : 'drawer')
+        record(ctx, SECTION)
+      } else if (value === 'drawer') {
+        if (attributes.some(attribute => attribute.name === 'menu')) {
+          report(ctx, SECTION, mode.prop.loc.start.offset, `\`mode="drawer"\` on ${label} is a side drawer now: add \`side: 'bottom', inset: true\` to \`menu\` to keep the bottom sheet`)
+        } else {
+          ctx.s.appendLeft(mode.prop.loc.end.offset, ' :menu="{ side: \'bottom\', inset: true }"')
+          record(ctx, SECTION)
+        }
+      }
     }
   })
 
   // A Drawer imported from its file, rendered with `<component :is>` where its props can't be read
   for (const script of ctx.scripts) {
     walk(script, (node, parent) => {
-      // Not `typeof import('…')`: the type renders nothing
       if (parent?.type === 'TSImportType' || parent?.type === 'TSLiteralType') return
       if (node.type === 'StringLiteral' && /^@nuxt\/ui\/components\/Drawer\.vue$/.test(node.value)) {
-        report(ctx, SECTION, node.start, 'Drawers rendered from this import: `handle` now defaults to `false` and `inset` to `true`, add `handle :inset="false"` for the v4 look, and `direction` is now `side`')
+        report(ctx, SECTION, node.start, 'Drawers rendered from this import: `inset` now defaults to `true`, add `:inset="false"` for the v4 look, and `direction` is now `side`')
       }
     })
   }

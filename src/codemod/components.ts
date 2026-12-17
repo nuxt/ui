@@ -1,6 +1,7 @@
 import { camelCase, kebabCase, pascalCase } from 'scule'
 import type { AttributeNode, Context, DirectiveNode, ElementNode, Node, ValueMap } from './ast'
 import { attributeValue, componentName, configObjects, expressionOf, isObject, mapValue, properties, property, record, renameKeys, report, stringsIn, walk, walkElements } from './ast'
+import { appendProperties } from './config'
 
 /** An attribute of a component, read the same whether static, bound, a `v-model` or a listener. */
 export interface Attribute {
@@ -72,6 +73,35 @@ export function attributeStart(ctx: Context, attribute: Attribute): number {
   return start
 }
 
+const dedents = new WeakMap<Context, { from: number, to: number, step: number }[]>()
+
+/** Notes that the lines between `from` and `to` lose `step` characters of indent, for text written there with its own indent. */
+export function markDedent(ctx: Context, from: number, to: number, step: number) {
+  if (!dedents.has(ctx)) dedents.set(ctx, [])
+  dedents.get(ctx)!.push({ from, to, step })
+}
+
+/** An indent written at `offset`, less what the lines around it lose. */
+export function dedented(ctx: Context, offset: number, indent: string): string {
+  const step = (dedents.get(ctx) ?? []).filter(range => range.from <= offset && offset <= range.to).reduce((sum, range) => sum + range.step, 0)
+  return indent.slice(Math.min(step, indent.length))
+}
+
+/** Adds attributes after the last one of an element, each on its own line when the element has one attribute per line. */
+export function addAttributes(ctx: Context, element: ElementNode, attributes: string[]) {
+  if (!attributes.length) return
+  const last = element.props[element.props.length - 1]
+  if (!last) {
+    ctx.s.appendLeft(element.loc.start.offset + 1 + element.tag.length, ` ${attributes.join(' ')}`)
+    return
+  }
+  const start = last.loc.start.offset
+  const lineStart = ctx.code.lastIndexOf('\n', start - 1) + 1
+  const indent = ctx.code.slice(lineStart, start)
+  const own = lineStart > element.loc.start.offset && /^[ \t]+$/.test(indent)
+  ctx.s.appendLeft(last.loc.end.offset, own ? attributes.map(attribute => `\n${dedented(ctx, start, indent)}${attribute}`).join('') : ` ${attributes.join(' ')}`)
+}
+
 /** Removes an attribute and the space before it. Text written at `attributeStart` with `appendLeft` stays. */
 export function removeAttribute(ctx: Context, attribute: Attribute) {
   ctx.s.remove(attributeStart(ctx, attribute), attribute.prop.loc.end.offset)
@@ -108,6 +138,17 @@ export interface PropRule {
   report?: string
   /** Values reported where they're written. */
   reportValues?: Record<string, string>
+  /** Renamed to `to` with the opposite value: `:unmount-on-hide="false"` gives `keep-mounted`, `unmount-on-hide` goes. */
+  negate?: boolean
+  /**
+   * Values written as other attributes, `''` removes it: `multiple: 'mode="multiple"'` for `type="multiple"`,
+   * `''` for the bare attribute, `':false'` for `:x="false"`.
+   */
+  replace?: Record<string, string>
+  /** Keys renamed in an object literal value: `{ estimateSize: 'rowSize' }` on `virtualize`. */
+  keys?: ValueMap
+  /** Reported where `negate` or `replace` can't apply: a bound value, or a value `replace` doesn't list. */
+  otherwise?: string
 }
 
 export interface ComponentRule {
@@ -118,14 +159,26 @@ export interface ComponentRule {
   slots?: ValueMap
   /** Theme slots reported in `:ui`, `<UTheme :ui>` and the app config. */
   slotReports?: Record<string, string>
+  /** Template slots renamed: `<template #content>` gives `<template #panel>`. */
+  templateSlots?: ValueMap
+  /** Template slots reported. */
+  templateSlotReports?: Record<string, string>
+}
+
+export interface MigrateComponentsOptions {
+  /** The elements to migrate, `<UTheme>` included, all by default. */
+  only?: (element: ElementNode, component: string) => boolean
+  /** Whether app config `ui` objects are migrated too, by default. */
+  config?: boolean
 }
 
 /**
  * Applies the rules of each component to its props and events in templates,
  * and to its slots in `:ui`, `<UTheme :ui>` and app config `ui` objects.
  */
-export function migrateComponents(ctx: Context, section: string, rules: Record<string, ComponentRule>, skip = new Set<Node>()) {
+export function migrateComponents(ctx: Context, section: string, rules: Record<string, ComponentRule>, skip = new Set<Node>(), options: MigrateComponentsOptions = {}) {
   walkComponents(ctx, (element, component) => {
+    if (options.only && !options.only(element, component)) return
     if (component === 'Theme') {
       const ui = attributesOf(element).find(attribute => attribute.name === 'ui' && attribute.kind === 'bind')
       for (const [name, config] of properties(ui?.expression)) {
@@ -177,10 +230,31 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
           if (message) report(ctx, section, attribute.prop.loc.start.offset, `\`${attribute.name}="${value}"\` on ${label}: ${message}`)
         }
       }
+      if (prop.negate) {
+        negateAttribute(ctx, section, attribute, prop, label)
+        continue
+      }
+      if (prop.replace) {
+        const key = attribute.kind === 'static' ? attribute.value?.value ?? '' : attribute.expression?.type === 'BooleanLiteral' ? `:${attribute.expression.value}` : undefined
+        const to = key === undefined ? undefined : prop.replace[key]
+        if (to === undefined) {
+          if (prop.otherwise) report(ctx, section, attribute.prop.loc.start.offset, `\`${attribute.name}\` on ${label}: ${prop.otherwise}`)
+        } else if (to) {
+          ctx.s.overwrite(attribute.prop.loc.start.offset, attribute.prop.loc.end.offset, to)
+          record(ctx, section)
+        } else {
+          removeAttribute(ctx, attribute)
+          record(ctx, section)
+        }
+        continue
+      }
       if (prop.remove) {
         removeAttribute(ctx, attribute)
         record(ctx, section)
         continue
+      }
+      if (prop.keys && isObject(attribute.expression)) {
+        record(ctx, section, renameKeys(ctx, attribute.expression, prop.keys))
       }
       if (prop.values) {
         if (attribute.kind === 'static' && attribute.value && prop.values[attribute.value.value]) {
@@ -195,9 +269,22 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
         record(ctx, section)
       }
     }
+
+    if (rule.templateSlots || rule.templateSlotReports) {
+      for (const slot of templateSlots(element)) {
+        const message = rule.templateSlotReports?.[slot.name]
+        if (message) report(ctx, section, slot.prop.loc.start.offset, `\`#${slot.name}\` in ${label}: ${message}`)
+        const to = rule.templateSlots?.[slot.name]
+        if (to) {
+          ctx.s.overwrite(slot.range[0], slot.range[1], to)
+          record(ctx, section)
+        }
+      }
+    }
   })
 
   // App config and Vue plugin `ui` objects: only the entries shaped like a theme
+  if (options.config === false) return
   for (const ui of configObjects(ctx)) {
     for (const [name, config] of properties(ui)) {
       const component = pascalCase(name)
@@ -248,4 +335,102 @@ export function localeMessages(ctx: Context): Node[] {
     })
   }
   return out
+}
+
+/** Writes a renamed boolean with the opposite value: `:unmount-on-hide="false"` gives `keep-mounted`. */
+function negateAttribute(ctx: Context, section: string, attribute: Attribute, prop: PropRule, label: string) {
+  const expression = attribute.expression
+  const value = attribute.kind === 'static' ? (attribute.value ? undefined : true) : expression?.type === 'BooleanLiteral' ? expression.value : undefined
+  if (value === true) {
+    // The new default
+    removeAttribute(ctx, attribute)
+  } else if (value === false) {
+    ctx.s.overwrite(attribute.prop.loc.start.offset, attribute.prop.loc.end.offset, sameCase(ctx.code.slice(...attribute.range), prop.to!))
+  } else if (attribute.kind === 'bind' && expression) {
+    const source = ctx.code.slice(expression.start, expression.end)
+    const negated = /^[\w$.?]+$/.test(source) ? `!${source}` : `!(${source})`
+    ctx.s.overwrite(attribute.prop.loc.start.offset, attribute.prop.loc.end.offset, `:${sameCase(ctx.code.slice(...attribute.range), prop.to!)}="${negated}"`)
+  } else {
+    if (prop.otherwise) report(ctx, section, attribute.prop.loc.start.offset, `\`${attribute.name}\` on ${label}: ${prop.otherwise}`)
+    return
+  }
+  record(ctx, section)
+}
+
+/** The `<template #name>` children of a component, with the range of the name. Dynamic names are left out. */
+export function templateSlots(element: ElementNode): { name: string, prop: DirectiveNode, range: [number, number], template: ElementNode }[] {
+  const out: { name: string, prop: DirectiveNode, range: [number, number], template: ElementNode }[] = []
+  for (const child of element.children) {
+    if (child.type !== 1 || child.tag !== 'template') continue
+    for (const prop of child.props) {
+      if (prop.type === 7 && prop.name === 'slot' && prop.arg?.type === 4 && prop.arg.isStatic) {
+        out.push({ name: prop.arg.content, prop, range: [prop.arg.loc.start.offset, prop.arg.loc.end.offset], template: child })
+      }
+    }
+  }
+  return out
+}
+
+/** The ranges of a component's tag names: `UModal` in `<UModal>` and in `</UModal>`. */
+export function tagRanges(element: ElementNode): [number, number][] {
+  const start = element.loc.start.offset + 1
+  const ranges: [number, number][] = [[start, start + element.tag.length]]
+  if (!element.isSelfClosing) {
+    const index = element.loc.source.lastIndexOf(`</${element.tag}`)
+    if (index > 0) ranges.push([element.loc.start.offset + index + 2, element.loc.start.offset + index + 2 + element.tag.length])
+  }
+  return ranges
+}
+
+/** The tag of a renamed component, written like `tag`: `LazyUModal` gives `LazyUDialog`, `u-modal` gives `u-dialog`. */
+export function renamedTag(tag: string, from: string, to: string): string {
+  if (tag.endsWith(from)) return tag.slice(0, -from.length) + to
+  return tag.slice(0, -kebabCase(from).length) + kebabCase(to)
+}
+
+/** Renames a component's tags. */
+export function renameTag(ctx: Context, element: ElementNode, from: string, to: string) {
+  const tag = renamedTag(element.tag, from, to)
+  for (const [start, end] of tagRanges(element)) ctx.s.overwrite(start, end, tag)
+}
+
+/**
+ * Moves attributes into an object prop: `reference` into `:content="{ anchor }"`.
+ * Merges into an object literal already set, or writes the prop in place of the first attribute.
+ * Returns false, and changes nothing, when the prop is set to something else.
+ */
+export function moveIntoObject(ctx: Context, element: ElementNode, target: string, entries: { attribute: Attribute, key: string, value: string }[]): boolean {
+  if (!entries.length) return true
+  const attributes = attributesOf(element)
+  const existing = attributes.find(attribute => attribute.kind !== 'on' && attribute.name === target)
+  const text = entries.map(({ key, value }) => `${key}: ${value}`).join(', ')
+  if (!existing) {
+    const [first, ...rest] = entries
+    const written = ctx.code.slice(...first!.attribute.range)
+    ctx.s.overwrite(first!.attribute.prop.loc.start.offset, first!.attribute.prop.loc.end.offset, `:${sameCase(written, target)}="${inAttribute(`{ ${text} }`, '"')}"`)
+    for (const { attribute } of rest) removeAttribute(ctx, attribute)
+    return true
+  }
+  if (!isObject(existing.expression)) return false
+  // Written once every migration ran, after what they removed from it
+  appendProperties(ctx, existing.expression, entries.map(({ key, value }) => inAttribute(`${key}: ${value}`, quoteOf(existing))))
+  for (const { attribute } of entries) removeAttribute(ctx, attribute)
+  return true
+}
+
+/** Renames members a component exposes, `carousel.value?.viewportRef`, or reports them. */
+export function migrateExposed(ctx: Context, section: string, members: Record<string, { to?: string, report?: string }>) {
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      if ((node.type !== 'MemberExpression' && node.type !== 'OptionalMemberExpression') || node.computed || node.property.type !== 'Identifier') return
+      const member = members[node.property.name]
+      if (!member) return
+      if (member.to) {
+        ctx.s.overwrite(node.property.start, node.property.end, member.to)
+        record(ctx, section)
+      } else if (member.report) {
+        report(ctx, section, node.property.start, `\`${node.property.name}\`: ${member.report}`)
+      }
+    })
+  }
 }
