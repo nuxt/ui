@@ -53,7 +53,7 @@ export interface FormFieldSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, inject, provide, useId, watch } from 'vue'
+import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -89,11 +89,28 @@ const id = ref(useId())
 const ariaId = id.value
 
 const formInputs = inject(formInputsInjectionKey, undefined)
-watch(id, () => {
+let formInput: { id?: string, pattern?: RegExp } | undefined
+function registerFormInput() {
   if (formInputs && props.name) {
-    formInputs.value[props.name] = { id: id.value, pattern: props.errorPattern }
+    formInput = { id: id.value, pattern: props.errorPattern }
+    formInputs.value[props.name] = formInput
   }
-}, { immediate: true })
+}
+
+watch(id, registerFormInput, { immediate: true })
+// Registers again when another field with the same name unmounts.
+watch(() => props.name && formInputs?.value[props.name], (input) => {
+  if (!input) {
+    registerFormInput()
+  }
+})
+
+onBeforeUnmount(() => {
+  if (formInputs && props.name && toRaw(formInputs.value[props.name]) === formInput) {
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+    delete formInputs.value[props.name]
+  }
+})
 
 provide(inputIdInjectionKey, id)
 
