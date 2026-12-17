@@ -916,10 +916,13 @@ import { LazyUContentSurround } from '#components'
 import theme from '#build/ui/content/content-toc'
 import ContentNavigation from '@nuxt/ui/components/content/ContentNavigation.vue'
 const Toc = resolveComponent('UContentToc')
+const Kebab = resolveComponent('u-content-toc')
 const links: ContentTocLink[] = []
 </script>
 
 <template>
+  <component :is="ContentNavigation" />
+  <component :is="LazyUContentSurround" />
   <UContentToc :links="links" :ui="{ link: 'text-sm' }">
     <template #top />
   </UContentToc>
@@ -939,10 +942,13 @@ import { LazyUPageSurround } from '#components'
 import theme from '#build/ui/page-toc'
 import ContentNavigation from '@nuxt/ui/components/NavigationAccordion.vue'
 const Toc = resolveComponent('UPageToc')
+const Kebab = resolveComponent('u-page-toc')
 const links: PageTocLink[] = []
 </script>
 
 <template>
+  <component :is="ContentNavigation" />
+  <component :is="LazyUPageSurround" />
   <UPageToc :links="links" :ui="{ link: 'text-sm' }">
     <template #top />
   </UPageToc>

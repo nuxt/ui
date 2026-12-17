@@ -1,6 +1,6 @@
 import { camelCase, kebabCase } from 'scule'
 import type { Context, ElementNode, Node } from './ast'
-import { componentName, configObjects, isObject, isString, properties, record, renameKeys, report, setString, walk } from './ast'
+import { componentName, configObjects, expressions, isObject, isString, properties, record, renameKeys, report, setString, walk } from './ast'
 import { attributesOf, localeMessages, renameTag, walkComponents } from './components'
 import { importedName } from './imports'
 import { texts } from './strings'
@@ -28,10 +28,10 @@ function references(script: Node, name: string): Node[] {
   return out
 }
 
-/** Renames a local name across the scripts of a file. */
+/** Renames a local name across the scripts and template expressions of a file: `:is="UContentToc"`. */
 export function renameReferences(ctx: Context, from: string, to: string): number {
   let count = 0
-  for (const script of ctx.scripts) {
+  for (const script of expressions(ctx)) {
     // A shorthand `{ UContentToc }` holds the key and the value at the same range
     const seen = new Set<number>()
     for (const node of references(script, from)) {
@@ -157,7 +157,9 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
       const component = componentName(name, prefix)
       const rename = component && renames[component]
       if (!rename) return
-      setString(ctx, node.arguments[0], name.slice(0, -component.length) + rename.to)
+      // `u-content-toc` keeps its kebab case
+      const [length, to] = /^[a-z]/.test(name) ? [kebabCase(component).length, kebabCase(rename.to)] : [component.length, rename.to]
+      setString(ctx, node.arguments[0], name.slice(0, -length) + to)
       record(ctx, section)
     })
   }
