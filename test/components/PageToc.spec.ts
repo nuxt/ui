@@ -1,12 +1,16 @@
-import { describe, vi } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
+import { nextTick, reactive } from 'vue'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
 import PageToc from '../../src/runtime/components/PageToc.vue'
 import { renderEach } from '../component-render'
 import theme from '#build/ui/page-toc'
 
+const updateHeadings = vi.hoisted(() => vi.fn())
+
 vi.mock('../../src/runtime/composables/useScrollspy', () => ({
   useScrollspy: () => ({
     activeHeadings: ['installation'],
-    updateHeadings: () => {}
+    updateHeadings
   })
 }))
 
@@ -68,4 +72,20 @@ describe('PageToc', () => {
     ['with top slot', { props, slots: { top: () => 'Top slot' } }],
     ['with bottom slot', { props, slots: { bottom: () => 'Bottom slot' } }]
   ])
+
+  it('observes a heading pushed to the links', async () => {
+    const heading = document.createElement('h2')
+    heading.id = 'pushed'
+    document.body.appendChild(heading)
+    const reactiveProps = reactive({ links: [{ id: 'installation', depth: 2, text: 'Installation' }] })
+    const wrapper = await mountSuspended(PageToc, { props: reactiveProps })
+
+    updateHeadings.mockClear()
+    reactiveProps.links.push({ id: 'pushed', depth: 2, text: 'Pushed' })
+    await nextTick()
+    expect(updateHeadings).toHaveBeenLastCalledWith([heading])
+
+    wrapper.unmount()
+    heading.remove()
+  })
 })

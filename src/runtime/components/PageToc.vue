@@ -250,13 +250,19 @@ function refreshHeadings() {
 }
 
 // The page hooks only fire in Nuxt
-onMounted(() => nextTick(refreshHeadings))
-watch(() => props.links, () => nextTick(refreshHeadings))
+let mounted = false
+onMounted(() => {
+  mounted = true
+  nextTick(() => mounted && refreshHeadings())
+})
+// Deep, so a link pushed in place is observed too
+watch(() => props.links, refreshHeadings, { deep: true, flush: 'post' })
 
 const offLoadingEnd = nuxtApp.hooks.hook('page:loading:end', refreshHeadings)
 const offTransitionFinish = nuxtApp.hooks.hook('page:transition:finish', refreshHeadings)
 
 onUnmounted(() => {
+  mounted = false
   offLoadingEnd()
   offTransitionFinish()
 })
