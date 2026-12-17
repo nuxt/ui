@@ -5,11 +5,25 @@ import type { VueWrapper } from '@vue/test-utils'
 import { defineComponent, h, nextTick } from 'vue'
 import { createTriggerMenuController } from '@ui-sdk/vue/trigger-menu'
 import { useTour } from '../../src/runtime/composables/useTour'
-import type { MenuItem as MenuItemData } from '../../src/runtime/components/Menu.vue'
-import type { TabsItem } from '../../src/runtime/components/Tabs.vue'
-import type { ToolbarItem } from '../../src/runtime/components/Toolbar.vue'
-import type { TimelineItem } from '../../src/runtime/components/Timeline.vue'
-import type { SelectItem as SelectItemData, SelectInputProps } from '../../src/runtime/components/Select.vue'
+import type { MenuItem as MenuItemData, MenuActionItem, MenuProps } from '../../src/runtime/components/Menu.vue'
+import type { TabsItem, TabsProps } from '../../src/runtime/components/Tabs.vue'
+import type { ToolbarItem, ToolbarButtonItem, ToolbarProps } from '../../src/runtime/components/Toolbar.vue'
+import type { TimelineItem, TimelineProps } from '../../src/runtime/components/Timeline.vue'
+import type { AccordionItem, AccordionProps } from '../../src/runtime/components/Accordion.vue'
+import type { AutocompleteItem, AutocompleteItemObject, AutocompleteProps } from '../../src/runtime/components/Autocomplete.vue'
+import type { BreadcrumbItem, BreadcrumbProps } from '../../src/runtime/components/Breadcrumb.vue'
+import type { CheckboxGroupItem, CheckboxGroupProps } from '../../src/runtime/components/CheckboxGroup.vue'
+import type { ComboboxItem, ComboboxItemObject, ComboboxProps } from '../../src/runtime/components/Combobox.vue'
+import type { CommandItem, CommandActionItem, CommandProps } from '../../src/runtime/components/Command.vue'
+import type { EditorToolbarItem, EditorToolbarMenuItem, EditorToolbarProps } from '../../src/runtime/components/EditorToolbar.vue'
+import type { ListboxItem, ListboxItemObject, ListboxProps } from '../../src/runtime/components/Listbox.vue'
+import type { NavigationMenuItem, NavigationMenuLinkItem, NavigationMenuProps } from '../../src/runtime/components/NavigationMenu.vue'
+import type { RadioGroupItem, RadioGroupProps } from '../../src/runtime/components/RadioGroup.vue'
+import type { SegmentedControlItem, SegmentedControlProps } from '../../src/runtime/components/SegmentedControl.vue'
+import type { ToggleGroupItem, ToggleGroupProps } from '../../src/runtime/components/ToggleGroup.vue'
+import type { TreeItem, TreeProps } from '../../src/runtime/components/Tree.vue'
+import type { TriggerMenuItem, TriggerMenuItemObject, TriggerMenuTrigger } from '../../src/runtime/components/TriggerMenu.vue'
+import type { SelectItem as SelectItemData, SelectItemObject, SelectInputProps, SelectProps } from '../../src/runtime/components/Select.vue'
 import UTabs from '../../src/runtime/components/Tabs.vue'
 import USelect from '../../src/runtime/components/Select.vue'
 import UMenu from '../../src/runtime/components/Menu.vue'
@@ -249,6 +263,65 @@ it('types aria-* and data-* on items and search fields', () => {
   const select: SelectItemData[] = [{ 'label': 'France', 'value': 'fr', 'data-testid': 'country-fr' }]
   const input: SelectInputProps = { 'placeholder': 'Search', 'data-testid': 'search', 'enterKeyHint': 'search' }
   expect([menu, tabs, toolbar, timeline, select, input]).toHaveLength(6)
+})
+
+// An `interface` has no index signature: items typed by one still fit, and a typo is still refused
+it('takes items typed by an interface', () => {
+  interface Row { label: string, value: string, class?: string }
+  const rows: Row[] = [{ label: 'One', value: 'one' }]
+  const fits = <T>(items: T[]) => items
+  // The union item types take them as they are
+  const lists = [
+    fits<AutocompleteItem>(rows), fits<CheckboxGroupItem>(rows), fits<ComboboxItem>(rows), fits<CommandItem>(rows),
+    fits<EditorToolbarItem>(rows), fits<ListboxItem>(rows), fits<MenuItemData>(rows), fits<NavigationMenuItem>(rows),
+    fits<RadioGroupItem>(rows), fits<SegmentedControlItem>(rows), fits<SelectItemData>(rows), fits<ToolbarItem>(rows),
+    fits<TriggerMenuItem>(rows)
+  ]
+  // Every component takes them in its `items`
+  const props: [
+    AccordionProps<Row>, AutocompleteProps<Row[]>, BreadcrumbProps<Row>, CheckboxGroupProps<Row>, ComboboxProps<Row[]>,
+    CommandProps<Row[]>, EditorToolbarProps<Row[]>, ListboxProps<Row[]>, MenuProps<Row[]>, NavigationMenuProps<Row>,
+    RadioGroupProps<Row>, SegmentedControlProps<Row>, SelectProps<Row[]>, TabsProps<Row>, TimelineProps<Row>,
+    ToggleGroupProps<Row>, ToolbarProps<Row[]>, TreeProps<Row>, TriggerMenuTrigger
+  ] = [
+    { items: rows }, { items: rows }, { items: rows }, { items: rows }, { items: rows },
+    { items: rows }, { items: rows, editor: {} as EditorToolbarProps['editor'] }, { items: rows }, { items: rows }, { items: rows },
+    { items: rows }, { items: rows }, { items: rows }, { items: rows }, { items: rows },
+    { items: rows }, { items: rows }, { items: rows }, { char: '/', items: rows }
+  ]
+  // @ts-expect-error a typo in an item is refused
+  const typo: TabsItem[] = [{ lable: 'One' }]
+  expect([lists, props, typo]).toHaveLength(3)
+})
+
+// The item types stay extendable by an `interface`, and the extended items fit too
+it('keeps item types extendable', () => {
+  interface MyAccordion extends AccordionItem { extra?: string }
+  interface MyAutocomplete extends AutocompleteItemObject { extra?: string }
+  interface MyBreadcrumb extends BreadcrumbItem { extra?: string }
+  interface MyCombobox extends ComboboxItemObject { extra?: string }
+  interface MyCommand extends CommandActionItem { extra?: string }
+  interface MyEditorToolbar extends EditorToolbarMenuItem { extra?: string }
+  interface MyListbox extends ListboxItemObject { extra?: string }
+  interface MyMenu extends MenuActionItem { extra?: string }
+  interface MyNavigationMenu extends NavigationMenuLinkItem { extra?: string }
+  interface MySelect extends SelectItemObject { extra?: string }
+  interface MyTab extends TabsItem { extra?: string }
+  interface MyTimeline extends TimelineItem { extra?: string }
+  interface MyToggle extends ToggleGroupItem { extra?: string }
+  interface MyToolbar extends ToolbarButtonItem { extra?: string }
+  interface MyTree extends TreeItem { extra?: string }
+  interface MyTrigger extends TriggerMenuItemObject { extra?: string }
+  const fits = <T>(items: T[]) => items
+  const lists = [
+    fits<AccordionItem>([] as MyAccordion[]), fits<AutocompleteItem>([] as MyAutocomplete[]), fits<BreadcrumbItem>([] as MyBreadcrumb[]),
+    fits<ComboboxItem>([] as MyCombobox[]), fits<CommandItem>([] as MyCommand[]), fits<EditorToolbarItem>([] as MyEditorToolbar[]),
+    fits<ListboxItem>([] as MyListbox[]), fits<MenuItemData>([] as MyMenu[]), fits<NavigationMenuItem>([] as MyNavigationMenu[]),
+    fits<SelectItemData>([] as MySelect[]), fits<TabsItem>([] as MyTab[]), fits<TimelineItem>([] as MyTimeline[]),
+    fits<ToggleGroupItem>([] as MyToggle[]), fits<ToolbarItem>([] as MyToolbar[]), fits<TreeItem>([] as MyTree[]),
+    fits<TriggerMenuItem>([] as MyTrigger[])
+  ]
+  expect(lists).toHaveLength(16)
 })
 
 describe('search field attributes', () => {

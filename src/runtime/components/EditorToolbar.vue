@@ -11,7 +11,7 @@ import type { MenuItem, MenuActionItem, MenuGroup, MenuSubmenu } from './Menu.vu
 import type { ToolbarProps, ToolbarButtonItem, ToolbarMenuItem, ToolbarSeparator } from './Toolbar.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { EditorItem, EditorCustomHandlers } from '../types/editor'
-import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type EditorToolbar = ComponentConfig<typeof theme, AppConfig, 'editorToolbar'>
@@ -45,15 +45,13 @@ export interface EditorToolbarGroup<H extends EditorCustomHandlers = EditorCusto
   label?: string
   /** Disables every control in the group. */
   disabled?: boolean
-  items: EditorToolbarControlItem<H>[]
+  items: LooseItem<EditorToolbarControlItem<H>>[]
   class?: any
 }
 
 /** A control, a group of controls or a separator. */
 export type EditorToolbarItem<H extends EditorCustomHandlers = EditorCustomHandlers>
-  = | EditorToolbarControlItem<H>
-    | EditorToolbarGroup<H>
-    | ToolbarSeparator
+  = LooseItem<EditorToolbarControlItem<H> | EditorToolbarGroup<H> | ToolbarSeparator>
 
 type EditorToolbarBaseProps<T extends readonly EditorToolbarItem[] = EditorToolbarItem[]> = {
   /**

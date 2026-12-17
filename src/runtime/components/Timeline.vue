@@ -6,7 +6,7 @@ import type { TimelineOptions, TimelineStatus } from '@ui-sdk/vue/timeline'
 import theme from '../theme/timeline'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
-import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 import type { PartTag } from '../utils/parts'
 
@@ -42,7 +42,7 @@ interface TimelineItemBase extends AriaDataAttributes {
  */
 export type TimelineItem<TMeta extends object = {}> = TimelineItemBase & TMeta
 
-export interface TimelineProps<T extends TimelineItem = TimelineItem> extends Omit<TimelineOptions, 'orientation'> {
+export interface TimelineProps<T extends LooseItem<TimelineItem> = TimelineItem> extends Omit<TimelineOptions, 'orientation'> {
   /**
    * The element each part should render as. A single value is the root.
    * @defaultValue { root: 'div', title: 'div' }
@@ -66,9 +66,9 @@ export interface TimelineProps<T extends TimelineItem = TimelineItem> extends Om
   ui?: Timeline['slots']
 }
 
-type SlotProps<T extends TimelineItem> = (props: { item: T, index: number }) => VNode[]
+type SlotProps<T extends LooseItem<TimelineItem>> = (props: { item: T, index: number }) => VNode[]
 
-export type TimelineSlots<T extends TimelineItem = TimelineItem> = {
+export type TimelineSlots<T extends LooseItem<TimelineItem> = TimelineItem> = {
   marker?: SlotProps<T>
   wrapper?: SlotProps<T>
   time?: SlotProps<T>
@@ -78,7 +78,7 @@ export type TimelineSlots<T extends TimelineItem = TimelineItem> = {
 
 </script>
 
-<script setup lang="ts" generic="T extends TimelineItem">
+<script setup lang="ts" generic="T extends LooseItem<TimelineItem>">
 import { computed } from 'vue'
 import { timeline } from '@ui-sdk/core/timeline'
 import { createTimelineController, Timeline as Root, TimelineItem as Item, TimelineMarker, TimelineConnector, TimelineTime, TimelineTitle as Title, TimelineDescription } from '@ui-sdk/vue/timeline'

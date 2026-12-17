@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { VNode } from 'vue'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { RadioGroupOptions, RadioGroupValueChangeReason } from '@ui-sdk/vue/radio'
@@ -31,7 +31,7 @@ interface RadioGroupItemBase extends AriaDataAttributes {
  * A radio of the group, or its label as a string, which is also its value.
  * An object item takes the custom fields `TMeta` adds, like `RadioGroupItem<{ price: string }>`. They reach the slots typed.
  */
-export type RadioGroupItem<TMeta extends object = {}> = string | (RadioGroupItemBase & TMeta)
+export type RadioGroupItem<TMeta extends object = {}> = LooseItem<string | (RadioGroupItemBase & TMeta)>
 
 export interface RadioGroupProps<T extends RadioGroupItem = RadioGroupItem> extends Omit<RadioGroupOptions, 'value' | 'defaultValue' | 'onValueChange'> {
   /**

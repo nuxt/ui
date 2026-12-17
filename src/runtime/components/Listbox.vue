@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { ComputedRef, CSSProperties, VNode } from 'vue'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { ListItem, ListGroup, ListSeparator, ListHighlightDetails, ListboxSharedOptions, ListboxItemState, ListboxValueChangeReason } from '@ui-sdk/vue/listbox'
@@ -40,7 +40,7 @@ interface ListboxItemBase<V = string> extends ListItem<V>, AriaDataAttributes {
  */
 export type ListboxItemObject<V = string, TMeta extends object = {}> = ListboxItemBase<V> & TMeta
 
-export interface ListboxGroup<V = string, TMeta extends object = {}> extends ListGroup<V, ListboxItemObject<V, TMeta>> {
+export interface ListboxGroup<V = string, TMeta extends object = {}> extends ListGroup<V, LooseItem<ListboxItemObject<V, TMeta>>> {
   class?: any
   ui?: Partial<Pick<Listbox['slots'], 'group' | 'groupLabel'>>
 }
@@ -52,7 +52,7 @@ export interface ListboxSeparator extends ListSeparator {
 /**
  * UI SDK's `ListData` entry: a string, an item, a group or a separator.
  */
-export type ListboxItem<V = string, TMeta extends object = {}> = (V & string) | ListboxItemObject<V, TMeta> | ListboxGroup<V, TMeta> | ListboxSeparator
+export type ListboxItem<V = string, TMeta extends object = {}> = LooseItem<(V & string) | ListboxItemObject<V, TMeta> | ListboxGroup<V, TMeta> | ListboxSeparator>
 
 type EntryItem<I> = I extends { type: 'group', items: readonly (infer G)[] } ? G : I extends { type: 'separator' } ? never : I
 type EntryValue<I> = I extends string ? I : I extends { value: infer V } ? V : never

@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { VNode, StyleValue, CSSProperties } from 'vue'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails } from '@ui-sdk/core'
 import type { ListAnnouncement, ListHighlightDetails, MatchSegment, AutocompleteContentProps, AutocompleteStatusState, AutocompleteValueChangeDetails, AutocompleteOpenChangeReason, AutocompleteDismissReason, AutocompleteSubmitDetails, AutocompleteItemState, AutocompleteOptions } from '@ui-sdk/vue/autocomplete'
@@ -55,7 +55,7 @@ export interface AutocompleteGroup<TMeta extends object = {}> {
   type: 'group'
   /** The heading of the group, which names it. */
   label?: string
-  items: (AutocompleteItemObject<TMeta> | string)[]
+  items: LooseItem<AutocompleteItemObject<TMeta> | string>[]
   class?: any
   ui?: Partial<Pick<Autocomplete['slots'], 'group' | 'groupLabel'>>
 }
@@ -68,7 +68,7 @@ export interface AutocompleteSeparator {
 /**
  * UI SDK's `ListData` entry: a string, a suggestion, a group or a separator.
  */
-export type AutocompleteItem<TMeta extends object = {}> = string | AutocompleteItemObject<TMeta> | AutocompleteGroup<TMeta> | AutocompleteSeparator
+export type AutocompleteItem<TMeta extends object = {}> = LooseItem<string | AutocompleteItemObject<TMeta> | AutocompleteGroup<TMeta> | AutocompleteSeparator>
 
 type EntryItem<I> = I extends { type: 'group', items: readonly (infer G)[] } ? G : I extends { type: 'separator' } ? never : I
 // In the slots a string item is an object too, `{ value, label }`

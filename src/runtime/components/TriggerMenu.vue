@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { VNode } from 'vue'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, ListHighlightDetails } from '@ui-sdk/core'
 import type { ListFilter, TextEditorAdapter, TokenInsert, TriggerAfter, TriggerArgument, TriggerMatch, TriggerRule, TriggerMenuContentProps, TriggerMenuContentState, TriggerMenuDismissReason, TriggerMenuOpenChangeReason, TriggerMenuOptions, TriggerMenuQueryChangeReason, TriggerMenuSelectDetails } from '@ui-sdk/vue/trigger-menu'
@@ -58,7 +58,7 @@ export interface TriggerMenuGroup<TMeta extends object = {}> {
   type: 'group'
   /** The heading of the group, which names it. */
   label?: string
-  items: (TriggerMenuItemObject<TMeta> | string)[]
+  items: LooseItem<TriggerMenuItemObject<TMeta> | string>[]
   class?: any
   ui?: Partial<Pick<TriggerMenu['slots'], 'group' | 'groupLabel'>>
 }
@@ -71,7 +71,7 @@ export interface TriggerMenuSeparator {
 /**
  * UI SDK's `ListData` entry: a string, a suggestion, a group or a separator.
  */
-export type TriggerMenuItem<TMeta extends object = {}> = string | TriggerMenuItemObject<TMeta> | TriggerMenuGroup<TMeta> | TriggerMenuSeparator
+export type TriggerMenuItem<TMeta extends object = {}> = LooseItem<string | TriggerMenuItemObject<TMeta> | TriggerMenuGroup<TMeta> | TriggerMenuSeparator>
 
 /**
  * A trigger: UI SDK's `TriggerDefinition`, for Nuxt UI's items.

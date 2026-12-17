@@ -163,3 +163,12 @@ export type AriaDataAttributes = {
   [key: `aria-${string}`]: unknown
   [key: `data-${string}`]: unknown
 }
+
+/**
+ * An item type without its `aria-*` and `data-*` index signatures.
+ * An `interface` has no index signature, so an item typed by one fits this and not the item type itself.
+ */
+export type WithoutAttributes<T> = { [K in keyof T as `aria-${string}` extends K ? never : `data-${string}` extends K ? never : K]: T[K] }
+
+/** An item type, or the same item typed by an `interface`. Spreads over a union: strings stay as they are. */
+export type LooseItem<T> = T extends object ? T | WithoutAttributes<T> : T

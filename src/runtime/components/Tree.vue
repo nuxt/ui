@@ -7,7 +7,7 @@ import type { TreeOptions, TreeItemData, TreeItemState, TreeMode, TreeController
 import theme from '../theme/tree'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps, LinkPropsKeys } from './Link.vue'
-import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Tree = ComponentConfig<typeof theme, AppConfig, 'tree'>
@@ -43,13 +43,13 @@ interface TreeItemBase extends Omit<TreeItemData, 'children' | 'href'>, Pick<Lin
  * `children` makes it a branch, and an empty array a branch whose children load with `loadChildren`.
  */
 export type TreeItem<TMeta extends object = {}> = TreeItemBase & TMeta & {
-  children?: TreeItem<TMeta>[]
+  children?: LooseItem<TreeItem<TMeta>>[]
 }
 
 /** The selected value: one item's `value` or `null`, or a list with `mode: 'multiple'`. */
 export type TreeModelValue<M extends TreeMode = 'single'> = M extends 'multiple' ? string[] : string | null
 
-export interface TreeProps<T extends TreeItem = TreeItem, M extends TreeMode = 'single'> extends Omit<TreeOptions, 'items' | 'mode' | 'value' | 'defaultValue' | 'onValueChange' | 'onExpandedChange' | 'onCheckedChange' | 'onHighlight' | 'controller'> {
+export interface TreeProps<T extends LooseItem<TreeItem> = TreeItem, M extends TreeMode = 'single'> extends Omit<TreeOptions, 'items' | 'mode' | 'value' | 'defaultValue' | 'onValueChange' | 'onExpandedChange' | 'onCheckedChange' | 'onHighlight' | 'controller'> {
   /** The items, each a `value` unique in the tree and a `label`, and `children` for a branch. */
   items?: T[]
   /**
@@ -149,7 +149,7 @@ export interface TreeEmits<M extends TreeMode = 'single'> {
 
 type ItemSlotProps<T> = { item: T, index: number } & TreeItemState
 
-export type TreeSlots<T extends TreeItem = TreeItem> = {
+export type TreeSlots<T extends LooseItem<TreeItem> = TreeItem> = {
   'item'?(props: ItemSlotProps<T> & { ui: Tree['ui'] }): VNode[]
   'item-leading'?(props: ItemSlotProps<T> & { ui: Tree['ui'] }): VNode[]
   'item-label'?(props: ItemSlotProps<T>): VNode[]
@@ -160,7 +160,7 @@ export type TreeSlots<T extends TreeItem = TreeItem> = {
 
 </script>
 
-<script setup lang="ts" generic="T extends TreeItem, M extends TreeMode = 'single'">
+<script setup lang="ts" generic="T extends LooseItem<TreeItem>, M extends TreeMode = 'single'">
 import { computed, mergeProps, onMounted, ref, useTemplateRef } from 'vue'
 import { Tree as TreeRoot, TreeItem as TreeItemPart, TreeItemLabel, TreeItemIndicator, TreeItemCheckbox, TreeGroup, createTreeController, treeFromPaths, visibleTreeRows } from '@ui-sdk/vue/tree'
 import { createReusableTemplate } from '@vueuse/core'

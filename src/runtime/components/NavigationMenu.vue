@@ -11,7 +11,7 @@ import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
 import type { TooltipProps } from './Tooltip.vue'
-import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type NavigationMenu = ComponentConfig<typeof theme, AppConfig, 'navigationMenu'>
@@ -60,7 +60,7 @@ export type NavigationMenuLinkItem<TMeta extends object = {}> = Omit<LinkProps, 
   closeOnSelect?: boolean
   /** The name of a slot to render this item with, and `<slot>-leading`, `<slot>-label`, `<slot>-trailing`, `<slot>-content`. */
   slot?: string
-  children?: NavigationMenuLinkItem<TMeta>[]
+  children?: LooseItem<NavigationMenuLinkItem<TMeta>>[]
   onSelect?: (event: Event) => void
   class?: any
   ui?: Partial<Pick<NavigationMenu['slots'], 'item' | 'link' | 'trigger' | 'linkIcon' | 'linkLeadingAvatar' | 'linkLeadingChip' | 'linkLabel' | 'linkLabelExternalIcon' | 'linkTrailing' | 'linkTrailingBadge' | 'linkTrailingIcon' | 'content' | 'childList' | 'childLabel' | 'childItem' | 'childLink' | 'childLinkIcon' | 'childLinkWrapper' | 'childLinkLabel' | 'childLinkLabelExternalIcon' | 'childLinkDescription' | 'childContent' | 'childTrailingIcon'>>
@@ -70,7 +70,7 @@ export interface NavigationMenuGroup<TMeta extends object = {}> {
   type: 'group'
   /** Shown above the items in a vertical menu, and read by screen readers in both orientations. */
   label?: string
-  items: NavigationMenuLinkItem<TMeta>[]
+  items: LooseItem<NavigationMenuLinkItem<TMeta>>[]
   class?: any
 }
 
@@ -82,7 +82,7 @@ export interface NavigationMenuSeparator {
 /**
  * An entry of the menu: an item, a group of items or a separator.
  */
-export type NavigationMenuItem<TMeta extends object = {}> = NavigationMenuLinkItem<TMeta> | NavigationMenuGroup<TMeta> | NavigationMenuSeparator
+export type NavigationMenuItem<TMeta extends object = {}> = LooseItem<NavigationMenuLinkItem<TMeta> | NavigationMenuGroup<TMeta> | NavigationMenuSeparator>
 
 type ItemOf<T> = T extends { type: 'group', items: readonly (infer G)[] } ? G : T extends { type: 'separator' } ? never : T
 

@@ -86,6 +86,12 @@ describe('Toolbar', () => {
     expect(wrapper.find('[data-slot="toolbar-button"]').attributes('aria-label')).toBe('Undo')
   })
 
+  it('names a group by its `aria-label` without a `label`', async () => {
+    const wrapper = await mountSuspended(Toolbar, { props: { items: [{ 'type': 'group', 'aria-label': 'Format', 'items': [{ label: 'Bold' }] }] } })
+
+    expect(wrapper.find('[data-slot="toolbar-group"]').attributes('aria-label')).toBe('Format')
+  })
+
   it('keeps a disabled control focusable and refuses its click', async () => {
     const onClick = vi.fn()
     const wrapper = await mountSuspended(Toolbar, { props: { items: [{ 'aria-label': 'Redo', 'disabled': true, onClick }] } })

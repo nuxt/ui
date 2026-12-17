@@ -6,7 +6,7 @@ import type { SegmentedControlOptions, SegmentedControlIndicatorProps, Segmented
 import theme from '../theme/segmented-control'
 import type { IconProps } from './Icon.vue'
 import type { ComponentConfig } from '../types/tv'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 
 type SegmentedControl = ComponentConfig<typeof theme, AppConfig, 'segmentedControl'>
 
@@ -32,7 +32,7 @@ interface SegmentedControlItemBase extends AriaDataAttributes {
  * An item of the control, or its label as a string, which is also its value.
  * An object item takes the custom fields `TMeta` adds, like `SegmentedControlItem<{ count: number }>`. They reach the slots typed.
  */
-export type SegmentedControlItem<TMeta extends object = {}> = string | (SegmentedControlItemBase & TMeta)
+export type SegmentedControlItem<TMeta extends object = {}> = LooseItem<string | (SegmentedControlItemBase & TMeta)>
 
 export interface SegmentedControlProps<T extends SegmentedControlItem = SegmentedControlItem> extends Omit<SegmentedControlOptions, 'value' | 'defaultValue' | 'onValueChange' | 'orientation'> {
   items?: T[]

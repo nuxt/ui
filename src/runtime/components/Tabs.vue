@@ -9,7 +9,7 @@ import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps, LinkPropsKeys } from './Link.vue'
-import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 import type { PartTag } from '../utils/parts'
 
@@ -55,7 +55,7 @@ interface TabsItemBase extends Pick<LinkProps, LinkPropsKeys>, AriaDataAttribute
  */
 export type TabsItem<TMeta extends object = {}> = TabsItemBase & TMeta
 
-export interface TabsProps<T extends TabsItem = TabsItem> extends Omit<TabsOptions, 'value' | 'defaultValue' | 'onValueChange'> {
+export interface TabsProps<T extends LooseItem<TabsItem> = TabsItem> extends Omit<TabsOptions, 'value' | 'defaultValue' | 'onValueChange'> {
   /**
    * The element each part should render as. A single value is the root.
    * @defaultValue { root: 'div', list: 'div', panel: 'div' }
@@ -98,9 +98,9 @@ export interface TabsEmits {
   'valueChange': [value: string | null, details: ChangeDetails<TabsValueChangeReason>]
 }
 
-type SlotProps<T extends TabsItem> = (props: { item: T, index: number, selected: boolean, ui: Tabs['ui'] }) => VNode[]
+type SlotProps<T extends LooseItem<TabsItem>> = (props: { item: T, index: number, selected: boolean, ui: Tabs['ui'] }) => VNode[]
 
-export type TabsSlots<T extends TabsItem = TabsItem> = {
+export type TabsSlots<T extends LooseItem<TabsItem> = TabsItem> = {
   'leading'?: SlotProps<T>
   'default'?(props: { item: T, index: number, selected: boolean }): VNode[]
   'trailing'?: SlotProps<T>
@@ -111,7 +111,7 @@ export type TabsSlots<T extends TabsItem = TabsItem> = {
 
 </script>
 
-<script setup lang="ts" generic="T extends TabsItem">
+<script setup lang="ts" generic="T extends LooseItem<TabsItem>">
 import { computed, mergeProps } from 'vue'
 import { tabs } from '@ui-sdk/core/tabs'
 import { createTabsController, Tabs as Root, TabsList as List, TabsIndicator, TabsTab, TabsTabIcon, TabsPanel as Panel } from '@ui-sdk/vue/tabs'

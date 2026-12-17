@@ -9,7 +9,7 @@ import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { MenuItem, MenuProps } from './Menu.vue'
 import type { TooltipProps } from './Tooltip.vue'
-import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Toolbar = ComponentConfig<typeof theme, AppConfig, 'toolbar'>
@@ -66,7 +66,7 @@ export interface ToolbarGroup<TMeta extends object = {}> extends AriaDataAttribu
   label?: string
   /** Disables every control in the group. They stay focusable with `aria-disabled`. */
   disabled?: boolean
-  items: ToolbarControlItem<TMeta>[]
+  items: LooseItem<ToolbarControlItem<TMeta>>[]
   class?: any
 }
 
@@ -80,7 +80,7 @@ export type ToolbarControlItem<TMeta extends object = {}> = ToolbarButtonItem<TM
 /**
  * A control (a button, a link, a toggle or a menu), a group of controls or a separator.
  */
-export type ToolbarItem<TMeta extends object = {}> = ToolbarControlItem<TMeta> | ToolbarGroup<TMeta> | ToolbarSeparator
+export type ToolbarItem<TMeta extends object = {}> = LooseItem<ToolbarControlItem<TMeta> | ToolbarGroup<TMeta> | ToolbarSeparator>
 
 // The controls of the toolbar, at any depth: what the item slots receive
 type ControlOf<I> = I extends { type: 'separator' } ? never
@@ -291,7 +291,7 @@ defineExpose({
     <template v-for="(entry, index) in (props.items as unknown as Record<string, any>[] | undefined)" :key="index">
       <ToolbarSeparatorPart v-if="entry.type === 'separator'" v-bind="getItemAttrs(entry)" :class="entry.class" />
 
-      <ToolbarGroupPart v-else-if="entry.type === 'group'" v-bind="getItemAttrs(entry)" :aria-label="entry.label" :disabled="entry.disabled" :class="entry.class">
+      <ToolbarGroupPart v-else-if="entry.type === 'group'" v-bind="getItemAttrs(entry)" :aria-label="entry.label ?? entry['aria-label']" :disabled="entry.disabled" :class="entry.class">
         <ReuseControlTemplate v-for="(item, itemIndex) in (entry.items as Record<string, any>[])" :key="itemIndex" :item="item" :index="itemIndex" />
       </ToolbarGroupPart>
 

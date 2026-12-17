@@ -7,7 +7,7 @@ import theme from '../theme/toggle-group'
 import type { ButtonProps, ButtonSlots } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 
 type ToggleGroup = ComponentConfig<typeof theme, AppConfig, 'toggleGroup'>
 
@@ -26,7 +26,7 @@ interface ToggleGroupItemBase extends Omit<ButtonProps, Exclude<LinkPropsKeys, '
  */
 export type ToggleGroupItem<TMeta extends object = {}> = ToggleGroupItemBase & TMeta
 
-export interface ToggleGroupProps<T extends ToggleGroupItem = ToggleGroupItem> extends Omit<ToggleGroupOptions, 'value' | 'defaultValue' | 'onValueChange'> {
+export interface ToggleGroupProps<T extends LooseItem<ToggleGroupItem> = ToggleGroupItem> extends Omit<ToggleGroupOptions, 'value' | 'defaultValue' | 'onValueChange'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -71,16 +71,16 @@ export interface ToggleGroupEmits {
   'change': [event: Event]
 }
 
-type SlotProps<T extends ToggleGroupItem> = (props: { item: T & { value: string }, index: number, pressed: boolean, ui: Parameters<NonNullable<ButtonSlots['default']>>[0]['ui'] }) => VNode[]
+type SlotProps<T extends LooseItem<ToggleGroupItem>> = (props: { item: T & { value: string }, index: number, pressed: boolean, ui: Parameters<NonNullable<ButtonSlots['default']>>[0]['ui'] }) => VNode[]
 
-export interface ToggleGroupSlots<T extends ToggleGroupItem = ToggleGroupItem> {
+export interface ToggleGroupSlots<T extends LooseItem<ToggleGroupItem> = ToggleGroupItem> {
   leading?: SlotProps<T>
   default?: SlotProps<T>
   trailing?: SlotProps<T>
 }
 </script>
 
-<script setup lang="ts" generic="T extends ToggleGroupItem">
+<script setup lang="ts" generic="T extends LooseItem<ToggleGroupItem>">
 import { computed, mergeProps, provide, useId } from 'vue'
 import { ToggleGroup as ToggleGroupRoot, Toggle, createToggleGroupController } from '@ui-sdk/vue/toggle'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'

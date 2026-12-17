@@ -9,7 +9,7 @@ import type { ButtonProps } from './Button.vue'
 import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps, LinkPropsKeys } from './Link.vue'
-import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { InputHTMLAttributes } from '../types/html'
 import type { ComponentConfig } from '../types/tv'
 
@@ -78,7 +78,7 @@ export interface CommandSeparator {
 /**
  * UI SDK's `CommandData` entry: a string, a command, a group or a separator.
  */
-export type CommandItem<TMeta extends object = {}> = string | CommandActionItem<TMeta> | CommandGroup<TMeta> | CommandSeparator
+export type CommandItem<TMeta extends object = {}> = LooseItem<string | CommandActionItem<TMeta> | CommandGroup<TMeta> | CommandSeparator>
 
 // The commands, at any depth: what the item slots receive. A string is an object there, `{ value, label }`.
 type RowOf<I> = I extends string ? CommandActionItem

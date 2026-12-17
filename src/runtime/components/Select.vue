@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { ComputedRef, CSSProperties, VNode, StyleValue } from 'vue'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
 import type { ListItem, ListGroup, ListSeparator, ListAnnouncement, ListHighlightDetails, MatchSegment, SelectContentProps, SelectClearProps as SelectClearPartProps, SelectValueProps, SelectStatusState, SelectSelectAllState, SelectItemState, SelectTriggerState, SelectDismissReason, SelectValueChangeReason, SelectOpenChangeReason, SelectQueryChangeReason, SelectSharedOptions } from '@ui-sdk/vue/select'
@@ -53,7 +53,7 @@ export interface SelectSelectAllProps {
   class?: any
 }
 
-export interface SelectGroup<V = string, TMeta extends object = {}> extends ListGroup<V, SelectItemObject<V, TMeta>> {
+export interface SelectGroup<V = string, TMeta extends object = {}> extends ListGroup<V, LooseItem<SelectItemObject<V, TMeta>>> {
   class?: any
   ui?: Partial<Pick<Select['slots'], 'group' | 'groupLabel'>>
 }
@@ -65,7 +65,7 @@ export interface SelectSeparator extends ListSeparator {
 /**
  * UI SDK's `ListData` entry: a string, an item, a group or a separator.
  */
-export type SelectItem<V = string, TMeta extends object = {}> = (V & string) | SelectItemObject<V, TMeta> | SelectGroup<V, TMeta> | SelectSeparator
+export type SelectItem<V = string, TMeta extends object = {}> = LooseItem<(V & string) | SelectItemObject<V, TMeta> | SelectGroup<V, TMeta> | SelectSeparator>
 
 type EntryItem<I> = I extends { type: 'group', items: readonly (infer G)[] } ? G : I extends { type: 'separator' } ? never : I
 type EntryValue<I> = I extends string ? I : I extends { value: infer V } ? V : never

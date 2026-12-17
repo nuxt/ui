@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { ComputedRef, VNode, StyleValue, CSSProperties } from 'vue'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails, DismissAttemptDetails, TextChangeDetails } from '@ui-sdk/core'
 import type { ListAnnouncement, ListHighlightDetails, MatchSegment, ComboboxContentProps, ComboboxStatusState, ComboboxValueProps, ComboboxValueChangeReason, ComboboxOpenChangeReason, ComboboxQueryChangeReason, ComboboxDismissReason, ComboboxSelectAllState, ComboboxItemState, ComboboxSharedOptions } from '@ui-sdk/vue/combobox'
@@ -55,7 +55,7 @@ export interface ComboboxGroup<V = string, TMeta extends object = {}> {
   type: 'group'
   /** The heading of the group, which names it. */
   label?: string
-  items: (ComboboxItemObject<V, TMeta> | (V & string))[]
+  items: LooseItem<ComboboxItemObject<V, TMeta> | (V & string)>[]
   class?: any
   ui?: Partial<Pick<Combobox['slots'], 'group' | 'groupLabel'>>
 }
@@ -68,7 +68,7 @@ export interface ComboboxSeparator {
 /**
  * UI SDK's `ListData` entry: a string, an item, a group or a separator.
  */
-export type ComboboxItem<V = string, TMeta extends object = {}> = (V & string) | ComboboxItemObject<V, TMeta> | ComboboxGroup<V, TMeta> | ComboboxSeparator
+export type ComboboxItem<V = string, TMeta extends object = {}> = LooseItem<(V & string) | ComboboxItemObject<V, TMeta> | ComboboxGroup<V, TMeta> | ComboboxSeparator>
 
 type EntryItem<I> = I extends { type: 'group', items: readonly (infer G)[] } ? G : I extends { type: 'separator' } ? never : I
 type EntryValue<I> = I extends string ? I : I extends { value: infer V } ? V : never

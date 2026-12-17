@@ -7,7 +7,7 @@ import theme from '../theme/menu'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
-import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Menu = ComponentConfig<typeof theme, AppConfig, 'menu'>
@@ -106,7 +106,7 @@ export interface MenuRadioGroup<TMeta extends object = {}> {
   value?: string | null
   /** The value selected at first, when uncontrolled. */
   defaultValue?: string | null
-  items: MenuRadioItem<TMeta>[]
+  items: LooseItem<MenuRadioItem<TMeta>>[]
   /** Runs when the selection wants to change. `details.cancel()` stops it. */
   onValueChange?: (value: string, details: ChangeDetails<MenuValueChangeReason>) => void
   class?: any
@@ -156,7 +156,7 @@ export type MenuSubmenu<TMeta extends object = {}> = MenuRow & {
 /**
  * UI SDK's `MenuData` entry: a string, an item, a checkbox item, a radio group, a group, a separator or a submenu.
  */
-export type MenuItem<TMeta extends object = {}> = string | MenuActionItem<TMeta> | MenuCheckboxItem<TMeta> | MenuRadioGroup<TMeta> | MenuGroup<TMeta> | MenuSeparator | MenuSubmenu<TMeta>
+export type MenuItem<TMeta extends object = {}> = LooseItem<string | MenuActionItem<TMeta> | MenuCheckboxItem<TMeta> | MenuRadioGroup<TMeta> | MenuGroup<TMeta> | MenuSeparator | MenuSubmenu<TMeta>>
 
 // The rows of the menu, at any depth: what the item slots receive. A string is an object there, `{ value, label }`.
 type RowOf<I> = I extends string ? MenuActionItem

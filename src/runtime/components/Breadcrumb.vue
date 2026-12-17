@@ -6,7 +6,7 @@ import theme from '../theme/breadcrumb'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
-import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Breadcrumb = ComponentConfig<typeof theme, AppConfig, 'breadcrumb'>
@@ -24,7 +24,7 @@ export interface BreadcrumbItem extends Omit<LinkProps, 'raw' | 'custom' | 'ui'>
   [key: string]: any
 }
 
-export interface BreadcrumbProps<T extends BreadcrumbItem = BreadcrumbItem> {
+export interface BreadcrumbProps<T extends LooseItem<BreadcrumbItem> = BreadcrumbItem> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'nav'
@@ -46,9 +46,9 @@ export interface BreadcrumbProps<T extends BreadcrumbItem = BreadcrumbItem> {
   ui?: Breadcrumb['slots']
 }
 
-type SlotProps<T extends BreadcrumbItem> = (props: { item: T, index: number, active: boolean, ui: Breadcrumb['ui'] }) => VNode[]
+type SlotProps<T extends LooseItem<BreadcrumbItem>> = (props: { item: T, index: number, active: boolean, ui: Breadcrumb['ui'] }) => VNode[]
 
-export type BreadcrumbSlots<T extends BreadcrumbItem = BreadcrumbItem> = {
+export type BreadcrumbSlots<T extends LooseItem<BreadcrumbItem> = BreadcrumbItem> = {
   'item'?: SlotProps<T>
   'item-leading'?: SlotProps<T>
   'item-label'?: (props: { item: T, index: number, active: boolean }) => VNode[]
@@ -60,7 +60,7 @@ export type BreadcrumbSlots<T extends BreadcrumbItem = BreadcrumbItem> = {
 
 </script>
 
-<script setup lang="ts" generic="T extends BreadcrumbItem">
+<script setup lang="ts" generic="T extends LooseItem<BreadcrumbItem>">
 import { computed } from 'vue'
 import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'

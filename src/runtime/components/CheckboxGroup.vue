@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { VNode } from 'vue'
-import type { AriaDataAttributes } from '../types/utils'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { CheckboxGroupOptions, CheckboxGroupValueChangeReason } from '@ui-sdk/vue/checkbox'
@@ -37,7 +37,7 @@ interface CheckboxGroupItemBase extends AriaDataAttributes {
  * A checkbox of the group, or its label as a string, which is also its value.
  * An object item takes the custom fields `TMeta` adds, like `CheckboxGroupItem<{ count: number }>`. They reach the slots typed.
  */
-export type CheckboxGroupItem<TMeta extends object = {}> = string | (CheckboxGroupItemBase & TMeta)
+export type CheckboxGroupItem<TMeta extends object = {}> = LooseItem<string | (CheckboxGroupItemBase & TMeta)>
 
 export interface CheckboxGroupSelectAll {
   /**

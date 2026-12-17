@@ -6,7 +6,7 @@ import type { ChangeDetails } from '@ui-sdk/core'
 import type { AccordionOptions, AccordionItemProps, AccordionItemState, AccordionTriggerProps, AccordionPanelProps, AccordionValueChangeReason } from '@ui-sdk/vue/accordion'
 import theme from '../theme/accordion'
 import type { IconProps } from './Icon.vue'
-import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 import type { PartTag } from '../utils/parts'
 
@@ -48,7 +48,7 @@ interface AccordionItemBase extends Omit<AccordionItemProps, 'value'>, AriaDataA
  */
 export type AccordionItem<TMeta extends object = {}> = AccordionItemBase & TMeta
 
-export interface AccordionProps<T extends AccordionItem = AccordionItem> extends Omit<AccordionOptions, 'onValueChange'> {
+export interface AccordionProps<T extends LooseItem<AccordionItem> = AccordionItem> extends Omit<AccordionOptions, 'onValueChange'> {
   /**
    * The element each part should render as. A single value is the root.
    * @defaultValue { root: 'div', item: 'div', header: 'h3', panel: 'div' }
@@ -67,7 +67,7 @@ export interface AccordionProps<T extends AccordionItem = AccordionItem> extends
   ui?: Accordion['slots']
 }
 
-export interface AccordionEmits<T extends AccordionItem = AccordionItem> {
+export interface AccordionEmits<T extends LooseItem<AccordionItem> = AccordionItem> {
   'update:modelValue': [value: string[]]
   'update:value': [value: string[]]
   /** Runs when items want to open or close, before the updates. `details.reason` says why, and `details.cancel()` stops it. */
@@ -81,14 +81,14 @@ export interface AccordionEmits<T extends AccordionItem = AccordionItem> {
 /**
  * What the slots of an item receive: the item, and the state of UI SDK's `AccordionItem`.
  */
-interface AccordionItemSlotProps<T extends AccordionItem> extends AccordionItemState {
+interface AccordionItemSlotProps<T extends LooseItem<AccordionItem>> extends AccordionItemState {
   item: T
   ui: Accordion['ui']
 }
 
-type SlotProps<T extends AccordionItem> = (props: AccordionItemSlotProps<T>) => VNode[]
+type SlotProps<T extends LooseItem<AccordionItem>> = (props: AccordionItemSlotProps<T>) => VNode[]
 
-export type AccordionSlots<T extends AccordionItem = AccordionItem> = {
+export type AccordionSlots<T extends LooseItem<AccordionItem> = AccordionItem> = {
   default?: SlotProps<T>
   leading?: SlotProps<T>
   trailing?: SlotProps<T>
@@ -98,7 +98,7 @@ export type AccordionSlots<T extends AccordionItem = AccordionItem> = {
 
 </script>
 
-<script setup lang="ts" generic="T extends AccordionItem">
+<script setup lang="ts" generic="T extends LooseItem<AccordionItem>">
 import { computed } from 'vue'
 import { accordion } from '@ui-sdk/core/accordion'
 import { Accordion as Root, AccordionItem as Item, AccordionHeader as Header, AccordionTrigger, AccordionPanel as Panel, createAccordionController } from '@ui-sdk/vue/accordion'
