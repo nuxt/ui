@@ -44,7 +44,9 @@ const parts: Parts = styledParts('breadcrumb', theme, {}, {
 }, {
   // A link's state picks its classes and reaches the link: `to` and `disabled` make it a link, `active` the current page
   attributes: ['to', 'active', 'disabled'],
-  as: { parts: ['root'] }
+  as: { parts: ['root'] },
+  // Out of the list's items, like in UBreadcrumb
+  attrs: { separator: { 'role': 'presentation', 'aria-hidden': 'true' } }
 })
 
 /**

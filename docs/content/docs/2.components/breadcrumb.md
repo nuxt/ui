@@ -188,7 +188,7 @@ name: 'breadcrumb-parts-example'
 | `BreadcrumbLinkLeadingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 | `BreadcrumbLinkLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
 | `BreadcrumbLinkLabel`{lang="ts-type"} | A `span`. |
-| `BreadcrumbSeparator`{lang="ts-type"} | A `li`. Give it `role="presentation"` and `aria-hidden="true"`. |
+| `BreadcrumbSeparator`{lang="ts-type"} | A `li` with `role="presentation"` and `aria-hidden="true"`, like the separators of `UBreadcrumb`. |
 | `BreadcrumbSeparatorIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 
 ## API

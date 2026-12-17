@@ -309,6 +309,11 @@ export interface StyledPartsOptions<A extends string = string, B extends Record<
    * Outside it, such a part resolves the theme with its defaults and gives the parts inside it their classes.
    */
   standalone?: readonly string[]
+  /**
+   * The attributes an element of ours renders like the component's, such as the `role` of a menu's list.
+   * The app's own attributes win over them.
+   */
+  attrs?: Record<string, Record<string, unknown>>
 }
 
 const contexts = new Map<string, { key: InjectionKey<ComputedRef<ThemeSlots>>, variantsKey: InjectionKey<ComputedRef<Record<string, unknown>>> }>()
@@ -632,7 +637,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
       const { forwarded, overrides } = split(attrs)
       const element = takesAs(slot) ? elementOf(slot, elements[slot]!, attrs.as) : elements[slot]!
 
-      return h(element as Component, { 'data-slot': `${kebab(name)}-${kebab(slot)}`, ...forwarded, 'class': ui.value[slot]!({ ...overrides, class: attrs.class }) }, slots)
+      return h(element as Component, { 'data-slot': `${kebab(name)}-${kebab(slot)}`, ...options.attrs?.[slot], ...forwarded, 'class': ui.value[slot]!({ ...overrides, class: attrs.class }) }, slots)
     }
     styled.displayName = `${pascal(name)}${pascal(slot)}`
     styled.inheritAttrs = false

@@ -73,7 +73,9 @@ const parts: Parts = styledParts('menu', theme, {
   direct: ['content'],
   buttons: { trigger: [UButton] },
   primitives: [[menu, { 'checkbox-item': 'item', 'radio-item': 'item' }]],
-  wrapped: ['subTrigger']
+  wrapped: ['subTrigger'],
+  // Between the menu and its items, like in UMenu
+  attrs: { list: { role: 'presentation' } }
 })
 
 /**

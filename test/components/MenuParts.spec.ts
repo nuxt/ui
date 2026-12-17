@@ -46,6 +46,20 @@ describe('Menu parts', () => {
     expectSameClasses(parts, menu, ['menu-content', 'menu-list', 'menu-group', 'menu-group-label', 'menu-separator', 'menu-item', 'menu-item-wrapper', 'menu-item-label'])
   })
 
+  it('renders the list between the menu and its items like UMenu, with a role of the app\'s first', async () => {
+    const parts = await mountSuspended(Composed, { props: { root: { defaultOpen: true } } })
+    const menu = await mountSuspended(UMenu, { props: { items, defaultOpen: true } as any, slots: { default: () => h('button', 'Open') } })
+    await flushPromises()
+
+    expect(parts.find('[data-slot="menu-list"]').attributes('role')).toBe('presentation')
+    expect(parts.find('[data-slot="menu-list"]').attributes('role')).toBe(menu.find('[data-slot="menu-list"]').attributes('role'))
+
+    const own = await mountSuspended(defineComponent({
+      setup: () => () => h(Menu, { defaultOpen: true }, () => [h(MenuTrigger, { label: 'Open' }), h(MenuContent, () => h(MenuList, { role: 'group' }))])
+    }))
+    expect(own.find('[data-slot="menu-list"]').attributes('role')).toBe('group')
+  })
+
   it('styles one item with its own variants', async () => {
     const parts = await mountSuspended(Composed, { props: { root: { defaultOpen: true } } })
     const menu = await mountSuspended(UMenu, { props: { items, defaultOpen: true } as any, slots: { default: () => h('button', 'Open') } })

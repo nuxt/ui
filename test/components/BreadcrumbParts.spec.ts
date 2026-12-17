@@ -9,7 +9,7 @@ describe('Breadcrumb parts', () => {
     props: { root: { type: Object, default: () => ({}) } },
     setup: props => () => h(Breadcrumb, { 'aria-label': 'Breadcrumb', ...props.root }, () => h(BreadcrumbList, () => [
       h(BreadcrumbItem, () => h(BreadcrumbLink, { to: '/docs', active: false }, () => [h(BreadcrumbLinkLeadingIcon, { name: 'i-lucide-book' }), h(BreadcrumbLinkLabel, () => 'Docs')])),
-      h(BreadcrumbSeparator, { 'role': 'presentation', 'aria-hidden': 'true' }, () => h(BreadcrumbSeparatorIcon, { name: 'i-lucide-chevron-right' })),
+      h(BreadcrumbSeparator, () => h(BreadcrumbSeparatorIcon, { name: 'i-lucide-chevron-right' })),
       h(BreadcrumbItem, () => h(BreadcrumbLink, { active: true }, () => h(BreadcrumbLinkLabel, () => 'Breadcrumb')))
     ]))
   })
@@ -35,6 +35,16 @@ describe('Breadcrumb parts', () => {
     }))
 
     expect(wrapper.find('[data-slot="breadcrumb-link"]').attributes('aria-current')).toBe('page')
+  })
+
+  it('keeps a separator out of the list\'s items, like UBreadcrumb, unless the app says otherwise', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Breadcrumb, () => h(BreadcrumbList, () => [h(BreadcrumbSeparator), h(BreadcrumbSeparator, { role: 'none' })]))
+    }))
+    const separators = wrapper.findAll('[data-slot="breadcrumb-separator"]')
+
+    expect(separators[0]!.attributes()).toMatchObject({ 'role': 'presentation', 'aria-hidden': 'true' })
+    expect(separators[1]!.attributes('role')).toBe('none')
   })
 
   it('gives each part the classes UBreadcrumb gives it', async () => {

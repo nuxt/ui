@@ -16,7 +16,7 @@ const hidden = [
         </BreadcrumbLink>
       </BreadcrumbItem>
 
-      <BreadcrumbSeparator role="presentation" aria-hidden="true">
+      <BreadcrumbSeparator>
         <BreadcrumbSeparatorIcon name="i-lucide-chevron-right" />
       </BreadcrumbSeparator>
 
@@ -26,7 +26,7 @@ const hidden = [
         </UMenu>
       </BreadcrumbItem>
 
-      <BreadcrumbSeparator role="presentation" aria-hidden="true">
+      <BreadcrumbSeparator>
         <BreadcrumbSeparatorIcon name="i-lucide-chevron-right" />
       </BreadcrumbSeparator>
 

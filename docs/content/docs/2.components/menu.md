@@ -1058,7 +1058,7 @@ import { Menu, MenuTrigger, MenuContent, MenuList, MenuGroup, MenuGroupLabel, Me
 | `Menu`{lang="ts-type"} | No element. Takes the variants (`size`, `arrow`), `ui`, and the options of UI SDK's root. |
 | `MenuTrigger`{lang="ts-type"} | A [Button](/docs/components/button) that opens the menu, with its props. With a `#render` slot it binds to what you render. With a `controller`, it works outside a `Menu`. |
 | `MenuContextTrigger`{lang="ts-type"} | The area a right click opens the menu from. |
-| `MenuContent`{lang="ts-type"}, `MenuArrow`{lang="ts-type"}, `MenuList`{lang="ts-type"} | The popup, a direct child of `Menu`, and the `div` that scrolls its items. |
+| `MenuContent`{lang="ts-type"}, `MenuArrow`{lang="ts-type"}, `MenuList`{lang="ts-type"} | The popup, a direct child of `Menu`, and the `div` that scrolls its items, with `role="presentation"` like in `UMenu`. |
 | `MenuGroup`{lang="ts-type"}, `MenuGroupLabel`{lang="ts-type"}, `MenuSeparator`{lang="ts-type"} | A group of items. |
 | `MenuItem`{lang="ts-type"}, `MenuCheckboxItem`{lang="ts-type"}, `MenuRadioGroup`{lang="ts-type"}, `MenuRadioItem`{lang="ts-type"} | An item. The three kinds share the classes of the `item` slot, and each takes `color`, `active` and `loading` for itself. A `destructive` item without a `color` of its own reads as an `error` one, and a `shortcut` shows its keys at the end of the item. |
 | `MenuSub`{lang="ts-type"}, `MenuSubTrigger`{lang="ts-type"}, `MenuSubContent`{lang="ts-type"} | A submenu. Its trigger has the classes of an item, its content the ones of the content. |
