@@ -806,11 +806,16 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
 
     const namespace = run(`<script setup lang="ts">
 import type * as UI from '@nuxt/ui'
+import * as Components from '#components'
 type Panel = UI.DashboardPanelProps
 type Button = UI.ButtonProps
 </script>
+
+<template>
+  <component :is="Components.UDashboardPanel" />
+</template>
 `)
-    expect(namespace.reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`DashboardPanelProps`']])
+    expect(namespace.reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[4, '`DashboardPanelProps`'], [9, '`UDashboardPanel`']])
 
     const prefixed = migrate(`<script setup lang="ts">
 const Panel = resolveComponent('U$DashboardPanel')
