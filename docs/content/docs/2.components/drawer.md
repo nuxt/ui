@@ -182,6 +182,8 @@ Use the `side` prop to set the side of the screen where the Drawer slides in fro
 
 `start` and `end` follow the direction of the page: `start` is the left in a left-to-right page and the right in a right-to-left one.
 
+A Drawer can be dragged and swiped closed from any side. To keep a side panel in place, add `data-drawer-no-drag` to its content with `:content="{ 'data-drawer-no-drag': '' }"`.
+
 ::component-code
 ---
 prettier: true
