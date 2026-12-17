@@ -1,4 +1,4 @@
-import { nextTick, reactive, watch } from 'vue'
+import { nextTick, reactive, ref, watch } from 'vue'
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { flushPromises } from '@vue/test-utils'
@@ -815,6 +815,24 @@ describe('Form', () => {
     expect(wrapper.html()).toContain('Error on field1')
     expect(wrapper.html()).toContain('Error on field2')
     expect(wrapper.html()).toContain('General error')
+  })
+
+  it('drops errors of an unmounted form field', async () => {
+    const show = ref(true)
+    const wrapper: any = await renderForm({
+      slotVars: { show },
+      slotTemplate: `
+        <UFormField v-if="show" name="email">
+          <UInput v-model="state.email" />
+        </UFormField>
+      `
+    })
+    show.value = false
+    await nextTick()
+
+    wrapper.vm.setErrors([{ name: 'email', message: 'Error on email' }])
+
+    expect(wrapper.vm.errors).toEqual([])
   })
 
   describe('state type', () => {

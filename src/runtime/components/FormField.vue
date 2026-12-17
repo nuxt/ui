@@ -53,7 +53,7 @@ export interface FormFieldSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, inject, provide, useId, watch } from 'vue'
+import { computed, ref, inject, provide, useId, watch, onBeforeUnmount } from 'vue'
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -94,6 +94,13 @@ watch(id, () => {
     formInputs.value[props.name] = { id: id.value, pattern: props.errorPattern }
   }
 }, { immediate: true })
+
+onBeforeUnmount(() => {
+  if (formInputs && props.name && formInputs.value[props.name]?.id === id.value) {
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+    delete formInputs.value[props.name]
+  }
+})
 
 provide(inputIdInjectionKey, id)
 
