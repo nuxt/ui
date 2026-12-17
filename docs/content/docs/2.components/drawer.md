@@ -176,14 +176,14 @@ slots:
 
 ### Inset
 
-Use the `inset` prop to control whether the Drawer floats away from the edges. Defaults to `true`.
+Use the `inset` prop to inset the Drawer from the edges.
 
 ::component-code
 ---
 prettier: true
 props:
   side: 'end'
-  inset: false
+  inset: true
 slots:
   default: |
 
@@ -241,7 +241,7 @@ name: 'drawer-snap-points-example'
 options:
   - name: 'inset'
     label: 'inset'
-    default: true
+    default: false
     items:
       - true
       - false

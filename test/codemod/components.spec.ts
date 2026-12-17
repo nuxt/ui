@@ -158,7 +158,6 @@ table.value?.tableApi?.atoms.pagination.get()
     expect(reports.map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [2, '`data-vaul-drawer-wrapper`'],
       [3, 'UDrawer:'],
-      [4, 'UDrawer:'],
       [4, '`snap-points`'],
       [11, '`data-vaul-drawer-direction`']
     ])
