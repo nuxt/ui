@@ -39,7 +39,7 @@ const documents = (payload: string) => ({
   'CodeTree `items`': `::code-tree{default-value="b.ts" :items='[{"label":"a.ts","component":${payload}}]'}\n\`\`\`ts [b.ts]\nc\n\`\`\`\n::`,
   'Field `as`': `::field{name="b" :as='${payload}'}\nc\n::`,
   'FieldGroup `as`': `::field-group{:as='${payload}'}\n:::field{name="b"}\nc\n:::\n::`,
-  'Badge `avatar`': `:badge[b]{:avatar='{"src":"a.png","as":${payload}}'}`,
+  'Badge `avatar`': `:badge[b]{:avatar='{"text":"a","as":${payload}}'}`,
   'Callout `items`': `::callout{:items='[{"component":${payload}}]'}\nb\n::`
 })
 
@@ -82,7 +82,10 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
   })
 })
 
-describe.each(Object.entries(proseComponents))('%s', (_, component: any) => {
+// `ProseBadge`, `ProseIcon` and `ProseKbd` are the components themselves, which take object props
+const wrappers = Object.entries(proseComponents).filter(([name]) => !['ProseBadge', 'ProseIcon', 'ProseKbd'].includes(name))
+
+describe.each(wrappers)('%s', (_, component: any) => {
   it('drops object and array attributes', async () => {
     const wrapper = await mountSuspended(component, {
       props: { src: '/b.svg', alt: 'b', name: 'b', label: 'b', filename: 'b.ts' },

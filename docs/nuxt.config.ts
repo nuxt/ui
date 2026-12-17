@@ -315,6 +315,18 @@ export default defineNuxtConfig({
     }
   },
 
+  hooks: {
+    // `@nuxt/content` v3 renders through `@nuxtjs/mdc`, which only resolves global components.
+    // Remove once the docs move to `@nuxt/content` v4.
+    'components:extend'(components) {
+      for (const component of components) {
+        if (component.pascalName.startsWith('Prose')) {
+          component.global = true
+        }
+      }
+    }
+  },
+
   agentDiscovery: {
     siteUrl: SITE_URL,
     siteName: 'Nuxt UI',

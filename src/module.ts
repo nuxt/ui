@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { join, relative } from 'pathe'
 import { defu } from 'defu'
-import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, addComponent, addComponentsDir, addImports, addImportsDir, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import { IconUsageScanner } from '@nuxt/icon/utils'
 import { createUnplugin } from 'unplugin'
 import type { HookResult, ModuleDependencies } from '@nuxt/schema'
@@ -309,9 +309,13 @@ export default defineNuxtPlugin({
         pathPrefix: false,
         prefix: 'Prose',
         // Skip the `index` barrel
-        extensions: ['vue'],
-        global: true
+        extensions: ['vue']
       })
+
+      // `:badge`, `:kbd` and `:icon` in markdown render the components themselves
+      for (const name of ['Badge', 'Icon', 'Kbd']) {
+        addComponent({ name: `Prose${name}`, filePath: resolve(`./runtime/components/${name}.vue`) })
+      }
     }
 
     if (options.content || hasNuxtModule('@nuxt/content')) {

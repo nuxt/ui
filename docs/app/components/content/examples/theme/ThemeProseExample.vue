@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const ui = {
   prose: {
@@ -22,6 +23,6 @@ This is a paragraph with headings, lists and quotes styled through the \`Theme\`
 
 <template>
   <UTheme :ui="ui">
-    <Markdown :value="value" class="*:first:mt-0 *:last:mb-0" />
+    <Markdown :value="value" :components="proseComponents" class="*:first:mt-0 *:last:mb-0" />
   </UTheme>
 </template>

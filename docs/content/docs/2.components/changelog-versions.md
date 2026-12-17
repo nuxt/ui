@@ -245,7 +245,7 @@ You can use all the slots of the [`ChangelogVersion`](/docs/components/changelog
 <template>
   <UChangelogVersions :versions="versions">
     <template #body="{ version }">
-      <Markdown :value="version.content" />
+      <Markdown :value="version.content" :components="proseComponents" />
     </template>
   </UChangelogVersions>
 </template>

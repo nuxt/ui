@@ -164,6 +164,7 @@ import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
 import shiki from '@comark/nuxt/plugins/shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const plugins = [shiki()]
 
@@ -195,6 +196,7 @@ function onSubmit() {
       >
         <Markdown
           :value="part.text"
+          :components="proseComponents"
           :streaming="isPartStreaming(part, streaming)"
           :plugins="plugins"
           class="*:first:mt-0 *:last:mb-0"
@@ -211,6 +213,7 @@ function onSubmit() {
       <Markdown
         v-else-if="isTextUIPart(part) && message.role === 'assistant'"
         :value="part.text"
+        :components="proseComponents"
         :streaming="isPartStreaming(part, streaming)"
         :plugins="plugins"
         class="*:first:mt-0 *:last:mb-0"
@@ -241,6 +244,7 @@ import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const plugins = [shiki()]
 
@@ -272,6 +276,7 @@ function onSubmit() {
       >
         <Markdown
           :value="part.text"
+          :components="proseComponents"
           :streaming="isPartStreaming(part, streaming)"
           :plugins="plugins"
           class="*:first:mt-0 *:last:mb-0"
@@ -288,6 +293,7 @@ function onSubmit() {
       <Markdown
         v-else-if="isTextUIPart(part) && message.role === 'assistant'"
         :value="part.text"
+        :components="proseComponents"
         :streaming="isPartStreaming(part, streaming)"
         :plugins="plugins"
         class="*:first:mt-0 *:last:mb-0"
