@@ -853,7 +853,7 @@ const Links = resolveComponent('UPageAnchors')
   <UNavigationMenu orientation="vertical" />
   <UTheme :ui="{ pageLinks: { link: 'gap-2' } }" />
   <div class="[&_[data-slot=page-links-link]]:gap-2 data-[slot='page-anchors']:gap-2 [&_[data-slot=page-linkset]]:gap-2" />
-  <div class="[&_[data-slot^=page-links]]:gap-2" />
+  <div class="[&_[data-slot^=page-links]]:gap-2 [&_[data-slot^=page-anchors-]]:gap-2" />
 </template>
 `)
     expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
@@ -864,8 +864,17 @@ const Links = resolveComponent('UPageAnchors')
       [10, '`pageLinks`'],
       [11, '`data-slot="page-links-link"`'],
       [11, '`data-slot="page-anchors"`'],
-      [12, '`data-slot="page-links"`']
+      [12, '`data-slot="page-links"`'],
+      [12, '`data-slot="page-anchors-"`']
     ])
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+type Link = UI.PageLink
+type Other = UI.LinkProps
+</script>
+`)
+    expect(namespace.reports.filter(report => report.section === 'page-links-and-anchors').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`PageLink`']])
   })
 
   it('reports the removed page grids and lists', () => {

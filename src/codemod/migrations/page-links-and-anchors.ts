@@ -2,12 +2,13 @@ import type { Context, Node } from '../ast'
 import { configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, walkComponents } from '../components'
-import { importedName } from '../imports'
+import { importedName, localNames, namespaceMember } from '../imports'
 
 const SECTION = 'page-links-and-anchors'
 
 const COMPONENTS = ['PageLinks', 'PageAnchors']
 const THEME_KEYS = ['pageLinks', 'pageAnchors']
+const TYPE_ADVICE = 'type the links with `LinkProps & { label: string, icon?: string }`'
 
 /**
  * `PageLinks` and `PageAnchors` are removed. The list that replaces them is the app's own
@@ -38,12 +39,22 @@ function run(ctx: Context) {
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
       const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
-      if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, type the links with \`LinkProps\``)
+      if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, ${TYPE_ADVICE}`)
+    }
+  }
+  // `import type * as UI from '@nuxt/ui'` then `UI.PageLink`, or `:is="UI.UPageLinks"` in the template
+  const { namespaces } = localNames(ctx, /^(?:@nuxt\/ui|#components)$/, [])
+  if (namespaces.size) {
+    for (const expression of expressions(ctx)) {
+      walk(expression, (node: Node) => {
+        const name = namespaceMember(node, namespaces)
+        if (name && exported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed with its component, ${TYPE_ADVICE}`)
+      })
     }
   }
 
   // Selectors that target the removed parts, in templates, scripts and styles
-  for (const match of ctx.code.matchAll(/(?:data-slot\s*[$*^|~]?=\s*|data-\[slot[$*^|~]?=)\\?["']?(page-(?:links|anchors)(?:-[\w-]+)?)(?![\w-])/g)) {
+  for (const match of ctx.code.matchAll(/(?:data-slot\s*[$*^|~]?=\s*|data-\[slot[$*^|~]?=)\\?["']?(page-(?:links|anchors)(?:-[\w-]*)?)(?![\w-])/g)) {
     report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed with its component, target the list that replaces it`)
   }
 
