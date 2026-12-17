@@ -11,7 +11,7 @@ import type { MenuItem, MenuActionItem, MenuGroup, MenuSubmenu } from './Menu.vu
 import type { ToolbarProps, ToolbarButtonItem, ToolbarMenuItem, ToolbarSeparator } from './Toolbar.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { EditorItem, EditorCustomHandlers } from '../types/editor'
-import type { DynamicSlots, MergeTypes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type EditorToolbar = ComponentConfig<typeof theme, AppConfig, 'editorToolbar'>
@@ -39,7 +39,7 @@ export type EditorToolbarControlItem<H extends EditorCustomHandlers = EditorCust
     | EditorToolbarCommandItem<H>
     | EditorToolbarMenuItem<H>
 
-export interface EditorToolbarGroup<H extends EditorCustomHandlers = EditorCustomHandlers> {
+export interface EditorToolbarGroup<H extends EditorCustomHandlers = EditorCustomHandlers> extends AriaDataAttributes {
   type: 'group'
   /** The name of the group, read by screen readers. */
   label?: string

@@ -97,6 +97,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
 import { useCarouselParts } from '../parts/carousel'
 import UButton from './Button.vue'
@@ -164,6 +165,7 @@ defineExpose({
             v-slot="{ state: slide }"
             :aria-roledescription="t('carousel.slide')"
             :aria-label="t('carousel.slideLabel', { slide: index + 1, total: props.items!.length })"
+            v-bind="getItemAttrs(item)"
             :class="[isCarouselItem(item) && item.ui?.item, isCarouselItem(item) && item.class]"
           >
             <slot :item="item" :index="index" :active="slide.active" :in-view="slide.inView" />

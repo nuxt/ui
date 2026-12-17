@@ -9,14 +9,14 @@ import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { MenuItem, MenuProps } from './Menu.vue'
 import type { TooltipProps } from './Tooltip.vue'
-import type { DynamicSlots, MergeTypes } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Toolbar = ComponentConfig<typeof theme, AppConfig, 'toolbar'>
 
 export type { ToolbarOrientation, ToolbarState, ToolbarButtonState, ToolbarGroupState, ToolbarInputState, ToolbarLinkState, ToolbarSeparatorState } from '@ui-sdk/vue/toolbar'
 
-interface ToolbarControl {
+interface ToolbarControl extends AriaDataAttributes {
   /** A tooltip on the control. An icon-only control without an `aria-label` takes its `text` as its name. */
   'tooltip'?: TooltipProps
   /** The accessible name of a control without a label, like an icon alone. */
@@ -60,7 +60,7 @@ export type ToolbarMenuItem<TMeta extends object = {}> = Omit<ButtonProps, LinkP
   menu?: Omit<MenuProps, 'items'>
 } & TMeta
 
-export interface ToolbarGroup<TMeta extends object = {}> {
+export interface ToolbarGroup<TMeta extends object = {}> extends AriaDataAttributes {
   type: 'group'
   /** The name of the group, read by screen readers. */
   label?: string
@@ -70,7 +70,7 @@ export interface ToolbarGroup<TMeta extends object = {}> {
   class?: any
 }
 
-export interface ToolbarSeparator {
+export interface ToolbarSeparator extends AriaDataAttributes {
   type: 'separator'
   class?: any
 }
@@ -149,6 +149,7 @@ import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { omit } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
 import { usePartsAs } from '../utils/parts'
 import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
@@ -247,7 +248,7 @@ defineExpose({
       @pressed-change="(pressed, details) => item.onPressedChange?.(pressed, details)"
     >
       <template #render="{ props: part, state }">
-        <Slot v-if="!!slots[slotName(item)]" v-bind="part" :class="item.class">
+        <Slot v-if="!!slots[slotName(item)]" v-bind="mergeProps(getItemAttrs(item), part)" :class="item.class">
           <slot
             :name="slotName(item)"
             :item="item"
@@ -275,7 +276,7 @@ defineExpose({
     <component :is="isMenu(item) ? UMenu : Slot" v-else v-bind="isMenu(item) ? { size: props.size, ...item.menu, items: item.items } : {}">
       <ToolbarButton :disabled="item.disabled" :focusable-when-disabled="item.focusableWhenDisabled">
         <template #render="{ props: part, state }">
-          <Slot v-if="!!slots[slotName(item)]" v-bind="part" :class="item.class">
+          <Slot v-if="!!slots[slotName(item)]" v-bind="mergeProps(getItemAttrs(item), part)" :class="item.class">
             <slot :name="slotName(item)" :item="item" :index="index" :disabled="state.disabled" :orientation="state.orientation" />
           </Slot>
           <component :is="item.tooltip ? UTooltip : Slot" v-else v-bind="tooltipProps(item)">
@@ -288,9 +289,9 @@ defineExpose({
 
   <ToolbarRoot v-bind="{ ...rootProps, ...$attrs }" :controller="controller" :class="props.class">
     <template v-for="(entry, index) in (props.items as unknown as Record<string, any>[] | undefined)" :key="index">
-      <ToolbarSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
+      <ToolbarSeparatorPart v-if="entry.type === 'separator'" v-bind="getItemAttrs(entry)" :class="entry.class" />
 
-      <ToolbarGroupPart v-else-if="entry.type === 'group'" :aria-label="entry.label" :disabled="entry.disabled" :class="entry.class">
+      <ToolbarGroupPart v-else-if="entry.type === 'group'" v-bind="getItemAttrs(entry)" :aria-label="entry.label" :disabled="entry.disabled" :class="entry.class">
         <ReuseControlTemplate v-for="(item, itemIndex) in (entry.items as Record<string, any>[])" :key="itemIndex" :item="item" :index="itemIndex" />
       </ToolbarGroupPart>
 

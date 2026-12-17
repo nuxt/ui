@@ -75,6 +75,8 @@ Use the `items` prop as an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, container?: ClassNameValue, marker?: ClassNameValue, connector?: ClassNameValue, wrapper?: ClassNameValue, time?: ClassNameValue, title?: ClassNameValue, description?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 The `time` is rendered in a `<time>` element. Set `datetime` to give it a machine readable date, like `2025-03-15`.
 
 ::component-code

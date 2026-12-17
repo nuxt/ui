@@ -85,6 +85,8 @@ Use the `items` prop as an array of objects that accept the [Button](/docs/compo
 - `class?: any`{lang="ts-type"}
 - `ui?: ButtonProps['ui']`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 An icon that points a way, like a start or end alignment, should flip in right-to-left text. Give its item `ui: { leadingIcon: 'rtl:-scale-x-100' }`, or set `mirror` on a `ToggleIcon` in the [parts](#parts).
 
 ::component-code

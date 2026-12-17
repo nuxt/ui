@@ -7,6 +7,8 @@ import { createTriggerMenuController } from '@ui-sdk/vue/trigger-menu'
 import { useTour } from '../../src/runtime/composables/useTour'
 import type { MenuItem as MenuItemData } from '../../src/runtime/components/Menu.vue'
 import type { TabsItem } from '../../src/runtime/components/Tabs.vue'
+import type { ToolbarItem } from '../../src/runtime/components/Toolbar.vue'
+import type { TimelineItem } from '../../src/runtime/components/Timeline.vue'
 import type { SelectItem as SelectItemData, SelectInputProps } from '../../src/runtime/components/Select.vue'
 import UTabs from '../../src/runtime/components/Tabs.vue'
 import USelect from '../../src/runtime/components/Select.vue'
@@ -23,6 +25,11 @@ import UNavigationAccordion from '../../src/runtime/components/NavigationAccordi
 import UBreadcrumb from '../../src/runtime/components/Breadcrumb.vue'
 import UCommand from '../../src/runtime/components/Command.vue'
 import UTriggerMenu from '../../src/runtime/components/TriggerMenu.vue'
+import UToggleGroup from '../../src/runtime/components/ToggleGroup.vue'
+import USegmentedControl from '../../src/runtime/components/SegmentedControl.vue'
+import UToolbar from '../../src/runtime/components/Toolbar.vue'
+import UTimeline from '../../src/runtime/components/Timeline.vue'
+import UCarousel from '../../src/runtime/components/Carousel.vue'
 import { Tabs, TabsList, TabsTab, TabsPanel } from '../../src/runtime/parts/tabs'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectInput, SelectList, SelectItem } from '../../src/runtime/parts/select'
 import { Field, FieldLabel, FieldControl, FieldError } from '../../src/runtime/parts/field'
@@ -178,7 +185,11 @@ describe('item attributes', () => {
     ['UNavigationMenu', UNavigationMenu, { items: [plain, link, parent] }, [['plain', 'navigation-menu-link'], ['link', 'navigation-menu-link'], ['parent', 'navigation-menu-trigger']]],
     ['UNavigationAccordion', UNavigationAccordion, { items: [plain, link, parent] }, [['plain', 'navigation-accordion-link'], ['link', 'navigation-accordion-link'], ['parent', 'accordion-trigger']]],
     ['UBreadcrumb', UBreadcrumb, { items: [plain, link] }, [['plain', 'breadcrumb-link'], ['link', 'breadcrumb-link']]],
-    ['UCommand', UCommand, { items: [plain, link] }, [['plain', 'command-item'], ['link', 'command-item']]]
+    ['UCommand', UCommand, { items: [plain, link] }, [['plain', 'command-item'], ['link', 'command-item']]],
+    ['UToggleGroup', UToggleGroup, { items: [plain] }, [['plain', 'toggle']]],
+    ['USegmentedControl', USegmentedControl, { items: [plain] }, [['plain', 'segmented-control-item']]],
+    ['UTimeline', UTimeline, { items: [plain] }, [['plain', 'timeline-item']]],
+    ['UCarousel', UCarousel, { items: [plain] }, [['plain', 'carousel-item']]]
   ])('%s', async (_, component: any, props: any, expected) => {
     await mount(() => h(component, props), { body: true })
     expect(slot('')).toEqual(expected)
@@ -201,6 +212,20 @@ describe('item attributes', () => {
     expect(control.getAttribute('data-track')).toBeNull()
   })
 
+  it('UToolbar', async () => {
+    const items = [
+      plain,
+      { ...plain, 'data-track': 'toggle', 'type': 'toggle' },
+      { ...plain, 'data-track': 'link', 'to': '/link' },
+      { 'type': 'group', 'label': 'Group', 'data-track': 'group', 'items': [{ ...plain, 'data-track': 'inner' }] },
+      { 'type': 'separator', 'data-track': 'separator' },
+      { ...plain, 'data-track': 'slotted', 'slot': 'custom' }
+    ]
+    await mount(() => h(UToolbar, { 'aria-label': 'Format', items } as any, { custom: () => h('button', 'Custom') }), { body: true })
+    expect(slot('')).toEqual([['plain', 'toolbar-button'], ['toggle', 'toggle'], ['link', 'toolbar-link'], ['group', 'toolbar-group'], ['inner', 'toolbar-button'], ['separator', 'toolbar-separator'], ['slotted', 'toolbar-button']])
+    expect(find('[data-track="slotted"]')?.getAttribute('aria-keyshortcuts')).toBe('P')
+  })
+
   it('UMenu', async () => {
     await mount(() => h(UMenu, { defaultOpen: true, items: [plain, link] as any }, () => h('button', 'Open')), { body: true })
     expect(slot('')).toEqual([['plain', 'menu-item'], ['link', 'menu-item']])
@@ -219,9 +244,11 @@ describe('item attributes', () => {
 it('types aria-* and data-* on items and search fields', () => {
   const menu: MenuItemData[] = [{ 'label': 'Export', 'data-track': 'export', 'aria-keyshortcuts': 'E' }]
   const tabs: TabsItem[] = [{ 'label': 'Settings', 'data-tour': 'settings' }]
+  const toolbar: ToolbarItem[] = [{ 'type': 'group', 'data-track': 'format', 'items': [{ 'icon': 'i-lucide-bold', 'data-track': 'bold' }] }, { 'type': 'separator', 'data-track': 'separator' }]
+  const timeline: TimelineItem[] = [{ 'title': 'Shipped', 'data-track': 'shipped' }]
   const select: SelectItemData[] = [{ 'label': 'France', 'value': 'fr', 'data-testid': 'country-fr' }]
   const input: SelectInputProps = { 'placeholder': 'Search', 'data-testid': 'search', 'enterKeyHint': 'search' }
-  expect([menu, tabs, select, input]).toHaveLength(4)
+  expect([menu, tabs, toolbar, timeline, select, input]).toHaveLength(6)
 })
 
 describe('search field attributes', () => {

@@ -52,6 +52,8 @@ Use the `items` prop as an array of strings or objects with the following proper
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, icon?: ClassNameValue, label?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 ::component-code
 ---
 ignore:

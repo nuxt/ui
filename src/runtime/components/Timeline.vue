@@ -6,7 +6,7 @@ import type { TimelineOptions, TimelineStatus } from '@ui-sdk/vue/timeline'
 import theme from '../theme/timeline'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
-import type { DynamicSlots } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 import type { PartTag } from '../utils/parts'
 
@@ -14,7 +14,7 @@ type Timeline = ComponentConfig<typeof theme, AppConfig, 'timeline'>
 
 export type { TimelineStatus, TimelineOrientation, TimelineState, TimelineItemState, TimelineMarkerState, TimelineConnectorState, TimelineTimeState, TimelineTitleState, TimelineDescriptionState } from '@ui-sdk/vue/timeline'
 
-interface TimelineItemBase {
+interface TimelineItemBase extends AriaDataAttributes {
   /** When the event happened, as people read it. */
   time?: string
   /** When the event happened, machine readable, like `2025-03-15`. Set on the `<time>` element. */
@@ -84,6 +84,7 @@ import { timeline } from '@ui-sdk/core/timeline'
 import { createTimelineController, Timeline as Root, TimelineItem as Item, TimelineMarker, TimelineConnector, TimelineTime, TimelineTitle as Title, TimelineDescription } from '@ui-sdk/vue/timeline'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
+import { getItemAttrs } from '../utils/attributes'
 import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
 import { useTimelineParts } from '../parts/timeline'
@@ -130,6 +131,7 @@ defineExpose({
     <Item
       v-for="(item, index) in props.items"
       :key="item.value ?? index"
+      v-bind="getItemAttrs(item)"
       :value="item.value"
       :status="item.status"
       :class="[item.ui?.item, item.class]"

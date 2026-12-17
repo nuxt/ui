@@ -7,12 +7,13 @@ import theme from '../theme/toggle-group'
 import type { ButtonProps, ButtonSlots } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
+import type { AriaDataAttributes } from '../types/utils'
 
 type ToggleGroup = ComponentConfig<typeof theme, AppConfig, 'toggleGroup'>
 
 export type { ToggleGroupValueChangeReason, ToggleGroupChangeOptions, ToggleGroupOrientation, ToggleGroupState } from '@ui-sdk/vue/toggle'
 
-interface ToggleGroupItemBase extends Omit<ButtonProps, Exclude<LinkPropsKeys, 'activeClass' | 'inactiveClass'> | 'type' | 'loadingAuto' | 'focusableWhenDisabled' | 'debug'> {
+interface ToggleGroupItemBase extends Omit<ButtonProps, Exclude<LinkPropsKeys, 'activeClass' | 'inactiveClass'> | 'type' | 'loadingAuto' | 'focusableWhenDisabled' | 'debug'>, AriaDataAttributes {
   /** What the group's value holds while this toggle is pressed. Always a string, defaults to the index as a string. */
   'value'?: string
   /** Names a toggle that shows only an icon, for screen readers. */

@@ -63,6 +63,8 @@ A command, a button and a menu take the following properties:
 
 You can pass any property from the [Button](/docs/components/button#props) component such as `color`, `variant`, `size`, etc.
 
+The `aria-*` and `data-*` attributes of an item, a group or a separator, like `data-testid`, go to the element its `class` goes to.
+
 ::component-example
 ---
 elevated: true

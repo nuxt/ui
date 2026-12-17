@@ -77,6 +77,8 @@ A button, a toggle and a menu accept the [Button](/docs/components/button) props
 
 An icon-only control without an `aria-label` is named by the `text` of its tooltip.
 
+The `aria-*` and `data-*` attributes of an item, a group or a separator, like `data-testid`, go to the element its `class` goes to.
+
 ### Buttons
 
 A button takes an `onClick` and the [Button](/docs/components/button) props. With `to` or `href`, it renders a link that keeps its link behavior: a click with a modifier key still opens a new tab.

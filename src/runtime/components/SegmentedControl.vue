@@ -6,12 +6,13 @@ import type { SegmentedControlOptions, SegmentedControlIndicatorProps, Segmented
 import theme from '../theme/segmented-control'
 import type { IconProps } from './Icon.vue'
 import type { ComponentConfig } from '../types/tv'
+import type { AriaDataAttributes } from '../types/utils'
 
 type SegmentedControl = ComponentConfig<typeof theme, AppConfig, 'segmentedControl'>
 
 export type { SegmentedControlValueChangeReason, SegmentedControlChangeOptions, SegmentedControlDirection, SegmentedControlOrientation, SegmentedControlState, SegmentedControlIndicatorState, SegmentedControlItemState, SegmentedControlIndicatorProps } from '@ui-sdk/vue/segmented-control'
 
-interface SegmentedControlItemBase {
+interface SegmentedControlItemBase extends AriaDataAttributes {
   'label'?: string
   /**
    * @IconifyIcon
@@ -83,6 +84,7 @@ import { SegmentedControl as SegmentedControlRoot, SegmentedControlIndicator, Se
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
+import { getItemAttrs } from '../utils/attributes'
 import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { useSegmentedControlParts } from '../parts/segmented-control'
@@ -182,9 +184,9 @@ defineExpose({
       v-for="(item, index) in normalizedItems"
       :key="item.value"
       v-slot="{ state }"
+      v-bind="getItemAttrs(item)"
       :value="item.value"
       :disabled="item.disabled"
-      :aria-label="item['aria-label']"
       :class="[item.ui?.item, item.class]"
     >
       <slot name="leading" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
