@@ -120,7 +120,7 @@ export function describeComponentTheme(camelName: string, theme: Record<string, 
 
     const dataSlot = sources.outermost[namespace] === slot && sources.dataSlots.has(namespace)
       ? namespace
-      : sources.dataSlots.has(`${namespace}-${slot}`) ? `${namespace}-${slot}` : undefined
+      : sources.dataSlots.has(`${namespace}-${kebabCase(slot)}`) ? `${namespace}-${kebabCase(slot)}` : undefined
 
     return [slot, { ...(dataSlot ? { dataSlot } : {}), class: classes.join(' ') }]
   }))
