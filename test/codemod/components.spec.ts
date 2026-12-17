@@ -803,6 +803,7 @@ const Grid = resolveComponent('XPageGrid')
   <XPageCard />
   <XTheme :ui="{ pageList: { root: 'gap-2' } }" />
   <div class="[&_[data-slot=page-grid]]:gap-2 data-[slot=page-columns]:gap-2 [&_[data-slot=page-grids]]:gap-2" />
+  <div class="data-[slot='page-list']:gap-2" />
 </template>
 `, 'app.vue', { prefix: 'X' })
     expect(code).toContain('<XPageGrid class="gap-4" />')
@@ -814,7 +815,8 @@ const Grid = resolveComponent('XPageGrid')
       [9, 'XPageColumns'],
       [11, '`pageList`'],
       [12, '`data-slot="page-grid"`'],
-      [12, '`data-slot="page-columns"`']
+      [12, '`data-slot="page-columns"`'],
+      [13, '`data-slot="page-list"`']
     ])
   })
 
