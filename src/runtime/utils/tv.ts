@@ -888,7 +888,8 @@ export function engineFor(config?: TVMergeConfig, prefix?: string): Engine {
   }
   if (needsConfigCompiler(config) && !configCompilerLoaded.value) {
     // Read in the component's computed overrides, so they re-resolve once it's loaded.
-    // Until then the defaults merge, and a failed load is retried on the next render
+    // Until then the defaults merge. A failed load is retried by the next lookup, like
+    // a component mounting, and on Nuxt it fails the plugin like any missing chunk
     loadConfigCompiler().catch(() => {})
     return createEngine(config, prefix)
   }
