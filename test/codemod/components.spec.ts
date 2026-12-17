@@ -722,6 +722,7 @@ nuxtApp.hooks.hook('dashboard:sidebar:collapse', value => console.log(value))
 const Search = resolveComponent('UDashboardSearch')
 const page = 'DashboardSearch'
 import DashboardPanel from '~/components/DashboardPanel.vue'
+import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
 </script>
 
 <template>
@@ -742,13 +743,14 @@ import DashboardPanel from '~/components/DashboardPanel.vue'
     expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [3, 'The'],
       [4, '`UDashboardSearch`'],
-      [10, 'UDashboardGroup'],
-      [11, 'UDashboardSidebar'],
-      [12, 'UDashboardPanel'],
-      [15, '`dashboardNavbar`'],
-      [15, '`dashboardSidebar`'],
-      [16, '`data-slot="dashboard-panel"`'],
-      [20, '`data-slot="dashboard-sidebar"`']
+      [7, '`DashboardPanelProps`'],
+      [11, 'UDashboardGroup'],
+      [12, 'UDashboardSidebar'],
+      [13, 'UDashboardPanel'],
+      [16, '`dashboardNavbar`'],
+      [16, '`dashboardSidebar`'],
+      [17, '`data-slot="dashboard-panel"`'],
+      [21, '`data-slot="dashboard-sidebar"`']
     ])
 
     const locale = run(`export default defineLocale({

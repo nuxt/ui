@@ -2,6 +2,7 @@ import type { Context, Node } from '../ast'
 import { configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, localeMessages, walkComponents } from '../components'
+import { importedName, importsFrom } from '../imports'
 
 const SECTION = 'dashboard-components'
 
@@ -34,6 +35,14 @@ function run(ctx: Context) {
   for (const messages of localeMessages(ctx)) {
     for (const [key, property] of properties(messages)) {
       if (key?.startsWith('dashboard')) report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, the labels of the markup that replaces it are the app's own`)
+    }
+  }
+
+  // The components from `#components` and their types from `@nuxt/ui`, aliases included
+  for (const statement of importsFrom(ctx, /^(?:@nuxt\/ui|#components)$/)) {
+    for (const specifier of statement.specifiers) {
+      const name = importedName(specifier)
+      if (name && /^(?:Lazy)?U?Dashboard[A-Z]/.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
     }
   }
 
