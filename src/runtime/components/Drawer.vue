@@ -34,7 +34,7 @@ export interface DrawerProps extends Pick<DrawerRootProps, 'modal' | 'open' | 'd
   side?: 'top' | 'end' | 'bottom' | 'start'
   /**
    * Whether to inset the drawer from the edges.
-   * @defaultValue true
+   * @defaultValue false
    */
   inset?: boolean
   /** The content of the drawer. */
@@ -109,7 +109,7 @@ import UButton from './Button.vue'
 
 const _props = withDefaults(defineProps<DrawerProps>(), {
   side: 'bottom',
-  inset: true,
+  inset: false,
   portal: true,
   overlay: true,
   modal: true,
