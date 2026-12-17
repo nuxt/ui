@@ -788,6 +788,20 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
 })
 `, 'app.config.ts')
     expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+type Panel = UI.DashboardPanelProps
+type Button = UI.ButtonProps
+</script>
+`)
+    expect(namespace.reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`DashboardPanelProps`']])
+
+    const prefixed = migrate(`<script setup lang="ts">
+const Panel = resolveComponent('U$DashboardPanel')
+</script>
+`, 'app.vue', { prefix: 'U$' })
+    expect(prefixed.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2])
   })
 
   it('reports the removed page links and anchors', () => {
@@ -845,6 +859,12 @@ const Grid = resolveComponent('XPageGrid')
       [12, '`data-slot="page-columns"`'],
       [13, '`data-slot="page-list"`']
     ])
+
+    const list = run(`<template>
+  <UPageList divide />
+</template>
+`)
+    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('`role="list"`')
   })
 
   it('reports the removed ContentSearch components, their composable and theme keys', () => {

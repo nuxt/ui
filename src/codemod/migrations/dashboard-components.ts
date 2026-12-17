@@ -2,7 +2,7 @@ import type { Context, Node } from '../ast'
 import { configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, localeMessages, walkComponents } from '../components'
-import { importedName } from '../imports'
+import { importedName, localNames, namespaceMember } from '../imports'
 
 const SECTION = 'dashboard-components'
 
@@ -38,13 +38,25 @@ function run(ctx: Context) {
     }
   }
 
+  const prefix = ctx.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
   // The components from `#components` and their types from `@nuxt/ui`, imported or re-exported, aliases included
-  const exported = new RegExp(`^(?:(?:Lazy)?${ctx.prefix}(?:${COMPONENTS.join('|')})|(?:${COMPONENTS.join('|')})(?:Props|Emits|Slots))$`)
+  const exported = new RegExp(`^(?:(?:Lazy)?${prefix}(?:${COMPONENTS.join('|')})|(?:${COMPONENTS.join('|')})(?:Props|Emits|Slots))$`)
   const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && /^(?:@nuxt\/ui|#components)$/.test(statement.source?.value)))
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
       const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
       if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
+    }
+  }
+  // `import type * as UI from '@nuxt/ui'` then `UI.DashboardPanelProps`
+  const { namespaces } = localNames(ctx, /^(?:@nuxt\/ui|#components)$/, [])
+  if (namespaces.size) {
+    for (const script of ctx.scripts) {
+      walk(script, (node: Node) => {
+        const name = namespaceMember(node, namespaces)
+        if (name && exported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
+      })
     }
   }
 
@@ -54,7 +66,7 @@ function run(ctx: Context) {
   }
 
   // A name of the library, not one of the app's own components
-  const component = new RegExp(`^(?:Lazy)?${ctx.prefix}(?:${COMPONENTS.join('|')})$|@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
+  const component = new RegExp(`^(?:Lazy)?${prefix}(?:${COMPONENTS.join('|')})$|@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
       if (!isString(node)) return
