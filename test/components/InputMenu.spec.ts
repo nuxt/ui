@@ -134,7 +134,7 @@ describe('InputMenu', () => {
     })
 
     expect(wrapper.find('[data-slot="input-menu-trailing"]').exists()).toBe(false)
-    expect(wrapper.find('[data-slot="input-menu-trailingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="input-menu-trailing-icon"]').exists()).toBe(false)
   })
 
   describe('`item` slot prop', () => {
@@ -325,13 +325,13 @@ describe('InputMenu', () => {
     it('does not render the clear button when disabled', () => {
       const wrapper = mount(InputMenu, { props: { items, modelValue: items[0]!, clear: true, disabled: true } })
 
-      expect(wrapper.find('[data-slot="input-menu-trailingClear"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="input-menu-trailing-clear"]').exists()).toBe(false)
     })
 
     it('renders the clear button when not disabled', () => {
       const wrapper = mount(InputMenu, { props: { items, modelValue: items[0]!, clear: true } })
 
-      expect(wrapper.find('[data-slot="input-menu-trailingClear"]').exists()).toBe(true)
+      expect(wrapper.find('[data-slot="input-menu-trailing-clear"]').exists()).toBe(true)
     })
   })
 
@@ -396,7 +396,7 @@ describe('InputMenu', () => {
       await input.trigger('keydown', { key: 'Enter' })
       await flushPromises()
 
-      expect(wrapper.findAll('[data-slot="input-menu-tagsItem"]')).toHaveLength(1)
+      expect(wrapper.findAll('[data-slot="input-menu-tags-item"]')).toHaveLength(1)
       expect(wrapper.emitted('update:modelValue')).toBeFalsy()
 
       wrapper.unmount()

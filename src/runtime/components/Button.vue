@@ -149,8 +149,8 @@ const ui = computed(() => tv(theme, overrides.value)({
       @click="onClickWrapper"
     >
       <slot name="leading" :ui="ui">
-        <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="button-leadingIcon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon, active })" />
-        <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="button-leadingAvatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar, active })" />
+        <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="button-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon, active })" />
+        <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="button-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar, active })" />
       </slot>
 
       <slot :ui="ui">
@@ -160,7 +160,7 @@ const ui = computed(() => tv(theme, overrides.value)({
       </slot>
 
       <slot name="trailing" :ui="ui">
-        <UIcon v-if="isTrailing && trailingIconName" :name="trailingIconName" data-slot="button-trailingIcon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, active, loading: isLoading && !isLeading })" />
+        <UIcon v-if="isTrailing && trailingIconName" :name="trailingIconName" data-slot="button-trailing-icon" :class="ui.trailingIcon({ class: props.ui?.trailingIcon, active, loading: isLoading && !isLeading })" />
       </slot>
     </ULinkBase>
   </component>

@@ -305,7 +305,7 @@ const themeClassMatchers = [
 /**
  * Namespace `data-slot` with the component name: every element styled by a
  * theme slot carries `data-slot="<component>-<slot>"`, and the outermost one
- * the component name alone (`card`, `card-header`, `button-leadingIcon`). Each
+ * the component name alone (`card`, `card-header`, `button-leading-icon`). Each
  * value is unique across the library, so a stylesheet can target one part of
  * one component.
  *
@@ -323,6 +323,9 @@ const SLOT_CALL = /\bui(?:\.value)?\.(\w+)\(/g
 // Our own `*Content` components label their root themselves, with the parent's
 // namespace: `UContextMenuContent` renders `context-menu-content`.
 const FORWARDED = new Set(['UContextMenuContent', 'UDropdownMenuContent'])
+
+// `leadingIcon` → `leading-icon`: `ui` keys stay camelCase, `data-slot` values are kebab case.
+const kebab = slot => slot.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`)
 
 const dataSlotNamespace = {
   meta: {
@@ -385,7 +388,7 @@ const dataSlotNamespace = {
           const template = context.sourceCode.getText()
           // Every slot the component reads, `:class` or not
           const rendered = [...template.matchAll(SLOT_CALL)].map(match => match[1])
-          const valid = new Set([namespace, ...rendered.map(slot => `${namespace}-${slot}`)])
+          const valid = new Set([namespace, ...rendered.map(slot => `${namespace}-${kebab(slot)}`)])
 
           // The outermost element is the `root` slot, or the `base` that
           // `props.class` lands on when there is none. Overlays have neither:
@@ -393,7 +396,7 @@ const dataSlotNamespace = {
           const outermost = /\bui(?:\.value)?\.root\(/.test(template)
             ? 'root'
             : (/\bui(?:\.value)?\.base\(\{[^}]*\bprops\.class\b/.test(template) ? 'base' : undefined)
-          const valueFor = slot => slot === outermost ? namespace : `${namespace}-${slot}`
+          const valueFor = slot => slot === outermost ? namespace : `${namespace}-${kebab(slot)}`
 
           for (const { element, slots } of elements) {
             const slot = slots.length === 1 ? slots[0] : undefined

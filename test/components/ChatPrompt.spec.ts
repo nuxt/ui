@@ -136,7 +136,7 @@ describe('ChatPrompt', () => {
 
     async function mountQueue() {
       const wrapper = await mountSuspended(ChatPrompt, { props: { 'modelValue': 'Draft', queue, 'onUpdate:queue': () => {} } })
-      return { wrapper, item: wrapper.findAll('[data-slot="chat-prompt-queueItem"]')[1]! }
+      return { wrapper, item: wrapper.findAll('[data-slot="chat-prompt-queue-item"]')[1]! }
     }
 
     it('moves the message to the front and emits send', async () => {
@@ -158,7 +158,7 @@ describe('ChatPrompt', () => {
     it('puts a message without text back in the prompt without a blank line', async () => {
       const files = [new File(['a'], 'a.txt')]
       const wrapper = await mountSuspended(ChatPrompt, { props: { modelValue: 'Draft', files: [], queue: [{ text: '', files }] } })
-      await wrapper.findAll('[data-slot="chat-prompt-queueItem"] button').at(-2)!.trigger('click')
+      await wrapper.findAll('[data-slot="chat-prompt-queue-item"] button').at(-2)!.trigger('click')
 
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       expect(wrapper.emitted('update:files')?.[0]).toEqual([files])
@@ -171,14 +171,14 @@ describe('ChatPrompt', () => {
       })
 
       const wrapper = await mountSuspended(Parent)
-      await wrapper.findAll('[data-slot="chat-prompt-queueItem"]')[1]!.findAll('button').at(-3)!.trigger('click')
+      await wrapper.findAll('[data-slot="chat-prompt-queue-item"]')[1]!.findAll('button').at(-3)!.trigger('click')
 
       expect(model.value).toEqual([queue[1], queue[0]])
     })
 
     it('keeps the message while the chat errored', async () => {
       const wrapper = await mountSuspended(ChatPrompt, { props: { queue, 'error': new Error('Error'), 'onUpdate:queue': () => {} } })
-      const item = wrapper.findAll('[data-slot="chat-prompt-queueItem"]')[1]!
+      const item = wrapper.findAll('[data-slot="chat-prompt-queue-item"]')[1]!
 
       await item.findAll('button').at(-3)!.trigger('click')
       await item.findAll('button').at(-2)!.trigger('click')
@@ -190,7 +190,7 @@ describe('ChatPrompt', () => {
     it('does not edit a message with files without `v-model:files`', async () => {
       const wrapper = await mountSuspended(ChatPrompt, { props: { queue: [{ text: 'With a file', files: [new File(['a'], 'a.txt')] }] } })
 
-      await wrapper.findAll('[data-slot="chat-prompt-queueItem"] button').at(-2)!.trigger('click')
+      await wrapper.findAll('[data-slot="chat-prompt-queue-item"] button').at(-2)!.trigger('click')
 
       expect(wrapper.emitted('update:queue')).toBeUndefined()
     })
@@ -200,7 +200,7 @@ describe('ChatPrompt', () => {
         props: { files: [new File(['a'], 'a.txt')], multiple: false, queue: [{ text: 'With a file', files: [new File(['b'], 'b.txt')] }] }
       })
 
-      await wrapper.findAll('[data-slot="chat-prompt-queueItem"] button').at(-2)!.trigger('click')
+      await wrapper.findAll('[data-slot="chat-prompt-queue-item"] button').at(-2)!.trigger('click')
 
       expect(wrapper.emitted('update:queue')).toBeUndefined()
     })
@@ -222,13 +222,13 @@ describe('ChatPrompt', () => {
 
     async function mountQueue(props: Record<string, any> = {}) {
       const wrapper = await mountSuspended(ChatPrompt, { props: { modelValue: 'Draft', queue: [...queue], ...props } })
-      return { wrapper, item: wrapper.findAll('[data-slot="chat-prompt-queueItem"]')[1]! }
+      return { wrapper, item: wrapper.findAll('[data-slot="chat-prompt-queue-item"]')[1]! }
     }
 
     it('lists the text of the messages', async () => {
       const { wrapper } = await mountQueue()
 
-      expect(wrapper.findAll('[data-slot="chat-prompt-queueItemLabel"]').map(label => label.text())).toEqual(['First', 'Second'])
+      expect(wrapper.findAll('[data-slot="chat-prompt-queue-item-label"]').map(label => label.text())).toEqual(['First', 'Second'])
     })
 
     it('emits a submit while streaming for the app to queue', async () => {
@@ -275,9 +275,9 @@ describe('ChatPrompt', () => {
         props: { files: [], queue: [{ id: '1', role: 'user', parts: [{ type: 'file', mediaType: 'image/png', filename: 'a.png', url: 'data:image/png;base64,' }] }] }
       })
 
-      expect(wrapper.find('[data-slot="chat-prompt-queueItemLabel"]').text()).toBe('a.png')
+      expect(wrapper.find('[data-slot="chat-prompt-queue-item-label"]').text()).toBe('a.png')
 
-      await wrapper.findAll('[data-slot="chat-prompt-queueItem"] button').at(-2)!.trigger('click')
+      await wrapper.findAll('[data-slot="chat-prompt-queue-item"] button').at(-2)!.trigger('click')
       expect(wrapper.emitted('remove')).toBeUndefined()
     })
   })

@@ -69,7 +69,7 @@ const target = computed(() => props.target || (!!to.value && typeof to.value ===
     </ULink>
 
     <UIcon v-if="props.icon" :name="props.icon" data-slot="icon" :class="ui.icon({ class: props.ui?.icon })" />
-    <UIcon v-if="!!to && target === '_blank'" :name="appConfig.ui.icons.external" data-slot="externalIcon" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
+    <UIcon v-if="!!to && target === '_blank'" :name="appConfig.ui.icons.external" data-slot="external-icon" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
 
     <slot mdc-unwrap="p" />
   </div>

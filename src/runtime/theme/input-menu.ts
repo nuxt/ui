@@ -11,7 +11,7 @@ export default extendTheme(input, {
     // and keeps the height of the field when it only holds the input
     tags: 'flex flex-wrap items-center flex-1 min-w-0 gap-(--ui-control-gap) px-(--ui-control-px) py-(--ui-control-py)',
     // The trigger holds the clear or the chevron, in a button box 4px inside the field
-    trailing: () => 'group group/input-menu flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:not-has-data-[slot=input-menu-trailingClear]:hover:bg-accent-soft enabled:not-has-data-[slot=input-menu-trailingClear]:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors',
+    trailing: () => 'group group/input-menu flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:not-has-data-[slot=input-menu-trailing-clear]:hover:bg-accent-soft enabled:not-has-data-[slot=input-menu-trailing-clear]:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors',
     // The clear takes the box of the trigger, like the SelectMenu one, so only one hover shows
     trailingClear: '-m-[calc(var(--ui-field-py)-(--spacing(1)))] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm',
     // The chevron turns over while the menu is open, the named group keeps an open

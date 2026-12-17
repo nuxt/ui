@@ -119,7 +119,7 @@ provide(formFieldInjectionKey, computed(() => ({
 <template>
   <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="form-field" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <div data-slot="form-field-wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
-      <div v-if="props.label || !!slots.label" data-slot="form-field-labelWrapper" :class="ui.labelWrapper({ class: props.ui?.labelWrapper })">
+      <div v-if="props.label || !!slots.label" data-slot="form-field-label-wrapper" :class="ui.labelWrapper({ class: props.ui?.labelWrapper })">
         <Label :id="`${ariaId}-label`" :for="id" data-slot="form-field-label" :class="ui.label({ class: props.ui?.label })">
           <slot name="label" :label="props.label">
             {{ props.label }}
