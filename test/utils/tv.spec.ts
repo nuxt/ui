@@ -1027,7 +1027,7 @@ describe('tv merger config', () => {
     expect(tvt({ slots: { base: 'text-sm' } }, withConfig({ override }))().base({ class: 'text-hero' })).toBe('text-sm text-hero')
   })
 
-  // A valid merge config is flat, so nothing reaches the key walk's depth limit.
+  // A merge config, `extend` included, stays under the key walk's depth limit.
   // Past it the key bails, which trades the shared engine for a fresh one rather
   // than keying a deep object, and classes still resolve.
   it('resolves a config too deep to key', () => {

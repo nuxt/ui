@@ -705,8 +705,9 @@ let nextFunctionId = 0
 
 /**
  * How deep the key walk goes before it bails. An overrides entry is slot classes,
- * variants and compounds, and a merge config is flat, so nothing valid comes
- * close; past it, `BAIL` trades the shared entry for a fresh one.
+ * variants and compounds, and a merge config's `extend` class group reaches a
+ * `fromTheme` marker at depth 6, so nothing common comes close; past it, `BAIL`
+ * trades the shared entry for a fresh one.
  */
 const KEY_DEPTH_LIMIT = 8
 

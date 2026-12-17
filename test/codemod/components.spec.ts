@@ -245,6 +245,20 @@ describe('theme', () => {
 `)
   })
 
+  it('moves `extend` out of `twMergeConfig`', () => {
+    const { code, reports } = run(`export default defineAppConfig({
+  ui: {
+    tv: {
+      twMergeConfig: { extend: { classGroups: { 'font-size': [{ text: ['hero'] }] } } }
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`extend: { classGroups: { 'font-size': [{ text: ['hero'] }] } }`)
+    expect(code).not.toContain('twMergeConfig')
+    expect(reports).toEqual([])
+  })
+
   it('names the box slot of fields whose `base` moved', () => {
     const { code, reports } = run(`export default defineAppConfig({
   ui: {
