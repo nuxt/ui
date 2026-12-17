@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: '検索…',
       noMatch: '一致するデータがありません'
     },
-    dashboardSearch: {
-      theme: 'テーマ'
-    },
-    dashboardSearchButton: {
-      label: '検索…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'サイドバーを折りたたむ',
-      expand: 'サイドバーを展開'
-    },
-    dashboardSidebarToggle: {
-      close: 'サイドバーを閉じる',
-      open: 'サイドバーを開く'
-    },
     drawer: {
       close: '閉じる'
     },

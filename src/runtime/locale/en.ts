@@ -85,20 +85,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Search…',
       noMatch: 'No matching data'
     },
-    dashboardSearch: {
-      theme: 'Theme'
-    },
-    dashboardSearchButton: {
-      label: 'Search…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Collapse sidebar',
-      expand: 'Expand sidebar'
-    },
-    dashboardSidebarToggle: {
-      close: 'Close sidebar',
-      open: 'Open sidebar'
-    },
     drawer: {
       close: 'Close'
     },

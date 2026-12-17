@@ -20,12 +20,8 @@ const PROPS: Record<string, Record<string, ValueMap>> = {
   Slideover: { side: SIDE },
   Drawer: { side: SIDE },
   Sidebar: { side: SIDE },
-  DashboardSidebar: { side: SIDE, toggleSide: SIDE },
   ChatMessage: { side: SIDE },
-  DashboardSidebarToggle: { side: SIDE },
-  DashboardSidebarCollapse: { side: SIDE },
-  Header: { toggleSide: SIDE },
-  DashboardNavbar: { toggleSide: SIDE }
+  Header: { toggleSide: SIDE }
 }
 
 /** Props and variants renamed before their values are mapped. */
@@ -41,8 +37,7 @@ const NESTED: Record<string, Record<string, Record<string, ValueMap>>> = {
   User: { chip: { position: POSITION } },
   // The props of the Slideover or Drawer the menu opens in
   Header: { menu: { side: SIDE } },
-  Sidebar: { menu: { side: SIDE } },
-  DashboardSidebar: { menu: { side: SIDE } }
+  Sidebar: { menu: { side: SIDE } }
 }
 
 /** Keys renamed inside a nested prop: Drawer's `direction` in a `menu`. */
@@ -54,7 +49,7 @@ const NESTED_RENAMED: Record<string, ValueMap> = {
 const QUIET_SPREADS = ['Avatar', 'User']
 
 /** Components whose `left` and `right` slots are now `start` and `end`. */
-const SLOTS = ['Header', 'Footer', 'Page', 'DashboardNavbar', 'DashboardToolbar', 'FooterColumns']
+const SLOTS = ['Header', 'Footer', 'Page', 'FooterColumns']
 
 /** Components whose `left` and `right` theme slots are now `start` and `end`. */
 const THEME_SLOTS = [...SLOTS, 'Banner']

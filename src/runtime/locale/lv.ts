@@ -85,20 +85,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Meklēt…',
       noMatch: 'Nav atbilstošu datu'
     },
-    dashboardSearch: {
-      theme: 'Tēma'
-    },
-    dashboardSearchButton: {
-      label: 'Meklēt…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sakļaut sānjoslu',
-      expand: 'Izvērst sānjoslu'
-    },
-    dashboardSidebarToggle: {
-      close: 'Aizvērt sānjoslu',
-      open: 'Atvērt sānjoslu'
-    },
     drawer: {
       close: 'Aizvērt'
     },

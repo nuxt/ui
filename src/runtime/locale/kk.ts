@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Іздеу…',
       noMatch: 'Сәйкес келетін деректер жоқ'
     },
-    dashboardSearch: {
-      theme: 'Тақырып'
-    },
-    dashboardSearchButton: {
-      label: 'Іздеу…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Жию',
-      expand: 'Кеңейту'
-    },
-    dashboardSidebarToggle: {
-      close: 'Жабу',
-      open: 'Ашу'
-    },
     drawer: {
       close: 'Жабу'
     },

@@ -6,7 +6,7 @@ import { attributesOf, inAttribute, localeMessages, migrateComponents, quoteOf, 
 
 const SECTION = 'filter-prop'
 
-const SEARCHES = ['CommandPalette', 'DashboardSearch', 'ContentSearch']
+const SEARCHES = ['CommandPalette', 'ContentSearch']
 
 const RULES: Record<string, ComponentRule> = {
   SelectMenu: { props: { searchInput: { to: 'filter' } }, slots: { input: 'filter' } },

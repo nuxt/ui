@@ -85,20 +85,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Претражи…',
       noMatch: 'Нема одговарајућих података'
     },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Претражи…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Скупи бочну траку',
-      expand: 'Прошири бочну траку'
-    },
-    dashboardSidebarToggle: {
-      close: 'Затвори бочну траку',
-      open: 'Отвори бочну траку'
-    },
     drawer: {
       close: 'Затвори'
     },

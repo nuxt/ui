@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Buscar…',
       noMatch: 'No hay datos coincidentes'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Buscar…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Colapsar barra lateral',
-      expand: 'Expandir barra lateral'
-    },
-    dashboardSidebarToggle: {
-      close: 'Cerrar barra lateral',
-      open: 'Abrir barra lateral'
-    },
     drawer: {
       close: 'Cerrar'
     },

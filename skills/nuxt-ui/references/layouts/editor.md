@@ -95,19 +95,19 @@ const content = ref({
 
 ## With document sidebar
 
-Combine with Dashboard layout for a multi-document editor:
+Combine with the dashboard layout for a multi-document editor:
 
 ```vue [layouts/editor.vue]
 <template>
-  <UDashboardGroup>
-    <UDashboardSidebar collapsible resizable>
+  <div class="flex h-svh overflow-hidden">
+    <USidebar v-model:open="isSidebarOpen" collapsible="icon">
       <template #header>
         <UButton icon="i-lucide-plus" label="New document" block />
       </template>
 
-      <template #default="{ collapsed }">
+      <template #default="{ state }">
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="documents.map(doc => ({
             label: doc.title,
             to: `/editor/${doc.id}`,
@@ -116,10 +116,10 @@ Combine with Dashboard layout for a multi-document editor:
           orientation="vertical"
         />
       </template>
-    </UDashboardSidebar>
+    </USidebar>
 
     <slot />
-  </UDashboardGroup>
+  </div>
 </template>
 ```
 
@@ -131,16 +131,14 @@ const content = ref({ type: 'doc', content: [] })
 </script>
 
 <template>
-  <UDashboardPanel>
-    <template #header>
-      <UDashboardNavbar title="Editor">
-        <template #end>
-          <UButton label="Save" icon="i-lucide-save" />
-        </template>
-      </UDashboardNavbar>
-    </template>
+  <div class="flex flex-col flex-1 min-w-0">
+    <AppNavbar title="Editor">
+      <template #end>
+        <UButton label="Save" icon="i-lucide-save" />
+      </template>
+    </AppNavbar>
 
-    <UContainer class="py-8">
+    <UContainer class="flex-1 overflow-y-auto py-8">
       <UEditor v-slot="{ editor }" v-model="content">
         <UEditorToolbar :editor="editor" />
         <UEditorSuggestionMenu :editor="editor" />
@@ -148,6 +146,6 @@ const content = ref({ type: 'doc', content: [] })
         <UEditorDragHandle :editor="editor" />
       </UEditor>
     </UContainer>
-  </UDashboardPanel>
+  </div>
 </template>
 ```

@@ -101,13 +101,13 @@ export default defineEventHandler(async (event) => {
 ## Component tree
 
 ```
-UDashboardPanel
-├── #header → UDashboardNavbar
-├── #body → UContainer → UChatMessages
-│                         ├── #part → UChatReasoning, UChatTool, Comark
-│                         └── #indicator (loading)
-└── #footer → UContainer → UChatPrompt
-                            └── UChatPromptSubmit
+div.flex.flex-col.flex-1.min-w-0
+├── AppNavbar (see the dashboard layout)
+├── div.overflow-y-auto → UContainer → UChatMessages
+│                                       ├── #part → UChatReasoning, UChatTool, Comark
+│                                       └── #indicator (loading)
+└── UContainer → UChatPrompt
+                 └── UChatPromptSubmit
 ```
 
 ## Full page chat
@@ -137,12 +137,10 @@ function onSubmit() {
 </script>
 
 <template>
-  <UDashboardPanel>
-    <template #header>
-      <UDashboardNavbar title="Chat" />
-    </template>
+  <div class="flex flex-col flex-1 min-w-0">
+    <AppNavbar title="Chat" />
 
-    <template #body>
+    <div class="flex-1 overflow-y-auto">
       <UContainer>
         <UChatMessages :messages="messages" :status="status">
           <template #part="{ part, message, streaming }">
@@ -176,16 +174,16 @@ function onSubmit() {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
+    </div>
 
-    <template #footer>
+    <div class="shrink-0">
       <UContainer class="pb-4 sm:pb-6">
         <UChatPrompt v-model="input" :error="error" @submit="onSubmit">
           <UChatPromptSubmit :status="status" @stop="stop()" @reload="regenerate()" />
         </UChatPrompt>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -241,8 +239,8 @@ Combine with dashboard layout for a ChatGPT-like interface:
 
 ```vue [layouts/dashboard.vue]
 <template>
-  <UDashboardGroup>
-    <UDashboardSidebar collapsible resizable>
+  <div class="flex h-svh overflow-hidden">
+    <USidebar v-model:open="isSidebarOpen" variant="inset" collapsible="offcanvas">
       <template #header>
         <UButton icon="i-lucide-plus" label="New chat" block />
       </template>
@@ -250,9 +248,9 @@ Combine with dashboard layout for a ChatGPT-like interface:
       <template #default>
         <UNavigationMenu :items="conversations" orientation="vertical" />
       </template>
-    </UDashboardSidebar>
+    </USidebar>
 
     <slot />
-  </UDashboardGroup>
+  </div>
 </template>
 ```

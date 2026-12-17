@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Søk…',
       noMatch: 'Ingen samsvarende data'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Søk…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Skjul sidepanel',
-      expand: 'Utvid sidepanel'
-    },
-    dashboardSidebarToggle: {
-      close: 'Lukk sidepanel',
-      open: 'Åpne sidepanel'
-    },
     drawer: {
       close: 'Lukk'
     },

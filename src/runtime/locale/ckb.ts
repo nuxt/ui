@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'گەڕان…',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
     },
-    dashboardSearch: {
-      theme: 'ڕووکار'
-    },
-    dashboardSearchButton: {
-      label: 'گەڕان…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'داخستنی لای تەنیشت',
-      expand: 'فراوانکردنی لای تەنیشت'
-    },
-    dashboardSidebarToggle: {
-      close: 'داخستنی لاتەنیشت',
-      open: 'کردنەوەی لاتەنیشت'
-    },
     drawer: {
       close: 'داخستن'
     },

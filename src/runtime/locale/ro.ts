@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Caută…',
       noMatch: 'Nu există date corespunzătoare'
     },
-    dashboardSearch: {
-      theme: 'Temă'
-    },
-    dashboardSearchButton: {
-      label: 'Caută…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Restrânge bara laterală',
-      expand: 'Extinde bara laterală'
-    },
-    dashboardSidebarToggle: {
-      close: 'Închide bara laterală',
-      open: 'Deschide bara laterală'
-    },
     drawer: {
       close: 'Închide'
     },

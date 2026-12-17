@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Пошук…',
       noMatch: 'Збігів не знайдено'
     },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Пошук…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Згорнути бічну панель',
-      expand: 'Розгорнути бічну панель'
-    },
-    dashboardSidebarToggle: {
-      close: 'Закрити бічну панель',
-      open: 'Відкрити бічну панель'
-    },
     drawer: {
       close: 'Закрити'
     },

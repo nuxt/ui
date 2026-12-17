@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Ieškoti…',
       noMatch: 'Nėra atitinkančių duomenų'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Ieškoti…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Suskleisti šoninę juostą',
-      expand: 'Išplėsti šoninę juostą'
-    },
-    dashboardSidebarToggle: {
-      close: 'Uždaryti šoninę juostą',
-      open: 'Atidaryti šoninę juostą'
-    },
     drawer: {
       close: 'Uždaryti'
     },

@@ -10,7 +10,6 @@ describe('components', () => {
   <USelectMenu :search-input="false" :ui="{ input: 'border-b-0' }" />
   <UCommandPalette placeholder="Search..." icon="i-lucide-box" :autofocus="false" />
   <UCommandPalette :input="{ variant: 'none' }" placeholder="Go" />
-  <UDashboardSearch :input="false" />
   <UListbox filter autofocus />
   <UListbox :items="items" autofocus :autofocus-delay="100" />
   <UTheme :ui="{ dropdownMenu: { input: 'h-8' } }" />
@@ -20,7 +19,6 @@ describe('components', () => {
   <USelectMenu :filter="false" :ui="{ filter: 'border-b-0' }" />
   <UCommandPalette :filter="{ placeholder: 'Search...', icon: 'i-lucide-box', autofocus: false }" />
   <UCommandPalette :filter="{ variant: 'none', placeholder: 'Go' }" />
-  <UDashboardSearch :filter="false" />
   <UListbox :filter="{ autofocus: true }" />
   <UListbox :items="items" />
   <UTheme :ui="{ dropdownMenu: { filter: 'h-8' } }" />
@@ -715,5 +713,39 @@ variants.tv({ extend: base })
 </template>
 `)
     expect(sections(bound.reports)).toEqual(['fields', 'rotating-chevrons', 'accent-color', 'accent-color'])
+  })
+
+  it('reports the removed Dashboard components, their theme keys and hooks', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const nuxtApp = useNuxtApp()
+nuxtApp.hooks.hook('dashboard:sidebar:collapse', value => console.log(value))
+const Search = resolveComponent('UDashboardSearch')
+</script>
+
+<template>
+  <UDashboardGroup>
+    <UDashboardSidebar collapsible />
+    <LazyUDashboardPanel />
+  </UDashboardGroup>
+  <USidebar />
+</template>
+`)
+    expect(code).toContain('<UDashboardGroup>')
+    expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [3, 'The'],
+      [4, '`UDashboardSearch`'],
+      [8, 'UDashboardGroup'],
+      [9, 'UDashboardSidebar'],
+      [10, 'UDashboardPanel']
+    ])
+
+    const config = run(`export default defineAppConfig({
+  ui: {
+    dashboardSidebar: { root: 'w-64' },
+    sidebar: { root: 'w-64' }
+  }
+})
+`, 'app.config.ts')
+    expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
   })
 })

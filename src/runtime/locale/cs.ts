@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Hledat…',
       noMatch: 'Žádná shoda'
     },
-    dashboardSearch: {
-      theme: 'Barevný režim'
-    },
-    dashboardSearchButton: {
-      label: 'Hledat…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sbalit postranní panel',
-      expand: 'Rozbalit postranní panel'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zavřít postranní panel',
-      open: 'Otevřít postranní panel'
-    },
     drawer: {
       close: 'Zavřít'
     },

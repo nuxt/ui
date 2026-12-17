@@ -1,6 +1,6 @@
 # Dashboard Layout
 
-Build admin interfaces with resizable sidebars, multi-panel layouts, and toolbars.
+Build admin interfaces with a collapsible sidebar next to scrolling pages.
 
 ## When to use
 
@@ -14,16 +14,59 @@ Build admin interfaces with resizable sidebars, multi-panel layouts, and toolbar
 ```
 UApp
 └── NuxtLayout (dashboard)
-    └── UDashboardGroup
-        ├── UDashboardSidebar
-        │   ├── #header (logo, search button)
-        │   ├── #default (navigation) — receives { collapsed } slot prop
+    └── div.flex.h-svh.overflow-hidden
+        ├── USidebar (v-model:open, collapsible="icon")
+        │   ├── #header (logo, team menu) receives { state, open, close }
+        │   ├── #default (search button, navigation) receives { state, open, close }
         │   └── #footer (user menu)
-        └── NuxtPage
-            └── UDashboardPanel
-                ├── #header → UDashboardNavbar + UDashboardToolbar
-                ├── #body (scrollable content)
-                └── #footer (optional)
+        ├── NuxtPage
+        │   └── div.flex.flex-col.flex-1.min-w-0
+        │       ├── navbar (title, sidebar toggle, actions)
+        │       ├── toolbar (optional, filters)
+        │       └── body (overflow-y-auto)
+        └── UModal + UCommandPalette (search)
+```
+
+## Shared state
+
+The sidebar and the toggle in each navbar read the same state. On desktop `open` means expanded, below the sidebar's `breakpoint` (`lg`) it means the mobile menu is open.
+
+```ts [composables/useDashboard.ts]
+import { createSharedComposable } from '@vueuse/core'
+
+const isDesktop = () => window.matchMedia('(min-width: 64rem)').matches
+
+export const useDashboard = createSharedComposable(() => {
+  const route = useRoute()
+  const isSearchOpen = ref(false)
+
+  // Keep the desktop state between visits, never the mobile menu
+  const collapsed = useCookie<boolean>('sidebar-collapsed', { default: () => false })
+  const isSidebarOpen = ref(!collapsed.value)
+
+  watch(isSidebarOpen, (open) => {
+    if (isDesktop()) {
+      collapsed.value = !open
+    }
+  })
+
+  function closeSidebarOnMobile() {
+    if (!isDesktop()) {
+      isSidebarOpen.value = false
+    }
+  }
+
+  watch(() => route.fullPath, closeSidebarOnMobile)
+
+  defineShortcuts({
+    meta_k: {
+      usingInput: true,
+      handler: () => isSearchOpen.value = !isSearchOpen.value
+    }
+  })
+
+  return { isSidebarOpen, isSearchOpen, closeSidebarOnMobile }
+})
 ```
 
 ## Layout
@@ -32,53 +75,103 @@ UApp
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
-const items = computed<NavigationMenuItem[]>(() => [{
+const { isSidebarOpen, isSearchOpen, closeSidebarOnMobile } = useDashboard()
+
+const items = [{
   label: 'Home',
   icon: 'i-lucide-house',
-  to: '/dashboard'
+  to: '/dashboard',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Inbox',
   icon: 'i-lucide-inbox',
-  to: '/dashboard/inbox'
+  to: '/dashboard/inbox',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Users',
   icon: 'i-lucide-users',
-  to: '/dashboard/users'
-}, {
-  label: 'Settings',
-  icon: 'i-lucide-settings',
-  to: '/dashboard/settings'
-}])
+  to: '/dashboard/users',
+  onSelect: closeSidebarOnMobile
+}] satisfies NavigationMenuItem[]
+
+const groups = [{ id: 'links', label: 'Go to', items }]
 </script>
 
 <template>
-  <UDashboardGroup>
-    <UDashboardSidebar collapsible resizable>
-      <template #header="{ collapsed }">
-        <UDashboardSearchButton :collapsed="collapsed" />
-      </template>
+  <div class="flex h-svh overflow-hidden">
+    <USidebar v-model:open="isSidebarOpen" collapsible="icon">
+      <template #default="{ state }">
+        <UButton
+          icon="i-lucide-search"
+          :label="state === 'collapsed' ? undefined : 'Search...'"
+          color="neutral"
+          variant="outline"
+          :square="state === 'collapsed'"
+          aria-label="Search"
+          @click="isSearchOpen = true"
+        />
 
-      <template #default="{ collapsed }">
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="items"
           orientation="vertical"
+          tooltip
         />
       </template>
 
-      <template #footer="{ collapsed }">
+      <template #footer="{ state }">
         <UButton
-          :icon="collapsed ? 'i-lucide-log-out' : undefined"
-          :label="collapsed ? undefined : 'Sign out'"
+          icon="i-lucide-log-out"
+          :label="state === 'collapsed' ? undefined : 'Sign out'"
           color="neutral"
           variant="ghost"
           block
         />
       </template>
-    </UDashboardSidebar>
+    </USidebar>
 
     <slot />
-  </UDashboardGroup>
+
+    <UModal v-model:open="isSearchOpen" title="Search">
+      <template #content>
+        <UCommandPalette :groups="groups" close @update:open="isSearchOpen = $event" />
+      </template>
+    </UModal>
+  </div>
+</template>
+```
+
+## Navbar
+
+Write the navbar once as an app component. Its button toggles the sidebar: collapse on desktop, the menu on mobile.
+
+```vue [components/AppNavbar.vue]
+<script setup lang="ts">
+defineProps<{ title?: string }>()
+
+const { isSidebarOpen } = useDashboard()
+</script>
+
+<template>
+  <div class="h-(--ui-header-height) shrink-0 flex items-center justify-between gap-1.5 px-4 sm:px-6 border-b border-default">
+    <div class="flex items-center gap-1.5 min-w-0">
+      <UButton
+        :icon="isSidebarOpen ? 'i-lucide-panel-left-close' : 'i-lucide-panel-left-open'"
+        color="neutral"
+        variant="ghost"
+        aria-label="Toggle sidebar"
+        @click="isSidebarOpen = !isSidebarOpen"
+      />
+
+      <h1 v-if="title" class="font-semibold text-highlighted truncate">
+        {{ title }}
+      </h1>
+    </div>
+
+    <div class="flex items-center shrink-0 gap-1.5">
+      <slot name="end" />
+    </div>
+  </div>
 </template>
 ```
 
@@ -90,68 +183,43 @@ definePageMeta({ layout: 'dashboard' })
 </script>
 
 <template>
-  <UDashboardPanel>
-    <template #header>
-      <UDashboardNavbar title="Home">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
-        <template #end>
-          <UButton icon="i-lucide-plus" label="New" />
-        </template>
-      </UDashboardNavbar>
-    </template>
+  <div class="flex flex-col flex-1 min-w-0">
+    <AppNavbar title="Home">
+      <template #end>
+        <UButton icon="i-lucide-plus" label="New" />
+      </template>
+    </AppNavbar>
 
-    <template #body>
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6">
       <!-- Page content -->
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
 ### Common mistakes
 
-- Forgetting `definePageMeta({ layout: 'dashboard' })` — the page won't use the dashboard layout without it.
-- Putting content directly in `UDashboardPanel` without using `#body` slot — content won't scroll properly.
-- Not handling the `collapsed` slot prop — sidebar content should adapt when collapsed (hide labels, center icons).
+- Forgetting `definePageMeta({ layout: 'dashboard' })`: the page won't use the dashboard layout without it.
+- Missing `overflow-hidden` on the layout or `overflow-y-auto` on the page body: the whole window scrolls and the sidebar scrolls away with it.
+- Not reading the `state` slot prop: sidebar content should adapt when collapsed (hide labels, center icons).
+- Writing the cookie on mobile: `open` is the menu there, so a closed menu would save the sidebar as collapsed.
 
 ## Key components
 
-### DashboardGroup
-
-Root wrapper. Manages sidebar state and persistence.
+### USidebar
 
 | Prop | Default | Purpose |
 |---|---|---|
-| `storage` | `'cookie'` | `'cookie'` or `'local'` |
-| `persistent` | `true` | Set to `false` to stop saving sizes |
-| `storage-key` | `'dashboard'` | Storage key name |
-
-### DashboardSidebar
-
-Resizable, collapsible sidebar. Must be inside `DashboardGroup`.
-
-| Prop | Default | Purpose |
-|---|---|---|
-| `resizable` | `false` | Drag to resize |
-| `collapsible` | `false` | Collapse when dragged to edge |
+| `collapsible` | `'offcanvas'` | `'offcanvas'` slides it out, `'icon'` keeps the icons, `'none'` |
+| `variant` | `'sidebar'` | `'sidebar'`, `'floating'` or `'inset'` |
 | `side` | `'start'` | `'start'` or `'end'` |
-| `mode` | `'slideover'` | Mobile: `'modal'`, `'slideover'`, `'drawer'` |
+| `breakpoint` | `'lg'` | Below it, the sidebar renders as a menu |
 
-All slots receive `{ collapsed, collapse }` — `collapsed` is the boolean state, `collapse(value)` toggles it programmatically. Use `v-model:collapsed` and `v-model:open` (mobile) for state control.
-
-### DashboardPanel
-
-Content panel with `#header`, `#body` (scrollable), `#footer`, and `#default` (raw, no scroll) slots.
-
-### DashboardNavbar / DashboardToolbar
-
-Navbar: `#leading`, `#start`, `#default`, `#end` slots + `title` prop. Use `UDashboardSidebarCollapse` in `#leading` to collapse the sidebar on desktop. The navbar already renders a mobile toggle, customized with its `toggle` prop.
-Toolbar: same slots, sits below navbar for filters/actions.
+Every slot receives `{ state, open, close }`: `state` is `'expanded'` or `'collapsed'`, `close()` closes the mobile menu. A custom `#header` replaces the default close button of the menu, so add your own with `close`. The width is set by `--sidebar-width` and `--sidebar-width-icon`.
 
 ### UNavigationMenu in sidebar
 
-Always pass `:collapsed="collapsed"` to `UNavigationMenu` inside a collapsible sidebar — it auto-hides labels and centers icons. Use `NavigationMenuItem[][]` (array of arrays) for separate groups (main nav + footer links).
+Always pass `:collapsed="state === 'collapsed'"` to `UNavigationMenu` inside a collapsible sidebar: it hides labels and centers icons. Use `NavigationMenuItem[][]` (array of arrays) for separate groups (main nav + footer links).
 
 ## Multi-panel (list-detail)
 
@@ -161,74 +229,51 @@ definePageMeta({ layout: 'dashboard' })
 </script>
 
 <template>
-  <UDashboardPanel id="inbox-list" resizable>
-    <template #header>
-      <UDashboardNavbar title="Inbox" />
-    </template>
-    <template #body>
+  <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
+    <AppNavbar title="Inbox" />
+    <div class="flex-1 overflow-y-auto">
       <!-- Email list -->
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 
-  <UDashboardPanel id="inbox-detail" class="hidden lg:flex">
-    <template #header>
-      <UDashboardNavbar title="Message" />
-    </template>
-    <template #body>
+  <div class="hidden lg:flex flex-col flex-1 min-w-0">
+    <AppNavbar title="Message" />
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6">
       <!-- Email content -->
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
 ## With toolbar
 
 ```vue
-<UDashboardPanel>
-  <template #header>
-    <UDashboardNavbar title="Users" />
-    <UDashboardToolbar>
-      <template #start>
-        <UInput icon="i-lucide-search" placeholder="Search..." />
-      </template>
-      <template #end>
-        <USelect :items="['All', 'Active', 'Inactive']" />
-      </template>
-    </UDashboardToolbar>
-  </template>
-</UDashboardPanel>
-```
+<div class="flex flex-col flex-1 min-w-0">
+  <AppNavbar title="Users" />
 
-## With search
+  <div class="shrink-0 flex items-center justify-between gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
+    <UInput icon="i-lucide-search" placeholder="Search..." />
+    <USelect :items="['All', 'Active', 'Inactive']" />
+  </div>
 
-```vue [layouts/dashboard.vue]
-<template>
-  <UDashboardGroup>
-    <UDashboardSidebar>
-      <template #header>
-        <UDashboardSearchButton />
-      </template>
-    </UDashboardSidebar>
-
-    <slot />
-
-    <UDashboardSearch :groups="searchGroups" />
-  </UDashboardGroup>
-</template>
+  <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+    <!-- Table -->
+  </div>
+</div>
 ```
 
 ## Right sidebar
 
 ```vue
-<UDashboardGroup>
-  <UDashboardSidebar collapsible resizable>
+<div class="flex h-svh overflow-hidden">
+  <USidebar v-model:open="isSidebarOpen" collapsible="icon">
     <!-- Left sidebar -->
-  </UDashboardSidebar>
+  </USidebar>
 
   <slot />
 
-  <UDashboardSidebar side="end" resizable>
+  <USidebar side="end" collapsible="offcanvas">
     <!-- Right sidebar -->
-  </UDashboardSidebar>
-</UDashboardGroup>
+  </USidebar>
+</div>
 ```

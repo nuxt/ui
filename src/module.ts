@@ -5,7 +5,7 @@ import { defu } from 'defu'
 import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import { IconUsageScanner } from '@nuxt/icon/utils'
 import { createUnplugin } from 'unplugin'
-import type { HookResult, ModuleDependencies } from '@nuxt/schema'
+import type { ModuleDependencies } from '@nuxt/schema'
 import type { NuxtUIESLintOptions } from './utils/eslint'
 import { addTemplates } from './templates'
 import { publicComposables } from './imports'
@@ -105,14 +105,6 @@ async function hasOwnESLintSetup(dirs: string[]) {
     }
   }
   return false
-}
-
-declare module '#app' {
-  interface RuntimeNuxtHooks {
-    'dashboard:search:toggle': () => HookResult
-    'dashboard:sidebar:toggle': () => HookResult
-    'dashboard:sidebar:collapse': (value: boolean) => HookResult
-  }
 }
 
 export default defineNuxtModule<ModuleOptions>({
@@ -311,7 +303,7 @@ export default defineNuxtModule<ModuleOptions>({
         prefix: options.prefix
       })
     } else {
-      // Stub `useColorMode` composable used in `DashboardSearch` and `ContentSearch` components
+      // Stub `useColorMode` composable used in the `ContentSearch` component
       addImportsDir(resolve('./runtime/composables/color-mode'))
     }
 
