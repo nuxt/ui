@@ -1,3 +1,8 @@
+/** Whether the docs search is open, shared by the header button, the shortcuts and the modal. */
+export function useSearchOpen() {
+  return useState('search-open', () => false)
+}
+
 export function useSearch() {
   const route = useRoute()
   const { frameworks } = useFrameworks()

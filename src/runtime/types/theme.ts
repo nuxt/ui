@@ -104,8 +104,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
   container?: Partial<ComponentTypes.ContainerProps>
   contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
-  contentSearch?: Partial<ComponentTypes.ContentSearchProps>
-  contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
   contentToc?: Partial<ComponentTypes.ContentTocProps>
   contextMenu?: Partial<ComponentTypes.ContextMenuProps>

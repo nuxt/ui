@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
       results: 'ئەنجامەکان'
     },
-    contentSearch: {
-      links: 'بەستەرەکان',
-      search: 'ئەنجامەکان',
-      theme: 'ڕووکار'
-    },
-    contentSearchButton: {
-      label: 'گەڕان…'
-    },
     contentToc: {
       title: 'لەم پەڕەیەدا'
     },

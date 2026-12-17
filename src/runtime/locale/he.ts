@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'לא נמצאה התאמה',
       results: 'תוצאות'
     },
-    contentSearch: {
-      links: 'קישורים',
-      search: 'תוצאות',
-      theme: 'ערכת נושא'
-    },
-    contentSearchButton: {
-      label: 'חיפוש…'
-    },
     contentToc: {
       title: 'בדף זה'
     },

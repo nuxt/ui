@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Eşleşen veri yok',
       results: 'Sonuçlar'
     },
-    contentSearch: {
-      links: 'Bağlantılar',
-      search: 'Sonuçlar',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Ara…'
-    },
     contentToc: {
       title: 'Bu sayfada'
     },

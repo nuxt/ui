@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'কোনো মিল পাওয়া যায়নি',
       results: 'ফলাফল'
     },
-    contentSearch: {
-      links: 'লিংকসমূহ',
-      search: 'ফলাফল',
-      theme: 'থিম'
-    },
-    contentSearchButton: {
-      label: 'অনুসন্ধান করুন…'
-    },
     contentToc: {
       title: 'এই পৃষ্ঠায়'
     },

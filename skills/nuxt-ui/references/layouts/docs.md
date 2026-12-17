@@ -23,7 +23,8 @@ UApp
 │               ├── UPageHeader
 │               ├── UPageBody → ContentRenderer + UContentSurround
 │               └── #end → UContentToc
-└── UFooter
+├── UFooter
+└── AppSearch → UModal + UCommandPalette
 ```
 
 ## App shell
@@ -33,6 +34,7 @@ UApp
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 const route = useRoute()
+const searchOpen = useState('search', () => false)
 
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'))
 
@@ -55,7 +57,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
       <UNavigationMenu :items="items" />
 
       <template #end>
-        <UContentSearchButton />
+        <UButton icon="i-lucide-search" color="neutral" variant="ghost" aria-label="Search" @click="searchOpen = true" />
         <UColorModeButton />
       </template>
     </UHeader>
@@ -68,8 +70,70 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
     <UFooter />
 
-    <UContentSearch :navigation="navigation" />
+    <ClientOnly>
+      <LazyAppSearch />
+    </ClientOnly>
   </UApp>
+</template>
+```
+
+## Search
+
+A CommandPalette in a Modal, fed by the full-text search of `@nuxt/content`:
+
+```vue [components/AppSearch.vue]
+<script setup lang="ts">
+import type { CommandPaletteGroup } from '@nuxt/ui'
+
+const open = useState('search', () => false)
+const searchTerm = ref('')
+const term = refDebounced(searchTerm, 100)
+
+const { search, status, init } = useSearchCollection('docs', { immediate: false })
+
+watch(open, value => value && status.value === 'idle' && init(), { immediate: true })
+
+// Reads `status`, so a query typed while the index loads runs again once it's ready
+const results = computedAsync(async () => {
+  if (!term.value || status.value !== 'ready') return []
+  return search(term.value, { limit: 20, snippet: { columns: ['content'], around: 20 } })
+}, [])
+
+const groups = computed<CommandPaletteGroup[]>(() => [{
+  id: 'results',
+  slot: 'result' as const,
+  ignoreFilter: true,
+  items: results.value.map(result => ({
+    label: result.title,
+    prefix: result.titles.length ? `${result.titles.join(' > ')} >` : undefined,
+    description: result.snippets?.content || result.content,
+    icon: result.level > 1 ? 'i-lucide-hash' : 'i-lucide-file-text',
+    to: result.id
+  }))
+}])
+
+defineShortcuts({
+  meta_k: {
+    usingInput: true,
+    handler: () => open.value = !open.value
+  }
+})
+</script>
+
+<template>
+  <UModal v-model:open="open" title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
+    <template #content>
+      <UCommandPalette v-model:search-term="searchTerm" :groups="groups" :loading="status === 'loading'" close @update:model-value="open = false" @update:open="open = $event">
+        <!-- Snippets wrap matches in `<mark>` around unescaped text: render them as text, never with `v-html` -->
+        <template #result-description="{ item }">
+          <template v-for="(part, index) in item.description?.split(/<\/?mark>/)" :key="index">
+            <mark v-if="index % 2">{{ part }}</mark>
+            <template v-else>{{ part }}</template>
+          </template>
+        </template>
+      </UCommandPalette>
+    </template>
+  </UModal>
 </template>
 ```
 
@@ -138,8 +202,7 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 ### Common mistakes
 
 - Not providing navigation via `provide`/`inject` — the layout needs it from the app shell.
-- Forgetting `UContentSearch` in app.vue — search won't work without it.
-- Using `UContentSearchButton` without `UContentSearch` — the button opens search, but the search component must exist.
+- Rendering search snippets with `v-html`: the indexed text isn't escaped, only the `<mark>` tags are trusted.
 
 ## Key components
 
@@ -148,5 +211,5 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 - `UContentNavigation` — sidebar navigation tree from Nuxt Content
 - `UContentToc` — table of contents from page headings
 - `UContentSurround` — prev/next links
-- `UContentSearch` / `UContentSearchButton` — search command palette
+- `UModal` + `UCommandPalette` — search
 - `UPageAnchors` — simpler alternative to full TOC

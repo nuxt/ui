@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Сәйкес келетін деректер жоқ',
       results: 'Нәтижелер'
     },
-    contentSearch: {
-      links: 'Сілтемелер',
-      search: 'Нәтижелер',
-      theme: 'Тақырып'
-    },
-    contentSearchButton: {
-      label: 'Іздеу…'
-    },
     contentToc: {
       title: 'Мазмұны'
     },

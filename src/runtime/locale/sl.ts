@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Ni ujemanj',
       results: 'Rezultati'
     },
-    contentSearch: {
-      links: 'Povezave',
-      search: 'Rezultati',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Išči…'
-    },
     contentToc: {
       title: 'Na tej strani'
     },

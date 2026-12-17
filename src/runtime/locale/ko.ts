@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: '일치하는 데이터가 없습니다.',
       results: '결과'
     },
-    contentSearch: {
-      links: '링크',
-      search: '결과',
-      theme: '테마'
-    },
-    contentSearchButton: {
-      label: '검색…'
-    },
     contentToc: {
       title: '이 페이지에서'
     },

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Engin gögn fundust',
       results: 'Niðurstöður'
     },
-    contentSearch: {
-      links: 'Tenglar',
-      search: 'Niðurstöður',
-      theme: 'Þema'
-    },
-    contentSearchButton: {
-      label: 'Leita…'
-    },
     contentToc: {
       title: 'Á þessari síðu'
     },

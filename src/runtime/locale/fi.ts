@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Ei vastaavia tietoja',
       results: 'Tulokset'
     },
-    contentSearch: {
-      links: 'Linkit',
-      search: 'Tulokset',
-      theme: 'Teema'
-    },
-    contentSearchButton: {
-      label: 'Hae…'
-    },
     contentToc: {
       title: 'Tällä sivulla'
     },

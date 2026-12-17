@@ -772,4 +772,41 @@ import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
 `, 'app.config.ts')
     expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
   })
+
+  it('reports the removed ContentSearch components, their composable and theme keys', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const { open } = useContentSearch()
+const Search = resolveComponent('UContentSearch')
+import type { ContentSearchLink as Link, ButtonProps } from '@nuxt/ui'
+</script>
+
+<template>
+  <UContentSearchButton />
+  <LazyUContentSearch :navigation="navigation" />
+  <UContentNavigation />
+  <UTheme :ui="{ contentSearch: { modal: 'h-96' } }" />
+  <div class="[&_[data-slot=content-search-modal]]:p-0" />
+</template>
+`)
+    expect(code).toContain('<LazyUContentSearch')
+    expect(reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`useContentSearch`'],
+      [3, '`UContentSearch`'],
+      [4, '`ContentSearchLink`'],
+      [8, 'UContentSearchButton'],
+      [9, 'UContentSearch'],
+      [11, '`contentSearch`'],
+      [12, '`data-slot="content-search-modal"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    contentSearchButton: { label: 'Find' },
+    contentToc: { title: 'On this page' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'content-search']])
+  })
 })
