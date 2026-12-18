@@ -71,6 +71,11 @@ export default (options: Required<ModuleOptions>) => ({
         root: 'h-full w-(--sidebar-width)'
       }
     },
+    resizable: {
+      true: {
+        rail: 'cursor-col-resize touch-none'
+      }
+    },
     variant: {
       sidebar: {},
       floating: {

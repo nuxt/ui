@@ -68,6 +68,12 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    */
   rail?: boolean
   /**
+   * Let the user drag the rail to resize the sidebar, between a `min` and `max` width in rem. Bind `v-model:width` to keep the width.
+   * Dragging below half the `min` width collapses the sidebar.
+   * @defaultValue false
+   */
+  resizable?: boolean | { min?: number, max?: number }
+  /**
    * Animate the sidebar when collapsing or expanding.
    * @defaultValue true
    */
@@ -109,7 +115,7 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onMounted, ref, toRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, toRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
@@ -205,7 +211,105 @@ watch(() => route.fullPath, () => {
   }
 })
 
-const { t } = useLocale()
+const { t, dir } = useLocale()
+
+// Width in rem, `undefined` keeps the `--sidebar-width` of the theme
+const width = defineModel<number | undefined>('width', { default: undefined })
+const resizeRange = computed(() => {
+  if (!props.resizable) {
+    return
+  }
+  const { min, max } = typeof props.resizable === 'object' ? props.resizable : {}
+  return { min: min ?? 12, max: max ?? 24 }
+})
+const isResizing = ref(false)
+let resized = false
+// Only the pointer that started the drag resizes
+let dragPointer: number | undefined
+let stopDrag: (() => void) | undefined
+
+function onRailPointerDown(event: PointerEvent) {
+  if (dragPointer !== undefined) {
+    return
+  }
+  // A drag that ended without a click leaves `resized` set, a new press starts clean
+  resized = false
+  const range = resizeRange.value
+  if (!range || event.button !== 0) {
+    return
+  }
+
+  dragPointer = event.pointerId
+  const rail = event.currentTarget as HTMLElement
+  const startX = event.clientX
+  // An offcanvas sidebar that slid away starts from nothing, its container keeps its width off screen
+  const startWidth = props.collapsible === 'offcanvas' && !open.value ? 0 : rail.parentElement!.getBoundingClientRect().width
+  const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
+  // Dragging away from the page grows the sidebar: right for a left sidebar in LTR
+  const sign = (props.side === 'right') !== (dir.value === 'rtl') ? -1 : 1
+
+  rail.setPointerCapture?.(event.pointerId)
+
+  function onMove(event: PointerEvent) {
+    if (event.pointerId !== dragPointer) {
+      return
+    }
+    const delta = (event.clientX - startX) * sign
+    if (!resized && Math.abs(delta) < 3) {
+      return
+    }
+    resized = true
+    isResizing.value = true
+
+    const next = (startWidth + delta) / rem
+    if (next < range!.min / 2) {
+      open.value = false
+      return
+    }
+    open.value = true
+    width.value = Math.min(range!.max, Math.max(range!.min, Math.round(next * 4) / 4))
+  }
+
+  function onUp(event: PointerEvent) {
+    if (event.pointerId === dragPointer) {
+      // A cancelled drag gets no click to clear `resized`
+      if (event.type === 'pointercancel') {
+        resized = false
+      }
+      stopDrag?.()
+    }
+  }
+
+  stopDrag = () => {
+    stopDrag = undefined
+    dragPointer = undefined
+    isResizing.value = false
+    rail.removeEventListener('pointermove', onMove)
+    rail.removeEventListener('pointerup', onUp)
+    rail.removeEventListener('pointercancel', onUp)
+  }
+
+  rail.addEventListener('pointermove', onMove)
+  rail.addEventListener('pointerup', onUp)
+  rail.addEventListener('pointercancel', onUp)
+}
+
+// The rail goes away with `resizable`, `collapsible: 'none'` or below the breakpoint, its drag with it
+watch(() => !!resizeRange.value && !isMobile.value && props.collapsible !== 'none', (value) => {
+  if (!value) {
+    stopDrag?.()
+  }
+})
+onBeforeUnmount(() => stopDrag?.())
+
+// A drag ends with a click on the rail: only a click without a drag toggles
+function onRailClick() {
+  if (resized) {
+    resized = false
+    return
+  }
+  open.value = !open.value
+}
 const appConfig = useAppConfig() as Sidebar['AppConfig']
 
 const state = computed<SidebarState>(() => open.value ? 'expanded' : 'collapsed')
@@ -225,7 +329,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.sidebar || {}) }
   variant: props.variant,
   collapsible: props.collapsible,
   breakpoint: props.breakpoint,
-  transition: props.transition
+  transition: props.transition && !isResizing.value,
+  resizable: !!props.resizable
 }))
 
 const { slideover: USlideover, modal: UModal, drawer: UDrawer } = lazyOverlays
@@ -311,6 +416,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
     v-bind="$attrs"
     :data-variant="props.variant"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :style="width === undefined || width === null ? undefined : { '--sidebar-width': `${width}rem` }"
   >
     <ReuseInnerTemplate />
   </Primitive>
@@ -326,6 +432,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       :data-variant="props.variant"
       :data-side="props.side"
       :class="ui.root({ class: [props.ui?.root, props.class] })"
+      :style="width === undefined || width === null ? undefined : { '--sidebar-width': `${width}rem` }"
     >
       <!-- Gap spacer: reserves layout space for the fixed sidebar -->
       <div
@@ -342,7 +449,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       >
         <ReuseInnerTemplate />
 
-        <slot v-if="props.rail" name="rail" :state="state" :ui="ui">
+        <slot v-if="props.rail || props.resizable" name="rail" :state="state" :ui="ui">
           <button
             type="button"
             data-slot="rail"
@@ -350,7 +457,8 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
             :aria-label="t('sidebar.toggle')"
             :tabindex="-1"
             :class="ui.rail({ class: props.ui?.rail })"
-            @click="open = !open"
+            @pointerdown="onRailPointerDown"
+            @click="onRailClick"
           />
         </slot>
       </div>

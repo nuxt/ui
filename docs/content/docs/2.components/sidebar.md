@@ -189,6 +189,38 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 :placeholder{class="h-full"}
 ::
 
+### Resizable :badge{label="Soon" class="align-text-top"}
+
+Use the `resizable` prop to let the user drag the rail to resize the sidebar. A click on the rail still toggles it, and dragging below half the minimum width collapses it.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+  - ui.container
+hide:
+  - ui
+  - class
+props:
+  resizable: true
+  collapsible: icon
+  title: Navigation
+  ui.container: h-full
+slots:
+  default: |
+
+    <Placeholder class="h-full" />
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+
+:placeholder{class="h-full"}
+::
+
+::tip
+Pass an object to set the width range in rem, the default is `{ min: 12, max: 24 }`.
+::
+
 ### Close
 
 Use the `close` prop to display a close button in the sidebar header. The close button is only rendered when `collapsible` is not `none`.
@@ -366,6 +398,24 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 
 ::note
 The only difference with the previous example is replacing `ref(true)` with `useLocalStorage('sidebar-open', true)`.
+::
+
+### Persist width :badge{label="Soon" class="align-text-top"}
+
+Bind the `width` of a `resizable` sidebar with `v-model:width` to keep it across page reloads. The value is in rem and sets the `--sidebar-width` CSS variable.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-resizable-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+Use [`useCookie`](https://nuxt.com/docs/4.x/api/composables/use-cookie) instead of `useLocalStorage` so the page renders with the saved width on the server.
 ::
 
 ### With custom width
