@@ -11,7 +11,7 @@ const search = useTemplateRef('search')
 
       <template #content>
         <div class="flex flex-col gap-2 p-4">
-          <UCheckbox label="Documents" default-value />
+          <UCheckbox label="Documents" default-checked />
           <UCheckbox label="Images" />
           <UCheckbox label="Videos" />
         </div>

@@ -30,7 +30,7 @@ const notifications = ref(themes.map(() => true))
         The quick brown fox. <span class="text-muted">Muted text</span> and <span class="text-primary">primary text</span>.
       </p>
 
-      <UTabs :items="tabs" :content="false" size="xs" />
+      <UTabs :items="tabs" :panel="false" size="xs" />
 
       <div class="flex flex-wrap gap-2">
         <UButton label="Primary" size="sm" />

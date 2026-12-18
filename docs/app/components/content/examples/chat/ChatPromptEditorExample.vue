@@ -92,7 +92,6 @@ function onSubmit() {
           color="neutral"
           variant="ghost"
           size="sm"
-          square
         />
 
         <UChatPromptSubmit size="sm" :disabled="!input.trim() && !attachments.length" />

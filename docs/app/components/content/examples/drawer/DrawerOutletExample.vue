@@ -37,7 +37,7 @@ const compose = createDrawerController()
   <UDrawer :controller="compose" title="New message" :ui="{ content: 'max-w-xl mx-auto' }">
     <template #body="{ close }">
       <div class="flex flex-col gap-4">
-        <UTextarea placeholder="What's new?" autoresize class="w-full" />
+        <UTextarea placeholder="What's new?" auto-resize class="w-full" />
 
         <UButton label="Send" class="self-end" @click="close('send')" />
       </div>

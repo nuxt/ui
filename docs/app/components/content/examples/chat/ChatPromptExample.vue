@@ -29,7 +29,6 @@ function onSubmit() {
           aria-label="Model"
           variant="ghost"
           size="sm"
-          square
         />
 
         <UChatPromptSubmit size="sm" />

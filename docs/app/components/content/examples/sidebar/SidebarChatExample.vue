@@ -104,7 +104,6 @@ const ui = {
           :status="status"
           :autofocus="false"
           variant="subtle"
-          size="sm"
           @submit="onSubmit"
         >
           <UChatPromptSubmit
