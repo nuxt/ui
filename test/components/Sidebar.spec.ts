@@ -142,6 +142,13 @@ describe('Sidebar', () => {
     await wrapper.setProps({ resizable: true })
     await drag(400)
     expect(wrapper.props('width')).toBe(24)
+
+    // A plain press after a drag without a click toggles again
+    await wrapper.setProps({ resizable: false, rail: true })
+    const rail = wrapper.find('[data-slot="rail"]')
+    await rail.trigger('pointerdown', { button: 0, pointerId: 1 })
+    await rail.trigger('click')
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
   })
 
   it('keeps the default limits for undefined ones and applies a zero width', async () => {

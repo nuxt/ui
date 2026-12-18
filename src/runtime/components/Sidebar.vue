@@ -229,8 +229,13 @@ let dragPointer: number | undefined
 let stopDrag: (() => void) | undefined
 
 function onRailPointerDown(event: PointerEvent) {
+  if (dragPointer !== undefined) {
+    return
+  }
+  // A drag that ended without a click leaves `resized` set, a new press starts clean
+  resized = false
   const range = resizeRange.value
-  if (!range || event.button !== 0 || dragPointer !== undefined) {
+  if (!range || event.button !== 0) {
     return
   }
 
@@ -242,7 +247,6 @@ function onRailPointerDown(event: PointerEvent) {
   const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
   // Dragging away from the page grows the sidebar: right for a left sidebar in LTR
   const sign = (props.side === 'right') !== (dir.value === 'rtl') ? -1 : 1
-  resized = false
 
   rail.setPointerCapture?.(event.pointerId)
 
