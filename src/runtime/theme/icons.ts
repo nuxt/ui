@@ -33,6 +33,8 @@ export default {
   minus: 'i-lucide-minus',
   panelClose: 'i-lucide-panel-left-close',
   panelOpen: 'i-lucide-panel-left-open',
+  panelRightClose: 'i-lucide-panel-right-close',
+  panelRightOpen: 'i-lucide-panel-right-open',
   plus: 'i-lucide-plus',
   reload: 'i-lucide-rotate-ccw',
   search: 'i-lucide-search',
