@@ -179,6 +179,25 @@ describe('Sidebar', () => {
     expect(container().attributes('data-peek')).toBeUndefined()
     toggle.setAttribute('aria-controls', 'sidebar')
 
+    // A tap that moves focus elsewhere ends a keyboard peek
+    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBe('true')
+    outside.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))
+    outside.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBeUndefined()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }))
+
+    // A new `id` during the hover delay drops the old controller's peek
+    over(toggle)
+    await wait(50)
+    await wrapper.setProps({ id: 'other' } as any)
+    await wait(200)
+    expect(container().attributes('data-peek')).toBeUndefined()
+    await wrapper.setProps({ id: 'sidebar' } as any)
+    over(outside)
+
     // The close button ends a peek
     over(toggle)
     await wait(200)

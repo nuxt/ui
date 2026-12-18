@@ -115,7 +115,7 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onBeforeUnmount, onMounted, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, onUpdated, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useEventListener, useMediaQuery } from '@vueuse/core'
@@ -248,7 +248,7 @@ function controlsSelector() {
   return `[aria-controls~="${CSS.escape(String(attrs.id))}"]`
 }
 
-function onPeekTarget(event: Event, delay: { show: number, hide: number }, pointer: boolean) {
+function onPeekTarget(event: Event, delay: { show: number, hide: number }, pointer: boolean, start = true) {
   if (!props.peek || !attrs.id || isMobile.value || open.value) {
     // Without an `id` nothing controls the sidebar anymore: end a peek left over
     if (peeking.value || peekTimer) {
@@ -268,8 +268,8 @@ function onPeekTarget(event: Event, delay: { show: number, hide: number }, point
     peekTimer = undefined
   } else if (!peeking.value && controls) {
     // Focus replaces a pending hover delay and shows it at once
-    if (!peekTimer || !pointer) setPeeking(true, delay.show)
-  } else if ((peeking.value || peekTimer) && !(pointer && focusHolds())) {
+    if (start && (!peekTimer || !pointer)) setPeeking(true, delay.show)
+  } else if ((peeking.value || peekTimer) && !(pointer ? focusHolds() : pointerHolds)) {
     setPeeking(false, peeking.value ? delay.hide : 0)
   }
 }
@@ -279,6 +279,9 @@ const peekTarget = () => props.peek && typeof document !== 'undefined' ? documen
 useEventListener(peekTarget, 'pointerover', (event: PointerEvent) => event.pointerType !== 'touch' && onPeekTarget(event, { show: 150, hide: 250 }, true), { passive: true })
 // Leaving the window fires no `pointerover`, close from the `pointerout` with nowhere to go
 useEventListener(peekTarget, 'pointerout', (event: PointerEvent) => {
+  if (!event.relatedTarget) {
+    pointerHolds = false
+  }
   if (!event.relatedTarget && (peeking.value || peekTimer) && !focusHolds()) {
     setPeeking(false, peeking.value ? 250 : 0)
   }
@@ -287,7 +290,7 @@ useEventListener(peekTarget, 'pointerdown', (event: PointerEvent) => {
   lastPointer = event.pointerType
 }, { passive: true })
 // A tap focuses the button too, touch doesn't peek
-useEventListener(peekTarget, 'focusin', (event: FocusEvent) => lastPointer !== 'touch' && onPeekTarget(event, { show: 0, hide: 0 }, false))
+useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }, false, lastPointer !== 'touch'))
 // Focus that leaves without landing anywhere ends a peek the pointer doesn't hold
 useEventListener(peekTarget, 'focusout', (event: FocusEvent) => {
   if (!event.relatedTarget && (peeking.value || peekTimer) && !pointerHolds) {
@@ -303,6 +306,18 @@ useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
 })
 
 watch([open, isMobile, () => props.peek], () => {
+  clearTimeout(peekTimer)
+  peekTimer = undefined
+  peeking.value = false
+})
+
+// A new `id` is a new controller: drop what the old one started. `attrs` isn't reactive
+let controlledId = attrs.id
+onUpdated(() => {
+  if (attrs.id === controlledId) {
+    return
+  }
+  controlledId = attrs.id
   clearTimeout(peekTimer)
   peekTimer = undefined
   peeking.value = false
