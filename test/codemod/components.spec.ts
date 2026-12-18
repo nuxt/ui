@@ -1041,6 +1041,22 @@ export type { PageTocProps as ContentTocProps }
 `)
     expect(run(barrel.code, 'types.ts').code).toBe(barrel.code)
 
+    const paths = run(`export { default as Toc } from '@nuxt/ui/components/content/ContentToc.vue'
+export * from '#build/ui/content/content-surround'
+const Navigation = () => import('@nuxt/ui/components/content/ContentNavigation.vue')
+`, 'components.ts')
+    expect(paths.code).toBe(`export { default as Toc } from '@nuxt/ui/components/PageToc.vue'
+export * from '#build/ui/page-surround'
+const Navigation = () => import('@nuxt/ui/components/NavigationAccordion.vue')
+`)
+
+    const shorthand = run(`<script setup lang="ts">
+import { UContentToc } from '#components'
+const registry = { UContentToc }
+</script>
+`)
+    expect(shorthand.code).toContain('const registry = { UContentToc: UPageToc }')
+
     const bound = run(`export default defineAppConfig({
   ui: { contentToc: tocTheme }
 })

@@ -14,8 +14,8 @@ export interface ComponentRename {
 }
 
 /** The identifiers of a script that read `name`: references, not object keys or member names. */
-function references(script: Node, name: string): Node[] {
-  const out: Node[] = []
+function references(script: Node, name: string): { node: Node, shorthand: boolean }[] {
+  const out: { node: Node, shorthand: boolean }[] = []
   walk(script, (node, parent) => {
     if (node.type !== 'Identifier' || node.name !== name) return
     if ((parent?.type === 'MemberExpression' || parent?.type === 'OptionalMemberExpression') && parent.property === node && !parent.computed) return
@@ -23,7 +23,7 @@ function references(script: Node, name: string): Node[] {
     if (parent?.type === 'TSPropertySignature' && parent.key === node) return
     if (parent?.type === 'ImportSpecifier' || parent?.type === 'ExportSpecifier') return
     if (parent?.type === 'TSQualifiedName' && parent.right === node) return
-    out.push(node)
+    out.push({ node, shorthand: parent?.type === 'ObjectProperty' && parent.shorthand })
   })
   return out
 }
@@ -45,10 +45,11 @@ export function renameReferences(ctx: Context, from: string, to: string): number
   for (const script of expressions(ctx)) {
     // A shorthand `{ UContentToc }` holds the key and the value at the same range
     const seen = new Set<number>()
-    for (const node of references(script, from)) {
+    for (const { node, shorthand } of references(script, from)) {
       if (seen.has(node.start)) continue
       seen.add(node.start)
-      ctx.s.overwrite(node.start, node.end, to)
+      // `{ UContentToc }` keeps its key: `{ UContentToc: UPageToc }`
+      ctx.s.overwrite(node.start, node.end, shorthand ? `${from}: ${to}` : to)
       count++
     }
   }
@@ -176,6 +177,26 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
     for (const statement of script.body) {
       if (statement.type === 'ExportNamedDeclaration' && typeof statement.source?.value === 'string' && SOURCE.test(statement.source.value)) renameTypes(statement)
     }
+  }
+
+  // `export { default } from '…/content/ContentToc.vue'`, `import('…/content/ContentToc.vue')`
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      const source = ['ExportNamedDeclaration', 'ExportAllDeclaration'].includes(node.type)
+        ? node.source
+        : node.type === 'ImportExpression' ? node.source : node.type === 'CallExpression' && node.callee.type === 'Import' ? node.arguments[0] : undefined
+      if (!isString(source)) return
+      const file = FILE.exec(source.value)
+      const theme = THEME.exec(source.value)
+      const themed = theme && Object.keys(renames).find(component => [kebabCase(component), `content/${kebabCase(component)}`].includes(theme[2]!))
+      if (file && renames[file[2]!]) {
+        setString(ctx, source, `${file[1]}${renames[file[2]!]!.to}${file[3]}`)
+        record(ctx, section)
+      } else if (themed) {
+        setString(ctx, source, `${theme[1]}${kebabCase(renames[themed]!.to)}${theme[3] ?? ''}`)
+        record(ctx, section)
+      }
+    })
   }
 
   // `resolveComponent('UContentToc')`
