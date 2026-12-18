@@ -146,6 +146,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'إغلاق'
     },
+    navbar: {
+      close: 'إغلاق الشريط الجانبي',
+      open: 'فتح الشريط الجانبي'
+    },
     pagination: {
       first: 'الصفحة الأولى',
       label: 'ترقيم الصفحات',

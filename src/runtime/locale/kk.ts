@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Жабу'
     },
+    navbar: {
+      close: 'Жабу',
+      open: 'Ашу'
+    },
     pagination: {
       first: 'Бірінші бет',
       label: 'беттеу',

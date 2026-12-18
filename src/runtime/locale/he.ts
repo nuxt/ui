@@ -146,6 +146,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'סגור'
     },
+    navbar: {
+      close: 'סגור סרגל צד',
+      open: 'פתח סרגל צד'
+    },
     pagination: {
       first: 'עמוד ראשון',
       label: 'עימוד',

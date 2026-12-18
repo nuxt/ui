@@ -146,6 +146,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Хаах'
     },
+    navbar: {
+      close: 'Хажуугийн самбарыг хаах',
+      open: 'Хажуугийн самбарыг нээх'
+    },
     pagination: {
       first: 'Эхний хуудас',
       label: 'хуудаслалт',
