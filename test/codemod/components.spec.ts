@@ -1139,6 +1139,7 @@ const { t } = useLocale()
 const label = t('contentSearchButton.label')
 const placeholder = t(\`contentSearch.placeholder\`)
 const other = t(\`contentSearch.\${key}\`)
+const cacheKey = \`contentSearch.\${userId}\`
 </script>
 `)
     expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5, 6, 7])
