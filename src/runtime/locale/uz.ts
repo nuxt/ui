@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Yopish'
     },
+    navbar: {
+      close: 'Yon panelni yopish',
+      open: 'Yon panelni ochish'
+    },
     pagination: {
       first: 'Birinchi sahifa',
       label: 'sahifalash',

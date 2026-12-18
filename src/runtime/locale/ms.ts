@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Tutup'
     },
+    navbar: {
+      close: 'Tutup bar sisi',
+      open: 'Buka bar sisi'
+    },
     pagination: {
       first: 'Halaman pertama',
       label: 'penomboran halaman',
