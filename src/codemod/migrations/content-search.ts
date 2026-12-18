@@ -40,7 +40,7 @@ function run(ctx: Context) {
 
   // The components from `#components`, their types from `@nuxt/ui` and the composable, imported or re-exported, aliases included
   const prefix = ctx.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const source = /^(?:@nuxt\/ui(?:\/composables(?:\/useContentSearch(?:\.js)?)?|\/runtime\/composables\/useContentSearch(?:\.js)?)?|#components|#imports)$/
+  const source = /^(?:@nuxt\/ui(?:\/composables(?:\/useContentSearch(?:\.js)?)?|\/runtime\/composables\/useContentSearch(?:\.js)?)?|#ui\/composables\/useContentSearch(?:\.js)?|#components|#imports)$/
   const imported = new RegExp(`^(?:(?:(?:Lazy)?${prefix})?ContentSearch(?:Button)?|ContentSearch(?:Button)?(?:Link|File|Result|Options|Status|Fn|Item|Props|Emits|Slots)|useContentSearch)$`)
   const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && source.test(statement.source?.value)))
   for (const statement of statements) {
@@ -69,11 +69,11 @@ function run(ctx: Context) {
 
   // The v4 search modal was `data-slot="modal"`, which no slot has anymore: the selector would match every Modal root
   for (const match of ctx.code.matchAll(/(?:\[\s*data-slot\s*|data-\[slot)=\s*\\?["']?modal(?![\w-])/g)) {
-    report(ctx, SECTION, match.index, '`data-slot="modal"` was the ContentSearch modal, which is removed, target the Modal that replaces it')
+    report(ctx, SECTION, match.index, '`data-slot="modal"` was the ContentSearch and DashboardSearch modal, both removed, target the Modal that replaces it')
   }
 
   // A name of the library, not one of the app's own components
-  const file = new RegExp(`@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
+  const file = new RegExp(`(?:@nuxt/ui|#ui)/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
   const isComponent = (value: string) => COMPONENTS.includes(componentName(value, ctx.prefix) ?? '') || file.test(value)
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
