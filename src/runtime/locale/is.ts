@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Loka'
     },
+    navbar: {
+      close: 'Loka hliðarstiku',
+      open: 'Opna hliðarstiku'
+    },
     pageToc: {
       title: 'Á þessari síðu'
     },

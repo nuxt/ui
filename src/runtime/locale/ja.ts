@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: '閉じる'
     },
+    navbar: {
+      close: 'サイドバーを閉じる',
+      open: 'サイドバーを開く'
+    },
     pageToc: {
       title: 'このページ内'
     },

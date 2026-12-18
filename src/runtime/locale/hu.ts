@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Bezárás'
     },
+    navbar: {
+      close: 'Oldalsáv bezárása',
+      open: 'Oldalsáv megnyitása'
+    },
     pageToc: {
       title: 'Ezen az oldalon'
     },

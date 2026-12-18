@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Tutup'
     },
+    navbar: {
+      close: 'Tutup bar sisi',
+      open: 'Buka bar sisi'
+    },
     pageToc: {
       title: 'Di halaman ini'
     },

@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: '關閉'
     },
+    navbar: {
+      close: '關閉側邊欄',
+      open: '開啟側邊欄'
+    },
     pageToc: {
       title: '本頁內容'
     },

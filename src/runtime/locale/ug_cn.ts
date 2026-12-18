@@ -143,6 +143,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'تاقاش'
     },
+    navbar: {
+      close: 'تاقاش',
+      open: 'ئېچىش'
+    },
     pageToc: {
       title: 'مەزمۇن'
     },

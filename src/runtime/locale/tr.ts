@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Kapat'
     },
+    navbar: {
+      close: 'Kenar çubuğunu kapat',
+      open: 'Kenar çubuğunu aç'
+    },
     pageToc: {
       title: 'Bu sayfada'
     },

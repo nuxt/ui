@@ -143,6 +143,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'סגור'
     },
+    navbar: {
+      close: 'סגור סרגל צד',
+      open: 'פתח סרגל צד'
+    },
     pageToc: {
       title: 'בדף זה'
     },

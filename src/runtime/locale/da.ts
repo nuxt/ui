@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Luk'
     },
+    navbar: {
+      close: 'Luk sidemenu',
+      open: 'Åbn sidemenu'
+    },
     pageToc: {
       title: 'På denne side'
     },

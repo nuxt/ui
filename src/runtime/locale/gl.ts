@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Pechar'
     },
+    navbar: {
+      close: 'Pechar barra lateral',
+      open: 'Abrir barra lateral'
+    },
     pageToc: {
       title: 'Nesta páxina'
     },

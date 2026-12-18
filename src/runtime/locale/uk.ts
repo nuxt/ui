@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Закрити'
     },
+    navbar: {
+      close: 'Закрити бічну панель',
+      open: 'Відкрити бічну панель'
+    },
     pageToc: {
       title: 'На цій сторінці'
     },

@@ -143,6 +143,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'بستن'
     },
+    navbar: {
+      close: 'بستن نوار کناری',
+      open: 'باز کردن نوار کناری'
+    },
     pageToc: {
       title: 'در این صفحه'
     },

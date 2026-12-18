@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Zamknij'
     },
+    navbar: {
+      close: 'Zamknij pasek boczny',
+      open: 'Otwórz pasek boczny'
+    },
     pageToc: {
       title: 'Na tej stronie'
     },

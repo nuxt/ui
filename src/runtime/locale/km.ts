@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'បិទ'
     },
+    navbar: {
+      close: 'បិទបារចំហៀង',
+      open: 'បើកបារចំហៀង'
+    },
     pageToc: {
       title: 'នៅលើទំព័រនេះ'
     },

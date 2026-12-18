@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Schliessen'
     },
+    navbar: {
+      close: 'Seitenleiste schliessen',
+      open: 'Seitenleiste öffnen'
+    },
     pageToc: {
       title: 'Auf dieser Seite'
     },

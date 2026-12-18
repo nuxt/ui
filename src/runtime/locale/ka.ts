@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'დახურვა'
     },
+    navbar: {
+      close: 'გვერდითი ზოლის დახურვა',
+      open: 'გვერდითი ზოლის გახსნა'
+    },
     pageToc: {
       title: 'ამ გვერდზე'
     },

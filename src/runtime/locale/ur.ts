@@ -143,6 +143,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'بند کریں'
     },
+    navbar: {
+      close: 'سائیڈ بار بند کریں',
+      open: 'سائیڈ بار کھولیں'
+    },
     pageToc: {
       title: 'اس صفحے پر'
     },

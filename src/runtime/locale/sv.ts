@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Stäng'
     },
+    navbar: {
+      close: 'Stäng sidofältet',
+      open: 'Öppna sidofältet'
+    },
     pageToc: {
       title: 'På denna sida'
     },

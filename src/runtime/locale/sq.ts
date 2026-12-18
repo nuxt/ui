@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Mbyll'
     },
+    navbar: {
+      close: 'Mbyll panelin anësor',
+      open: 'Hap panelin anësor'
+    },
     pageToc: {
       title: 'Në këtë faqe'
     },

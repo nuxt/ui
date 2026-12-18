@@ -11,6 +11,8 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UFooter` | Footer with left/right/top/bottom slots |
 | `UFooterColumns` | Multi-column footer with link groups |
 | `UMain` | Main content area |
+| `USidebarInset` | `<main>` beside a `USidebar`, boxed by its `inset` variant |
+| `UNavbar` | Page bar with a title, actions and a sidebar toggle |
 | `UContainer` | Centered max-width container |
 | `USplitter` | Resizable panels separated by draggable handles |
 | `ULink` | Enhanced link — NuxtLink/RouterLink with active states |

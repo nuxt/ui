@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Sulge'
     },
+    navbar: {
+      close: 'Sulge külgriba',
+      open: 'Ava külgriba'
+    },
     pageToc: {
       title: 'Sellel lehel'
     },

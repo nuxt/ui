@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Закрыть'
     },
+    navbar: {
+      close: 'Закрыть боковую панель',
+      open: 'Открыть боковую панель'
+    },
     pageToc: {
       title: 'На этой странице'
     },

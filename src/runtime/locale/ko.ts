@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: '닫기'
     },
+    navbar: {
+      close: '사이드바 닫기',
+      open: '사이드바 열기'
+    },
     pageToc: {
       title: '이 페이지에서'
     },

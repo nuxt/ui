@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Yopish'
     },
+    navbar: {
+      close: 'Yon panelni yopish',
+      open: 'Yon panelni ochish'
+    },
     pageToc: {
       title: 'Ushbu sahifada'
     },

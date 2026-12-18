@@ -143,6 +143,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Жабуу'
     },
+    navbar: {
+      close: 'Каптал тилкесин жабуу',
+      open: 'Каптал тилкесин ачуу'
+    },
     pageToc: {
       title: 'Бул бетте'
     },

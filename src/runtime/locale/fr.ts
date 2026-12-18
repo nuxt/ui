@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Fermer'
     },
+    navbar: {
+      close: 'Fermer la barre latérale',
+      open: 'Ouvrir la barre latérale'
+    },
     pageToc: {
       title: 'Sur cette page'
     },

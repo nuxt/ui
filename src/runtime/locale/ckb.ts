@@ -143,6 +143,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'داخستن'
     },
+    navbar: {
+      close: 'داخستنی لاتەنیشت',
+      open: 'کردنەوەی لاتەنیشت'
+    },
     pageToc: {
       title: 'لەم پەڕەیەدا'
     },

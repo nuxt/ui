@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Đóng'
     },
+    navbar: {
+      close: 'Đóng thanh bên',
+      open: 'Mở thanh bên'
+    },
     pageToc: {
       title: 'Trong trang này'
     },

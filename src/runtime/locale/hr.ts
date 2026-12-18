@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Zatvori'
     },
+    navbar: {
+      close: 'Zatvori bočnu traku',
+      open: 'Otvori bočnu traku'
+    },
     pageToc: {
       title: 'Na ovoj stranici'
     },

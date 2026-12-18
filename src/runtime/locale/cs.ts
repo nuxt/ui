@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Zavřít'
     },
+    navbar: {
+      close: 'Zavřít postranní panel',
+      open: 'Otevřít postranní panel'
+    },
     pageToc: {
       title: 'Na této stránce'
     },

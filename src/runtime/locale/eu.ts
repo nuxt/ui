@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Itxi'
     },
+    navbar: {
+      close: 'Alboko barra itxi',
+      open: 'Alboko barra zabaldu'
+    },
     pageToc: {
       title: 'Orri honetan'
     },

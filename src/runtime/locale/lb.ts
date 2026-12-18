@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Zoumaachen'
     },
+    navbar: {
+      close: 'Sidebar zoumaachen',
+      open: 'Sidebar opmaachen'
+    },
     pageToc: {
       title: 'Op dëser Säit'
     },

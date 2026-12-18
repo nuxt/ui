@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Затвори'
     },
+    navbar: {
+      close: 'Затвори страничната лента',
+      open: 'Отвори страничната лента'
+    },
     pageToc: {
       title: 'Съдържание'
     },

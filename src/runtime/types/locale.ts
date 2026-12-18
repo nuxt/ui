@@ -133,6 +133,10 @@ export type Messages = {
   modal: {
     close: string
   }
+  navbar: {
+    close: string
+    open: string
+  }
   pageToc: {
     title: string
   }

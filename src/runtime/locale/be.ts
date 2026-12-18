@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Закрыць'
     },
+    navbar: {
+      close: 'Закрыць бакавую панэль',
+      open: 'Адкрыць бакавую панэль'
+    },
     pageToc: {
       title: 'На гэтай старонцы'
     },

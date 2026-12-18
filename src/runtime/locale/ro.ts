@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Închide'
     },
+    navbar: {
+      close: 'Închide bara laterală',
+      open: 'Deschide bara laterală'
+    },
     pageToc: {
       title: 'Pe această pagină'
     },

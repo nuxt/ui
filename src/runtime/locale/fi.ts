@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Sulje'
     },
+    navbar: {
+      close: 'Sulje sivupalkki',
+      open: 'Avaa sivupalkki'
+    },
     pageToc: {
       title: 'Tällä sivulla'
     },

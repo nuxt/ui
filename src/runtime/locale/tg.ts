@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Бастан'
     },
+    navbar: {
+      close: 'Пӯшидан',
+      open: 'Кушодан'
+    },
     pageToc: {
       title: 'Мундариҷа'
     },

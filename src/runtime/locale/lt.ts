@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Uždaryti'
     },
+    navbar: {
+      close: 'Uždaryti šoninę juostą',
+      open: 'Atidaryti šoninę juostą'
+    },
     pageToc: {
       title: 'Šiame puslapyje'
     },

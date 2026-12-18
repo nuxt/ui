@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Zapri'
     },
+    navbar: {
+      close: 'Zapri stransko vrstico',
+      open: 'Odpri stransko vrstico'
+    },
     pageToc: {
       title: 'Na tej strani'
     },

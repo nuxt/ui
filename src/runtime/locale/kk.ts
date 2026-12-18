@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Жабу'
     },
+    navbar: {
+      close: 'Жабу',
+      open: 'Ашу'
+    },
     pageToc: {
       title: 'Мазмұны'
     },

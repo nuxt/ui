@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Bağla'
     },
+    navbar: {
+      close: 'Yan paneli bağla',
+      open: 'Yan paneli aç'
+    },
     pageToc: {
       title: 'Bu səhifədə'
     },

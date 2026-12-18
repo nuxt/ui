@@ -137,6 +137,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Затвори'
     },
+    navbar: {
+      close: 'Затвори бочну траку',
+      open: 'Отвори бочну траку'
+    },
     pageToc: {
       title: 'На овој страници'
     },

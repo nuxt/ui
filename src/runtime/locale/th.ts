@@ -137,6 +137,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'ปิด'
     },
+    navbar: {
+      close: 'ปิดแถบด้านข้าง',
+      open: 'เปิดแถบด้านข้าง'
+    },
     pageToc: {
       title: 'ในหน้านี้'
     },

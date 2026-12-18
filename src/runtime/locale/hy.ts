@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Փակել'
     },
+    navbar: {
+      close: 'Փակել կողային վահանակը',
+      open: 'Բացել կողային վահանակը'
+    },
     pageToc: {
       title: 'Այս էջում'
     },

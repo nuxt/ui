@@ -142,6 +142,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Κλείσιμο'
     },
+    navbar: {
+      close: 'Κλείσιμο πλευρικής μπάρας',
+      open: 'Άνοιγμα πλευρικής μπάρας'
+    },
     pageToc: {
       title: 'Σε αυτή τη σελίδα'
     },

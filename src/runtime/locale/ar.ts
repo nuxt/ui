@@ -143,6 +143,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'إغلاق'
     },
+    navbar: {
+      close: 'إغلاق الشريط الجانبي',
+      open: 'فتح الشريط الجانبي'
+    },
     pageToc: {
       title: 'في هذه الصفحة'
     },
