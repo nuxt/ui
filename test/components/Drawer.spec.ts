@@ -77,11 +77,13 @@ describe('Drawer', () => {
     })
 
     it('puts the other attributes on the content', async () => {
-      const wrapper = await mountSuspended(Drawer, { props: { open: true }, attrs: { 'id': 'cart', 'aria-label': 'Cart' }, slots: { default: () => h('button', 'Open') } })
+      const wrapper = await mountSuspended(Drawer, { props: { open: true }, attrs: { 'id': 'cart', 'aria-label': 'Cart', 'data-drawer-no-drag': '' }, slots: { default: () => h('button', 'Open') } })
 
       const content = wrapper.find('[data-slot="drawer-content"]')
       expect(content.attributes('id')).toBe('cart')
       expect(content.attributes('aria-label')).toBe('Cart')
+      // What UI SDK reads to ignore drags and swipes
+      expect(content.attributes('data-drawer-no-drag')).toBe('')
     })
 
     it('names the drawer by its title and describes it by its description', async () => {
