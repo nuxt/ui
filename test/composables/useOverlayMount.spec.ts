@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
-import { createSSRApp, defineComponent, h, nextTick } from 'vue'
+import type { Component, Plugin } from 'vue'
+import { createApp, createSSRApp, defineComponent, h, nextTick, ref } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useOverlay } from '../../src/runtime/composables/useOverlay'
@@ -27,31 +28,128 @@ describe('useOverlay mount', () => {
     ;(rendered!.querySelector('button') as HTMLButtonElement).click()
     expect(await result).toBe('test-result')
 
+    // The mock never plays an exit, and the root lives as long as its app
+    overlay.unmount(modal.id)
     wrapper.unmount()
   })
 
-  it('removes its root once nothing uses it', async () => {
+  // A fresh module: no app remembered and no state yet
+  async function freshUseOverlay() {
+    vi.resetModules()
+    return await import('../../src/runtime/composables/useOverlay')
+  }
+
+  function mountApp(component: Component, plugins: Plugin[] = []) {
+    const app = createApp(component)
+    plugins.forEach(plugin => app.use(plugin))
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    app.mount(container)
+    return {
+      app,
+      unmount: () => {
+        app.unmount()
+        container.remove()
+      }
+    }
+  }
+
+  const roots = () => document.body.querySelectorAll('[data-slot="overlay-root"]')
+
+  it('renders an overlay created outside a component setup in the installed app', async () => {
+    const { useOverlay, installOverlay } = await freshUseOverlay()
+    const { unmount } = mountApp(defineComponent({ render: () => h('div') }), [{ install: installOverlay }])
+
+    // Like a helper run from a click handler or a store action
+    const result = useOverlay().create(MockModal).open({ title: 'From a handler' })
+    await nextTick()
+    expect(document.body.querySelector('.mock-modal')?.textContent).toContain('From a handler')
+
+    ;(document.body.querySelector('.mock-modal button') as HTMLButtonElement).click()
+    expect(await result).toBe('test-result')
+    unmount()
+  })
+
+  it('renders after a first call outside a component', async () => {
+    const { useOverlay } = await freshUseOverlay()
+    useOverlay()
+    const { app, unmount } = mountApp(defineComponent({
+      setup() {
+        const overlay = useOverlay()
+        return () => h('button', { onClick: () => overlay.create(MockModal).open({ title: 'Setup then handler' }) })
+      }
+    }))
+
+    ;(app._container!.querySelector('button') as HTMLButtonElement).click()
+    await nextTick()
+    expect(document.body.querySelector('.mock-modal')?.textContent).toContain('Setup then handler')
+    unmount()
+  })
+
+  it('warns when it finds no app', async () => {
+    const { useOverlay } = await freshUseOverlay()
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const before = roots().length
+      useOverlay().create(MockModal, { defaultOpen: true })
+      // `import.meta.dev` is off in the Nuxt test build
+      if (import.meta.dev !== false) {
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('`useOverlay` found no app'))
+      }
+      expect(roots()).toHaveLength(before)
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
+  it('keeps an open overlay when the component that opened it unmounts', async () => {
+    const { useOverlay } = await freshUseOverlay()
+    const show = ref(true)
+    let result: Promise<any> | undefined
+    const Opener = defineComponent({
+      setup() {
+        const modal = useOverlay().create(MockModal)
+        return () => h('button', { onClick: () => (result = modal.open({ title: 'Opener gone' })) })
+      }
+    })
+    const { app, unmount } = mountApp(defineComponent({ render: () => h('div', [show.value ? h(Opener) : null]) }))
+
+    ;(app._container!.querySelector('button') as HTMLButtonElement).click()
+    await nextTick()
+    show.value = false
+    await nextTick()
+    expect(document.body.querySelector('.mock-modal')?.textContent).toContain('Opener gone')
+
+    ;(document.body.querySelector('.mock-modal button') as HTMLButtonElement).click()
+    expect(await result).toBe('test-result')
+    unmount()
+  })
+
+  it('removes its root with its app, and the next app mounts a single one', async () => {
+    const { useOverlay } = await freshUseOverlay()
+    // Another test's app may keep a root of its own
+    const before = roots().length
+    const results: Promise<any>[] = []
     for (let index = 0; index < 3; index++) {
-      const wrapper = await mountSuspended(defineComponent({
+      const { unmount } = mountApp(defineComponent({
         setup() {
-          useOverlay().create(MockModal, { defaultOpen: true, props: { title: `Mount ${index}` } })
+          results.push(useOverlay().create(MockModal, { props: { title: `Mount ${index}` } }).open())
           return () => h('div')
         }
       }))
       await nextTick()
-      expect(document.body.querySelectorAll('[data-slot="overlay-root"]')).toHaveLength(1)
+      expect(roots()).toHaveLength(before + 1)
+      expect(document.body.querySelectorAll('.mock-modal')).toHaveLength(1)
 
-      wrapper.unmount()
+      unmount()
+      expect(roots()).toHaveLength(before)
+      // An overlay of an app that's gone doesn't leave its caller waiting
+      expect(await results[index]).toBeUndefined()
     }
-
-    expect(document.body.querySelectorAll('[data-slot="overlay-root"]')).toHaveLength(0)
-    expect(document.body.querySelector('.mock-modal')).toBeNull()
   })
 
   it('renders on the server without a document', async () => {
-    // A module of its own: the state the other tests share has its root already
-    vi.resetModules()
-    const { useOverlay } = await import('../../src/runtime/composables/useOverlay')
+    const { useOverlay } = await freshUseOverlay()
     const app = createSSRApp(defineComponent({
       setup() {
         useOverlay().create(MockModal)

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { join, relative } from 'pathe'
 import { defu } from 'defu'
-import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPlugin, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import { IconUsageScanner } from '@nuxt/icon/utils'
 import { createUnplugin } from 'unplugin'
 import type { HookResult, ModuleDependencies } from '@nuxt/schema'
@@ -328,6 +328,9 @@ export default defineNuxtModule<ModuleOptions>({
       prefix: options.prefix,
       ignore: ['color-mode/**', 'content/**', 'prose/**']
     })
+
+    // `useOverlay().create()` outside a component setup renders in the app this plugin remembers
+    addPlugin({ src: resolve('./runtime/plugins/overlay'), mode: 'client' })
 
     addImports(
       Object.entries(publicComposables).flatMap(([file, exports]) =>

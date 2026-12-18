@@ -13,7 +13,8 @@ name: 'use-overlay-example'
 ---
 ::
 
-- The `useOverlay` composable is created using `createSharedComposable`, ensuring that the same overlay state is shared across your entire application.
+- The same overlay state is shared across your entire application.
+- `useOverlay` works outside a component setup too, like in a click handler, a store or a plugin. Its overlays render in the app Nuxt UI is installed on, and live as long as that app: an open overlay stays when the component that opened it unmounts.
 
 ::note
 Await `overlay.open()` to get a value back from the overlay. This only works if the **overlay component emits a `close` event**. See the example below for details.
