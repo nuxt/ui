@@ -239,6 +239,10 @@ function onSubmit() {
 Combine with dashboard layout for a ChatGPT-like interface:
 
 ```vue [layouts/dashboard.vue]
+<script setup lang="ts">
+const { isSidebarOpen } = useDashboard()
+</script>
+
 <template>
   <div class="flex h-svh overflow-hidden">
     <USidebar v-model:open="isSidebarOpen" variant="inset" collapsible="offcanvas">
