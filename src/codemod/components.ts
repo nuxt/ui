@@ -199,6 +199,14 @@ export interface PropRule {
   object?: (ctx: Context, section: string, label: string, object: Node) => void
   /** Reported where `negate` or `replace` can't apply: a bound value, or a value `replace` doesn't list. */
   otherwise?: string
+  /** Reported where the value is bound to something other than a literal: `:virtualize="options"`. */
+  bound?: string
+}
+
+/** Whether a bound value is written as literals: `{ overscan: 2 }`, `big ? { overscan: 2 } : false`. */
+function written(node: Node): boolean {
+  if (node?.type === 'ConditionalExpression') return written(node.consequent) && written(node.alternate)
+  return ['ObjectExpression', 'ArrayExpression', 'BooleanLiteral', 'NumericLiteral', 'StringLiteral'].includes(node?.type)
 }
 
 export interface ComponentRule {
@@ -269,6 +277,9 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
       if (prop.report) {
         const shown = attribute.kind === 'model' && !(attribute.prop as DirectiveNode).arg ? 'v-model' : attribute.name
         report(ctx, section, attribute.prop.loc.start.offset, `\`${shown}\` on ${label}: ${prop.report}`)
+      }
+      if (prop.bound && attribute.kind === 'bind' && !written(attribute.expression)) {
+        report(ctx, section, attribute.prop.loc.start.offset, `\`:${attribute.name}\` on ${label} is bound: ${prop.bound}`)
       }
       if (prop.reportValues) {
         const values = attribute.value ? [attribute.value.value] : attribute.expression ? stringsIn(attribute.expression) : []

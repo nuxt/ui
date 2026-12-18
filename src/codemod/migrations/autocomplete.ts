@@ -3,7 +3,7 @@ import type { Migration } from '..'
 import type { ComponentRule } from '../components'
 import { migrateComponents } from '../components'
 import { isAutocomplete } from './renamed-components'
-import { migrateEstimate } from '../virtualize'
+import { VIRTUALIZE } from '../virtualize'
 
 const SECTION = 'autocomplete'
 
@@ -13,7 +13,7 @@ const RULES: Record<string, ComponentRule> = {
   InputMenu: {
     props: {
       searchTerm: { report: 'the text is the value now: bind it with `v-model` and drop `search-term`' },
-      virtualize: { object: migrateEstimate },
+      virtualize: VIRTUALIZE,
       ...Object.fromEntries(REMOVED.map(name => [name, { remove: true }]))
     },
     slots: { base: 'input', trailing: 'trigger', trailingClear: 'clear', viewport: 'list', label: 'groupLabel', itemLabel: 'itemText', itemLeadingIcon: 'itemIcon' }

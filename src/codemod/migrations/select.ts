@@ -2,7 +2,7 @@ import type { Context } from '../ast'
 import type { Migration } from '..'
 import type { ComponentRule, PropRule } from '../components'
 import { migrateComponents, migrateExposed } from '../components'
-import { migrateEstimate } from '../virtualize'
+import { VIRTUALIZE } from '../virtualize'
 
 const SECTION = 'select'
 
@@ -11,7 +11,7 @@ const BY = 'the value is the item\'s `value` now: keep objects with `:item-to-va
 const SELECT: ComponentRule = {
   props: {
     by: { report: BY },
-    virtualize: { object: migrateEstimate },
+    virtualize: VIRTUALIZE,
     ...Object.fromEntries(['resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'highlightOnHover'].map(name => [name, { remove: true } satisfies PropRule]))
   },
   events: { clear: { report: 'removed, `@value-change` gives the `clear-press` reason' } },

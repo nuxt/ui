@@ -266,6 +266,23 @@ const groups = computed<SelectItem[][]>(() => props.groups)
     expect(reports.filter(report => report.message.includes('`virtualize.estimate`')).map(report => report.line)).toEqual([4, 5, 6])
   })
 
+  it('reports a bound `virtualize` on the lists, which can hold `estimateSize`', () => {
+    const { reports } = migrate(`<template>
+  <USelectMenu :items="items" :virtualize="options" />
+  <UInputMenu :items="items" :virtualize="options" />
+  <UInputMenu :items="items" mode="autocomplete" :virtualize="options" />
+  <UCommandPalette :items="items" :virtualize="options" />
+  <UListbox :items="items" :virtualize />
+  <UTree :items="items" :virtualize="getOptions()" />
+  <UTree :items="items" :virtualize="big ? { overscan: 2 } : false" />
+  <USelect :items="items" :virtualize="true" />
+</template>
+`, 'app/pages/lists.vue')
+    expect(reports.filter(report => report.message.startsWith('`:virtualize`')).map(report => [report.section, report.line])).toEqual([
+      ['select', 2], ['combobox', 3], ['autocomplete', 4], ['command', 5], ['listbox', 6], ['tree', 7]
+    ])
+  })
+
   it('renames theme imports of renamed components, and reports merged and removed ones', () => {
     const { code, reports } = migrate(`import modal from '#build/ui/modal'
 import toc from '#build/ui/content/content-toc'

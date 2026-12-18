@@ -1,5 +1,6 @@
 import type { Context, Node } from './ast'
 import { properties, record, report } from './ast'
+import type { PropRule } from './components'
 
 const FUNCTIONS = new Set(['ArrowFunctionExpression', 'FunctionExpression'])
 
@@ -28,4 +29,10 @@ export function migrateEstimate(ctx: Context, section: string, label: string, ob
     report(ctx, section, value.start, `\`virtualize.estimate\` on ${label} takes a function of the row index: wrap the value in \`() =>\` where it's a number`)
   }
   record(ctx, section)
+}
+
+/** `virtualize` on the lists: `estimateSize` in an object literal is migrated, a bound value is reported. */
+export const VIRTUALIZE: PropRule = {
+  object: migrateEstimate,
+  bound: 'where it holds `estimateSize`, rename it `estimate`, a function of the row index: `{ estimate: () => 32 }`'
 }
