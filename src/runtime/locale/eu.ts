@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Itxi'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Pasahitza ezkutatu',
       showPassword: 'Pasahitza erakutsi',
       submit: 'Jarraitu'

@@ -52,7 +52,6 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 
 | Component | Purpose |
 |---|---|
-| `UAuthForm` | Pre-built auth form with social providers |
 | `UInput` | Text input — text, email, password, search |
 | `UTextarea` | Multi-line text with autoresize |
 | `USelect` | Native-like dropdown for small lists |
@@ -75,6 +74,7 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UFileUpload` | File upload (button or drop area) |
 | `UForm` | Validation wrapper with Standard Schema |
 | `UFormField` | Field wrapper with label, hint, errors |
+| `UAutoForm` | Form rendered from a `fields` list or its schema (Zod 4.2+) |
 
 ## Overlay
 

@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: '닫기'
     },
-    authForm: {
+    autoForm: {
       hidePassword: '비밀번호 숨기기',
       showPassword: '비밀번호 표시',
       submit: '계속'

@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Жабу'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Құпия сөзді жасыру',
       showPassword: 'Құпия сөзді көрсету',
       submit: 'Жалғастыру'

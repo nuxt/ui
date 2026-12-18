@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Κλείσιμο'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Απόκρυψη κωδικού',
       showPassword: 'Εμφάνιση κωδικού',
       submit: 'Συνέχεια'

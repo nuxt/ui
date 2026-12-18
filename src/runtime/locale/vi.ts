@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Đóng'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Ẩn mật khẩu',
       showPassword: 'Hiển thị mật khẩu',
       submit: 'Tiếp tục'
