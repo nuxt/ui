@@ -744,6 +744,10 @@ variants.tv({ extend: base })
   <div class="[&_[data-slot=dashboard-navbar-title]]:text-lg" />
   <UDashboardNavbar class="data-[slot=dashboard-navbar]:h-14" :toggle="false" />
 </template>
+
+<style>
+[data-slot^="dashboard-navbar"] { gap: 0 }
+</style>
 `)
     expect(code).toBe(`<template>
   <UNavbar title="Inbox" :toggle="false" :ui="{ title: 'text-lg' }">
@@ -760,6 +764,10 @@ variants.tv({ extend: base })
   <div class="[&_[data-slot=navbar-title]]:text-lg" />
   <UNavbar class="data-[slot=navbar]:h-14" :toggle="false" />
 </template>
+
+<style>
+[data-slot^="navbar"] { gap: 0 }
+</style>
 `)
     expect(reports.map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [7, 'UNavbar shows'],
@@ -778,6 +786,7 @@ variants.tv({ extend: base })
       Right
     </template>
   </UDashboardNavbar>
+  <div class="[&_[data-slot=dashboard-navbar-left]]:gap-1" />
 </template>
 `)
     expect(code).toBe(`<template>
@@ -789,6 +798,7 @@ variants.tv({ extend: base })
       Right
     </template>
   </UNavbar>
+  <div class="[&_[data-slot=navbar-start]]:gap-1" />
 </template>
 `)
   })
@@ -1033,5 +1043,12 @@ function useContentSearch() {}
       [4, '`ContentSearchLink`'],
       [5, '`ContentSearchLink`']
     ])
+
+    const alias = run(`<script setup lang="ts">
+import SearchButton from '#ui/components/content/ContentSearchButton.vue'
+import { useContentSearch } from '#ui/composables/useContentSearch'
+</script>
+`)
+    expect(alias.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
   })
 })
