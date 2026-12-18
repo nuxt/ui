@@ -2,7 +2,7 @@ import { camelCase, kebabCase } from 'scule'
 import type { Context, ElementNode, Node } from './ast'
 import { componentName, configObjects, expressions, isObject, isString, properties, record, renameKeys, report, setString, walk } from './ast'
 import { attributesOf, localeMessages, renameTag, walkComponents } from './components'
-import { importedName } from './imports'
+import { importedName, localNames, namespaceMember } from './imports'
 import { texts } from './strings'
 
 /** A v4 component renamed in v5. */
@@ -40,6 +40,14 @@ export function renameReferences(ctx: Context, from: string, to: string): number
         ctx.s.overwrite(specifier.local.start, specifier.local.end, specifier.exported.start === specifier.local.start ? `${to} as ${from}` : to)
         count++
       }
+    }
+  }
+  // `<script setup generic="T extends ContentNavigationLink">`
+  for (const match of ctx.code.matchAll(/<script\s[^>]*?\bgeneric\s*=\s*(["'])([^"']*)\1/g)) {
+    const start = match.index + match[0].length - match[2]!.length - 1
+    for (const name of match[2]!.matchAll(new RegExp(`\\b${from}\\b`, 'g'))) {
+      ctx.s.overwrite(start + name.index, start + name.index + from.length, to)
+      count++
     }
   }
   for (const script of expressions(ctx)) {
@@ -169,6 +177,23 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
       }
       if (!SOURCE.test(from) && !file) continue
       renameTypes(statement)
+    }
+  }
+
+  // `UI.ContentTocLink` or `C.UContentToc` through a namespace import
+  const namespaces = new Set([...localNames(ctx, SOURCE, []).namespaces, ...localNames(ctx, COMPONENTS_SOURCE, []).namespaces])
+  if (namespaces.size) {
+    for (const expression of expressions(ctx)) {
+      walk(expression, (node: Node) => {
+        const name = namespaceMember(node, namespaces)
+        if (!name) return
+        const component = componentName(name, prefix)
+        const owner = component && renames[component] ? component : Object.keys(renames).filter(c => name.startsWith(c) && /^[A-Z]|^$/.test(name.slice(c.length))).sort((a, b) => b.length - a.length)[0]
+        if (!owner) return
+        const to = component === owner ? name.slice(0, -owner.length) + renames[owner]!.to : renames[owner]!.types?.[name]
+        if (to === name) return
+        report(ctx, section, node.start, to ? `\`${name}\` is now \`${to}\`` : `\`${name}\`: ${prefix}${owner} is now ${prefix}${renames[owner]!.to}, use its types`)
+      })
     }
   }
 

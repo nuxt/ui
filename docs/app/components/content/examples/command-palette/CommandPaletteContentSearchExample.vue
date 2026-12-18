@@ -23,7 +23,7 @@ const results = computedAsync(async () => {
     return []
   }
 
-  return search(term.value, { limit: 12, snippet: { columns: ['content'], around: 20 } })
+  return search(term.value, { limit: 12, snippet: { columns: ['content'], around: 20 } }).catch(() => [])
 }, [])
 
 const groups = computed<CommandPaletteGroup[]>(() => [{
