@@ -92,7 +92,7 @@ Use these names to match special keys.
 
 Each shortcut can be defined as a function or an object with the following properties:
 
-`interface ShortcutConfig { handler: (e?: KeyboardEvent) => void; usingInput?: boolean | string }`{lang="ts-type"}
+`interface ShortcutConfig { handler: (e?: KeyboardEvent) => void; usingInput?: boolean | string; repeat?: boolean }`{lang="ts-type"}
 
 #### Parameters
 
@@ -106,6 +106,10 @@ Each shortcut can be defined as a function or an object with the following prope
   - `false` (default): Shortcut only triggers when no input is focused
   - `true`: Shortcut triggers even when any input is focused
   - `string`: Shortcut only triggers when the specified input (by name) is focused
+  ::
+
+  ::field{name="repeat" type="boolean"}
+  Whether the shortcut triggers again while its key is held down. Defaults to `true`. Set it to `false` to trigger only once per key press.
   ::
 ::
 

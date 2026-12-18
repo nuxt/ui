@@ -322,6 +322,37 @@ describe('defineShortcuts', () => {
     })
   })
 
+  describe('repeat', () => {
+    it('triggers on held-down key presses by default', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ a: handler })
+
+      fireKeydown('a')
+      fireKeydown('a', { repeat: true })
+      fireKeydown('a', { repeat: true })
+      expect(handler).toHaveBeenCalledTimes(3)
+    })
+
+    it('triggers once per key press with repeat: false', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ a: { handler, repeat: false } })
+
+      fireKeydown('a')
+      fireKeydown('a', { repeat: true })
+      fireKeydown('a', { repeat: true })
+      fireKeydown('a')
+      expect(handler).toHaveBeenCalledTimes(2)
+    })
+
+    it('still prevents the default of an ignored repeat', async () => {
+      await registerShortcuts({ arrowdown: { handler: vi.fn(), repeat: false } })
+
+      const event = new KeyboardEvent('keydown', { key: 'ArrowDown', repeat: true, cancelable: true })
+      window.dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(true)
+    })
+  })
+
   describe('chained shortcuts', () => {
     it('g-i triggers when pressing g then i', async () => {
       const handler = vi.fn()
