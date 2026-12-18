@@ -747,6 +747,7 @@ variants.tv({ extend: base })
 
 <style>
 [data-slot^="dashboard-navbar"] { gap: 0 }
+[data-slot="dashboard-navbar-custom"] { gap: 0 }
 </style>
 `)
     expect(code).toBe(`<template>
@@ -767,12 +768,14 @@ variants.tv({ extend: base })
 
 <style>
 [data-slot^="navbar"] { gap: 0 }
+[data-slot="dashboard-navbar-custom"] { gap: 0 }
 </style>
 `)
     expect(reports.map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [7, 'UNavbar shows'],
       [8, 'UNavbar shows'],
-      [9, 'The slots']
+      [9, 'The slots'],
+      [19, '`data-slot="dashboard-navbar-custom"` is']
     ])
   })
 
