@@ -804,9 +804,18 @@ type Button = UI.ButtonProps
 
     const prefixed = migrate(`<script setup lang="ts">
 const Panel = resolveComponent('U$DashboardPanel')
+const Kebab = resolveComponent('u$-dashboard-panel')
 </script>
 `, 'app.vue', { prefix: 'U$' })
-    expect(prefixed.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2])
+    expect(prefixed.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
+
+    const kebab = run(`<script setup lang="ts">
+const Panel = resolveComponent('u-dashboard-panel')
+const Lazy = resolveComponent('LazyUDashboardPanel')
+const Own = resolveComponent('DashboardPanel')
+</script>
+`)
+    expect(kebab.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
   })
 
   it('reports the removed ContentSearch components, their composable and theme keys', () => {
