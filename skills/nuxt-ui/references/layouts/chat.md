@@ -39,7 +39,7 @@ export default defineNuxtConfig({
 
 **Vue (Vite):** No module registration needed, import directly from `@comark/vue`.
 
-> `@comark/nuxt` (or `@comark/vue` for Vue projects) provides the `Comark` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive and automatically enables Nuxt UI's prose components.
+> `@comark/nuxt` (or `@comark/vue` for Vue projects) provides the `Comark` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive and renders Nuxt UI's prose components you pass to `components`.
 
 ### Dark mode for syntax highlighting
 
@@ -118,6 +118,7 @@ import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
 import highlight from '@comark/nuxt/plugins/highlight'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -154,6 +155,7 @@ function onSubmit() {
                 :markdown="part.text"
                 :streaming="isPartStreaming(part, streaming)"
                 :plugins="[highlight()]"
+                :components="proseComponents"
                 class="*:first:mt-0 *:last:mb-0"
               />
             </UChatReasoning>
@@ -170,6 +172,7 @@ function onSubmit() {
               :markdown="part.text"
               :streaming="isPartStreaming(part, streaming)"
               :plugins="[highlight()]"
+              :components="proseComponents"
               class="*:first:mt-0 *:last:mb-0"
             />
           </template>
