@@ -747,6 +747,7 @@ variants.tv({ extend: base })
 
 <style>
 [data-slot^="dashboard-navbar"] { gap: 0 }
+[data-slot="dashboard-navbar-custom"] { gap: 0 }
 </style>
 `)
     expect(code).toBe(`<template>
@@ -767,12 +768,14 @@ variants.tv({ extend: base })
 
 <style>
 [data-slot^="navbar"] { gap: 0 }
+[data-slot="dashboard-navbar-custom"] { gap: 0 }
 </style>
 `)
     expect(reports.map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [7, 'UNavbar shows'],
       [8, 'UNavbar shows'],
-      [9, 'The slots']
+      [9, 'The slots'],
+      [19, '`data-slot="dashboard-navbar-custom"` is']
     ])
   })
 
@@ -1072,12 +1075,14 @@ useSearch()
 
 <template>
   <div class="data-[slot=content-search-modal]:p-0 [&_[data-slot=modal-content]]:p-0 data-[slot=modal-overlay]:bg-default" />
+  <div class="data-[slot^=content-search-]:p-0" />
 </template>
 `, 'app.vue', { prefix: 'X' })
     expect(edge.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [2, '`useContentSearch`'],
       [3, '`XContentSearch`'],
-      [8, '`data-slot="content-search-modal"`']
+      [8, '`data-slot="content-search-modal"`'],
+      [9, '`data-slot="content-search-"`']
     ])
 
     const exact = run(`<script setup lang="ts">
