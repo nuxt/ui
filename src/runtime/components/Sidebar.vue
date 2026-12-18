@@ -73,6 +73,12 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    */
   transition?: boolean
   /**
+   * Show the collapsed sidebar over the page while a button that controls it is hovered or focused.
+   * The button points to the sidebar `id` with `aria-controls`.
+   * @defaultValue false
+   */
+  peek?: boolean
+  /**
    * Close the mobile menu when the route changes.
    * @defaultValue true
    */
@@ -109,10 +115,10 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onMounted, ref, toRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, onUpdated, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
-import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
+import { createReusableTemplate, useEventListener, useMediaQuery } from '@vueuse/core'
 import { useAppConfig, useRoute } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -210,11 +216,130 @@ const appConfig = useAppConfig() as Sidebar['AppConfig']
 
 const state = computed<SidebarState>(() => open.value ? 'expanded' : 'collapsed')
 
+// Peek: a collapsed sidebar shows over the page, without moving it, while a button that controls it is hovered or focused
+const attrs = useAttrs()
+const container = useTemplateRef<HTMLElement>('container')
+const peeking = ref(false)
+let peekTimer: ReturnType<typeof setTimeout> | undefined
+// The last pointer type and whether it's over the sidebar or a button that controls it
+let lastPointer = ''
+let pointerHolds = false
+
+function setPeeking(value: boolean, delay: number) {
+  clearTimeout(peekTimer)
+  peekTimer = setTimeout(() => {
+    peekTimer = undefined
+    // The `id` may be gone since the timer started
+    peeking.value = value && !!attrs.id
+  }, delay)
+}
+
+// Keyboard focus on the button or in the sidebar keeps a peek, the pointer moving away doesn't end it
+function focusHolds() {
+  const focused = document.activeElement
+  if (!focused?.matches?.(':focus-visible')) {
+    return false
+  }
+  return !!container.value?.contains(focused) || !!focused.closest(controlsSelector())
+}
+
+// `aria-controls` holds a list of ids
+function controlsSelector() {
+  return `[aria-controls~="${CSS.escape(String(attrs.id))}"]`
+}
+
+function onPeekTarget(event: Event, delay: { show: number, hide: number }, pointer: boolean, start = true) {
+  if (!props.peek || !attrs.id || isMobile.value || open.value) {
+    // Nothing to hold while no peek can start
+    pointerHolds = false
+    // Without an `id` nothing controls the sidebar anymore: end a peek left over
+    if (peeking.value || peekTimer) {
+      setPeeking(false, 0)
+    }
+    return
+  }
+  const target = event.target as Element | null
+  // The sidebar itself only keeps a peek open, hovering the collapsed sidebar doesn't start one
+  const controls = !!target?.closest?.(controlsSelector())
+  const inside = !!container.value?.contains(target)
+  if (pointer) {
+    pointerHolds = controls || inside
+  }
+  if (peeking.value && (controls || inside)) {
+    clearTimeout(peekTimer)
+    peekTimer = undefined
+  } else if (!peeking.value && controls) {
+    // Focus replaces a pending hover delay and shows it at once
+    if (start && (!peekTimer || !pointer)) setPeeking(true, delay.show)
+  } else if ((peeking.value || peekTimer) && !(pointer ? focusHolds() : pointerHolds)) {
+    setPeeking(false, peeking.value ? delay.hide : 0)
+  }
+}
+
+// Listen on the document only while `peek` is on
+const peekTarget = () => props.peek && typeof document !== 'undefined' ? document : undefined
+useEventListener(peekTarget, 'pointerover', (event: PointerEvent) => event.pointerType !== 'touch' && onPeekTarget(event, { show: 150, hide: 250 }, true), { passive: true })
+// Leaving the window fires no `pointerover`, close from the `pointerout` with nowhere to go
+useEventListener(peekTarget, 'pointerout', (event: PointerEvent) => {
+  if (!event.relatedTarget) {
+    pointerHolds = false
+  }
+  if (!event.relatedTarget && (peeking.value || peekTimer) && !focusHolds()) {
+    setPeeking(false, peeking.value ? 250 : 0)
+  }
+}, { passive: true })
+useEventListener(peekTarget, 'pointerdown', (event: PointerEvent) => {
+  lastPointer = event.pointerType
+}, { passive: true })
+// A tap focuses the button too, touch doesn't peek
+useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }, false, lastPointer !== 'touch'))
+// Focus that leaves without landing anywhere ends a peek the pointer doesn't hold
+useEventListener(peekTarget, 'focusout', (event: FocusEvent) => {
+  if (!event.relatedTarget && (peeking.value || peekTimer) && !pointerHolds) {
+    setPeeking(false, 0)
+  }
+})
+useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
+  lastPointer = ''
+  // A pending peek too, Escape during the hover delay cancels it
+  if (event.key === 'Escape' && (peeking.value || peekTimer)) {
+    setPeeking(false, 0)
+  }
+})
+
+function resetPeek() {
+  clearTimeout(peekTimer)
+  peekTimer = undefined
+  peeking.value = false
+  pointerHolds = false
+}
+
+watch([open, isMobile, () => props.peek], resetPeek)
+
+// A new `id` is a new controller: drop what the old one started. `attrs` isn't reactive
+let controlledId = attrs.id
+onUpdated(() => {
+  if (attrs.id === controlledId) {
+    return
+  }
+  controlledId = attrs.id
+  resetPeek()
+})
+
+onBeforeUnmount(() => clearTimeout(peekTimer))
+
+// What the content renders: expanded while peeking
+const contentState = computed<SidebarState>(() => peeking.value ? 'expanded' : state.value)
+
 // Close button only works when collapsible is not 'none'
 const canClose = computed(() => (props.close && props.collapsible !== 'none') || isMobile.value)
 
 function closeSidebar() {
   open.value = false
+  // A peek shows the sidebar while `open` is already false
+  clearTimeout(peekTimer)
+  peekTimer = undefined
+  peeking.value = false
 }
 
 const hasHeader = computed(() => !!slots.header || props.title || !!slots.title || props.description || !!slots.description || !!slots.actions || canClose.value || !!slots.close)
@@ -253,25 +378,25 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
 <template>
   <DefineContentTemplate>
     <div v-if="hasHeader" data-slot="header" :class="ui.header({ class: props.ui?.header })">
-      <slot name="header" :state="state" :open="open" :close="closeSidebar">
+      <slot name="header" :state="contentState" :open="open" :close="closeSidebar">
         <div v-if="props.title || !!slots.title || props.description || !!slots.description" data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
           <p v-if="props.title || !!slots.title" data-slot="title" :class="ui.title({ class: props.ui?.title })">
-            <slot name="title" :state="state">
+            <slot name="title" :state="contentState">
               {{ props.title }}
             </slot>
           </p>
 
           <p v-if="props.description || !!slots.description" data-slot="description" :class="ui.description({ class: props.ui?.description })">
-            <slot name="description" :state="state">
+            <slot name="description" :state="contentState">
               {{ props.description }}
             </slot>
           </p>
         </div>
 
         <div v-if="!!slots.actions || canClose" data-slot="actions" :class="ui.actions({ class: props.ui?.actions })">
-          <slot name="actions" :state="state" />
+          <slot name="actions" :state="contentState" />
 
-          <slot name="close" :state="state" :ui="ui">
+          <slot name="close" :state="contentState" :ui="ui">
             <UButton
               v-if="canClose"
               :icon="props.closeIcon || appConfig.ui.icons.close"
@@ -289,11 +414,11 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
     </div>
 
     <div data-slot="body" :class="ui.body({ class: props.ui?.body })">
-      <slot :state="state" :open="open" :close="closeSidebar" />
+      <slot :state="contentState" :open="open" :close="closeSidebar" />
     </div>
 
     <div v-if="!!slots.footer" data-slot="footer" :class="ui.footer({ class: props.ui?.footer })">
-      <slot name="footer" :state="state" :open="open" :close="closeSidebar" />
+      <slot name="footer" :state="contentState" :open="open" :close="closeSidebar" />
     </div>
   </DefineContentTemplate>
 
@@ -321,7 +446,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       :as="props.as"
       data-slot="root"
       v-bind="$attrs"
-      :data-state="state"
+      :data-state="contentState"
       :data-collapsible="state === 'collapsed' ? props.collapsible : undefined"
       :data-variant="props.variant"
       :data-side="props.side"
@@ -336,8 +461,10 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
 
       <!-- Fixed container: the actual visible sidebar -->
       <div
+        ref="container"
         data-slot="container"
-        :data-state="state"
+        :data-state="contentState"
+        :data-peek="peeking || undefined"
         :class="ui.container({ class: props.ui?.container })"
       >
         <ReuseInnerTemplate />

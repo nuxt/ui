@@ -189,6 +189,24 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 :placeholder{class="h-full"}
 ::
 
+### Peek :badge{label="Soon" class="align-text-top"}
+
+Use the `peek` prop to show the collapsed sidebar over the page while the button that toggles it is hovered or focused. Give the sidebar an `id` and point the button to it with `aria-controls`. Clicking the button keeps the sidebar open.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-peek-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+The sidebar peeks below the `--ui-header-height` so the button stays clickable. It only peeks on desktop, never on touch.
+::
+
 ### Close
 
 Use the `close` prop to display a close button in the sidebar header. The close button is only rendered when `collapsible` is not `none`.
