@@ -1,8 +1,10 @@
-import type { Context, ElementNode } from '../ast'
-import { record, report } from '../ast'
+import type { Context, ElementNode, Node } from '../ast'
+import { componentName, isObject, isString, opaqueMembers, properties, property, record, report, walk } from '../ast'
 import type { Migration } from '..'
 import type { Attribute } from '../components'
-import { addAttributes, attributesOf, dedented, removeAttribute, renameTag, templateSlots, walkComponents } from '../components'
+import { addAttributes, attributesOf, dedented, fileComponents, removeAttribute, renameTag, templateSlots, walkComponents } from '../components'
+import { appendProperties } from '../config'
+import { importedName, importsFrom } from '../imports'
 import type { ComponentRename } from '../renames'
 import { renameComponents } from '../renames'
 import { isAutocomplete } from './renamed-components'
@@ -56,6 +58,72 @@ function contextSlot(ctx: Context, element: ElementNode) {
   ctx.s.prependRight(start, indent ? `<template #context>\n${indent}  ` : '<template #context>')
   ctx.s.appendLeft(end, indent ? `\n${indent}</template>` : '</template>')
   return true
+}
+
+/** The props a Slideover becomes a Drawer with, as v4 drew it: from the side, against the edge, with a close button. */
+const SLIDEOVER = [['side', '\'end\''], ['inset', 'false'], ['size', '\'sm\''], ['close', 'true']] as const
+
+/** The local names a script reads a Slideover from: `#components` and file imports, `resolveComponent('USlideover')`. */
+function slideoverNames(ctx: Context): Set<string> {
+  const names = new Set<string>()
+  for (const statement of importsFrom(ctx, /^(?:#components|#imports)$/)) {
+    for (const specifier of statement.specifiers) {
+      const name = importedName(specifier)
+      if (name && componentName(name, ctx.prefix) === 'Slideover') names.add(specifier.local.name)
+    }
+  }
+  for (const [local, component] of fileComponents(ctx)) {
+    if (component === 'Slideover') names.add(local)
+  }
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      const init = node.type === 'VariableDeclarator' && node.id.type === 'Identifier' ? node.init : undefined
+      if (init?.type === 'CallExpression' && init.callee.type === 'Identifier' && init.callee.name === 'resolveComponent' && isString(init.arguments[0]) && componentName(init.arguments[0].value, ctx.prefix) === 'Slideover') names.add(node.id.name)
+    })
+  }
+  return names
+}
+
+/** `overlay.create(USlideover, { props })` gets the props of the v4 look. Other calls that take it are reported. */
+function slideoverCalls(ctx: Context) {
+  const names = slideoverNames(ctx)
+  if (!names.size) return
+  const message = (name: string) => `\`${name}\` is now ${ctx.prefix}Drawer: pass \`side: 'end'\`, \`inset: false\`, \`size: 'sm'\` and \`close: true\` for the v4 Slideover`
+  const missing = (object?: Node) => SLIDEOVER.filter(([key]) => !properties(object).some(([name]) => name === key)).map(([key, value]) => `${key}: ${value}`)
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      if (node.type !== 'CallExpression' && node.type !== 'OptionalCallExpression') return
+      const index = node.arguments.findIndex((argument: Node) => argument.type === 'Identifier' && names.has(argument.name))
+      if (index === -1) return
+      const component = node.arguments[index]
+      const callee = node.callee
+      const create = index === 0 && (callee.type === 'MemberExpression' || callee.type === 'OptionalMemberExpression') && !callee.computed && callee.property.name === 'create'
+      if (!create) {
+        report(ctx, SECTION, component.start, message(component.name))
+        return
+      }
+      const options = node.arguments[1]
+      if (!options) {
+        // After the name, which the rename writes over
+        ctx.s.appendRight(component.end, `, { props: { ${missing().join(', ')} } }`)
+        record(ctx, SECTION)
+        return
+      }
+      const props = property(options, 'props')
+      if (isObject(options) && !opaqueMembers(options).length && !props) {
+        appendProperties(ctx, options, [`props: { ${missing().join(', ')} }`])
+        record(ctx, SECTION)
+      } else if (isObject(props) && !opaqueMembers(props).length) {
+        const added = missing(props)
+        if (added.length) {
+          appendProperties(ctx, props, added)
+          record(ctx, SECTION)
+        }
+      } else {
+        report(ctx, SECTION, component.start, message(component.name))
+      }
+    })
+  }
 }
 
 /**
@@ -133,6 +201,8 @@ function run(ctx: Context) {
       }
     }
   })
+
+  slideoverCalls(ctx)
 }
 
 export default {

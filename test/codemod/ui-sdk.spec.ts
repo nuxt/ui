@@ -406,6 +406,32 @@ export default () => <div><UDialog overlay={false} title="x"></UDialog><Picker i
     expect(reports.map(report => report.message.split(':')[0])).toEqual(['`<UModal>` in JSX', '`<Picker>` in JSX'])
   })
 
+  it('opens a Slideover from `useOverlay` as v4 drew it', () => {
+    const { code, reports } = migrate(`<script setup lang="ts">
+import { USlideover, LazyUSlideover } from '#components'
+import Panel from '@nuxt/ui/components/Slideover.vue'
+const overlay = useOverlay()
+const a = overlay.create(USlideover)
+const b = overlay.create(LazyUSlideover, { props: { title: 'B', side: 'start' } })
+const c = overlay.create(Panel, { destroyOnClose: true })
+const d = overlay.create(USlideover, { props: defaults })
+const e = h(USlideover, { title: 'E' })
+</script>
+`, 'app/components/Panels.vue')
+    expect(code).toBe(`<script setup lang="ts">
+import { UDrawer, LazyUDrawer } from '#components'
+import Panel from '@nuxt/ui/components/Drawer.vue'
+const overlay = useOverlay()
+const a = overlay.create(UDrawer, { props: { side: 'end', inset: false, size: 'sm', close: true } })
+const b = overlay.create(LazyUDrawer, { props: { title: 'B', side: 'start', inset: false, size: 'sm', close: true } })
+const c = overlay.create(Panel, { destroyOnClose: true, props: { side: 'end', inset: false, size: 'sm', close: true } })
+const d = overlay.create(UDrawer, { props: defaults })
+const e = h(UDrawer, { title: 'E' })
+</script>
+`)
+    expect(reports.filter(report => report.section === 'merged-and-removed-components').map(report => report.line)).toEqual([8, 9])
+  })
+
   it('moves `required` to the control of a field, and keeps row fields as rows', () => {
     const { code, reports } = run(`<template>
   <UFormField label="Name" required class="flex justify-between gap-4">
