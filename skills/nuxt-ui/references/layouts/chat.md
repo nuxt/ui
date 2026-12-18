@@ -15,7 +15,7 @@ Build AI chat interfaces with message streams, reasoning, tool calling, and Verc
 **Nuxt:**
 
 ```bash
-pnpm add ai @ai-sdk/vue @comark/nuxt
+pnpm add ai @ai-sdk/vue @comark/vue
 ```
 
 **Vue (Vite):**
@@ -32,14 +32,14 @@ pnpm add ai @ai-sdk/vue @comark/vue
 export default defineNuxtConfig({
   modules: [
     '@nuxt/ui',
-    '@comark/nuxt'
+    '@comark/vue'
   ]
 })
 ```
 
 **Vue (Vite):** No module registration needed, import directly from `@comark/vue`.
 
-> `@comark/nuxt` (or `@comark/vue` for Vue projects) provides the `Comark` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive and renders Nuxt UI's prose components you pass to `components`.
+> `@comark/vue` provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive and renders Nuxt UI's prose components you pass to `components`.
 
 ### Dark mode for syntax highlighting
 
@@ -104,7 +104,7 @@ export default defineEventHandler(async (event) => {
 div.flex.flex-col.flex-1.min-h-0
 ├── UNavbar (see the dashboard layout)
 ├── div.overflow-y-auto → UContainer → UChatMessages
-│                                       ├── #part → UChatReasoning, UChatTool, Comark
+│                                       ├── #part → UChatReasoning, UChatTool, Markdown
 │                                       └── #indicator (loading)
 └── UContainer → UChatPrompt
                  └── UChatPromptSubmit
@@ -117,7 +117,7 @@ div.flex.flex-col.flex-1.min-h-0
 import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
-import highlight from '@comark/nuxt/plugins/highlight'
+import highlight from '@comark/vue/plugins/highlight'
 import * as proseComponents from '@nuxt/ui/components/prose'
 
 definePageMeta({ layout: 'dashboard' })
@@ -151,8 +151,8 @@ function onSubmit() {
               :text="part.text"
               :streaming="isPartStreaming(part, streaming)"
             >
-              <Comark
-                :markdown="part.text"
+              <Markdown
+                :value="part.text"
                 :streaming="isPartStreaming(part, streaming)"
                 :plugins="[highlight()]"
                 :components="proseComponents"
@@ -167,9 +167,9 @@ function onSubmit() {
               :error="part.state === 'output-error'"
             />
 
-            <Comark
+            <Markdown
               v-else-if="isTextUIPart(part) && message.role === 'assistant'"
-              :markdown="part.text"
+              :value="part.text"
               :streaming="isPartStreaming(part, streaming)"
               :plugins="[highlight()]"
               :components="proseComponents"
