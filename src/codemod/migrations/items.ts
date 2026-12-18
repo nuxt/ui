@@ -226,7 +226,7 @@ function accessed(ctx: Context, name: string) {
 const MENU_PROPS = ['content', 'arrow', 'modal', 'checkedIcon', 'loadingIcon', 'externalIcon', 'portal']
 
 /** The array a declaration starts with: `[...]`, `ref([...])`, `computed(() => [...])`. */
-function initialArray(init: Node): Node | undefined {
+export function initialArray(init: Node): Node | undefined {
   if (init?.type === 'ArrayExpression') return init
   if (init?.type === 'TSAsExpression' || init?.type === 'TSSatisfiesExpression') return initialArray(init.expression)
   // `mapEditorItems(editor, [...], handlers)`

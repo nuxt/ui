@@ -361,6 +361,36 @@ other.viewportRef`)
     expect(reports.map(report => [report.section, report.line])).toEqual([['combobox', 8], ['select', 8]])
   })
 
+  it('renames Timeline item `date` to `time`, and reports the items it can\'t trace', () => {
+    const { code, reports } = migrate(`<script setup lang="ts">
+import type { TimelineItem } from '@nuxt/ui'
+const steps = [{ title: 'Placed', date: 'Mar 1' }, { title: 'Shipped', date }]
+const typed: TimelineItem[] = [{ title: 'Paid', date: 'Mar 2' }]
+const events = computed(() => data.map(event => ({ title: event.name, date: event.at })))
+</script>
+
+<template>
+  <UTimeline :items="steps" />
+  <UTimeline :items="[{ title: 'Done', date: 'Apr 1' }, ...more]" />
+  <UTimeline :items="events" />
+</template>
+`, 'app/pages/order.vue')
+    expect(code).toBe(`<script setup lang="ts">
+import type { TimelineItem } from '@nuxt/ui'
+const steps = [{ title: 'Placed', time: 'Mar 1' }, { title: 'Shipped', time: date }]
+const typed: TimelineItem[] = [{ title: 'Paid', time: 'Mar 2' }]
+const events = computed(() => data.map(event => ({ title: event.name, date: event.at })))
+</script>
+
+<template>
+  <UTimeline :items="steps" />
+  <UTimeline :items="[{ title: 'Done', time: 'Apr 1' }, ...more]" />
+  <UTimeline :items="events" />
+</template>
+`)
+    expect(reports.map(report => [report.line, report.message.split(':')[0]])).toEqual([[10, 'a UTimeline item'], [11, '`items` on UTimeline']])
+  })
+
   it('renames theme imports of renamed components, and reports merged and removed ones', () => {
     const { code, reports } = migrate(`import modal from '#build/ui/modal'
 import toc from '#build/ui/content/content-toc'
