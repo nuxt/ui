@@ -250,7 +250,8 @@ const schemaFields = computed(() => fieldsFromSchema(props.schema))
 const fields = computed<AutoFormField[]>(() => {
   const derived = schemaFields.value
   if (!derived) {
-    return props.fields || []
+    // A copy, so a field pushed in place reaches the state watcher
+    return [...(props.fields || [])]
   }
 
   const overrides = new Map((props.fields || []).map(field => [field.name, field]))
