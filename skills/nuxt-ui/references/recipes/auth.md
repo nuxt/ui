@@ -2,7 +2,7 @@
 
 ## Login page
 
-Build auth pages with `UCard` + `UForm` + `UFormField`. Put provider buttons and `<USeparator label="or" />` above the form.
+Build auth pages with `UCard` + `UForm` + `UFormField`, or `UAutoForm` to render the fields from the schema: `<UAutoForm :schema="schema" :fields="[{ name: 'password', type: 'password' }]" @submit="onSubmit" />`. Put provider buttons and `<USeparator label="or" />` above the form.
 
 ```vue [pages/login.vue]
 <script setup lang="ts">

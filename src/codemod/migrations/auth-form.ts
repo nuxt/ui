@@ -7,13 +7,13 @@ import { importedName, localNames, namespaceMember } from '../imports'
 const SECTION = 'auth-form'
 
 /**
- * `AuthForm` is removed. Its fields, providers and slots become the app's own `Form`, so each
- * use is reported.
+ * `AuthForm` is now `AutoForm`. Its header, providers and their slots become the app's own markup
+ * around it, so each use is reported.
  */
 function run(ctx: Context) {
   const themeKeys = (object: Node | undefined) => {
     for (const [key, property] of properties(object)) {
-      if (key === 'authForm') report(ctx, SECTION, property.start, '`authForm` is removed with its component, put these classes on the form that replaces it')
+      if (key === 'authForm') report(ctx, SECTION, property.start, '`authForm` is now `autoForm`, with only a `root` and a `control` slot')
     }
   }
 
@@ -23,7 +23,7 @@ function run(ctx: Context) {
         if (attribute.kind === 'bind' && ['ui', 'props'].includes(attribute.name)) themeKeys(attribute.expression)
       }
     } else if (component === 'AuthForm') {
-      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}AuthForm is removed, build the form with ${ctx.prefix}Form, ${ctx.prefix}FormField and its inputs`)
+      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}AuthForm is now ${ctx.prefix}AutoForm, move its title, description, icon, providers and their slots into markup around it`)
     }
   })
 
@@ -31,18 +31,19 @@ function run(ctx: Context) {
 
   for (const messages of localeMessages(ctx)) {
     for (const [key, property] of properties(messages)) {
-      if (key === 'authForm') report(ctx, SECTION, property.start, '`authForm` is removed with its component, the labels of the form that replaces it are the app\'s own')
+      if (key === 'authForm') report(ctx, SECTION, property.start, '`authForm` is now `autoForm`')
     }
   }
 
   // The component from `#components` and its types from `@nuxt/ui`, imported or re-exported, aliases included
   const prefix = ctx.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const exported = new RegExp(`^(?:(?:Lazy)?${prefix}AuthForm|AuthForm(?:Props|Emits|Slots|Field|InputField|InputFieldType|SelectField|CheckboxField|OtpField))$`)
+  const renamed = (name: string) => name.endsWith('InputFieldType') ? `\`${name}\` is removed, use \`InputProps['type']\`` : `\`${name}\` is now \`${name.replace('AuthForm', 'AutoForm')}\``
   const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && /^(?:@nuxt\/ui|#components)$/.test(statement.source?.value)))
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
       const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
-      if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, build the form with ${ctx.prefix}Form`)
+      if (name && exported.test(name)) report(ctx, SECTION, specifier.start, renamed(name))
     }
   }
   // `import type * as UI from '@nuxt/ui'` then `UI.AuthFormField`, or `:is="UI.UAuthForm"` in the template
@@ -51,14 +52,14 @@ function run(ctx: Context) {
     for (const expression of expressions(ctx)) {
       walk(expression, (node: Node) => {
         const name = namespaceMember(node, namespaces)
-        if (name && exported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed with its component, build the form with ${ctx.prefix}Form`)
+        if (name && exported.test(name)) report(ctx, SECTION, node.start, renamed(name))
       })
     }
   }
 
   // Selectors that target the removed parts, in templates, scripts and styles
   for (const match of ctx.code.matchAll(/(?:data-slot\s*[$*^|~]?=\s*|data-\[slot[$*^|~]?=)\\?["']?(auth-form(?:-[\w-]+)?)(?![\w-])/g)) {
-    report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed with its component, target the form that replaces it`)
+    report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed, target \`data-slot="auto-form"\` or \`data-slot="auto-form-control"\``)
   }
 
   // A name of the library, not one of the app's own components
@@ -67,7 +68,7 @@ function run(ctx: Context) {
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
       if (isString(node) && isComponent(node.value)) {
-        report(ctx, SECTION, node.start, `\`${node.value}\` is removed, build the form with ${ctx.prefix}Form`)
+        report(ctx, SECTION, node.start, `\`${node.value}\` is now ${ctx.prefix}AutoForm`)
       }
     })
   }

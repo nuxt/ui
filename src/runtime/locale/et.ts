@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sulge'
     },
+    autoForm: {
+      hidePassword: 'Peida parool',
+      showPassword: 'Näita parooli',
+      submit: 'Jätka'
+    },
     banner: {
       close: 'Sulge'
     },

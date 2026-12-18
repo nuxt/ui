@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import * as z from 'zod'
-import type { FormSubmitEvent } from '@nuxt/ui'
+import type { AutoFormField, FormSubmitEvent } from '@nuxt/ui'
 
 const toast = useToast()
 
@@ -11,7 +11,10 @@ const schema = z.object({
 
 type Schema = z.output<typeof schema>
 
-const state = reactive<Partial<Schema>>({ email: undefined, password: undefined })
+const fields: AutoFormField[] = [
+  { name: 'email', placeholder: 'Enter your email' },
+  { name: 'password', type: 'password', placeholder: 'Enter your password' }
+]
 
 const providers = [{
   label: 'Google',
@@ -43,25 +46,15 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
       <UButton
         v-for="provider in providers"
         :key="provider.label"
-        v-bind="provider"
         color="neutral"
         variant="subtle"
         block
+        v-bind="provider"
       />
     </div>
 
     <USeparator label="or" />
 
-    <UForm :schema="schema" :state="state" class="space-y-5" @submit="onSubmit">
-      <UFormField label="Email" name="email" required>
-        <UInput v-model="state.email" type="email" placeholder="Enter your email" class="w-full" />
-      </UFormField>
-
-      <UFormField label="Password" name="password" required>
-        <UInput v-model="state.password" type="password" placeholder="Enter your password" class="w-full" />
-      </UFormField>
-
-      <UButton type="submit" label="Continue" block />
-    </UForm>
+    <UAutoForm :schema="schema" :fields="fields" @submit="onSubmit" />
   </div>
 </template>

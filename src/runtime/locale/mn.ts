@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Хаах'
     },
+    autoForm: {
+      hidePassword: 'Нууц үгийг нуух',
+      showPassword: 'Нууц үгийг харуулах',
+      submit: 'Үргэлжлүүлэх'
+    },
     banner: {
       close: 'Хаах'
     },

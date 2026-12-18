@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Loka'
     },
+    autoForm: {
+      hidePassword: 'Fela lykilorð',
+      showPassword: 'Sýna lykilorð',
+      submit: 'Áfram'
+    },
     banner: {
       close: 'Loka'
     },

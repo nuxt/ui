@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Бастан'
     },
+    autoForm: {
+      hidePassword: 'Пинҳон кардани парол',
+      showPassword: 'Намоиши парол',
+      submit: 'Идома додан'
+    },
     banner: {
       close: 'Бастан'
     },

@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'داخستن'
     },
+    autoForm: {
+      hidePassword: 'شاردنەوەی تێپەڕەوشە',
+      showPassword: 'پیشاندانی تێپەڕەوشە',
+      submit: 'بەردەوام بە'
+    },
     banner: {
       close: 'داخستن'
     },

@@ -323,9 +323,9 @@ describe('scripts', () => {
   it('knows which one-word components no theme has as a slot', async () => {
     const { readdirSync } = await import('node:fs')
     const { kebabCase } = await import('scule')
-    const { COMPONENT_ONLY } = await import('../../src/codemod/migrations/data-slot-attributes')
+    const { COMPONENT_ONLY, REMOVED_SLOTS } = await import('../../src/codemod/migrations/data-slot-attributes')
     const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose'), await import('../../src/runtime/theme/content')]
-    const slots = new Set(themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))))
+    const slots = new Set([...themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))), ...REMOVED_SLOTS])
     const names = readdirSync('src/runtime/components').filter(file => file.endsWith('.vue')).map(file => kebabCase(file.slice(0, -4))).filter(name => /^[a-z]+$/.test(name))
     expect([...COMPONENT_ONLY]).toEqual(names.filter(name => !slots.has(name)))
   })
@@ -896,6 +896,11 @@ type Other = UI.FormFieldProps
 </script>
 `)
     expect(namespace.reports.filter(report => report.section === 'auth-form').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`AuthFormField`']])
+
+    const selectors = run(`.login [data-slot="input"] { width: 100%; }
+.login [data-slot="card"] { width: 100%; }
+`, 'main.css')
+    expect(selectors.reports.filter(report => report.section === 'data-slot-attributes').map(report => report.line)).toEqual([1])
   })
 
   it('reports the removed PageLogos, its types and keys', () => {
@@ -999,6 +1004,23 @@ const Grid = resolveComponent('XPageGrid')
 </template>
 `)
     expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('`role="list"`')
+    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('the element `as` picked')
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as C from '#components'
+type Grid = UI.PageGridProps
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="C.UPageColumns" />
+</template>
+`)
+    expect(namespace.reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [4, '`PageGridProps`'],
+      [9, '`UPageColumns`']
+    ])
   })
 
   it('reports the removed ContentSearch components, their composable and theme keys', () => {
@@ -1052,6 +1074,21 @@ useSearch()
       [2, '`useContentSearch`'],
       [3, '`XContentSearch`'],
       [8, '`data-slot="content-search-modal"`']
+    ])
+
+    const exact = run(`<script setup lang="ts">
+import { ContentSearchExample, UContentSearchPanel } from '#components'
+import type * as UI from '@nuxt/ui'
+export type { ContentSearchLink as SearchLink } from '@nuxt/ui'
+type Link = UI.ContentSearchLink
+type Button = UI.ButtonProps
+// useContentSearch()
+function useContentSearch() {}
+</script>
+`)
+    expect(exact.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [4, '`ContentSearchLink`'],
+      [5, '`ContentSearchLink`']
     ])
   })
 })

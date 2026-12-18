@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'إغلاق'
     },
+    autoForm: {
+      hidePassword: 'إخفاء كلمة المرور',
+      showPassword: 'إظهار كلمة المرور',
+      submit: 'متابعة'
+    },
     banner: {
       close: 'إغلاق'
     },

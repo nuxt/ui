@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'بستن'
     },
+    autoForm: {
+      hidePassword: 'پنهان کردن رمز عبور',
+      showPassword: 'نمایش رمز عبور',
+      submit: 'ادامه'
+    },
     banner: {
       close: 'بستن'
     },

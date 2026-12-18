@@ -213,19 +213,6 @@ name: 'form-example-nested-list'
 ---
 ::
 
-## Examples
-
-### Login form
-
-Put the provider buttons and a [Separator](/docs/components/separator) above the form, and a password toggle in the Input `#trailing` slot:
-
-::component-example
----
-collapse: true
-name: 'form-example-login'
----
-::
-
 ## API
 
 ### Props

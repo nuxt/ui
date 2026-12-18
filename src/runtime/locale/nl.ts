@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sluiten'
     },
+    autoForm: {
+      hidePassword: 'Wachtwoord verbergen',
+      showPassword: 'Wachtwoord tonen',
+      submit: 'Doorgaan'
+    },
     banner: {
       close: 'Sluiten'
     },

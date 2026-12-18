@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Bezárás'
     },
+    autoForm: {
+      hidePassword: 'Jelszó elrejtése',
+      showPassword: 'Jelszó megjelenítése',
+      submit: 'Folytatás'
+    },
     banner: {
       close: 'Bezárás'
     },
