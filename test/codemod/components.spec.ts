@@ -1191,9 +1191,10 @@ useContentSearch()
 const { t } = useLocale()
 const label = t('contentSearchButton.label')
 const placeholder = t(\`contentSearch.placeholder\`)
+const other = t(\`contentSearch.\${key}\`)
 </script>
 `)
-    expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5, 6])
+    expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5, 6, 7])
     expect(run(`export function useContentSearch() {}
 export const search = () => useContentSearch()
 `, 'a.ts').reports.filter(report => report.section === 'content-search')).toEqual([])
