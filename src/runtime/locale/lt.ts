@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Uždaryti'
     },
+    navbar: {
+      close: 'Uždaryti šoninę juostą',
+      open: 'Atidaryti šoninę juostą'
+    },
     pagination: {
       first: 'Pirmas puslapis',
       label: 'puslapiavimas',

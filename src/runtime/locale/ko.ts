@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: '닫기'
     },
+    navbar: {
+      close: '사이드바 닫기',
+      open: '사이드바 열기'
+    },
     pagination: {
       first: '첫 페이지',
       label: '페이지 매김',

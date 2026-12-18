@@ -101,8 +101,8 @@ export default defineEventHandler(async (event) => {
 ## Component tree
 
 ```
-div.flex.flex-col.flex-1.min-w-0
-├── AppNavbar (see the dashboard layout)
+div.flex.flex-col.flex-1.min-h-0
+├── UNavbar (see the dashboard layout)
 ├── div.overflow-y-auto → UContainer → UChatMessages
 │                                       ├── #part → UChatReasoning, UChatTool, Comark
 │                                       └── #indicator (loading)
@@ -121,6 +121,7 @@ import highlight from '@comark/nuxt/plugins/highlight'
 
 definePageMeta({ layout: 'dashboard' })
 
+const { isSidebarOpen } = useDashboard()
 const input = ref('')
 
 const { messages, status, error, sendMessage, stop, regenerate } = useChat({
@@ -137,8 +138,8 @@ function onSubmit() {
 </script>
 
 <template>
-  <div class="relative flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Chat" />
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Chat" />
 
     <div class="flex-1 overflow-y-auto">
       <UContainer>
@@ -250,7 +251,9 @@ Combine with dashboard layout for a ChatGPT-like interface:
       </template>
     </USidebar>
 
-    <slot />
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
   </div>
 </template>
 ```

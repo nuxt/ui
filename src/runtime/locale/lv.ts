@@ -140,6 +140,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Aizvērt'
     },
+    navbar: {
+      close: 'Aizvērt sānjoslu',
+      open: 'Atvērt sānjoslu'
+    },
     pagination: {
       first: 'Pirmā lapa',
       label: 'lapošana',
