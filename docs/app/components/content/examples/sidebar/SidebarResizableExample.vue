@@ -2,9 +2,10 @@
 import type { NavigationMenuItem } from '@nuxt/ui'
 import { StorageSerializers } from '@vueuse/core'
 
-const open = useLocalStorage('sidebar-open', true)
+// Read after hydration so the server and client render the same width
+const open = useLocalStorage('sidebar-resizable-open', true, { initOnMounted: true })
 // No default to guess from, so read the saved width back as a number
-const width = useLocalStorage<number | undefined>('sidebar-width', undefined, { serializer: StorageSerializers.number })
+const width = useLocalStorage<number | undefined>('sidebar-resizable-width', undefined, { serializer: StorageSerializers.number, initOnMounted: true })
 
 const items: NavigationMenuItem[] = [{
   label: 'Home',

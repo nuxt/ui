@@ -210,13 +210,16 @@ const resizeRange = computed(() => {
 })
 const isResizing = ref(false)
 let resized = false
+// Only the pointer that started the drag resizes
+let dragPointer: number | undefined
 
 function onRailPointerDown(event: PointerEvent) {
   const range = resizeRange.value
-  if (!range || event.button !== 0) {
+  if (!range || event.button !== 0 || dragPointer !== undefined) {
     return
   }
 
+  dragPointer = event.pointerId
   const rail = event.currentTarget as HTMLElement
   const startX = event.clientX
   // An offcanvas sidebar that slid away starts from nothing, its container keeps its width off screen
@@ -229,6 +232,9 @@ function onRailPointerDown(event: PointerEvent) {
   rail.setPointerCapture?.(event.pointerId)
 
   function onMove(event: PointerEvent) {
+    if (event.pointerId !== dragPointer) {
+      return
+    }
     const delta = (event.clientX - startX) * sign
     if (!resized && Math.abs(delta) < 3) {
       return
@@ -245,7 +251,11 @@ function onRailPointerDown(event: PointerEvent) {
     width.value = Math.min(range!.max, Math.max(range!.min, Math.round(next * 4) / 4))
   }
 
-  function onUp() {
+  function onUp(event: PointerEvent) {
+    if (event.pointerId !== dragPointer) {
+      return
+    }
+    dragPointer = undefined
     isResizing.value = false
     rail.removeEventListener('pointermove', onMove)
     rail.removeEventListener('pointerup', onUp)

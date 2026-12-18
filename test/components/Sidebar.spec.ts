@@ -97,9 +97,9 @@ describe('Sidebar', () => {
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
     async function drag(to: number) {
-      await rail.trigger('pointerdown', { clientX: 256, button: 0 })
-      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to }))
-      rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to }))
+      await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to, pointerId: 1 }))
+      rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
       await rail.trigger('click')
       await flushPromises()
     }
@@ -132,10 +132,19 @@ describe('Sidebar', () => {
     const rail = wrapper.find('[data-slot="rail"]')
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
+    // A second pointer on the rail doesn't start its own drag
+    await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
+    await rail.trigger('pointerdown', { clientX: 0, button: 0, pointerId: 2 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: 1000, pointerId: 2 }))
+    rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: 1000, pointerId: 2 }))
+    rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: 256, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBeUndefined()
+
     for (const to of [1000, 0]) {
-      await rail.trigger('pointerdown', { clientX: 256, button: 0 })
-      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to }))
-      rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to }))
+      await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to, pointerId: 1 }))
+      rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
       await flushPromises()
       expect(wrapper.props('width')).toBe(to > 0 ? 24 : 0)
     }
