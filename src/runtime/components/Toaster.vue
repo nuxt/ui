@@ -89,7 +89,7 @@ watchEffect(() => {
   defaults.position = props.position
 })
 // The label names the key that reaches the toasts, and none when it's off
-const label = computed(() => props.label ?? (props.shortcut === null ? t('toaster.region') : t('toaster.viewport', { hotkey: props.shortcut ?? 'F6' })))
+const regionLabel = computed(() => props.label ?? (props.shortcut === null ? t('toaster.region') : t('toaster.viewport', { hotkey: props.shortcut ?? 'F6' })))
 
 const overrides = useComponentOverrides((ui: Toaster['AppConfig']['ui']) => ui.toaster)
 
@@ -116,7 +116,7 @@ const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
     :expanded="props.expand"
     :pending-announcement="t('button.pending')"
     :shortcut="props.shortcut"
-    :aria-label="label"
+    :aria-label="regionLabel"
     v-bind="$attrs"
     :class="styles.region({ class: [props.ui?.region, props.class] })"
   >
