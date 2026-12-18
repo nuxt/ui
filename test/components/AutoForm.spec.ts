@@ -132,6 +132,10 @@ describe('AutoForm', () => {
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ data: { agree: false } }))
   })
 
+  it('keeps a null boolean default', () => {
+    expect(fieldsFromSchema(z.object({ agree: z.boolean().nullable().default(null) }))?.[0]?.defaultValue).toBeNull()
+  })
+
   it('fills the state from default values', async () => {
     const wrapper = await mountSuspended(AutoForm, { props: { schema } })
 

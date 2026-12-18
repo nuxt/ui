@@ -150,7 +150,7 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
   switch (type) {
     case 'boolean':
       // An untouched checkbox reads as unchecked, so its value starts as `false`
-      return { ...field, type: 'checkbox', defaultValue: field.defaultValue ?? false } as AutoFormCheckboxField
+      return { ...field, type: 'checkbox', defaultValue: field.defaultValue === undefined ? false : field.defaultValue } as AutoFormCheckboxField
     case 'number':
     case 'integer':
       // A `number` takes decimals, only an `integer` snaps to the step

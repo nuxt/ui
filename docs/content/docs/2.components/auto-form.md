@@ -41,7 +41,7 @@ Use the `fields` prop as an array of objects with a `name` and a `type`. The `ty
 | `otp` | [PinInput](/docs/components/pin-input#props) |
 | Any other, `text` by default | [Input](/docs/components/input#props), `password` adds a visibility toggle |
 
-Each field also takes the [FormField](/docs/components/form-field#props) props, such as `label`, `description`, `hint`, `help` or `required`, and a `defaultValue` for the state.
+Each field also takes the [FormField](/docs/components/form-field#props) props except `as`, `orientation`, `class` and `ui`, such as `label`, `description`, `hint`, `help` or `required`, and a `defaultValue` for the state.
 
 ::component-code
 ---
