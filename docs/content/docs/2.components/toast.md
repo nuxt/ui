@@ -259,7 +259,7 @@ name: 'toast-dismissible-example'
 
 ### Keyboard shortcut
 
-F6 moves focus to the newest toast and back. Use the `shortcut` prop of `UToaster` to use another key, or `null` to turn it off.
+F6 moves focus to the newest toast and back. Use the `shortcut` prop of `UToaster` to use another key, or `null` to turn it off. The region label names the key, and none when it is off.
 
 ::tip
 `UToaster` passes its other attributes to each region. Set `container` to render the toasts into another element, like a shadow root or an iframe, and `debug` to log every change of the queue to the console in development.
@@ -373,7 +373,7 @@ When calling `toast.add` with an `id` that is still showing, the toast is update
 
 ### With callback
 
-Pass an `'onUpdate:open'` field to execute a callback when the toast is closed (either by expiration or user dismissal).
+Pass an `onDismiss` field to execute a callback when the toast is closing, with `details.reason` saying why: `timeout`, `close-press`, `swipe`, `escape-key`, `action` or `imperative`. Call `details.cancel()` to keep the toast open, then `toast.update()` to change it. A toast that has closed can't be updated.
 
 ::component-example
 ---
