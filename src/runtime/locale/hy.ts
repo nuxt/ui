@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Համընկնումներ չեն գտնվել',
       results: 'Արդյունքներ'
     },
-    contentToc: {
-      title: 'Այս էջում'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Որոնում…',
       noMatch: 'Համընկնումներ չեն գտնվել'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Փակել կողային վահանակը',
       open: 'Բացել կողային վահանակը'
+    },
+    pageToc: {
+      title: 'Այս էջում'
     },
     pagination: {
       first: 'Առաջին էջ',

@@ -60,12 +60,25 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
+          theme: {
+            light: 'material-theme-lighter',
+            default: 'material-theme',
+            dark: 'material-theme-palenight'
+          },
           langs: ['bash', 'ts', 'typescript', 'diff', 'vue', 'json', 'yml', 'css', 'mdc', 'blade', 'edge']
         }
       }
     },
     experimental: {
       sqliteConnector: 'native'
+    }
+  },
+
+  // `@nuxt/content` v3 renders through `@nuxtjs/mdc`, which resolves `::callout` to
+  // `ProseCallout` only through this map. Remove once the docs move to `@nuxt/content` v4.
+  mdc: {
+    components: {
+      map: Object.fromEntries(['accordion', 'accordion-item', 'badge', 'callout', 'card', 'card-group', 'caution', 'code-collapse', 'code-group', 'code-icon', 'code-preview', 'code-tree', 'collapsible', 'field', 'field-group', 'icon', 'kbd', 'note', 'prompt', 'steps', 'tabs', 'tabs-item', 'tip', 'warning'].map(tag => [tag, `Prose${tag.replace(/(?:^|-)(\w)/g, (_, char: string) => char.toUpperCase())}`]))
     }
   },
 
@@ -170,6 +183,13 @@ export default defineNuxtConfig({
     '/docs/components/content-search-button': { redirect: { to: '/docs/components/command-palette#as-a-content-search', statusCode: 301 }, prerender: false },
     '/raw/docs/components/content-search.md': { redirect: { to: '/raw/docs/components/command-palette.md', statusCode: 301 }, prerender: false },
     '/raw/docs/components/content-search-button.md': { redirect: { to: '/raw/docs/components/command-palette.md', statusCode: 301 }, prerender: false },
+    // Content components renamed in v5
+    '/docs/components/content-navigation': { redirect: { to: '/docs/components/navigation-accordion', statusCode: 301 }, prerender: false },
+    '/docs/components/content-surround': { redirect: { to: '/docs/components/page-surround', statusCode: 301 }, prerender: false },
+    '/docs/components/content-toc': { redirect: { to: '/docs/components/page-toc', statusCode: 301 }, prerender: false },
+    '/raw/docs/components/content-navigation.md': { redirect: { to: '/raw/docs/components/navigation-accordion.md', statusCode: 301 }, prerender: false },
+    '/raw/docs/components/content-surround.md': { redirect: { to: '/raw/docs/components/page-surround.md', statusCode: 301 }, prerender: false },
+    '/raw/docs/components/content-toc.md': { redirect: { to: '/raw/docs/components/page-toc.md', statusCode: 301 }, prerender: false },
     // v4 redirects - removed pro pages
     '/pro': { redirect: { to: '/docs/getting-started', statusCode: 301 }, prerender: false },
     '/pro/pricing': { redirect: { to: '/docs/getting-started', statusCode: 301 }, prerender: false },
@@ -240,9 +260,9 @@ export default defineNuxtConfig({
     '/pro/components/dashboard-section': { redirect: { to: '/components/page-card', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-sidebar-links': { redirect: { to: '/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/pro/components/dashboard-slideover': { redirect: { to: '/components/slideover', statusCode: 301 }, prerender: false },
-    '/pro/components/navigation-accordion': { redirect: { to: '/components/content-navigation', statusCode: 301 }, prerender: false },
-    '/pro/components/navigation-links': { redirect: { to: '/components/content-navigation', statusCode: 301 }, prerender: false },
-    '/pro/components/navigation-tree': { redirect: { to: '/components/content-navigation', statusCode: 301 }, prerender: false },
+    '/pro/components/navigation-accordion': { redirect: { to: '/components/navigation-accordion', statusCode: 301 }, prerender: false },
+    '/pro/components/navigation-links': { redirect: { to: '/components/navigation-accordion', statusCode: 301 }, prerender: false },
+    '/pro/components/navigation-tree': { redirect: { to: '/components/navigation-accordion', statusCode: 301 }, prerender: false },
     '/pro/components/page-error': { redirect: { to: '/components/error', statusCode: 301 }, prerender: false },
     '/pro/components/footer-links': { redirect: { to: '/components/navigation-menu', statusCode: 301 }, prerender: false },
     '/pro/components/header-links': { redirect: { to: '/components/navigation-menu', statusCode: 301 }, prerender: false },

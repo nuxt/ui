@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Non hai datos coincidentes',
       results: 'Resultados'
     },
-    contentToc: {
-      title: 'Nesta páxina'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Buscar…',
       noMatch: 'Non hai datos coincidentes'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Pechar barra lateral',
       open: 'Abrir barra lateral'
+    },
+    pageToc: {
+      title: 'Nesta páxina'
     },
     pagination: {
       first: 'Primeira páxina',

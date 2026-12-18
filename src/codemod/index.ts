@@ -24,11 +24,13 @@ import carouselBuiltOnRekaUi from './migrations/carousel-built-on-reka-ui'
 import useScrollShadowComposable from './migrations/usescrollshadow-composable'
 import dashboardComponents from './migrations/dashboard-components'
 import contentSearch from './migrations/content-search'
+import renamedComponents from './migrations/renamed-components'
 import pageGridsAndLists from './migrations/page-grids-and-lists'
 import pageLinksAndAnchors from './migrations/page-links-and-anchors'
 import authForm from './migrations/auth-form'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
+import proseRegistration from './migrations/prose-registration'
 import accentColor from './migrations/accent-color'
 import motionVDependency from './migrations/motion-v-dependency'
 import containerWidth from './migrations/container-width'
@@ -36,7 +38,8 @@ import eslintOption from './migrations/eslint-option'
 import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
 import headingFont from './migrations/heading-font'
 import inertiaOption from './migrations/inertia-option'
-import mdcOption from './migrations/mdc-option'
+import mdcAndProseOptions from './migrations/mdc-and-prose-options'
+import contentOption from './migrations/content-option'
 import semanticTokens from './migrations/semantic-tokens'
 import startAndEndSides from './migrations/start-and-end-sides'
 import stylesheetPaths from './migrations/stylesheet-paths'
@@ -80,8 +83,10 @@ export const migrations: Migration[] = [
   themePrefixOption,
   inertiaOption,
   experimentalComponentDetectionOption,
-  mdcOption,
+  mdcAndProseOptions,
+  contentOption,
   eslintOption,
+  renamedComponents,
   accentColor,
   semanticTokens,
   headingFont,
@@ -110,7 +115,8 @@ export const migrations: Migration[] = [
   pageLinksAndAnchors,
   authForm,
   proseAttributes,
-  proseCalloutsAndCodeBlocks
+  proseCalloutsAndCodeBlocks,
+  proseRegistration
 ]
 
 export const GUIDE_URL = 'https://ui.nuxt.com/docs/getting-started/migration'

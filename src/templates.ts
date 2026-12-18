@@ -13,7 +13,6 @@ import { detectUsedComponents, resolveExtraScanDirs } from './utils/components'
 import * as theme from './runtime/theme'
 import { colors } from './runtime/theme/color'
 import * as themeProse from './runtime/theme/prose'
-import * as themeContent from './runtime/theme/content'
 
 // The classes components pass to `usePrefix`, which only adds the prefix at
 // runtime, so Tailwind never sees them prefixed
@@ -22,8 +21,6 @@ export const prefixedClasses = ['absolute', 'dark:block', 'dark:hidden', 'dark:i
 export function getTemplates(options: ModuleOptions, uiConfig: Record<string, any>, nuxt: Nuxt | undefined, resolve: Resolver['resolve'], vue?: { detectedComponents?: Set<string>, dev?: boolean }) {
   const templates: NuxtTemplate[] = []
 
-  let hasProse = false
-  let hasContent = false
   let previousDetectedComponents: Set<string> | undefined
 
   // The package's themes. Tailwind scans them from `@source '../theme'` in
@@ -44,26 +41,14 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     }
   }
 
-  if (options.prose !== false && (options.prose || options.content || (!!nuxt && (hasNuxtModule('@nuxtjs/mdc') || hasNuxtModule('@nuxt/content'))))) {
-    hasProse = true
+  writeThemeTemplate(themeProse, 'prose')
 
-    const path = 'prose'
-
-    writeThemeTemplate(themeProse, path)
-
-    templates.push({
-      filename: `ui/${path}/index.ts`,
-      write: true,
-      dependsOn: [],
-      getContents: () => Object.keys(themeProse).map(component => `export { default as ${component} } from './${kebabCase(component)}'`).join('\n')
-    })
-  }
-
-  if (options.content || (!!nuxt && hasNuxtModule('@nuxt/content'))) {
-    hasContent = true
-
-    writeThemeTemplate(themeContent, 'content')
-  }
+  templates.push({
+    filename: 'ui/prose/index.ts',
+    write: true,
+    dependsOn: [],
+    getContents: () => Object.keys(themeProse).map(component => `export { default as ${component} } from './${kebabCase(component)}'`).join('\n')
+  })
 
   writeThemeTemplate(theme)
 
@@ -96,7 +81,7 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     packageDirs ??= resolveExtraScanDirs(nuxt!.options.rootDir, options.scanPackages)
 
     // Markdown content lives next to each layer's app dir, in `content/`
-    const contentDirs = hasProse ? getLayerDirectories(nuxt!).map(layer => `${layer.root}content`).filter(dir => existsSync(dir)) : []
+    const contentDirs = getLayerDirectories(nuxt!).map(layer => `${layer.root}content`).filter(dir => existsSync(dir))
 
     // Components, pages and layouts registered from outside the layers, by
     // another `components.dirs` entry, a module or a package, render components
@@ -119,7 +104,7 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
       options.prefix!,
       resolve('./runtime/components'),
       Array.isArray(options.componentDetection) ? options.componentDetection : undefined,
-      { prose: hasProse, files, packages: packageDirs, components }
+      { prose: hasNuxtModule('@nuxt/content', nuxt), files, packages: packageDirs, components }
     )
 
     if (detectedComponents && detectedComponents.size > 0) {
@@ -177,6 +162,8 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     const detectedComponents = await getDetectedComponents(app)
 
     const themes: Record<string, any>[] = []
+    // Detection brings every prose component as soon as one is used
+    const hasProse = !detectedComponents?.size || [...detectedComponents].some(component => component.startsWith('Prose'))
 
     if (detectedComponents?.size) {
       if (hasProse) {
@@ -186,14 +173,12 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
       for (const component of detectedComponents) {
         const camelComponent = camelCase(component)
 
-        if (hasContent && (themeContent as any)[camelComponent]) {
-          themes.push((themeContent as any)[camelComponent])
-        } else if ((theme as any)[camelComponent]) {
+        if ((theme as any)[camelComponent]) {
           themes.push((theme as any)[camelComponent])
         }
       }
     } else {
-      themes.push(...Object.values(theme), ...(hasContent ? Object.values(themeContent) : []), ...(hasProse ? Object.values(themeProse) : []))
+      themes.push(...Object.values(theme), ...Object.values(themeProse))
     }
 
     // Scanning the theme files can't narrow them to the detected components: a
@@ -212,9 +197,6 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     } else {
       if (!hasProse) {
         sources.push(`@source not "${themeDir}/prose";`)
-      }
-      if (!hasContent) {
-        sources.push(`@source not "${themeDir}/content";`)
       }
     }
 
@@ -241,7 +223,7 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
         return 'export const themes = null as Set<string> | null\nexport default null as Set<string> | null\n'
       }
 
-      const themes = [...Object.keys(theme), ...(hasContent ? Object.keys(themeContent) : [])]
+      const themes = Object.keys(theme)
       const detectedComponents = await getDetectedComponents(app)
       // Nothing detected keeps every theme
       const names = detectedComponents?.size
@@ -313,8 +295,7 @@ export default detected as Set<string> | null
     dependsOn: [],
     getContents: () => [
       ...Object.keys(theme).map(component => `export { default as ${component} } from './${kebabCase(component)}'`),
-      ...(hasContent ? Object.keys(themeContent).map(component => `export { default as ${component} } from './content/${kebabCase(component)}'`) : []),
-      ...(hasProse ? [`export * as prose from './prose'`] : [])
+      `export * as prose from './prose'`
     ].join('\n')
   })
 

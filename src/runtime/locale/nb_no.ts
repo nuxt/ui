@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Ingen samsvarende data',
       results: 'Resultater'
     },
-    contentToc: {
-      title: 'På denne siden'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Søk…',
       noMatch: 'Ingen samsvarende data'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Lukk sidepanel',
       open: 'Åpne sidepanel'
+    },
+    pageToc: {
+      title: 'På denne siden'
     },
     pagination: {
       first: 'Første side',

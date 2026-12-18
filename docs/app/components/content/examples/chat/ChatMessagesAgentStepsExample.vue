@@ -2,6 +2,7 @@
 import type { UIDataTypes, UIMessage } from 'ai'
 import { isReasoningUIPart, isTextUIPart } from 'ai'
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 type ChatMessage = UIMessage<unknown, UIDataTypes, {
   runCommand: {
@@ -102,6 +103,7 @@ function getSources(message: ChatMessage) {
       <Markdown
         v-else-if="isTextUIPart(part) && message.role === 'assistant'"
         :value="part.text"
+        :components="proseComponents"
         class="*:first:mt-0 *:last:mb-0"
       />
     </template>

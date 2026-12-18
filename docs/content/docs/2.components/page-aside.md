@@ -49,7 +49,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UContentNavigation :navigation="navigation" />
+        <UNavigationAccordion :navigation="navigation" />
       </UPageAside>
     </template>
 
@@ -59,7 +59,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 ```
 
 ::note
-In this example, we use the `ContentNavigation` component to display the navigation injected in `app.vue`.
+In this example, we use the `NavigationAccordion` component to display the navigation injected in `app.vue`.
 ::
 
 ## API

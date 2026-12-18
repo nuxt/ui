@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: '一致するデータがありません',
       results: '検索結果'
     },
-    contentToc: {
-      title: 'このページ内'
-    },
     dropdownMenu: {
       filterPlaceholder: '検索…',
       noMatch: '一致するデータがありません'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'サイドバーを閉じる',
       open: 'サイドバーを開く'
+    },
+    pageToc: {
+      title: 'このページ内'
     },
     pagination: {
       first: '最初のページ',

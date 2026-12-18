@@ -225,8 +225,32 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
 
     const withProse = await detectUsedComponents([dir], 'U', componentDir, undefined, { prose: true })
     expect(withProse).toContain('Tabs')
-    expect([...withProse!].some(component => component.startsWith('Prose'))).toBe(false)
+    expect(withProse).toContain('ProseCallout')
     expect(await detectUsedComponents([dir], 'U', componentDir)).not.toContain('Tabs')
+  })
+
+  it('ignores names that only look like prose', async () => {
+    const detected = await detectUsedComponents([fixtureUsing('<UButton class="prose-sm prose" /><style>.ProseMirror p { margin: 0 }</style><div class="prose-code:text-sm" /><div class="prose-code" /><div class="prose\n  prose-a:underline" />')], 'U', componentDir)
+
+    expect(detected).toContain('Button')
+    expect(detected).not.toContain('ProseCallout')
+  })
+
+  it.each([
+    ['the prose barrel', '<Markdown :components="proseComponents" /><script setup>import * as proseComponents from \'@nuxt/ui/components/prose\'</script>'],
+    ['a prose component', '<ProseCallout>Heads up</ProseCallout>'],
+    ['a lazy prose component', '<UButton /><LazyProseCallout>Heads up</LazyProseCallout>'],
+    ['an aliased import', '<Callout /><script setup>import { ProseCallout as Callout } from \'#components\'</script>'],
+    ['a dynamic import of the prose barrel', '<UButton /><script setup>const proseComponents = await import(`@nuxt/ui/components/prose`)</script>'],
+    ['a Pug block expansion', '<template lang="pug">\nu-card: prose-callout Heads up\n</template>'],
+    ['a Pug inline tag', '<template lang="pug">\np Press #[prose-callout K]\n</template>'],
+    ['a kebab-case string', '<UButton /><component :is="callout" /><script setup>const callout = resolveComponent(\'prose-callout\')</script>']
+  ])('turns prose on from %s', async (_, code) => {
+    const detected = await detectUsedComponents([fixtureUsing(code)], 'U', componentDir)
+
+    expect(detected).toContain('ProseCallout')
+    expect(detected).toContain('Tabs')
+    expect(detected).toContain('Kbd')
   })
 
   it('detects the MDC syntax of Markdown content', async () => {
@@ -303,7 +327,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
       '<script setup lang="ts">',
       'import button from \'#build/ui/button\'',
       'import inputMenu from \'#ui/theme/input-menu\'',
-      'import contentToc from \'@nuxt/ui/runtime/theme/content/content-toc\'',
+      'import pageToc from \'@nuxt/ui/runtime/theme/page-toc\'',
       'import pageCTA from \'#build/ui/page-cta\'',
       '</script>'
     ].join('\n'))
@@ -311,7 +335,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     const detected = await detectUsedComponents([dir], 'U', componentDir)
     expect(detected).toContain('Button')
     expect(detected).toContain('InputMenu')
-    expect(detected).toContain('ContentToc')
+    expect(detected).toContain('PageToc')
     expect(detected).toContain('PageCTA')
   })
 

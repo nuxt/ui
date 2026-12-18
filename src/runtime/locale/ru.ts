@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Совпадений не найдено',
       results: 'Результаты'
     },
-    contentToc: {
-      title: 'На этой странице'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Поиск…',
       noMatch: 'Совпадений не найдено'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Закрыть боковую панель',
       open: 'Открыть боковую панель'
+    },
+    pageToc: {
+      title: 'На этой странице'
     },
     pagination: {
       first: 'Первая страница',

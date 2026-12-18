@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Eşleşen veri yok',
       results: 'Sonuçlar'
     },
-    contentToc: {
-      title: 'Bu sayfada'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Ara…',
       noMatch: 'Eşleşen veri yok'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Kenar çubuğunu kapat',
       open: 'Kenar çubuğunu aç'
+    },
+    pageToc: {
+      title: 'Bu sayfada'
     },
     pagination: {
       first: 'İlk sayfa',

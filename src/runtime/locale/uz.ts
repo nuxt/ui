@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Mos keluvchi natija topilmadi',
       results: 'Natijalar'
     },
-    contentToc: {
-      title: 'Ushbu sahifada'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Qidirish…',
       noMatch: 'Mos keluvchi natija topilmadi'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Yon panelni yopish',
       open: 'Yon panelni ochish'
+    },
+    pageToc: {
+      title: 'Ushbu sahifada'
     },
     pagination: {
       first: 'Birinchi sahifa',
