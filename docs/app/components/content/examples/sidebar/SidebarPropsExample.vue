@@ -24,7 +24,7 @@ const items: NavigationMenuItem[] = [{
   <div
     class="flex flex-1"
     :class="[
-      variant === 'inset' && 'bg-neutral-50 dark:bg-neutral-950',
+      variant === 'inset' && 'bg-soft',
       side === 'end' && 'flex-row-reverse'
     ]"
   >
@@ -49,26 +49,16 @@ const items: NavigationMenuItem[] = [{
       />
     </USidebar>
 
-    <div class="flex-1 flex flex-col overflow-hidden lg:peer-data-[variant=floating]:my-4 peer-data-[variant=inset]:m-4 lg:peer-data-[variant=inset]:not-peer-data-[collapsible=offcanvas]:ms-0 peer-data-[variant=inset]:rounded-xl peer-data-[variant=inset]:shadow-sm peer-data-[variant=inset]:ring peer-data-[variant=inset]:ring-default bg-default">
-      <div
-        class="h-(--ui-header-height) shrink-0 flex items-center px-4"
-        :class="[
-          variant !== 'floating' && 'border-b border-default',
-          side === 'end' && 'justify-end'
-        ]"
-      >
-        <UButton
-          :icon="side === 'start' ? 'i-lucide-panel-left' : 'i-lucide-panel-right'"
-          color="neutral"
-          variant="ghost"
-          aria-label="Toggle sidebar"
-          @click="open = !open"
-        />
-      </div>
+    <USidebarInset>
+      <UNavbar
+        v-model:open="open"
+        :toggle-side="side"
+        :class="variant === 'floating' && 'border-b-0'"
+      />
 
       <div class="flex-1 p-4">
         <Placeholder class="size-full" />
       </div>
-    </div>
+    </USidebarInset>
   </div>
 </template>

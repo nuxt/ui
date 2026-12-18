@@ -728,6 +728,44 @@ variants.tv({ extend: base })
     expect(sections(bound.reports)).toEqual(['fields', 'rotating-chevrons', 'accent-color', 'accent-color'])
   })
 
+  it('renames DashboardNavbar to Navbar and reports what it no longer does', () => {
+    const { code, reports } = run(`<template>
+  <UDashboardNavbar title="Inbox" :toggle="false" :ui="{ title: 'text-lg' }">
+    <template #leading="{ ui }">
+      <UButton :class="ui.toggle()" />
+    </template>
+  </UDashboardNavbar>
+  <u-dashboard-navbar title="Home" />
+  <LazyUDashboardNavbar>
+    <template #end="{ toggleSidebar }">
+      <UButton @click="toggleSidebar" />
+    </template>
+  </LazyUDashboardNavbar>
+  <div class="[&_[data-slot=dashboard-navbar-title]]:text-lg" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UNavbar title="Inbox" :toggle="false" :ui="{ title: 'text-lg' }">
+    <template #leading="{ ui }">
+      <UButton :class="ui.toggle()" />
+    </template>
+  </UNavbar>
+  <u-navbar title="Home" />
+  <LazyUNavbar>
+    <template #end="{ toggleSidebar }">
+      <UButton @click="toggleSidebar" />
+    </template>
+  </LazyUNavbar>
+  <div class="[&_[data-slot=navbar-title]]:text-lg" />
+</template>
+`)
+    expect(reports.map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
+      [7, 'UNavbar shows'],
+      [8, 'UNavbar shows'],
+      [9, 'The slots']
+    ])
+  })
+
   it('reports the removed Dashboard components, their theme keys and hooks', () => {
     const { code, reports } = run(`<script setup lang="ts">
 const nuxtApp = useNuxtApp()
@@ -755,6 +793,7 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
 </style>
 `)
     expect(code).toContain('<UDashboardGroup>')
+    expect(code).toContain(`<UTheme :ui="{ navbar: { root: 'h-12' } }"`)
     expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [3, 'The'],
       [4, '`UDashboardSearch`'],
@@ -764,7 +803,6 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
       [13, 'UDashboardGroup'],
       [14, 'UDashboardSidebar'],
       [15, 'UDashboardPanel'],
-      [18, '`dashboardNavbar`'],
       [18, '`dashboardSidebar`'],
       [19, '`data-slot="dashboard-panel"`'],
       [23, '`data-slot="dashboard-sidebar"`']

@@ -139,6 +139,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   kbd?: Partial<ComponentTypes.KbdProps>
   listbox?: Partial<ComponentTypes.ListboxProps>
   main?: Partial<ComponentTypes.MainProps>
+  navbar?: Partial<ComponentTypes.NavbarProps>
   marquee?: Partial<ComponentTypes.MarqueeProps>
   modal?: Partial<ComponentTypes.ModalProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
@@ -202,6 +203,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   selectMenu?: Partial<ComponentTypes.SelectMenuProps>
   separator?: Partial<ComponentTypes.SeparatorProps>
   sidebar?: Partial<ComponentTypes.SidebarProps>
+  sidebarInset?: Partial<ComponentTypes.SidebarInsetProps>
   skeleton?: Partial<ComponentTypes.SkeletonProps>
   slideover?: Partial<ComponentTypes.SlideoverProps>
   slider?: Partial<ComponentTypes.SliderProps>

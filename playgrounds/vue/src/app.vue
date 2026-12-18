@@ -36,7 +36,7 @@ provide('components', components)
         <PlaygroundSidebar :items="items" :components="components" />
 
         <RouterView v-if="route.path.startsWith('/components/sidebar')" />
-        <div v-else class="relative flex flex-col flex-1 min-w-0">
+        <USidebarInset v-else>
           <div
             class="flex flex-col flex-1 overflow-y-auto p-(--ui-gutter)"
             :class="[
@@ -48,7 +48,7 @@ provide('components', components)
               <RouterView />
             </div>
           </div>
-        </div>
+        </USidebarInset>
 
         <PlaygroundSearch :groups="groups" />
       </div>
