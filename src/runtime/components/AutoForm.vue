@@ -120,14 +120,20 @@ function humanize(name: string) {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
+function safeBound(value?: number) {
+  return value !== undefined && Math.abs(value) < Number.MAX_SAFE_INTEGER ? value : undefined
+}
+
 function fieldFromJsonSchema(name: string, property: JsonSchema, required: boolean): AutoFormField | undefined {
   // `.nullable()` gives `anyOf: [{ type: 'string' }, { type: 'null' }]`, a union of literals `anyOf: [{ const: 'a' }, { const: 'b' }]`
-  const options = property.anyOf?.filter(item => item.type !== 'null')
+  // and a nullable union of literals nests it: `anyOf: [{ anyOf: [...] }, { type: 'null' }]`
+  const anyOf = property.anyOf?.flatMap(item => item.anyOf ?? [item])
+  const options = anyOf?.filter(item => item.type !== 'null')
   const node = options?.length === 1 ? options[0]! : property
   // `.nullable()` on a primitive gives `type: ['number', 'null']`
   const types = (Array.isArray(node.type) ? node.type : [node.type]).filter(type => type !== 'null')
   const type = types.length === 1 ? types[0] : undefined
-  const nullable = options?.length !== property.anyOf?.length || types.length !== [node.type].flat().length
+  const nullable = options?.length !== anyOf?.length || types.length !== [node.type].flat().length
   const values = options && options.length > 1 && options.every(item => 'const' in item) ? options.map(item => item.const) : node.enum
   const field: AutoFormFieldBase = {
     name,
@@ -147,13 +153,15 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
     case 'number':
     case 'integer':
       // A `number` takes decimals, only an `integer` snaps to the step
-      return { ...field, type: 'number', min: node.minimum, max: node.maximum, stepSnapping: type === 'integer' } as AutoFormNumberField
+      // `.int()` bounds the value to safe integers, which would make an empty field step to `-9007199254740991`
+      return { ...field, type: 'number', min: safeBound(node.minimum), max: safeBound(node.maximum), stepSnapping: type === 'integer' } as AutoFormNumberField
     case 'string':
       return {
         ...field,
         type: (node.format && inputTypes[node.format]) || 'text',
         minlength: node.minLength,
         maxlength: node.maxLength,
+        ...(node.format === 'email' ? { autocomplete: 'email' } : {}),
         // A cleared input goes back to what the schema accepts instead of `''`
         ...(nullable ? { modelModifiers: { nullable: true } } : !required ? { modelModifiers: { optional: true } } : {})
       } as AutoFormInputField
@@ -277,7 +285,8 @@ function formFieldProps(field: AutoFormField) {
 }
 
 function controlProps(field: AutoFormField): Record<string, any> {
-  const keys = [...formFieldKeys, 'defaultValue', ...(hasInlineLabel(field) ? [] : ['label', 'description'])]
+  // Checkbox and Switch show the required mark next to their own label
+  const keys = [...formFieldKeys.filter(key => key !== 'required' || !hasInlineLabel(field)), 'defaultValue', ...(hasInlineLabel(field) ? [] : ['label', 'description'])]
   // Only Input takes the field `type`
   if (['textarea', 'number', 'checkbox', 'switch', 'select', 'radio', 'otp'].includes(field.type as string)) {
     keys.push('type')
@@ -404,7 +413,7 @@ defineExpose({
         :label="t('autoForm.submit')"
         block
         :loading="props.loading"
-        :loading-auto="props.loadingAuto"
+        :loading-auto="props.loadingAuto ?? true"
         v-bind="props.submit"
       />
     </slot>

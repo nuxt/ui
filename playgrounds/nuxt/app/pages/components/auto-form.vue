@@ -11,7 +11,7 @@ const loginSchema = z.object({
 
 const loginFields: AutoFormField[] = [
   { name: 'email', placeholder: 'Enter your email' },
-  { name: 'password', type: 'password', placeholder: 'Enter your password' }
+  { name: 'password', type: 'password', placeholder: 'Enter your password', autocomplete: 'current-password' }
 ]
 
 // 2. Settings: everything derived from the schema

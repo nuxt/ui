@@ -32,7 +32,7 @@ function run(ctx: Context) {
       }
     } else if (COMPONENTS.includes(component)) {
       const advice = component === 'PageList'
-        ? `the element \`as\` picked, a \`div\` by default, with \`role="list"\` and \`${CLASSES[component]}\`, plus the separator classes from the migration guide when \`divide\` is set`
+        ? `the element \`as\` picked, a \`div\` by default, with \`role="list"\`, \`role="listitem"\` on each child and \`${CLASSES[component]}\`, plus the separator classes from the migration guide when \`divide\` is set`
         : `the element \`as\` picked, a \`div\` by default, with \`${CLASSES[component]}\``
       report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, use ${advice}`)
     }
