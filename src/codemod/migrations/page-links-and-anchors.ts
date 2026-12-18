@@ -1,5 +1,5 @@
 import type { Context, Node } from '../ast'
-import { configObjects, expressions, isString, properties, report, walk } from '../ast'
+import { componentName, configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, walkComponents } from '../components'
 import { importedName, localNames, namespaceMember } from '../imports'
@@ -8,7 +8,7 @@ const SECTION = 'page-links-and-anchors'
 
 const COMPONENTS = ['PageLinks', 'PageAnchors']
 const THEME_KEYS = ['pageLinks', 'pageAnchors']
-const TYPE_ADVICE = 'type the links with `LinkProps & { label: string, icon?: string }`'
+const TYPE_ADVICE = 'type the links with `LinkProps & { label: string, icon?: IconProps[\'name\'] }`'
 
 /**
  * `PageLinks` and `PageAnchors` are removed. The list that replaces them is the app's own
@@ -34,7 +34,8 @@ function run(ctx: Context) {
   for (const object of configObjects(ctx)) themeKeys(object)
 
   // The components from `#components` and their types from `@nuxt/ui`, imported or re-exported, aliases included
-  const exported = new RegExp(`^(?:(?:Lazy)?${ctx.prefix}(?:${COMPONENTS.join('|')})|(?:${COMPONENTS.join('|')})(?:Props|Slots)|PageLink|PageAnchor)$`)
+  const prefix = ctx.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const exported = new RegExp(`^(?:(?:Lazy)?${prefix}(?:${COMPONENTS.join('|')})|(?:${COMPONENTS.join('|')})(?:Props|Slots)|PageLink|PageAnchor)$`)
   const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && /^(?:@nuxt\/ui|#components)$/.test(statement.source?.value)))
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
@@ -59,10 +60,11 @@ function run(ctx: Context) {
   }
 
   // A name of the library, not one of the app's own components
-  const component = new RegExp(`^(?:Lazy)?${ctx.prefix}(?:${COMPONENTS.join('|')})$|@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
+  const file = new RegExp(`@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
+  const isComponent = (value: string) => COMPONENTS.includes(componentName(value, ctx.prefix) ?? '') || file.test(value)
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
-      if (isString(node) && component.test(node.value)) {
+      if (isString(node) && isComponent(node.value)) {
         report(ctx, SECTION, node.start, `\`${node.value}\` is removed, render a list of ${ctx.prefix}Link or a vertical ${ctx.prefix}NavigationMenu`)
       }
     })
