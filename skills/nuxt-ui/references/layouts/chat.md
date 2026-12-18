@@ -244,7 +244,7 @@ const { isSidebarOpen } = useDashboard()
 </script>
 
 <template>
-  <div class="flex h-svh overflow-hidden">
+  <div class="fixed inset-0 flex overflow-hidden">
     <USidebar v-model:open="isSidebarOpen" variant="inset" collapsible="offcanvas">
       <template #header>
         <UButton icon="i-lucide-plus" label="New chat" block />

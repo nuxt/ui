@@ -213,7 +213,7 @@ const links = [[{
 </script>
 
 <template>
-  <div class="flex h-svh overflow-hidden">
+  <div class="fixed inset-0 flex overflow-hidden">
     <USidebar
       v-model:open="isSidebarOpen"
       collapsible="icon"
@@ -695,7 +695,7 @@ const groups = [{
 </script>
 
 <template>
-  <div class="flex h-svh overflow-hidden">
+  <div class="fixed inset-0 flex overflow-hidden">
     <USidebar
       v-model:open="isSidebarOpen"
       collapsible="icon"

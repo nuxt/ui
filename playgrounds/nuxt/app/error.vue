@@ -12,7 +12,7 @@ provide('components', components)
 
 <template>
   <UApp>
-    <div class="flex h-svh overflow-hidden">
+    <div class="fixed inset-0 flex overflow-hidden">
       <PlaygroundSidebar :items="items" :components="components" />
 
       <div class="relative flex flex-col flex-1 min-w-0">

@@ -21,7 +21,7 @@ provide('components', components)
 
 <template>
   <UApp :toaster="appConfig.toaster" :dir="appConfig.dir">
-    <div class="flex h-svh overflow-hidden">
+    <div class="fixed inset-0 flex overflow-hidden">
       <PlaygroundSidebar :items="items" :components="components" />
 
       <NuxtPage v-if="route.path.startsWith('/components/sidebar')" />

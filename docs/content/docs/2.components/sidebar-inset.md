@@ -50,7 +50,7 @@ Use the `breakpoint` prop to match the `breakpoint` of the Sidebar. Below it, th
 
 ```vue
 <template>
-  <div class="flex h-svh">
+  <div class="fixed inset-0 flex">
     <USidebar variant="inset" breakpoint="md" />
 
     <USidebarInset breakpoint="md" />
@@ -70,7 +70,7 @@ const open = useState('sidebar-open', () => true)
 </script>
 
 <template>
-  <div class="flex h-svh overflow-hidden">
+  <div class="fixed inset-0 flex overflow-hidden">
     <USidebar v-model:open="open" collapsible="icon" />
 
     <USidebarInset>

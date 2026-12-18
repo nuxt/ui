@@ -32,7 +32,7 @@ provide('components', components)
 <template>
   <Suspense>
     <UApp :toaster="appConfig.toaster" :dir="appConfig.dir">
-      <div class="flex h-svh overflow-hidden">
+      <div class="fixed inset-0 flex overflow-hidden">
         <PlaygroundSidebar :items="items" :components="components" />
 
         <RouterView v-if="route.path.startsWith('/components/sidebar')" />
