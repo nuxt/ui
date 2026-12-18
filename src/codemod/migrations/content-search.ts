@@ -2,7 +2,7 @@ import type { Context, Node } from '../ast'
 import { componentName, configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, localeMessages, walkComponents } from '../components'
-import { importedName, importsFrom } from '../imports'
+import { importedName, localNames, namespaceMember } from '../imports'
 
 const SECTION = 'content-search'
 
@@ -38,19 +38,28 @@ function run(ctx: Context) {
     }
   }
 
-  // The components from `#components`, their types from `@nuxt/ui` and the composable, aliases included
+  // The components from `#components`, their types from `@nuxt/ui` and the composable, imported or re-exported, aliases included
   const prefix = ctx.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const imported = new RegExp(`^(?:(?:Lazy)?${prefix})?ContentSearch|^useContentSearch$`)
-  for (const statement of importsFrom(ctx, /^(?:@nuxt\/ui(?:\/composables(?:\/useContentSearch(?:\.js)?)?|\/runtime\/composables\/useContentSearch(?:\.js)?)?|#components|#imports)$/)) {
+  const source = /^(?:@nuxt\/ui(?:\/composables(?:\/useContentSearch(?:\.js)?)?|\/runtime\/composables\/useContentSearch(?:\.js)?)?|#components|#imports)$/
+  const imported = new RegExp(`^(?:(?:(?:Lazy)?${prefix})?ContentSearch(?:Button)?|ContentSearch(?:Button)?(?:Link|File|Result|Options|Status|Fn|Item|Props|Emits|Slots)|useContentSearch)$`)
+  const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && source.test(statement.source?.value)))
+  for (const statement of statements) {
     for (const specifier of statement.specifiers) {
-      const name = importedName(specifier)
+      const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
       if (name && imported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
     }
   }
 
-  // The composable, auto-imported
-  for (const match of ctx.code.matchAll(/\buseContentSearch\s*\(/g)) {
-    report(ctx, SECTION, match.index, '`useContentSearch` is removed, share the open state of the search with a ref of the app')
+  // The composable, auto-imported, and `UI.ContentSearchLink` or `:is="UI.UContentSearch"` through a namespace
+  const { namespaces } = localNames(ctx, source, [])
+  for (const expression of expressions(ctx)) {
+    walk(expression, (node: Node) => {
+      if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && node.callee.name === 'useContentSearch') {
+        report(ctx, SECTION, node.start, '`useContentSearch` is removed, share the open state of the search with a ref of the app')
+      }
+      const name = namespaces.size ? namespaceMember(node, namespaces) : undefined
+      if (name && imported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
+    })
   }
 
   // Selectors that target the removed parts, in templates, scripts and styles
