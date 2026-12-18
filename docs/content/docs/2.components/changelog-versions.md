@@ -199,7 +199,7 @@ The `to` prop is overridden here since `@nuxt/content` uses the `path` property.
 
 ### With sticky indicator
 
-You can use the `ui` prop and the different slots to make the indicators sticky:
+Use the `ui` prop and the different slots to make the indicators sticky:
 
 ::component-example
 ---

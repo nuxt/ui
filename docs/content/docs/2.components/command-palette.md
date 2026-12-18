@@ -130,7 +130,7 @@ Each group contains an `items` array of objects that define the commands. Each i
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemLeadingIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLeadingChip?: ClassNameValue, itemLabel?: ClassNameValue, itemLabelPrefix?: ClassNameValue, itemLabelBase?: ClassNameValue, itemLabelSuffix?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingKbds?: ClassNameValue, itemTrailingHighlightedIcon?: ClassNameValue, itemTrailingIcon?: ClassNameValue }`{lang="ts-type"}
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
 ---
@@ -594,7 +594,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.loadi
 Use the `close` prop to display a [Button](/docs/components/button) to dismiss the CommandPalette.
 
 ::tip
-An `update:open` event will be emitted when the close button is clicked.
+An `update:open` event is emitted when the close button is clicked.
 ::
 
 ::component-code
@@ -967,7 +967,7 @@ Start typing to see items with higher level appear.
 
 ### With custom fuse search
 
-You can use the `fuse` prop to override the options of [useFuse](https://vueuse.org/integrations/useFuse) which defaults to:
+Use the `fuse` prop to override the options of [useFuse](https://vueuse.org/integrations/useFuse) which defaults to:
 
 ```ts
 {
@@ -1104,7 +1104,7 @@ props:
 
 Use the `slot` property to customize a specific item or group.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-leading`{lang="ts-type"}

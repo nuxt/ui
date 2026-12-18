@@ -1,6 +1,6 @@
 ---
 title: ProseIcon
-description: 'Display icons from popular icon libraries to enhance your content.'
+description: 'Display an icon in your content.'
 category: components
 navigation.title: Icon
 links:

@@ -258,7 +258,7 @@ slots:
 Use the `dismissible` prop to control whether the Modal is dismissible when clicking outside of it or pressing escape. Defaults to `true`.
 
 ::note
-A `close:prevent` event will be emitted when the user tries to close it.
+A `close:prevent` event is emitted when the user tries to close it.
 ::
 
 ::tip
@@ -417,7 +417,7 @@ This lets you move the trigger outside of the Modal or remove it entirely.
 You can use the [`useOverlay`](/docs/composables/use-overlay) composable to open a Modal programmatically.
 
 ::warning
-Make sure to wrap your app with the [`App`](/docs/components/app) component which uses the [`OverlayProvider`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/OverlayProvider.vue) component.
+Wrap your app with the [`App`](/docs/components/app) component which uses the [`OverlayProvider`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/OverlayProvider.vue) component.
 ::
 
 First, create a modal component that will be opened programmatically:
