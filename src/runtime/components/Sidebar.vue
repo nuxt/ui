@@ -236,7 +236,7 @@ function onRailPointerDown(event: PointerEvent) {
       return
     }
     open.value = true
-    width.value = Math.round(Math.min(range!.max, Math.max(range!.min, next)) * 4) / 4
+    width.value = Math.min(range!.max, Math.max(range!.min, Math.round(next * 4) / 4))
   }
 
   function onUp() {
@@ -365,6 +365,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
     v-bind="$attrs"
     :data-variant="props.variant"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :style="width ? { '--sidebar-width': `${width}rem` } : undefined"
   >
     <ReuseInnerTemplate />
   </Primitive>
