@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Đóng'
     },
+    navbar: {
+      close: 'Đóng thanh bên',
+      open: 'Mở thanh bên'
+    },
     pagination: {
       first: 'Trang đầu tiên',
       label: 'phân trang',

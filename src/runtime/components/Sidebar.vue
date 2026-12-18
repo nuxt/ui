@@ -298,6 +298,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
     data-slot="sidebar"
     v-bind="$attrs"
     :data-variant="props.variant"
+    :data-side="props.side"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
   >
     <ReuseInnerTemplate />

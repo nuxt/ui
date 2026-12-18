@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Sulje'
     },
+    navbar: {
+      close: 'Sulje sivupalkki',
+      open: 'Avaa sivupalkki'
+    },
     pagination: {
       first: 'Ensimmäinen sivu',
       label: 'sivutus',

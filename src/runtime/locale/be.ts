@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Закрыць'
     },
+    navbar: {
+      close: 'Закрыць бакавую панэль',
+      open: 'Адкрыць бакавую панэль'
+    },
     pagination: {
       first: 'Першая старонка',
       label: 'пагінацыя',
