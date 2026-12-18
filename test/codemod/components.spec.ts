@@ -1125,9 +1125,10 @@ const label = t('contentSearchButton.label')
 const placeholder = t(\`contentSearch.placeholder\`)
 const other = t(\`contentSearch.\${key}\`)
 const cacheKey = \`contentSearch.\${userId}\`
+const member = locale.t(\`contentSearchButton.\${key}\`)
 </script>
 `)
-    expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5, 6, 7])
+    expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5, 6, 7, 9])
     expect(run(`export function useContentSearch() {}
 export const search = () => useContentSearch()
 `, 'a.ts').reports.filter(report => report.section === 'content-search')).toEqual([])
