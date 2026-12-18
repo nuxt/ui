@@ -1,10 +1,11 @@
 import { genSafeVariableName } from 'knitwork'
 import { resolvePathSync } from 'mlly'
-import { join } from 'pathe'
+import { join, resolve } from 'pathe'
 import { globSync } from 'tinyglobby'
 import type { UnpluginOptions } from 'unplugin'
 import { runtimeDir, runtimeUrl } from '../unplugin'
 import type { NuxtUIOptions } from '../unplugin'
+import { getOptimizeDepsInclude } from '../utils/optimize-deps'
 
 /**
  * This plugin installs the Vue plugins that stand in for what Nuxt provides
@@ -57,15 +58,14 @@ ${proseImports.map(c => `    app.component('${c.name}', ${c.name})`).join('\n')}
     },
     // Argument Vite specific configuration
     vite: {
-      config() {
+      config(config) {
         return {
           // Opt-out Nuxt UI from Vite's pre-bundling,
           // as we need Vite's pipeline to resolve imports like `#imports`
           optimizeDeps: {
             exclude: ['@nuxt/ui'],
-            // Pre-bundle every `@ui-sdk/core` entry, so the app and `@ui-sdk/vue` share one copy of the core.
-            // A second copy hides components from the agent bridge. Copied from UI SDK's Nuxt module.
-            include: ['@ui-sdk/core', '@ui-sdk/core/*']
+            // Pre-bundle every UI SDK entry, so the app and `@ui-sdk/vue` share one copy of the core
+            include: getOptimizeDepsInclude(runtimeDir, resolve(config.root || process.cwd()))
           }
         }
       }

@@ -49,11 +49,6 @@ export default defineNuxtConfig({
         '@tanstack/charts/scales/ordinal',
         '@tanstack/charts/scales/point',
         '@tanstack/charts/vue',
-        // Only imported by auto-imported composables, which Vite's dependency scan doesn't reach
-        '@ui-sdk/vue/agent',
-        '@ui-sdk/vue/async-options',
-        '@ui-sdk/vue/history',
-        '@ui-sdk/vue/shortcuts',
         '@vueuse/core',
         '@vueuse/shared',
         'ai',

@@ -13,6 +13,7 @@ import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { getClientBundleIcons } from './utils/icons'
 import { generateI18nPlugin, getLocaleKeys } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
+import { getOptimizeDepsInclude } from './utils/optimize-deps'
 import { findTailwindPrefix } from './utils/tailwind'
 import OptionalDepsPlugin from './plugins/optional-deps'
 import UISDKLayerPlugin from './plugins/ui-sdk-layer'
@@ -258,10 +259,9 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt.options.build.transpile.push('reka-ui')
     }
 
-    // Pre-bundle every `@ui-sdk/core` entry, so the app and `@ui-sdk/vue` share one copy of the core.
-    // A second copy hides components from the agent bridge. Copied from UI SDK's Nuxt module.
+    // Pre-bundle every UI SDK entry, so the app and `@ui-sdk/vue` share one copy of the core
     nuxt.options.vite.optimizeDeps ||= {}
-    nuxt.options.vite.optimizeDeps.include = [...(nuxt.options.vite.optimizeDeps.include || []), '@ui-sdk/core', '@ui-sdk/core/*']
+    nuxt.options.vite.optimizeDeps.include = [...(nuxt.options.vite.optimizeDeps.include || []), ...getOptimizeDepsInclude(resolve('./runtime'), nuxt.options.rootDir)]
 
     // Isolate root node from portaled components
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
