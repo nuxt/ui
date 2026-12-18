@@ -266,6 +266,10 @@ const canClose = computed(() => (props.close && props.collapsible !== 'none') ||
 
 function closeSidebar() {
   open.value = false
+  // A peek shows the sidebar while `open` is already false
+  clearTimeout(peekTimer)
+  peekTimer = undefined
+  peeking.value = false
 }
 
 const hasHeader = computed(() => !!slots.header || props.title || !!slots.title || props.description || !!slots.description || !!slots.actions || canClose.value || !!slots.close)

@@ -91,7 +91,7 @@ describe('Sidebar', () => {
     const over = (target: Element) => target.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
 
     const wrapper = await mountSuspended(Sidebar, {
-      props: { peek: true, id: 'sidebar', open: false, collapsible: 'icon', breakpoint: 'sm' },
+      props: { peek: true, id: 'sidebar', open: false, collapsible: 'icon', breakpoint: 'sm', close: true },
       attachTo: document.body
     })
     const container = () => wrapper.find('[data-slot="container"]')
@@ -134,6 +134,12 @@ describe('Sidebar', () => {
     // Touch doesn't peek
     toggle.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }))
     await wait(200)
+    expect(container().attributes('data-peek')).toBeUndefined()
+
+    // The close button ends a peek
+    over(toggle)
+    await wait(200)
+    await wrapper.find('[data-slot="close"]').trigger('click')
     expect(container().attributes('data-peek')).toBeUndefined()
 
     // Opening ends a peek
