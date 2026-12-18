@@ -4,7 +4,7 @@ export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem]',
     gap: 'relative w-(--sidebar-width) bg-transparent',
-    container: 'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width)',
+    container: 'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 data-peek:top-(--ui-header-height) data-peek:bottom-2 data-peek:h-auto data-peek:border-y data-peek:bg-default data-peek:shadow-lg',
     inner: 'flex size-full flex-col overflow-hidden divide-y divide-default',
     header: 'flex items-center gap-1.5 overflow-hidden px-4 min-h-(--ui-header-height)',
     wrapper: 'min-w-0 flex-1',
@@ -47,11 +47,11 @@ export default (options: Required<ModuleOptions>) => ({
     },
     side: {
       left: {
-        container: 'start-0 border-e border-default',
+        container: 'start-0 border-e border-default data-peek:rounded-e-lg',
         rail: 'end-0 translate-x-1/2 rtl:-translate-x-1/2'
       },
       right: {
-        container: 'end-0 border-s border-default',
+        container: 'end-0 border-s border-default data-peek:rounded-s-lg',
         rail: '-start-px -translate-x-1/2 rtl:translate-x-1/2'
       }
     },

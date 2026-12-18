@@ -27,6 +27,7 @@ describe('Sidebar', () => {
     ['with mode drawer', { props: { mode: 'drawer' as const, menu: { portal: false } } }],
     ...collapsibles.filter((c: string) => c !== 'none').map((collapsible: string) => [`with collapsed ${collapsible}`, { props: { open: false, collapsible } }]),
     ['with rail', { props: { rail: true, collapsible: 'icon' as const } }],
+    ['with peek', { props: { peek: true, id: 'sidebar', open: false, collapsible: 'icon' as const } }],
     ['with class', { props: { class: 'bg-elevated/50' } }],
     ['with ui', { props: { ui: { body: 'py-0' } } }],
     // Slots
@@ -79,6 +80,64 @@ describe('Sidebar', () => {
 
     expect(wrapper.props('open')).toBe(false)
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
+  it('peeks while a button that controls it is hovered or focused', async () => {
+    const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+    const toggle = document.createElement('button')
+    toggle.setAttribute('aria-controls', 'sidebar')
+    const outside = document.createElement('div')
+    document.body.append(toggle, outside)
+    const over = (target: Element) => target.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
+
+    const wrapper = await mountSuspended(Sidebar, {
+      props: { peek: true, id: 'sidebar', open: false, collapsible: 'icon', breakpoint: 'sm' },
+      attachTo: document.body
+    })
+    const container = () => wrapper.find('[data-slot="container"]')
+
+    // Hovering the collapsed sidebar doesn't start a peek
+    over(container().element)
+    await wait(200)
+    expect(container().attributes('data-peek')).toBeUndefined()
+
+    over(toggle)
+    await wait(200)
+    expect(container().attributes('data-peek')).toBe('true')
+    expect(container().attributes('data-state')).toBe('expanded')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+
+    // Moving into the sidebar keeps it, leaving it closes it
+    over(container().element)
+    await wait(300)
+    expect(container().attributes('data-peek')).toBe('true')
+    over(outside)
+    await wait(300)
+    expect(container().attributes('data-peek')).toBeUndefined()
+    expect(container().attributes('data-state')).toBe('collapsed')
+
+    // Focus peeks at once, Escape closes it
+    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBe('true')
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBeUndefined()
+
+    // Touch doesn't peek
+    toggle.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }))
+    await wait(200)
+    expect(container().attributes('data-peek')).toBeUndefined()
+
+    // Opening ends a peek
+    over(toggle)
+    await wait(200)
+    await wrapper.setProps({ open: true })
+    expect(container().attributes('data-peek')).toBeUndefined()
+
+    wrapper.unmount()
+    toggle.remove()
+    outside.remove()
   })
 
   it('passes accessibility tests', async () => {

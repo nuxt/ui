@@ -73,6 +73,12 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    */
   transition?: boolean
   /**
+   * Show the collapsed sidebar over the page while a button that controls it is hovered or focused.
+   * The button points to the sidebar `id` with `aria-controls`.
+   * @defaultValue false
+   */
+  peek?: boolean
+  /**
    * The breakpoint below which the sidebar renders as a menu.
    * @defaultValue 'lg'
    */
@@ -104,10 +110,10 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onMounted, ref, toRef, watch } from 'vue'
+import { computed, onMounted, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
-import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
+import { createReusableTemplate, useEventListener, useMediaQuery } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -196,6 +202,57 @@ const appConfig = useAppConfig() as Sidebar['AppConfig']
 
 const state = computed<SidebarState>(() => open.value ? 'expanded' : 'collapsed')
 
+// Peek: a collapsed sidebar shows over the page, without moving it, while a button that controls it is hovered or focused
+const attrs = useAttrs()
+const container = useTemplateRef<HTMLElement>('container')
+const peeking = ref(false)
+let peekTimer: ReturnType<typeof setTimeout> | undefined
+
+function setPeeking(value: boolean, delay: number) {
+  clearTimeout(peekTimer)
+  peekTimer = setTimeout(() => {
+    peekTimer = undefined
+    peeking.value = value
+  }, delay)
+}
+
+function onPeekTarget(event: Event, delay: { show: number, hide: number }) {
+  if (!props.peek || !attrs.id || isMobile.value || open.value) {
+    return
+  }
+  const target = event.target as Element | null
+  // The sidebar itself only keeps a peek open, hovering the collapsed sidebar doesn't start one
+  const controls = !!target?.closest?.(`[aria-controls="${CSS.escape(String(attrs.id))}"]`)
+  const inside = !!container.value?.contains(target)
+  if (peeking.value && (controls || inside)) {
+    clearTimeout(peekTimer)
+    peekTimer = undefined
+  } else if (!peeking.value && controls) {
+    if (!peekTimer) setPeeking(true, delay.show)
+  } else if (peeking.value || peekTimer) {
+    setPeeking(false, peeking.value ? delay.hide : 0)
+  }
+}
+
+if (import.meta.client) {
+  useEventListener(document, 'pointerover', (event: PointerEvent) => event.pointerType !== 'touch' && onPeekTarget(event, { show: 150, hide: 250 }), { passive: true })
+  useEventListener(document, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }))
+  useEventListener(document, 'keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && peeking.value) {
+      setPeeking(false, 0)
+    }
+  })
+}
+
+watch([open, isMobile], () => {
+  clearTimeout(peekTimer)
+  peekTimer = undefined
+  peeking.value = false
+})
+
+// What the content renders: expanded while peeking
+const contentState = computed<SidebarState>(() => peeking.value ? 'expanded' : state.value)
+
 // Close button only works when collapsible is not 'none'
 const canClose = computed(() => (props.close && props.collapsible !== 'none') || isMobile.value)
 
@@ -239,25 +296,25 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
 <template>
   <DefineContentTemplate>
     <div v-if="hasHeader" data-slot="header" :class="ui.header({ class: props.ui?.header })">
-      <slot name="header" :state="state" :open="open" :close="closeSidebar">
+      <slot name="header" :state="contentState" :open="open" :close="closeSidebar">
         <div v-if="props.title || !!slots.title || props.description || !!slots.description" data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
           <p v-if="props.title || !!slots.title" data-slot="title" :class="ui.title({ class: props.ui?.title })">
-            <slot name="title" :state="state">
+            <slot name="title" :state="contentState">
               {{ props.title }}
             </slot>
           </p>
 
           <p v-if="props.description || !!slots.description" data-slot="description" :class="ui.description({ class: props.ui?.description })">
-            <slot name="description" :state="state">
+            <slot name="description" :state="contentState">
               {{ props.description }}
             </slot>
           </p>
         </div>
 
         <div v-if="!!slots.actions || canClose" data-slot="actions" :class="ui.actions({ class: props.ui?.actions })">
-          <slot name="actions" :state="state" />
+          <slot name="actions" :state="contentState" />
 
-          <slot name="close" :state="state" :ui="ui">
+          <slot name="close" :state="contentState" :ui="ui">
             <UButton
               v-if="canClose"
               :icon="props.closeIcon || appConfig.ui.icons.close"
@@ -275,11 +332,11 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
     </div>
 
     <div data-slot="body" :class="ui.body({ class: props.ui?.body })">
-      <slot :state="state" :open="open" :close="closeSidebar" />
+      <slot :state="contentState" :open="open" :close="closeSidebar" />
     </div>
 
     <div v-if="!!slots.footer" data-slot="footer" :class="ui.footer({ class: props.ui?.footer })">
-      <slot name="footer" :state="state" :open="open" :close="closeSidebar" />
+      <slot name="footer" :state="contentState" :open="open" :close="closeSidebar" />
     </div>
   </DefineContentTemplate>
 
@@ -307,7 +364,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       :as="props.as"
       data-slot="root"
       v-bind="$attrs"
-      :data-state="state"
+      :data-state="contentState"
       :data-collapsible="state === 'collapsed' ? props.collapsible : undefined"
       :data-variant="props.variant"
       :data-side="props.side"
@@ -322,8 +379,10 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
 
       <!-- Fixed container: the actual visible sidebar -->
       <div
+        ref="container"
         data-slot="container"
-        :data-state="state"
+        :data-state="contentState"
+        :data-peek="peeking || undefined"
         :class="ui.container({ class: props.ui?.container })"
       >
         <ReuseInnerTemplate />
