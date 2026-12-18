@@ -1336,9 +1336,13 @@ function useContentSearch() {}
 useContentSearch()
 const { t } = useLocale()
 const label = t('contentSearchButton.label')
+const placeholder = t(\`contentSearch.placeholder\`)
 </script>
 `)
-    expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5])
+    expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5, 6])
+    expect(run(`export function useContentSearch() {}
+export const search = () => useContentSearch()
+`, 'a.ts').reports.filter(report => report.section === 'content-search')).toEqual([])
 
     const exact = run(`<script setup lang="ts">
 import { ContentSearchExample, UContentSearchPanel } from '#components'
