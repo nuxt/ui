@@ -100,7 +100,7 @@ class: '!px-0 !pt-0'
 
 ### Toggle Side
 
-Use the `toggle-side` prop to change the side of the toggle button. Defaults to `start`.
+Use the `toggle-side` prop to change the side of the toggle button. Defaults to `start`. The icon points to that side and follows the writing direction, so set it to `end` with a Sidebar on the `end` side.
 
 ::component-code
 ---

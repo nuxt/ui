@@ -71,9 +71,18 @@ const open = defineModel<boolean | undefined>('open', { default: undefined })
 
 const props = useComponentProps('navbar', _props, theme)
 
-const { t } = useLocale()
+const { dir, t } = useLocale()
 const appConfig = useThemeConfig() as Navbar['AppConfig']
 const overrides = useComponentOverrides((ui: Navbar['AppConfig']['ui']) => ui.navbar)
+
+// The panel icon points to the side the toggle sits on, which is the side of the sidebar it opens
+const toggleIcon = computed(() => {
+  const right = (props.toggleSide === 'end') !== (dir.value === 'rtl')
+  if (open.value) {
+    return right ? appConfig.ui.icons.panelRightClose : appConfig.ui.icons.panelClose
+  }
+  return right ? appConfig.ui.icons.panelRightOpen : appConfig.ui.icons.panelOpen
+})
 
 const [DefineToggleTemplate, ReuseToggleTemplate] = createReusableTemplate()
 
@@ -93,7 +102,7 @@ const ui = computed(() => tv(theme, overrides.value)())
     <slot name="toggle" :open="open" :toggle="toggleOpen" :ui="ui">
       <UButton
         v-if="props.toggle && open !== undefined"
-        :icon="open ? appConfig.ui.icons.panelClose : appConfig.ui.icons.panelOpen"
+        :icon="toggleIcon"
         color="neutral"
         variant="ghost"
         :aria-label="open ? t('navbar.close') : t('navbar.open')"

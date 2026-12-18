@@ -149,12 +149,13 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
 
   switch (type) {
     case 'boolean':
-      return { ...field, type: 'checkbox' } as AutoFormCheckboxField
+      // An untouched checkbox reads as unchecked, so its value starts as `false`
+      return { ...field, type: 'checkbox', defaultValue: field.defaultValue ?? false } as AutoFormCheckboxField
     case 'number':
     case 'integer':
       // A `number` takes decimals, only an `integer` snaps to the step
       // `.int()` bounds the value to safe integers, which would make an empty field step to `-9007199254740991`
-      return { ...field, type: 'number', min: safeBound(node.minimum), max: safeBound(node.maximum), stepSnapping: type === 'integer' } as AutoFormNumberField
+      return { ...field, type: 'number', min: safeBound(node.minimum), max: safeBound(node.maximum), stepSnapping: type === 'integer', ...(nullable ? { modelModifiers: { nullable: true } } : {}) } as AutoFormNumberField
     case 'string':
       return {
         ...field,
@@ -168,6 +169,9 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
     // Objects and arrays need their own inputs: an entry in `fields` and its `#<name>-field` slot
     case 'object':
     case 'array':
+      return
+    // A type JSON Schema can't describe, like a `Date`, gets no input that could validate
+    case undefined:
       return
     default:
       return field as AutoFormInputField
