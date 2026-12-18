@@ -121,6 +121,27 @@ describe('Sidebar', () => {
     expect(wrapper.props('open')).toBe(true)
   })
 
+  it('keeps the default limits for undefined ones and applies a zero width', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'collapsible': 'icon' as const,
+        'resizable': { min: 0, max: undefined },
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const rail = wrapper.find('[data-slot="rail"]')
+    vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+
+    for (const to of [1000, 0]) {
+      await rail.trigger('pointerdown', { clientX: 256, button: 0 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to }))
+      rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to }))
+      await flushPromises()
+      expect(wrapper.props('width')).toBe(to > 0 ? 24 : 0)
+    }
+    expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--sidebar-width: 0rem')
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {

@@ -201,7 +201,13 @@ const { t, dir } = useLocale()
 
 // Width in rem, `undefined` keeps the `--sidebar-width` of the theme
 const width = defineModel<number | undefined>('width', { default: undefined })
-const resizeRange = computed(() => props.resizable ? { min: 12, max: 24, ...(typeof props.resizable === 'object' ? props.resizable : {}) } : undefined)
+const resizeRange = computed(() => {
+  if (!props.resizable) {
+    return
+  }
+  const { min, max } = typeof props.resizable === 'object' ? props.resizable : {}
+  return { min: min ?? 12, max: max ?? 24 }
+})
 const isResizing = ref(false)
 let resized = false
 
@@ -365,7 +371,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
     v-bind="$attrs"
     :data-variant="props.variant"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    :style="width ? { '--sidebar-width': `${width}rem` } : undefined"
+    :style="width === undefined || width === null ? undefined : { '--sidebar-width': `${width}rem` }"
   >
     <ReuseInnerTemplate />
   </Primitive>
@@ -381,7 +387,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       :data-variant="props.variant"
       :data-side="props.side"
       :class="ui.root({ class: [props.ui?.root, props.class] })"
-      :style="width ? { '--sidebar-width': `${width}rem` } : undefined"
+      :style="width === undefined || width === null ? undefined : { '--sidebar-width': `${width}rem` }"
     >
       <!-- Gap spacer: reserves layout space for the fixed sidebar -->
       <div
