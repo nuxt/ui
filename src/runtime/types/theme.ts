@@ -140,7 +140,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   navigationAccordion?: Partial<ComponentTypes.NavigationAccordionProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
-  pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
   pageAside?: Partial<ComponentTypes.PageAsideProps>
   pageBody?: Partial<ComponentTypes.PageBodyProps>
   pageCTA?: Partial<ComponentTypes.PageCTAProps>
@@ -148,7 +147,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageFeature?: Partial<ComponentTypes.PageFeatureProps>
   pageHeader?: Partial<ComponentTypes.PageHeaderProps>
   pageHero?: Partial<ComponentTypes.PageHeroProps>
-  pageLinks?: Partial<ComponentTypes.PageLinksProps>
   pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pageSurround?: Partial<ComponentTypes.PageSurroundProps>

@@ -926,6 +926,59 @@ const Own = resolveComponent('PageGrid')
     expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => report.line)).toEqual([2, 3, 4])
   })
 
+  it('reports kebab-case page-links-and-anchors names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-page-links')
+const A1 = resolveComponent('u-page-anchors')
+const Own = resolveComponent('PageLinks')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('reports the removed page links and anchors', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { PageLink, LinkProps } from '@nuxt/ui'
+const Links = resolveComponent('UPageAnchors')
+</script>
+
+<template>
+  <UPageLinks title="Community" :links="links" />
+  <UPageAnchors :links="links" />
+  <UNavigationMenu orientation="vertical" />
+  <UTheme :ui="{ pageLinks: { link: 'gap-2' } }" />
+  <div class="[&_[data-slot=page-links-link]]:gap-2 data-[slot='page-anchors']:gap-2 [&_[data-slot=page-linkset]]:gap-2" />
+  <div class="[&_[data-slot^=page-links]]:gap-2 [&_[data-slot^=page-anchors-]]:gap-2" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageLink`'],
+      [3, '`UPageAnchors`'],
+      [7, 'UPageLinks'],
+      [8, 'UPageAnchors'],
+      [10, '`pageLinks`'],
+      [11, '`data-slot="page-links-link"`'],
+      [11, '`data-slot="page-anchors"`'],
+      [12, '`data-slot="page-links"`'],
+      [12, '`data-slot="page-anchors-"`']
+    ])
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+type Link = UI.PageLink
+type Other = UI.LinkProps
+</script>
+`)
+    expect(namespace.reports.filter(report => report.section === 'page-links-and-anchors').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`PageLink`']])
+
+    const prefixed = migrate(`<script setup lang="ts">
+import * as C from '#components'
+const Links = C.U$PageLinks
+</script>
+`, 'app.vue', { prefix: 'U$' })
+    expect(prefixed.reports.filter(report => report.section === 'page-links-and-anchors').map(report => report.line)).toEqual([3])
+  })
+
   it('reports the removed page grids and lists', () => {
     const { code, reports } = run(`<script setup lang="ts">
 import type { PageGridProps } from '@nuxt/ui'

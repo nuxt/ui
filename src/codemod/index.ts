@@ -26,6 +26,7 @@ import dashboardComponents from './migrations/dashboard-components'
 import contentSearch from './migrations/content-search'
 import renamedComponents from './migrations/renamed-components'
 import pageGridsAndLists from './migrations/page-grids-and-lists'
+import pageLinksAndAnchors from './migrations/page-links-and-anchors'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
 import proseRegistration from './migrations/prose-registration'
@@ -110,6 +111,7 @@ export const migrations: Migration[] = [
   dashboardComponents,
   contentSearch,
   pageGridsAndLists,
+  pageLinksAndAnchors,
   proseAttributes,
   proseCalloutsAndCodeBlocks,
   proseRegistration
