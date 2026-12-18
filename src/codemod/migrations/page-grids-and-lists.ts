@@ -2,7 +2,7 @@ import type { Context, Node } from '../ast'
 import { componentName, configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, walkComponents } from '../components'
-import { importedName } from '../imports'
+import { importedName, localNames, namespaceMember } from '../imports'
 
 const SECTION = 'page-grids-and-lists'
 
@@ -32,8 +32,8 @@ function run(ctx: Context) {
       }
     } else if (COMPONENTS.includes(component)) {
       const advice = component === 'PageList'
-        ? `a \`div\` with \`role="list"\` and \`${CLASSES[component]}\`, plus the separator classes from the migration guide when \`divide\` is set`
-        : `a \`div\` with \`${CLASSES[component]}\``
+        ? `the element \`as\` picked, a \`div\` by default, with \`role="list"\` and \`${CLASSES[component]}\`, plus the separator classes from the migration guide when \`divide\` is set`
+        : `the element \`as\` picked, a \`div\` by default, with \`${CLASSES[component]}\``
       report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, use ${advice}`)
     }
   })
@@ -48,6 +48,16 @@ function run(ctx: Context) {
     for (const specifier of statement.specifiers) {
       const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
       if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, use a \`div\` with its classes`)
+    }
+  }
+  // `import type * as UI from '@nuxt/ui'` then `UI.PageGridProps`, or `:is="UI.UPageGrid"` in the template
+  const { namespaces } = localNames(ctx, /^(?:@nuxt\/ui|#components)$/, [])
+  if (namespaces.size) {
+    for (const expression of expressions(ctx)) {
+      walk(expression, (node: Node) => {
+        const name = namespaceMember(node, namespaces)
+        if (name && exported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed with its component, use a \`div\` with its classes`)
+      })
     }
   }
 
