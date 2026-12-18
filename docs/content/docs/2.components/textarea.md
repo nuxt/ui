@@ -258,7 +258,7 @@ This component also supports all native `<textarea>` HTML attributes.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

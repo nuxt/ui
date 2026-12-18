@@ -1,6 +1,6 @@
 ---
 title: ProseTabs
-description: 'Organize related content in interactive tabbed interfaces.'
+description: 'Display content in tabs.'
 category: components
 navigation.title: Tabs
 links:

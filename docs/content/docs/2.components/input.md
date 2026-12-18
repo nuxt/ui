@@ -260,7 +260,7 @@ name: 'input-password-strength-indicator-example'
 
 ### With character limit
 
-You can use the `#trailing` slot to add a character limit to the Input.
+Use the `#trailing` slot to add a character limit to the Input.
 
 ::component-example
 ---
@@ -294,7 +294,7 @@ name: 'input-mask-example'
 
 ### With floating label
 
-You can use the `#default` slot to add a floating label to the Input.
+Use the `#default` slot to add a floating label to the Input.
 
 ::component-example
 ---
@@ -304,7 +304,7 @@ name: 'input-floating-label-example'
 
 ### Within a FormField
 
-You can use the Input within a [FormField](/docs/components/form-field) component to display a label, help text, required indicator, etc.
+You can use the Input within a [FormField](/docs/components/form-field) component to display a label, help text or a required indicator.
 
 ::component-example
 ---
@@ -357,7 +357,7 @@ This component also supports all native `<input>` HTML attributes.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

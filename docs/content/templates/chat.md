@@ -900,7 +900,7 @@ The `refreshNuxtData('chats')` call in the chat page's `onData` callback (as sho
 
 ## Adding multi-model support
 
-One of the benefits of using [AI Gateway](https://vercel.com/docs/ai-gateway) is the ability to switch between models seamlessly. This section adds a model selector to the chat.
+One of the benefits of using [AI Gateway](https://vercel.com/docs/ai-gateway) is the ability to switch between models. This section adds a model selector to the chat.
 
 ### Creating a models composable
 
@@ -1873,7 +1873,7 @@ You've built a complete AI chatbot with:
 - **A complete chat interface** using Nuxt UI components
 - **Real-time streaming responses** with the AI SDK
 - **Streaming Markdown rendering** with Comark for rich content display
-- **Multi-model support** via AI Gateway
+- **Multi-model support** through AI Gateway
 - **Tools** with web search, MCP and user approval
 - **Queued messages and file attachments** in the prompt
 - **Database persistence** with SQLite (local) / Turso (production) and Drizzle ORM

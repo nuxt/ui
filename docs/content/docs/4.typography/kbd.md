@@ -1,6 +1,6 @@
 ---
 title: ProseKbd
-description: 'Display keyboard shortcuts and key combinations with proper styling.'
+description: 'Display keyboard keys and shortcuts in your content.'
 category: components
 navigation.title: Kbd
 links:

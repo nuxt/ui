@@ -1,6 +1,6 @@
 ---
 title: ProseCodePreview
-description: 'Display code examples with a preview and their source for clearer documentation.'
+description: 'Display a preview of some content next to its source code.'
 category: components
 navigation.title: CodePreview
 links:
