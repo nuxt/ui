@@ -1057,6 +1057,22 @@ const registry = { UContentToc }
 `)
     expect(shorthand.code).toContain('const registry = { UContentToc: UPageToc }')
 
+    const edge = run(`<script setup lang="ts">
+export type { ContentTocProps } from '#ui/components/content/ContentToc.vue'
+import { UContentToc } from '#components'
+class Registry { UContentToc() { return UContentToc } }
+new Registry().UContentToc()
+</script>
+
+<template>
+  <component :is="load(() => import('@nuxt/ui/components/content/ContentToc.vue'))" />
+</template>
+`)
+    expect(edge.code).toContain(`export type { PageTocProps as ContentTocProps } from '#ui/components/PageToc.vue'`)
+    expect(edge.code).toContain('class Registry { UContentToc() { return UPageToc } }')
+    expect(edge.code).toContain('new Registry().UContentToc()')
+    expect(edge.code).toContain(`import('@nuxt/ui/components/PageToc.vue')`)
+
     const bound = run(`export default defineAppConfig({
   ui: { contentToc: tocTheme }
 })

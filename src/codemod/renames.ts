@@ -19,8 +19,8 @@ function references(script: Node, name: string): { node: Node, shorthand: boolea
   walk(script, (node, parent) => {
     if (node.type !== 'Identifier' || node.name !== name) return
     if ((parent?.type === 'MemberExpression' || parent?.type === 'OptionalMemberExpression') && parent.property === node && !parent.computed) return
-    if ((parent?.type === 'ObjectProperty' || parent?.type === 'ObjectMethod' || parent?.type === 'ClassProperty') && parent.key === node && !parent.computed && !parent.shorthand) return
-    if (parent?.type === 'TSPropertySignature' && parent.key === node) return
+    if ((parent?.type === 'ObjectProperty' || parent?.type === 'ObjectMethod' || parent?.type === 'ClassProperty' || parent?.type === 'ClassMethod') && parent.key === node && !parent.computed && !parent.shorthand) return
+    if ((parent?.type === 'TSPropertySignature' || parent?.type === 'TSMethodSignature') && parent.key === node) return
     if (parent?.type === 'ImportSpecifier' || parent?.type === 'ExportSpecifier') return
     if (parent?.type === 'TSQualifiedName' && parent.right === node) return
     out.push({ node, shorthand: parent?.type === 'ObjectProperty' && parent.shorthand })
@@ -172,15 +172,15 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
     }
   }
 
-  // `export type { ContentTocLink } from '@nuxt/ui'` keeps its public name
+  // `export type { ContentTocLink } from '@nuxt/ui'` or from `#ui/…/ContentToc.vue` keeps its public name
   for (const script of ctx.scripts) {
     for (const statement of script.body) {
-      if (statement.type === 'ExportNamedDeclaration' && typeof statement.source?.value === 'string' && SOURCE.test(statement.source.value)) renameTypes(statement)
+      if (statement.type === 'ExportNamedDeclaration' && typeof statement.source?.value === 'string' && (SOURCE.test(statement.source.value) || FILE.test(statement.source.value))) renameTypes(statement)
     }
   }
 
-  // `export { default } from '…/content/ContentToc.vue'`, `import('…/content/ContentToc.vue')`
-  for (const script of ctx.scripts) {
+  // `export { default } from '…/content/ContentToc.vue'`, `import('…/content/ContentToc.vue')` in scripts and templates
+  for (const script of expressions(ctx)) {
     walk(script, (node) => {
       const source = ['ExportNamedDeclaration', 'ExportAllDeclaration'].includes(node.type)
         ? node.source

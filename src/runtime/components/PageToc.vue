@@ -124,10 +124,10 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 function scrollToHeading(id: string) {
   const hash = `#${encodeURIComponent(id)}`
-  if (router) {
+  if (router?.options?.history) {
     router.push(hash)
   } else {
-    // Inertia has no router to scroll to the hash
+    // Inertia and the routerless stub have no history to push the hash to
     document.getElementById(id)?.scrollIntoView()
     history.replaceState(history.state, '', hash)
   }
