@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
-import { defineComponent, h, provide, shallowRef } from 'vue'
-import type { Component, VNode } from 'vue'
+import { computed, defineComponent, getCurrentInstance, h, inject, nextTick, provide, ref, shallowRef } from 'vue'
+import type { Component, Ref, VNode } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { localeContextInjectionKey, provideLocale, useLocale } from '../../src/runtime/composables/useLocale'
 import UToaster from '../../src/runtime/components/Toaster.vue'
@@ -106,6 +106,73 @@ describe('useLocale', () => {
   it('keeps the dir of a locale passed to useLocale over the App dir prop', async () => {
     // `useLocale` is shared on the client: without `toaster: null`, `UToaster` would call it first.
     expect(await mountDir({ dir: 'ltr', toaster: null }, ar)).toBe('rtl')
+  })
+
+  describe('provideLocale', () => {
+    const codeOf = (locale?: Ref<{ code: string, dir?: string } | undefined>) => locale?.value && `${locale.value.code} ${locale.value.dir}`
+
+    // What the generated i18n plugin does: provide the app locale on the app
+    async function mountUnderAppLocale(render: () => VNode | null) {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      teardowns.push(() => warn.mockRestore())
+      let app: Record<symbol, unknown> = {}
+      const wrapper = await mountSuspended(defineComponent({
+        setup() {
+          app = getCurrentInstance()!.appContext.provides as Record<symbol, unknown>
+          return render
+        }
+      }), { global: { provide: { [localeContextInjectionKey as symbol]: computed(() => de) } } })
+      teardowns.push(() => wrapper.unmount())
+
+      return {
+        wrapper,
+        appLocale: () => codeOf(app[localeContextInjectionKey as symbol] as Ref<typeof de>),
+        warnings: () => warn.mock.calls.map(call => String(call[0])).filter(message => message.includes('already provides'))
+      }
+    }
+
+    const Provider = (locale?: typeof de, dir?: 'rtl', inner?: () => VNode) => defineComponent({
+      setup() {
+        provideLocale(locale, { dir })
+        return () => inner?.() ?? null
+      }
+    })
+
+    it('sets the app locale from the top-level call without a warning, also when it runs again', async () => {
+      const show = ref(true)
+      const App = Provider(fr)
+      const { appLocale, warnings } = await mountUnderAppLocale(() => show.value ? h(App) : null)
+
+      expect(appLocale()).toBe('fr ltr')
+      show.value = false
+      await nextTick()
+      expect(appLocale()).toBe('de ltr')
+      show.value = true
+      await nextTick()
+      expect(appLocale()).toBe('fr ltr')
+      expect(warnings()).toEqual([])
+    })
+
+    it('falls back to the app locale in the top-level call', async () => {
+      const { appLocale } = await mountUnderAppLocale(() => h(Provider(undefined, 'rtl')))
+
+      expect(appLocale()).toBe('de rtl')
+    })
+
+    it('keeps a nested call to its subtree', async () => {
+      let subtree: string | undefined
+      const Probe = defineComponent({
+        setup() {
+          subtree = codeOf(inject(localeContextInjectionKey))
+          return () => null
+        }
+      })
+      const { appLocale, warnings } = await mountUnderAppLocale(() => h(Provider(fr, undefined, () => h(Provider(ar, undefined, () => h(Probe))))))
+
+      expect(subtree).toBe('ar rtl')
+      expect(appLocale()).toBe('fr ltr')
+      expect(warnings()).toEqual([])
+    })
   })
 
   // The step icons point the LTR way and the theme mirrors them from the DOM direction,
