@@ -1,13 +1,27 @@
-import type { Context, Node } from '../ast'
+import type { Context, DirectiveNode, ElementNode, Node } from '../ast'
 import { componentName, configObjects, expressions, isString, properties, record, renameKeys, report, walk } from '../ast'
 import type { Migration } from '..'
-import { attributesOf, localeMessages, walkComponents } from '../components'
+import { attributesOf, localeMessages, removeAttribute, valueSource, walkComponents } from '../components'
 import { importedName, localNames, namespaceMember } from '../imports'
 
 const SECTION = 'dashboard-components'
 
 /** `UDashboardNavbar`, `DashboardNavbarProps` and their kebab-case forms. */
 const NAVBAR = /DashboardNavbar|dashboard-navbar/
+
+/** What replaces a DashboardSidebar prop that Sidebar doesn't have. `side`, `mode` and `menu` are the same. */
+const SIDEBAR_PROPS: Record<string, string> = {
+  resizable: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
+  minSize: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
+  maxSize: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
+  defaultSize: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
+  collapsedSize: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
+  id: 'Sidebar keeps no state, write `open` to a cookie on desktop only to restore it',
+  toggle: 'the toggle is the one of Navbar, bound to the same `v-model:open`',
+  toggleSide: 'the toggle is the one of Navbar, bound to the same `v-model:open`',
+  autoClose: 'close the menu on navigation, only below the Sidebar\'s `breakpoint`',
+  ui: 'its slots changed, move these classes to the Sidebar slots'
+}
 
 const COMPONENTS = ['DashboardGroup', 'DashboardSidebar', 'DashboardSidebarCollapse', 'DashboardSidebarToggle', 'DashboardPanel', 'DashboardResizeHandle', 'DashboardNavbar', 'DashboardToolbar', 'DashboardSearch', 'DashboardSearchButton']
 const THEME_KEYS = COMPONENTS.map(component => component[0]!.toLowerCase() + component.slice(1))
@@ -19,14 +33,70 @@ function replacement(component: string, prefix: string) {
   return `rebuild it on ${prefix}Sidebar and plain markup`
 }
 
+/** Renames a component's tag as written, opening and closing: `UDashboardNavbar`, `u-dashboard-navbar`, `LazyUDashboardNavbar`. */
+function renameTag(ctx: Context, element: ElementNode, from: string, to: string) {
+  const tag = element.tag.replace(from, to).replace(kebab(from), kebab(to))
+  const start = element.loc.start.offset + 1
+  ctx.s.overwrite(start, start + element.tag.length, tag)
+  if (!element.isSelfClosing) {
+    const end = element.loc.start.offset + element.loc.source.lastIndexOf(`</${element.tag}`) + 2
+    ctx.s.overwrite(end, end + element.tag.length, tag)
+  }
+  record(ctx, SECTION)
+}
+
+const kebab = (name: string) => name.replace(/[A-Z]/g, (letter, index) => (index ? '-' : '') + letter.toLowerCase())
+
+/** DashboardSidebar becomes Sidebar: `collapsible` is `collapsible="icon"`, the props Sidebar doesn't have are reported. */
+function migrateSidebar(ctx: Context, element: ElementNode) {
+  renameTag(ctx, element, 'DashboardSidebar', 'Sidebar')
+
+  const attributes = attributesOf(element)
+  for (const attribute of attributes) {
+    const name = attribute.kind === 'on' ? attribute.name.replace(/^update:/, '') : attribute.name
+    if (attribute.name === 'collapsible') {
+      const value = valueSource(ctx, attribute)
+      if (value === 'true' || value === '\'true\'' || value === '\'\'') {
+        ctx.s.overwrite(attribute.prop.loc.start.offset, attribute.prop.loc.end.offset, 'collapsible="icon"')
+      } else if (value === 'false') {
+        removeAttribute(ctx, attribute)
+      } else {
+        report(ctx, SECTION, attribute.prop.loc.start.offset, '`collapsible` takes `offcanvas`, `icon` or `none` on Sidebar, `true` is `icon`')
+      }
+    } else if (['open', 'collapsed'].includes(name) && attribute.kind !== 'static') {
+      report(ctx, SECTION, attribute.prop.loc.start.offset, name === 'open'
+        ? '`open` is now the desktop collapse and the mobile menu at once, close the menu only below the Sidebar\'s `breakpoint`'
+        : '`collapsed` is now `!open` on `v-model:open`, which is also the mobile menu')
+    } else if (SIDEBAR_PROPS[name] && attribute.kind !== 'on') {
+      report(ctx, SECTION, attribute.prop.loc.start.offset, `\`${name}\` is removed, ${SIDEBAR_PROPS[name]}`)
+    }
+  }
+  if (!attributes.some(attribute => attribute.kind === 'model' && attribute.name === 'open')) {
+    report(ctx, SECTION, element.loc.start.offset, `Bind \`v-model:open\` of ${ctx.prefix}Sidebar to a ref shared with ${ctx.prefix}Navbar, or nothing opens the mobile menu`)
+  }
+
+  for (const child of element.children) {
+    const slot = child.type === 1 ? child.props.find((prop): prop is DirectiveNode => prop.type === 7 && prop.name === 'slot') : undefined
+    if (!slot) continue
+    const name = slot.arg?.type === 4 ? slot.arg.content : 'default'
+    if (['toggle', 'resize-handle', 'resizeHandle'].includes(name)) {
+      report(ctx, SECTION, slot.loc.start.offset, `The \`#${name}\` slot is removed, ${name === 'toggle' ? 'the toggle is the one of Navbar' : 'Sidebar has no drag to resize'}`)
+    } else if (slot.exp?.type === 4 && /\bcollapsed?\b/.test(slot.exp.content)) {
+      report(ctx, SECTION, slot.loc.start.offset, 'The slots pass `state` instead of `collapsed`: `collapsed` is `state === \'collapsed\'`, and `collapse(value)` sets `open`')
+    }
+  }
+}
+
 /**
- * The `Dashboard` components are removed. DashboardNavbar becomes Navbar, which has the same props and slots.
- * A rewrite to `Sidebar` wouldn't run without the open state the app now shares with its navbars, so every other use is reported.
+ * The `Dashboard` components are removed. DashboardNavbar becomes Navbar, which has the same props and slots,
+ * and DashboardSidebar becomes Sidebar for the props they share. The rest depends on the app, so every other use is reported.
  */
 function run(ctx: Context) {
   const removed = (name: string) => NAVBAR.test(name)
     ? `\`${name}\` is now \`${name.replace('DashboardNavbar', 'Navbar').replace('dashboard-navbar', 'navbar')}\``
-    : `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`
+    : /(?:DashboardSidebar|dashboard-sidebar)$/.test(name)
+      ? `\`${name}\` is now \`${name.replace('DashboardSidebar', 'Sidebar').replace('dashboard-sidebar', 'sidebar')}\`, which keeps \`side\`, \`mode\` and \`menu\` only`
+      : `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`
 
   // A `navbar` key already set: the old one stays where it is
   const collide = (property: Node, key: string, to: string) => report(ctx, SECTION, property.start, `\`${key}\` is now \`${to}\`, which is already set: merge them`)
@@ -43,16 +113,10 @@ function run(ctx: Context) {
       for (const attribute of attributesOf(element)) {
         if (attribute.kind === 'bind' && ['ui', 'props'].includes(attribute.name)) themeKeys(attribute.expression)
       }
+    } else if (component === 'DashboardSidebar') {
+      migrateSidebar(ctx, element)
     } else if (component === 'DashboardNavbar') {
-      // The tag, opening and closing, as written: `UDashboardNavbar`, `u-dashboard-navbar`, `LazyUDashboardNavbar`
-      const tag = element.tag.replace('DashboardNavbar', 'Navbar').replace('dashboard-navbar', 'navbar')
-      const start = element.loc.start.offset + 1
-      ctx.s.overwrite(start, start + element.tag.length, tag)
-      if (!element.isSelfClosing) {
-        const end = element.loc.start.offset + element.loc.source.lastIndexOf(`</${element.tag}`) + 2
-        ctx.s.overwrite(end, end + element.tag.length, tag)
-      }
-      record(ctx, SECTION)
+      renameTag(ctx, element, 'DashboardNavbar', 'Navbar')
 
       const toggle = attributesOf(element).find(attribute => attribute.name === 'toggle')
       const hidden = toggle && ((toggle.kind === 'bind' && ctx.code.slice(toggle.expression?.start, toggle.expression?.end) === 'false') || toggle.value?.value === 'false')
