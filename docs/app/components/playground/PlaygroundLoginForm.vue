@@ -46,10 +46,10 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
       <UButton
         v-for="provider in providers"
         :key="provider.label"
-        v-bind="provider"
         color="neutral"
         variant="subtle"
         block
+        v-bind="provider"
       />
     </div>
 
