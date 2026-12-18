@@ -1,4 +1,4 @@
-import { describe, it, expect, test } from 'vitest'
+import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { ref } from 'vue'
 import { flushPromises } from '@vue/test-utils'
@@ -100,7 +100,6 @@ describe('AutoForm', () => {
     }))
 
     expect(fields?.map(field => [field.name, field.type, 'items' in field ? field.items : undefined])).toEqual([
-      ['birthday', undefined, undefined],
       ['size', 'select', ['sm', 'lg']]
     ])
   })
@@ -124,6 +123,15 @@ describe('AutoForm', () => {
     expect(fieldsFromSchema(undefined)).toBeUndefined()
   })
 
+  it('submits an untouched boolean as false', async () => {
+    const onSubmit = vi.fn()
+    const wrapper = await mountSuspended(AutoForm, { props: { schema: z.object({ agree: z.boolean() }), onSubmit } })
+
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ data: { agree: false } }))
+  })
+
   it('fills the state from default values', async () => {
     const wrapper = await mountSuspended(AutoForm, { props: { schema } })
 
@@ -140,7 +148,7 @@ describe('AutoForm', () => {
     })).value)
 
     expect(fields?.map(field => [field.name, field.type, 'stepSnapping' in field ? field.stepSnapping : undefined, 'modelModifiers' in field ? field.modelModifiers : undefined])).toEqual([
-      ['age', 'number', false, undefined],
+      ['age', 'number', false, { nullable: true }],
       ['price', 'number', false, undefined],
       ['note', 'text', undefined, { nullable: true }],
       ['website', 'url', undefined, { optional: true }],

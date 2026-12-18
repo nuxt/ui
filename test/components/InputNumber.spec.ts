@@ -144,6 +144,23 @@ describe('InputNumber', () => {
       expect(wrapper.emitted('update:modelValue')).toEqual([[undefined]])
     })
 
+    test('emits null when cleared with .nullable modifier', async () => {
+      const wrapper = await mountSuspended(InputNumber, {
+        props: {
+          'modelValue': 5,
+          'modelModifiers': { nullable: true },
+          'onUpdate:modelValue': (value: number | null | undefined) => wrapper.setProps({ modelValue: value })
+        }
+      })
+      const input = wrapper.find('input')
+
+      await input.setValue('')
+      await input.trigger('blur')
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
+    })
+
     test('does not emit when blurred with a null modelValue', async () => {
       const wrapper = await mountSuspended(InputNumber, { props: { modelValue: null } })
 
