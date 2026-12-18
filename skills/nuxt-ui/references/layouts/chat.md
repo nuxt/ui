@@ -40,6 +40,8 @@ export default defineNuxtConfig({
 **Vue (Vite):** No module registration needed, import directly from `@comark/vue`.
 
 > `@comark/vue` provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive and renders Nuxt UI's prose components you pass to `components`.
+>
+> `Markdown` is an async component. Nuxt pages already render inside `<Suspense>`, in a Vue app wrap it yourself: `<Suspense><Markdown :value="part.text" /></Suspense>`.
 
 ### Dark mode for syntax highlighting
 
