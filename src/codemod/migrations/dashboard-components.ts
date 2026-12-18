@@ -35,7 +35,8 @@ function replacement(component: string, prefix: string) {
 
 /** Renames a component's tag as written, opening and closing: `UDashboardNavbar`, `u-dashboard-navbar`, `LazyUDashboardNavbar`. */
 function renameTag(ctx: Context, element: ElementNode, from: string, to: string) {
-  const tag = element.tag.replace(from, to).replace(kebab(from), kebab(to))
+  // Only the component part, a prefix can hold the name too
+  const tag = element.tag.replace(new RegExp(`${from}$`), to).replace(new RegExp(`${kebab(from)}$`), kebab(to))
   const start = element.loc.start.offset + 1
   ctx.s.overwrite(start, start + element.tag.length, tag)
   if (!element.isSelfClosing) {
@@ -74,14 +75,25 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
   if (!attributes.some(attribute => attribute.kind === 'model' && attribute.name === 'open')) {
     report(ctx, SECTION, element.loc.start.offset, `Bind \`v-model:open\` of ${ctx.prefix}Sidebar to a ref shared with ${ctx.prefix}Navbar, or nothing opens the mobile menu`)
   }
+  const mode = attributes.find(attribute => attribute.name === 'mode')
+  if (mode && valueSource(ctx, mode)?.replace(/['"]/g, '') === 'modal') {
+    report(ctx, SECTION, mode.prop.loc.start.offset, '`mode="modal"` is no longer fullscreen without a transition, pass `fullscreen: true` and `transition: false` to `menu` to keep it')
+  }
+  // `v-bind="{ collapsible: true }"` can hold any of the props above
+  for (const prop of element.props) {
+    if (prop.type === 7 && prop.name === 'bind' && !prop.arg) {
+      report(ctx, SECTION, prop.loc.start.offset, '`v-bind` is not migrated, check its `collapsible`, `open`, `collapsed` and the removed props by hand')
+    }
+  }
 
-  for (const child of element.children) {
+  // `v-slot` on the Sidebar itself or on its `<template>` children
+  for (const child of [element, ...element.children]) {
     const slot = child.type === 1 ? child.props.find((prop): prop is DirectiveNode => prop.type === 7 && prop.name === 'slot') : undefined
     if (!slot) continue
     const name = slot.arg?.type === 4 ? slot.arg.content : 'default'
     if (['toggle', 'resize-handle', 'resizeHandle'].includes(name)) {
       report(ctx, SECTION, slot.loc.start.offset, `The \`#${name}\` slot is removed, ${name === 'toggle' ? 'the toggle is the one of Navbar' : 'Sidebar has no drag to resize'}`)
-    } else if (slot.exp?.type === 4 && /\bcollapsed?\b/.test(slot.exp.content)) {
+    } else if (slot.exp?.type === 4 && ['header', 'default', 'footer'].includes(name) && (/\bcollapsed?\b/.test(slot.exp.content) || /^\s*[\w$]+\s*$/.test(slot.exp.content))) {
       report(ctx, SECTION, slot.loc.start.offset, 'The slots pass `state` instead of `collapsed`: `collapsed` is `state === \'collapsed\'`, and `collapse(value)` sets `open`')
     }
   }
