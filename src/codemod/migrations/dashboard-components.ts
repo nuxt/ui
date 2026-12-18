@@ -75,8 +75,10 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
     report(ctx, SECTION, element.loc.start.offset, `Bind \`v-model:open\` of ${ctx.prefix}Sidebar to a ref shared with ${ctx.prefix}Navbar, or nothing opens the mobile menu`)
   }
   const mode = attributes.find(attribute => attribute.name === 'mode')
-  if (mode && valueSource(ctx, mode)?.replace(/['"]/g, '') === 'modal') {
-    report(ctx, SECTION, mode.prop.loc.start.offset, '`mode="modal"` is no longer fullscreen without a transition, pass `fullscreen: true` and `transition: false` to `menu` to keep it')
+  const modeValue = mode && valueSource(ctx, mode)
+  // A bound `mode` can be `modal` at runtime
+  if (mode && (modeValue?.replace(/['"]/g, '') === 'modal' || (mode.kind === 'bind' && !/^(['"])\w+\1$/.test(modeValue ?? '')))) {
+    report(ctx, SECTION, mode.prop.loc.start.offset, '`mode="modal"` is no longer fullscreen without a transition, merge `fullscreen: true` and `transition: false` into `menu` to keep it')
   }
   // `v-bind="{ collapsible: true }"` can hold any of the props above
   for (const prop of element.props) {
@@ -89,7 +91,8 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
   for (const child of [element, ...element.children]) {
     const slot = child.type === 1 ? child.props.find((prop): prop is DirectiveNode => prop.type === 7 && prop.name === 'slot') : undefined
     if (!slot) continue
-    const name = slot.arg?.type === 4 ? slot.arg.content : 'default'
+    // `#[slotName]` can be any of them
+    const name = slot.arg?.type === 4 ? (slot.arg.isStatic ? slot.arg.content : 'header') : 'default'
     if (['toggle', 'resize-handle', 'resizeHandle'].includes(name)) {
       report(ctx, SECTION, slot.loc.start.offset, `The \`#${name}\` slot is removed, ${name === 'toggle' ? 'the toggle is the one of Navbar' : 'use the `#rail` slot'}`)
     } else if (slot.exp?.type === 4 && ['header', 'default', 'footer'].includes(name) && (/\bcollapsed?\b/.test(slot.exp.content) || /^\s*[\w$]+\s*$/.test(slot.exp.content))) {
