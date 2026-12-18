@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Ei vastaavia tietoja',
       results: 'Tulokset'
     },
-    contentToc: {
-      title: 'Tällä sivulla'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Hae…',
       noMatch: 'Ei vastaavia tietoja'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Sulje sivupalkki',
       open: 'Avaa sivupalkki'
+    },
+    pageToc: {
+      title: 'Tällä sivulla'
     },
     pagination: {
       first: 'Ensimmäinen sivu',

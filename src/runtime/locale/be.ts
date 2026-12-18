@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Супадзенняў не знойдзена',
       results: 'Вынікі'
     },
-    contentToc: {
-      title: 'На гэтай старонцы'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Пошук…',
       noMatch: 'Супадзенняў не знойдзена'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Закрыць бакавую панэль',
       open: 'Адкрыць бакавую панэль'
+    },
+    pageToc: {
+      title: 'На гэтай старонцы'
     },
     pagination: {
       first: 'Першая старонка',

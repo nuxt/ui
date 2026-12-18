@@ -1,36 +1,13 @@
-<script lang="ts">
-import type { AppConfig } from '@nuxt/schema'
-import theme from '../../theme/prose/icon'
-import type { ComponentConfig } from '../../types/tv'
-
-type ProseIcon = ComponentConfig<typeof theme, AppConfig, 'icon', 'ui.prose'>
-
-export interface ProseIconProps {
-  name: string
-  class?: any
-  ui?: ProseIcon['slots']
-}
-</script>
-
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
 import { omitObjectAttrs } from '../../utils'
-import { tv } from '../../utils/tv'
 import UIcon from '../Icon.vue'
 
+// Markdown binds JSON objects as attributes, only its strings reach the icon
 defineOptions({ inheritAttrs: false })
 
-const _props = defineProps<ProseIconProps>()
-
-const props = useComponentProps('prose.icon', _props, theme)
-
-const overrides = useComponentOverrides((ui: ProseIcon['AppConfig']['ui']) => ui.prose?.icon)
-
-// eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, overrides.value)())
+defineProps<{ name: string }>()
 </script>
 
 <template>
-  <UIcon :name="props.name" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)" />
+  <UIcon :name="name" v-bind="omitObjectAttrs($attrs)" />
 </template>

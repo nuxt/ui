@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Engin gögn fundust',
       results: 'Niðurstöður'
     },
-    contentToc: {
-      title: 'Á þessari síðu'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Leita…',
       noMatch: 'Engin gögn fundust'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Loka hliðarstiku',
       open: 'Opna hliðarstiku'
+    },
+    pageToc: {
+      title: 'Á þessari síðu'
     },
     pagination: {
       first: 'Fyrsta síða',

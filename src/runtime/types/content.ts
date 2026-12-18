@@ -22,7 +22,3 @@ export interface TocLink {
   depth: number
   children?: TocLink[]
 }
-
-export * from '../components/content/ContentNavigation.vue'
-export * from '../components/content/ContentSurround.vue'
-export * from '../components/content/ContentToc.vue'

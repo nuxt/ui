@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nessun dato corrispondente',
       results: 'Risultati'
     },
-    contentToc: {
-      title: 'In questa pagina'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Cerca…',
       noMatch: 'Nessun dato corrispondente'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Chiudi barra laterale',
       open: 'Apri barra laterale'
+    },
+    pageToc: {
+      title: 'In questa pagina'
     },
     pagination: {
       first: 'Prima pagina',

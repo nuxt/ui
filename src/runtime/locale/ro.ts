@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nu există date corespunzătoare',
       results: 'Rezultate'
     },
-    contentToc: {
-      title: 'Pe această pagină'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Caută…',
       noMatch: 'Nu există date corespunzătoare'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Închide bara laterală',
       open: 'Deschide bara laterală'
+    },
+    pageToc: {
+      title: 'Pe această pagină'
     },
     pagination: {
       first: 'Prima pagină',

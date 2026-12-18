@@ -97,6 +97,29 @@ export function walkComponents(ctx: Context, enter: (element: ElementNode, compo
   })
 }
 
+/** The ranges of a component's tag names: `UContentToc` in `<UContentToc>` and in `</UContentToc>`. */
+export function tagRanges(element: ElementNode): [number, number][] {
+  const start = element.loc.start.offset + 1
+  const ranges: [number, number][] = [[start, start + element.tag.length]]
+  if (!element.isSelfClosing) {
+    const index = element.loc.source.lastIndexOf(`</${element.tag}`)
+    if (index > 0) ranges.push([element.loc.start.offset + index + 2, element.loc.start.offset + index + 2 + element.tag.length])
+  }
+  return ranges
+}
+
+/** The tag of a renamed component, written like `tag`: `LazyUContentToc` gives `LazyUPageToc`, `u-content-toc` gives `u-page-toc`. */
+export function renamedTag(tag: string, from: string, to: string): string {
+  if (tag.endsWith(from)) return tag.slice(0, -from.length) + to
+  return tag.slice(0, -kebabCase(from).length) + kebabCase(to)
+}
+
+/** Renames a component's tags. */
+export function renameTag(ctx: Context, element: ElementNode, from: string, to: string) {
+  const tag = renamedTag(element.tag, from, to)
+  for (const [start, end] of tagRanges(element)) ctx.s.overwrite(start, end, tag)
+}
+
 export interface PropRule {
   /** The new name. A `v-model:` and an `update:` listener follow it. */
   to?: string
@@ -236,13 +259,13 @@ function mapTheme(ctx: Context, section: string, component: string, config: Node
   }
 }
 
-/** The `messages` of the `defineLocale({ messages })` calls of a file. */
+/** The `messages` of the `defineLocale({ messages })` and `extendLocale(locale, { messages })` calls of a file. */
 export function localeMessages(ctx: Context): Node[] {
   const out: Node[] = []
   for (const script of ctx.scripts) {
     walk(script, (node) => {
-      if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && node.callee.name === 'defineLocale') {
-        const messages = property(node.arguments[0], 'messages')
+      if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && ['defineLocale', 'extendLocale'].includes(node.callee.name)) {
+        const messages = property(node.arguments[node.callee.name === 'extendLocale' ? 1 : 0], 'messages')
         if (isObject(messages)) out.push(messages)
       }
     })

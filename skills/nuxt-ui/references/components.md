@@ -188,9 +188,9 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 
 | Component | Purpose |
 |---|---|
-| `UContentNavigation` | Sidebar navigation from content |
-| `UContentToc` | Table of contents |
-| `UContentSurround` | Prev/next navigation |
+| `UNavigationAccordion` | Sidebar navigation from content |
+| `UPageToc` | Table of contents |
+| `UPageSurround` | Prev/next navigation |
 
 ## Chat (AI)
 

@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: '일치하는 데이터가 없습니다.',
       results: '결과'
     },
-    contentToc: {
-      title: '이 페이지에서'
-    },
     dropdownMenu: {
       filterPlaceholder: '검색…',
       noMatch: '일치하는 데이터가 없습니다.'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: '사이드바 닫기',
       open: '사이드바 열기'
+    },
+    pageToc: {
+      title: '이 페이지에서'
     },
     pagination: {
       first: '첫 페이지',
