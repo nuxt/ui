@@ -110,7 +110,7 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onMounted, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useEventListener, useMediaQuery } from '@vueuse/core'
@@ -234,21 +234,23 @@ function onPeekTarget(event: Event, delay: { show: number, hide: number }) {
   }
 }
 
-if (import.meta.client) {
-  useEventListener(document, 'pointerover', (event: PointerEvent) => event.pointerType !== 'touch' && onPeekTarget(event, { show: 150, hide: 250 }), { passive: true })
-  useEventListener(document, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }))
-  useEventListener(document, 'keydown', (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && peeking.value) {
-      setPeeking(false, 0)
-    }
-  })
-}
+// Listen on the document only while `peek` is on
+const peekTarget = () => props.peek && typeof document !== 'undefined' ? document : undefined
+useEventListener(peekTarget, 'pointerover', (event: PointerEvent) => event.pointerType !== 'touch' && onPeekTarget(event, { show: 150, hide: 250 }), { passive: true })
+useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }))
+useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && peeking.value) {
+    setPeeking(false, 0)
+  }
+})
 
-watch([open, isMobile], () => {
+watch([open, isMobile, () => props.peek], () => {
   clearTimeout(peekTimer)
   peekTimer = undefined
   peeking.value = false
 })
+
+onBeforeUnmount(() => clearTimeout(peekTimer))
 
 // What the content renders: expanded while peeking
 const contentState = computed<SidebarState>(() => peeking.value ? 'expanded' : state.value)
