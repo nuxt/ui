@@ -22,7 +22,7 @@ interface ToggleGroupItemBase extends Omit<ButtonProps, Exclude<LinkPropsKeys, '
 
 /**
  * A toggle of the group: the props of a Button, and its `value`.
- * It takes the custom fields `TMeta` adds, like `ToggleGroupItem<{ shortcut: string }>`. They reach the slots typed.
+ * It takes the custom fields `TMeta` adds, like `ToggleGroupItem<{ shortcut: string }>`. They reach the slots typed, not the element.
  */
 export type ToggleGroupItem<TMeta extends object = {}> = ToggleGroupItemBase & TMeta
 
@@ -87,7 +87,7 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { buttonGroupInjectionKey, useButtonGroup } from '../composables/useButtonGroup'
 import { useFormField } from '../composables/useFormField'
-import { omit } from '../utils'
+import { getItemButtonProps } from '../utils/button'
 import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { useToggleGroupParts } from '../parts/toggle'
@@ -152,7 +152,7 @@ function getButtonProps(item: T & { value: string }): Record<string, unknown> {
     activeColor: props.activeColor,
     activeVariant: props.activeVariant,
     size: size.value,
-    ...omit(item as ToggleGroupItem, ['value', 'disabled', 'class'])
+    ...getItemButtonProps(item as Record<string, any>, ['type', 'disabled', 'class'])
   }
 }
 

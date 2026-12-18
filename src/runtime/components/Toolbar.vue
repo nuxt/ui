@@ -33,7 +33,7 @@ interface ToolbarControl extends AriaDataAttributes {
 
 /**
  * A button. With `to` or `href` it is a link. `TMeta` adds custom fields, like `ToolbarButtonItem<{ id: number }>`.
- * They reach the item slots typed.
+ * They reach the item slots typed, not the element: only Button props and `aria-*` / `data-*` do.
  */
 export type ToolbarButtonItem<TMeta extends object = {}> = Omit<ButtonProps, 'type' | 'class'> & ToolbarControl & {
   type?: 'button'
@@ -147,8 +147,8 @@ import { Toggle } from '@ui-sdk/vue/toggle'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import { omit } from '../utils'
 import { getItemAttrs } from '../utils/attributes'
+import { getItemButtonProps } from '../utils/button'
 import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import { useToolbarParts } from '../parts/toolbar'
@@ -188,8 +188,9 @@ useToolbarParts(ui, () => props.ui)
 // A toggle's state has no orientation: the item slots get the toolbar's
 const orientation = computed(() => props.orientation === 'vertical' ? 'vertical' as const : 'horizontal' as const)
 
-// What a control passes to its button: the toolbar's defaults, then the item, without what the part or the menu takes
-const controlKeys = ['type', 'slot', 'tooltip', 'items', 'menu', 'value', 'pressed', 'defaultPressed', 'onPressedChange', 'disabled', 'focusableWhenDisabled', 'class'] as const
+// What a control passes to its button: the toolbar's defaults, then the item's Button props and `aria-*` / `data-*`,
+// without what the part takes. Its other fields, like the custom ones of `TMeta`, stay off the element
+const controlKeys = ['type', 'disabled', 'focusableWhenDisabled', 'class']
 
 function buttonProps(item: Record<string, any>) {
   return {
@@ -200,13 +201,14 @@ function buttonProps(item: Record<string, any>) {
     size: props.size,
     // An icon-only control is named by its tooltip, unless it has a name of its own
     ...(item.label || item['aria-label'] || !item.tooltip?.text ? {} : { 'aria-label': item.tooltip.text }),
-    ...omit(item, controlKeys as any)
+    ...getItemButtonProps(item, controlKeys)
   }
 }
 
-// A tooltip around the control's button, or nothing: `Slot` hands the button through as it is
+// A tooltip around the control's button, or nothing: `Slot` hands the button through as it is.
+// A disabled control keeps its tooltip to say why, like UI SDK's. Only a natively disabled one, which can't take focus, turns it off
 function tooltipProps(item: Record<string, any>) {
-  return item.tooltip ? { disabled: item.disabled, ...item.tooltip } : {}
+  return item.tooltip ? { disabled: !!item.disabled && item.focusableWhenDisabled === false, ...item.tooltip } : {}
 }
 
 function slotName(item: { slot?: string }) {

@@ -125,6 +125,15 @@ describe('ToggleGroup', () => {
     expect(buttons.map(button => button.attributes('aria-pressed'))).toEqual(['true', 'true', 'false'])
   })
 
+  it('keeps the custom fields of an item off the element', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { items: [{ 'label': 'Bold', 'shortcut': 'B', 'aria-describedby': 'hint', 'data-id': '1' }] } })
+    const toggle = wrapper.find('[data-slot="toggle"]')
+
+    expect(toggle.attributes('shortcut')).toBeUndefined()
+    expect(toggle.attributes('aria-describedby')).toBe('hint')
+    expect(toggle.attributes('data-id')).toBe('1')
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, defaultValue: ['center'] } })
 

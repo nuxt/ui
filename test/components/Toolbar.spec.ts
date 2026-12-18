@@ -80,6 +80,28 @@ describe('Toolbar', () => {
     wrapper.unmount()
   })
 
+  it('keeps the custom fields of an item off the element', async () => {
+    const wrapper = await mountSuspended(Toolbar, { props: { items: [{ 'label': 'Bold', 'id': 1, 'aria-describedby': 'hint' }, { type: 'toggle', label: 'Italic', id: 2 }] as ToolbarItem<{ id: number }>[] } })
+
+    expect(wrapper.findAll('button').map(button => button.attributes('id'))).toEqual([undefined, undefined])
+    expect(wrapper.find('[data-slot="toolbar-button"]').attributes('aria-describedby')).toBe('hint')
+  })
+
+  it.each([
+    ['an enabled control', {}],
+    ['a disabled control', { disabled: true }]
+  ])('opens the tooltip of %s', async (_, item) => {
+    const wrapper = await mountSuspended(Toolbar, { props: { items: [{ icon: 'i-lucide-redo', tooltip: { text: 'Nothing to redo', delay: 0 }, ...item }] }, attachTo: document.body })
+
+    const button = wrapper.find('[data-slot="toolbar-button"]')
+    ;(button.element as HTMLElement).focus()
+    await button.trigger('pointerenter', { pointerType: 'mouse' })
+    await button.trigger('pointermove', { pointerType: 'mouse' })
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="tooltip-content"]').attributes('hidden')).toBeUndefined())
+
+    wrapper.unmount()
+  })
+
   it('names an icon-only control by its tooltip', async () => {
     const wrapper = await mountSuspended(Toolbar, { props })
 
