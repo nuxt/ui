@@ -32,9 +32,13 @@ const columns: TableColumn<typeof data.value[number]>[] = [{
 
 ## With search and filters (dashboard)
 
+A page of the [dashboard layout](../layouts/dashboard.md), which defines `useDashboard` for the sidebar state:
+
 ```vue
 <script setup lang="ts">
 import type { TableColumn } from '@nuxt/ui'
+
+definePageMeta({ layout: 'dashboard' })
 
 const { isSidebarOpen } = useDashboard()
 
@@ -64,7 +68,7 @@ const filteredRows = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
+  <div class="flex flex-col flex-1 min-w-0 min-h-0">
     <UNavbar v-model:open="isSidebarOpen" title="Users" />
 
     <div class="shrink-0 flex items-center justify-between gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">

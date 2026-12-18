@@ -100,7 +100,7 @@ function run(ctx: Context) {
   }
 
   // Selectors that target the removed parts, in templates, scripts and styles
-  for (const match of ctx.code.matchAll(/data-slot\s*=\s*["']?(dashboard-[\w-]+)/g)) {
+  for (const match of ctx.code.matchAll(/(?:data-slot\s*=\s*|data-\[slot=)\\?["']?(dashboard-[\w-]+)/g)) {
     if (/^dashboard-navbar(?:-|$)/.test(match[1]!)) {
       const start = match.index + match[0].length - match[1]!.length
       ctx.s.remove(start, start + 'dashboard-'.length)
