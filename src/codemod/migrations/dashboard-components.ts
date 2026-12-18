@@ -92,7 +92,11 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
     const slot = child.type === 1 ? child.props.find((prop): prop is DirectiveNode => prop.type === 7 && prop.name === 'slot') : undefined
     if (!slot) continue
     // `#[slotName]` can be any of them
-    const name = slot.arg?.type === 4 ? (slot.arg.isStatic ? slot.arg.content : 'header') : 'default'
+    if (slot.arg?.type === 4 && !slot.arg.isStatic) {
+      report(ctx, SECTION, slot.loc.start.offset, 'A dynamic slot name: `#toggle` and `#resize-handle` are removed, and `#header`, `#default` and `#footer` pass `state` instead of `collapsed`')
+      continue
+    }
+    const name = slot.arg?.type === 4 ? slot.arg.content : 'default'
     if (['toggle', 'resize-handle', 'resizeHandle'].includes(name)) {
       report(ctx, SECTION, slot.loc.start.offset, `The \`#${name}\` slot is removed, ${name === 'toggle' ? 'the toggle is the one of Navbar' : 'use the `#rail` slot'}`)
     } else if (slot.exp?.type === 4 && ['header', 'default', 'footer'].includes(name) && (/\bcollapsed?\b/.test(slot.exp.content) || /^\s*[\w$]+\s*$/.test(slot.exp.content))) {
