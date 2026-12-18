@@ -120,7 +120,7 @@ useTimelineParts(ui, () => props.ui)
 
 // The marker's avatar: the item's, with the part's props merged in, so its `class` and `ui` add to ours
 function avatarProps(item: T, part: Record<string, any>) {
-  const avatar = item.avatar ?? {}
+  const avatar: Record<string, any> = item.avatar ?? {}
   return mergeProps({ size: props.size, icon: item.icon }, avatar, part, {
     ui: { ...avatar.ui, icon: ['text-inherit', avatar.ui?.icon], fallback: ['text-inherit', avatar.ui?.fallback] }
   })

@@ -259,7 +259,7 @@ describe('Tree', () => {
     ] as const)('empties %s once its model is set back to undefined', async (name, value, read) => {
       const model = ref<any>(value)
       const wrapper = await mountSuspended(defineComponent({
-        setup: () => () => h(Tree, { ...props, 'checkable': name === 'checked', [name]: model.value, [`onUpdate:${name}`]: (v: any) => { model.value = v } })
+        setup: () => () => h(Tree, { ...props, checkable: name === 'checked', [name]: model.value, [`onUpdate:${name}`]: (v: any) => { model.value = v } })
       }))
       expect(read(wrapper)).toHaveLength(1)
 

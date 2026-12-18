@@ -5,6 +5,8 @@ import { getItemAttrs } from './attributes'
 // Every prop of `UButton` that isn't a link prop. The `Record` fails to typecheck when Button gains or loses one
 const ownKeys: Record<Exclude<keyof ButtonProps, typeof linkKeys[number]>, true> = {
   label: true,
+  name: true,
+  autofocus: true,
   color: true,
   activeColor: true,
   variant: true,

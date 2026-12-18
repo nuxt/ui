@@ -2,6 +2,7 @@ import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ToggleGroup from '../../src/runtime/components/ToggleGroup.vue'
+import type { ToggleGroupItem } from '../../src/runtime/components/ToggleGroup.vue'
 import { createToggleGroupController } from '../../src/runtime/composables/controllers'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
@@ -126,7 +127,7 @@ describe('ToggleGroup', () => {
   })
 
   it('keeps the custom fields of an item off the element', async () => {
-    const wrapper = await mountSuspended(ToggleGroup, { props: { items: [{ 'label': 'Bold', 'shortcut': 'B', 'aria-describedby': 'hint', 'data-id': '1' }] } })
+    const wrapper = await mountSuspended(ToggleGroup, { props: { items: [{ 'label': 'Bold', 'shortcut': 'B', 'aria-describedby': 'hint', 'data-id': '1' }] as ToggleGroupItem<{ shortcut: string }>[] } })
     const toggle = wrapper.find('[data-slot="toggle"]')
 
     expect(toggle.attributes('shortcut')).toBeUndefined()
