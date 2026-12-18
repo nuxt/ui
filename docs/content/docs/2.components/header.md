@@ -35,7 +35,7 @@ In this example, we use the [NavigationMenu](/docs/components/navigation-menu) c
 
 ### Title
 
-Use the `title` prop to change the title of the header. Defaults to `Nuxt UI`.
+Use the `title` prop to set the title of the header. It renders as a link to the `to` prop, `/` by default.
 
 ::component-code
 ---
@@ -51,7 +51,7 @@ class: '!px-0 !pt-0'
 You can also use the `title` slot to add your own logo.
 
 ::tip{to="#props"}
-You should still add the `title` prop to replace the default `aria-label` of the link.
+Add the `title` prop too, it gives the link its `aria-label`.
 ::
 
 ::component-code
