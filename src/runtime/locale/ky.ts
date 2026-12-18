@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Жабуу'
     },
     toaster: {
+      region: 'Билдирмелер',
       viewport: 'Билдирмелер ({hotkey})'
     },
     tree: {

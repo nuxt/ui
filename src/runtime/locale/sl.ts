@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Zapri'
     },
     toaster: {
+      region: 'Obvestila',
       viewport: 'Obvestila ({hotkey})'
     },
     tree: {

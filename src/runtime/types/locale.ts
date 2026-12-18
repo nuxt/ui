@@ -307,6 +307,7 @@ export type Messages = {
     close: string
   }
   toaster: {
+    region: string
     viewport: string
   }
   tree: {

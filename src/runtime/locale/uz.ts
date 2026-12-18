@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Yopish'
     },
     toaster: {
+      region: 'Bildirishnomalar',
       viewport: 'Bildirishnomalar ({hotkey})'
     },
     tree: {

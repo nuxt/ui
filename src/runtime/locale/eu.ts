@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Itxi'
     },
     toaster: {
+      region: 'Jakinarazpenak',
       viewport: 'Jakinarazpenak ({hotkey})'
     },
     tree: {

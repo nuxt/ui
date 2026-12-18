@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Uždaryti'
     },
     toaster: {
+      region: 'Pranešimai',
       viewport: 'Pranešimai ({hotkey})'
     },
     tree: {

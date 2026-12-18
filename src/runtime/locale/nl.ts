@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Sluiten'
     },
     toaster: {
+      region: 'Meldingen',
       viewport: 'Meldingen ({hotkey})'
     },
     tree: {

@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Aizvērt'
     },
     toaster: {
+      region: 'Paziņojumi',
       viewport: 'Paziņojumi ({hotkey})'
     },
     tree: {

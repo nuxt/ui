@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Затвори'
     },
     toaster: {
+      region: 'Обавештења',
       viewport: 'Обавештења ({hotkey})'
     },
     tree: {

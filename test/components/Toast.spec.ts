@@ -1,4 +1,4 @@
-import { defineComponent, h, onMounted } from 'vue'
+import { defineComponent, h, nextTick, onMounted, ref } from 'vue'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
 import { axe } from 'vitest-axe'
@@ -70,6 +70,45 @@ describe('Toast', () => {
     useToast().add({ title: 'Toast', duration: 0 })
 
     await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-region"]').attributes('aria-label')).toBe('Alerts'))
+  })
+
+  it('names the shortcut in the region label, and none when it is off', async () => {
+    const wrapper = await mountSuspended(Toaster, { props: { shortcut: 'alt+t' } })
+    useToast().add({ title: 'Toast', duration: 0 })
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-region"]').attributes('aria-label')).toBe('Notifications (alt+t)'))
+
+    await wrapper.setProps({ shortcut: null })
+    expect(wrapper.find('[data-slot="toast-region"]').attributes('aria-label')).toBe('Notifications')
+  })
+
+  it('calls a title render function when it renders', async () => {
+    const count = ref(3)
+    const wrapper = await mountSuspended(ToastWrapper, { props: { title: () => h('span', `Retrying in ${count.value}s`) } })
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-title"]').text()).toBe('Retrying in 3s'))
+    count.value = 2
+    await nextTick()
+    expect(wrapper.find('[data-slot="toast-title"]').text()).toBe('Retrying in 2s')
+  })
+
+  it('updates a toast whose dismissal its `onDismiss` canceled', async () => {
+    const toast = useToast()
+    const wrapper = await mountSuspended(Toaster)
+    const added = toast.add({
+      title: 'Uploading file...',
+      duration: 100,
+      onDismiss: (details) => {
+        if (details.reason !== 'timeout') {
+          return
+        }
+        details.cancel()
+        toast.update(added.id, { title: 'File uploaded!', duration: 0, onDismiss: undefined })
+      }
+    })
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-title"]').text()).toBe('Uploading file...'))
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-title"]').text()).toBe('File uploaded!'), { timeout: 2000 })
   })
 
   it('stacks a toast at the Toaster position with the toasts that have none', async () => {

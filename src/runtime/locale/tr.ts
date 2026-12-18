@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Kapat'
     },
     toaster: {
+      region: 'Bildirimler',
       viewport: 'Bildirimler ({hotkey})'
     },
     tree: {

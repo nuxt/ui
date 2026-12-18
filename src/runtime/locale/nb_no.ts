@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Lukk'
     },
     toaster: {
+      region: 'Varsler',
       viewport: 'Varsler ({hotkey})'
     },
     tree: {

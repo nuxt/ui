@@ -304,6 +304,7 @@ export default defineLocale<Messages>({
       close: 'تاقاش'
     },
     toaster: {
+      region: 'ئۇقتۇرۇشلار',
       viewport: 'ئۇقتۇرۇشلار ({hotkey})'
     },
     tree: {

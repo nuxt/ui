@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Mbyll'
     },
     toaster: {
+      region: 'Njoftime',
       viewport: 'Njoftime ({hotkey})'
     },
     tree: {

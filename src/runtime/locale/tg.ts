@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Бастан'
     },
     toaster: {
+      region: 'Огоҳиномаҳо',
       viewport: 'Огоҳиномаҳо ({hotkey})'
     },
     tree: {

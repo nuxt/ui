@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Sulge'
     },
     toaster: {
+      region: 'Teavitused',
       viewport: 'Teavitused ({hotkey})'
     },
     tree: {

@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Tutup'
     },
     toaster: {
+      region: 'Pemberitahuan',
       viewport: 'Pemberitahuan ({hotkey})'
     },
     tree: {

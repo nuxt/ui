@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'বন্ধ করুন'
     },
     toaster: {
+      region: 'বিজ্ঞপ্তিসমূহ',
       viewport: 'বিজ্ঞপ্তিসমূহ ({hotkey})'
     },
     tree: {

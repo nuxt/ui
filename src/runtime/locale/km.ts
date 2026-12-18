@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'បិទ'
     },
     toaster: {
+      region: 'ការជូនដំណឹង',
       viewport: 'ការជូនដំណឹង ({hotkey})'
     },
     tree: {

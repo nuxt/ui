@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'Loka'
     },
     toaster: {
+      region: 'Tilkynningar',
       viewport: 'Tilkynningar ({hotkey})'
     },
     tree: {

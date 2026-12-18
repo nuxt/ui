@@ -304,6 +304,7 @@ export default defineLocale<Messages>({
       close: 'סגור'
     },
     toaster: {
+      region: 'התראות',
       viewport: 'התראות ({hotkey})'
     },
     tree: {

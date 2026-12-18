@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: 'ປິດ'
     },
     toaster: {
+      region: 'ການແຈ້ງເຕືອນ',
       viewport: 'ການແຈ້ງເຕືອນ ({hotkey})'
     },
     tree: {

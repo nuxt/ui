@@ -303,6 +303,7 @@ export default defineLocale<Messages>({
       close: '닫기'
     },
     toaster: {
+      region: '알림',
       viewport: '알림 ({hotkey})'
     },
     tree: {
