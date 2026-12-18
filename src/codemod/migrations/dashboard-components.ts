@@ -100,10 +100,11 @@ function run(ctx: Context) {
   }
 
   // Selectors that target the removed parts, in templates, scripts and styles
-  for (const match of ctx.code.matchAll(/(?:data-slot\s*=\s*|data-\[slot=)\\?["']?(dashboard-[\w-]+)/g)) {
+  for (const match of ctx.code.matchAll(/(?:data-slot\s*[~|^$*]?=\s*|data-\[slot[~|^$*]?=)\\?["']?(dashboard-[\w-]+)/g)) {
     if (/^dashboard-navbar(?:-|$)/.test(match[1]!)) {
       const start = match.index + match[0].length - match[1]!.length
-      ctx.s.remove(start, start + 'dashboard-'.length)
+      // The v4 `left` and `right` slots are `start` and `end`
+      ctx.s.overwrite(start, start + match[1]!.length, match[1]!.slice('dashboard-'.length).replace(/-left$/, '-start').replace(/-right$/, '-end'))
       record(ctx, SECTION)
       continue
     }

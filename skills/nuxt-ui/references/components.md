@@ -142,7 +142,7 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 
 ## Prose — Base Typography
 
-Standard Markdown elements auto-resolved by Comark/Content/MDC. No `::` prefix needed — they map directly from markdown syntax (`# Heading` → `ProseH1`, `**bold**` → `ProseStrong`, etc.). Themed via `appConfig.ui.prose.<name>`.
+Standard Markdown elements, rendered by the prose components you pass to your renderer (`import * as proseComponents from '@nuxt/ui/components/prose'`). No `::` prefix needed — they map directly from markdown syntax (`# Heading` → `ProseH1`, `**bold**` → `ProseStrong`, etc.). Themed via `appConfig.ui.prose.<name>`.
 
 | Component | Renders | Notable |
 |---|---|---|
@@ -161,7 +161,7 @@ Standard Markdown elements auto-resolved by Comark/Content/MDC. No `::` prefix n
 
 ## Prose — Feature Components
 
-Nuxt UI-specific Prose components. In markdown files they are used **without the `Prose` prefix** (e.g. `::callout`, `::steps`). In Vue they are referenced as `ProseCallout`, `ProseSteps`, etc. Comark resolves them automatically when `@nuxt/ui` is installed.
+Nuxt UI-specific Prose components. In markdown files they are used **without the `Prose` prefix** (e.g. `::callout`, `::steps`). In Vue they are referenced as `ProseCallout`, `ProseSteps`, etc. Comark resolves them from the `components` you pass it, `@nuxt/ui/components/prose`.
 
 Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::warning`, `::caution` (preset `color` + `icon`).
 
@@ -185,7 +185,7 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `CodeTree` | File tree display |
 | `Script` | Script injection |
 
-## Content (Nuxt Content)
+## Content
 
 | Component | Purpose |
 |---|---|

@@ -759,6 +759,10 @@ variants.tv({ extend: base })
   <div class="[&_[data-slot=dashboard-navbar-title]]:text-lg" />
   <UDashboardNavbar class="data-[slot=dashboard-navbar]:h-14" :toggle="false" />
 </template>
+
+<style>
+[data-slot^="dashboard-navbar"] { gap: 0 }
+</style>
 `)
     expect(code).toBe(`<template>
   <UNavbar title="Inbox" :toggle="false" :ui="{ title: 'text-lg' }">
@@ -775,6 +779,10 @@ variants.tv({ extend: base })
   <div class="[&_[data-slot=navbar-title]]:text-lg" />
   <UNavbar class="data-[slot=navbar]:h-14" :toggle="false" />
 </template>
+
+<style>
+[data-slot^="navbar"] { gap: 0 }
+</style>
 `)
     expect(reports.map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [7, 'UNavbar shows'],
@@ -793,6 +801,7 @@ variants.tv({ extend: base })
       Right
     </template>
   </UDashboardNavbar>
+  <div class="[&_[data-slot=dashboard-navbar-left]]:gap-1" />
 </template>
 `)
     expect(code).toBe(`<template>
@@ -804,6 +813,7 @@ variants.tv({ extend: base })
       Right
     </template>
   </UNavbar>
+  <div class="[&_[data-slot=navbar-start]]:gap-1" />
 </template>
 `)
   })
@@ -1155,6 +1165,13 @@ function useContentSearch() {}
       [4, '`ContentSearchLink`'],
       [5, '`ContentSearchLink`']
     ])
+
+    const alias = run(`<script setup lang="ts">
+import SearchButton from '#ui/components/content/ContentSearchButton.vue'
+import { useContentSearch } from '#ui/composables/useContentSearch'
+</script>
+`)
+    expect(alias.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
   })
 
   it('renames the Content components', () => {
@@ -1285,6 +1302,28 @@ new Registry().UContentToc()
     expect(edge.code).toContain('class Registry { UContentToc() { return UPageToc } }')
     expect(edge.code).toContain('new Registry().UContentToc()')
     expect(edge.code).toContain(`import('@nuxt/ui/components/PageToc.vue')`)
+
+    const generic = run(`<script setup lang="ts" generic="T extends ContentNavigationLink">
+import type { ContentNavigationLink } from '@nuxt/ui'
+</script>
+`)
+    expect(generic.code).toContain('generic="T extends NavigationAccordionLink"')
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as C from '#components'
+type Link = UI.ContentTocLink
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="C.UContentToc" />
+</template>
+`)
+    expect(namespace.reports.map(report => [report.line, report.message])).toEqual([
+      [4, '`ContentTocLink` is now `PageTocLink`'],
+      [9, '`UContentToc` is now `UPageToc`']
+    ])
 
     const bound = run(`export default defineAppConfig({
   ui: { contentToc: tocTheme }
