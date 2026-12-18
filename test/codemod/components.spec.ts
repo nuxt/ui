@@ -431,6 +431,18 @@ const panel = resize('panel')
   <div :style="resize('a').style" />
 </template>
 `, 'app.vue').reports.filter(report => report.section === 'useresizable-composable').map(report => report.line)).toEqual([6, 10])
+
+    expect(report(`import { useResizable } from '#ui/composables/useResizable'
+const panel = useResizable('panel')
+`)).toEqual([2])
+    expect(run(`<script setup lang="ts">
+const useResizable = () => 'local'
+</script>
+
+<template>
+  {{ useResizable() }}
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable')).toEqual([])
   })
 
   it('suggests a kebab case `data-slot` for a camelCase slot', () => {

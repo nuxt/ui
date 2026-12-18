@@ -10,7 +10,7 @@ const MESSAGE = '`useResizable` is removed: resize a Sidebar with its `resizable
 type Source = 'nuxt-ui' | 'own'
 interface Binding { name: string, start: number, end: number, source: Source }
 
-const SOURCE = /^(?:@nuxt\/ui(?:\/|$)|#imports$)/
+const SOURCE = /^(?:@nuxt\/ui(?:\/|$)|#imports$|#ui\/)/
 const SKIP = ['loc', 'start', 'end', 'extra', 'leadingComments', 'trailingComments', 'innerComments']
 
 /** The names a declaration or parameter pattern binds: `a`, `{ a, b: c }`, `[a, ...b]`, `a = 1`. */
@@ -31,6 +31,8 @@ function patternNames(node: Node): string[] {
  */
 function bindingsOf(ctx: Context): Binding[] {
   const bindings: Binding[] = []
+  // A top-level binding is also seen by the template
+  const span = (range: Node) => ctx.scripts.includes(range) ? { start: 0, end: Infinity } : { start: range.start, end: range.end }
   // `var` binds in its function, `let` and `const` in their block
   const visit = (node: Node, scope: Node, fn: Node, declaration?: Node) => {
     if (!node || typeof node !== 'object') return
@@ -47,12 +49,12 @@ function bindingsOf(ctx: Context): Binding[] {
       }
     } else if (node.type === 'VariableDeclarator') {
       const range = declaration?.kind === 'var' ? fn : scope
-      for (const name of patternNames(node.id)) bindings.push({ name, start: range.start, end: range.end, source: 'own' })
+      for (const name of patternNames(node.id)) bindings.push({ name, ...span(range), source: 'own' })
     } else if (node.type === 'FunctionExpression' && node.id) {
       // `function useResizable() {}` as an expression is only visible inside itself
       bindings.push({ name: node.id.name, start: node.start, end: node.end, source: 'own' })
     } else if (node.type === 'FunctionDeclaration' && node.id) {
-      bindings.push({ name: node.id.name, start: scope.start, end: scope.end, source: 'own' })
+      bindings.push({ name: node.id.name, ...span(scope), source: 'own' })
     } else if (node.type === 'CatchClause') {
       for (const name of patternNames(node.param)) bindings.push({ name, start: node.start, end: node.end, source: 'own' })
     }
