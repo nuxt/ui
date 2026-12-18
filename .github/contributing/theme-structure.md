@@ -226,14 +226,10 @@ Keep physical only when the class is tied to a physical prop **value** (`side`, 
 
 ## Animations
 
-Common animation classes:
+Enter and exit animations are transitions on UI SDK's `data-starting-style` and `data-ending-style`. UI SDK keeps the element mounted until the transition ends. Gate the movement with `motion-safe:`, so reduced motion keeps the fade:
 ```ts
-// Accordion expand/collapse
-content: 'data-[state=open]:animate-[accordion-down_200ms_var(--ease-out)] data-[state=closed]:animate-[accordion-up_200ms_var(--ease-out)]'
-
-// Modal fade/scale
-overlay: 'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)]'
-content: 'data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)]'
+// Popover fade/scale
+content: 'transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95'
 
 // Loading spinner
 leadingIcon: 'animate-spin'
