@@ -26,6 +26,10 @@ export function attributesOf(element: ElementNode): Attribute[] {
       const raw = prop.arg.content
       const name = prop.name === 'on' ? raw.split(':').map(part => camelCase(part)).join(':') : camelCase(raw)
       out.push({ name, kind: prop.name as Attribute['kind'], prop, range: [prop.arg.loc.start.offset, prop.arg.loc.end.offset], expression: expressionOf(prop) })
+    } else if (prop.name === 'model' && !prop.arg) {
+      // A plain `v-model` is `modelValue`, its range is `v-model`
+      const start = prop.loc.start.offset
+      out.push({ name: 'modelValue', kind: 'model', prop, range: [start, start + 'v-model'.length], expression: expressionOf(prop) })
     }
   }
   return out
@@ -50,6 +54,11 @@ function literal(node: Node): boolean {
 /** Renames an attribute, keeping its case. A shorthand `:start-index` keeps reading its variable: `:default-value="startIndex"`. */
 export function renameAttribute(ctx: Context, attribute: Attribute, to: string) {
   const written = ctx.code.slice(...attribute.range)
+  // A plain `v-model` gets its argument: `v-model:value`
+  if (attribute.kind === 'model' && !(attribute.prop as DirectiveNode).arg) {
+    ctx.s.overwrite(attribute.range[0], attribute.range[1], `v-model:${kebabCase(to)}`)
+    return
+  }
   ctx.s.overwrite(attribute.range[0], attribute.range[1], sameCase(written, to))
   // After the modifiers: `:start-index.camel` gives `:default-value.camel="startIndex"`
   if (attribute.kind === 'bind' && !(attribute.prop as DirectiveNode).exp) ctx.s.appendLeft(attribute.prop.loc.end.offset, `="${camelCase(written)}"`)
@@ -158,7 +167,7 @@ export interface PropRule {
 
 export interface ComponentRule {
   props?: Record<string, PropRule>
-  /** Events, by name: `select` gives `update:modelValue`. A string reports it. */
+  /** Events, by name: `select` gives `update:modelValue`. `report` reports it, renamed or not. */
   events?: Record<string, { to?: string, report?: string }>
   /** Theme slots renamed in `:ui`, `<UTheme :ui>` and the app config. */
   slots?: ValueMap
@@ -201,12 +210,13 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
       if (attribute.kind === 'on') {
         const [base, prop] = attribute.name.split(':')
         const event = rule.events?.[attribute.name]
+        if (event?.report) {
+          report(ctx, section, attribute.prop.loc.start.offset, `\`@${attribute.name}\` on ${label}: ${event.report}`)
+        }
         if (event?.to) {
           renameAttribute(ctx, attribute, event.to)
           record(ctx, section)
-        } else if (event?.report) {
-          report(ctx, section, attribute.prop.loc.start.offset, `\`@${attribute.name}\` on ${label}: ${event.report}`)
-        } else if (base === 'update' && prop && rule.props?.[prop]?.to) {
+        } else if (!event?.report && base === 'update' && prop && rule.props?.[prop]?.to) {
           renameAttribute(ctx, attribute, `update:${rule.props[prop].to}`)
           record(ctx, section)
         }
@@ -221,7 +231,8 @@ export function migrateComponents(ctx: Context, section: string, rules: Record<s
       const prop = rule.props?.[attribute.name]
       if (!prop) continue
       if (prop.report) {
-        report(ctx, section, attribute.prop.loc.start.offset, `\`${attribute.name}\` on ${label}: ${prop.report}`)
+        const shown = attribute.kind === 'model' && !(attribute.prop as DirectiveNode).arg ? 'v-model' : attribute.name
+        report(ctx, section, attribute.prop.loc.start.offset, `\`${shown}\` on ${label}: ${prop.report}`)
       }
       if (prop.reportValues) {
         const values = attribute.value ? [attribute.value.value] : attribute.expression ? stringsIn(attribute.expression) : []

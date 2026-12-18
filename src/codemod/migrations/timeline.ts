@@ -17,12 +17,6 @@ function run(ctx: Context) {
       slots: { indicator: 'marker', separator: 'connector', date: 'time' }
     }
   })
-  walkComponents(ctx, (element, component) => {
-    if (component !== 'Timeline') return
-    for (const prop of element.props) {
-      if (prop.type === 7 && prop.name === 'model' && !prop.arg) report(ctx, SECTION, prop.loc.start.offset, `\`v-model\` on ${ctx.prefix}Timeline: ${STATUS}`)
-    }
-  })
 }
 
 export default {
