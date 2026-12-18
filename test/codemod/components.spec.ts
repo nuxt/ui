@@ -911,6 +911,34 @@ variants.tv({ extend: base })
       [16, '`collapsed` is'],
       [16, '`collapsible` takes']
     ])
+
+    const edge = run(`<template>
+  <UDashboardSidebar v-model:open="open" v-bind="options" mode="modal" v-slot="{ collapsed }">
+    {{ collapsed }}
+  </UDashboardSidebar>
+  <UDashboardSidebar v-model:open="open">
+    <template #footer="slotProps">
+      {{ slotProps.collapsed }}
+    </template>
+    <template #content="slotProps">
+      {{ slotProps.close }}
+    </template>
+  </UDashboardSidebar>
+</template>
+`)
+    expect(edge.code).toContain('<USidebar v-model:open="open" v-bind="options" mode="modal" v-slot="{ collapsed }">')
+    expect(migrate(`<template>
+  <DashboardSidebarUDashboardSidebar v-model:open="open" />
+</template>
+`, 'app.vue', { prefix: 'DashboardSidebarU' }).code).toContain('<DashboardSidebarUSidebar v-model:open="open" />')
+    expect(edge.reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
+      [2, '`open` is'],
+      [2, '`v-bind` is'],
+      [2, '`mode="modal"` is'],
+      [2, 'The slots'],
+      [5, '`open` is'],
+      [6, 'The slots']
+    ])
   })
 
   it('reports the removed Dashboard components, their theme keys and hooks', () => {
