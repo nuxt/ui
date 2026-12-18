@@ -897,12 +897,10 @@ type Other = UI.FormFieldProps
 `)
     expect(namespace.reports.filter(report => report.section === 'auth-form').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`AuthFormField`']])
 
-    const selectors = run(`<style>
-.login [data-slot="input"] { width: 100%; }
+    const selectors = run(`.login [data-slot="input"] { width: 100%; }
 .login [data-slot="card"] { width: 100%; }
-</style>
-`)
-    expect(selectors.reports.filter(report => report.section === 'data-slot-attributes').map(report => report.line)).toEqual([2])
+`, 'main.css')
+    expect(selectors.reports.filter(report => report.section === 'data-slot-attributes').map(report => report.line)).toEqual([1])
   })
 
   it('reports the removed page links and anchors', () => {
