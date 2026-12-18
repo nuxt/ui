@@ -27,6 +27,8 @@ describe('Sidebar', () => {
     ['with mode drawer', { props: { mode: 'drawer' as const, menu: { portal: false } } }],
     ...collapsibles.filter((c: string) => c !== 'none').map((collapsible: string) => [`with collapsed ${collapsible}`, { props: { open: false, collapsible } }]),
     ['with rail', { props: { rail: true, collapsible: 'icon' as const } }],
+    ['with resizable', { props: { resizable: true, collapsible: 'icon' as const } }],
+    ['with width', { props: { resizable: true, width: 20 } }],
     ['with class', { props: { class: 'bg-elevated/50' } }],
     ['with ui', { props: { ui: { body: 'py-0' } } }],
     // Slots
@@ -79,6 +81,44 @@ describe('Sidebar', () => {
 
     expect(wrapper.props('open')).toBe(false)
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
+  it('resizes from the rail, toggles on click and collapses below half the minimum', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'breakpoint': 'sm' as const,
+        'collapsible': 'icon' as const,
+        'resizable': true,
+        'onUpdate:open': (open: boolean) => wrapper.setProps({ open }),
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const rail = wrapper.find('[data-slot="rail"]')
+    vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+
+    async function drag(to: number) {
+      await rail.trigger('pointerdown', { clientX: 256, button: 0 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to }))
+      rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to }))
+      await rail.trigger('click')
+      await flushPromises()
+    }
+
+    await drag(320)
+    expect(wrapper.props('width')).toBe(20)
+    expect(wrapper.props('open')).toBe(true)
+    expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--sidebar-width: 20rem')
+
+    await drag(1000)
+    expect(wrapper.props('width')).toBe(24)
+
+    await drag(40)
+    expect(wrapper.props('open')).toBe(false)
+
+    // A click without a drag toggles
+    await rail.trigger('pointerdown', { clientX: 10, button: 0 })
+    await rail.trigger('click')
+    expect(wrapper.props('open')).toBe(true)
   })
 
   it('passes accessibility tests', async () => {
