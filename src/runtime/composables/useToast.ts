@@ -139,8 +139,10 @@ function toOptions(toast: Partial<Toast>, defaults: ToastStore['defaults'], curr
   const time = duration ?? (fresh && (type ?? current?.type) !== 'loading' ? defaults.duration : undefined)
   return {
     ...(id !== undefined && { id: String(id) }),
-    ...(title !== undefined && { title: typeof title === 'function' ? title() : title }),
-    ...(description !== undefined && { description: typeof description === 'function' ? description() : description }),
+    // A render function stays one: `UToast` calls it when it renders, so it reacts like a template.
+    // A key passed as `undefined` clears what the toast had
+    ...('title' in toast && { title }),
+    ...('description' in toast && { description }),
     ...(time !== undefined && { duration: time === 0 ? Infinity : time }),
     ...(type !== undefined && { type }),
     ...(priority !== undefined && { priority }),
@@ -203,14 +205,24 @@ export function useToast(options: UseToastOptions = {}) {
     const loading = resolveState(options.loading)
     const { id } = add({ type: 'loading', duration: 0, ...loading })
 
+    // Every key the loading state set, so the settled toast doesn't keep its description, actions or color. Its `ui` stays, like on v5
+    const reset = Object.fromEntries(Object.keys(loading).filter(key => !['id', 'position', 'ui'].includes(key)).map(key => [key, undefined]))
+
     // The type comes from how the promise settled: `success` and `error` can be the same function
     function settle(state: ToastPromiseOptions<T>['success' | 'error'], value: any, type: 'success' | 'error') {
       if (state === undefined) {
         remove(id)
         return
       }
-      const resolved = resolveState(typeof state === 'function' ? state(value) : state)
-      update(id, { icon: undefined, ...resolved, type: resolved.type ?? type })
+      let resolved: Partial<Toast>
+      try {
+        resolved = resolveState(typeof state === 'function' ? state(value) : state)
+      } catch (error) {
+        // Don't leave the loading toast open forever, the error still surfaces as an unhandled rejection
+        remove(id)
+        throw error
+      }
+      update(id, { ...reset, icon: undefined, ...resolved, type: resolved.type ?? type })
     }
 
     promise.then(value => settle(options.success, value, 'success'), (error) => {

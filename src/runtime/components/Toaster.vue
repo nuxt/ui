@@ -39,7 +39,7 @@ export interface ToasterProps {
    */
   shortcut?: string | null
   /**
-   * The label of the region for screen readers.
+   * The label of the region for screen readers. It names the `shortcut`, if any.
    * @defaultValue t('toaster.viewport', { hotkey: 'F6' })
    */
   label?: string
@@ -88,6 +88,9 @@ watchEffect(() => {
   defaults.duration = props.duration
   defaults.position = props.position
 })
+// The label names the key that reaches the toasts, and none when it's off
+const label = computed(() => props.label ?? (props.shortcut === null ? t('toaster.region') : t('toaster.viewport', { hotkey: props.shortcut ?? 'F6' })))
+
 const overrides = useComponentOverrides((ui: Toaster['AppConfig']['ui']) => ui.toaster)
 
 // One region per position in use: toasts without a position show at the Toaster's
@@ -113,7 +116,7 @@ const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
     :expanded="props.expand"
     :pending-announcement="t('button.pending')"
     :shortcut="props.shortcut"
-    :aria-label="props.label ?? t('toaster.viewport', { hotkey: props.shortcut ?? 'F6' })"
+    :aria-label="label"
     v-bind="$attrs"
     :class="styles.region({ class: [props.ui?.region, props.class] })"
   >
