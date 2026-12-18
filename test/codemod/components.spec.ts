@@ -1312,6 +1312,22 @@ import type { ContentNavigationLink } from '@nuxt/ui'
 `)
     expect(quoted.code).toContain(`generic="T extends NavigationAccordionLink & { kind: 'page' }"`)
 
+    const literal = run(`<script setup lang="ts" generic="T extends ContentNavigationLink & { kind: 'ContentNavigationLink' }">
+import type { ContentNavigationLink } from '@nuxt/ui'
+const { t } = useLocale()
+const title = t('contentToc.title')
+const other = locale.t('contentToc')
+</script>
+`)
+    expect(literal.code).toContain(`generic="T extends NavigationAccordionLink & { kind: 'ContentNavigationLink' }"`)
+    expect(literal.code).toContain(`t('pageToc.title')`)
+    expect(literal.code).toContain(`locale.t('contentToc')`)
+
+    const jsxNamespace = run(`import * as C from '#components'
+export default () => <C.UContentToc />
+`, 'components/Toc.tsx')
+    expect(jsxNamespace.reports.map(report => report.message)).toContain('`UContentToc` is now `UPageToc`')
+
     const jsx = run(`import { UContentToc } from '#components'
 export default () => <UContentToc links={[]}></UContentToc>
 `, 'components/Toc.tsx')

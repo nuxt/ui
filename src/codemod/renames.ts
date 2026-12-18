@@ -51,7 +51,8 @@ export function renameReferences(ctx: Context, from: string, to: string): number
   for (const match of ctx.code.matchAll(/<script\s[^>]*?\bgeneric\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
     const value = match[1] ?? match[2]!
     const start = match.index + match[0].length - value.length - 1
-    for (const name of value.matchAll(new RegExp(`\\b${from}\\b`, 'g'))) {
+    // A type reference, not a string literal type like `kind: 'ContentNavigationLink'`
+    for (const name of value.matchAll(new RegExp(`(?<!['"\\w])${from}(?!['"\\w])`, 'g'))) {
       ctx.s.overwrite(start + name.index, start + name.index + from.length, to)
       count++
     }
@@ -112,6 +113,18 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
   // Locale namespaces
   for (const messages of localeMessages(ctx)) {
     record(ctx, section, renameKeys(ctx, messages, keyed, collide('the locale messages')))
+  }
+  // `t('contentToc.title')` from `useLocale()`
+  for (const script of expressions(ctx)) {
+    walk(script, (node: Node) => {
+      if (node.type !== 'CallExpression' || !isString(node.arguments[0])) return
+      const callee = node.callee
+      if (!['t', '$t'].includes(callee.type === 'Identifier' ? callee.name : callee.type === 'MemberExpression' && !callee.computed ? callee.property.name : '')) return
+      const [key, ...path] = node.arguments[0].value.split('.')
+      if (!path.length || !keyed[key!]) return
+      setString(ctx, node.arguments[0], [keyed[key!], ...path].join('.'))
+      record(ctx, section)
+    })
   }
 
   /** Renames the types `statement` imports or re-exports, a re-export keeping its public name. */
@@ -191,7 +204,8 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
   if (namespaces.size) {
     for (const expression of expressions(ctx)) {
       walk(expression, (node: Node) => {
-        const name = namespaceMember(node, namespaces)
+        // `<C.UContentToc />` in TSX
+        const name = node.type === 'JSXMemberExpression' && node.object.type === 'JSXIdentifier' && namespaces.has(node.object.name) ? node.property.name : namespaceMember(node, namespaces)
         if (!name) return
         const component = componentName(name, prefix)
         const owner = component && renames[component] ? component : Object.keys(renames).filter(c => name.startsWith(c) && /^[A-Z]|^$/.test(name.slice(c.length))).sort((a, b) => b.length - a.length)[0]
