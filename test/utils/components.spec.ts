@@ -241,6 +241,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     ['a prose component', '<ProseCallout>Heads up</ProseCallout>'],
     ['a lazy prose component', '<UButton /><LazyProseCallout>Heads up</LazyProseCallout>'],
     ['an aliased import', '<Callout /><script setup>import { ProseCallout as Callout } from \'#components\'</script>'],
+    ['a dynamic import of the prose barrel', '<UButton /><script setup>const proseComponents = await import(`@nuxt/ui/components/prose`)</script>'],
     ['a Pug block expansion', '<template lang="pug">\nu-card: prose-callout Heads up\n</template>'],
     ['a Pug inline tag', '<template lang="pug">\np Press #[prose-callout K]\n</template>'],
     ['a kebab-case string', '<UButton /><component :is="callout" /><script setup>const callout = resolveComponent(\'prose-callout\')</script>']

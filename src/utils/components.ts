@@ -53,7 +53,7 @@ function createMdcPattern(prefix: string): RegExp {
 const IMPORT_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/(prose\/)?(?:[a-z-]+\/)*([A-Z]\w+)\.vue/g
 
 /** Pattern to match the prose barrel passed to a Markdown renderer: `@nuxt/ui/components/prose`. */
-const PROSE_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/prose['"/]/
+const PROSE_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/prose['"`/]/
 
 /**
  * Pattern to match a prose component by name: a `Prose*` tag or identifier, lazy or not,
